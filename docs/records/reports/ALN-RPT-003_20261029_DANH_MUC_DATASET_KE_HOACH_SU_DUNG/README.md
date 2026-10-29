@@ -9,7 +9,7 @@ Số: **V0** = đếm trên bản đã nhập `data/raw/` 2026-10-29 · **V3** =
 ---
 
 ## 0. Tóm tắt
-- **8 nguồn dữ liệu** liên quan; **6 đã nhập** vào AutoLine (**9.598 tệp ≈ 14,15 GB** — V0 `data/DATASET_TABLE.md`; model SAM 3 + baseline A tính riêng; sha256 đủ — [configs/data_sources.yaml](../../../../configs/data_sources.yaml)); **3 chưa có trên máy** (DS-003 / 004 + Wire Rope cần tải mạng, DS-007 chưa tìm thấy).
+- **Cập nhật 29/10 (CA-002, PL-E.1):** đã nhập thêm **Wire Rope (ALN-DS-007) · araz (ALN-DS-008) · kinectrics_general_sector2 (ALN-DS-009, chỉ đánh giá)** → **9 bộ đã nhập**, số tệp / GB xem bảng sống `data/DATASET_TABLE.md`. Bản đầu: **8 nguồn dữ liệu** liên quan; **6 đã nhập** vào AutoLine (**9.598 tệp ≈ 14,15 GB** — V0 `data/DATASET_TABLE.md`; model SAM 3 + baseline A tính riêng; sha256 đủ — [configs/data_sources.yaml](../../../../configs/data_sources.yaml)); **3 chưa có trên máy** (DS-003 / 004 + Wire Rope cần tải mạng, DS-007 chưa tìm thấy).
 - **Hai bộ chính:** **Hydro CableInspect-AD** (chuẩn nhãn + gold + train chính, 4.798 khung / **193 vết**) · **LineVue** (dữ liệu khách đích, 2.241 ảnh **chưa có nhãn** — vẽ mới theo Hydro).
 - **Hôm nay chưa bộ nào được train** (`usage` chưa có `train_candidate` / `gold`) — gán theo từng tệp sau FID (a) / (b).
 
@@ -39,7 +39,7 @@ Số: **V0** = đếm trên bản đã nhập `data/raw/` 2026-10-29 · **V3** =
 | 5 | ALN-DS-006 | OVERHEAT_CERT | `data/raw/overheat_cert/` | 35 tệp · CSV 578 dòng (H 56 · L 445 · X 77) | ý kiến Andy trên nhãn | dẫn xuất | ✅ | `reference` | **chỉ 56 dòng H** = sổ bất đồng với nhãn Hydro (SRS-DATA-002) |
 | 6 | ALN-DS-001 | Andytest | `data/raw/andytest/` | 43 ảnh | ❌ | CC BY 4.0 | ✅ | `reference` | chỉ tham khảo (không thuộc 7 lớp Hydro); trùng DS-003 / 004 → lọc khi tải lại |
 | 7 | — | DS-003 RF100 · DS-004 cable-damage-algo | **không có trên máy** | 1.318 · 2.000 (LVL) | ⚠️ khác chuẩn | CC BY 4.0 | ❌ | — | phụ: tải lại Roboflow (Andy duyệt) → quy đổi → kho v3 |
-| 8 | — | Wire Rope Defects | **không có trên máy** | 3.396 ảnh gốc (V1) | ⚠️ cáp thép | MIT | ❌ | — | phụ, trọng số thấp, lọc 46 % gần trùng → kho v4 (nếu duyệt) |
+| 8 | **ALN-DS-007** | Wire Rope Defects | `data/raw/wire_rope/` (đã nhập 29/10 — CA-002) | 16.529 tệp (train 12.978 · valid 2.654 · test 892 ảnh) | ⚠️ cáp thép, 6 lớp khác Hydro | MIT | ✅ | `reference` | phụ, trọng số thấp, lọc 46 % gần trùng → kho v4 (nếu duyệt) |
 | 9 | — | DS-007 MPCD drone | **không tìm thấy** (OPN-05) | — | — | QĐ 8 | ❌ | — | chờ có dữ liệu |
 **Model đi kèm (không phải dataset):** SAM 3 `models/sam3/` (công cụ mask) · baseline A RF-DETR `models/baseline_a_lvl_exp056/` (chỉ số tham chiếu N3 — QĐ 12).
 
@@ -49,7 +49,9 @@ Số: **V0** = đếm trên bản đã nhập `data/raw/` 2026-10-29 · **V3** =
 | **Hydro** | ✅ (ảnh mẫu lớp, A4) | ✅ ~15 % vết (~29 vết / ~35 cặp) | ✅ ~164 vết còn lại | — (Hydro không phải dự án khách) | ✅ v1 (phần train của từng lượt) | N1 → N2 → A6 | **(a)** chia · (c) chuẩn hoá · (d) kho |
 | **LineVue** | — | ✅ holdout bộ kiểm (khoá trước) | ✅ bộ kiểm vẽ mới (~50 vết / lớp chính — V3) | ✅ nhãn Stage 1 đã sửa | ✅ v2 | N1 → N2 → A5 → A6 | **(b)** bộ kiểm · (c) · (d) |
 | DS-005 / 006 / 003 / 004 | — | ❌ | ❌ | — | ✅ v3 sau vẽ lại / quy đổi | sau FID (d) | (c) · (d) |
-| Wire Rope | — | ❌ | ❌ | — | ✅ v4, trọng số thấp | nếu Andy duyệt | (d) |
+| Wire Rope (ALN-DS-007) | — | ❌ | ❌ | — | ✅ v4, trọng số thấp (tuỳ chọn) | khi FID-011 cần | (d) |
+| araz (ALN-DS-008) | — | ❌ | ❌ | — | ứng viên (drone), qua EXP | sau | (d) |
+| kinectrics_general_sector2 (ALN-DS-009) | — | ❌ | ✅ **chỉ đánh giá EXP-009 lớp mới** | — | ❌ không train | E5 | EXP-009 |
 | OVERHEAT_CERT (H) | tham khảo khi vẽ / chấm | — | — | — | — | N2 | (b) |
 | Andytest | — (chỉ tham khảo) | ❌ | ❌ | — | — | — | — |
 **Luật cứng:** gold (holdout + phần chấm) **không bao giờ** vào train — kiểm bằng code (SRS-CS-003); kiểm giao nhau train ↔ gold theo **video + vết** = 0 trước mỗi lần chấm (AIMS E11).
@@ -106,7 +108,7 @@ Mỗi bản: danh sách nguồn + `usage` + sha256 từng tệp; model ghi bản
 | Holdout LineVue = trọn video `new_inspection_14`? | có (chưa từng train ở LVL) | FID (b) |
 | Cỡ bộ kiểm LineVue (số vết / lớp) | ~50 vết / lớp chính; lớp hiếm ghi "chưa đủ" | FID (b), OPN-07 |
 | k (số phần k-fold) | 5 | FID (a) |
-| Tải lại DS-003 / 004 · Wire Rope | DS-003 / 004 có; Wire Rope để sau | FID (d) |
+| Tải lại DS-003 / 004 | khi FID-011 cần (Wire Rope đã nhập — CA-002) | FID (d) |
 
 ## Lịch sử
 | Version | Ngày | Thay đổi |

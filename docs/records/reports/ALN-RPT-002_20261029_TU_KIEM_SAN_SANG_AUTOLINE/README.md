@@ -311,6 +311,189 @@ A1 nhận bàn giao → **A2** nhập dữ liệu (Hydro → LineVue ảnh → D
 | Sai sót LVL (CA-012, CA-075) | `D:\LineVue_Label\PROJECT_STATUS.md` | §SAI SÓT — CA-012 Qwen 4B 51 s / 5.776 MB · CA-075 §11b nói quá |
 | Kế hoạch đợt chép / benchmark EXP | `D:\LineVue_Label\experiments` | H-04: LVL-EXP-037 · 038 · 053 · 054 · 061 (DRAFT) · 017 · 044 · 002 |
 
+### PL-E. Rà lại bảng dataset — tài sản đang có nhưng chưa dùng hết (LVL #2306–#2307, Andy "đánh giá lại bảng dataset vì sao không tận dụng hết những gì đang có")
+Phạm vi: SRS §bảng dataset (SRS-DATA-010) · `configs/data_sources.yaml` · ALN-RPT-003 v0.1 · ALN-RPT-004 v0.2. Số **V0** = phiên Claude LVL đếm trên đĩa 2026-10-29, chỉ đọc (không ghi AutoLine ngoài tệp này, không ghi `D:\Auto_Label`). Phần phản biện kế hoạch (LVL #2305) **đã vào ALN-RPT-004 v0.2** (FID-000 · EXP-009 lớp mới · CVAT riêng · vẽ 2 lượt · lát mỏng · FID-004 / EXP-002 → P3) — không nhắc lại; điểm còn sót ở PL-E.4.
+
+**Kết luận:** bảng dataset (1) **ghi sai** một nguồn là "không có trên máy", (2) **sót 2 bộ** đang nằm trên đĩa, (3) chưa giao vai trò cho **8 tài sản có sẵn**. Không tài sản nào là nhãn v1.5, nên **không vướng QĐ 10 / 12**. Ngoài ra có **1 mâu thuẫn** khiến EXP-001 (thu gọn khung) không chấm được trên LineVue.
+
+#### PL-E.1 Ghi sai / bỏ sót — dữ liệu có trên máy
+| # | Tài sản | Thực tế trên đĩa (V0) | AutoLine đang ghi | Đề xuất |
+|---|---|---|---|---|
+| E1 | **Wire Rope Defects.v1i.coco** | **CÓ**: `D:\Auto_Label\data\raw\Wire Rope Defects.v1i.coco\` — 16.524 jpg + 3 json COCO (train / valid / test), 1.017 MB; README.roboflow: *"No image augmentation techniques were applied"* | "**không có trên máy** → tải lại nếu Andy duyệt" (SRS dòng 146 · ALN-RPT-003 #8 · ALN-RPT-004 dòng 91) | **Sai:** lần kiểm V0 chỉ tìm ở `LineVue_Label` + `Downloads`. Andy **đã đồng ý chép** Wire Rope (#2076 → QĐ 165, `source/20261028_andy_qd164_…` dòng 9 / 35). → **chép tại chỗ + sha256**, không tải mạng; sửa SRS / RPT-003 / RPT-004. Vai trò giữ nguyên (phụ, trọng số thấp, lọc gần trùng) |
+| E2 | **araz.v1i.yolov5pytorch** (drone, `broken_cable`) | CÓ: `D:\Auto_Label\data\raw\araz.v1i.yolov5pytorch\` — 1.980 jpg, 172 MB; ~1.676 ảnh gốc (LVL-RPT-036 §10) | không có trong bảng (QĐ 163 "không chép — miền xa / drone") | **DS-007 MPCD (drone) đã duyệt (QĐ 8) mà vẫn đang đi tìm (OPN-05)**, trong khi bộ drone nằm sẵn trên máy; SRS-DATA-006 đòi "mọi loại dây". → ghi vào bảng làm **ứng viên thay DS-007**, `usage: reference`, **Andy quyết** |
+| E3 | **kinectrics_general_sector2** | CÓ: `D:\Auto_Label\data\raw\kinectrics_general_sector2\` — 2.499 jpg **có nhãn** (ăn mòn / nứt **ống**: in-pipe-corrosion-and-cracks-3, Pipe-Inspection-1, Pipe-defects-5, Corrosion_detection-1) + `hydro_reference_examples/` (7 png, mỗi lớp Hydro 1 ảnh đã vẽ box) + `DATA_REQUIREMENTS_FOR_KINECTRICS(_EN).md` | không có trong bảng (QĐ 163 "bộ ống / kim loại") | **Không train** (không phải dây — Andy tin #38 chỉ chuẩn Hydro). Hai cách dùng không train: **(a)** **bộ "lớp mới" có sẵn đáp án** cho EXP-009 — thử cold start trên lớp model chưa từng thấy, 0 giờ Andy; README ở đó ghi James muốn mở rộng sang nhiều mảng kiểm định của Kinectrics (lời Andy kể, **V1**) · **(b)** 7 ảnh mẫu Hydro → ảnh mẫu prompt VLM / bank tên lớp (A4 / A5). → **Andy quyết** |
+
+#### PL-E.2 Đã nhập nhưng chưa có vai trò — Hydro (ALN-DS-002)
+| # | Tài sản | V0 | Kế hoạch hiện tại | Đề xuất |
+|---|---|---|---|---|
+| E4 | **Mask chuyên gia** `cable_{1,2,3}_seg.json` (RLE, có `anomaly_id` + `gradation`; cable_1: 273 mask, 7 lớp) | 16,7 MB | RPT-003 §2 ghi "mask" ở cột nhãn nhưng **§3 không giao việc** | **Gold miễn phí cho bước SAM 3 → OBB** (SRS-CS-005): IoU mask SAM 3 vs mask chuyên gia theo lớp. Bước 4 trên bản đồ pipeline hiện **không có thước** → ghi vào FID-000 / FID-008 |
+| E5 | **2.159 khung sạch** (0 box) | RPT-003 §2 | FID-001 chia theo **vết**; khung sạch chưa thuộc phần nào | Thiếu ảnh sạch thì **không đo được báo sai** (FP / ảnh good — SRS-DATA-014). FID-001 ghi: khung sạch theo cáp / đoạn đi cùng phần holdout / k-fold của vết gần nhất + một phần sạch riêng để đo FP |
+| E6 | **3 cáp riêng** (Cable_1 / 2 / 3) | V0 | k-fold theo vết trộn 3 cáp | k-fold theo vết vẫn rò "dáng cáp" sang phần chấm. Thêm chỉ số phụ **bỏ 1 cáp ra** (3 lượt) — gần "khách mới, cáp mới" hơn; 0 nhãn thêm. Ghi vào FID-001 / FID-000 |
+| E7 | OVERHEAT_CERT dòng L 445 / X 77 | RPT-003 §2 | chỉ dùng H 56 | Giữ — chỉ ghi **lý do bỏ L / X** vào thẻ ALN-DS-006 |
+
+#### PL-E.3 Tài sản LVL **không phải nhãn v1.5** (QĐ 10 / 12 không cấm) — chưa dùng
+| # | Tài sản (chỉ đọc) | V0 | Đề xuất |
+|---|---|---|---|
+| E8 | **Khung dải cáp Qwen** `D:\LineVue_Label\data\clean\LineVue_v1_cable\boxes_qwen.json` | **883 ảnh** có khung · 572 thiếu (`boxes_qwen_missing.json`) | vị trí **dây**, không phải vết → FID-003 (đo sợi, S1–S5) · EXP-005 cả ảnh vs ô dải cáp (S1-008) · EXP-001 cách M3 (dịch chuyển dọc dây). Không phải làm lại từ đầu; nhập theo SRS-DATA-008 (`usage: reference`) |
+| E9 | **Đầu ra AI đã chạy / đã trả tiền**: `runs\LVL-EXP-054\gpt_cache.jsonl` (75 dòng) · `qwen_valid.jsonl` (702) · `runs\LVL-EXP-017\raw_{box,point}_qwen3vl_{2b,4b}.jsonl` (4 × 296) | V0 đếm dòng | là **dự đoán**, không phải nhãn. Nếu bộ kiểm LineVue vẽ mới **gồm các ảnh này** (chọn ngẫu nhiên phân tầng **trong** tập đó — không chọn theo kết quả) → EXP-004 zero-shot chấm lại trên gold mới **0 USD, 0 GPU**. → FID-002, **Andy quyết** |
+| E10 | **Bank Hydro** `runs\LVL-EXP-046\hydro_bank\` (`hydro_bank.json` + canvas / strip) | V0 | dựng từ **nhãn Hydro** (không v1.5) → hợp chuẩn AutoLine; dùng cho gợi tên lớp top-3 (S1-005) ở A5 thay vì dựng lại; kiểm lại hash ảnh nguồn khớp ALN-DS-002 trước khi dùng |
+| E11 | Script lọc trùng + số đo LVL-EXP-063 §1 (11 ảnh trùng; 75 % cặp khung liền kề gần trùng, dhash ≤ 6) | README LVL-EXP-063 dòng 9 | RPT-003 §5 ghi "AutoLine chưa kiểm" → **chép script** (A3, theo nhu cầu) rồi đo lại; không dùng số LVL làm kết quả |
+
+#### PL-E.4 Mâu thuẫn + điểm kế hoạch còn sót
+| # | Vấn đề | Bằng chứng | Đề xuất |
+|---|---|---|---|
+| E12 | **EXP-001 không chấm được "phủ vết 100 % clip LineVue"** | luật này lấy từ LVL-EXP-063 (README dòng 11, 28): đo bằng **vị trí vết v1.5** + 107 clip anomaly. QĐ 10 / 12 bỏ v1.5; LineVue ở AutoLine "chưa có nhãn nào" (RPT-003 §5); EXP-001 chạy **trước** khi vẽ | Andy chọn: **(a)** ngoại lệ QĐ 10: vị trí v1.5 **chỉ** để kiểm độ phủ khi giữ khung (không nhãn, không gold, không train) · **(b)** LineVue chỉ dùng luật hình học (không hở chiều dài dây — E8), chấp nhận không đo phủ vết · **(c)** vẽ bộ kiểm trên khung chưa thu gọn rồi đo bằng nhãn mới (tốn giờ Andy). ~~LVL nghiêng **(a)**: rủi ro thấp vì chỉ dùng để giữ khung, không chấm model~~ **🆕 (LVL #2310–#2312) thêm cách (d) — đo phủ theo cụm anomaly từ tên tệp + luật A / B / C, không cần v1.5 → LVL đổi đề xuất sang (d); xem PL-E.7** |
+| E13 | **Holdout LineVue = trọn video `new_inspection_14`** (226 ảnh — RPT-003 §5, RPT-004 E2 #3) | 1 video = 1 đoạn cáp; số vết theo lớp trong đó **chưa ai biết** | lớp trọng yếu có thể có 0 vết ở holdout → ACC-05 thủng. FID-002: holdout **2–3 video**, đếm vết theo lớp sau lượt 1; thiếu → ghi "lớp X không báo được trên holdout" từ đầu |
+| E14 | Trang tự sinh ALN-RPT-001 (bản PDF Andy xem 29/10) | "dữ liệu đến **.**" trống ngày · bước 0 "Kho dữ liệu ❌" trong khi E1 2/3 · bước 4 "chờ OPN-04" trong khi OPN-04 đã đóng · cột "Liên quan" trong HTML toàn "—" | cho `test_progress` đỏ khi ngày trống / hai bảng lệch; sửa ghi chú bước 4 trong `pipeline_map.yaml` |
+
+#### PL-E.5 Andy quyết (LVL đề xuất — ghi vào bảng §9b khi phiên ALN nhận)
+| # | Câu | Đề xuất LVL |
+|---|---|---|
+| Y-13 | Chép Wire Rope từ `D:\Auto_Label` (đã ok #2076), sửa "không có trên máy" ở SRS / RPT-003 / RPT-004 | có |
+| Y-14 | araz vào bảng — ứng viên thay DS-007 drone (`reference`) | có (vào bảng); dùng train → EXP sau |
+| Y-15 | kinectrics_general_sector2 vào bảng — bộ thử "lớp mới" cho EXP-009, **chỉ đánh giá** | có |
+| Y-16 | E12: chọn (a) / (b) / (c) / **🆕 (d)** | ~~(a)~~ **🆕 (d)** — PL-E.7 (LVL #2312) |
+| Y-17 | E9: bộ kiểm LineVue ưu tiên ảnh đã có đầu ra GPT / Qwen (chọn ngẫu nhiên trong tập đó) | có |
+| Y-18 | E4–E6 vào FID-000 / 001 / 008 (mask Hydro chấm SAM 3 · khung sạch đo FP · bỏ 1 cáp) | có |
+
+#### PL-E.6 LineVue là ảnh cắt từ video — EDA + làm sạch phải đi TRƯỚC FID (LVL #2308–#2309, Andy "dataset linevue thường là video và phải có eda hay làm sạch tiết kiệm data chuẩn hoá")
+**Đã báo AutoLine (đúng, giữ):** thu gọn khung (SRS-DATA-005 · ALN-REF-005 · RPT-004 EXP-001) · chuẩn hoá S1–S5 + sợi ≈ 75 px + 3 cỡ dây (SRS-DATA-006 / 007 · FID-003) · 75 % khung liền kề gần trùng (ALN-REF-004 RPT-037 §7.1 · thẻ ALN-DS-003).
+**Chưa báo / bị rơi:** EDA chỉ là đầu ra phụ của EXP-063 (`eda_video.json`, ALN-REF-005 dòng 12); RPT-004 E2 #2 chỉ còn "khung đại diện + bảng phủ vết" → **EDA mất khỏi kế hoạch**, trong khi FID-000 / 002 / 003 cần số EDA để viết (cỡ mẫu, chọn holdout, cỡ sợi / dây theo video).
+
+**E15. Tên tệp đã chứa đủ siêu dữ liệu video — V0, 2.241 / 2.241 tách được (phiên LVL, regex trên tên tệp `data/raw/LineVue data/`):**
+mẫu `val_{anomaly|normal}_{video}_{nhãn khách}_f{số khung}_{số}.jpg`; `old_defect_folder` dùng `idx{n}` (không phải số khung video). Nhãn khách trong tên: `unspecified` 2.239 · `cable_deform` 2 (new_inspection_22). Thẻ ALN-DS-003 đang ghi "đơn vị độc lập xác định ở N1" → **làm được ngay**, không cần chờ.
+
+| Video | Ảnh | anomaly | normal | Khoảng cách khung (trung vị) | Cụm anomaly (khoảng hở > 30 khung) |
+|---|---|---|---|---|---|
+| new_inspection_19 | 284 | 198 | 86 | 9 | 20 |
+| new_inspection_29 | 255 | 138 | 117 | 12 | 5 |
+| new_inspection_20 | 252 | 252 | **0** | 6 | 23 |
+| new_inspection_14 | 226 | 120 | 106 | 12 | 8 |
+| new_inspection_09 | 194 | 103 | 91 | 12 | 11 |
+| new_inspection_04 | 173 | 79 | 94 | 30 | 12 |
+| new_inspection_05 | 148 | 38 | 110 | 54 | 6 |
+| new_inspection_40 | 138 | 61 | 77 | 12 | 7 |
+| new_inspection_15 | 119 | 9 | 110 | 51 | 1 |
+| new_inspection_22 | 107 | 107 | **0** | 6 | 7 |
+| new_inspection_47 | 73 | 73 | **0** | 3 | 4 |
+| new_inspection_49 · _46 | 22 · 11 | 22 · 11 | **0** | 6 | 2 · 1 |
+| old_video_1…4 | 73 · 65 · 40 · 22 | **0** | 200 | 240–480 | — |
+| old_defect_folder | 39 | 39 | 0 | (idx, không phải khung) | — |
+| **Tổng** | **2.241** | **1.250** | **991** | | **107 cụm** (khớp "107 clip anomaly" LVL-EXP-063 — kiểm chéo V0) |
+
+Ngưỡng "> 30 khung" để đếm cụm là **V3** (chọn để kiểm chéo, chưa chốt) — FID-003 / EXP-001 chốt ngưỡng thật.
+
+**Đọc bảng (V0 → hệ quả V3):**
+- **Đơn vị độc lập thật ≈ 107 cụm anomaly, không phải 1.250 ảnh** (trung bình ~12 ảnh / cụm, khung anomaly lấy dày cách 3–9 khung). Cỡ mẫu FID-002 và k-fold phải tính theo **cụm / vết**, không theo ảnh.
+- **5 video chỉ có anomaly** (20, 22, 47, 49, 46) và **4 old_video chỉ có normal** → chia theo video **lệch hẳn tỉ lệ good / anomaly**; trên 5 video đầu **không đo được báo sai trên ảnh sạch**. Phân tầng khi chia phải theo cả video lẫn good / anomaly.
+- **Holdout `new_inspection_14`** (E13): 226 ảnh nhưng chỉ **8 cụm anomaly** → bổ sung lý do chọn 2–3 video.
+- **old_video_1…4** lấy thưa (240–480 khung) → gần như không trùng, nguồn **ảnh sạch đa dạng** rẻ cho đo FP / ảnh good.
+- `good` / `anomaly` vẫn **không phải đáp án** (SRS-DATA-014) — chỉ dùng phân tầng + chọn lô.
+
+**E16. Làm sạch — LVL đã làm, có số V0 (`D:\LineVue_Label\data\clean\LineVue_v1\clean_map.csv`, 2.241 dòng; cột `action` / `duplicate_of`):**
+| Việc | V0 LVL | AutoLine đang ghi | Đề xuất |
+|---|---|---|---|
+| Trùng y hệt (sha256) | **11** bỏ (`drop_duplicate`): new_inspection_05 ×4 · old_defect_folder ×3 · _04 ×2 · _29 ×2 | RPT-003 §5 "chưa kiểm" | kiểm lại trên `data/raw/linevue/` (cùng sha256 tổng → kết quả phải trùng); bảng trùng vào manifest, **không xoá ảnh gốc** |
+| **Ảnh PNG RGBA mang đuôi `.jpg`** | **36** (toàn bộ ở `old_defect_folder`) → LVL đổi sang JPEG RGB q95 | **chưa báo ở đâu** | không xử lý → đọc ảnh 4 kênh, sha256 / model sai lặng lẽ. FID-003: kiểm định dạng thật (magic bytes) + kênh màu ở bước nạp; đổi định dạng = tệp mới có sha256 riêng, ghi `provenance` |
+| Gần trùng | 75 % cặp khung liền kề (dhash ≤ 6) | có (EXP-001) | giữ |
+| Độ nét / mờ | chỉ là cột trong `eda_video.json` (kế hoạch EXP-063, chưa chạy) | không có | thêm điểm nét (vd phương sai Laplacian trên dải cáp) — bỏ khung mờ **trước** khi chọn khung đại diện |
+| Khung dải cáp | 883 ảnh có (`boxes_qwen.json`), 572 thiếu | không có | dùng lại (E8); 572 ảnh còn lại chạy khi FID-003 |
+
+**E17. Thứ tự đề xuất — thêm EDA-0 (CPU, 0 giờ Andy, 0 USD) làm bước đầu E2:**
+`EDA-0 (tách tên tệp → bảng video / cụm · trùng y hệt · định dạng thật · độ nét · cỡ dây / sợi theo video · tỉ lệ good / anomaly)` → **FID-000 / 002 / 003 viết từ số EDA-0** → EXP-001 thu gọn khung → FID-002 chọn bộ kiểm + holdout → Andy vẽ.
+Lý do: không có EDA-0 thì cỡ mẫu (FID-002), ngưỡng gộp khung (FID-003) và chọn holdout (E13) đều là đoán.
+
+**E18. "Tiết kiệm" phải ra số:** đầu ra EDA-0 + EXP-001 ghi **số khung cần vẽ còn lại theo video** (trước → sau thu gọn) → từ đó mới ước giờ vẽ của Andy theo lô (mốc phút / vết đo ở FID-002 lượt 1). Không ước giờ trước khi có số này (CA-067).
+
+**E19. Hydro cũng là khung video** (4.798 khung / 193 vết, 12–17 khung / vết — RPT-003 §4) → EDA-0 chạy chung cho Hydro (khung / vết, dải xanh, khung sạch theo đoạn — E5).
+
+| # | Andy quyết | Đề xuất LVL |
+|---|---|---|
+| Y-19 | Thêm **EDA-0** làm bước đầu E2 (trước FID-000 / 002 / 003), CPU, 0 USD | có |
+| Y-20 | Đơn vị đếm LineVue = **cụm anomaly** (≈ 107) cho cỡ mẫu / k-fold, không theo ảnh | có — ngưỡng cụm chốt trong FID-003 |
+| Y-21 | 36 PNG RGBA + 11 trùng: xử lý trong FID-003 bước nạp (không xoá gốc) | có |
+
+#### PL-E.7 🆕 MỚI (LVL #2310–#2312, 2026-10-29) — Thu gọn khung không làm mất vết: đo phủ không cần nhãn v1.5 (bổ sung E12)
+**Phần nào mới so với các bản trước:** toàn bộ mục PL-E.7 là mới. Ở chỗ khác chỉ sửa 2 điểm, đều có dấu 🆕: ô đề xuất của **E12** (đổi (a) → (d)) và dòng **Y-16**. **Không có trong** ALN-REF-005 (README LVL-EXP-063), RPT-004 hay PL-E.1–E.6: (1) cách (d) dùng **cụm anomaly lấy từ tên tệp** để thay vị trí vết v1.5; (2) **số V0 khung / vết của Hydro**; (3) phân tích **khung normal lấy thưa là chỗ dễ mất vết nhất**; (4) **luật B (khung cô lập)** và **luật C (khung mờ)**. Luật A có sẵn trong LVL-EXP-063 (cách M3), ở đây chỉ đổi vai trò từ "một cách thử" thành **luật bắt buộc**.
+
+**Vấn đề (nhắc lại E12):** vết chỉ thấy ở 1 khung, mà đúng khung đó bị bỏ, thì vết mất khỏi bộ dữ liệu:
+```
+Video:   khung 1   khung 2   khung 3   khung 4   khung 5
+Vết X:      ·        [X]        ·         ·         ·      ← chỉ thấy ở khung 2
+Thu gọn: giữ 1 ─── bỏ 2 ─── bỏ 3 ─── giữ 4 ─── bỏ 5        → MẤT vết X
+```
+Muốn đo "% vết còn giữ" thì phải biết vết ở khung nào. LineVue chưa có nhãn chuẩn mới; v1.5 bị cấm (QĐ 10 / 12).
+
+**🆕 E20. Rủi ro có thật không — V0, phiên LVL đếm trên nhãn chuyên gia Hydro** (`D:\Auto_Label\data\raw\CableInspect-AD\cable_{1,2,3}.json`, đếm số khung khác nhau theo (cáp, `anomaly_id`), chỉ đọc):
+| Chỉ số | Giá trị |
+|---|---|
+| Số vết | 193 |
+| Số khung / vết | trung vị **15** · nhỏ nhất **1** · lớn nhất 71 |
+| Vết chỉ thấy ở 1 khung (đúng ca vết X) | **1** |
+| Vết thấy ở ≤ 2 khung | 2 |
+| Vết thấy ở ≤ 3 khung | 5 |
+→ Có xảy ra nhưng hiếm (~0,5 %). Luật thắng "phủ ≥ 99 %" (mất ≤ 1 vết) **có thể đúng là để mất vết X** → 5 vết ≤ 3 khung phải là **phép thử bắt buộc** của EXP-001 (E23).
+
+**🆕 E21. LineVue — khung nào dễ mất vết** (V0 từ tên tệp, bảng PL-E.6 E15):
+- Khung **anomaly** lấy **dày** (cách nhau 3–9 khung) → một vết nằm ở nhiều khung liền nhau → ít khi rơi vào ca vết X.
+- Khung **normal** lấy **thưa** (cách nhau 12–480 khung; old_video 240–480) → hai khung kề có thể **không chồng nhau** → vết trên ảnh normal **dễ là vết X nhất**. LVL đo 90 % ảnh `good` đã vẽ có vết (SRS-DATA-014), nên ảnh normal không an toàn.
+
+**🆕 E22. Cách (d) — đo phủ không cần v1.5, gồm 2 thước + 3 luật giữ khung:**
+| | Nội dung | Cần gì | Chặn được |
+|---|---|---|---|
+| Thước 1 — phủ cụm | **107 / 107** cụm anomaly (từ tên tệp: cờ `anomaly` của khách + số khung; ngưỡng gom cụm V3, chốt ở FID-003) còn ≥ k khung sau thu gọn. Cờ `anomaly` trong tên tệp là của khách lúc cắt ảnh, **không phải nhãn v1.5** → QĐ 10 / 12 không cấm; chỉ dùng để giữ khung, không làm đáp án (SRS-DATA-014) | tên tệp | mất cả cụm |
+| Thước 2 — phủ dây | không có đoạn dây nào nằm ngoài mọi khung được giữ (khoảng hở dọc dây ≤ 0) | khung dải cáp + dịch chuyển | mất đoạn dây (gồm vết trên ảnh normal) |
+| **Luật A — phủ dọc dây** (có sẵn M3 / LVL-EXP-063, nay thành **bắt buộc**) | đo dây trôi giữa các khung (tương quan pha trên dải cáp); **mỗi đoạn dây phải nằm trong ≥ 1 khung giữ** → vết nằm trên dây nên còn, dù chưa ai biết vết ở đâu | khung dải cáp (E8: 883 ảnh có, 572 thiếu) | ca vết X do bỏ khung giữa |
+| **🆕 Luật B — khung cô lập** | khung **không gần trùng** khung nào khác (dhash lớn hơn ngưỡng) thì **không được bỏ**; chỉ bỏ khung khi có một khung giữ lại gần như giống hệt nó | dhash | ca vết X khi không đo được dịch chuyển |
+| **🆕 Luật C — khung mờ** | nhiều khung cùng thấy một đoạn dây → giữ khung **nét nhất** (vd phương sai Laplacian trên dải cáp); bỏ khung mờ chỉ khi có khung nét phủ cùng đoạn (luật A kiểm) | điểm nét | vết có nhưng mờ, không vẽ được |
+| **🆕 Ảnh không đo được dây** | không tìm được dải cáp → **giữ nguyên, không thu gọn** (tiết kiệm ít hơn, an toàn) | — | luật A mù |
+
+Minh hoạ luật A với ví dụ trên:
+```
+Video:    khung 1   khung 2    khung 3    khung 4
+Đoạn dây: [0–100]   [90–190]   [180–280]  [270–370]
+Vết X:              [X ở 150]
+Giữ 1 → có đoạn 0–100 · Giữ 4 → có đoạn 270–370
+Đoạn 100–270 chưa khung nào phủ → BẮT BUỘC giữ 2 hoặc 3 → vết X còn
+```
+
+**🆕 E23. Kiểm luật đúng (ghi vào luật thắng EXP-001, Andy duyệt README):**
+1. **Hydro (có đáp án):** chạy A + B + C → báo riêng **5 vết ≤ 3 khung** (nhất là vết 1 khung): còn / mất từng vết. Giữ luật "phủ ≥ 99 %, mỗi lớp mất ≤ 1 vết", và thêm: **vết ≤ 3 khung mất 0** (đề xuất V3 — Andy chốt).
+2. **LineVue (chưa có đáp án):** Thước 1 = 107 / 107 cụm còn ≥ k khung · Thước 2 = 0 đoạn dây hở · giảm khung ≥ 50 %.
+3. **Hậu kiểm sau khi Andy vẽ bộ kiểm (FID-002):** 🆕 **(sửa theo PL-E.8 B6: Andy phải vẽ trên TOÀN BỘ khung chưa thu gọn của 2–3 video đó, nếu không phép kiểm luôn = 0)** trên 2–3 video, đối chiếu nhãn mới với các **khung đã bỏ** → vết nào chỉ có trong khung bị bỏ = mất thật → nới luật, chạy lại EXP-001. Ghi số "vết mất / vết vẽ" vào báo cáo EXP.
+
+**Giới hạn (ghi rõ trong README EXP-001):** thước 1 và 2 là **thước gián tiếp**: nó cho biết "không mất cụm, không hở dây", chứ chưa cho biết "không mất vết". Độ phủ vết thật của LineVue chỉ có sau hậu kiểm (E23.3). Một cụm có nhiều vết thì giữ 1 khung chưa đủ → k ≥ 2 / cụm, trải theo dịch chuyển dọc dây (k chốt ở FID-003).
+
+| # | Andy quyết | Đề xuất LVL |
+|---|---|---|
+| 🆕 Y-16 (thay) | E12 chọn (d) thay (a): không dùng vị trí v1.5, đo bằng cụm + phủ dây + luật A / B / C | có |
+| 🆕 Y-22 | Thêm vào luật thắng EXP-001: "vết Hydro ≤ 3 khung mất 0" + hậu kiểm LineVue sau FID-002 | có |
+
+#### PL-E.8 🆕 MỚI (LVL #2313–#2314, 2026-10-29) — Phản biện "cách (b)" của Claude AutoLine cho E12
+**Phần nào mới:** toàn bộ PL-E.8. Điểm **B2** đã có ở PL-E.7 E23 (nhắc lại cho đủ); **B1, B3, B4, B5, B6** chưa có ở bất kỳ mục nào trước. **B6** sửa luôn **E23.3** của PL-E.7 (hậu kiểm), có dấu 🆕 dưới.
+
+**Cách (b) như Claude AutoLine đề xuất (Andy chuyển, tóm):** (1) đo trên Hydro: đếm chính xác % vết còn giữ sau thu gọn, yêu cầu ≥ 99 % → "chứng minh thuật toán an toàn"; (2) LineVue: luật hình học, các khung giữ lại phủ kín chiều dài dây, kiểm bằng vị trí dải cáp đã có (883 ảnh, E8); (3) không đụng v1.5 (QĐ 12); (4) giới hạn: chưa đếm từng vết LineVue, sau khi Andy vẽ lượt 1 thì đếm lại vết chỉ thấy ở khung đã bỏ.
+
+**Đánh giá chung:** hướng đúng: Hydro làm thước có đáp án, hình học cho LineVue, không v1.5. Phần hình học của (b) chính là **luật A** của (d). Nhưng (b) có **7 chỗ hở**; **B1, B3, B6** làm (b) **chưa đủ an toàn** nếu giữ nguyên.
+
+| # | Chỗ hở của (b) | Bằng chứng | Mức | Sửa |
+|---|---|---|---|---|
+| **B1** | **Đạt trên Hydro ≠ an toàn trên LineVue.** Hydro lấy khung dày, LineVue normal lấy thưa; qua được trên dữ liệu dày chưa chứng minh gì cho dữ liệu thưa, mà chỗ thưa mới là chỗ dễ mất vết (E21) | V0: Hydro trung vị **15 khung / vết** (E20) · LineVue normal cách **12–480 khung**, old_video 240–480 (E15) | cao | thêm lượt thử trên **Hydro lấy thưa giả lập** (vd giữ 1 / 10 và 1 / 20 khung, gần mật độ LineVue normal) → báo % vết còn ở từng mật độ |
+| **B2** | **"≥ 99 %" cho phép mất đúng vết X.** 193 vết × 1 % = được mất 1 vết, mà Hydro có đúng 1 vết chỉ thấy ở 1 khung | V0 E20: 1 vết 1 khung · 5 vết ≤ 3 khung | cao | thêm "**vết ≤ 3 khung: mất 0**" (= E23.1, Y-22) |
+| **B3** | **Vị trí dải cáp không đo được dây trôi dọc.** Khung dải cáp cho biết dây nằm **ở đâu trong ảnh**, không cho biết camera đã đi **dọc dây** bao xa giữa hai khung → không biết hai khung có chồng nhau không | bản chất dữ liệu `boxes_qwen.json` (1 box dải cáp / ảnh, E8) | cao — lỗi kỹ thuật | đo dịch chuyển bằng **ghép ảnh hai khung** (tương quan pha / khớp đặc trưng) **trong** dải cáp = luật A (M3, LVL-EXP-063); dải cáp chỉ để khoanh vùng ghép |
+| **B4** | **Chỉ phủ 39 % ảnh.** (b) không nói làm gì với phần còn lại | V0: có khung dải cáp **883 / 2.241 (39 %)** · `boxes_qwen_missing.json` 572 · không có trong cả hai tệp ≈ 786 | vừa | ghi rõ: **chưa có dải cáp → không thu gọn** (giữ nguyên); hoặc chạy dò dải cáp cho đủ trước (FID-003) |
+| **B5** | **Tập gốc đã hở sẵn** → "phủ kín chiều dài dây" không đạt được bao giờ: khách cắt ảnh thưa, giữa hai ảnh có đoạn dây không ai thấy | V0 khoảng cách khung E15; "có đoạn không ai thấy" = **V3** (suy từ khoảng cách, chưa đo chồng ảnh) | vừa — viết sai mục tiêu thì EXP FAIL vô lý hoặc bị nới cho qua | đổi mục tiêu: **thu gọn không tạo thêm khoảng hở nào so với tập gốc** (so khoảng hở trước / sau, theo từng video) |
+| **B6** | **Kiểm chéo sau lượt 1 là vòng tròn.** Andy chỉ vẽ **khung đã giữ** → vết ở khung bị bỏ Andy không bao giờ thấy → đếm "vết chỉ thấy ở khung đã bỏ" luôn = 0 | logic | **cao nhất** — phép kiểm không bao giờ báo lỗi | 🆕 sửa **E23.3**: chọn **2–3 video** (có cả anomaly + normal, mật độ khác nhau), **Andy vẽ trên toàn bộ khung chưa thu gọn** → chạy thu gọn → đếm vết mất thật. Tốn giờ Andy → **ghi vào FID-002 từ đầu** (cỡ = ít video, ghi giờ thật), không để "kiểm sau" |
+| **B7** | **Bỏ phí tin có sẵn + thiếu luật ca khó:** không dùng cờ anomaly + số khung trong tên tệp (107 cụm, kiểm "không mất cụm" miễn phí); không có luật **giữ khung cô lập** khi ghép ảnh hỏng; không có luật **giữ khung nét nhất** (khung mờ vẫn "phủ" dây nhưng không vẽ được vết) | V0 E15 (107 cụm) | vừa | thêm Thước 1 (cụm) + luật B + luật C (PL-E.7 E22) |
+
+**Kết luận:** (b) + 6 sửa (B1, B2, B3, B4, B5, B6) + B7 = **(d)** ở PL-E.7. Không cần chọn (b) **hay** (d): lấy (b) làm lõi, bổ sung đủ các điểm trên.
+
+| # | Andy quyết | Đề xuất LVL |
+|---|---|---|
+| 🆕 Y-23 | Luật thắng EXP-001 thêm: Hydro lấy thưa giả lập (B1) · mục tiêu "không thêm khoảng hở so với tập gốc" (B5) · đo dịch chuyển bằng ghép ảnh (B3) · chưa có dải cáp → không thu gọn (B4) | có |
+| 🆕 Y-24 | FID-002 có **2–3 video Andy vẽ toàn bộ khung chưa thu gọn** để kiểm mất vết thật (B6) — tốn thêm giờ Andy | có (ít video, ghi giờ thật; không ước trước — CA-067) |
+| 🆕 Y-25 | Gộp (b) vào (d): một cách duy nhất cho E12 | có |
+
 ## 9b. Sau trả lời LVL (v0.3) — đã làm · còn hỏi Andy
 **Đã làm (phiên ALN, Andy tin #17):** đọc hết cột "Trả lời Claude LVL" + PL-A…PL-D · kiểm V0 độc lập: nguồn #2288–#2291 (`b88e18ee…`), nguồn QĐ 175 (`82d151d6…`), BG v1.3 (`2a624643…`) có thật; EXP-056 §4g chính thức 85 ảnh / 566 vết, 0,52 = 0,52, GT3 0,52 > 0,45 (đúng như LVL) · chép 2 nguồn → `source/` + COPY_MANIFEST · **ALN-REF-008** = BG v1.3 · QĐ 175 vào sổ QĐ · **CA-001** (lỗi nói quá §2.7 / §4.2 của ALN) · PL-A → [SO_KE_THUA §A3](../../SO_KE_THUA.md) · TP-001 đóng.
 **LVL kết luận khác ALN cần ghi nhớ:** `src/lvl/` có **48** module (không 47) · LVL `git status` nay 34–35 dòng (M9) · "112 ảnh / 679 box" sai → **85 ảnh / 566 vết** · GT3 LVL rò 9 / 13 video (BH-M9).
@@ -334,6 +517,10 @@ A1 nhận bàn giao → **A2** nhập dữ liệu (Hydro → LineVue ảnh → D
 ## 10. Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 + LVL (7) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2313–#2314): + **PL-E.8 🆕** phản biện cách (b) của Claude AutoLine — B1 Hydro dày ≠ LineVue thưa · B2 ≥ 99 % mất đúng vết 1 khung · B3 dải cáp không đo dịch dọc dây · B4 39 % ảnh · B5 tập gốc hở sẵn · B6 hậu kiểm vòng tròn (sửa E23.3, 🆕) · B7 · Y-23…Y-25. Không sửa chữ AutoLine, giữ số phiên bản |
+| v0.3 + LVL (6) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2310–#2312): + **PL-E.7 🆕** thu gọn khung không mất vết — cách (d) đo phủ bằng 107 cụm anomaly (tên tệp) + phủ dây, luật A (M3 thành bắt buộc) / B khung cô lập / C khung mờ, số V0 Hydro khung / vết (trung vị 15; 1 vết chỉ 1 khung; 5 vết ≤ 3), kiểm Hydro + hậu kiểm LineVue · E12 + Y-16 đổi (a) → (d) (đánh dấu 🆕) · + Y-22. Không sửa chữ AutoLine, giữ số phiên bản |
+| v0.3 + LVL (5) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2308–#2309): + **PL-E.6** LineVue là khung video — bảng EDA V0 theo video (2.241 / 2.241 tách từ tên tệp, 107 cụm anomaly) · làm sạch V0 LVL (11 trùng · **36 PNG RGBA đuôi .jpg**) · EDA-0 trước FID · Y-19…Y-21. Không sửa chữ AutoLine, giữ số phiên bản |
+| v0.3 + LVL (4) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2306–#2307): + **PL-E** rà lại bảng dataset — Wire Rope có trên máy (ghi sai) · araz / kinectrics_general_sector2 bị sót · mask Hydro / khung sạch / 3 cáp / tài sản LVL không phải nhãn v1.5 chưa dùng · mâu thuẫn EXP-001 phủ vết LineVue · Y-13…Y-18. Không sửa chữ AutoLine, giữ số phiên bản |
 | v0.3 | 2026-10-29 | Phiên ALN (Andy tin #17 "đọc cột trả lời → nâng ALN-RPT-002 v0.3 → chép nguồn #2288–#2291 + BG v1.3 làm ALN-REF-008 → dùng PL-A cho A3"): kiểm V0 trả lời LVL · sửa §2.7 / §4.1 / §4.2 (CA-001 — nói quá ô dải cáp) · §5 dữ liệu đã nhập · §7 mục 1 / 2 / 4 / 7 · + §11 việc đã làm + câu còn hỏi Andy · ALN-REF-008 · SO_KE_THUA §A3 (PL-A). Giữ nguyên cột / phụ lục LVL |
 | v0.2 + LVL (3) | 2026-10-29 | Phiên Claude LVL (LVL #2295–#2296): trỏ **BG v1.3** (đã sửa §11b) ở đoạn đầu, PL-D, Y-04, Y-11 |
 | v0.2 + LVL (2) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2294): + **Phụ lục LVL** PL-A…PL-D (bảng 48 module, kiểm §2 / §5, link bằng chứng) — trả lời đủ trong một tệp; bỏ trỏ tới tệp TRA_LOI ở LVL |

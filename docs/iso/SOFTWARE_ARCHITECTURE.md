@@ -1,5 +1,6 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.0 APPROVED
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.1 APPROVED
 # Version History:
+# v1.1  2026-10-29  QĐ 18 (Andy tin #52): luật 6 + §5 T2 bỏ lớp `other` — chỉ 7 lớp Hydro.
 # v1.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v0.7 (+ T1 QĐ 15). Chi tiết theo tầng (§5) điền khi viết FID.
 # v0.7  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả"): QĐ 12 — nhánh dự phòng = người tự gán (§1) · §3 + luật 8 gỡ ràng buộc an toàn / luật 9 prompt khoá bằng test (ALN-REF-008 §11b) ·
 #                   §5 mặc định thiết kế T2 (tìm vùng trước, gọi tên sau; detector cả ảnh vs ô = EXP — SRS-S1-008) · §4b dữ liệu đã nhập + `configs/data_sources.yaml` + `models/`.
@@ -40,7 +41,7 @@ Danh sách module = **dự kiến** theo tên ở LVL (`D:\LineVue_Label\src\lvl
 3. **Nhãn Hydro chỉ đọc** — không ghi đè; khác ý → sổ bất đồng (SRS-DATA-002).
 4. **Không đường dẫn cứng** tới dự án khác (`D:\LineVue_Label`, `D:\Auto_Label`, `projects/linevue`) trong code — đường dẫn vào qua cấu hình / manifest (SRS-NFR-003, SRS-NFR-004). **Kiểm bằng test:** grep `LineVue_Label` / `Auto_Label` / `projects/linevue` / `lvl` trong `src/` + `configs/` = 0 (danh sách kiểm 5 mục, AIMS §13.4) — viết test khi chép đợt 3a.
 5. Mỗi model ghi **sổ nguồn dữ liệu + licence + phiên bản kho**; model có dữ liệu Hydro ghi attribution Hydro-Québec (SRS-NFR-001) và **được giao Kinectrics và khách khác** (QĐ 161, QĐ 3, QĐ 8); sổ licence ghi đủ nghĩa vụ (ghi nguồn, SAM License).
-6. **Chỉ số chính = 7 lớp chuyên gia Hydro** (`class_id` = nhãn gốc `cable_*.json`); `other` báo riêng (SRS-DATA-001).
+6. **Chỉ số chính = 7 lớp chuyên gia Hydro** (`class_id` = nhãn gốc `cable_*.json`); **không có `other`** — vết ngoài 7 lớp không vẽ / không tính (QĐ 18, SRS-DATA-001).
 7. Nhãn xuất mang `project_id` + ontology + nguồn + bảng quy đổi (tên nguồn → đích) (SRS-NFR-005, SRS-NFR-007).
 8. **Gỡ ràng buộc an toàn** (AIMS E12, ALN-REF-008 §11b(3)): đổi hành vi = **thêm tham số có mặc định giữ hành vi cũ** (vd IoU của `score` thành tham số, mặc định 0,5 theo E10); cấu hình mới = phiên bản mới + EXP mới; test cũ phải còn xanh.
 9. **Prompt gửi model khoá bằng test snapshot** (ALN-REF-008 BH-P5): chuỗi gửi đi đúng câu chữ đã duyệt (SRS-CS-004), không chứa ghi chú `#` của yaml.
@@ -64,7 +65,7 @@ Deploy, nhiều người dùng, giao diện riêng ngoài CVAT.
 ### Mặc định thiết kế đã biết trước FID (ALN-REF-008 §11b / §11c — bài học LVL; FID chi tiết hoá, không đổi lặng lẽ)
 | Tầng | Mặc định | Căn cứ |
 |---|---|---|
-| T2 | **Tìm vùng trước, gọi tên sau:** box chấm 1 lớp `defect`, tên từ danh sách cố định 7 lớp + `other` | SRS-S1-005 · BH-L1 / L2 |
+| T2 | **Tìm vùng trước, gọi tên sau:** box chấm 1 lớp `defect`, tên từ danh sách cố định **7 lớp Hydro** (QĐ 18) | SRS-S1-005 · BH-L1 / L2 |
 | T2 | Prompt VLM trung tính + "Only consider the cable itself…"; không câu lọc ngầm | SRS-CS-004 · §11b |
 | T2 | SAM 3 nhận **box** làm prompt (không điểm) | SRS-CS-005 · BH-X2 |
 | T2 / T3 | Cách nhìn ảnh của detector (cả ảnh / ô dải cáp độ phân giải gốc) = **EXP, không mặc định** | SRS-S1-008 · BH-X1 |

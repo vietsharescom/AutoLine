@@ -21,9 +21,17 @@ datasets:
   - {id: ALN-DS-006, ten: overheat_cert, path: data/raw/overheat_cert, nguon: 'D:\LineVue_Label\runs\OVERHEAT_CERT',
      manifest: data/raw/overheat_cert/manifest_sha256.json, sha256_tong: 2b3bd5151042, so_tep: 35,
      usage: [reference], nhap: "2026-10-29", ghi_chu: "chỉ dòng H dùng được (QĐ 10, CT-002)"}
-chua_nhap:  # cần tải mạng hoặc chưa có trên máy (BG v1.2 §5.2)
+  - {id: ALN-DS-007, ten: wire_rope, path: data/raw/wire_rope, nguon: 'D:\Auto_Label\data\raw\Wire Rope Defects.v1i.coco',
+     manifest: data/raw/wire_rope/manifest_sha256.json, sha256_tong: a77bb7fc828a, so_tep: 16529,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "phụ, trọng số thấp, cáp thép; tuỳ chọn (CA-002 — trước ghi sai không có trên máy)"}
+  - {id: ALN-DS-008, ten: araz, path: data/raw/araz, nguon: 'D:\Auto_Label\data\raw\araz.v1i.yolov5pytorch',
+     manifest: data/raw/araz/manifest_sha256.json, sha256_tong: 194624c4db48, so_tep: 3963,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "drone broken_cable — ứng viên thay DS-007 (Y-14)"}
+  - {id: ALN-DS-009, ten: kinectrics_general_sector2, path: data/raw/kinectrics_general_sector2, nguon: 'D:\Auto_Label\data\raw\kinectrics_general_sector2',
+     manifest: data/raw/kinectrics_general_sector2/manifest_sha256.json, sha256_tong: 317a8b6ad7ea, so_tep: 2527,
+     usage: [eval_only], nhap: "2026-10-29", ghi_chu: "ống — KHÔNG train; đánh giá lớp mới EXP-009 (Y-15)"}
+chua_nhap:  # cần tải mạng hoặc chưa có trên máy (đã liệt kê toàn bộ thư mục raw của dự án chỉ đọc 2026-10-29 — CA-002)
   - {ten: "DS-003 RF100 cable damage / DS-004 cable-damage-algo", ly_do: "không còn trên máy — tải lại Roboflow (workspace van-an-phan), so ALN-REF-004/bang_chung"}
-  - {ten: "Wire Rope Defects.v1i", ly_do: "không có trên máy — tải lại nếu Andy duyệt"}
   - {ten: "DS-007 MPCD drone", ly_do: "không tìm thấy (OPN-05)"}
 models:
   - {ten: sam3, path: models/sam3, nguon: 'D:\Auto_Label\models\sam3', manifest: models/sam3/manifest_sha256.json,

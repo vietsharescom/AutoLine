@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.2 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.3 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -16,7 +16,8 @@
 # v2.1  2026-10-29  Bổ sung theo yêu cầu Andy (tin #48 — source/20261029_andy_aln_tien_do_phase_epic_cong.md): tiến độ chuẩn Phase → Epic → Cổng (§6 dòng pipeline_map) ·
 #                   hook SessionStart tự sinh lại tiến độ (§8.4). Không đổi quyết định đã duyệt.
 # v2.2  2026-10-29  QĐ 17 (Andy tin #50 — source/20261029_andy_aln_qd17_claude_truong_ky_thuat.md): §2 Claude AutoLine = trưởng kỹ thuật; AI / phiên LVL / dev = tham vấn. Quyết định của Andy, không cần duyệt lại.
-# Trạng thái: **APPROVED v2.2** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.3  2026-10-29  QĐ 18 (Andy tin #52): E10 (c) bỏ lớp `other` — chỉ 7 lớp Hydro.
+# Trạng thái: **APPROVED v2.3** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -336,7 +337,7 @@ runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout
 | **Cấp ảnh, chỉ có / không** — VLM trả lời yes / no | **P / R / F1** (lớp dương = lỗi) | TPR · FPR · TPR − FPR (Youden J) · ma trận TP / FN / FP / TN | đếm |
 | **Phát hiện bất thường** (anomalib) | **AUROC cấp ảnh** + **AUPRO** (FPR ≤ 0,3; chuẩn MVTec AD) | AUROC pixel · F1 cấp ảnh tại ngưỡng vận hành | `anomalib` metrics |
 
-Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (vết / khung / lượt) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / vết / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp (QĐ 167 — theo lớp Hydro, không theo mức), kèm bản gộp; **chỉ số chính chỉ tính 7 lớp Hydro; `other` báo riêng, không vào chỉ số chính / cổng giữ model** (QĐ 164 chốt → QĐ 2, Andy #2225); (d) báo cáo gửi James chỉ P / R / F1 + 1 câu kết (LVL #451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
+Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (vết / khung / lượt) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / vết / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp (QĐ 167 — theo lớp Hydro, không theo mức), kèm bản gộp; **chỉ số chính chỉ tính 7 lớp Hydro; không có lớp `other`** (QĐ 164 → QĐ 2 → **QĐ 18**: vết ngoài 7 lớp không vẽ, không tính); (d) báo cáo gửi James chỉ P / R / F1 + 1 câu kết (LVL #451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
 
 Báo cáo tổng hợp (RPT) cùng kiểu: thư mục `docs/records/reports/ALN-RPT-NNN_YYYYMMDD_TEN/` (README + figs + docx). Bản đã gửi → chép thêm vào `sent/` (§4).
 
@@ -372,4 +373,4 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 | K3 Kết quả kế thừa | Kết luận thí nghiệm LVL chỉ dùng khi có dòng SO_KE_THUA mục B (điều kiện + có đo lại không); không tính vào trạng thái bước `pipeline_map` khi chưa đo lại ở AutoLine |
 | K4 Checkpoint | Mỗi lượt train chỉ giữ **checkpoint cuối + checkpoint được chọn** (`runs/<mã>/`, ngoài git); ổ D trống < 50 GB → báo Andy trước khi chạy tiếp |
 
-*AIMS_MANUAL v2.2 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*
+*AIMS_MANUAL v2.3 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*

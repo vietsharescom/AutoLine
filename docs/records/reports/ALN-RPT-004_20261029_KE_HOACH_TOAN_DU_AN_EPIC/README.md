@@ -88,7 +88,7 @@ Mỗi việc **code** có FID APPROVED trước (AIMS §3 ③); mỗi **phép đ
 | ✅ nhập Hydro · LineVue · DS-005 / 006 · OVERHEAT_CERT · SAM 3 · baseline A | `data/raw/*` + manifest + ALN-DS-001…006 | sha256 đủ (V0 29/10) | — (nhập, AIMS D1) | Claude |
 | ✅ bảng kho tự cập nhật | `data/DATASET_TABLE.md` · `data_table.py` | 0 biến động | — (công cụ D5) | Claude |
 | lọc ảnh trùng LineVue (LVL ghi 11 ảnh) | danh sách trùng + ghi thẻ ALN-DS-003 | kiểm lại V0 | trong FID (c) | Claude |
-| tải lại DS-003 / 004 · Wire Rope | thẻ DS mới | sha256 so bằng chứng | — | Claude, **Andy duyệt tải** |
+| tải lại DS-003 / 004 (Wire Rope · araz · kinectrics **đã nhập 29/10** — ALN-DS-007…009, CA-002) | thẻ DS mới | sha256 so bằng chứng | — | Claude, **Andy duyệt tải** |
 | Andy | — | — | — | duyệt tải mạng · PA-010 CVAT riêng |
 
 ### E2 — Gold + thước đo ⏭ (đường găng)
@@ -112,7 +112,7 @@ Cổng E2: holdout Hydro + LineVue khoá · bộ kiểm LineVue khoá · mốc g
 |---|---|---|---|---|
 | 1 | Đợt **3a** hạ tầng | geometry masks score data manifest prep fuse provenance monitor | 5 mục / tệp · test xanh · grep tên cũ = 0 · `score` IoU tham số mặc định 0,5 | **ALN-FID-005** |
 | 2 | Đợt **3b** dự án + gold | project store gold split split_audit score_mask decide | như trên + khoá gold `IsolationError` + `split_audit` (CS-003) | **ALN-FID-006** (trước E2 #1 chạy thật) |
-| 3 | Bộ lớp | `configs/projects/autoline.project.yaml`: 7 lớp Hydro (+ `other` nếu giữ — câu (a / b)) | diff = ALN-REF-007 §3.1 | **ALN-FID-007** (A4) |
+| 3 | Bộ lớp | `configs/projects/autoline.project.yaml`: 7 lớp Hydro (không `other` — QĐ 18) | diff = ALN-REF-007 §3.1 | **ALN-FID-007** (A4) |
 | 4 | `run_exp.py` không ghi đè + chặn code bẩn (N7, BH-P4) | `scripts/run_exp.py` | test | trong FID-005 |
 
 ### E5 — Cold start / Stage 0
@@ -155,7 +155,7 @@ Kết quả quyết **nguồn nháp mặc định** của Stage 1 (S1-004) và �
 E0 ✅ · E1 ✅ (P0 QUA)
  ├─▶ FID-000 thước đo ─▶ FID-001 chia gold Hydro ─▶ (cần 3b) chạy chia + khoá holdout Hydro
  ├─▶ FID-003 chuẩn hoá + thu gọn khung ─▶ EXP-001 N1 (CPU) ─▶ FID-002 bộ kiểm LineVue ─┐
- ├─▶ FID-007 bộ lớp (đặc tả, cần câu `other`) ──────────────────────────────────────────┤
+ ├─▶ FID-007 bộ lớp (đặc tả, 7 lớp — QĐ 18) ────────────────────────────────────────────┤
  ├─▶ CV CVAT riêng (Andy) ──────────────────────────────────────────────────────────────┤
  │                                                     Andy vẽ lượt 1 mù (= mốc giờ) ◀──┘   ∥ Claude: chép code theo nhu cầu (3a / 3b) + EXP-003 Qwen benchmark
  │                                                     ─▶ 30–50 ảnh đầu: EXP-004 lát mỏng (baseline A + zero-shot) → biết YES / NO
@@ -185,7 +185,7 @@ E0 ✅ ─▶ E1 ▶ ─┬─▶ FID-001 (chia gold, đặc tả) ─┐
 | **1** | **ALN-FID-000** | **thước đo** (ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC) | E2 | SRS v2.0 ✅ — **Andy duyệt ngưỡng** |
 | 2 | ALN-FID-001 | chia gold Hydro (holdout trước + k-fold) | E2 | FID-000 |
 | 3 | ALN-FID-003 | chuẩn hoá S1–S5 + thu gọn khung + dải xanh | E3 | FID-000 |
-| 4 | ALN-FID-007 | bộ lớp (đặc tả) | E4 | câu `other` |
+| 4 | ALN-FID-007 | bộ lớp (đặc tả, 7 lớp — QĐ 18) | E4 | — |
 | 5 | ALN-EXP-001 | thu gọn khung (CPU) | E2 | FID-003 |
 | 6 | ALN-FID-002 | bộ kiểm LineVue (cỡ mẫu KTC + vẽ 2 lượt) | E2 | EXP-001 · CV |
 | 7 | ALN-FID-005 / 006 | chép code theo nhu cầu (3a → 3b) | E4 | song song |
@@ -218,9 +218,9 @@ Ghi chú: 6 FID (a)–(f) của bàn giao = FID-001 (a) · 002 (b) · 003 (c) ·
 ## 6. Andy cần làm / quyết theo epic
 | Epic | Andy |
 |---|---|
-| E1 | duyệt tải DS-003 / 004 · Wire Rope · PA-010 tạo CVAT riêng + biến `ALN_CVAT_*` |
+| E1 | duyệt tải DS-003 / 004 (khi cần) · PA-010 tạo CVAT riêng + biến `ALN_CVAT_*` |
 | E2 | duyệt FID-001 / 002 · README EXP-001 · **vẽ mù bộ kiểm LineVue** · holdout LineVue = `new_inspection_14`? |
-| E4 | câu **`other`** (a) bỏ / (b) giữ không tính — trước FID-007 |
+| E4 | ~~câu `other`~~ — **đã chốt QĐ 18: bỏ, chỉ 7 lớp Hydro** |
 | E5 | Y-08 khoá GPT (tiêu tiền) · OPN-09 RT-DETR · ngưỡng "Good enough?" (OPN-07) |
 | E6 | sửa nháp từng lô · ngưỡng "đủ nhãn" (OPN-07) |
 | E7 | duyệt README phân xử (luật thắng) |
