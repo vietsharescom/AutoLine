@@ -1,5 +1,6 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v0.7 DRAFT
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.0 APPROVED
 # Version History:
+# v1.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v0.7 (+ T1 QĐ 15). Chi tiết theo tầng (§5) điền khi viết FID.
 # v0.7  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả"): QĐ 12 — nhánh dự phòng = người tự gán (§1) · §3 + luật 8 gỡ ràng buộc an toàn / luật 9 prompt khoá bằng test (ALN-REF-008 §11b) ·
 #                   §5 mặc định thiết kế T2 (tìm vùng trước, gọi tên sau; detector cả ảnh vs ô = EXP — SRS-S1-008) · §4b dữ liệu đã nhập + `configs/data_sources.yaml` + `models/`.
 # v0.6  2026-10-29  Phiên Claude LVL (LVL #2273): T1 gold theo QĐ 10.

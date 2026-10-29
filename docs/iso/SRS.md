@@ -1,5 +1,7 @@
-# SRS.md — System Requirements Specification, AutoLine (ALN): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v1.3 DRAFT
+# SRS.md — System Requirements Specification, AutoLine (ALN): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v2.0 APPROVED
 # Version History:
+# v2.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 "duyệt pa001" — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v1.4. Từ đây đổi yêu cầu / tiêu chí → bản mới + Andy duyệt lại (AIMS §5).
+# v1.4  2026-10-29  Phiên ALN (Andy tin #41–#42 "ok" — source/20261029_andy_aln_acc04_dat_slide1.md, PA-011): ACC-04 "Đạt slide 1" = (a) cổng theo ngưỡng ghi trước + đúng nhánh VÀ (b) báo chất lượng nháp theo lớp; (a) không (b) → "quy trình đạt, nguồn nháp chưa đạt".
 # v1.3  2026-10-29  Phiên ALN (Andy tin #34 — source/20261029_andy_aln_qd14_qd15_co_anh_chia_gold_commit.md): QĐ 15 → CS-002 ĐỔI gold Hydro = holdout trước + k-fold theo vết (thay 3 phần cố định) ·
 #                   S2-004 giữ / bỏ trên phần chấm k-fold · CS-010 thêm đếm qua k-fold · QĐ 14 → DATA-006 chuẩn hoá sợi ≈ 75 px tạm + EXP + luật cứng cùng tỉ lệ.
 # v1.2  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả" — source/20261029_andy_aln_qd12_nhan_linevue_chi_linevue_cho_sua.md; ALN-RPT-002 v0.3 §9b, LVL xác nhận QĐ 175):
@@ -26,7 +28,7 @@
 # v0.9  (bổ sung cùng ngày, LVL #2271) DATA-001 trỏ ALN-REF-007 (bảng S1 nguyên văn).
 # v0.9  2026-10-29  Phiên Claude LVL (LVL #2270 — rà soát mục D Nhãn): **QĐ 9** — DATA-001 định nghĩa = bảng S1 (web chỉ tham khảo; bảng tên không phải lớp riêng) · DATA-002 luật gán nhãn LineVue = S1 + bảng mẫu DEC-001, không luật "quá nhẹ" · DATA-012 · đóng OPN-06.
 # v0.8  (bổ sung cùng ngày, LVL #2267) bảng dataset: Andytest đã nhập = ALN-DS-001.
-# Trạng thái: DRAFT — chờ Andy duyệt (PA-001). Duyệt file này = được bắt đầu viết FID.
+# Trạng thái: **APPROVED v2.0** (Andy 2026-10-29, PA-001 / QĐ 16) — được viết FID (AIMS §3 bước ③).
 # Chuẩn tham chiếu: ISO/IEC/IEEE 29148 (yêu cầu + truy vết) — dùng làm khung, không xin chứng nhận.
 # Ký hiệu nguồn: (A) Andy · (K) khách / đề bài · (V0) đã đo · (V3) suy luận của Claude, cần xác nhận.
 # Nguồn gốc: docs/records/source/ (ghi từng tệp ở docs/records/COPY_MANIFEST.md). Viết tắt nguồn dùng trong bảng:
@@ -60,7 +62,7 @@ AutoLine là dự án làm mới thay LineVue_Label (LVL, đóng băng 2026-10-2
 | ACC-01 | Model Stage 2 chỉ được giữ khi **tốt hơn trên gold set** ("Kept if better on the gold set") | K (SL2) |
 | ACC-02 | Gold set **không bao giờ** xuất hiện trong dữ liệu train (kiểm bằng code, không bằng lời) | K (SL1) |
 | ACC-03 | Ngưỡng số cụ thể (good enough, đủ nhãn để train, retrain due): **chưa có trong nguồn** — chốt trong FID / EXP từng bước, Andy duyệt | — (OPN-07) |
-| ACC-04 | **"Đạt slide 1"** = **quy trình** có cổng chấm nháp trên gold và **chọn đúng nhánh** (YES → Stage 1 với nháp · NO → người gán từ đầu); **quy trình đạt ≠ model đạt** — báo cáo ghi tách hai kết luận | V3 tư vấn LVL-CONS-051 Phần 1 (3 / 3 AI); Andy duyệt mục A #2245 |
+| ACC-04 | **"Đạt slide 1"** = **(a)** cổng "Good enough?" chấm nháp trên gold theo **ngưỡng ghi trước** (OPN-07, chốt trong FID) và **đi đúng nhánh** (YES → Stage 1 với nháp · NO → người gán từ đầu), **VÀ (b)** báo riêng **chất lượng nháp theo lớp** (R@10, P, giờ người). (a) đạt mà (b) không đạt → ghi **"quy trình đạt, nguồn nháp chưa đạt"**, **không** gọi là đạt mục tiêu dự án; **mục tiêu dự án** đo ở SRS-S1-004 (giờ người −20 %, không giảm recall) | V3 LVL-CONS-051 Phần 1 (3 / 3 AI); Andy duyệt mục A #2245; **sửa v1.4: Andy tin #41–#42 "ok"** ([nguồn](../records/source/20261029_andy_aln_acc04_dat_slide1.md)) |
 | ACC-05 | Kết quả cuối báo khách lấy từ **holdout bàn giao chạy một lần** (SRS-CS-009), không lấy từ validation / test đã dùng để chọn | QĐ 6 (Andy LVL #2253) |
 
 ## 3. YÊU CẦU (CÁI GÌ) + TRUY VẾT

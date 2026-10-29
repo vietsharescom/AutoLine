@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v1.4
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.0 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -12,7 +12,8 @@
 # v1.4  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả"; ALN-REF-008 §11b / §11c, nguồn #2288–#2291): §13.1 + luật đo lường E11–E14 (7 luật LVL giữ · gỡ ràng buộc an toàn ·
 #                   giá ràng buộc · trích số ghi lượt) · §6 `configs/data_sources.yaml` đã có + `docs/records/BAI_HOC_ALN.md` (khi có bài học mới) · §8.4 lỗ đã biết `git tag --list` (đã sửa M6) ·
 #                   §13.2 D3 "vẽ mới theo Hydro" (M3) · D5 + N6 / N7 ghi việc phải làm.
-# Trạng thái: DRAFT — chờ Andy duyệt. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v1.4 (+ bước start 5c / end 4c, data_table — tin #39).
+# Trạng thái: **APPROVED v2.0** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -366,4 +367,4 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 | K3 Kết quả kế thừa | Kết luận thí nghiệm LVL chỉ dùng khi có dòng SO_KE_THUA mục B (điều kiện + có đo lại không); không tính vào trạng thái bước `pipeline_map` khi chưa đo lại ở AutoLine |
 | K4 Checkpoint | Mỗi lượt train chỉ giữ **checkpoint cuối + checkpoint được chọn** (`runs/<mã>/`, ngoài git); ổ D trống < 50 GB → báo Andy trước khi chạy tiếp |
 
-*AIMS_MANUAL v1.4 DRAFT | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*
+*AIMS_MANUAL v2.0 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*
