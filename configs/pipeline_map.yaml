@@ -1,0 +1,47 @@
+# Bản đồ pipeline AutoLine — NGUỒN cho scripts/progress.py (chép cách làm từ LVL QĐ 57; nội dung viết mới). Sửa tay: trang_thai + thieu (ghi chú ngắn).
+# Số liệu / phiên bản / trạng thái từng EXP + FID do script ĐỌC TỪ README — không chép số vào đây.
+# Mọi EXP (experiments/ALN-EXP-*) và mọi FID (docs/features/ALN-FID-*) PHẢI xuất hiện ít nhất 1 lần (check đỏ nếu thiếu).
+# trang_thai bước: ok | mot_phan | chua · trang_thai kế hoạch: dang | tiep | cho_andy | sau | xong
+# Kết quả LVL KHÔNG tính ở đây — chép / kế thừa xong (SO_KE_THUA.md) và đo lại ở AutoLine mới đổi trạng thái.
+tang:
+  - id: autoline
+    ten: "AutoLine — vòng tự gán nhãn (slide James 09/10) · project_id autoline (LineVue, chuẩn Hydro)"
+    buoc:
+      - {id: a_data, ten: "0. Kho dữ liệu + manifest (nhập từng nguồn)", fid: [], exp: [], trang_thai: chua,
+         thieu: "A2 — SRS-DATA-008; gộp train có điều kiện (SRS-DATA-013, QĐ 4)"}
+      - {id: a_class, ten: "1. Define class (7 lớp Hydro + other)", fid: [], exp: [], trang_thai: chua,
+         thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
+      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [], exp: [], trang_thai: chua,
+         thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
+      - {id: a_frames, ten: "Thu gọn khung video", fid: [], exp: [], trang_thai: chua,
+         thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005"}
+      - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [], exp: [], trang_thai: chua,
+         thieu: "A5 — SRS-CS-004"}
+      - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
+         thieu: "A5 — SRS-CS-005; nguồn model chờ OPN-04"}
+      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [], exp: [], trang_thai: chua,
+         thieu: "A3 chép score / decide — SRS-CS-006"}
+      - {id: a_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [], exp: [], trang_thai: chua,
+         thieu: "A5 — SRS-S1-001 / 002"}
+      - {id: a_stage2, ten: "Stage 2 model pre-label + retrain", fid: [], exp: [], trang_thai: chua,
+         thieu: "A6 — SRS-S2-001…004"}
+      - {id: a_pipeline, ten: "Pipeline một người dùng (Phase 1)", fid: [], exp: [], trang_thai: chua,
+         thieu: "A6 — SRS-P1-001…003; chạy thử thật so với LVL"}
+ke_hoach_ngay: "2026-10-29"  # A1 dựng repo (LVL-RPT-041 §7; kế hoạch LVL-RPT-040 v0.8 §5) · 29/10: A4 hết chờ Andy (QĐ 2); N2 / N3 theo QĐ 5 pipeline C
+ke_hoach:
+  - {id: A1, viec: "Dựng repo AutoLine từ ISO_lean_template + bổ sung chọn lọc từ LVL", trang_thai: dang, ai: Claude,
+     tiep_theo: "cổng: check_docs 0 + toàn bộ test xanh → báo Andy → commit đầu (Andy quyết)"}
+  - {id: A2, viec: "Kiểm kê + quyền + nhập kho dữ liệu (LVL-RPT-041 §4)", trang_thai: sau, ai: "Claude, Andy duyệt từng nguồn",
+     tiep_theo: "sau A1; thẻ ALN-DS mới có Dự án + vai trò; manifest sha256 có usage; nguồn + quyền theo bảng dataset + bảng quyền theo tài sản SRS-DATA-010 / 015 (gồm Wire Rope — không có trên máy, tải lại nếu Andy duyệt)", buoc: [a_data]}
+  - {id: A3, viec: "Chép code 3a (geometry masks score data manifest prep fuse provenance monitor) → 3b (project store gold split split_audit score_mask decide)",
+     trang_thai: sau, ai: Claude, tiep_theo: "sau A2; mỗi đợt danh sách kiểm 5 mục (AIMS §13.4) + SO_KE_THUA", buoc: [a_good]}
+  - {id: A4, viec: "Bộ lớp Hydro → autoline.project.yaml + bảng đối chiếu cấu hình 3 nhóm", trang_thai: sau, ai: Claude,
+     tiep_theo: "sau A3; 2 điểm QĐ 164 đã chốt (QĐ 2): 7 nhãn gốc chuyên gia Hydro, other không tính chỉ số chính", buoc: [a_class]}
+  - {id: A5, viec: "Stage 0 / 1 + nguồn model SAM 3", trang_thai: sau, ai: Claude, tiep_theo: "sau A4; Andy chốt OPN-04", buoc: [a_vlm, a_sam3, a_stage1]}
+  - {id: A6, viec: "Stage 2 + pipeline + chạy thử thật so với LVL", trang_thai: sau, ai: Claude, tiep_theo: "sau A5", buoc: [a_stage2, a_pipeline]}
+  - {id: A7, viec: "GitHub private vietsharescom/AutoLine", trang_thai: sau, ai: "Andy confirm", tiep_theo: "sau A6"}
+  - {id: N1, viec: "Thu gọn khung video (làm lại LVL-EXP-063 ở AutoLine)", trang_thai: sau, ai: Claude, tiep_theo: "sau A3–A4; README EXP Andy duyệt", buoc: [a_frames]}
+  - {id: N2, viec: "Vẽ MỚI bộ kiểm LineVue theo chuẩn Hydro (ảnh chọn sau N1) + chia lại gold Hydro theo vết (CT-005) → khoá sha256 (SRS-DATA-012, QĐ 10)", trang_thai: sau, ai: "Andy",
+     tiep_theo: "sau N1; luật gán = bảng S1 Hydro + bảng mẫu, không luật quá nhẹ riêng (QĐ 9, OPN-06 đóng)", buoc: [a_gold]}
+  - {id: N3, viec: "QĐ 5: đo lại A (RF-DETR v1.5 — train trên nhãn chuẩn Andy, chỉ baseline tham chiếu) + zero-shot Qwen / GPT trên bộ kiểm LineVue vẽ mới (QĐ 10) → thí nghiệm phân xử vẽ tay / A / C → P7", trang_thai: sau, ai: Claude,
+     tiep_theo: "sau N2 + A5; README EXP phân xử (luật thắng ghi trước, Andy duyệt) — thiết kế ALN-REF-002", buoc: [a_vlm, a_stage1]}

@@ -1,0 +1,368 @@
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v1.4
+# Version History:
+# v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
+# v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
+#                   · ngoại lệ dữ liệu LineVue QĐ 171 + kho dữ liệu luôn mới + manifest `usage` (§13.2); luật mới AutoLine: LVL + Auto_Label chỉ đọc,
+#                   hook chặn cả lệnh shell (§8.1, §8.4) · gộp train tạm dừng (§13.2) · chép từ LVL + checkpoint (§13.4) · trường Dự án trong 5 mẫu (§4).
+#                   Không mang: LVL §14 Jira, §15 báo cáo họp tuần (hỏi Andy khi cần).
+# v1.2  2026-10-29  Theo SRS v0.2 / QĐ 2–4: §8.1 L3 + dòng nhắc + §13.2 D3 "gộp train có điều kiện DATA-013" (thay "tạm dừng"); D4 sửa nghĩa QĐ 36 (ảnh ngoài git).
+# v1.3  2026-10-29  Góp ý AIMS 6 điểm (ALN-REF-003 GOP_Y_AIMS): §6 + §13.2 "không gộp — trừ model nền D3"; E10 (c) `other` không tính chỉ số chính;
+#                   D2 `usage` = tên chuẩn duy nhất (`train_candidate`); §6 đăng ký bản chép LVL (references) + `configs/data_sources.yaml`; §8.4 kết quả kiểm hook
+#                   ở PROJECT_STATUS + lỗ đã biết; hook tee / Out-File theo đích. Điểm 6 (luật phân xử) → SRS-S1-004, không sửa sổ tay.
+# v1.4  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả"; ALN-REF-008 §11b / §11c, nguồn #2288–#2291): §13.1 + luật đo lường E11–E14 (7 luật LVL giữ · gỡ ràng buộc an toàn ·
+#                   giá ràng buộc · trích số ghi lượt) · §6 `configs/data_sources.yaml` đã có + `docs/records/BAI_HOC_ALN.md` (khi có bài học mới) · §8.4 lỗ đã biết `git tag --list` (đã sửa M6) ·
+#                   §13.2 D3 "vẽ mới theo Hydro" (M3) · D5 + N6 / N7 ghi việc phải làm.
+# Trạng thái: DRAFT — chờ Andy duyệt. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# Chuẩn chỉ dùng làm khung, không xin chứng nhận.
+# ============================================================================
+
+## 1. BỘ TÀI LIỆU NỀN (chỉ chừng này — thêm loại mới phải sửa sổ tay này trước)
+| Tài liệu | Trả lời | Ai sửa | Ai duyệt |
+|---|---|---|---|
+| [SRS.md](SRS.md) | **Làm CÁI GÌ, vì sao** — vấn đề, mục tiêu BO, yêu cầu SRS-…, truy vết (cột FID + Trạng thái), ràng buộc, rủi ro | Claude | Andy |
+| [SOFTWARE_ARCHITECTURE.md](SOFTWARE_ARCHITECTURE.md) | **Làm THẾ NÀO** — tầng, lưu đồ, luật tuyệt đối, code ở đâu, thiết kế theo tầng | Claude | Andy |
+| `AIMS_MANUAL.md` (file này) | **Làm việc ra sao** — vai trò, trình tự, hồ sơ, đặt tên, phiên bản, lưu trữ, kiểm soát AI | Claude | Andy |
+| [PROJECT_STATUS.md](../../PROJECT_STATUS.md) | **Đang ở đâu** — trạng thái, việc mở, quyết định, sai sót (CA), lịch sử | Claude | Andy xem đầu / cuối phiên |
+| [CHANGELOG.md](../../CHANGELOG.md) | Thay đổi nào, khi nào, mã gì | Claude | — |
+| `CLAUDE.md` | Con trỏ cho Claude đọc mỗi phiên (không chứa quy định riêng) | Claude | — |
+Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md` (đường dẫn @ commit, chỉ đọc) vào bảng này, `ISO_ALLOWED` của `scripts/check_docs.py` và bước so hash ở `start`.
+
+## 2. VAI TRÒ
+| Vai trò | Ai | Quyền / trách nhiệm |
+|---|---|---|
+| Chủ dự án | **Andy Phan** | Quyết định cuối: phạm vi, yêu cầu, tiêu chí, chuẩn đánh giá; duyệt SRS / FID / quyết định; cho phép commit / push / xoá / gửi ngoài |
+| Lead developer + cố vấn | **Claude** | Viết tài liệu, code, test, đo; ghi hồ sơ; chủ động cảnh báo (ADVISORY); không tự quyết thay Andy |
+| Tư vấn | GPT / Grok / Copilot… | Chỉ ý kiến; đồng ý với nhau ≠ kiểm chứng |
+| Bên giao đề / khách | **James** (đề bài — 3 slide 09/10, `docs/records/source/20261009_james_slides/`) · khách dữ liệu: LineVue | Đề bài, dữ liệu, trả lời câu hỏi mở; không quyết kỹ thuật |
+
+## 3. TRÌNH TỰ LÀM VIỆC (bắt buộc, kể cả việc nhỏ có đụng code / số đo)
+```
+① GHI VIỆC      → PROJECT_STATUS "VIỆC MỞ" (PA / CT / TP)
+② CÓ YÊU CẦU?   → truy về ≥ 1 dòng SRS-…, mà dòng đó truy về một tệp trong docs/records/source/; chưa có → thêm vào SRS (DRAFT) → Andy duyệt
+③ ĐẶC TẢ        → tính năng / code: ALN-FID → Andy APPROVE (+ thiết kế vào SOFTWARE_ARCHITECTURE §5)
+                   phép đo / thí nghiệm: thư mục experiments/ALN-EXP-…/README.md mục 1–2 (kế hoạch + tiêu chí chốt TRƯỚC) → Andy APPROVE
+④ LÀM           → code ở src/ + tests
+⑤ KIỂM          → test xanh + check_docs sạch; phép đo → chạy bằng `scripts/run_exp.py` (tự ghi RUN_INFO), số V0
+⑥ GHI KẾT QUẢ   → README thí nghiệm mục 4–6 (kết luận ĐẠT / KHÔNG ĐẠT theo tiêu chí ③) → Status DONE; SRS cột FID + Trạng thái; FID → DONE
+⑦ ĐÓNG          → CHANGELOG → Andy confirm → commit `<loại>(ALN): … [mã]` → PROJECT_STATUS → cuối phiên ALN-SES, cuối ngày ALN-DAY
+```
+Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần → bỏ ②③. Bước nào fail → dừng, ghi PROJECT_STATUS, báo Andy.
+
+## 4. HỆ THỐNG HỒ SƠ — loại nào, ghi gì, khi nào, ở đâu
+| Loại hồ sơ | Mã / tên tệp | Khi nào viết | Nội dung tối thiểu | Ở đâu |
+|---|---|---|---|---|
+| **Báo cáo phiên** | `ALN-SES-YYYYMMDD-NN.md` (NN = phiên thứ mấy trong ngày) | **cuối mỗi phiên** (`end`) | 1 Tóm tắt · 2 Đã làm (tệp tạo / sửa, lệnh chạy, test) · 3 Quyết định · 4 Việc tiếp · 5 Rủi ro / mang sang | `docs/records/sessions/YYYY-MM/` |
+| **Báo cáo hằng ngày** | `ALN-DAY-YYYYMMDD.md` | **cuối ngày làm việc** | các phiên trong ngày (link SES) · việc xong / chưa xong · số đo mới (link EXP) · kế hoạch ngày mai · cần Andy quyết | `docs/records/daily/YYYY-MM/` |
+| **Đặc tả tính năng / code** | `ALN-FID-NNN_YYYYMMDD_TEN.md` | trước khi làm | mẫu `docs/features/FID_TEMPLATE.md` | `docs/features/` |
+| **Thí nghiệm / đánh giá** (một thư mục) | thư mục `ALN-EXP-NNN_YYYYMMDD_TEN/` (README.md · config.yaml · RUN_INFO.json · results/ · figs/ · report_vX.Y.docx) | **mở thư mục trước khi chạy**, điền kết quả khi xong | mẫu `experiments/EXP_TEMPLATE.md` (§13.1) | `experiments/` (trong git); phần nặng `runs/ALN-EXP-NNN/` ngoài git |
+| **Báo cáo tổng hợp / gửi người khác** | thư mục `ALN-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | khi cần tổng hợp / gửi khách | tóm tắt cho người đọc đó; số trích từ EXP (link) | `docs/records/reports/` |
+| **Quyết định lớn** | `ALN-DEC-NNN_YYYYMMDD_TEN.md` | khi Andy chốt điều đổi phạm vi / kiến trúc / chuẩn | bối cảnh · phương án · quyết định · ai, ngày · hệ quả | `docs/records/decisions/` |
+| **Tư vấn kiểm chéo** (AI khác / dev) | `ALN-CONS-NNN_YYYYMMDD_TEN.md` + thư mục nguyên văn `ALN-CONS-NNN/` | khi cần ý kiến ngoài cho quyết định khó (§12) | mẫu `consultations/CONS_TEMPLATE.md` | `docs/records/consultations/` |
+| **Thẻ dataset** | `ALN-DS-NNN_YYYYMMDD_TEN.md` | khi đưa một bộ dữ liệu vào dự án | mẫu `datasets/DS_TEMPLATE.md` | `docs/records/datasets/` (dữ liệu ở `data/raw/<tên>/`, ngoài git) |
+| **Tài liệu tham khảo** | `ALN-REF-NNN_YYYYMMDD_TEN.md` (+ thư mục tệp gốc `ALN-REF-NNN/`) | khi Andy `lưu tham khảo` / xử lý inbox | mẫu `references/REF_TEMPLATE.md` | `docs/records/references/` |
+| **Biên bản họp** | `ALN-MOM-YYYYMMDD-NN.md` | sau họp | người dự · nội dung · quyết định · việc (PA / CT / TP) | `docs/records/meetings/` |
+| **Bản đã gửi ra ngoài** | thư mục `YYYYMMDD_<MÃ>/` (bản chép y nguyên) | **cùng lượt** Andy báo đã gửi | tệp đã gửi + 1 dòng ở `docs/records/sent/SENT_LOG.md` | `docs/records/sent/` — **không bao giờ sửa** |
+| Việc / câu hỏi / sai sót / quyết định nhỏ | PA / CT / TP / CA-NNN | ngay khi phát sinh | — | `PROJECT_STATUS.md` |
+| Thay đổi tệp | dòng CHANGELOG | mỗi thay đổi | ngày · việc · mã | `CHANGELOG.md` |
+| Đổi tên / chuyển chỗ tệp | dòng NAME_MAP | **cùng commit** với lần đổi tên | tên cũ → tên mới · ngày · lý do · commit | `docs/records/NAME_MAP.md` |
+**Báo cáo phiên / ngày — chuẩn "sống + bất biến":** trạng thái HIỆN TẠI là tài liệu sống, sửa đè (`PROJECT_STATUS.md`); hồ sơ TỪNG PHIÊN / TỪNG NGÀY là bất biến, mỗi phiên một tệp, không sửa (ISO 9001 §7.5.3), gom theo loại rồi **theo tháng**; tệp sống chỉ trỏ link tới tệp bất biến, không chép lại.
+**Trường Dự án:** 5 mẫu (FID, EXP, CONS, DS, REF) có dòng `Dự án: AutoLine (project_id: autoline)` ngay dưới header — một repo có thể chứa nhiều `project_id` về sau; dữ liệu / kết quả không lẫn giữa dự án.
+**Số thứ tự NNN:** mỗi loại một dãy riêng, tăng dần, không dùng lại số đã cấp. Tra số kế tiếp ở [INDEX.md](../records/INDEX.md).
+
+## 5. ĐẶT TÊN, MÃ PHIÊN BẢN, TÊN CŨ / TÊN MỚI
+**Tên tệp:** chữ HOA không dấu cho phần TEN, nối `_`, không dấu cách; ngày `YYYYMMDD` = ngày tạo (không đổi khi sửa). Nguồn đầu vào giữ tên gốc.
+**Header bắt buộc** (FID, EXP, RPT, DEC — dòng 2 và 3):
+```
+ID: ALN-<LOẠI>-NNN | Version: vX.Y | Status: DRAFT / APPROVED / DONE / SUPERSEDED | Date: YYYY-MM-DD
+Truy vết: SRS-… [, SRS-…]   (EXP thêm: FID ALN-FID-NNN)
+```
+SES / DAY / MOM: dòng 2 `ID: ALN-SES-YYYYMMDD-NN | Date: YYYY-MM-DD` (không cần Truy vết).
+**Mã phiên bản `vX.Y`:**
+| Tình huống | Version | Status |
+|---|---|---|
+| Bản nháp đầu | v0.1 | DRAFT |
+| Sửa nháp (chưa duyệt) | v0.2, v0.3… | DRAFT |
+| Andy duyệt | **v1.0** | APPROVED |
+| Sửa nhỏ sau duyệt (chữ, làm rõ, không đổi nội dung quyết định) | v1.1, v1.2… | APPROVED (ghi dòng lịch sử) |
+| Đổi nội dung đã duyệt (yêu cầu, tiêu chí, quyết định) | v2.0 | DRAFT → Andy duyệt lại |
+| Hết hiệu lực | giữ số cuối | SUPERSEDED — thay bằng `<mã>` |
+Mỗi lần đổi version: thêm dòng lịch sử (version · ngày · thay đổi). Bản Word / PDF xuất ra mang đúng version: `<tên>_vX.Y.docx`; bản đã gửi đi là bản đóng băng trong `sent/`.
+**Tên cũ / tên mới:** đổi tên hoặc chuyển chỗ tệp → `git mv` + **một dòng trong [NAME_MAP.md](../records/NAME_MAP.md)** cùng commit + sửa mọi liên kết trỏ tới tên cũ. Mã tài liệu (ID) **không bao giờ đổi** khi đổi tên tệp.
+**Mã trong văn bản:** BO-NN · SRS-<TẦNG>-NNN (tầng do SRS của dự án định nghĩa) · Q-n trong CONS · ACC-NN · OPN-NN · R-PNN · CA-NNN · PA / CT / TP-NNN.
+**Commit:** `<feat|fix|docs|test|chore>(ALN): <mô tả> [<mã>]`. **Cấm:** tên "master / final / synthesis / new / copy".
+
+## 6. LƯU TRỮ — BẢNG ĐĂNG KÝ MỌI ĐƯỜNG DẪN (không có ở đây = thừa → xoá hoặc đăng ký)
+Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và có người cập nhật. `check_docs.py` báo tệp không thuộc dòng nào.
+
+| Đường dẫn | Ý nghĩa | Liên kết từ | Ai cập nhật · khi nào |
+|---|---|---|---|
+| `CLAUDE.md` | con trỏ Claude đọc mỗi phiên | tự nạp | Claude · khi bộ tài liệu đổi |
+| `README.md` | lối vào: cái gì ở đâu | — (trang đầu) | Claude · khi bộ tài liệu đổi |
+| `PROJECT_STATUS.md` | trạng thái, việc mở, quyết định, sai sót, lịch sử | CLAUDE.md, README, start / end | Claude · đầu / cuối phiên, sau mỗi hạng mục |
+| `CHANGELOG.md` | nhật ký thay đổi có mã | README, §4 | Claude · mỗi thay đổi |
+| `.gitignore` | giữ `data/ models/ runs/ _inbox/` ngoài git | §6 | Claude · khi thêm loại dữ liệu |
+| `requirements.txt` | thư viện chạy test (`pytest`, `pyyaml`) | §9 | Claude · khi thêm thư viện |
+| `pyproject.toml` | khai package `autoline` (src layout) + cấu hình pytest | SOFTWARE_ARCHITECTURE §4b | Claude · khi thêm package / phụ thuộc |
+| `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch (nguồn) → sinh khối tự động ALN-RPT-001 + `pipeline.html`; `--plan` cho `start` | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
+| `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
+| `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
+| `docs/iso/SRS.md` · `SOFTWARE_ARCHITECTURE.md` · `AIMS_MANUAL.md` | tài liệu nền (§1) | README, CLAUDE.md | Claude sửa, Andy duyệt |
+| `docs/iso/fig/` | lưu đồ, hình kiến trúc | SOFTWARE_ARCHITECTURE (từng hình) | Claude · khi kiến trúc đổi |
+| `docs/features/` | FID + `FID_TEMPLATE.md` | SRS §3 cột FID, §3 bước ③ | Claude · đến DONE rồi đóng băng |
+| `docs/records/sessions/` (thư mục tháng `YYYY-MM/`) | báo cáo phiên, bất biến | INDEX, DAY | Claude · cuối mỗi phiên |
+| `docs/records/daily/` (thư mục tháng `YYYY-MM/`) | báo cáo ngày, bất biến | INDEX, PROJECT_STATUS | Claude · cuối ngày |
+| `experiments/` (+ `EXP_TEMPLATE.md`, thư mục `ALN-EXP-…/`) | thí nghiệm, mỗi mã một thư mục (§13.1) | SRS cột Trạng thái, INDEX "sổ kết quả" | Claude · mở khi lập kế hoạch, đóng băng khi DONE |
+| `docs/records/datasets/` (+ `DS_TEMPLATE.md`) | thẻ dataset | INDEX, FID / EXP dùng dữ liệu | Claude · khi đưa dữ liệu vào |
+| `docs/records/references/` (+ `REF_TEMPLATE.md`, thư mục `ALN-REF-…/`) | tài liệu tham khảo; **bản chép hồ sơ LVL** (ALN-REF-001…006: tệp gốc nguyên byte trong `ALN-REF-NNN/`, kể cả bằng chứng dataset `ALN-REF-004/bang_chung/`) | INDEX (thẻ chủ đề), SO_KE_THUA mục C | Claude · khi Andy `lưu tham khảo` / xử lý inbox / chép từ LVL |
+| `configs/data_sources.yaml` | nguồn nhập từng bộ dữ liệu / model + sha256 tổng + `usage` + danh sách chưa nhập (LVL-RPT-040 §4b.3, SRS-DATA-008) — có từ 2026-10-29 (ALN-DS-001…006) | thẻ ALN-DS, §13.2 D1 / D2 | Claude · mỗi lần nhập nguồn (Andy duyệt) |
+| `docs/records/BAI_HOC_ALN.md` *(chưa có — tạo khi có bài học đầu)* | sổ bài học riêng AutoLine, mã `BH-ALN-NNN`; bài học LVL ở ALN-REF-008 (bản chép đóng băng, không sửa) | FID / EXP ô "Bài học áp dụng", §13.1 E11 | Claude · khi có sai sót / thí nghiệm cho bài học mới |
+| `docs/records/reports/` (thư mục `ALN-RPT-…/`) · `decisions/` · `meetings/` | RPT · DEC · MOM | INDEX, PROJECT_STATUS | Claude · khi phát sinh |
+| `docs/records/sent/` (+ `SENT_LOG.md`) | bản đã gửi ra ngoài, đóng băng | INDEX, RPT | Claude · cùng lượt Andy báo đã gửi; không sửa |
+| `docs/records/consultations/` (+ `CONS_TEMPLATE.md`, thư mục nguyên văn `ALN-CONS-NNN/`) | tư vấn kiểm chéo §12 | INDEX, ý được nhận ghi mã CONS ở SRS / FID / DEC | Claude · mỗi lượt tư vấn; nguyên văn không sửa |
+| `docs/records/source/` | **nguồn đầu vào duy nhất** (đề bài, slide, tài liệu khách, lời chủ dự án nguyên văn) — mọi yêu cầu / thiết kế chỉ dựa vào đây | [COPY_MANIFEST.md](../records/COPY_MANIFEST.md) (từng tệp + sha256) | không sửa; thêm nguồn → thêm dòng COPY_MANIFEST |
+| `docs/records/Andy_Note/` | ghi chú tay của Andy | §6 | Andy |
+| `docs/records/COPY_MANIFEST.md` | danh sách nguồn đầu vào chép từ nơi khác | SRS phần đầu, README | Claude · khi chép thêm |
+| `docs/records/NAME_MAP.md` | sổ tên cũ → tên mới | §5, README | Claude · cùng commit mỗi lần đổi tên |
+| `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
+| `scripts/run_exp.py` · `tests/test_run_exp.py` | chạy thí nghiệm + tự ghi RUN_INFO (§13.1) + test | §13.1 | Claude · khi quy định chạy đổi |
+| `scripts/check_docs.py` · `tests/test_check_docs.py` | kiểm quy định bằng code + test của nó | §9 | Claude · khi quy định đổi |
+| `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
+| `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
+| `src/` (`src/autoline/`) | code của dự án — A1 chỉ `__init__.py` | SOFTWARE_ARCHITECTURE §4b, FID, SO_KE_THUA | Claude · theo FID APPROVED / đợt chép A3 |
+| `projects/` · `configs/projects/` *(chưa có — A3 / A4)* | kho dẫn xuất theo `project_id` · cấu hình dự án `<project_id>.project.yaml` (quy ước LVL, K-2) | SOFTWARE_ARCHITECTURE §4b | Claude · theo FID |
+| `data/`, `models/`, `runs/`, `_inbox/` *(ngoài git)* | dữ liệu (`data/raw/<tên>/` + thẻ DS), checkpoint, phần nặng lượt chạy, cửa vào tạm | thẻ DS, RUN_INFO, §13.3 | Claude · khi chạy / xử lý inbox |
+- **Sống** (tài liệu nền, PROJECT_STATUS, CHANGELOG, NAME_MAP, INDEX): sửa thẳng, ghi version / lịch sử.
+- **Đóng băng** (FID sau DONE, SES, DAY, EXP, DEC, MOM, sent, nguồn): không sửa đè; sửa FID → thêm mục version cuối file; đổi EXP / DEC → bản mới mã mới, bản cũ ghi SUPERSEDED.
+- **Không xoá** tài liệu đã duyệt; tệp nháp / thừa xoá khi Andy bảo (còn trong git, ghi NAME_MAP "đã xoá").
+- Dữ liệu khách không gộp giữa dự án **— trừ model nền theo §13.2 D3 (SRS-DATA-013)**; kết quả / nhãn / gold của từng dự án vẫn tách riêng.
+- **Bản chép hồ sơ LVL** (thẻ ALN-REF + thư mục `ALN-REF-NNN/`): chép nguyên byte, ghi nguồn `D:\LineVue_Label\…` + sha256 trong thẻ, **không sửa**; tệp nguồn đổi → chép bản mới, ghi sha cũ → mới.
+- **Dự án chỉ đọc:** `D:\LineVue_Label` (LVL, đóng băng 2026-10-28) và `D:\Auto_Label` (bản duy nhất của Hydro, DS-005, DS-006, model SAM 3) — **cấm ghi / xoá / chuyển** (QĐ 170 câu 5–6; LVL-RPT-041 §4). Mở lại LVL = QĐ mới của Andy.
+
+## 7. TRUY VẾT
+```
+nguồn (đề bài, slide, quyết định Andy) → SRS §1–2 (BO) → SRS §3 (SRS-…) → ALN-FID (Truy vết: SRS-…)
+→ code @req SRS-… / test @verifies SRS-… / ALN-EXP (FID + Truy vết) → SRS §3 cột FID + Trạng thái → CHANGELOG → commit [mã]
+→ ALN-SES (phiên) → ALN-DAY (ngày)
+```
+Truy ngược: commit → CHANGELOG → FID / EXP → SRS → nguồn. Tên tệp đổi → NAME_MAP.
+
+## 8. KIỂM SOÁT AI — 5 LỚP, AI QUẢN LÝ, VÀ CƠ CHẾ NHẮC
+**Vấn đề cần giải:** AI hay quên, trí nhớ suy giảm, cần nhắc để làm việc nhất quán và không bịa.
+→ Không dựa vào việc AI tự nhớ: (a) **thẻ nhắc** tự nạp vào ngữ cảnh đúng lúc dễ quên; (b) **chặn bằng code** việc cấm; (c) trạng thái nằm **trên đĩa** (§11).
+
+### 8.1 THẺ NHẮC (script đọc nguyên văn khối này — sửa ở đây là đổi lời nhắc; không chép ra nơi khác)
+<!-- REMIND-CARD-START -->
+ALN — 5 LỚP KIỂM SOÁT AI (docs/iso/AIMS_MANUAL.md §8)
+L1 OUTPUT: chỉ nói số / nội dung tệp / "đã làm" khi đã đọc hoặc chạy TRONG PHIÊN NÀY; ghi nguồn + mức V0 đã kiểm · V1 nguồn chính · V2 thứ cấp · V3 giả thuyết; không bịa đường dẫn, lệnh, URL, số, ngưỡng; không chắc → nói "chưa kiểm".
+L2 VALIDATION: trước khi làm — việc có trong SRS (truy về `docs/records/source/`) và FID đã APPROVED chưa? sau khi làm — kiểm lại bằng cách độc lập (chạy lại / đọc lại). Fail → dừng, báo Andy.
+L3 GOVERNANCE: chỉ làm trong D:\AutoLine; dự án khác chỉ ĐỌC — D:\LineVue_Label + D:\Auto_Label cấm ghi / xoá (hook chặn); yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git; gộp dữ liệu để train CHỈ KHI ĐỦ ĐIỀU KIỆN SRS-DATA-013 (quyền đọc ≠ quyền train; gold không bao giờ train); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171); tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
+L4 HUMAN GATE: HỎI ANDY TRƯỚC commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định; câu ngắn hai nghĩa → hỏi lại.
+L5 AUDIT: ghi NGAY vào PROJECT_STATUS (WORKING_ON trước mỗi việc, việc mở, quyết định, sai sót CA); cuối phiên `end` (ALN-SES).
+HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việc ĐANG LÀM; việc mới chen vào → CHỜ; đầu câu trả lời "Tin #NNN", cuối câu trả lời 1 dòng "Hàng đợi: …"; cuối phiên việc chưa xong → PA / CT.
+<!-- REMIND-CARD-END -->
+<!-- REMIND-LINE-START -->
+[ALN nhắc] Đọc tệp thật, V0–V3, không bịa · cần SRS + FID APPROVED · nguồn chỉ docs/records/source · chỉ ghi D:\AutoLine (LVL, Auto_Label chỉ đọc) · gộp train chỉ khi đủ DATA-013 · hỏi Andy trước commit/xoá/gửi · việc mới → HÀNG ĐỢI, 1 việc đang làm · đầu "Tin #", cuối "Hàng đợi" · WORKING_ON.
+<!-- REMIND-LINE-END -->
+
+### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm)
+| Mã | Lớp | Quy tắc |
+|---|---|---|
+| O01 | L1 | Nêu số / kết quả chạy → đã chạy / đọc trong phiên này; ghi lệnh hoặc tệp nguồn |
+| O02 | L1 | Nói về nội dung tệp → đã Read tệp trong phiên này |
+| O03 | L1 | Nói "đã commit / push / tạo tệp" → đối chiếu `git log` / `ls` thật |
+| O04 | L1 | Công nghệ / licence / pháp lý → đọc nguồn chính; chỉ có tóm tắt → V2 |
+| O05 | L1 | Trích ý kiến AI khác → từ tệp gốc lưu nguyên văn; kiểm ai nói |
+| O06 | L1 | Ngưỡng, %, mốc thời gian chưa đo → ghi "ước tính / giả thuyết" hoặc không nêu |
+| O07 | L1 | URL / đường dẫn / lệnh → chỉ dùng cái đã lấy hoặc đã kiểm |
+| O08 | L1 | Sau khi sửa một bản ghi → kiểm lại chính bản sửa |
+| O09 | L1 | Báo "kiểm tra PASS" → kiểm tra phải có test chứng minh nó bắt được lỗi (canary); kết luận "không có lỗ" chỉ cho đúng các kiểu đã thử |
+| V01 | L2 | Trước: phạm vi đã duyệt? tệp trạng thái đã đọc? phụ thuộc xong? |
+| V02 | L2 | Sau: kiểm độc lập; cập nhật SRS cột truy vết / PROJECT_STATUS |
+| G01 | L3 | Hai nguồn mâu thuẫn → dừng, báo Andy, không tự quyết |
+| G02 | L3 | Quyết định đã chốt chỉ đổi qua DEC mới, không sửa âm thầm |
+| H01 | L4 | Câu ngắn hai nghĩa dẫn tới đổi chính sách → hỏi lại trước khi ghi |
+| A01 | L5 | Ghi ngay khi phát sinh, không dồn cuối phiên |
+
+### 8.3 AI QUẢN LÝ TỪNG LỚP
+| Lớp | Claude làm | Andy làm | Máy kiểm (§8.4) |
+|---|---|---|---|
+| L1 Output | ghi nguồn + mức cho mọi số / trạng thái | đọc lướt, hỏi lại khi nghi | check_docs: liên kết, mã SRS có thật |
+| L2 Validation | kiểm trước / sau bước ③–⑤ (§3) | duyệt SRS, FID | test + check_docs xanh trước commit |
+| L3 Governance | tuân thủ, báo khi phải vượt | cho phép ngoại lệ | hook chặn ghi ngoài dự án; `.gitignore`; check_docs (tên, nơi lưu, mồ côi) |
+| L4 Human gate | dừng và hỏi | **quyết định**; ghi người + lý do (DEC hoặc PROJECT_STATUS) | hook chặn commit / push khi đỏ |
+| L5 Audit trail | ghi theo §4, WORKING_ON theo §11 | xem PROJECT_STATUS, DAY | `start` đối chiếu git ↔ PROJECT_STATUS |
+**Andy sở hữu cả 5 lớp.** Claude vận hành L1–L3, L5 và **dừng ở L4**. Vi phạm → CA-NNN trong PROJECT_STATUS (mã quy tắc §8.2, nguyên nhân, khắc phục, bằng chứng đóng).
+
+### 8.4 CƠ CHẾ NHẮC VÀ CHẶN (cấu hình `.claude/settings.json`)
+| Lúc dễ quên / dễ sai | Hook | Làm gì | Script |
+|---|---|---|---|
+| Mở phiên, **sau khi ngữ cảnh bị nén (compact)**, clear, resume | `SessionStart` | nạp WORKING_ON, hàng đợi, 3 việc tiếp, việc mở, sai sót mở + **thẻ nhắc §8.1** | `scripts/session_digest.py --json` |
+| Mỗi lượt Andy gửi tin | `UserPromptSubmit` | thêm **1 dòng nhắc** (§8.1 REMIND-LINE) + **hàng đợi phiên** (§11b) | `scripts/session_digest.py --line` |
+| Trước khi sửa / ghi tệp | `PreToolUse` (Edit / Write / NotebookEdit) | **chặn** nếu đường dẫn ngoài thư mục dự án; **ngoại lệ duy nhất:** thư mục tạm của Claude Code `%TEMP%\claude\` (scratchpad), chỉ đường dẫn tuyệt đối, `..` thoát ra vẫn bị chặn | `scripts/hook_guard.py path` |
+| Mọi lệnh shell chạm **dự án chỉ đọc** (`D:\LineVue_Label`, `D:\Auto_Label`) | `PreToolUse` (Bash / PowerShell, cùng lệnh dưới) | **chặn** khi lệnh có đường dẫn dự án chỉ đọc **và**: lệnh ghi / xoá / chuyển (`Remove-Item`, `rm`, `del`, `Move-Item`, `mv`, `Set-Content`, `Out-File`, `New-Item`, `mkdir`…) · chuyển hướng `>` vào đó · `git` có ghi (`commit`, `add`, `reset`, `checkout`, `clean`, `pull`…) · mã python ghi tệp (`write_text`, `open(…,'w')`, `os.remove`…) · chép / ghi-ra (`Copy-Item`, `cp`, `robocopy`, `tee`, `Tee-Object`, `Out-File`) mà **đích** (đường dẫn tuyệt đối cuối) nằm trong đó. Đọc (`Get-Content`, `ls`, `git log`, chép **ra khỏi** đó) cho qua. **Heuristic:** script python chạy từ tệp khác vẫn lọt; lệnh python vừa đọc LVL vừa ghi tệp AutoLine trong **cùng một dòng** bị chặn nhầm → viết script vào scratchpad, truyền đường dẫn bằng tham số | `scripts/hook_guard.py commit` (`check_readonly`) |
+| Trước `git commit` / `git push` | `PreToolUse` (Bash / PowerShell, **mọi lệnh**, không dùng `"if"`) | script tự đọc lệnh, nhận `git [tùy chọn toàn cục: -C <thư mục>, -c k=v, --no-pager…] commit\|push` ở bất kỳ vị trí nào → chạy `pytest` (gồm check_docs); **chặn** nếu đỏ; lệnh khác cho qua ngay. `"if": "Bash(git commit*)"` chỉ khớp tiền tố — `git -C … commit` sẽ lọt | `scripts/hook_guard.py commit` |
+Hook không thay được việc Andy duyệt (L4) — chỉ bảo đảm lời nhắc luôn có mặt và việc cấm không lọt. **Kết quả kiểm ở AutoLine:** ghi trong PROJECT_STATUS (CT-001, bằng chứng từng lệnh). **Lỗ đã biết:** (đã sửa 2026-10-29, M6) `git -C <dự án chỉ đọc> tag --list / -l` từng bị chặn nhầm — nay nhận là lệnh đọc (test canary); script python chạy từ tệp khác vẫn lọt → đọc LVL / Auto_Label bằng script **chỉ đọc**, sau mỗi đợt chép / nhập kiểm lại sha256 với manifest đóng băng LVL (§13.2 D1). **Dự án mới: phiên đầu tiên kiểm hook chạy thật** (thử ghi `D:\<tệp ngoài dự án>` phải bị chặn; tạo tạm tệp mồ côi rồi `git commit --dry-run` và `git -C <dự án> commit --dry-run` phải bị chặn; xoá tệp).
+
+## 9. KIỂM TRA BẰNG CODE (nhẹ)
+`python scripts/check_docs.py` (0 vi phạm = sạch) chạy trong `python -m pytest tests -q` → **test đỏ = vi phạm quy định**. `--index` sinh lại [INDEX.md](../records/INDEX.md). Kiểm:
+1. tên hồ sơ đúng mẫu §4 / §5; FID / EXP / RPT / DEC có header dòng 2 + `Truy vết:` dòng 3; SES / DAY / MOM có dòng `ID:`;
+2. **truy vết:** mã SRS trong hồ sơ có thật trong SRS; FID ghi ở cột truy vết SRS có tệp thật;
+3. `docs/iso/` chỉ chứa tệp ở §1; thư mục con `docs/records/` chỉ là loại ở §6;
+4. liên kết tương đối trong tài liệu sống / hồ sơ trỏ tới tệp có thật;
+5. **mọi tệp đều đăng ký ở §6** (không mồ côi); mọi tệp nguồn có dòng trong COPY_MANIFEST; mọi hình trong `fig/` được SOFTWARE_ARCHITECTURE liên kết;
+6. INDEX khớp đĩa; không tên cấm.
+Chạy ở `start` và trước mọi commit.
+
+## 10. XEM LẠI SỔ TAY
+Sổ tay này sinh từ **ISO_lean_template** (`D:\ISO\ISO_lean_template` — README của template ghi nhầm `D:\ISO_lean_template`; template thuộc dự án khác, chỉ đọc). Cải tiến dùng chung cho mọi dự án → cập nhật ISO_lean_template (README của template, mục "Cập nhật template"); dự án đang chạy tự chép phần cần.
+Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này trước (version history), Andy duyệt, rồi mới áp dụng.
+
+## 11. MỞ / ĐÓNG PHIÊN — để phiên sau tiếp tục, không ngắt quãng
+**Nguyên tắc:** trạng thái nằm **trên đĩa**, không nằm trong trí nhớ chat. Phiên có thể bị cắt bất cứ lúc nào → lưu theo từng hạng mục, không dồn cuối phiên.
+
+**Phải luôn có trên đĩa để phiên sau làm tiếp:**
+| Cái gì | Ở đâu | Ghi khi nào |
+|---|---|---|
+| **`WORKING_ON`** — việc đang dở · đã làm tới bước nào · **bước kế tiếp cụ thể** (lệnh / tệp) · tệp đang sửa chưa commit | `PROJECT_STATUS.md` mục WORKING_ON | **trước khi bắt đầu** một việc; cập nhật **sau mỗi bước**; đưa về `(none)` khi xong |
+| 3 việc tiếp theo (theo thứ tự) | `PROJECT_STATUS.md` "VIỆC CẦN LÀM TIẾP" | cuối mỗi hạng mục / cuối phiên |
+| Việc mở + quyết định + sai sót | `PROJECT_STATUS.md` | ngay khi phát sinh |
+| Việc dài đang chạy nền (train, đo) | WORKING_ON: lệnh, PID, log, giờ bắt đầu, giờ dự kiến xong, kết quả ghi ở đâu | khi khởi chạy |
+| Phiên đã làm gì | `ALN-SES-YYYYMMDD-NN` | cuối phiên (`end`) |
+| Ngày đã làm gì + mai làm gì | `ALN-DAY-YYYYMMDD` | phiên cuối ngày |
+
+**`start` (mở phiên) — lệnh `.claude/commands/start.md`:**
+1. Đọc `PROJECT_STATUS.md`: **WORKING_ON trước tiên** — khác `(none)` = phiên trước dở → báo ALERT, hỏi Andy làm tiếp hay bỏ.
+2. Đọc SES mới nhất (và DAY hôm trước nếu là phiên đầu ngày).
+3. `git status` + `git log -5` đối chiếu PROJECT_STATUS; lệch → ALERT + CA.
+4. `python -m pytest tests -q` (gồm check_docs) — đỏ → ALERT.
+5. `_inbox/` có tệp → liệt kê, hỏi Andy (§13.3).
+5b. `python scripts/progress.py --plan` — kế hoạch (việc chưa xong) từ `configs/pipeline_map.yaml`; "3 việc tiếp" đối chiếu với đây.
+6. Báo 1 khối (trạng thái · WORKING_ON · hàng đợi · inbox · test · git · kế hoạch · 3 việc tiếp · việc mở · ALERTS) → hỏi Andy bắt đầu từ đâu.
+
+**Trong phiên:** trước mỗi việc ghi WORKING_ON; sau mỗi bước cập nhật WORKING_ON; quyết định / việc mới ghi ngay (`note`).
+
+### 11b. HÀNG ĐỢI PHIÊN — không để việc trôi khi việc mới chen vào
+**Vấn đề:** nhiều việc đang chat bị trôi khi việc khác chen vào, Claude quên việc cũ.
+**Nơi lưu:** `PROJECT_STATUS.md` mục **HÀNG ĐỢI PHIÊN** (bảng `# | Việc | Giao lúc | Trạng thái`). Trạng thái: `ĐANG LÀM` · `CHỜ` · `XONG` · `CHUYỂN → PA/CT-NNN`.
+| Luật | Nội dung |
+|---|---|
+| Q1 Ghi ngay | Mọi việc Andy giao (nói nhiều việc → **tách từng việc một dòng**; nhắn giữa chừng → thêm dòng) ghi vào hàng đợi **trước khi làm bất cứ gì khác** |
+| Q2 Một việc | Tối đa **1** dòng `ĐANG LÀM`. Việc mới chen vào → `CHỜ`, làm tiếp việc đang dở; chỉ chuyển ngay khi Andy nói "gấp / làm ngay" — khi đó việc đang dở về `CHỜ` và ghi **làm tới đâu** vào WORKING_ON |
+| Q3 Câu hỏi nhanh | Câu hỏi trả lời được ngay → trả lời luôn, không cần dòng hàng đợi, rồi quay lại việc đang làm |
+| Q4 Dòng tình trạng | **Cuối mỗi câu trả lời** có 1 dòng: `Hàng đợi: đang làm #K · chờ #… · xong #…` |
+| Q4b Số tin hiển thị | **Đầu mỗi câu trả lời** ghi số tin của Andy vừa nhận: `Tin #NNN` (đếm riêng AutoLine, bắt đầu #1 ở phiên 2026-10-28; Andy nhắc lại bằng "#NNN"). Mọi tin đều được cấp số, kể cả câu hỏi nhanh (Q3). Không gọi phương án / việc bằng số tin — ghi vào tài liệu có mã rồi gọi bằng mã (từ LVL AIMS §11b, Andy #626–#628) |
+| Q5 Xong việc | Đánh `XONG` + bằng chứng ngắn, lấy việc `CHỜ` kế tiếp (theo thứ tự, trừ khi Andy đổi) |
+| Q6 Cuối phiên | Việc chưa xong **không được mất**: chuyển thành PA / CT trong VIỆC MỞ (`CHUYỂN → CT-NNN`); `end` báo danh sách này cho Andy |
+**Máy nhắc:** hook `UserPromptSubmit` in **hàng đợi hiện tại** cùng dòng nhắc §8.1 ở **mỗi lượt**; `SessionStart` (kể cả sau compact) nạp cả hàng đợi.
+
+**`end` (đóng phiên) — lệnh `.claude/commands/end.md`; Andy gõ `end` / nói dừng, hoặc xong hạng mục lớn → chạy ngay:**
+1. `python -m pytest tests -q` (gồm check_docs) — đỏ thì sửa hoặc ghi rõ vào WORKING_ON.
+2. `PROJECT_STATUS.md`: WORKING_ON (`(none)` nếu xong; còn dở → ghi rõ bước kế tiếp), TRẠNG THÁI, 3 việc tiếp, VIỆC MỞ (đóng việc xong + bằng chứng), thêm 1 dòng LỊCH SỬ.
+3. Viết `ALN-SES-YYYYMMDD-NN` (5 mục §4); phiên cuối ngày → thêm `ALN-DAY-YYYYMMDD`.
+4. CHANGELOG; `python scripts/check_docs.py --index`; `configs/pipeline_map.yaml` (EXP / FID mới, trạng thái bước, kế hoạch) → `python scripts/progress.py`.
+5. Báo Andy: đã làm gì, tệp đổi, việc mở; hỏi commit / push (không tự làm).
+
+### 11c. HAI MÁY — desktop (chính) / laptop, đồng bộ qua GitHub (áp dụng sau A7)
+**Bối cảnh:** chép từ LVL AIMS §11c (Andy 2026-10-11). AutoLine **chưa có remote** — tới A7 (GitHub private `vietsharescom/AutoLine`, Andy confirm) chỉ làm trên desktop `D:\AutoLine`.
+| Luật | Nội dung |
+|---|---|
+| M1 Nguồn chung | GitHub `origin` là bản chung; trạng thái phiên nằm trong repo (PROJECT_STATUS, ALN-SES) nên máy nào cũng làm tiếp được |
+| M2 Mở phiên | `start`: `git fetch` + báo lệch; origin mới hơn → `git pull --ff-only` (Andy cho) trước khi làm |
+| M3 Đóng phiên | `end`: commit + **push** (Andy cho); chưa push = máy kia làm trên bản cũ |
+| M4 Một máy một lúc | không sửa cùng lúc trên hai máy; đổi máy = `end` (push) ở máy cũ → `start` (pull) ở máy mới |
+| M5 Theo máy | **desktop:** mọi việc, gồm chạy model GPU, dữ liệu `data/`. **laptop** (không GPU NVIDIA — V0 LVL 2026-10-11): tài liệu, thử GPT qua API (chỉ dữ liệu được phép) |
+| M6 Ngoài git | `data/`, `models/`, `runs/` không lên GitHub → không tự sang máy kia; cần thì Andy chép tay, ghi trong thẻ DS. Hook dùng thư mục thật của repo, không dùng chữ `D:\…` trong tài liệu |
+
+## 12. TƯ VẤN KIỂM CHÉO (AI khác / dev) — ít hồ sơ, kiểm chéo thật
+**Hình thức:** mỗi lượt = **1 tệp chính** `docs/records/consultations/ALN-CONS-NNN_YYYYMMDD_TEN.md` (mẫu `CONS_TEMPLATE.md`) + **1 thư mục nguyên văn**
+`ALN-CONS-NNN/` (`gpt.md`, `grok.md`, `copilot.md`, `dev_<tên>.md` — dán y nguyên, không sửa).
+| Luật | Nội dung |
+|---|---|
+| C1 Khi nào hỏi | Chỉ cho quyết định tốn kém / khó đảo ngược, hoặc thiết kế còn mơ hồ. Điều **đo được / đọc được** → Claude tự kiểm, không hỏi AI |
+| C2 Câu hỏi | Claude soạn: bối cảnh + bằng chứng (mã EXP / SRS), câu hỏi đánh số Q1…, khuôn trả lời (quan điểm · lý do · nguồn có link · độ tin cậy) + câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai". **Không** đưa dữ liệu khách không công khai ra ngoài (L3) |
+| C3 Nguyên văn | Andy dán trả lời vào chat + "lưu CONS-NNN <nguồn>" → Claude lưu nguyên văn vào thư mục `ALN-CONS-NNN/`, ghi tên nguồn đúng (O05) |
+| C4 Kiểm chứng | Mỗi ý một dòng bảng đối chiếu; **cột kiểm chứng bắt buộc** (V0 đo lại / V1 đọc nguồn gốc / SAI / V3 chưa kiểm). **Hai AI cùng ý ≠ đúng.** Ý V3 không được đưa vào SRS / FID |
+| C5 Đóng vòng | Ý nhận → vào SRS / FID / DEC **kèm mã CONS**; ý không nhận → mục 4 "vì sao"; việc mới → PA / CT. Status: DRAFT → DONE |
+| C6 Không hỏi lại | Trước khi soạn lượt mới, đọc mục 4 các CONS cũ cùng chủ đề (tra INDEX) |
+`check_docs` kiểm: tên đúng mẫu, header, đủ 4 mục, CONS đã DONE phải có thư mục nguyên văn không rỗng.
+
+## 13. LƯU TRỮ THÍ NGHIỆM, DATASET, THAM KHẢO, CỬA VÀO
+**Gom theo MÃ, không chia theo loại tệp** (kiểu MLflow / W&B / Hydra); mọi nơi khác chỉ trỏ bằng mã.
+
+### 13.1 Thí nghiệm / đánh giá — một mã, một thư mục
+```
+experiments/ALN-EXP-001_YYYYMMDD_TEN/     TRONG GIT
+  README.md        header + 1 Mục tiêu (Truy vết SRS) · 2 Kế hoạch + TIÊU CHÍ ĐẠT chốt trước · 3 Cách chạy · 4 Kết quả (hình chèn tại chỗ)
+                   · 5 Kết luận ĐẠT / KHÔNG ĐẠT · 6 Đánh giá, bài học, vì sao không chọn phương án khác
+  config.yaml      tham số (seed, model, dữ liệu, ngưỡng) — chốt cùng kế hoạch
+  RUN_INFO.json    TỰ SINH bởi scripts/run_exp.py: commit code (+ có sửa chưa commit không), lệnh, mã thoát, giờ bắt đầu / kết thúc, Python, máy, GPU
+  results/         metrics.json, mẫu dự đoán nhỏ
+  figs/            hình — README phải liên kết từng hình
+  report_vX.Y.docx bản Word (nếu cần) — cùng thư mục, đúng version
+runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout.log)
+```
+| Luật | Nội dung |
+|---|---|
+| E1 | Một mã → một thư mục; không tách báo cáo / hình / Word / số liệu ra nơi khác. SRS, INDEX, RPT chỉ **trỏ bằng mã** |
+| E2 | Kế hoạch và kết quả cùng README: Status `DRAFT` → `APPROVED` (Andy duyệt kế hoạch + tiêu chí) → chạy → `DONE` (có kết luận). Phép đo không cần FID riêng; FID chỉ cho tính năng / code |
+| E3 | Chạy **bằng** `python scripts/run_exp.py ALN-EXP-NNN -- <lệnh>`: từ chối nếu README chưa APPROVED; tự ghi RUN_INFO.json + `runs/<mã>/stdout.log` |
+| E4 | DONE = đóng băng. Chạy lại / đổi tiêu chí → mã mới, README ghi "thay cho …"; bản cũ Status SUPERSEDED |
+| E5 | Số trong README ghi mức V0–V3; hình trong `figs/` đều được README liên kết |
+| E6 | INDEX tự sinh **sổ kết quả**: mã · tên · Status · kết luận ĐẠT / KHÔNG ĐẠT · ngày |
+| E11 | **Luật đo lường mang từ LVL — bắt buộc trong mọi README EXP** (ALN-REF-008 §11b(2) + §11c.7; nguồn Andy LVL #2288–#2291): (1) **không dò cấu hình trên test / holdout** — chọn trên validation, test có sổ lượt đọc, holdout một lần (BH-M7 / M8) · (2) ảnh mẫu / nhãn train **chỉ từ phần train** · (3) **ghép tâm 1–1** + chỉ số E10; cách ghép khác chỉ là số phụ (BH-M2) · (4) R@K **sau gộp trùng**, K khoá trước · (5) mọi thay đổi đo trên **cùng thước** với mốc · (6) khoá **đơn vị đếm + luật vết nhỏ + IoU (có lý do theo cỡ box)** trước khi chạy (BH-M1 / M3) · (7) **nguồn gốc thước** không do ứng viên sinh (BH-M4) · (8) kết luận 3 trạng thái ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE + KTC (BH-M5) · (9) giao nhau train ↔ mọi tập kiểm theo **video + vết** = 0, kiểm bằng code trước khi chấm (BH-D3 / M9). Mẫu `EXP_TEMPLATE.md` có khối ô bắt buộc |
+| E12 | **Gỡ ràng buộc an toàn** (ALN-REF-008 §11b(3)): cấu hình mới = phiên bản mới + EXP mới; không ghi đè kết quả cũ; code chỉ **thêm tham số có mặc định giữ hành vi cũ**, test cũ vẫn xanh. "Luật có hai mặt": luật bảo vệ tính đúng của số đo thì giữ; luật tự hạn chế khả năng model phải có bằng chứng mới giữ |
+| E13 | **Kết quả kém → xem bảng "giá ràng buộc"** (ALN-REF-008 §11b(4)) **trước khi thêm luật mới**; ghi trong README §6 ràng buộc nào đã xét |
+| E14 | **Trích số thí nghiệm** (LVL hoặc ALN) ghi **mã EXP + lượt (thử / chính thức) + dòng**; luôn lấy lượt chính thức / mới nhất; đọc hết §4 kết quả trước khi đánh V0 (BH-R8; CA-001 ALN, CA-075 LVL) |
+| E10 | **Chỉ tiêu theo chuẩn, chọn theo loại đầu ra** (chép từ LVL AIMS §13.1, Andy #612): mọi EXP / RPT có số đo ghi **chỉ số chính chuẩn** ở bảng E10 dưới đây cho đúng loại đầu ra; chỉ số riêng (vd F1 @ IoU 0,3) chỉ là **số phụ**, ghi rõ "phụ". Không tính được chỉ số chuẩn → ghi vì sao (vd "VLM không có điểm tin cậy") |
+
+**Bảng E10 — chỉ tiêu chuẩn theo loại đầu ra** (mức V2: chuẩn công khai COCO / PASCAL VOC / DOTA / MVTec AD; công cụ: `pycocotools`, `anomalib` — cài khi cần, chưa có trong requirements)
+| Loại đầu ra (ví dụ model) | Chỉ số chính (chuẩn) | Bắt buộc kèm | Cách tính |
+|---|---|---|---|
+| **Box có điểm tin cậy** — detect (RF-DETR, YOLO, SAM 3 khi tìm bằng chữ) | **mAP@[.5:.95]** (chuẩn COCO) | **AP50** (chuẩn VOC) · AP75 · AP từng lớp · AR@100 · P / R / F1 tại ngưỡng vận hành (ngưỡng chọn trên dev, không chọn trên test) | `pycocotools` `COCOeval(iouType="bbox")` |
+| **Box không có điểm** — VLM zero-shot (Qwen, GPT) | **P / R / F1 @ IoU 0,5** (ghép 1-1) | P / R / F1 @ IoU 0,3 (phụ) · số box / ảnh · tỉ lệ ảnh không có box · báo nhầm trên ảnh tốt. **Không dựng mAP bằng điểm tự đặt**; lấy được xác suất token → coi là điểm → dòng trên | ghép Hungarian 1-1 (module `score`, chép ở A3) |
+| **Box xoay (OBB)** | **mAP@0.5** theo IoU đa giác (chuẩn DOTA) | P / R / F1 @ IoU 0,5 | IoU đa giác |
+| **Mask instance có điểm** — segment + detect (SAM 3, RF-DETR seg) | **mask AP@[.5:.95]** (chuẩn COCO) | mask AP50 · AP75 · AR@100 | `COCOeval(iouType="segm")` |
+| **Mask từ prompt cho trước** — SAM 3 nhận box / điểm gold | **mIoU** (IoU mask trung bình theo vật) | **Dice** trung bình · tỉ lệ vật IoU ≥ 0,5 / ≥ 0,75 · vật mảnh (cáp, vết nứt): clDice tuỳ chọn | IoU / Dice từng mask với gold |
+| **Phân vùng ngữ nghĩa (pixel)** | **mIoU theo lớp** | Dice / F1 pixel từng lớp | ma trận nhầm lẫn pixel |
+| **Điểm (point)** — VLM chỉ điểm | **P / R / F1 point-in-box** (ghép 1-1) | point-in-mask (khi có mask gold) · số điểm / ảnh. Không có chuẩn công khai → ghi "chuẩn nội bộ ALN" | điểm nằm trong box / mask gold |
+| **Cấp ảnh, có điểm** — ảnh lỗi / tốt | **AUROC cấp ảnh** | AP (AUPR) · Recall @ FPR cố định (vd FPR 5 %) · P / R / F1 tại ngưỡng vận hành · ma trận TP / FN / FP / TN | `sklearn.metrics` |
+| **Cấp ảnh, chỉ có / không** — VLM trả lời yes / no | **P / R / F1** (lớp dương = lỗi) | TPR · FPR · TPR − FPR (Youden J) · ma trận TP / FN / FP / TN | đếm |
+| **Phát hiện bất thường** (anomalib) | **AUROC cấp ảnh** + **AUPRO** (FPR ≤ 0,3; chuẩn MVTec AD) | AUROC pixel · F1 cấp ảnh tại ngưỡng vận hành | `anomalib` metrics |
+
+Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (vết / khung / lượt) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / vết / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp (QĐ 167 — theo lớp Hydro, không theo mức), kèm bản gộp; **chỉ số chính chỉ tính 7 lớp Hydro; `other` báo riêng, không vào chỉ số chính / cổng giữ model** (QĐ 164 chốt → QĐ 2, Andy #2225); (d) báo cáo gửi James chỉ P / R / F1 + 1 câu kết (LVL #451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
+
+Báo cáo tổng hợp (RPT) cùng kiểu: thư mục `docs/records/reports/ALN-RPT-NNN_YYYYMMDD_TEN/` (README + figs + docx). Bản đã gửi → chép thêm vào `sent/` (§4).
+
+### 13.2 Dataset
+Dữ liệu (ảnh, nhãn) ở `data/raw/<tên_nguồn>/` — **không bao giờ vào git**. Mỗi bộ có **thẻ** `docs/records/datasets/ALN-DS-NNN_…md` (nguồn, licence, số ảnh / nhãn,
+sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khách không gộp giữa dự án **— trừ model nền theo D3 (SRS-DATA-013)**; không công khai → không ra dịch vụ ngoài (ngoại lệ LineVue D4).
+| Luật | Nội dung |
+|---|---|
+| D1 Nhập, không trỏ | Dữ liệu từ `D:\LineVue_Label` / `D:\Auto_Label` / Roboflow **nhập** (chép) vào `data/raw/<nguồn>/` từng nguồn **sau khi Andy duyệt quyền** (QĐ 170 câu 3; được chép > 1 GB cho việc này); đọc nguồn chỉ đọc, sha256 khớp manifest đóng băng LVL (LVL-RPT-041 §3) — lệch → dừng, báo Andy. "Nhập trước, xoá sau" (bài học LVL CA-074) |
+| D2 Manifest có `usage` | Mỗi bộ có manifest sha256 từng tệp + trường **`usage`** (danh sách giá trị: `define_class` · `gold` · `train_candidate` · `eval_only` · `reference`) — quyền đọc ≠ quyền train. **Đây là tên chuẩn duy nhất:** lệnh train chỉ nhận bộ có `usage` chứa `train_candidate` và **không** chứa `gold` (SOFTWARE_ARCHITECTURE §3 luật 2); không dùng cách gọi khác (vd `usage.train`) |
+| D3 Gộp train có điều kiện | **QĐ 4 (2026-10-29):** được gộp Hydro + LineVue + dataset ngoài để train model nền — lệch có chủ đích slide SL1 "Client data is never pooled" (SRS-DATA-013, thay DATA-009). README EXP train gộp ghi đủ điều kiện (a)–(f): nguồn Hydro-Québec · licence + `usage: train_candidate` từng bộ · DS-007 khi có dữ liệu (quyền QĐ 8) · LineVue **vẽ mới** theo Hydro (QĐ 10) · không gold · dataset ngoài đã chuẩn hoá. Model có Hydro giao được Kinectrics và khách khác (QĐ 161, QĐ 3, QĐ 8) |
+| D4 Ngoại lệ LineVue | **QĐ 36 → QĐ 171:** dữ liệu LineVue được dùng train / dev / test, được gửi dịch vụ AI ngoài, được lên GitHub (quyền). Ảnh LineVue **ở `data/`, ngoài git** (#533) — chỉ commit thẻ DS + sha256; đưa ảnh vào git vẫn hỏi Andy trước |
+| D5 Kho luôn mới | Mỗi khi **thêm hoặc đổi dữ liệu** của một dự án (kéo task CVAT, tệp nhãn, split, tập bàn giao dưới `projects/<project_id>/data/`) → **trong cùng lượt** sinh lại bảng dữ liệu của dự án đó + cập nhật thẻ DS; đếm vết theo lớp lỗi, không lấy số box (từ LVL #1951, CA-068). Script + kiểm bằng `check_docs` (`data_store_stale`, ALN-REF-008 BH-D7) viết ở A2 / A3 — **chưa có** (N6). `run_exp.py` hiện ghi `git_commit` / `git_dirty` nhưng **ghi đè** `RUN_INFO.json` / `runs/<mã>/` và không chặn code bẩn → sửa ở A3 (BH-P4, N7) |
+
+### 13.3 Tài liệu tham khảo + cửa vào duy nhất
+- **Cửa vào:** Andy thả **mọi thứ** (ảnh, dataset, PDF, trang web, ảnh chụp màn hình, trả lời AI) vào `_inbox/` (ngoài git) — hoặc dán vào chat + `lưu tham khảo: <chủ đề>`.
+- `start` thấy `_inbox/` có tệp → liệt kê, hỏi Andy; Andy gõ `xử lý inbox` bất cứ lúc nào. Claude phân loại rồi **làm trống** inbox:
+| Loại | Về đâu | Hồ sơ |
+|---|---|---|
+| dataset | `data/raw/<tên>/` (ngoài git) | thẻ DS |
+| tài liệu đọc thêm / học | `docs/records/references/ALN-REF-NNN/` (tệp gốc) | REF (nguồn, V1 / V2, thẻ chủ đề) |
+| lời Claude giải thích đáng giữ | — | REF gắn **V3 "Claude giải thích, chưa kiểm"** |
+| trả lời AI / dev cho một câu hỏi | `consultations/ALN-CONS-NNN/` | bảng đối chiếu CONS (§12) |
+| hình cho thí nghiệm / báo cáo | `experiments/<mã>/figs/` hoặc `reports/<mã>/figs/` | README liên kết |
+| ghi chú riêng Andy | `docs/records/Andy_Note/` | — |
+- `end` thấy `_inbox/` còn tệp → báo Andy. Phân biệt: **references** = kiến thức dùng lâu · **consultations** = hỏi để quyết một việc · **Andy_Note** = ghi chú riêng.
+
+### 13.4 Chép từ LVL + giữ checkpoint
+| Luật | Nội dung |
+|---|---|
+| K1 Chép chọn lọc theo đợt | Code LVL chép theo giai đoạn (A3: 3a → 3b), đổi namespace `lvl` → `autoline`, `project_id = autoline` (QĐ 170 câu 1, 2, 7). Mỗi tệp qua **danh sách kiểm 5 mục**: import đủ · grep `linevue` / `projects/linevue` / `LineVue_v1` / `mold` / `parents[2]` / `lvl` = 0 (trừ dòng ghi nguồn) · mặc định đúng · test xanh · 1 dòng [SO_KE_THUA.md](../records/SO_KE_THUA.md) (nguồn @ commit + sha256) |
+| K2 Không chép | `configs/projects/*.yaml` LVL làm cấu hình chạy · gold / split / nhãn v1.5 làm đáp án · script ghi cứng `projects/linevue` · QĐ / EXP / RPT cũ (chỉ trỏ link `LVL-…@lvl-v1.5-final`) |
+| K3 Kết quả kế thừa | Kết luận thí nghiệm LVL chỉ dùng khi có dòng SO_KE_THUA mục B (điều kiện + có đo lại không); không tính vào trạng thái bước `pipeline_map` khi chưa đo lại ở AutoLine |
+| K4 Checkpoint | Mỗi lượt train chỉ giữ **checkpoint cuối + checkpoint được chọn** (`runs/<mã>/`, ngoài git); ổ D trống < 50 GB → báo Andy trước khi chạy tiếp |
+
+*AIMS_MANUAL v1.4 DRAFT | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*

@@ -1,0 +1,36 @@
+# Nguồn nhập từng bộ dữ liệu / model của AutoLine (AIMS_MANUAL §6, §13.2 D1 / D2; SRS-DATA-008 / 010 / 015).
+# Mỗi dòng: nơi ở AutoLine (ngoài git) · nguồn chỉ đọc · thẻ · manifest + sha256 tổng · usage (tên chuẩn D2) · ngày nhập.
+# Dữ liệu chép (không trỏ): code đọc dữ liệu qua đây / manifest — không đường dẫn cứng sang dự án khác (SOFTWARE_ARCHITECTURE §3 luật 4).
+# Kiểm đủ khi nhập: sha256 từng tệp nguồn = đích, 0 thiếu, 0 thừa (V0 2026-10-29) + bằng chứng ghi ở từng thẻ.
+datasets:
+  - {id: ALN-DS-001, ten: andytest, path: data/raw/andytest, nguon: 'C:\Users\PC\Downloads\NewData\Andytest',
+     manifest: data/raw/andytest/manifest_sha256.json, sha256_tong: 46b376e637a7b7d21867d7b364518a6845b1fe39fc8fea316f7ab023ea773537,
+     so_tep: 43, usage: [reference], nhap: "2026-10-29"}
+  - {id: ALN-DS-002, ten: cableinspect_ad, path: data/raw/cableinspect_ad, nguon: 'D:\Auto_Label\data\raw\CableInspect-AD',
+     manifest: data/raw/cableinspect_ad/manifest_sha256.json, sha256_tong: d82d13b09106, so_tep: 4806,
+     usage: [define_class, reference], nhap: "2026-10-29", ghi_chu: "usage tạm — FID (a) gán gold / train_candidate theo tệp"}
+  - {id: ALN-DS-003, ten: linevue, path: data/raw/linevue, nguon: 'D:\LineVue_Label\data\raw\LineVue data',
+     manifest: data/raw/linevue/manifest_sha256.json, sha256_tong: 3aeea5bf7086, so_tep: 2241,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "chỉ ảnh, không nhãn v1.5 (QĐ 10)"}
+  - {id: ALN-DS-004, ten: ds005_transmission_line, path: data/raw/ds005_transmission_line, nguon: 'D:\Auto_Label\data\raw\transmission-line.v3i.coco',
+     manifest: data/raw/ds005_transmission_line/manifest_sha256.json, sha256_tong: 3f78a13d9aa4, so_tep: 1190,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "vẽ lại theo chuẩn trước khi train (SRS-DATA-007)"}
+  - {id: ALN-DS-005, ten: ds006_high_voltage_lines, path: data/raw/ds006_high_voltage_lines, nguon: 'D:\Auto_Label\data\raw\high-voltage-transmission-lines.v1i.coco',
+     manifest: data/raw/ds006_high_voltage_lines/manifest_sha256.json, sha256_tong: 92e7688b31c5, so_tep: 1283,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "vẽ lại nếu thấy vết (SRS-DATA-007)"}
+  - {id: ALN-DS-006, ten: overheat_cert, path: data/raw/overheat_cert, nguon: 'D:\LineVue_Label\runs\OVERHEAT_CERT',
+     manifest: data/raw/overheat_cert/manifest_sha256.json, sha256_tong: 2b3bd5151042, so_tep: 35,
+     usage: [reference], nhap: "2026-10-29", ghi_chu: "chỉ dòng H dùng được (QĐ 10, CT-002)"}
+chua_nhap:  # cần tải mạng hoặc chưa có trên máy (BG v1.2 §5.2)
+  - {ten: "DS-003 RF100 cable damage / DS-004 cable-damage-algo", ly_do: "không còn trên máy — tải lại Roboflow (workspace van-an-phan), so ALN-REF-004/bang_chung"}
+  - {ten: "Wire Rope Defects.v1i", ly_do: "không có trên máy — tải lại nếu Andy duyệt"}
+  - {ten: "DS-007 MPCD drone", ly_do: "không tìm thấy (OPN-05)"}
+models:
+  - {ten: sam3, path: models/sam3, nguon: 'D:\Auto_Label\models\sam3', manifest: models/sam3/manifest_sha256.json,
+     sha256_tong: 6aba9a30f447, so_tep: 23, licence: "SAM License (Meta)", nhap: "2026-10-29", ghi_chu: "OPN-04 — Andy chọn chép (tin #15 all)"}
+  - {ten: baseline_a_R0-full, path: models/baseline_a_lvl_exp056/R0-full/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R0-full\last.ckpt',
+     manifest: models/baseline_a_lvl_exp056/R0-full/manifest_sha256.json, sha256_tong: 15e600b33680, licence: "RF-DETR Apache-2.0; train trên nhãn v1.5",
+     nhap: "2026-10-29", ghi_chu: "baseline A chỉ tham chiếu (N3); khớp manifest đóng băng LVL"}
+  - {ten: baseline_a_R1-tile, path: models/baseline_a_lvl_exp056/R1-tile/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R1-tile\last.ckpt',
+     manifest: models/baseline_a_lvl_exp056/R1-tile/manifest_sha256.json, sha256_tong: 8e6c7eb94641, licence: "RF-DETR Apache-2.0; train trên nhãn v1.5",
+     nhap: "2026-10-29", ghi_chu: "baseline A chỉ tham chiếu (N3); khớp manifest đóng băng LVL"}

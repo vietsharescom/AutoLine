@@ -1,0 +1,22 @@
+# INDEX — chỉ mục hồ sơ ALN (TỰ SINH — không sửa tay)
+Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4, §9, §13). Số kế tiếp mỗi loại = số lớn nhất + 1. Cột Kết luận = sổ kết quả thí nghiệm (§13.1 E6).
+
+| Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
+|---|---|---|---|---|---|---|
+| DS | ALN-DS-001 — Andytest: 43 ảnh Andy chọn làm ứng viên corrosion (`other`) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-001_20261029_ANDYTEST_CORROSION.md](datasets/ALN-DS-001_20261029_ANDYTEST_CORROSION.md) |
+| DS | ALN-DS-002 — Hydro-Québec CableInspect-AD: chuẩn nhãn + gold chính + train chính | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md](datasets/ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md) |
+| DS | ALN-DS-003 — LineVue: ảnh khách đích (chỉ ảnh, không nhãn v1.5) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-003_20261029_LINEVUE_ANH.md](datasets/ALN-DS-003_20261029_LINEVUE_ANH.md) |
+| DS | ALN-DS-004 — DS-005 transmission-line (james-hif1g, Roboflow): dataset ngoài phụ | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-004_20261029_DS005_TRANSMISSION_LINE.md](datasets/ALN-DS-004_20261029_DS005_TRANSMISSION_LINE.md) |
+| DS | ALN-DS-005 — DS-006 high-voltage-transmission-lines (Roboflow): dataset ngoài phụ | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-005_20261029_DS006_HIGH_VOLTAGE_LINES.md](datasets/ALN-DS-005_20261029_DS006_HIGH_VOLTAGE_LINES.md) |
+| DS | ALN-DS-006 — OVERHEAT_CERT: sổ bất đồng với nhãn Hydro (chỉ phần H dùng được) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-006_20261029_OVERHEAT_CERT_SO_BAT_DONG.md](datasets/ALN-DS-006_20261029_OVERHEAT_CERT_SO_BAT_DONG.md) |
+| REF | ALN-REF-001 — Chuẩn nhãn Hydro-Québec: định nghĩa 7 lớp + mức (từ LVL-REF-007) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-001_20261029_CHUAN_NHAN_HYDRO_LVL_REF_007.md](references/ALN-REF-001_20261029_CHUAN_NHAN_HYDRO_LVL_REF_007.md) |
+| REF | ALN-REF-002 — Căn cứ pipeline "C có điều kiện" (LVL-CONS-051 DANH_GIA_PHAN_2 + LVL-DAY-20261028 §7–§8) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-002_20261029_PIPELINE_C_CO_DIEU_KIEN_LVL_CONS_051.md](references/ALN-REF-002_20261029_PIPELINE_C_CO_DIEU_KIEN_LVL_CONS_051.md) |
+| REF | ALN-REF-003 — Kế hoạch AutoLine + bàn giao + góp ý SRS / kiến trúc (LVL-RPT-040 v0.8, LVL-RPT-041) | v1.1 | DONE |  | 2026-10-29 | [ALN-REF-003_20261029_KE_HOACH_BAN_GIAO_GOP_Y_LVL_RPT_040_041.md](references/ALN-REF-003_20261029_KE_HOACH_BAN_GIAO_GOP_Y_LVL_RPT_040_041.md) |
+| REF | ALN-REF-004 — Dataset + ground truth chuẩn Hydro (LVL-RPT-037, LVL-RPT-036, thẻ LVL-DS-001…007, bằng chứng kiểm kê) | v1.4 | DONE |  | 2026-10-29 | [ALN-REF-004_20261029_DATASET_GROUND_TRUTH_LVL_RPT_036_037.md](references/ALN-REF-004_20261029_DATASET_GROUND_TRUTH_LVL_RPT_036_037.md) |
+| REF | ALN-REF-005 — Thu gọn khung video (README LVL-EXP-063, DRAFT) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-005_20261029_THU_GON_KHUNG_VIDEO_LVL_EXP_063.md](references/ALN-REF-005_20261029_THU_GON_KHUNG_VIDEO_LVL_EXP_063.md) |
+| REF | ALN-REF-006 — Bảng licence thành phần pipeline (LVL-REF-006, DRAFT) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-006_20261029_BANG_LICENCE_PIPELINE_LVL_REF_006.md](references/ALN-REF-006_20261029_BANG_LICENCE_PIPELINE_LVL_REF_006.md) |
+| REF | ALN-REF-007 — Chuẩn gán nhãn Hydro-Québec: bảng S1 nguyên văn + quy trình gold chuyên gia (bài báo CableInspect-AD, NeurIPS 2024) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md](references/ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md) |
+| REF | ALN-REF-008 — Bàn giao đầy đủ LVL → AutoLine v1.3 + bài học LVL (mã BH-…) | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-008_20261029_BAN_GIAO_VA_BAI_HOC_LVL.md](references/ALN-REF-008_20261029_BAN_GIAO_VA_BAI_HOC_LVL.md) |
+| REF | ALN-REF-009 — Bằng chứng bài học LVL (RPT-031 / 032, EXP-054 / 056) + bảng mẫu luật gán LVL-DEC-001 | v1.0 | DONE |  | 2026-10-29 | [ALN-REF-009_20261029_BANG_CHUNG_BAI_HOC_LVL_DEC_001.md](references/ALN-REF-009_20261029_BANG_CHUNG_BAI_HOC_LVL_DEC_001.md) |
+| RPT | ALN-RPT-001 — Bản đồ pipeline + kế hoạch AutoLine (tự sinh) | v1.0 | APPROVED |  | 2026-10-28 | [ALN-RPT-001_20261028_BAN_DO_PIPELINE/](reports/ALN-RPT-001_20261028_BAN_DO_PIPELINE) |
+| RPT | ALN-RPT-002 — Tự kiểm sẵn sàng AutoLine sau bàn giao: đã hiểu gì · máy có gì · lệch gì · cần ai làm gì để bắt tay làm ngay | v0.3 | DRAFT |  | 2026-10-29 | [ALN-RPT-002_20261029_TU_KIEM_SAN_SANG_AUTOLINE/](reports/ALN-RPT-002_20261029_TU_KIEM_SAN_SANG_AUTOLINE) |

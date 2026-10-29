@@ -1,0 +1,13 @@
+Thực thi SESSION START cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11. Coi mọi context summary là UNVERIFIED: đọc file thật.
+
+1. Read `PROJECT_STATUS.md` — **WORKING_ON trước tiên**; khác `(none)` → ALERT, hỏi Andy làm tiếp hay bỏ.
+2. Read ALN-SES mới nhất trong `docs/records/sessions/<tháng mới nhất>/` (phiên đầu ngày: thêm ALN-DAY hôm trước trong `docs/records/daily/<tháng>/`).
+3. `git status --short` + `git log --oneline -5`; đối chiếu PROJECT_STATUS. Lệch → ALERT + CA trong PROJECT_STATUS.
+4. `python -m pytest tests -q` (PowerShell, `$env:PYTHONIOENCODING='utf-8'`) — gồm check_docs; đỏ → ALERT.
+5. Nhắc nguồn: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; `D:\LineVue_Label` + `D:\Auto_Label` chỉ đọc, không phải nguồn yêu cầu.
+5b. `python scripts/progress.py --plan` — KẾ HOẠCH (`configs/pipeline_map.yaml` `ke_hoach`); "3 việc tiếp" đối chiếu với đây.
+6. `_inbox/` có tệp → liệt kê, hỏi Andy để xử lý theo AIMS_MANUAL §13.3 (dataset → data/raw + thẻ DS; tài liệu → REF; trả lời AI → CONS; hình → figs của thí nghiệm / báo cáo).
+7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).
+8. Báo 1 khối: SESSION START ALN [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
+
+KHÔNG: đọc .env / token · ghi ra ngoài `D:\AutoLine` · commit / push · sửa file trước khi Andy chọn việc.

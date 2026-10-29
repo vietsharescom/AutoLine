@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+.env
+
+
+# ALN (2026-10-10): du lieu / model ngoai git; ho so phien can trong git
+data/
+models/
+runs/
+_inbox/
+# tep goc nang cua the REF (PDF / hinh tai lieu nganh) — ngoai git nhu o LVL (LVL-REF-007 v0.1); sha256 ghi trong the ALN-REF
+docs/records/references/ALN-REF-001/LVL-REF-007/goc/
+# ALN-REF-007 (2026-10-29): PDF bai bao CableInspect-AD 81 MB - ngoai git; sha256 ghi trong the ALN-REF-007
+docs/records/references/ALN-REF-007/goc/

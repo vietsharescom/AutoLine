@@ -1,0 +1,66 @@
+# SO_KE_THUA — sổ kế thừa từ LineVue_Label (LVL): code / công cụ đã chép + kết quả được dùng lại
+Quy tắc: docs/iso/AIMS_MANUAL.md §13.4 (QĐ 170 câu 1). LVL chỉ đọc, đóng băng 2026-10-28 (tag `lvl-v1.5-final` = `3c4bd57`; HEAD lúc chép `624e6c7`). Hồ sơ LVL chỉ **trỏ link** `LVL-…@lvl-v1.5-final`, không chép.
+**Phạm vi đóng băng LVL (đính chính 2026-10-29, LVL #2264):** bất biến = **dữ liệu + checkpoint** trong manifest đóng băng (11.940 tệp: `data/raw/LineVue data` · `data/clean` · `projects/linevue` · 2 checkpoint baseline R0-full / R1-tile; sha256 tổng `b83a6d90…`, LVL-RPT-041) + **code ở tag** `lvl-v1.5-final` (`3c4bd57`). **Tài liệu LVL vẫn đổi sau đóng băng** — phiên Claude LVL ghi hồ sơ bàn giao theo QĐ 172 / 173 (commit `e255d77` + nguồn mới 29/10 chưa commit); không làm việc mới cho LVL. Khi trích hồ sơ LVL: ghi commit / sha256 của bản đã đọc, không chỉ "LVL đóng băng".
+**Mốc test LVL lúc bàn giao (V0 2026-10-29, `python -m pytest tests -q` ở `D:\LineVue_Label`):** **625 passed + 2 skipped** — 2 skip vì không còn dữ liệu Hydro tại chỗ sau dọn ổ 28/10 (`tests/test_lvl_gold.py:178` G-579 · `tests/test_lvl_split.py:308` LVL-DS-001). Hồ sơ LVL cũ ghi "626 test" — không dùng con số gộp này; ghi rõ passed / skipped + lý do skip. Test LVL xanh **không** chứng minh AutoLine tương đương — phải chạy test + chạy thật ở AutoLine (A3 / A6).
+**Danh sách kiểm 5 mục** (mỗi tệp code chép): (1) import đủ · (2) grep `linevue` / `projects/linevue` / `LineVue_v1` / `mold` / `parents[2]` / `lvl` = 0 (trừ dòng ghi nguồn) · (3) mặc định đúng AutoLine · (4) test xanh · (5) dòng ở đây (+ COPY_MANIFEST nếu là nguồn đầu vào).
+
+## A. Code / công cụ đã chép
+| Tệp AutoLine | Nguồn LVL (commit cuối chạm tệp) | sha256 nguồn | Sửa khi chép | 5 mục | Ngày · đợt |
+|---|---|---|---|---|---|
+| `scripts/progress.py` | `D:\LineVue_Label\scripts\progress.py` @ `f60aaee` | `25314ac037de659e3c942e6a23f1de3428306f0fa4bab0f532752dfe7de0543e` | `LVL-` → `ALN-` (glob EXP / FID), RPT-018 → ALN-RPT-001, tiêu đề HTML, bỏ câu riêng Hydro / LineVue; logic giữ nguyên | (1) ✅ (2) ✅ còn 2 chữ "LVL" ở docstring ghi nguồn (3) ✅ (4) ✅ `test_progress` (5) ✅ | 2026-10-28 · A1 |
+| `tests/test_progress.py` | `D:\LineVue_Label\tests\test_progress.py` @ `f60aaee` | `707b21331b75a6d60f775508511db0afd89a912aa2c5b675b55279a156eb42c6` | `LVL-EXP-099` → `ALN-EXP-099`, RPT-018 → RPT-001 | ✅ | 2026-10-28 · A1 |
+| `configs/pipeline_map.yaml` | cấu trúc của `D:\LineVue_Label\configs\pipeline_map.yaml` | — (viết mới, chỉ giữ khoá `tang` / `buoc` / `ke_hoach`) | nội dung mới: 10 bước slide James + kế hoạch A1–A7, N1 / N2 | ✅ | 2026-10-28 · A1 |
+
+Khung ISO (CLAUDE.md, AIMS_MANUAL, check_docs, hook_guard, session_digest, run_exp, start / note / end, 5 mẫu) **không chép từ LVL** mà tạo từ `D:\ISO\ISO_lean_template` (`sync_template.py new … --code ALN --name AutoLine`, 2026-10-28) rồi bổ sung — thay đổi ghi ở CHANGELOG.
+
+## C. Hồ sơ LVL chép làm căn cứ (không phải code, không phải kết quả)
+Chép nguyên byte 2026-10-29 theo `DANH_SACH_CHUYEN_SANG_AUTOLINE_20261029.md` (ALN-REF-003); LVL HEAD `624e6c7` + sửa chưa commit — sha256 từng tệp ghi trong thẻ REF, khớp nguồn (V0).
+| Thẻ | Nội dung | Trạng thái gốc |
+|---|---|---|
+| [ALN-REF-001](references/ALN-REF-001_20261029_CHUAN_NHAN_HYDRO_LVL_REF_007.md) | LVL-REF-007 — định nghĩa 7 lớp + mức Hydro (căn cứ QĐ 166) | v0.3 |
+| [ALN-REF-002](references/ALN-REF-002_20261029_PIPELINE_C_CO_DIEU_KIEN_LVL_CONS_051.md) | LVL-CONS-051 DANH_GIA_PHAN_2 + LVL-DAY-20261028 (§7–§8 thiết kế phân xử) — căn cứ QĐ 5 | Andy duyệt #2238 |
+| [ALN-REF-003](references/ALN-REF-003_20261029_KE_HOACH_BAN_GIAO_GOP_Y_LVL_RPT_040_041.md) | LVL-RPT-040 v0.8 · RPT-041 · 2 góp ý · danh sách chuyển | APPROVED / bàn giao |
+| [ALN-REF-004](references/ALN-REF-004_20261029_DATASET_GROUND_TRUTH_LVL_RPT_036_037.md) | LVL-RPT-037 · RPT-036 · thẻ DS-001…007 · bằng chứng kiểm kê | **DRAFT** (RPT-036 / 037) |
+| [ALN-REF-005](references/ALN-REF-005_20261029_THU_GON_KHUNG_VIDEO_LVL_EXP_063.md) | README LVL-EXP-063 | **DRAFT**, chưa chạy |
+| [ALN-REF-006](references/ALN-REF-006_20261029_BANG_LICENCE_PIPELINE_LVL_REF_006.md) | LVL-REF-006 bảng licence | **DRAFT** |
+| [ALN-REF-008](references/ALN-REF-008_20261029_BAN_GIAO_VA_BAI_HOC_LVL.md) | BAN_GIAO_DAY_DU_AUTOLINE **v1.3** (+ docx) — kế hoạch A1 → A7 + F0, §11b gỡ ràng buộc (đính chính CA-075), §11c bài học mã BH-… | **DRAFT** (v1.3) — chép 2026-10-29 |
+| [ALN-REF-009](references/ALN-REF-009_20261029_BANG_CHUNG_BAI_HOC_LVL_DEC_001.md) | README LVL-RPT-031 / 032, LVL-EXP-054 / 056 (bằng chứng §11b) + **LVL-DEC-001** bảng mẫu luật gán | RPT-031 APPROVED · EXP-054 / 056 APPROVED · DEC-001 — chép 2026-10-29 |
+**Chưa lấy (chờ):** ~~`runs/OVERHEAT_CERT/`~~ → **đã nhập 2026-10-29 = ALN-DS-006** (chỉ phần H dùng — QĐ 10) · `source/20260916_james_scope/` → Andy quyết (OPN-08). **Chỉ trỏ link, không chép:** LVL-RPT-038 / 039, CONS-050 / 052 / 053, RPT-035, nguyên văn CONS-051, REF-004 / 005, EXP / RPT / FID v1.5 (DANH_SACH §4).
+
+## A3. Kế hoạch chép code (theo [ALN-RPT-002](reports/ALN-RPT-002_20261029_TU_KIEM_SAN_SANG_AUTOLINE/README.md) Phụ lục LVL **PL-A** — phiên Claude LVL, V0 phân tích import `ast` @`b6a3b8c`; đợt = đề xuất, Andy duyệt Y-04)
+Nguồn đọc: `D:\LineVue_Label\src\lvl\` (48 module, chỉ đọc). Mỗi tệp khi chép: danh sách kiểm 5 mục (trên) + cột CT-004 + một dòng ở mục A. Chi tiết phụ thuộc / test / chuỗi cứng từng module: **PL-A** (không chép lại ở đây).
+| Đợt | Giai đoạn | Module | Lưu ý bắt buộc khi chép (PL-A) |
+|---|---|---|---|
+| **3a** | A3 (song song F0) | `geometry` `masks` `score` `data` `manifest` `prep` `fuse` `provenance` `monitor` | `score`: IoU thành **tham số**, mặc định 0,5 theo E10 (ALN-REF-008 BH-M3) · `data`: khoá nhóm (cáp, mã vết) gộp 2 mặt (CT-005) · `provenance`: thêm trường `licence` (SRS-DATA-015) |
+| **3b** | A3 (sau FID a) | `project` `store` `gold` `split` `split_audit` `score_mask` `decide` | `split`: khoá (cáp, mã vết) + vùng đệm theo FID (a) · 2 test LVL skip khi thiếu Hydro (`test_lvl_gold.py:178`, `test_lvl_split.py:308`) — nay Hydro đã nhập (ALN-DS-002) |
+| **3c** | A5 | `anchors` `class_card` `cvat_client` `stage1` `vlm_run` `sam3_run` `sam3_mode` `qwen_verify` `region` `rfdetr_tiles` `gpt_region` `stage0` `region_score` (nếu cần) + phần lấy từ `stage0_e2e` | `cvat_client`: chỉ đọc `ALN_CVAT_*` — **không** dự phòng `LVL_CVAT_*` (QĐ 13, CVAT riêng) + viết test · `stage1`: `lvl_checklist` → `aln_checklist` · `vlm_run`: bỏ `parents[2]` · `sam3_run`: đường dẫn model `models/sam3` (ALN data_sources) · **`stage0_e2e` không chép nguyên** — chỉ `rank_by_score` + `score_at_k` **bỏ mặc định `exclude_class="mold"`** (dòng 313); `rfdetr_tiles` import `stage0_e2e` → tách hàm trước |
+| **3d** | A6 | `stage2` `stage2_rfdetr` `stage2_rfdetr_tile` `stage2_models` (phần RF-DETR) `batch_select` `data_roles` `promotion` · `pipeline` **viết lại** theo FID (e)(f) | `promotion`: giữ / bỏ trên **test** + sổ lượt đọc · `batch_select`: test đơn vị đếm (BH-D6) |
+| **không chép** | — | `linevue_models` `linevue_source` `hydro_gold` `hydro_sim` `bench` `figs` `stored` `label_audit` `audit` `anomaly_region` | gắn v1.5 / LVL / công cụ cũ — viết mới khi cần (FID) |
+Test (PL-A H-02): giữ test module chép (`test_lvl_X.py` → `test_X.py`); viết lại test dùng v1.5 (`test_lvl_pipeline_linevue`, `test_lvl_linevue_*`, `test_lvl_round2`, `test_lvl_score033`, `test_lvl_label_audit`, `linevue_cable_mask_scope`); bỏ test module không chép; test có đọc `projects/linevue/…` không → **chưa kiểm**, grep khi chép.
+
+## B. Kết quả LVL được dùng lại (chưa có)
+Kết quả thí nghiệm LVL chỉ được dùng ở AutoLine khi ghi một dòng ở đây: mã `LVL-EXP-…@lvl-v1.5-final` · kết luận dùng · điều kiện (dữ liệu / nhãn / split có còn hợp lệ theo chuẩn Hydro không) · có phải đo lại ở AutoLine không.
+| Mã LVL | Kết luận được dùng | Điều kiện / giới hạn | Đo lại ở AutoLine? |
+|---|---|---|---|
+| LVL-EXP-056@lvl-v1.5-final (checkpoint R1-tile / R0-full `last.ckpt`, manifest đóng băng) + LVL-RPT-034 | **Baseline A** — RF-DETR Small LineVue: R@10 **0,52** · P **0,59** trên VALID v1.5; ~4 nháp sai / ảnh | train + chấm trên **nhãn v1.5 chuẩn Andy (sai — QĐ 10)** → số chỉ tham chiếu; quyền dùng checkpoint: QĐ 8 | **Có** — N3, trên bộ kiểm LineVue vẽ mới (SRS-S1-004) |
+| LVL-CONS-051 Phần 1 (tóm SRS §1) | Zero-shot Qwen F1 **0,07–0,09** → FAIL cổng "Good enough?" | thước v1.5 | **Có** — SRS-P1-006 (zero-shot vẫn chạy thật ở cold start) |
+| LVL-EXP-052@lvl-v1.5-final | Gọi tên bằng ảnh mẫu: top-1 **0,427** ≈ RF-DETR → dừng đầu tư (LVL QĐ 157) | nhãn v1.5 | **Không** — SRS-S1-005 dùng danh sách tên cố định |
+| LVL-RPT-034 | Xếp hạng nháp: 88 % ảnh có nháp, chỉ 31 % vết trong top-10 | nhãn v1.5 | **Có** — SRS-S1-006 (luật thắng ghi trước) |
+| LVL-RPT-037 §2.3 luật 6 | Model train trên Hydro chạy LineVue → **125 / 137 box ngoài cáp** (lệch miền) | V0 trên ảnh LineVue | lý do cần bộ kiểm LineVue riêng (QĐ 10) + cổng LineVue (S1-003); đo lại khi có model nền |
+| LVL-RPT-037 §7.1 | LineVue **75 %** cặp khung liền kề gần trùng (dhash ≤ 6 cả khung, V2 — có thể đếm dư do khung robot); Hydro 12–17 khung / vết | ảnh, không phụ thuộc nhãn | **Có** — N1 / SRS-DATA-005 (EXP thu gọn khung) |
+| LVL-DAY-20261028 (bản thử chuẩn hoá 18 / 20 ảnh) | Sợi Hydro **36–38 px** · LineVue **72–78 px** | mẫu nhỏ | **Có** — khi dựng chuẩn hoá S1–S5 (SRS-DATA-006 / 007) |
+| LVL-DEC-001 §3 | Bảng mẫu cách chuyên gia Hydro vẽ (box theo lớp × mức, đơn vị sợi) | V0 trên nhãn Hydro (40 khung / cáp, seed 0) | dùng làm **bảng mẫu** luật gán (QĐ 9, SRS-DATA-002); đo lại nếu đổi phiên bản dữ liệu Hydro |
+| LVL-EXP-056@lvl lượt **chính thức** §4g (85 ảnh / 566 vết; ALN-REF-009) | RF-DETR **cả ảnh = ô dải cáp** (R@10 0,52 = 0,52 VALID; GT3 0,52 > 0,45); thêm nhãn 45 → 85 ảnh là đòn bẩy (cả ảnh 0,08 → 0,52) — **không** dùng §4a bản thử làm kết luận | nhãn v1.5 (QĐ 10 / 12); GT3 rò 9 / 13 video | **Có** — SRS-S1-008 (EXP cả ảnh vs ô trên bộ kiểm mới) |
+| LVL-EXP-054@lvl (APPROVED, có §4–§5; ALN-REF-009) | prompt trung tính; GPT chia đoạn R 0,24 → 0,38 nhưng FP × 4 → INCONCLUSIVE; Qwen kiểm lần hai dừng nhánh | thước v1.5 (VALID / GT3) | **Có** — SRS-CS-004 prompt (luật), số phải đo lại |
+| LVL-RPT-031 §4.1 / §4.2 (APPROVED; ALN-REF-009) | 7 luật đo lường giữ · 6 "không phải giới hạn thật" (khung cắt dải 0 / 254 vết ngoài · NMS · Qwen NF4 −0,03 · trần token) | V0 trên GT3 v1.3 | **Không** cho luật (→ AIMS E11) · số phải đo lại nếu dùng |
+| LVL-EXP-037 / 038 / 053 / 054 (P1-004) · EXP-002 (P1-005) | GPT ~50 ảnh LineVue + gold dev50; Qwen 4B ~51 s / lượt, đỉnh 5.776 MB (CA-012) — **chưa có benchmark tốc độ / VRAM chuẩn** (EXP-061 DRAFT) | thước v1.5 | **Có** — SRS-P1-004 / 005 (M4) |
+| LVL D9 chạy thử (LVL-RPT-034) | Pipeline LVL: ~4,5 giây / ảnh, VRAM ~1,3 GB (RF-DETR + SAM 3, 5 ảnh) | máy desktop LVL; không gồm Qwen | tham chiếu cho NFR tốc độ; Qwen đo riêng (SRS-P1-005) |
+
+## D. Bài học sai sót LVL áp cho AutoLine (rà soát G, LVL #2281)
+| CA LVL | Chuyện gì | Luật ở AutoLine |
+|---|---|---|
+| CA-035 | Báo "pipeline nối toàn bộ hệ thống — ĐẠT" khi pipeline **chưa từng gọi model thật** (đọc dự đoán đã lưu) | Không claim "chạy được / nối thông" nếu chưa có **V0 từ lệnh chạy thật** (log, số ảnh, model đã nạp); suy luận chạy ngoài pipeline phải ghi rõ "ngoài pipeline" |
+| CA-067 | Đổi danh sách lớp **sau khi** đã cho vẽ → bắt vẽ lại; ước "30–45 phút" thực tế ~4 giờ | **Chốt ontology (QĐ 9 + ALN-REF-007) trước mọi task vẽ**; không ước ngày / giờ cho việc của Andy, nếu buộc ước thì nhân ×3 và ghi V3 |
+| CA-074 | Dọn ổ trước khi nhập dữ liệu → DS-003 / 004 mất khỏi máy | **"Nhập trước, xoá sau"** (SRS R-P05, AIMS §13.2 D1); `D:\Auto_Label` cấm ghi / xoá |
+| (QĐ 10) | Nhãn LineVue v1.5 theo chuẩn riêng (mold / shadow) làm sai mọi số đo | **Chỉ Hydro làm chuẩn**; không dùng nhãn v1.5 làm đáp án / train / điểm xuất phát |
+

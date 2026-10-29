@@ -1,0 +1,57 @@
+<title>AutoLine Pipeline Map</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f7f5;--panel:#ffffff;--fg:#1d2420;--muted:#5d6a63;--line:#d9dfdb;--accent:#2f6f5e;
+--ok:#2e7d4f;--ok-bg:#e3f2e8;--part:#9a6a00;--part-bg:#fbf0d6;--no:#a33a32;--no-bg:#f8e1df;
+--body:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--panel:#1a211e;--fg:#e4ebe7;--muted:#9aa8a0;
+--line:#2c3631;--accent:#7cc4ad;--ok:#7fd3a0;--ok-bg:#1f3a2a;--part:#e6c070;--part-bg:#3a3018;--no:#f0958c;--no-bg:#3d2220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--panel:#1a211e;--fg:#e4ebe7;--muted:#9aa8a0;--line:#2c3631;--accent:#7cc4ad;
+--ok:#7fd3a0;--ok-bg:#1f3a2a;--part:#e6c070;--part-bg:#3a3018;--no:#f0958c;--no-bg:#3d2220;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.15rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}.code{font-family:var(--mono);font-size:.82rem}
+.tiles{display:flex;flex-wrap:wrap;gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+padding:12px 16px;min-width:150px;flex:1}.tile b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:.8rem;letter-spacing:.02em}
+section{display:grid;gap:10px}.counts{color:var(--muted);font-size:.85rem}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-top:1px solid var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}
+td.step{font-weight:600;min-width:170px}.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)}.mot_phan{color:var(--part);background:var(--part-bg)}.chua{color:var(--no);background:var(--no-bg)}
+tr.chua td.step{box-shadow:inset 3px 0 0 var(--no)}tr.mot_phan td.step{box-shadow:inset 3px 0 0 var(--part)}tr.ok td.step{box-shadow:inset 3px 0 0 var(--ok)}
+.exp{margin:0 0 6px}.exp:last-child{margin:0}.st{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.note{color:var(--muted)}footer{color:var(--muted);font-size:.8rem}
+a:focus-visible{outline:2px solid var(--accent)}
+</style>
+<div class="wrap"><header><h1>Bản đồ pipeline AutoLine</h1>
+<p class="sub">Sinh tự động từ README thí nghiệm / FID trong repo (scripts/progress.py) — dữ liệu đến . </p></header>
+<div class="tiles"><div class="tile"><b>0 / 0</b><span>FID APPROVED</span></div><div class="tile"><b>0</b><span>thí nghiệm DONE</span></div><div class="tile"><b>0</b><span>đang chạy (APPROVED)</span></div><div class="tile"><b>0</b><span>DRAFT chưa chạy</span></div></div>
+<section><h2>Kế hoạch — việc tiếp</h2><div class="counts">cập nhật 2026-10-29 · ▶ 1 đang làm · ⏭ 0 làm tiếp · ⏳ 0 chờ Andy · … 9 sau · ✅ 0 xong</div><div class="tbl"><table><thead><tr><th>#</th><th>Việc</th><th>Trạng thái</th><th>Ai</th><th>Bước tiếp theo / điều kiện</th><th>Liên quan</th></tr></thead><tbody>
+<tr class="mot_phan"><td class="code">A1</td><td class="step">Dựng repo AutoLine từ ISO_lean_template + bổ sung chọn lọc từ LVL</td><td><span class="pill mot_phan">▶ đang làm</span></td><td>Claude</td><td class="note">cổng: check_docs 0 + toàn bộ test xanh → báo Andy → commit đầu (Andy quyết)</td><td>—</td></tr>
+<tr class=""><td class="code">A2</td><td class="step">Kiểm kê + quyền + nhập kho dữ liệu (LVL-RPT-041 §4)</td><td><span class="pill ">… sau</span></td><td>Claude, Andy duyệt từng nguồn</td><td class="note">sau A1; thẻ ALN-DS mới có Dự án + vai trò; manifest sha256 có usage; nguồn + quyền theo bảng dataset + bảng quyền theo tài sản SRS-DATA-010 / 015 (gồm Wire Rope — không có trên máy, tải lại nếu Andy duyệt)</td><td>—</td></tr>
+<tr class=""><td class="code">A3</td><td class="step">Chép code 3a (geometry masks score data manifest prep fuse provenance monitor) → 3b (project store gold split split_audit score_mask decide)</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau A2; mỗi đợt danh sách kiểm 5 mục (AIMS §13.4) + SO_KE_THUA</td><td>—</td></tr>
+<tr class=""><td class="code">A4</td><td class="step">Bộ lớp Hydro → autoline.project.yaml + bảng đối chiếu cấu hình 3 nhóm</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau A3; 2 điểm QĐ 164 đã chốt (QĐ 2): 7 nhãn gốc chuyên gia Hydro, other không tính chỉ số chính</td><td>—</td></tr>
+<tr class=""><td class="code">A5</td><td class="step">Stage 0 / 1 + nguồn model SAM 3</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau A4; Andy chốt OPN-04</td><td>—</td></tr>
+<tr class=""><td class="code">A6</td><td class="step">Stage 2 + pipeline + chạy thử thật so với LVL</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau A5</td><td>—</td></tr>
+<tr class=""><td class="code">A7</td><td class="step">GitHub private vietsharescom/AutoLine</td><td><span class="pill ">… sau</span></td><td>Andy confirm</td><td class="note">sau A6</td><td>—</td></tr>
+<tr class=""><td class="code">N1</td><td class="step">Thu gọn khung video (làm lại LVL-EXP-063 ở AutoLine)</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau A3–A4; README EXP Andy duyệt</td><td>—</td></tr>
+<tr class=""><td class="code">N2</td><td class="step">Vẽ MỚI bộ kiểm LineVue theo chuẩn Hydro (ảnh chọn sau N1) + chia lại gold Hydro theo vết (CT-005) → khoá sha256 (SRS-DATA-012, QĐ 10)</td><td><span class="pill ">… sau</span></td><td>Andy</td><td class="note">sau N1; luật gán = bảng S1 Hydro + bảng mẫu, không luật quá nhẹ riêng (QĐ 9, OPN-06 đóng)</td><td>—</td></tr>
+<tr class=""><td class="code">N3</td><td class="step">QĐ 5: đo lại A (RF-DETR v1.5 — train trên nhãn chuẩn Andy, chỉ baseline tham chiếu) + zero-shot Qwen / GPT trên bộ kiểm LineVue vẽ mới (QĐ 10) → thí nghiệm phân xử vẽ tay / A / C → P7</td><td><span class="pill ">… sau</span></td><td>Claude</td><td class="note">sau N2 + A5; README EXP phân xử (luật thắng ghi trước, Andy duyệt) — thiết kế ALN-REF-002</td><td>—</td></tr>
+</tbody></table></div></section>
+<section><h2>AutoLine — vòng tự gán nhãn (slide James 09/10) · project_id autoline (LineVue, chuẩn Hydro)</h2><div class="counts">✅ 0 đã làm · ⚠️ 0 một phần · ❌ 10 chưa làm</div><div class="tbl"><table><thead><tr><th>Bước</th><th>Trạng thái</th><th>FID</th><th>Thí nghiệm — số chính</th><th>Còn thiếu</th></tr></thead><tbody>
+<tr class="chua"><td class="step">0. Kho dữ liệu + manifest (nhập từng nguồn)</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A2 — SRS-DATA-008; gộp train có điều kiện (SRS-DATA-013, QĐ 4)</td></tr>
+<tr class="chua"><td class="step">1. Define class (7 lớp Hydro + other)</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)</td></tr>
+<tr class="chua"><td class="step">2. Gold set + split theo vết</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012</td></tr>
+<tr class="chua"><td class="step">Thu gọn khung video</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005</td></tr>
+<tr class="chua"><td class="step">3. VLM tìm vật (Qwen local / GPT khi được phép)</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A5 — SRS-CS-004</td></tr>
+<tr class="chua"><td class="step">4. SAM 3 mask → OBB</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A5 — SRS-CS-005; nguồn model chờ OPN-04</td></tr>
+<tr class="chua"><td class="step">5. Good enough? (chấm trên gold)</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A3 chép score / decide — SRS-CS-006</td></tr>
+<tr class="chua"><td class="step">Stage 1 nháp → người sửa CVAT</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A5 — SRS-S1-001 / 002</td></tr>
+<tr class="chua"><td class="step">Stage 2 model pre-label + retrain</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A6 — SRS-S2-001…004</td></tr>
+<tr class="chua"><td class="step">Pipeline một người dùng (Phase 1)</td><td><span class="pill chua">❌ chưa làm</span></td><td>—</td><td>—</td><td class="note">A6 — SRS-P1-001…003; chạy thử thật so với LVL</td></tr>
+</tbody></table></div></section>
+<footer>Nguồn: configs/pipeline_map.yaml (trạng thái bước + ghi chú) + README từng EXP / FID (phiên bản, trạng thái, số chính). Không sửa trang này bằng tay — chạy lại scripts/progress.py.</footer></div>
