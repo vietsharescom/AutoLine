@@ -13,6 +13,7 @@ Pipeline tự gán nhãn lỗi dây cáp điện cao thế theo 3 slide James (c
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 56 | "ALN-FID-000" + "commit" (Tin #87) — viết FID-000 thước đo (DRAFT, Andy duyệt ngưỡng) rồi commit | 2026-10-29 | XONG — [ALN-FID-000](docs/features/ALN-FID-000_20261029_THUOC_DO.md) v0.1 DRAFT (6 câu hỏi §6 chờ Andy) + commit |
 | 54 | "Andy_Note ANDY GHI NOTE HAY TƯ VẤN từ bên ngoài tạm thời và sẽ xoá. claude xem nên copy lưu làm báo cáo riêng" (Tin #83) | 2026-10-29 | XONG — [ALN-CONS-001](docs/records/consultations/ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md): 5 bản nguyên byte (git `0fd34f0` / `cefca98` + đĩa) + bảng đối chiếu; RPT-004 §0b trỏ CONS-001; GROK / PILOT rỗng; chưa commit |
 | 55 | "ok duyệt README EXP-000 v0.2" (Tin #84) → APPROVED → viết `eda0.py` → thử khô 20 ảnh → chạy | 2026-10-29 | XONG — EXP-000 **v1.0 DONE, ĐẠT** (T1 12 / 12 · T2 ngưỡng 30 / 107 cụm · T5 INCONCLUSIVE → FID-003 · T6 LineVue V3); cổng E2 1 / 8; chưa commit (`git_dirty` lúc chạy) |
 | 52 | "đọc PL-E.9 ALN-RPT-002, sửa README EXP-000" (Tin #82, dán tin LVL) | 2026-10-29 | XONG — README EXP-000 **v0.2** + config theo R1–R8 (R1 kiểm lại V0 khớp LVL; R7 phần `boxes_qwen.json` không làm — luật 4 / G7); 34 test xanh; chờ Andy duyệt (#51) |

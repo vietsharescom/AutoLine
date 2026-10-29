@@ -19,7 +19,7 @@ tang:
          thieu: "A5 — SRS-CS-004"}
       - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
-      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [], exp: [], trang_thai: chua,
+      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000], exp: [], trang_thai: chua,
          thieu: "A3 chép score / decide — SRS-CS-006"}
       - {id: a_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-S1-001 / 002"}

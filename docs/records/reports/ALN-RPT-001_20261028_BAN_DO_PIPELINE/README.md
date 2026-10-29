@@ -8,7 +8,7 @@ Trang **sống**: khối giữa hai dấu AUTO do `python scripts/progress.py` s
 <!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->
 
 ### Tổng (tự đếm từ README — đến 2026-10-29)
-Hồ sơ tìm thấy: **0 FID** (`docs/features/ALN-FID-*.md`) · **1 EXP** (`experiments/ALN-EXP-*/README.md`). FID: **0 / 0 APPROVED** · EXP: **1 DONE** · 0 APPROVED (đang chạy) · 0 DRAFT · 0 SUPERSEDED. **APPROVED = được bắt đầu; nghiệm thu = DONE** (cổng epic chỉ tính DONE).
+Hồ sơ tìm thấy: **1 FID** (`docs/features/ALN-FID-*.md`) · **1 EXP** (`experiments/ALN-EXP-*/README.md`). FID: **0 / 1 APPROVED** · EXP: **1 DONE** · 0 APPROVED (đang chạy) · 0 DRAFT · 0 SUPERSEDED. **APPROVED = được bắt đầu; nghiệm thu = DONE** (cổng epic chỉ tính DONE).
 
 ### Tiến độ Phase → Epic → Cổng (configs/pipeline_map.yaml `phases` / `epics`; cổng tự đánh giá từ repo)
 Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · làm song song được, nhưng chưa qua cổng thì không tính sang phase sau.
@@ -17,7 +17,7 @@ Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · l
 |---|---|---|---|---|
 | **P0** Chuẩn bị — nền ISO + kho dữ liệu — ✅ QUA | **E0** Nền tảng + nhận bàn giao | 4 / 4 | ✅ XONG | — |
 |  | **E1** Kho dữ liệu + độc lập khỏi LVL | 4 / 4 | ✅ XONG | — |
-| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Thước đo + gold (đường găng) | 1 / 8 | ▶ một phần | ❌ FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE — Andy duyệt ngưỡng) (FID-000 chưa có tệp)<br>❌ FID-001 chia gold Hydro DONE (holdout khoá trước + k-fold — QĐ 15) (FID-001 chưa có tệp)<br>❌ holdout Hydro khoá (tệp khoá sha256) (projects/autoline/gold/holdout_hydro_lock.json)<br>❌ EXP-001 thu gọn khung DONE (phủ vết ≥ 99 % / 100 %, giảm khung ≥ 50 %) (EXP-001 chưa có tệp)<br>❌ FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) (FID-002 chưa có tệp)<br>❌ holdout + bộ kiểm LineVue khoá (tệp khoá sha256) (projects/autoline/gold/holdout_linevue_lock.json)<br>❌ mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù) (projects/autoline/reports/moc_gio_ve_tay.json) |
+| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Thước đo + gold (đường găng) | 1 / 8 | ▶ một phần | ❌ FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE — Andy duyệt ngưỡng) (FID-000 v0.1 DRAFT)<br>❌ FID-001 chia gold Hydro DONE (holdout khoá trước + k-fold — QĐ 15) (FID-001 chưa có tệp)<br>❌ holdout Hydro khoá (tệp khoá sha256) (projects/autoline/gold/holdout_hydro_lock.json)<br>❌ EXP-001 thu gọn khung DONE (phủ vết ≥ 99 % / 100 %, giảm khung ≥ 50 %) (EXP-001 chưa có tệp)<br>❌ FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) (FID-002 chưa có tệp)<br>❌ holdout + bộ kiểm LineVue khoá (tệp khoá sha256) (projects/autoline/gold/holdout_linevue_lock.json)<br>❌ mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù) (projects/autoline/reports/moc_gio_ve_tay.json) |
 |  | **E3** Chuẩn hoá ảnh + thu gọn khung (code) | 0 / 1 | … chưa | ❌ FID-003 chuẩn hoá S1–S5 + dải xanh + thu gọn khung DONE (sợi ≈ 75 px tạm — QĐ 14) (FID-003 chưa có tệp) |
 |  | **E4** Code nền + bộ lớp (chép LVL theo nhu cầu, danh mục PL-A) | 0 / 4 | … chưa | ❌ FID-005 đợt 3a DONE (5 mục / tệp, grep tên cũ = 0, run_exp không ghi đè) (FID-005 chưa có tệp)<br>❌ FID-006 đợt 3b DONE (khoá gold + split_audit) (FID-006 chưa có tệp)<br>❌ FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067) (FID-007 chưa có tệp)<br>❌ A3 + A4 xong (ke_hoach A4: sau) |
 |  | **E5** Cold start / Stage 0 + lớp mới | 0 / 5 | … chưa | ❌ FID-008 Stage 0 DONE (chạy thật V0 — BH-P1) (FID-008 chưa có tệp)<br>❌ EXP-003 benchmark Qwen DONE (giây / ảnh, VRAM — GPU rảnh khi Andy vẽ) (EXP-003 chưa có tệp)<br>❌ EXP-004 lát mỏng: baseline A + zero-shot + cổng Good enough? DONE (30–50 ảnh bộ kiểm đầu) (EXP-004 chưa có tệp)<br>❌ EXP-009 lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) DONE — slide 1 (EXP-009 chưa có tệp)<br>❌ ACC-04 (a) cổng đúng nhánh + (b) báo chất lượng nháp theo lớp — Andy đọc kết luận (chờ người xác nhận) |
@@ -53,7 +53,7 @@ Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · l
 | Thu gọn khung video | ❌ | — | — | N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005 |
 | 3. VLM tìm vật (Qwen local / GPT khi được phép) | ❌ | — | — | A5 — SRS-CS-004 |
 | 4. SAM 3 mask → OBB | ❌ | — | — | A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng) |
-| 5. Good enough? (chấm trên gold) | ❌ | — | — | A3 chép score / decide — SRS-CS-006 |
+| 5. Good enough? (chấm trên gold) | ❌ | FID-000 v0.1 DRAFT | — | A3 chép score / decide — SRS-CS-006 |
 | Stage 1 nháp → người sửa CVAT | ❌ | — | — | A5 — SRS-S1-001 / 002 |
 | Stage 2 model pre-label + retrain | ❌ | — | — | A6 — SRS-S2-001…004 |
 | Pipeline một người dùng (Phase 1) | ❌ | — | — | A6 — SRS-P1-001…003; chạy thử thật so với LVL |

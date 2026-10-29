@@ -3,6 +3,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 
 | Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
 |---|---|---|---|---|---|---|
+| FID | ALN-FID-000 — Thước đo AutoLine: ghép · IoU · đơn vị đếm · R@K · KTC · Good enough · 3 trạng thái | v0.1 | DRAFT |  | 2026-10-29 | [ALN-FID-000_20261029_THUOC_DO.md](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) |
 | SES | ALN-SES-20261029-01 — Phiên AutoLine 2026-10-29: nhận bàn giao LVL → P0 qua → bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-SES-20261029-01.md](sessions/2026-10/ALN-SES-20261029-01.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | CONS | ALN-CONS-001 — Phản biện kế hoạch AutoLine v0.1 (bản phản biện "linevue" + đánh giá GPT) → kế hoạch v0.2 | v1.0 | DONE |  | 2026-10-29 | [ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md](consultations/ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md) |
