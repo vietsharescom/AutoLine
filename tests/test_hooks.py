@@ -90,6 +90,25 @@ def test_guard_blocks_shell_writes_to_readonly_projects():       # canary QĐ 17
         assert guard.check_readonly(cmd)[0] == 0, cmd
 
 
+def test_guard_path_junction_and_dotdot(tmp_path):                # GPT R4 (tin #50): `..` + junction / symlink thoát ra phải bị chặn
+    import pytest
+    root, out = tmp_path / "root", tmp_path / "ngoai"
+    root.mkdir()
+    out.mkdir()
+    assert guard.inside(str(root / "a" / ".." / ".." / "ngoai" / "x.txt"), root) is False
+    link = root / "lien_ket"
+    try:
+        import _winapi
+        _winapi.CreateJunction(str(out), str(link))
+    except (ImportError, OSError):
+        try:
+            link.symlink_to(out, target_is_directory=True)
+        except OSError:
+            pytest.skip("không tạo được junction / symlink trên máy này")
+    assert guard.inside(str(link / "x.txt"), root) is False
+    assert guard.inside(str(root / "trong.txt"), root) is True
+
+
 def test_guard_git_tag_branch_list_is_read():                     # canary M6 (ALN-RPT-002): liệt kê tag / branch = đọc
     for cmd in ("git -C D:\\LineVue_Label tag --list 'lvl-*'", "git -C D:\\LineVue_Label tag -l", "git -C D:\\LineVue_Label tag",
                 "git -C D:\\LineVue_Label branch -a", "git -C D:\\LineVue_Label branch | Select-String main"):

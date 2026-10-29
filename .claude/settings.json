@@ -8,6 +8,12 @@
             "command": "python \"$CLAUDE_PROJECT_DIR/scripts/session_digest.py\" --json",
             "timeout": 20,
             "statusMessage": "ALN: nap trang thai + the nhac 5 lop..."
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/progress.py\" --quiet",
+            "timeout": 60,
+            "statusMessage": "ALN: cap nhat tien do Phase / Epic / Cong (RPT-001 + pipeline.html)..."
           }
         ]
       }

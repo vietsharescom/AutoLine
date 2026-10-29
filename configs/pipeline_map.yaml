@@ -7,8 +7,8 @@ tang:
   - id: autoline
     ten: "AutoLine — vòng tự gán nhãn (slide James 09/10) · project_id autoline (LineVue, chuẩn Hydro)"
     buoc:
-      - {id: a_data, ten: "0. Kho dữ liệu + manifest (nhập từng nguồn)", fid: [], exp: [], trang_thai: chua,
-         thieu: "A2 — SRS-DATA-008; gộp train có điều kiện (SRS-DATA-013, QĐ 4)"}
+      - {id: a_data, ten: "0. Kho dữ liệu + manifest (nhập từng nguồn)", fid: [], exp: [], trang_thai: ok,
+         thieu: "A2 xong 29/10: ALN-DS-001…006 + SAM 3 + baseline A, sha256 đủ, data/DATASET_TABLE.md (data_table.py); nguồn ngoài tải mạng = tuỳ chọn, chỉ nhập khi FID-011 (e) cần"}
       - {id: a_class, ten: "1. Define class (7 lớp Hydro + other)", fid: [], exp: [], trang_thai: chua,
          thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
       - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [], exp: [], trang_thai: chua,
@@ -18,7 +18,7 @@ tang:
       - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-CS-004"}
       - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
-         thieu: "A5 — SRS-CS-005; nguồn model chờ OPN-04"}
+         thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
       - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [], exp: [], trang_thai: chua,
          thieu: "A3 chép score / decide — SRS-CS-006"}
       - {id: a_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [], exp: [], trang_thai: chua,
@@ -27,26 +27,88 @@ tang:
          thieu: "A6 — SRS-S2-001…004"}
       - {id: a_pipeline, ten: "Pipeline một người dùng (Phase 1)", fid: [], exp: [], trang_thai: chua,
          thieu: "A6 — SRS-P1-001…003; chạy thử thật so với LVL"}
-ke_hoach_ngay: "2026-10-29"  # Y-04 (Andy tin #34 "Đồng ý kéo vào"): khối ke_hoach = ALN-REF-008 (BG v1.3) §8 + đợt A3 theo PL-A (SO_KE_THUA §A3); đổi so với §8 ghi lý do ở CHANGELOG (K7): trạng thái thật 29/10 (A2 phần lớn xong) · A1 trỏ v1.3 tài liệu mới · F0 thêm QĐ 14 / 15 · A3 thêm đợt 3c / 3d · A5 OPN-04 đóng
+# PHASE → EPIC → CỔNG (Andy tin #48; ALN-RPT-004 v0.2 — tối ưu theo phản biện linevue.md + GPT.md, quyết định kỹ thuật QĐ 17).
+# Kiểu kiểm cổng (progress.py tự đánh giá từ repo): plan:<id ke_hoach> = xong · fid:FID-NNN = DONE · exp:EXP-NNN = DONE
+#   · has:<tệp>|<chữ> = tệp có chữ đó · file:<tệp> = tệp tồn tại · tay = người xác nhận (dat: true + xac_nhan: "<ai, tin #>"), chỉ dùng khi không kiểm được bằng code.
+#   Epic XONG khi mọi cổng ✅; PHASE QUA khi mọi epic trong phase XONG (làm song song được, nhưng không báo "qua" khi cổng chưa đạt).
+#   Đường dẫn tệp khoá (projects/autoline/…) = đề xuất V3, FID tương ứng chốt; đổi đường dẫn → sửa cổng ở đây.
+phases:
+  - {id: P0, ten: "Chuẩn bị — nền ISO + kho dữ liệu", slide: "—"}
+  - {id: P1, ten: "Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới)", slide: "SL1"}
+  - {id: P2, ten: "Stage 1 — lô ảnh, nháp, người sửa CVAT, phân xử nguồn nháp", slide: "SL2"}
+  - {id: P3, ten: "Stage 2 — kho gộp + model nền + model dự án, retrain, giữ khi tốt hơn trên gold", slide: "SL2"}
+  - {id: P4, ten: "Pipeline một người dùng + bàn giao (holdout một lần) + GitHub", slide: "SL3"}
+epics:
+  - {id: E0, ten: "Nền tảng + nhận bàn giao", phase: P0, ke_hoach: [A1], cong: [
+      {tieu_chi: "SRS APPROVED (PA-001)", kiem: "has:docs/iso/SRS.md|APPROVED"},
+      {tieu_chi: "AIMS_MANUAL APPROVED", kiem: "has:docs/iso/AIMS_MANUAL.md|APPROVED"},
+      {tieu_chi: "SOFTWARE_ARCHITECTURE APPROVED", kiem: "has:docs/iso/SOFTWARE_ARCHITECTURE.md|APPROVED"},
+      {tieu_chi: "A1 xong (commit đầu + kế hoạch YAML)", kiem: "plan:A1"}]}
+  - {id: E1, ten: "Kho dữ liệu + độc lập khỏi LVL", phase: P0, ke_hoach: [A2], cong: [
+      {tieu_chi: "Hydro + LineVue nhập, có thẻ + manifest (data_sources.yaml)", kiem: "has:configs/data_sources.yaml|ALN-DS-003"},
+      {tieu_chi: "bảng kho tự cập nhật (data_table.py) có test canary", kiem: "has:tests/test_data_table.py|test_bat_bien_dong"},
+      {tieu_chi: "G7: 0 đường dẫn chạy sang dự án chỉ đọc (test, kiến trúc luật 4)", kiem: "has:tests/test_no_runtime_lvl.py|def test_no_runtime_path_to_readonly_projects"},
+      {tieu_chi: "A2 xong (nguồn bắt buộc đã nhập; nguồn ngoài = tuỳ chọn)", kiem: "plan:A2"}]}
+  - {id: E2, ten: "Thước đo + gold (đường găng)", phase: P1, ke_hoach: [F0, CV, N1, N2], cong: [
+      {tieu_chi: "FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE — Andy duyệt ngưỡng)", kiem: "fid:FID-000"},
+      {tieu_chi: "FID-001 chia gold Hydro DONE (holdout khoá trước + k-fold — QĐ 15)", kiem: "fid:FID-001"},
+      {tieu_chi: "holdout Hydro khoá (tệp khoá sha256)", kiem: "file:projects/autoline/gold/holdout_hydro_lock.json"},
+      {tieu_chi: "EXP-001 thu gọn khung DONE (phủ vết ≥ 99 % / 100 %, giảm khung ≥ 50 %)", kiem: "exp:EXP-001"},
+      {tieu_chi: "FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt)", kiem: "fid:FID-002"},
+      {tieu_chi: "holdout + bộ kiểm LineVue khoá (tệp khoá sha256)", kiem: "file:projects/autoline/gold/holdout_linevue_lock.json"},
+      {tieu_chi: "mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù)", kiem: "file:projects/autoline/reports/moc_gio_ve_tay.json"}]}
+  - {id: E3, ten: "Chuẩn hoá ảnh + thu gọn khung (code)", phase: P1, ke_hoach: [F0], cong: [
+      {tieu_chi: "FID-003 chuẩn hoá S1–S5 + dải xanh + thu gọn khung DONE (sợi ≈ 75 px tạm — QĐ 14)", kiem: "fid:FID-003"}]}
+  - {id: E4, ten: "Code nền + bộ lớp (chép LVL theo nhu cầu, danh mục PL-A)", phase: P1, ke_hoach: [A3, A4], cong: [
+      {tieu_chi: "FID-005 đợt 3a DONE (5 mục / tệp, grep tên cũ = 0, run_exp không ghi đè)", kiem: "fid:FID-005"},
+      {tieu_chi: "FID-006 đợt 3b DONE (khoá gold + split_audit)", kiem: "fid:FID-006"},
+      {tieu_chi: "FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067)", kiem: "fid:FID-007"},
+      {tieu_chi: "A3 + A4 xong", kiem: "plan:A4"}]}
+  - {id: E5, ten: "Cold start / Stage 0 + lớp mới", phase: P1, ke_hoach: [A5], cong: [
+      {tieu_chi: "FID-008 Stage 0 DONE (chạy thật V0 — BH-P1)", kiem: "fid:FID-008"},
+      {tieu_chi: "EXP-003 benchmark Qwen DONE (giây / ảnh, VRAM — GPU rảnh khi Andy vẽ)", kiem: "exp:EXP-003"},
+      {tieu_chi: "EXP-004 lát mỏng: baseline A + zero-shot + cổng Good enough? DONE (30–50 ảnh bộ kiểm đầu)", kiem: "exp:EXP-004"},
+      {tieu_chi: "EXP-009 lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) DONE — slide 1", kiem: "exp:EXP-009"},
+      {tieu_chi: "ACC-04 (a) cổng đúng nhánh + (b) báo chất lượng nháp theo lớp — Andy đọc kết luận", kiem: tay, dat: false}]}
+  - {id: E6, ten: "Stage 1 — lô + CVAT riêng", phase: P2, ke_hoach: [A5], cong: [
+      {tieu_chi: "FID-009 Stage 1 DONE (CVAT riêng QĐ 13)", kiem: "fid:FID-009"},
+      {tieu_chi: "EXP-005 cả ảnh vs ô dải cáp DONE (S1-008)", kiem: "exp:EXP-005"},
+      {tieu_chi: "≥ 1 lô chạy thật, nhãn đã sửa lưu (S1-001)", kiem: "file:projects/autoline/state/stage1_lo_001.json"}]}
+  - {id: E7, ten: "Phân xử nguồn nháp", phase: P2, ke_hoach: [N3], cong: [
+      {tieu_chi: "FID-010 phân xử + mốc giờ DONE (đo thêm: box xoá / vẽ thêm, % ảnh không nháp hữu ích, VRAM, chi phí API)", kiem: "fid:FID-010"},
+      {tieu_chi: "EXP-006 vẽ tay / A / C DONE (giờ −20 %, không giảm recall — S1-004)", kiem: "exp:EXP-006"}]}
+  - {id: E8, ten: "Stage 2 + kho gộp + model nền", phase: P3, ke_hoach: [A6], cong: [
+      {tieu_chi: "FID-004 kho gộp có phiên bản DONE (sau trả lời James — PA-004)", kiem: "fid:FID-004"},
+      {tieu_chi: "EXP-002 cỡ ảnh 48 vs 75 px DONE (cần model đã train)", kiem: "exp:EXP-002"},
+      {tieu_chi: "FID-011 Stage 2 + model nền DONE", kiem: "fid:FID-011"},
+      {tieu_chi: "EXP-007 giữ / bỏ trên phần chấm k-fold DONE", kiem: "exp:EXP-007"},
+      {tieu_chi: "gold không vào train — test split_audit có (pytest chặn commit khi đỏ)", kiem: "has:tests/test_split_audit.py|def test_"}]}
+  - {id: E9, ten: "Pipeline một người dùng + bàn giao + GitHub", phase: P4, ke_hoach: [A6, A7], cong: [
+      {tieu_chi: "FID-012 pipeline một lệnh DONE (chạy thật đầu → cuối — BO-03)", kiem: "fid:FID-012"},
+      {tieu_chi: "EXP-008 holdout chạy một lần DONE (ACC-05)", kiem: "exp:EXP-008"},
+      {tieu_chi: "A7 GitHub xong (Andy confirm push)", kiem: "plan:A7"}]}
+ke_hoach_ngay: "2026-10-29"  # v0.2 (QĐ 17 — Claude quyết kỹ thuật theo phản biện linevue.md + GPT.md, ALN-RPT-004 v0.2; lý do ở CHANGELOG — K7): + FID-000 · + CV · N1 / N2 lên sớm, song song A3 / A4 · lát mỏng EXP-004 · + EXP-009 lớp mới · FID-004 / EXP-002 → P3 · A2 xong (nguồn ngoài tuỳ chọn) · PA-004 hỏi James trước FID-004 / 011
 ke_hoach:
   - {id: A1, viec: "Nhận bàn giao LVL (QĐ 174): kiểm chỉ đọc → sửa lệch → commit đầu (PA-002, xong 0fd34f0) → kéo kế hoạch (Y-04) → Andy duyệt SRS / AIMS / kiến trúc (PA-001 — QĐ 16: SRS v2.0 · AIMS v2.0 · kiến trúc v1.0 APPROVED)", trang_thai: xong, ai: "Claude ALN, Andy quyết",
-     tiep_theo: "ALN-REF-008 §2; XONG 2026-10-29: commit 0fd34f0 + kế hoạch 8fe18e7 + PA-001 APPROVED (QĐ 16)"}
-  - {id: A2, viec: "Nhập dữ liệu từng nguồn: Hydro → LineVue ảnh → DS-005 / 006 → OVERHEAT_CERT (H) → DS-003 / 004 tải lại → Wire Rope → DS-007", trang_thai: dang, ai: "Claude, Andy duyệt từng nguồn",
-     tiep_theo: "29/10 XONG: ALN-DS-002…006 + SAM 3 + baseline A (sha256 đủ, configs/data_sources.yaml); còn: DS-003 / 004 / Wire Rope tải mạng (Andy duyệt) · DS-007 (OPN-05) · N6 data_store_stale", buoc: [a_data]}
-  - {id: F0, viec: "Viết + duyệt 6 FID trước code: (a) chia gold Hydro · (b) bộ kiểm LineVue vẽ mới · (c) chuẩn hoá S1–S5 + dải xanh · (d) kho gộp · (f) phân xử + mốc giờ · (e) model nền 2 mức", trang_thai: tiep, ai: "Claude → Andy duyệt",
-     tiep_theo: "PA-001 xong (QĐ 16) → viết FID (a) trước (CT-008, CT-010); (a) theo QĐ 15: tách holdout trước + k-fold theo vết nguyên khối; (c) theo QĐ 14: sợi ≈ 75 px tạm + EXP 48 vs 75, luật cứng cùng tỉ lệ; ngưỡng số OPN-07 chốt trong FID", buoc: [a_gold, a_frames, a_pipeline]}
-  - {id: A3, viec: "Chép code theo PL-A (SO_KE_THUA §A3): 3a (geometry masks score data manifest prep fuse provenance monitor) → 3b (project store gold split split_audit score_mask decide); 3c ở A5, 3d ở A6; 10 module không chép",
-     trang_thai: sau, ai: Claude, tiep_theo: "3a song song F0; 3b sau FID (a); mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè", buoc: [a_good]}
-  - {id: A4, viec: "autoline.project.yaml: 7 nhãn gốc Hydro + other, mô tả / mức theo bảng S1 (ALN-REF-007)", trang_thai: sau, ai: Claude,
-     tiep_theo: "sau A3; QĐ 2 / 7 / 9, SRS-DATA-001 / 002, S1-005", buoc: [a_class]}
-  - {id: N1, viec: "Thu gọn khung video (làm lại LVL-EXP-063): Hydro + LineVue, gom 3 video / mặt cáp", trang_thai: sau, ai: Claude,
-     tiep_theo: "sau A3–A4 + FID (c); README EXP Andy duyệt; luật thắng: phủ vết ≥ 99 % Hydro / 100 % clip LineVue, giảm khung ≥ 50 %", buoc: [a_frames]}
-  - {id: N2, viec: "Gold: chia gold Hydro (QĐ 15 holdout + k-fold, FID a) + Andy vẽ MỚI bộ kiểm LineVue theo S1 (FID b), đo giờ vẽ cùng lúc (S1-007) → khoá sha256", trang_thai: sau, ai: "Claude (chia), Andy (vẽ)",
-     tiep_theo: "sau N1 + FID (a)(b); QĐ 10 / 11 / 15; không dùng nhãn v1.5; CVAT riêng AutoLine (QĐ 13, PA-010)", buoc: [a_gold]}
-  - {id: A5, viec: "Stage 0 / 1 + chép đợt 3c: VLM (Qwen / GPT) + model nền qua cổng → SAM 3 → OBB → CVAT; xếp hạng nháp; benchmark Qwen (box + giây / ảnh + VRAM)", trang_thai: sau, ai: Claude,
-     tiep_theo: "sau A4 + N2; ALN-REF-008 §11b (prompt trung tính, 7 luật giữ; detector: EXP so cả ảnh vs ô dải cáp — không mặc định, SRS-S1-008); SAM 3 = models/sam3 (OPN-04 đóng); Andy chốt OPN-09 (RT-DETR) + Y-08 (khoá GPT)", buoc: [a_vlm, a_sam3, a_stage1]}
-  - {id: N3, viec: "Phân xử nguồn nháp: đo lại baseline A (chỉ tham chiếu — QĐ 12) + zero-shot trên bộ kiểm mới → vẽ tay / A / C (FID f)", trang_thai: sau, ai: "Claude, Andy sửa nháp",
-     tiep_theo: "sau A5; README luật thắng ghi trước (giờ −20 % so mốc, không giảm recall) — Andy duyệt", buoc: [a_vlm, a_stage1]}
-  - {id: A6, viec: "Stage 2 + pipeline một người dùng + chép đợt 3d: train trên nhãn đã kiểm → giữ nếu tốt hơn trên phần chấm k-fold → vòng lặp; holdout chạy một lần khi bàn giao", trang_thai: sau, ai: Claude,
-     tiep_theo: "sau N3 + FID (e); CS-009 / ACC-05; QĐ 15; hỏi James gộp train trước (PA-004)", buoc: [a_stage2, a_pipeline]}
-  - {id: A7, viec: "GitHub private vietsharescom/AutoLine", trang_thai: sau, ai: "Andy confirm", tiep_theo: "sau A6; Andy confirm từng lần push"}
+     tiep_theo: "XONG 2026-10-29: commit 0fd34f0 + kế hoạch 8fe18e7 + PA-001 APPROVED (QĐ 16)"}
+  - {id: A2, viec: "Nhập dữ liệu bắt buộc: Hydro · LineVue ảnh · DS-005 / 006 · OVERHEAT_CERT (H) · SAM 3 · baseline A", trang_thai: xong, ai: "Claude, Andy duyệt",
+     tiep_theo: "XONG 29/10 (ALN-DS-001…006, sha256 đủ, data_table 0 biến động). Nguồn ngoài DS-003 / 004 / Wire Rope / DS-007 = TUỲ CHỌN — chỉ tải khi FID-011 (e) cần (Andy duyệt tải)", buoc: [a_data]}
+  - {id: CV, viec: "Dựng CVAT riêng AutoLine (QĐ 13): org + tài khoản + biến ALN_CVAT_* (PA-010)", trang_thai: tiep, ai: "Andy",
+     tiep_theo: "trước N2 (Andy vẽ); Claude kiểm kết nối khi Andy báo xong"}
+  - {id: F0, viec: "Viết + duyệt FID đặc tả trước code: FID-000 thước đo → FID-001 chia gold Hydro → FID-003 chuẩn hoá + thu gọn khung → FID-002 bộ kiểm LineVue → FID-007 bộ lớp; FID-004 / 011 (P3) sau khi hỏi James", trang_thai: tiep, ai: "Claude → Andy duyệt",
+     tiep_theo: "PA-001 xong (QĐ 16) → viết FID-000 ngay; song song Andy hỏi James gộp train (PA-004) + chọn `other` (a / b) trước FID-007", buoc: [a_gold, a_frames, a_pipeline]}
+  - {id: A3, viec: "Chép code theo NHU CẦU của FID / EXP kế tiếp (danh mục PL-A — SO_KE_THUA §A3): 3a hình học / chấm điểm / manifest trước, 3b khi chạy chia gold",
+     trang_thai: sau, ai: Claude, tiep_theo: "song song F0 + Andy vẽ; mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè", buoc: [a_good]}
+  - {id: A4, viec: "autoline.project.yaml: 7 nhãn gốc Hydro (+ other theo câu a / b), mô tả / mức theo bảng S1 (ALN-REF-007)", trang_thai: sau, ai: Claude,
+     tiep_theo: "đặc tả FID-007 chốt TRƯỚC khi Andy vẽ (CA-067); code sau; QĐ 2 / 7 / 9", buoc: [a_class]}
+  - {id: N1, viec: "Thu gọn khung video (làm lại LVL-EXP-063): Hydro + LineVue, gom 3 video / mặt cáp — CPU", trang_thai: sau, ai: Claude,
+     tiep_theo: "ngay sau FID-003 + phần hình học tối thiểu của 3a (không cần bộ lớp); README EXP-001 Andy duyệt; luật thắng: phủ vết ≥ 99 % Hydro / 100 % clip LineVue, giảm khung ≥ 50 %", buoc: [a_frames]}
+  - {id: N2, viec: "Gold: chia Hydro (FID-001, holdout khoá trước) + Andy vẽ bộ kiểm LineVue 2 lượt (lượt 1 mù = mốc giờ S1-007; lượt 2 rà vết sót) → khoá sha256", trang_thai: sau, ai: "Claude (chia), Andy (vẽ)",
+     tiep_theo: "sau N1 + FID-002 + CVAT (CV) + bộ lớp chốt; SONG SONG A3 / A4 + EXP-003 Qwen benchmark lúc GPU rảnh; QĐ 10 / 11 / 15", buoc: [a_gold]}
+  - {id: A5, viec: "Stage 0 / 1: lát mỏng EXP-004 (baseline A + zero-shot trên 30–50 ảnh bộ kiểm đầu) → EXP-009 lớp mới → FID-008 / 009 (VLM → SAM 3 → OBB → CVAT, xếp hạng nháp)", trang_thai: sau, ai: Claude,
+     tiep_theo: "lát mỏng ngay khi có 30–50 ảnh bộ kiểm; ALN-REF-008 §11b (prompt trung tính, 7 luật giữ; cả ảnh vs ô = EXP-005); SAM 3 = models/sam3; Andy chốt OPN-09 + Y-08 (khoá GPT)", buoc: [a_vlm, a_sam3, a_stage1]}
+  - {id: N3, viec: "Phân xử nguồn nháp: vẽ tay / A (chỉ tham chiếu — QĐ 12) / C trên bộ kiểm mới (FID-010, EXP-006)", trang_thai: sau, ai: "Claude, Andy sửa nháp",
+     tiep_theo: "sau A5 + mốc giờ; README luật thắng ghi trước (giờ −20 % so mốc, không giảm recall; thêm box xoá / vẽ thêm, % ảnh không nháp hữu ích) — Andy duyệt", buoc: [a_vlm, a_stage1]}
+  - {id: A6, viec: "P3 + P4: kho gộp (FID-004) + EXP-002 cỡ ảnh + Stage 2 / model nền (FID-011) → giữ nếu tốt hơn trên phần chấm k-fold → pipeline (FID-012) → holdout một lần", trang_thai: sau, ai: Claude,
+     tiep_theo: "sau N3 + trả lời James (PA-004); CS-009 / ACC-05; QĐ 15", buoc: [a_stage2, a_pipeline]}
+  - {id: A7, viec: "GitHub private vietsharescom/AutoLine (+ .gitattributes giữ nguyên byte source/ references/)", trang_thai: sau, ai: "Andy confirm", tiep_theo: "sau A6; Andy confirm từng lần push"}

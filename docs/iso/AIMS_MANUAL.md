@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.0 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.2 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -13,7 +13,10 @@
 #                   giá ràng buộc · trích số ghi lượt) · §6 `configs/data_sources.yaml` đã có + `docs/records/BAI_HOC_ALN.md` (khi có bài học mới) · §8.4 lỗ đã biết `git tag --list` (đã sửa M6) ·
 #                   §13.2 D3 "vẽ mới theo Hydro" (M3) · D5 + N6 / N7 ghi việc phải làm.
 # v2.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v1.4 (+ bước start 5c / end 4c, data_table — tin #39).
-# Trạng thái: **APPROVED v2.0** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.1  2026-10-29  Bổ sung theo yêu cầu Andy (tin #48 — source/20261029_andy_aln_tien_do_phase_epic_cong.md): tiến độ chuẩn Phase → Epic → Cổng (§6 dòng pipeline_map) ·
+#                   hook SessionStart tự sinh lại tiến độ (§8.4). Không đổi quyết định đã duyệt.
+# v2.2  2026-10-29  QĐ 17 (Andy tin #50 — source/20261029_andy_aln_qd17_claude_truong_ky_thuat.md): §2 Claude AutoLine = trưởng kỹ thuật; AI / phiên LVL / dev = tham vấn. Quyết định của Andy, không cần duyệt lại.
+# Trạng thái: **APPROVED v2.2** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -32,8 +35,8 @@ Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md
 | Vai trò | Ai | Quyền / trách nhiệm |
 |---|---|---|
 | Chủ dự án | **Andy Phan** | Quyết định cuối: phạm vi, yêu cầu, tiêu chí, chuẩn đánh giá; duyệt SRS / FID / quyết định; cho phép commit / push / xoá / gửi ngoài |
-| Lead developer + cố vấn | **Claude** | Viết tài liệu, code, test, đo; ghi hồ sơ; chủ động cảnh báo (ADVISORY); không tự quyết thay Andy |
-| Tư vấn | GPT / Grok / Copilot… | Chỉ ý kiến; đồng ý với nhau ≠ kiểm chứng |
+| **Trưởng kỹ thuật** + lead developer | **Claude AutoLine** (QĐ 17) | Viết tài liệu, code, test, đo; ghi hồ sơ; **kiểm tra, nghiên cứu, kết luận kỹ thuật đúng / sai** mọi báo cáo / đề xuất / phản biện; quyết thay đổi kế hoạch kỹ thuật (ghi lý do + báo Andy); chủ động cảnh báo; **không** vượt L4 và không đổi QĐ / tiêu chí Andy đã duyệt |
+| Tham vấn / kiểm chéo | GPT / Grok / Copilot · phiên Claude LVL · dev khác | Chỉ ý kiến; Claude AutoLine kiểm từng ý (V0 / V1 / SAI / V3 — §12 C4); đồng ý với nhau ≠ kiểm chứng |
 | Bên giao đề / khách | **James** (đề bài — 3 slide 09/10, `docs/records/source/20261009_james_slides/`) · khách dữ liệu: LineVue | Đề bài, dữ liệu, trả lời câu hỏi mở; không quyết kỹ thuật |
 
 ## 3. TRÌNH TỰ LÀM VIỆC (bắt buộc, kể cả việc nhỏ có đụng code / số đo)
@@ -104,7 +107,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `.gitignore` | giữ `data/ models/ runs/ _inbox/` ngoài git | §6 | Claude · khi thêm loại dữ liệu |
 | `requirements.txt` | thư viện chạy test (`pytest`, `pyyaml`) | §9 | Claude · khi thêm thư viện |
 | `pyproject.toml` | khai package `autoline` (src layout) + cấu hình pytest | SOFTWARE_ARCHITECTURE §4b | Claude · khi thêm package / phụ thuộc |
-| `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch (nguồn) → sinh khối tự động ALN-RPT-001 + `pipeline.html`; `--plan` cho `start` | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
+| `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `pipeline.html` (tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
 | `docs/iso/SRS.md` · `SOFTWARE_ARCHITECTURE.md` · `AIMS_MANUAL.md` | tài liệu nền (§1) | README, CLAUDE.md | Claude sửa, Andy duyệt |
@@ -128,6 +131,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
 | `scripts/run_exp.py` · `tests/test_run_exp.py` | chạy thí nghiệm + tự ghi RUN_INFO (§13.1) + test | §13.1 | Claude · khi quy định chạy đổi |
 | `scripts/check_docs.py` · `tests/test_check_docs.py` | kiểm quy định bằng code + test của nó | §9 | Claude · khi quy định đổi |
+| `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
 | `src/` (`src/autoline/`) | code của dự án — A1 chỉ `__init__.py` | SOFTWARE_ARCHITECTURE §4b, FID, SO_KE_THUA | Claude · theo FID APPROVED / đợt chép A3 |
@@ -199,6 +203,7 @@ HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việ
 | Lúc dễ quên / dễ sai | Hook | Làm gì | Script |
 |---|---|---|---|
 | Mở phiên, **sau khi ngữ cảnh bị nén (compact)**, clear, resume | `SessionStart` | nạp WORKING_ON, hàng đợi, 3 việc tiếp, việc mở, sai sót mở + **thẻ nhắc §8.1** | `scripts/session_digest.py --json` |
+| Mở phiên (tiến độ luôn mới — Andy tin #48) | `SessionStart` (lệnh thứ 2) | sinh lại tiến độ **Phase → Epic → Cổng** + kế hoạch vào ALN-RPT-001 + `pipeline.html` (im lặng); commit bị chặn nếu bản sinh cũ (`test_progress`) | `scripts/progress.py --quiet` |
 | Mỗi lượt Andy gửi tin | `UserPromptSubmit` | thêm **1 dòng nhắc** (§8.1 REMIND-LINE) + **hàng đợi phiên** (§11b) | `scripts/session_digest.py --line` |
 | Trước khi sửa / ghi tệp | `PreToolUse` (Edit / Write / NotebookEdit) | **chặn** nếu đường dẫn ngoài thư mục dự án; **ngoại lệ duy nhất:** thư mục tạm của Claude Code `%TEMP%\claude\` (scratchpad), chỉ đường dẫn tuyệt đối, `..` thoát ra vẫn bị chặn | `scripts/hook_guard.py path` |
 | Mọi lệnh shell chạm **dự án chỉ đọc** (`D:\LineVue_Label`, `D:\Auto_Label`) | `PreToolUse` (Bash / PowerShell, cùng lệnh dưới) | **chặn** khi lệnh có đường dẫn dự án chỉ đọc **và**: lệnh ghi / xoá / chuyển (`Remove-Item`, `rm`, `del`, `Move-Item`, `mv`, `Set-Content`, `Out-File`, `New-Item`, `mkdir`…) · chuyển hướng `>` vào đó · `git` có ghi (`commit`, `add`, `reset`, `checkout`, `clean`, `pull`…) · mã python ghi tệp (`write_text`, `open(…,'w')`, `os.remove`…) · chép / ghi-ra (`Copy-Item`, `cp`, `robocopy`, `tee`, `Tee-Object`, `Out-File`) mà **đích** (đường dẫn tuyệt đối cuối) nằm trong đó. Đọc (`Get-Content`, `ls`, `git log`, chép **ra khỏi** đó) cho qua. **Heuristic:** script python chạy từ tệp khác vẫn lọt; lệnh python vừa đọc LVL vừa ghi tệp AutoLine trong **cùng một dòng** bị chặn nhầm → viết script vào scratchpad, truyền đường dẫn bằng tham số | `scripts/hook_guard.py commit` (`check_readonly`) |
@@ -367,4 +372,4 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 | K3 Kết quả kế thừa | Kết luận thí nghiệm LVL chỉ dùng khi có dòng SO_KE_THUA mục B (điều kiện + có đo lại không); không tính vào trạng thái bước `pipeline_map` khi chưa đo lại ở AutoLine |
 | K4 Checkpoint | Mỗi lượt train chỉ giữ **checkpoint cuối + checkpoint được chọn** (`runs/<mã>/`, ngoài git); ổ D trống < 50 GB → báo Andy trước khi chạy tiếp |
 
-*AIMS_MANUAL v2.0 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*
+*AIMS_MANUAL v2.2 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*

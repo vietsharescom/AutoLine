@@ -7,7 +7,9 @@ Khong ai sua tay 2 ban nay. So / phien ban / trang thai lay tu README; trang tha
   python scripts/progress.py --check    # chi kiem: loi -> ma thoat 1 (test_progress goi)
   python scripts/progress.py --plan     # in KE HOACH (viec chua xong) ra man hinh — lenh `start` goi
 Kiem: EXP DONE ma bang §0 con "chua chay" / "(dien" · EXP / FID chua co trong ban do · ban do tro toi ma khong co tep · ban sinh cu
-  · ke_hoach: trang_thai sai · tro toi buoc / EXP / FID khong co · viec chua xong thieu `ai` / `tiep_theo`."""
+  · ke_hoach: trang_thai sai · tro toi buoc / EXP / FID khong co · viec chua xong thieu `ai` / `tiep_theo`
+  · phases / epics (Andy tin #48): epic tro phase / ke_hoach khong co · kieu kiem cong la. Cong danh gia tu repo (plan / fid / exp / has / tay)
+    -> epic XONG khi moi cong dat; phase QUA khi moi epic XONG (bang Phase -> Epic -> Cong trong RPT-001 + pipeline.html)."""
 import html
 import re
 import sys
@@ -92,6 +94,59 @@ def problems(docs, pmap):
         out += [f"ke_hoach {k.get('id')}: {c} không có tệp" for c in k.get("lien_quan", []) if c not in docs]
         if k.get("trang_thai") != "xong" and not (k.get("ai") and k.get("tiep_theo")):
             out.append(f"ke_hoach {k.get('id')}: việc chưa xong phải có `ai` + `tiep_theo`")
+    return out + epic_problems(pmap)
+
+
+GATE_KINDS = ("plan", "fid", "exp", "has", "file", "tay")
+NO_DOCS = "chưa có hồ sơ FID / EXP nào"
+
+
+def gate(g, docs, pmap, root=None):
+    """Danh gia 1 cong -> (dat: bool, bang_chung: str). Chi doc repo (khong doc data/ ngoai git) de ket qua on dinh."""
+    root = root or ROOT
+    k = g.get("kiem", "")
+    if k == "tay":
+        return bool(g.get("dat")), (g.get("xac_nhan") or "chờ người xác nhận")
+    kind, _, arg = k.partition(":")
+    if kind == "plan":
+        st = next((x.get("trang_thai") for x in pmap.get("ke_hoach", []) if x.get("id") == arg), None)
+        return st == "xong", f"ke_hoach {arg}: {st}"
+    if kind in ("fid", "exp"):
+        d = docs.get(arg)
+        return (d is not None and d["status"] == "DONE"), (f"{arg} {d['version']} {d['status']}" if d else f"{arg} chưa có tệp")
+    if kind == "has":
+        path, _, txt = arg.partition("|")
+        p = root / path
+        return (p.exists() and txt in p.read_text(encoding="utf-8")), path
+    if kind == "file":
+        return (root / arg).exists(), arg
+    return False, f"kiểu kiểm '{kind}' lạ"
+
+
+def epic_status(pmap, docs, root=None):
+    """-> list phase: {id, ten, qua, epics: [{id, ten, xong, n_dat, n, cong: [(tieu_chi, dat, bang_chung)]}]}"""
+    out = []
+    for ph in pmap.get("phases", []):
+        eps = []
+        for e in [x for x in pmap.get("epics", []) if x.get("phase") == ph["id"]]:
+            cs = [(c["tieu_chi"],) + gate(c, docs, pmap, root) for c in e.get("cong", [])]
+            n_dat = sum(c[1] for c in cs)
+            eps.append({"id": e["id"], "ten": e["ten"], "cong": cs, "n_dat": n_dat, "n": len(cs), "xong": bool(cs) and n_dat == len(cs)})
+        out.append({"id": ph["id"], "ten": ph["ten"], "slide": ph.get("slide", ""), "epics": eps,
+                    "qua": bool(eps) and all(x["xong"] for x in eps)})
+    return out
+
+
+def epic_problems(pmap):
+    out, phs, plan = [], {p["id"] for p in pmap.get("phases", [])}, {k.get("id") for k in pmap.get("ke_hoach", [])}
+    for e in pmap.get("epics", []):
+        if e.get("phase") not in phs:
+            out.append(f"epic {e.get('id')}: phase '{e.get('phase')}' không có")
+        out += [f"epic {e.get('id')}: ke_hoach {x} không có" for x in e.get("ke_hoach", []) if x not in plan]
+        out += [f"epic {e.get('id')}: kiểu kiểm cổng '{c.get('kiem')}' lạ" for c in e.get("cong", [])
+                if c.get("kiem", "").partition(":")[0] not in GATE_KINDS]
+        if not e.get("cong"):
+            out.append(f"epic {e.get('id')}: chưa có cổng")
     return out
 
 
@@ -110,9 +165,21 @@ def counts(docs):
 
 def build_md(docs, pmap):
     c = counts(docs)
-    out = [BEGIN, "", f"### Tổng (tự đếm từ README — đến {c['date']})",
+    out = [BEGIN, "", f"### Tổng (tự đếm từ README — {('đến ' + c['date']) if c['date'] else NO_DOCS})",
+           f"Hồ sơ tìm thấy: **{c['fid']} FID** (`docs/features/ALN-FID-*.md`) · **{c['exp']} EXP** (`experiments/ALN-EXP-*/README.md`). "
            f"FID: **{c['fid_ok']} / {c['fid']} APPROVED** · EXP: **{c['exp_done']} DONE** · {c['exp_appr']} APPROVED (đang chạy) · "
-           f"{c['exp_draft']} DRAFT · {c['exp_sup']} SUPERSEDED (tổng {c['exp']})", ""]
+           f"{c['exp_draft']} DRAFT · {c['exp_sup']} SUPERSEDED. **APPROVED = được bắt đầu; nghiệm thu = DONE** (cổng epic chỉ tính DONE).", ""]
+    if pmap.get("phases"):
+        out += ["### Tiến độ Phase → Epic → Cổng (configs/pipeline_map.yaml `phases` / `epics`; cổng tự đánh giá từ repo)",
+                "Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · làm song song được, nhưng chưa qua cổng thì không tính sang phase sau.", "",
+                "| Phase | Epic | Cổng đạt | Trạng thái | Cổng còn thiếu |", "|---|---|---|---|---|"]
+        for ph in epic_status(pmap, docs):
+            for i, ep in enumerate(ph["epics"]):
+                pcol = f"**{ph['id']}** {ph['ten']} — {'✅ QUA' if ph['qua'] else '⏳ chưa qua'}" if i == 0 else ""
+                thieu = "<br>".join(f"❌ {t} ({b})" for t, ok, b in ep["cong"] if not ok) or "—"
+                st = "✅ XONG" if ep["xong"] else ("▶ một phần" if ep["n_dat"] else "… chưa")
+                out.append(f"| {pcol} | **{ep['id']}** {ep['ten']} | {ep['n_dat']} / {ep['n']} | {st} | {thieu.replace('|', '/')} |")
+        out.append("")
     if pmap.get("ke_hoach"):
         out += [f"### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật {pmap.get('ke_hoach_ngay', '?')})",
                 "| # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |", "|---|---|---|---|---|---|"]
@@ -171,13 +238,35 @@ def build_html(docs, pmap):
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/'
              'css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">',
              f"<style>{CSS}</style>", '<div class="wrap"><header><h1>Bản đồ pipeline AutoLine</h1>',
-             f'<p class="sub">Sinh tự động từ README thí nghiệm / FID trong repo (scripts/progress.py) — dữ liệu đến {e(c["date"])}. '
-             '</p></header>',
+             f'<p class="sub">Sinh tự động từ README thí nghiệm / FID trong repo (scripts/progress.py) — '
+             f'{("dữ liệu đến " + e(c["date"])) if c["date"] else e(NO_DOCS)} · tìm thấy {c["fid"]} FID / {c["exp"]} EXP · '
+             'APPROVED = được bắt đầu, DONE = nghiệm thu.</p></header>',
              '<div class="tiles">'
              f'<div class="tile"><b>{c["fid_ok"]} / {c["fid"]}</b><span>FID APPROVED</span></div>'
              f'<div class="tile"><b>{c["exp_done"]}</b><span>thí nghiệm DONE</span></div>'
              f'<div class="tile"><b>{c["exp_appr"]}</b><span>đang chạy (APPROVED)</span></div>'
              f'<div class="tile"><b>{c["exp_draft"]}</b><span>DRAFT chưa chạy</span></div></div>']
+    if pmap.get("phases"):
+        st = epic_status(pmap, docs)
+        n_ep = sum(len(p["epics"]) for p in st)
+        n_xong = sum(x["xong"] for p in st for x in p["epics"])
+        n_c = sum(x["n"] for p in st for x in p["epics"])
+        n_cd = sum(x["n_dat"] for p in st for x in p["epics"])
+        parts.append(f'<section><h2>Tiến độ Phase → Epic → Cổng</h2><div class="counts">{n_xong} / {n_ep} epic xong · {n_cd} / {n_c} cổng đạt · '
+                     'epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong</div>')
+        for ph in st:
+            cls = "ok" if ph["qua"] else ""
+            parts.append(f'<div class="tbl"><table><thead><tr><th colspan="4">{e(ph["id"])} · {e(ph["ten"])} '
+                         f'<span class="pill {cls}">{"✅ QUA" if ph["qua"] else "⏳ chưa qua"}</span> <span class="st">{e(ph["slide"])}</span></th></tr>'
+                         '<tr><th>Epic</th><th>Cổng đạt</th><th>Trạng thái</th><th>Cổng (✅ đạt · ❌ còn thiếu — bằng chứng)</th></tr></thead><tbody>')
+            for ep in ph["epics"]:
+                k = "ok" if ep["xong"] else ("mot_phan" if ep["n_dat"] else "chua")
+                lab = "✅ XONG" if ep["xong"] else ("▶ một phần" if ep["n_dat"] else "… chưa")
+                cg = "".join(f'<p class="exp">{"✅" if ok else "❌"} {e(t)} <span class="st">{e(b)}</span></p>' for t, ok, b in ep["cong"])
+                parts.append(f'<tr class="{k}"><td class="step">{e(ep["id"])} · {e(ep["ten"])}</td><td class="code">{ep["n_dat"]} / {ep["n"]}</td>'
+                             f'<td><span class="pill {k}">{lab}</span></td><td>{cg}</td></tr>')
+            parts.append("</tbody></table></div>")
+        parts.append("</section>")
     if pmap.get("ke_hoach"):
         n = {s: sum(k["trang_thai"] == s for k in pmap["ke_hoach"]) for s in PLAN_STATE}
         parts.append(f'<section><h2>Kế hoạch — việc tiếp</h2><div class="counts">cập nhật {e(str(pmap.get("ke_hoach_ngay", "?")))} · '
@@ -188,7 +277,7 @@ def build_html(docs, pmap):
             s = k["trang_thai"]
             cls = {"xong": "ok", "dang": "mot_phan", "tiep": "mot_phan", "cho_andy": "chua", "sau": ""}[s]
             rel = "<br>".join(f'<span class="code">{e(x)}</span>' + (f' <span class="st">{e(docs[x]["version"])} {e(docs[x]["status"])}</span>'
-                                                                   if x in docs else "") for x in k.get("lien_quan", [])) or "—"
+                                                                   if x in docs else "") for x in k.get("lien_quan", []) + k.get("buoc", [])) or "—"
             parts.append(f'<tr class="{cls}"><td class="code">{e(k["id"])}</td><td class="step">{e(k["viec"])}</td>'
                          f'<td><span class="pill {cls}">{PLAN_STATE[s][0]} {e(PLAN_STATE[s][1])}</span></td><td>{e(k.get("ai", "—"))}</td>'
                          f'<td class="note">{e(k.get("tiep_theo", "—"))}</td><td>{rel}</td></tr>')
@@ -249,9 +338,16 @@ if __name__ == "__main__":
         print(f"KE HOACH (pipeline_map.yaml, cap nhat {pm.get('ke_hoach_ngay', '?')}) — viec chua xong:")
         for k in open_plan(pm):
             print(f"  {PLAN_STATE[k['trang_thai']][0]} {k['id']} [{k['ai']}] {k['viec']} -> {k['tiep_theo']}")
+        if pm.get("phases"):
+            print("PHASE -> EPIC (cong dat / tong):")
+            for ph in epic_status(pm, collect()):
+                print(f"  {ph['id']} {'QUA' if ph['qua'] else 'chua qua'}: " +
+                      " · ".join(f"{x['id']} {x['n_dat']}/{x['n']}{' XONG' if x['xong'] else ''}" for x in ph["epics"]))
         sys.exit(0)
     chk = "--check" in sys.argv
     errs = run(check=chk)
+    if "--quiet" in sys.argv:                      # hook SessionStart: sinh lai im lang moi lan mo phien (Andy tin #48)
+        sys.exit(0)
     for x in errs:
         print("VI PHAM:", x)
     print(f"progress: {len(errs)} vi pham" + ("" if chk else " — da sinh RPT-001 + pipeline.html"))
