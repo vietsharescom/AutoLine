@@ -11,7 +11,7 @@ Số mã FID / EXP dưới đây là **đề xuất** (V3) — cấp số thật
 Dựng **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo 3 slide James: với mỗi lớp lỗi của mỗi dự án khách, máy tự tạo **nháp** (box + mask) → người chỉ **sửa** trong CVAT thay vì vẽ từ đầu → nhãn đã sửa dùng train model → model nháp tốt dần, công người giảm. Dự án đầu: dữ liệu **LineVue**, chuẩn lỗi **7 lớp chuyên gia Hydro-Québec**. **Thành công** = quy trình chạy đúng cổng (ACC-04 a) **và** nháp giúp người **giảm ≥ 20 % giờ vẽ, không giảm recall** (SRS-S1-004, ACC-04 b), đo trên gold không bao giờ train, số báo khách từ **holdout chạy một lần** (ACC-05).
 
 ## 0b. v0.2 — tối ưu theo phản biện (quyết định kỹ thuật QĐ 17)
-Căn cứ: `docs/records/Andy_Note/linevue.md` (phản biện kế hoạch) + `docs/records/Andy_Note/GPT.md` (đánh giá GPT) — Claude AutoLine kiểm từng ý (Tin #49–#50, V0 trên repo). Nguyên tắc: **có số thật sớm nhất cho câu hỏi "nháp có giảm giờ người không"**, không chờ hết hạ tầng.
+Căn cứ: phản biện kế hoạch (linevue) + đánh giá GPT — nguyên văn + bảng đối chiếu ở [ALN-CONS-001](../../consultations/ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md) (trước ở `Andy_Note/`, tạm thời) — Claude AutoLine kiểm từng ý (Tin #49–#50, V0 trên repo). Nguyên tắc: **có số thật sớm nhất cho câu hỏi "nháp có giảm giờ người không"**, không chờ hết hạ tầng.
 | Đổi | Vì sao (bằng chứng) |
 |---|---|
 | **+ FID-000 thước đo** trước mọi FID: ghép (tâm 1–1), IoU chính 0,5 theo E10 + số phụ, R@K, đơn vị đếm (vết / cặp vết-lớp), ngưỡng Good enough + INCONCLUSIVE + KTC — **Andy duyệt ngưỡng** | thước đổi giữa chừng ở LVL làm số trước / sau không so được (BH-TOP1); không để mỗi FID tự chốt ngưỡng cho vừa kết quả |
@@ -45,7 +45,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  |  | bảng kho tự cập nhật (data_table.py) có test canary | ✅ | tests/test_data_table.py |
 |  |  | G7: 0 đường dẫn chạy sang dự án chỉ đọc (test, kiến trúc luật 4) | ✅ | tests/test_no_runtime_lvl.py |
 |  |  | A2 xong (nguồn bắt buộc đã nhập; nguồn ngoài = tuỳ chọn) | ✅ | ke_hoach A2: xong |
-| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Thước đo + gold (đường găng) (0 / 8) | EXP-000 EDA-0 DONE (CPU, 0 USD, 0 giờ Andy: video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue) | ❌ | EXP-000 v0.2 DRAFT |
+| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Thước đo + gold (đường găng) (1 / 8) | EXP-000 EDA-0 DONE (CPU, 0 USD, 0 giờ Andy: video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue) | ✅ | EXP-000 v1.0 DONE |
 |  |  | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE — Andy duyệt ngưỡng) | ❌ | FID-000 chưa có tệp |
 |  |  | FID-001 chia gold Hydro DONE (holdout khoá trước + k-fold — QĐ 15) | ❌ | FID-001 chưa có tệp |
 |  |  | holdout Hydro khoá (tệp khoá sha256) | ❌ | projects/autoline/gold/holdout_hydro_lock.json |
@@ -96,7 +96,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 ### Thứ tự viết FID / EXP (`thu_tu` — cùng số = song song)
 | # | Mã | Nội dung | Epic | Cần trước | Hiện trạng |
 |---|---|---|---|---|---|
-| 0 | ALN-EXP-000 | EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue | E2 | — (cổng đầu E2, CT-013) | v0.2 DRAFT |
+| 0 | ALN-EXP-000 | EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue | E2 | — (cổng đầu E2, CT-013) | v1.0 DONE |
 | 1 | ALN-FID-000 | thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC | E2 | EXP-000 · Andy duyệt ngưỡng | chưa có tệp |
 | 2 | ALN-FID-001 | chia gold Hydro (holdout trước + k-fold — QĐ 15) | E2 | FID-000 | chưa có tệp |
 | 3 | ALN-FID-003 | chuẩn hoá S1–S5 + thu gọn khung cách (d) + dải xanh | E3 | FID-000 · CT-014 | chưa có tệp |

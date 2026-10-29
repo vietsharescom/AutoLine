@@ -1,0 +1,18 @@
+{
+ "exp": "ALN-EXP-000",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-000_20261029_EDA_0/eda0.py",
+  "--config",
+  "experiments/ALN-EXP-000_20261029_EDA_0/config.yaml"
+ ],
+ "git_commit": "ef1da999f61037824b195f5843a780d05c527bef",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-29T18:26:00+00:00",
+ "log": "runs/ALN-EXP-000/stdout.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-29T18:28:15+00:00"
+}

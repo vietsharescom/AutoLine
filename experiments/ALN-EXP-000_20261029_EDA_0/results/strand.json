@@ -1,0 +1,4019 @@
+{
+ "hydro": {
+  "ti_le_do_duoc": 0.641,
+  "soi_px": {
+   "n": 127,
+   "min": 30,
+   "p25": 32.0,
+   "trung_vi": 33.0,
+   "p75": 34.0,
+   "max": 41
+  },
+  "khoang": [
+   30.599999999999998,
+   43.699999999999996
+  ],
+  "dai_px": {
+   "n": 198,
+   "min": 159,
+   "p25": 266.5,
+   "trung_vi": 284.0,
+   "p75": 295.0,
+   "max": 1282
+  },
+  "ket_luan": "INCONCLUSIVE"
+ },
+ "linevue": {
+  "ti_le_do_duoc": 0.025,
+  "soi_px": {
+   "n": 5,
+   "min": 56,
+   "p25": 57.0,
+   "trung_vi": 57.0,
+   "p75": 71.0,
+   "max": 74
+  },
+  "khoang": [
+   61.199999999999996,
+   89.69999999999999
+  ],
+  "dai_px": {
+   "n": 198,
+   "min": 37,
+   "p25": 134.0,
+   "trung_vi": 149.0,
+   "p75": 194.0,
+   "max": 619
+  },
+  "ket_luan": "INCONCLUSIVE",
+  "co_day": {
+   "D1": 86,
+   "ngoai_3_co": 104,
+   "D2": 8
+  }
+ },
+ "chi_tiet_linevue": {
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_04_unspecified_f00015194_000848.jpg": {
+   "truc": 1,
+   "dai_px": 141,
+   "soi_px": null,
+   "net": 10155.713169969687,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_04_unspecified_f00015203_000999.jpg": {
+   "truc": 1,
+   "dai_px": 137,
+   "soi_px": null,
+   "net": 10719.454623043528,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_04_unspecified_f00016232_000976.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 11869.166736596217,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_04_unspecified_f00075025_000094.jpg": {
+   "truc": 1,
+   "dai_px": 127,
+   "soi_px": null,
+   "net": 12078.33326355449,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_05_unspecified_f00004588_000157.jpg": {
+   "truc": 1,
+   "dai_px": 126,
+   "soi_px": null,
+   "net": 9249.46689178237,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_05_unspecified_f00086112_000818.jpg": {
+   "truc": 1,
+   "dai_px": 110,
+   "soi_px": null,
+   "net": 15108.876812669625,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_09_unspecified_f00078230_000430.jpg": {
+   "truc": 1,
+   "dai_px": 137,
+   "soi_px": null,
+   "net": 19346.251145889404,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_09_unspecified_f00078824_001125.jpg": {
+   "truc": 1,
+   "dai_px": 142,
+   "soi_px": null,
+   "net": 18895.09310720337,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_09_unspecified_f00078998_000486.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 21510.427586640853,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_09_unspecified_f00079016_000585.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 19538.869345362917,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_09_unspecified_f00081609_000888.jpg": {
+   "truc": 1,
+   "dai_px": 149,
+   "soi_px": null,
+   "net": 19649.055923554526,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00005114_001201.jpg": {
+   "truc": 1,
+   "dai_px": 112,
+   "soi_px": null,
+   "net": 9700.281755951288,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00014999_000775.jpg": {
+   "truc": 1,
+   "dai_px": 162,
+   "soi_px": null,
+   "net": 301.66904397195555,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00015011_000638.jpg": {
+   "truc": 1,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 284.55987637024276,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00068684_000428.jpg": {
+   "truc": 1,
+   "dai_px": 213,
+   "soi_px": null,
+   "net": 250.64063581232583,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00068834_000239.jpg": {
+   "truc": 1,
+   "dai_px": 202,
+   "soi_px": null,
+   "net": 183.4752828328075,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00079874_000858.jpg": {
+   "truc": 1,
+   "dai_px": 122,
+   "soi_px": null,
+   "net": 9480.56000718289,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00080365_000905.jpg": {
+   "truc": 1,
+   "dai_px": 101,
+   "soi_px": null,
+   "net": 10630.159818509077,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_14_unspecified_f00084280_000479.jpg": {
+   "truc": 1,
+   "dai_px": 213,
+   "soi_px": null,
+   "net": 232.71511189105908,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_15_unspecified_f00006941_000128.jpg": {
+   "truc": 1,
+   "dai_px": 134,
+   "soi_px": null,
+   "net": 13691.510737247978,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00006624_000788.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 2833.180569603973,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00014271_000735.jpg": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 2076.5641006798965,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00025937_000551.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 1392.809204516176,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00034120_001111.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 2148.923875642225,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00056843_000739.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 1887.1063887394312,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_19_unspecified_f00085606_000991.jpg": {
+   "truc": 1,
+   "dai_px": 110,
+   "soi_px": null,
+   "net": 9715.22625034832,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00006597_001242.jpg": {
+   "truc": 0,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 1126.1296672789706,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00006642_001081.jpg": {
+   "truc": 0,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 1024.2167347367274,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00007414_001085.jpg": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 1204.4815290328513,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00035030_001071.jpg": {
+   "truc": 1,
+   "dai_px": 132,
+   "soi_px": null,
+   "net": 5589.793110932243,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00035033_000764.jpg": {
+   "truc": 1,
+   "dai_px": 130,
+   "soi_px": null,
+   "net": 6826.524021825919,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00051161_000168.jpg": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 1881.8079348438646,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00081136_000863.jpg": {
+   "truc": 1,
+   "dai_px": 206,
+   "soi_px": null,
+   "net": 6708.0707605157795,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00081767_000429.jpg": {
+   "truc": 1,
+   "dai_px": 155,
+   "soi_px": null,
+   "net": 6465.420495357915,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00081800_000045.jpg": {
+   "truc": 1,
+   "dai_px": 156,
+   "soi_px": null,
+   "net": 6696.57868346521,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00084855_000759.jpg": {
+   "truc": 0,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 1876.2363115045,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_20_unspecified_f00084861_000415.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 1168.262191657549,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00010308_000970.jpg": {
+   "truc": 1,
+   "dai_px": 255,
+   "soi_px": null,
+   "net": 3713.445661057818,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00054810_000608.jpg": {
+   "truc": 0,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 685.0662288834856,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00054834_000766.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 542.5012129750676,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00054837_000758.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 492.1586896324852,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00054876_000114.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 555.9924127472477,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00054882_000294.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 564.2952865456074,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00081390_000373.jpg": {
+   "truc": 1,
+   "dai_px": 185,
+   "soi_px": null,
+   "net": 3786.244096702909,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00081558_001058.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 1500.9308667274463,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00081624_000918.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 1514.1010250525694,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00081633_000748.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 1440.308329433394,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_22_unspecified_f00081636_000328.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 1515.0557219272093,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_29_unspecified_f00011935_000142.jpg": {
+   "truc": 1,
+   "dai_px": 138,
+   "soi_px": null,
+   "net": 23509.560176217252,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_29_unspecified_f00015041_000874.jpg": {
+   "truc": 1,
+   "dai_px": 125,
+   "soi_px": null,
+   "net": 20788.609618538052,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_29_unspecified_f00015107_001031.jpg": {
+   "truc": 1,
+   "dai_px": 134,
+   "soi_px": null,
+   "net": 21419.87284395215,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_29_unspecified_f00029200_000237.jpg": {
+   "truc": 1,
+   "dai_px": 134,
+   "soi_px": null,
+   "net": 18312.657335938507,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_29_unspecified_f00069823_000809.jpg": {
+   "truc": 1,
+   "dai_px": 141,
+   "soi_px": null,
+   "net": 19197.06282919723,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00005742_001161.jpg": {
+   "truc": 1,
+   "dai_px": 145,
+   "soi_px": null,
+   "net": 23457.372670888566,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00005778_000553.jpg": {
+   "truc": 1,
+   "dai_px": 140,
+   "soi_px": null,
+   "net": 20815.936688333895,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00014431_000859.jpg": {
+   "truc": 1,
+   "dai_px": 140,
+   "soi_px": null,
+   "net": 13802.733355124437,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00014467_000613.jpg": {
+   "truc": 1,
+   "dai_px": 134,
+   "soi_px": null,
+   "net": 15358.018944204528,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00076311_000907.jpg": {
+   "truc": 1,
+   "dai_px": 146,
+   "soi_px": null,
+   "net": 24948.222011377038,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_40_unspecified_f00076344_000590.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 25898.734977207587,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009336_000362.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 16016.359129232278,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009345_000432.jpg": {
+   "truc": 1,
+   "dai_px": 149,
+   "soi_px": null,
+   "net": 12811.879386944005,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009348_000097.jpg": {
+   "truc": 1,
+   "dai_px": 148,
+   "soi_px": null,
+   "net": 15207.01153783272,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009354_001165.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 17780.979096567306,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009363_000639.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 15390.908656851558,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009369_001188.jpg": {
+   "truc": 1,
+   "dai_px": 145,
+   "soi_px": null,
+   "net": 14857.044522686918,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009372_001048.jpg": {
+   "truc": 1,
+   "dai_px": 146,
+   "soi_px": null,
+   "net": 15093.003628115022,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009381_000223.jpg": {
+   "truc": 1,
+   "dai_px": 140,
+   "soi_px": null,
+   "net": 18287.47512833837,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009387_000102.jpg": {
+   "truc": 1,
+   "dai_px": 145,
+   "soi_px": null,
+   "net": 19994.260382685057,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009393_000967.jpg": {
+   "truc": 1,
+   "dai_px": 136,
+   "soi_px": null,
+   "net": 20629.745709004186,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_46_unspecified_f00009396_000148.jpg": {
+   "truc": 1,
+   "dai_px": 137,
+   "soi_px": null,
+   "net": 13931.708201894508,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00026978_001147.jpg": {
+   "truc": 1,
+   "dai_px": 118,
+   "soi_px": null,
+   "net": 12476.875109144083,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00026987_000958.jpg": {
+   "truc": 1,
+   "dai_px": 111,
+   "soi_px": null,
+   "net": 11391.964850937024,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00026996_000521.jpg": {
+   "truc": 1,
+   "dai_px": 117,
+   "soi_px": null,
+   "net": 12913.609778958775,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00026999_001024.jpg": {
+   "truc": 1,
+   "dai_px": 106,
+   "soi_px": null,
+   "net": 13167.824260467896,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00030257_000656.jpg": {
+   "truc": 1,
+   "dai_px": 117,
+   "soi_px": null,
+   "net": 11205.405422345557,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00030269_000544.jpg": {
+   "truc": 1,
+   "dai_px": 124,
+   "soi_px": null,
+   "net": 13559.841093184388,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00030296_000413.jpg": {
+   "truc": 1,
+   "dai_px": 114,
+   "soi_px": null,
+   "net": 15734.68699324151,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00030299_000111.jpg": {
+   "truc": 1,
+   "dai_px": 115,
+   "soi_px": null,
+   "net": 13772.969332378818,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00030341_001154.jpg": {
+   "truc": 1,
+   "dai_px": 127,
+   "soi_px": null,
+   "net": 10536.005183159124,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00059492_000579.jpg": {
+   "truc": 1,
+   "dai_px": 122,
+   "soi_px": null,
+   "net": 26798.07784864106,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_47_unspecified_f00067283_000506.jpg": {
+   "truc": 1,
+   "dai_px": 130,
+   "soi_px": null,
+   "net": 22231.69430822721,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00010954_001009.jpg": {
+   "truc": 1,
+   "dai_px": 143,
+   "soi_px": null,
+   "net": 22462.47183503931,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00010972_000072.jpg": {
+   "truc": 1,
+   "dai_px": 136,
+   "soi_px": null,
+   "net": 25314.10251205299,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00010975_000462.jpg": {
+   "truc": 1,
+   "dai_px": 126,
+   "soi_px": null,
+   "net": 28019.31040823044,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00010978_000533.jpg": {
+   "truc": 1,
+   "dai_px": 123,
+   "soi_px": null,
+   "net": 23566.144541969697,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00011011_001143.jpg": {
+   "truc": 1,
+   "dai_px": 139,
+   "soi_px": null,
+   "net": 28169.37739498498,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00011014_000645.jpg": {
+   "truc": 1,
+   "dai_px": 143,
+   "soi_px": null,
+   "net": 23436.020706826534,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00011032_000892.jpg": {
+   "truc": 1,
+   "dai_px": 132,
+   "soi_px": null,
+   "net": 19175.376312366083,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00027199_000977.jpg": {
+   "truc": 1,
+   "dai_px": 152,
+   "soi_px": null,
+   "net": 12185.553093861354,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00027208_001145.jpg": {
+   "truc": 1,
+   "dai_px": 153,
+   "soi_px": null,
+   "net": 25621.469449068627,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00027211_001088.jpg": {
+   "truc": 1,
+   "dai_px": 154,
+   "soi_px": null,
+   "net": 32315.641075376032,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_new_inspection_49_unspecified_f00027229_000466.jpg": {
+   "truc": 1,
+   "dai_px": 152,
+   "soi_px": null,
+   "net": 12258.519362670559,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000153_000153.jpg": {
+   "truc": 0,
+   "dai_px": 173,
+   "soi_px": null,
+   "net": 1960.4212403661247,
+   "hw": [
+    939,
+    1672
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg": {
+   "truc": 1,
+   "dai_px": 46,
+   "soi_px": null,
+   "net": 21021.718238423502,
+   "hw": [
+    938,
+    1677
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000175_000175.jpg": {
+   "truc": 1,
+   "dai_px": 151,
+   "soi_px": null,
+   "net": 23190.30792805076,
+   "hw": [
+    941,
+    1675
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000181_000181.jpg": {
+   "truc": 1,
+   "dai_px": 154,
+   "soi_px": null,
+   "net": 21737.5936196394,
+   "hw": [
+    940,
+    1677
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg": {
+   "truc": 1,
+   "dai_px": 340,
+   "soi_px": null,
+   "net": 1238.0823534651013,
+   "hw": [
+    931,
+    1797
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg": {
+   "truc": 1,
+   "dai_px": 37,
+   "soi_px": null,
+   "net": 504.0641363481315,
+   "hw": [
+    929,
+    1671
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000692_000692.jpg": {
+   "truc": 1,
+   "dai_px": 140,
+   "soi_px": null,
+   "net": 23913.12143710491,
+   "hw": [
+    945,
+    1669
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000723_000723.jpg": {
+   "truc": 0,
+   "dai_px": 175,
+   "soi_px": null,
+   "net": 1731.9520454524359,
+   "hw": [
+    937,
+    1671
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg": {
+   "truc": 1,
+   "dai_px": 37,
+   "soi_px": null,
+   "net": 504.0641363481315,
+   "hw": [
+    929,
+    1671
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000887_000887.jpg": {
+   "truc": 0,
+   "dai_px": 174,
+   "soi_px": null,
+   "net": 2160.395821969381,
+   "hw": [
+    933,
+    1669
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\anomaly\\val_anomaly_old_old_defect_folder_unspecified_idx000942_000942.jpg": {
+   "truc": 1,
+   "dai_px": 101,
+   "soi_px": null,
+   "net": 13976.994347663394,
+   "hw": [
+    937,
+    1678
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00005878_000983.jpg": {
+   "truc": 1,
+   "dai_px": 119,
+   "soi_px": null,
+   "net": 752.5162274631471,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00014340_000662.jpg": {
+   "truc": 1,
+   "dai_px": 132,
+   "soi_px": null,
+   "net": 10809.11147301969,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00069134_000507.jpg": {
+   "truc": 1,
+   "dai_px": 131,
+   "soi_px": null,
+   "net": 17900.396872845038,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00070754_000819.jpg": {
+   "truc": 1,
+   "dai_px": 115,
+   "soi_px": null,
+   "net": 12284.686930491313,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00071708_000620.jpg": {
+   "truc": 1,
+   "dai_px": 131,
+   "soi_px": null,
+   "net": 16918.069991037835,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00072122_000636.jpg": {
+   "truc": 1,
+   "dai_px": 125,
+   "soi_px": null,
+   "net": 17804.7570028721,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_04_unspecified_f00072572_000736.jpg": {
+   "truc": 1,
+   "dai_px": 118,
+   "soi_px": null,
+   "net": 515.6296943657298,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00000764_000410.jpg": {
+   "truc": 1,
+   "dai_px": 256,
+   "soi_px": null,
+   "net": 227.63475386924375,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00003272_000458.jpg": {
+   "truc": 1,
+   "dai_px": 126,
+   "soi_px": null,
+   "net": 11830.552726213027,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00006416_000435.jpg": {
+   "truc": 1,
+   "dai_px": 135,
+   "soi_px": null,
+   "net": 13394.400881391537,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00007478_000339.jpg": {
+   "truc": 1,
+   "dai_px": 125,
+   "soi_px": null,
+   "net": 14084.250797405542,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00082042_000476.jpg": {
+   "truc": 1,
+   "dai_px": 114,
+   "soi_px": null,
+   "net": 12342.627745409214,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00083668_000583.jpg": {
+   "truc": 1,
+   "dai_px": 125,
+   "soi_px": null,
+   "net": 14200.618805902004,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00087978_000014.jpg": {
+   "truc": 1,
+   "dai_px": 117,
+   "soi_px": null,
+   "net": 19197.757287738215,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00090558_000696.jpg": {
+   "truc": 1,
+   "dai_px": 108,
+   "soi_px": null,
+   "net": 16018.548078703703,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_05_unspecified_f00090678_000731.jpg": {
+   "truc": 1,
+   "dai_px": 116,
+   "soi_px": null,
+   "net": 18543.253867623625,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00000072_000346.jpg": {
+   "truc": 1,
+   "dai_px": 173,
+   "soi_px": null,
+   "net": 24067.016402528046,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00008491_000919.jpg": {
+   "truc": 1,
+   "dai_px": 172,
+   "soi_px": null,
+   "net": 10602.441699564435,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00009208_000969.jpg": {
+   "truc": 1,
+   "dai_px": 178,
+   "soi_px": 74,
+   "net": 11169.782518361511,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00009604_000797.jpg": {
+   "truc": 1,
+   "dai_px": 177,
+   "soi_px": null,
+   "net": 11676.598501347331,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00010024_000687.jpg": {
+   "truc": 1,
+   "dai_px": 175,
+   "soi_px": 71,
+   "net": 14430.014409064808,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_09_unspecified_f00070778_000487.jpg": {
+   "truc": 1,
+   "dai_px": 141,
+   "soi_px": null,
+   "net": 19355.87700966429,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_14_unspecified_f00002652_000102.jpg": {
+   "truc": 1,
+   "dai_px": 72,
+   "soi_px": null,
+   "net": 9573.815355880286,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_14_unspecified_f00008735_000825.jpg": {
+   "truc": 1,
+   "dai_px": 103,
+   "soi_px": null,
+   "net": 12179.128606945073,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_14_unspecified_f00011359_000152.jpg": {
+   "truc": 1,
+   "dai_px": 110,
+   "soi_px": null,
+   "net": 7852.661029055708,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00000856_000779.jpg": {
+   "truc": 1,
+   "dai_px": 139,
+   "soi_px": null,
+   "net": 22320.37418131504,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00001432_000053.jpg": {
+   "truc": 1,
+   "dai_px": 129,
+   "soi_px": null,
+   "net": 23508.82059981734,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00002332_000704.jpg": {
+   "truc": 1,
+   "dai_px": 127,
+   "soi_px": null,
+   "net": 17437.696998841897,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00003394_000100.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 12421.155471643351,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00003466_000733.jpg": {
+   "truc": 1,
+   "dai_px": 143,
+   "soi_px": null,
+   "net": 12242.704629439453,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00003502_000869.jpg": {
+   "truc": 1,
+   "dai_px": 142,
+   "soi_px": null,
+   "net": 10755.312007249742,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00003508_000223.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 11583.960767190569,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00008351_000069.jpg": {
+   "truc": 1,
+   "dai_px": 146,
+   "soi_px": null,
+   "net": 10170.975470615142,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00008357_000863.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 10943.313495544848,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_15_unspecified_f00008723_000374.jpg": {
+   "truc": 1,
+   "dai_px": 132,
+   "soi_px": null,
+   "net": 9851.550798496364,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_19_unspecified_f00001612_000138.jpg": {
+   "truc": 1,
+   "dai_px": 126,
+   "soi_px": null,
+   "net": 9680.195237223426,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_19_unspecified_f00004752_000365.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 2367.3574801084096,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_19_unspecified_f00004950_000477.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 1848.8521024265701,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_19_unspecified_f00005178_000104.jpg": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 1865.511007614723,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_19_unspecified_f00020574_000188.jpg": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 1250.0498883049047,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00000822_000114.jpg": {
+   "truc": 1,
+   "dai_px": 163,
+   "soi_px": null,
+   "net": 37895.24093528544,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00002748_000510.jpg": {
+   "truc": 1,
+   "dai_px": 153,
+   "soi_px": null,
+   "net": 12862.18543429564,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00008108_000543.jpg": {
+   "truc": 1,
+   "dai_px": 162,
+   "soi_px": null,
+   "net": 9777.28526856841,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00015256_000311.jpg": {
+   "truc": 1,
+   "dai_px": 137,
+   "soi_px": null,
+   "net": 30231.009005164844,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00077954_000724.jpg": {
+   "truc": 1,
+   "dai_px": 146,
+   "soi_px": null,
+   "net": 19315.189298917092,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_29_unspecified_f00083876_000959.jpg": {
+   "truc": 1,
+   "dai_px": 145,
+   "soi_px": null,
+   "net": 27128.980349240646,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_40_unspecified_f00000030_000716.jpg": {
+   "truc": 1,
+   "dai_px": 144,
+   "soi_px": null,
+   "net": 44919.64819062065,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_40_unspecified_f00000156_000317.jpg": {
+   "truc": 1,
+   "dai_px": 143,
+   "soi_px": null,
+   "net": 42332.58306590953,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_40_unspecified_f00000534_000615.jpg": {
+   "truc": 1,
+   "dai_px": 142,
+   "soi_px": null,
+   "net": 44166.628141469715,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_40_unspecified_f00001668_000363.jpg": {
+   "truc": 1,
+   "dai_px": 147,
+   "soi_px": null,
+   "net": 22852.818574196943,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_new_inspection_40_unspecified_f00002268_000952.jpg": {
+   "truc": 1,
+   "dai_px": 158,
+   "soi_px": null,
+   "net": 23476.225455181662,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00018480_000542.jpg": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 2295.1246560667705,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00019500_000519.jpg": {
+   "truc": 0,
+   "dai_px": 192,
+   "soi_px": null,
+   "net": 2875.9187764051226,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00020100_000218.jpg": {
+   "truc": 0,
+   "dai_px": 191,
+   "soi_px": null,
+   "net": 3156.9454958474385,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00026220_000590.jpg": {
+   "truc": 0,
+   "dai_px": 195,
+   "soi_px": null,
+   "net": 3421.82086119318,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00027540_000502.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 3351.489541261839,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00028140_000329.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 3054.511836479256,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00028500_000511.jpg": {
+   "truc": 0,
+   "dai_px": 194,
+   "soi_px": null,
+   "net": 3210.5107712118393,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00031860_000698.jpg": {
+   "truc": 0,
+   "dai_px": 195,
+   "soi_px": null,
+   "net": 3797.1240735512715,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00036000_000354.jpg": {
+   "truc": 0,
+   "dai_px": 197,
+   "soi_px": null,
+   "net": 3085.8778428166315,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00037680_000599.jpg": {
+   "truc": 0,
+   "dai_px": 202,
+   "soi_px": null,
+   "net": 3370.5105427772432,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00041700_000380.jpg": {
+   "truc": 0,
+   "dai_px": 199,
+   "soi_px": null,
+   "net": 4023.1407845097024,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00001620_000294.jpg": {
+   "truc": 0,
+   "dai_px": 201,
+   "soi_px": null,
+   "net": 2973.150215870807,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00003300_000361.jpg": {
+   "truc": 0,
+   "dai_px": 198,
+   "soi_px": null,
+   "net": 3798.547945888701,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00006540_000957.jpg": {
+   "truc": 0,
+   "dai_px": 200,
+   "soi_px": null,
+   "net": 3020.598133268202,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00009120_000550.jpg": {
+   "truc": 0,
+   "dai_px": 199,
+   "soi_px": null,
+   "net": 4188.9099494541115,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00013080_000739.jpg": {
+   "truc": 0,
+   "dai_px": 197,
+   "soi_px": null,
+   "net": 5279.969809806358,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00014580_000141.jpg": {
+   "truc": 0,
+   "dai_px": 198,
+   "soi_px": null,
+   "net": 3434.5645463193846,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00016740_000800.jpg": {
+   "truc": 0,
+   "dai_px": 198,
+   "soi_px": null,
+   "net": 4955.992437130737,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00017700_000746.jpg": {
+   "truc": 0,
+   "dai_px": 199,
+   "soi_px": null,
+   "net": 6179.4160398016,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00019620_000659.jpg": {
+   "truc": 0,
+   "dai_px": 200,
+   "soi_px": null,
+   "net": 6364.240665388889,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00019920_000710.jpg": {
+   "truc": 0,
+   "dai_px": 202,
+   "soi_px": null,
+   "net": 5779.133973040725,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00023760_000752.jpg": {
+   "truc": 0,
+   "dai_px": 208,
+   "soi_px": null,
+   "net": 8946.0737256364,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00001020_000700.jpg": {
+   "truc": 1,
+   "dai_px": 619,
+   "soi_px": null,
+   "net": 3728.52167170161,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00001200_000727.jpg": {
+   "truc": 1,
+   "dai_px": 577,
+   "soi_px": null,
+   "net": 3491.0681771541867,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00006360_000057.jpg": {
+   "truc": 0,
+   "dai_px": 340,
+   "soi_px": null,
+   "net": 2752.958363750711,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00008400_000337.jpg": {
+   "truc": 0,
+   "dai_px": 197,
+   "soi_px": null,
+   "net": 3687.929963839751,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00008880_000553.jpg": {
+   "truc": 0,
+   "dai_px": 200,
+   "soi_px": null,
+   "net": 5243.887791828749,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00009900_000729.jpg": {
+   "truc": 0,
+   "dai_px": 198,
+   "soi_px": null,
+   "net": 4494.01490953127,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00011280_000401.jpg": {
+   "truc": 1,
+   "dai_px": 280,
+   "soi_px": 57,
+   "net": 4868.744122143838,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00013080_000598.jpg": {
+   "truc": 1,
+   "dai_px": 277,
+   "soi_px": 56,
+   "net": 5291.242991145989,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00019620_000178.jpg": {
+   "truc": 1,
+   "dai_px": 302,
+   "soi_px": 57,
+   "net": 4393.167091960115,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00022140_000397.jpg": {
+   "truc": 1,
+   "dai_px": 291,
+   "soi_px": null,
+   "net": 4653.605228527221,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00022980_000439.jpg": {
+   "truc": 0,
+   "dai_px": 213,
+   "soi_px": null,
+   "net": 7262.211945236536,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00000840_000137.jpg": {
+   "truc": 0,
+   "dai_px": 198,
+   "soi_px": null,
+   "net": 4877.741804784985,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00000960_000610.jpg": {
+   "truc": 0,
+   "dai_px": 197,
+   "soi_px": null,
+   "net": 4773.394237165845,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00001080_000683.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 4902.712976544078,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00001320_000841.jpg": {
+   "truc": 0,
+   "dai_px": 195,
+   "soi_px": null,
+   "net": 4723.543917222656,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00002880_000578.jpg": {
+   "truc": 0,
+   "dai_px": 195,
+   "soi_px": null,
+   "net": 4703.378266596811,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00003060_000782.jpg": {
+   "truc": 0,
+   "dai_px": 197,
+   "soi_px": null,
+   "net": 4653.594260695431,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00003660_000961.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 5304.073796634824,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00007500_000641.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 6204.340593776546,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00008100_000778.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 4811.2088280361695,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00008700_000006.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 4936.304902115867,
+   "hw": [
+    1080,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\linevue\\good\\val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00011580_000005.jpg": {
+   "truc": 0,
+   "dai_px": 196,
+   "soi_px": null,
+   "net": 5116.156453219333,
+   "hw": [
+    1080,
+    1920
+   ]
+  }
+ },
+ "chi_tiet_hydro": {
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000039.png": {
+   "truc": 0,
+   "dai_px": 296,
+   "soi_px": 33,
+   "net": 7251.9460974682725,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000063.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 32,
+   "net": 6480.30791752646,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000132.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 32,
+   "net": 6026.976178213489,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000180.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 32,
+   "net": 6238.650820884529,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000285.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": 33,
+   "net": 6814.730284688139,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000291.png": {
+   "truc": 0,
+   "dai_px": 287,
+   "soi_px": 33,
+   "net": 6255.581609072636,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000435.png": {
+   "truc": 0,
+   "dai_px": 295,
+   "soi_px": 33,
+   "net": 6652.430054069512,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000444.png": {
+   "truc": 0,
+   "dai_px": 345,
+   "soi_px": null,
+   "net": 5832.176253340802,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000453.png": {
+   "truc": 0,
+   "dai_px": 294,
+   "soi_px": 33,
+   "net": 6911.10191286027,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000459.png": {
+   "truc": 0,
+   "dai_px": 287,
+   "soi_px": 33,
+   "net": 6600.85373099966,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_A01_frame_000495.png": {
+   "truc": 0,
+   "dai_px": 288,
+   "soi_px": 32,
+   "net": 5700.423654024087,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000171.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 33,
+   "net": 7464.1453717375325,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000186.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 32,
+   "net": 6650.840100802726,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000237.png": {
+   "truc": 0,
+   "dai_px": 293,
+   "soi_px": 32,
+   "net": 6789.617832181885,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000252.png": {
+   "truc": 0,
+   "dai_px": 287,
+   "soi_px": 32,
+   "net": 7103.892459224592,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000288.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 31,
+   "net": 6692.939612301771,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000414.png": {
+   "truc": 0,
+   "dai_px": 284,
+   "soi_px": 31,
+   "net": 6864.681984646418,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000435.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 32,
+   "net": 6474.052852804933,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000441.png": {
+   "truc": 0,
+   "dai_px": 284,
+   "soi_px": 32,
+   "net": 7141.3834998411785,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000444.png": {
+   "truc": 0,
+   "dai_px": 286,
+   "soi_px": 32,
+   "net": 5981.189188757838,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000477.png": {
+   "truc": 0,
+   "dai_px": 286,
+   "soi_px": 31,
+   "net": 6687.500601291997,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\01\\C01_B01_frame_000483.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 32,
+   "net": 6619.863806452334,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000045.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": 32,
+   "net": 6600.925542070455,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000051.png": {
+   "truc": 0,
+   "dai_px": 293,
+   "soi_px": 32,
+   "net": 8170.4420266220895,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000111.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 34,
+   "net": 6880.3820194697855,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000150.png": {
+   "truc": 0,
+   "dai_px": 312,
+   "soi_px": 35,
+   "net": 8451.024069283245,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000156.png": {
+   "truc": 0,
+   "dai_px": 295,
+   "soi_px": 33,
+   "net": 8379.769019054218,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000306.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 31,
+   "net": 5850.32712613869,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000405.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 32,
+   "net": 5872.904641703076,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000444.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 32,
+   "net": 6491.501027318702,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000696.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 31,
+   "net": 7888.391116838896,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000729.png": {
+   "truc": 0,
+   "dai_px": 312,
+   "soi_px": 34,
+   "net": 6802.473190472098,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_A02_frame_000774.png": {
+   "truc": 0,
+   "dai_px": 286,
+   "soi_px": 32,
+   "net": 6932.162293777642,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000033.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": 32,
+   "net": 7745.62146812124,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000096.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 32,
+   "net": 7542.443341567875,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000138.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 32,
+   "net": 7564.793183193784,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000156.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 31,
+   "net": 6194.282566527735,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000228.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 30,
+   "net": 7854.924298583036,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000429.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 31,
+   "net": 6991.055712378721,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000441.png": {
+   "truc": 0,
+   "dai_px": 288,
+   "soi_px": 32,
+   "net": 7025.451202816224,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000456.png": {
+   "truc": 0,
+   "dai_px": 293,
+   "soi_px": 33,
+   "net": 7486.493614729066,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000501.png": {
+   "truc": 0,
+   "dai_px": 392,
+   "soi_px": 41,
+   "net": 6213.294233818953,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000534.png": {
+   "truc": 0,
+   "dai_px": 307,
+   "soi_px": 36,
+   "net": 6788.384646667155,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\02\\C01_B02_frame_000549.png": {
+   "truc": 0,
+   "dai_px": 296,
+   "soi_px": 31,
+   "net": 6186.879679291822,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000099.png": {
+   "truc": 0,
+   "dai_px": 280,
+   "soi_px": 33,
+   "net": 7075.710410526281,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000193.png": {
+   "truc": 0,
+   "dai_px": 281,
+   "soi_px": 34,
+   "net": 6226.153148713455,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000271.png": {
+   "truc": 0,
+   "dai_px": 284,
+   "soi_px": 33,
+   "net": 7904.9727594136075,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000321.png": {
+   "truc": 0,
+   "dai_px": 280,
+   "soi_px": 34,
+   "net": 5750.899721257618,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000424.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": 34,
+   "net": 6764.799133489882,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000426.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 33,
+   "net": 6419.3168378352775,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000428.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": 33,
+   "net": 6588.117203177532,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000550.png": {
+   "truc": 0,
+   "dai_px": 285,
+   "soi_px": 35,
+   "net": 7281.778790822605,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000606.png": {
+   "truc": 0,
+   "dai_px": 323,
+   "soi_px": 38,
+   "net": 6859.915865683659,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000611.png": {
+   "truc": 0,
+   "dai_px": 312,
+   "soi_px": 36,
+   "net": 7368.057034675609,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_A03_frame_000635.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": 33,
+   "net": 6759.543063647921,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000023.png": {
+   "truc": 0,
+   "dai_px": 290,
+   "soi_px": 30,
+   "net": 5785.874847230016,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000162.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 32,
+   "net": 5337.564782192823,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000163.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 32,
+   "net": 5465.9546727808065,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000229.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": 32,
+   "net": 4832.70387670279,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000242.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 31,
+   "net": 5862.032813797711,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000322.png": {
+   "truc": 0,
+   "dai_px": 296,
+   "soi_px": 32,
+   "net": 4752.301549626144,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000336.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 32,
+   "net": 4491.555470996088,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000368.png": {
+   "truc": 0,
+   "dai_px": 293,
+   "soi_px": 31,
+   "net": 5188.751034984015,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000437.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 31,
+   "net": 5187.274298765161,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000496.png": {
+   "truc": 0,
+   "dai_px": 291,
+   "soi_px": 32,
+   "net": 5062.848045029212,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_1\\images\\03\\C01_B03_frame_000548.png": {
+   "truc": 0,
+   "dai_px": 293,
+   "soi_px": 33,
+   "net": 5314.816863574445,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000143.png": {
+   "truc": 1,
+   "dai_px": 1115,
+   "soi_px": null,
+   "net": 6707.6861563193315,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000209.png": {
+   "truc": 0,
+   "dai_px": 297,
+   "soi_px": null,
+   "net": 146.06920538503056,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000212.png": {
+   "truc": 0,
+   "dai_px": 308,
+   "soi_px": null,
+   "net": 147.92386807390005,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000263.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": null,
+   "net": 25.960180196954866,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000272.png": {
+   "truc": 0,
+   "dai_px": 295,
+   "soi_px": null,
+   "net": 26.277410849360315,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000290.png": {
+   "truc": 0,
+   "dai_px": 277,
+   "soi_px": null,
+   "net": 26.276044310562693,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000449.png": {
+   "truc": 0,
+   "dai_px": 333,
+   "soi_px": null,
+   "net": 24.899098730823855,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000500.png": {
+   "truc": 0,
+   "dai_px": 327,
+   "soi_px": null,
+   "net": 27.462238687495763,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000686.png": {
+   "truc": 0,
+   "dai_px": 260,
+   "soi_px": null,
+   "net": 159.271786411319,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000794.png": {
+   "truc": 0,
+   "dai_px": 372,
+   "soi_px": null,
+   "net": 5440.687174474267,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_A01_frame_000821.png": {
+   "truc": 0,
+   "dai_px": 348,
+   "soi_px": null,
+   "net": 6600.247349692927,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000205.png": {
+   "truc": 1,
+   "dai_px": 1203,
+   "soi_px": null,
+   "net": 6226.4102917256805,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000367.png": {
+   "truc": 0,
+   "dai_px": 307,
+   "soi_px": null,
+   "net": 6933.512147609686,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000382.png": {
+   "truc": 0,
+   "dai_px": 266,
+   "soi_px": null,
+   "net": 133.3430090009145,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000415.png": {
+   "truc": 0,
+   "dai_px": 260,
+   "soi_px": null,
+   "net": 277.3157285906007,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000520.png": {
+   "truc": 0,
+   "dai_px": 190,
+   "soi_px": null,
+   "net": 703.866430180891,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000604.png": {
+   "truc": 0,
+   "dai_px": 283,
+   "soi_px": null,
+   "net": 532.2686263508843,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000679.png": {
+   "truc": 1,
+   "dai_px": 1252,
+   "soi_px": null,
+   "net": 4836.801478138317,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000697.png": {
+   "truc": 1,
+   "dai_px": 1227,
+   "soi_px": null,
+   "net": 4816.534157341984,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000736.png": {
+   "truc": 1,
+   "dai_px": 1248,
+   "soi_px": null,
+   "net": 4775.486320843932,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000787.png": {
+   "truc": 1,
+   "dai_px": 1187,
+   "soi_px": null,
+   "net": 4416.6312739618315,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\01\\C02_B01_frame_000790.png": {
+   "truc": 1,
+   "dai_px": 1252,
+   "soi_px": null,
+   "net": 4408.533048756787,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000099.png": {
+   "truc": 0,
+   "dai_px": 297,
+   "soi_px": null,
+   "net": 250.5498104854973,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000138.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": null,
+   "net": 240.97907051693284,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000141.png": {
+   "truc": 0,
+   "dai_px": 277,
+   "soi_px": null,
+   "net": 235.42312640746925,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000153.png": {
+   "truc": 0,
+   "dai_px": 251,
+   "soi_px": null,
+   "net": 196.57370758525698,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000279.png": {
+   "truc": 1,
+   "dai_px": 846,
+   "soi_px": null,
+   "net": 8197.2401566178,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000387.png": {
+   "truc": 0,
+   "dai_px": 274,
+   "soi_px": null,
+   "net": 193.11943401514011,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000636.png": {
+   "truc": 1,
+   "dai_px": 1231,
+   "soi_px": null,
+   "net": 6082.34920467078,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000675.png": {
+   "truc": 0,
+   "dai_px": 254,
+   "soi_px": null,
+   "net": 181.31918385984397,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000696.png": {
+   "truc": 0,
+   "dai_px": 253,
+   "soi_px": null,
+   "net": 132.6510473329163,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000729.png": {
+   "truc": 1,
+   "dai_px": 1214,
+   "soi_px": null,
+   "net": 6277.05911417895,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_A02_frame_000762.png": {
+   "truc": 0,
+   "dai_px": 334,
+   "soi_px": null,
+   "net": 6010.443522798144,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000080.png": {
+   "truc": 0,
+   "dai_px": 235,
+   "soi_px": null,
+   "net": 25.714884551342205,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000107.png": {
+   "truc": 1,
+   "dai_px": 810,
+   "soi_px": null,
+   "net": 5693.898912381109,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000281.png": {
+   "truc": 0,
+   "dai_px": 246,
+   "soi_px": null,
+   "net": 82.25919685144963,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000320.png": {
+   "truc": 0,
+   "dai_px": 207,
+   "soi_px": null,
+   "net": 74.45269799662182,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000326.png": {
+   "truc": 1,
+   "dai_px": 1196,
+   "soi_px": null,
+   "net": 6463.887753980009,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000461.png": {
+   "truc": 1,
+   "dai_px": 1014,
+   "soi_px": null,
+   "net": 7030.564582910952,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000617.png": {
+   "truc": 0,
+   "dai_px": 183,
+   "soi_px": null,
+   "net": 188.76301220406822,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000674.png": {
+   "truc": 1,
+   "dai_px": 1264,
+   "soi_px": null,
+   "net": 6442.856425878528,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000686.png": {
+   "truc": 1,
+   "dai_px": 1096,
+   "soi_px": null,
+   "net": 6510.016652234466,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000731.png": {
+   "truc": 1,
+   "dai_px": 1248,
+   "soi_px": null,
+   "net": 5875.397661775946,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\02\\C02_B02_frame_000752.png": {
+   "truc": 1,
+   "dai_px": 1282,
+   "soi_px": null,
+   "net": 5933.130862076257,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000053.png": {
+   "truc": 0,
+   "dai_px": 254,
+   "soi_px": null,
+   "net": 61.057240566599724,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000065.png": {
+   "truc": 1,
+   "dai_px": 1237,
+   "soi_px": null,
+   "net": 6960.007297234678,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000083.png": {
+   "truc": 0,
+   "dai_px": 306,
+   "soi_px": null,
+   "net": 206.36068513961126,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000113.png": {
+   "truc": 1,
+   "dai_px": 1218,
+   "soi_px": null,
+   "net": 6982.222553046403,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000368.png": {
+   "truc": 0,
+   "dai_px": 315,
+   "soi_px": null,
+   "net": 223.7630658261247,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000536.png": {
+   "truc": 0,
+   "dai_px": 247,
+   "soi_px": null,
+   "net": 34.00188057036937,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000587.png": {
+   "truc": 0,
+   "dai_px": 286,
+   "soi_px": null,
+   "net": 232.6972507187464,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000593.png": {
+   "truc": 0,
+   "dai_px": 279,
+   "soi_px": null,
+   "net": 241.8296593951109,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000671.png": {
+   "truc": 0,
+   "dai_px": 294,
+   "soi_px": null,
+   "net": 328.4911844271882,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000878.png": {
+   "truc": 0,
+   "dai_px": 272,
+   "soi_px": null,
+   "net": 232.35957750893152,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_A03_frame_000917.png": {
+   "truc": 0,
+   "dai_px": 269,
+   "soi_px": null,
+   "net": 232.65590841764669,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000078.png": {
+   "truc": 0,
+   "dai_px": 269,
+   "soi_px": null,
+   "net": 234.76355273098306,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000198.png": {
+   "truc": 1,
+   "dai_px": 1271,
+   "soi_px": null,
+   "net": 6510.356580312716,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000282.png": {
+   "truc": 0,
+   "dai_px": 375,
+   "soi_px": null,
+   "net": 6312.954278209599,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000360.png": {
+   "truc": 0,
+   "dai_px": 327,
+   "soi_px": null,
+   "net": 6743.477001252477,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000483.png": {
+   "truc": 0,
+   "dai_px": 268,
+   "soi_px": null,
+   "net": 325.7661551732789,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000546.png": {
+   "truc": 0,
+   "dai_px": 237,
+   "soi_px": null,
+   "net": 362.59808535771066,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000588.png": {
+   "truc": 1,
+   "dai_px": 1278,
+   "soi_px": null,
+   "net": 5266.427460547267,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000591.png": {
+   "truc": 1,
+   "dai_px": 1248,
+   "soi_px": null,
+   "net": 5366.7655129065015,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000705.png": {
+   "truc": 0,
+   "dai_px": 202,
+   "soi_px": null,
+   "net": 366.03123606564367,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000852.png": {
+   "truc": 0,
+   "dai_px": 344,
+   "soi_px": null,
+   "net": 7196.663182956578,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_2\\images\\03\\C02_B03_frame_000861.png": {
+   "truc": 0,
+   "dai_px": 337,
+   "soi_px": null,
+   "net": 7564.943837866607,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000063.png": {
+   "truc": 0,
+   "dai_px": 274,
+   "soi_px": 34,
+   "net": 11701.863934909326,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000069.png": {
+   "truc": 0,
+   "dai_px": 271,
+   "soi_px": 33,
+   "net": 11731.295357062358,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000102.png": {
+   "truc": 0,
+   "dai_px": 265,
+   "soi_px": 33,
+   "net": 9424.443424171315,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000120.png": {
+   "truc": 0,
+   "dai_px": 278,
+   "soi_px": 35,
+   "net": 11148.79522735677,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000240.png": {
+   "truc": 0,
+   "dai_px": 252,
+   "soi_px": 33,
+   "net": 12308.033845523412,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000477.png": {
+   "truc": 0,
+   "dai_px": 206,
+   "soi_px": 36,
+   "net": 16139.709155981433,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000639.png": {
+   "truc": 0,
+   "dai_px": 213,
+   "soi_px": 37,
+   "net": 15662.590693896467,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000642.png": {
+   "truc": 0,
+   "dai_px": 209,
+   "soi_px": null,
+   "net": 16521.373408666805,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000681.png": {
+   "truc": 0,
+   "dai_px": 292,
+   "soi_px": 35,
+   "net": 16755.466530552658,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000687.png": {
+   "truc": 0,
+   "dai_px": 220,
+   "soi_px": 36,
+   "net": 19142.28542595609,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_A01_frame_000690.png": {
+   "truc": 0,
+   "dai_px": 228,
+   "soi_px": 36,
+   "net": 18404.288645690038,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000078.png": {
+   "truc": 0,
+   "dai_px": 275,
+   "soi_px": 35,
+   "net": 13728.603247924186,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000099.png": {
+   "truc": 0,
+   "dai_px": 244,
+   "soi_px": 35,
+   "net": 15377.93081281556,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000180.png": {
+   "truc": 0,
+   "dai_px": 258,
+   "soi_px": 33,
+   "net": 15312.464589771307,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000213.png": {
+   "truc": 0,
+   "dai_px": 255,
+   "soi_px": 33,
+   "net": 13808.993227603096,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000264.png": {
+   "truc": 0,
+   "dai_px": 271,
+   "soi_px": 33,
+   "net": 12486.190650188813,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000420.png": {
+   "truc": 0,
+   "dai_px": 276,
+   "soi_px": 33,
+   "net": 13079.13788418381,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000456.png": {
+   "truc": 0,
+   "dai_px": 277,
+   "soi_px": 33,
+   "net": 14145.971430610613,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000504.png": {
+   "truc": 0,
+   "dai_px": 284,
+   "soi_px": 32,
+   "net": 12664.88625563586,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000519.png": {
+   "truc": 0,
+   "dai_px": 280,
+   "soi_px": 32,
+   "net": 11145.208849773782,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000534.png": {
+   "truc": 0,
+   "dai_px": 266,
+   "soi_px": 34,
+   "net": 10744.096511524494,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\01\\C03_B01_frame_000579.png": {
+   "truc": 0,
+   "dai_px": 228,
+   "soi_px": 36,
+   "net": 13143.528706238516,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000169.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": 34,
+   "net": 10502.335559516132,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000184.png": {
+   "truc": 0,
+   "dai_px": 274,
+   "soi_px": 32,
+   "net": 8828.340005592929,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000190.png": {
+   "truc": 0,
+   "dai_px": 270,
+   "soi_px": 32,
+   "net": 8553.168291523762,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000199.png": {
+   "truc": 0,
+   "dai_px": 269,
+   "soi_px": 33,
+   "net": 8518.223679410625,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000205.png": {
+   "truc": 0,
+   "dai_px": 276,
+   "soi_px": 33,
+   "net": 9242.36520031871,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000232.png": {
+   "truc": 0,
+   "dai_px": 261,
+   "soi_px": 32,
+   "net": 9229.734144051026,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000406.png": {
+   "truc": 0,
+   "dai_px": 193,
+   "soi_px": null,
+   "net": 8194.60917402282,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000466.png": {
+   "truc": 0,
+   "dai_px": 246,
+   "soi_px": 34,
+   "net": 11932.488846955248,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000631.png": {
+   "truc": 0,
+   "dai_px": 183,
+   "soi_px": 34,
+   "net": 11558.986868912674,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000730.png": {
+   "truc": 0,
+   "dai_px": 218,
+   "soi_px": 37,
+   "net": 11407.38295926409,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_A02_frame_000739.png": {
+   "truc": 0,
+   "dai_px": 289,
+   "soi_px": null,
+   "net": 10576.02170823897,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000033.png": {
+   "truc": 0,
+   "dai_px": 213,
+   "soi_px": 36,
+   "net": 12001.035167473074,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000048.png": {
+   "truc": 0,
+   "dai_px": 166,
+   "soi_px": null,
+   "net": 17022.691165432156,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000084.png": {
+   "truc": 0,
+   "dai_px": 225,
+   "soi_px": 36,
+   "net": 15660.722671585885,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000105.png": {
+   "truc": 0,
+   "dai_px": 214,
+   "soi_px": 36,
+   "net": 17073.666618064362,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000141.png": {
+   "truc": 0,
+   "dai_px": 242,
+   "soi_px": 35,
+   "net": 13428.39851461232,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000198.png": {
+   "truc": 0,
+   "dai_px": 243,
+   "soi_px": 34,
+   "net": 13834.7888686976,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000201.png": {
+   "truc": 0,
+   "dai_px": 241,
+   "soi_px": 35,
+   "net": 13335.30185187945,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000234.png": {
+   "truc": 0,
+   "dai_px": 258,
+   "soi_px": 34,
+   "net": 13360.428158689316,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000354.png": {
+   "truc": 0,
+   "dai_px": 277,
+   "soi_px": 34,
+   "net": 11478.404517934387,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000402.png": {
+   "truc": 0,
+   "dai_px": 322,
+   "soi_px": 37,
+   "net": 9730.053791762166,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\02\\C03_B02_frame_000426.png": {
+   "truc": 0,
+   "dai_px": 280,
+   "soi_px": 34,
+   "net": 10987.290258620267,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000030.png": {
+   "truc": 0,
+   "dai_px": 207,
+   "soi_px": 36,
+   "net": 11630.77010717928,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000087.png": {
+   "truc": 0,
+   "dai_px": 228,
+   "soi_px": 35,
+   "net": 10535.127753377908,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000192.png": {
+   "truc": 0,
+   "dai_px": 237,
+   "soi_px": 36,
+   "net": 9591.507816811069,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000210.png": {
+   "truc": 0,
+   "dai_px": 231,
+   "soi_px": 35,
+   "net": 11622.13598867064,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000240.png": {
+   "truc": 0,
+   "dai_px": 159,
+   "soi_px": 35,
+   "net": 10996.660405755281,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000390.png": {
+   "truc": 0,
+   "dai_px": 238,
+   "soi_px": 34,
+   "net": 10379.924115931222,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000459.png": {
+   "truc": 0,
+   "dai_px": 288,
+   "soi_px": 34,
+   "net": 9778.10842373046,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000540.png": {
+   "truc": 0,
+   "dai_px": 295,
+   "soi_px": 34,
+   "net": 9825.125619878436,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000543.png": {
+   "truc": 0,
+   "dai_px": 224,
+   "soi_px": 35,
+   "net": 11241.638024464995,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000576.png": {
+   "truc": 0,
+   "dai_px": 260,
+   "soi_px": 34,
+   "net": 9128.696240927775,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_A03_frame_000579.png": {
+   "truc": 0,
+   "dai_px": 263,
+   "soi_px": 34,
+   "net": 9997.33936474845,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000000.png": {
+   "truc": 0,
+   "dai_px": 281,
+   "soi_px": 33,
+   "net": 12716.438935982944,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000006.png": {
+   "truc": 0,
+   "dai_px": 281,
+   "soi_px": 33,
+   "net": 12173.516625093533,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000105.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": 33,
+   "net": 14468.65620634174,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000120.png": {
+   "truc": 0,
+   "dai_px": 282,
+   "soi_px": 32,
+   "net": 13182.830192355439,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000126.png": {
+   "truc": 0,
+   "dai_px": 277,
+   "soi_px": 33,
+   "net": 14769.342985441577,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000168.png": {
+   "truc": 0,
+   "dai_px": 278,
+   "soi_px": 33,
+   "net": 15938.171744732012,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000171.png": {
+   "truc": 0,
+   "dai_px": 276,
+   "soi_px": 33,
+   "net": 15759.953796725673,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000339.png": {
+   "truc": 0,
+   "dai_px": 281,
+   "soi_px": 33,
+   "net": 14672.243776396152,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000369.png": {
+   "truc": 0,
+   "dai_px": 279,
+   "soi_px": 33,
+   "net": 13324.668251874198,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000450.png": {
+   "truc": 0,
+   "dai_px": 281,
+   "soi_px": 36,
+   "net": 13646.086193049732,
+   "hw": [
+    865,
+    1920
+   ]
+  },
+  "D:\\AutoLine\\data\\raw\\cableinspect_ad\\Cable_3\\images\\03\\C03_B03_frame_000471.png": {
+   "truc": 0,
+   "dai_px": 253,
+   "soi_px": 34,
+   "net": 15541.258013290382,
+   "hw": [
+    865,
+    1920
+   ]
+  }
+ }
+}

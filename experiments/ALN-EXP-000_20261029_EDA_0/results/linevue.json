@@ -1,0 +1,223 @@
+{
+ "anh": 2241,
+ "tach_duoc": 2241,
+ "khong_tach": [],
+ "nhom": 18,
+ "trung_sha_ban_thua": 11,
+ "trung_sha_nhom": 9,
+ "png_duoi_jpg": 39,
+ "chi_anomaly": [
+  "new_inspection_20",
+  "new_inspection_22",
+  "new_inspection_46",
+  "new_inspection_47",
+  "new_inspection_49",
+  "old_defect_folder"
+ ],
+ "chi_good": [
+  "old_video_1",
+  "old_video_2",
+  "old_video_3",
+  "old_video_4"
+ ],
+ "cum_theo_nguong": {
+  "5": 673,
+  "15": 142,
+  "30": 107,
+  "45": 104,
+  "60": 102,
+  "120": 99
+ },
+ "nguong_chon": 30,
+ "doi_t_2t": 0.0467,
+ "video": {
+  "new_inspection_04": {
+   "anomaly": 79,
+   "good": 94,
+   "cum_30": 12
+  },
+  "new_inspection_05": {
+   "anomaly": 38,
+   "good": 110,
+   "cum_30": 6
+  },
+  "new_inspection_09": {
+   "anomaly": 103,
+   "good": 91,
+   "cum_30": 11
+  },
+  "new_inspection_14": {
+   "anomaly": 120,
+   "good": 106,
+   "cum_30": 8
+  },
+  "new_inspection_15": {
+   "anomaly": 9,
+   "good": 110,
+   "cum_30": 1
+  },
+  "new_inspection_19": {
+   "anomaly": 198,
+   "good": 86,
+   "cum_30": 20
+  },
+  "new_inspection_20": {
+   "anomaly": 252,
+   "good": 0,
+   "cum_30": 23
+  },
+  "new_inspection_22": {
+   "anomaly": 107,
+   "good": 0,
+   "cum_30": 7
+  },
+  "new_inspection_29": {
+   "anomaly": 138,
+   "good": 117,
+   "cum_30": 5
+  },
+  "new_inspection_40": {
+   "anomaly": 61,
+   "good": 77,
+   "cum_30": 7
+  },
+  "new_inspection_46": {
+   "anomaly": 11,
+   "good": 0,
+   "cum_30": 1
+  },
+  "new_inspection_47": {
+   "anomaly": 73,
+   "good": 0,
+   "cum_30": 4
+  },
+  "new_inspection_49": {
+   "anomaly": 22,
+   "good": 0,
+   "cum_30": 2
+  },
+  "old_defect_folder": {
+   "anomaly": 39,
+   "good": 0,
+   "cum_30": 13
+  },
+  "old_video_1": {
+   "anomaly": 0,
+   "good": 73,
+   "cum_30": 0
+  },
+  "old_video_2": {
+   "anomaly": 0,
+   "good": 65,
+   "cum_30": 0
+  },
+  "old_video_3": {
+   "anomaly": 0,
+   "good": 40,
+   "cum_30": 0
+  },
+  "old_video_4": {
+   "anomaly": 0,
+   "good": 22,
+   "cum_30": 0
+  }
+ },
+ "co_anh_xap_xi": {
+  "~1920x1080": 2202,
+  "~1648x928": 1,
+  "~1672x936": 18,
+  "~1672x944": 1,
+  "~1664x928": 9,
+  "~1680x936": 2,
+  "~1792x928": 2,
+  "~1664x920": 1,
+  "~1664x936": 2,
+  "~1664x944": 1,
+  "~1672x928": 1,
+  "~1656x928": 1
+ },
+ "t1": {
+  "linevue_anh": {
+   "ky_vong": 2241,
+   "dem": 2241,
+   "khop": true
+  },
+  "linevue_nhom": {
+   "ky_vong": 18,
+   "dem": 18,
+   "khop": true
+  },
+  "linevue_trung_sha": {
+   "ky_vong": 11,
+   "dem": 11,
+   "khop": true
+  },
+  "linevue_trung_sha_nhom": {
+   "ky_vong": 9,
+   "dem": 9,
+   "khop": true
+  },
+  "linevue_png_duoi_jpg": {
+   "ky_vong": 39,
+   "dem": 39,
+   "khop": true
+  },
+  "linevue_chi_anomaly": {
+   "ky_vong": [
+    "new_inspection_20",
+    "new_inspection_22",
+    "new_inspection_46",
+    "new_inspection_47",
+    "new_inspection_49"
+   ],
+   "dem": [
+    "new_inspection_20",
+    "new_inspection_22",
+    "new_inspection_46",
+    "new_inspection_47",
+    "new_inspection_49"
+   ],
+   "khop": true
+  },
+  "linevue_chi_good": {
+   "ky_vong": [
+    "old_video_1",
+    "old_video_2",
+    "old_video_3",
+    "old_video_4"
+   ],
+   "dem": [
+    "old_video_1",
+    "old_video_2",
+    "old_video_3",
+    "old_video_4"
+   ],
+   "khop": true
+  },
+  "linevue_cum_30": {
+   "ky_vong": 107,
+   "dem": 107,
+   "khop": true
+  },
+  "hydro_khung": {
+   "ky_vong": 4798,
+   "dem": 4798,
+   "khop": true
+  },
+  "hydro_vet": {
+   "ky_vong": 193,
+   "dem": 193,
+   "khop": true
+  },
+  "hydro_khung_sach": {
+   "ky_vong": 2159,
+   "dem": 2159,
+   "khop": true
+  },
+  "hydro_lop": {
+   "ky_vong": 7,
+   "dem": 7,
+   "khop": true
+  }
+ }
+}
