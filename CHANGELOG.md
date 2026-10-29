@@ -1,6 +1,7 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-29: **ALN-RPT-003 v0.2** — bảng §2 thêm ALN-DS-008 araz + ALN-DS-009 kinectrics_general_sector2 (sót ở phiên trước); §0 tổng 9 bộ · 32.617 tệp · 15,61 GB · `start` bước 8 thêm mục KHO DỮ LIỆU + PROJECT_STATUS dòng tóm kho [A2]
 - 2026-10-29: **CVAT riêng AutoLine xong** (QĐ 13, PA-010 đóng): org `AUTOLINE` trên localhost:8080, biến `ALN_CVAT_*`, đăng nhập + org kiểm ĐẠT (V0); kế hoạch CV `xong` [A1]
 - 2026-10-29: **Nhập thêm 3 nguồn** (CA-002 / PL-E.1, Y-13 / 14 / 15): ALN-DS-007 Wire Rope · ALN-DS-008 araz · ALN-DS-009 kinectrics_general_sector2 (eval_only) — sha256 đủ, thẻ DS, data_sources, sửa SRS / RPT-003 / RPT-004 · **CT-014** E12 = cách (d) (b + B1–B7 PL-E.8) [A2]
 - 2026-10-29: PL-E.6 (ảnh từ video + EDA) — kiểm V0 độc lập trên `data/raw/linevue` · **+ EXP-000 EDA-0** cổng đầu E2 (`pipeline_map.yaml`, CT-013) · PROJECT_STATUS CA-002 (Wire Rope ghi sai "không có trên máy") [A1]

@@ -1,5 +1,5 @@
 # ALN-RPT-003 — Danh mục dataset AutoLine + kế hoạch sử dụng: có gì · từ đâu · dùng vào việc gì · khi nào
-ID: ALN-RPT-003 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29
+ID: ALN-RPT-003 | Version: v0.2 | Status: DRAFT | Date: 2026-10-29
 Truy vết: SRS-DATA-008, SRS-DATA-010, SRS-DATA-011, SRS-DATA-013, SRS-CS-002
 Owner: Andy Phan | Author: Claude AutoLine | Dự án: AutoLine (`project_id: autoline`)
 Đọc cho: Andy (duyệt cách dùng dữ liệu trước F0). Theo Andy (tin #36–#37): **chỉ thông tin AutoLine cần** — nhãn / bộ chia / thước v1.5 của LVL không dùng (QĐ 10 / 12), không liệt kê.
@@ -9,7 +9,7 @@ Số: **V0** = đếm trên bản đã nhập `data/raw/` 2026-10-29 · **V3** =
 ---
 
 ## 0. Tóm tắt
-- **Cập nhật 29/10 (CA-002, PL-E.1):** đã nhập thêm **Wire Rope (ALN-DS-007) · araz (ALN-DS-008) · kinectrics_general_sector2 (ALN-DS-009, chỉ đánh giá)** → **9 bộ đã nhập**, số tệp / GB xem bảng sống `data/DATASET_TABLE.md`. Bản đầu: **8 nguồn dữ liệu** liên quan; **6 đã nhập** vào AutoLine (**9.598 tệp ≈ 14,15 GB** — V0 `data/DATASET_TABLE.md`; model SAM 3 + baseline A tính riêng; sha256 đủ — [configs/data_sources.yaml](../../../../configs/data_sources.yaml)); **3 chưa có trên máy** (DS-003 / 004 + Wire Rope cần tải mạng, DS-007 chưa tìm thấy).
+- **Cập nhật 29/10 (CA-002, PL-E.1):** đã nhập thêm **Wire Rope (ALN-DS-007) · araz (ALN-DS-008) · kinectrics_general_sector2 (ALN-DS-009, chỉ đánh giá)** → **9 bộ đã nhập · 32.617 tệp · 15,61 GB** (V0 `data/DATASET_TABLE.md` 2026-10-29, 0 biến động; bảng §2 dòng 1–6, 8, 10, 11); **còn chưa có:** DS-003 / 004 (tải lại Roboflow) · DS-007 MPCD (không tìm thấy). Bản đầu v0.1: **8 nguồn dữ liệu** liên quan; **6 đã nhập** vào AutoLine (**9.598 tệp ≈ 14,15 GB** — V0 `data/DATASET_TABLE.md`; model SAM 3 + baseline A tính riêng; sha256 đủ — [configs/data_sources.yaml](../../../../configs/data_sources.yaml)); **3 chưa có trên máy** (DS-003 / 004 + Wire Rope cần tải mạng, DS-007 chưa tìm thấy).
 - **Hai bộ chính:** **Hydro CableInspect-AD** (chuẩn nhãn + gold + train chính, 4.798 khung / **193 vết**) · **LineVue** (dữ liệu khách đích, 2.241 ảnh **chưa có nhãn** — vẽ mới theo Hydro).
 - **Hôm nay chưa bộ nào được train** (`usage` chưa có `train_candidate` / `gold`) — gán theo từng tệp sau FID (a) / (b).
 
@@ -40,7 +40,9 @@ Số: **V0** = đếm trên bản đã nhập `data/raw/` 2026-10-29 · **V3** =
 | 6 | ALN-DS-001 | Andytest | `data/raw/andytest/` | 43 ảnh | ❌ | CC BY 4.0 | ✅ | `reference` | chỉ tham khảo (không thuộc 7 lớp Hydro); trùng DS-003 / 004 → lọc khi tải lại |
 | 7 | — | DS-003 RF100 · DS-004 cable-damage-algo | **không có trên máy** | 1.318 · 2.000 (LVL) | ⚠️ khác chuẩn | CC BY 4.0 | ❌ | — | phụ: tải lại Roboflow (Andy duyệt) → quy đổi → kho v3 |
 | 8 | **ALN-DS-007** | Wire Rope Defects | `data/raw/wire_rope/` (đã nhập 29/10 — CA-002) | 16.529 tệp (train 12.978 · valid 2.654 · test 892 ảnh) | ⚠️ cáp thép, 6 lớp khác Hydro | MIT | ✅ | `reference` | phụ, trọng số thấp, lọc 46 % gần trùng → kho v4 (nếu duyệt) |
-| 9 | — | DS-007 MPCD drone | **không tìm thấy** (OPN-05) | — | — | QĐ 8 | ❌ | — | chờ có dữ liệu |
+| 9 | — | DS-007 MPCD drone | **không tìm thấy** (OPN-05) | — | — | QĐ 8 | ❌ | — | chờ có dữ liệu; ứng viên thay = ALN-DS-008 araz (Y-14) |
+| 10 | **ALN-DS-008** | araz (drone, Roboflow YOLOv5) | `data/raw/araz/` (đã nhập 29/10 — Y-14) | 3.963 tệp · 0,18 GB (ảnh + nhãn YOLO; ~1.676 ảnh gốc theo LVL, chưa kiểm) | ⚠️ 1 lớp `broken_cable`, miền xa (drone) | theo Roboflow — **chưa đọc** (V3), kiểm trước khi train | ✅ | `reference` | ứng viên thay DS-007 cho SRS-DATA-006 "mọi loại dây"; chỉ phần quy được về 7 lớp Hydro; train chỉ qua EXP |
+| 11 | **ALN-DS-009** | kinectrics_general_sector2 (ống: ăn mòn / nứt) | `data/raw/kinectrics_general_sector2/` (đã nhập 29/10 — Y-15) | 2.527 tệp · 0,21 GB (5 bộ con Roboflow + 7 ảnh `hydro_reference_examples/`) | ✅ có nhãn, nhưng lớp ống — ngoài 7 lớp Hydro | theo từng bộ con — **chưa đọc** (V3), chỉ đánh giá nội bộ | ✅ | `eval_only` | **KHÔNG train** — chỉ đánh giá cold start lớp mới (EXP-009); 7 ảnh mẫu Hydro → tham khảo prompt / class card (FID-008) |
 **Model đi kèm (không phải dataset):** SAM 3 `models/sam3/` (công cụ mask) · baseline A RF-DETR `models/baseline_a_lvl_exp056/` (chỉ số tham chiếu N3 — QĐ 12).
 
 ## 3. Kế hoạch sử dụng — bộ nào dùng vào việc gì, giai đoạn nào, FID nào
@@ -113,4 +115,5 @@ Mỗi bản: danh sách nguồn + `usage` + sha256 từng tệp; model ghi bản
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-10-29 | §2 thêm dòng 10 **ALN-DS-008 araz** + dòng 11 **ALN-DS-009 kinectrics_general_sector2** (phiên trước nhập + ghi §0 / §3 nhưng sót bảng §2 — Andy tin #79 "thêm vào đủ"); §0 ghi tổng 9 bộ · 32.617 tệp · 15,61 GB (V0 bảng sống), bỏ câu cũ "Wire Rope chưa có" |
 | v0.1 | 2026-10-29 | Tạo (Andy tin #36 "lập cho tôi bảng list all dataset và kế hoạch sử dụng chi tiết…" · #37 "chỉ lấy thông tin cần cho autoline only") — số V0 từ `data/raw/` + data_sources.yaml; tham khảo cách trình bày `D:\LineVue_Label\projects\linevue\data\LINEVUE_DATA_REPORT.md` (chỉ đọc, không chép số v1.5) |

@@ -9,6 +9,6 @@ Thực thi SESSION START cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11.
 5c. `python scripts/data_table.py --check` — KHO DỮ LIỆU (AIMS §13.2 D5): biến động (thiếu / thừa / đổi cỡ so manifest) hoặc bảng `data/DATASET_TABLE.md` cũ → ALERT; sinh lại bằng `python scripts/data_table.py`.
 6. `_inbox/` có tệp → liệt kê, hỏi Andy để xử lý theo AIMS_MANUAL §13.3 (dataset → data/raw + thẻ DS; tài liệu → REF; trả lời AI → CONS; hình → figs của thí nghiệm / báo cáo).
 7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).
-8. Báo 1 khối: SESSION START ALN [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
+8. Báo 1 khối: SESSION START ALN [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH · **KHO DỮ LIỆU** (`data/DATASET_TABLE.md`: số bộ · tổng tệp / GB · biến động từ 5c) · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
 
 KHÔNG: đọc .env / token · ghi ra ngoài `D:\AutoLine` · commit / push · sửa file trước khi Andy chọn việc.
