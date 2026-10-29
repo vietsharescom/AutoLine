@@ -11,7 +11,7 @@ tang:
          thieu: "A2 xong 29/10: ALN-DS-001…006 + SAM 3 + baseline A, sha256 đủ, data/DATASET_TABLE.md (data_table.py); nguồn ngoài tải mạng = tuỳ chọn, chỉ nhập khi FID-011 (e) cần"}
       - {id: a_class, ten: "1. Define class (7 lớp Hydro — QĐ 18 không other)", fid: [], exp: [], trang_thai: chua,
          thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
-      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [], exp: [], trang_thai: chua,
+      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [], exp: [EXP-000], trang_thai: chua,
          thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
       - {id: a_frames, ten: "Thu gọn khung video", fid: [], exp: [], trang_thai: chua,
          thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005"}

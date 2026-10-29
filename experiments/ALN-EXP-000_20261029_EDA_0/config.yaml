@@ -1,0 +1,46 @@
+# ALN-EXP-000 EDA-0 — tham số chốt cùng kế hoạch README §2 (sửa sau khi APPROVED = mã mới, AIMS E4)
+# v0.2: sửa theo ALN-RPT-002 PL-E.9 (R1 luật cụm · R3 độ chồng · R4 độ nét · R5 dHash 4 + 6 · R6 T1 · R7 dải xanh)
+seed: 20261029
+data:
+  linevue: data/raw/linevue            # ALN-DS-003
+  hydro: data/raw/cableinspect_ad      # ALN-DS-002
+doi_chieu:                             # T1 — số V0 đã biết (CT-013, thẻ DS, LVL PL-E.9)
+  linevue_anh: 2241
+  linevue_nhom: 18
+  linevue_trung_sha: 11
+  linevue_trung_sha_nhom: 9
+  linevue_png_duoi_jpg: 39
+  linevue_chi_anomaly: [new_inspection_20, new_inspection_22, new_inspection_46, new_inspection_47, new_inspection_49]
+  linevue_chi_good: [old_video_1, old_video_2, old_video_3, old_video_4]
+  linevue_cum_30: 107
+  hydro_khung: 4798
+  hydro_vet: 193
+  hydro_khung_sach: 2159
+  hydro_lop: 7
+cum:                                   # T2 — khoảng cách khung tối đa trong 1 cụm anomaly (cờ khách)
+  nguong_khung: [5, 15, 30, 45, 60, 120]
+  luat: doan_on_dinh                   # chọn t nhỏ nhất mà số cụm t -> he_so * t đổi < doi_toi_da
+  he_so: 2
+  doi_toi_da: 0.10
+  bo_qua_nhom: [old_defect_folder]     # không phải video
+gan_trung:                             # T4
+  dhash_bit: 64
+  hamming: [4, 6]
+  doi_chieu_lvl_6: 0.75                # LVL RPT-037 §7.1 / EXP-063: 75 % cặp liền kề gần trùng @ ≤ 6
+  lech_toi_da_diem: 0.10
+hydro:
+  vet_ngan_khung: 3                    # CT-014 B2
+  box_nho_px: 16
+  che_dai_xanh: true                   # CT-007, PL-E.9 R7
+soi:                                   # T5
+  mau_moi_bo: 200
+  ti_le_do_duoc_toi_thieu: 0.80
+  sai_lech_khoang: 0.15
+  khoang_hydro_px: [36, 38]            # SRS-DATA-006 (LVL bản thử 18 / 20 ảnh)
+  khoang_linevue_px: [72, 78]
+  day_linevue_px: {D1: [140, 140], D2: [265, 310], D3: [465, 476]}
+chong:                                 # T6 — chỉ báo
+  cap_toi_da_moi_video: 20
+  dinh_tuong_quan_toi_thieu: 0.10      # dưới mức này = ghép thất bại, ghi riêng
+net:                                   # T7 — chỉ báo
+  laplacian: 3

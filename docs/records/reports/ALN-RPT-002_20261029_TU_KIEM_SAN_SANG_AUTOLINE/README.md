@@ -394,7 +394,7 @@ Ngưỡng "> 30 khung" để đếm cụm là **V3** (chọn để kiểm chéo,
 | Việc | V0 LVL | AutoLine đang ghi | Đề xuất |
 |---|---|---|---|
 | Trùng y hệt (sha256) | **11** bỏ (`drop_duplicate`): new_inspection_05 ×4 · old_defect_folder ×3 · _04 ×2 · _29 ×2 | RPT-003 §5 "chưa kiểm" | kiểm lại trên `data/raw/linevue/` (cùng sha256 tổng → kết quả phải trùng); bảng trùng vào manifest, **không xoá ảnh gốc** |
-| **Ảnh PNG RGBA mang đuôi `.jpg`** | **36** (toàn bộ ở `old_defect_folder`) → LVL đổi sang JPEG RGB q95 | **chưa báo ở đâu** | không xử lý → đọc ảnh 4 kênh, sha256 / model sai lặng lẽ. FID-003: kiểm định dạng thật (magic bytes) + kênh màu ở bước nạp; đổi định dạng = tệp mới có sha256 riêng, ghi `provenance` |
+| **Ảnh PNG RGBA mang đuôi `.jpg`** | **36** (toàn bộ ở `old_defect_folder`) → LVL đổi sang JPEG RGB q95. 🆕 **Đính chính (LVL #2315):** đếm magic bytes trên `D:\AutoLine\data\raw\linevue\` = **39** tệp PNG đuôi `.jpg` (V0). 36 là số LVL **đổi định dạng**; 3 tệp còn lại có lẽ nằm trong 3 ảnh trùng `old_defect_folder` bị bỏ (V3, chưa đối chiếu từng tệp). Số đúng cho T1 = **39** | **chưa báo ở đâu** | không xử lý → đọc ảnh 4 kênh, sha256 / model sai lặng lẽ. FID-003: kiểm định dạng thật (magic bytes) + kênh màu ở bước nạp; đổi định dạng = tệp mới có sha256 riêng, ghi `provenance` |
 | Gần trùng | 75 % cặp khung liền kề (dhash ≤ 6) | có (EXP-001) | giữ |
 | Độ nét / mờ | chỉ là cột trong `eda_video.json` (kế hoạch EXP-063, chưa chạy) | không có | thêm điểm nét (vd phương sai Laplacian trên dải cáp) — bỏ khung mờ **trước** khi chọn khung đại diện |
 | Khung dải cáp | 883 ảnh có (`boxes_qwen.json`), 572 thiếu | không có | dùng lại (E8); 572 ảnh còn lại chạy khi FID-003 |
@@ -494,6 +494,32 @@ Giữ 1 → có đoạn 0–100 · Giữ 4 → có đoạn 270–370
 | 🆕 Y-24 | FID-002 có **2–3 video Andy vẽ toàn bộ khung chưa thu gọn** để kiểm mất vết thật (B6) — tốn thêm giờ Andy | có (ít video, ghi giờ thật; không ước trước — CA-067) |
 | 🆕 Y-25 | Gộp (b) vào (d): một cách duy nhất cho E12 | có |
 
+#### PL-E.9 🆕 MỚI (LVL #2315–#2316, 2026-10-29) — Rà README `experiments/ALN-EXP-000_20261029_EDA_0/README.md` v0.1 DRAFT → việc cho Claude AutoLine sửa trước khi Andy duyệt
+**Cách làm:** phiên LVL **không sửa** README / config EXP-000 (QĐ 175 — LVL chỉ ghi tệp này). Số **V0** = LVL đếm trực tiếp trên `D:\AutoLine\data\raw\linevue\` (chỉ đọc, magic bytes + sha256 + tên tệp), 2026-10-29.
+**Kết luận:** **gần ổn, chưa duyệt được** — **2 lỗi** (R1, R2) + **3 thiếu** (R3–R5); còn lại là góp ý nhỏ. Sửa R1–R3 là đủ để Andy duyệt; R4–R5 thêm cùng lúc vì gần như không tốn công.
+
+**Đối chiếu T1 (V0):**
+| Mục | README / config | LVL đếm lại | |
+|---|---|---|---|
+| Ảnh LineVue | 2.241 | 2.241 | ✅ |
+| PNG mang đuôi `.jpg` | 39 | **39** (magic bytes) | ✅ — README đúng; LVL từng ghi 36 trong PL-E.6 là sai (đã đính chính 🆕 ở E16) |
+| Trùng y hệt sha256 | 11 | 11 bản thừa / 9 nhóm | ✅ |
+| Hydro 193 vết · 7 lớp | | khớp (V0 PL-E.7 E20) | ✅ |
+
+| # | Loại | Vấn đề | Bằng chứng | Claude AutoLine sửa |
+|---|---|---|---|---|
+| **R1** | **lỗi** | **T2 chắc chắn ra INCONCLUSIVE, vì luật đặt sai.** Luật: "số cụm thay đổi giữa 15 ↔ 60 < 15 % thì chọn 30" | V0 số cụm anomaly (bỏ `old_defect_folder`) theo ngưỡng 5 / 15 / 30 / 60 khung = **673 / 142 / 107 / 102** → (142 − 102) / 142 = **28 %** | đổi luật sang **tìm đoạn ổn định**: chọn ngưỡng nhỏ nhất mà từ đó tới ngưỡng gấp đôi số cụm đổi < 10 % (V0: 30 → 60 lệch **5 %** → 30). Thêm ngưỡng 45 vào `config.yaml` `cum.nguong_khung`; sửa `doi_toi_da` + mô tả T2 |
+| **R2** | **lỗi** | §3 viết script "dựa trên `eda_linevue.py` (bản kiểm phiên trước)", nhưng **tệp không tồn tại** trong `D:\AutoLine` | V0: tìm `eda_linevue*` trong toàn `D:\AutoLine` → 0 tệp | ghi đường dẫn thật nếu có ở chỗ khác, nếu không thì **bỏ câu**, ghi "viết mới" |
+| **R3** | thiếu | **Không đo độ chồng giữa hai khung liền nhau** — câu hỏi lớn nhất cho EXP-001 (PL-E.8 B3 / B5: tập gốc hở sẵn? khung normal lấy thưa có chồng nhau không?) | V0 khoảng cách khung: anomaly 3–9 · normal 12–480 (PL-E.6 E15) | thêm **Q6 + T6**: chọn mẫu cặp khung liền nhau mỗi video (seed cố định, tách anomaly / normal) → ghép ảnh (tương quan pha) trong dải cáp → báo **% cặp có chồng / không chồng** + dịch chuyển (px) theo video. Không có ngưỡng ĐẠT, chỉ báo số (đầu vào FID-003 mục tiêu "không tạo thêm khoảng hở") |
+| **R4** | thiếu | **Không đo độ nét** (PL-E.6 E16, luật C ở PL-E.7) | — | thêm vào Q2: điểm nét (vd phương sai Laplacian trong dải cáp), phân bố theo video, **chỉ báo, không loại ảnh** |
+| **R5** | thiếu | **Ngưỡng gần trùng khác LVL:** T4 dùng dHash ≤ **4**, còn số "75 % cặp liền kề gần trùng" của LVL đo bằng ≤ **6** → không kiểm chéo được | RPT-037 §7.1 (ALN-REF-004) · LVL-EXP-063 dòng 9 (ALN-REF-005) | T4 báo **cả ≤ 4 và ≤ 6**; với ≤ 6 đối chiếu 75 % (lệch lớn → ghi lý do) |
+| R6 | góp ý | T1 thiếu 2 số đã biết | V0 PL-E.6 E15 | thêm: **5 video chỉ anomaly** (20, 22, 47, 49, 46) · **4 old_video chỉ normal** · **107 cụm @ 30** |
+| R7 | góp ý | T5 tìm dải cáp bằng độ sáng: dải xanh đáy ảnh Hydro có thể làm nhiễu | CT-007 (dải xanh) | che dải xanh trước khi đo; kiểm chéo bề rộng dải với `D:\LineVue_Label\data\clean\LineVue_v1_cable\boxes_qwen.json` (883 ảnh, chỉ đọc — PL-E.3 E8) |
+| R8 | góp ý | Q5 nêu holdout `new_inspection_14` | V0: _14 chỉ **8 cụm** anomaly (PL-E.6 E15) | Q5 báo số cụm từng video ứng viên; đề xuất 2–3 video (E13) |
+| R9 | giữ | Phần đã tốt: không model · đếm theo đơn vị độc lập · xuất `group_keys.csv` cho FID-001 / 002 · thử khô `--limit 20` · ghi rõ rủi ro "nhìn trước holdout" | — | không đổi |
+
+**Thứ tự cho Claude AutoLine:** sửa README + `config.yaml` theo R1–R8 (vẫn v0.x DRAFT, chưa chạy nên sửa được) → Andy duyệt → viết `eda0.py` → thử khô `--limit 20` → chạy hết.
+
 ## 9b. Sau trả lời LVL (v0.3) — đã làm · còn hỏi Andy
 **Đã làm (phiên ALN, Andy tin #17):** đọc hết cột "Trả lời Claude LVL" + PL-A…PL-D · kiểm V0 độc lập: nguồn #2288–#2291 (`b88e18ee…`), nguồn QĐ 175 (`82d151d6…`), BG v1.3 (`2a624643…`) có thật; EXP-056 §4g chính thức 85 ảnh / 566 vết, 0,52 = 0,52, GT3 0,52 > 0,45 (đúng như LVL) · chép 2 nguồn → `source/` + COPY_MANIFEST · **ALN-REF-008** = BG v1.3 · QĐ 175 vào sổ QĐ · **CA-001** (lỗi nói quá §2.7 / §4.2 của ALN) · PL-A → [SO_KE_THUA §A3](../../SO_KE_THUA.md) · TP-001 đóng.
 **LVL kết luận khác ALN cần ghi nhớ:** `src/lvl/` có **48** module (không 47) · LVL `git status` nay 34–35 dòng (M9) · "112 ảnh / 679 box" sai → **85 ảnh / 566 vết** · GT3 LVL rò 9 / 13 video (BH-M9).
@@ -517,6 +543,8 @@ Giữ 1 → có đoạn 0–100 · Giữ 4 → có đoạn 270–370
 ## 10. Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 + LVL (9) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2315–#2316): + **PL-E.9 🆕** rà README ALN-EXP-000 v0.1 — R1 luật T2 chắc chắn INCONCLUSIVE (cụm 673 / 142 / 107 / 102) · R2 `eda_linevue.py` không tồn tại · R3 thêm Q6 độ chồng khung · R4 độ nét · R5 dHash 4 + 6 · R6–R8 góp ý. LVL không sửa README EXP-000 |
+| v0.3 + LVL (8) | 2026-10-29 | Phiên Claude LVL (LVL #2315): đính chính PL-E.6 E16 — PNG đuôi `.jpg` = **39** (magic bytes trên bản AutoLine), không phải 36 (36 = số LVL đổi định dạng). Có dấu 🆕 |
 | v0.3 + LVL (7) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2313–#2314): + **PL-E.8 🆕** phản biện cách (b) của Claude AutoLine — B1 Hydro dày ≠ LineVue thưa · B2 ≥ 99 % mất đúng vết 1 khung · B3 dải cáp không đo dịch dọc dây · B4 39 % ảnh · B5 tập gốc hở sẵn · B6 hậu kiểm vòng tròn (sửa E23.3, 🆕) · B7 · Y-23…Y-25. Không sửa chữ AutoLine, giữ số phiên bản |
 | v0.3 + LVL (6) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2310–#2312): + **PL-E.7 🆕** thu gọn khung không mất vết — cách (d) đo phủ bằng 107 cụm anomaly (tên tệp) + phủ dây, luật A (M3 thành bắt buộc) / B khung cô lập / C khung mờ, số V0 Hydro khung / vết (trung vị 15; 1 vết chỉ 1 khung; 5 vết ≤ 3), kiểm Hydro + hậu kiểm LineVue · E12 + Y-16 đổi (a) → (d) (đánh dấu 🆕) · + Y-22. Không sửa chữ AutoLine, giữ số phiên bản |
 | v0.3 + LVL (5) | 2026-10-29 | Phiên Claude LVL (QĐ 175, LVL #2308–#2309): + **PL-E.6** LineVue là khung video — bảng EDA V0 theo video (2.241 / 2.241 tách từ tên tệp, 107 cụm anomaly) · làm sạch V0 LVL (11 trùng · **36 PNG RGBA đuôi .jpg**) · EDA-0 trước FID · Y-19…Y-21. Không sửa chữ AutoLine, giữ số phiên bản |

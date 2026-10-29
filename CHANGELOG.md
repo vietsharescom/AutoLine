@@ -1,6 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-29: **ALN-EXP-000 v0.2** theo rà soát LVL ALN-RPT-002 PL-E.9 (Andy tin #82): T2 luật đoạn ổn định (t → 2t < 10 %, ngưỡng + 45 / 120) · bỏ tham chiếu `eda_linevue.py` · + Q6 / T6 độ chồng khung · + T7 độ nét · T4 dHash ≤ 4 và ≤ 6 (đối chiếu 75 % LVL) · T1 + video chỉ anomaly / good + 107 cụm · che dải xanh Hydro · Q5 cụm từng video [A1]
+- 2026-10-29: **ALN-EXP-000 EDA-0** README v0.1 DRAFT + `config.yaml` (CT-013, Andy tin #80 bước 4): Q1–Q5 · tiêu chí T1 đối chiếu số V0 · T2 cụm @ 5 / 15 / 30 / 60 khung · T3 Hydro theo vết · T4 gần trùng dHash · T5 cỡ sợi + dải cáp (≥ 80 % ảnh, khoảng LVL ± 15 %) · khối BH E11 · `pipeline_map` bước a_gold + EXP-000 [A1]
 - 2026-10-29: **CT-015 kế hoạch tổng tự cập nhật** (Andy tin #80) — `pipeline_map.yaml` + `thu_tu` (FID / EXP theo thứ tự, từ RPT-004 §5 v0.2 + EXP-000) · `progress.py` sinh khối AUTO §0c trong **ALN-RPT-004 v0.3** (Phase → Epic → từng cổng · `ke_hoach` · `thu_tu` + hiện trạng), `--check` đỏ khi RPT-004 cũ, kiểm `thu_tu` (dạng mã · trùng · epic · mọi mã ở cổng phải có) · RPT-004 bỏ trạng thái viết tay · `end` 4b sinh lại RPT-001 + RPT-004 + `data_table.py` · test canary `test_rpt004_tu_cap_nhat` (34 test) · `end` phiên 29/10: ALN-SES-20261029-01 + ALN-DAY-20261029 [A1]
 - 2026-10-29: **ALN-RPT-003 v0.2** — bảng §2 thêm ALN-DS-008 araz + ALN-DS-009 kinectrics_general_sector2 (sót ở phiên trước); §0 tổng 9 bộ · 32.617 tệp · 15,61 GB · `start` bước 8 thêm mục KHO DỮ LIỆU + PROJECT_STATUS dòng tóm kho [A2]
 - 2026-10-29: **CVAT riêng AutoLine xong** (QĐ 13, PA-010 đóng): org `AUTOLINE` trên localhost:8080, biến `ALN_CVAT_*`, đăng nhập + org kiểm ĐẠT (V0); kế hoạch CV `xong` [A1]
