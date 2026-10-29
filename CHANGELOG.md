@@ -1,6 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-29: **Bảng kho dữ liệu luôn mới** (Andy tin #39) — `scripts/data_table.py` (data_sources.yaml + manifest → so đĩa → `data/DATASET_TABLE.md`, `--check` / `--deep`) + `tests/test_data_table.py` (4 test, canary thiếu / thừa / đổi cỡ / sha / usage) · `start` 5c · `end` 4c · AIMS §6 + D5 (N6 đóng) · ALN-RPT-003 trỏ bảng [A2]
+- 2026-10-29: **ALN-RPT-003** danh mục dataset + kế hoạch sử dụng (Andy tin #36–#38: chỉ thông tin AutoLine, chỉ chuẩn Hydro) — 9 nguồn, thuật ngữ, ma trận dùng × giai đoạn × FID, Hydro theo lớp, LineVue 18 nhóm video (V0), kho gộp v1–v4 [A2]
 - 2026-10-29: **Y-04 kéo kế hoạch** (Andy tin #34 "Đồng ý kéo vào") — `configs/pipeline_map.yaml` `ke_hoach` = ALN-REF-008 (BG v1.3) §8 + đợt A3 theo PL-A; **đổi so với §8 (K7, lý do):** trạng thái thật 29/10 (A1 commit `0fd34f0` xong, A2 `dang` — 5 nguồn + model đã nhập) · A1 trỏ SRS v1.3 / AIMS v1.4 / kiến trúc v0.7 · F0 thêm QĐ 14 / 15 · A3 thêm 3c / 3d + 10 không chép · N2 thêm QĐ 13 / 15 · A5 OPN-04 đóng + Y-08 · N3 QĐ 12 · A6 k-fold + PA-004 → `progress.py` sinh lại ALN-RPT-001 + `pipeline.html` [A1]
 - 2026-10-29: **PA-002 commit đầu `0fd34f0`** (Andy tin #34 "Commit ngay") — 127 tệp, không push [A1]
 - 2026-10-29: Andy tin #29–#34 — **QĐ 13** CVAT riêng AutoLine (PA-010) · đóng OPN-04 (SAM 3 bản chép) · **QĐ 14** cỡ ảnh tạm sợi ≈ 75 px + EXP · **QĐ 15** chia gold Hydro = holdout trước + k-fold theo vết → **SRS v1.3** (CS-002 / S2-004 / CS-010 / DATA-006) · kiến trúc T1 · 2 nguồn `source/…qd13…`, `…qd14_qd15…` · LVL commit `de096d2` ghi vào COPY_MANIFEST / ALN-REF-008 / 009 [A1]

@@ -6,6 +6,7 @@ Thực thi SESSION START cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11.
 4. `python -m pytest tests -q` (PowerShell, `$env:PYTHONIOENCODING='utf-8'`) — gồm check_docs; đỏ → ALERT.
 5. Nhắc nguồn: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; `D:\LineVue_Label` + `D:\Auto_Label` chỉ đọc, không phải nguồn yêu cầu.
 5b. `python scripts/progress.py --plan` — KẾ HOẠCH (`configs/pipeline_map.yaml` `ke_hoach`); "3 việc tiếp" đối chiếu với đây.
+5c. `python scripts/data_table.py --check` — KHO DỮ LIỆU (AIMS §13.2 D5): biến động (thiếu / thừa / đổi cỡ so manifest) hoặc bảng `data/DATASET_TABLE.md` cũ → ALERT; sinh lại bằng `python scripts/data_table.py`.
 6. `_inbox/` có tệp → liệt kê, hỏi Andy để xử lý theo AIMS_MANUAL §13.3 (dataset → data/raw + thẻ DS; tài liệu → REF; trả lời AI → CONS; hình → figs của thí nghiệm / báo cáo).
 7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).
 8. Báo 1 khối: SESSION START ALN [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.

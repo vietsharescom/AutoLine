@@ -5,4 +5,5 @@ Thực thi SESSION END cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11. T
 3. Viết `docs/records/sessions/YYYY-MM/ALN-SES-YYYYMMDD-NN.md` (Tóm tắt · Đã làm · Quyết định · Việc tiếp · Rủi ro / mang sang). Phiên cuối ngày → `docs/records/daily/YYYY-MM/ALN-DAY-YYYYMMDD.md`.
 4. `_inbox/` còn tệp → báo Andy (§13.3). CHANGELOG; đổi tên tệp → NAME_MAP; `python scripts/check_docs.py --index`.
 4b. Tiến độ: EXP / FID mới → thêm vào `configs/pipeline_map.yaml` (+ `trang_thai` / `thieu` bước, `ke_hoach`) → `python scripts/progress.py` → `--check` 0 vi phạm. Không viết tiến độ tay ở nơi khác.
+4c. Kho dữ liệu: phiên có thêm / đổi dữ liệu → cập nhật `configs/data_sources.yaml` + `manifest_sha256.json` + thẻ ALN-DS → `python scripts/data_table.py` (0 biến động) — AIMS §13.2 D5.
 5. Báo Andy: đã làm gì, tệp đổi, việc mở; hỏi commit / push (không tự làm).
