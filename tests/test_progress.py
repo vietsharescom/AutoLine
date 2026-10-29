@@ -77,3 +77,25 @@ def test_epic_gates(tmp_path):                                       # Andy tin 
     bad = {"ke_hoach": [], "phases": [{"id": "P0"}], "epics": [{"id": "E9", "phase": "PX", "ke_hoach": ["Z"], "cong": [{"kiem": "foo:1"}]}]}
     errs = P.epic_problems(bad)
     assert any("phase 'PX'" in e for e in errs) and any("ke_hoach Z" in e for e in errs) and any("'foo:1' lạ" in e for e in errs)
+
+
+def test_rpt004_tu_cap_nhat(tmp_path):                             # CT-015 (Andy tin #80): RPT-004 cũ -> đỏ; sinh lại -> sạch
+    docs = {"FID-000": {"code": "FID-000", "kind": "FID", "version": "v0.1", "status": "DRAFT", "stale_s0": False}}
+    pmap = {"ke_hoach": [{"id": "F0", "viec": "v", "trang_thai": "tiep", "ai": "C", "tiep_theo": "t"}],
+            "phases": [{"id": "P1", "ten": "p"}],
+            "epics": [{"id": "E2", "ten": "e", "phase": "P1", "ke_hoach": ["F0"], "cong": [{"tieu_chi": "c", "kiem": "fid:FID-000"}]}],
+            "thu_tu": [{"n": 0, "ma": "EXP-000", "epic": "E2", "viec": "eda"}, {"n": 1, "ma": "FID-000", "epic": "E2", "viec": "thuoc"}]}
+    block = P.build_plan_md(docs, pmap)
+    assert "FID-000 v0.1 DRAFT" in block and "ALN-EXP-000" in block and "chưa có tệp" in block and "| F0 |" in block
+    assert block.index("ALN-EXP-000") < block.index("ALN-FID-000")
+    rd = tmp_path / "README.md"
+    rd.write_text(f"# R\n{P.BEGIN}\ncũ\n{P.END}\n## tay\n", encoding="utf-8")
+    assert P.sync_block(rd, block, "RPT-004", check=True) == ["RPT-004 khối tự động cũ — chạy python scripts/progress.py"]
+    assert P.sync_block(rd, block, "RPT-004", check=False) == []
+    assert P.sync_block(rd, block, "RPT-004", check=True) == [] and rd.read_text(encoding="utf-8").endswith("## tay\n")
+    assert P.order_problems(pmap) == []
+    pmap["epics"][0]["cong"].append({"tieu_chi": "d", "kiem": "exp:EXP-077"})
+    pmap["thu_tu"] += [{"n": 2, "ma": "FID-000", "epic": "E9"}, {"n": 3, "ma": "FID-1"}]
+    errs = P.order_problems(pmap)
+    assert any("EXP-077 chưa có trong thu_tu" in e for e in errs) and any("FID-000 trùng" in e for e in errs)
+    assert any("epic 'E9'" in e for e in errs) and any("'FID-1' sai dạng" in e for e in errs)

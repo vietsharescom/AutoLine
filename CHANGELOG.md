@@ -1,6 +1,7 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-29: **CT-015 kế hoạch tổng tự cập nhật** (Andy tin #80) — `pipeline_map.yaml` + `thu_tu` (FID / EXP theo thứ tự, từ RPT-004 §5 v0.2 + EXP-000) · `progress.py` sinh khối AUTO §0c trong **ALN-RPT-004 v0.3** (Phase → Epic → từng cổng · `ke_hoach` · `thu_tu` + hiện trạng), `--check` đỏ khi RPT-004 cũ, kiểm `thu_tu` (dạng mã · trùng · epic · mọi mã ở cổng phải có) · RPT-004 bỏ trạng thái viết tay · `end` 4b sinh lại RPT-001 + RPT-004 + `data_table.py` · test canary `test_rpt004_tu_cap_nhat` (34 test) · `end` phiên 29/10: ALN-SES-20261029-01 + ALN-DAY-20261029 [A1]
 - 2026-10-29: **ALN-RPT-003 v0.2** — bảng §2 thêm ALN-DS-008 araz + ALN-DS-009 kinectrics_general_sector2 (sót ở phiên trước); §0 tổng 9 bộ · 32.617 tệp · 15,61 GB · `start` bước 8 thêm mục KHO DỮ LIỆU + PROJECT_STATUS dòng tóm kho [A2]
 - 2026-10-29: **CVAT riêng AutoLine xong** (QĐ 13, PA-010 đóng): org `AUTOLINE` trên localhost:8080, biến `ALN_CVAT_*`, đăng nhập + org kiểm ĐẠT (V0); kế hoạch CV `xong` [A1]
 - 2026-10-29: **Nhập thêm 3 nguồn** (CA-002 / PL-E.1, Y-13 / 14 / 15): ALN-DS-007 Wire Rope · ALN-DS-008 araz · ALN-DS-009 kinectrics_general_sector2 (eval_only) — sha256 đủ, thẻ DS, data_sources, sửa SRS / RPT-003 / RPT-004 · **CT-014** E12 = cách (d) (b + B1–B7 PL-E.8) [A2]

@@ -88,6 +88,32 @@ epics:
       {tieu_chi: "FID-012 pipeline một lệnh DONE (chạy thật đầu → cuối — BO-03)", kiem: "fid:FID-012"},
       {tieu_chi: "EXP-008 holdout chạy một lần DONE (ACC-05)", kiem: "exp:EXP-008"},
       {tieu_chi: "A7 GitHub xong (Andy confirm push)", kiem: "plan:A7"}]}
+# THỨ TỰ VIẾT FID / EXP (CT-015, Andy tin #80; chuyển từ ALN-RPT-004 v0.2 §5): progress.py sinh bảng trong khối AUTO của ALN-RPT-004 kèm hiện trạng
+#   lấy từ README (chưa có tệp / version + status). n trùng = làm song song. Mọi mã fid: / exp: ở cổng epic PHẢI có ở đây (check đỏ nếu thiếu).
+thu_tu:
+  - {n: 0, ma: EXP-000, epic: E2, viec: "EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue", can_truoc: "— (cổng đầu E2, CT-013)"}
+  - {n: 1, ma: FID-000, epic: E2, viec: "thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC", can_truoc: "EXP-000 · Andy duyệt ngưỡng"}
+  - {n: 2, ma: FID-001, epic: E2, viec: "chia gold Hydro (holdout trước + k-fold — QĐ 15)", can_truoc: "FID-000"}
+  - {n: 3, ma: FID-003, epic: E3, viec: "chuẩn hoá S1–S5 + thu gọn khung cách (d) + dải xanh", can_truoc: "FID-000 · CT-014"}
+  - {n: 4, ma: FID-007, epic: E4, viec: "bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ", can_truoc: "—"}
+  - {n: 5, ma: EXP-001, epic: E2, viec: "thu gọn khung (CPU)", can_truoc: "FID-003"}
+  - {n: 6, ma: FID-002, epic: E2, viec: "bộ kiểm LineVue (cỡ mẫu KTC + vẽ 2 lượt)", can_truoc: "EXP-001 · CV"}
+  - {n: 7, ma: FID-005, epic: E4, viec: "chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7)", can_truoc: "song song"}
+  - {n: 7, ma: FID-006, epic: E4, viec: "chép code đợt 3b (store / gold / split / split_audit)", can_truoc: "FID-001 · FID-005"}
+  - {n: 8, ma: EXP-003, epic: E5, viec: "benchmark Qwen (giây / ảnh, VRAM)", can_truoc: "GPU rảnh"}
+  - {n: 8, ma: EXP-004, epic: E5, viec: "lát mỏng: baseline A + zero-shot + cổng Good enough?", can_truoc: "30–50 ảnh bộ kiểm"}
+  - {n: 9, ma: EXP-009, epic: E5, viec: "lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro)", can_truoc: "EXP-004"}
+  - {n: 9, ma: FID-008, epic: E5, viec: "Stage 0 (VLM → SAM 3 → OBB)", can_truoc: "EXP-004"}
+  - {n: 10, ma: FID-009, epic: E6, viec: "Stage 1 (lô + CVAT riêng)", can_truoc: "FID-008"}
+  - {n: 10, ma: EXP-005, epic: E6, viec: "cả ảnh vs ô dải cáp (S1-008)", can_truoc: "FID-008"}
+  - {n: 11, ma: FID-010, epic: E7, viec: "phân xử + mốc giờ (+ box xoá / thêm, % ảnh không nháp hữu ích, VRAM, chi phí API)", can_truoc: "mốc giờ"}
+  - {n: 11, ma: EXP-006, epic: E7, viec: "vẽ tay / A / C (giờ −20 %, không giảm recall)", can_truoc: "FID-010"}
+  - {n: 12, ma: FID-004, epic: E8, viec: "kho gộp có phiên bản (QĐ 4 / 19)", can_truoc: "nhãn LineVue vẽ mới"}
+  - {n: 12, ma: EXP-002, epic: E8, viec: "cỡ ảnh 48 vs 75 px", can_truoc: "model đã train"}
+  - {n: 13, ma: FID-011, epic: E8, viec: "Stage 2 + model nền", can_truoc: "FID-004"}
+  - {n: 13, ma: EXP-007, epic: E8, viec: "giữ / bỏ trên phần chấm k-fold", can_truoc: "FID-011"}
+  - {n: 14, ma: FID-012, epic: E9, viec: "pipeline một lệnh", can_truoc: "E8"}
+  - {n: 14, ma: EXP-008, epic: E9, viec: "holdout chạy một lần", can_truoc: "FID-012"}
 ke_hoach_ngay: "2026-10-29"  # v0.2 (QĐ 17 — Claude quyết kỹ thuật theo phản biện linevue.md + GPT.md, ALN-RPT-004 v0.2; lý do ở CHANGELOG — K7): + FID-000 · + CV · N1 / N2 lên sớm, song song A3 / A4 · lát mỏng EXP-004 · + EXP-009 lớp mới · FID-004 / EXP-002 → P3 · A2 xong (nguồn ngoài tuỳ chọn) · QĐ 19 Andy + Claude quyết gộp train
 ke_hoach:
   - {id: A1, viec: "Nhận bàn giao LVL (QĐ 174): kiểm chỉ đọc → sửa lệch → commit đầu (PA-002, xong 0fd34f0) → kéo kế hoạch (Y-04) → Andy duyệt SRS / AIMS / kiến trúc (PA-001 — QĐ 16: SRS v2.0 · AIMS v2.0 · kiến trúc v1.0 APPROVED)", trang_thai: xong, ai: "Claude ALN, Andy quyết",

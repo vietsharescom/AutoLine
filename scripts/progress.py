@@ -2,7 +2,8 @@
 """Theo doi tien do (chep tu LVL scripts/progress.py — LVL QD 57; so ke thua docs/records/SO_KE_THUA.md): doc README EXP + FID trong repo + configs/pipeline_map.yaml -> SINH
   (1) khoi tu dong trong docs/records/reports/ALN-RPT-001_*/README.md (giua 2 dau AUTO)
   (2) docs/records/reports/ALN-RPT-001_*/pipeline.html (dang artifact)
-Khong ai sua tay 2 ban nay. So / phien ban / trang thai lay tu README; trang thai buoc + ghi chu lay tu pipeline_map.yaml.
+  (3) khoi tu dong trong docs/records/reports/ALN-RPT-004_*/README.md (ke hoach tong: phase -> epic -> cong + ke_hoach + thu_tu FID / EXP — CT-015)
+Khong ai sua tay 3 ban nay. So / phien ban / trang thai lay tu README; trang thai buoc + ghi chu lay tu pipeline_map.yaml.
   python scripts/progress.py            # sinh lai
   python scripts/progress.py --check    # chi kiem: loi -> ma thoat 1 (test_progress goi)
   python scripts/progress.py --plan     # in KE HOACH (viec chua xong) ra man hinh — lenh `start` goi
@@ -20,6 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "configs" / "pipeline_map.yaml"
 RPT = next((ROOT / "docs" / "records" / "reports").glob("ALN-RPT-001_*"), None)
+RPT4 = next((ROOT / "docs" / "records" / "reports").glob("ALN-RPT-004_*"), None)
 BEGIN = "<!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->"
 END = "<!-- AUTO:END -->"
 HEAD = re.compile(r"Version: (v[\d.]+) \| Status: (\w+).*?\| Date: (\d{4}-\d{2}-\d{2})")
@@ -94,7 +96,30 @@ def problems(docs, pmap):
         out += [f"ke_hoach {k.get('id')}: {c} không có tệp" for c in k.get("lien_quan", []) if c not in docs]
         if k.get("trang_thai") != "xong" and not (k.get("ai") and k.get("tiep_theo")):
             out.append(f"ke_hoach {k.get('id')}: việc chưa xong phải có `ai` + `tiep_theo`")
-    return out + epic_problems(pmap)
+    return out + epic_problems(pmap) + order_problems(pmap)
+
+
+CODE_RE = re.compile(r"^(FID|EXP)-\d{3}$")
+
+
+def order_problems(pmap):
+    """thu_tu (CT-015): ma dung dang · khong trung · epic co · moi ma fid: / exp: o cong epic phai co trong thu_tu."""
+    if "thu_tu" not in pmap:
+        return []
+    out, eps = [], {e.get("id") for e in pmap.get("epics", [])}
+    mas = [x.get("ma") for x in pmap["thu_tu"]]
+    for x in pmap["thu_tu"]:
+        if not CODE_RE.match(str(x.get("ma"))):
+            out.append(f"thu_tu: mã '{x.get('ma')}' sai dạng FID-NNN / EXP-NNN")
+        if x.get("epic") not in eps:
+            out.append(f"thu_tu {x.get('ma')}: epic '{x.get('epic')}' không có")
+    out += [f"thu_tu: {m} trùng" for m in sorted({m for m in mas if mas.count(m) > 1})]
+    for e in pmap.get("epics", []):
+        for c in e.get("cong", []):
+            kind, _, arg = c.get("kiem", "").partition(":")
+            if kind in ("fid", "exp") and arg not in mas:
+                out.append(f"epic {e.get('id')}: cổng {arg} chưa có trong thu_tu")
+    return out
 
 
 GATE_KINDS = ("plan", "fid", "exp", "has", "file", "tay")
@@ -180,14 +205,7 @@ def build_md(docs, pmap):
                 st = "✅ XONG" if ep["xong"] else ("▶ một phần" if ep["n_dat"] else "… chưa")
                 out.append(f"| {pcol} | **{ep['id']}** {ep['ten']} | {ep['n_dat']} / {ep['n']} | {st} | {thieu.replace('|', '/')} |")
         out.append("")
-    if pmap.get("ke_hoach"):
-        out += [f"### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật {pmap.get('ke_hoach_ngay', '?')})",
-                "| # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |", "|---|---|---|---|---|---|"]
-        for k in pmap["ke_hoach"]:
-            rel = " · ".join(k.get("lien_quan", []) + k.get("buoc", [])) or "—"
-            out.append(f"| {k['id']} | {k['viec']} | {PLAN_STATE[k['trang_thai']][0]} {PLAN_STATE[k['trang_thai']][1]} | "
-                       f"{k.get('ai', '—')} | {k.get('tiep_theo', '—')} | {rel} |".replace("\n", " "))
-        out.append("")
+    out += _plan_rows(pmap)
     for t in pmap["tang"]:
         n = {k: sum(b["trang_thai"] == k for b in t["buoc"]) for k in STATE}
         out += [f"### {t['ten']}", f"✅ {n['ok']} · ⚠️ {n['mot_phan']} · ❌ {n['chua']} bước", "",
@@ -197,6 +215,45 @@ def build_md(docs, pmap):
             exps = "<br>".join(f"**{x}** {docs[x]['version']} {docs[x]['status']}: {docs[x]['summary']}".replace("|", "/")
                                for x in b["exp"] if x in docs) or "—"
             out.append(f"| {b['ten']} | {STATE[b['trang_thai']][0]} | {fid} | {exps} | {b['thieu'].replace('|', '/')} |")
+        out.append("")
+    out.append(END)
+    return "\n".join(out)
+
+
+def _plan_rows(pmap):
+    if not pmap.get("ke_hoach"):
+        return []
+    out = [f"### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật {pmap.get('ke_hoach_ngay', '?')})",
+           "| # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |", "|---|---|---|---|---|---|"]
+    for k in pmap["ke_hoach"]:
+        rel = " · ".join(k.get("lien_quan", []) + k.get("buoc", [])) or "—"
+        out.append(f"| {k['id']} | {k['viec']} | {PLAN_STATE[k['trang_thai']][0]} {PLAN_STATE[k['trang_thai']][1]} | "
+                   f"{k.get('ai', '—')} | {k.get('tiep_theo', '—')} | {rel} |".replace("\n", " "))
+    return out + [""]
+
+
+def build_plan_md(docs, pmap):
+    """Khoi tu dong cua ALN-RPT-004 (CT-015): phase -> epic -> tung cong · ke_hoach · thu_tu FID / EXP kem hien trang tu README."""
+    out = [BEGIN, "", "Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `thu_tu`) + README FID / EXP — "
+           "chạy `python scripts/progress.py` (hook SessionStart · `start` 5b · `end` 4b). Sửa YAML, không sửa khối này.", ""]
+    if pmap.get("phases"):
+        out += ["### Phase → Epic → Cổng (hiện trạng)", "| Phase | Epic | Cổng | | Bằng chứng |", "|---|---|---|---|---|"]
+        for ph in epic_status(pmap, docs):
+            head = f"**{ph['id']}** {ph['ten']} — {'✅ QUA' if ph['qua'] else '⏳ chưa qua'}"
+            for i, ep in enumerate(ph["epics"]):
+                ecol = f"**{ep['id']}** {ep['ten']} ({ep['n_dat']} / {ep['n']}{' ✅' if ep['xong'] else ''})"
+                for j, (t, ok, b) in enumerate(ep["cong"]):
+                    out.append(f"| {head if i == 0 and j == 0 else ''} | {ecol if j == 0 else ''} | {t} | {'✅' if ok else '❌'} | {b} |"
+                               .replace("\n", " "))
+        out.append("")
+    out += _plan_rows(pmap)
+    if pmap.get("thu_tu"):
+        out += ["### Thứ tự viết FID / EXP (`thu_tu` — cùng số = song song)", "| # | Mã | Nội dung | Epic | Cần trước | Hiện trạng |",
+                "|---|---|---|---|---|---|"]
+        for x in sorted(pmap["thu_tu"], key=lambda x: x.get("n", 0)):
+            d = docs.get(x["ma"])
+            st = f"{d['version']} {d['status']}" if d else "chưa có tệp"
+            out.append(f"| {x.get('n', '')} | ALN-{x['ma']} | {x.get('viec', '')} | {x.get('epic', '')} | {x.get('can_truoc', '—')} | {st} |")
         out.append("")
     out.append(END)
     return "\n".join(out)
@@ -301,32 +358,41 @@ def build_html(docs, pmap):
     return "\n".join(parts) + "\n"
 
 
-def splice(readme_text, block):
+def splice(readme_text, block, name="RPT-001"):
     if BEGIN in readme_text and END in readme_text:
         a, rest = readme_text.split(BEGIN, 1)
         return a + block + rest.split(END, 1)[1]
-    raise SystemExit("RPT-001 README thiếu dấu AUTO:BEGIN / AUTO:END")
+    raise SystemExit(f"{name} README thiếu dấu AUTO:BEGIN / AUTO:END")
+
+
+def sync_block(readme, block, name, check):
+    """Ghep khoi tu dong vao README; check=True -> chi bao loi khi cu (khong ghi)."""
+    cur = readme.read_text(encoding="utf-8")
+    new = splice(cur, block, name)
+    if new == cur:
+        return []
+    if check:
+        return [f"{name} khối tự động cũ — chạy python scripts/progress.py"]
+    readme.write_text(new, encoding="utf-8", newline="\n")
+    return []
 
 
 def run(check=False):
     if RPT is None:
         return ["không tìm thấy thư mục ALN-RPT-001_*"]
+    if RPT4 is None:
+        return ["không tìm thấy thư mục ALN-RPT-004_*"]
     pmap = yaml.safe_load(MAP.read_text(encoding="utf-8"))
     docs = collect()
     errs = problems(docs, pmap)
-    readme = RPT / "README.md"
-    cur = readme.read_text(encoding="utf-8")
-    new = splice(cur, build_md(docs, pmap))
+    errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
+    errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
     page = build_html(docs, pmap)
     hp = RPT / "pipeline.html"
     if check:
-        if new != cur:
-            errs.append("RPT-001 khối tự động cũ — chạy python scripts/progress.py")
         if not hp.exists() or hp.read_text(encoding="utf-8") != page:
             errs.append("pipeline.html cũ — chạy python scripts/progress.py (rồi đăng lại artifact)")
     else:
-        if new != cur:
-            readme.write_text(new, encoding="utf-8", newline="\n")
         if not hp.exists() or hp.read_text(encoding="utf-8") != page:
             hp.write_text(page, encoding="utf-8", newline="\n")
     return errs
@@ -350,5 +416,5 @@ if __name__ == "__main__":
         sys.exit(0)
     for x in errs:
         print("VI PHAM:", x)
-    print(f"progress: {len(errs)} vi pham" + ("" if chk else " — da sinh RPT-001 + pipeline.html"))
+    print(f"progress: {len(errs)} vi pham" + ("" if chk else " — da sinh RPT-001 + pipeline.html + RPT-004"))
     sys.exit(1 if errs else 0)

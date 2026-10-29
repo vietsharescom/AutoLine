@@ -3,6 +3,8 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 
 | Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
 |---|---|---|---|---|---|---|
+| SES | ALN-SES-20261029-01 — Phiên AutoLine 2026-10-29: nhận bàn giao LVL → P0 qua → bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-SES-20261029-01.md](sessions/2026-10/ALN-SES-20261029-01.md) |
+| DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DS | ALN-DS-001 — Andytest: 43 ảnh Andy chọn làm ứng viên corrosion (`other`) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-001_20261029_ANDYTEST_CORROSION.md](datasets/ALN-DS-001_20261029_ANDYTEST_CORROSION.md) |
 | DS | ALN-DS-002 — Hydro-Québec CableInspect-AD: chuẩn nhãn + gold chính + train chính | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md](datasets/ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md) |
 | DS | ALN-DS-003 — LineVue: ảnh khách đích (chỉ ảnh, không nhãn v1.5) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-003_20261029_LINEVUE_ANH.md](datasets/ALN-DS-003_20261029_LINEVUE_ANH.md) |
@@ -24,4 +26,4 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | RPT | ALN-RPT-001 — Bản đồ pipeline + kế hoạch AutoLine (tự sinh) | v1.0 | APPROVED |  | 2026-10-28 | [ALN-RPT-001_20261028_BAN_DO_PIPELINE/](reports/ALN-RPT-001_20261028_BAN_DO_PIPELINE) |
 | RPT | ALN-RPT-002 — Tự kiểm sẵn sàng AutoLine sau bàn giao: đã hiểu gì · máy có gì · lệch gì · cần ai làm gì để bắt tay làm ngay | v0.3 | DRAFT |  | 2026-10-29 | [ALN-RPT-002_20261029_TU_KIEM_SAN_SANG_AUTOLINE/](reports/ALN-RPT-002_20261029_TU_KIEM_SAN_SANG_AUTOLINE) |
 | RPT | ALN-RPT-003 — Danh mục dataset AutoLine + kế hoạch sử dụng: có gì · từ đâu · dùng vào việc gì · khi nào | v0.2 | DRAFT |  | 2026-10-29 | [ALN-RPT-003_20261029_DANH_MUC_DATASET_KE_HOACH_SU_DUNG/](reports/ALN-RPT-003_20261029_DANH_MUC_DATASET_KE_HOACH_SU_DUNG) |
-| RPT | ALN-RPT-004 — Kế hoạch toàn dự án AutoLine theo epic: làm gì · Stage 0 / 1 / 2 · chi tiết từng epic · thứ tự · FID / EXP theo ISO | v0.2 | DRAFT |  | 2026-10-29 | [ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/](reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC) |
+| RPT | ALN-RPT-004 — Kế hoạch toàn dự án AutoLine theo epic: làm gì · Stage 0 / 1 / 2 · chi tiết từng epic · thứ tự · FID / EXP theo ISO | v0.3 | DRAFT |  | 2026-10-29 | [ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/](reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC) |
