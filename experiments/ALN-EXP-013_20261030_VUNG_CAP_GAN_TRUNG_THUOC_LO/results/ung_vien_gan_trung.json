@@ -1,0 +1,468 @@
+[
+{
+"a": "Cable_1/images/01/C01_A01_frame_000189.png",
+"b": "Cable_1/images/02/C01_A02_frame_000411.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.8925
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000480.png",
+"b": "Cable_1/images/02/C01_A02_frame_000372.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.8759
+},
+{
+"a": "Cable_1/images/03/C01_B03_frame_000297.png",
+"b": "Cable_1/images/03/C01_B03_frame_000436.png",
+"video_a": "C01_B03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.86
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000228.png",
+"b": "Cable_1/images/02/C01_A02_frame_000573.png",
+"video_a": "C01_A02",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.8478
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000231.png",
+"b": "Cable_1/images/03/C01_A03_frame_000656.png",
+"video_a": "C01_A02",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.8135
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000405.png",
+"b": "Cable_1/images/02/C01_A02_frame_000540.png",
+"video_a": "C01_A02",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.802
+},
+{
+"a": "Cable_1/images/02/C01_B02_frame_000036.png",
+"b": "Cable_1/images/03/C01_B03_frame_000293.png",
+"video_a": "C01_B02",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7794
+},
+{
+"a": "Cable_1/images/01/C01_B01_frame_000396.png",
+"b": "Cable_1/images/02/C01_A02_frame_000573.png",
+"video_a": "C01_B01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.775
+},
+{
+"a": "Cable_3/images/02/C03_B02_frame_000165.png",
+"b": "Cable_3/images/02/C03_B02_frame_000204.png",
+"video_a": "C03_B02",
+"video_b": "C03_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7636
+},
+{
+"a": "Cable_1/images/02/C01_B02_frame_000588.png",
+"b": "Cable_1/images/03/C01_B03_frame_000168.png",
+"video_a": "C01_B02",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7499
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000486.png",
+"b": "Cable_1/images/02/C01_A02_frame_000285.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7458
+},
+{
+"a": "Cable_1/images/01/C01_B01_frame_000300.png",
+"b": "Cable_1/images/03/C01_B03_frame_000322.png",
+"video_a": "C01_B01",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7235
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000411.png",
+"b": "Cable_1/images/03/C01_B03_frame_000105.png",
+"video_a": "C01_A02",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7181
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000279.png",
+"b": "Cable_1/images/01/C01_A01_frame_000297.png",
+"video_a": "C01_A01",
+"video_b": "C01_A01",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.7162
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000199.png",
+"b": "Cable_1/images/03/C01_A03_frame_000243.png",
+"video_a": "C01_A03",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6988
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000357.png",
+"b": "Cable_1/images/03/C01_A03_frame_000272.png",
+"video_a": "C01_A02",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6975
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000292.png",
+"b": "Cable_1/images/03/C01_B03_frame_000303.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6452
+},
+{
+"a": "Cable_1/images/01/C01_B01_frame_000246.png",
+"b": "Cable_1/images/03/C01_B03_frame_000271.png",
+"video_a": "C01_B01",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6406
+},
+{
+"a": "Cable_1/images/01/C01_B01_frame_000276.png",
+"b": "Cable_1/images/03/C01_B03_frame_000166.png",
+"video_a": "C01_B01",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6402
+},
+{
+"a": "Cable_1/images/03/C01_B03_frame_000032.png",
+"b": "Cable_1/images/03/C01_B03_frame_000098.png",
+"video_a": "C01_B03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6367
+},
+{
+"a": "Cable_1/images/01/C01_B01_frame_000390.png",
+"b": "Cable_1/images/03/C01_B03_frame_000025.png",
+"video_a": "C01_B01",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6338
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000297.png",
+"b": "Cable_1/images/02/C01_A02_frame_000579.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6309
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000023.png",
+"b": "Cable_1/images/03/C01_A03_frame_000170.png",
+"video_a": "C01_A03",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.623
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000486.png",
+"b": "Cable_1/images/02/C01_A02_frame_000576.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.6119
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000064.png",
+"b": "Cable_1/images/03/C01_B03_frame_000361.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5976
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000177.png",
+"b": "Cable_1/images/01/C01_A01_frame_000279.png",
+"video_a": "C01_A01",
+"video_b": "C01_A01",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5826
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000447.png",
+"b": "Cable_1/images/03/C01_B03_frame_000206.png",
+"video_a": "C01_A02",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5685
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000003.png",
+"b": "Cable_1/images/02/C01_A02_frame_000573.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5456
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000087.png",
+"b": "Cable_1/images/03/C01_A03_frame_000117.png",
+"video_a": "C01_A03",
+"video_b": "C01_A03",
+"hamming": 4,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5416
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000309.png",
+"b": "Cable_1/images/02/C01_A02_frame_000429.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.5293
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000516.png",
+"b": "Cable_1/images/02/C01_B02_frame_000075.png",
+"video_a": "C01_A02",
+"video_b": "C01_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4931
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000411.png",
+"b": "Cable_1/images/02/C01_B02_frame_000075.png",
+"video_a": "C01_A02",
+"video_b": "C01_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4899
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000088.png",
+"b": "Cable_1/images/03/C01_A03_frame_000170.png",
+"video_a": "C01_A03",
+"video_b": "C01_A03",
+"hamming": 4,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4698
+},
+{
+"a": "Cable_1/images/02/C01_B02_frame_000054.png",
+"b": "Cable_1/images/03/C01_A03_frame_000024.png",
+"video_a": "C01_B02",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4595
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000099.png",
+"b": "Cable_1/images/01/C01_A01_frame_000477.png",
+"video_a": "C01_A01",
+"video_b": "C01_A01",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4477
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000243.png",
+"b": "Cable_1/images/02/C01_A02_frame_000588.png",
+"video_a": "C01_A02",
+"video_b": "C01_A02",
+"hamming": 4,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4445
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000118.png",
+"b": "Cable_1/images/03/C01_B03_frame_000439.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.4125
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000228.png",
+"b": "Cable_1/images/02/C01_A02_frame_000777.png",
+"video_a": "C01_A02",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.404
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000465.png",
+"b": "Cable_1/images/03/C01_B03_frame_000358.png",
+"video_a": "C01_A02",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3995
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000003.png",
+"b": "Cable_1/images/02/C01_A02_frame_000228.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3982
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000143.png",
+"b": "Cable_1/images/03/C01_B03_frame_000262.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3965
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000291.png",
+"b": "Cable_1/images/02/C01_B02_frame_000033.png",
+"video_a": "C01_A02",
+"video_b": "C01_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3882
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000000.png",
+"b": "Cable_1/images/02/C01_A02_frame_000405.png",
+"video_a": "C01_A02",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3623
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000531.png",
+"b": "Cable_1/images/03/C01_B03_frame_000255.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.3495
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000170.png",
+"b": "Cable_1/images/03/C01_B03_frame_000440.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.302
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000584.png",
+"b": "Cable_1/images/03/C01_B03_frame_000062.png",
+"video_a": "C01_A03",
+"video_b": "C01_B03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.2347
+},
+{
+"a": "Cable_1/images/02/C01_B02_frame_000333.png",
+"b": "Cable_1/images/02/C01_B02_frame_000423.png",
+"video_a": "C01_B02",
+"video_b": "C01_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.2281
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000498.png",
+"b": "Cable_1/images/02/C01_A02_frame_000381.png",
+"video_a": "C01_A01",
+"video_b": "C01_A02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": 0.1292
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000015.png",
+"b": "Cable_1/images/03/C01_A03_frame_000590.png",
+"video_a": "C01_A02",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": -0.2472
+},
+{
+"a": "Cable_1/images/02/C01_A02_frame_000222.png",
+"b": "Cable_1/images/02/C01_B02_frame_000267.png",
+"video_a": "C01_A02",
+"video_b": "C01_B02",
+"hamming": 6,
+"loai": "CHO_XEM_TAY",
+"ssim_can_chinh": -0.268
+},
+{
+"a": "Cable_1/images/01/C01_A01_frame_000111.png",
+"b": "Cable_1/images/01/C01_A01_frame_000126.png",
+"video_a": "C01_A01",
+"video_b": "C01_A01",
+"hamming": 6,
+"loai": "SAME_VIDEO_ADJACENT"
+},
+{
+"a": "Cable_1/images/03/C01_A03_frame_000109.png",
+"b": "Cable_1/images/03/C01_A03_frame_000110.png",
+"video_a": "C01_A03",
+"video_b": "C01_A03",
+"hamming": 6,
+"loai": "SAME_VIDEO_ADJACENT"
+}
+]

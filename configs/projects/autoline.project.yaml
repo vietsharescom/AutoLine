@@ -1,0 +1,15 @@
+# Cau hinh du an autoline (QD 7). Doi tham so chia → hydro_split_v2 + phien ban FID moi.
+project_id: autoline
+data:
+  hydro: data/raw/cableinspect_ad    # ALN-DS-002
+split_hydro:                         # ALN-FID-001 v1.0 (QD 34)
+  k: 5
+  seed: 20261029
+  s1_so_lan: 1000
+  trong_so_cap: 0.5
+  lop_toi_thieu_moi_fold: 3
+  fps_goc: 30
+  vung_dem_tam_s: 0.5                # co dinh (QD 36), khong do co cuoi
+  doi_chieu: {khung: 4798, khung_co_box: 2639, box: 3864, nhom: 193, cap_nhom_lop: 236, cum: 114}
+  phep_chia_ung_vien: experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/results/phep_chia_ung_vien.json
+  thu_muc_ra: projects/autoline/split

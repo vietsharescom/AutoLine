@@ -1,0 +1,4 @@
+# Andy: QĐ 33 — nền chuẩn ứng viên + R08 chạy trước khi khoá (2026-10-30)
+Nguyên văn (Andy, Tin #363): "ok"
+Trả lời 2 câu ở Tin #361: (1) tô xám ngoài mask là hướng ứng viên cho FID-003, sửa viền xanh + đầu sợi chìa, so ảnh gốc / ảnh tô trên cùng detector trước khi chốt; ảnh tô là bản dẫn xuất, `data/raw` giữ nguyên (Tin #361 "thử nhưng không làm mất gốc dataset") (2) chạy R08 toàn bộ ảnh một lần ngay trước khi khoá chia; viết FID-001 v0.2 ngay.
+Câu hỏi của Andy dẫn tới: Tin #357 "linevue có background khác của hydro. khách mới sau này new data cũng sẽ khác back ground. vậy phương án chuẩn mực là thế nào cho all dataset".

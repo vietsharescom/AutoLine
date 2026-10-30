@@ -1,108 +1,114 @@
-# ALN-FID-001 — Chia gold Hydro: holdout khoá + 5-fold theo cụm chung khung + tập hiệu chỉnh + chống rò
-ID: ALN-FID-001 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29
-Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010
-Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/hydro.py` (mới) + `tests/test_split_hydro.py` · đầu ra `projects/autoline/split/` + `projects/autoline/gold/holdout_hydro_lock.json`
-> **QĐ 25 (2026-10-30, Andy Tin #183): BỎ holdout Hydro — phương án B; giữ holdout khách.** Mọi chỗ "holdout 20 %" / `holdout_hydro_lock.json` trong bản v0.1 dưới đây **hết hiệu lực**; v0.2 (ALN-025) viết lại: 5-fold theo cụm trên cả 193 nhóm + tệp khoá phép chia.
+# ALN-FID-001 — Chia gold Hydro: 5-fold theo cụm, khung sạch, vùng đệm tạm, tệp khoá
+ID: ALN-FID-001 | Version: v1.2 | Status: DONE | Date: 2026-10-30
+Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-CS-011
+Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/hydro.py` (mới) + `tests/test_split_hydro.py` · đầu ra `projects/autoline/split/`
 Dự án: AutoLine (project_id: autoline)
-Đầu vào: ALN-FID-000 v0.4 APPROVED (§3.1 giao thức, §3.2 đơn vị, §3.12 chống rò) · ALN-EXP-010 v1.2 (114 cụm, R1–R4, kiểm rò 9 / 9) · QĐ 15 / 22 (B2 giữ holdout + 5-fold theo cụm) · ALN-CONS-005 / 008
+Đầu vào: ALN-FID-000 v0.5 · [ALN-EXP-012](../../experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/README.md) lượt chính thức 1 · [ALN-EXP-013](../../experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md) · [ALN-RPT-007](../records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md) · QĐ 25, 26, 29, 33, 35, 36
 
 ## 1. Mục tiêu (1–2 câu)
-Tạo **một tệp phân chia Hydro duy nhất, khoá sha256**, trước khi có bất kỳ model nào:
-- **holdout** khoảng 20 % cụm, chấm một lần cuối dự án;
-- **5-fold theo cụm** trên phần còn lại để phát triển, mỗi fold có tập hiệu chỉnh;
-- **không rò** theo nhóm, khung hay cụm.
-
-Mọi lệnh train và lệnh chấm sau này chỉ được đọc tệp này (SRS-CS-003).
+Tạo **một tệp phân chia Hydro duy nhất, khoá sha256**, cho cả 193 nhóm, trước khi có bất kỳ model nào. Mọi lệnh train và chấm chỉ đọc tệp này (SRS-CS-003). Hydro **không có holdout** (QĐ 25); holdout là gold khách.
 
 ## 2. Phạm vi — làm / không làm
-**Làm:**
-- đọc nhãn chuyên gia `cable_{1,2,3}.json`;
-- dựng nhóm và cụm;
-- chọn holdout, chia 5-fold, cắt tập hiệu chỉnh;
-- gán khung sạch, áp vùng đệm ±15 khung;
-- xuất manifest + tệp khoá holdout;
-- test chống rò, test tái lập.
+**Làm:** đọc nhãn chuyên gia · dựng nhóm + cụm · gán 5 fold · gán khung sạch · xuất manifest + tệp khoá · ghi cỡ đệm tạm · kiểm toàn vẹn · test.
 
-**Không làm:**
-- chia LineVue (FID-002);
-- code chấm điểm `score` (FID-005);
-- sổ đếm lượt đọc holdout (thuộc `score` / FID-006, SRS-CS-009 — ở đây chỉ tạo tệp khoá);
-- thu gọn khung (Hydro không thu gọn — QĐ 22 B1);
-- train model.
+**Không làm:** chia LineVue (FID-002) · code `score` (FID-005) · tô nền, cắt thước (FID-003, QĐ 33) · thu gọn khung Hydro (QĐ 22 B1) · train.
 
 ## 3. Cách làm (đầu vào → xử lý → đầu ra; lệnh / model / cấu hình)
-### 3.1 Đơn vị (theo FID-000 v0.4 §3.2)
-- **Nhóm** = (cáp, `anomaly_id`): gộp mặt A / B và mọi lượt; **không bao giờ cắt** một nhóm.
-- **Cụm** = thành phần liên thông của các nhóm **có chung ≥ 1 khung**. EXP-010: 114 cụm, cụm lớn nhất 9 nhóm, 74 nhóm đứng riêng. Cụm là **đơn vị gán** vào holdout / fold.
-- **Khung có box**: 2.639. **Khung sạch**: 2.159 (EXP-010 v1.2).
+Số trong mục này: EXP-012 lượt chính thức 1, README §4, `results/ket_qua_exp012.json` (V0), trừ khi ghi khác.
 
-### 3.2 Chọn holdout (khoá trước — SRS-CS-009, QĐ 22 B2)
-- Lấy ngẫu nhiên các cụm với xác suất 0,20. Tìm 5.000 lần (seed `20261029`), chọn lần có điểm phạt nhỏ nhất. Điểm phạt = Σ_lớp |tỉ lệ nhóm của lớp vào holdout − 0,20| + 3 × |tỉ lệ nhóm vào holdout − 0,20| + 5 × số lớp có 0 nhóm trong holdout. Cùng luật với EXP-010.
-- Ràng buộc: **mỗi lớp có ≥ 2 nhóm** trong holdout, và **mỗi lớp còn ≥ 10 nhóm** ở phần phát triển.
-- Mốc thử từ EXP-010 (V0, thử khô, không phải kết quả FID): 39 nhóm / 878 box; bent 3 · broken 7 · crushed 6 · deposit 7 · long scratch 6 · spaced 16 · welded 3.
-- Holdout **chỉ báo số tổng** (FID-000 §3.1; EXP-010 R3).
+### 3.1 Phạm vi + inventory
+`data/raw/cableinspect_ad` (ALN-DS-002): 4.798 khung · 2.639 có box · 3.864 box · 193 nhóm · 236 cặp (nhóm, lớp) · 114 cụm. Chạy lại phải khớp 6 / 6, lệch thì không ghi tệp.
 
-### 3.3 Chia 5-fold phần phát triển (QĐ 15 / 22)
-- Các cụm còn lại được gán vào 5 fold bằng thuật toán tham lam, cân theo lớp: xếp cụm từ lớn đến nhỏ, mỗi cụm vào fold đang thiếu nhất theo các lớp của cụm đó. Chạy 1.000 thứ tự trộn (seed cố định), chọn cách chia có **tổng số nhóm nhỏ nhất theo lớp qua các fold** lớn nhất; nếu bằng nhau, chọn cách có số nhóm giữa các fold lệch ít nhất.
-- **Mỗi nhóm thuộc phần chấm của đúng một fold.**
+### 3.2 Đơn vị độc lập + cấu trúc nhóm
+- **Nhóm** = (cáp, `anomaly_id`), gộp mặt A / B và mọi lượt; không bao giờ cắt.
+- **Cụm** = thành phần liên thông của các nhóm có chung ≥ 1 khung; là **đơn vị gán**.
+- Mỗi nhóm được chấm đúng một lần qua 5 fold (QĐ 25).
 
-### 3.4 Tập hiệu chỉnh trong mỗi fold (FID-000 §3.1 · §3.4)
-- Với fold chấm k, **tập hiệu chỉnh = fold (k + 1) mod 5**; **train = 3 fold còn lại**.
-- Tập hiệu chỉnh dùng để chọn cấu hình, checkpoint, **ngưỡng confidence**. Không dùng phần chấm k hay holdout để chọn bất cứ thứ gì.
+### 3.3 Phân tầng
+- **S1** tham lam best-of-N, N = 1.000, seed chính `20261029`, rồi bước `repair`. S1 thắng S2: D trung bình 7,67 / 8,60, S2 thắng 3 / 20 seed. **Không chọn seed đẹp nhất.**
+- Ràng buộc mỗi lớp ≥ 3 nhóm mỗi fold: do Claude đề xuất (Tin #323), giữ vì có căn cứ khả thi; bent đúng 3 / fold.
+- Mức lỗi chỉ báo cáo, không làm mục tiêu (QĐ 26 (5)).
 
-### 3.5 Khung sạch và vùng đệm ±15 khung (Andy tin #118; CT-018 xem lại sau)
-- **Khung sạch nhận vai trò của nhóm gần nhất cùng video** (tính theo khoảng cách số khung). Hoà thì lấy nhóm có số khung nhỏ hơn.
-- **Vùng đệm:** với mỗi vai trò "chấm" / "hiệu chỉnh" / "holdout", mọi khung **train** (cả khung có box lẫn khung sạch) nằm trong **±15 khung cùng video** quanh khung của nhóm thuộc vai trò đó bị đánh dấu `drop` cho fold đó. Không xoá khỏi dữ liệu, chỉ không đưa vào train.
-- **Holdout áp vùng đệm cho mọi fold.**
+| Lớp | F0 | F1 | F2 | F3 | F4 |
+|---|---|---|---|---|---|
+| bent strand | 3 | 3 | 3 | 3 | 3 |
+| broken strand | 7 | 6 | 6 | 6 | 6 |
+| crushed | 6 | 6 | 5 | 6 | 6 |
+| deposit | 8 | 8 | 8 | 7 | 8 |
+| long scratch | 4 | 5 | 5 | 5 | 5 |
+| spaced strand | 16 | 17 | 16 | 16 | 16 |
+| welded strand | 4 | 3 | 3 | 3 | 4 |
+| **Tổng nhóm** | 39 | 38 | 38 | 39 | 39 |
 
-### 3.6 Đầu ra
+**Vai trong mỗi fold (QĐ 26 (2)):** dò hướng dùng train 3 / chọn 1 / chấm 1 (chọn = fold kế tiếp, mod 5). Cấu hình cuối: chọn trong 4 fold train rồi train lại trên 4. Không chọn gì trên fold chấm.
+
+### 3.4 Khung sạch + gán vai
+3 trạng thái: `DEFECT_PRESENT` 2.639 · `CONFIRMED_CLEAN` 2.127 · `UNKNOWN_OR_UNOBSERVABLE` 32. **32 khung UNKNOWN không vào tập âm.**
+
+**K1:** khung sạch theo vết gần nhất cùng video, tính theo số khung gốc; bằng nhau → fold nhỏ hơn. K1 và K2 chỉ khác 2 khung, giữ 100 %. `clean_basis = dataset_nominal`; lỗi rất nhẹ có thể sót (R39).
+
+### 3.5 Vùng đệm (R05)
+- Vùng đệm là tham số riêng, sha gán cụm → fold không tính nó (QĐ 26 (3)).
+- Đơn vị thời gian: số khung gốc / 30. **Cỡ cố định ±0,5 s (QĐ 36), không đo cỡ cuối, không gọi là đủ chặn rò.** Trường `vung_dem_tam_s` trong tệp khoá giữ tên cũ.
+- Đệm chỉ đánh dấu `drop` theo fold, không xoá dữ liệu.
+- Chi phí: toàn bộ khung vai chấm mất 3.102 ảnh · 2.190 box · 41 cặp, lớp mất nhiều nhất 13 % ở seed chính, 21,7 % ở seed xấu nhất. Chỉ khung có box: 1.742 ảnh · 1.338 box · 18 cặp. **Số chính là "toàn bộ khung vai chấm".**
+
+### 3.6 Gần trùng R08 + thước R14
+- **R08 không nghiên cứu (QĐ 35):** rủi ro được chấp nhận, không phải đã kiểm. Đã biết: 0 trùng sha trên kho; gần trùng chưa kết luận (EXP-013 N2 INCONCLUSIVE, 52 ứng viên chưa xem).
+- **R14 không chặn khoá chia**, chặn lần train và VLM đầu (FID-003). Thước lộ đã thấy thật (16 / 60 ảnh thử khô, V0).
+
+### 3.7 Toàn vẹn + nguồn gốc (R01–R04, chạy ngay sau khi chia, thất bại thì không ghi tệp)
+1. **Nhóm:** mọi nhóm đúng một fold, mọi `anomaly_id` qua lượt và mặt cùng fold.
+2. **Khung:** không khung nào mang box của 2 fold.
+3. **Cụm:** không cụm nào bị tách.
+4. **Đủ:** mỗi ảnh đúng một `source_video`, một vai hoặc `UNKNOWN`; không ảnh thiếu nguồn bị bỏ khỏi kiểm.
+5. **Sha:** sha tệp + pixel không trùng khác vai.
+6. **Vùng đệm:** không khung train nào trong cỡ đệm của khung vai chấm / chọn.
+
+R07 = `NOT_AVAILABLE`, không làm giảm mẫu số. Nối `leak_guard` (FID-013): tệp khoá là đầu vào của điểm chặn `train`; nối dây ở đợt B–D, FID này chỉ cung cấp tệp.
+
+**Đầu ra:**
 | Tệp | Nội dung |
 |---|---|
-| `projects/autoline/split/hydro_split_v1.csv` | mỗi khung 1 dòng: `tep` · `video` · `khung` · `nhom` (danh sách, rỗng nếu sạch) · `cum` · `holdout` (0 / 1) · `vai_tro_f1` … `vai_tro_f5` ∈ {train, hieu_chinh, cham, drop, holdout} |
-| `projects/autoline/split/hydro_split_v1.json` | tham số (seed, 0,20, ±15, số lần tìm) · số nhóm / cặp / box theo lớp × vai trò × fold · số box train bị `drop` theo fold · kết quả 4 kiểm rò · phiên bản FID-001 · sha256 nhãn nguồn |
-| `projects/autoline/gold/holdout_hydro_lock.json` | danh sách nhóm + khung holdout · **sha256 của danh sách** · sha256 nhãn nguồn · ngày khoá · "chưa đọc lần nào" (sổ lượt đọc do `score` ghi — FID-005 / 006) |
-- Lệnh chạy: `python -m autoline.split.hydro --config configs/projects/autoline.project.yaml` (đường dẫn dữ liệu đọc từ cấu hình dự án — QĐ 7).
-- **Bất biến:** chạy lại cùng seed và cùng nhãn phải ra **cùng sha256**. Đổi tham số → `hydro_split_v2` + phiên bản FID mới; không ghi đè v1.
+| `projects/autoline/split/hydro_split_v1.csv` | mỗi khung 1 dòng: `tep` · `video` · `khung` · `nhom` · `cum` · `fold` · `clean_status` · `clean_basis` · `assignment_reason` |
+| `projects/autoline/split/split_hydro_lock.json` | danh sách cụm → fold · **sha256** · sha nhãn nguồn · seed · cỡ đệm tạm · phiên bản FID · kết quả kiểm · `r08: ACCEPTED_RISK` |
 
-### 3.7 Kiểm rò bằng code (FID-000 §3.12) — chạy ngay sau khi chia, thất bại thì không ghi tệp
-1. **Nhóm:** không `group_id` nào có mặt ở hai vai trò khác nhau trong cùng fold (và holdout tách khỏi mọi fold).
-2. **Khung:** không khung nào chứa box của nhóm train và nhóm chấm / hiệu chỉnh / holdout trong cùng fold.
-3. **Cụm:** không cụm nào bị tách.
-4. **Vùng đệm:** không khung train nào nằm trong ±15 khung cùng video quanh nhóm chấm / hiệu chỉnh / holdout.
-5. **Đủ:** mọi nhóm xuất hiện đúng 1 lần ở holdout **hoặc** đúng 1 lần ở phần chấm của một fold.
+Lệnh: `python -m autoline.split.hydro --config configs/projects/autoline.project.yaml`. Code dùng đúng thuật toán `split_sim.py` EXP-012 và phải **tái lập đúng** `phep_chia_ung_vien.json`. Chạy lại cùng seed + nhãn ra cùng sha256. Đổi tham số → `v2` + phiên bản FID mới, không ghi đè.
+
+### 3.8 Kết luận, giới hạn, điều kiện ALN-028
+**Điều kiện khoá, đủ cả 4:** (1) Andy duyệt FID này · (2) test §5 xanh · (3) 6 kiểm §3.7 PASS trên dữ liệu thật · (4) tái lập đúng phép chia ứng viên.
+
+**Giới hạn:** gần trùng khác vai R08 không kiểm (QĐ 35) · không kiểm được tương quan vật lý dọc cáp (R07) và độc lập thật của 114 cụm (R10) · lớp dưới ~30 vết "chưa đủ để kết luận" (SRS-CS-010): bent 15, welded 17, long scratch 24, crushed 29 · không có kết luận `LEAK_FREE`.
 
 ## 4. Tiêu chí đạt (chốt TRƯỚC khi chạy; số + đơn vị đếm)
-FID-001 DONE khi:
-1. Andy duyệt §3.2–§3.5 (tỉ lệ holdout, ràng buộc lớp, tập hiệu chỉnh, luật khung sạch).
-2. Code qua toàn bộ test §5.
-3. Chạy thật trên Hydro (`data/raw/cableinspect_ad`) ra manifest với **5 / 5 kiểm rò PASS** (V0).
-4. Tệp khoá holdout có sha256; chạy lại ra cùng sha256.
-5. README ngắn trong `projects/autoline/split/` ghi số nhóm / cặp / box theo lớp × vai trò × fold, và số box train bị `drop`.
+FID-001 DONE khi đủ 4 điều kiện §3.8, tệp khoá nằm trong git, và README ngắn trong `projects/autoline/split/` ghi số theo lớp × fold + số box `drop`.
 
 ## 5. Test / phép đo (test nào, phá thử nào, ghi kết quả vào ALN-RECORD nào)
-`tests/test_split_hydro.py`, dữ liệu dựng tay + chạy trên nhãn thật:
-- **Cụm:** 3 nhóm, A và B chung 1 khung, C riêng → 2 cụm {A, B}, {C}.
-- **Không cắt nhóm:** nhóm có ở 3 lượt / 2 mặt → mọi khung của nó cùng vai trò.
-- **Kiểm rò phá thử:** cố ý đặt 1 khung chung vào 2 vai trò → hàm kiểm báo lỗi và **không ghi** tệp.
-- **Vùng đệm:** khung train cách nhóm chấm 15 khung → `drop`; 16 khung → giữ.
-- **Khung sạch:** cách nhóm X 5 khung, nhóm Y 20 khung (cùng video) → nhận vai trò của X.
-- **Tập hiệu chỉnh:** fold chấm 5 → hiệu chỉnh = fold 1.
-- **Tái lập:** chạy 2 lần cùng seed → cùng sha256; đổi seed → sha256 khác.
-- **Ràng buộc lớp:** holdout mỗi lớp ≥ 2 nhóm; phần phát triển mỗi lớp ≥ 10 nhóm (nhãn thật).
-- **Khoá:** sửa 1 dòng trong danh sách holdout → kiểm sha256 báo lệch.
-- **Nhãn thật:** 193 nhóm · 114 cụm · 2.639 khung có box · 2.159 khung sạch (khớp EXP-010 v1.2) · 5 / 5 kiểm rò PASS.
+`tests/test_split_hydro.py`, dữ liệu dựng tay + nhãn thật:
+- **Cụm:** A và B chung 1 khung, C riêng → 2 cụm.
+- **Không cắt nhóm:** nhóm ở 3 lượt, 2 mặt → cùng fold.
+- **Phá thử:** cố ý đặt 1 khung vào 2 fold → báo lỗi, **không ghi** tệp; lặp lại cho mỗi kiểm §3.7.
+- **Vùng đệm:** cách 15 khung gốc → `drop`; 16 → giữ.
+- **Khung sạch:** cách X 5, Y 20 → theo X; bằng nhau → fold nhỏ hơn; UNKNOWN không vào tập âm.
+- **Tái lập:** chạy 2 lần cùng seed → cùng sha256; đổi seed → khác; khớp `phep_chia_ung_vien.json`.
+- **Khoá:** sửa 1 dòng → kiểm sha256 báo lệch.
+- **Nhãn thật:** 6 / 6 số §3.1 · mỗi lớp ≥ 3 nhóm mỗi fold.
 
 ## 6. Rủi ro + câu hỏi cho Andy (khuyến nghị in đậm)
-1. **Holdout 20 % cụm, mỗi lớp ≥ 2 nhóm trong holdout và ≥ 10 nhóm ở phần phát triển — đồng ý?** (**khuyến nghị: đồng ý**; holdout chỉ báo số tổng.)
-2. **Tập hiệu chỉnh = fold kế tiếp (train 3 fold / hiệu chỉnh 1 / chấm 1) — đồng ý?** (**khuyến nghị: đồng ý**; cách khác là cắt 10–15 % cụm từ phần train, nhưng làm số nhóm lớp hiếm trong mỗi phần nhỏ hơn nữa.)
-3. **Khung sạch nhận vai trò của nhóm gần nhất cùng video — đồng ý?** (**khuyến nghị: đồng ý**; khung sạch ở rất xa mọi nhóm vẫn có vai trò, nên mẫu âm không bị mất.)
-4. Rủi ro: lớp hiếm (bent 15, welded 17) → holdout 2–3 nhóm, phần chấm mỗi fold 2–3 nhóm; số theo lớp sẽ INCONCLUSIVE (đúng theo FID-000 §3.7).
-5. Rủi ro: vùng đệm ±15 khung tốn khoảng 200–250 box train / fold (EXP-010); xem lại ở CT-018.
-6. Rủi ro: holdout bị "nhìn thấy" sớm → **chọn và khoá ngay trong FID-001**, trước mọi model; không ai xem kết quả trên holdout cho tới khi bàn giao.
+1. **Duyệt S1, K1, seed `20261029`, ≥ 3 nhóm mỗi lớp mỗi fold?** (**khuyến nghị: duyệt**.)
+2. **Cỡ tạm ±0,5 s, đo trên "toàn bộ khung vai chấm", khoá riêng khỏi gán cụm?** (**khuyến nghị: duyệt**; mất 3.102 ảnh, chốt lại sau Bước 2.)
+3. **5 điều kiện khoá §3.8, gồm R08?** (**khuyến nghị: duyệt**, theo QĐ 33.)
+4. Rủi ro: số T6 "khung kề" = cách ≤ 3 khung gốc, nên 0 % rò ở ±0,1 s trở lên là do định nghĩa, không phải bằng chứng hết rò.
+5. Rủi ro: lớp hiếm chỉ 3 nhóm mỗi fold, số theo lớp sẽ INCONCLUSIVE.
+6. Rủi ro: có ảnh gần trùng khác vai thì điểm chấm Hydro cao giả; Andy chấp nhận (QĐ 35).
 
-Bài học áp dụng: `ALN-REF-008 BH-D3 / BH-M9` (giao nhau theo video + vết = 0, kiểm bằng code) · `BH-M7 / M8` (chọn trên tập hiệu chỉnh, holdout một lần) · `BH-TOP1` (khoá trước, không đổi giữa chừng) · EXP-010 R1–R4.
+Bài học áp dụng: `ALN-REF-008 BH-D3 / BH-M9` (giao nhau = 0, kiểm bằng code) · `BH-M7 / M8` (chọn đúng tập) · `BH-TOP1` (khoá trước) · CA-008 (mỗi kiểm phục vụ câu hỏi nào, có việc tiếp) · CA-010 (đối chiếu từng câu kế hoạch với code).
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v0.1 | 2026-10-29 | Bản đầu (sau QĐ 23 duyệt FID-000 v0.4; Andy tin #145): holdout 20 % cụm khoá trước · 5-fold theo cụm · tập hiệu chỉnh = fold kế tiếp · khung sạch theo nhóm gần nhất · vùng đệm ±15 · 5 kiểm rò · manifest bất biến + tệp khoá |
+| v0.1 | 2026-10-29 | Bản đầu (sau QĐ 23): holdout 20 % cụm · 5-fold theo cụm · tập hiệu chỉnh = fold kế tiếp · khung sạch theo nhóm gần nhất · vùng đệm ±15 · 5 kiểm rò |
+| v0.2 | 2026-10-30 | Viết lại theo QĐ 25, 26, 33 + EXP-012 / 013, 8 phần trong §3: bỏ holdout Hydro · S1 + K1 · 3 trạng thái khung · vùng đệm theo thời gian, cỡ tạm · R08 là điều kiện khoá · R14 chuyển FID-003. Bản v0.1 đầy đủ trong git |
+| v1.0 APPROVED | 2026-10-30 | **Andy duyệt** (QĐ 34, Tin #375 "ok"): 3 câu §6 |
+| v1.1 APPROVED | 2026-10-30 | QĐ 35: bỏ R08 khỏi điều kiện khoá, còn 4 điều kiện |
+| v1.2 DONE | 2026-10-30 | QĐ 36: giữ luôn ±0,5 s, không đo cỡ cuối. Đủ 4 điều kiện §3.8; tệp khoá sha `774c59f3…` + README trong `projects/autoline/split/` |

@@ -1,0 +1,18 @@
+{
+ "exp": "ALN-EXP-013",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/kiem.py",
+  "--config",
+  "experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/config.yaml"
+ ],
+ "git_commit": "fd83a191dc58a09109eafcdbc426b0f0d970482d",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-30T21:13:05+00:00",
+ "log": "runs/ALN-EXP-013/stdout.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-30T21:30:12+00:00"
+}

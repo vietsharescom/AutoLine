@@ -1,0 +1,27 @@
+# ALN-EXP-013 — tham so chot cung README khi APPROVED. Sua sau APPROVED = ma moi (AIMS E4).
+seed: 20261030
+data:
+  hydro: data/raw/cableinspect_ad    # ALN-DS-002
+phep_chia: experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/results/phep_chia_ung_vien.json
+bang_anh: experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/results/bang_anh.csv
+mau_60_thuoc: experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/results/mau_dai_xanh_60.json
+vung_cap:
+  khep_doc_px: 61
+  mo_px: 9
+  buoc_cot_px: 8
+  ransac_lan: 200
+  ransac_sai_px: 8
+  xem_tay: 60                  # 18 tang x 3 + 6 anh lech nhat
+  mep_lech_toi_da_px: 20       # N1
+  rong_tin_cay_px: [250, 350]
+  roi_khong_tin_toi_da: 0.01
+gan_trung:
+  hamming_toi_da: 6            # nguong T4 EXP-000
+  bao_nguong: [2, 4, 6, 8]
+  ke_toi_da_s: 0.5
+  khong_phan_biet_toi_da: 0.10 # N2
+fps_goc: 30
+dau_la:
+  le_mep_px: 60               # bo soi chia gan mep than cap
+  dien_tich_min: 200
+  le_cat_px: 10               # hang to = hang thuoc cao nhat - le

@@ -1,5 +1,5 @@
 # ALN-EXP-012 — Bộ kiểm rò + mô phỏng chia Hydro phương án B: ra đặc tả 8 phần để khoá phép chia (CPU, không model)
-ID: ALN-EXP-012 | Version: v1.0 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-EXP-012 | Version: v1.1 | Status: DONE | Date: 2026-10-30
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-010, SRS-CS-011, FID ALN-FID-001
 Owner: Andy Phan | Author: Claude AutoLine | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-012 -- python experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/split_sim.py --config experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/config.yaml` | Phần nặng: `runs/ALN-EXP-012/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG (không train) | Chỉ số chính theo E10: **không áp dụng** — mô phỏng trên nhãn, không có model, không có dự đoán
@@ -129,7 +129,7 @@ Giới hạn số T6: "khung kề" = cách ≤ 3 khung gốc, nên đệm từ �
 **Chẩn đoán T9 (ngoài kế hoạch, không đổi kết quả):** xem [12 box ngoài vùng](figs/t9_box_ngoai_vung_cap_12_mau.jpg): vùng dò đúng thân cáp; box ngoài vùng là sợi đứt chìa khỏi thân. 83 % box ngoài vùng là `broken strand` (294 / 355). Bỏ lớp này: 99,5 / 95,9 / 97,8 %, vẫn dưới 98 % ở cáp 2, 3, nên **chưa giải thích hết**. Box chạm vùng: 97,2 / 94,8 / 96,2 %.
 
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
-**Lượt 1: KHÔNG ĐẠT** (T9 FAIL; T7, T8 INCONCLUSIVE). Không nới ngưỡng T9 sau khi thấy số. Chờ Andy quyết hướng xử lý T9. Status vẫn APPROVED, chưa DONE.
+**Lượt 1: KHÔNG ĐẠT** (T9 FAIL; T7, T8 INCONCLUSIVE). Không nới ngưỡng T9 sau khi thấy số. T7, T8, T9, Phần D, E, G thay bằng [ALN-EXP-013](../ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md); T1–T6 và phép chia ứng viên dùng cho FID-001.
 
 **Đầu ra cho FID-001 v0.2 / ALN-028, theo 8 phần (GPT, CONS-014):** (1) phạm vi + inventory · (2) đơn vị độc lập + cấu trúc nhóm · (3) phân tầng S1 / S2 · (4) khung sạch + gán vai · (5) vùng đệm R05 · (6) gần trùng R08 + dải xanh R14 · (7) toàn vẹn + nguồn gốc · (8) kết luận, giới hạn, điều kiện ALN-028. 8 mục đặc tả cũ (RPT-007 §5) nằm trọn trong các phần này.
 
@@ -140,7 +140,9 @@ Giới hạn số T6: "khung kề" = cách ≤ 3 khung gốc, nên đệm từ �
 3. Không có ngưỡng SSIM (§2 không đặt): mọi cặp không kề là `UNRESOLVED` tới khi xem tay; SSIM chỉ sắp thứ tự xem.
 4. Phần F kiểm 44 phép chia (S1 + S2 × 20 seed + 4 seed của thuật toán được chọn), rộng hơn 24 phép của T2.
 
-(phần còn lại điền sau khi chạy)
+**Đính chính (2026-10-30, Tin #329, CA-010):** sai khác thứ 5 chưa ghi: §2 Phần D ghi "thành phần lớn nhất", code `part_img` dùng dải hàng ngang. Cáp nghiêng nên dải cắt thân cáp; câu "vùng dò đúng thân cáp" ở §4 không đúng hết, T9 FAIL có phần do code. Hash T7 và số Phần G tính trên dải này. Xử lý ở [ALN-EXP-013](../ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md). Số §4 giữ nguyên.
+
+
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
@@ -149,3 +151,4 @@ Giới hạn số T6: "khung kề" = cách ≤ 3 khung gốc, nên đệm từ �
 | v0.2 | 2026-10-30 | Phản biện Grok ([ALN-CONS-014](../../docs/records/consultations/ALN-CONS-014_20261030_CONSULTATION_REPORT_PHAN_BIEN_EXP012.md), Andy Tin #260): **T9 kiểm vùng cáp + Phần G đo lại** (CA-007: `cable_band` sai ở cáp 2) · T5 0 kề là cứng, giữ 90 % thành cảnh báo · báo lớp hiếm, khoảng cách theo giây · ưu tiên ảnh box gần đáy · T8 FAIL bắt buộc FID-003 · giới hạn R07 / R10. Không nhận: nới T5 "< 2–3 %", chọn T6 sau khi nhìn số |
 | v0.3 | 2026-10-30 | Phản biện GPT (CONS-014 v0.2, Andy Tin #263): `CONFIRMED_CLEAN` có `clean_basis` · `CLEAN_TO_SCORED_EXPOSURE` · T5 tách a / b · T6 2 trục, 25 % thành cảnh báo · T7 xem tay hết ứng viên · bảng R01–R04 · 24 phép chia · tiền kiểm T3 khả thi. **Bỏ K3** (mọi video đều có vùng chấm ở một fold nên kho âm dùng chung không tách được khỏi phần chấm) |
 | v1.0 APPROVED | 2026-10-30 | **Andy duyệt** (QĐ 31, Tin #267 "đồng ý"): T3 · T5a / b · T6 · T9 · bỏ K3 |
+| v1.1 DONE | 2026-10-30 | Kết thúc: lượt 1 KHÔNG ĐẠT, phần còn lại chuyển EXP-013 |

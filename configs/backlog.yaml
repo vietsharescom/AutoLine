@@ -184,13 +184,14 @@ items:
   cha: ALN-003
   ten: Chia gold Hydro
   uu_tien: 1
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude → Andy
   blocked_by:
   - ALN-026
   - ALN-027
   dod: FID-001 DONE + test chia + 2 kiểm rò
-  tai_lieu: FID-001 v0.1, CONS-009
+  ghi_chu: FID-001 v1.2 APPROVED (QĐ 34, 35, 36); hydro.py + 11 test xong; tái lập đúng ứng viên, 6 kiểm 0 vi phạm; tệp khoá đã commit
+  tai_lieu: FID-001 v1.2 DONE, CONS-009
   ma_cu: 'cổng E2-4, CT-024, F0, #80 / #81'
   kiem:
   - fid:FID-001
@@ -210,22 +211,24 @@ items:
   cha: ALN-025
   ten: Bộ kiểm rò + mô phỏng chia phương án B × vùng đệm × seed (CPU)
   uu_tien: 1
-  trang_thai: In Progress
-  ghi_chu: README v1.0 APPROVED (QĐ 31) — lượt 1 KHÔNG ĐẠT (30/10), T9 FAIL, T7 / T8 chưa xem tay; chờ Andy quyết T9. T1–T5a PASS, chọn S1 + K1
+  trang_thai: Done
+  ghi_chu: EXP-012 DONE KHÔNG ĐẠT, T1–T5a PASS, chọn S1 + K1. EXP-013 DONE KHÔNG ĐẠT (N1 1,83 %); thước lộ 26,7 %; R08 bỏ qua (QĐ 35)
   nguoi: Claude
   blocked_by:
   - ALN-026
-  dod: EXP-012 DONE
-  tai_lieu: EXP-012 README v1.0 APPROVED
+  dod: EXP-012 + EXP-013 DONE
+  tai_lieu: EXP-012, EXP-013
   ma_cu: 'đề xuất Tin #154'
   kiem:
   - exp:EXP-012
+  - exp:EXP-013
 - key: ALN-028
   loai: Task
   cha: ALN-003
   ten: Khoá phép chia 5-fold Hydro (sha256) — không holdout Hydro (QĐ 25)
   uu_tien: 1
-  trang_thai: Blocked
+  trang_thai: Done
+  ghi_chu: split_hydro_lock.json sha 774c59f3…, đã commit (QĐ 37)
   nguoi: Claude
   blocked_by:
   - ALN-025
@@ -314,6 +317,7 @@ items:
   ten: Chuẩn hoá S1–S5 + dải xanh + thu gọn khung cách (d)
   uu_tien: 6
   trang_thai: To Do
+  ghi_chu: 'Bắt buộc che thước trước lần train / VLM đầu (QĐ 36), không khảo sát thêm R14. Làm sau (Andy Tin #373, QĐ 33): nền chuẩn mọi dataset = tô toàn bộ ảnh ngoài mask, ảnh gốc giữ nguyên. Sửa viền xanh + đầu sợi chìa; chọn một màu cố định theo tương phản (đen · xanh dương đậm / tím · xám 128, loại xanh lá) qua so ảnh gốc trên cùng detector, xem riêng broken strand, cả Hydro + LineVue; đo ánh xanh hắt lên cáp. Thử 180 ảnh: EXP-013 §4'
   nguoi: Claude
   blocked_by:
   - ALN-022

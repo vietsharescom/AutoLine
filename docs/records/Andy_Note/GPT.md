@@ -1,388 +1,366 @@
-Phản biện kế hoạch EXP trước khi khoá Hydro — ALN-028
+Phản biện tư vấn bộ lớp Hydro 7 — FID taxonomy và luật vẽ
 APPROVE WITH REQUIRED CHANGES
-Đánh giá tổng thể: Kế hoạch có cấu trúc tốt và đã chuyển đúng trọng tâm từ “chia fold rồi kiểm tra leakage” sang “đo trước các yếu tố có thể làm phép chia sai”. Đặc biệt, việc tách rõ phần phân tầng, trạng thái khung sạch, chi phí buffer, near-duplicate, dải xanh và kiểm toàn vẹn là hợp lý.
+Nhận định chung: Đây là một bản tư vấn có cấu trúc tốt, và quan trọng hơn, đã xử lý đúng một sai lầm kiến trúc từng xuất hiện ở LVL: không để taxonomy, luật vẽ và luật chấm trộn vào nhau.
 
-Tôi đồng ý với nguyên tắc quan trọng nhất: EXP này chỉ tạo bằng chứng và phép chia ứng viên; không tự khoá Hydro. ALN-028 mới là điểm khoá sau khi Andy duyệt FID-001 v0.2.
+Tôi ủng hộ hướng một taxonomy 7 lớp có phiên bản, một nguồn cấu hình, sinh CVAT bằng code, validator sau export và pilot trước ALN-031.
 
-Tuy nhiên, bản hiện tại có một số tiêu chí có thể tạo ra kết luận PASS mạnh hơn bằng chứng thực tế. Có 6 điểm cần sửa trước khi chạy chính thức. Trong đó, 4 điểm là P0 vì ảnh hưởng trực tiếp đến tính hợp lệ của kết luận.
-1. Sáu vấn đề P0 cần sửa
-P0-1 — CONFIRMED_CLEAN = còn lại là định nghĩa không an toàn
-Đây là lỗi nghiêm trọng nhất trong Phần B.
+Tuy nhiên, có một điểm cần phân biệt ngay:
+- Chốt được taxonomy Hydro 7 lớp không đồng nghĩa đã chứng minh taxonomy áp dụng tốt trên LineVue.
+- Andy hiểu bảng S1 trên Hydro không đồng nghĩa Andy có thể áp dụng nhất quán luật vẽ trên ảnh LineVue.
+- CVAT export đúng cấu hình không đồng nghĩa nhãn thực tế đã đúng về mặt chuyên môn.
+Vì vậy, tôi đồng ý với mục tiêu, nhưng chưa đồng ý đánh dấu FID DONE chỉ dựa trên T1–T11 như hiện tại. Có một số tiêu chí cần chỉnh để không tạo ra bằng chứng đạt giả.
 
-Hiện tại:
-- DEFECT_PRESENT: có box.
-- UNKNOWN_OR_UNOBSERVABLE: nằm trong khoảng theo dõi của một vết mà không có box.
-- CONFIRMED_CLEAN: tất cả trường hợp còn lại.
-Suy luận “không có box và không nằm trong khoảng theo dõi đã biết ⇒ sạch” không được dữ liệu hiện tại bảo đảm.
+1. Điểm mạnh: ba chính sách đã được tách đúng
+Chính sách	Phạm vi	Nơi chịu trách nhiệm
+Taxonomy	7 lớp và tập mức hợp lệ của từng lớp	FID này
+Annotation policy	Vẽ gì, box thế nào, gán mức ra sao trên ảnh	FID này
+Evaluation policy	TP, FP, FN, matching, group recall, coverage, precision	FID-000
 
-Một khung không có box có thể là:
-- Không có lỗi.
-- Có lỗi nhưng chuyên gia chưa đánh dấu.
-- Không đủ rõ để quan sát.
-- Nằm trong khoảng giữa hai lần quan sát mà chưa xác định được trạng thái.
-- Có lỗi ngoài vùng hoặc ngoài phạm vi annotation.
-R36 đã cho thấy có 6/494 cặp nhóm-video có khoảng hở; 39 khung trong khoảng hở, trong đó 32 khung đang được đánh dấu clean. Đây chính là bằng chứng cho thấy trạng thái clean không thể suy ra chỉ từ việc thiếu box.
+Đây là ranh giới cần giữ.
 
-Sửa đề xuất: tách điều kiện quan sát được khỏi điều kiện không có box.
-Trạng thái	Điều kiện cần
-DEFECT_PRESENT	Có ít nhất một box hợp lệ trong khung
-UNKNOWN_OR_UNOBSERVABLE	Có bằng chứng về khoảng hở, vùng không quan sát được, hoặc không đủ căn cứ xác nhận sạch
-CONFIRMED_CLEAN	Không có box, nằm ngoài các khoảng không xác định, và có căn cứ xác nhận khả năng quan sát/đánh giá sạch
+Ví dụ, hiện tượng mold, shadow, discolouration không thuộc 7 lớp không có nghĩa ảnh đó là clean. Đó là phân biệt đúng giữa phạm vi taxonomy và trạng thái ảnh.
 
-Không được định nghĩa CONFIRMED_CLEAN bằng phép phủ định của hai trạng thái còn lại.
+Tương tự, một vùng có hai lớp không nhất thiết tạo hai box trùng nhau. Luật B2/B3 đã cố gắng phân biệt trường hợp có thể tách vùng biểu hiện và trường hợp không thể tách.
 
-Cần thêm trường nguồn gốc cho trạng thái sạch: ai xác nhận, theo quy tắc nào, và xác nhận ở cấp khung hay đoạn video. Nếu chưa có xác nhận, trạng thái phải là UNKNOWN_OR_UNOBSERVABLE, không phải clean.
+Tôi đề nghị giữ nguyên kiến trúc này, không đưa trạng thái bất định hoặc mã vết xuyên khung vào taxonomy.
+2. P0 — Những điểm phải sửa trước khi APPROVE
+P0-1. C3–C5 chưa chứng minh được thước đo mức có thể chuyển từ Hydro sang LineVue
+Đây là rủi ro chuyên môn lớn nhất.
 
-Hệ quả: T5 hiện tại chưa đủ để chứng minh K1/K2/K3 không đưa khung không xác định vào tập âm. Phải sửa định nghĩa trước khi chạy.
-P0-2 — T5 đặt điều kiện “0 khung sạch kề vai khác” nhưng chưa định nghĩa đúng đối tượng cần chặn
-Kế hoạch đo:
-% khung sạch kề (≤ 0,5 s, cùng video) vùng chấm vai khác.
+C3 quy định đo theo bề rộng một sợi trên ảnh đang vẽ. C4 chọn sợi bình thường gần vùng lỗi nhất. C5 yêu cầu không đoán nếu không có sợi tham chiếu hoặc không phân biệt được mức.
 
-Tôi hiểu ý định là ngăn một khung sạch ở train nằm sát vùng được chấm ở fold khác. Nhưng tiêu chí hiện chưa xác định:
-1. “Kề” tính từ khung sạch đến box, đến nhóm lỗi, hay đến toàn bộ đoạn video có vai khác?
-2. Có tính cả khung thuộc cùng một cụm nhưng không có box không?
-3. Nếu một khung sạch nằm sát hai nhóm lỗi khác nhau thì xử lý thế nào?
-4. Nếu hai vùng chấm khác vai cách nhau dưới 0,5 giây nhưng không cùng một defect thì có cần loại toàn bộ khung sạch ở giữa không?
-Nếu không định nghĩa rõ, cùng một dữ liệu có thể cho kết quả khác nhau tùy cách viết code.
+Hướng này hợp lý hơn việc dùng một ngưỡng pixel cố định từ Hydro. Nhưng vẫn còn một câu hỏi chưa được giải quyết:
 
-Sửa đề xuất: tạo một khái niệm riêng là CLEAN_TO_SCORED_EXPOSURE, tính theo thời gian giữa khung sạch và vùng chấm thuộc vai khác. Báo cáo ít nhất:
-- Số khung sạch có exposure.
-- Số cặp khung sạch–vùng chấm.
-- Khoảng cách thời gian nhỏ nhất, trung vị, p95.
-- Số exposure theo video, fold, lớp và trạng thái khung sạch.
-Tách hai câu hỏi:
-- T5a: Có khung UNKNOWN_OR_UNOBSERVABLE nào lọt vào tập âm không? Mục tiêu 0.
-- T5b: Còn bao nhiêu khung sạch bị phơi nhiễm gần vùng chấm khác vai? Đo theo ngưỡng thời gian; không nên gộp thành một điều kiện 0 duy nhất trước khi biết phân bố.
-Lưu ý: ngưỡng 0,5 giây đang được dùng cho T5 và Phần C. Không nên mặc nhiên coi đó là một ngưỡng có ý nghĩa vật lý nếu chưa xác định frame rate/timestamp thực tế.
-P0-3 — T6 chọn buffer tạm ±0,5 giây nhưng chưa có tiêu chí định lượng phần leakage còn lại
-Quy tắc hiện tại:
-- Mặc định ±0,5 giây.
-- Nếu lớp nào mất hơn 25% nhóm train ở một fold thì giảm về ±0,3 giây.
-- Nếu vẫn vượt thì INCONCLUSIVE.
-Điểm yếu: quy tắc này chỉ xét chi phí mất dữ liệu, chưa xét mức giảm phơi nhiễm.
+Bề rộng sợi nhìn thấy trên LineVue có đại diện đúng cho thước đo mà chuyên gia Hydro dùng trong S1 không?
 
-Ví dụ, ±0,5 giây có thể làm mất nhiều khung train nhưng vẫn còn nhiều khung kề vùng chấm. Ngược lại, ±0,3 giây có thể giữ nhiều dữ liệu hơn nhưng mức exposure còn lại chưa biết.
+Ví dụ:
+- Ảnh có phối cảnh khiến sợi ở gần và xa có bề rộng khác nhau.
+- Sợi bình thường gần vùng lỗi bị che hoặc bị biến dạng.
+- Cáp bị xoay, sợi bị nghiêng.
+- Vết xước có hướng không vuông góc với sợi.
+- Vùng lỗi kéo dài qua nhiều sợi với bề rộng không đồng nhất.
+Nếu không có quy tắc đo trong các trường hợp này, hai người có thể cùng hiểu C3–C4 nhưng vẫn chọn sợi tham chiếu khác nhau.
 
-Vì vậy, kết luận “±0,5 giây là cỡ tạm” hiện có nguy cơ là quyết định theo quy ước, không phải quyết định dựa trên kết quả EXP.
+Đề nghị: bổ sung quy tắc thao tác đo:
+1. Chọn đoạn sợi bình thường gần nhất có thể quan sát rõ.
+2. Đo bề rộng vuông góc với trục sợi, không đo theo chiều dài sợi.
+3. Nếu có nhiều sợi tham chiếu khả dụng, ưu tiên sợi cùng mặt phẳng và cùng vùng ảnh với lỗi.
+4. Không lấy trung bình nhiều sợi nếu chưa có quy định chuyên gia.
+5. Nếu không thể xác định một tham chiếu đáng tin cậy, chuyển bất định theo FID-002.
+Quan trọng: đây là đề xuất để pilot, không phải định nghĩa chuyên gia Hydro đã được xác nhận. Cần ghi đúng trạng thái bằng chứng.
+P0-2. Ranh giới mức có dấu < và > nhưng chưa xử lý trường hợp bằng ngưỡng
+Bảng S1 hiện dùng:
+- Bent: nhỏ hơn / lớn hơn một bề rộng sợi.
+- Long scratch: nhỏ hơn / lớn hơn 1/3 bề rộng sợi.
+- Crushed: nhỏ hơn / lớn hơn một bề rộng sợi.
+- Deposit: nhỏ hơn / lớn hơn một bề rộng sợi.
+Nhưng trường hợp bằng đúng ngưỡng thì sao?
 
-Sửa đề xuất: với từng ngưỡng, bắt buộc báo cáo hai trục:
-Trục	Chỉ số
-Leakage còn lại	% ảnh chấm còn khung kề ở train; số cặp exposure; phân bố khoảng cách
-Chi phí buffer	Ảnh, box, nhóm và nhóm-lớp bị loại; tỷ lệ mất theo fold và lớp
-
-Cỡ tạm phải được chọn từ đường đánh đổi này. Quy tắc 25% chỉ nên là giới hạn cảnh báo chi phí, không phải lý do tự động giảm buffer.
-
-Tôi cũng phản biện giả định “khung gốc / 30” nếu chưa xác nhận toàn bộ video có frame rate cố định 30 fps. Hai video 30 fps được ghi nhận trong R06 không chứng minh cả 18 video đều có cùng tốc độ khung hình.
-
-Ưu tiên dùng timestamp thực tế. Chỉ quy đổi frame gốc / 30 khi metadata xác nhận frame rate tương ứng.
-
-Kết luận: T6 có thể đưa ra một cỡ buffer tạm, nhưng không được gọi là buffer đã đủ để chặn leakage. Cần ghi rõ residual exposure còn lại.
-P0-4 — Phần D lấy mẫu 30 cặp để xem tay không đủ cơ sở cho tiêu chí T7 = 0
-Đây là mâu thuẫn giữa phương pháp kiểm tra và tiêu chí đạt.
-
-T7 yêu cầu:
-0 cặp khác vai thuộc loại trùng / nén lại / cắt khác sau xem tay.
-
-Nhưng nếu số cặp nghi ngờ vượt 30, kế hoạch chỉ xem 30 cặp mỗi loại. Như vậy, phần chưa xem vẫn có thể chứa near-duplicate khác vai.
-
-Không thể dùng kết quả “0 trong mẫu 30” để kết luận “0 trên toàn bộ tập”.
-
-Sửa đề xuất:
-- Chạy thuật toán tìm ứng viên trên toàn bộ cặp khác vai.
-- Phân loại tự động các cặp có bằng chứng đủ mạnh.
-- Xem tay toàn bộ cặp có khả năng là trùng/nén/cắt khác.
-- Nếu số lượng quá lớn, không được kết luận T7 PASS chỉ bằng mẫu 30. Kết quả phải là INCONCLUSIVE hoặc phải có một quy trình phân loại được kiểm chứng với tỷ lệ bỏ sót định lượng.
-Mẫu 30 có thể dùng để khảo sát chất lượng detector hoặc báo cáo minh hoạ, không thể dùng làm bằng chứng duy nhất cho yêu cầu 0 near-duplicate.
-
-Ngoài ra, pHash ≤ 6 chỉ là bộ sinh ứng viên. Cần đánh giá khả năng bỏ sót khi:
-- Crop thay đổi nhiều.
-- Vùng cáp bị dịch chuyển.
-- Ảnh bị nén hoặc đổi kích thước.
-- Hai ảnh có nội dung gần giống nhưng khác góc nhìn.
-Không nên mặc định rằng pHash vùng cáp ≤ 6 sẽ tìm được tất cả cặp cần kiểm.
-
-2. Phần A — Phân tầng S1 và S2: hợp lý nhưng D chưa đủ tốt
-Tôi đồng ý với việc chỉ so S1 và S2, không mở lại A/C.
-- S1: best-of-1.000 theo cách EXP-010.
-- S2: iterative stratification trên cụm.
-- Cặp nhóm-lớp là mục tiêu chính.
-- Số nhóm và cáp là mục tiêu phụ.
-- Mức và lượt chỉ báo cáo, không ép cân bằng.
-Tuy nhiên, công thức:
+Ví dụ:
 \[
-D = \sum_{\text{lớp}}(\max_{\text{fold}}-\min_{\text{fold}})
-+0.5\sum_{\text{cáp}}(\max_{\text{fold}}-\min_{\text{fold}})
+w_{\text{scratch}} = \frac{1}{3}w_{\text{strand}}
 \]
 
-có 3 vấn đề.
+Không có mức nào được xác định theo câu chữ hiện tại.
 
-Thứ nhất: chưa chuẩn hoá thang đo.
+Tôi không đề nghị tự sửa S1 thành ≤ hoặc ≥, vì đó là thay đổi định nghĩa chuyên gia. Cần đưa vào danh sách câu hỏi cần xác nhận hoặc quy định cách xử lý biên bằng cơ chế bất định.
 
-Số cặp nhóm-lớp và số nhóm theo cáp có thể có quy mô rất khác nhau. Hệ số 0,5 không tự động chứng minh rằng cáp có trọng số bằng một nửa lớp.
+Tương tự, phải phân biệt:
+- Không đo được vì ảnh không rõ.
+- Đo được nhưng nằm đúng ranh giới.
+- Hai mức có định nghĩa định tính chứ không phải ngưỡng hình học.
+Ba trường hợp này không nên dùng chung một lý do bất định.
+P0-3. B3 dùng thống kê IoU để hỗ trợ luật vẽ là chưa đủ
+Dữ liệu hiện tại:
+- 342 cặp box khác lớp cùng mã vết chồng nhau.
+- 330 cặp IoU dưới 0,3.
+- 12 cặp IoU từ 0,3 đến 0,5.
+- 0 cặp IoU từ 0,5 trở lên.
+Đây là bằng chứng hữu ích cho thấy chuyên gia Hydro thường không vẽ hai box gần trùng nhau.
 
-Thứ hai: thiếu thành phần số nhóm tổng thể mỗi fold.
+Nhưng nó không chứng minh rằng hai lớp không thể cùng biểu hiện trên một vùng không tách được.
 
-Phần mô tả nói số nhóm là mục tiêu phụ, nhưng D hiện chỉ có số nhóm theo cáp. Hai phép chia có thể có chênh lệch tổng số nhóm/fold mà D không phản ánh đầy đủ.
+Vì sao?
 
-Thứ ba: min–max không phản ánh đầy đủ độ lệch.
+IoU đo hình học của hai box, không đo khả năng phân biệt hai hiện tượng. Hai box có thể chồng một phần lớn nhưng vẫn đại diện cho hai biểu hiện có thể phân biệt. Ngược lại, hai box có IoU thấp vẫn có thể cùng mô tả một vùng biểu hiện không thể phân loại riêng.
 
-Hai phép chia có cùng khoảng max–min vẫn có thể có phân bố khác nhau ở các fold. Ví dụ, một fold có thể chứa phần lớn nhóm của một lớp, trong khi các fold còn lại gần bằng nhau.
+Do đó:
+- B2: hai vùng phân biệt được → hai box, có thể chồng một phần. Giữ.
+- B3: cùng một vùng không tách được → không tạo hai box gần trùng. Giữ về nguyên tắc.
+- Nhưng căn cứ xác nhận B3 phải là quy tắc chuyên môn và ví dụ được chuyên gia duyệt, không phải chỉ là phân bố IoU.
+Cần đưa ít nhất một ví dụ thực tế cho từng tình huống:
+- Hai lớp tách được.
+- Hai lớp chồng một phần nhưng vẫn tách được.
+- Hai lớp không thể phân biệt riêng.
+- Một hiện tượng chỉ giống lớp thứ hai nhưng không đủ căn cứ vẽ lớp đó.
+Nếu chưa có ví dụ cuối cùng, B3 cần ghi là quy tắc tạm chờ xác nhận trong pilot.
+P0-4. B4 “cùng lớp, cùng vết, một ảnh = một box” cần làm rõ cách xác định một vết
+Luật này có thể tạo ra sự không nhất quán khi một ảnh có hai vùng lỗi cùng lớp.
 
-Sửa đề xuất:
-- Giữ D hiện tại như một chỉ số đơn giản để so với EXP-010.
-- Bổ sung bảng phân bố thực tế fold × lớp, fold × cáp, tổng số nhóm/fold.
-- Báo cáo thêm độ lệch so với mục tiêu 1/5 của từng lớp và từng cáp.
-- Không để một điểm D duy nhất thay thế bảng phân bố.
-Nếu vẫn dùng D làm tiêu chí chọn thuật toán, cần ghi rõ vì sao trọng số 0,5 hợp lý và cố định nó trước khi chạy.
-T3 — ≥3 nhóm mỗi lớp mỗi fold cần kiểm tra tính khả thi trước
-Đây là tiêu chí cứng, nhưng có lớp rất ít nhóm:
-- Bent strand: 15 nhóm.
-- Welded strand: 17 nhóm.
-Với bent strand, yêu cầu ≥3 nhóm ở cả 5 fold đồng nghĩa phải phân bố chính xác 3 nhóm/fold, không còn dư địa cho mất nhóm.
+Ví dụ:
+- Hai đoạn broken strand cách nhau một đoạn sợi bình thường.
+- Hai vùng deposit rời nhau nhưng cùng thuộc một khu vực cáp.
+- Một vết kéo dài nhưng có đoạn bị che.
+Câu “chỉ tách khi phần lỗi rời nhau rõ (khoảng hở thấy được)” là đúng hướng, nhưng cần nói rõ khoảng hở phải là:
+- Khoảng hở có thể quan sát được trên ảnh hiện tại.
+- Không phải khoảng hở suy ra từ frame trước/sau.
+- Không được gộp hai vùng rời nhau chỉ vì chúng cùng anomaly ID.
+Tôi đề nghị bổ sung:
+Cùng lớp và cùng vết không tự động đồng nghĩa một box. Một box bao một vùng biểu hiện liên tục có thể quan sát được trên ảnh hiện tại. Tách box khi hai vùng biểu hiện rời nhau rõ trên ảnh hiện tại. Không dùng mã vết xuyên khung để gộp các vùng hình học rời nhau.
 
-Đây là ràng buộc rất chặt. Nó có thể làm S1 hoặc S2 không khả thi khi đồng thời phải giữ nguyên các cụm chia sẻ frame và các nhóm đa lớp.
+Cũng cần ghi rõ: luật này là luật vẽ, còn việc một hoặc nhiều box được matching thế nào vẫn do FID-000.
+P0-5. D1 phụ thuộc FID-002 nhưng chưa có hợp đồng đủ rõ giữa hai FID
+D1 nói không chắc lớp/mức/có lỗi thì không đoán, chuyển FID-002. Đây là đúng.
 
-Tôi không đề nghị hạ ngưỡng ngay. Tôi đề nghị thêm một bước kiểm tra tính khả thi toán học trước khi chạy lựa chọn thuật toán:
-- Số nhóm độc lập có từng lớp.
-- Số nhóm-lớp.
-- Số nhóm đa lớp.
-- Số cụm chứa nhóm của lớp hiếm.
-- Những ràng buộc nào có thể xung đột.
-Nếu T3 không đạt, phải ghi rõ là không khả thi dưới ràng buộc hiện tại, không được âm thầm đổi seed hoặc nới điều kiện để lấy PASS.
-Seed và phép so sánh
-Cần ghi chính xác danh sách 20 seed, cách tạo 3 seed phụ 1, 2, 3, và xác định 3 seed phụ có trùng trong 20 seed hay không.
+Nhưng cần tránh tình trạng FID này yêu cầu dùng bất định mà FID-002 chưa quy định được cách trả kết quả.
 
-Tôi đồng ý không chọn seed đẹp nhất. Nhưng T4 nên báo cáo:
-- D trung bình.
-- D trung vị.
-- D lớn nhất.
-- Số seed mà S2 tốt hơn S1.
-- Mức chênh lệch tương đối theo từng seed.
-Nếu chênh lệch trung bình dưới 5%, giữ S1 là quyết định hợp lý vì đơn giản hơn. Nhưng cần xác định trước cách tính phần trăm khi D của S1 bằng 0.
-3. Phần B — K1/K2/K3: cần phân biệt phương pháp gán vai và phương pháp chọn khung
-Ba phương án đang được so:
-- K1: gán theo vết gần nhất.
-- K2: gán theo đoạn sạch liền nhau.
-- K3: kho âm riêng theo video.
-Đây là ba chiến lược khác nhau, nhưng chưa chắc chúng đang giải cùng một bài toán.
-K1 — Gán theo vết gần nhất
-Rủi ro là một khung sạch có thể gần nhiều vết thuộc các nhóm khác nhau, hoặc hai vết gần nhất thuộc hai fold khác nhau.
+Cần thống nhất tối thiểu:
+- Bất định ở cấp ảnh hay cấp vùng/box?
+- Một ảnh có vùng chắc chắn và vùng bất định thì có được vẽ vùng chắc chắn không?
+- Box bất định có được export không?
+- Bất định có vào train không?
+- Bất định có được tính trong tập đánh giá không?
+- Lý do bất định là không chắc lớp, không chắc mức, không đủ quan sát hay không chắc có lỗi?
+FID taxonomy không cần trả lời toàn bộ, nhưng phải có interface contract với FID-002. Nếu chưa có, T11 không thể tuyên bố đã giải quyết mọi tình huống bất định.
+P0-6. T11 chưa đo được tính nhất quán của Andy
+Mục tiêu của dự án nêu rõ:
+chứng minh Andy áp dụng nhất quán được.
 
-Cần định nghĩa:
-- Khoảng cách đến vết tính theo timestamp hay frame index?
-- Nếu gần hai vết bằng nhau thì xử lý thế nào?
-- Nếu hai vết ở hai vai khác nhau thì khung sạch có bị loại không?
-- Nếu một khung nằm trong khoảng hở của một vết nhưng gần một vết khác thì trạng thái nào ưu tiên?
-Không nên gán khung sạch vào fold chỉ vì nó gần nhất với một nhóm.
-K2 — Đoạn sạch liền nhau
-Đây có vẻ là phương án có cơ sở tốt hơn để tránh phân mảnh đoạn video. Tuy nhiên, câu:
-đoạn nằm giữa 2 vai → cắt theo luật ở config.yaml
+Nhưng T11 hiện là một người vẽ khoảng 20–30 ảnh, Claude đối chiếu với bảng mẫu và luật. Cách làm này hữu ích để tìm câu hỏi và lỗi diễn giải, nhưng chưa đủ để chứng minh tính nhất quán.
 
-chưa đủ đặc tả. Cần xác định đoạn video được chia theo:
-- Ranh giới thời gian của vùng chấm.
-- Ranh giới cụm.
-- Ranh giới fold.
-- Hay một tổ hợp các điều kiện trên.
-Đặc biệt, nếu một đoạn sạch nằm giữa hai vùng chấm thuộc hai fold khác nhau, phải nói rõ đoạn đó:
-- Bị loại khỏi cả hai vai;
-- Được giữ trong một kho âm riêng;
-- Hay được gán theo một quy tắc độc lập với fold.
-K3 — Kho âm riêng theo video
-Đây là phương án cần làm rõ nhất về mục đích sử dụng.
+Nó đo được:
+- Andy có hiểu luật không.
+- Có tình huống nào không biết xử lý không.
+- Luật có đủ rõ để thực hiện không.
+- Có lỗi thao tác nào cần sửa không.
+Nó chưa đo được:
+- Andy có lặp lại quyết định giống nhau khi gặp ảnh tương tự không.
+- Andy có nhất quán giữa các lớp và mức không.
+- Người thứ hai có đồng ý với Andy không.
+Đề nghị thêm một vòng kiểm tra lặp lại nhỏ:
+- Chọn một tập ảnh pilot cố định.
+- Andy thực hiện lần đầu.
+- Sau một khoảng thời gian, đưa lại một phần ảnh đã xáo trộn, không hiển thị kết quả cũ.
+- So sánh lớp, mức, số box và vùng box.
+- Ghi nguyên nhân bất đồng.
+Đây là đo intra-annotator consistency, không phải inter-annotator agreement. Không cần biến nó thành cổng thống kê lớn, nhưng cần có để hỗ trợ mục tiêu “Andy áp dụng nhất quán”.
 
-Nếu kho âm riêng chỉ dùng làm tập train, nó không phải là một phần của phép đánh giá 5-fold theo cùng cách với K1/K2. Nếu kho âm được đưa vào nhiều fold, nguy cơ chia sẻ cùng một đoạn video giữa train và eval vẫn tồn tại.
+3. Các vấn đề P1 — chưa nhất thiết chặn hướng thiết kế, nhưng phải xử lý trước khi dùng rộng
+P1-1. Manifest phải khoá cả nội dung định nghĩa, không chỉ tên lớp và danh sách mức
+§3.4 đang làm đúng khi có hydro7_manifest.yaml, hash khối categories và taxonomy_version.
 
-Sửa đề xuất: với mỗi K, phải xuất ra bảng vai trò cuối cùng ở cấp image_id, video_id, timestamp, source_group, fold, clean_status, assignment_reason.
+Nhưng một taxonomy có thể giữ nguyên 7 tên lớp và 16 cặp mức mà vẫn thay đổi ý nghĩa do sửa định nghĩa hoặc dịch thuật.
 
-Đặc biệt, K3 cần khai báo rõ kho âm:
-- Chỉ dùng train hay có dùng eval?
-- Có được chia sẻ giữa các fold không?
-- Có phải cùng một video chứa vùng chấm ở fold khác không?
-- Có áp dụng buffer không?
-Không nên chọn K chỉ dựa vào số lượng khung sạch giữ lại. Ưu tiên tính đúng đắn của trạng thái sạch và mức phơi nhiễm; số lượng khung giữ lại là tiêu chí sau.
-4. Phần C — Buffer: đơn vị thời gian phải nhất quán với dữ liệu thực tế
-Tôi đồng ý so sánh các ngưỡng:
-- 0 giây.
-- ±0,1 giây.
-- ±0,3 giây.
-- ±0,5 giây.
-Và dùng ±1, ±3, ±5 ảnh như đối chiếu phụ.
+Tôi đề nghị manifest có tối thiểu:
+- taxonomy_id, taxonomy_version, schema_version.
+- class_id, hydro_class_id, name.
+- Danh sách mức hợp lệ theo lớp.
+- Định nghĩa gốc S1 và bản dịch được duyệt.
+- Nguồn, phiên bản/ngày nguồn, hash dữ liệu categories.
+- Hash toàn bộ nội dung manifest.
+- Lịch sử thay đổi và lý do thay đổi.
+Không nên chỉ hash categories rồi coi đó là hash của taxonomy. Hai thứ có mục đích khác nhau:
+- Hash categories: chứng minh cấu trúc nhãn Hydro nguồn không đổi.
+- Hash manifest: chứng minh cấu hình AutoLine, bao gồm định nghĩa và quy tắc đã duyệt, không đổi.
+Cũng cần phân biệt taxonomy_version với phiên bản luật vẽ. Nếu sau này thay B4 hoặc C4 mà không đổi 7 lớp và 16 mức, taxonomy có thể vẫn giữ phiên bản cũ, nhưng annotation policy phải có phiên bản mới. Nếu không tách, rất khó truy nguyên một bộ nhãn được tạo theo luật vẽ nào.
+P1-2. Cần xác định rõ mức bị loại khỏi target ở từng tầng dữ liệu
+Quyết định train và chấm theo lớp, không theo mức, là hợp lý theo SRS-DATA-003.
 
-Nhưng cần làm rõ 3 điểm:
-1. Thời gian phải được tính theo timestamp hoặc frame rate đã xác minh. Không được mặc định 30 fps cho toàn bộ Hydro chỉ vì có hai video 30 fps.
-2. Buffer phải áp dụng nhất quán ở hai phía của vùng chấm. Cần ghi rõ cách xử lý biên đầu/cuối video và vùng chấm gần nhau.
-3. Báo cáo mất dữ liệu theo đơn vị nhóm-lớp, không chỉ nhóm. Một nhóm đa lớp bị mất có thể làm mất đại diện của nhiều lớp; số nhóm bị mất không phản ánh hết chi phí.
-Tôi đề nghị bảng kết quả mỗi ngưỡng có các cột:
-Chỉ số	Mục đích
-Ảnh train bị loại	Chi phí dữ liệu
-Box train bị loại	Chi phí annotation
-Nhóm bị mất	Chi phí ở cấp nhóm
-Cặp nhóm-lớp bị mất	Chi phí đại diện lớp
-Nhóm còn lại/lớp/fold	Kiểm tra mất cân bằng
-Exposure còn lại	Hiệu quả giảm leakage
-Video/fold bị ảnh hưởng	Phát hiện tập trung chi phí
+Nhưng câu:
+Bộ chuyển dữ liệu bỏ muc khỏi target có chủ đích.
 
-Một điểm cần tránh: không được dùng “số box mất” như đại diện chính cho chi phí, vì các nhóm có số box/frame khác nhau rất nhiều.
-5. Phần D — Near-duplicate: vùng cáp đúng, nhưng phải kiểm cả chất lượng ROI
-Việc không dùng pHash toàn khung là đúng với bài học RPT-007: nền kim loại/rack có thể tạo false positive.
+cần được triển khai và kiểm chứng cụ thể hơn.
 
-Tuy nhiên, dùng vùng cáp của EXP-000 cũng có một giả định cần kiểm chứng: vùng cáp phải được định vị đúng và đủ ổn định trên tất cả ảnh.
+Phải phân biệt:
+1. Annotation source: vẫn lưu muc cho từng shape.
+2. Canonical annotation record: giữ class_id, muc, source ID và provenance.
+3. Model target: chỉ có class và geometry, không có muc.
+4. Evaluation record: luật chấm FID-000 dùng class và geometry; mức được giữ để phân tích theo mức nếu cần.
+Canary T10 hiện kiểm tra bộ chuyển dữ liệu không đưa muc vào target. Nhưng cần kiểm tra thêm trường hợp:
+- muc bị mất khỏi dữ liệu gốc.
+- muc sai lớp.
+- muc hợp lệ nhưng khác nhau giữa các frame.
+- Pipeline tạo target đúng nhưng metadata báo cáo bị mất.
+Tôi đề nghị test theo hướng không làm mất thông tin gốc trong quá trình chuyển đổi: bỏ mức khỏi target không đồng nghĩa xoá mức khỏi dữ liệu chuẩn.
+P1-3. T9 — 51 ô mẫu không đồng nghĩa 51 ví dụ độc lập hoặc đủ đại diện
+Cấu trúc 16 cặp lớp-mức × 3 ví dụ cộng 3 ví dụ welded đi kèm là một khởi đầu tốt.
 
-EXP-000 đã cho thấy một số phép đo vùng cáp ở LineVue không đáng tin; dù Hydro tốt hơn, vẫn cần chứng minh ROI Hydro không bị lệch ở:
-- Ảnh khác pass.
-- Ảnh khác cable/side.
-- Ảnh bị crop hoặc thay đổi kích thước.
-- Ảnh có băng dán/dải xanh.
-Sửa đề xuất:
-- Lưu ROI và chất lượng ROI cho từng ảnh.
-- Ảnh ROI không hợp lệ phải được đánh dấu ROI_UNRELIABLE, không được coi là đã kiểm near-duplicate.
-- Báo cáo số cặp ứng viên pHash theo từng ngưỡng, không chỉ ≤6.
-- Với cặp nghi ngờ, lưu cả ảnh gốc, ROI, ảnh căn chỉnh và SSIM.
-- Tách rõ NEAR_DUPLICATE_CONFIRMED, SAME_VIDEO_ADJACENT, SIMILAR_BUT_NOT_DUPLICATE, UNRESOLVED.
-Một điểm về số liệu: kế hoạch nói toàn bộ 4.798 ảnh; RPT-007 có chỗ ghi 4.806 file khi nói exact duplicate. Cần đối chiếu inventory, không được dùng lẫn số file và số frame. T1 phải ghi rõ 4.798 là số ảnh hợp lệ theo manifest nào; 4.806 là số file ở inventory nào, nếu con số đó vẫn còn hiệu lực.
-6. Phần E — Dải xanh: 60 ảnh không đủ chứng minh 0 ảnh lộ băng
-Tôi đồng ý dò dải màu trên toàn bộ ảnh và báo cáo:
-- Có/không.
-- Chiều cao.
-- Ảnh lệch.
-- Box chồng dải.
-Nhưng tiêu chí:
-100% ảnh có dải · 0/60 ảnh lộ băng.
+Nhưng phải kiểm tra tính đa dạng thực sự:
+- Khác nhóm vết, không chỉ khác frame.
+- Khác video/cáp/pass nếu dữ liệu cho phép.
+- Không chọn nhiều box từ cùng một nhóm rồi gọi là ba ví dụ.
+- Không để một mức chỉ có một kiểu hình ảnh điển hình.
+- Có ví dụ biên hoặc khó, không chỉ ví dụ rõ ràng.
+Đặc biệt, bent strand / important chỉ có 16 box nguồn theo số liệu V0. Có thể chọn được 3 box, nhưng không có nghĩa đã có đủ đa dạng để đại diện định nghĩa mức này.
 
-không chứng minh được rằng không có ảnh nào trong 4.798 ảnh lộ băng.
+Nên bổ sung hai trường cho từng ô:
+- diversity_status: ADEQUATE, LIMITED, INSUFFICIENT.
+- selection_reason: lý do chọn ví dụ.
+Nếu không đủ ví dụ khác nhóm, phải ghi thiếu bằng chứng thay vì lấy nhiều frame gần nhau.
 
-Nếu 0/60 ảnh được chọn ngẫu nhiên có băng lộ, điều đó vẫn không loại trừ tỷ lệ ảnh lộ băng nhỏ nhưng có ý nghĩa. Đặc biệt, băng có thể tập trung ở một video, pass hoặc side cụ thể.
+Một điểm quan trọng khác: bảng mẫu có quyền được người vẽ xem, nhưng không tự động có quyền dùng làm anchor cho VLM. Việc tách hai audience ở §3.5 là đúng. Tuy nhiên, nếu dùng cho VLM theo fold, cần kiểm soát cả ảnh crop và ảnh biến đổi từ ảnh gốc; chỉ kiểm hash ảnh gốc là chưa đủ.
+P1-4. Giấy phép CC BY-NC-SA 4.0 cần được kiểm tra theo mục đích sử dụng thực tế
+Tôi không kết luận việc dùng nội bộ hiện tại là vi phạm. Nhưng câu:
+dùng nội bộ làm tài liệu hướng dẫn vẽ nằm trong phạm vi đã duyệt
 
-Sửa đề xuất:
-- Dò tự động trên 100% ảnh.
-- Chia tầng kiểm tra tay theo video, cable, side, pass và trạng thái box.
-- Ưu tiên các ảnh có dấu hiệu dải xanh không ổn định, box chồng dải, hoặc vùng sát dải có cấu trúc bất thường.
-- Lưu danh sách ảnh được kiểm tra, lý do chọn, người xem và kết quả.
-- Nếu vẫn chỉ xem 60 ảnh, kết luận phải là “không phát hiện trong mẫu đã xem”, không phải “đã xác nhận toàn bộ ảnh không lộ băng”.
-Ngoài ra, cần phân biệt:
-- Dải xanh có mặt trong ảnh.
-- Dải xanh che băng dán.
-- Dải xanh có che box lỗi.
-- Phần ảnh phía trên dải xanh có đủ thông tin để nhận diện lỗi hay không.
-Đây là bốn câu hỏi khác nhau. Việc 100% ảnh có dải xanh không đồng nghĩa với việc dải xanh che đủ băng dán.
+chưa tự chứng minh quyền sử dụng cho mọi hoạt động sau này.
 
-Tôi cũng muốn làm rõ vai trò của Claude trong bước xem tay. Nếu Claude là công cụ hỗ trợ xem ảnh, còn Andy là người xác nhận cuối cùng, cần ghi rõ. Không nên gộp “Claude + Andy xác nhận” thành một nguồn xác nhận chuyên gia duy nhất.
-7. Phần F — Kiểm toàn vẹn: cần ánh xạ từng kiểm tra tới R01–R04
-T2 hiện ghi K1–K3, L06, L07, L12 = 0 vi phạm. Nhưng tên kiểm tra chưa đủ để chứng minh đã chặn hết bốn rủi ro cấu trúc.
+Cần tách:
+- Xem ảnh để đào tạo người gán nhãn nội bộ.
+- Lưu crop/overlay trong repository.
+- Dùng ảnh làm prompt hoặc anchor cho VLM.
+- Dùng ảnh trong train/evaluation.
+- Phát hành tài liệu hoặc sản phẩm ra ngoài.
+CC BY-NC-SA có điều kiện NonCommercial và ShareAlike. Một quyết định nội bộ không tự động thay thế quyền của chủ sở hữu hoặc mở rộng giấy phép. Nếu phạm vi sử dụng có liên quan hoạt động thương mại, cần kiểm tra văn bản cấp quyền riêng hoặc xác nhận pháp lý.
 
-Cần có bảng ánh xạ rõ:
-Rủi ro	Điều phải chứng minh	Kiểm tra tối thiểu
-R01 — cùng vết qua các khung	Một vết không nằm ở nhiều vai	Mọi nhóm/vết có đúng một fold
-R02 — cùng vết qua các pass	Các pass của cùng anomaly không bị tách	Cùng anomaly_id không bị chia
-R03 — cùng vết qua mặt A/B	Hai mặt của cùng anomaly không bị tách	Mapping cable + anomaly + side
-R04 — một ảnh chứa nhiều vết	Ảnh chung không thuộc nhiều vai	Toàn bộ shared-frame component nằm trong một fold
+Khuyến nghị: đưa trường permitted_use vào bảng ảnh mẫu, ví dụ human_reference, internal_documentation, model_anchor, training, external_distribution. Không cho phép một ảnh tự động chuyển từ audience người sang audience model chỉ vì đã được đưa vào REF-011.
+P1-5. T10 — bài kiểm 20 box có giá trị chẩn đoán, không phải chứng minh năng lực
+Tôi đồng ý với Copilot/GPT rằng bài kiểm Hydro giúp phát hiện Andy hiểu sai taxonomy hay không.
 
-Lưu ý R04: kiểm tra group ID đơn lẻ là chưa đủ. Ảnh chứa nhiều anomaly có thể kết nối các nhóm lại thành một component lớn. Phải kiểm tra tính toàn vẹn của component được tạo từ quan hệ chia sẻ frame.
+Nhưng khoảng 3 box/lớp không đủ để đánh giá độ nhất quán theo mức. Đặc biệt, 16 cặp lớp-mức không thể được bao phủ đầy đủ bằng 20 box.
 
-Tôi đề nghị bổ sung các kiểm tra:
-- Mỗi ảnh có đúng một source_video.
-- Mỗi ảnh có đúng một vai/fold.
-- Mỗi shared-frame component có đúng một fold.
-- Mỗi anomaly ID không vượt qua fold.
-- Mỗi nhóm có đầy đủ mapping cable/side/pass.
-- Mỗi ảnh sạch có trạng thái hợp lệ và lý do gán.
-- Không có ảnh thiếu provenance được âm thầm bỏ khỏi kiểm tra.
-R07 = NOT_AVAILABLE phải xuất hiện trong báo cáo giới hạn. Nó không được biến thành PASS chỉ vì không có dữ liệu kiểm tra.
+T10 không nên được diễn giải thành “Andy đã đạt chuẩn annotation”. Nó chỉ cho biết:
+- Những định nghĩa nào Andy hiểu ngay.
+- Những lớp nào có nhầm lẫn.
+- Những mức nào cần xem lại.
+- Những câu chữ nào trong FID chưa đủ rõ.
+Tôi đề nghị giữ T10 là bài kiểm hiểu định nghĩa, không đặt ngưỡng đạt/trượt. Nếu lớp lệch từ 2/3 box trở lên thì xem lại, nhưng cũng nên ghi nhận một lỗi đơn lẻ có mức độ nghiêm trọng cao, không chỉ đợi đến hai lỗi.
 
-Một điểm nữa: T2 yêu cầu kiểm trên phép chia ứng viên và cả 20 seed, nhưng phần đầu có thêm 3 seed phụ. Phải nói rõ T2 áp dụng cho 20 seed hay toàn bộ 23 seed. Tôi nghiêng về kiểm toàn vẹn trên tất cả phép chia được tạo, kể cả seed phụ, để tránh một đường chạy phụ tạo ra kết quả không an toàn.
+Và vì box được chọn ngẫu nhiên, cần lưu seed, danh sách box, cách phân tầng và xác nhận rằng 20 box không trùng 51 ô mẫu.
+P1-6. T11 — Claude không thể thay thế chuyên gia thứ hai
+Cách làm hiện tại là Andy vẽ, Claude đối chiếu với bảng mẫu Hydro và luật. Điều này có thể hỗ trợ phát hiện bất nhất giữa hành động và văn bản, nhưng không tạo ra một phép đo độc lập về độ đúng chuyên môn.
 
-8. Những điểm nên giữ nguyên
-Tôi không đề nghị mở rộng phạm vi EXP. Các lựa chọn sau đây là đúng và nên giữ:
-- Không so phương án A/C.
-- Không dùng model.
-- Không làm LineVue trong EXP này.
-- Không sửa dữ liệu tự động.
-- Không chọn seed đẹp nhất.
-- Không dùng mức/lượt làm mục tiêu cân bằng chính.
-- Không chọn buffer cuối cùng khi chưa có model theo QĐ 26(3).
-- Không gọi kết quả là LEAK_FREE.
-- Lưu manifest trước, báo vi phạm, ghi quyết định, tạo manifest sau và kiểm lại.
-- R07 phải được công khai là chưa có dữ liệu.
-- T8 không chặn phép chia nhưng phải chuyển sang FID-003 trước lần train đầu nếu không đạt.
-Một điểm cần giữ rất chặt: NOT_APPLICABLE, NOT_AVAILABLE, INCONCLUSIVE và PASS phải là các trạng thái khác nhau. Không được dùng NOT_AVAILABLE để làm giảm mẫu số của một tiêu chí rồi tuyên bố PASS.
-9. Đề nghị sửa cấu trúc FID-001 v0.2 thành 8 phần
-Để FID-001 v0.2 đủ làm căn cứ cho ALN-028, tôi đề nghị giữ nguyên phạm vi nhưng tổ chức lại thành 8 phần dưới đây. Mục đích là làm cho mỗi quyết định có đầu vào, phép kiểm và đầu ra độc lập.
-Phần	Nội dung cần có	Đầu ra bắt buộc
-1	Scope, nguồn dữ liệu và inventory	Manifest nguồn, số ảnh/file, hash, video, cable/side/pass, timestamp, giới hạn dữ liệu
-2	Đơn vị độc lập và cấu trúc nhóm	Mapping ảnh → anomaly → group-class → shared-frame cluster; kiểm tra quan hệ nhiều-nhiều
-3	Thuật toán phân tầng S1/S2	Đặc tả thuật toán, seed cố định, config, D và bảng phân bố fold × lớp/cáp/tổng nhóm
-4	Trạng thái khung sạch và gán vai K1/K2/K3	Định nghĩa ba trạng thái, căn cứ xác nhận, assignment reason, số khung mỗi vai
-5	Phân tích buffer R05	Bảng leakage còn lại ↔ dữ liệu mất theo từng ngưỡng; cỡ tạm và giới hạn
-6	Near-duplicate R08 và dải xanh R14	Báo cáo pHash/SSIM, danh sách cặp chưa giải quyết, ROI quality, kết quả dò dải và kiểm tay
-7	Kiểm toàn vẹn và nguồn gốc	Bảng kiểm R01–R04, R07, R08, L06/L07/L12/L13; manifest ứng viên và guard report
-8	Kết luận, giới hạn và điều kiện ALN-028	PASS/FAIL/INCONCLUSIVE theo từng tiêu chí; danh sách quyết định cần Andy duyệt; không tự khoá split
+Cần tránh ba cách diễn đạt:
+- “Claude xác nhận nhãn đúng.”
+- “Đã có kiểm tra độc lập.”
+- “Đã chứng minh đồng thuận.”
+Thay bằng:
+Claude hỗ trợ rà soát tính nhất quán giữa nhãn Andy tạo ra, luật vẽ đã duyệt và các ví dụ tham chiếu. Đây không phải đánh giá chuyên gia độc lập.
 
-Tôi đề nghị bổ sung một nguyên tắc xuyên suốt:
-Mọi phép đo phải có input_manifest_sha256, config_sha256, code_version, timestamp và evidence_path. Mọi kết quả xem tay phải có danh sách đối tượng được xem, người xác nhận và kết quả phân loại.
+Tôi cũng ủng hộ vòng vẽ lặp lại một phần ảnh. Đây là cách rẻ để đo mức ổn định nội tại của Andy. Nên lưu:
+- Hai lần annotation với ID riêng.
+- Thứ tự ảnh được xáo trộn.
+- Khoảng thời gian giữa hai lần.
+- So sánh class, level, số box và hình học box.
+- Nguyên nhân thay đổi quyết định.
+Không cần đặt ngưỡng thống kê lớn ngay từ đầu. Mục đích là tìm luật chưa rõ trước ALN-031.
 
-10. Sửa tiêu chí đạt — đề nghị cụ thể
-Tôi không đề nghị thay đổi toàn bộ ngưỡng đã chốt. Chỉ nên điều chỉnh những tiêu chí hiện có nguy cơ tạo PASS giả.
-Tiêu chí	Đề nghị
-T1 — đối chiếu số liệu	Giữ 6/6, nhưng ghi rõ inventory và đơn vị đếm
-T2 — toàn vẹn	Giữ 0 vi phạm; bổ sung kiểm tra riêng R01–R04 và áp dụng cho mọi seed đã chạy
-T3 — đủ lớp	Giữ ≥3 nhóm/lớp/fold; thêm kiểm tra khả thi trước khi sinh phép chia
-T4 — chọn thuật toán	Giữ luật 25%; phải báo cả exposure còn lại và chi phí
-T7 — near-duplicate	Không PASS nếu chỉ xem mẫu 30; toàn bộ ứng viên nghi ngờ phải được giải quyết hoặc kết luận INCONCLUSIVE
-T8 — dải xanh	Giữ dò tự động 100%; 60 ảnh chỉ là mẫu kiểm tay, không chứng minh 0/4.798 ảnh lộ băng
+4. Hai vấn đề kiến trúc cần đặc biệt lưu ý
+4.1. T12 không nên hoàn toàn không chặn ALN-031
+Tôi không phản đối việc để phần tích hợp RUN_INFO.json hoàn chỉnh cùng ALN-040/N7.
 
-Tôi đề nghị thêm một điều kiện chung: không được tuyên bố cả lượt PASS nếu còn cặp near-duplicate chưa giải quyết, ảnh không có provenance, hoặc trạng thái clean chưa đủ căn cứ.
+Nhưng nếu ALN-031 bắt đầu tạo bộ kiểm trước khi taxonomy version/hash được ghi vào artifact annotation, dự án có thể gặp tình huống:
+- Có bộ nhãn đã vẽ.
+- Không biết bộ nhãn được tạo theo manifest nào.
+- Sau đó taxonomy hoặc luật vẽ thay đổi.
+- Không thể xác định cần vẽ lại phần nào.
+Vì vậy nên tách T12 thành hai mức:
+Thành phần	Mức ưu tiên
+Ghi taxonomy version + manifest hash vào metadata của CVAT project/task và export	P0 trước ALN-031
+Ghi taxonomy version + hash vào RUN_INFO.json mọi lượt chạy	P1, có thể hoàn thiện cùng ALN-040
 
-Đối với R07, kết luận của lượt có thể vẫn là PASS theo phạm vi đã kiểm, nhưng phải ghi rõ NOT_AVAILABLE và không được diễn giải rằng đã chứng minh không có leakage từ các vùng lỗi vật lý khác nhau.
-11. Các hình bắt buộc: giữ danh sách, nhưng bổ sung một số hình
-Danh sách hình hiện tại nhìn chung đúng. Tôi đề nghị bổ sung:
-1. Sơ đồ liên kết dữ liệu: ảnh → video → anomaly → group-class → shared-frame cluster → fold. Hình này giúp phát hiện việc một ảnh nối nhiều anomaly.
-2. Bản đồ trạng thái khung sạch theo timeline: hiển thị DEFECT_PRESENT, UNKNOWN_OR_UNOBSERVABLE, CONFIRMED_CLEAN, vai/fold và vùng buffer.
-3. Đường đánh đổi buffer: trục X là buffer; trục Y trái là exposure còn lại; trục Y phải là nhóm-lớp/box/ảnh bị mất. Phải hiển thị riêng từng lớp.
-4. Near-duplicate audit grid: ảnh gốc, ROI, ảnh căn chỉnh, pHash distance, SSIM và kết luận xem tay. Cần thể hiện cả cặp đã loại trừ và cặp chưa giải quyết.
-5. Dải xanh theo video/pass: ảnh đại diện, chiều cao dải, tỷ lệ box chồng dải, các ảnh ngoại lệ.
-Các hình này không chỉ để minh hoạ báo cáo. Chúng phải truy ngược được về ID trong manifest.
-12. Những việc phải hoàn thành trước khi chạy chính thức
-Tôi sẽ không yêu cầu thêm một EXP mới. Chỉ cần sửa và kiểm tra bản kế hoạch hiện tại theo danh sách sau:
-- [ ] Sửa định nghĩa CONFIRMED_CLEAN; không dùng “còn lại”.
-- [ ] Định nghĩa chính xác CLEAN_TO_SCORED_EXPOSURE.
-- [ ] Chốt cách dùng timestamp/frame rate cho buffer.
-- [ ] Bổ sung chỉ số leakage còn lại vào T6.
-- [ ] Không dùng mẫu 30 cặp để tuyên bố T7 = 0 trên toàn bộ tập.
-- [ ] Kiểm tra chất lượng ROI trước khi kết luận đã kiểm near-duplicate.
-- [ ] Bổ sung điều kiện khả thi cho T3.
-- [ ] Đặc tả seed chính, 20 seed và 3 seed phụ.
-- [ ] Ánh xạ R01–R04 tới từng kiểm tra cụ thể.
-- [ ] Đối chiếu chênh lệch inventory 4.798 ảnh và 4.806 file.
-- [ ] Làm rõ vai trò Claude và Andy trong xác nhận R14.
-- [ ] Chốt đầu ra NOT_AVAILABLE cho R07 và danh sách giới hạn còn lại.
+Nói cách khác, không cần chờ toàn bộ nền tảng run logging, nhưng không được tạo annotation gold không có taxonomy provenance.
+4.2. Một nguồn cấu hình không có nghĩa mọi tầng đều dùng cùng một biểu diễn
+configs/projects/autoline.project.yaml làm nguồn duy nhất là quyết định tốt. Tuy nhiên, CVAT, model training, evaluator và báo cáo có các schema khác nhau.
 
-13. Kết luận tư vấn
-Giữ phạm vi EXP
- Chưa duyệt chạy chính thức
+Không nên cố dùng nguyên một cấu trúc YAML làm input trực tiếp cho mọi hệ thống. Nên có một chuẩn canonical và các adapter:
+hydro7_manifest.yaml
+        |
+        v
+autoline.project.yaml
+        |
+        v
+src/autoline/classes.py
+        |
+        +---- CVAT adapter
+        |
+        +---- annotation validator
+        |
+        +---- train target adapter
+        |
+        +---- evaluation adapter
+        |
+        +---- report adapter
 
 
-Tôi đồng ý với hướng làm và không thấy cần mở rộng sang các rủi ro ngoài R01–R08, R14, R36–R37 trong lượt này.
+Mỗi adapter phải giữ được taxonomy version/hash. Khi một adapter không thể biểu diễn đầy đủ thông tin, phải báo lỗi hoặc lưu metadata tương ứng, không được tự ý bỏ thông tin.
 
-Nhưng có ba kết luận không được phép đưa ra quá mức bằng chứng:
-1. Không có box không đồng nghĩa với clean. Đây là điều kiện nền tảng của tập âm.
-2. Không phát hiện near-duplicate trong mẫu không đồng nghĩa không có near-duplicate khác vai. Đây là điều kiện nền tảng của T7.
-3. Buffer lớn không tự động có nghĩa leakage thấp. Phải đo đồng thời exposure còn lại và dữ liệu bị mất.
-Tôi đề nghị giữ quy trình quyết định như sau:
-1. Sửa kế hoạch EXP và config
-   
-   Chốt lại định nghĩa clean, exposure, buffer, near-duplicate và seed.
-2. Chạy thử khô --limit-groups 20
-   
-   Kiểm tra code, schema, mapping, hình và manifest; không dùng kết quả thử khô để tuyên bố PASS.
-3. Chạy EXP chính thức
-   
-   Giữ manifest bất biến, lưu kết quả từng phần và không sửa dữ liệu tự động.
-4. Đánh giá từng tiêu chí
-   
-   Tách PASS, FAIL, INCONCLUSIVE và NOT_AVAILABLE; công khai residual risks.
-5. Andy duyệt FID-001 v0.2
-   
-   Chỉ sau đó mới đưa phép chia ứng viên qua ALN-028 để khoá.
-Quyết định cuối của tôi: kế hoạch đạt mức đủ tốt về hướng tiếp cận, nhưng chưa đạt mức đặc tả đủ chặt để chạy chính thức và tin vào kết quả PASS. Bốn sửa đổi quan trọng nhất là P0-1 đến P0-4. Nếu xử lý đủ bốn điểm này và các kiểm tra toàn vẹn được ánh xạ rõ, tôi sẽ ủng hộ chạy EXP chính thức mà không cần mở rộng phạm vi.
+Điều này đặc biệt quan trọng với muc: CVAT lưu theo shape, train bỏ khỏi target, báo cáo vẫn cần truy xuất được.
+5. Đánh giá từng tiêu chí T1–T12
+Tôi đề nghị phân loại lại mức độ chặn như sau:
+Tiêu chí	Đánh giá	Quyết định
+T1 — 7 lớp, ID, tên, nguồn	Đúng hướng	P0, giữ
+T2 — 16 cặp lớp-mức	Đúng hướng	P0, giữ
+T3 — Không lớp ngoài taxonomy	Đúng hướng	P0, giữ
+T4 — Cấu hình CVAT	Cần kiểm tra cả cấu hình và project thực tế	P0, giữ
+T5 — Validator thiếu/sai mức	Rất quan trọng	P0, giữ
+T6 — Mức sai lớp bị từ chối	Rất quan trọng	P0, giữ
+T7 — Mapping ID	Đúng hướng	P0, giữ
+T8 — CVAT round-trip	Cần kiểm trên CVAT thật	P0, giữ
+T9 — Bảng mẫu 51 ô	Cần kiểm provenance, tính đa dạng, quyền sử dụng	P0, giữ
+T10 — Bài kiểm 20 box	Chỉ là kiểm tra chẩn đoán	P0 về việc hoàn thành, không phải cổng năng lực
+T11 — Pilot LineVue	Cần thêm kiểm tra lặp lại và giới hạn kết luận	P0, giữ
+T12 — Version/hash	Phải tách metadata annotation và run logging	P0 một phần, P1 một phần
 
-Một giới hạn cần ghi rõ trong RPT-007: kể cả khi EXP đạt, kết quả chỉ chứng minh các loại leakage đã được kiểm tra trong phạm vi và chất lượng bằng chứng tương ứng; không chứng minh Hydro hoàn toàn độc lập về mặt vật lý, không loại trừ exposure từ pretraining, và không thay thế đánh giá bằng model ở Bước 2.
+Một điểm tôi muốn nhấn mạnh: P0 không có nghĩa là mọi tiêu chí đều cần một ngưỡng thống kê. T10 có thể là tiêu chí bắt buộc phải thực hiện nhưng không có ngưỡng đạt/trượt. T11 có thể là tiêu chí phải xử lý hết các câu hỏi P0, chứ không phải yêu cầu một tỷ lệ đồng thuận tùy ý.
+6. Đề nghị chỉnh lại T11 — cổng quan trọng nhất trước ALN-031
+Tôi sẽ chia T11 thành bốn kết quả độc lập:
+Kết quả	Bằng chứng
+T11a — Luật áp dụng được	Andy hoàn thành annotation pilot mà không phải tự phát minh luật
+T11b — Luật đủ rõ	Mọi câu hỏi P0 được giải quyết hoặc chuyển có chủ đích sang FID-002
+T11c — Nhất quán nội tại	Kết quả vòng annotation lặp lại được so sánh và giải thích
+T11d — Phạm vi LineVue	Các tình huống được pilot có kết luận; tình huống chưa xuất hiện được ghi rõ chưa xác nhận
+
+Một số tình huống bắt buộc cần xuất hiện trong pilot:
+- Lỗi rõ và lỗi nhẹ.
+- Hai lớp cùng xuất hiện nhưng tách được.
+- Hai lớp cùng vùng nhưng không tách được.
+- Một lớp có nhiều vùng rời nhau.
+- Không xác định được sợi tham chiếu.
+- Mức nằm gần ranh giới.
+- Hiện tượng ngoài taxonomy.
+- Ảnh mờ hoặc thiếu thông tin.
+- Một vùng chắc chắn và một vùng bất định trong cùng ảnh.
+Nếu 20–30 ảnh không bao phủ đủ các tình huống này, không cần cố tăng số ảnh để đủ số lượng. Có thể bổ sung ảnh có chủ đích từ các video không thuộc gold, nhưng phải ghi rõ đây là mẫu tình huống bổ sung, không phải mẫu ngẫu nhiên đại diện cho LineVue.
+
+Điều kiện quan trọng: Pilot không được dùng new_inspection_09 và new_inspection_14, cũng không dùng ảnh dẫn xuất từ hai video này.
+7. Bộ lớp đề nghị sau chỉnh sửa
+Tôi đề nghị giữ nguyên quyết định taxonomy cốt lõi:
+ALN-HYDRO-7
+Giữ 7 lớp
+
+1. broken strand	partial · complete · extracted
+2. welded strand	superficial · partial · deep
+3. bent strand	light · important
+4. long scratch	light · important
+5. crushed	light · important
+6. spaced strand	light · important
+7. deposit	light · important
+
+
+16 cặp lớp-mức
+
+Train và chấm theo lớp; giữ mức ở annotation và metadata để báo cáo, phân tầng.
+
+Không nên thay đổi 7 lớp hoặc tự điều chỉnh định nghĩa S1 trong FID này. Các điểm chưa rõ về ranh giới mức cần được ghi thành câu hỏi cần xác nhận, không tự sửa định nghĩa chuyên gia.
+8. Kết luận và thứ tự công việc
+Đồng ý hướng thiết kế
+ Chưa APPROVE FID DONE
+
+
+Tôi đề nghị xử lý theo thứ tự:
+1. Chốt interface với FID-002: bất định cấp ảnh/vùng, box chắc chắn trong ảnh có vùng bất định, và xử lý mức không xác định.
+2. Sửa luật C3–C5: thao tác chọn sợi tham chiếu, đo vuông góc, trường hợp ngưỡng bằng và không đủ căn cứ.
+3. Sửa B3/B4: không dùng IoU làm bằng chứng duy nhất; làm rõ một vùng liên tục và các vùng rời nhau.
+4. Hoàn thiện manifest: hash toàn bộ taxonomy, phiên bản luật vẽ riêng, metadata provenance cho CVAT task/export.
+5. Sinh và rà bảng mẫu: 51 ô, kiểm tra tính đa dạng và phạm vi giấy phép.
+6. T10: Andy làm bài kiểm Hydro, ghi lỗi hiểu định nghĩa.
+7. T11 / ALN-044: pilot LineVue, thêm vòng annotation lặp lại.
+8. Sau khi xử lý hết câu hỏi P0: duyệt FID taxonomy trước ALN-031.
+Ba câu hỏi tôi muốn Andy xác nhận trước khi khoá
+1. Mức ở đúng ranh giới </> của S1: có chấp nhận chuyển sang bất định nếu không có quy tắc chuyên gia rõ ràng không?
+2. Metadata taxonomy: có đồng ý bắt buộc ghi version + manifest hash ngay trên CVAT project/task và export, trước ALN-031 không?
+3. Pilot lặp lại: có đồng ý Andy vẽ lại một phần ảnh sau một khoảng thời gian để kiểm tra tính nhất quán nội tại không?
+Kết luận chuyên môn của tôi: phần taxonomy 7 lớp đã đủ cơ sở để giữ làm ứng viên chuẩn. Phần cần chứng minh thêm không phải là “Hydro có 7 lớp hay không”, mà là luật vẽ và luật gán mức có chuyển giao được sang LineVue mà không buộc Andy phải tự diễn giải mỗi lần gặp một trường hợp khó hay không.
+
+Đây mới là điều kiện thực sự quyết định liệu ALN-031 có tránh được một lần lặp lại bài học CA-067 hay không.
