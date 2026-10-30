@@ -31,6 +31,20 @@ def _finish(r):
     return cd.check(r)
 
 
+def test_so_cai_canary(tmp_path):                               # AIMS §11d L6: thu muc hinh mo coi · link hong · thieu dong Hinh
+    p = tmp_path / cd.SO_CAI_REL
+    (p.parent / "figs" / "SC-20261030-01_A").mkdir(parents=True)
+    (p.parent / "figs" / "SC-20261030-01_A" / "h.png").write_bytes(b"x")
+    p.write_text("### SC-20261030-01 — a\nHình: [figs/SC-20261030-01_A/](figs/SC-20261030-01_A/)\n![h](figs/SC-20261030-01_A/h.png)\n", encoding="utf-8")
+    assert cd.so_cai_issues(tmp_path) == []
+    (p.parent / "figs" / "SC-20261030-02_B").mkdir()
+    p.write_text(p.read_text(encoding="utf-8") + "### SC-20261030-03 — c\n![x](figs/SC-20261030-01_A/khong_co.png)\n", encoding="utf-8")
+    e = " | ".join(cd.so_cai_issues(tmp_path))
+    assert "SC-20261030-02_B" in e and "khong_co.png" in e and "SC-20261030-03 thieu" in e
+    p.write_text("### SC-20261030-01 — a\nHình: không có\n", encoding="utf-8")       # muc khong co hinh nhung -> vi pham
+    assert any("khong co hinh nhung" in x for x in cd.so_cai_issues(tmp_path))
+
+
 def test_repo_clean():
     assert cd.check(ROOT) == []
 

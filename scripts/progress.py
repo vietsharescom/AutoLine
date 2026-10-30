@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Theo doi tien do (chep tu LVL scripts/progress.py — LVL QD 57; so ke thua docs/records/SO_KE_THUA.md): doc README EXP + FID trong repo + configs/pipeline_map.yaml -> SINH
   (1) khoi tu dong trong docs/records/reports/ALN-RPT-001_*/README.md (giua 2 dau AUTO)
-  (2) docs/records/reports/ALN-RPT-001_*/pipeline.html (dang artifact)
+  (2) docs/records/Andy_Note/Main reports/pipeline.html (canh so cai SO_CAI_AUTOLINE.md; Andy Tin #165)
   (3) khoi tu dong trong docs/records/reports/ALN-RPT-004_*/README.md (ke hoach tong: phase -> epic -> cong + ke_hoach + thu_tu FID / EXP — CT-015)
 Khong ai sua tay 3 ban nay. So / phien ban / trang thai lay tu README; trang thai buoc + ghi chu lay tu pipeline_map.yaml.
   python scripts/progress.py            # sinh lai
@@ -21,6 +21,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "configs" / "pipeline_map.yaml"
 RPT = next((ROOT / "docs" / "records" / "reports").glob("ALN-RPT-001_*"), None)
+# Trang tien do HTML nam canh so cai du an (Andy Tin #165: "move link nay sang ...\Andy_Note\Main reports")
+HTML_OUT = ROOT / "docs" / "records" / "Andy_Note" / "Main reports" / "pipeline.html"
 RPT4 = next((ROOT / "docs" / "records" / "reports").glob("ALN-RPT-004_*"), None)
 BEGIN = "<!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->"
 END = "<!-- AUTO:END -->"
@@ -388,7 +390,8 @@ def run(check=False):
     errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
     errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
     page = build_html(docs, pmap)
-    hp = RPT / "pipeline.html"
+    hp = HTML_OUT
+    hp.parent.mkdir(parents=True, exist_ok=True)
     if check:
         if not hp.exists() or hp.read_text(encoding="utf-8") != page:
             errs.append("pipeline.html cũ — chạy python scripts/progress.py (rồi đăng lại artifact)")

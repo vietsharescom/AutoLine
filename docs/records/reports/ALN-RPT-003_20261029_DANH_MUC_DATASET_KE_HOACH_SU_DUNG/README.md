@@ -1,5 +1,5 @@
 # ALN-RPT-003 — Danh mục dataset AutoLine + kế hoạch sử dụng: có gì · từ đâu · dùng vào việc gì · khi nào
-ID: ALN-RPT-003 | Version: v0.2 | Status: DRAFT | Date: 2026-10-29
+ID: ALN-RPT-003 | Version: v0.3 | Status: DRAFT | Date: 2026-10-30
 Truy vết: SRS-DATA-008, SRS-DATA-010, SRS-DATA-011, SRS-DATA-013, SRS-CS-002
 Owner: Andy Phan | Author: Claude AutoLine | Dự án: AutoLine (`project_id: autoline`)
 Đọc cho: Andy (duyệt cách dùng dữ liệu trước F0). Theo Andy (tin #36–#37): **chỉ thông tin AutoLine cần** — nhãn / bộ chia / thước v1.5 của LVL không dùng (QĐ 10 / 12), không liệt kê.
@@ -115,5 +115,6 @@ Mỗi bản: danh sách nguồn + `usage` + sha256 từng tệp; model ghi bản
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 | 2026-10-30 | + Bảng Excel [ALN-RPT-003_CHIA_DU_LIEU_THEO_MUC_DICH_v0.3.xlsx](ALN-RPT-003_CHIA_DU_LIEU_THEO_MUC_DICH_v0.3.xlsx) (Andy tin #156 "báo cáo tôi bảng excel về chia datas chi tiết cho các mục đích sử dụng"), sinh bằng [build_chia_du_lieu_xlsx.py](build_chia_du_lieu_xlsx.py) — 9 sheet: mục đích · dataset × mục đích · Hydro theo lớp / fold / phương án / 193 nhóm (MÔ PHỎNG EXP-010, chưa khoá) · LineVue theo video · quyết định mở. **README §3 / §4 (holdout ~15 %) đã cũ** — số mới theo FID-001 v0.1 (20 %) + CONS-009 (đang tư vấn bỏ holdout Hydro); sửa README khi FID-001 chốt |
 | v0.2 | 2026-10-29 | §2 thêm dòng 10 **ALN-DS-008 araz** + dòng 11 **ALN-DS-009 kinectrics_general_sector2** (phiên trước nhập + ghi §0 / §3 nhưng sót bảng §2 — Andy tin #79 "thêm vào đủ"); §0 ghi tổng 9 bộ · 32.617 tệp · 15,61 GB (V0 bảng sống), bỏ câu cũ "Wire Rope chưa có" |
 | v0.1 | 2026-10-29 | Tạo (Andy tin #36 "lập cho tôi bảng list all dataset và kế hoạch sử dụng chi tiết…" · #37 "chỉ lấy thông tin cần cho autoline only") — số V0 từ `data/raw/` + data_sources.yaml; tham khảo cách trình bày `D:\LineVue_Label\projects\linevue\data\LINEVUE_DATA_REPORT.md` (chỉ đọc, không chép số v1.5) |

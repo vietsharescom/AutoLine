@@ -26,7 +26,7 @@ Căn cứ: phản biện kế hoạch (linevue) + đánh giá GPT — nguyên v�
 | Cổng kiểm **bằng code** thay `tay` (tệp khoá holdout sha256, mốc giờ, lô Stage 1, test split_audit) · **+ G7** test 0 đường dẫn chạy sang dự án chỉ đọc | ACC-02 "kiểm bằng code"; GPT R5 |
 | Trang tiến độ: hết "dữ liệu đến ." (C1), bước kho dữ liệu / SAM 3 khớp thật (C2 / C3), cột Liên quan HTML (C4), ghi "APPROVED = được bắt đầu, DONE = nghiệm thu" | lỗi Claude trên trang tự sinh |
 | **Không áp:** quyền chỉ đọc mức OS cho LVL (Andy tin #51 "a"); số "626 test / 295 tệp" của GPT (cũ — LVL 625 + 2 skip) | — |
-**Kết quả V0 lúc viết v0.2 (ảnh chụp, không cập nhật):** P0 **QUA** (E0 4 / 4 · E1 4 / 4) · P1 0 / 17 cổng · P2 0 / 5 · P3 0 / 5 · P4 0 / 3. **Hiện trạng sống: §0c** (tự sinh) · [pipeline.html](../ALN-RPT-001_20261028_BAN_DO_PIPELINE/pipeline.html).
+**Kết quả V0 lúc viết v0.2 (ảnh chụp, không cập nhật):** P0 **QUA** (E0 4 / 4 · E1 4 / 4) · P1 0 / 17 cổng · P2 0 / 5 · P3 0 / 5 · P4 0 / 3. **Hiện trạng sống: §0c** (tự sinh) · `docs/records/Andy_Note/Main reports/pipeline.html`.
 
 ## 0c. Hiện trạng + thứ tự FID / EXP — TỰ SINH (CT-015, không sửa tay)
 Phần viết tay của báo cáo này (§0–§7) chỉ giữ **lý do + thiết kế**; trạng thái / cổng / thứ tự nằm dưới đây, sinh từ `configs/pipeline_map.yaml` mỗi lần mở phiên + `start` / `end`. `pytest` (test_progress) đỏ khi khối này cũ.
@@ -78,13 +78,14 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  |  | EXP-008 holdout chạy một lần DONE (ACC-05) | ❌ | EXP-008 chưa có tệp |
 |  |  | A7 GitHub xong (Andy confirm push) | ❌ | ke_hoach A7: sau |
 
-### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật 2026-10-29)
+### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật 2026-10-30)
 | # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |
 |---|---|---|---|---|---|
 | A1 | Nhận bàn giao LVL (QĐ 174): kiểm chỉ đọc → sửa lệch → commit đầu (PA-002, xong 0fd34f0) → kéo kế hoạch (Y-04) → Andy duyệt SRS / AIMS / kiến trúc (PA-001 — QĐ 16: SRS v2.0 · AIMS v2.0 · kiến trúc v1.0 APPROVED) | ✅ xong | Claude ALN, Andy quyết | XONG 2026-10-29: commit 0fd34f0 + kế hoạch 8fe18e7 + PA-001 APPROVED (QĐ 16) | — |
 | A2 | Nhập dữ liệu bắt buộc: Hydro · LineVue ảnh · DS-005 / 006 · OVERHEAT_CERT (H) · SAM 3 · baseline A | ✅ xong | Claude, Andy duyệt | XONG 29/10 (ALN-DS-001…006, sha256 đủ, data_table 0 biến động). Nguồn ngoài DS-003 / 004 / Wire Rope / DS-007 = TUỲ CHỌN — chỉ tải khi FID-011 (e) cần (Andy duyệt tải) | a_data |
+| S0 | Hồ sơ sống cho Andy: bảng dataset Excel tự cập nhật (data/DATASET_TABLE.xlsx — AIMS §13.2 D5) + sổ cái duy nhất toàn dự án (Andy_Note/Main reports/SO_CAI_AUTOLINE.md + Daily Reports.docx + pipeline.html — AIMS §11d) | ✅ xong | Claude, Andy yêu cầu | XONG 2026-10-30 (Tin #159 / #161–#165): Excel 9 sheet tự sinh cùng data_table.py; sổ cái mỗi mục ≥ 1 biểu đồ; cuối phiên hỏi Andy, không thì Claude tự ghi (§11d L7) | — |
 | CV | Dựng CVAT riêng AutoLine (QĐ 13): org AUTOLINE + biến ALN_CVAT_* (PA-010) | ✅ xong | Andy | XONG 2026-10-29: org AUTOLINE (tách org linevue), đăng nhập ĐẠT — Claude kiểm V0 | — |
-| F0 | Viết + duyệt FID đặc tả trước code: FID-000 thước đo → FID-001 chia gold Hydro → FID-003 chuẩn hoá + thu gọn khung → FID-002 bộ kiểm LineVue → FID-007 bộ lớp; FID-004 / 011 (P3) | ⏭ làm tiếp | Claude → Andy duyệt | PA-001 xong (QĐ 16) → EXP-000 EDA-0 trước (PL-E.6: đơn vị độc lập = cụm anomaly, không phải ảnh) → FID-000; gộp train do Andy + Claude quyết (QĐ 19 — không hỏi James); `other` đã chốt: bỏ (QĐ 18) | a_gold · a_frames · a_pipeline |
+| F0 | Viết + duyệt FID đặc tả trước code: FID-000 thước đo → FID-001 chia gold Hydro → FID-003 chuẩn hoá + thu gọn khung → FID-002 bộ kiểm LineVue → FID-007 bộ lớp; FID-004 / 011 (P3) | ⏭ làm tiếp | Claude → Andy duyệt | XONG: EXP-000 · EXP-010 · FID-000 v0.4 APPROVED (QĐ 23). ĐANG — FID-001 chia gold Hydro (Andy Tin #151 'quan trọng nhất'): phiếu CONS-009 đã có 3 trả lời (Copilot / Grok / GPT — 3 / 3 phản đối holdout 20 %) → [chờ Andy] lưu nguyên văn + tổng hợp CONS-010 · xem lại QĐ 22 B2 · duyệt README EXP-012 mô phỏng chia (CPU) · đề nghị a–f ALN-REF-010 (a = phân tầng theo mức) → FID-001 v0.2 → code split + test → tệp khoá. Sau đó FID-007 bộ lớp → FID-002 bộ kiểm LineVue (song song, QĐ 22 B3) → FID-003 | a_gold · a_frames · a_pipeline |
 | A3 | Chép code theo NHU CẦU của FID / EXP kế tiếp (danh mục PL-A — SO_KE_THUA §A3): 3a hình học / chấm điểm / manifest trước, 3b khi chạy chia gold | … sau | Claude | song song F0 + Andy vẽ; mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè | a_good |
 | A4 | autoline.project.yaml: 7 nhãn gốc Hydro (không other — QĐ 18), mô tả / mức theo bảng S1 (ALN-REF-007) | … sau | Claude | đặc tả FID-007 chốt TRƯỚC khi Andy vẽ (CA-067); code sau; QĐ 2 / 7 / 9 | a_class |
 | N1 | Thu gọn khung video (làm lại LVL-EXP-063): Hydro + LineVue, gom 3 video / mặt cáp — CPU | … sau | Claude | ngay sau FID-003 + phần hình học tối thiểu của 3a (không cần bộ lớp); README EXP-001 Andy duyệt; luật thắng: phủ vết ≥ 99 % Hydro / 100 % clip LineVue, giảm khung ≥ 50 % | a_frames |
@@ -149,7 +150,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 Nhánh dự phòng khi không nguồn nào qua cổng = **người tự gán** (QĐ 12).
 
 ## 1b. Epic thuộc phase nào + cổng qua phase (Andy tin #48 — hệ thống tự đánh giá)
-**Nguồn sống:** `configs/pipeline_map.yaml` (`phases` / `epics` / `cong`) → `scripts/progress.py` tự đánh giá cổng từ repo → HTML [pipeline.html](../ALN-RPT-001_20261028_BAN_DO_PIPELINE/pipeline.html) + khối tự động [ALN-RPT-001](../ALN-RPT-001_20261028_BAN_DO_PIPELINE/README.md). Tự chạy mỗi lần mở phiên (hook SessionStart) + `start` / `end`; commit bị chặn nếu bản sinh cũ.
+**Nguồn sống:** `configs/pipeline_map.yaml` (`phases` / `epics` / `cong`) → `scripts/progress.py` tự đánh giá cổng từ repo → HTML `docs/records/Andy_Note/Main reports/pipeline.html` + khối tự động [ALN-RPT-001](../ALN-RPT-001_20261028_BAN_DO_PIPELINE/README.md). Tự chạy mỗi lần mở phiên (hook SessionStart) + `start` / `end`; commit bị chặn nếu bản sinh cũ.
 | Phase | Slide | Epic | Qua phase khi |
 |---|---|---|---|
 | **P0** Chuẩn bị | — | E0 nền tảng · E1 kho dữ liệu | SRS / AIMS / kiến trúc APPROVED · A1 xong · dữ liệu có thẻ + manifest · A2 xong |

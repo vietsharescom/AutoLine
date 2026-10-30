@@ -57,6 +57,22 @@ def test_usage_lech(tmp_path):
     assert any("usage" in i for i in dt.issues(dt.scan(tmp_path)))
 
 
+def test_excel_cu_bi_bat(tmp_path):                             # canary D5 (Andy tin #159): Excel thieu / lech sha kho -> bang cu
+    from openpyxl import Workbook
+    _make(tmp_path)
+    body = dt.render(dt.scan(tmp_path))
+    assert dt.xlsx_stale(tmp_path, body)                          # chua co Excel
+    wb = Workbook(); ws = wb.active; ws.title = dt.XLSX_SHA_CELL[0]
+    ws[dt.XLSX_SHA_CELL[1]] = dt.body_sha(body)
+    wb.save(tmp_path / dt.XLSX_REL)
+    assert not dt.xlsx_stale(tmp_path, body)                      # khop
+    (tmp_path / "data" / "raw" / "x" / "moi.jpg").write_bytes(b"x")
+    m = tmp_path / "data" / "raw" / "x" / "manifest_sha256.json"   # du lieu doi -> noi dung bang doi -> sha lech
+    j = json.loads(m.read_text(encoding="utf-8")); j["tep"].append({"path": "moi.jpg", "sha256": "0", "bytes": 1})
+    m.write_text(json.dumps(j), encoding="utf-8")
+    assert dt.xlsx_stale(tmp_path, dt.render(dt.scan(tmp_path)))
+
+
 def test_bang_cu_bo_qua_dong_thoi_gian():
     a = "x\nSinh lúc: 2026-10-29T10:00:00\ny\n"
     b = "x\nSinh lúc: 2026-10-30T11:00:00\ny\n"

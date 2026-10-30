@@ -1,221 +1,362 @@
-Đánh giá kế hoạch AutoLine — góc nhìn kiến trúc, ML và quản lý rủi ro
-Tôi đã đọc hai tài liệu trọng tâm: ALN-RPT-001 — Bản đồ pipeline + kế hoạch AutoLine và LVL-RPT-038 — Kế hoạch chuyển LineVue_Label sang AutoLine. Tôi đánh giá dựa trên nội dung và trạng thái được ghi trong các tài liệu, không coi những bước chưa chạy là đã nghiệm thu. README.md
- Pasted text(3).txt
-
-1. Kết luận điều hành
-
-Quyết định tách thành AutoLine: hợp lý, có điều kiện
-
-Giữ D:\LineVue_Label tại mốc lvl-v1.5-final, tạo D:\AutoLine riêng và cấm AutoLine ghi ngược vào LVL là phương án tốt để bảo vệ kết quả cũ. Đổi lại, hai repo sẽ có lịch sử phát triển riêng và AutoLine vẫn phụ thuộc dữ liệu/model của LVL trong giai đoạn đầu.
-
-
-
-
-Kế hoạch pipeline: đúng hướng nhưng chưa đủ bằng chứng để triển khai toàn bộ
-
-Các giai đoạn P0–P4 có cấu trúc rõ, đặc biệt là gold, holdout, kiểm tra chất lượng nháp và chỉ giữ model khi kết quả tốt hơn. Nhưng nhiều cổng cốt lõi vẫn chưa đạt; ưu tiên lúc này là tạo được một vòng chạy thực tế có thể đo lường, không phải mở rộng thêm code hoặc tài liệu.
-
-
-
-Khuyến nghị của tôi: tiếp tục AutoLine theo phương án nhà mới, nhưng điều hành theo nguyên tắc “tách an toàn trước — xác nhận dữ liệu và thước đo — chứng minh lợi ích — rồi mới mở rộng.”
-2. Đánh giá theo từng phần
-Hạng mục	Đánh giá	Nhận xét chính
-Tách repo, bảo vệ LVL	Tốt	Giảm nguy cơ làm hỏng bản cũ; đổi lại phải quản lý hai lịch sử code
-Chuẩn Hydro và bộ nhãn	Đúng hướng, rủi ro cao	Phải bảo đảm nhãn mới nhất quán với chuẩn chuyên gia Hydro, không tái sử dụng nhãn v1.5 như thể cùng một chuẩn
-Gold, holdout và đánh giá	Rất quan trọng, chưa hoàn tất	Đây là đường găng; nếu gold hoặc cách chia dữ liệu sai, kết quả model có thể gây hiểu nhầm
-Stage 0 — tạo nháp	Hợp lý về kiến trúc	Cần benchmark VLM và model nền trên dữ liệu LineVue thực tế trước khi chọn nguồn nháp
-Stage 1 — người sửa nháp	Đúng mục tiêu	Phải đo thời gian hoàn thành công việc và chất lượng cuối, không chỉ số box được tạo tự động
-Stage 2 — huấn luyện lại	Hợp lý, nhưng phải có cổng giữ/bỏ	Không giữ model chỉ vì điểm train hoặc một tập dữ liệu thuận lợi
-Tự động hóa end-to-end	Mục tiêu phù hợp, chưa nên ưu tiên trước	Chỉ có ý nghĩa sau khi từng bước có kết quả đáng tin và tái lập được
-Quản lý hồ sơ ISO và tiến độ	Có lợi, nhưng cần kiểm tra bộ đếm	Có nguy cơ trạng thái hiển thị không phản ánh chính xác trạng thái thực của các cổng
-
-Tài liệu ALN-RPT-001 xác định rõ P1 là cold start, P2 là Stage 1, P3 là Stage 2 và P4 là pipeline một người dùng cùng bàn giao. Tại thời điểm được ghi trong tài liệu, E2–E9 chưa có epic nào hoàn tất, dù E0 đã xong và E1 mới đạt một phần. Vì vậy, trạng thái hiện tại nên được hiểu là đã có nền tảng và kế hoạch, chưa phải pipeline đã được xác nhận hoạt động đầu-cuối. README.md
-
-3. Năm rủi ro tôi muốn xử lý trước khi đi xa hơn
-Rủi ro 1 — Bộ đếm tiến độ có thể gây hiểu nhầm
-ALN-RPT-001 đang hiển thị FID: 0 / 0 APPROVED, EXP: 0 DONE và bảng pipeline ghi các bước đều chưa hoàn thành. Nhưng cùng tài liệu cũng ghi E0 đã xong, một phần E1 đã hoàn thành và nhiều tài liệu/nguồn dữ liệu đã được tạo. README.md
-
-
-Đây có thể là vấn đề ở cách sinh báo cáo, cách đọc header, hoặc cách tính trạng thái; chưa đủ căn cứ để kết luận nguyên nhân chính xác.
-
-Tôi đề nghị xử lý trước khi dùng báo cáo làm cơ sở ra quyết định:
-- Kiểm tra scripts/progress.py đang quét đúng thư mục và định dạng ID hay không.
-- Kiểm tra sự khác biệt giữa DONE, APPROVED, DRAFT và trạng thái cổng tự đánh giá.
-- Thêm test cho các tình huống có hồ sơ thật, không chỉ test trường hợp kho hồ sơ rỗng.
-- Làm cho báo cáo hiển thị rõ số lượng hồ sơ phát hiện được, hồ sơ hợp lệ và hồ sơ bị bỏ qua.
-Lý do: một hệ thống có nhiều cổng kiểm soát nhưng báo cáo tiến độ không đáng tin sẽ khiến người quản lý không biết lúc nào được phép chuyển giai đoạn.
-Rủi ro 2 — Chia gold và holdout không đúng có thể làm sai toàn bộ kết luận ML
-Kế hoạch đã yêu cầu chia holdout trước, chia theo vết nguyên khối và kiểm toán split. Đây là điểm mạnh. Tuy nhiên, dữ liệu xuất phát từ video nên nhiều khung hình có thể chứa cùng một khiếm khuyết hoặc các hình gần trùng nhau.
-
-Nếu khung hình liên quan bị chia sang cả train và test, điểm số có thể cao hơn khả năng tổng quát hóa thực tế.
-
-Các điều kiện tôi muốn giữ cứng:
-1. Chia dữ liệu theo video/đối tượng/vết liên quan trước khi tạo các tập con.
-2. Khóa holdout bằng manifest và SHA-256.
-3. Không cho holdout đi vào train, lựa chọn model, điều chỉnh prompt hay lựa chọn ngưỡng.
-4. Dùng k-fold cho quá trình phát triển khi phù hợp; holdout chỉ dùng ở cổng đánh giá cuối theo quy trình đã duyệt.
-5. Kiểm tra các nhóm Hydro và LineVue riêng, không dùng kết quả trên Hydro để tự động kết luận rằng model tốt trên LineVue.
-Kế hoạch hiện đã nhắc đến nhiều điều kiện trên, nhưng cổng E2 vẫn chưa hoàn tất. Tôi sẽ không nới lỏng cổng này để đẩy nhanh các giai đoạn sau. README.md
-
-Rủi ro 3 — Chưa chứng minh nguồn tạo nháp giúp con người làm nhanh hơn
-AutoLine đang xem xét VLM như Qwen/GPT, model nền, SAM 3 và quy trình chuyển mask thành OBB trước khi đưa vào CVAT. Đó là một kiến trúc thử nghiệm hợp lý, nhưng nhiều thành phần không đồng nghĩa với hiệu quả tốt hơn.
-
-Tài liệu đã đặt ra thí nghiệm phân xử nguồn nháp và một ngưỡng mục tiêu giảm thời gian khoảng 20% mà không làm giảm recall. Đây là tiêu chí tốt để bắt đầu, nhưng nên ghi rõ đây là ngưỡng quyết định đề xuất, không phải kết quả đã được xác nhận. README.md
-
-
-Tôi sẽ yêu cầu so sánh ít nhất ba nhánh trên cùng bộ ảnh:
-- Manual: người gán nhãn vẽ từ đầu.
-- A: nguồn nháp hiện tại/baseline được xác định rõ.
-- C: nguồn nháp thay thế đang thử nghiệm.
-Các nhánh phải có cùng taxonomy, cùng ảnh, cùng chuẩn đánh giá và cùng điều kiện người làm. Đo:
-- Thời gian hoàn thành mỗi ảnh và mỗi lô.
-- Precision, recall và kết quả theo từng lớp.
-- Số box sai phải xóa, số box thiếu phải vẽ thêm.
-- Tỷ lệ ảnh không có nháp hữu ích.
-- Thời gian chờ, VRAM và chi phí API nếu có.
-Nếu nguồn nháp tạo nhiều box nhưng người dùng phải sửa gần như toàn bộ, nó không tạo ra giá trị vận hành.
-Rủi ro 4 — “Hook chặn ghi” không nên là lớp bảo vệ duy nhất
-Phương án migrate nói AutoLine được phép đọc dữ liệu/model từ D:\LineVue_Label, mọi kết quả mới ghi trong AutoLine, và hook chặn thao tác ghi vào LVL. Đồng thời, tài liệu yêu cầu kiểm tra SHA-256 khi chạy. Pasted text(3).txt
-
-
-Đây là thiết kế tốt về nguyên tắc, nhưng tôi sẽ phân biệt hai mục tiêu:
-- Phát hiện thay đổi: SHA-256 giúp phát hiện nguồn dữ liệu hoặc model đã thay đổi so với manifest.
-- Ngăn thay đổi: hook trong ứng dụng không phải ranh giới bảo mật tuyệt đối; cần bổ sung quyền hệ điều hành, chế độ chỉ đọc và kiểm tra đường dẫn cho thao tác ghi.
-Tôi khuyên dùng nhiều lớp:
-1. Tài khoản/quyền ghi vào LVL được giới hạn.
-2. Mọi đường dẫn đầu ra của AutoLine phải nằm trong thư mục được cho phép.
-3. Hook từ chối đường dẫn đích ngoài AutoLine, kể cả khi đường dẫn có dấu .., symlink/junction hoặc dạng chuẩn hóa khác.
-4. Có test âm: thử ghi/xóa/sửa tệp trong LVL và xác nhận thao tác bị từ chối.
-5. Ghi log nguồn dữ liệu, model, manifest và mã commit vào từng run.
-Không nên tuyên bố LVL được bảo vệ tuyệt đối chỉ vì hook đã có; cần kiểm tra thực tế bằng các test âm.
-Rủi ro 5 — “Độc lập hoàn toàn” cần được định nghĩa bằng điều kiện kỹ thuật
-Kế hoạch đặt ba mốc: tách code, độc lập nhãn, độc lập model, sau đó mới ra riêng hoàn toàn. Đây là cách chia giai đoạn hợp lý. Tuy nhiên, AutoLine hiện vẫn đọc dữ liệu và model tại LVL, vì vậy việc tạo repo mới không đồng nghĩa với độc lập dữ liệu hoặc khả năng tái lập độc lập. Pasted text(3).txt
-
-
-Tôi đề nghị định nghĩa “ra riêng hoàn toàn” bằng các điều kiện kiểm thử cụ thể:
-- Không còn tham chiếu runtime đến D:\LineVue_Label.
-- Manifest và toàn bộ nguồn dữ liệu cần thiết có thể được tìm thấy ở kho đã được phê duyệt.
-- Model/checkpoint cần thiết nằm trong kho AutoLine hoặc kho chung được quản lý chính thức.
-- Có thể chạy pipeline từ đầu bằng cấu hình AutoLine trên máy sạch hoặc môi trường thử nghiệm được xác định.
-- Kết quả được tái lập trong giới hạn đã quy định.
-- LVL vẫn qua bộ test của chính LVL sau khi thay đổi kho dữ liệu chung, nếu có.
-Điểm đặc biệt quan trọng: tài liệu nói khi dữ liệu được chuyển sang kho mới, LVL phải được cập nhật đường dẫn và chạy lại test. Điều đó có nghĩa là không được thực hiện giai đoạn 3 như một thao tác di chuyển tệp đơn thuần; đó là thay đổi hạ tầng ảnh hưởng đến cả hai dự án. Pasted text(3).txt
-
-4. Thứ tự triển khai tôi khuyên dùng
-Không nên làm mọi việc theo thứ tự của danh sách tệp một cách máy móc. Nên ưu tiên theo đường găng và giá trị kiểm chứng.
-01
-
-Khóa an toàn và hoàn tất kiểm kê
-Ưu tiên cao nhất
-- Giữ nguyên D:\LineVue_Label tại tag lvl-v1.5-final.
-- Xác nhận manifest 295 tệp được chép, commit nguồn và SHA-256.
-- Chạy test AutoLine thật; chạy lại test LVL để xác nhận vẫn đạt mốc 626 test.
-- Kiểm tra hook chặn ghi bằng test âm.
-- Sửa độ tin cậy của progress.py và báo cáo trạng thái.
-Cổng ra: chứng minh dự án cũ không bị ảnh hưởng và dự án mới thực sự có thể khởi chạy.
-
-
-
-02
-
-Chốt dữ liệu và thước đo trước khi phát triển model
-- Hoàn thiện nguồn dữ liệu đã được phê duyệt; ghi rõ nguồn nào còn thiếu hoặc chưa được phép tải.
-- Hoàn thiện FID về gold Hydro, bộ kiểm LineVue, chuẩn hóa khung hình và quy tắc split.
-- Đo mốc thời gian vẽ tay.
-- Khóa holdout và manifest trước khi benchmark.
-Cổng ra: có dữ liệu và tiêu chí đánh giá đủ tin cậy để so sánh các phương án.
-
-
-
-03
-
-Chứng minh Stage 0 và Stage 1 có giá trị
-- Chạy zero-shot/VLM và benchmark model nền trên bộ kiểm phù hợp.
-- Tạo một lô nháp thật, đưa vào CVAT và lưu kết quả sau chỉnh sửa.
-- So sánh Manual/A/C trên cùng điều kiện.
-- Chọn nguồn nháp theo chất lượng và thời gian hoàn thành, không theo mức độ phức tạp của kiến trúc.
-Cổng ra: có bằng chứng rằng nháp giúp giảm công sức mà không làm giảm chất lượng dưới mức chấp nhận.
-
-
-
-04
-
-Thêm Stage 2 và pipeline đầu-cuối
-- Chỉ train trên nhãn đã được kiểm tra.
-- Kiểm tra không rò rỉ gold vào train.
-- Chỉ giữ model mới khi thắng baseline theo tiêu chí đã chốt.
-- Chạy thử từ đầu đến cuối rồi mới làm holdout cuối và bàn giao.
-Cổng ra: một quy trình chạy được, có log, có thể kiểm tra lại và không phụ thuộc thao tác thủ công ngoài quy định.
-
-
-
-Thứ tự này phù hợp với kiến trúc P0–P4 hiện tại. Nó không yêu cầu bỏ kế hoạch đã có; nó làm rõ việc nào phải được chứng minh trước khi mở cổng tiếp theo. README.md
-
-5. Những điều nên chỉnh ngay trong tài liệu kế hoạch
-Tôi sẽ sửa hoặc bổ sung sáu điểm sau trước khi dùng ALN-RPT-001 làm tài liệu điều hành chính thức.
-Điểm cần chỉnh	Đề nghị
-Trạng thái APPROVED nhưng nhiều cổng chưa xong	Phân biệt rõ tài liệu đã duyệt với công việc đã nghiệm thu. Hai trạng thái này không được dùng thay thế nhau.
-FID/EXP hiện hiển thị 0 / 0	Xác nhận bộ sinh báo cáo phát hiện đúng hồ sơ, rồi mới dựa vào bộ đếm để quyết định tiến độ.
-Cổng “Good enough?”	Chốt trước ngưỡng theo lớp, cách đo recall/precision và quy tắc chọn nhánh. Không để tiêu chí thay đổi sau khi xem kết quả.
-Thử nghiệm giảm thời gian 20%	Ghi là ngưỡng đề xuất; quy định cách bấm giờ, cách tổng hợp và cách xử lý trường hợp chất lượng giảm.
-Nguồn dữ liệu bên ngoài còn thiếu	Phân loại rõ nguồn bắt buộc, nguồn tùy chọn và nguồn chưa được duyệt. Không để việc tải thêm dataset ngoài trở thành điều kiện ngầm làm tắc toàn pipeline.
-Điều kiện ra riêng hoàn toàn	Bổ sung bài kiểm thử chứng minh AutoLine không còn runtime dependency vào LVL trước khi chuyển kho dữ liệu.
-
-Các điểm về cổng đánh giá, nguồn dữ liệu và mốc thời gian đã xuất hiện trong kế hoạch; phần cần làm là biến chúng thành điều kiện nghiệm thu không thể hiểu theo nhiều cách. README.md
-
-6. Có nên tiếp tục phương án tách repo B thay vì để chung repo?
-Theo tài liệu LVL-RPT-038, ba phương án từng được cân nhắc là tiếp tục trong LVL, dùng chung repo với thư mục dự án riêng, hoặc tạo nhà mới AutoLine. Tài liệu ghi nhận Andy đã chọn phương án B: nhà mới, code được chép có kiểm soát, LVL giữ nguyên. Pasted text(3).txt
-
-
-Tôi đánh giá lựa chọn này như sau:
-- Về bảo vệ bản cũ: B phù hợp nhất với yêu cầu LVL phải có thể quay lại mà không cần phục hồi code.
-- Về bảo trì dài hạn: B đắt hơn vì có hai bản code lõi. Mỗi sửa lỗi cần xác định rõ có mang ngược về LVL hay không.
-- Về dữ liệu: B chưa thực sự độc lập ở giai đoạn 0; cần chấp nhận sự phụ thuộc này có thời hạn và có cổng thoát rõ ràng.
-- Về truy vết: manifest, commit gốc, mã hồ sơ ALN riêng và liên kết đến hồ sơ LVL là các biện pháp đúng; phải bảo đảm chúng được kiểm tra tự động.
-Vì Andy đã chọn tách và có yêu cầu bảo vệ dự án chất lượng cao, tôi không khuyên quay lại thay đổi quyết định tổ chức repo chỉ để giảm công sức ngay lúc này. Thay vào đó, cần làm tốt cơ chế truy vết và điều kiện độc lập dữ liệu.
-7. Bảng theo dõi quyết định
-Các cổng nghiệm thu
-0/7 đã xác nhận
-
-Đây là checklist làm việc để đánh dấu sau khi có bằng chứng, không phải trạng thái đã được xác minh tự động.
-[ ] G1 — LVL bất biến
-
-LVL ở đúng tag; test và kiểm tra quyền ghi đạt.
-
-[ ] G2 — Báo cáo tiến độ đáng tin
-
-Bộ đếm hồ sơ và trạng thái cổng khớp với repo thực tế.
-
-[ ] G3 — Gold và split được khóa
-
-Có manifest, holdout khóa, split audit xanh và mốc vẽ tay.
-
-[ ] G4 — Stage 0/1 có lợi ích
-
-Có lô chạy thật và thí nghiệm so sánh cùng điều kiện.
-
-[ ] G5 — Stage 2 thắng baseline
-
-Kết quả trên phần đánh giá được phép sử dụng tốt hơn theo tiêu chí đã chốt.
-
-[ ] G6 — Pipeline đầu-cuối
-
-Chạy thật từ đầu đến cuối, có log và kiểm tra tái lập.
-
-[ ] G7 — Ra riêng hoàn toàn
-
-Không còn phụ thuộc runtime vào đường dẫn dữ liệu/model của LVL.
-
-Sao chép bảng cổng
-8. Phán quyết cuối cùng
-AutoLine có một kế hoạch nền tảng tốt, nhưng chưa nên được xem là một pipeline ML đã chứng minh thành công.
-
-Ba điểm mạnh nhất là:
-1. Bảo vệ được LineVue_Label và giữ khả năng quay lại.
-2. Xác định đúng tầm quan trọng của gold, holdout, split audit và chuẩn Hydro.
-3. Đặt ra mục tiêu đo lường thực tế: nháp phải giúp con người làm nhanh hơn, còn model mới phải thắng baseline.
-Ba điểm yếu cần xử lý ngay là:
-1. Báo cáo tiến độ có dấu hiệu chưa phản ánh đầy đủ trạng thái thực tế.
-2. Các cổng gold và đánh giá vẫn là đường găng, chưa thể bỏ qua.
-3. Cơ chế bảo vệ LVL và điều kiện ra riêng hoàn toàn cần được chứng minh bằng test, không chỉ bằng quy ước trong tài liệu.
-Nếu chỉ được chọn một việc tiếp theo, tôi chọn: hoàn thiện và xác minh cổng dữ liệu/gold trước, đồng thời sửa độ tin cậy của báo cáo tiến độ. Sau đó mới chạy thí nghiệm Stage 0/1 để chứng minh phương án tạo nháp nào thực sự có ích. Không nên dành ưu tiên tiếp theo cho việc thêm nhiều mô hình hoặc tự động hóa sâu hơn trước khi có các bằng chứng đó.
+Tôi hiểu tài liệu mới này là phiếu tư vấn về FID-001 — cách chia Hydro dataset, với trọng tâm là tránh leakage và giữ đủ dữ liệu cho các lớp hiếm.
+
+Tôi muốn lưu ý một điểm quan trọng trước khi đi vào 10 câu hỏi: FID-001 không nên được quyết định chỉ bằng cách tìm split có số lượng lớp cân bằng nhất. Split phải đồng thời bảo vệ tính độc lập của đánh giá, giữ dữ liệu phát triển, và phản ánh đúng mục tiêu sử dụng của Hydro.
+
+Dưới đây là đánh giá của tôi dựa trên các số liệu và mô phỏng được ghi trong tài liệu. Tôi sẽ phân biệt kết luận tương đối chắc chắn với các đề xuất cần kiểm chứng thêm.
+Kết luận điều hành
+Khuyến nghị hiện tại
+ B — Không giữ Hydro holdout riêng; dùng grouped 5-fold trên toàn bộ 193 groups, với 114 shared-frame clusters là đơn vị chia.
+
+Lý do chính:
+1. Hydro đã được xác định là source domain, không phải acceptance gate.
+2. Customer LineVue GOLD là tập nghiệm thu riêng, không phải Hydro holdout.
+3. Holdout 20% chỉ có 39 groups và khiến 6/7 lớp có 3–7 groups; kết quả theo lớp không đủ sức kết luận.
+4. Holdout lấy đi dữ liệu của các lớp vốn đã hiếm.
+5. Có thể bảo vệ đánh giá phát triển bằng grouped cross-validation, paired comparisons và kiểm soát việc sử dụng kết quả.
+6. Nếu vẫn muốn có một phép kiểm tra cuối cùng trên Hydro, có thể dùng một lần đánh giá bổ sung sau khi đã đóng băng model, nhưng không nên trả giá bằng 20% dữ liệu ngay từ đầu khi lợi ích chưa rõ.
+Đây là khuyến nghị của tôi, không phải kết luận đã được chứng minh bằng thực nghiệm model. Nó cần được kiểm chứng qua kế hoạch mô phỏng và chính sách sử dụng kết quả.
+
+Q1. Có nên giữ Hydro holdout không? Chọn A / B / C?
+Position: B — không giữ holdout riêng; dùng 5-fold grouped CV trên toàn bộ 193 groups.
+Lý do
+Holdout 20% hiện tại có vấn đề rõ ràng:
+Lớp	Tổng groups	Holdout	Còn lại
+bent strand	15	3	12
+welded strand	17	3	14
+long scratch	24	6	18
+crushed	29	6	23
+broken strand	31	7	24
+deposit	39	7	32
+spaced strand	81	16	65
+
+6/7 lớp trong holdout không đủ 10 groups theo quy tắc R2. Holdout không cung cấp kết luận đáng tin cậy theo lớp.
+
+Ngoài ra, 193 groups không phải là một dataset lớn. Việc giữ lại 20% có thể làm giảm đáng kể khả năng học các lớp hiếm.
+
+Vì Hydro không phải acceptance gate, lợi ích của một holdout riêng yếu hơn chi phí dữ liệu bị giữ lại.
+Nhưng B có rủi ro gì?
+Rủi ro chính của B là model selection bias: nếu liên tục thử nhiều model, thay đổi pipeline và chọn model dựa trên kết quả k-fold, bạn có thể dần overfit vào kết quả phát triển.
+
+Để hạn chế:
+- Ghi lại mọi lần chạy và lý do thay đổi.
+- Phân biệt validation dùng để chọn cấu hình với out-of-fold evaluation dùng để đánh giá phát triển.
+- Không dùng kết quả k-fold như một test set độc lập.
+- Giữ LineVue GOLD làm acceptance gate độc lập.
+- Có thể tạo một bản Hydro holdout sau này nếu có thêm dữ liệu hoặc có một lý do kiểm định cụ thể.
+Điều tôi không đồng ý trong bản hiện tại: giữ holdout chỉ vì “owner đã quyết định giữ holdout” không phải là lý do thống kê đủ mạnh. Quyết định đó nên được xem xét lại khi chi phí của nó đã rõ.
+Nếu Andy vẫn muốn holdout?
+Tôi không khuyến nghị C (10%) như một giải pháp trung gian mặc định. Holdout nhỏ hơn có thể còn yếu hơn về khả năng đánh giá, trong khi vẫn mất dữ liệu.
+
+Nếu nhất định phải giữ, hãy xem nó là một phép kiểm tra tổng thể rất hạn chế, không dùng để tuyên bố chất lượng theo từng lớp.
+
+Confidence: High về việc holdout 20% không đủ để đánh giá theo lớp; Medium về khuyến nghị B, vì chưa có kết quả model để định lượng lợi ích thực tế của holdout.
+
+Q2. Shared-frame cluster có đủ làm đơn vị chia không?
+Position: Dùng shared-frame cluster làm đơn vị chia tối thiểu, nhưng không được gọi 114 clusters là 114 mẫu thống kê hoàn toàn độc lập.
+Lý do
+Tài liệu cho biết:
+- 193 anomaly groups.
+- 114 connected components.
+- Hai groups cùng xuất hiện trong ít nhất một frame sẽ thuộc cùng cluster.
+- 158 multi-video groups được giữ nguyên.
+- Leak check không thấy cluster bị chia.
+- Ba cable có điều kiện hình ảnh khác nhau đáng kể, đặc biệt cable 2.
+Điều này xử lý tốt leakage trực tiếp giữa các defects cùng xuất hiện trong một ảnh.
+
+Nhưng có những phụ thuộc cao hơn:
+1. Nhiều groups trên cùng một cable.
+2. Các groups ở gần nhau dọc theo cable.
+3. Cùng recording session và điều kiện ánh sáng.
+4. Cùng camera, tiêu cự, độ nét.
+5. Cùng pass và hướng quan sát.
+6. Các defect khác nhau nhưng có thể nằm trong cùng một vùng vật lý hoặc cùng một acquisition condition.
+Khuyến nghị
+Giữ shared-frame cluster làm đơn vị chia chính. Bổ sung phân tích độ nhạy theo cable và session.
+
+Không nên ép cable-level split làm split chính vì chỉ có 3 cables và mỗi cable thiếu nhiều lớp. Tài liệu đã cho thấy leave-one-cable-out không đủ điều kiện R4.
+
+Nhưng cần báo kết quả theo cable, đặc biệt cable 2.
+
+Một câu rất quan trọng cần ghi trong FID-001:
+Shared-frame clusters prevent direct co-occurrence leakage, but do not establish statistical independence across clusters.
+
+Một kiểm tra bổ sung
+Tạo bảng khoảng cách giữa các groups trên cùng cable nếu có metadata vị trí vật lý hoặc có thể ước lượng từ frame index/robot travel.
+
+Nếu không có vị trí vật lý đáng tin cậy, không nên tự suy ra khoảng cách bằng frame index rồi tuyên bố hai defects độc lập.
+
+Confidence: High về việc shared-frame cluster là đơn vị chia hợp lý hơn group đơn lẻ; Medium về mức độ phụ thuộc còn lại giữa clusters.
+
+Q3. Buffer giữ hay bỏ? Đơn vị nào?
+Position: Không khóa ±15 original frames như hiện tại. Tạm bỏ buffer khỏi split chính, nhưng phải chạy kiểm chứng sensitivity trước khi chốt.
+Lý do
+Tài liệu đã chỉ ra vấn đề rất rõ:
+- 16 video có extracted frame step = 3.
+- 2 video có step = 1.
+- ±15 original frames tương ứng ±5 extracted images ở nhóm thứ nhất nhưng ±15 images ở nhóm thứ hai.
+Vì vậy, cùng một giá trị buffer đang tạo ra hai mức loại dữ liệu khác nhau.
+
+Đây là lỗi về đơn vị đo, không chỉ là vấn đề chọn con số.
+Thứ tự ưu tiên đơn vị
+Đơn vị	Đánh giá
+Original frame index	Không phù hợp khi extraction step khác nhau
+Extracted-image count	Dễ triển khai nhưng không phản ánh cùng một khoảng thời gian/di chuyển
+Physical distance along cable	Tốt nhất nếu có metadata vị trí và tốc độ đáng tin cậy
+Time/distance normalized	Có thể dùng nếu dữ liệu ghi nhận chính xác
+Không buffer	Phương án baseline hợp lý để so sánh
+
+Tôi đề xuất phép thử
+Chạy hai cấu hình:
+- S0: shared-frame clusters, không buffer.
+- S1: shared-frame clusters + buffer theo một đơn vị chuẩn hóa có ý nghĩa.
+Nếu chỉ có original frame index, hãy quy đổi sang extracted-frame rank trong từng video để đảm bảo cùng số ảnh bị loại. Tuy nhiên, cần ghi rằng đây là khoảng cách theo ảnh được trích xuất, không phải khoảng cách vật lý.
+
+Không nên giữ buffer chỉ vì nó là “best practice”. Phải chứng minh rằng nó làm giảm leakage đáng kể và lợi ích lớn hơn số training examples bị mất.
+Vấn đề trong tiêu chí Step 2 hiện tại
+Tài liệu đề xuất giữ buffer nếu bỏ buffer làm score tăng hơn 95% CI của difference.
+
+Tôi không đồng ý hoàn toàn với quy tắc này. Nếu khoảng tin cậy của hiệu số rất rộng, không thấy khác biệt không có nghĩa buffer không cần thiết. Ngược lại, nếu score tăng có ý nghĩa, cần biết mức tăng đó có thực sự do leakage hay do thay đổi phân phối dữ liệu.
+
+Tốt hơn là đặt trước:
+- Hiệu số metric giữa S0 và S1.
+- KTC của paired difference.
+- Số training groups/boxes bị loại.
+- Kết quả theo lớp và cable.
+- Mức độ ảnh hưởng đến độ ổn định của các fold.
+Confidence: High về việc phải bỏ ±15 original frames như hiện tại; Medium về việc có thể bỏ hoàn toàn buffer.
+
+Q4. Clean frames nên gán theo nearest group hay cách khác?
+Position: Không nên dùng nearest group làm quy tắc duy nhất. Nên phân clean frames thành các contiguous video segments trước, rồi gán theo segment.
+Lý do
+Clean frame không phải là một anomaly group. Nó là một quan sát âm cần được giữ trong cùng phạm vi điều kiện thu thập với các ảnh đánh giá.
+
+Gán theo nearest group có thể tạo ra tình huống:
+- Một clean frame ở giữa hai nhóm defects.
+- Nó gần group A hơn một chút nên được gán vào fold A.
+- Nhưng nó lại nằm trong cùng đoạn video và có thể gần group B về mặt hình ảnh/acquisition.
+Nearest-group assignment không nhất thiết phản ánh cấu trúc video thực tế.
+Khuyến nghị
+1. Chia từng video thành các contiguous temporal blocks.
+2. Mọi anomaly group xuất hiện trong một block phải được xử lý theo cluster rule.
+3. Clean frames trong block được gán cùng role với block.
+4. Nếu block chứa các groups thuộc các role khác nhau, phải phát hiện và xử lý bằng leak guard; không tự chọn role theo nearest group.
+5. Nếu một video có nhiều block, các block có thể thuộc các fold khác nhau chỉ khi không có nguy cơ temporal leakage.
+Nếu muốn có một negative pool riêng, phải đảm bảo pool đó không làm evaluation quá dễ hoặc quá khác với phân phối ảnh thực tế.
+
+Confidence: Medium. Chưa có sơ đồ vị trí clean frames theo video nên chưa thể xác định contiguous block là phương án tối ưu tuyệt đối.
+
+Q5. Calibration set trong mỗi fold nên thiết kế thế nào?
+Position: Không khuyến nghị train 3 / calibrate 1 / evaluate 1 làm mặc định nếu mục tiêu là sử dụng tối đa dữ liệu hiếm. Ưu tiên nested grouped validation hoặc inner grouped split.
+Lý do
+Thiết kế next-fold:
+- Training: 3/5 folds.
+- Calibration: 1/5.
+- Evaluation: 1/5.
+Có ưu điểm là rất dễ quản lý, nhưng training chỉ dùng 60% development data.
+
+Với welded strand có 17 groups, bent strand có 15 groups, việc mất thêm 20% vào calibration có thể khiến model học rất ít ví dụ hiếm.
+Phương án tôi nghiêng về
+Trong outer 5-fold:
+- Outer evaluation: 1 fold.
+- Outer training: 4 folds.
+- Inner grouped split bên trong outer training: dùng để chọn threshold/checkpoint.
+- Final training cho outer fold: train lại trên toàn bộ 4 folds với cấu hình đã chọn.
+Cách này sử dụng nhiều dữ liệu hơn cho model cuối cùng của fold.
+
+Tuy nhiên, cần phân biệt rõ:
+- Model selection.
+- Confidence calibration.
+- Threshold selection.
+- Final evaluation.
+Đây không phải bốn công việc giống nhau.
+
+Nếu chỉ cần chọn confidence threshold, có thể dùng out-of-fold predictions từ training/development. Nhưng phải đảm bảo prediction dùng để chọn threshold không bị tạo ra bởi model đã train trên chính group đó.
+
+Không được dùng outer evaluation fold để chọn threshold.
+Một lưu ý
+Pooled out-of-fold predictions có thể hữu ích, nhưng nếu các fold có model khác nhau hoặc confidence calibration khác nhau, pooling confidence scores cần được kiểm chứng. Không nên giả định các confidence scores giữa fold hoàn toàn tương đương.
+
+Confidence: Medium–High. Cần biết chính xác pipeline huấn luyện và cách confidence được sử dụng trước khi chốt.
+
+Q6. Stratification nên cân bằng theo groups, group-class pairs hay cable/pass?
+Position: Cân bằng chính theo group-class pairs, có ràng buộc group integrity và kiểm tra cable distribution. Không cân bằng cứng theo pass.
+Lý do
+Với multi-label groups, cân bằng theo số group đơn thuần không phản ánh đủ sự xuất hiện của từng lớp.
+
+Ví dụ welded strand:
+- 17 groups.
+- 15 groups đồng xuất hiện với lớp khác.
+- Rất hiếm khi xuất hiện độc lập.
+Nếu chỉ cân bằng tổng groups, welded strand có thể phân phối không tốt.
+
+Tuy nhiên, không thể tách group-class pairs khỏi group vì một group có nhiều lớp phải ở cùng một fold.
+Khuyến nghị
+Dùng iterative multilabel stratification hoặc một heuristic tương đương có ràng buộc:
+1. Đơn vị được phân bổ là cluster.
+2. Objective chính: cân bằng group-class pair counts.
+3. Objective phụ: cân bằng group counts.
+4. Objective phụ nữa: hạn chế lệch cable distribution.
+5. Kiểm tra pass distribution sau khi phân bổ.
+6. Không chia một group hoặc cluster để đạt cân bằng.
+Tôi không khuyến nghị cân bằng pass cứng. Pass là một yếu tố quan sát, không phải lớp mục tiêu. Một group có thể xuất hiện ở nhiều pass và việc cân bằng pass quá mạnh có thể làm méo cấu trúc dữ liệu.
+Về best-of-5,000 random draws
+Phương pháp này không sai. Nhưng phải kiểm tra:
+- Objective có được xác định trước không?
+- Có điều kiện ràng buộc bắt buộc không?
+- Có quá nhiều tiêu chí khiến kết quả phụ thuộc vào trọng số tự chọn không?
+- Có thể tái tạo đúng kết quả với seed/config không?
+Nếu dùng best-of-N, cần ghi rõ số N, objective, trọng số và seed. Không được thử nhiều cấu hình rồi chỉ báo cấu hình có vẻ đẹp nhất mà không ghi lại quá trình.
+
+Confidence: High về nguyên tắc group-class stratification; Medium về thuật toán cụ thể.
+
+Q7. Một split cố định hay nhiều seed?
+Position: Một split 5-fold cố định làm split chính; có thể chạy repeated grouped CV như phân tích độ nhạy, không thay thế split chính.
+Lý do
+Một split duy nhất giúp:
+- Tất cả model so sánh trên cùng group assignments.
+- Paired comparison dễ thực hiện.
+- Kết quả có thể tái tạo.
+- Báo cáo đơn giản và có provenance rõ.
+Nhưng một seed duy nhất có thể tạo ra một cách phân phối đặc biệt, nhất là với lớp hiếm.
+
+Tôi đề xuất:
+- Khóa một seed chính.
+- Dùng repeated grouped CV trên một số seed bổ sung để đánh giá độ nhạy của kết quả với cách chia.
+- Không gộp tất cả repeated folds thành số mẫu độc lập.
+- Không tuyên bố có 5 × số seed lần quan sát độc lập.
+Paired comparisons
+Hai model phải dùng cùng:
+- Cluster assignments.
+- Evaluation groups.
+- Gold annotations.
+- Inference configuration.
+- Metric contract.
+Khi so sánh qua nhiều seeds, phải paired theo seed và group. Bootstrap hoặc phân tích thống kê phải giữ cấu trúc phụ thuộc này.
+
+Confidence: High về một split chính cố định; Medium về số lượng seed bổ sung.
+
+Q8. Năm leak checks hiện tại đã đầy đủ chưa?
+Position: Chưa đầy đủ. Năm kiểm tra hiện tại xử lý leakage ở mức phân chia trực tiếp, nhưng chưa kiểm tra hết leakage do provenance và preprocessing.
+
+Năm kiểm tra hiện tại:
+1. Không group ở hai role.
+2. Không frame có box thuộc hai role.
+3. Không cluster bị chia.
+4. Không training frame nằm trong buffer.
+5. Mỗi group được chấm đúng một lần.
+Tôi đề xuất bổ sung:
+Mã	Kiểm tra thêm	Mục tiêu
+L06	Video provenance	Không có cùng nguồn video bị đổi tên/copy và lọt vào hai role
+L07	Exact duplicate image	Hash trùng không xuất hiện ở hai role
+L08	Near-duplicate cross-role	Phát hiện ảnh gần trùng bất thường giữa train/eval
+L09	Annotation lineage	Không có annotation từ evaluation được dùng trong train hoặc preprocessing
+L10	Preprocessing fit scope	Normalization, feature selection, data statistics chỉ fit trên training
+L11	Augmentation lineage	Không có ảnh augmentation từ evaluation xuất hiện trong training
+L12	Fold assignment integrity	Mỗi cluster thuộc đúng một fold, không thiếu hoặc lặp
+L13	Clean-frame provenance	Clean frames thuộc đúng block/role và không tạo temporal leakage
+L14	Model-selection access log	Evaluation fold không bị đọc để lựa chọn checkpoint hoặc threshold
+
+Điểm L14 đặc biệt quan trọng. Leakage không chỉ đến từ dữ liệu. Nó còn đến từ cách con người sử dụng kết quả đánh giá.
+
+Confidence: High.
+
+Q9. Điều gì có thể làm score optimistic hoặc unstable?
+Tôi thấy ít nhất 8 rủi ro:
+1. Cluster không đủ độc lập: các clusters trên cùng cable/session có thể tương quan.
+2. Cable 2 khác biệt mạnh: kết quả tổng thể có thể che giấu model yếu ở cable 2.
+3. Lớp hiếm: 15–17 groups không đủ để kết luận chắc chắn.
+4. Multi-label coupling: welded strand thường xuất hiện cùng lớp khác, nên số lượng group không thể hiểu như các ví dụ độc lập hoàn toàn.
+5. Unequal frame sampling: hai video step 1 làm số ảnh và box bị lệch về pass 03.
+6. Clean frames dễ hoặc không đại diện: nếu negative pool chỉ chứa những đoạn sạch dễ, FP rate sẽ lạc quan.
+7. Threshold selection bias: thử nhiều threshold trên cùng validation có thể làm điểm validation lạc quan.
+8. Repeated model selection: thử nhiều kiến trúc, checkpoint và preprocessing trên cùng k-fold sẽ dần overfit vào development evaluation.
+Tôi muốn bổ sung thêm một rủi ro:
+
+9. Annotation continuity không hoàn hảo: chỉ 6/494 group-video pairs có gaps, nhưng vẫn cần định nghĩa rõ một khung không có box là clean, hay là một khung mà defect không quan sát được. Hai trường hợp này không giống nhau.
+
+Đây có thể là nguồn FN hoặc FP sai lệch nếu gold không mô tả đúng vùng quan sát.
+
+Q10. Kế hoạch thử nghiệm hiện tại thiếu hoặc sai gì?
+Tôi đánh giá Step 1 tốt nhưng Step 2 cần thiết kế lại.
+Step 1 — label-only simulation
+Tôi đồng ý chạy CPU, không model. Nhưng không nên chỉ đo:
+- Groups/pairs per class.
+- CI half-width.
+- Boxes/clean frames lost.
+- Seed spread.
+- Leak checks.
+Nên thêm:
+- Cable distribution per fold.
+- Pass distribution per fold.
+- Multi-class co-occurrence distribution.
+- Cluster size distribution.
+- Clean frames per video block.
+- Number of clusters and groups per fold.
+- Số groups bị ảnh hưởng bởi buffer theo từng video.
+- KTC dự kiến theo đúng đơn vị bootstrap.
+Một điểm cần sửa: tiêu chí “seed-to-seed spread of per-class evaluation groups ≤ 2” không phải tiêu chí khoa học phổ quát. Nó có thể khiến thuật toán tối ưu theo số lượng mà bỏ qua cấu trúc. Hãy xem đây là tiêu chí kiểm soát độ biến động, không phải bằng chứng split tốt.
+Step 2 — leakage-size check
+Tôi không khuyến nghị chạy bốn cấu hình rồi chỉ nhìn score gap.
+
+Random frame và random group ignoring clusters là các đối chứng có chủ ý không an toàn. Chúng có thể cho thấy leakage, nhưng không nên dùng kết quả của chúng để chọn model hay công bố benchmark.
+
+Nếu chạy, phải:
+- Đánh dấu rõ diagnostic_only.
+- Không đưa các số này vào model comparison.
+- Không sử dụng chúng làm bằng chứng model tốt hơn.
+- Chỉ dùng để hiểu mức độ lạc quan do leakage.
+Đặc biệt, so sánh clusters với clusters + buffer cần cùng fold assignments và cùng tập evaluation. Nếu buffer chỉ làm thay đổi training data, paired difference mới có ý nghĩa.
+Kế hoạch thay thế tôi đề xuất
+1. EXP-001A — Split design simulation
+   
+   Chạy B làm phương án chính, A và C làm đối chứng. Kiểm tra 20 seeds, group integrity, class distribution, cable/pass distribution và clean-frame assignment.
+2. EXP-001B — Buffer sensitivity
+   
+   So sánh no buffer với buffer theo extracted-image rank hoặc physical distance nếu metadata cho phép. Không dùng ±15 original frames.
+3. EXP-001C — Split robustness
+   
+   Một seed chính, một số seeds phụ. Đánh giá độ nhạy theo lớp/cable và độ ổn định của phân bổ.
+4. FID-001 freeze
+   
+   Khóa split manifest, seed, config, group mapping, clean-frame mapping, buffer policy và leak-check results.
+5. Model experiments
+   
+   Bắt đầu model training sau khi split được kiểm chứng.
+
+8. Một điểm tôi muốn bạn sửa ngay trong tài liệu
+Tài liệu ghi:
+Classes with < 30 groups are never used as a gate.
+
+Đây là quyết định của FID-000, nhưng FID-001 đang dùng điều kiện R2 là <10 groups ở evaluation side.
+
+Hai con số 10 và 30 đang phục vụ hai mục đích khác nhau:
+- 10: quy tắc đánh giá split của Hydro.
+- 30: quy tắc đủ dữ liệu để một lớp có thể tham gia gate trong FID-000.
+Không nên để người đọc hiểu rằng có 10 groups là đủ nghiệm thu lớp. Hãy ghi rõ đây là hai ngưỡng có chức năng khác nhau, và cả hai cần được đánh giá lại bằng precision của KTC, không phải coi là quy luật phổ quát.
+Pasted markdown.md
+9. Tóm tắt quyết định đề xuất
+Câu hỏi	Khuyến nghị
+Q1 Holdout	B, không giữ Hydro holdout riêng
+Q2 Split unit	114 shared-frame clusters, kèm sensitivity theo cable/session
+Q3 Buffer	Tạm bỏ; kiểm tra lại bằng đơn vị chuẩn hóa
+Q4 Clean frames	Contiguous video blocks, không chỉ nearest group
+Q5 Calibration	Inner grouped split hoặc nested grouped validation
+Q6 Stratification	Group-class pairs, có group integrity; cable là tiêu chí phụ
+Q7 Seeds	Một split chính + repeated seeds để sensitivity
+Q8 Leak checks	Bổ sung provenance, duplicate, preprocessing, augmentation và model-selection access
+Q9 Risks	Phụ thuộc cable/session, rare classes, sampling imbalance, threshold bias, clean negatives
+Q10 Plan	Tách split simulation, buffer sensitivity và split robustness
+
+10. Nguồn tham khảo và độ tin cậy
+Các kết luận về số liệu 193 groups, 114 clusters, 18 videos, 3 cables, sampling step và các kết quả mô phỏng đều lấy từ tài liệu bạn gửi. Tôi không xem các số này là đã được xác minh độc lập.
+
+Các nguyên tắc phương pháp có thể đối chiếu với:
+- scikit-learn — GroupKFold: giữ groups không xuất hiện ở cả train và test.
+- scikit-learn — StratifiedGroupKFold: cố gắng bảo toàn tỷ lệ lớp trong khi giữ group integrity.
+- scikit-learn — Nested versus non-nested cross-validation: lý do cần tách model selection khỏi đánh giá.
+- scikit-learn — Cross-validation iterators: các cách chia và giới hạn của cross-validation.
+Độ tin cậy tổng thể: High đối với các lỗi đơn vị buffer và hạn chế của holdout 20%; Medium đối với lựa chọn B thay cho A, vì chưa có thực nghiệm model; Medium đối với clean-frame blocks và calibration strategy, vì cần xem metadata đầy đủ.
+
+Kết luận cuối: Tôi nghiêng về B, nhưng không muốn khóa FID-001 ngay hôm nay. Trước hết hãy chạy label-only simulation cho B, kiểm tra clean-frame blocks và đánh giá ảnh hưởng của cable/session. Khi ba vấn đề này được giải quyết, chúng ta mới có cơ sở để khóa split manifest.
+
+Một nguyên tắc phải giữ xuyên suốt: split không được tối ưu để tạo ra điểm số đẹp; split phải bảo vệ được tính trung thực của điểm số.

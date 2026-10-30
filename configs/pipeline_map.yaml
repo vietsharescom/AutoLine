@@ -117,16 +117,18 @@ thu_tu:
   - {n: 13, ma: EXP-007, epic: E8, viec: "giữ / bỏ trên phần chấm k-fold", can_truoc: "FID-011"}
   - {n: 14, ma: FID-012, epic: E9, viec: "pipeline một lệnh", can_truoc: "E8"}
   - {n: 14, ma: EXP-008, epic: E9, viec: "holdout chạy một lần", can_truoc: "FID-012"}
-ke_hoach_ngay: "2026-10-29"  # v0.2 (QĐ 17 — Claude quyết kỹ thuật theo phản biện linevue.md + GPT.md, ALN-RPT-004 v0.2; lý do ở CHANGELOG — K7): + FID-000 · + CV · N1 / N2 lên sớm, song song A3 / A4 · lát mỏng EXP-004 · + EXP-009 lớp mới · FID-004 / EXP-002 → P3 · A2 xong (nguồn ngoài tuỳ chọn) · QĐ 19 Andy + Claude quyết gộp train
+ke_hoach_ngay: "2026-10-30"  # v0.3 (30/10 — Andy Tin #151 / #159 / #161–#165): F0 thêm bước tư vấn chia gold (CONS-009 → CONS-010 → EXP-012 đề xuất → FID-001 v0.2) · + S0 sổ cái + bảng dataset Excel (xong) · pipeline.html chuyển sang Andy_Note/Main reports. v0.2 (QĐ 17 — Claude quyết kỹ thuật theo phản biện linevue.md + GPT.md, ALN-RPT-004 v0.2; lý do ở CHANGELOG — K7): + FID-000 · + CV · N1 / N2 lên sớm, song song A3 / A4 · lát mỏng EXP-004 · + EXP-009 lớp mới · FID-004 / EXP-002 → P3 · A2 xong (nguồn ngoài tuỳ chọn) · QĐ 19 Andy + Claude quyết gộp train
 ke_hoach:
   - {id: A1, viec: "Nhận bàn giao LVL (QĐ 174): kiểm chỉ đọc → sửa lệch → commit đầu (PA-002, xong 0fd34f0) → kéo kế hoạch (Y-04) → Andy duyệt SRS / AIMS / kiến trúc (PA-001 — QĐ 16: SRS v2.0 · AIMS v2.0 · kiến trúc v1.0 APPROVED)", trang_thai: xong, ai: "Claude ALN, Andy quyết",
      tiep_theo: "XONG 2026-10-29: commit 0fd34f0 + kế hoạch 8fe18e7 + PA-001 APPROVED (QĐ 16)"}
   - {id: A2, viec: "Nhập dữ liệu bắt buộc: Hydro · LineVue ảnh · DS-005 / 006 · OVERHEAT_CERT (H) · SAM 3 · baseline A", trang_thai: xong, ai: "Claude, Andy duyệt",
      tiep_theo: "XONG 29/10 (ALN-DS-001…006, sha256 đủ, data_table 0 biến động). Nguồn ngoài DS-003 / 004 / Wire Rope / DS-007 = TUỲ CHỌN — chỉ tải khi FID-011 (e) cần (Andy duyệt tải)", buoc: [a_data]}
+  - {id: S0, viec: "Hồ sơ sống cho Andy: bảng dataset Excel tự cập nhật (data/DATASET_TABLE.xlsx — AIMS §13.2 D5) + sổ cái duy nhất toàn dự án (Andy_Note/Main reports/SO_CAI_AUTOLINE.md + Daily Reports.docx + pipeline.html — AIMS §11d)", trang_thai: xong, ai: "Claude, Andy yêu cầu",
+     tiep_theo: "XONG 2026-10-30 (Tin #159 / #161–#165): Excel 9 sheet tự sinh cùng data_table.py; sổ cái mỗi mục ≥ 1 biểu đồ; cuối phiên hỏi Andy, không thì Claude tự ghi (§11d L7)"}
   - {id: CV, viec: "Dựng CVAT riêng AutoLine (QĐ 13): org AUTOLINE + biến ALN_CVAT_* (PA-010)", trang_thai: xong, ai: "Andy",
      tiep_theo: "XONG 2026-10-29: org AUTOLINE (tách org linevue), đăng nhập ĐẠT — Claude kiểm V0"}
   - {id: F0, viec: "Viết + duyệt FID đặc tả trước code: FID-000 thước đo → FID-001 chia gold Hydro → FID-003 chuẩn hoá + thu gọn khung → FID-002 bộ kiểm LineVue → FID-007 bộ lớp; FID-004 / 011 (P3)", trang_thai: tiep, ai: "Claude → Andy duyệt",
-     tiep_theo: "PA-001 xong (QĐ 16) → EXP-000 EDA-0 trước (PL-E.6: đơn vị độc lập = cụm anomaly, không phải ảnh) → FID-000; gộp train do Andy + Claude quyết (QĐ 19 — không hỏi James); `other` đã chốt: bỏ (QĐ 18)", buoc: [a_gold, a_frames, a_pipeline]}
+     tiep_theo: "XONG: EXP-000 · EXP-010 · FID-000 v0.4 APPROVED (QĐ 23). ĐANG — FID-001 chia gold Hydro (Andy Tin #151 'quan trọng nhất'): phiếu CONS-009 đã có 3 trả lời (Copilot / Grok / GPT — 3 / 3 phản đối holdout 20 %) → [chờ Andy] lưu nguyên văn + tổng hợp CONS-010 · xem lại QĐ 22 B2 · duyệt README EXP-012 mô phỏng chia (CPU) · đề nghị a–f ALN-REF-010 (a = phân tầng theo mức) → FID-001 v0.2 → code split + test → tệp khoá. Sau đó FID-007 bộ lớp → FID-002 bộ kiểm LineVue (song song, QĐ 22 B3) → FID-003", buoc: [a_gold, a_frames, a_pipeline]}
   - {id: A3, viec: "Chép code theo NHU CẦU của FID / EXP kế tiếp (danh mục PL-A — SO_KE_THUA §A3): 3a hình học / chấm điểm / manifest trước, 3b khi chạy chia gold",
      trang_thai: sau, ai: Claude, tiep_theo: "song song F0 + Andy vẽ; mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè", buoc: [a_good]}
   - {id: A4, viec: "autoline.project.yaml: 7 nhãn gốc Hydro (không other — QĐ 18), mô tả / mức theo bảng S1 (ALN-REF-007)", trang_thai: sau, ai: Claude,

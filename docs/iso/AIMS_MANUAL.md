@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.3 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.8 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -20,7 +20,13 @@
 # v2.4  2026-10-29  QĐ 20 (Andy tin #107 — source/20261029_andy_aln_qd20_phieu_cons_request_du_noi_dung.md): §12 C2 phiếu yêu cầu tư vấn bắt buộc 6 phần
 #                   + §3 ③ luồng phiếu CONS → EXP (cần thử nghiệm) / FID (không cần). Quyết định của Andy, không cần duyệt lại.
 # v2.5  2026-10-29  QĐ 23 (Andy tin #145 duyệt FID-000 v0.4): §13.1 E11-3 số chính = ghép 1–1 IoU 0,5; IoU 0,75 + ghép tâm = chẩn đoán (hết mâu thuẫn với bảng E10).
-# Trạng thái: **APPROVED v2.5** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.6  2026-10-30  Andy Tin #159 (source/20261030_andy_aln_dataset_xlsx_trong_data.md): §13.2 D5 + §6 — thêm **`data/DATASET_TABLE.xlsx`** (bảng Excel dataset duy nhất,
+#                   chép từ ALN-RPT-003 v0.3, sinh bằng `scripts/dataset_xlsx.py`) cùng lượt với `DATASET_TABLE.md`; `--check` báo Excel cũ. Lệnh của Andy, không cần duyệt lại.
+# v2.7  2026-10-30  Andy Tin #161 (source/20261030_andy_aln_so_cai_du_an.md): **§11d sổ cái dự án** `Andy_Note/Main reports/SO_CAI_AUTOLINE.md` — mục `SC-YYYYMMDD-NN`,
+#                   hình theo thư mục `figs/<mã mục>_<TÊN>/`, ghi cùng lượt khi có sự kiện chính, `end` kiểm, `check_docs` kiểm link; §6 đăng ký. Lệnh của Andy, không cần duyệt lại.
+# v2.8  2026-10-30  Andy Tin #163 / #164 (source/20261030_andy_aln_so_cai_cuoi_phien.md): §11d — gộp 1 sổ duy nhất toàn dự án + bản Word `Daily Reports.docx` sinh từ sổ;
+#                   mỗi mục ≥ 1 hình (ưu tiên biểu đồ, chú thích "Cách đọc" + link); L7 cuối phiên hỏi Andy chi tiết cần cập nhật, không có → Claude tự ghi. Lệnh của Andy, không cần duyệt lại.
+# Trạng thái: **APPROVED v2.8** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -112,7 +118,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `.gitignore` | giữ `data/ models/ runs/ _inbox/` ngoài git | §6 | Claude · khi thêm loại dữ liệu |
 | `requirements.txt` | thư viện chạy test (`pytest`, `pyyaml`) | §9 | Claude · khi thêm thư viện |
 | `pyproject.toml` | khai package `autoline` (src layout) + cấu hình pytest | SOFTWARE_ARCHITECTURE §4b | Claude · khi thêm package / phụ thuộc |
-| `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `pipeline.html` (tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
+| `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái — Andy Tin #165; tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
 | `docs/iso/SRS.md` · `SOFTWARE_ARCHITECTURE.md` · `AIMS_MANUAL.md` | tài liệu nền (§1) | README, CLAUDE.md | Claude sửa, Andy duyệt |
@@ -124,13 +130,14 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/datasets/` (+ `DS_TEMPLATE.md`) | thẻ dataset | INDEX, FID / EXP dùng dữ liệu | Claude · khi đưa dữ liệu vào |
 | `docs/records/references/` (+ `REF_TEMPLATE.md`, thư mục `ALN-REF-…/`) | tài liệu tham khảo; **bản chép hồ sơ LVL** (ALN-REF-001…006: tệp gốc nguyên byte trong `ALN-REF-NNN/`, kể cả bằng chứng dataset `ALN-REF-004/bang_chung/`) | INDEX (thẻ chủ đề), SO_KE_THUA mục C | Claude · khi Andy `lưu tham khảo` / xử lý inbox / chép từ LVL |
 | `configs/data_sources.yaml` | nguồn nhập từng bộ dữ liệu / model + sha256 tổng + `usage` + danh sách chưa nhập (LVL-RPT-040 §4b.3, SRS-DATA-008) — có từ 2026-10-29 (ALN-DS-001…006) | thẻ ALN-DS, §13.2 D1 / D2 | Claude · mỗi lần nhập nguồn (Andy duyệt) |
-| `scripts/data_table.py` · `tests/test_data_table.py` · `data/DATASET_TABLE.md` *(ngoài git, tự sinh)* | bảng kho dữ liệu luôn mới: đọc `data_sources.yaml` + manifest, so với đĩa, sinh bảng trong `data/`; `--check` ở `start` / `end` (D5) | `start` 5c, `end` 4c, ALN-RPT-003 | Claude · mỗi lần dữ liệu đổi (Andy tin #39) |
+| `scripts/data_table.py` · `scripts/dataset_xlsx.py` · `tests/test_data_table.py` · `data/DATASET_TABLE.md` + `data/DATASET_TABLE.xlsx` *(ngoài git, tự sinh — không sửa tay)* | bảng kho dữ liệu luôn mới: đọc `data_sources.yaml` + manifest, so với đĩa, sinh bảng `.md` + **bảng Excel dataset duy nhất** (chia dữ liệu theo mục đích, chép ALN-RPT-003 v0.3 — Andy Tin #159) trong `data/`; `--check` ở `start` / `end` báo biến động hoặc bảng `.md` / Excel cũ (D5) | `start` 5c, `end` 4c, ALN-RPT-003 | Claude · mỗi lần dữ liệu đổi (Andy tin #39) |
 | `docs/records/BAI_HOC_ALN.md` *(chưa có — tạo khi có bài học đầu)* | sổ bài học riêng AutoLine, mã `BH-ALN-NNN`; bài học LVL ở ALN-REF-008 (bản chép đóng băng, không sửa) | FID / EXP ô "Bài học áp dụng", §13.1 E11 | Claude · khi có sai sót / thí nghiệm cho bài học mới |
 | `docs/records/reports/` (thư mục `ALN-RPT-…/`) · `decisions/` · `meetings/` | RPT · DEC · MOM | INDEX, PROJECT_STATUS | Claude · khi phát sinh |
 | `docs/records/sent/` (+ `SENT_LOG.md`) | bản đã gửi ra ngoài, đóng băng | INDEX, RPT | Claude · cùng lượt Andy báo đã gửi; không sửa |
 | `docs/records/consultations/` (+ `CONS_TEMPLATE.md`, thư mục nguyên văn `ALN-CONS-NNN/`) | tư vấn kiểm chéo §12 | INDEX, ý được nhận ghi mã CONS ở SRS / FID / DEC | Claude · mỗi lượt tư vấn; nguyên văn không sửa |
 | `docs/records/source/` | **nguồn đầu vào duy nhất** (đề bài, slide, tài liệu khách, lời chủ dự án nguyên văn) — mọi yêu cầu / thiết kế chỉ dựa vào đây | [COPY_MANIFEST.md](../records/COPY_MANIFEST.md) (từng tệp + sha256) | không sửa; thêm nguồn → thêm dòng COPY_MANIFEST |
 | `docs/records/Andy_Note/` | ghi chú tay của Andy | §6 | Andy |
+| `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` + `figs/SC-*/` · `figs/NK-*/` + `Daily Reports.docx` *(Word sinh từ sổ)* + `scripts/` | **sổ cái duy nhất toàn dự án** — sự kiện chính + biểu đồ theo từng mục (§11d) | `end` 4d · Andy đọc bản Word | Claude · trong cùng lượt khi có sự kiện chính + cuối phiên (L7) |
 | `docs/records/COPY_MANIFEST.md` | danh sách nguồn đầu vào chép từ nơi khác | SRS phần đầu, README | Claude · khi chép thêm |
 | `docs/records/NAME_MAP.md` | sổ tên cũ → tên mới | §5, README | Claude · cùng commit mỗi lần đổi tên |
 | `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
@@ -271,7 +278,7 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 1. `python -m pytest tests -q` (gồm check_docs) — đỏ thì sửa hoặc ghi rõ vào WORKING_ON.
 2. `PROJECT_STATUS.md`: WORKING_ON (`(none)` nếu xong; còn dở → ghi rõ bước kế tiếp), TRẠNG THÁI, 3 việc tiếp, VIỆC MỞ (đóng việc xong + bằng chứng), thêm 1 dòng LỊCH SỬ.
 3. Viết `ALN-SES-YYYYMMDD-NN` (5 mục §4); phiên cuối ngày → thêm `ALN-DAY-YYYYMMDD`.
-4. CHANGELOG; `python scripts/check_docs.py --index`; `configs/pipeline_map.yaml` (EXP / FID mới, trạng thái bước, kế hoạch) → `python scripts/progress.py`.
+4. CHANGELOG; `python scripts/check_docs.py --index`; `configs/pipeline_map.yaml` (EXP / FID mới, trạng thái bước, kế hoạch) → `python scripts/progress.py`; sổ cái dự án có đủ mục cho sự kiện chính của phiên (§11d L1).
 5. Báo Andy: đã làm gì, tệp đổi, việc mở; hỏi commit / push (không tự làm).
 
 ### 11c. HAI MÁY — desktop (chính) / laptop, đồng bộ qua GitHub (áp dụng sau A7)
@@ -284,6 +291,18 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 | M4 Một máy một lúc | không sửa cùng lúc trên hai máy; đổi máy = `end` (push) ở máy cũ → `start` (pull) ở máy mới |
 | M5 Theo máy | **desktop:** mọi việc, gồm chạy model GPU, dữ liệu `data/`. **laptop** (không GPU NVIDIA — V0 LVL 2026-10-11): tài liệu, thử GPT qua API (chỉ dữ liệu được phép) |
 | M6 Ngoài git | `data/`, `models/`, `runs/` không lên GitHub → không tự sang máy kia; cần thì Andy chép tay, ghi trong thẻ DS. Hook dùng thư mục thật của repo, không dùng chữ `D:\…` trong tài liệu |
+
+### 11d. SỔ CÁI DỰ ÁN — sổ duy nhất, sự kiện chính kèm biểu đồ (Andy Tin #161 / #163 / #164, 2026-10-30)
+**Nơi lưu:** `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` — **sổ cái DUY NHẤT của toàn dự án** (LVL 09/10 → AutoLine), Andy đọc đầu tiên khi muốn biết dự án đã đi tới đâu. **Bản Word để đọc:** `Main reports/Daily Reports.docx`, sinh từ sổ bằng `python scripts/md_to_docx.py SO_CAI_AUTOLINE.md "Daily Reports.docx"` (chạy trong thư mục `Main reports`), không sửa tay. SES / DAY ghi theo phiên / ngày; sổ cái chỉ ghi **điểm nổi bật**; chi tiết nằm ở báo cáo gốc (link). Sổ LVL cũ `Daily Reports.md` đã gộp, chỉ tra cứu. [Nguồn 1](../records/source/20261030_andy_aln_so_cai_du_an.md) · [Nguồn 2](../records/source/20261030_andy_aln_so_cai_cuoi_phien.md)
+| Luật | Nội dung |
+|---|---|
+| L1 Khi nào ghi | **Trong cùng lượt** khi có sự kiện chính: QĐ mới · FID APPROVED · EXP DONE (ĐẠT / KHÔNG ĐẠT) · báo cáo RPT · tư vấn đã có trả lời · sai sót CA · đổi kế hoạch / dữ liệu lớn · mốc phase / epic. Cuối phiên làm theo L7 |
+| L2 Mã mục | `SC-YYYYMMDD-NN` (NN đếm trong ngày, từ 01), có neo `<a id="sc-yyyymmdd-nn">`; mục mới nhất **trên cùng** Phần B; thêm 1 dòng vào bảng dòng thời gian Phần A; cập nhật bảng tổng + biểu đồ hành trình Phần A khi trạng thái đổi |
+| L3 Nội dung mục | **Làm gì** (link hồ sơ gốc: EXP / FID / RPT / CONS / QĐ) · **Nổi bật** (số có mức V0–V3, quyết định, sai sót) · **Chờ Andy** (nếu có) · **Hình**. Viết ngắn, tiếng Việt |
+| L4 Hình | **Mỗi mục có ít nhất 1 hình**, ưu tiên **biểu đồ số liệu** (dễ hình dung nhất), đặt ngay sau ý nó minh hoạ; chú thích `> **Hình — …** **Cách đọc:** …` (nhìn vào đâu, rút ra gì) + link báo cáo nguồn. Thư mục **`figs/<mã mục>_<TÊN_NGẮN>/`**; dòng đầu mục `Hình:` + link thư mục. Ưu tiên chép **nguyên byte** hình gốc (EXP / RPT `figs/`, không di chuyển bản gốc); không có hình gốc → **vẽ biểu đồ từ số liệu thật** của mục, script lưu ở `Main reports/scripts/`. Phần C liệt kê thư mục + gốc. Ảnh Hydro ghi nguồn (CC BY-NC-SA 4.0); ảnh khách LineVue chỉ nội bộ |
+| L5 Không sửa mục cũ | Sai → đính chính ở mục mới (ghi mã mục bị sửa) |
+| L6 Máy kiểm | `check_docs` báo vi phạm khi: thư mục `figs/SC-*` không được sổ cái nhắc tới · link hình / thư mục trong sổ cái hỏng · mục `SC-…` thiếu dòng `Hình:` hoặc **không có hình nhúng nào** |
+| L7 Cuối phiên (`end` 4d) | Claude **hỏi Andy**: "Phiên này cần cập nhật chi tiết gì vào sổ cái?" — kèm danh sách sự kiện chính của phiên mà Claude định ghi. Andy nêu → ghi theo ý Andy. Andy không nêu / "không" / không trả lời → **Claude tự ghi theo L1–L4**: mỗi sự kiện chính một mục, điểm nổi bật + biểu đồ / hình minh hoạ + chú thích "Cách đọc" + link tham khảo. Sau đó sinh lại `Daily Reports.docx` (Word đang mở → báo Andy đóng rồi chạy lại); `check_docs` 0 vi phạm |
 
 ## 12. TƯ VẤN KIỂM CHÉO (AI khác / dev) — ít hồ sơ, kiểm chéo thật
 **Hình thức:** mỗi lượt = **1 tệp chính** `docs/records/consultations/ALN-CONS-NNN_YYYYMMDD_TEN.md` (mẫu `CONS_TEMPLATE.md`) + **1 thư mục nguyên văn**
@@ -356,7 +375,7 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 | D2 Manifest có `usage` | Mỗi bộ có manifest sha256 từng tệp + trường **`usage`** (danh sách giá trị: `define_class` · `gold` · `train_candidate` · `eval_only` · `reference`) — quyền đọc ≠ quyền train. **Đây là tên chuẩn duy nhất:** lệnh train chỉ nhận bộ có `usage` chứa `train_candidate` và **không** chứa `gold` (SOFTWARE_ARCHITECTURE §3 luật 2); không dùng cách gọi khác (vd `usage.train`) |
 | D3 Gộp train có điều kiện | **QĐ 4 (2026-10-29):** được gộp Hydro + LineVue + dataset ngoài để train model nền — lệch có chủ đích slide SL1 "Client data is never pooled" (SRS-DATA-013, thay DATA-009). README EXP train gộp ghi đủ điều kiện (a)–(f): nguồn Hydro-Québec · licence + `usage: train_candidate` từng bộ · DS-007 khi có dữ liệu (quyền QĐ 8) · LineVue **vẽ mới** theo Hydro (QĐ 10) · không gold · dataset ngoài đã chuẩn hoá. Model có Hydro giao được Kinectrics và khách khác (QĐ 161, QĐ 3, QĐ 8) |
 | D4 Ngoại lệ LineVue | **QĐ 36 → QĐ 171:** dữ liệu LineVue được dùng train / dev / test, được gửi dịch vụ AI ngoài, được lên GitHub (quyền). Ảnh LineVue **ở `data/`, ngoài git** (#533) — chỉ commit thẻ DS + sha256; đưa ảnh vào git vẫn hỏi Andy trước |
-| D5 Kho luôn mới | Mỗi khi **thêm hoặc đổi dữ liệu** của một dự án (kéo task CVAT, tệp nhãn, split, tập bàn giao dưới `projects/<project_id>/data/`) → **trong cùng lượt** sinh lại bảng dữ liệu của dự án đó + cập nhật thẻ DS; đếm vết theo lớp lỗi, không lấy số box (từ LVL #1951, CA-068). **Đã có (2026-10-29, Andy tin #39):** `scripts/data_table.py` — đọc `configs/data_sources.yaml` + `manifest_sha256.json`, so đĩa (thiếu / thừa / đổi cỡ; `--deep` sha256), sinh **`data/DATASET_TABLE.md`**; `--check` báo biến động / bảng cũ ở `start` 5c + `end` 4c (ALN-REF-008 BH-D7, N6). Không đặt trong pytest vì dữ liệu ngoài git (máy không có dữ liệu → "không có trên máy", không lỗi). Đếm vết theo lớp vào bảng: thêm khi có nhãn AutoLine (FID a / b). `run_exp.py` hiện ghi `git_commit` / `git_dirty` nhưng **ghi đè** `RUN_INFO.json` / `runs/<mã>/` và không chặn code bẩn → sửa ở A3 (BH-P4, N7) |
+| D5 Kho luôn mới | Mỗi khi **thêm hoặc đổi dữ liệu** của một dự án (kéo task CVAT, tệp nhãn, split, tập bàn giao dưới `projects/<project_id>/data/`) → **trong cùng lượt** sinh lại bảng dữ liệu của dự án đó + cập nhật thẻ DS; đếm vết theo lớp lỗi, không lấy số box (từ LVL #1951, CA-068). **Đã có (2026-10-29, Andy tin #39):** `scripts/data_table.py` — đọc `configs/data_sources.yaml` + `manifest_sha256.json`, so đĩa (thiếu / thừa / đổi cỡ; `--deep` sha256), sinh **`data/DATASET_TABLE.md`**; `--check` báo biến động / bảng cũ ở `start` 5c + `end` 4c (ALN-REF-008 BH-D7, N6). **Thêm 2026-10-30 (Andy Tin #159, chép cách LVL `LINEVUE_DATA_TABLE.xlsx`):** cùng lượt sinh **`data/DATASET_TABLE.xlsx`** = bảng Excel dataset duy nhất (9 sheet chia dữ liệu theo mục đích, chép ALN-RPT-003 v0.3) bằng `scripts/dataset_xlsx.py`; sheet 2 lấy số tệp / GB / trạng thái kho trực tiếp từ manifest; ô `0_Tong_quan!B3` = sha256 kho → `--check` báo **Excel cũ** khi lệch kho hoặc khi kết quả EXP-010 / script / `data_sources.yaml` mới hơn tệp. Bộ mới trong `data_sources.yaml` tự hiện ở sheet 2 với trạng thái "CHỜ ANDY"; khi đổi mục đích / vai trò (FID-001 / FID-002 chốt) → sửa dòng trong `dataset_xlsx.py` rồi chạy lại. Tệp đang mở trong Excel → lệnh báo lỗi, đóng tệp rồi chạy lại. Không đặt trong pytest vì dữ liệu ngoài git (máy không có dữ liệu → "không có trên máy", không lỗi). Đếm vết theo lớp vào bảng: thêm khi có nhãn AutoLine (FID a / b). `run_exp.py` hiện ghi `git_commit` / `git_dirty` nhưng **ghi đè** `RUN_INFO.json` / `runs/<mã>/` và không chặn code bẩn → sửa ở A3 (BH-P4, N7) |
 
 ### 13.3 Tài liệu tham khảo + cửa vào duy nhất
 - **Cửa vào:** Andy thả **mọi thứ** (ảnh, dataset, PDF, trang web, ảnh chụp màn hình, trả lời AI) vào `_inbox/` (ngoài git) — hoặc dán vào chat + `lưu tham khảo: <chủ đề>`.

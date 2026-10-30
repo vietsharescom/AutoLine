@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Bang kho du lieu luon moi (AIMS_MANUAL §13.2 D5 · ALN-REF-008 BH-D7 · Andy tin #39): doc configs/data_sources.yaml
-+ manifest_sha256.json cua tung nguon, SO VOI DIA (thieu / thua / doi co; --deep: sha256) -> SINH data/DATASET_TABLE.md (ngoai git).
++ manifest_sha256.json cua tung nguon, SO VOI DIA (thieu / thua / doi co; --deep: sha256) -> SINH data/DATASET_TABLE.md
++ data/DATASET_TABLE.xlsx (bang Excel dataset duy nhat = ban chep ALN-RPT-003 "chia du lieu theo muc dich", sinh bang scripts/dataset_xlsx.py
+  cung luot; Andy tin #159; ngoai git). --check bao ca Excel cu (sha256 kho lech hoac dau vao EXP-010 / script moi hon).
   python scripts/data_table.py            # kiem + sinh lai bang (in bien dong neu co)
   python scripts/data_table.py --deep     # nhu tren + so sha256 tung tep (cham: ~14 GB)
   python scripts/data_table.py --check    # chi kiem: bien dong hoac bang cu -> ma thoat 1 (lenh `start` / `end` goi)
@@ -9,6 +11,8 @@ Khong co du lieu tren may (vd laptop, AIMS §11c M6) -> bao 'khong co tren may',
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -17,7 +21,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE_REL = Path("data") / "DATASET_TABLE.md"
+XLSX_REL = Path("data") / "DATASET_TABLE.xlsx"
 STAMP = "Sinh lúc:"
+XLSX_SHA_CELL = ("0_Tong_quan", "B3")   # sha256 noi dung bang (bo dong thoi gian) -> --check so voi ban moi
+XLSX_INPUT_DIR = Path("experiments") / "ALN-EXP-010_20261029_GROUP_EDA" / "results"   # dau vao sheet 3-7
 
 
 def _sha(p: Path) -> str:
@@ -102,6 +109,37 @@ def body_without_stamp(text: str) -> str:
     return "\n".join(l for l in text.splitlines() if not l.startswith(STAMP)) + "\n"
 
 
+def body_sha(body: str) -> str:
+    return hashlib.sha256(body_without_stamp(body).encode("utf-8")).hexdigest()
+
+
+def write_xlsx(root: Path) -> int:
+    """Sinh data/DATASET_TABLE.xlsx bang scripts/dataset_xlsx.py (ban Excel duy nhat, chep tu ALN-RPT-003 — Andy tin #159)."""
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, str(root / "scripts" / "dataset_xlsx.py"), str(root / XLSX_REL)],
+                       capture_output=True, text=True, encoding="utf-8", env=env)
+    if r.returncode:
+        print((r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "LỖI dataset_xlsx.py")
+    return r.returncode
+
+
+def xlsx_stale(root: Path, body: str) -> bool:
+    """Excel cu khi: khong co · sha256 kho trong o 0_Tong_quan!B3 lech · dau vao (EXP-010 results, script) moi hon tep."""
+    x = root / XLSX_REL
+    if not x.exists():
+        return True
+    try:
+        from openpyxl import load_workbook
+        wb = load_workbook(x, read_only=True)
+        if wb[XLSX_SHA_CELL[0]][XLSX_SHA_CELL[1]].value != body_sha(body):
+            return True
+    except Exception:
+        return True
+    t0 = x.stat().st_mtime + 1
+    inputs = list((root / XLSX_INPUT_DIR).glob("*")) + [root / "scripts" / "dataset_xlsx.py", root / "configs" / "data_sources.yaml"]
+    return any(p.exists() and p.stat().st_mtime > t0 for p in inputs)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -113,17 +151,24 @@ def main(argv=None) -> int:
     table = ROOT / TABLE_REL
     if a.check:
         stale = not table.exists() or body_without_stamp(table.read_text(encoding="utf-8")) != body_without_stamp(body)
+        stale_x = xlsx_stale(ROOT, body)
         for b in bad:
             print("BIẾN ĐỘNG:", b)
-        if stale and (ROOT / "data").exists():
-            print("BẢNG CŨ: chạy `python scripts/data_table.py` để sinh lại", TABLE_REL.as_posix())
+        if (ROOT / "data").exists():
+            for s, rel in ((stale, TABLE_REL), (stale_x, XLSX_REL)):
+                if s:
+                    print("BẢNG CŨ: chạy `python scripts/data_table.py` để sinh lại", rel.as_posix())
+        stale = stale or stale_x
         print(f"data_table: {len(bad)} biến động" + (" · bảng cũ" if stale else ""))
         return 1 if bad or (stale and (ROOT / "data").exists()) else 0
     if (ROOT / "data").exists():
-        table.write_text(body.replace("\n\n## Dataset", f"\n{STAMP} {datetime.now().isoformat(timespec='seconds')}\n\n## Dataset", 1), encoding="utf-8")
+        stamp = datetime.now().isoformat(timespec="seconds")
+        table.write_text(body.replace("\n\n## Dataset", f"\n{STAMP} {stamp}\n\n## Dataset", 1), encoding="utf-8")
+        if write_xlsx(ROOT):
+            return 1
     for b in bad:
         print("BIẾN ĐỘNG:", b)
-    print(f"data_table: {len(bad)} biến động — đã sinh {TABLE_REL.as_posix()}")
+    print(f"data_table: {len(bad)} biến động — đã sinh {TABLE_REL.as_posix()} + {XLSX_REL.as_posix()}")
     return 1 if bad else 0
 
 

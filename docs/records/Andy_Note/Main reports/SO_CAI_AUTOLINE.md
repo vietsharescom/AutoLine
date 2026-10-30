@@ -1,0 +1,508 @@
+# SỔ CÁI AUTOLINE — sổ cái chính toàn dự án (LVL 09/10 → AutoLine 28/10 → nay)
+Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (Andy Tin #161; gộp sổ LVL Tin #164) | Luật ghi: [AIMS_MANUAL §11d](../../../iso/AIMS_MANUAL.md)
+**Đây là sổ cái DUY NHẤT của dự án** (Andy Tin #164 "gom chung 1 sổ"). Bản Word để đọc: [Daily Reports.docx](Daily%20Reports.docx), sinh từ tệp này bằng `python scripts/md_to_docx.py SO_CAI_AUTOLINE.md "Daily Reports.docx"`. Không sửa tay bản Word. Trang tiến độ Phase → Epic → Cổng (tự sinh mỗi lần mở phiên): [pipeline.html](pipeline.html).
+**Cấu trúc:** Phần A = toàn dự án (bảng tổng + hành trình) · Phần B = sự kiện AutoLine, mã **`SC-YYYYMMDD-NN`**, mới nhất trên cùng · Phần B2 = giai đoạn LVL 09/10 → 29/10 (ghi bù từ sổ LVL, V1) · Phần C = danh mục thư mục hình. **Mỗi mục có ít nhất 1 hình / biểu đồ** trong thư mục `figs/<mã mục>_<TÊN>/`, chú thích **"Cách đọc"** + link báo cáo nguồn. Không sửa mục cũ; sai thì ghi đính chính ở mục mới. Số liệu ghi mức **V0** (đo trực tiếp) · **V1** (đọc hồ sơ / lời người) · **V2** (suy ra) · **V3** (đề xuất / ước).
+**Nguồn ghi bù:** [PROJECT_STATUS](../../../../PROJECT_STATUS.md) · biên bản [ALN-SES-20261029-01](../../sessions/2026-10/ALN-SES-20261029-01.md) / [-02](../../sessions/2026-10/ALN-SES-20261029-02.md) · [ALN-DAY-20261029](../../daily/2026-10/ALN-DAY-20261029.md) · `git log` · README EXP / RPT · sổ LVL `Daily Reports.md` (Claude LVL, 2026-10-30). Hình chép **nguyên byte** từ hồ sơ gốc (sha khớp, V0); bản gốc giữ nguyên.
+**Nguồn ảnh:** CableInspect-AD © Hydro-Québec (CC BY-NC-SA 4.0). Ảnh LineVue là dữ liệu khách — chỉ dùng nội bộ.
+---
+
+## Phần A — Tổng dự án (cập nhật: 2026-10-30)
+| Mục | Trạng thái | Nguồn |
+|---|---|---|
+| Đề bài | 3 slide James 09/10: cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → vòng gán nhãn 2 stage với model pre-label riêng dự án → Phase 1 | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
+| Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec, 7 lớp** (QĐ 2 / 18) | [CLAUDE.md](../../../../CLAUDE.md) |
+| Tài liệu hệ thống | SRS v3.1 · AIMS v2.6 · kiến trúc v1.1 — **APPROVED** (QĐ 16) | `docs/iso/` |
+| Kế hoạch | P0 **QUA** (E0 4/4 · E1 4/4) · đang ở **E2 "Thước đo + gold"** | [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) · `python scripts/progress.py --plan` |
+| Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
+| Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
+| LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · **chưa có nhãn chuẩn mới** (QĐ 10 / 12) | EXP-000 / EXP-010 (V0) |
+| Đang chờ quyết | cách chia gold Hydro (FID-001 v0.1 DRAFT; CONS-009 có 3 trả lời) · QĐ 22 B2 holdout · EXP-012 · đề nghị a–f (ALN-REF-010) | PROJECT_STATUS hàng đợi |
+| Git | HEAD `a96b835` (2026-10-29); **chưa push lần nào**; nhiều tệp chưa commit từ 30/10 | `git log` (V0) |
+
+### Hành trình toàn dự án (chặng LVL → AutoLine; chi tiết LVL ở Phần B2, AutoLine ở Phần B)
+| Chặng | Ngày | Điểm chính |
+|---|---|---|
+| 0. Đề bài | 09/10 | 3 slide James (cold start lớp mới → Stage 1 / Stage 2 → pipeline Phase 1) |
+| 1. Dựng nền | 10–11/10 | repo + bộ ISO tinh gọn (SRS, kiến trúc, AIMS), hook + check_docs; 6 FID APPROVED; zero-shot Qwen 2B trên Hydro F1 0,31 vs GPT 0,74 |
+| 2. Thử từng khâu trên Hydro | 12–17/10 | Qwen box / point → SAM 3; Stage 2 RF-DETR train lại F1 0,64–0,66 ≫ zero-shot Qwen 0,07–0,09; đường học 200 ảnh / lớp |
+| 3. Chuyển sang LineVue | 17–20/10 | bộ sạch LineVue 2.230 ảnh; Gold LineVue v1 (50 ảnh); pipeline chạy thông suốt thật; **nháp Qwen zero-shot F1 ≈ 0,01 → Phase 1B KHÔNG ĐẠT** |
+| 4. Dừng Qwen, tìm nguồn nháp | 21–24/10 | Qwen 13 cấu hình F1 ≤ 0,19 → dừng tối ưu Qwen (QĐ 94); GPT S2 0,44; gold v1 thiếu vết + thiên lệch → GT3 vẽ mù: nháp chỉ tìm 21–28 % vết |
+| 5. RF-DETR thành nguồn nháp chính | 25–27/10 | RF-DETR ô dải cáp R@10 0,52 (PROVISIONAL_WINNER); pipeline FID-019 9 / 9 bước code; nháp vẫn chưa tốt (~4 FP / ảnh) |
+| 6. Chuẩn Hydro + đóng băng | 28/10 | 7 lớp Hydro + `other` (QĐ 164); nhãn LineVue v1.5 tự vẽ "sai chuẩn" → **đóng băng LVL**, chuyển sang AutoLine (QĐ 170) |
+| 7. Bàn giao + giám sát AutoLine | 29–30/10 | rà A–I tài liệu AutoLine; QĐ 174 / 176 (LVL chỉ đọc); phản biện kế hoạch, dataset, EDA, chia gold, rò dữ liệu |
+
+
+> **Hình — Hành trình toàn dự án 09/10 → 30/10** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** mỗi thanh là một chặng, chữ bên phải là kết quả chính. Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
+
+![hanh_trinh](figs/NK-TONG_QUAN_DU_AN/hanh_trinh_du_an.png)
+
+### Dòng thời gian AutoLine (chi tiết ở Phần B)
+| Ngày | Mục | Điểm chính |
+|---|---|---|
+| 28/10 | [SC-20261028-01](#sc-20261028-01) | LVL đóng băng → khởi động AutoLine, dựng repo A1 |
+| 29/10 | [SC-20261029-01](#sc-20261029-01) | nhận bàn giao (QĐ 174), chốt chuẩn Hydro, tài liệu hệ thống APPROVED |
+| 29/10 | [SC-20261029-02](#sc-20261029-02) | nhập 9 bộ dữ liệu, kế hoạch epic, **P0 QUA** |
+| 29/10 | [SC-20261029-03](#sc-20261029-03) | EXP-000 EDA-0 **ĐẠT** |
+| 29/10 | [SC-20261029-04](#sc-20261029-04) | EXP-010 theo nhóm vết **ĐẠT**: 114 cụm, cáp 2 khác, 5-fold theo cụm |
+| 29/10 | [SC-20261029-05](#sc-20261029-05) | thước đo FID-000 v0.4 **APPROVED**, RPT-005, FID-001 nháp |
+| 30/10 | [SC-20261030-01](#sc-20261030-01) | phiếu tư vấn chia gold CONS-009 + 3 trả lời: 3 / 3 phản đối holdout 20 % |
+| 30/10 | [SC-20261030-02](#sc-20261030-02) | rò dữ liệu: chia ngẫu nhiên rò 99,9 %, theo cụm 0 % (ALN-REF-010) |
+| 30/10 | [SC-20261030-03](#sc-20261030-03) | bảng Excel dataset tự cập nhật + sổ cái này thành luật |
+| 30/10 | [SC-20261030-04](#sc-20261030-04) | gộp 1 sổ toàn dự án + biểu đồ mỗi ngày + luật cập nhật cuối phiên (AIMS §11d L7) |
+
+---
+
+## Phần B — Sự kiện (mới nhất ở trên)
+
+<a id="sc-20261030-04"></a>
+### SC-20261030-04 — Gộp một sổ cái toàn dự án, mỗi ngày một biểu đồ, luật cập nhật cuối phiên (Tin #162–#164)
+Hình: [figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/](figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/)
+**Làm gì**
+- Gộp sổ LVL (`Daily Reports.md`, 09/10 → 29/10) vào sổ này thành **một sổ duy nhất** (Phần B2). [Daily Reports.docx](Daily%20Reports.docx) = bản Word sinh từ sổ để Andy đọc.
+- 17 ngày LVL mỗi ngày gắn **một biểu đồ gốc** (LVL EXP / RPT) ngay sau "Nổi bật", chú thích "Cách đọc" + mã báo cáo nguồn. 4 mục AutoLine chưa có hình được bù (2 biểu đồ vẽ từ số liệu thật, 1 sơ đồ luồng, 1 hình gốc). Thêm biểu đồ **hành trình toàn dự án** (Phần A).
+- Luật **AIMS v2.8 §11d**: sổ duy nhất + bản Word · mỗi mục ≥ 1 hình (ưu tiên biểu đồ) · **L7 cuối phiên**: hỏi Andy cần cập nhật chi tiết gì; không có thì Claude tự ghi điểm nổi bật + biểu đồ + giải thích + link. `end` 4d · `check_docs` chặn mục không có hình.
+
+**Nổi bật**
+1. Sổ có 28 thư mục hình (10 SC + 18 NK, gồm hình tổng), 131 link, 0 hỏng (V0); `check_docs` 0 vi phạm, 36 test xanh.
+2. Nguồn: [source/20261030_andy_aln_so_cai_cuoi_phien.md](../../source/20261030_andy_aln_so_cai_cuoi_phien.md).
+
+**Hình**
+
+> **Hình — Hành trình toàn dự án 09/10 → 30/10** (V1 — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** mỗi thanh là một chặng, chữ bên phải là kết quả chính. Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = tiến bộ nhưng chưa đủ tốt · xanh dương = AutoLine theo chuẩn Hydro.
+
+![SC-20261030-04](figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/hanh_trinh_du_an.png)
+
+<a id="sc-20261030-03"></a>
+### SC-20261030-03 — Bảng Excel dataset tự cập nhật + sổ cái thành luật hệ thống (Tin #159, #161)
+Hình: [figs/SC-20261030-03_KHO_EXCEL_SO_CAI/](figs/SC-20261030-03_KHO_EXCEL_SO_CAI/)
+**Làm gì**
+- `data/DATASET_TABLE.xlsx` (ngoài git) là bảng Excel dataset duy nhất. Nội dung là bản chép bảng chia dữ liệu theo mục đích của ALN-RPT-003 v0.3 (9 sheet); sinh bằng `scripts/dataset_xlsx.py` cùng lượt với `python scripts/data_table.py`. Sheet 2 lấy số tệp / GB / trạng thái kho trực tiếp từ manifest.
+- `data_table.py --check` (lệnh `start` / `end`) báo **Excel cũ** khi lệch kho. Có thêm test canary; AIMS v2.6 §13.2 D5.
+- Mở sổ cái này + luật AIMS §11d + kiểm `check_docs` (mục có thư mục hình thì phải có link, link hình không hỏng).
+
+**Nổi bật**
+1. Excel kiểm trên bản sao bằng Excel: 70 công thức, 0 lỗi; 9 bộ khớp kho, tổng 32.617 tệp / 15,61 GB (V0).
+2. Cách làm chép từ LVL (`LINEVUE_DATA_TABLE.xlsx` + check báo đỏ khi bảng cũ), áp vào cơ chế D5 đã có của AutoLine.
+
+**Hình**
+
+> **Hình — Bảng dataset tự cập nhật** (vẽ từ luật AIMS §13.2 D5 — `scripts/so_cai_aln_figs.py`). **Cách đọc:** trái → phải: dữ liệu đổi → `data_table.py` so manifest với đĩa → sinh lại `DATASET_TABLE.md` + `.xlsx` → `start` / `end` chạy `--check`, báo đỏ khi có biến động hoặc Excel cũ.
+
+![SC-20261030-03](figs/SC-20261030-03_KHO_EXCEL_SO_CAI/luong_cap_nhat_dataset.png)
+
+<a id="sc-20261030-02"></a>
+### SC-20261030-02 — Rò dữ liệu khi chia Hydro: vì sao không chia 70/15/15; cụm chung khung (chat nhầm LVL #2320–#2333 → ALN-REF-010)
+Hình: [figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/)
+**Làm gì**
+- Andy hỏi nhầm vào phiên LVL sáng 30/10. Phiên LVL tổng hợp vào một tệp; AutoLine chép nguyên byte vào [ALN-REF-010](../../references/ALN-REF-010_20261030_CHAT_NHAM_LVL_CHIA_GOLD_RO_DU_LIEU.md) (+ hình + script). Lời Andy được lưu ở [source/20261030_andy_chat_nham_lvl_chia_gold_ro_du_lieu.md](../../source/20261030_andy_chat_nham_lvl_chia_gold_ro_du_lieu.md).
+- Phiên AutoLine **tự chạy lại** các số: tất cả khớp. Chạy lại `leak_sim.py` cho ra JSON trùng sha (V0).
+
+**Nổi bật**
+1. **Chia ngẫu nhiên theo ảnh: 99,9 % ảnh chấm có vết đã thấy ở train** → điểm cao giả. Chia theo vết vẫn rò 31,4 % (511 ảnh chứa ≥ 2 vết). **Chia theo cụm chung khung: 0 %**. Còn 22,5 % ảnh chấm có khung kề ±3 ở train → lý do có vùng đệm (V0, 20 lần chia, phần chấm 30 %).
+2. **8 nguồn rò L1–L8** (cùng vết khung kề · khác lượt · 2 mặt · khung dùng chung · khung kề khác cụm · cùng cáp · dải xanh · đọc holdout nhiều lần).
+3. Cột `cum_chung_khung` (EXP-010) là **mã cụm**, không phải số vết: Andy đọc nhầm 3 lần → đề nghị đổi tên cột (e).
+4. Mức (gradation) đổi theo lượt: cùng chỗ welded, A02 = partial, A03 = superficial → chấm theo **lớp**. 53 / 193 vết có ≥ 2 mức; 72 vết có mức nặng (complete / deep / extracted / important) (V0).
+5. C01_A03 / C01_B03 lấy mọi khung (bước 1); 16 video còn lại bước 3; khoảng hở lẻ C02_A01 (27) · C02_A03 (114) (V0).
+6. **Chờ Andy:** đề nghị a–f, trong đó (a) phân tầng theo mức khi chia.
+
+**Hình**
+
+> **Hình — H4 — Rò dữ liệu theo 3 cách chia (V0)**
+
+![H4](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H4_ro_theo_cach_chia.png)
+
+> **Hình — H2 — Khung dùng chung + chuỗi cụm mã 4**
+
+![H2](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H2_khung_dung_chung_cum4.png)
+
+> **Hình — H1 — C1:001_00: một vết, 2 lớp, mức khác nhau theo lượt**
+
+![H1](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H1_C1_001_00_muc.png)
+
+> **Hình — H6 — C1:001_00 qua các khung (A02) và ở lượt khác (A03 18 ≈ A02 27)**
+
+![H6](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H6_A02_vs_A03.png)
+
+> **Hình — H3b — Cùng chỗ welded, 2 lượt quay**
+
+![H3b](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H3b_cung_vet_khac_luot.png)
+
+> **Hình — H5 — Một vết C1:022_00 ở 3 lượt quay mặt B**
+
+![H5](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H5_mot_vet_ba_luot.png)
+
+Số của H4: [H4_leak_sim.json](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H4_leak_sim.json) · script: [ALN-REF-010/scripts/](../../references/ALN-REF-010/scripts/).
+
+<a id="sc-20261030-01"></a>
+### SC-20261030-01 — Chia gold Hydro: phiếu tư vấn CONS-009, 3 trả lời, bảng Excel chia theo mục đích (Tin #151–#156)
+Hình: [figs/SC-20261030-01_CHIA_GOLD_TU_VAN/](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/)
+**Làm gì**
+- Andy: "split dataset is the most important for autoline". Viết phiếu [ALN-CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md) (§1 tiếng Anh, Q1–Q10, phương án A / B / C / D).
+- Copilot, Grok và GPT trả lời (nguyên văn đang ở `Andy_Note/COPILOT.md`, `GROK.md`, `GPT.md`). Claude đánh giá từng bên và so sánh 3 nguồn trong chat.
+- Bảng Excel chia dữ liệu theo mục đích, 9 sheet (RPT-003 v0.3).
+
+**Nổi bật**
+1. **3 / 3 tư vấn phản đối holdout Hydro 20 %**: lớp hiếm chỉ còn 12–14 nhóm cho phát triển. 2 / 3 chọn **B (không holdout Hydro, 5-fold theo cụm trên cả 193 nhóm)**. Gold khách (LineVue) vẫn là holdout và cổng nghiệm thu.
+2. Lỗi các bên: ý OOF trên mọi fold của Grok là rò (không nhận). Lỗi của Claude: câu Q3 trong phiếu đặt dẫn dắt ("±15 khung gốc không nhất quán"), trong khi số khung gốc là nhất quán theo thời gian → đề nghị sửa phiếu v0.2.
+3. Đề xuất của GPT nên giữ: kiểm rò L06–L14 · tập hiệu chỉnh tách bên trong 4 fold train · một cách chia khoá + đo độ nhạy theo seed · khung sạch theo khối liền.
+4. **Chờ Andy:** lưu 3 nguyên văn + tổng hợp CONS-010 · xem lại QĐ 22 B2 · duyệt README EXP-012 (mô phỏng chia, CPU) → FID-001 v0.2.
+
+**Hình**
+
+> **Hình — Vì sao 3 / 3 tư vấn phản đối holdout 20 %** (EXP-010 `split_sensitivity.json`, V0 — `scripts/so_cai_aln_figs.py`). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp nếu chia B (5-fold, mỗi nhóm chấm 1 lần); cột đỏ = số nhóm rơi vào holdout 20 % (A). 6 / 7 lớp chỉ còn 3–7 nhóm, dưới vạch đỏ 10 → phía holdout không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md) · [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md).
+
+![SC-20261030-01](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/holdout_vs_kfold_theo_lop.png)
+
+<a id="sc-20261029-05"></a>
+### SC-20261029-05 — Thước đo FID-000 v0.4 APPROVED (hợp đồng chỉ số), RPT-005, FID-001 nháp, QĐ 20–23 (Tin #104–#146)
+Hình: [figs/SC-20261029-05_THUOC_DO_RPT005/](figs/SC-20261029-05_THUOC_DO_RPT005/)
+**Làm gì**
+- FID-000 qua 4 bản (v0.1 → v0.4) với 2 vòng phản biện GPT (CONS-006 phiếu "một thước", CONS-007 / 008 tổng hợp).
+- Chuẩn hoá tư vấn: phiếu 6 phần + báo cáo tổng hợp (**QĐ 20**, `check_docs` chặn từ CONS-005). Báo cáo + hình viết tiếng Anh (**QĐ 21**).
+- **QĐ 22** bổ sung E2: EXP-001 chỉ thu gọn khung LineVue · giữ holdout Hydro (chỉ số tổng) + 5-fold theo cụm · FID-002 song song · EXP-004 thêm nhánh model chỉ train Hydro.
+- [RPT-005](../../reports/ALN-RPT-005_20261029_EXPERIMENT_SUMMARY_NEXT_STEPS/README.md) (tiếng Anh): tổng hợp thí nghiệm, vì sao LineVue chưa đánh giá được, 9 việc tiếp.
+- [FID-001 v0.1 DRAFT](../../../features/ALN-FID-001_20261029_CHIA_GOLD_HYDRO.md): holdout 20 % cụm · 5-fold theo cụm · tập hiệu chỉnh = fold kế tiếp · vùng đệm ±15 · 5 kiểm rò.
+
+**Nổi bật**
+1. **QĐ 23 — FID-000 v0.4 APPROVED** dưới dạng hợp đồng chỉ số: một thước 4 tầng · 2 tầng đánh giá (kỹ thuật + giờ người S1-004) · cổng A nay / D sau · **Hydro không vào cổng** · IoU 0,5 là số chính · ngưỡng 0,50 / 0,50 / 0,30 + δ 0,03 vẫn **TẠM**.
+2. GPT bắt được 3 lỗi thật của v0.3 (2,33 · Coverage 2 nghĩa · bootstrap theo 193 nhóm thay vì 114 cụm). GPT sót S1-004 / S1-007 (Claude bổ sung).
+3. Commit bị chặn từ sau `a96b835` (PA-012).
+
+**Hình**
+
+> **Hình — LineVue — dòng thời gian khung theo video (RPT-005)**
+
+![lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png)
+
+> **Hình — LineVue — số ảnh / cụm theo video (RPT-005)**
+
+![lv_per_video](figs/SC-20261029-05_THUOC_DO_RPT005/lv_per_video.png)
+
+<a id="sc-20261029-04"></a>
+### SC-20261029-04 — EXP-010 EDA theo nhóm vết ĐẠT: 114 cụm chung khung, cáp 2 khác hẳn, 5-fold theo cụm (Tin #103–#127)
+Hình: [figs/SC-20261029-04_EXP010_NHOM_VET/](figs/SC-20261029-04_EXP010_NHOM_VET/)
+**Làm gì**
+- [EXP-010 v1.2 DONE ĐẠT](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md): S1–S8 (đủ mọi đề xuất GPT) + LineVue L1–L3; kiểm rò 9 / 9 PASS; báo cáo Word tiếng Anh.
+- **Sai sót CA-003:** Claude chạy khảo sát chia trước khi có README tiêu chí. Andy bắt được ("viết exp khảo sát phải có phương án trước khi làm") → viết EXP-010 README trước, công khai số đã thấy; luật mới: việc "khảo sát / phân tích / so sánh phương án" phải có README EXP trước khi chạy.
+
+**Nổi bật (V0)**
+1. Hydro: 193 nhóm → **114 cụm chung khung** (lớn nhất 9 nhóm, 74 nhóm đứng riêng). Holdout 20 % làm **6 / 7 lớp < 10 nhóm** ở phía chấm → luật R3 chọn **5-fold theo cụm**.
+2. Trong một lượt các khung gần giống nhau (SSIM căn chỉnh 0,66); giữa các lượt trông khác hẳn (0,33) — cáp xoay, vết đổi chỗ trên mặt cắt.
+3. **Cáp 2 khác hẳn:** độ nét trung vị C2 524, so với C1 6.547 / C3 12.525 → phải báo kết quả theo cáp.
+4. Thu gọn khung **F2 (2 khung / lượt): 924 khung (−65 %), vẫn phủ 100 % (nhóm, lớp)**.
+5. Lớp nhỏ: crushed 29 · long scratch 24 · welded 17 · bent 15 nhóm (< 30 → chưa đủ làm cổng, QĐ 11). Welded gần như luôn đi kèm lớp khác.
+6. LineVue: cụm trung vị 10 ảnh / 57 khung, cách nhau ~3.200 khung; 22 / 94 khoảng có ảnh good.
+
+**Hình**
+
+> **Hình — S1 — số lớp / nhóm**
+
+![S1](figs/SC-20261029-04_EXP010_NHOM_VET/s1_lop_moi_nhom.png)
+
+> **Hình — S2 — box / nhóm**
+
+![S2](figs/SC-20261029-04_EXP010_NHOM_VET/s2_box_moi_nhom.png)
+
+> **Hình — S3 — khung / lượt**
+
+![S3](figs/SC-20261029-04_EXP010_NHOM_VET/s3_khung_moi_luot.png)
+
+> **Hình — S4 — trong lượt và giữa lượt**
+
+![S4](figs/SC-20261029-04_EXP010_NHOM_VET/s4_trong_vs_giua_luot.png)
+
+> **Hình — S5 — nhóm theo lớp × cáp**
+
+![S5](figs/SC-20261029-04_EXP010_NHOM_VET/s5_nhom_theo_lop_cap.png)
+
+> **Hình — S7 — độ nhạy chia + vùng đệm**
+
+![S7](figs/SC-20261029-04_EXP010_NHOM_VET/s7_vung_dem.png)
+
+> **Hình — S8 — thu gọn khung F0 / F1 / F2**
+
+![S8](figs/SC-20261029-04_EXP010_NHOM_VET/s8_f0_f1_f2.png)
+
+> **Hình — Một vết C2:040_00 ở 3 lượt quay**
+
+![C2_040_00](figs/SC-20261029-04_EXP010_NHOM_VET/vi_du_C2_040_00_3_luot.png)
+
+> **Hình — LineVue — cụm và khoảng hở**
+
+![lv_cum](figs/SC-20261029-04_EXP010_NHOM_VET/lv_cum_va_khoang.png)
+
+<a id="sc-20261029-03"></a>
+### SC-20261029-03 — EXP-000 EDA-0 ĐẠT: hồ sơ dữ liệu Hydro + LineVue lần đầu (Tin #81–#102)
+Hình: [figs/SC-20261029-03_EXP000_EDA0/](figs/SC-20261029-03_EXP000_EDA0/)
+**Làm gì**
+- [EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md): README v0.2 theo góp ý PL-E.9 của LVL → APPROVED → chạy → **v1.0 DONE ĐẠT** (T1 12 / 12; ngưỡng cụm 30 khung; T5 INCONCLUSIVE). Bảng Excel khảo sát từng ảnh / box / vết (bo_sung).
+
+**Nổi bật (V0)**
+1. LineVue: 2.241 ảnh · 18 nhóm video · **107 cụm anomaly** (ngưỡng 30 khung).
+2. Hydro: 4.798 khung · 193 vết · 236 cặp · 3.864 box; **4 / 7 lớp < 30 vết**.
+3. Cỡ sợi (T5) **INCONCLUSIVE**: Hydro đo được 64 % ảnh, sợi trung vị 33 px (khớp khoảng LVL 36–38 ± 15 %); LineVue chỉ đo được 2,5 % vì tìm dải cáp bằng độ sáng không tin được trên nền cỏ / giá kim loại. QĐ 14 (tạm chuẩn hoá sợi ≈ 75 px) vẫn chờ FID-003 tự đo.
+4. LineVue: 11 bản trùng / 9 nhóm · 39 PNG mang đuôi .jpg · 5 video chỉ anomaly · 4 video chỉ good.
+
+**Hình**
+
+> **Hình — LineVue — cụm anomaly theo video**
+
+![lv](figs/SC-20261029-03_EXP000_EDA0/linevue_cum_theo_video.png)
+
+> **Hình — Hydro — số khung / vết**
+
+![hydro](figs/SC-20261029-03_EXP000_EDA0/hydro_khung_moi_vet.png)
+
+> **Hình — Cỡ sợi ước (V3)**
+
+![co_soi](figs/SC-20261029-03_EXP000_EDA0/co_soi.png)
+
+<a id="sc-20261029-02"></a>
+### SC-20261029-02 — Nhập 9 bộ dữ liệu, kế hoạch theo epic, tiến độ tự sinh: P0 QUA (Tin #14–#80)
+Hình: [figs/SC-20261029-02_NHAP_DU_LIEU_P0/](figs/SC-20261029-02_NHAP_DU_LIEU_P0/)
+**Làm gì**
+- A2: nhập **9 bộ 32.617 tệp / 15,61 GB** (ALN-DS-001…009) + SAM 3 + 2 checkpoint baseline A; sha256 từng tệp nguồn = đích (V0). `configs/data_sources.yaml` + `scripts/data_table.py` → `data/DATASET_TABLE.md`.
+- [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) kế hoạch 10 epic E0–E9. `pipeline_map.yaml` gồm phases / epics / 34 cổng; `progress.py` sinh RPT-001 + `pipeline.html`.
+- CVAT riêng org `AUTOLINE` (**QĐ 13**). Test 18 → 33.
+
+**Nổi bật**
+1. **P0 QUA** (E0 4/4 · E1 4/4).
+2. **Sai sót CA-001:** ghi "đã chứng minh R@10 0,08 → 0,49" nhưng đó là bản thử 45 ảnh → sửa; luật: mỗi số trích ghi mã EXP + lượt + dòng.
+3. **Sai sót CA-002:** ghi Wire Rope "không có trên máy" trong khi có 16.529 tệp ở `D:\Auto_Label` (tìm hẹp). Phiên LVL bắt được → nhập DS-007 / 008 / 009; luật: trước khi ghi "không có" phải liệt kê toàn bộ thư mục.
+4. Rủi ro: chưa push lần nào; có lúc 2 phiên AutoLine mở song song.
+
+**Hình**
+
+> **Hình — Kho dữ liệu AutoLine sau A2** (manifest, V0 — `scripts/so_cai_aln_figs.py`). **Cách đọc:** mỗi thanh là một bộ dữ liệu, dài theo số tệp; chữ bên phải = số tệp · GB. Xanh = dùng tham chiếu / train sau; xám = chỉ đánh giá lớp mới (không train). Hydro chiếm 12,98 / 15,61 GB. Chi tiết: [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · [ALN-RPT-003](../../reports/ALN-RPT-003_20261029_DANH_MUC_DATASET_KE_HOACH_SU_DUNG/README.md).
+
+![SC-20261029-02](figs/SC-20261029-02_NHAP_DU_LIEU_P0/kho_du_lieu.png)
+
+<a id="sc-20261029-01"></a>
+### SC-20261029-01 — Nhận bàn giao LVL (QĐ 174), chốt chuẩn Hydro, tài liệu hệ thống APPROVED (QĐ 2–19)
+Hình: [figs/SC-20261029-01_CHUAN_HYDRO_7_LOP/](figs/SC-20261029-01_CHUAN_HYDRO_7_LOP/)
+**Làm gì**
+- Phiên Claude LVL rà soát và sửa AutoLine (QĐ 172 / 173), rồi **QĐ 174: bàn giao, AutoLine tự làm**. Tự kiểm sẵn sàng ALN-RPT-002 v0.1 → v0.3.
+- Chép hồ sơ LVL làm tham khảo ALN-REF-001…009 (gồm bảng S1 Hydro nguyên văn + PDF bài báo, ALN-REF-007).
+- SRS v0.2 → v3.1 · AIMS v1.2 → v2.3 · kiến trúc v0.2 → v1.1.
+
+**Nổi bật — quyết định chính**
+1. **Chuẩn nhãn = chuyên gia Hydro**, 7 lớp gốc (QĐ 2, 9) · **bỏ `other`** (QĐ 18) · **chỉ Hydro làm chuẩn gold**, bỏ hết nhãn LineVue v1.5 (QĐ 10 / 12) — nhãn LineVue vẽ lại theo chuẩn Hydro.
+2. Được **gộp dữ liệu train model nền** có điều kiện SRS-DATA-013 (QĐ 4) · pipeline "C có điều kiện" (QĐ 5) · duyệt hết bản quyền (QĐ 8) · luật lớp ít vết < ~30 (QĐ 11).
+3. **QĐ 16 duyệt PA-001** — SRS / AIMS / kiến trúc APPROVED · **QĐ 17** Claude AutoLine = trưởng kỹ thuật, AI khác = tham vấn · **QĐ 19** Andy + Claude quyết kỹ thuật; Stage 0 lặp tới khi đạt.
+4. Chia gold = holdout trước + k-fold (QĐ 15) — về sau được xem lại (SC-20261029-04, SC-20261030-01).
+
+**Hình**
+
+> **Hình — 7 lớp chuẩn Hydro** (LVL-RPT-036 `fig3_lop_hydro.png`). **Cách đọc:** mỗi ô là một ví dụ box của chuyên gia Hydro theo lớp / mức — đây là chuẩn nhãn duy nhất của AutoLine (QĐ 2 / 9 / 10 / 18). Định nghĩa đầy đủ: [ALN-REF-007](../../references/ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md).
+
+![SC-20261029-01](figs/SC-20261029-01_CHUAN_HYDRO_7_LOP/fig3_lop_hydro.png)
+
+<a id="sc-20261028-01"></a>
+### SC-20261028-01 — Khởi động AutoLine: LVL đóng băng, dựng repo A1
+Hình: [figs/SC-20261028-01_KHOI_DONG_AUTOLINE/](figs/SC-20261028-01_KHOI_DONG_AUTOLINE/)
+**Làm gì**
+- Nhãn LineVue v1.5 bị đánh giá là vẽ "sai chuẩn" (mold, shadow) → **đóng băng LVL** (QĐ 170) và làm mới AutoLine, chép code chọn lọc theo giai đoạn.
+- A1 (QĐ 1): tạo repo từ `D:\ISO\ISO_lean_template` (18 test xanh ngay). Chép `source/` (3 slide James + lời Andy, sha256 khớp, COPY_MANIFEST). Viết SRS v0.1, kiến trúc v0.1, AIMS v1.1. Hook chặn ghi vào LVL / Auto_Label; `progress.py` + `pipeline_map.yaml`.
+
+**Nổi bật**
+1. Luật gốc: **mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`**; LVL + Auto_Label chỉ đọc.
+2. Ngày 28/10 không có biên bản phiên riêng; ghi bù từ lịch sử PROJECT_STATUS (V1).
+
+**Hình**
+
+> **Hình — Đề bài — 3 slide James (09/10)**
+
+![James](figs/SC-20261028-01_KHOI_DONG_AUTOLINE/all.jpg)
+
+---
+
+## Phần B2 — Giai đoạn LVL 09/10 → 29/10 (trước AutoLine; chép từ sổ LVL `Daily Reports.md`, V1)
+Mục LVL 30/10 không chép (trùng [SC-20261030-02](#sc-20261030-02)). Chi tiết từng ngày: báo cáo LVL ghi trong chú thích hình (`D:\LineVue_Label\…`, chỉ đọc).
+
+### LVL 2026-10-29 — Phản biện kế hoạch + dataset AutoLine, EDA LineVue, QĐ 176 (LVL #2305–#2319)
+**Làm gì**
+- Phản biện kế hoạch AutoLine (ALN-RPT-001): thiếu FID thước đo, thiếu kịch bản lớp mới, cỡ bộ kiểm, quy trình vẽ 2 lượt, trình tự cổng → AutoLine đã nhận vào ALN-RPT-004 v0.2.
+- Rà bảng dataset → ghi **PL-E.1…E.9** vào ALN-RPT-002 (trước QĐ 176).
+- EDA LineVue từ tên tệp, rà README EXP-000, rà 8 cổng E2.
+- **QĐ 176:** LVL chỉ đọc AutoLine → mở file nháp gửi AutoLine (`NHAP_GUI_AUTOLINE_20261029.md`, hồ sơ LVL) (N-01…N-05).
+
+**Nổi bật**
+1. **Wire Rope có sẵn trên máy** (`D:\Auto_Label\data\raw\Wire Rope Defects.v1i.coco\`, 16.524 ảnh) — hồ sơ AutoLine ghi sai "không có trên máy" (V0).
+2. Bị sót: **araz** (drone, thay được DS-007) · **kinectrics_general_sector2** (ống, có nhãn — bộ thử "lớp mới") · mask chuyên gia Hydro (chấm SAM 3) · 2.159 khung sạch (đo báo sai).
+3. **LineVue:** tên tệp chứa video + số khung (2.241 / 2.241); **107 cụm anomaly** (khớp LVL-EXP-063); 5 video chỉ anomaly, 4 old_video chỉ normal; holdout `new_inspection_14` chỉ 8 cụm; **39 PNG mang đuôi .jpg** + 11 trùng (V0).
+4. **Thu gọn khung không mất vết:** Hydro 1 vết chỉ thấy ở 1 khung, 5 vết ≤ 3 khung (V0) → luật A (phủ dọc dây) / B (khung cô lập) / C (khung nét); phản biện "cách (b)": hậu kiểm sau khi Andy vẽ là **vòng tròn** nếu Andy chỉ vẽ khung đã giữ.
+5. Cổng E2: 3 cổng `file:` chỉ kiểm tệp tồn tại (`progress.py` dòng 146–147) → đề nghị kiểm bằng test (N-01).
+
+
+> **Hình — LineVue: cụm anomaly theo video** (AutoLine EXP-000, V0). **Cách đọc:** mỗi cột là một video, chiều cao = số cụm anomaly (khung cách nhau ≤ 30) → tổng 107 cụm. Hai video ni_19 / ni_20 nhiều nhất; ni_15 / ni_46 chỉ 1 cụm; 4 old_video (ov_) không có cụm nào (chỉ ảnh good).
+
+![2026-10-29](figs/NK-20261029_EDA_LINEVUE/linevue_cum_theo_video.png)
+
+**Chờ Andy:** Y-13…Y-25 (ALN-RPT-002) · gỡ ngoại lệ hook `ALN_RPT_002` (sửa code LVL đóng băng) · commit / push LVL.
+> **Các mục từ 28/10 trở về trước:** ghi bù ngày 2026-10-30 từ nhật ký ngày [`docs/records/daily/2026-10/LVL-DAY-*.md`](../../daily/2026-10/) và `git log` — mức **V1** (đọc lại hồ sơ, không đo lại). Số liệu là số tại thời điểm đó; nhiều số về sau bị thay (thước cũ, gold cũ) — xem ghi chú "về sau".
+
+### LVL 2026-10-28 — Chuẩn Hydro, tư vấn 6 phần, đóng băng LVL
+**Làm gì:** QĐ 161 (Kinectrics có giấy phép Hydro) · QĐ 162 (mọi cỡ dây, Hydro làm nền) · QĐ 163 (gom 5 dataset ngoài) · QĐ 164 (bộ lớp = **7 lớp Hydro + `other`**) · bảng duyệt overheating 578 dòng · LVL-CONS-051 tách 6 phần, 3 AI phản biện · dọn ổ đĩa · **đóng băng LVL** (QĐ 170) + LVL-RPT-041 bàn giao sang AutoLine.
+**Nổi bật:** nhãn LineVue v1.5 do Andy tự vẽ theo "chuẩn Andy" → không dùng làm chuẩn; **Hydro là chuẩn duy nhất**. Số đo cỡ sợi: Hydro 36–38 px, LineVue 72–78 px (~2 lần), LineVue 3 cỡ dây. Dự án làm tiếp ở `D:\AutoLine`.
+
+> **Hình — Chuẩn 7 lớp Hydro** (LVL-RPT-036). **Cách đọc:** mỗi ô là một ví dụ box của chuyên gia Hydro theo lớp / mức. Từ ngày này đây là **chuẩn nhãn duy nhất**; nhãn LineVue v1.5 tự vẽ bị bỏ.
+
+![2026-10-28](figs/NK-20261028_CHUAN_HYDRO_7_LOP/fig3_lop_hydro.png)
+
+### LVL 2026-10-27 — I-gold khoá, RF-DETR giữ R1-tile, chuẩn ngành
+**Làm gì:** kéo task 44 / 45 → I-gold khoá 30 ảnh / 113 vết; EXP-056 chính thức; D2 gọi tên bằng ảnh mẫu; CONS-048 → RPT-033 kế hoạch; D9 (FID-019) code đủ 9 / 9 bước + chạy thử GPU; E3 rà báo sai (task 47).
+**Nổi bật:** giữ **RF-DETR R1-tile** (QĐ 152); gọi tên ảnh mẫu INCONCLUSIVE; nháp chạy ~4,5 s / ảnh nhưng **chưa tốt** (R@10 0,52, ~4 FP / ảnh); LineVue = robot Kinectrics (camera HD, 7 tham số, 3 cỡ dây); **CA-067:** 132 vết sót trên ảnh đã vẽ, 4 giờ vẽ lại.
+
+> **Hình — Nháp RF-DETR R1-tile trên VALID 15 ảnh / 172 vết** (LVL-RPT-034, EXP-056). **Cách đọc:** trục ngang K = số nháp tối đa / ảnh. K tăng thì recall (cam) lên tới 0,52, nhưng precision (xanh) tụt về ~0,6 và báo nhầm (cột xám) lên ~4 / ảnh → nháp **chưa tốt**.
+
+![2026-10-27](figs/NK-20261027_NHAP_CHUA_TOT/fig2_p_r_theo_k.png)
+
+### LVL 2026-10-26 — RF-DETR thắng tạm, chia theo khối
+**Làm gì:** cổng A vòng 2; GPT chia đoạn; CONS-045 (3 AI); chia + khoá I-gold (30 ảnh / 15 khối) và `handover50_v2` (50 ảnh / 16 khối); FID-019 v1.0, EXP-059 / 060 v1.0 duyệt.
+**Nổi bật:** RF-DETR ô dải cáp **R@10 0,52 vs 0,29** → `PROVISIONAL_WINNER` (3 / 3 video); GPT chia đoạn tăng recall nhưng FP 0,8 → 3,3 / ảnh; phát hiện `inspection_14` chỉ 8 cụm anomaly và handover v1 đã chiếm hết (CA-065) → chia theo **khối** (QĐ 149).
+
+> **Hình — Recall theo số nháp / ảnh** (LVL-RPT-032). **Cách đọc:** 4 đường = 4 cách chạy RF-DETR. Ô dải cáp (đỏ, xanh) vượt hẳn cả ảnh (xám 0,08); 6 lớp ô dải cáp đạt **0,52** ở K = 10 → được chọn tạm (`PROVISIONAL_WINNER`).
+
+![2026-10-26](figs/NK-20261026_RECALL_THEO_K/fig6_recall_theo_k.png)
+
+### LVL 2026-10-25 — EXP-053 lần A, gỡ ràng buộc, RF-DETR 2 × 2
+**Làm gì:** GT3 v1.3 đóng băng (24 ảnh, 254 vết); lô tăng mẫu 60 ảnh; EXP-053 lần A; RPT-031 gỡ ràng buộc (QĐ 128–142); FID-018 v1.4; EXP-056 RF-DETR 2 × 2.
+**Nổi bật:** nguồn nháp tốt nhất chỉ chạm **23 %** vết; mold 1 / 82; đúng chỗ + đúng tên 8 % → Andy: **chưa good enough**. RF-DETR ô dải cáp ở độ phân giải gốc: R@10 0,08 → 0,49 (1 lớp), 0,39 → 0,52 (6 lớp).
+
+> **Hình — RF-DETR 2 × 2** (LVL-RPT-032, EXP-056). **Cách đọc:** cùng model, chỉ đổi đầu vào. Nhóm R@10: cả ảnh 1 lớp 0,08 · cả ảnh 6 lớp 0,39 · **ô dải cáp** 1 lớp 0,49 · 6 lớp 0,52 → cắt ô dải cáp ở độ phân giải gốc là tác dụng chính; vẫn dưới mục tiêu 0,55 (đường đứt).
+
+![2026-10-25](figs/NK-20261025_RFDETR_O_DAI_CAP/fig5_rfdetr_2x2.png)
+
+### LVL 2026-10-24 — GT3 thước độc lập, đánh giá tổng
+**Làm gì:** làm sạch kho ảnh lành (không đạt); thước box S3 / S4 / S5; GT3 vẽ mù 24 ảnh / 122 box; pilot RF-DETR; RPT-028 đánh giá tổng; dataset LineVue (CVAT task 32–39); Class Card v2.1.
+**Nổi bật:** **GT3:** nháp đúng chỗ 54–76 % nhưng chỉ tìm ra **21–28 % vết**; số dev 0,35–0,42 bị **thổi phồng** (gold dev dựng từ chính đề xuất). Kho "good" của khách 82–88 % có vết. Kết luận RPT-028: zero-shot / few-shot thuần **chưa đủ**; nghiệm thu pipeline James trên LineVue chưa đạt (cold start mới "đạt quy trình").
+
+> **Hình — GT3, thước vẽ mù** (LVL-RPT-030). **Cách đọc:** thanh xanh = precision (box nháp trúng vết) 0,54–0,84; thanh cam = recall (vết được tìm thấy) chỉ 0,09–0,25 → mọi nguồn nháp chỉ tìm được khoảng **1 / 4 vết**.
+
+![2026-10-24](figs/NK-20261024_GT3_NHAP_TIM_1_PHAN_4/fig1_gt3_precision_recall.png)
+
+### LVL 2026-10-23 — Gold v1 thiên lệch, chuẩn vết theo Hydro
+**Làm gì:** CONS-040; FID-017 v1.2 / FID-008 v1.5; DEC-001 chuẩn vết theo Hydro; F3 / F4 / F5 / F8.1; RPT-026 thước đo; gold_linevue v2 (247 vết).
+**Nổi bật:** gold v1 **thiếu vết** (35 % vùng ngẫu nhiên có lỗi) và **nghiêng về nguồn đã đề xuất** → đổi thước là đổi F1 (Qwen 0,194 → 0,419). 88 % ảnh good có vết (task 39).
+
+> **Hình — Đổi thước là đổi F1** (LVL-EXP-048). **Cách đọc:** mỗi nhóm cột = một nguồn nháp; mỗi màu = một bản thước (gold v1, bỏ vết nhỏ, thêm vết…). Cùng một nháp mà điểm nhảy theo thước (Qwen A11 0,19 → 0,42) → gold v1 không đáng tin.
+
+![2026-10-23](figs/NK-20261023_DOI_THUOC_DOI_F1/f1_rulers.png)
+
+### LVL 2026-10-22 — Họp tuần, repo nhóm, kế hoạch Qwen
+**Làm gì:** AIMS §15 quy trình họp tuần; bộ họp tuần v0.17 → v0.18; repo nhóm `research/andy/` (QĐ 95); CONS-039 → RPT-024 → FID-017.
+**Nổi bật:** RPT-024 kết luận: **dừng Qwen**, song song thuật toán + thước độc lập, Stage 2 là đường local chính. Colab của Andy tái hiện đúng thí nghiệm.
+
+> **Hình — Vì sao cần thước độc lập** (LVL-RPT-022 slide 13). **Cách đọc:** cùng 50 ảnh, cùng đầu ra; chỉ đổi thước (cột xám = nhãn thư mục khách, cột xanh = gold dự án) thì điểm lệch tới 0,35. Gold dựng từ đề xuất của chính model nên không đo được → phải có thước vẽ mù.
+
+![2026-10-22](figs/NK-20261022_CAN_THUOC_DOC_LAP/w_slide_en_13.png)
+
+### LVL 2026-10-21 — Dừng tối ưu Qwen
+**Làm gì:** EXP-041 thang A0–A11 (13 cấu hình Qwen3-VL-4B); GPT cùng đường; LVL-RPT-022 deck họp VI + EN.
+**Nổi bật:** Qwen tốt nhất **F1 0,194**, cổng FAIL mọi bậc → **dừng tối ưu Qwen (QĐ 94)**; GPT S2 F1 0,44; GPT S2 + bản đồ top 3: 0,58 trên dev (về sau: dev thổi phồng — 23–24/10).
+
+> **Hình — GPT vs Qwen trên cùng ô ảnh** (LVL-RPT-022 slide 10). **Cách đọc:** cùng 50 ảnh, cùng ô cắt: Qwen 4B recall 0,09 (cột trái), GPT 0,33; GPT trên cả dải cáp precision 0,77 → GPT tìm ~4 lần nhiều vết hơn Qwen → **dừng tối ưu Qwen**.
+
+![2026-10-21](figs/NK-20261021_DUNG_QWEN/w_slide_en_10.png)
+
+### LVL 2026-10-20 — Pipeline chạy thật, Phase 1B không đạt
+**Làm gì:** RPT-021; FID-008 v1.2 + code; EXP-040 chạy LineVue với Qwen3-VL-4B + SAM 3 gọi thật; EXP-041 K5 / K9.
+**Nổi bật:** nháp Qwen zero-shot trên Gold LineVue **F1 ≈ 0,01**; Andy sửa 20 ảnh mất 45 phút → **nháp có hại → Phase 1B KHÔNG ĐẠT**. Lỗi ở đầu vào + cách hỏi + thước chấm (SAM 3 ép méo 1008², độ phân giải hiệu dụng ~46 px / token > vết 42 px). CA-035: lần thử trước không gọi model thật.
+
+> **Hình — Pipeline thật trên Gold LineVue v1** (LVL-EXP-040). **Cách đọc:** gần như không có cột: nháp Qwen3-VL-4B → SAM 3 đạt ~0 ở 4 / 5 lớp, chỉ deposit F1 ~0,06; đường đứt = ngưỡng 0,5 → **Phase 1B KHÔNG ĐẠT**.
+
+![2026-10-20](figs/NK-20261020_PHASE1B_KHONG_DAT/e40_cold_prf.png)
+
+### LVL 2026-10-19 — Gold LineVue v1, GPT trên LineVue
+**Làm gì:** FID-008 v1.0 + `stage1.py` + `pipeline.py`; Stage 1 thật trên CVAT; EXP-036 / 037 / 038; LVL-RPT-019 báo cáo tổng VI + EN.
+**Nổi bật:** **Gold LineVue v1** (50 ảnh, 188 vết, đóng băng); GPT phóng dải cáp F1 0,44 (P 0,77 / R 0,31), Qwen 4B 0,07; Qwen 4B prompt mở báo lỗi 20 / 20 ảnh; nháp Qwen → SAM 3 đúng 0 / 16. Mốc deploy 19/10 trễ.
+
+> **Hình — GPT trên Gold LineVue v1** (LVL-RPT-022 slide 8). **Cách đọc:** cột cam trái: GPT nhìn dải cáp phóng ×2 đạt F1 **0,44**; GPT cả khung 0,26; Qwen 4B 0,07 → cắt dải cáp giúp GPT tìm gấp đôi vết (29 → 58), nhưng vẫn sót 130 / 188.
+
+![2026-10-19](figs/NK-20261019_GPT_LINEVUE/w_slide_en_8.png)
+
+### LVL 2026-10-18 — Kiểm nhãn, ảnh mẫu, Class Card
+**Làm gì:** FID-014 (kiểm nhãn) / 015 (gợi ý nhãn bằng ảnh mẫu) / 016 (Class Card) APPROVED; EXP-031 / 032 / 033 / 035; QĐ 57 tiến độ tự động (`progress.py`).
+**Nổi bật:** DINOv2 cả khung AUROC 0,845 > PatchCore 0,778 > Qwen-kNN 0,612; bỏ phiếu ảnh mẫu 0,6 → 0,888.
+
+> **Hình — Bản đồ bất thường trên LineVue** (LVL-EXP-031). **Cách đọc:** khung trái = AUROC (càng dài càng tốt): DINOv2 cả khung **0,845**, PatchCore 0,778, mốc Qwen-kNN 0,612; khung phải = % ảnh good bị báo nhầm.
+
+![2026-10-18](figs/NK-20261018_DINOV2_PATCHCORE/e31_results.png)
+
+### LVL 2026-10-17 — Đường học Stage 2, bộ sạch LineVue
+**Làm gì:** EXP-012 / 013 / 014 (GPU); CONS-024; bộ sạch LineVue 2.230 ảnh + phép chia v4; EXP-017 thử cấp ảnh LineVue.
+**Nổi bật:** Stage 2: **200 ảnh / lớp → F1 0,66–0,68**; Qwen 2B point không lớp F1 0,49 (Hydro); 5 lỗi / lớp 0,54–0,64.
+
+> **Hình — Đường học Stage 2** (LVL-EXP-012). **Cách đọc:** trục ngang = số ảnh / lớp. F1 tăng đều từ ~0,31 (10 ảnh) lên **0,66–0,68 (200 ảnh)**, chạm 90 % mức train đủ (đường đứt 0,64) → ~200 ảnh / lớp là đủ dùng.
+
+![2026-10-17](figs/NK-20261017_DUONG_HOC_STAGE2/fig1_curve_aggregate.png)
+
+### LVL 2026-10-12 → 10-16 — Thử từng khâu trên Hydro (không có nhật ký ngày; theo `git log`)
+**Làm gì:** EXP-002 (Qwen 2B / 4B trên gold v1) · EXP-003 (SAM 3) · EXP-004 (Qwen trả điểm) · EXP-005 / 006 (sửa nháp Stage 1) · EXP-007 (RF-DETR trên GPU) · EXP-009 (checkpoint Auto_Label làm mốc) · EXP-010 (Stage 2 train lại) · FID-006 / 007 APPROVED · `cvat_client`, `stage2.py`.
+**Nổi bật:** box hỏng ở Qwen, điểm hỏng ở SAM 3 (RPT-008); sửa nháp tốn ~6–8 lần thao tác so với vẽ từ đầu (EXP-005); **Stage 2 RF-DETR train lại F1 0,641–0,655 vs zero-shot Qwen 0,07–0,09** (EXP-010) → hướng "model riêng dự án" mạnh hơn zero-shot rõ rệt.
+
+> **Hình — Zero-shot vs model train trên nhãn Hydro** (LVL-RPT-011). **Cách đọc:** cột xám Qwen 2B zero-shot 0,33; các cột màu = model có train 0,63–0,70 → **model riêng dự án mạnh gấp ~2 lần**. (Hình tính box không phân lớp, IoU 0,3; số ở ý trên tính theo lớp nên zero-shot thấp hơn.)
+
+![2026-10-12](figs/NK-20261012_STAGE2_TRAIN_VS_ZEROSHOT/fig7_trained_vs_zeroshot.png)
+
+### LVL 2026-10-11 — Làm lại sạch theo 3 slide James, 6 FID
+**Làm gì:** làm lại từ đầu theo slide James; kế hoạch end-to-end; FID-001…005, 009 APPROVED; code + 118 test; chép đủ 4.798 ảnh Hydro; EXP-001 đo Qwen3-VL.
+**Nổi bật:** **zero-shot Qwen3-VL-2B trên Hydro F1 0,306 vs GPT 0,744**, AUROC ảnh 0,5; 2,19 s / lượt, VRAM 4,4 GB. Andy: mọi yêu cầu chỉ dựa vào `docs/records/source/`.
+
+> **Hình — F1 trên Hydro G-579** (LVL-EXP-001). **Cách đọc:** thanh càng dài càng tốt. Qwen3-VL-2B tại chỗ **30,6** (cam) kém xa GPT **74,4** (tím) và model có train 78–80 (xám).
+
+![2026-10-11](figs/NK-20261011_QWEN_VS_GPT/fig1_f1_models.png)
+
+### LVL 2026-10-10 — Khởi tạo dự án
+**Làm gì:** tạo repo LVL từ template ISO, chép hồ sơ CAL; SRS / kiến trúc / AIMS_MANUAL DRAFT; hook + check_docs + run_exp.
+**Nổi bật:** hệ thống hồ sơ kiểm bằng code ngay từ ngày đầu.
+
+> **Hình — Khung pipeline theo 3 slide** (vẽ 11/10, LVL-RPT-001). **Cách đọc:** A cold start (vàng = VLM, xanh = SAM 3, cam = người) → cổng "Good enough?" → B Stage 1 người sửa nháp → C Stage 2 model riêng, chỉ giữ khi tốt hơn trên gold.
+
+![2026-10-10](figs/NK-20261010_KHOI_TAO_PIPELINE/pipeline_e2e.png)
+
+### LVL 2026-10-09 — Đề bài
+James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never trained on") → vòng 2 stage với model pre-label riêng dự án (giữ khi tốt hơn trên gold) → Phase 1: thử GPT, đo VLM Qwen tại chỗ, pipeline một người dùng. Nguồn: `docs/records/source/20261009_james_slides/`.
+
+> **Hình — Đề bài: 3 slide James.** **Cách đọc:** slide 1 cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → slide 2 vòng 2 stage với model pre-label riêng → slide 3 việc Phase 1.
+
+![2026-10-09](figs/NK-20261009_DE_BAI/all.jpg)
+
+---
+
+## Phần C — Danh mục thư mục hình
+| Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
+|---|---|---|---|
+| SC-20261030-04 | [figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/](figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/) | hanh_trinh_du_an | vẽ mới: [hanh_trinh_du_an.py](scripts/hanh_trinh_du_an.py) |
+| SC-20261030-03 | [figs/SC-20261030-03_KHO_EXCEL_SO_CAI/](figs/SC-20261030-03_KHO_EXCEL_SO_CAI/) | luong_cap_nhat_dataset | vẽ mới: [so_cai_aln_figs.py](scripts/so_cai_aln_figs.py) |
+| SC-20261030-01 | [figs/SC-20261030-01_CHIA_GOLD_TU_VAN/](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/) | holdout_vs_kfold_theo_lop | vẽ mới từ EXP-010: [so_cai_aln_figs.py](scripts/so_cai_aln_figs.py) |
+| SC-20261029-02 | [figs/SC-20261029-02_NHAP_DU_LIEU_P0/](figs/SC-20261029-02_NHAP_DU_LIEU_P0/) | kho_du_lieu | vẽ mới từ manifest: [so_cai_aln_figs.py](scripts/so_cai_aln_figs.py) |
+| SC-20261029-01 | [figs/SC-20261029-01_CHUAN_HYDRO_7_LOP/](figs/SC-20261029-01_CHUAN_HYDRO_7_LOP/) | fig3_lop_hydro | LVL-RPT-036 |
+| SC-20261030-02 | [figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/) | H1 · H2 · H3b · H4 (+ json) · H5 · H6 | `Main reports/figs/` (phiên LVL vẽ) = [ALN-REF-010](../../references/ALN-REF-010_20261030_CHAT_NHAM_LVL_CHIA_GOLD_RO_DU_LIEU.md) |
+| SC-20261029-05 | [figs/SC-20261029-05_THUOC_DO_RPT005/](figs/SC-20261029-05_THUOC_DO_RPT005/) | lv_timeline · lv_per_video | [RPT-005 figs](../../reports/ALN-RPT-005_20261029_EXPERIMENT_SUMMARY_NEXT_STEPS/figs/) |
+| SC-20261029-04 | [figs/SC-20261029-04_EXP010_NHOM_VET/](figs/SC-20261029-04_EXP010_NHOM_VET/) | s1 · s2 · s3 · s4 · s5 · s7 · s8 · vi_du_C2_040_00 · lv_cum_va_khoang | [EXP-010 figs](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/) |
+| SC-20261029-03 | [figs/SC-20261029-03_EXP000_EDA0/](figs/SC-20261029-03_EXP000_EDA0/) | linevue_cum_theo_video · hydro_khung_moi_vet · co_soi | [EXP-000 figs](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/) |
+| SC-20261028-01 | [figs/SC-20261028-01_KHOI_DONG_AUTOLINE/](figs/SC-20261028-01_KHOI_DONG_AUTOLINE/) | all.jpg | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
+Tệp ở gốc `figs/` (H1–H6 không có thư mục mục) là hình của sổ LVL cũ `Daily Reports.md` — giữ nguyên (bản dùng trong sổ này ở `SC-20261030-02_…`).
+
+**Giai đoạn LVL** (Andy Tin #163). Mỗi ngày có một thư mục `figs/NK-<ngày>_<TÊN>/`; hình chép nguyên byte từ báo cáo gốc LVL (`D:\LineVue_Label\…`, chỉ đọc) hoặc AutoLine; chi tiết xem trong báo cáo gốc.
+| Ngày | Thư mục | Hình gốc |
+|---|---|---|
+| tổng | [NK-TONG_QUAN_DU_AN](figs/NK-TONG_QUAN_DU_AN/) | vẽ mới: [hanh_trinh_du_an.py](scripts/hanh_trinh_du_an.py) |
+| 29/10 | [NK-20261029_EDA_LINEVUE](figs/NK-20261029_EDA_LINEVUE/) | AutoLine EXP-000 `linevue_cum_theo_video.png` |
+| 28/10 | [NK-20261028_CHUAN_HYDRO_7_LOP](figs/NK-20261028_CHUAN_HYDRO_7_LOP/) | LVL-RPT-036 `fig3_lop_hydro.png` |
+| 27/10 | [NK-20261027_NHAP_CHUA_TOT](figs/NK-20261027_NHAP_CHUA_TOT/) | LVL-RPT-034 `fig2_p_r_theo_k.png` |
+| 26/10 | [NK-20261026_RECALL_THEO_K](figs/NK-20261026_RECALL_THEO_K/) | LVL-RPT-032 `fig6_recall_theo_k.png` |
+| 25/10 | [NK-20261025_RFDETR_O_DAI_CAP](figs/NK-20261025_RFDETR_O_DAI_CAP/) | LVL-RPT-032 `fig5_rfdetr_2x2.png` |
+| 24/10 | [NK-20261024_GT3_NHAP_TIM_1_PHAN_4](figs/NK-20261024_GT3_NHAP_TIM_1_PHAN_4/) | LVL-RPT-030 `fig1_gt3_precision_recall.png` |
+| 23/10 | [NK-20261023_DOI_THUOC_DOI_F1](figs/NK-20261023_DOI_THUOC_DOI_F1/) | LVL-EXP-048 `f1_rulers.png` |
+| 22/10 | [NK-20261022_CAN_THUOC_DOC_LAP](figs/NK-20261022_CAN_THUOC_DOC_LAP/) | LVL-RPT-022 slide 13 |
+| 21/10 | [NK-20261021_DUNG_QWEN](figs/NK-20261021_DUNG_QWEN/) | LVL-RPT-022 slide 10 |
+| 20/10 | [NK-20261020_PHASE1B_KHONG_DAT](figs/NK-20261020_PHASE1B_KHONG_DAT/) | LVL-EXP-040 `e40_cold_prf.png` |
+| 19/10 | [NK-20261019_GPT_LINEVUE](figs/NK-20261019_GPT_LINEVUE/) | LVL-RPT-022 slide 8 |
+| 18/10 | [NK-20261018_DINOV2_PATCHCORE](figs/NK-20261018_DINOV2_PATCHCORE/) | LVL-EXP-031 `e31_results.png` |
+| 17/10 | [NK-20261017_DUONG_HOC_STAGE2](figs/NK-20261017_DUONG_HOC_STAGE2/) | LVL-EXP-012 `fig1_curve_aggregate.png` |
+| 12–16/10 | [NK-20261012_STAGE2_TRAIN_VS_ZEROSHOT](figs/NK-20261012_STAGE2_TRAIN_VS_ZEROSHOT/) | LVL-RPT-011 `fig7_trained_vs_zeroshot.png` |
+| 11/10 | [NK-20261011_QWEN_VS_GPT](figs/NK-20261011_QWEN_VS_GPT/) | LVL-EXP-001 `fig1_f1_models.png` |
+| 10/10 | [NK-20261010_KHOI_TAO_PIPELINE](figs/NK-20261010_KHOI_TAO_PIPELINE/) | LVL-RPT-001 `pipeline_e2e.png` |
+| 09/10 | [NK-20261009_DE_BAI](figs/NK-20261009_DE_BAI/) | `docs/records/source/20261009_james_slides/all.jpg` |

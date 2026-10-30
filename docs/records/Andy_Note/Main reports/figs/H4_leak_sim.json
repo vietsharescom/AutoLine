@@ -1,0 +1,52 @@
+{
+ "anh": 4798,
+ "anh_co_vet": 2639,
+ "vet": 193,
+ "cum": 114,
+ "anh_chua_>=2_vet": 511,
+ "khung_moi_vet_trung_vi": 15,
+ "ket_qua_trung_binh_20_seed": {
+  "1_ngau_nhien_theo_anh": {
+   "anh_eval_co_vet": 790.8,
+   "anh_eval_vet_da_thay_o_train_%": 99.9,
+   "vet_eval_co_khung_o_train_%": 99.6,
+   "anh_eval_co_khung_ke_ben_o_train_%": 93.3
+  },
+  "2_theo_vet": {
+   "anh_eval_co_vet": 780.5,
+   "anh_eval_vet_da_thay_o_train_%": 31.4,
+   "vet_eval_co_khung_o_train_%": 46.7,
+   "anh_eval_co_khung_ke_ben_o_train_%": 31.2
+  },
+  "3_theo_cum_chung_khung": {
+   "anh_eval_co_vet": 794.2,
+   "anh_eval_vet_da_thay_o_train_%": 0.0,
+   "vet_eval_co_khung_o_train_%": 0.0,
+   "anh_eval_co_khung_ke_ben_o_train_%": 22.5
+  }
+ },
+ "C1:001_00_muc_theo_khung": {
+  "Cable_1/images/02/C01_A02_frame_000015.png": "light",
+  "Cable_1/images/02/C01_A02_frame_000018.png": "light",
+  "Cable_1/images/02/C01_A02_frame_000021.png": "light",
+  "Cable_1/images/02/C01_A02_frame_000024.png": "light",
+  "Cable_1/images/02/C01_A02_frame_000027.png": "light",
+  "Cable_1/images/02/C01_A02_frame_000030.png": "light",
+  "Cable_1/images/03/C01_A03_frame_000007.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000008.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000009.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000010.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000011.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000012.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000013.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000014.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000015.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000016.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000017.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000018.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000019.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000020.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000021.png": "superficial",
+  "Cable_1/images/03/C01_A03_frame_000022.png": "superficial"
+ }
+}

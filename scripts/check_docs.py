@@ -324,6 +324,38 @@ def check(root: Path = ROOT) -> list:
             continue
         if BANNED.search(Path(name).stem):
             errs.append(f"ten cam (master/final/synthesis/new/copy): {f}")
+    errs += so_cai_issues(root)
+    return errs
+
+
+# So cai du an (AIMS_MANUAL §11d L6, Andy Tin #161): thu muc hinh figs/SC-* phai duoc so cai nhac toi; link hinh / thu muc khong hong;
+# moi muc SC-... co dong "Hinh:"
+SO_CAI_REL = "docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md"
+SC_HEAD_RE = re.compile(r"^### (SC-\d{8}-\d{2})\b", re.M)
+SC_LINK_RE = re.compile(r"\]\((figs/[^)\s]+)\)")
+
+
+def so_cai_issues(root: Path) -> list:
+    p = root / SO_CAI_REL
+    if not p.exists():
+        return []
+    text = p.read_text(encoding="utf-8")
+    base = p.parent
+    errs = []
+    figs = base / "figs"
+    for d in sorted(figs.glob("SC-*")) if figs.exists() else []:
+        if d.is_dir() and f"figs/{d.name}/" not in text:
+            errs.append(f"so cai: thu muc hinh {d.name} khong duoc nhac trong SO_CAI_AUTOLINE.md (AIMS §11d L4)")
+    for link in sorted(set(SC_LINK_RE.findall(text))):
+        if not (base / link.replace("%20", " ")).exists():
+            errs.append(f"so cai: link hong {link} (AIMS §11d L6)")
+    parts = SC_HEAD_RE.split(text)
+    for i in range(1, len(parts), 2):
+        body = re.split(r"\n#{2,3} ", parts[i + 1])[0]
+        if "Hình:" not in body:
+            errs.append(f"so cai: muc {parts[i]} thieu dong 'Hình:' (AIMS §11d L4)")
+        if not re.search(r"!\[[^\]]*\]\(figs/", body):
+            errs.append(f"so cai: muc {parts[i]} khong co hinh nhung nao — moi muc >= 1 hinh / bieu do (AIMS §11d L4, Andy Tin #163)")
     return errs
 
 
