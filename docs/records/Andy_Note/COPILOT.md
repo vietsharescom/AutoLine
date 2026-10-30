@@ -1,552 +1,295 @@
-Executive Summary
+Đánh giá tổng thể: FID-007 khá tốt (8.5–9/10), đủ chặt để khóa ontology trước khi ALN-031 bắt đầu, nhưng vẫn còn 3 điểm tôi sẽ sửa trước khi APPROVED.
 
-Position: I recommend a modified Option B:
+Điểm mạnh
+1. Chốt đúng vấn đề CA-067
 
-Plain Text
-Main development protocol:
-Repeated Grouped 5-Fold CV
-(on all 193 groups)
- 
-+
- 
-One frozen Hydro reference split
-(for regression only, not a primary scientific result)
- 
-+
- 
-Customer field dataset
-(remains the final acceptance gate)
-
-I would not use Option A as the primary scientific evaluation split.
-
-The rare-class counts are simply too small:
+Tôi hoàn toàn đồng ý với tư tưởng:
 
 Plain Text
-bent 15 groups
-welded strand 17 groups
-long scratch 24 groups
-crushed 29 groups
+Class first
+Annotation later
 
-A 20% holdout leaves only:
+Thay vì:
 
 Plain Text
-3–7 evaluation groups/class
+Vẽ trước
+Đổi ontology sau
 
-which is statistically weak and already triggers your own Rule R3. The data you provided strongly supports "development by grouped CV, customer acceptance by customer test set". The Hydro holdout should serve only as a regression safeguard, not as a major decision-making benchmark.
+CA-067 đã chứng minh chuyện này cực đắt.
 
-Q1. Holdout or not?
-Position
-
-B (modified)
-
-Use:
+Nên:
 
 Plain Text
-193 groups
+FID-007 APPROVED
 ↓
-Repeated grouped 5-fold CV
+ALN-031
 
-for development.
+là đúng.
 
-Keep a small frozen Hydro regression split only for:
+2. Một nguồn chân lý (single source of truth)
 
-Plain Text
-sanity checks
-regression tests
-
-not for primary per-class reporting.
-
-Reasons
-
-Your simulations already show:
+Rất thích phần:
 
 Plain Text
-20% holdout
-↓
-6/7 classes <10 groups
-
-triggering Rule R3.
-
-Therefore the holdout cannot support meaningful class-level conclusions.
-
-Meanwhile:
-
-Plain Text
-Acceptance
-=
-Customer dataset
-
-already exists separately.
-
-So Hydro does not need to serve two purposes simultaneously.
-
-What may be wrong
-
-If AutoLine eventually runs:
-
-Plain Text
-hundreds of experiments
-
-over many months,
-
-a tiny untouched Hydro split is still useful for detecting meta-overfitting.
-
-Therefore:
-
-Plain Text
-No Hydro holdout at all
-
-may be too aggressive.
-
-Recommended fraction
-
-If ownership insists on holdout:
-
-Plain Text
-5–10%
-
-not:
-
-Plain Text
-20%
-Confidence
-
-High.
-
-Q2. Are shared-frame clusters sufficient?
-Position
-
-Mostly yes.
-
-Shared-frame cluster is currently the best independence unit available.
-
-But I would add:
-
-Plain Text
-Stratify by cable.
-Reasons
-
-You already proved:
-
-Plain Text
-anomaly group
-
-is not enough because:
-
-Plain Text
-groups can share frames.
-
-Therefore:
-
-Plain Text
-cluster
-
-is the correct split unit.
-
-However:
-
-Plain Text
-Cable 2
-
-is visually very different from:
-
-Plain Text
-Cable 1
-Cable 3
+configs/projects/autoline.project.yaml
  
+classes:
 
-(sharpness).
+là nguồn duy nhất.
 
-This introduces a second dependency layer.
-
-Recommendation
-
-Split unit:
+Tức là:
 
 Plain Text
-cluster
+CVAT
+Evaluation
+Training
+Reports
 
-Stratification targets:
+đều đọc cùng một cấu hình.
 
-Plain Text
-class
-+
-cable
+Đây là hướng đúng.
 
-not:
+3. Không tạo lớp AutoLine riêng
 
-Plain Text
-pass
-
-because pass diversity should remain inside the same split.
-
-Confidence
-
-High.
-
-Q3. Buffer
-Position
-
-Keep it only if Step 2 proves it matters.
-
-Reasons
-
-Your own cluster construction already removes:
+Giữ:
 
 Plain Text
-shared frames
-
-which is the strongest leak source.
-
-The remaining question is:
-
-Plain Text
-near-duplicate neighbors
-
-Your proposed Step 2 is exactly the correct way to answer this.
-
-Buffer unit
-
-Do not use:
-
-Plain Text
-original frame index
-
-because:
-
-Plain Text
-step-1 videos
-step-3 videos
-
-behave differently.
-
-Instead use:
-
-Plain Text
-extracted images
-
-or:
-
-Plain Text
-physical image count
-Recommendation
-
-Test:
-
-Plain Text
-Buffer 0
-Buffer 5 images
-Buffer 15 images
-
-not:
-
-Plain Text
-15 original frames
-Confidence
-
-High.
-
-Q4. Clean frames
-Position
-
-Nearest-group assignment is acceptable but not optimal.
-
-Better approach
-
-Treat clean frames as:
-
-Plain Text
-contiguous clean segments
-
-inside a video.
-
-Assign the segment to the same split as surrounding clusters.
-
-Why
-
-Nearest-group assignment can create arbitrary boundaries.
-
-Segments preserve:
-
-Plain Text
-background
-lighting
-cable texture
-
-more naturally.
-
-Confidence
-
-Medium-high.
-
-Q5. Calibration set
-Position
-
-Do not use:
-
-Plain Text
-Train 3
-Calibrate 1
-Evaluate 1
-
-as the permanent strategy.
-
-Recommendation
-
-Use:
-
-Plain Text
-Train 4
-Evaluate 1
-
-and build calibration on:
-
-Plain Text
-out-of-fold predictions
-
-from the training folds.
-
-This is a standard way of obtaining thresholds without sacrificing another fold.
-
-Reason
-
-Rare classes are already very small.
-
-Giving away:
-
-Plain Text
-20%
-
-of development data for calibration is expensive.
-
-Confidence
-
-High.
-
-Q6. Stratification target
-Position
-
-Primary:
-
-Plain Text
-(group,class) pairs
-
-Secondary:
-
-Plain Text
-cable
-
-Do not stratify by pass.
-
-Reasons
-
-The dataset is multi-label.
-
-Example:
-
-Plain Text
+broken strand
 welded strand
+bent strand
+long scratch
+crushed
+spaced strand
+deposit
 
-almost always co-occurs.
+đúng Hydro.
 
-Hence balancing only:
+Tôi đồng ý.
 
-Plain Text
-groups/class
-
-creates distortions.
-
-Your search-based method:
-
-Plain Text
-best-of-N random draws
-
-is reasonable.
-
-But an iterative multi-label stratification scheme is conceptually closer to the problem.
-
-Confidence
-
-Medium-high.
-
-Q7. One split or repeated seeds?
-Position
-
-Repeated grouped k-fold.
-
-Recommendation
-
-Lock:
+Việc tạo:
 
 Plain Text
-5 seeds
+overheating
+other
+surface_dirt
+...
 
-and report:
+ở giai đoạn này chỉ làm tăng ambiguity.
 
-Plain Text
-mean
-95% CI
+4. Tách lớp và mức
 
-across seeds.
-
-Reasons
-
-With:
+Tôi đánh giá đây là quyết định đúng nhất của tài liệu.
 
 Plain Text
-15–39 groups/class
+Train:
+class only
+ 
+Keep metadata:
+severity
 
-the seed effect will be substantial.
-
-One split is too fragile.
-
-What may be wrong
-
-If reproducibility is the absolute priority:
+Vì Hydro đã cho thấy:
 
 Plain Text
-one frozen split
+severity
 
-is simpler.
+rất không ổn định giữa các pass và frame.
 
-But statistically weaker.
+Điểm cần chỉnh
+1. V2 "ngoài 7 lớp = không vẽ"
 
-Confidence
+Tôi sẽ sửa câu chữ.
 
-High.
-
-Q8. Are the leak checks sufficient?
-Position
-
-Very good, but one leak remains.
-
-Missing leak
-Distribution leak
-
-The split may have:
+Hiện tại:
 
 Plain Text
-zero frame overlap
-zero cluster overlap
+Ảnh chỉ có mold
+→ không lỗi
 
-and still accidentally place:
+có thể bị hiểu sai.
 
-Plain Text
-all hard examples
-
-on one side.
-
-Therefore add:
+Tôi sẽ đổi thành:
 
 Plain Text
-Class distribution check
-Cable distribution check
+Không phải đối tượng mục tiêu của AutoLine.
+Không được gán nhãn.
+Không được dùng làm positive sample.
 
-to the leak report.
+Không nên viết:
 
-Confidence
+Plain Text
+không lỗi
 
-Medium-high.
+vì về mặt kỹ thuật:
 
-Q9. What could still make results optimistic?
-Biggest risk
-Multi-view correlation
+Plain Text
+mold
+corrosion
+discoloration
 
-You correctly keep:
+vẫn có thể là hiện tượng thật.
+
+Chỉ là:
+
+Plain Text
+ngoài phạm vi ontology.
+2. V5 "mức theo ảnh đó"
+
+Đúng.
+
+Nhưng nên ghi thêm:
+
+Plain Text
+Severity là thuộc tính frame-level.
+Không suy diễn severity của toàn defect/group.
+
+Bởi EXP-010 đã chứng minh:
 
 Plain Text
 A01
 A02
 A03
 
-together.
+cùng anomaly group có thể nhìn rất khác nhau.
 
-Good.
-
-But there may still be:
+Nếu không ghi rõ thì sau này người dùng sẽ nhầm:
 
 Plain Text
-neighboring anomaly groups
+group severity
 
-on the same cable segment.
-
-This has not been measured directly.
-
-Second risk
-Cable imbalance
-
-Cable 2 behaves differently.
-
-If folds accidentally under-represent Cable 2:
-
-scores become optimistic.
-
-Confidence
-
-Medium.
-
-Q10. What would I change in the plan?
-Step 1
-
-Keep exactly as proposed.
-
-I strongly agree.
-
-The simulation should happen before any split is locked.
-
-Step 2
-
-Also keep.
-
-This is the only scientifically valid way to justify:
+với:
 
 Plain Text
-cluster
-vs
-cluster+buffer
-Additional Step 1.5
+frame severity.
+ 
+3. Thiếu quy tắc multi-box overlap
 
-Add:
+Hiện có:
 
 Plain Text
-Neighbor-group dependency study
+Một box = một lớp.
 
-Measure:
+Tốt.
+
+Nhưng tôi chưa thấy:
+
+Trường hợp
+Plain Text
+broken strand
+
+nằm ngay trong:
 
 Plain Text
-distance along cable
-between groups
+spaced strand
 
-if possible.
+Hydro có nhiều anomaly group đa nhãn.
 
-This is the only remaining dependence structure I think has not been investigated.
-
-Final Recommendation
-
-If I were signing off AutoLine today:
+Tôi sẽ thêm một dòng:
 
 Plain Text
-Split Unit:
-Shared-frame cluster
- 
-Stratification:
-(group,class) pairs
-+ cable
- 
-Development:
-Repeated grouped 5-fold CV
- 
-Calibration:
-Out-of-fold predictions
- 
-Buffer:
-Keep only if Step 2 proves benefit
- 
-Holdout:
-5–10% regression set only
-not primary evaluation
- 
-Acceptance:
-Customer field dataset only
+Các box khác lớp được phép chồng lấn.
+Không ép gộp thành một box.
 
-The strongest evidence in your analysis is that the real statistical sample is neither image nor box, but cluster/group. The biggest remaining uncertainty is not leakage anymore; it is whether the cost of a Hydro holdout is justified when rare classes already have only 15–39 independent groups.
+Nếu không sau này annotator sẽ tự xử theo cảm tính.
+
+Điều tôi đặc biệt thích
+48 exemplar images
+
+Mục 3.5.
+
+Tôi nghĩ đây là ROI cao nhất trong toàn FID.
+
+Với một annotator:
+
+Plain Text
+Andy
+
+thì:
+
+Plain Text
+3 ví dụ/lớp/mức
+
+có giá trị hơn rất nhiều so với:
+
+Plain Text
+định nghĩa bằng chữ.
+
+Tôi sẽ làm cái này trước cả CVAT.
+
+Rủi ro tôi còn thấy
+Welded strand
+
+Từ EXP-010:
+
+Plain Text
+17 groups
+
+và:
+
+Plain Text
+15 multi-class groups
+
+Nghĩa là welded gần như không bao giờ đứng riêng.
+
+Đây là lớp dễ bị gán sai nhất.
+
+Tôi sẽ đưa nó vào:
+
+Plain Text
+High Review Priority Class
+
+trong guideline.
+
+Tôi sẽ thêm 2 tiêu chí đạt
+T6
+Plain Text
+48 exemplar crops generated
+and reviewed
+T7
+
+Một bài kiểm tra nhỏ:
+
+Plain Text
+20 random Hydro boxes
+
+Andy đọc guideline.
+
+So với:
+
+Plain Text
+Hydro original labels
+
+Đo:
+
+Plain Text
+Agreement %
+ 
+
+Không cần cao.
+
+Chỉ để phát hiện:
+
+Plain Text
+Hiểu sai định nghĩa lớp.
+
+trước khi bắt đầu ALN-031.
+
+Kết luận
+
+Tôi sẽ:
+
+Plain Text
+APPROVE FID-007
+
+sau khi thêm:
+
+Làm rõ V2 (ngoài ontology ≠ không lỗi).
+Ghi severity là frame-level.
+Cho phép box khác lớp chồng lấn.
+Bắt buộc tạo bộ 48 exemplar images.
+
+Nếu sửa bốn điểm đó, tôi đánh giá:
+
+Plain Text
+FID-007 = 9.5/10
+
+và đủ tốt để khóa ontology trước khi Andy bắt đầu vẽ dataset LineVue.

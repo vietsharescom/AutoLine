@@ -18,6 +18,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import backlog as BL  # noqa: E402  backlog chuan ALN-nnn (ALN-RPT-006)
+
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "configs" / "pipeline_map.yaml"
 RPT = next((ROOT / "docs" / "records" / "reports").glob("ALN-RPT-001_*"), None)
@@ -296,7 +299,7 @@ def build_html(docs, pmap):
     parts = ['<title>AutoLine Pipeline Map</title><meta name="claude:viewport-fit-sides" content="cover">',
              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/'
              'css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">',
-             f"<style>{CSS}</style>", '<div class="wrap"><header><h1>Bản đồ pipeline AutoLine</h1>',
+             f"<style>{CSS}</style>", '<div class="wrap"><header><h1>Tiến độ AutoLine — backlog chuẩn</h1>',
              f'<p class="sub">Sinh tự động từ README thí nghiệm / FID trong repo (scripts/progress.py) — '
              f'{("dữ liệu đến " + e(c["date"])) if c["date"] else e(NO_DOCS)} · tìm thấy {c["fid"]} FID / {c["exp"]} EXP · '
              'APPROVED = được bắt đầu, DONE = nghiệm thu.</p></header>',
@@ -305,6 +308,9 @@ def build_html(docs, pmap):
              f'<div class="tile"><b>{c["exp_done"]}</b><span>thí nghiệm DONE</span></div>'
              f'<div class="tile"><b>{c["exp_appr"]}</b><span>đang chạy (APPROVED)</span></div>'
              f'<div class="tile"><b>{c["exp_draft"]}</b><span>DRAFT chưa chạy</span></div></div>']
+    if BL.SRC.exists():
+        parts.append(BL.build_html(BL.load(), docs))
+        parts.append('<details><summary><b>Chi tiết cũ — cổng Phase → Epic, kế hoạch A / N / F0, bước pipeline</b> (giữ để tra cứu trong lúc chuyển sang backlog; mã cũ ↔ mới: ALN-RPT-006 §4)</summary><div style="display:grid;gap:28px;margin-top:16px">')
     if pmap.get("phases"):
         st = epic_status(pmap, docs)
         n_ep = sum(len(p["epics"]) for p in st)
@@ -355,7 +361,9 @@ def build_html(docs, pmap):
             parts.append(f'<tr class="{k}"><td class="step">{e(b["ten"])}</td><td><span class="pill {k}">{STATE[k][0]} {e(STATE[k][1])}'
                          f'</span></td><td>{fid}</td><td>{exps}</td><td class="note">{e(b["thieu"])}</td></tr>')
         parts.append("</tbody></table></div></section>")
-    parts.append('<footer>Nguồn: configs/pipeline_map.yaml (trạng thái bước + ghi chú) + README từng EXP / FID (phiên bản, trạng thái, '
+    if BL.SRC.exists():
+        parts.append('</div></details>')
+    parts.append('<footer>Nguồn: configs/backlog.yaml (kế hoạch, nguồn duy nhất) + configs/pipeline_map.yaml (chi tiết cũ) + README từng EXP / FID (phiên bản, trạng thái, '
                  'số chính). Không sửa trang này bằng tay — chạy lại scripts/progress.py.</footer></div>')
     return "\n".join(parts) + "\n"
 
@@ -387,6 +395,8 @@ def run(check=False):
     pmap = yaml.safe_load(MAP.read_text(encoding="utf-8"))
     docs = collect()
     errs = problems(docs, pmap)
+    if BL.SRC.exists():
+        errs += BL.problems(BL.load(), docs)
     errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
     errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
     page = build_html(docs, pmap)

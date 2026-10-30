@@ -5,7 +5,7 @@ Thực thi SESSION START cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11.
 3. `git status --short` + `git log --oneline -5`; đối chiếu PROJECT_STATUS. Lệch → ALERT + CA trong PROJECT_STATUS.
 4. `python -m pytest tests -q` (PowerShell, `$env:PYTHONIOENCODING='utf-8'`) — gồm check_docs; đỏ → ALERT.
 5. Nhắc nguồn: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; `D:\LineVue_Label` + `D:\Auto_Label` chỉ đọc, không phải nguồn yêu cầu.
-5b. `python scripts/progress.py` (sinh lại tiến độ — hook SessionStart cũng tự chạy) rồi `python scripts/progress.py --plan` — KẾ HOẠCH (`ke_hoach`) + **PHASE → EPIC (cổng đạt / tổng)**; "3 việc tiếp" đối chiếu với đây. Trang xem: `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái).
+5b. `python scripts/progress.py` (sinh lại tiến độ — hook SessionStart cũng tự chạy) rồi **`python scripts/backlog.py`** — BACKLOG chuẩn (`configs/backlog.yaml`, AIMS §6): **Waiting Andy · In Progress · To Do sẵn sàng** + lỗi backlog; "3 việc tiếp" = mã ALN-nnn từ đây (nói việc luôn kèm mã ALN). Trang xem: `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái).
 5c. `python scripts/data_table.py --check` — KHO DỮ LIỆU (AIMS §13.2 D5): biến động (thiếu / thừa / đổi cỡ so manifest) hoặc bảng `data/DATASET_TABLE.md` / `data/DATASET_TABLE.xlsx` cũ → ALERT; sinh lại cả hai bằng `python scripts/data_table.py`.
 6. `_inbox/` có tệp → liệt kê, hỏi Andy để xử lý theo AIMS_MANUAL §13.3 (dataset → data/raw + thẻ DS; tài liệu → REF; trả lời AI → CONS; hình → figs của thí nghiệm / báo cáo).
 7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).

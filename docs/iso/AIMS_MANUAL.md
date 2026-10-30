@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.8 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.10 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -26,7 +26,11 @@
 #                   hình theo thư mục `figs/<mã mục>_<TÊN>/`, ghi cùng lượt khi có sự kiện chính, `end` kiểm, `check_docs` kiểm link; §6 đăng ký. Lệnh của Andy, không cần duyệt lại.
 # v2.8  2026-10-30  Andy Tin #163 / #164 (source/20261030_andy_aln_so_cai_cuoi_phien.md): §11d — gộp 1 sổ duy nhất toàn dự án + bản Word `Daily Reports.docx` sinh từ sổ;
 #                   mỗi mục ≥ 1 hình (ưu tiên biểu đồ, chú thích "Cách đọc" + link); L7 cuối phiên hỏi Andy chi tiết cần cập nhật, không có → Claude tự ghi. Lệnh của Andy, không cần duyệt lại.
-# Trạng thái: **APPROVED v2.8** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.9  2026-10-30  Andy Tin #170 "làm theo chuẩn" / #172 "làm đi" (ALN-RPT-006): §6 **backlog chuẩn** `configs/backlog.yaml` — mã ALN-nnn duy nhất, trạng thái + blocked_by + DoD,
+#                   máy tự tính; `pipeline.html` bảng kiểu Jira; mã CT- / PA- / A / N / F0 / cổng thôi dùng. Lệnh của Andy, không cần duyệt lại.
+# v2.10 2026-10-30  Andy Tin #173 (source/20261030_andy_aln_chuan_quan_ly_du_an.md): **§14 chuẩn quản lý dự án** — backlog chuẩn (14.1) · sổ cái + Word (14.2) · bảng dataset (14.3) ·
+#                   nhịp phiên (14.4) · bộ tệp copy sang dự án mới (14.5) · đưa vào khuôn D:\ISO (14.6, chờ Andy). Mẫu: BACKLOG_TEMPLATE.yaml · SO_CAI_TEMPLATE.md. Lệnh của Andy.
+# Trạng thái: **APPROVED v2.10** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -118,6 +122,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `.gitignore` | giữ `data/ models/ runs/ _inbox/` ngoài git | §6 | Claude · khi thêm loại dữ liệu |
 | `requirements.txt` | thư viện chạy test (`pytest`, `pyyaml`) | §9 | Claude · khi thêm thư viện |
 | `pyproject.toml` | khai package `autoline` (src layout) + cấu hình pytest | SOFTWARE_ARCHITECTURE §4b | Claude · khi thêm package / phụ thuộc |
+| `configs/backlog.yaml` · `configs/BACKLOG_TEMPLATE.yaml` *(mẫu dự án mới — §14.5)* · `scripts/backlog.py` · `tests/test_backlog.py` | **BACKLOG — nguồn duy nhất của kế hoạch** (chuẩn Jira / WBS, ALN-RPT-006, Andy Tin #170 / #172): mỗi việc **một mã `ALN-nnn`** (dải theo epic) · loại Epic / Story / Task / Decision (sub-task = cha là Story) · trạng thái Backlog / To Do / In Progress / Waiting Andy / Blocked / Done · cha · người · `blocked_by` · DoD · tài liệu · mã cũ · `kiem` (máy tự tính Done; To Do ↔ Blocked theo `blocked_by`; Epic Done khi mọi việc con Done; Done không `kiem` phải có `xac_nhan`). `progress.py` vẽ bảng backlog đầu `pipeline.html` (nhóm Waiting Andy trên cùng, lọc theo trạng thái / chữ). **Claude nói về việc luôn kèm mã ALN**; việc mới = mã kế tiếp trong dải epic; mã CT- / PA- / A1 / N2 / F0 / cổng cũ thôi dùng (tra ngược ALN-RPT-006 §4) | `start` 5b · `end` 4b · `pipeline.html` | Claude · khi việc đổi trạng thái / có việc mới |
 | `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái — Andy Tin #165; tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
@@ -399,3 +404,57 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 | K4 Checkpoint | Mỗi lượt train chỉ giữ **checkpoint cuối + checkpoint được chọn** (`runs/<mã>/`, ngoài git); ổ D trống < 50 GB → báo Andy trước khi chạy tiếp |
 
 *AIMS_MANUAL v2.3 APPROVED | AutoLine | 2026-10-29 — từ ISO_lean_template + bổ sung chọn lọc LVL (A1)*
+
+## 14. CHUẨN QUẢN LÝ DỰ ÁN — bộ mang sang dự án mới (Andy Tin #173, 2026-10-30)
+**Mục đích:** mọi dự án dùng **cùng một chuẩn** để lập kế hoạch, theo dõi tiến độ và báo cáo cho chủ dự án. Dự án mới **chỉ cần copy bộ tệp ở §14.5**, thay mã dự án, là đủ chuẩn. Ba thứ chủ dự án xem: **trang tiến độ** (`pipeline.html`), **sổ cái** (bản Word `Daily Reports.docx`), **bảng dataset** (`data/DATASET_TABLE.xlsx`) — đều tự sinh, không sửa tay. [Nguồn](../records/source/20261030_andy_aln_chuan_quan_ly_du_an.md)
+
+### 14.1 Kế hoạch = backlog chuẩn (kiểu Jira / WBS)
+| Luật | Nội dung |
+|---|---|
+| B1 Một nguồn | `configs/backlog.yaml` là **nguồn duy nhất** của kế hoạch. Không ghi kế hoạch / việc mở ở nơi khác; PROJECT_STATUS chỉ trỏ mã |
+| B2 Một mã | Mỗi việc **một mã `<MÃ>-nnn`** (vd `ALN-025`), một dãy số. Epic = `<MÃ>-001…`; việc con đánh số theo **dải của epic** (epic 3 → `<MÃ>-03x`) để nhìn mã là biết epic. Không đổi mã khi đổi tên / đổi epic; mã đã bỏ không dùng lại |
+| B3 Phân cấp | Mốc `P0…P4` (nhóm thời gian, không phải việc) → **Epic** → Story / Task / Decision → Sub-task (cha là Story) |
+| B4 Loại | **Epic** · **Story** = đặc tả FID → code + test · **Task** = EXP, dữ liệu, hạ tầng · **Decision** = việc chủ dự án quyết (người = chủ dự án) |
+| B5 Trạng thái | `Backlog` (làm sau, ghi điều kiện kích hoạt) · `To Do` · `In Progress` · `Waiting Andy` · `Blocked` · `Done` |
+| B6 Trường | cha · tên · trạng thái · người · **blocked_by** (mã) · cho (điều kiện chữ) · **DoD** (tiêu chí xong) · tài liệu (FID / EXP / CONS / QĐ) · mã cũ · **kiem** · xac_nhan · ghi chú |
+| B7 Máy tính | `scripts/backlog.py`: có `kiem` đạt → **Done** · To Do ↔ Blocked theo `blocked_by` · Epic Done khi mọi việc con Done. Done không kiểm được bằng code → bắt buộc `xac_nhan` |
+| B8 Tài liệu ≠ việc | FID / EXP / CONS / RPT là **tài liệu gắn vào việc**. Truy vết một chiều: SRS → Epic → Story / Task → tài liệu → test. Mọi FID / EXP có tệp phải gắn vào ≥ 1 việc |
+| B9 Nói bằng mã | Claude nói về việc **luôn kèm mã** (`ALN-026 …`). Việc mới Andy giao → dòng hàng đợi (§11b) **và** việc mới trong backlog nếu là việc kế hoạch |
+| B10 Máy kiểm | `tests/test_backlog.py`: mã trùng / sai dạng · cha sai · blocked_by không có · vòng phụ thuộc · Done không bằng chứng · FID / EXP chưa gắn → đỏ, chặn commit |
+
+### 14.2 Báo cáo main = sổ cái duy nhất + bản Word
+| Luật | Nội dung |
+|---|---|
+| R1 Nơi | `docs/records/Andy_Note/Main reports/SO_CAI_<TÊN>.md` — **một sổ duy nhất** (check đỏ nếu > 1); mẫu `SO_CAI_TEMPLATE.md` cùng thư mục |
+| R2 Cấu trúc | Phần A toàn dự án (bảng tổng + dòng thời gian + **biểu đồ hành trình**) · Phần B sự kiện `SC-YYYYMMDD-NN` (mới nhất trên cùng) · Phần C danh mục thư mục hình |
+| R3 Nội dung mục | Làm gì (link hồ sơ + mã backlog) · Nổi bật (số có mức V0–V3) · Chờ Andy · **≥ 1 hình, ưu tiên biểu đồ**, chú thích "Cách đọc" + link báo cáo gốc; chi tiết để ở báo cáo gốc |
+| R4 Hình | thư mục `figs/<mã mục>_<TÊN>/`; chép nguyên byte hình gốc, không có thì vẽ biểu đồ từ số thật (script ở `Main reports/scripts/`) |
+| R5 Khi ghi | trong cùng lượt khi có sự kiện chính; **cuối phiên hỏi chủ dự án cần cập nhật gì, không có thì Claude tự ghi** (§11d L7) |
+| R6 Bản Word | `Daily Reports.docx` sinh từ sổ (`Main reports/scripts/md_to_docx.py`), không sửa tay; trang tiến độ `pipeline.html` tự sinh cùng thư mục |
+Luật chi tiết từng điểm: §11d L1–L7.
+
+### 14.3 Bảng dataset
+`data/DATASET_TABLE.md` + `.xlsx` tự sinh bằng `python scripts/data_table.py` từ `configs/data_sources.yaml` + manifest; `--check` ở `start` / `end` báo biến động hoặc bảng cũ — §13.2 D5.
+
+### 14.4 Nhịp làm việc (chuẩn cho mọi dự án)
+| Lúc | Làm gì | Lệnh / tệp |
+|---|---|---|
+| Mở phiên `start` | tiến độ + **backlog** (Waiting Andy · In Progress · To Do sẵn sàng) + kho dữ liệu | `progress.py` · `backlog.py` · `data_table.py --check` |
+| Trong phiên | việc mới → hàng đợi + mã backlog; sự kiện chính → mục sổ cái; dữ liệu đổi → sinh lại bảng dataset | `backlog.yaml` · `SO_CAI_<TÊN>.md` · `data_table.py` |
+| Đóng phiên `end` | 4b cập nhật backlog · 4c kho dữ liệu · **4d hỏi chủ dự án cần cập nhật gì vào sổ cái** → ghi + sinh lại Word | `.claude/commands/end.md` |
+
+### 14.5 Bộ tệp copy sang dự án mới
+| Tệp | Vai trò | Khi copy |
+|---|---|---|
+| `scripts/backlog.py` · `tests/test_backlog.py` | tính trạng thái + kiểm backlog | đổi tiền tố mã `ALN` trong `KEY_RE` |
+| `configs/BACKLOG_TEMPLATE.yaml` | mẫu backlog | chép thành `configs/backlog.yaml`, thay `ALN` |
+| `scripts/progress.py` · `tests/test_progress.py` · `configs/pipeline_map.yaml` | sinh `pipeline.html` (bảng backlog kiểu Jira đứng đầu) | đổi mã hồ sơ `ALN-` |
+| `scripts/data_table.py` · `scripts/dataset_xlsx.py` · `tests/test_data_table.py` | bảng dataset `.md` + Excel | sheet mục đích trong `dataset_xlsx.py` viết lại theo dự án |
+| `scripts/check_docs.py` (phần `so_cai_issues`) · `tests/test_check_docs.py` | kiểm sổ cái | không đổi (tìm `SO_CAI_*.md`) |
+| `docs/records/Andy_Note/Main reports/SO_CAI_TEMPLATE.md` · `Main reports/scripts/md_to_docx.py` · `Main reports/scripts/hanh_trinh_du_an.py` | sổ cái + bản Word + biểu đồ hành trình | chép mẫu thành `SO_CAI_<TÊN>.md`; sửa danh sách chặng trong `hanh_trinh_du_an.py` |
+| `.claude/commands/start.md` · `end.md` (5b / 5c · 4b / 4c / 4d) | nhịp phiên | đổi tên dự án |
+| AIMS §11d + §13.2 D5 + **§14** (mục này) | luật | chép nguyên |
+**Cách nhanh nhất:** đưa bộ tệp này vào khuôn `D:\ISO\ISO_lean_template` (lệnh `sync_template.py new … --code <MÃ>` tự thay mã) — cần chủ dự án cho phép vì `D:\ISO` ngoài dự án (§14.6).
+
+### 14.6 Đưa vào khuôn ISO chung (chưa làm — chờ chủ dự án)
+Khuôn `D:\ISO\ISO_lean_template` hiện lấy **LVL** (đã đóng băng) làm dự án gốc (`@source` trong `TEMPLATE_FILES.txt`) và chưa có bộ §14.5. Việc cần: đổi `@source` sang dự án đang chạy, thêm các tệp §14.5 vào `TEMPLATE_FILES.txt` (mode `sync` cho code, `own` cho AIMS / lệnh phiên, `skel` cho `backlog.yaml` / sổ cái mẫu), chạy `sync_template.py pull` + test. Ghi ngoài `D:\AutoLine` → hỏi chủ dự án trước (L3 / L4).

@@ -2,6 +2,7 @@
 ID: ALN-FID-001 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/hydro.py` (mới) + `tests/test_split_hydro.py` · đầu ra `projects/autoline/split/` + `projects/autoline/gold/holdout_hydro_lock.json`
+> **QĐ 25 (2026-10-30, Andy Tin #183): BỎ holdout Hydro — phương án B; giữ holdout khách.** Mọi chỗ "holdout 20 %" / `holdout_hydro_lock.json` trong bản v0.1 dưới đây **hết hiệu lực**; v0.2 (ALN-025) viết lại: 5-fold theo cụm trên cả 193 nhóm + tệp khoá phép chia.
 Dự án: AutoLine (project_id: autoline)
 Đầu vào: ALN-FID-000 v0.4 APPROVED (§3.1 giao thức, §3.2 đơn vị, §3.12 chống rò) · ALN-EXP-010 v1.2 (114 cụm, R1–R4, kiểm rò 9 / 9) · QĐ 15 / 22 (B2 giữ holdout + 5-fold theo cụm) · ALN-CONS-005 / 008
 

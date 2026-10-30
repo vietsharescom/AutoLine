@@ -49,10 +49,47 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | 30/10 | [SC-20261030-02](#sc-20261030-02) | rò dữ liệu: chia ngẫu nhiên rò 99,9 %, theo cụm 0 % (ALN-REF-010) |
 | 30/10 | [SC-20261030-03](#sc-20261030-03) | bảng Excel dataset tự cập nhật + sổ cái này thành luật |
 | 30/10 | [SC-20261030-04](#sc-20261030-04) | gộp 1 sổ toàn dự án + biểu đồ mỗi ngày + luật cập nhật cuối phiên (AIMS §11d L7) |
+| 30/10 | [SC-20261030-05](#sc-20261030-05) | **QĐ 25** bỏ holdout Hydro (phương án B), giữ holdout khách |
+| 30/10 | [SC-20261030-06](#sc-20261030-06) | backlog chuẩn ALN-nnn + AIMS §14 + QĐ 24 ưu tiên + FID-007 v0.3 |
 
 ---
 
 ## Phần B — Sự kiện (mới nhất ở trên)
+
+<a id="sc-20261030-06"></a>
+### SC-20261030-06 — Backlog chuẩn ALN-nnn + chuẩn quản lý dự án AIMS §14 + QĐ 24 ưu tiên đường găng + FID-007 bộ lớp v0.3 (Tin #169–#177)
+Hình: [figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/](figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/)
+**Làm gì**
+- Kế hoạch chuyển sang **backlog chuẩn kiểu Jira**: mỗi việc một mã `ALN-nnn`, trạng thái / blocked_by / DoD, máy tự tính ([ALN-RPT-006](../../reports/ALN-RPT-006_20261030_BACKLOG_CHUAN_JIRA/README.md)); ghi thành **AIMS §14** + mẫu copy cho dự án mới.
+- **QĐ 24:** ưu tiên theo đường găng = giờ Andy vẽ bộ kiểm LineVue (1 chia gold · 2 bộ lớp + đặc tả bộ kiểm · 3 Andy vẽ · 4 code nền · 5 EXP-004).
+- **FID-007 bộ lớp** v0.1 → v0.3 qua phản biện Copilot + GPT (nguyên văn `consultations/ALN-CONS-011/`); thêm ALN-044 (bảng mẫu + bài kiểm + pilot) trước khi Andy vẽ.
+
+**Nổi bật**
+1. V0: box khác lớp cùng vết chồng 342 cặp nhưng 0 cặp IoU ≥ 0,5 → luật vẽ "chồng một phần được, không vẽ trùng" (dữ liệu phân xử Copilot vs GPT).
+2. **Chờ Andy:** ALN-041 duyệt FID-007 v0.3 (4 câu) · ALN-018 đưa bộ chuẩn vào khuôn D:\ISO.
+
+**Hình**
+
+> **Hình — Trang tiến độ dạng backlog chuẩn** (`pipeline.html`, chụp 30/10). **Cách đọc:** hàng nút trên cùng lọc theo trạng thái; bảng "Đang chờ Andy" là các việc anh cần quyết; bảng "Thứ tự ưu tiên" xếp theo QĐ 24; mỗi việc có mã ALN, người làm, blocked by, DoD. Chi tiết: [ALN-RPT-006](../../reports/ALN-RPT-006_20261030_BACKLOG_CHUAN_JIRA/README.md).
+
+![SC-20261030-06](figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/pipeline_backlog.png)
+
+<a id="sc-20261030-05"></a>
+### SC-20261030-05 — QĐ 25: bỏ holdout Hydro, giữ holdout khách (Tin #178–#183)
+Hình: [figs/SC-20261030-05_BO_HOLDOUT_HYDRO/](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/)
+**Làm gì**
+- Andy chốt theo tư vấn CONS-009 Q1 (GPT / Grok chọn B): **không tách holdout Hydro**, cả 193 nhóm vào 5-fold theo cụm; **gold khách LineVue vẫn là holdout / cổng nghiệm thu**. Thay QĐ 22 B2.
+- Sửa theo: bảng dataset (bỏ cột holdout Hydro sheet 3 / 4 / 6) · SRS v3.2 CS-002 / 009 · FID-000 v0.5 · pipeline_map (cổng = khoá phép chia 5-fold) · backlog ALN-028.
+
+**Nổi bật**
+1. Lý do (Andy): "DATASET ĐÃ ÍT MÀ HOLDOUT GIỮ KHG CÓ Ý NGHĨA" — holdout 20 % chỉ 39 nhóm, 6 / 7 lớp còn 3–7 nhóm (V0, EXP-010).
+2. **Sai sót CA-004:** Claude hiểu câu hỏi Tin #178 thành quyết định, tự ghi QĐ rồi hoàn tác; luật mới: hồ sơ không có quyết định → hỏi lại, không tự ghi.
+
+**Hình**
+
+> **Hình — Holdout 20 % lấy mất quá nhiều nhóm ở lớp hiếm** (EXP-010, V0). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp khi dùng 5-fold (phương án B, đã chọn); cột đỏ = số nhóm rơi vào holdout 20 % nếu giữ (phương án A, đã bỏ). 6 / 7 lớp cột đỏ dưới vạch 10 → không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md).
+
+![SC-20261030-05](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png)
 
 <a id="sc-20261030-04"></a>
 ### SC-20261030-04 — Gộp một sổ cái toàn dự án, mỗi ngày một biểu đồ, luật cập nhật cuối phiên (Tin #162–#164)
@@ -473,6 +510,8 @@ James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never 
 ## Phần C — Danh mục thư mục hình
 | Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
 |---|---|---|---|
+| SC-20261030-06 | [figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/](figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/) | pipeline_backlog | chụp `pipeline.html` (Edge headless) |
+| SC-20261030-05 | [figs/SC-20261030-05_BO_HOLDOUT_HYDRO/](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/) | holdout_vs_kfold_theo_lop | chép từ SC-20261030-01 (vẽ bằng so_cai_aln_figs.py) |
 | SC-20261030-04 | [figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/](figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/) | hanh_trinh_du_an | vẽ mới: [hanh_trinh_du_an.py](scripts/hanh_trinh_du_an.py) |
 | SC-20261030-03 | [figs/SC-20261030-03_KHO_EXCEL_SO_CAI/](figs/SC-20261030-03_KHO_EXCEL_SO_CAI/) | luong_cap_nhat_dataset | vẽ mới: [so_cai_aln_figs.py](scripts/so_cai_aln_figs.py) |
 | SC-20261030-01 | [figs/SC-20261030-01_CHIA_GOLD_TU_VAN/](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/) | holdout_vs_kfold_theo_lop | vẽ mới từ EXP-010: [so_cai_aln_figs.py](scripts/so_cai_aln_figs.py) |

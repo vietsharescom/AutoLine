@@ -1,0 +1,762 @@
+# BACKLOG AutoLine — NGUỒN DUY NHẤT cho kế hoạch (chuẩn Jira / WBS — ALN-RPT-006, Andy Tin #170 / #172 "làm đi").
+# Mỗi việc MỘT mã ALN-nnn (dải theo epic: E2 → ALN-02x …); không đổi mã khi đổi tên / epic. Loại: Epic · Story · Task · Decision.
+# trang_thai: Backlog · To Do · In Progress · Waiting Andy · Blocked · Done. progress.py TỰ TÍNH: có `kiem` đạt → Done;
+#   To Do / Blocked tự đổi theo blocked_by (còn mã chưa Done → Blocked); Epic Done khi mọi việc con Done.
+# kiem: exp:EXP-nnn = DONE · fid:FID-nnn = DONE · fid_ok:FID-nnn = APPROVED/DONE · file:<tệp> có · has:<tệp>|<chữ>. Không có kiem = người cập nhật trang_thai.
+# uu_tien: 1–5 = thứ tự đường găng (QĐ 24, Andy Tin #175: ưu tiên 1 chia gold Hydro · 2 bộ lớp + đặc tả bộ kiểm LineVue · 3 Andy vẽ · 4 code nền + thước đo · 5 EXP-004) · 6 = sau / khi rảnh.
+# Sửa tay: trang_thai / ghi_chu / blocked_by / thêm việc mới (mã kế tiếp trong dải epic). Test: tests/test_backlog.py.
+backlog_ngay: '2026-10-30'
+items:
+- key: ALN-001
+  loai: Epic
+  cha: P0
+  ten: Nền tảng + nhận bàn giao
+  trang_thai: Done
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E0
+- key: ALN-011
+  loai: Task
+  cha: ALN-001
+  ten: Nhận bàn giao LVL, commit đầu, kéo kế hoạch
+  trang_thai: Done
+  nguoi: Claude
+  dod: commit 0fd34f0 + 8fe18e7
+  xac_nhan: git log 0fd34f0 + 8fe18e7 (29/10)
+  ma_cu: A1, PA-002, Y-04
+- key: ALN-012
+  loai: Decision
+  cha: ALN-001
+  ten: Duyệt SRS / AIMS / kiến trúc
+  trang_thai: Done
+  nguoi: Andy
+  dod: 3 tài liệu APPROVED
+  tai_lieu: QĐ 16
+  ma_cu: PA-001, cổng E0 1–3
+  kiem:
+  - has:docs/iso/SRS.md|APPROVED
+  - has:docs/iso/AIMS_MANUAL.md|APPROVED
+  - has:docs/iso/SOFTWARE_ARCHITECTURE.md|APPROVED
+- key: ALN-013
+  loai: Task
+  cha: ALN-001
+  ten: Sổ cái duy nhất + trang tiến độ + luật cuối phiên
+  trang_thai: Done
+  nguoi: Claude
+  dod: check_docs kiểm sổ cái
+  tai_lieu: AIMS §11d
+  ma_cu: S0 (phần sổ cái)
+  kiem:
+  - has:scripts/check_docs.py|def so_cai_issues
+- key: ALN-017
+  loai: Task
+  cha: ALN-001
+  ten: Chuẩn quản lý dự án ghi vào AIMS §14 (backlog · sổ cái + Word · bảng dataset · nhịp phiên · bộ tệp copy) + mẫu BACKLOG_TEMPLATE / SO_CAI_TEMPLATE
+  trang_thai: Done
+  nguoi: Claude
+  dod: AIMS §14 + 2 mẫu + check_docs tìm SO_CAI_*.md
+  tai_lieu: AIMS §14, ALN-RPT-006
+  ma_cu: hàng đợi #97 (Tin #173)
+  kiem:
+  - has:docs/iso/AIMS_MANUAL.md|## 14. CHUẨN QUẢN LÝ DỰ ÁN
+  - file:configs/BACKLOG_TEMPLATE.yaml
+  - file:docs/records/Andy_Note/Main reports/SO_CAI_TEMPLATE.md
+- key: ALN-018
+  loai: Decision
+  cha: ALN-001
+  ten: Cho phép đưa bộ chuẩn §14.5 vào khuôn D:\ISO\ISO_lean_template (đổi @source sang AutoLine, thêm TEMPLATE_FILES) — ghi ngoài D:\AutoLine
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  blocked_by: [ALN-017]
+  dod: Andy cho phép → sync_template.py pull + test khuôn xanh
+  tai_lieu: AIMS §14.6
+- key: ALN-002
+  loai: Epic
+  cha: P0
+  ten: Kho dữ liệu + độc lập khỏi LVL
+  trang_thai: Done
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E1
+- key: ALN-014
+  loai: Task
+  cha: ALN-002
+  ten: Nhập dữ liệu bắt buộc (9 bộ, sha256)
+  trang_thai: Done
+  nguoi: Claude
+  dod: data_sources.yaml có ALN-DS-003
+  tai_lieu: ALN-DS-001…009
+  ma_cu: A2, CT-006
+  kiem:
+  - has:configs/data_sources.yaml|ALN-DS-003
+- key: ALN-015
+  loai: Task
+  cha: ALN-002
+  ten: Bảng kho tự cập nhật (.md + Excel) + test canary
+  trang_thai: Done
+  nguoi: Claude
+  dod: test_bat_bien_dong + test_excel_cu_bi_bat
+  tai_lieu: AIMS §13.2 D5
+  ma_cu: S0 (phần Excel)
+  kiem:
+  - has:tests/test_data_table.py|test_bat_bien_dong
+  - has:tests/test_data_table.py|test_excel_cu_bi_bat
+- key: ALN-016
+  loai: Task
+  cha: ALN-002
+  ten: Không đường dẫn chạy sang dự án chỉ đọc (G7)
+  trang_thai: Done
+  nguoi: Claude
+  dod: test_no_runtime_path_to_readonly_projects
+  tai_lieu: kiến trúc luật 4
+  ma_cu: cổng E1 3
+  kiem:
+  - has:tests/test_no_runtime_lvl.py|def test_no_runtime_path_to_readonly_projects
+- key: ALN-003
+  loai: Epic
+  cha: P1
+  ten: Thước đo + gold (đường găng)
+  trang_thai: In Progress
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E2
+- key: ALN-020
+  loai: Task
+  cha: ALN-003
+  ten: EDA-0 Hydro + LineVue
+  trang_thai: Done
+  nguoi: Claude
+  dod: EXP-000 DONE
+  tai_lieu: EXP-000
+  ma_cu: cổng E2-1, CT-013
+  kiem:
+  - exp:EXP-000
+- key: ALN-021
+  loai: Task
+  cha: ALN-003
+  ten: EDA theo nhóm vết
+  trang_thai: Done
+  nguoi: Claude
+  dod: EXP-010 DONE
+  tai_lieu: EXP-010
+  ma_cu: cổng E2-2
+  kiem:
+  - exp:EXP-010
+- key: ALN-022
+  loai: Story
+  cha: ALN-003
+  ten: Thước đo — đặc tả (hợp đồng chỉ số)
+  trang_thai: Done
+  nguoi: Claude → Andy
+  dod: FID-000 APPROVED
+  tai_lieu: FID-000 v0.4, QĐ 23
+  ma_cu: cổng E2-3 (phần a)
+  kiem:
+  - fid_ok:FID-000
+- key: ALN-023
+  loai: Story
+  cha: ALN-003
+  ten: Thước đo — code + test (ghép, IoU, R@K, đơn vị, KTC, INCONCLUSIVE)
+  uu_tien: 4
+  trang_thai: To Do
+  nguoi: Claude
+  blocked_by:
+  - ALN-040
+  dod: module score + test canary xanh
+  tai_lieu: FID-000
+  ma_cu: cổng E2-3 (phần b), A3
+- key: ALN-024
+  loai: Decision
+  cha: ALN-003
+  ten: Chốt ngưỡng nghiệm thu (0,50 / 0,50 / 0,30 + δ đang TẠM)
+  trang_thai: Backlog
+  nguoi: Andy + Claude
+  blocked_by:
+  - ALN-031
+  - ALN-051
+  - ALN-071
+  dod: FID-000 phiên bản mới, ngưỡng chốt
+  tai_lieu: QĐ 23
+  ma_cu: CT-020, cổng E2-3 (phần c)
+- key: ALN-025
+  loai: Story
+  cha: ALN-003
+  ten: Chia gold Hydro
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude → Andy
+  blocked_by:
+  - ALN-026
+  - ALN-027
+  dod: FID-001 DONE + test chia + 2 kiểm rò
+  tai_lieu: FID-001 v0.1, CONS-009
+  ma_cu: 'cổng E2-4, CT-024, F0, #80 / #81'
+  kiem:
+  - fid:FID-001
+- key: ALN-026
+  loai: Decision
+  cha: ALN-025
+  ten: Tổng hợp tư vấn chia gold (lưu 3 nguyên văn → CONS-010) + đề nghị a–f
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: CONS-010 DONE + QĐ 25 (bỏ holdout Hydro) đã chốt
+  tai_lieu: CONS-009, ALN-REF-010
+  ma_cu: '#82–#84, #88'
+- key: ALN-027
+  loai: Task
+  cha: ALN-025
+  ten: Mô phỏng chia A / B / C × vùng đệm × seed (CPU)
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  ghi_chu: duyệt README
+  nguoi: Claude
+  blocked_by:
+  - ALN-026
+  dod: EXP-012 DONE
+  tai_lieu: EXP-012 (chưa viết)
+  ma_cu: 'đề xuất Tin #154'
+  kiem:
+  - exp:EXP-012
+- key: ALN-028
+  loai: Task
+  cha: ALN-003
+  ten: Khoá phép chia 5-fold Hydro (sha256) — không holdout Hydro (QĐ 25)
+  uu_tien: 1
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-025
+  dod: split_hydro_lock.json (danh sách cụm → fold + sha256)
+  tai_lieu: QĐ 22 B2
+  ma_cu: cổng E2-5
+  kiem:
+  - file:projects/autoline/split/split_hydro_lock.json
+- key: ALN-029
+  loai: Task
+  cha: ALN-003
+  ten: CVAT riêng AutoLine
+  trang_thai: Done
+  nguoi: Andy
+  dod: org AUTOLINE đăng nhập ĐẠT
+  xac_nhan: PA-010 đóng 29/10 — Claude kiểm đăng nhập V0
+  tai_lieu: QĐ 13
+  ma_cu: CV, PA-010
+- key: ALN-030
+  loai: Story
+  cha: ALN-003
+  ten: Bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, tập sạch xác nhận)
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude → Andy
+  blocked_by:
+  - ALN-022
+  - ALN-041
+  dod: FID-002 DONE
+  tai_lieu: FID-002 (chưa viết)
+  ma_cu: cổng E2-7, QĐ 22 B3, CT-019
+  kiem:
+  - fid:FID-002
+- key: ALN-031
+  loai: Task
+  cha: ALN-003
+  ten: Andy vẽ lượt 1 (mù) → mốc giờ vẽ tay S1-007
+  uu_tien: 3
+  trang_thai: Blocked
+  nguoi: Andy
+  blocked_by:
+  - ALN-030
+  - ALN-044
+  dod: moc_gio_ve_tay.json
+  tai_lieu: SRS-S1-007
+  ma_cu: cổng E2-9, N2
+  kiem:
+  - file:projects/autoline/reports/moc_gio_ve_tay.json
+- key: ALN-032
+  loai: Task
+  cha: ALN-003
+  ten: Khoá holdout + bộ kiểm LineVue (sha256)
+  uu_tien: 3
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-031
+  dod: holdout_linevue_lock.json
+  ma_cu: cổng E2-8, N2
+  kiem:
+  - file:projects/autoline/gold/holdout_linevue_lock.json
+- key: ALN-004
+  loai: Epic
+  cha: P1
+  ten: Chuẩn hoá ảnh + thu gọn khung
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E3
+- key: ALN-035
+  loai: Task
+  cha: ALN-004
+  ten: Khung trùng nội dung LineVue
+  uu_tien: 6
+  trang_thai: To Do
+  ghi_chu: README APPROVED
+  nguoi: Claude + Andy
+  dod: EXP-011 DONE
+  tai_lieu: EXP-011 v0.2
+  ma_cu: CT-023, thứ tự n1
+  kiem:
+  - exp:EXP-011
+- key: ALN-036
+  loai: Story
+  cha: ALN-004
+  ten: Chuẩn hoá S1–S5 + dải xanh + thu gọn khung cách (d)
+  uu_tien: 6
+  trang_thai: To Do
+  nguoi: Claude
+  blocked_by:
+  - ALN-022
+  dod: FID-003 DONE
+  tai_lieu: FID-003 (chưa viết)
+  ma_cu: CT-014, CT-007
+  kiem:
+  - fid:FID-003
+- key: ALN-037
+  loai: Task
+  cha: ALN-004
+  ten: Thu gọn khung LineVue (giảm công vẽ)
+  uu_tien: 6
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-035
+  - ALN-036
+  dod: EXP-001 DONE (phủ 100 % clip, giảm ≥ 50 %)
+  tai_lieu: EXP-001 (chưa viết)
+  ma_cu: cổng E2-6, N1, QĐ 22 B1
+  kiem:
+  - exp:EXP-001
+- key: ALN-005
+  loai: Epic
+  cha: P1
+  ten: Code nền + bộ lớp
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E4
+- key: ALN-040
+  loai: Story
+  cha: ALN-005
+  ten: Chép code đợt 3a (hình học / chấm điểm / manifest) + run_exp không ghi đè
+  uu_tien: 4
+  trang_thai: To Do
+  nguoi: Claude
+  dod: FID-005 DONE
+  tai_lieu: FID-005
+  ma_cu: A3, CT-004, N7
+  kiem:
+  - fid:FID-005
+- key: ALN-041
+  loai: Story
+  cha: ALN-005
+  ten: Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  ghi_chu: FID-007 v0.3 DRAFT (sửa theo Copilot + GPT) — chờ Andy duyệt §6 (4 câu)
+  nguoi: Claude → Andy
+  dod: FID-007 DONE
+  tai_lieu: FID-007
+  ma_cu: A4 (đặc tả), CA-067
+  kiem:
+  - fid:FID-007
+- key: ALN-042
+  loai: Story
+  cha: ALN-005
+  ten: Chép code đợt 3b (store / gold / split / split_audit)
+  uu_tien: 4
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-025
+  - ALN-040
+  dod: FID-006 DONE
+  tai_lieu: FID-006
+  ma_cu: A3
+  kiem:
+  - fid:FID-006
+- key: ALN-043
+  loai: Task
+  cha: ALN-005
+  ten: autoline.project.yaml theo bộ lớp
+  uu_tien: 4
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-041
+  dod: tệp cấu hình + test
+  tai_lieu: QĐ 2 / 7 / 9
+  ma_cu: A4 (code)
+- key: ALN-044
+  loai: Task
+  cha: ALN-005
+  ten: Kiểm luật vẽ trước khi vẽ bộ kiểm — bảng mẫu 51 ô (REF-011) + bài kiểm 20 box Hydro + pilot ~20–30 ảnh LineVue (không dùng video gold ni_09 / ni_14)
+  uu_tien: 2
+  trang_thai: Blocked
+  nguoi: Claude + Andy
+  blocked_by:
+  - ALN-041
+  dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
+  tai_lieu: FID-007 §3.5–3.7
+- key: ALN-006
+  loai: Epic
+  cha: P1
+  ten: Cold start / Stage 0 + lớp mới
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E5
+- key: ALN-050
+  loai: Task
+  cha: ALN-006
+  ten: Benchmark Qwen (giây / ảnh, VRAM)
+  uu_tien: 6
+  trang_thai: To Do
+  nguoi: Claude
+  dod: EXP-003 DONE
+  tai_lieu: EXP-003
+  ma_cu: thứ tự n8
+  kiem:
+  - exp:EXP-003
+- key: ALN-051
+  loai: Task
+  cha: ALN-006
+  ten: 'Lát mỏng: baseline A + zero-shot + model chỉ Hydro + cổng Good enough?'
+  uu_tien: 5
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-032
+  - ALN-042
+  dod: EXP-004 DONE
+  tai_lieu: EXP-004, QĐ 22 B4
+  ma_cu: A5
+  kiem:
+  - exp:EXP-004
+- key: ALN-052
+  loai: Task
+  cha: ALN-006
+  ten: Lớp mới (giấu 1 lớp)
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-051
+  dod: EXP-009 DONE
+  tai_lieu: EXP-009
+  ma_cu: A5
+  kiem:
+  - exp:EXP-009
+- key: ALN-053
+  loai: Story
+  cha: ALN-006
+  ten: Stage 0 (VLM → SAM 3 → OBB)
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-051
+  dod: FID-008 DONE
+  tai_lieu: FID-008
+  ma_cu: A5
+  kiem:
+  - fid:FID-008
+- key: ALN-054
+  loai: Decision
+  cha: ALN-006
+  ten: 'ACC-04: Andy đọc kết luận cổng + chất lượng nháp theo lớp'
+  trang_thai: Blocked
+  nguoi: Andy
+  blocked_by:
+  - ALN-051
+  dod: 'Andy xác nhận (ghi Tin #)'
+  tai_lieu: SRS ACC-04
+  ma_cu: cổng E5 "tay"
+- key: ALN-007
+  loai: Epic
+  cha: P2
+  ten: Stage 1 — lô + CVAT
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E6
+- key: ALN-060
+  loai: Story
+  cha: ALN-007
+  ten: Stage 1 (lô + CVAT riêng)
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-053
+  dod: FID-009 DONE
+  tai_lieu: FID-009
+  ma_cu: A5
+  kiem:
+  - fid:FID-009
+- key: ALN-061
+  loai: Task
+  cha: ALN-007
+  ten: Cả ảnh vs ô dải cáp
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-053
+  dod: EXP-005 DONE
+  tai_lieu: EXP-005
+  kiem:
+  - exp:EXP-005
+- key: ALN-062
+  loai: Task
+  cha: ALN-007
+  ten: Lô 1 chạy thật, nhãn đã sửa lưu
+  trang_thai: Blocked
+  nguoi: Claude + Andy
+  blocked_by:
+  - ALN-060
+  dod: stage1_lo_001.json
+  tai_lieu: SRS-S1-001
+  kiem:
+  - file:projects/autoline/state/stage1_lo_001.json
+- key: ALN-008
+  loai: Epic
+  cha: P2
+  ten: Phân xử nguồn nháp
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E7
+- key: ALN-070
+  loai: Story
+  cha: ALN-008
+  ten: Phân xử + mốc giờ
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-031
+  - ALN-053
+  dod: FID-010 DONE
+  tai_lieu: FID-010
+  ma_cu: N3
+  kiem:
+  - fid:FID-010
+- key: ALN-071
+  loai: Task
+  cha: ALN-008
+  ten: Vẽ tay / A / C (giờ −20 %, không giảm recall)
+  trang_thai: Blocked
+  nguoi: Claude + Andy
+  blocked_by:
+  - ALN-070
+  dod: EXP-006 DONE
+  tai_lieu: EXP-006
+  ma_cu: N3
+  kiem:
+  - exp:EXP-006
+- key: ALN-009
+  loai: Epic
+  cha: P3
+  ten: Stage 2 + kho gộp + model nền
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E8
+- key: ALN-080
+  loai: Story
+  cha: ALN-009
+  ten: Kho gộp có phiên bản
+  trang_thai: Blocked
+  nguoi: Claude
+  cho: nhãn LineVue vẽ mới
+  dod: FID-004 DONE
+  tai_lieu: FID-004
+  ma_cu: A6
+  kiem:
+  - fid:FID-004
+- key: ALN-081
+  loai: Task
+  cha: ALN-009
+  ten: Cỡ ảnh 48 vs 75 px
+  trang_thai: Blocked
+  nguoi: Claude
+  cho: model đã train
+  dod: EXP-002 DONE
+  tai_lieu: EXP-002
+  ma_cu: A6
+  kiem:
+  - exp:EXP-002
+- key: ALN-082
+  loai: Story
+  cha: ALN-009
+  ten: Stage 2 + model nền
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-080
+  dod: FID-011 DONE
+  tai_lieu: FID-011
+  ma_cu: A6
+  kiem:
+  - fid:FID-011
+- key: ALN-083
+  loai: Task
+  cha: ALN-009
+  ten: Giữ / bỏ trên phần chấm k-fold
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-082
+  dod: EXP-007 DONE
+  tai_lieu: EXP-007
+  ma_cu: A6
+  kiem:
+  - exp:EXP-007
+- key: ALN-084
+  loai: Task
+  cha: ALN-009
+  ten: Test chặn gold vào train (split_audit)
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-042
+  dod: tests/test_split_audit.py
+  tai_lieu: SRS-CS-003
+  ma_cu: cổng E8
+  kiem:
+  - has:tests/test_split_audit.py|def test_
+- key: ALN-010
+  loai: Epic
+  cha: P4
+  ten: Pipeline + bàn giao + GitHub
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+  ma_cu: E9
+- key: ALN-090
+  loai: Story
+  cha: ALN-010
+  ten: Pipeline một lệnh
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-009
+  dod: FID-012 DONE
+  tai_lieu: FID-012
+  ma_cu: A6
+  kiem:
+  - fid:FID-012
+- key: ALN-091
+  loai: Task
+  cha: ALN-010
+  ten: Holdout chạy một lần
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-090
+  dod: EXP-008 DONE
+  tai_lieu: EXP-008, ACC-05
+  ma_cu: A6
+  kiem:
+  - exp:EXP-008
+- key: ALN-092
+  loai: Task
+  cha: ALN-010
+  ten: GitHub private + .gitattributes
+  trang_thai: Backlog
+  nguoi: Andy confirm
+  blocked_by:
+  - ALN-090
+  dod: push đầu (Andy confirm)
+  ma_cu: A7
+- key: ALN-100
+  loai: Task
+  cha: ALN-009
+  ten: So F0 vs F2 bằng train trên Hydro
+  trang_thai: Backlog
+  nguoi: Claude
+  blocked_by:
+  - ALN-082
+  dod: chỉ làm khi train đủ khung là vấn đề
+  tai_lieu: CONS-005
+  ma_cu: CT-016
+- key: ALN-101
+  loai: Task
+  cha: ALN-006
+  ten: Giữ 1 cáp làm test (mức tổng, không làm cổng)
+  trang_thai: Backlog
+  nguoi: Claude
+  blocked_by:
+  - ALN-051
+  dod: báo số theo cáp
+  tai_lieu: CONS-005
+  ma_cu: CT-017
+- key: ALN-102
+  loai: Task
+  cha: ALN-003
+  ten: Xem lại vùng đệm ±15 khung
+  trang_thai: Backlog
+  nguoi: Claude → Andy
+  blocked_by:
+  - ALN-027
+  dod: kết quả EXP-012 / lớp hiếm hụt box
+  tai_lieu: 'Tin #118'
+  ma_cu: CT-018
+- key: ALN-103
+  loai: Task
+  cha: ALN-003
+  ten: README EXP-000 v1.1 trỏ EXP-010 + bảng Excel
+  trang_thai: Backlog
+  nguoi: Claude
+  dod: README v1.1
+  tai_lieu: EXP-000
+  ma_cu: CT-022
+- key: ALN-110
+  loai: Decision
+  cha: ALN-001
+  ten: Xác nhận QĐ 21 (tiếng Anh cho báo cáo / hình)
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: QĐ ghi rõ
+  tai_lieu: QĐ 21
+  ma_cu: PA-013
+- key: ALN-111
+  loai: Decision
+  cha: ALN-006
+  ten: EXP "đường học" + "khách mới 50 ảnh" có làm không
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: có / không
+  ma_cu: CT-012
+- key: ALN-112
+  loai: Decision
+  cha: ALN-001
+  ten: Câu mở SRS (OPN-04…09)
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: đóng từng OPN
+  tai_lieu: SRS §6
+  ma_cu: PA-003
+- key: ALN-113
+  loai: Decision
+  cha: ALN-009
+  ten: Thu hẹp QĐ 165 dataset ngoài · tư vấn CONS-051 phần 3–6
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: QĐ
+  ma_cu: PA-007, PA-008
+- key: ALN-114
+  loai: Task
+  cha: ALN-004
+  ten: Andy vẽ đủ khung 2–3 video (hậu kiểm thu gọn)
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  blocked_by:
+  - ALN-036
+  dod: 2–3 video vẽ đủ
+  tai_lieu: CT-014 B6
+  ma_cu: Y-24

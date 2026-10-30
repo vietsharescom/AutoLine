@@ -330,15 +330,26 @@ def check(root: Path = ROOT) -> list:
 
 # So cai du an (AIMS_MANUAL §11d L6, Andy Tin #161): thu muc hinh figs/SC-* phai duoc so cai nhac toi; link hinh / thu muc khong hong;
 # moi muc SC-... co dong "Hinh:"
-SO_CAI_REL = "docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md"
+SO_CAI_DIR = "docs/records/Andy_Note/Main reports"   # AIMS §14.2: so cai = SO_CAI_<TEN>.md trong thu muc nay (khong gan ten du an)
+SO_CAI_REL = SO_CAI_DIR + "/SO_CAI_AUTOLINE.md"        # giu ten cu cho test / tham chieu
 SC_HEAD_RE = re.compile(r"^### (SC-\d{8}-\d{2})\b", re.M)
 SC_LINK_RE = re.compile(r"\]\((figs/[^)\s]+)\)")
 
 
+def so_cai_path(root: Path):
+    """So cai duy nhat: SO_CAI_*.md trong Main reports, bo tep mau *TEMPLATE*. Khong co -> None; > 1 -> lay ten dau (check bao loi rieng)."""
+    d = root / SO_CAI_DIR
+    found = sorted(p for p in d.glob("SO_CAI_*.md") if "TEMPLATE" not in p.name) if d.exists() else []
+    return found
+
+
 def so_cai_issues(root: Path) -> list:
-    p = root / SO_CAI_REL
-    if not p.exists():
+    found = so_cai_path(root)
+    if not found:
         return []
+    if len(found) > 1:
+        return [f"so cai: co {len(found)} so ({', '.join(p.name for p in found)}) — chi duoc 1 so duy nhat (AIMS §14.2)"]
+    p = found[0]
     text = p.read_text(encoding="utf-8")
     base = p.parent
     errs = []

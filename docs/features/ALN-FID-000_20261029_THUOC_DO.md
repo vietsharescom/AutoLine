@@ -1,5 +1,5 @@
 # ALN-FID-000 — Thước đo AutoLine (hợp đồng chỉ số): một bộ luật đo · 2 tầng · đơn vị · mẫu số · ghép · KTC · nghiệm thu · báo cáo
-ID: ALN-FID-000 | Version: v0.4 | Status: APPROVED | Date: 2026-10-29
+ID: ALN-FID-000 | Version: v0.5 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-CS-002, SRS-CS-006, SRS-CS-009, SRS-CS-010, SRS-S1-004, SRS-S1-006, SRS-S1-007, SRS-S2-004, SRS-DATA-014, BO-04, ACC-03, ACC-04, ACC-05, OPN-07
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: đặc tả (văn bản này) → code `src/autoline/score/` khi chép đợt 3a (FID-005) + test canary
 Dự án: AutoLine (project_id: autoline)
@@ -35,7 +35,7 @@ Dự án: AutoLine (project_id: autoline)
 ```
 HYDRO — miền nguồn                                      LINEVUE — miền khách đích
 193 nhóm → 114 cụm chung khung (FID-001)                chia theo VIDEO (FID-002)
-├─ HOLDOUT ~20 % cụm — khoá trước, KHÔNG train,         ├─ GOLD = video holdout, Andy vẽ theo chuẩn Hydro
+├─ ~~HOLDOUT ~20 % cụm~~ BỎ (QĐ 25) — Hydro: 5-fold toàn bộ,         ├─ GOLD = video holdout, Andy vẽ theo chuẩn Hydro
 │   chấm 1 lần cuối dự án, chỉ số tổng, kiểm tụt         │   KHÔNG train · KHÔNG chọn model / ngưỡng → CỔNG (A)
 └─ PHÁT TRIỂN ~80 % → 5-fold theo cụm                   ├─ (sau) TẬP HIỆU CHỈNH LineVue = video khác gold
     mỗi fold: train (4 / 5) ─┬─ validation = tập hiệu   │   — chỉ để chỉnh ngưỡng confidence theo miền
@@ -46,7 +46,7 @@ HYDRO — miền nguồn                                      LINEVUE — miền
 |---|---|---|
 | **Tập hiệu chỉnh** (validation Hydro, theo cụm; sau này thêm tập hiệu chỉnh LineVue) | chọn cấu hình, checkpoint, **ngưỡng confidence** | không, trong fold đó |
 | Phần chấm k-fold Hydro | phát triển, giữ / bỏ thay đổi (QĐ 15); mỗi nhóm chấm đúng 1 lần, gộp dự đoán 5 fold | có, ở fold khác |
-| Holdout Hydro | chấm 1 lần cuối dự án (CS-009, ACC-05), chỉ số tổng, kiểm tụt; sổ đếm lượt đọc | không bao giờ |
+| ~~Holdout Hydro~~ | **BỎ — QĐ 25** (2026-10-30): Hydro không có holdout; toàn bộ vào 5-fold theo cụm. Bộ test cuối (CS-009, ACC-05) = gold khách LineVue | — |
 | **Gold LineVue** | **cổng nghiệm thu**; **không** dùng để chọn model / ngưỡng | không bao giờ |
 - Hôm nay thước chỉ chấm được trên Hydro; LineVue chỉ chấm khi có gold FID-002. Trước đó mọi số LineVue là **thăm dò**.
 - **Nguồn đáp án** (BH-M4): chỉ do người (Hydro: chuyên gia Hydro-Québec; LineVue: Andy theo chuẩn Hydro). Không dùng nhãn v1.5 (QĐ 12) hay box do model đang chấm sinh ra. Chỉ 7 lớp Hydro (QĐ 18).
@@ -152,7 +152,7 @@ Ngưỡng tầng 1 được chọn lại từ **mức chất lượng tối thi�
 - Hiệu ghép cặp (paired bootstrap theo §3.9, cùng tập, cùng thước, cùng ngưỡng confidence): ứng viên mới − mốc.
 - **ĐẠT** = cận dưới KTC 95 % của hiệu > 0 và hiệu ≥ **δ** · **KHÔNG ĐẠT** = cận trên ≤ 0 · còn lại **INCONCLUSIVE**.
 - **δ = 0,03 TẠM, chưa khoá**: chốt theo mức cải thiện có ý nghĩa với công sửa.
-- Chọn trên tập hiệu chỉnh; giữ / bỏ trên phần chấm k-fold Hydro; cổng trên gold LineVue; holdout Hydro 1 lần (BH-M7 / M8).
+- Chọn trên tập hiệu chỉnh; giữ / bỏ trên phần chấm k-fold Hydro; cổng trên gold LineVue; ~~holdout Hydro 1 lần~~ (bỏ — QĐ 25); bộ test cuối = gold khách 1 lần (BH-M7 / M8).
 - So hai model chỉ trên **cùng phiên bản gold, cùng chia, cùng cấu hình suy luận, cùng ngưỡng**.
 
 ### 3.11 Khối báo cáo bắt buộc
@@ -254,6 +254,7 @@ Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` ·
 |---|---|---|
 | v0.4 APPROVED | 2026-10-29 | **Andy duyệt** (tin #145 "ok"; QĐ 23): hợp đồng chỉ số §3.0–§3.7, §3.9, §3.11–§3.12 + cổng tầng 1 + tầng 2, A nay / D sau, Hydro không vào cổng + câu 6 (IoU 0,5 chính). **Ngưỡng §3.8 + δ vẫn TẠM** — chốt ở phiên bản sau khi có S1-007 / EXP-004 / EXP-006. AIMS E11-3 sửa cho khớp (v2.5) |
 | v0.4 | 2026-10-29 | **Hợp đồng chỉ số** (GPT phản biện v0.3 → tổng hợp ALN-CONS-008 → Andy tin #144 "ok"). **Sửa lỗi v0.3:** precision 0,30 = **2,33** box sai / box đúng (v0.3 ghi "~2") · Coverage tách **Raw-frame / Workflow**, chốt mẫu số (lượt không có quan sát không tính sót) · bootstrap Hydro theo **114 cụm** (v0.3 theo nhóm) · **bỏ tự gộp** 85 box cùng lớp / nhóm / khung. **Thêm:** **2 tầng** (kỹ thuật + hiệu quả quy trình S1-004 / S1-007, nơi đo FID-010 / EXP-006) · đơn vị lấy mẫu lại theo từng chỉ số · **phạm vi lớp hỗ trợ** + "đủ bằng chứng cho X / 7 lớp" · tập hiệu chỉnh ngưỡng confidence (không dùng gold; ngưỡng theo miền cần tập hiệu chỉnh của miền) · R@10 khoá cách tính (10 / ảnh, NMS trước, số phụ) · canary C17 / C18 · phản chứng 8. **Thu hẹp:** chỉ đầu ra **box** (OBB / mask để sau). **Đổi tên:** Recall phát hiện (nhóm, lớp). **Ngưỡng 0,50 / 0,50 / 0,30 và δ 0,03 → TẠM**, chưa khoá; cổng thật = tầng 2 (giờ −20 %, SRS-S1-004) |
+| v0.5 | 2026-10-30 | QĐ 25 (Andy Tin #183): bỏ holdout Hydro — dòng tập "Holdout Hydro" + sơ đồ + luật chọn; bộ test cuối = gold khách. Không đổi hợp đồng chỉ số khác |
 | v0.3 | 2026-10-29 | Andy tin #138 → phiếu CONS-006 → tổng hợp CONS-007 → tin #142: một thước 4 tầng · vai trò miền · cổng A nay / D sau · recall (nhóm, lớp) · luật ghép chặt · báo nhầm khung sạch · canary C01–C16 |
 | v0.2 | 2026-10-29 | Andy tin #136 + EXP-010 v1.2, CONS-002…005, QĐ 22: bộ × tập · Coverage theo (nhóm, lượt) · báo cáo 6 phần · chống rò |
 | v0.1 | 2026-10-29 | Bản đầu (Andy tin #87; đầu vào EXP-000 v1.0) |

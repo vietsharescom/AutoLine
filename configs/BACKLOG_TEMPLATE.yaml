@@ -1,0 +1,57 @@
+# BACKLOG_TEMPLATE — mẫu backlog chuẩn (kiểu Jira / WBS) cho DỰ ÁN MỚI (AIMS_MANUAL §14). Chép thành configs/backlog.yaml, thay ALN = mã dự án.
+# Luật (bản đầy đủ: AIMS §14.1):
+#   - Mỗi việc MỘT mã <MÃ>-nnn, một dãy số; Epic = <MÃ>-001…; việc con đánh số theo dải của epic (epic 3 → <MÃ>-03x). Không đổi mã khi đổi tên / epic.
+#   - loai: Epic (cha = mốc P0…P4) · Story (đặc tả FID → code + test) · Task (EXP, dữ liệu, hạ tầng) · Decision (người quyết = chủ dự án).
+#     Sub-task = việc có cha là một Story.
+#   - trang_thai: Backlog (làm sau, có điều kiện) · To Do · In Progress · Waiting Andy · Blocked · Done.
+#     Máy tự tính (scripts/backlog.py): có `kiem` đạt → Done · To Do ↔ Blocked theo blocked_by · Epic Done khi mọi việc con Done.
+#   - Trường: cha · ten · trang_thai · nguoi · blocked_by (mã) · cho (điều kiện chữ) · dod (tiêu chí xong) · tai_lieu (FID / EXP / CONS / QĐ) · ma_cu · kiem · xac_nhan · ghi_chu
+#   - kiem: exp:EXP-nnn (DONE) · fid:FID-nnn (DONE) · fid_ok:FID-nnn (APPROVED hoặc DONE) · file:<tệp> (có) · has:<tệp>|<chữ> (tệp có chữ).
+#     Việc Done mà không kiểm được bằng code → bắt buộc `xac_nhan` (ai, tin #, commit).
+#   - Mọi FID / EXP có tệp trong repo phải gắn vào ít nhất 1 việc (test đỏ nếu không).
+backlog_ngay: "YYYY-MM-DD"
+items:
+- key: ALN-001
+  loai: Epic
+  cha: P0
+  ten: Nền tảng + kho dữ liệu
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+- key: ALN-011
+  loai: Decision
+  cha: ALN-001
+  ten: Duyệt SRS / AIMS / kiến trúc
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: 3 tài liệu APPROVED
+  kiem:
+  - has:docs/iso/SRS.md|APPROVED
+  - has:docs/iso/AIMS_MANUAL.md|APPROVED
+  - has:docs/iso/SOFTWARE_ARCHITECTURE.md|APPROVED
+- key: ALN-012
+  loai: Task
+  cha: ALN-001
+  ten: Nhập dữ liệu + bảng kho tự cập nhật (.md + Excel)
+  trang_thai: To Do
+  nguoi: Claude
+  blocked_by: [ALN-011]
+  dod: data_sources.yaml + data_table.py 0 biến động
+- key: ALN-002
+  loai: Epic
+  cha: P1
+  ten: (epic kế tiếp — ví dụ Thước đo + gold)
+  trang_thai: To Do
+  nguoi: Claude
+  dod: mọi việc con Done
+- key: ALN-020
+  loai: Story
+  cha: ALN-002
+  ten: (đặc tả FID → code + test)
+  trang_thai: To Do
+  nguoi: Claude → Andy duyệt
+  blocked_by: [ALN-012]
+  dod: FID-001 DONE + test xanh
+  tai_lieu: FID-001
+  kiem:
+  - fid:FID-001
