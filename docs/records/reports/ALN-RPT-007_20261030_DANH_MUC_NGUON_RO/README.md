@@ -1,5 +1,5 @@
 # ALN-RPT-007 — Danh mục đủ các nguồn rò dữ liệu tiềm năng (trước khi chia Hydro + dựng gold LineVue)
-ID: ALN-RPT-007 | Version: v1.8 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-RPT-007 | Version: v2.0 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ:
@@ -84,7 +84,7 @@ Hình minh hoạ "khung dùng chung → cụm" (cụm 4: 000_02 —12 khung— 0
 ### 3.2 Điều kiện thu → bất ổn / lạc quan
 | Mã | Nguồn · cơ chế | Bằng chứng | Biện pháp · kiểm | Cấp | Hại | Cổng | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| R09 | Cùng cáp / buổi quay (cáp 2 mờ 10–20 lần) — fold lệch cáp che chỗ yếu | V0 EXP-010 S7+: nét C2 524 · C1 6.547 · C3 12.525 | phân tầng phụ theo cáp; báo điểm theo cáp **và thành phần cáp của từng fold** (nhóm / lớp / lượt — GPT) | C | C | C | **DECIDED** |
+| R09 | Cùng cáp / buổi quay (⚠️ số "cáp 2 mờ" sai đo — CA-007) — fold lệch cáp che chỗ yếu | EXP-010 S7+ ghi C2 524 · C1 6.547 · C3 12.525 — **số C2 SAI** (vùng đo rơi vào nền, CA-007); chưa có số đúng, đo lại ở EXP-012 | phân tầng phụ theo cáp; báo điểm theo cáp **và thành phần cáp của từng fold** (nhóm / lớp / lượt — GPT) | C | C | C | **DECIDED** |
 | R10 | 114 cụm ≠ 114 mẫu độc lập; chỉ **3 cáp** | V1 GPT | ghi câu giới hạn vào FID-001; bootstrap theo cụm, không diễn giải như mẫu lớn đại diện mọi cáp | C | V | — | **DECIDED** |
 | R11 | Lớp hiếm (bent 15, welded 17 nhóm) — chọn mô hình "may" | V0 EXP-010 S5 | lớp < 30 nhóm không làm cổng (FID-000) nhưng **luôn báo** số, KTC, trạng thái thiếu bằng chứng; 1 split chính + seed phụ (QĐ 26 (1)) | C | V | C | **DECIDED** |
 | R12 | Đa lớp (welded 15 / 17 nhóm đi kèm lớp khác) | V0 EXP-010 S1 | phân tầng cặp (nhóm, lớp) | C | V | C | **DECIDED** |
@@ -161,7 +161,7 @@ Hình (bấm để xem):
 | R06 | 2 video giữ mọi khung (30 fps) chi phối huấn luyện | `C01_A03`, `C01_B03` lệch bài báo (10 fps) | Nhóm có nhiều khung gần trùng "nặng" gấp 3 khi train | `C01_A03` **667** ảnh, `C01_B03` **585**; lượt 03 **1.811** box so với 976 / 1.077 · [s3] | **Số** | EXP-001: đo đóng góp mỗi nhóm; so F0 / F1 / F2 | Vừa → khảo sát ở **EXP-001**, không chặn chia |
 | R07 | Vết khác mã nằm sát nhau dọc cáp | Lỗi gần nhau vật lý | Hai vết sát nhau ở 2 phía = gần như cùng đoạn cáp | Nhãn Hydro **không có trường vị trí** (đọc `cable_1.json`) | **Không thể** | Không (thiếu dữ liệu) | Vừa · ghi giới hạn + báo theo cáp → **không** |
 | R08 | Ảnh trùng / gần trùng nằm ở 2 phía | Sao chép, nén lại, khung kề | Cùng ảnh lọt 2 phía qua đường khác | **0** ảnh trùng sha / 4.806 tệp Hydro; gần trùng chưa đo | **Một phần** | EXP-012: hash cảm nhận toàn bộ 4.798 ảnh, tách 4 loại trùng | Cao × chưa biết → **khảo sát** |
-| R09 | Cáp 2 khác điều kiện ảnh (độ nét đo được thấp hơn hẳn) | 3 cáp quay khác ngày / điều kiện | Fold thiếu cáp 2 → điểm đẹp giả, che chỗ yếu | Độ nét trong dải cáp: C2 **524** · C1 **6.547** · C3 **12.525** (EXP-010 S7+) · [hình R09](figs/r09_do_net_theo_cap.png) — bằng mắt ô gần trung vị không mờ rõ (§3d) | **Có** | Không — chỉ báo thành phần cáp mỗi fold (EXP-012) | Cao (bất ổn) → **chỉ báo cáo** |
+| R09 | Khác điều kiện ảnh giữa 3 cáp (chưa đo đúng) | 3 cáp quay khác ngày / điều kiện | Fold thiếu cáp 2 → điểm đẹp giả, che chỗ yếu | ⚠️ Số EXP-010 (C2 524 · C1 6.547 · C3 12.525) **sai đo ở cáp 2**: vùng đo rơi vào nền (V0, CA-007) · [hình R09](figs/r09_do_net_theo_cap.png). Toàn ảnh: C2 5.977–6.679, C1 3.394 (mẫu 3 khung) | **Chưa** — số cũ bỏ | EXP-012 đo lại độ nét trong vùng cáp đã kiểm (T9) + báo thành phần cáp mỗi fold | Cao (bất ổn) → **chỉ báo cáo** |
 | R10 | 114 cụm không phải 114 mẫu độc lập | Chỉ 3 cáp | KTC hẹp giả | 114 cụm · 3 cáp | **Tài liệu** | Không | Vừa · ghi giới hạn → **không** |
 | R11 | Lớp hiếm | Bộ dữ liệu nhỏ | Mô hình "may" trên 1–2 vết | bent **15** · welded **17** · long scratch 24 · crushed 29 vết · [s5] | **Có** | Không | Vừa → **không** (luôn báo KTC) |
 | R12 | Một vết nhiều lớp | Welded hay đi kèm lớp khác | Điểm theo lớp không độc lập | welded **15 / 17** vết đi kèm lớp khác; 37 vết nhiều lớp · [s1] | **Có** | Không | Vừa → **không** |
@@ -198,11 +198,11 @@ Hình (bấm để xem):
 - **Đã có proof (số + hình) — 11 mục:** R01, R02, R04, R11, R12, R13, R38, R40 · **R18, R21, R23** (khảo sát QĐ 28, §3e).
   - Đây chủ yếu là các rủi ro **phép chia Hydro**, đã đo ở EXP-000 / EXP-010 / REF-010.
   - Ba rủi ro lớn nhất (R01, R02, R04) đã có proof **và** đã chặn bằng cụm (mới ở mô phỏng — chưa kiểm manifest cuối).
-- **Có số, chưa có hình riêng — 5 mục:** R03, R06, R09, R16, R36.
+- **Có số, chưa có hình riêng — 4 mục:** R03, R06, R16, R36.
 - **Mới đo một nửa — 2 mục:** R05 (có tỉ lệ khung kề, chưa có số điểm tăng), R08.
-- **Chỉ có tài liệu / chưa đo / không thể đo — 11 mục:** R07, R10, R14, R15, R17, R19, R22, R24, R25, R37, R39.
+- **Chỉ có tài liệu / chưa đo / không thể đo — 12 mục:** R07, R09 (số cũ sai đo, CA-007), R10, R14, R15, R17, R19, R22, R24, R25, R37, R39.
 - **Rủi ro của việc làm sau này — 11 mục:** R20, R26–R35.
-- Kiểm tổng: 11 + 5 + 2 + 11 + 11 = 40. Không có "proof trên dữ liệu"; chỉ chặn bằng luật + code trước khi việc đó bắt đầu.
+- Kiểm tổng: 11 + 4 + 2 + 12 + 11 = 40.
 - → **Chưa phải toàn bộ danh mục đã có proof.** Phần phép chia Hydro đã đo tốt. Phần LineVue và phần pipeline phần lớn chưa.
 
 **Cần khảo sát (8 mục, đều chạy CPU / đọc tệp, không cần mô hình):**
@@ -254,12 +254,12 @@ Kết quả: chia theo vết vẫn có **31,4 %** ảnh chấm chứa vết đã
 ![R06](figs/r06_anh_moi_video.png)
 Nhìn vào: 2 cột đỏ (`C01_A03` 667 ảnh, `C01_B03` 585 ảnh) gấp 2–4 lần các video khác. Bài báo nói giữ 1 / 3 khung (10 fps) cho mọi video; 2 video này giữ mọi khung.
 
-**R09 — cáp 2 khác điều kiện ảnh.**
+**R09 — khác điều kiện ảnh giữa 3 cáp: ⚠️ số cũ sai đo (CA-007).**
 ![R09](figs/r09_do_net_theo_cap.png)
-Nhìn vào hình trên (số đo EXP-010, 240 khung / cáp): độ nét cáp 2 trung vị **524**, so với **6.547** (cáp 1) và **12.525** (cáp 3); cáp 2 còn **trải rất rộng** (có khung rất mờ). Hình dưới: một ô ảnh gần trung vị của mỗi cáp.
-**Ghi chú trung thực:** nhìn bằng mắt, ô gần trung vị của cáp 2 **không mờ rõ** — bề mặt và ánh sáng khác hơn là nhoè. Vì vậy:
-- chắc chắn (V0): cáp 2 **khác điều kiện ảnh** → phải báo theo cáp;
-- chữ "mờ hơn 10–20 lần" (EXP-010) là theo phép đo Laplacian, **chưa phải** nhận xét bằng mắt.
+Hình trên là số EXP-010, **giữ để đối chiếu, không dùng**. Ở cáp 2, vùng đo `cable_band` rơi vào **nền xanh** (2 khung gần trung vị: dải y = 4–303) hoặc sai trục (76 / 240 khung rộng ngoài 200–420 px, tới 1.335 px). Tính trên toàn ảnh, cáp 2 (5.977; 6.679) còn cao hơn cáp 1 (3.394) — mẫu 3 khung, V0.
+- Hình dưới, ô gần trung vị của cáp 2 **không mờ** — khớp với việc số 524 không đo dây cáp.
+- Chưa có số đúng về độ nét theo cáp → EXP-012 đo lại trên vùng cáp đã kiểm (T9).
+- Vẫn báo kết quả theo cáp (không tốn gì, 3 cáp vẫn là 3 buổi khác nhau), nhưng **bỏ lý do "cáp 2 mờ"**.
 
 **R11 / R12 — lớp hiếm, một vết nhiều lớp.**
 ![S5](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/s5_nhom_theo_lop_cap.png)
@@ -341,7 +341,8 @@ Andy Tin #243: *"đã hạn chế được phần nào ghi rõ vào done hay cod
 | ⏳ **ĐỂ SAU** / ⛔ **KHÔNG THỂ** | chưa tới bước / không có dữ liệu để đo → ghi giới hạn |
 
 **Cập nhật đợt A1 ALN-047 (2026-10-30, FID-013 v1.0 APPROVED — QĐ 30):** đã có [`leak_guard.py`](../../../../src/autoline/leak_guard.py) + 46 test, trạng thái **`IMPLEMENTED_UNWIRED`** (có code + canary, **chưa nối vào điểm vào nào**) cho 10 mục: R16, R17, R18, R20, R21, R23, R25, R27 (hàm thuần), R29, R31.
-- **Kiểm test có răng:** tắt từng bộ kiểm trong 13 bộ → test đều đỏ (V0).
+- **Đợt A2 (v1.9):** thêm LG-4 + LG-6 → thêm 4 mục R26, R30, R35, R40; tổng **14 / 16 mục `IMPLEMENTED_UNWIRED`**, tổng 59 test bộ chặn. Còn R32, R33 làm ở đợt D (chưa có code train).
+- **Kiểm test có răng:** tắt từng hàm kiểm (13 hàm đợt A1 + 4 hàm đợt A2) → test đều đỏ (V0).
 - **Chạy trên dữ liệu thật** (`scripts/leak_guard_inventory.py`, V0): 7.039 ảnh = **420 gold** (194 + 226) · **39 cách ly** · **6.580 đủ điều kiện**. Mã mờ 0 va chạm; 9 nhóm cùng pixel (khớp R21). `preflight(train)` trên tập đủ điều kiện: PASS. Cùng lệnh trên kho thô: **dừng R20, 420 ảnh**. Không ảnh nào cùng nội dung cắt ngang 2 video — theo sha tệp **và** sha pixel, trên cả LineVue lẫn Hydro.
 
 **Vẫn chưa có luật nào chặn thật trong pipeline (0 ENFORCED).** Một luật chỉ ENFORCED khi đủ 6 điều (FID-013 §3.10); pipeline chưa có code train / VLM để nối. Gom vào **việc backlog ALN-047 "bộ chặn rò"** (Andy Tin #246 "đồng ý"), làm **trước lần gọi VLM zero-shot đầu tiên trên LineVue** (baseline chính, QĐ 29).
@@ -356,7 +357,7 @@ Andy Tin #243: *"đã hạn chế được phần nào ghi rõ vào done hay cod
 | R06 | 2 video 30 fps chi phối train | ✅ số 667 / 585 ảnh · hình **R06** | 📊 BÁO CÁO + 🔍 EXP-001 | EXP-001 đo tỉ lệ ảnh / box mỗi nhóm × lượt; so F0 / F1 / F2. **Hình:** cột "đóng góp mỗi nhóm" | lần train đầu |
 | R07 | Vết sát nhau dọc cáp | ⛔ nhãn không có vị trí (V0) | ⛔ KHÔNG THỂ | ghi giới hạn; giảm bằng báo theo cáp (R09) | — |
 | R08 | Gần trùng khác vai | ✅ một phần: 0 trùng sha Hydro | 🔍 KHẢO SÁT | **EXP-012:**<br>- hash cảm nhận **trong vùng cáp** (không toàn khung — bài học R21: toàn khung bị giá cố định chi phối);<br>- mọi cặp khác vai → ứng viên → SSIM căn chỉnh → xem tay mẫu.<br>**Hình:** phân bố khoảng cách cùng vai vs khác vai + lưới cặp nghi ngờ | ALN-028 |
-| R09 | Cáp 2 khác điều kiện ảnh | ✅ 524 / 6.547 / 12.525 · hình **R09** | 📊 BÁO CÁO | EXP-012 in thành phần cáp mỗi fold. **Hình:** bảng nhiệt fold × cáp. Kết quả mô hình luôn báo theo cáp | ALN-028 |
+| R09 | Cáp 2 khác điều kiện ảnh | ⚠️ số cũ sai đo (CA-007) · hình **R09** | 📊 BÁO CÁO | EXP-012 in thành phần cáp mỗi fold. **Hình:** bảng nhiệt fold × cáp. Kết quả mô hình luôn báo theo cáp | ALN-028 |
 | R10 | 114 cụm không độc lập, 3 cáp | ✅ (lý luận) | 📊 BÁO CÁO | câu giới hạn trong FID-001 + mọi báo cáo kết quả | — |
 | R11 | Lớp hiếm | ✅ bent 15 · welded 17 · hình **S5** | 📊 BÁO CÁO | luôn báo số vết + KTC theo lớp, kể cả lớp < 30 | — |
 | R12 | Một vết nhiều lớp | ✅ welded 15 / 17 · hình **S1** | 📊 BÁO CÁO | phân tầng cặp (vết, lớp) trong EXP-012 | ALN-028 |
@@ -507,3 +508,5 @@ Kiểm tổng: 4 + 18 + 11 + 5 + 1 = 39 mục, cộng R08 (1 phần VERIFIED + 1
 | v1.6 | 2026-10-30 | Thêm **§3f kế hoạch xử lý từng rủi ro** (Andy Tin #243): mỗi mục ghi đã làm (proof · hình) · cách xử lý (✅ / 🔍 / 🛡️ / 📋 / 📊 / ⏳ / ⛔) · làm thế nào + hình sẽ có + test · trước bước nào. 13 mục cần code → đề xuất việc backlog "bộ chặn rò", làm trước lần gọi VLM zero-shot đầu tiên. Không đổi quyết định |
 | v1.7 | 2026-10-30 | Đính chính §3f R16: bỏ test "cấm tên 7 lớp trong prompt" (sai — class card phải nêu lớp) → bất biến "prompt chỉ khác mã mờ"; ghi V0 `vlm_run.ask` không đưa đường dẫn vào prompt; trỏ ALN-FID-013 |
 | v1.8 | 2026-10-30 | Kết quả đợt A1 ALN-047 ở §3f: 10 mục `IMPLEMENTED_UNWIRED`, kiểm trên 7.039 ảnh thật; vẫn 0 ENFORCED. QĐ 29 (5) thu chặt bởi QĐ 30 (`old_defect_folder` QUARANTINED) |
+| v1.9 | 2026-10-30 | Kết quả đợt A2: thêm R26, R30, R35, R40 → 14 / 16 mục `IMPLEMENTED_UNWIRED`; vẫn 0 ENFORCED |
+| v2.0 | 2026-10-30 | **Đính chính R09 (CA-007):** "cáp 2 mờ 10–20 lần" là sai đo, vùng đo rơi vào nền; bỏ khỏi proof; đo lại ở EXP-012 T9. Không đổi quyết định |

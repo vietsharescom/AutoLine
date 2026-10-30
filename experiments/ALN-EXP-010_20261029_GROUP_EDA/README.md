@@ -1,5 +1,5 @@
 # ALN-EXP-010 — EDA theo nhóm vết Hydro + độ dài cụm / khoảng good LineVue: chọn cách split (CPU)
-ID: ALN-EXP-010 | Version: v1.2 | Status: DONE | Date: 2026-10-29
+ID: ALN-EXP-010 | Version: v1.3 | Status: DONE | Date: 2026-10-29
 Truy vết: SRS-DATA-005, SRS-DATA-012, SRS-DATA-014, SRS-CS-002, SRS-CS-010
 Owner: Andy Phan | Author: Claude AutoLine | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-010 -- python experiments/ALN-EXP-010_20261029_GROUP_EDA/group_eda.py --config experiments/ALN-EXP-010_20261029_GROUP_EDA/config.yaml` | Phần nặng: `runs/ALN-EXP-010/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG (không train) | Chỉ số chính theo E10: **không áp dụng**, vì đây là thống kê mô tả, không có model và không có dự đoán
@@ -165,6 +165,7 @@ Cả 7 chỉ số đều cùng chiều: **trong một lượt các khung gần g
 | Giữ cáp 1 / 2 / 3 làm test | 76 / 66 / 51 | ít nhất 3 / 5 / 4 lớp có < 10 nhóm | 0 | 0 |
 
 - **Tầng lượt (S7+):** lượt 03 có **1.811 box**, so với 976 ở lượt 01 và 1.077 ở lượt 02. Lý do: hai video `C01_A03` / `C01_B03` lấy **mọi khung**, không lấy 1 / 3 như các video khác (EXP-000). Lượt 03 cũng có độ nét box trung vị thấp nhất (7.419, so với 10.287 / 9.539). Vậy đếm theo box sẽ bị lượt 03 chi phối.
+- ⚠️ **Đính chính v1.3 (CA-007, 2026-10-30): số độ nét, độ sáng, bề rộng dải của cáp 2 dưới đây là SAI ĐO** — `cable_band` rơi vào nền xanh (y = 4–303) hoặc sai trục (76 / 240 khung rộng ngoài 200–420 px). Giữ nguyên số gốc để truy vết, **không dùng**; đo lại ở ALN-EXP-012.
 - **Điều kiện ảnh theo cáp (S7+, mẫu 40 khung / video):** **cáp 2 khác hẳn**. Độ nét trung vị trong dải cáp: **C2 524**, so với C1 6.547 và C3 12.525. C2 cũng sáng hơn (146, so với 114 / 121) và dải cáp rộng hơn (312, so với 289 / 260 px). Giữa các lượt 01 / 02 / 03 thì gần như không khác (sáng ~121 · nét 6.200–7.100 · dải 283–288). → **Có phụ thuộc theo cáp** (GPT S7). Phải báo kết quả theo cáp; một model có thể tốt ở C1 / C3 mà kém ở C2.
 
 ![S7](figs/s7_vung_dem.png)
@@ -199,7 +200,7 @@ T9: phủ nhóm và phủ (nhóm, video) = 100 % với F1 và F2 → **đạt**.
   - Bỏ khung train trong ±15 khung quanh nhóm chấm, tốn khoảng 200–250 box train mỗi fold.
   - Phần chấm phát triển = **5-fold theo cụm**, vì R3: holdout 20 % để 6 / 7 lớp dưới 10 nhóm.
   - Muốn có holdout khoá thì chỉ dùng cho **số tổng**.
-  - **Báo kết quả theo cáp**, vì C2 mờ hơn khoảng 10–20 lần.
+  - **Báo kết quả theo cáp** (~~vì C2 mờ hơn khoảng 10–20 lần~~ — lý do này sai đo, CA-007; vẫn báo theo cáp vì 3 cáp là 3 buổi khác nhau).
 - **FID-000 (thước đo):**
   - Chấm theo **nhóm / cặp (nhóm, lớp)**, không theo box: box / nhóm lệch mạnh (trung vị 15, P90 36, max 116), và lượt 03 có gần gấp đôi box.
   - Welded strand gần như luôn đi kèm lớp khác, nên kết quả theo lớp của nó không độc lập.
@@ -218,6 +219,7 @@ T9: phủ nhóm và phủ (nhóm, video) = 100 % với F1 và F2 → **đạt**.
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-10-30 | Đính chính S7+ (CA-007): số điều kiện ảnh cáp 2 sai đo do `cable_band` rơi vào nền; giữ số gốc, không dùng |
 | v1.2 DONE | 2026-10-29 | **Phụ lục sau GPT đánh giá** ([ALN-CONS-005](../../docs/records/consultations/ALN-CONS-005_20261029_CONSULTATION_REPORT_PILOT_DANH_GIA_EXP010.md)), lượt chính thức giữ nguyên. `kiem_ro_ri.py` → [leak_check.csv](results/leak_check.csv) / `.json`: 9 / 9 phương án PASS (0 nhóm và 0 khung ở cả hai phía; 0 / 114 cụm bị tách; 158 nhóm nhiều video luôn đi chung). Phạm vi F0 = 2.639 khung có box + 2.159 khung sạch = 4.798. Phân biệt chia theo nhóm (không bao giờ cắt) với chia theo cụm (đơn vị gán) · F2 chỉ là ứng viên chính (box 38,5 %) · 114 / 193 không phải mẫu độc lập. Báo cáo Word [v1.2](ALN-EXP-010_20261029_GROUP_EDA_v1.2.docx) |
 | v1.1 DONE | 2026-10-29 | **Báo cáo Word tiếng Anh** [ALN-EXP-010_20261029_GROUP_EDA_v1.1.docx](ALN-EXP-010_20261029_GROUP_EDA_v1.1.docx) (Andy tin #121: mục đích · kết quả · hình · phân tích · đề xuất; QĐ 21 tiếng Anh) sinh bằng `bao_cao_docx.py` · **vẽ lại mọi hình bằng tiếng Anh** từ kết quả chính thức (`ve_hinh_bo_sung.py`, không tính lại thống kê) · thêm 3 hình: LineVue L1–L3 [lv_cum_va_khoang.png](figs/lv_cum_va_khoang.png) (có trong kế hoạch §3 nhưng lượt chính thức sót) · S6 [s6_muc_thay_theo_lop.png](figs/s6_muc_thay_theo_lop.png) · ví dụ 3 lượt [vi_du_C2_040_00_3_luot.png](figs/vi_du_C2_040_00_3_luot.png) |
 | v1.0 DONE | 2026-10-29 | Chạy chính thức (`run_exp.py`, ~3,5 phút, exit 0, `git_dirty: true`) → **ĐẠT**: T1 9 / 9 · S2 kiểm tổng đúng · 114 cụm chung khung · R3 → 5-fold theo cụm · cáp 2 mờ hơn ~10–20× · trong lượt lặp, giữa lượt khác (7 chỉ số) · F2 giữ 100 % (nhóm, lớp) với 35 % khung. Thử khô ×2 (v0.2, v0.3) |

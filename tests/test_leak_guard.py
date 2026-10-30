@@ -218,7 +218,7 @@ def test_t13c_task_gold_co_nhan_san(tmp_path, reg):
 
 # ---- T15 thieu bang chung, T16 bang chung luc chay
 @pytest.mark.parametrize("entry,code", [("train", "EVID"), ("pseudo_label", "EVID"), ("import_data", "EVID"), ("gold_task", "EVID"), ("official_compare", "EVID"),
-                                        ("vlm_call", "R16"), ("score_gold", "R23"), ("score_eval", "EVID")])
+                                        ("diagnostic_analysis", "EVID"), ("vlm_call", "R16"), ("score_gold", "R23"), ("score_eval", "R26")])
 def test_t15_thieu_bang_chung_la_dung(entry, code, reg):
     expect(code, preflight, entry, registry=reg, exc=LeakGuardInconclusive)
 
@@ -243,13 +243,113 @@ def test_report_ghi_ca_khi_that_bai(tmp_path, reg):
     assert r["input_manifest_sha256"] == G.sha256_file(m)
 
 
+def result(tmp_path, name="res.json", **kw):
+    p = tmp_path / name
+    p.write_text(json.dumps(kw), encoding="utf-8")
+    return p
+
+
 def test_t16_bang_chung_luc_chay(tmp_path, reg):
     m = man(tmp_path, [rec("a")])
-    expect("EVID", preflight, "official_compare", manifest=m, report=tmp_path / "khong.json", registry=reg)
     preflight("train", manifest=m, out_dir=tmp_path / "r", registry=reg)
-    rp = tmp_path / "r" / "guard_report.json"
-    assert preflight("official_compare", manifest=m, report=rp, registry=reg)["status"] == "PASS"
-    expect("EVID", preflight, "official_compare", manifest=man(tmp_path, [rec("b")], "khac.json"), report=rp, registry=reg)
+    ok = result(tmp_path, diagnostic_only=False, guard_report="r/guard_report.json", input_manifest=m.name)
+    assert preflight("official_compare", results=[ok], registry=reg)["status"] == "PASS"
+    expect("EVID", preflight, "official_compare", results=[result(tmp_path, "a.json", diagnostic_only=False)], registry=reg)
+    khac = man(tmp_path, [rec("b")], "khac.json")
+    expect("EVID", preflight, "official_compare", registry=reg,
+           results=[result(tmp_path, "b.json", diagnostic_only=False, guard_report="r/guard_report.json", input_manifest=khac.name)])
+
+
+# ---- R26 / R35 (LG-4)
+def sel(tmp_path, **kw):
+    return result(tmp_path, "selection.json", **{"fold_chon": [1], "fold_cham": [2], "config_sha256": "c1", **kw})
+
+
+def test_t10a_cham_fold_da_dung_de_chon(tmp_path, reg):
+    s = sel(tmp_path)
+    expect("R26", preflight, "score_eval", selection=s, eval_fold=1, config_sha="c1", registry=reg)
+    assert preflight("score_eval", selection=s, eval_fold=2, config_sha="c1", registry=reg)["status"] == "PASS"
+
+
+def test_t10a2_doi_cau_hinh_sau_khi_khoa(tmp_path, reg):
+    expect("R26", preflight, "score_eval", selection=sel(tmp_path), eval_fold=2, config_sha="c2", registry=reg)
+
+
+def test_t10a3_chua_co_selection(tmp_path, reg):
+    expect("R26", preflight, "score_eval", selection=tmp_path / "khong.json", eval_fold=2, config_sha="c1", registry=reg, exc=LeakGuardInconclusive)
+
+
+def test_t10b_chan_doan_khong_vao_so_chinh_thuc(tmp_path, reg):
+    expect("R35", preflight, "official_compare", results=[result(tmp_path, diagnostic_only=True)], registry=reg)
+    expect("R35", preflight, "official_compare", results=[result(tmp_path, "t.json", a=1)], registry=reg, exc=LeakGuardInconclusive)
+
+
+def test_phan_tich_chan_doan_duoc_rieng(tmp_path, reg):
+    d = result(tmp_path, diagnostic_only=True)
+    out = tmp_path / "runs" / "diagnostic" / "x"
+    assert preflight("diagnostic_analysis", results=[d], out_dir=out, registry=reg)["status"] == "PASS"
+    expect("R35", preflight, "diagnostic_analysis", results=[d], out_dir=tmp_path / "runs" / "exp", registry=reg)
+    expect("R35", preflight, "diagnostic_analysis", results=[result(tmp_path, "o.json", diagnostic_only=False)], out_dir=out, registry=reg)
+
+
+# ---- R30 / R40 (LG-6)
+def anc(i="a1", src="hy1", audience="model", **kw):
+    return {"anchor_id": i, "source_image_id": src, "transformation": "crop", "sha256": "s", "audience": audience, **kw}
+
+
+@pytest.fixture
+def inv(tmp_path):
+    return man(tmp_path, [rec("hy1", "C01_A01"), rec("hy2", "C01_A02"), rec("g", "new_inspection_09"), rec("lv", "new_inspection_04"),
+                          rec("o", "old_old_defect_folder")], "inv.json", "raw_inventory")
+
+
+@pytest.fixture
+def split(tmp_path):
+    return result(tmp_path, "split.json", videos=["C01_A01", "C01_A02"], image_fold={"hy1": 1, "hy2": 2})
+
+
+def vlm(tmp_path, reg, anchors, inv, **kw):
+    return preflight("vlm_call", request=req(), anchors=G.write_anchors(tmp_path / "an.json", anchors), inventory=inv, registry=reg, **kw)
+
+
+def test_t12a_anchor_tu_gold_va_khong_ro_nguon(tmp_path, reg, inv):
+    expect("R30", vlm, tmp_path, reg, [anc(src="g")], inv)
+    expect("R30", vlm, tmp_path, reg, [anc(src="khong_co")], inv, exc=LeakGuardInconclusive)
+    a = anc()
+    del a["transformation"]
+    expect("R30", vlm, tmp_path, reg, [a], inv, exc=LeakGuardInconclusive)
+
+
+def test_t12a2_khai_video_trong_anchor_khong_co_tac_dung(tmp_path, reg, inv):
+    expect("R30", vlm, tmp_path, reg, [anc(src="g", source_video="new_inspection_04")], inv)
+
+
+def test_t12a3_so_anchor_bi_sua(tmp_path, reg, inv):
+    p = G.write_anchors(tmp_path / "an.json", [anc()])
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["anchors"][0]["source_image_id"] = "g"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    expect("R30", preflight, "vlm_call", request=req(), anchors=p, inventory=inv, registry=reg, exc=LeakGuardInconclusive)
+
+
+def test_t12b_anchor_fold_dang_cham_va_cho_nguoi(tmp_path, reg, inv, split):
+    expect("R40", vlm, tmp_path, reg, [anc(src="hy1")], inv, split=split, eval_fold=1)
+    assert vlm(tmp_path, reg, [anc(src="hy1")], inv, split=split, eval_fold=2)["status"] == "PASS"
+    expect("R40", vlm, tmp_path, reg, [anc(audience="human")], inv)
+
+
+def test_t12b2_cham_fold_thieu_split(tmp_path, reg, inv):
+    expect("R40", vlm, tmp_path, reg, [anc()], inv, eval_fold=1, exc=LeakGuardInconclusive)
+    s = result(tmp_path, "s2.json", videos=["C01_A01"], image_fold={})
+    expect("R40", vlm, tmp_path, reg, [anc()], inv, split=s, eval_fold=1, exc=LeakGuardInconclusive)
+
+
+def test_anchor_linevue_khi_cham_hydro_hop_le(tmp_path, reg, inv, split):
+    assert vlm(tmp_path, reg, [anc(src="lv")], inv, split=split, eval_fold=1)["status"] == "PASS"
+
+
+def test_anchor_tu_anh_cach_ly(tmp_path, reg, inv):
+    expect("R18", vlm, tmp_path, reg, [anc(src="o")], inv)
 
 
 def test_so_gold_that_khop_v0():

@@ -8,5 +8,6 @@ entries:
   score_eval: {guards: [LG-4], dot: D, points: []}
   score_gold: {guards: [LG-2, LG-5], dot: B, points: []}
   official_compare: {guards: [LG-4], dot: D, points: []}
+  diagnostic_analysis: {guards: [LG-4], dot: D, points: []}
   import_data: {guards: [LG-3], dot: B, points: []}
   gold_task: {guards: [LG-3, LG-7], dot: C, points: []}

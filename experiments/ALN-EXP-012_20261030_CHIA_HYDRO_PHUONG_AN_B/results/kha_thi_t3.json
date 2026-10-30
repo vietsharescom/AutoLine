@@ -1,0 +1,174 @@
+{
+ "so_nhom": 193,
+ "so_cum": 114,
+ "lop": {
+  "bent strand": {
+   "nhom": 15,
+   "so_cum_co_lop": 11,
+   "co_cum": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 3,
+   "du_toi_da_moi_fold": 0
+  },
+  "broken strand": {
+   "nhom": 31,
+   "so_cum_co_lop": 25,
+   "co_cum": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 2,
+   "du_toi_da_moi_fold": 16
+  },
+  "crushed": {
+   "nhom": 29,
+   "so_cum_co_lop": 27,
+   "co_cum": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 2,
+   "du_toi_da_moi_fold": 14
+  },
+  "deposit": {
+   "nhom": 39,
+   "so_cum_co_lop": 34,
+   "co_cum": [
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 3,
+   "du_toi_da_moi_fold": 24
+  },
+  "long scratch": {
+   "nhom": 24,
+   "so_cum_co_lop": 18,
+   "co_cum": [
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 3,
+   "du_toi_da_moi_fold": 9
+  },
+  "spaced strand": {
+   "nhom": 81,
+   "so_cum_co_lop": 54,
+   "co_cum": [
+    6,
+    5,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "cum_lon_nhat": 6,
+   "du_toi_da_moi_fold": 66
+  },
+  "welded strand": {
+   "nhom": 17,
+   "so_cum_co_lop": 13,
+   "co_cum": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cum_lon_nhat": 3,
+   "du_toi_da_moi_fold": 2
+  }
+ },
+ "tim_kiem": {
+  "thieu_con_lai_tot_nhat": 0,
+  "kha_thi": true,
+  "ghi_chu": "kha_thi=False chi nghia la chua tim thay"
+ },
+ "vi_du_tai_fold": {
+  "bent strand": [
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "broken strand": [
+   4,
+   4,
+   6,
+   7,
+   10
+  ],
+  "crushed": [
+   8,
+   9,
+   4,
+   5,
+   3
+  ],
+  "deposit": [
+   11,
+   5,
+   3,
+   10,
+   10
+  ],
+  "long scratch": [
+   3,
+   5,
+   4,
+   6,
+   6
+  ],
+  "spaced strand": [
+   17,
+   12,
+   12,
+   24,
+   16
+  ],
+  "welded strand": [
+   3,
+   3,
+   4,
+   4,
+   3
+  ]
+ }
+}

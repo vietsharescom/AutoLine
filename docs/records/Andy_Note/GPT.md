@@ -1,377 +1,388 @@
-Tôi đồng ý với hướng chuyển từ “cố gắng xử lý mọi rủi ro” sang “dùng code chặn một tập rủi ro có tác động cao, chi phí kiểm soát thấp và có thể cưỡng chế”. Đây là quyết định thực tế hơn cho AutoLine.
+Phản biện kế hoạch EXP trước khi khoá Hydro — ALN-028
+APPROVE WITH REQUIRED CHANGES
+Đánh giá tổng thể: Kế hoạch có cấu trúc tốt và đã chuyển đúng trọng tâm từ “chia fold rồi kiểm tra leakage” sang “đo trước các yếu tố có thể làm phép chia sai”. Đặc biệt, việc tách rõ phần phân tầng, trạng thái khung sạch, chi phí buffer, near-duplicate, dải xanh và kiểm toàn vẹn là hợp lý.
 
-Đánh giá sơ bộ: đề xuất này tốt về kiến trúc và tư duy enforcement, nhưng chưa nên APPROVE nguyên trạng. Có 5 điểm P0 cần chỉnh trước khi giao code. Nếu không, ta có thể tạo ra một leak_guard.py rất nghiêm nhưng vẫn chặn sai, bỏ lọt đường vào, hoặc làm mất khả năng tái lập thí nghiệm.
+Tôi đồng ý với nguyên tắc quan trọng nhất: EXP này chỉ tạo bằng chứng và phép chia ứng viên; không tự khoá Hydro. ALN-028 mới là điểm khoá sau khi Andy duyệt FID-001 v0.2.
 
-Điểm quan trọng nhất: không cần code hóa cả 39 rủi ro. Cần code hóa những luật có thể kiểm tra tự động và có thể ngăn vi phạm tại đúng điểm thực thi. Những rủi ro còn lại phải được ghi nhận là giới hạn, không giả vờ rằng đã được giải quyết.
-1. Đánh giá phạm vi 7 bộ chặn
-Bộ chặn	Đánh giá	Khuyến nghị
-LG-1 — đầu vào sạch	Rất đáng làm	Giữ, nhưng sửa định nghĩa prompt bất biến
-LG-2 — sổ video gold	Ưu tiên cao nhất	Giữ, bổ sung kiểm tra lineage và nguồn checkpoint
-LG-3 — cổng dữ liệu	Đáng làm	Giữ, nhưng không mặc định loại old_defect_folder khỏi mọi mục đích
-LG-4 — chọn và so	Đúng hướng	Giữ, bổ sung định nghĩa selection/evaluation rõ ràng
-LG-5 — sổ đọc gold	Cần thiết	Giữ, nhưng phân biệt holdout một lần với gold decision nhiều lần
-LG-6 — sổ anchor	Cần thiết	Giữ, cần kiểm tra nguồn ảnh dẫn xuất và phạm vi fold
-LG-7 — fit và gold trắng	Rất quan trọng	Giữ, nhưng phải phân biệt fit, transform và annotation
-
-Tôi sẽ không mở rộng thêm thành 10–15 bộ chặn. Bảy bộ là đủ để quản lý. Nên tập trung làm đúng bảy bộ này.
-2. Năm điểm P0 cần sửa
-P0-1. preflight() chưa đủ nếu caller tự khai báo context
-Thiết kế hiện tại:
-preflight(kind, ctx)
-
-
-
-có một điểm yếu: nếu ctx do chính lệnh train hoặc VLM truyền vào tự tạo, caller có thể vô tình hoặc cố ý bỏ thiếu thông tin.
-
-Ví dụ:
-ctx = {    "train_videos": [],    "model_id": "model_x"}
-
-
-
-Guard thấy danh sách rỗng và có thể cho qua, dù model thực tế đã được train trên ảnh thuộc video gold.
-
-Nguyên tắc sửa: Guard phải đọc provenance từ manifest/artifact đáng tin cậy, không tin những trường do caller tự khai báo.
-
-Tôi đề nghị:
-- preflight() nhận ID của manifest/model artifact.
-- Guard tự đọc và xác minh manifest.
-- Manifest phải có hash và schema version.
-- Các ảnh dẫn xuất phải truy được lineage về ảnh nguồn.
-- Không truy được lineage → INCONCLUSIVE, dừng.
-- Caller không được tự truyền train_videos=[] để chứng minh model sạch.
-Đây là khác biệt giữa kiểm tra một lời khai và kiểm tra bằng chứng.
-P0-2. LG-2: train_videos chưa đủ để chứng minh checkpoint sạch
-Đây là bộ chặn quan trọng nhất.
-
-Bạn đề xuất:
-train_videos:
-  - cable_1_A01
-  - cable_2_B02
-
-
-Cách này hữu ích, nhưng chỉ chứng minh được nguồn video nếu danh sách được tạo từ toàn bộ dữ liệu thực sự dùng để train.
-
-Nó chưa chứng minh được:
-- Ảnh crop có nguồn từ video nào.
-- Pseudo-label được sinh từ ảnh nào.
-- Checkpoint kế thừa từ checkpoint nào.
-- Model đã được fine-tune từ model có provenance không rõ hay chưa.
-- Dataset đóng gói có chứa ảnh gold hay không.
-Tôi đề nghị provenance của model có cấu trúc tối thiểu như sau:
-Trường	Ý nghĩa
-model_id	ID checkpoint
-parent_model_ids	Các checkpoint dùng để khởi tạo / fine-tune
-training_manifest_sha256	Hash manifest train thực tế
-training_image_count	Số ảnh thực tế đã dùng
-source_video_set	Tập video truy ngược từ manifest
-source_lineage_complete	Có truy được toàn bộ nguồn không
-training_code_version	Phiên bản code train
-pretrained_source	Model pretrained ban đầu
-provenance_status	CLEAN_PROVEN / CONTAMINATED / UNKNOWN_PROVENANCE
-
-Điểm quan trọng: source_video_set phải được tính từ manifest, không phải do người chạy khai báo.
-
-Về LVL-EXP-056: theo đề xuất mới, checkpoint này được ghi CONTAMINATED với new_inspection_09. Nếu bằng chứng này đã được xác minh, nó không còn đủ điều kiện làm Baseline A hợp lệ trên gold. Có thể giữ để đối chiếu lịch sử hoặc thử nghiệm diagnostic, nhưng không được đưa vào bảng kết quả gate.
-
-Ngoài ra, cần tách zero-shot pretrained khỏi model có provenance nội bộ.
-
-train_videos: [] không đồng nghĩa với CLEAN_PROVEN. Model pretrained bên ngoài có thể đã tiếp xúc dữ liệu công khai mà ta không biết. Nên ghi:
-provenance_status: EXTERNAL_PRETRAIN_UNVERIFIED
-
-
-và cho phép chạy theo chính sách riêng của QĐ 29, đồng thời gắn giới hạn R24 vào báo cáo. Không được biến trạng thái này thành CLEAN_PROVEN.
-P0-3. LG-1: mã mờ và prompt bất biến đang gộp hai vấn đề
-Tôi đồng ý với opaque_image_id, nhưng cần sửa cách định nghĩa.
+Tuy nhiên, bản hiện tại có một số tiêu chí có thể tạo ra kết luận PASS mạnh hơn bằng chứng thực tế. Có 6 điểm cần sửa trước khi chạy chính thức. Trong đó, 4 điểm là P0 vì ảnh hưởng trực tiếp đến tính hợp lệ của kết luận.
+1. Sáu vấn đề P0 cần sửa
+P0-1 — CONFIRMED_CLEAN = còn lại là định nghĩa không an toàn
+Đây là lỗi nghiêm trọng nhất trong Phần B.
 
 Hiện tại:
-opaque_image_id = "img_" + sha256(ảnh)[:16]
+- DEFECT_PRESENT: có box.
+- UNKNOWN_OR_UNOBSERVABLE: nằm trong khoảng theo dõi của một vết mà không có box.
+- CONFIRMED_CLEAN: tất cả trường hợp còn lại.
+Suy luận “không có box và không nằm trong khoảng theo dõi đã biết ⇒ sạch” không được dữ liệu hiện tại bảo đảm.
 
+Một khung không có box có thể là:
+- Không có lỗi.
+- Có lỗi nhưng chuyên gia chưa đánh dấu.
+- Không đủ rõ để quan sát.
+- Nằm trong khoảng giữa hai lần quan sát mà chưa xác định được trạng thái.
+- Có lỗi ngoài vùng hoặc ngoài phạm vi annotation.
+R36 đã cho thấy có 6/494 cặp nhóm-video có khoảng hở; 39 khung trong khoảng hở, trong đó 32 khung đang được đánh dấu clean. Đây chính là bằng chứng cho thấy trạng thái clean không thể suy ra chỉ từ việc thiếu box.
 
+Sửa đề xuất: tách điều kiện quan sát được khỏi điều kiện không có box.
+Trạng thái	Điều kiện cần
+DEFECT_PRESENT	Có ít nhất một box hợp lệ trong khung
+UNKNOWN_OR_UNOBSERVABLE	Có bằng chứng về khoảng hở, vùng không quan sát được, hoặc không đủ căn cứ xác nhận sạch
+CONFIRMED_CLEAN	Không có box, nằm ngoài các khoảng không xác định, và có căn cứ xác nhận khả năng quan sát/đánh giá sạch
 
-Có ba vấn đề.
+Không được định nghĩa CONFIRMED_CLEAN bằng phép phủ định của hai trạng thái còn lại.
 
-Thứ nhất — hash bytes và hash nội dung ảnh khác nhau.
+Cần thêm trường nguồn gốc cho trạng thái sạch: ai xác nhận, theo quy tắc nào, và xác nhận ở cấp khung hay đoạn video. Nếu chưa có xác nhận, trạng thái phải là UNKNOWN_OR_UNOBSERVABLE, không phải clean.
 
-Cùng một ảnh có thể được lưu dưới dạng PNG và JPEG, hoặc được encode lại. Hash file sẽ khác dù nội dung hình ảnh gần như giống nhau.
+Hệ quả: T5 hiện tại chưa đủ để chứng minh K1/K2/K3 không đưa khung không xác định vào tập âm. Phải sửa định nghĩa trước khi chạy.
+P0-2 — T5 đặt điều kiện “0 khung sạch kề vai khác” nhưng chưa định nghĩa đúng đối tượng cần chặn
+Kế hoạch đo:
+% khung sạch kề (≤ 0,5 s, cùng video) vùng chấm vai khác.
 
-Nên có hai hash riêng:
-- source_file_sha256: định danh chính xác file nguồn.
-- canonical_pixel_sha256: định danh pixel sau giải mã và chuẩn hóa theo quy tắc cố định.
-opaque_image_id nên được tạo từ canonical pixel hash hoặc từ ID ngẫu nhiên được quản lý trong manifest. Không nên dùng 16 ký tự đầu của hash mà không có kiểm tra collision.
+Tôi hiểu ý định là ngăn một khung sạch ở train nằm sát vùng được chấm ở fold khác. Nhưng tiêu chí hiện chưa xác định:
+1. “Kề” tính từ khung sạch đến box, đến nhóm lỗi, hay đến toàn bộ đoạn video có vai khác?
+2. Có tính cả khung thuộc cùng một cụm nhưng không có box không?
+3. Nếu một khung sạch nằm sát hai nhóm lỗi khác nhau thì xử lý thế nào?
+4. Nếu hai vùng chấm khác vai cách nhau dưới 0,5 giây nhưng không cùng một defect thì có cần loại toàn bộ khung sạch ở giữa không?
+Nếu không định nghĩa rõ, cùng một dữ liệu có thể cho kết quả khác nhau tùy cách viết code.
 
-Thứ hai — đổi định dạng không tự động loại bỏ metadata.
+Sửa đề xuất: tạo một khái niệm riêng là CLEAN_TO_SCORED_EXPOSURE, tính theo thời gian giữa khung sạch và vùng chấm thuộc vai khác. Báo cáo ít nhất:
+- Số khung sạch có exposure.
+- Số cặp khung sạch–vùng chấm.
+- Khoảng cách thời gian nhỏ nhất, trung vị, p95.
+- Số exposure theo video, fold, lớp và trạng thái khung sạch.
+Tách hai câu hỏi:
+- T5a: Có khung UNKNOWN_OR_UNOBSERVABLE nào lọt vào tập âm không? Mục tiêu 0.
+- T5b: Còn bao nhiêu khung sạch bị phơi nhiễm gần vùng chấm khác vai? Đo theo ngưỡng thời gian; không nên gộp thành một điều kiện 0 duy nhất trước khi biết phân bố.
+Lưu ý: ngưỡng 0,5 giây đang được dùng cho T5 và Phần C. Không nên mặc nhiên coi đó là một ngưỡng có ý nghĩa vật lý nếu chưa xác định frame rate/timestamp thực tế.
+P0-3 — T6 chọn buffer tạm ±0,5 giây nhưng chưa có tiêu chí định lượng phần leakage còn lại
+Quy tắc hiện tại:
+- Mặc định ±0,5 giây.
+- Nếu lớp nào mất hơn 25% nhóm train ở một fold thì giảm về ±0,3 giây.
+- Nếu vẫn vượt thì INCONCLUSIVE.
+Điểm yếu: quy tắc này chỉ xét chi phí mất dữ liệu, chưa xét mức giảm phơi nhiễm.
 
-Cần quy định việc decode và re-encode phải loại bỏ metadata không cần thiết, chẳng hạn EXIF, tên nguồn hoặc comment chứa đường dẫn. Định dạng đầu ra, kích thước, màu và chính sách xử lý alpha phải cố định.
+Ví dụ, ±0,5 giây có thể làm mất nhiều khung train nhưng vẫn còn nhiều khung kề vùng chấm. Ngược lại, ±0,3 giây có thể giữ nhiều dữ liệu hơn nhưng mức exposure còn lại chưa biết.
 
-Thứ ba — prompt giống nhau không chứng minh toàn bộ request giống nhau.
+Vì vậy, kết luận “±0,5 giây là cỡ tạm” hiện có nguy cơ là quyết định theo quy ước, không phải quyết định dựa trên kết quả EXP.
 
-Cần kiểm tra cả payload gửi đi:
-- system prompt.
-- user prompt.
-- image metadata.
-- tên file / MIME type.
-- đường dẫn.
-- các trường bổ sung trong API request.
-- log và cache key.
-Tôi đề nghị đổi bất biến thành:
-Với hai ảnh có cùng cấu hình gọi VLM, nội dung request được phép khác nhau ở pixel payload và opaque ID; mọi trường metadata, prompt template, system instruction và thông tin ngữ cảnh khác phải giống nhau, không phụ thuộc nhãn hoặc nguồn ảnh.
+Sửa đề xuất: với từng ngưỡng, bắt buộc báo cáo hai trục:
+Trục	Chỉ số
+Leakage còn lại	% ảnh chấm còn khung kề ở train; số cặp exposure; phân bố khoảng cách
+Chi phí buffer	Ảnh, box, nhóm và nhóm-lớp bị loại; tỷ lệ mất theo fold và lớp
 
-T2 hiện tại nên kiểm tra cả prompt lẫn payload, không chỉ chuỗi prompt.
+Cỡ tạm phải được chọn từ đường đánh đổi này. Quy tắc 25% chỉ nên là giới hạn cảnh báo chi phí, không phải lý do tự động giảm buffer.
 
-Một giới hạn cần ghi rõ: LG-1 chặn thông tin nhãn lọt qua metadata và đường dẫn; nó không thể chứng minh mô hình không suy ra lỗi từ chính nội dung pixel. Đó là nhiệm vụ của đánh giá mô hình, không phải leakage guard.
-P0-4. LG-5: quy tắc đọc holdout đang có khả năng mâu thuẫn
-Bạn viết:
-- gold_role = holdout: đã có một dòng đọc thì lần hai dừng.
-- Đổi cấu hình sau khi đọc: ghi changed_after_read, không tự chặn vì gold decision được chấm nhiều lần.
-Hai câu này cần phân biệt rõ.
+Tôi cũng phản biện giả định “khung gốc / 30” nếu chưa xác nhận toàn bộ video có frame rate cố định 30 fps. Hai video 30 fps được ghi nhận trong R06 không chứng minh cả 18 video đều có cùng tốc độ khung hình.
 
-Nếu holdout chỉ được chấm một lần, thì không thể vừa cho phép chấm nhiều lần với cấu hình khác, vừa tuyên bố giữ được tính độc lập của holdout.
+Ưu tiên dùng timestamp thực tế. Chỉ quy đổi frame gốc / 30 khi metadata xác nhận frame rate tương ứng.
 
-Tôi đề nghị tách ba hành động:
-Hành động	Chính sách
-score_holdout	Chỉ một lần cho một release/evaluation campaign
-view_existing_report	Cho phép xem lại báo cáo đã có, không đọc lại ảnh hoặc tính lại điểm
-rescore_holdout	Mặc định từ chối; chỉ tạo campaign mới khi Andy phê duyệt và ghi rõ holdout đã bị tiếp xúc
+Kết luận: T6 có thể đưa ra một cỡ buffer tạm, nhưng không được gọi là buffer đã đủ để chặn leakage. Cần ghi rõ residual exposure còn lại.
+P0-4 — Phần D lấy mẫu 30 cặp để xem tay không đủ cơ sở cho tiêu chí T7 = 0
+Đây là mâu thuẫn giữa phương pháp kiểm tra và tiêu chí đạt.
 
-Nếu có thay đổi model, threshold, config hoặc preprocessing sau khi đã xem holdout, lần chấm sau không còn là đánh giá độc lập ban đầu.
+T7 yêu cầu:
+0 cặp khác vai thuộc loại trùng / nén lại / cắt khác sau xem tay.
 
-Tôi cũng đề nghị log thêm:
-- evaluation_campaign_id.
-- model_sha256.
-- config_sha256.
-- manifest_sha256.
-- result_artifact_sha256.
-- result_recipients.
-changed_after_read phải được hiển thị rõ trong báo cáo, không được chỉ nằm trong JSON log.
+Nhưng nếu số cặp nghi ngờ vượt 30, kế hoạch chỉ xem 30 cặp mỗi loại. Như vậy, phần chưa xem vẫn có thể chứa near-duplicate khác vai.
 
-Không có code nào ngăn được con người nhớ kết quả đã xem. Vì vậy LG-5 là cơ chế kiểm soát truy cập và lưu dấu, không phải cơ chế xóa ảnh hưởng của con người.
-P0-5. LG-7: fixed: true và annotation_origin: human_blank không nên là bằng chứng tự khai
-Hai trường này có thể bị dùng sai.
+Không thể dùng kết quả “0 trong mẫu 30” để kết luận “0 trên toàn bộ tập”.
 
-Ví dụ:
-fixed: true
+Sửa đề xuất:
+- Chạy thuật toán tìm ứng viên trên toàn bộ cặp khác vai.
+- Phân loại tự động các cặp có bằng chứng đủ mạnh.
+- Xem tay toàn bộ cặp có khả năng là trùng/nén/cắt khác.
+- Nếu số lượng quá lớn, không được kết luận T7 PASS chỉ bằng mẫu 30. Kết quả phải là INCONCLUSIVE hoặc phải có một quy trình phân loại được kiểm chứng với tỷ lệ bỏ sót định lượng.
+Mẫu 30 có thể dùng để khảo sát chất lượng detector hoặc báo cáo minh hoạ, không thể dùng làm bằng chứng duy nhất cho yêu cầu 0 near-duplicate.
 
+Ngoài ra, pHash ≤ 6 chỉ là bộ sinh ứng viên. Cần đánh giá khả năng bỏ sót khi:
+- Crop thay đổi nhiều.
+- Vùng cáp bị dịch chuyển.
+- Ảnh bị nén hoặc đổi kích thước.
+- Hai ảnh có nội dung gần giống nhưng khác góc nhìn.
+Không nên mặc định rằng pHash vùng cáp ≤ 6 sẽ tìm được tất cả cặp cần kiểm.
 
-không chứng minh tham số thực sự được xác định trước khi xem dữ liệu. Một tham số được fit trên toàn bộ dataset vẫn có thể bị khai báo fixed: true.
-
-Tương tự:
-annotation_origin: human_blank
-
-
-không chứng minh người gán nhãn chưa từng nhìn thấy draft của mô hình.
-
-Tôi đề nghị:
-- Tham số cố định phải thuộc cấu hình đã version hóa và khóa hash trước khi chạy.
-- Tham số fit phải có fit_image_ids và manifest nguồn.
-- Task gold phải lưu snapshot trạng thái CVAT lúc tạo: số annotation bằng 0, task ID, image manifest hash và timestamp.
-- Sau đó ghi lịch sử thay đổi annotation.
-- Quy trình gold phải ghi nhận độc lập việc người gán nhãn không xem draft; code chỉ xác minh được một phần của quy trình này.
-Không nên để một trường boolean tự khai là bằng chứng duy nhất để vượt guard.
-
-3. Ba điểm P1: không cần viết lại kiến trúc, nhưng cần chỉnh trước khi triển khai
-P1-1. T14 quét AST không chứng minh mọi điểm vào đều được bảo vệ
-Tôi đồng ý cần test_guard_wiring.py. Nhưng quét AST và đối chiếu guard_points.yaml chỉ là một lớp kiểm tra.
-
-Nó có thể bỏ sót:
-- Hàm gọi gián tiếp qua wrapper.
-- Hàm được tạo động.
-- Entry point nằm ngoài src/autoline/.
-- API hoặc CLI gọi trực tiếp module cấp thấp.
-- Test khai báo điểm vào nhưng không thực sự chạy đường đi đó.
-Nên kết hợp ba lớp:
-1. Registry: khai báo danh sách entry point được phép.
-2. Static test: quét AST để tìm entry point mới hoặc đường gọi không được khai báo.
-3. Runtime integration test: gọi thực tế từng entry point và xác minh guard được gọi trước hành động nhạy cảm.
-Quan trọng hơn, các thao tác nhạy cảm nên được đặt sau một API có kiểm soát. Không nên để code có thể gọi thẳng train(), score_gold() hoặc gửi request VLM mà không qua lớp bảo vệ.
-
-T14 cần kiểm tra cả trường hợp một entry point đã khai báo nhưng bị sửa code để bỏ lời gọi preflight().
-P1-2. LG-4: diagnostic-only không nên bị cấm khỏi mọi hoạt động so sánh
-Bạn viết:
-diagnostic_only: true → kind = compare dừng.
-
-Tôi đồng ý không để kết quả diagnostic lọt vào bảng so sánh mô hình chính thức. Nhưng không nhất thiết phải cấm việc so sánh các kết quả diagnostic với nhau.
-
-Nên phân biệt:
-- official_model_comparison: chỉ nhận kết quả hợp lệ, không diagnostic.
-- diagnostic_analysis: cho phép so sánh các thử nghiệm chẩn đoán, nhưng kết quả không được chuyển vào leaderboard, model selection hoặc customer gate.
-Như vậy vẫn giữ được giá trị của các thí nghiệm đo leakage mà không làm bẩn kết quả chính thức.
-P1-3. LG-3: old_defect_folder nên được quarantine trước khi quyết định loại
-Tôi đồng ý không cho 39 ảnh này vào gold khi nguồn gốc chưa rõ.
-
-Nhưng việc cho phép train sau khi chuẩn hóa cỡ và định dạng chưa đủ. Chuẩn hóa ảnh không giải quyết được:
-- Chúng có trùng với tập ảnh khác không.
-- Có cùng video với gold không.
-- Nguồn nhãn có hợp lệ không.
-- Có thuộc tập dùng để phát triển model trước đó không.
-Đề nghị trạng thái mặc định là QUARANTINED, chỉ được đưa vào một mục đích cụ thể sau khi xác minh provenance, trùng ảnh và nguồn nhãn.
-
-Đừng biến normalized=true thành giấy phép cho ảnh đi vào train.
-
-4. Một số vấn đề trong tiêu chí nghiệm thu và bộ test
-4.1. Không nên dùng “100% canary đỏ” làm tiêu chí duy nhất
-Tôi đồng ý 100% canary phải đỏ. Nhưng cần định nghĩa mẫu số cho chính xác.
-
-Hiện T9 gộp ba rủi ro R25 / R18 / R21. T12 gộp R30 / R40. T13 gộp R32 / R33 / R29.
-
-Nếu một test dừng vì R25 thì chưa chứng minh R18 và R21 cũng được chặn.
-
-Tôi đề nghị dùng ma trận:
-Luật	Canary vi phạm riêng	Điểm vào cần kiểm	Kết quả
-R16	T1, T2, T3	VLM local, VLM API	Đỏ đúng R16
-R17	T4	VLM, log, cache	Đỏ đúng R17
-R20	T5, T6	train, pseudo-label	Đỏ đúng R20
-R31	T7	pseudo-label, train	Đỏ đúng R31
-R23	T8	score_gold	Đỏ đúng R23
-R25	T9a	import label, train	Đỏ đúng R25
-R18	T9b	import_data, gold_task, train	Đỏ đúng R18
-R21	T9c	import_data	Đỏ đúng R21
-R26	T10a	score_eval, selection	Đỏ đúng R26
-R35	T10b	compare	Đỏ đúng R35
-R27	T11	score_gold, read_for_scoring	Đỏ đúng R27
-R30	T12a	VLM anchor	Đỏ đúng R30
-R40	T12b	VLM anchor	Đỏ đúng R40
-R32	T13a	fit preprocessing	Đỏ đúng R32
-R33	T13b	augmentation	Đỏ đúng R33
-R29	T13c	gold_task	Đỏ đúng R29
-
-Đây không có nghĩa phải viết 16 bộ test lớn. Có thể dùng fixture và helper chung. Nhưng mỗi luật phải có ít nhất một tình huống vi phạm riêng, và phải chứng minh đúng mã lỗi được phát ra.
-4.2. T14 cần kiểm tra ma trận entry point × guard
-Tôi muốn sửa tiêu chí T14 thành:
-- Mỗi entry point nhạy cảm đã đăng ký phải có ít nhất một integration test.
-- Test xác nhận preflight được gọi trước hành động.
-- Test xác nhận nếu guard ném lỗi thì hành động không được thực thi.
-- Entry point mới chưa khai báo phải làm CI đỏ.
-- Entry point đã khai báo nhưng bỏ lời gọi guard cũng phải làm CI đỏ.
-Ví dụ:
-Entry point	Guard bắt buộc
-vlm_call	LG-1, LG-6
-train	LG-2, LG-3, LG-7
-pseudo_label	LG-2
-score_eval	LG-4
-score_gold	LG-2, LG-5
-compare	LG-4
-import_data	LG-3
-gold_task	LG-3, LG-7
-
-Bảng này chỉ là khung. Khi viết code cần liệt kê cả các đường gọi thực tế, không chỉ 8 giá trị kind.
-4.3. Tiêu chí 0 vi phạm trên 7.039 ảnh cần tách thành hai phép đo
-Phép cộng của bạn đúng:
+2. Phần A — Phân tầng S1 và S2: hợp lý nhưng D chưa đủ tốt
+Tôi đồng ý với việc chỉ so S1 và S2, không mở lại A/C.
+- S1: best-of-1.000 theo cách EXP-010.
+- S2: iterative stratification trên cụm.
+- Cặp nhóm-lớp là mục tiêu chính.
+- Số nhóm và cáp là mục tiêu phụ.
+- Mức và lượt chỉ báo cáo, không ép cân bằng.
+Tuy nhiên, công thức:
 \[
-2.241 + 4.798 = 7.039
+D = \sum_{\text{lớp}}(\max_{\text{fold}}-\min_{\text{fold}})
++0.5\sum_{\text{cáp}}(\max_{\text{fold}}-\min_{\text{fold}})
 \]
 
-Nhưng không nên gọi đây là một manifest train hợp lệ duy nhất.
+có 3 vấn đề.
 
-Cần phân biệt:
-- Raw inventory: toàn bộ ảnh nguồn.
-- Training-eligible manifest: ảnh được phép dùng để train.
-- Gold manifest: ảnh thuộc vùng bảo vệ.
-- Quarantined manifest: ảnh chưa đủ bằng chứng để sử dụng.
-Nếu 420 ảnh ni_09 và ni_14 được coi là gold ứng viên, chúng phải được loại khỏi training-eligible manifest. Kiểm tra trên raw inventory có thể xác nhận bộ chặn nhận diện đúng ảnh, nhưng không thể dùng raw inventory để tuyên bố preflight(train) có 0 vi phạm.
+Thứ nhất: chưa chuẩn hoá thang đo.
 
-Ngoài ra, tiêu chí mã mờ phải phân biệt:
-- Hai file khác nhau nhưng cùng nội dung ảnh: cùng canonical ID là hợp lệ nếu ID định danh nội dung.
-- Hai nội dung pixel khác nhau nhưng cùng opaque ID: collision, phải dừng.
-Không được coi mọi trường hợp ID lặp là lỗi.
+Số cặp nhóm-lớp và số nhóm theo cáp có thể có quy mô rất khác nhau. Hệ số 0,5 không tự động chứng minh rằng cáp có trọng số bằng một nửa lớp.
 
-5. R40 cần được chính thức hóa
-LG-6 đưa R40 vào, nhưng danh mục RPT-007 hiện có 39 mục. Đây là một thay đổi phạm vi.
+Thứ hai: thiếu thành phần số nhóm tổng thể mỗi fold.
 
-Tôi không phản đối thêm R40. Nhưng cần làm rõ:
-- R40 là rủi ro mới hay một phần mở rộng của R30?
-- Căn cứ nào từ FID-007 §3.5?
-- Vì sao cần mã riêng?
-- Canary nào kiểm tra riêng R40?
-- R40 có thuộc SRS hay chỉ là luật triển khai?
-Không nên đưa một mã rủi ro mới vào code rồi để nó không có định nghĩa chính thức trong risk register.
+Phần mô tả nói số nhóm là mục tiêu phụ, nhưng D hiện chỉ có số nhóm theo cáp. Hai phép chia có thể có chênh lệch tổng số nhóm/fold mà D không phản ánh đầy đủ.
 
-Nếu R40 thực chất chỉ là trường hợp audience: human của anchor, có thể gộp vào R30. Nếu nó là một cơ chế độc lập, giữ R40 và cập nhật RPT-007.
+Thứ ba: min–max không phản ánh đầy đủ độ lệch.
 
-6. Thứ tự triển khai: tôi đồng ý làm ngay, nhưng cần hiểu đúng trạng thái từng đợt
-Đề xuất A → B → C → D hợp lý về phụ thuộc. Tuy nhiên, có một điểm cần nhấn mạnh:
+Hai phép chia có cùng khoảng max–min vẫn có thể có phân bố khác nhau ở các fold. Ví dụ, một fold có thể chứa phần lớn nhóm của một lớp, trong khi các fold còn lại gần bằng nhau.
 
-Đợt A chưa làm AutoLine được bảo vệ khỏi leakage.
+Sửa đề xuất:
+- Giữ D hiện tại như một chỉ số đơn giản để so với EXP-010.
+- Bổ sung bảng phân bố thực tế fold × lớp, fold × cáp, tổng số nhóm/fold.
+- Báo cáo thêm độ lệch so với mục tiêu 1/5 của từng lớp và từng cáp.
+- Không để một điểm D duy nhất thay thế bảng phân bố.
+Nếu vẫn dùng D làm tiêu chí chọn thuật toán, cần ghi rõ vì sao trọng số 0,5 hợp lý và cố định nó trước khi chạy.
+T3 — ≥3 nhóm mỗi lớp mỗi fold cần kiểm tra tính khả thi trước
+Đây là tiêu chí cứng, nhưng có lớp rất ít nhóm:
+- Bent strand: 15 nhóm.
+- Welded strand: 17 nhóm.
+Với bent strand, yêu cầu ≥3 nhóm ở cả 5 fold đồng nghĩa phải phân bố chính xác 3 nhóm/fold, không còn dư địa cho mất nhóm.
 
-Đợt A chỉ tạo nền tảng:
-- Hàm guard.
-- Schema.
-- Error codes.
-- Canary tests.
-- Guard report.
-- Kiểm tra manifest.
-Nếu chưa nối vào các điểm thực thi thì chưa có luật nào thực sự được enforcement trong pipeline.
+Đây là ràng buộc rất chặt. Nó có thể làm S1 hoặc S2 không khả thi khi đồng thời phải giữ nguyên các cụm chia sẻ frame và các nhóm đa lớp.
 
-Tôi đề nghị ghi trạng thái như sau:
-Đợt	Kết quả thực tế	Trạng thái được phép ghi
-A	Có guard, canary, test manifest	IMPLEMENTED_UNWIRED
-B	Nối vào dữ liệu, train, gold, provenance	ENFORCED cho các luật đã nối và test
-C	Nối vào VLM và anchor	ENFORCED cho LG-1, LG-6
-D	Nối vào train, fit, augmentation, selection, compare	ENFORCED cho các luật tương ứng
+Tôi không đề nghị hạ ngưỡng ngay. Tôi đề nghị thêm một bước kiểm tra tính khả thi toán học trước khi chạy lựa chọn thuật toán:
+- Số nhóm độc lập có từng lớp.
+- Số nhóm-lớp.
+- Số nhóm đa lớp.
+- Số cụm chứa nhóm của lớp hiếm.
+- Những ràng buộc nào có thể xung đột.
+Nếu T3 không đạt, phải ghi rõ là không khả thi dưới ràng buộc hiện tại, không được âm thầm đổi seed hoặc nới điều kiện để lấy PASS.
+Seed và phép so sánh
+Cần ghi chính xác danh sách 20 seed, cách tạo 3 seed phụ 1, 2, 3, và xác định 3 seed phụ có trùng trong 20 seed hay không.
 
-Không chuyển toàn bộ RPT-007 từ DECIDED sang ENFORCED chỉ vì đợt A đã hoàn thành.
+Tôi đồng ý không chọn seed đẹp nhất. Nhưng T4 nên báo cáo:
+- D trung bình.
+- D trung vị.
+- D lớn nhất.
+- Số seed mà S2 tốt hơn S1.
+- Mức chênh lệch tương đối theo từng seed.
+Nếu chênh lệch trung bình dưới 5%, giữ S1 là quyết định hợp lý vì đơn giản hơn. Nhưng cần xác định trước cách tính phần trăm khi D của S1 bằng 0.
+3. Phần B — K1/K2/K3: cần phân biệt phương pháp gán vai và phương pháp chọn khung
+Ba phương án đang được so:
+- K1: gán theo vết gần nhất.
+- K2: gán theo đoạn sạch liền nhau.
+- K3: kho âm riêng theo video.
+Đây là ba chiến lược khác nhau, nhưng chưa chắc chúng đang giải cùng một bài toán.
+K1 — Gán theo vết gần nhất
+Rủi ro là một khung sạch có thể gần nhiều vết thuộc các nhóm khác nhau, hoặc hai vết gần nhất thuộc hai fold khác nhau.
 
-Một luật chỉ được ENFORCED khi:
-1. Có code.
-2. Có canary.
-3. Có integration test.
-4. Được gọi ở tất cả điểm vào thuộc phạm vi.
-5. Đã chạy trên manifest thực tế.
-6. Có bằng chứng kết quả.
-Thứ tự ưu tiên thực tế của tôi:
-- Làm A ngay sau khi FID được duyệt.
-- Hoàn thành B trước khi sử dụng checkpoint để chấm gold hoặc đưa dữ liệu vào train chính thức.
-- Hoàn thành C trước lần gọi VLM zero-shot đầu tiên.
-- Hoàn thành D trước khi tuyên bố quy trình train / selection / augmentation đã được bảo vệ.
-EXP-012 chạy song song là đúng, vì nó giải quyết split và dữ liệu Hydro, không phải thay thế LG-1 đến LG-7.
+Cần định nghĩa:
+- Khoảng cách đến vết tính theo timestamp hay frame index?
+- Nếu gần hai vết bằng nhau thì xử lý thế nào?
+- Nếu hai vết ở hai vai khác nhau thì khung sạch có bị loại không?
+- Nếu một khung nằm trong khoảng hở của một vết nhưng gần một vết khác thì trạng thái nào ưu tiên?
+Không nên gán khung sạch vào fold chỉ vì nó gần nhất với một nhóm.
+K2 — Đoạn sạch liền nhau
+Đây có vẻ là phương án có cơ sở tốt hơn để tránh phân mảnh đoạn video. Tuy nhiên, câu:
+đoạn nằm giữa 2 vai → cắt theo luật ở config.yaml
 
-7. Có nên thêm SRS-CS-011 không?
-Nên thêm
-Tôi đồng ý đề xuất thêm yêu cầu SRS. Nhưng câu hiện tại hơi rộng và dễ khiến người đọc hiểu rằng mọi rủi ro leakage đều được code ngăn chặn.
+chưa đủ đặc tả. Cần xác định đoạn video được chia theo:
+- Ranh giới thời gian của vùng chấm.
+- Ranh giới cụm.
+- Ranh giới fold.
+- Hay một tổ hợp các điều kiện trên.
+Đặc biệt, nếu một đoạn sạch nằm giữa hai vùng chấm thuộc hai fold khác nhau, phải nói rõ đoạn đó:
+- Bị loại khỏi cả hai vai;
+- Được giữ trong một kho âm riêng;
+- Hay được gán theo một quy tắc độc lập với fold.
+K3 — Kho âm riêng theo video
+Đây là phương án cần làm rõ nhất về mục đích sử dụng.
 
-Nên giới hạn SRS-CS-011 vào đúng phạm vi bảy bộ chặn:
-SRS-CS-011 — Automated Leakage Guard Enforcement
-AutoLine SHALL enforce the approved leakage-control rules through mandatory software guards at all registered execution entry points within the scope of LG-1 through LG-7.
+Nếu kho âm riêng chỉ dùng làm tập train, nó không phải là một phần của phép đánh giá 5-fold theo cùng cách với K1/K2. Nếu kho âm được đưa vào nhiều fold, nguy cơ chia sẻ cùng một đoạn video giữa train và eval vẫn tồn tại.
 
-The system SHALL reject execution when a required leakage check fails or when the evidence required to establish compliance is unavailable.
+Sửa đề xuất: với mỗi K, phải xuất ra bảng vai trò cuối cùng ở cấp image_id, video_id, timestamp, source_group, fold, clean_status, assignment_reason.
 
-The system SHALL maintain auditable guard reports, including the checked input manifest, configuration hash, code version, violations, and unresolved limitations.
+Đặc biệt, K3 cần khai báo rõ kho âm:
+- Chỉ dùng train hay có dùng eval?
+- Có được chia sẻ giữa các fold không?
+- Có phải cùng một video chứa vùng chấm ở fold khác không?
+- Có áp dụng buffer không?
+Không nên chọn K chỉ dựa vào số lượng khung sạch giữ lại. Ưu tiên tính đúng đắn của trạng thái sạch và mức phơi nhiễm; số lượng khung giữ lại là tiêu chí sau.
+4. Phần C — Buffer: đơn vị thời gian phải nhất quán với dữ liệu thực tế
+Tôi đồng ý so sánh các ngưỡng:
+- 0 giây.
+- ±0,1 giây.
+- ±0,3 giây.
+- ±0,5 giây.
+Và dùng ±1, ±3, ±5 ảnh như đối chiếu phụ.
 
-The system SHALL prevent diagnostic-only results from entering official model selection, comparison, or customer acceptance decisions.
+Nhưng cần làm rõ 3 điểm:
+1. Thời gian phải được tính theo timestamp hoặc frame rate đã xác minh. Không được mặc định 30 fps cho toàn bộ Hydro chỉ vì có hai video 30 fps.
+2. Buffer phải áp dụng nhất quán ở hai phía của vùng chấm. Cần ghi rõ cách xử lý biên đầu/cuối video và vùng chấm gần nhau.
+3. Báo cáo mất dữ liệu theo đơn vị nhóm-lớp, không chỉ nhóm. Một nhóm đa lớp bị mất có thể làm mất đại diện của nhiều lớp; số nhóm bị mất không phản ánh hết chi phí.
+Tôi đề nghị bảng kết quả mỗi ngưỡng có các cột:
+Chỉ số	Mục đích
+Ảnh train bị loại	Chi phí dữ liệu
+Box train bị loại	Chi phí annotation
+Nhóm bị mất	Chi phí ở cấp nhóm
+Cặp nhóm-lớp bị mất	Chi phí đại diện lớp
+Nhóm còn lại/lớp/fold	Kiểm tra mất cân bằng
+Exposure còn lại	Hiệu quả giảm leakage
+Video/fold bị ảnh hưởng	Phát hiện tập trung chi phí
 
-A guard SHALL be considered ENFORCED only when its implementation, violation canary, runtime wiring tests, and validation against the applicable real manifest have passed.
+Một điểm cần tránh: không được dùng “số box mất” như đại diện chính cho chi phí, vì các nhóm có số box/frame khác nhau rất nhiều.
+5. Phần D — Near-duplicate: vùng cáp đúng, nhưng phải kiểm cả chất lượng ROI
+Việc không dùng pHash toàn khung là đúng với bài học RPT-007: nền kim loại/rack có thể tạo false positive.
 
-Passing the leakage guards SHALL NOT be interpreted as proof that all possible data leakage, external pretraining exposure, or human information exposure has been eliminated.
+Tuy nhiên, dùng vùng cáp của EXP-000 cũng có một giả định cần kiểm chứng: vùng cáp phải được định vị đúng và đủ ổn định trên tất cả ảnh.
+
+EXP-000 đã cho thấy một số phép đo vùng cáp ở LineVue không đáng tin; dù Hydro tốt hơn, vẫn cần chứng minh ROI Hydro không bị lệch ở:
+- Ảnh khác pass.
+- Ảnh khác cable/side.
+- Ảnh bị crop hoặc thay đổi kích thước.
+- Ảnh có băng dán/dải xanh.
+Sửa đề xuất:
+- Lưu ROI và chất lượng ROI cho từng ảnh.
+- Ảnh ROI không hợp lệ phải được đánh dấu ROI_UNRELIABLE, không được coi là đã kiểm near-duplicate.
+- Báo cáo số cặp ứng viên pHash theo từng ngưỡng, không chỉ ≤6.
+- Với cặp nghi ngờ, lưu cả ảnh gốc, ROI, ảnh căn chỉnh và SSIM.
+- Tách rõ NEAR_DUPLICATE_CONFIRMED, SAME_VIDEO_ADJACENT, SIMILAR_BUT_NOT_DUPLICATE, UNRESOLVED.
+Một điểm về số liệu: kế hoạch nói toàn bộ 4.798 ảnh; RPT-007 có chỗ ghi 4.806 file khi nói exact duplicate. Cần đối chiếu inventory, không được dùng lẫn số file và số frame. T1 phải ghi rõ 4.798 là số ảnh hợp lệ theo manifest nào; 4.806 là số file ở inventory nào, nếu con số đó vẫn còn hiệu lực.
+6. Phần E — Dải xanh: 60 ảnh không đủ chứng minh 0 ảnh lộ băng
+Tôi đồng ý dò dải màu trên toàn bộ ảnh và báo cáo:
+- Có/không.
+- Chiều cao.
+- Ảnh lệch.
+- Box chồng dải.
+Nhưng tiêu chí:
+100% ảnh có dải · 0/60 ảnh lộ băng.
+
+không chứng minh được rằng không có ảnh nào trong 4.798 ảnh lộ băng.
+
+Nếu 0/60 ảnh được chọn ngẫu nhiên có băng lộ, điều đó vẫn không loại trừ tỷ lệ ảnh lộ băng nhỏ nhưng có ý nghĩa. Đặc biệt, băng có thể tập trung ở một video, pass hoặc side cụ thể.
+
+Sửa đề xuất:
+- Dò tự động trên 100% ảnh.
+- Chia tầng kiểm tra tay theo video, cable, side, pass và trạng thái box.
+- Ưu tiên các ảnh có dấu hiệu dải xanh không ổn định, box chồng dải, hoặc vùng sát dải có cấu trúc bất thường.
+- Lưu danh sách ảnh được kiểm tra, lý do chọn, người xem và kết quả.
+- Nếu vẫn chỉ xem 60 ảnh, kết luận phải là “không phát hiện trong mẫu đã xem”, không phải “đã xác nhận toàn bộ ảnh không lộ băng”.
+Ngoài ra, cần phân biệt:
+- Dải xanh có mặt trong ảnh.
+- Dải xanh che băng dán.
+- Dải xanh có che box lỗi.
+- Phần ảnh phía trên dải xanh có đủ thông tin để nhận diện lỗi hay không.
+Đây là bốn câu hỏi khác nhau. Việc 100% ảnh có dải xanh không đồng nghĩa với việc dải xanh che đủ băng dán.
+
+Tôi cũng muốn làm rõ vai trò của Claude trong bước xem tay. Nếu Claude là công cụ hỗ trợ xem ảnh, còn Andy là người xác nhận cuối cùng, cần ghi rõ. Không nên gộp “Claude + Andy xác nhận” thành một nguồn xác nhận chuyên gia duy nhất.
+7. Phần F — Kiểm toàn vẹn: cần ánh xạ từng kiểm tra tới R01–R04
+T2 hiện ghi K1–K3, L06, L07, L12 = 0 vi phạm. Nhưng tên kiểm tra chưa đủ để chứng minh đã chặn hết bốn rủi ro cấu trúc.
+
+Cần có bảng ánh xạ rõ:
+Rủi ro	Điều phải chứng minh	Kiểm tra tối thiểu
+R01 — cùng vết qua các khung	Một vết không nằm ở nhiều vai	Mọi nhóm/vết có đúng một fold
+R02 — cùng vết qua các pass	Các pass của cùng anomaly không bị tách	Cùng anomaly_id không bị chia
+R03 — cùng vết qua mặt A/B	Hai mặt của cùng anomaly không bị tách	Mapping cable + anomaly + side
+R04 — một ảnh chứa nhiều vết	Ảnh chung không thuộc nhiều vai	Toàn bộ shared-frame component nằm trong một fold
+
+Lưu ý R04: kiểm tra group ID đơn lẻ là chưa đủ. Ảnh chứa nhiều anomaly có thể kết nối các nhóm lại thành một component lớn. Phải kiểm tra tính toàn vẹn của component được tạo từ quan hệ chia sẻ frame.
+
+Tôi đề nghị bổ sung các kiểm tra:
+- Mỗi ảnh có đúng một source_video.
+- Mỗi ảnh có đúng một vai/fold.
+- Mỗi shared-frame component có đúng một fold.
+- Mỗi anomaly ID không vượt qua fold.
+- Mỗi nhóm có đầy đủ mapping cable/side/pass.
+- Mỗi ảnh sạch có trạng thái hợp lệ và lý do gán.
+- Không có ảnh thiếu provenance được âm thầm bỏ khỏi kiểm tra.
+R07 = NOT_AVAILABLE phải xuất hiện trong báo cáo giới hạn. Nó không được biến thành PASS chỉ vì không có dữ liệu kiểm tra.
+
+Một điểm nữa: T2 yêu cầu kiểm trên phép chia ứng viên và cả 20 seed, nhưng phần đầu có thêm 3 seed phụ. Phải nói rõ T2 áp dụng cho 20 seed hay toàn bộ 23 seed. Tôi nghiêng về kiểm toàn vẹn trên tất cả phép chia được tạo, kể cả seed phụ, để tránh một đường chạy phụ tạo ra kết quả không an toàn.
+
+8. Những điểm nên giữ nguyên
+Tôi không đề nghị mở rộng phạm vi EXP. Các lựa chọn sau đây là đúng và nên giữ:
+- Không so phương án A/C.
+- Không dùng model.
+- Không làm LineVue trong EXP này.
+- Không sửa dữ liệu tự động.
+- Không chọn seed đẹp nhất.
+- Không dùng mức/lượt làm mục tiêu cân bằng chính.
+- Không chọn buffer cuối cùng khi chưa có model theo QĐ 26(3).
+- Không gọi kết quả là LEAK_FREE.
+- Lưu manifest trước, báo vi phạm, ghi quyết định, tạo manifest sau và kiểm lại.
+- R07 phải được công khai là chưa có dữ liệu.
+- T8 không chặn phép chia nhưng phải chuyển sang FID-003 trước lần train đầu nếu không đạt.
+Một điểm cần giữ rất chặt: NOT_APPLICABLE, NOT_AVAILABLE, INCONCLUSIVE và PASS phải là các trạng thái khác nhau. Không được dùng NOT_AVAILABLE để làm giảm mẫu số của một tiêu chí rồi tuyên bố PASS.
+9. Đề nghị sửa cấu trúc FID-001 v0.2 thành 8 phần
+Để FID-001 v0.2 đủ làm căn cứ cho ALN-028, tôi đề nghị giữ nguyên phạm vi nhưng tổ chức lại thành 8 phần dưới đây. Mục đích là làm cho mỗi quyết định có đầu vào, phép kiểm và đầu ra độc lập.
+Phần	Nội dung cần có	Đầu ra bắt buộc
+1	Scope, nguồn dữ liệu và inventory	Manifest nguồn, số ảnh/file, hash, video, cable/side/pass, timestamp, giới hạn dữ liệu
+2	Đơn vị độc lập và cấu trúc nhóm	Mapping ảnh → anomaly → group-class → shared-frame cluster; kiểm tra quan hệ nhiều-nhiều
+3	Thuật toán phân tầng S1/S2	Đặc tả thuật toán, seed cố định, config, D và bảng phân bố fold × lớp/cáp/tổng nhóm
+4	Trạng thái khung sạch và gán vai K1/K2/K3	Định nghĩa ba trạng thái, căn cứ xác nhận, assignment reason, số khung mỗi vai
+5	Phân tích buffer R05	Bảng leakage còn lại ↔ dữ liệu mất theo từng ngưỡng; cỡ tạm và giới hạn
+6	Near-duplicate R08 và dải xanh R14	Báo cáo pHash/SSIM, danh sách cặp chưa giải quyết, ROI quality, kết quả dò dải và kiểm tay
+7	Kiểm toàn vẹn và nguồn gốc	Bảng kiểm R01–R04, R07, R08, L06/L07/L12/L13; manifest ứng viên và guard report
+8	Kết luận, giới hạn và điều kiện ALN-028	PASS/FAIL/INCONCLUSIVE theo từng tiêu chí; danh sách quyết định cần Andy duyệt; không tự khoá split
+
+Tôi đề nghị bổ sung một nguyên tắc xuyên suốt:
+Mọi phép đo phải có input_manifest_sha256, config_sha256, code_version, timestamp và evidence_path. Mọi kết quả xem tay phải có danh sách đối tượng được xem, người xác nhận và kết quả phân loại.
+
+10. Sửa tiêu chí đạt — đề nghị cụ thể
+Tôi không đề nghị thay đổi toàn bộ ngưỡng đã chốt. Chỉ nên điều chỉnh những tiêu chí hiện có nguy cơ tạo PASS giả.
+Tiêu chí	Đề nghị
+T1 — đối chiếu số liệu	Giữ 6/6, nhưng ghi rõ inventory và đơn vị đếm
+T2 — toàn vẹn	Giữ 0 vi phạm; bổ sung kiểm tra riêng R01–R04 và áp dụng cho mọi seed đã chạy
+T3 — đủ lớp	Giữ ≥3 nhóm/lớp/fold; thêm kiểm tra khả thi trước khi sinh phép chia
+T4 — chọn thuật toán	Giữ luật 25%; phải báo cả exposure còn lại và chi phí
+T7 — near-duplicate	Không PASS nếu chỉ xem mẫu 30; toàn bộ ứng viên nghi ngờ phải được giải quyết hoặc kết luận INCONCLUSIVE
+T8 — dải xanh	Giữ dò tự động 100%; 60 ảnh chỉ là mẫu kiểm tay, không chứng minh 0/4.798 ảnh lộ băng
+
+Tôi đề nghị thêm một điều kiện chung: không được tuyên bố cả lượt PASS nếu còn cặp near-duplicate chưa giải quyết, ảnh không có provenance, hoặc trạng thái clean chưa đủ căn cứ.
+
+Đối với R07, kết luận của lượt có thể vẫn là PASS theo phạm vi đã kiểm, nhưng phải ghi rõ NOT_AVAILABLE và không được diễn giải rằng đã chứng minh không có leakage từ các vùng lỗi vật lý khác nhau.
+11. Các hình bắt buộc: giữ danh sách, nhưng bổ sung một số hình
+Danh sách hình hiện tại nhìn chung đúng. Tôi đề nghị bổ sung:
+1. Sơ đồ liên kết dữ liệu: ảnh → video → anomaly → group-class → shared-frame cluster → fold. Hình này giúp phát hiện việc một ảnh nối nhiều anomaly.
+2. Bản đồ trạng thái khung sạch theo timeline: hiển thị DEFECT_PRESENT, UNKNOWN_OR_UNOBSERVABLE, CONFIRMED_CLEAN, vai/fold và vùng buffer.
+3. Đường đánh đổi buffer: trục X là buffer; trục Y trái là exposure còn lại; trục Y phải là nhóm-lớp/box/ảnh bị mất. Phải hiển thị riêng từng lớp.
+4. Near-duplicate audit grid: ảnh gốc, ROI, ảnh căn chỉnh, pHash distance, SSIM và kết luận xem tay. Cần thể hiện cả cặp đã loại trừ và cặp chưa giải quyết.
+5. Dải xanh theo video/pass: ảnh đại diện, chiều cao dải, tỷ lệ box chồng dải, các ảnh ngoại lệ.
+Các hình này không chỉ để minh hoạ báo cáo. Chúng phải truy ngược được về ID trong manifest.
+12. Những việc phải hoàn thành trước khi chạy chính thức
+Tôi sẽ không yêu cầu thêm một EXP mới. Chỉ cần sửa và kiểm tra bản kế hoạch hiện tại theo danh sách sau:
+- [ ] Sửa định nghĩa CONFIRMED_CLEAN; không dùng “còn lại”.
+- [ ] Định nghĩa chính xác CLEAN_TO_SCORED_EXPOSURE.
+- [ ] Chốt cách dùng timestamp/frame rate cho buffer.
+- [ ] Bổ sung chỉ số leakage còn lại vào T6.
+- [ ] Không dùng mẫu 30 cặp để tuyên bố T7 = 0 trên toàn bộ tập.
+- [ ] Kiểm tra chất lượng ROI trước khi kết luận đã kiểm near-duplicate.
+- [ ] Bổ sung điều kiện khả thi cho T3.
+- [ ] Đặc tả seed chính, 20 seed và 3 seed phụ.
+- [ ] Ánh xạ R01–R04 tới từng kiểm tra cụ thể.
+- [ ] Đối chiếu chênh lệch inventory 4.798 ảnh và 4.806 file.
+- [ ] Làm rõ vai trò Claude và Andy trong xác nhận R14.
+- [ ] Chốt đầu ra NOT_AVAILABLE cho R07 và danh sách giới hạn còn lại.
+
+13. Kết luận tư vấn
+Giữ phạm vi EXP
+ Chưa duyệt chạy chính thức
 
 
+Tôi đồng ý với hướng làm và không thấy cần mở rộng sang các rủi ro ngoài R01–R08, R14, R36–R37 trong lượt này.
 
+Nhưng có ba kết luận không được phép đưa ra quá mức bằng chứng:
+1. Không có box không đồng nghĩa với clean. Đây là điều kiện nền tảng của tập âm.
+2. Không phát hiện near-duplicate trong mẫu không đồng nghĩa không có near-duplicate khác vai. Đây là điều kiện nền tảng của T7.
+3. Buffer lớn không tự động có nghĩa leakage thấp. Phải đo đồng thời exposure còn lại và dữ liệu bị mất.
+Tôi đề nghị giữ quy trình quyết định như sau:
+1. Sửa kế hoạch EXP và config
+   
+   Chốt lại định nghĩa clean, exposure, buffer, near-duplicate và seed.
+2. Chạy thử khô --limit-groups 20
+   
+   Kiểm tra code, schema, mapping, hình và manifest; không dùng kết quả thử khô để tuyên bố PASS.
+3. Chạy EXP chính thức
+   
+   Giữ manifest bất biến, lưu kết quả từng phần và không sửa dữ liệu tự động.
+4. Đánh giá từng tiêu chí
+   
+   Tách PASS, FAIL, INCONCLUSIVE và NOT_AVAILABLE; công khai residual risks.
+5. Andy duyệt FID-001 v0.2
+   
+   Chỉ sau đó mới đưa phép chia ứng viên qua ALN-028 để khoá.
+Quyết định cuối của tôi: kế hoạch đạt mức đủ tốt về hướng tiếp cận, nhưng chưa đạt mức đặc tả đủ chặt để chạy chính thức và tin vào kết quả PASS. Bốn sửa đổi quan trọng nhất là P0-1 đến P0-4. Nếu xử lý đủ bốn điểm này và các kiểm tra toàn vẹn được ánh xạ rõ, tôi sẽ ủng hộ chạy EXP chính thức mà không cần mở rộng phạm vi.
 
-Tôi chọn câu cuối vì nó bảo vệ tính trung thực của toàn bộ hệ thống: code chặn được những gì code có thể kiểm tra, không tuyên bố nhiều hơn.
-
-8. Quyết định đối với bốn câu hỏi của Andy
-Câu hỏi	Khuyến nghị
-Thêm SRS-CS-011?	Có, theo phạm vi LG-1 đến LG-7
-Coi ni_09 và ni_14 là gold ứng viên ngay?	Có, quarantine theo video từ bây giờ; FID-002 sẽ chốt chính thức
-Không có --skip-guard / --force?	Đồng ý, không có đường bỏ qua trong luồng chính thức
-Làm A ngay, B–D theo phụ thuộc, EXP-012 song song?	Đồng ý, nhưng A không được ghi ENFORCED
-
-Một lưu ý cho lựa chọn không có đường vòng: vẫn cần khả năng chạy test canary và thí nghiệm diagnostic. Nên thực hiện chúng trong môi trường test / diagnostic tách biệt, không có quyền ghi vào kết quả chính thức, thay vì tạo cờ bỏ qua guard trong pipeline production.
-
-9. Phán quyết cuối cùng
-APPROVE WITH REQUIRED CHANGES
-Tôi không đề nghị tăng số bộ chặn. Giữ nguyên bảy bộ LG-1 đến LG-7. Đây là phạm vi vừa sức và có giá trị thực tế cao.
-
-Trước khi duyệt FID, yêu cầu sửa đúng các điểm sau:
-Ưu tiên	Thay đổi bắt buộc
-P0	LG-2: provenance phải truy ngược từ manifest thực tế và checkpoint cha, không tin train_videos tự khai
-P0	LG-1: định nghĩa canonical image, loại metadata và kiểm tra toàn bộ request, không chỉ prompt
-P0	LG-5: tách score_holdout, view_existing_report, rescore_holdout
-P0	LG-7: fixed: true và human_blank không được là bằng chứng tự khai duy nhất
-P0	T9, T12, T13: tách canary theo từng luật, không để một lỗi che lỗi khác
-P1	T14: thêm runtime integration test cho từng điểm vào
-P1	LG-4: tách diagnostic analysis khỏi official comparison
-P1	LG-3: quarantine old_defect_folder cho đến khi xác minh provenance
-P1	R40: chính thức hóa hoặc gộp vào R30
-P1	Đổi trạng thái đợt A thành IMPLEMENTED_UNWIRED, không phải ENFORCED
-
-Quan điểm chiến lược của tôi: đây là cách làm đúng cho AutoLine. Không cần giải quyết mọi nguy cơ bằng code. Cần chọn đúng những rủi ro có thể gây hỏng kết quả nghiêm trọng, biến chúng thành điều kiện từ chối chạy, rồi lưu lại bằng chứng cho từng lần thực thi.
-
+Một giới hạn cần ghi rõ trong RPT-007: kể cả khi EXP đạt, kết quả chỉ chứng minh các loại leakage đã được kiểm tra trong phạm vi và chất lượng bằng chứng tương ứng; không chứng minh Hydro hoàn toàn độc lập về mặt vật lý, không loại trừ exposure từ pretraining, và không thay thế đánh giá bằng model ở Bước 2.

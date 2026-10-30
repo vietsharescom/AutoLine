@@ -1,0 +1,38 @@
+# ALN-EXP-012 — tham so chot cung README khi APPROVED. Sua sau APPROVED = ma moi (AIMS E4).
+seed: 20261029
+seed_phu: [1, 2, 3]            # QD 26 (1): chi do dao dong, khong chon mo hinh
+seed_do: [1001, 1020]          # 20 seed, so S1 / S2 + dao dong; KHONG chon seed dep nhat
+data:
+  hydro: data/raw/cableinspect_ad    # ALN-DS-002
+doi_chieu:                     # T1
+  khung: 4798
+  khung_co_box: 2639
+  box: 3864
+  nhom: 193
+  cap_nhom_lop: 236
+  cum: 114
+chia:
+  k: 5
+  s1_so_lan: 1000
+  trong_so_cap: 0.5            # D = Σ_lop (max − min cap) + 0,5 × Σ_cap (max − min nhom)
+  hon_nhau_toi_thieu: 0.05     # T4: duoi muc nay giu S1
+  lop_toi_thieu_moi_fold: 3    # T3
+fps_goc: 30
+khung_sach:
+  phuong_an: [K1, K2]
+  canh_bao_giu_duoi: 0.90      # T5: duoi muc nay canh bao, Andy quyet (khong phai dieu kien dat)
+  k2_doan_giua_hai_vai: chia_giua_theo_thoi_gian   # README Phan B; tie → fold nho hon
+vung_dem:
+  thoi_gian_s: [0, 0.1, 0.3, 0.5]
+  doi_chieu_so_anh: [1, 3, 5]  # chi de so (QD 26 (3))
+  co_tam_s: 0.5                # T6
+  canh_bao_mat_cap: 0.25       # T6: canh bao, khong tu giam
+vung_cap:                      # T9: khong dung cable_band (CA-007)
+  do_duoc_toi_thieu: 0.99
+  tam_box_trong_vung_toi_thieu: 0.98   # xet rieng tung cap
+gan_trung:
+  hamming_toi_da: 6            # nguong T4 EXP-000
+  bao_nguong: [2, 4, 6, 8]
+  xem_tay: toan_bo_ung_vien
+dai_xanh:
+  xem_tay: 60

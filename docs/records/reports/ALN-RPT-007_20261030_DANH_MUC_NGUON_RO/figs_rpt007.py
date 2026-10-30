@@ -108,11 +108,11 @@ by = {c: [r for r in rows if r["cap"] == str(c)] for c in (1, 2, 3)}
 fig = plt.figure(figsize=(15, 6.2))
 ax0 = fig.add_axes([0.05, 0.58, 0.9, 0.32])
 vals = [[float(r["net_laplacian_dai_cap"]) for r in by[c]] for c in (1, 2, 3)]
-ax0.boxplot(vals, vert=False, tick_labels=["cáp 1", "cáp 2", "cáp 3"], widths=0.6)
+ax0.boxplot(vals, orientation="horizontal", tick_labels=["cáp 1", "cáp 2", "cáp 3"], widths=0.6)
 ax0.set_xscale("log"); ax0.set_xlabel("độ nét trong dải cáp (phương sai Laplacian, thang log) — càng lớn càng nét")
-ax0.set_title("R09 — cáp 2 mờ hơn hẳn: trung vị C1 " + " · ".join(
+ax0.set_title("R09 — SỐ EXP-010, SAI ĐO Ở CÁP 2 (vùng đo rơi vào nền, CA-007): trung vị C1 " + " · ".join(
     f"C{c} {np.median(v):,.0f}".replace(",", ".") for c, v in zip((1, 2, 3), vals)).replace("C1 ", "", 1)
-    + "  (EXP-010 dieu_kien_anh.csv, 240 khung / cáp)", fontsize=11)
+    + "  (240 khung / cáp)", fontsize=11)
 for i, c in enumerate((1, 2, 3)):
     med = np.median([float(r["net_laplacian_dai_cap"]) for r in by[c]])
     r = min(by[c], key=lambda r: abs(float(r["net_laplacian_dai_cap"]) - med))  # khung gan trung vi nhat

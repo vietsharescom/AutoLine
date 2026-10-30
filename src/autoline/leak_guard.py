@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "configs" / "gold_registry.yaml"
 SCHEMA = 1
 KINDS = ("raw_inventory", "training_eligible", "gold_protected", "quarantined", "derived")
-ENTRIES = ("vlm_call", "train", "pseudo_label", "score_eval", "score_gold", "official_compare", "import_data", "gold_task")
-A2_ENTRIES = ("score_eval",)                     # LG-4 lam o dot A2: goi bay gio = dung, khong lang le cho qua
+ENTRIES = ("vlm_call", "train", "pseudo_label", "score_eval", "score_gold", "official_compare", "diagnostic_analysis", "import_data", "gold_task")
 LIMIT = "Leak Guard chi chan cac luat da code. Khong phu R24 (pretrain), R28 (thu nhieu lan tren k-fold), va tri nho nguoi."
 MIME = "image/jpeg"
 REQUEST_KEYS = {"system", "user", "mime", "opaque_image_id", "template_sha256", "params", "pixels"}
@@ -320,6 +319,100 @@ def check_run_evidence(report_path, manifest_path):
     return r
 
 
+# ---------------------------------------------------------------- LG-4: chon + so
+def _load_json(path, code, what):
+    p = Path(path) if path else None
+    if p is None or not p.is_file():
+        raise LeakGuardInconclusive(code, f"thieu {what}: {path}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def check_selection(selection, eval_fold, config_sha):
+    """Doc selection.json: fold cham khong duoc nam trong tap da dung de chon; cau hinh phai dung cau hinh da khoa (QD 26 (2))."""
+    s = _load_json(selection, "R26", "selection.json")
+    if eval_fold is None or not s.get("config_sha256") or "fold_chon" not in s:
+        raise LeakGuardInconclusive("R26", "thieu fold cham / cau hinh khoa / fold_chon")
+    if eval_fold in s["fold_chon"]:
+        raise LeakGuardError("R26", f"fold {eval_fold} da dung de chon checkpoint / nguong")
+    if config_sha != s["config_sha256"]:
+        raise LeakGuardError("R26", "cau hinh cham khac cau hinh da khoa khi chon")
+
+
+def _result(path):
+    r = _load_json(path, "EVID", "ket qua")
+    if "diagnostic_only" not in r:
+        raise LeakGuardInconclusive("R35", f"ket qua thieu diagnostic_only: {Path(path).name}")
+    return r
+
+
+def check_official(results):
+    """So chinh thuc: moi ket qua khong phai chan doan + co report PASS khop sha manifest. Duong dan trong ket qua tinh tu tep ket qua."""
+    if not results:
+        raise LeakGuardInconclusive("EVID", "official_compare: khong co ket qua")
+    for path in results:
+        r = _result(path)
+        if r["diagnostic_only"]:
+            raise LeakGuardError("R35", f"ket qua chan doan vao so chinh thuc: {Path(path).name}")
+        base = Path(path).parent
+        if not r.get("guard_report") or not r.get("input_manifest"):
+            raise LeakGuardError("EVID", f"ket qua khong tro report / manifest: {Path(path).name}")
+        check_run_evidence(base / r["guard_report"], base / r["input_manifest"])
+    return len(results)
+
+
+def check_diagnostic(results, out_dir):
+    """Phan tich chan doan: chi so ket qua chan doan voi nhau, ghi trong runs/diagnostic (FID §3.5, §3.9)."""
+    if not results:
+        raise LeakGuardInconclusive("EVID", "diagnostic_analysis: khong co ket qua")
+    if not out_dir or "diagnostic" not in Path(out_dir).parts:
+        raise LeakGuardError("R35", "phan tich chan doan phai ghi trong runs/diagnostic/")
+    for path in results:
+        if not _result(path)["diagnostic_only"]:
+            raise LeakGuardError("R35", f"ket qua chinh thuc tron vao phan tich chan doan: {Path(path).name}")
+    return len(results)
+
+
+# ---------------------------------------------------------------- LG-6: so anchor
+ANCHOR_KEYS = ("anchor_id", "source_image_id", "transformation", "sha256", "audience")
+
+
+def write_anchors(path, anchors):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schema_version": SCHEMA, "anchors": anchors, "records_sha256": records_sha(anchors)}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def check_anchors(anchors, inventory, reg, split=None, eval_fold=None):
+    """Video + fold tra tu inventory / split, khong tin truong anchor tu ghi. Chua kiem hash cam nhan (FID §3.7: hoan sau EXP-012)."""
+    d = _load_json(anchors, "R30", "so anchor")
+    if d.get("schema_version") != SCHEMA or d.get("records_sha256") != records_sha(d.get("anchors", [])):
+        raise LeakGuardInconclusive("R30", "so anchor sai schema / bi sua")
+    if inventory is None:
+        raise LeakGuardInconclusive("R30", "thieu inventory de tra dong doi anchor")
+    idx = _index(load_manifest(inventory))
+    if eval_fold is not None and split is None:
+        raise LeakGuardInconclusive("R40", "cham fold ma thieu tep split")
+    sp = _load_json(split, "R40", "tep split") if split is not None else None
+    for a in d["anchors"]:
+        if any(not a.get(k) for k in ANCHOR_KEYS) or a["source_image_id"] not in idx:
+            raise LeakGuardInconclusive("R30", f"anchor khong ro nguon: {a.get('anchor_id')}")
+        root = _root(idx[a["source_image_id"]], idx, "R30")
+        if a["audience"] != "model":
+            raise LeakGuardError("R40", f"anchor danh cho nguoi, khong dung cho VLM: {a['anchor_id']}")
+        if root["source_video"] in reg["gold"]:
+            raise LeakGuardError("R30", f"anchor tu video gold: {a['anchor_id']}")
+        if root["source_video"] in reg["quarantined"] and (root["source_video"], "anchor") not in reg["released"]:
+            raise LeakGuardError("R18", f"anchor tu anh cach ly: {a['anchor_id']}")
+        if sp is not None and root["source_video"] in sp["videos"]:
+            fold = sp["image_fold"].get(root["image_id"])
+            if fold is None:
+                raise LeakGuardInconclusive("R40", f"anh nguon anchor khong co trong split: {a['anchor_id']}")
+            if fold == eval_fold:
+                raise LeakGuardError("R40", f"anchor tu fold dang cham: {a['anchor_id']}")
+    return len(d["anchors"])
+
+
 # ---------------------------------------------------------------- mot cua kiem
 def _code_version():
     try:
@@ -339,20 +432,18 @@ def _report(out_dir, entry, status, checked, violations, code, manifest_sha, con
     return rep
 
 
-def preflight(entry, *, manifest=None, model=None, inventory=None, request=None, snapshot=None, usage_log=None,
-              action=None, config_sha=None, report=None, purpose=None, out_dir=None, registry=REGISTRY):
+def preflight(entry, *, manifest=None, model=None, inventory=None, request=None, snapshot=None, usage_log=None, action=None,
+              config_sha=None, selection=None, eval_fold=None, results=None, anchors=None, split=None, out_dir=None, registry=REGISTRY):
     """Cua kiem duy nhat. Nhan DUONG DAN toi bang chung, khong nhan danh sach tu khai. Khong dat → nem loi + van ghi report."""
     if entry not in ENTRIES:
         raise LeakGuardInconclusive("EVID", f"diem vao la: {entry}")
     reg = load_registry(registry)
     doc, checked, extra, sha = None, 0, {}, None
     try:
-        if entry in A2_ENTRIES:
-            raise LeakGuardInconclusive("EVID", f"{entry}: LG-4 chua cai (dot A2)")
         if manifest is not None:
             doc = load_manifest(manifest)
             sha, checked = doc["_sha256"], len(doc["records"])
-        elif entry in ("train", "pseudo_label", "import_data", "gold_task", "official_compare"):
+        elif entry in ("train", "pseudo_label", "import_data", "gold_task"):
             raise LeakGuardInconclusive("EVID", f"{entry}: thieu manifest")
         if entry in ("train", "pseudo_label"):
             check_labels(doc, reg)
@@ -385,8 +476,17 @@ def preflight(entry, *, manifest=None, model=None, inventory=None, request=None,
                 raise LeakGuardInconclusive("R16", "thieu request")
             check_request(request)
             checked = 1
+            if anchors is not None:
+                checked += check_anchors(anchors, inventory, reg, split, eval_fold)
+            elif eval_fold is not None and split is not None:
+                raise LeakGuardInconclusive("R40", "cham fold co split ma khong khai so anchor")
+        elif entry == "score_eval":
+            check_selection(selection, eval_fold, config_sha)
+            checked = 1
         elif entry == "official_compare":
-            check_run_evidence(report, manifest)
+            checked = check_official(results)
+        elif entry == "diagnostic_analysis":
+            checked = check_diagnostic(results, out_dir)
     except LeakGuardError as e:
         _report(out_dir, entry, e.status, checked, e.violations, e.code, sha, reg["sha256"], extra)
         raise

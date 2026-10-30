@@ -207,15 +207,15 @@ items:
 - key: ALN-027
   loai: Task
   cha: ALN-025
-  ten: Mô phỏng chia A / B / C × vùng đệm × seed (CPU)
+  ten: Bộ kiểm rò + mô phỏng chia phương án B × vùng đệm × seed (CPU)
   uu_tien: 1
-  trang_thai: Waiting Andy
-  ghi_chu: duyệt README
+  trang_thai: In Progress
+  ghi_chu: README v1.0 APPROVED (QĐ 31) — viết split_sim.py, thử khô, chạy
   nguoi: Claude
   blocked_by:
   - ALN-026
   dod: EXP-012 DONE
-  tai_lieu: EXP-012 (chưa viết)
+  tai_lieu: EXP-012 README v1.0 APPROVED
   ma_cu: 'đề xuất Tin #154'
   kiem:
   - exp:EXP-012

@@ -1,13 +1,43 @@
-Đánh giá phản biện kế hoạch Leak Guard (biến luật thành code từ chối chạy)Kế hoạch này đúng hướng và khá chín: chuyển từ “DECIDED” sang “ENFORCED” bằng code cứng (ném lỗi, không cảnh báo rồi chạy tiếp) là cách duy nhất có hiệu lực thực sự. Việc gom 16 mục thành 7 bộ chặn + một cửa preflight + canary bắt buộc đỏ là thiết kế tốt.Tuy nhiên, với khối lượng rủi ro lớn và nguồn lực có hạn, kế hoạch hiện tại vẫn hơi rộng và có vài điểm dễ trở thành gánh nặng hoặc tạo cảm giác an toàn giả. Dưới đây là phản biện thẳng theo mức độ quan trọng.1. Điểm mạnh (giữ nguyên)
-Một cửa kiểm + không có cờ bỏ qua (§3.1, §3.9): Đây là quyết định đúng nhất. Có --skip-guard là tự hủy.
-Canary bắt buộc đỏ (T1–T15): Thiết kế test rất tốt. Đặc biệt T14 (wiring) và T15 (INCONCLUSIVE = dừng) là then chốt.
-Tái sử dụng cơ chế LVL thay vì viết lại: đúng nguyên tắc.
-Chặn theo video, không theo ảnh (LG-2): đúng với bản chất dữ liệu.
-Staged rollout A→B→C→D: hợp lý, tránh “có hàm mà không ai gọi”.
-2. Phản biện chính – những chỗ cần điều chỉnhA. Phạm vi vẫn hơi lớn cho một FID
+Phản biện kế hoạch giảm rủi ro do leakage (trước khi khóa split Hydro)Kế hoạch này tốt hơn nhiều so với các bản trước: mục tiêu rõ, phạm vi kiểm soát được, tiêu chí ĐẠT/INCONCLUSIVE được định nghĩa trước, và không cố gắng giải quyết mọi thứ cùng lúc. Đây là hướng đúng để trả lời các câu hỏi còn mở trước ALN-028.Tuy nhiên vẫn còn một số điểm cần phản biện để tránh lãng phí công sức hoặc đưa ra quyết định dựa trên tín hiệu yếu.1. Điểm mạnh (giữ vững)
+Tách rõ không khóa split ở EXP này, chỉ chuẩn bị đặc tả + manifest ứng viên → đúng vai trò.
+Tiêu chí T1–T8 được chốt trước, có trạng thái INCONCLUSIVE rõ ràng → tránh “sửa cho đẹp rồi tuyên PASS”.
+Ưu tiên đúng thứ tự: toàn vẹn cấu trúc (R01–R04) → phân tầng → khung sạch → đệm → gần trùng → dải xanh.
+Dùng nhiều seed chỉ để đo dao động, không chọn seed đẹp nhất → tránh data snooping.
+Phân 3 trạng thái khung sạch (DEFECT_PRESENT / UNKNOWN_OR_UNOBSERVABLE / CONFIRMED_CLEAN) là bước tiến quan trọng so với trước.
+2. Phản biện theo từng phầnPhần A – Phân tầng (S1 vs S2)
+Điểm lệch D định nghĩa khá hợp lý (ưu tiên cặp nhóm-lớp, sau đó cáp).
+Tuy nhiên iterative stratification trên cụm (S2) với chỉ 114 cụm và multi-label mạnh (đặc biệt welded) có thể không ổn định hơn expected.
+Khuyến nghị: Nếu S2 thắng S1 dưới 5% thì vẫn ưu tiên S1 (đơn giản, dễ giải thích, dễ tái lập). Chỉ chọn S2 khi thắng rõ và ổn định trên 20 seed.
+Thiếu: Báo cáo thêm độ lệch max-min theo lớp hiếm (bent, welded, long scratch) vì đây mới là chỗ đau thật.
+Phần B – Khung sạch (quan trọng nhất hiện nay)
 
-16 mục → 7 bộ là đã gom tốt, nhưng vẫn nhiều. Một số mục có ROI thấp hơn hoặc phụ thuộc dữ liệu chưa sẵn.Khuyến nghị ưu tiên theo rủi ro thực × độ dễ enforce:
+Đây là phần có giá trị cao nhất trong toàn bộ kế hoạch.
+3 trạng thái là đúng hướng.
+So K1 / K2 / K3 là cần thiết.
+Tuy nhiên tiêu chí T5 hơi cứng: “% khung sạch kề vai khác = 0 và giữ ≥ 90% CONFIRMED_CLEAN”.
+→ Có thể không có phương án nào đạt cả hai. Nên chấp nhận trade-off và chọn phương án giảm mạnh nhất tỷ lệ kề vùng chấm, đồng thời báo rõ số khung UNKNOWN bị loại.
+Nên đo thêm: phân bố khoảng cách (theo giây) từ khung sạch đến vết gần nhất theo từng phương án.
+Phần C – Vùng đệm
+Việc chỉ chọn cỡ tạm và để cỡ cuối cho Bước 2 (có model) là quyết định đúng.
+Ngưỡng thời gian (0 / 0.1 / 0.3 / 0.5s) hợp lý hơn đơn vị ảnh.
+Điểm yếu: Tiêu chí T6 (“nếu lớp mất > 25% nhóm train thì hạ xuống”) hơi máy móc. Nên nhìn đồng thời:
+% ảnh chấm còn khung kề
+Số nhóm rare class bị mất đại diện
+Độ ổn định giữa các seed
+rồi mới chọn cỡ tạm.
 
+Phần D – Gần trùng khác vai (R08)
+Quyết định hash trong vùng cáp thay vì toàn khung là bài học đúng từ RPT-007.
+Xem tay tối đa 30 cặp mỗi loại là thực tế.
+Rủi ro: Nếu vùng cáp detect không ổn định (đặc biệt cable 2 mờ), hash sẽ nhiễu → nhiều false candidate. Cần có fallback hoặc báo cáo tỷ lệ ảnh không detect được vùng cáp.
+Phần E – Dải xanh (R14)
+Đây là kiểm tra blocking về mặt rủi ro, dù kế hoạch nói “T8 không chặn phép gán”.
+60 ảnh xem tay là mức tối thiểu chấp nhận được, nhưng nên ưu tiên mạnh các ảnh có box nằm gần đáy.
+Nếu phát hiện bất kỳ ảnh nào lộ băng → phải nâng thành vấn đề của FID-003 trước khi train, không chỉ “ghi nhận”.
+Phần F – Kiểm toàn vẹn
+Bộ kiểm K1–K3 + L06/L07/L12/L13 là đủ cho giai này.
+Ghi R07 = NOT_AVAILABLE là trung thực.
+3. Các rủi ro còn lại của bản kế hoạch
 
 
 
@@ -31,80 +61,33 @@ Staged rollout A→B→C→D: hợp lý, tránh “có hàm mà không ai gọi�
 
 
 
-Ưu tiênBộ chặnLý doP0 (làm trước, blocking)LG-2 (sổ video gold) + LG-3 (cổng dữ liệu) + LG-5 (sổ đọc gold)Rò trực tiếp vào train/gold, dễ kiểm bằng metadata, hậu quả cực lớnP1LG-1 (đầu vào sạch) + LG-4 (chọn + so)R16/R17 và R26 là rủi ro thực thi cao, chi phí code vừa phảiP2LG-6 (anchor) + LG-7 (fit + gold trắng)Quan trọng nhưng phụ thuộc nhiều hơn vào FID khác và dễ false positive→ Nên hoàn thành P0 + canary tương ứng trước, rồi mới mở rộng.B. LG-1 (opaque_image_id + bất biến prompt) – tốt nhưng dễ quá phức tạp
 
-Ý tưởng mã mờ + bất biến prompt là đúng. Tuy nhiên:
-Việc “mã hóa lại ảnh cùng định dạng” trước khi gửi API hơi nặng và dễ lỗi.
-Quét regex đường dẫn trong prompt/log dễ bị bypass (path được encode, hoặc nằm trong base64).
-Bất biến prompt rất mạnh về mặt lý thuyết, nhưng chi phí bảo trì cao khi class card / prompt template thay đổi.
-Khuyến nghị thực dụng hơn:
-Bắt buộc dùng opaque_image_id.
-Cấm tuyệt đối đưa Path / string đường dẫn vào bất kỳ chỗ nào gần model (prompt, log, cache key).
-Kiểm tra bằng canary mạnh (T1, T2, T4) là đủ trong giai đầu. Không cần perfect perceptual invariance ngay.
-C. LG-6 (anchor) đang hơi tham vọng
 
-Kiểm phash trong vùng crop + ngăn fold đang chấm là đúng hướng, nhưng:
-phash trên vùng nhỏ dễ nhiễu.
-Dòng dõi đầy đủ (source_group, transformation…) tốn công và dễ thiếu dữ liệu → dẫn đến INCONCLUSIVE thường xuyên.
-Nên làm phiên bản mỏng trước: chỉ chặn anchor đến từ video gold + thiếu provenance. Phần phash và fold-level để giai sau (khi đã có EXP-012 và FID-007 ổn định).D. Rủi ro “có hàm mà không được gọi” vẫn là rủi ro lớn nhất
 
-T14 (AST + guard_points.yaml) là cần thiết, nhưng AST check dễ gãy khi refactor.
 
-Cần thêm cơ chế runtime: mọi điểm vào chính phải để lại dấu vết trong guard_report.json. Nếu một run không có report → coi như fail.E. Coi ni_09 + ni_14 như gold ngay
 
-Đồng ý mạnh với đề xuất này. An toàn hơn là chờ FID-002. Chỉ cần quy trình rõ: khi FID-002 chốt khác đi thì cập nhật registry + re-run canary.F. Không có cờ bỏ qua
 
-Đúng. Giữ vững.3. Đánh giá mức độ khả thi & rủi ro thực thi
 
 
 
 
 
+Rủi roMứcGhi chúTiêu chí T5 quá cứng → dễ INCONCLUSIVECaoCần nới hoặc chấp nhận trade-off rõ ràngVùng cáp detect không ổn định làm hỏng Phần DTrung bình–CaoCable 2 là điểm yếuChỉ dùng 1 seed chính cho ứng viênThấpĐúng với QĐ, nhưng phải báo dao động từ 20 seedKhông đo được “độ độc lập thật” của cụmTrung bìnhR10 vẫn là limitationT8 (dải xanh) bị xếp quá thấpCaoĐây là shortcut học được rất mạnh4. Khuyến nghị điều chỉnh trước khi chạy
+Nới T5: Đạt nếu không có khung UNKNOWN vào tập âm và tỷ lệ khung sạch kề vai khác giảm mạnh (ví dụ < 2–3%), đồng thời giữ được phần lớn CONFIRMED_CLEAN. Không bắt buộc = 0.
+Thêm báo cáo bắt buộc:
+Độ lệch max-min của 3 lớp hiếm nhất theo 20 seed.
+Phân bố khoảng cách sạch → vết (giây) theo từng phương án K.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Khía cạnhĐánh giáGhi chúĐộ khó kỹ thuậtTrung bình–caoLG-1 và LG-6 là phần khó nhấtNguy cơ chặn nhầm (false positive)Trung bìnhCao nhất ở LG-1 (prompt) và LG-6 (phash)Nguy cơ tạo cảm giác an toàn giảCao“Qua bộ chặn” ≠ hết rò (R24, trí nhớ người, R28)Chi phí bảo trì lâu dàiTrung bình–caoMọi thay đổi prompt / anchor / data loader đều phải đụng guardGiá trị giảm rủi roCaoĐặc biệt LG-2, LG-3, LG-5, LG-44. Khuyến nghị điều chỉnh cụ thể
-Thu hẹp đợt A
-Chỉ làm chắc: leak_guard.py + LG-2 + LG-3 + LG-5 + toàn bộ canary tương ứng + T14/T15.
-LG-1 làm phiên bản tối giản (opaque id + cấm path).
-LG-6 và LG-7 để đợt sau.
-Thêm yêu cầu SRS-CS-011
-Đồng ý. Cần có dòng SRS để việc này không bị xem là “nice-to-have”.
-Runtime evidence mạnh hơn wiring test
-Mọi run thành công phải để lại guard_report.json với status: PASS và input_manifest_sha256. Thiếu report = fail.
-Ghi rõ limitation
-Trong mọi guard_report và RPT-007 phải có câu:“Leak Guard chỉ enforce các luật đã code. Không cover R24 (pretrain), R28 (meta-overfitting qua nhiều thí nghiệm), và rò từ trí nhớ con người.”
-Thứ tự
-Làm đợt A ngay sau khi duyệt là đúng. Không chờ EXP-012.
-5. Kết luậnKế hoạch đủ tốt để triển khai, nhưng cần cắt scope đợt đầu nếu không muốn bị kéo dài và tạo ra nhiều điểm false positive.Ưu tiên tuyệt đối:
-Chặn được video gold lọt vào train / pseudo-label / checkpoint (LG-2)
-Chặn được nhãn v1.5 và dữ liệu bẩn (LG-3)
-Ghi nhận + giới hạn số lần đọc gold (LG-5)
-Có canary đỏ thật + wiring test
-Những thứ còn lại (prompt hoàn hảo, phash anchor, fit scope tinh vi) nên làm mỏng trước, hoàn thiện sau.Nếu chỉ làm được một phần bằng code, thì phần đáng làm nhất chính là LG-2 + LG-3 + LG-5. Đó là những chỗ rò có hậu quả lớn nhất và enforce được chắc chắn nhất.
+Phần E (dải xanh): Nếu có bất kỳ ảnh lộ băng trong 60 ảnh → đánh dấu FAIL cho T8 và bắt buộc xử lý ở FID-003 trước train đầu tiên.
+Giữ nguyên việc không chọn seed đẹp và chỉ dùng seed chính cho manifest ứng viên.
+Thêm hạn chế rõ trong limitations: “Không kiểm được tương quan vật lý dọc cáp (R07) và mức độ độc lập thật của 114 cụm (R10)”.
+5. Kết luận tổng thểKế hoạch đủ tốt để chạy, và là bước cần thiết trước khi khóa split. Giá trị lớn nhất nằm ở:
+Phần B (khung sạch)
+Phần A (so sánh thuật toán phân tầng)
+Phần E (dải xanh)
+Phần C (đệm) và D (gần trùng) mang tính bổ sung, không nên để chúng làm chậm tiến độ nếu gặp khó kỹ thuật.Ưu tiên thực thi đề xuất:
+Phần F + A (toàn vẹn + phân tầng)
+Phần B (khung sạch)
+Phần E (dải xanh)
+Phần C & D
+Nếu chỉ có thời gian làm chắc 3 phần, hãy làm F + A + B + E. Đó là tổ hợp giảm rủi ro rò rỉ thực tế nhất trước khi khóa phép chia.

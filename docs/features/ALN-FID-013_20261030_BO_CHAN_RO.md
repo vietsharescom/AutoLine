@@ -1,5 +1,5 @@
 # ALN-FID-013 — Bộ chặn rò: kiểm bằng code, từ chối chạy khi vi phạm hoặc thiếu bằng chứng
-ID: ALN-FID-013 | Version: v1.0 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-FID-013 | Version: v1.1 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-CS-011, SRS-CS-001, SRS-CS-003, SRS-CS-004, SRS-CS-009, SRS-NFR-006
 Owner: Andy Phan | Author: Claude | Làm ở: `src/autoline/leak_guard.py` · `configs/gold_registry.yaml` · `configs/guard_points.yaml` · `tests/test_leak_guard.py` · `tests/test_guard_wiring.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-047** (ưu tiên 1) · Căn cứ: [ALN-RPT-007](../records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md) §3f · QĐ 26–29 · [nguyên tắc Andy Tin #252](../records/source/20261030_andy_aln_nguyen_tac_lop_bao_ve_ro.md) · phản biện [ALN-CONS-013](../records/consultations/ALN-CONS-013_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID013.md)
@@ -55,6 +55,7 @@ Biến những luật chống rò có thể gây **hỏng kết quả nghiêm tr
 | `score_eval` | LG-4 |
 | `score_gold` | LG-2, LG-5 |
 | `official_compare` | LG-4 + report khớp sha |
+| `diagnostic_analysis` | LG-4 (chỉ kết quả chẩn đoán, ghi trong `runs/diagnostic/`) |
 | `import_data` | LG-3 |
 | `gold_task` | LG-3, LG-7 |
 
@@ -110,7 +111,7 @@ Biến những luật chống rò có thể gây **hỏng kết quả nghiêm tr
 
 ### 3.7 LG-6 sổ anchor (R30, R40)
 - Mỗi anchor: `anchor_id → source_image_id → source_video → source_group → transformation → sha256`. Sổ do AutoLine tạo lúc chọn anchor.
-- `vlm_call` có anchor: không rõ nguồn · `source_video` thuộc gold · chấm Hydro fold k mà `source_group` thuộc fold k · ô `audience: human` (bảng FID-007 §3.5) → dừng (QĐ 27 (4)).
+- `vlm_call` có anchor: không rõ nguồn · ảnh nguồn thuộc video gold · chấm Hydro fold k mà ảnh nguồn thuộc fold k · ô `audience: human` (bảng FID-007 §3.5) → dừng (QĐ 27 (4)). **Guard tra video + fold từ inventory + tệp split (ALN-028), không tin trường anchor tự ghi** (đúng nguyên tắc §3.1; bỏ so `source_group`).
 - **Hoãn** hash cảm nhận trên crop anchor tới sau EXP-012 (giới hạn: anchor do người ngoài dán vào sổ với nguồn sai thì sha không bắt được).
 
 ### 3.8 LG-7 fit + gold trắng (R29, R32, R33)
@@ -195,3 +196,4 @@ Bài học áp dụng: `ALN-REF-008 BH-M9` (rò qua video) · `ALN-REF-008 BH-D3
 | v0.2 | 2026-10-30 | Phản biện Grok (CONS-013, Andy Tin #250): đợt A1 / A2 · R29 lên A1 · bằng chứng lúc chạy + T16 · hoãn phash anchor · câu giới hạn cố định |
 | v0.3 | 2026-10-30 | Phản biện GPT (CONS-013 v0.2, Andy Tin #252) + nguyên tắc lớp bảo vệ Andy: guard đọc bằng chứng, không đọc lời khai · provenance tính từ manifest, đệ quy model cha, `EXTERNAL_PRETRAIN_UNVERIFIED` · 2 hash + `build_request`, bất biến cả request · LG-5 tách hành động (`rescore_holdout` từ chối theo SRS-CS-009, **không** mở campaign mới trên bộ cũ) · LG-7 bỏ bằng chứng tự khai, snapshot task gold · 4 manifest · `official_compare` / `diagnostic_analysis` · ma trận canary từng luật + ma trận điểm vào · `IMPLEMENTED_UNWIRED` + 6 điều cho ENFORCED · câu 5 cách ly `old_defect_folder` |
 | v1.0 | 2026-10-30 | **APPROVED** (QĐ 30, Andy Tin #254 "ok"): đủ 5 câu §6; thêm SRS-CS-011 (SRS v3.3); `old_defect_folder` QUARANTINED thu chặt QĐ 29 (5) |
+| v1.1 | 2026-10-30 | Sửa nhỏ khi code đợt A2: LG-6 tra fold theo ảnh nguồn từ tệp split (không so `source_group` tự ghi) · khai điểm vào `diagnostic_analysis`. Không đổi quyết định |
