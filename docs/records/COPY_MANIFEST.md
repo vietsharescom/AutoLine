@@ -32,6 +32,9 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261030_andy_aln_qd28_tap_trung_khao_sat_ro.md | chat phiên ALN, Andy 2026-10-30 Tin #231–#233 — **QĐ 28** chỉ khảo sát rủi ro rò khi kết quả đổi việc làm; sau khảo sát cập nhật hình + báo cáo (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd29_zero_shot_baseline_chinh.md | chat phiên ALN, Andy 2026-10-30 Tin #235–#239 — **QĐ 29** zero-shot làm baseline chính (Baseline A LVL nhiễm `ni_09`) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_nguyen_tac_lop_bao_ve_ro.md | chat phiên ALN, Andy 2026-10-30 Tin #252 — nguyên tắc bảy bộ chặn là lớp tối thiểu, EXP-012 + kiểm tay là lớp bổ sung (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_muc_tieu_che_nen_khong_mat_loi.md | chat phiên ALN, Andy 2026-10-30 Tin #451 — mục tiêu che nền, không mất lỗi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd39_duyet_exp003_chep_qwen.md | chat phiên ALN, Andy 2026-10-30 Tin #441 — QĐ 39 duyệt EXP-003, chép model Qwen (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd38_duyet_fid007.md | chat phiên ALN, Andy 2026-10-30 Tin #423 — QĐ 38 duyệt FID-007 v0.5 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd37_commit_vao_phan_chinh.md | chat phiên ALN, Andy 2026-10-30 Tin #409–#415 — QĐ 37 commit, vào phần chính, 3 câu GPT FID-007 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd36_bo_nghien_cuu_giu_chan.md | chat phiên ALN, Andy 2026-10-30 Tin #407 — QĐ 36 bỏ nghiên cứu R14, R05, giữ cách chặn (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd35_bo_r08.md | chat phiên ALN, Andy 2026-10-30 Tin #393 — QĐ 35 bỏ qua R08 (viết tại dự án, không chép) | — | — |

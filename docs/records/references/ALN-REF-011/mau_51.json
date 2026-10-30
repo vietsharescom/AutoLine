@@ -1,0 +1,1175 @@
+[
+{
+"o": "o00",
+"lop": "broken strand",
+"muc": "partial",
+"cap": 2,
+"ma_vet": "059_00",
+"video": "C02_A02",
+"khung": 621,
+"bbox": [
+1792.56,
+547.57,
+64.9,
+77.17
+],
+"tep": "Cable_2/images/02/C02_A02_frame_000621.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o01",
+"lop": "broken strand",
+"muc": "partial",
+"cap": 2,
+"ma_vet": "058_00",
+"video": "C02_A02",
+"khung": 600,
+"bbox": [
+1387.44,
+540.74,
+51.72,
+61.86
+],
+"tep": "Cable_2/images/02/C02_A02_frame_000600.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o02",
+"lop": "broken strand",
+"muc": "partial",
+"cap": 2,
+"ma_vet": "055_00",
+"video": "C02_A01",
+"khung": 524,
+"bbox": [
+509.0,
+497.64,
+41.65,
+46.65
+],
+"tep": "Cable_2/images/01/C02_A01_frame_000524.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o03",
+"lop": "broken strand",
+"muc": "complete",
+"cap": 3,
+"ma_vet": "092_00",
+"video": "C03_A02",
+"khung": 613,
+"bbox": [
+444.85,
+427.5,
+61.32,
+60.73
+],
+"tep": "Cable_3/images/02/C03_A02_frame_000613.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o04",
+"lop": "broken strand",
+"muc": "complete",
+"cap": 2,
+"ma_vet": "058_00",
+"video": "C02_A03",
+"khung": 770,
+"bbox": [
+1750.82,
+648.48,
+94.41,
+44.13
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000770.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o05",
+"lop": "broken strand",
+"muc": "complete",
+"cap": 3,
+"ma_vet": "091_00",
+"video": "C03_A01",
+"khung": 540,
+"bbox": [
+141.63,
+677.48,
+58.82,
+44.62
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000540.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o06",
+"lop": "broken strand",
+"muc": "extracted",
+"cap": 3,
+"ma_vet": "084_00",
+"video": "C03_B02",
+"khung": 66,
+"bbox": [
+411.9,
+621.7,
+989.23,
+99.72
+],
+"tep": "Cable_3/images/02/C03_B02_frame_000066.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o07",
+"lop": "broken strand",
+"muc": "extracted",
+"cap": 2,
+"ma_vet": "047_00",
+"video": "C02_A03",
+"khung": 299,
+"bbox": [
+6.43,
+405.1,
+512.27,
+58.2
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000299.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o08",
+"lop": "broken strand",
+"muc": "extracted",
+"cap": 3,
+"ma_vet": "092_00",
+"video": "C03_B03",
+"khung": 351,
+"bbox": [
+1284.03,
+620.09,
+585.01,
+50.97
+],
+"tep": "Cable_3/images/03/C03_B03_frame_000351.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o09",
+"lop": "welded strand",
+"muc": "superficial",
+"cap": 2,
+"ma_vet": "041_00",
+"video": "C02_A02",
+"khung": 117,
+"bbox": [
+230.87,
+518.26,
+158.2,
+110.54
+],
+"tep": "Cable_2/images/02/C02_A02_frame_000117.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o10",
+"lop": "welded strand",
+"muc": "superficial",
+"cap": 2,
+"ma_vet": "040_00",
+"video": "C02_A03",
+"khung": 104,
+"bbox": [
+0.0,
+714.85,
+24.77,
+16.19
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000104.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o11",
+"lop": "welded strand",
+"muc": "superficial",
+"cap": 1,
+"ma_vet": "001_00",
+"video": "C01_A03",
+"khung": 8,
+"bbox": [
+1670.03,
+517.14,
+145.17,
+114.11
+],
+"tep": "Cable_1/images/03/C01_A03_frame_000008.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o12",
+"lop": "welded strand",
+"muc": "partial",
+"cap": 1,
+"ma_vet": "006_00",
+"video": "C01_A03",
+"khung": 191,
+"bbox": [
+702.78,
+511.89,
+154.25,
+99.31
+],
+"tep": "Cable_1/images/03/C01_A03_frame_000191.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o13",
+"lop": "welded strand",
+"muc": "partial",
+"cap": 1,
+"ma_vet": "001_00",
+"video": "C01_A02",
+"khung": 30,
+"bbox": [
+154.27,
+491.26,
+159.85,
+155.96
+],
+"tep": "Cable_1/images/02/C01_A02_frame_000030.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o14",
+"lop": "welded strand",
+"muc": "partial",
+"cap": 3,
+"ma_vet": "082_00",
+"video": "C03_A01",
+"khung": 60,
+"bbox": [
+914.97,
+489.73,
+129.48,
+129.39
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000060.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o15",
+"lop": "welded strand",
+"muc": "deep",
+"cap": 3,
+"ma_vet": "081_00",
+"video": "C03_A02",
+"khung": 55,
+"bbox": [
+1836.17,
+390.49,
+83.83,
+157.18
+],
+"tep": "Cable_3/images/02/C03_A02_frame_000055.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o16",
+"lop": "welded strand",
+"muc": "deep",
+"cap": 3,
+"ma_vet": "084_00",
+"video": "C03_A01",
+"khung": 162,
+"bbox": [
+1407.04,
+419.26,
+168.0,
+131.83
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000162.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o17",
+"lop": "welded strand",
+"muc": "deep",
+"cap": 1,
+"ma_vet": "004_00",
+"video": "C01_A02",
+"khung": 147,
+"bbox": [
+298.53,
+492.56,
+207.94,
+149.46
+],
+"tep": "Cable_1/images/02/C01_A02_frame_000147.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o18",
+"lop": "bent strand",
+"muc": "light",
+"cap": 3,
+"ma_vet": "108_00",
+"video": "C03_B01",
+"khung": 510,
+"bbox": [
+1309.0,
+608.1,
+174.5,
+59.2
+],
+"tep": "Cable_3/images/01/C03_B01_frame_000510.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o19",
+"lop": "bent strand",
+"muc": "light",
+"cap": 3,
+"ma_vet": "107_00",
+"video": "C03_B02",
+"khung": 345,
+"bbox": [
+1651.1,
+334.82,
+131.83,
+103.43
+],
+"tep": "Cable_3/images/02/C03_B02_frame_000345.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o20",
+"lop": "bent strand",
+"muc": "light",
+"cap": 2,
+"ma_vet": "057_00",
+"video": "C02_A01",
+"khung": 587,
+"bbox": [
+0.0,
+641.88,
+363.9,
+114.4
+],
+"tep": "Cable_2/images/01/C02_A01_frame_000587.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o21",
+"lop": "bent strand",
+"muc": "important",
+"cap": 2,
+"ma_vet": "075_00",
+"video": "C02_B01",
+"khung": 625,
+"bbox": [
+702.55,
+608.0,
+356.94,
+72.63
+],
+"tep": "Cable_2/images/01/C02_B01_frame_000625.png",
+"diversity_status": "INSUFFICIENT",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o22",
+"lop": "bent strand",
+"muc": "important",
+"cap": 2,
+"ma_vet": "075_00",
+"video": "C02_B01",
+"khung": 613,
+"bbox": [
+1464.33,
+542.26,
+455.57,
+147.24
+],
+"tep": "Cable_2/images/01/C02_B01_frame_000613.png",
+"diversity_status": "INSUFFICIENT",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o23",
+"lop": "bent strand",
+"muc": "important",
+"cap": 2,
+"ma_vet": "075_00",
+"video": "C02_B03",
+"khung": 615,
+"bbox": [
+0.0,
+611.1,
+309.4,
+66.5
+],
+"tep": "Cable_2/images/03/C02_B03_frame_000615.png",
+"diversity_status": "INSUFFICIENT",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o24",
+"lop": "long scratch",
+"muc": "light",
+"cap": 1,
+"ma_vet": "004_03",
+"video": "C01_A01",
+"khung": 36,
+"bbox": [
+151.24,
+515.0,
+1107.39,
+36.0
+],
+"tep": "Cable_1/images/01/C01_A01_frame_000036.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o25",
+"lop": "long scratch",
+"muc": "light",
+"cap": 3,
+"ma_vet": "087_01",
+"video": "C03_A01",
+"khung": 414,
+"bbox": [
+-299.14,
+449.24,
+571.34,
+46.59
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000414.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o26",
+"lop": "long scratch",
+"muc": "light",
+"cap": 3,
+"ma_vet": "101_00",
+"video": "C03_B01",
+"khung": 243,
+"bbox": [
+0.0,
+442.1,
+211.3,
+116.73
+],
+"tep": "Cable_3/images/01/C03_B01_frame_000243.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o27",
+"lop": "long scratch",
+"muc": "important",
+"cap": 3,
+"ma_vet": "103_00",
+"video": "C03_B01",
+"khung": 318,
+"bbox": [
+0.0,
+427.74,
+835.61,
+270.76
+],
+"tep": "Cable_3/images/01/C03_B01_frame_000318.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o28",
+"lop": "long scratch",
+"muc": "important",
+"cap": 2,
+"ma_vet": "071_00",
+"video": "C02_B01",
+"khung": 466,
+"bbox": [
+91.4,
+364.4,
+757.5,
+293.8
+],
+"tep": "Cable_2/images/01/C02_B01_frame_000466.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o29",
+"lop": "long scratch",
+"muc": "important",
+"cap": 1,
+"ma_vet": "031_00",
+"video": "C01_B02",
+"khung": 276,
+"bbox": [
+949.43,
+480.13,
+956.67,
+207.78
+],
+"tep": "Cable_1/images/02/C01_B02_frame_000276.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o30",
+"lop": "crushed",
+"muc": "light",
+"cap": 1,
+"ma_vet": "035_01",
+"video": "C01_B03",
+"khung": 418,
+"bbox": [
+757.64,
+325.69,
+1162.47,
+63.76
+],
+"tep": "Cable_1/images/03/C01_B03_frame_000418.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o31",
+"lop": "crushed",
+"muc": "light",
+"cap": 1,
+"ma_vet": "034_00",
+"video": "C01_B03",
+"khung": 399,
+"bbox": [
+370.87,
+357.31,
+166.04,
+38.85
+],
+"tep": "Cable_1/images/03/C01_B03_frame_000399.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o32",
+"lop": "crushed",
+"muc": "light",
+"cap": 1,
+"ma_vet": "023_00",
+"video": "C01_B01",
+"khung": 108,
+"bbox": [
+1199.66,
+524.86,
+70.99,
+106.47
+],
+"tep": "Cable_1/images/01/C01_B01_frame_000108.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o33",
+"lop": "crushed",
+"muc": "important",
+"cap": 3,
+"ma_vet": "097_00",
+"video": "C03_B02",
+"khung": 3,
+"bbox": [
+0.0,
+353.88,
+288.68,
+170.47
+],
+"tep": "Cable_3/images/02/C03_B02_frame_000003.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o34",
+"lop": "crushed",
+"muc": "important",
+"cap": 1,
+"ma_vet": "025_00",
+"video": "C01_B02",
+"khung": 99,
+"bbox": [
+1704.34,
+470.5,
+69.97,
+147.15
+],
+"tep": "Cable_1/images/02/C01_B02_frame_000099.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o35",
+"lop": "crushed",
+"muc": "important",
+"cap": 3,
+"ma_vet": "099_00",
+"video": "C03_B01",
+"khung": 150,
+"bbox": [
+323.16,
+497.98,
+134.87,
+160.23
+],
+"tep": "Cable_3/images/01/C03_B01_frame_000150.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o36",
+"lop": "spaced strand",
+"muc": "light",
+"cap": 1,
+"ma_vet": "014_00",
+"video": "C01_A02",
+"khung": 441,
+"bbox": [
+0.0,
+631.5,
+501.24,
+114.37
+],
+"tep": "Cable_1/images/02/C01_A02_frame_000441.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o37",
+"lop": "spaced strand",
+"muc": "light",
+"cap": 2,
+"ma_vet": "041_00",
+"video": "C02_A01",
+"khung": 116,
+"bbox": [
+1433.27,
+432.69,
+413.18,
+129.96
+],
+"tep": "Cable_2/images/01/C02_A01_frame_000116.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o38",
+"lop": "spaced strand",
+"muc": "light",
+"cap": 1,
+"ma_vet": "001_01",
+"video": "C01_A03",
+"khung": 22,
+"bbox": [
+1156.59,
+424.27,
+460.55,
+126.52
+],
+"tep": "Cable_1/images/03/C01_A03_frame_000022.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o39",
+"lop": "spaced strand",
+"muc": "important",
+"cap": 1,
+"ma_vet": "038_00",
+"video": "C01_B03",
+"khung": 512,
+"bbox": [
+1805.55,
+307.97,
+112.24,
+346.44
+],
+"tep": "Cable_1/images/03/C01_B03_frame_000512.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o40",
+"lop": "spaced strand",
+"muc": "important",
+"cap": 2,
+"ma_vet": "060_00",
+"video": "C02_A03",
+"khung": 854,
+"bbox": [
+1101.87,
+346.8,
+818.13,
+379.92
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000854.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o41",
+"lop": "spaced strand",
+"muc": "important",
+"cap": 3,
+"ma_vet": "094_00",
+"video": "C03_A03",
+"khung": 573,
+"bbox": [
+0.0,
+402.04,
+296.7,
+326.13
+],
+"tep": "Cable_3/images/03/C03_A03_frame_000573.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o42",
+"lop": "deposit",
+"muc": "light",
+"cap": 2,
+"ma_vet": "054_00",
+"video": "C02_A01",
+"khung": 467,
+"bbox": [
+1695.21,
+441.19,
+224.79,
+85.19
+],
+"tep": "Cable_2/images/01/C02_A01_frame_000467.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o43",
+"lop": "deposit",
+"muc": "light",
+"cap": 2,
+"ma_vet": "051_00",
+"video": "C02_A02",
+"khung": 402,
+"bbox": [
+978.41,
+471.31,
+232.95,
+152.03
+],
+"tep": "Cable_2/images/02/C02_A02_frame_000402.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o44",
+"lop": "deposit",
+"muc": "light",
+"cap": 3,
+"ma_vet": "087_02",
+"video": "C03_A01",
+"khung": 390,
+"bbox": [
+162.42,
+522.32,
+149.28,
+103.44
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000390.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o45",
+"lop": "deposit",
+"muc": "important",
+"cap": 2,
+"ma_vet": "051_00",
+"video": "C02_A03",
+"khung": 542,
+"bbox": [
+1490.4,
+550.8,
+256.9,
+109.01
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000542.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o46",
+"lop": "deposit",
+"muc": "important",
+"cap": 1,
+"ma_vet": "008_00",
+"video": "C01_A01",
+"khung": 126,
+"bbox": [
+85.84,
+432.69,
+185.13,
+79.69
+],
+"tep": "Cable_1/images/01/C01_A01_frame_000126.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o47",
+"lop": "deposit",
+"muc": "important",
+"cap": 3,
+"ma_vet": "087_00",
+"video": "C03_A03",
+"khung": 330,
+"bbox": [
+774.54,
+440.18,
+371.96,
+187.79
+],
+"tep": "Cable_3/images/03/C03_A03_frame_000330.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "tang lop x muc, uu tien khac nhom",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o48",
+"lop": "welded strand",
+"muc": "deep",
+"cap": 3,
+"ma_vet": "083_00",
+"video": "C03_A01",
+"khung": 114,
+"bbox": [
+1498.88,
+445.08,
+112.23,
+107.49
+],
+"tep": "Cable_3/images/01/C03_A01_frame_000114.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "welded di kem lop khac (D2)",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o49",
+"lop": "welded strand",
+"muc": "partial",
+"cap": 2,
+"ma_vet": "045_00",
+"video": "C02_A03",
+"khung": 233,
+"bbox": [
+1561.64,
+630.67,
+165.12,
+89.58
+],
+"tep": "Cable_2/images/03/C02_A03_frame_000233.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "welded di kem lop khac (D2)",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+},
+{
+"o": "o50",
+"lop": "welded strand",
+"muc": "partial",
+"cap": 1,
+"ma_vet": "006_00",
+"video": "C01_A03",
+"khung": 195,
+"bbox": [
+0.0,
+517.29,
+150.82,
+99.31
+],
+"tep": "Cable_1/images/03/C01_A03_frame_000195.png",
+"diversity_status": "ADEQUATE",
+"selection_reason": "welded di kem lop khac (D2)",
+"permitted_use": [
+"human_reference",
+"internal_documentation"
+],
+"nguon": "CableInspect-AD, Hydro-Québec, CC BY-NC-SA 4.0"
+}
+]

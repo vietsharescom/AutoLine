@@ -1,0 +1,18 @@
+{
+ "exp": "ALN-EXP-003",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/bench.py",
+  "--config",
+  "experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/config.yaml"
+ ],
+ "git_commit": "09c7b21bb0ca9874b327497427f3acac8a63a3aa",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-30T23:21:18+00:00",
+ "log": "runs/ALN-EXP-003/stdout.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-30T23:27:39+00:00"
+}

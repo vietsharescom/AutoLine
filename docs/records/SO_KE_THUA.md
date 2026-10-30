@@ -11,6 +11,8 @@ Quy tắc: docs/iso/AIMS_MANUAL.md §13.4 (QĐ 170 câu 1). LVL chỉ đọc, đ
 | `tests/test_progress.py` | `D:\LineVue_Label\tests\test_progress.py` @ `f60aaee` | `707b21331b75a6d60f775508511db0afd89a912aa2c5b675b55279a156eb42c6` | `LVL-EXP-099` → `ALN-EXP-099`, RPT-018 → RPT-001 | ✅ | 2026-10-28 · A1 |
 | `configs/pipeline_map.yaml` | cấu trúc của `D:\LineVue_Label\configs\pipeline_map.yaml` | — (viết mới, chỉ giữ khoá `tang` / `buoc` / `ke_hoach`) | nội dung mới: 10 bước slide James + kế hoạch A1–A7, N1 / N2 | ✅ | 2026-10-28 · A1 |
 
+**Model chép (không phải code):** `models/qwen3vl_2b`, `models/qwen3vl_4b` từ `D:\LineVue_Label\models\hf`, sha256 từng tệp khớp nguồn, manifest trong thư mục model, Apache-2.0 (QĐ 39, 2026-10-30).
+
 Khung ISO (CLAUDE.md, AIMS_MANUAL, check_docs, hook_guard, session_digest, run_exp, start / note / end, 5 mẫu) **không chép từ LVL** mà tạo từ `D:\ISO\ISO_lean_template` (`sync_template.py new … --code ALN --name AutoLine`, 2026-10-28) rồi bổ sung — thay đổi ghi ở CHANGELOG.
 
 ## C. Hồ sơ LVL chép làm căn cứ (không phải code, không phải kết quả)

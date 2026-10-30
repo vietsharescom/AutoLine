@@ -1,0 +1,4 @@
+key,trang_thai,anh_xong,nap_giay,alloc_mib,reserved_mib,smi_used,smi_free_min,nhiet,hy_p50,hy_p95,lv_p50,lv_p95,cat_length,parse_ok
+2b_fp16_1016064,RUNNABLE_WITH_RISK,40,2.4,4439,4478,5789.0,167.0,78.0,2.276,2.497,2.604,3.035,0,40
+2b_fp16_1327104,RUNNABLE_WITH_RISK,40,2.8,4624,4662,5849.0,107.0,83.0,2.516,6.192,2.555,2.738,2,38
+2b_fp16_589824,RUNNABLE_WITH_RISK,40,2.7,4265,4322,5737.0,219.0,72.0,2.042,2.336,2.013,2.155,0,40

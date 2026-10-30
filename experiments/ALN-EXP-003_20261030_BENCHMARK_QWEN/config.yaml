@@ -1,0 +1,20 @@
+# ALN-EXP-003 — tham so chot cung README khi APPROVED. Sua sau APPROVED = ma moi (AIMS E4).
+seed: 20261030
+so_anh_moi_nguon: 20
+warmup: 3
+max_new_tokens: 128
+tran_giay_moi_dieu_kien: 1800
+free_rui_ro_mib: 300
+lay_mau_smi_giay: 0.5
+loai_video: [new_inspection_09, new_inspection_14, old_old_defect_folder]
+data:
+  hydro: data/raw/cableinspect_ad    # ALN-DS-002
+  linevue: data/raw/linevue          # ALN-DS-003
+models:
+  - {key: 2b_fp16, path: models/qwen3vl_2b, quant: none}
+  - {key: 4b_nf4, path: models/qwen3vl_4b, quant: nf4_4bit}
+max_pixels: [589824, 1016064, 1327104]
+prompt: >-
+  Find visible suspicious regions on the cable. Reply with JSON only:
+  {"regions":[{"bbox":[x1,y1,x2,y2]}]} with coordinates from 0 to 1000.
+  If there are none, reply {"regions":[]}. Do not explain.

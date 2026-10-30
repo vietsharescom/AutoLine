@@ -1,0 +1,57 @@
+{
+ "key": "2b_fp16_1016064",
+ "model": "2b_fp16",
+ "max_pixels": 1016064,
+ "quant": "none",
+ "torch": "2.13.0+cu130",
+ "truoc": [
+  1160.0,
+  4796.0,
+  58.0,
+  300.0,
+  13.36,
+  1.0
+ ],
+ "nap_giay": 2.4,
+ "sau_nap": {
+  "allocated_mib": 4059,
+  "tham_so": 2127532032
+ },
+ "smi": {
+  "used_dinh": 5789.0,
+  "free_thap_nhat": 167.0,
+  "nhiet_dinh": 78.0,
+  "xung_tv": 1965.0,
+  "mau": 188
+ },
+ "torch_dinh": {
+  "allocated_mib": 4439,
+  "reserved_mib": 4478
+ },
+ "trang_thai": "RUNNABLE_WITH_RISK",
+ "anh_xong": 40,
+ "hydro": {
+  "n": 20,
+  "p50": 2.276,
+  "p95_mo_ta": 2.497,
+  "token_ra_tv": 40.0,
+  "cat_length": 0,
+  "parse_ok": 20,
+  "sau_proc": [
+   1344,
+   736
+  ]
+ },
+ "linevue": {
+  "n": 20,
+  "p50": 2.604,
+  "p95_mo_ta": 3.035,
+  "token_ra_tv": 43.0,
+  "cat_length": 0,
+  "parse_ok": 20,
+  "sau_proc": [
+   1344,
+   736
+  ]
+ }
+}

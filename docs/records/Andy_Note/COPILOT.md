@@ -1,342 +1,330 @@
-Đây là một bản phân tích rò rỉ (leakage analysis) rất mạnh. Nếu tôi review ở mức nghiên cứu, tôi cho khoảng 9/10. Điểm mạnh nhất là lần đầu tiên AutoLine đã chuyển từ:
+Đây là đánh giá ở góc nhìn computer vision industrial inspection, không phải góc nhìn phần mềm thuần.
+
+Kết luận ngắn
+
+Tôi đồng ý với mục tiêu của FID-003 nhưng chưa đồng ý khóa thiết kế hiện tại.
+
+Điểm mạnh:
 
 Plain Text
-"đừng để train và test trùng ảnh"
-
-sang:
-
-Plain Text
-"liệt kê toàn bộ cơ chế có thể làm điểm số lạc quan giả"
-
-Tuy nhiên tôi thấy có 3 nhóm cần phân biệt rõ hơn.
-
-1. Nên tách thành 3 cấp độ rủi ro
-
-Hiện bảng đang trộn:
-
-Plain Text
-Leak thật
-Bias
-Instability
-
-vào một chỗ.
-
-Tôi sẽ tách:
-
-A. True Leakage
-
-Ví dụ:
-
-Plain Text
-R01 R02 R03 R04
-R20 R21
-R26 R27
-R31
-R32
-R33
-
-Những cái này nếu xảy ra thì:
-
-Plain Text
-điểm chắc chắn cao giả
-B. Near-Leakage / Information Bleed
-
-Ví dụ:
-
-Plain Text
-R05 buffer
-R07 vị trí gần nhau
-R08 near duplicate
-R17 filename metadata
-
-Không nhất thiết là leak.
-
-Nhưng có thể làm:
-
-Plain Text
-score lạc quan
-C. Instability / Statistical weakness
-
-Ví dụ:
-
-Plain Text
-R09
-R10
-R11
-R12
-R13
-R38
-R39
-
-Đây không phải leak.
-
-Đây là:
-
-Plain Text
-uncertainty
-
-Tôi sẽ tách riêng.
-
-2. Quan trọng nhất hiện nay
-
-Tôi nghĩ top 5 rủi ro thực sự của AutoLine là:
-
-R04
-
-Shared-frame leakage
-
-Đã chứng minh bằng dữ liệu:
-
-Plain Text
-511 images
-chứa nhiều anomaly groups
-
-(V0)
-
-Đây là lý do ra đời:
-
-Plain Text
-shared-frame cluster
-
-Tôi đánh giá:
-
-Plain Text
-R04 = #1
-R05
-
-Buffer leakage
-
-Đã có số:
-
-Plain Text
-22.5%
+R14 (thước)
+R15 (dải xanh)
+R19 (giá đỡ)
  
 
-evaluation images còn hàng xóm trong train.
+đều là shortcut risk thật.
 
-Đây là rủi ro lớn nhất chưa đóng.
+Điểm tôi phản đối:
 
-R16
+FID-003 hiện đang nhảy từ "có nguy cơ shortcut" sang "che toàn bộ nền ngoài cable" quá nhanh, trong khi chưa có bằng chứng detector thực sự hưởng lợi từ việc đó.
 
-Folder-name leakage
+Điều đúng nhất trong FID-003
+1. Tách Đợt 1 và Đợt 2
 
-Tôi rất thích việc đưa mục này vào.
+Tôi hoàn toàn đồng ý:
+
+Plain Text
+Đợt 1:
+mask
+background suppression
+lineage
+ 
+Đợt 2:
+rotation
+strand width
+frame thinning
+
+Đây là trình tự đúng.
+
+Nếu làm ngược:
+
+Plain Text
+rotate
+resize
+crop
+
+trước khi xử lý artifact,
+
+thì rất khó biết cải thiện do đâu.
+
+2. Không đụng raw
+
+Tôi đánh giá đây là quyết định rất đúng.
+
+Plain Text
+raw
+↓
+derived
+
+giúp:
+
+Plain Text
+reproducibility
+audit
+rollback
+
+rất tốt.
+
+3. Lineage cho derived
+
+Phần:
+
+Plain Text
+raw
+→ sha
+→ mask
+→ color
+→ version
+
+rất mạnh.
+
+Đây chính là:
+
+Plain Text
+LG-2
+
+cho dữ liệu ảnh.
+
+Chỗ tôi lo nhất
+1. "Model nhìn cáp chứ không nhìn nền"
+
+Đây là giả định chưa được chứng minh.
 
 Ví dụ:
 
 Plain Text
-anomaly/
-good/
+Hydro:
+green background
+ 
+LineVue:
+real background
+
+Nếu bạn train hoàn toàn trên:
+
+Plain Text
+cable-only
+
+thì rất có thể model học:
+
+Plain Text
+cropped laboratory style images
+
+chứ không học:
+
+Plain Text
+real inspection environment
+Nguy cơ
+
+Sau này khi chạy:
+
+Plain Text
+raw LineVue
 
 hoặc:
 
 Plain Text
-val_anomaly_...
+imperfect mask
 
-là leakage thật đối với:
+hiệu năng có thể tụt mạnh.
 
-Plain Text
-VLM
-prompt
-LLM
+Điều tôi muốn thấy
 
-Nhiều người bỏ sót.
-
-R20
-
-Gold video contamination
-
-Tôi xem đây là:
+Một EXP rất nhỏ:
 
 Plain Text
-ship stopper
+RAW
+vs
+Masked
+vs
+Bottom-strip-only
+
+trước khi khóa luật.
+
+Không cần model lớn.
+
+Chỉ cần RF-DETR baseline.
+
+2. SAM 3 là mắt xích yếu nhất
+
+Hydro:
+
+✅ khá dễ.
+
+LineVue:
+
+❌ khó hơn nhiều.
+
+Bạn hiện đang đặt:
+
+Plain Text
+Qwen → SAM3 → cable mask
+
+làm điều kiện trước train.
+
+Tôi sẽ hỏi:
+
+Nếu SAM3 sai thì chuyện gì xảy ra?
+
+Ví dụ:
+
+Plain Text
+broken strand
+
+nằm ngoài thân cáp.
+
+EXP-013 đã chứng minh chuyện này xảy ra.
+
+Tôi đề xuất
+
+Lưu thêm:
+
+Plain Text
+mask_confidence
+mask_area
+
+cho mỗi ảnh.
 
 Nếu:
 
 Plain Text
-gold video
+mask_area
 
-lọt vào train thì mọi thứ vô nghĩa.
-
-R29
-
-Gold-from-prediction bias
-
-Rất nhiều dự án annotation mắc lỗi này.
-
-Tôi hoàn toàn đồng ý giữ mục này.
-
-3. Shared-frame Cluster cần thêm hình minh họa
-
-Hiện tại người đọc rất khó hiểu:
+quá nhỏ hoặc bất thường:
 
 Plain Text
-114 clusters
+skip normalization
 
-vì sao lại quan trọng.
+thay vì dùng mask lỗi.
 
-Tôi sẽ thêm:
+3. T1 không phải metric tốt
 
-Plain Text
-Frame 950
- 
-Group A
-Group B
-
-↓
+Hiện:
 
 Plain Text
-A --share frame-- B
+0 white ruler pixels
 
-↓
+Tôi không thích.
 
-Plain Text
-Cluster 17
-
-Một hình như vậy sẽ giúp giải thích toàn bộ R04.
-
-4. R07 cần ưu tiên cao hơn
-
-Hiện đang:
+Vì:
 
 Plain Text
-CHƯA KIỂM
-
-Tôi đồng ý.
-
-Nhưng tôi nghĩ đây là rủi ro lớn nhất còn chưa đo.
-
-Nếu có metadata vị trí:
-
-Plain Text
-distance_along_cable
-
-thì:
-
-Plain Text
-Group A
-Group B
-
-không share frame nhưng chỉ cách nhau vài cm dọc cáp.
-
-Điều này gần với thực tế hơn nhiều so với cluster.
-
-Tôi sẽ đẩy:
-
-Plain Text
-R07
-
-lên đầu EXP-012.
-
-5. R14 (green tape) rất đáng lo
-
-Đây là điểm mà nhiều benchmark công nghiệp mắc phải.
-
-Nếu tồn tại:
-
-Plain Text
-green tape
-
-tương quan hoàn toàn với:
-
-Plain Text
-defect
-
-thì model có thể học:
-
-Plain Text
-tape detector
-
-chứ không học defect.
-
-Tôi đồng ý đây phải là mục ưu tiên kiểm.
-
-6. Tôi sẽ bổ sung một leak mới
-R40 — Class Card Leakage
-
-Sau khi có:
-
-Plain Text
-48 exemplar crops
-
-(FID-007)
-
-cần kiểm:
-
-Plain Text
-Exemplar crops
-∩
-Evaluation groups
-= ?
-
-Nếu exemplar được lấy từ:
-
-Plain Text
-gold/evaluation groups
-
-thì prompt hoặc human guideline đã nhìn thấy tập chấm.
-
-Đây gần với R30 nhưng nên ghi riêng.
-
-7. Đánh giá danh sách kiểm
-
-Tôi nghĩ:
-
-Đã CHẶN thật
-Plain Text
-R01
-R02
-R03
-R04
-R25
-
-Đồng ý.
-
-Đã có LUẬT nhưng cần code gấp
-Plain Text
-R05
-R20
-R26
-R27
-R31
-
-Nếu là tôi, đây là nhóm ưu tiên cao nhất.
-
-MỞ đáng làm trước ALN-028
-
-Tôi hoàn toàn đồng ý với:
-
-Plain Text
-R07
-R08
-R14
-R36
-R37
-
-là gói EXP-012.
-
-Kết luận
-
-Nếu phải xếp hạng theo mức ảnh hưởng tới "điểm cao giả", tôi sẽ ưu tiên:
-
-Plain Text
-#1 R04 Shared-frame leakage
-#2 R05 Neighbor leakage (buffer)
-#3 R20 Gold-video contamination
-#4 R16 Folder/path leakage
-#5 R14 Green-tape shortcut
-#6 R07 Physical-neighbor dependency
+white pixel
  
 
-Và theo tôi, tài liệu này đã trả lời khá thuyết phục câu hỏi:
-
-"Tại sao AutoLine không thể dùng 70/15/15 random split như dataset thông thường?"
-
-Bởi vì EXP-010 đã chứng minh rằng dữ liệu Hydro không gồm 4.798 mẫu độc lập mà gồm:
+không đồng nghĩa:
 
 Plain Text
-193 anomaly groups
-↓
-114 shared-frame clusters
+ruler information
+Đề xuất
 
-với nhiều tầng phụ thuộc (frame, pass, side, cable, neighboring position), nên split phải được thiết kế quanh các đơn vị phụ thuộc đó thay vì quanh ảnh đơn lẻ.
+Đổi thành:
+
+Plain Text
+No ruler markings
+visible outside mask.
+
+đánh giá bằng:
+
+Plain Text
+sample audit
+
+thay vì pixel-level.
+
+4. T2 có thể quá khắt khe
+
+Hiện:
+
+Plain Text
+99.5%
+98%
+
+Đây là ngưỡng rất cao.
+
+Tôi không phản đối.
+
+Nhưng:
+
+Plain Text
+180 images
+
+là sample nhỏ.
+
+Tôi sẽ ghi:
+
+Plain Text
+provisional threshold
+
+không ghi:
+
+Plain Text
+production threshold
+Tôi nghĩ FID-003 nên đổi mục tiêu
+
+Hiện đọc như:
+
+Plain Text
+Background removal
+
+Nhưng mục tiêu thật nên là:
+
+Plain Text
+Artifact suppression
+
+Cụ thể:
+
+Plain Text
+Green strip
+Ruler
+Fixed metal structure
+Non-cable background
+Điều tôi muốn bổ sung
+T6
+Plain Text
+Mask success rate
+
+Ví dụ:
+
+Plain Text
+Hydro:
+99%
+ 
+LineVue:
+95%
+T7
+Plain Text
+Broken-strand preservation
+
+Đo riêng:
+
+Plain Text
+broken strand
+
+vì đây là lớp chịu ảnh hưởng lớn nhất từ masking.
+
+Phán quyết
+Hạng mục	Đánh giáMục tiêu	✅
+Lineage	✅
+Artifact removal	✅
+Background color lock	⚠️ cần EXP
+SAM3 dependency	⚠️ cần guard
+T1	⚠️ nên sửa
+T2	✅ tạm thời
+Khuyến nghị cuối
+
+Không khóa FID-003 v1.0 ngay.
+
+Tôi sẽ:
+
+APPROVE kiến trúc tổng thể.
+Yêu cầu một EXP nhỏ để chứng minh:
+Plain Text
+RAW vs MASKED vs STRIP-REMOVED
+Chỉ sau đó mới khóa:
+Plain Text
+background color
+Bổ sung:
+Plain Text
+Mask failure handling
+trước khi train đầu tiên.
+
+Theo góc nhìn chuyên gia CV công nghiệp, đây là FID rất quan trọng vì nó không chỉ là preprocessing. Nó quyết định liệu AutoLine học defect morphology hay học dataset artifacts.

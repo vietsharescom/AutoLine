@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v0.4 | Status: DRAFT | Date: 2026-10-30
+ID: ALN-FID-007 | Version: v1.0 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -41,8 +41,8 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 |---|---|---|
 | B1 | **Một box = một lớp**; không gán hai lớp cho một box | SRS-DATA-001 |
 | B2 | Vết mang 2 lớp, **vùng biểu hiện phân biệt được** (vd Hydro 005_00: spaced trái + welded phải) → **2 box**, mỗi box bao phần của lớp đó; **được chồng một phần**, không ép gộp, không cắt cho khỏi chồng | ALN-REF-007 §3.3 |
-| B3 | Hai lớp **cùng một vùng không tách được** → **không vẽ 2 box gần trùng nhau**; dùng cơ chế bất định của FID-002 (D1). Căn cứ V0: chuyên gia Hydro có **342 cặp box khác lớp cùng mã vết chồng nhau** nhưng **0 cặp IoU ≥ 0,5** (330 cặp < 0,3 · 12 cặp 0,3–0,5) → chuyên gia chồng một phần, không bao giờ vẽ trùng | đo V0 2026-10-30; GPT P0-3 vs Copilot ý 3 — dữ liệu phân xử |
-| B4 | **Cùng lớp, cùng vết, trên một ảnh = 1 box** bao trọn; chỉ tách khi phần lỗi **rời nhau rõ** (khoảng hở thấy được). Lý do: luật chấm ghép 1–1, không tự gộp box (FID-000 v0.4). Nhãn Hydro gốc giữ nguyên (V0: 85 box cùng lớp bị tách — EXP-010 S2) | FID-000; EXP-010 S2 |
+| B3 | Hai lớp **cùng một vùng không tách được** → **không vẽ 2 box gần trùng nhau**; dùng bất định (D1). **Luật tạm, xác nhận ở pilot.** Tham khảo V0: 342 cặp box khác lớp cùng mã vết chồng nhau, 0 cặp IoU ≥ 0,5 (330 cặp < 0,3 · 12 cặp 0,3–0,5). IoU chỉ tả hình học, **không chứng minh** hai lớp không thể cùng một vùng; không có chuyên gia Hydro để xác nhận | đo V0 2026-10-30; GPT P0-3 vs Copilot ý 3 — dữ liệu phân xử |
+| B4 | **Một box bao một vùng biểu hiện liên tục quan sát được trên ảnh hiện tại.** Cùng lớp, cùng vết không tự động là một box: tách khi hai vùng **rời nhau rõ trên chính ảnh này**, không suy khoảng hở từ khung khác, không dùng mã vết để gộp vùng rời. Luật vẽ; ghép box do FID-000. Lý do: luật chấm ghép 1–1, không tự gộp box (FID-000 v0.4). Nhãn Hydro gốc giữ nguyên (V0: 85 box cùng lớp bị tách — EXP-010 S2) | FID-000; EXP-010 S2 |
 | B5 | Box **chỉ bao vùng lỗi quan sát và xác định được trên ảnh hiện tại**, sát mép; được gồm dải chuyển tiếp mỏng khi không tách được ranh giới; **không nội suy** phần bị che, **không kéo** sang vùng không thấy, **không dùng khung khác** để mở rộng box khung này; không bao cả đoạn cáp | GPT P0-4; cách vẽ Hydro |
 
 **Nhóm C — Mức**
@@ -51,14 +51,14 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 | C1 | Mức là **thuộc tính của box trên từng ảnh (frame-level)**, gán theo hình trên chính ảnh đó; **không suy từ khung kề hay lượt khác**, không suy mức của cả vết. V0: 53 / 193 nhóm Hydro có ≥ 2 mức (vd C1:001_00 welded: A02 partial, A03 superficial — ALN-REF-010) | S1 "Depending on the point of view"; Copilot ý 2; GPT 4.2 |
 | C2 | **Mức của nhóm** (khi cần phân tầng) = **tập mức gặp trong nhóm** + cờ "có mức nặng" (complete / deep / extracted / important); không dùng một mức đại diện | ALN-REF-010 |
 | C3 | Thước đo = **bề rộng 1 sợi trên chính ảnh đang vẽ** — không quy đổi px từ Hydro (Hydro sợi ~33 px — EXP-000 V0; LineVue ~72–78 px — số thử LVL, V1) | GPT P0-1 |
-| C4 | Sợi tham chiếu = **sợi bình thường gần vùng lỗi nhất** thấy được; không đo trên đoạn sợi đang biến dạng nếu có đoạn bình thường kề bên | GPT P0-1 (đề xuất — pilot §3.7 xác nhận) |
-| C5 | Không xác định được bề rộng tham chiếu, hoặc không phân biệt được hai mức → **không đoán mức**; dùng cơ chế bất định FID-002 (D1) | GPT P0-1 |
+| C4 | Sợi tham chiếu = **đoạn sợi bình thường gần vùng lỗi nhất, quan sát rõ**. Đo **vuông góc với trục sợi**, không đo theo chiều dài. Nhiều sợi khả dụng → ưu tiên cùng mặt phẳng, cùng vùng ảnh. Không lấy trung bình nhiều sợi | GPT P0-1 v0.4. **Đề xuất của AutoLine, không phải định nghĩa chuyên gia**; pilot xác nhận |
+| C5 | **Không đoán mức**, chuyển bất định (D1) với **lý do riêng**: `khong_do_duoc` (ảnh không rõ, không có sợi tham chiếu) · `dung_ranh_gioi` (đo được nhưng nằm đúng ngưỡng < / > của S1; không tự sửa S1 thành ≤ / ≥ — QĐ 37) · `dinh_tinh_khong_ro` (mức định tính, không phân biệt được) | GPT P0-1, P0-2 v0.4 |
 | C6 | Chữ S1 không đủ → đối chiếu **bảng mẫu đo từ nhãn chuyên gia** (ALN-REF-009, LVL-DEC-001 §3: chuyên gia chấm theo phán đoán) + bảng ảnh mẫu §3.5 | SRS-DATA-002 |
 
 **Nhóm D — Bất định + lớp cần chú ý**
 | # | Luật | Căn cứ |
 |---|---|---|
-| D1 | Không chắc lớp / mức / có lỗi → **không đoán**. **Trạng thái bất định do FID-002 định nghĩa** (áp cho box hay ảnh, có vào train / chấm không). FID này chỉ quy định: bất định **không phải** lớp Hydro, **không** thêm vào taxonomy; vẫn vẽ tiếp các vùng chắc chắn khác trong ảnh | GPT P0-5 |
+| D1 | Không chắc lớp / mức / có lỗi → **không đoán**. Bất định **không phải** lớp Hydro, không vào taxonomy. **Hợp đồng tối thiểu với FID-002 (chưa viết, FID-002 không được làm trái):** (1) bất định ghi ở **cấp vùng** (box), có lý do; cấp ảnh dùng khi cả ảnh không đọc được · (2) vùng chắc chắn trong cùng ảnh **vẫn vẽ** · (3) box bất định **có export**, mang cờ + lý do, không có lớp chắc · (4) box bất định **không vào train** · (5) khi chấm, tính thế nào do FID-000 / FID-002 quyết, không tính là FP / FN mặc định · (6) lý do: `khong_chac_lop` · `khong_chac_co_loi` · 3 lý do mức ở C5 | GPT P0-5 v0.4 |
 | D2 | **Rà kỹ `welded strand`**: V0 17 nhóm, chỉ 2 đứng riêng, 15 đi kèm lớp khác (thường spaced / broken) → dễ gán nhầm thành spaced hoặc bỏ sót phần welded. Thấy sợi dính / dấu nóng chảy trong vùng spaced / broken → xem có box welded riêng không (B2) | EXP-010 S1 / S5; Copilot |
 
 ### 3.3 Cấu hình nhãn CVAT (org `AUTOLINE`, QĐ 13)
@@ -68,12 +68,15 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 - **Round-trip một lần trên CVAT thật** (T8): sinh cấu hình → tạo project → vẽ thử 1 box mỗi lớp → export → đọc lại → so lớp + mức không mất / không đổi. Thuộc tính mã vết + trạng thái nhãn: FID-002 thêm.
 
 ### 3.4 Hợp đồng cấu hình có phiên bản (ALN-043, sau khi FID này APPROVED)
-- `configs/taxonomy/hydro7_manifest.yaml` = **manifest khoá trong repo**: 7 lớp (`class_id`, `hydro_class_id`, `name`, mức) + nguồn (ALN-REF-007, `cable_1/2/3.json`), ngày trích, **sha256 của khối `categories`** gốc. Đổi manifest = đổi phiên bản + ghi lý do.
+- `configs/taxonomy/hydro7_manifest.yaml` = **manifest khoá trong repo**: `taxonomy_id` · `taxonomy_version` · `schema_version` · 7 lớp (`class_id`, `hydro_class_id`, `name`, mức) · định nghĩa S1 gốc + bản dịch đã duyệt · nguồn · **sha256 khối `categories`** gốc (chứng minh nhãn nguồn không đổi) · **sha256 toàn manifest** (chứng minh cấu hình AutoLine không đổi) · lịch sử thay đổi. Đổi manifest = đổi phiên bản + ghi lý do.
+- **`annotation_policy_version` tách riêng:** đổi luật §3.2 mà không đổi 7 lớp → chỉ đổi số này. Bộ nhãn nào cũng truy được theo cả hai số.
+- **Bốn tầng `muc`:** nguồn annotation giữ · bản ghi chuẩn giữ + provenance · target model **bỏ** · bản ghi chấm giữ để phân tích. Bỏ khỏi target không phải xoá khỏi dữ liệu chuẩn. Bộ chuyển không biểu diễn đủ thông tin → báo lỗi, không tự bỏ.
 - `configs/projects/autoline.project.yaml` mục `taxonomy:` — `schema_version` · `taxonomy_id: ALN-HYDRO-7` · `taxonomy_version` · `source` · `classes` (định nghĩa mức dịch sát S1); **nguồn duy nhất** cho CVAT, train, chấm, báo cáo (K-2, QĐ 7).
 - `src/autoline/classes.py`: (1) đọc + kiểm schema · (2) đúng 7 lớp · (3) không trùng ID / tên · (4) đúng tập mức từng lớp · (5) từ chối mức sai lớp · (6) sinh cấu hình CVAT · (7) cung cấp ánh xạ chuẩn cho train / chấm · (8) xuất `taxonomy_version` + hash để ghi vào `RUN_INFO.json` mọi lượt chạy (gắn với N7 `run_exp`, ALN-040).
 - Không chép code bộ lớp LVL (v1.5 sai chuẩn — QĐ 10 / 12).
 
 ### 3.5 Bảng ảnh mẫu tham chiếu (**bắt buộc**, làm trước CVAT — T9)
+- Mỗi ô thêm `diversity_status` (ADEQUATE · LIMITED · INSUFFICIENT) · `selection_reason` · `permitted_use` (human_reference · internal_documentation · model_anchor · training · external_distribution). Ảnh không tự chuyển từ người sang model. Không đủ ví dụ khác nhóm → ghi thiếu, không lấy khung gần nhau.
 - Mỗi cặp lớp × mức **3 ví dụ** (16 × 3 = 48) + **3 ví dụ welded đi kèm lớp khác** (D2) = 51 ô, chọn bằng seed cố định, **ưu tiên khác cáp / khác lượt / khác nhóm vết**; không lấy 2 khung gần trùng của cùng một nhóm.
 - Mỗi ô 3 phần: **ảnh cắt** quanh box (đủ lớn để xem chi tiết) · **ảnh ngữ cảnh** (rộng hơn, thấy vị trí trên cáp) · **lớp phủ** box chuyên gia + vạch đánh dấu bề rộng 1 sợi tham chiếu (nếu xác định được). Ghi: lớp, mức, cáp, mã vết, lượt / khung, chỉ số box Hydro, nguồn + giấy phép.
 - **Dùng cho ai (QĐ 27 (4), Andy Tin #221 — R40 ALN-RPT-007):** bảng này **chỉ cho người** đọc khi vẽ gold LineVue. Khi ảnh mẫu đưa vào **prompt / class card / anchor của VLM** (SRS-CS-001):
@@ -81,17 +84,19 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
   2. chấm trên gold LineVue → anchor không lấy từ video gold (`new_inspection_09` / `_14`) hay ảnh dẫn xuất của chúng;
   3. mỗi anchor ghi dòng dõi `anchor_id → source_image_id → source_video → transformation → hash`;
   4. **không** dành riêng tập dữ liệu nào cho anchor.
-- Lưu `docs/records/references/ALN-REF-011/` + danh sách box (để T10 không trùng). Chỉ đọc `data/raw/cableinspect_ad/`. **Giấy phép:** CC BY-NC-SA 4.0 — dùng nội bộ làm tài liệu hướng dẫn vẽ nằm trong phạm vi đã duyệt (QĐ 3 giấy phép Kinectrics · QĐ 8 duyệt bản quyền); luôn ghi nguồn Hydro-Québec; không phát hành ra ngoài. Hạn chế: bent / important chỉ có 16 box V0 → đủ 3 ví dụ nhưng ít đa dạng.
+- Lưu `docs/records/references/ALN-REF-011/` + danh sách box (để T10 không trùng). Chỉ đọc `data/raw/cableinspect_ad/`. **Giấy phép:** CC BY-NC-SA 4.0 — dùng nội bộ làm tài liệu hướng dẫn vẽ theo QĐ 3 · QĐ 8; quyết định nội bộ không mở rộng giấy phép, dùng cho model / giao ra ngoài cần kiểm riêng; luôn ghi nguồn Hydro-Québec; không phát hành ra ngoài. Hạn chế: bent / important chỉ có 16 box V0 → đủ 3 ví dụ nhưng ít đa dạng.
 
 ### 3.6 Bài kiểm hiểu định nghĩa trên Hydro (T10 — đề xuất Copilot)
-**20 box chuyên gia Hydro** chọn ngẫu nhiên (seed cố định), **phân tầng theo lớp** (~3 / lớp), không trùng 51 ô mẫu; hiện ảnh cắt có khung, giấu lớp / mức. Andy gán lớp + mức (~15–20 phút) → **% đồng ý lớp** (chính) · % đồng ý mức (tham khảo, vì mức đổi theo góc nhìn — C1). **Không phải cổng đạt / trượt**: lớp lệch ≥ 2 / 3 box → xem lại cùng ảnh mẫu, sửa câu chữ §3.1–3.2.
+**20 box chuyên gia Hydro** chọn ngẫu nhiên (seed cố định), **phân tầng theo lớp** (~3 / lớp), không trùng 51 ô mẫu; hiện ảnh cắt có khung, giấu lớp / mức. Andy gán lớp + mức (~15–20 phút) → **% đồng ý lớp** (chính) · % đồng ý mức (tham khảo, vì mức đổi theo góc nhìn — C1). **Không phải cổng đạt / trượt, không phải chứng nhận năng lực**: lớp lệch ≥ 2 / 3 box, hoặc một lỗi đơn lẻ nghiêm trọng → xem lại cùng ảnh mẫu, sửa câu chữ §3.1–3.2. Lưu seed, danh sách box, cách phân tầng.
 
 ### 3.7 Pilot luật vẽ trên ảnh LineVue (T11 — đề xuất GPT; việc mới **ALN-044**, trước ALN-031)
 - **Mục đích:** kiểm luật §3.2 **áp dụng được và nhất quán trên LineVue** (dây khác, nền khác, cỡ sợi khác) — không phải tạo nhãn train.
 - **Chọn ảnh:** Claude chọn ~20–30 ảnh LineVue phủ đủ tình huống khó (lỗi rõ · lỗi nhẹ · nhiều lớp cùng vùng · ảnh khó / mờ · ảnh chỉ có hiện tượng ngoài 7 lớp · ảnh không lỗi), **chỉ từ video KHÔNG dùng làm gold** — **loại `new_inspection_09` + `new_inspection_14`** (ứng viên gold, FID-000 §3.1) để không nhìn trước bộ kiểm. Không có ví dụ cho một tình huống → ghi "chưa xác nhận tình huống đó".
 - **Andy vẽ theo FID dự thảo**, ghi mọi chỗ vướng: không xác định lớp · không phân biệt mức · không tìm được sợi tham chiếu · hai lớp chồng · không rõ ranh giới box · hiện tượng ngoài taxonomy.
-- **Rà:** không có chuyên gia thứ hai → Claude đối chiếu với bảng mẫu Hydro + luật, **phân loại bất đồng theo nguyên nhân** (taxonomy · định nghĩa mức · hình học box · ảnh thiếu thông tin · quy trình) → sửa FID + test trước khi khoá. Hạn chế ghi rõ: một người vẽ, chưa đo được đồng thuận giữa hai người.
-- **Qua pilot khi:** không còn câu hỏi P0 chưa quyết · tình huống bất định có cách xử lý thống nhất (FID-002) · Andy áp dụng luật mà không phải tự nghĩ cách · test phản ánh quyết định · khoá `taxonomy_version`.
+- **Vòng lặp (QĐ 37):** sau ít nhất 1 ngày, vẽ lại ~10 ảnh đã xáo, không xem kết quả cũ; so lớp, mức, số box, hình học; ghi nguyên nhân thay đổi. Đo **nhất quán nội tại**, không phải đồng thuận hai người, không đặt ngưỡng.
+- **Tình huống cần có:** lỗi rõ · lỗi nhẹ · 2 lớp tách được · 2 lớp cùng vùng · một lớp nhiều vùng rời · không có sợi tham chiếu · mức gần ranh giới · ngoài taxonomy · ảnh mờ · vùng chắc + vùng bất định cùng ảnh. Thiếu → bổ sung có chủ đích từ video không gold, ghi rõ không phải mẫu ngẫu nhiên.
+- **Rà:** không có chuyên gia thứ hai → Claude hỗ trợ rà nhất quán giữa nhãn, luật và ví dụ tham chiếu, **không phải đánh giá chuyên gia độc lập**; đối chiếu với bảng mẫu Hydro + luật, **phân loại bất đồng theo nguyên nhân** (taxonomy · định nghĩa mức · hình học box · ảnh thiếu thông tin · quy trình) → sửa FID + test trước khi khoá. Hạn chế ghi rõ: một người vẽ, chưa đo được đồng thuận giữa hai người.
+- **Qua pilot khi đủ 4:** **T11a** Andy hoàn thành không phải tự phát minh luật · **T11b** mọi câu hỏi P0 đã giải quyết hoặc chuyển có chủ đích sang FID-002 · **T11c** vòng lặp đã so và giải thích · **T11d** tình huống đã pilot có kết luận, tình huống chưa gặp ghi "chưa xác nhận". Khoá `taxonomy_version` + `annotation_policy_version`.
 
 ## 4. Tiêu chí đạt (chốt trước khi code)
 | # | Tiêu chí | Cách đo | Mức |
@@ -106,19 +111,21 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 | T8 | Round-trip CVAT thật không mất / đổi lớp + mức | chạy 1 lần, ghi kết quả vào ALN-043 | P0 |
 | T9 | Bảng mẫu §3.5 đã sinh (51 ô, có ngữ cảnh + nguồn) và Andy đã xem | REF-011 + Andy xác nhận | P0 |
 | T10 | Bài kiểm 20 box §3.6 đã làm, lớp lệch đã xem lại | bảng kết quả (chỉ báo, không ngưỡng) | P0 |
-| T11 | Pilot LineVue §3.7 qua (ALN-044) | biên bản pilot + FID sửa theo | P0 |
-| T12 | `taxonomy_version` + hash ghi trong `RUN_INFO` mọi lượt chạy; đổi taxonomy = đổi version | test (làm cùng ALN-040 / N7) | P1 |
-**FID DONE** khi T1–T11 đạt; T12 làm cùng code nền (ALN-040), không chặn ALN-031.
+| T11 | Pilot LineVue §3.7 đủ T11a–d (ALN-044) | biên bản pilot + FID sửa theo | P0 |
+| T12a | `taxonomy_version` + `annotation_policy_version` + hash manifest ghi trong metadata CVAT project / task + export (QĐ 37) | test + round-trip T8 | **P0, trước ALN-031** |
+| T12b | Các số trên ghi trong `RUN_INFO` mọi lượt chạy | test (làm cùng ALN-040 / N7) | P1 |
+**FID DONE** khi T1–T12a đạt; T12b làm cùng code nền, không chặn ALN-031. Duyệt FID không có nghĩa nhãn đã đúng chuyên môn.
 
 ## 5. Test / phép đo
-`tests/test_classes.py` — test hợp đồng **luôn chạy** (không cần `data/raw/`) + kiểm nguồn (bỏ qua khi không có dữ liệu — laptop, AIMS §11c M6). Canary: (1) thêm lớp thứ 8 · (2) `deposit` → `Deposit` · (3) thiếu `extracted` · (4) `broken strand` thêm `superficial` · (5) `welded strand` nhận `light` · (6) trùng `class_id` · (7) trùng tên · (8) box không có `muc` → validator lỗi · (9) `muc` không hợp lệ → lỗi · (10) bộ chuyển dữ liệu đưa `muc` vào target → lỗi. Đường kiểm đủ: cấu hình → `classes.py` → cấu hình CVAT → export CVAT (round-trip T8) → bộ đọc dữ liệu → ánh xạ train / chấm. Kết quả ghi ở backlog ALN-041 / 043 / 044.
+`tests/test_classes.py` — test hợp đồng **luôn chạy** (không cần `data/raw/`) + kiểm nguồn (bỏ qua khi không có dữ liệu — laptop, AIMS §11c M6). Canary: (1) thêm lớp thứ 8 · (2) `deposit` → `Deposit` · (3) thiếu `extracted` · (4) `broken strand` thêm `superficial` · (5) `welded strand` nhận `light` · (6) trùng `class_id` · (7) trùng tên · (8) box không có `muc` → validator lỗi · (9) `muc` không hợp lệ → lỗi · (10) bộ chuyển dữ liệu đưa `muc` vào target → lỗi · (11) `muc` mất khỏi dữ liệu chuẩn → lỗi · (12) bản ghi báo cáo thiếu `muc` → lỗi · (13) export thiếu hash manifest → lỗi. Đường kiểm đủ: cấu hình → `classes.py` → cấu hình CVAT → export CVAT (round-trip T8) → bộ đọc dữ liệu → ánh xạ train / chấm. Kết quả ghi ở backlog ALN-041 / 043 / 044.
 
 ## 6. Rủi ro + câu hỏi cho Andy (khuyến nghị in đậm)
-1. **Bắt buộc chọn mức cho mọi box?** **Khuyến nghị: có** (chuẩn Hydro: 3.864 / 3.864 box có mức), **kèm validator** chặn mức thiếu / sai (§3.3) — không chỉ dựa vào giao diện CVAT.
-2. **Vết 2 lớp vẽ 2 box?** **Khuyến nghị: có khi vùng phân biệt được (được chồng một phần); cùng một vùng không tách được → không vẽ 2 box trùng, dùng bất định FID-002** (khớp dữ liệu chuyên gia: 0 cặp IoU ≥ 0,5).
-3. Bảng ảnh mẫu §3.5: **bắt buộc** (T9) — Andy chỉ cần xem + xác nhận.
-4. **Làm bài kiểm 20 box Hydro (~15–20 phút) + pilot ~20–30 ảnh LineVue (~45–60 phút) trước khi vẽ bộ kiểm?** **Khuyến nghị: có** — tổng ~1 giờ, rẻ hơn vẽ lại (CA-067: 4 giờ); pilot không dùng video gold `ni_09` / `ni_14`.
-5. Rủi ro còn lại: luật đo mức bằng bề rộng sợi trên LineVue **chưa được chứng minh** (C3–C5 là đề xuất, pilot xác nhận) · lớp hiếm trên LineVue (bent, welded) có thể gần như không có → "chưa đủ kết luận" theo QĐ 11, không gộp lớp · một người vẽ → chưa đo được đồng thuận giữa người vẽ.
+**Đã chốt (QĐ 37):** mức đúng ranh giới chuyển bất định · version + hash trên CVAT trước ALN-031 · vẽ lặp ~10 ảnh.
+1. **Bắt buộc chọn mức cho mọi box, kèm validator?** **Khuyến nghị: có.** 3.864 / 3.864 box chuyên gia có mức.
+2. **Vết 2 lớp vẽ 2 box khi tách được vùng; cùng vùng không tách được thì bất định?** **Khuyến nghị: có**, B3 là luật tạm.
+3. **Duyệt hợp đồng bất định D1?** **Khuyến nghị: có**; FID-002 chưa viết nên đây là ràng buộc cho nó.
+4. **Làm bài kiểm 20 box (~15–20 phút) + pilot 20–30 ảnh (~45–60 phút) + vẽ lặp (~15–20 phút, V3)?** **Khuyến nghị: có.**
+5. Rủi ro còn lại: cách đo C4 và B3 không có chuyên gia Hydro xác nhận · lớp hiếm trên LineVue có thể gần như không có → "chưa đủ kết luận" (QĐ 11) · một người vẽ, chưa đo đồng thuận · giấy phép CC BY-NC-SA cho việc giao khách chưa được kiểm pháp lý.
 Bài học áp dụng: `ALN-REF-008 BH-L*` (bộ lớp chốt trước khi vẽ — CA-067) · `BH-R8` (số trích ghi nguồn + ngày đếm) · `BH-M*` (tách luật vẽ khỏi luật chấm).
 
 ## 7. Lịch sử
@@ -128,3 +135,5 @@ Bài học áp dụng: `ALN-REF-008 BH-L*` (bộ lớp chốt trước khi vẽ 
 | v0.2 | 2026-10-30 | Phản biện Copilot (`Andy_Note/COPILOT.md`, Andy Tin #176): nhận 6 / 6 — V2 câu chữ · box khác lớp chồng · mức frame-level · welded rà kỹ · bảng mẫu bắt buộc · bài kiểm 20 box; Claude thêm "cùng lớp cùng vết = 1 box" |
 | v0.3 | 2026-10-30 | Phản biện GPT (`Andy_Note/GPT.md`, Andy Tin #177 — GPT đọc v0.1): tách 3 lớp chính sách · luật vẽ chia nhóm A / B / C / D · đo mức trên ảnh LineVue (C3–C5) · ảnh ngoài 7 lớp ≠ ảnh sạch (A2) · box chồng: **dữ liệu V0 phân xử** Copilot vs GPT (B2 / B3: 342 cặp chồng, 0 cặp IoU ≥ 0,5) · box chỉ phần thấy, không nội suy (B5) · bất định = giao diện FID-002 (D1) · ID AutoLine / Hydro / CVAT (T7) · manifest khoá + test hợp đồng luôn chạy (T1) · validator + round-trip CVAT (T5 / T8) · bảng mẫu có ngữ cảnh + nguồn · pilot LineVue ALN-044 (không dùng video gold — Claude thêm) · T1–T12, 10 canary. Không nhận: giấy phép là điều kiện chặn (đã có QĐ 3 / 8) · số box V0 đưa vào cấu hình chạy (chỉ để provenance) |
 | v0.4 | 2026-10-30 | §3.5 thêm luật **dùng cho ai** của bảng ảnh mẫu (QĐ 27 (4), Andy Tin #221 — R40 ALN-RPT-007 / CONS-012): chỉ cho người; khi vào prompt VLM thì anchor theo fold từ phía train, không từ video gold, có dòng dõi, không dành riêng tập dữ liệu |
+| v0.5 | 2026-10-30 | Phản biện GPT v0.4 ([gpt_fid007_v04.md](../records/consultations/ALN-CONS-011/gpt_fid007_v04.md), Andy Tin #381) + QĐ 37: cách đo C4 · 3 lý do bất định mức · B3 luật tạm · B4 vùng liên tục · hợp đồng D1 · manifest + `annotation_policy_version` · 4 tầng `muc` · cột bảng mẫu · vẽ lặp · T11a–d · T12a / b. Không nhận: dựng 5 adapter ngay |
+| v1.0 APPROVED | 2026-10-30 | **Andy duyệt** (QĐ 38, Tin #423 "ok duyệt"): 4 câu §6 |

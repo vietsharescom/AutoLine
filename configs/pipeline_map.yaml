@@ -11,15 +11,15 @@ tang:
          thieu: "A2 xong 29/10: ALN-DS-001…006 + SAM 3 + baseline A, sha256 đủ, data/DATASET_TABLE.md (data_table.py); nguồn ngoài tải mạng = tuỳ chọn, chỉ nhập khi FID-011 (e) cần"}
       - {id: a_class, ten: "1. Define class (7 lớp Hydro — QĐ 18 không other)", fid: [FID-007], exp: [], trang_thai: mot_phan,
          thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
-      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [FID-001, FID-013], exp: [EXP-000, EXP-010, EXP-012, EXP-013], trang_thai: chua,
+      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [FID-001, FID-006, FID-013], exp: [EXP-000, EXP-010, EXP-012, EXP-013], trang_thai: chua,
          thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
-      - {id: a_frames, ten: "Thu gọn khung video", fid: [], exp: [EXP-011], trang_thai: chua,
+      - {id: a_frames, ten: "Thu gọn khung video", fid: [FID-003], exp: [EXP-011], trang_thai: chua,
          thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005"}
-      - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [], exp: [], trang_thai: chua,
+      - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [], exp: [EXP-003], trang_thai: chua,
          thieu: "A5 — SRS-CS-004"}
       - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
-      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000], exp: [], trang_thai: chua,
+      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000, FID-005], exp: [], trang_thai: chua,
          thieu: "A3 chép score / decide — SRS-CS-006"}
       - {id: a_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-S1-001 / 002"}

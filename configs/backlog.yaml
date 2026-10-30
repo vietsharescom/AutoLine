@@ -322,7 +322,7 @@ items:
   blocked_by:
   - ALN-022
   dod: FID-003 DONE
-  tai_lieu: FID-003 (chưa viết)
+  tai_lieu: FID-003 v0.2 DRAFT, chờ Andy 7 câu §6
   ma_cu: CT-014, CT-007
   kiem:
   - fid:FID-003
@@ -357,7 +357,7 @@ items:
   trang_thai: To Do
   nguoi: Claude
   dod: FID-005 DONE
-  tai_lieu: FID-005
+  tai_lieu: FID-005 v0.2 DRAFT, chờ tư vấn + duyệt
   ma_cu: A3, CT-004, N7
   kiem:
   - fid:FID-005
@@ -367,7 +367,7 @@ items:
   ten: Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)
   uu_tien: 2
   trang_thai: Waiting Andy
-  ghi_chu: FID-007 v0.3 DRAFT (sửa theo Copilot + GPT) — chờ Andy duyệt §6 (4 câu)
+  ghi_chu: FID-007 v1.0 APPROVED (QĐ 38); bảng mẫu + bài kiểm ALN-REF-011 đã sinh — chờ Andy xem + làm bài (T9, T10)
   nguoi: Claude → Andy
   dod: FID-007 DONE
   tai_lieu: FID-007
@@ -470,7 +470,7 @@ items:
   ten: Benchmark Qwen (giây / ảnh, VRAM)
   uu_tien: 6
   trang_thai: To Do
-  ghi_chu: QĐ 29 — zero-shot (vd Qwen) là baseline chính; benchmark này chỉ đo tốc độ / VRAM, điểm zero-shot trên gold chấm khi có gold (FID-002)
+  ghi_chu: EXP-003 v1.1 chưa ĐẠT — 2B xong (sát trần VRAM), 4B INVALID RUN crash 139 lúc nạp; chờ Andy quyết sửa. QĐ 29 zero-shot baseline chính
   nguoi: Claude
   dod: EXP-003 DONE
   tai_lieu: EXP-003

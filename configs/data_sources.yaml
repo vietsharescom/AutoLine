@@ -34,6 +34,8 @@ chua_nhap:  # cần tải mạng hoặc chưa có trên máy (đã liệt kê to
   - {ten: "DS-003 RF100 cable damage / DS-004 cable-damage-algo", ly_do: "không còn trên máy — tải lại Roboflow (workspace van-an-phan), so ALN-REF-004/bang_chung"}
   - {ten: "DS-007 MPCD drone", ly_do: "không tìm thấy (OPN-05)"}
 models:
+  - {ten: qwen3vl_2b, path: models/qwen3vl_2b, nguon: 'D:\LineVue_Label\models\hf (Qwen/Qwen3-VL-2B-Instruct)', manifest: models/qwen3vl_2b/manifest_sha256.json, licence: "Apache-2.0", nhap: "2026-10-30", ghi_chu: "QĐ 39"}
+  - {ten: qwen3vl_4b, path: models/qwen3vl_4b, nguon: 'D:\LineVue_Label\models\hf (Qwen/Qwen3-VL-4B-Instruct)', manifest: models/qwen3vl_4b/manifest_sha256.json, licence: "Apache-2.0", nhap: "2026-10-30", ghi_chu: "QĐ 39, chạy nf4"}
   - {ten: sam3, path: models/sam3, nguon: 'D:\Auto_Label\models\sam3', manifest: models/sam3/manifest_sha256.json,
      sha256_tong: 6aba9a30f447, so_tep: 23, licence: "SAM License (Meta)", nhap: "2026-10-29", ghi_chu: "OPN-04 — Andy chọn chép (tin #15 all)"}
   - {ten: baseline_a_R0-full, path: models/baseline_a_lvl_exp056/R0-full/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R0-full\last.ckpt',

@@ -1,6 +1,7 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-30: **Khoá phép chia Hydro** (FID-001 DONE, `hydro.py`, sha `774c59f3…`) · **EXP-013** thước lộ 26,7 % · QĐ 32–39 · **FID-007 APPROVED** + bảng mẫu REF-011 · FID-003, 005, 006 DRAFT · CONS-015, 016, 017 · EXP-003 2B xong, 4B INVALID RUN · RPT-007 v2.3 · CA-009…012.
 - 2026-10-30: **EXP-012 lượt 1 KHÔNG ĐẠT** (T9 FAIL; T1–T5a PASS; T7, T8 chưa xem tay): `split_sim.py` đủ phần A–G, phép chia ứng viên S1 + K1, chưa khoá · CA-008 · sửa `ke_hoach` F0, N2 · ALN-018 được phép, làm sau ALN-028 [A1]
 - 2026-10-30: **Bộ chặn rò đợt A1 + A2** (`leak_guard.py`, FID-013, SRS-CS-011; 14 / 16 mục `IMPLEMENTED_UNWIRED`, 0 ENFORCED) · **RPT-007 danh mục 40 nguồn rò** · QĐ 26–31 · EXP-012 v1.0 APPROVED · R23 Baseline A nhiễm `ni_09` · CA-007 "cáp 2 mờ" sai đo · 10 tệp CONS đổi tên.
 - 2026-10-30: **QĐ 25 bỏ holdout Hydro (giữ holdout khách)** + **QĐ 24 ưu tiên đường găng** · CONS-009 + 3 trả lời · **backlog chuẩn ALN-nnn** (`configs/backlog.yaml`, `scripts/backlog.py`, RPT-006) · **AIMS v2.6 → v2.10** (§13.2 D5 Excel dataset · §11d sổ cái · §6 backlog · §14 chuẩn quản lý dự án + mẫu copy) · sổ cái `SO_CAI_AUTOLINE.md` + `Daily Reports.docx` · SRS v3.2 · FID-000 v0.5 · **FID-007 v0.3 DRAFT** · ALN-REF-010 · CA-004 · `end` ALN-SES-20261030-01 [A1]
