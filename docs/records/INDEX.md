@@ -3,14 +3,19 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 
 | Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
 |---|---|---|---|---|---|---|
-| FID | ALN-FID-000 — Thước đo AutoLine: ghép · IoU · đơn vị đếm · R@K · KTC · Good enough · 3 trạng thái | v0.1 | DRAFT |  | 2026-10-29 | [ALN-FID-000_20261029_THUOC_DO.md](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) |
+| FID | ALN-FID-000 — Thước đo AutoLine (hợp đồng chỉ số): một bộ luật đo · 2 tầng · đơn vị · mẫu số · ghép · KTC · nghiệm thu · báo cáo | v0.4 | APPROVED |  | 2026-10-29 | [ALN-FID-000_20261029_THUOC_DO.md](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) |
+| FID | ALN-FID-001 — Chia gold Hydro: holdout khoá + 5-fold theo cụm chung khung + tập hiệu chỉnh + chống rò | v0.1 | DRAFT |  | 2026-10-29 | [ALN-FID-001_20261029_CHIA_GOLD_HYDRO.md](../../docs/features/ALN-FID-001_20261029_CHIA_GOLD_HYDRO.md) |
 | SES | ALN-SES-20261029-01 — Phiên AutoLine 2026-10-29: nhận bàn giao LVL → P0 qua → bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-SES-20261029-01.md](sessions/2026-10/ALN-SES-20261029-01.md) |
-| DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
+| SES | ALN-SES-20261029-02 — Phiên AutoLine 2026-10-29 tối: EDA theo nhóm vết · thước đo một bộ luật · chia gold Hydro |  |  |  | 2026-10-29 | [ALN-SES-20261029-02.md](sessions/2026-10/ALN-SES-20261029-02.md) |
+| DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | CONS | ALN-CONS-001 — Phản biện kế hoạch AutoLine v0.1 (bản phản biện "linevue" + đánh giá GPT) → kế hoạch v0.2 | v1.0 | DONE |  | 2026-10-29 | [ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md](consultations/ALN-CONS-001_20261029_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md) |
 | CONS | ALN-CONS-002 — Góp ý PILOT về ALN-FID-000: split theo nhóm · Coverage Recall · LineVue chưa có vết theo khung | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-002_20261029_PILOT_COVERAGE_RECALL_SPLIT_THEO_NHOM.md](consultations/ALN-CONS-002_20261029_PILOT_COVERAGE_RECALL_SPLIT_THEO_NHOM.md) |
 | CONS | ALN-CONS-003 — GPT đánh giá EDA-0 + phương án: Hydro / LineVue tách hay gộp, thứ tự FID | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-003_20261029_GPT_DANH_GIA_EDA0_PHUONG_AN.md](consultations/ALN-CONS-003_20261029_GPT_DANH_GIA_EDA0_PHUONG_AN.md) |
 | CONS | ALN-CONS-004 — Tổng hợp tư vấn: khảo sát dataset Hydro trước khi split (PILOT · Grok · GPT) | v0.4 | DONE |  | 2026-10-29 | [ALN-CONS-004_20261029_PILOT_GROK_GPT_GROUP_EDA.md](consultations/ALN-CONS-004_20261029_PILOT_GROK_GPT_GROUP_EDA.md) |
 | CONS | ALN-CONS-005 — Tổng hợp tư vấn: PILOT đánh giá kết quả EXP-010 | v0.1 | DONE |  | 2026-10-29 | [ALN-CONS-005_20261029_PILOT_DANH_GIA_EXP010.md](consultations/ALN-CONS-005_20261029_PILOT_DANH_GIA_EXP010.md) |
+| CONS | ALN-CONS-006 — Phiếu yêu cầu tư vấn: một thước đo cho hệ thống tự gán nhãn, khi dữ liệu đầu vào khác nhau | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-006_20261029_PHIEU_MOT_THUOC_DO.md](consultations/ALN-CONS-006_20261029_PHIEU_MOT_THUOC_DO.md) |
+| CONS | ALN-CONS-007 — Tổng hợp tư vấn: một thước đo cho nhiều miền dữ liệu (trả lời phiếu CONS-006) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-007_20261029_TONG_HOP_MOT_THUOC_DO.md](consultations/ALN-CONS-007_20261029_TONG_HOP_MOT_THUOC_DO.md) |
+| CONS | ALN-CONS-008 — Tổng hợp tư vấn: GPT phản biện FID-000 v0.3 (cross-check) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-008_20261029_TONG_HOP_PHAN_BIEN_FID000_V03.md](consultations/ALN-CONS-008_20261029_TONG_HOP_PHAN_BIEN_FID000_V03.md) |
 | DS | ALN-DS-001 — Andytest: 43 ảnh Andy chọn làm ứng viên corrosion (`other`) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-001_20261029_ANDYTEST_CORROSION.md](datasets/ALN-DS-001_20261029_ANDYTEST_CORROSION.md) |
 | DS | ALN-DS-002 — Hydro-Québec CableInspect-AD: chuẩn nhãn + gold chính + train chính | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md](datasets/ALN-DS-002_20261029_HYDRO_CABLEINSPECT_AD.md) |
 | DS | ALN-DS-003 — LineVue: ảnh khách đích (chỉ ảnh, không nhãn v1.5) | v0.1 | DRAFT |  | 2026-10-29 | [ALN-DS-003_20261029_LINEVUE_ANH.md](datasets/ALN-DS-003_20261029_LINEVUE_ANH.md) |

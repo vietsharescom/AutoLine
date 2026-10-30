@@ -19,7 +19,8 @@
 # v2.3  2026-10-29  QĐ 18 (Andy tin #52): E10 (c) bỏ lớp `other` — chỉ 7 lớp Hydro.
 # v2.4  2026-10-29  QĐ 20 (Andy tin #107 — source/20261029_andy_aln_qd20_phieu_cons_request_du_noi_dung.md): §12 C2 phiếu yêu cầu tư vấn bắt buộc 6 phần
 #                   + §3 ③ luồng phiếu CONS → EXP (cần thử nghiệm) / FID (không cần). Quyết định của Andy, không cần duyệt lại.
-# Trạng thái: **APPROVED v2.4** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.5  2026-10-29  QĐ 23 (Andy tin #145 duyệt FID-000 v0.4): §13.1 E11-3 số chính = ghép 1–1 IoU 0,5; IoU 0,75 + ghép tâm = chẩn đoán (hết mâu thuẫn với bảng E10).
+# Trạng thái: **APPROVED v2.5** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -322,7 +323,7 @@ runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout
 | E4 | DONE = đóng băng. Chạy lại / đổi tiêu chí → mã mới, README ghi "thay cho …"; bản cũ Status SUPERSEDED |
 | E5 | Số trong README ghi mức V0–V3; hình trong `figs/` đều được README liên kết |
 | E6 | INDEX tự sinh **sổ kết quả**: mã · tên · Status · kết luận ĐẠT / KHÔNG ĐẠT · ngày |
-| E11 | **Luật đo lường mang từ LVL — bắt buộc trong mọi README EXP** (ALN-REF-008 §11b(2) + §11c.7; nguồn Andy LVL #2288–#2291): (1) **không dò cấu hình trên test / holdout** — chọn trên validation, test có sổ lượt đọc, holdout một lần (BH-M7 / M8) · (2) ảnh mẫu / nhãn train **chỉ từ phần train** · (3) **ghép tâm 1–1** + chỉ số E10; cách ghép khác chỉ là số phụ (BH-M2) · (4) R@K **sau gộp trùng**, K khoá trước · (5) mọi thay đổi đo trên **cùng thước** với mốc · (6) khoá **đơn vị đếm + luật vết nhỏ + IoU (có lý do theo cỡ box)** trước khi chạy (BH-M1 / M3) · (7) **nguồn gốc thước** không do ứng viên sinh (BH-M4) · (8) kết luận 3 trạng thái ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE + KTC (BH-M5) · (9) giao nhau train ↔ mọi tập kiểm theo **video + vết** = 0, kiểm bằng code trước khi chấm (BH-D3 / M9). Mẫu `EXP_TEMPLATE.md` có khối ô bắt buộc |
+| E11 | **Luật đo lường mang từ LVL — bắt buộc trong mọi README EXP** (ALN-REF-008 §11b(2) + §11c.7; nguồn Andy LVL #2288–#2291): (1) **không dò cấu hình trên test / holdout** — chọn trên validation, test có sổ lượt đọc, holdout một lần (BH-M7 / M8) · (2) ảnh mẫu / nhãn train **chỉ từ phần train** · (3) **ghép 1–1 theo IoU 0,5** (theo khung, theo lớp — FID-000 v0.4 §3.4) + chỉ số E10; IoU 0,75 và ghép tâm 1–1 là số chẩn đoán bắt buộc báo kèm; cách ghép khác chỉ là số phụ (BH-M2; QĐ 23) · (4) R@K **sau gộp trùng**, K khoá trước · (5) mọi thay đổi đo trên **cùng thước** với mốc · (6) khoá **đơn vị đếm + luật vết nhỏ + IoU (có lý do theo cỡ box)** trước khi chạy (BH-M1 / M3) · (7) **nguồn gốc thước** không do ứng viên sinh (BH-M4) · (8) kết luận 3 trạng thái ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE + KTC (BH-M5) · (9) giao nhau train ↔ mọi tập kiểm theo **video + vết** = 0, kiểm bằng code trước khi chấm (BH-D3 / M9). Mẫu `EXP_TEMPLATE.md` có khối ô bắt buộc |
 | E12 | **Gỡ ràng buộc an toàn** (ALN-REF-008 §11b(3)): cấu hình mới = phiên bản mới + EXP mới; không ghi đè kết quả cũ; code chỉ **thêm tham số có mặc định giữ hành vi cũ**, test cũ vẫn xanh. "Luật có hai mặt": luật bảo vệ tính đúng của số đo thì giữ; luật tự hạn chế khả năng model phải có bằng chứng mới giữ |
 | E13 | **Kết quả kém → xem bảng "giá ràng buộc"** (ALN-REF-008 §11b(4)) **trước khi thêm luật mới**; ghi trong README §6 ràng buộc nào đã xét |
 | E14 | **Trích số thí nghiệm** (LVL hoặc ALN) ghi **mã EXP + lượt (thử / chính thức) + dòng**; luôn lấy lượt chính thức / mới nhất; đọc hết §4 kết quả trước khi đánh V0 (BH-R8; CA-001 ALN, CA-075 LVL) |
