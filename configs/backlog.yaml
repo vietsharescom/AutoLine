@@ -198,7 +198,8 @@ items:
   cha: ALN-025
   ten: Tổng hợp tư vấn chia gold (lưu 3 nguyên văn → CONS-010) + đề nghị a–f
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: CONS-010 v1.0 DONE + QĐ 25 + QĐ 26 (1)–(6), Andy Tin #203 "ok" (30/10)
   nguoi: Andy
   dod: CONS-010 DONE + QĐ 25 (bỏ holdout Hydro) đã chốt
   tai_lieu: CONS-009, ALN-REF-010
@@ -414,12 +415,47 @@ items:
   nguoi: Claude
   dod: mọi việc con Done
   ma_cu: E5
+- key: ALN-045
+  loai: Task
+  cha: ALN-005
+  ten: Trả lời Andy — class card + prompt anchor (đề bài James nêu từ đầu) ở đâu trong kế hoạch / SRS
+  uu_tien: 2
+  trang_thai: To Do
+  ghi_chu: Andy Tin #189 "khi nào tiện thì trả lời" — kiểm docs/records/source + SRS + FID-007 trước khi trả lời
+  nguoi: Claude
+  dod: Andy nhận câu trả lời; thiếu → thêm vào SRS / FID
+  tai_lieu: docs/records/source (3 slide James)
+  ma_cu: 'hàng đợi #104'
+- key: ALN-046
+  loai: Task
+  cha: ALN-003
+  ten: Báo cáo liệt kê ĐỦ mọi nguồn rò tiềm năng trước khi chia (EDA → danh sách rò) — dựa thảo luận REF-010 (L1–L8) + CONS-010 (L06–L14)
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: ALN-RPT-007 v1.0 APPROVED, QĐ 27 (Andy Tin #215, 30/10)
+  ghi_chu: Andy Tin #189; dải 02x đã đủ mã nên dùng 046. QĐ 26 (6) — làm trước README EXP-012 (ALN-027). R40 còn chờ Andy
+  nguoi: Claude
+  dod: báo cáo ALN-RPT (danh mục rò đầy đủ, mỗi mục — cơ chế · bằng chứng V0–V3 · kiểm bằng code · chặn ở bước nào) Andy duyệt
+  tai_lieu: ALN-RPT-007 v0.1 DRAFT (chờ Andy duyệt), ALN-REF-010, ALN-CONS-010, EXP-000, EXP-010
+  ma_cu: 'hàng đợi #105'
+- key: ALN-047
+  loai: Task
+  cha: ALN-003
+  ten: Bộ chặn rò (governance code) — 13 mục 🛡️ ALN-RPT-007 §3f (R16 / R17 mã ảnh mờ · R20 / R31 / R23 bộ chặn gold + nguồn gốc checkpoint · R25 · R26 / R27 sổ chọn + sổ đọc · R29 CVAT gold 0 annotation · R30 / R40 sổ anchor · R32 / R33 · R35)
+  uu_tien: 1
+  trang_thai: To Do
+  ghi_chu: Andy Tin #246 "đồng ý". Phần R16 / R17 + R30 / R40 phải xong TRƯỚC lần gọi VLM zero-shot đầu tiên (baseline chính, QĐ 29); R20 / R31 trước lần train / gán nhãn giả đầu tiên. Cần FID APPROVED trước khi code (AIMS §8 L2)
+  nguoi: Claude
+  dod: FID bộ chặn rò APPROVED + code + test canary đỏ khi vi phạm (vd ảnh ni_09 trong manifest train · tên val_anomaly_ trong prompt) + RPT-007 cập nhật ENFORCED
+  tai_lieu: ALN-RPT-007 v1.6 §3f
+  ma_cu: 'hàng đợi #124 / #125'
 - key: ALN-050
   loai: Task
   cha: ALN-006
   ten: Benchmark Qwen (giây / ảnh, VRAM)
   uu_tien: 6
   trang_thai: To Do
+  ghi_chu: QĐ 29 — zero-shot (vd Qwen) là baseline chính; benchmark này chỉ đo tốc độ / VRAM, điểm zero-shot trên gold chấm khi có gold (FID-002)
   nguoi: Claude
   dod: EXP-003 DONE
   tai_lieu: EXP-003

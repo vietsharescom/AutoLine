@@ -39,6 +39,9 @@ CONS_SECTIONS = ("## 2. Bảng đối chiếu", "## 3. Kết luận", "## 4. Kh�
 # QĐ 20: tu CONS-005, muc 1 = phieu yeu cau du 6 muc con (AIMS_MANUAL §12 C2); CONS-001..004 lap truoc QĐ 20 giu "## 1. Câu hỏi"
 CONS_REQ_FROM = 5
 CONS_KIND_RE = re.compile(r"^Loại: (PHIẾU YÊU CẦU|TỔNG HỢP TƯ VẤN)\s*$", re.M)
+# Andy Tin #199–#201: ten tep noi ro loai ngay sau ngay — REQUEST = phieu gui di, REPORT = tong hop sau tu van
+CONS_NAME_TYPE_RE = re.compile(r"^ALN-CONS-\d{3}_\d{8}_CONSULTATION_(REQUEST|REPORT)_[A-Z0-9_]+\.md$")
+CONS_KIND_NAME = {"PHIẾU YÊU CẦU": "REQUEST", "TỔNG HỢP TƯ VẤN": "REPORT"}
 CONS_SUM_PARTS = ("## 1. Nguồn tư vấn", "## 2. Phân tích từng báo cáo", "## 3. So sánh", "## 4. Phương án tốt nhất",
                   "## 5. Không nhận", "## 6. Việc tiếp theo")
 CONS_REQ_PARTS = ("## 1. Phiếu yêu cầu tư vấn", "Ai soạn:", "### 1.1 Mục đích", "### 1.2 Hiện trạng", "### 1.3 Vấn đề",
@@ -224,6 +227,11 @@ def check(root: Path = ROOT) -> list:
             if len(lines) < 2 or not CONS_HEAD_RE.match(lines[1]):
                 errs.append(f"{p.name}: dong 2 phai la 'ID: ALN-CONS-NNN | Version: vX.Y | Status: … | Date: YYYY-MM-DD'")
             kind_m = CONS_KIND_RE.search(body)
+            name_m = CONS_NAME_TYPE_RE.match(p.name)
+            if not name_m:
+                errs.append(f"{p.name}: ten phai co '_CONSULTATION_REQUEST_' (phieu gui di) hoac '_CONSULTATION_REPORT_' (tong hop) ngay sau ngay (AIMS_MANUAL §5)")
+            elif kind_m and name_m.group(1) != CONS_KIND_NAME[kind_m.group(1)]:
+                errs.append(f"{p.name}: ten ghi {name_m.group(1)} nhung 'Loại: {kind_m.group(1)}' (phai la {CONS_KIND_NAME[kind_m.group(1)]})")
             if kind_m and kind_m.group(1) == "PHIẾU YÊU CẦU":
                 errs += [f"{p.name}: phieu yeu cau thieu '{h}' (AIMS_MANUAL §12 C2, QĐ 20)" for h in CONS_REQ_PARTS if h not in body]
             elif kind_m:
@@ -233,6 +241,10 @@ def check(root: Path = ROOT) -> list:
             else:  # CONS-001..004 lap truoc QĐ 20
                 errs += [f"{p.name}: thieu muc '{h}' (AIMS_MANUAL §12)" for h in ("## 1. Câu hỏi",) + CONS_SECTIONS if h not in body]
             raw = p.parent / p.name[:12]
+            # bao cao tong hop co the tro nguyen van nam o thu muc cua phieu (vd CONS-010 → `ALN-CONS-009/`)
+            src_m = re.search(r"^Nguồn tư vấn:.*`(ALN-CONS-\d{3})/`", body, re.M)
+            if src_m:
+                raw = p.parent / src_m.group(1)
             need_raw = not (kind_m and kind_m.group(1) == "PHIẾU YÊU CẦU")
             if need_raw and "Status: DONE" in (lines[1] if len(lines) > 1 else "") and not (raw.is_dir() and any(raw.iterdir())):
                 errs.append(f"{p.name}: DONE nhung thieu thu muc nguyen van {raw.name}/ (AIMS_MANUAL §12 C3)")

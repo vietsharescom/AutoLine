@@ -1,3 +1,5 @@
+# tep khoa tam cua Word / Excel khi dang mo
+~$*
 __pycache__/
 *.pyc
 *.pyo
@@ -17,3 +19,8 @@ _inbox/
 docs/records/references/ALN-REF-001/LVL-REF-007/goc/
 # ALN-REF-007 (2026-10-29): PDF bai bao CableInspect-AD 81 MB - ngoai git; sha256 ghi trong the ALN-REF-007
 docs/records/references/ALN-REF-007/goc/
+# ALN-RPT-007 v1.4 (2026-10-30): hinh + ban Word co ANH KHACH LineVue (R21 xem tay) — du lieu khach ngoai git (CLAUDE.md dieu 3)
+docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/figs/r21_gan_trung_xem_tay.png
+docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO_v1.4.docx
+docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO_v1.5.docx
+docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO_v1.6.docx

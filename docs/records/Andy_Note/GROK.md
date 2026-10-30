@@ -1,65 +1,81 @@
-Tư vấn chuyên sâu về khóa split cho Hydro (CableInspect-AD)Tôi đã đọc kỹ toàn bộ phiếu (mục đích, hiện trạng, mô phỏng, 4 option, 10 câu hỏi). Đây là quyết định quan trọng nhất của dự án, và số liệu các bạn đã đo khá đầy đủ. Dưới đây là câu trả lời từng câu theo đúng khuôn bạn yêu cầu.Q1. Holdout or not (A / B / C)? Holdout fraction? Cách bảo vệ “use once”?Position: Khuyến nghị Option B (không holdout Hydro, 5-fold theo cluster trên toàn bộ 193 groups, mỗi group được chấm đúng 1 lần). Nếu bắt buộc phải có holdout thì chọn C nhỏ (~10–12%) thay vì A 20%.Reasons:
-Với 15–81 groups/class, holdout 20% khiến 6/7 lớp chỉ còn 3–7 groups → gần như vô dụng cho per-class (đúng R2/R3 của các bạn).
-Acceptance gate đã nằm ở customer test set riêng → giá trị chính của holdout Hydro chỉ là “bắt overfitting đến k-fold”. Chi phí mất 20% dữ liệu (đặc biệt rare class) quá cao so với lợi ích đó.
-5-fold pooled (mỗi group chấm 1 lần) + bootstrap theo cluster đã cho CI khá ổn định hơn một holdout nhỏ.
-Nếu vẫn muốn “số cuối cùng không đụng”, giữ một holdout rất nhỏ (~10–12%, tối thiểu ≥2 groups/class) chỉ để report total cuối cùng, còn development dùng 5-fold trên phần còn lại.
-Cách bảo vệ “use once”:
-File split được commit + hash + chỉ đọc.
-Mọi script training/evaluation phải nhận --split_file và kiểm tra hash.
-Chỉ cho phép 1 lần chạy chính thức trên holdout (hoặc log rõ “holdout run #1”).
-Sources: Không có paper cụ thể nào khớp đúng dataset này. Nguyên tắc lấy từ thực hành ML công nghiệp với rare events + separate acceptance set (tương tự medical imaging / industrial inspection khi có external test).Confidence: High cho “không nên A 20%”. Medium cho “B tốt hơn C”.Điểm có thể sai: Nếu team sẽ chạy hàng trăm thí nghiệm và dễ overfit mạnh đến 5-fold, thì một holdout nhỏ vẫn có giá trị kỷ luật. Nhưng với rare class hiện tại, cái giá quá đắt.Q2. Shared-frame cluster có đủ độc lập không? Phụ thuộc nào khác cần ràng buộc?Position: Shared-frame cluster là đơn vị tối thiểu bắt buộc, nhưng chưa đủ. Cần thêm ràng buộc theo cable (và cân nhắc vị trí vật lý dọc cáp nếu đo được).Reasons:
-Cluster đã xử lý tốt trường hợp 2 defects cùng xuất hiện trong 1 frame.
-Cable 2 khác biệt rõ về độ nét (524 vs 6k–12k) → đây là domain shift thật, không phải noise.
-Defects gần nhau vật lý trên cùng cáp có thể tương quan (cùng nguyên nhân chế tạo / vận hành).
-Pass và side đã được xử lý tốt vì group không bao giờ bị tách.
-Khuyến nghị thực tế:
-Đơn vị gán = cluster.
-Khi stratified, ưu tiên cân bằng cable (đặc biệt không để cable 2 bị dồn vào một vài fold).
-Không cần force stratified theo pass (đã khá đều).
-Sources: Không có nguồn ngoài. Dựa trên số liệu các bạn đã đo (sharpness cable 2, multi-pass visibility).Confidence: High.Điểm có thể sai: Nếu anomaly_id của chuyên gia đã đảm bảo độc lập vật lý khá tốt thì cluster + cable có thể đủ. Nhưng không có bằng chứng mạnh để tin điều đó.Q3. Buffer: giữ hay bỏ? Đơn vị nào?Position: Nên bỏ buffer (hoặc chỉ giữ buffer rất nhỏ theo số ảnh đã extract, không theo original frame index).Reasons:
-Cluster đã đảm bảo không còn shared frame giữa train và eval.
-Buffer ±15 original frames đang không nhất quán (5 ảnh vs 15 ảnh tùy video) và tốn 200–250 training boxes / fold — quá đắt với rare class.
-Within-pass gần trùng đã được xử lý bằng việc không tách group + (sau này) frame thinning.
-Chi phí > lợi ích rõ ràng.
-Nếu vẫn muốn giữ thì dùng ±3 đến ±5 extracted images (không dùng original frame index).Sources: Logic thuần túy từ số liệu redundancy và chi phí các bạn đã đo.Confidence: High.Q4. Clean frames: quy tắc “nearest group” có ổn không?Position: Quy tắc nearest group tạm chấp nhận được, nhưng không tối ưu. Nên chuyển sang contiguous clean segments theo video.Reasons:
-Nearest group có thể gán một đoạn clean dài thành “train” chỉ vì gần một group train, trong khi đoạn đó thực chất là negative độc lập.
-Clean frames là nguồn negative quan trọng để đo false alarm rate.
-Cách tốt hơn: chia mỗi video thành các đoạn clean liên tục (contiguous runs of sach), rồi gán cả đoạn theo quy tắc majority / random có trọng số theo độ dài, hoặc tách riêng một negative pool theo video.
-Confidence: Medium-High.Điểm có thể sai: Nếu hầu hết clean frames nằm xen kẽ rất gần defect thì nearest group không sai nhiều. Cần đo thêm phân bố khoảng cách.Q5. Calibration set: “next fold” có ổn không?Position: “Next fold” (train 3 / cal 1 / eval 1) chấp nhận được nhưng không lý tưởng. Ưu tiên hơn là pooled out-of-fold predictions để chọn threshold.Reasons:
-Với rare class, cắt thêm 1 fold cho calibration làm training set còn ~60% → mất sức mạnh.
-Nested CV đầy đủ quá đắt và phức tạp.
-Cách thực tế tốt: chạy 5-fold, lấy prediction OOF của tất cả folds để chọn confidence threshold (hoặc temperature), rồi report điểm chính trên từng fold (hoặc pooled).
-Confidence: Medium.Q6. Stratification target nào?Position: Ưu tiên cân bằng (group, class) pairs + cable. Không chỉ groups/class.Reasons:
-Welded strand gần như luôn multi-label → cân bằng theo group đơn thuần sẽ làm lệch.
-Cable 2 khác biệt → phải cân bằng cable.
-Phương pháp “best of N random / greedy + penalty” của các bạn là hợp lý với N nhỏ. Iterative stratification cho multi-label cũng tốt nhưng không bắt buộc.
-Confidence: High.Q7. Một split khóa hay repeated k-fold nhiều seed?Position: Khóa một split chính (seed cố định, đã chọn kỹ), đồng thời chạy thêm 2–3 seed khác chỉ để báo cáo độ ổn định (không dùng để chọn model).Reasons:
-Một split duy nhất giúp mọi so sánh model công bằng và dễ tái lập.
-Với ~30–40 groups/fold, variance theo seed là thật → cần đo, nhưng không nên để nhiều seed trở thành cách chọn model (dễ data snooping).
-Confidence: High.Q8. 5 leak checks đã đủ chưa?Position: Gần đủ, nhưng còn thiếu 2 kiểm tra quan trọng.Thiếu:
-Kiểm tra phân bố cable giữa train/eval (không được lệch mạnh).
-Kiểm tra khoảng cách vật lý gần nhất giữa group train và group eval trên cùng video (nếu có metadata vị trí). Nếu không có thì ít nhất kiểm tra xem có group train và eval nằm rất gần nhau về frame index trên cùng video hay không.
-Confidence: High.Q9. Điểm nào dễ làm score lạc quan hoặc không ổn định?Các rủi ro chính:
-Rare class (bent, welded, long scratch) có variance cực cao → dễ chọn model “may mắn” trên 1–2 groups.
-Cable 2 khác biệt → model có thể học được đặc trưng của cable thay vì defect.
-Nếu không thin frame trong pass, model sẽ bị bias bởi near-duplicate.
-Calibration threshold chọn trên tập quá nhỏ sẽ không ổn định.
-Multi-label groups làm cho stratified không hoàn hảo.
-Q10. Kế hoạch 1.5 thiếu / sai gì? Tôi sẽ làm khác gì?Thiếu / cần sửa:
-Bước 1 (label-only) nên thêm đo cable balance và seed-to-seed spread của CI half-width, không chỉ số group.
-Bước 2 (leakage-size check bằng model) rất tốt, nên giữ.
-Nên đo thêm phân bố khoảng cách clean frames trước khi chốt quy tắc gán negative.
-Tôi sẽ làm khác:
-Chạy ngay mô phỏng B (5-fold full) + C (holdout ~10–12%) với nhiều seed.
-Bỏ buffer hoặc chỉ thử ±3–5 extracted images.
-Ưu tiên khóa một split tốt theo B hoặc C nhỏ.
-Thêm kiểm tra cable balance vào leak checks.
-Quyết định cuối dựa trên: (a) số group rare class còn lại cho development, (b) độ ổn định theo seed, (c) chi phí mất dữ liệu.
-Tóm tắt khuyến nghị cuối cùng
-Chính: Option B (5-fold theo cluster, không holdout Hydro).
-Nếu team vẫn muốn giữ “số cuối cùng sạch” → C nhỏ (~10–12%) + 5-fold trên phần còn lại, holdout chỉ report total.
-Bỏ buffer (hoặc rất nhỏ theo extracted image).
-Đơn vị = shared-frame cluster + cân bằng cable.
-Khóa một split chính + đo thêm 2–3 seed để biết độ ổn định.
-Clean frames nên chuyển sang contiguous segment nếu có thể.
-Bạn muốn tôi viết luôn phiên bản quy tắc split chính thức (pseudo-code / checklist) theo hướng B hoặc C không?
+Phản biện khả năng rò rỉ – Đánh giá trước khi khóa splitBáo cáo này là một trong những phân tích rò rỉ kỹ lưỡng nhất tôi từng thấy ở giai dự án công nghiệp nhỏ. 39 mục, phân loại rõ mức bằng chứng (V0–V3), trạng thái CHẶN/LUẬT/MỞ/CHƯA KIỂM, và có mô phỏng định lượng (H4) là điểm mạnh lớn. Tuy nhiên vẫn còn một số chỗ quá rộng, chưa đủ sắc, hoặc ưu tiên chưa đúng trọng số rủi ro. Dưới đây là phản biện thẳng.1. Điểm mạnh (giữ nguyên)
+Mô phỏng H4 là bằng chứng cứng: chia theo ảnh = gần như 100% rò. Chia theo cụm chung khung là mức tối thiểu bắt buộc.
+R01–R04 đã được chặn đúng và đã kiểm (0 vi phạm trên 9 mô phỏng) → đây là nền tảng vững.
+Phân biệt rõ “rò theo nghĩa hẹp” vs “làm điểm lạc quan / không ổn định” là đúng hướng (nhiều team chỉ quan tâm rò hẹp).
+Nhận diện được các rủi ro quy trình nghiêm trọng: R26 (chọn trên fold chấm), R28 (meta-overfitting), R29 (gold vẽ từ nháp), R23 (checkpoint kế thừa).
+2. Các điểm cần phản biện / điều chỉnhA. Trộn lẫn “rò thật” và “nguồn variance”
+
+Một số mục (R09, R10, R11, R12, R13) không phải rò theo định nghĩa “phần chấm biết trước điều không được biết”, mà là nguồn làm điểm không ổn định hoặc lạc quan khi aggregate.
+
+→ Nên tách rõ thành 2 nhóm trong báo cáo cuối:
+Leak (làm điểm cao giả có hệ thống)
+Optimism / Instability sources (làm CI hẹp giả hoặc chọn model may mắn)
+B. R05 (vùng đệm) – đang bị đánh giá quá cao
+
+Các bạn vẫn để R05 ở trạng thái LUẬT và dự định chốt sau Bước 2.
+
+Phản biện: Khi đã chia theo cụm chung khung thì phần lớn lợi ích của buffer đã được cover. Chi phí mất 200–250 box/fold trên rare class là đắt.
+
+Khuyến nghị: Đưa buffer xuống mức “thử nghiệm” (chỉ ±3–5 extracted images), và sẵn sàng bỏ nếu Bước 2 cho thấy chênh lệch không đáng kể so với CI.C. R07 (vết gần nhau vật lý) – quan trọng nhưng khó hành động
+
+Đúng là rủi ro thật, nhưng hiện không có metadata vị trí → gần như không kiểm soát được bằng code.
+
+→ Không nên để nó chặn tiến độ khóa split. Ghi nhận là limitation, báo cáo theo cable là biện pháp giảm thiểu chính.D. R14 (băng dán đánh dấu) – đang bị xếp quá thấp
+
+Đây là shortcut cực mạnh. Nếu dải xanh không che hết băng ở một số ảnh, model chỉ cần học “có băng = có lỗi”.
+
+→ Đây phải là một trong những mục kiểm cao nhất trước khi khóa bất kỳ split nào, không phải chỉ nằm trong EXP-012 chung chung.E. R16 + R17 + R23 – rủi ro thực thi cao hơn lý thuyết
+R16 (tên file LineVue mang anomaly/good) là rò cực dễ xảy ra nếu bất kỳ ai đưa đường dẫn vào prompt hoặc manifest.
+R23 (checkpoint LVL đã train trên nhãn v1.5) là quả bom hẹn giờ. Nếu manifest train của LVL chứa new_inspection_09 hoặc _14 thì Baseline A bị rò ngay từ đầu.
+→ Hai mục này cần được kiểm trước khi dựng gold và trước khi chạy bất kỳ baseline nào.
+F. R29 (gold vẽ bằng cách sửa nháp) – rủi ro triết lý lớn nhất
+
+Đây không phải rò kỹ thuật thông thường, mà là neo vào mô hình. Nếu người gán nhãn nhìn nháp rồi sửa, gold sẽ thiên về cách model “thấy”, dẫn đến điểm cao giả có hệ thống.
+
+→ Cần ghi thành luật cứng trong FID-002: “Gold LineVue phải vẽ mới từ đầu, không được hiện bất kỳ nháp nào của mô hình”.3. Đánh giá mức độ nghiêm trọng thực tế (xếp lại ưu tiên)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mức rủi ro thực tếMã quan trọngLý doCực caoR14, R16, R23, R29Shortcut trực tiếp hoặc rò từ dữ liệu/mô hình kế thừaCaoR01–R05, R20, R21, R26, R28Rò cổ điển hoặc quy trình dễ phạmTrung bìnhR07, R09–R13, R18, R36–R37Làm điểm lạc quan / không ổn định, hoặc khó kiểmThấp hơnR06, R15, R17, R19, R24, R30–R35, R38–R39Hoặc đã có biện pháp giảm thiểu, hoặc tác động nhỏ hơn4. Khuyến nghị hành động trước khi khóa splitPhải làm trước (blocking):
+Kiểm tra dải xanh che băng (R14) trên toàn bộ ảnh Hydro.
+Kiểm tra manifest train của checkpoint LVL vs video gold LineVue (R23).
+Ẩn danh hóa tên file LineVue (R16) – đổi thành mã hash trước khi bất kỳ pipeline nào đụng vào.
+Kiểm tra trùng hash cắt ngang video gold (R21).
+Chốt luật “Gold vẽ mới, không hiện nháp” (R29).
+Làm song song với khóa split:
+EXP-012 tập trung vào: K1–K4 + L07 + L08 + R14 + R36 + kiểm cable balance.
+Quyết định buffer: chỉ thử kích thước nhỏ, sẵn sàng bỏ.
+Có thể trì hoãn:
+R07 (metadata vị trí) – ghi nhận limitation.
+Các mục thuộc FID train / FID-003 (R32, R33, R19…).
+5. Kết luận phản biệnBáo cáo hiện tại đủ tốt để làm việc, nhưng đang hơi “phình” về số lượng mục và chưa phân biệt đủ rõ giữa rò có hệ thống với nguồn variance.Điểm quan trọng nhất cần điều chỉnh ngay:
+Nâng R14, R16, R23, R29 lên mức blocking.
+Hạ kỳ vọng với buffer (R05).
+Tách rõ “Leak” vs “Optimism/Instability” trong phiên bản cuối.
+Nếu các mục blocking trên được xử lý sạch, thì việc khóa split theo cụm chung khung + phân tầng cable là đủ an toàn để tiến hành. Phần còn lại là quản trị quy trình và kỷ luật thí nghiệm (R26–R28), không phải vấn đề của phép chia nữa.Bạn muốn tôi viết lại phiên bản rút gọn “Leak Register v1.1” (chỉ giữ các mục thực sự đáng hành động) không?

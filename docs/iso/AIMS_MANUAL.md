@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.10 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.11 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -30,7 +30,9 @@
 #                   máy tự tính; `pipeline.html` bảng kiểu Jira; mã CT- / PA- / A / N / F0 / cổng thôi dùng. Lệnh của Andy, không cần duyệt lại.
 # v2.10 2026-10-30  Andy Tin #173 (source/20261030_andy_aln_chuan_quan_ly_du_an.md): **§14 chuẩn quản lý dự án** — backlog chuẩn (14.1) · sổ cái + Word (14.2) · bảng dataset (14.3) ·
 #                   nhịp phiên (14.4) · bộ tệp copy sang dự án mới (14.5) · đưa vào khuôn D:\ISO (14.6, chờ Andy). Mẫu: BACKLOG_TEMPLATE.yaml · SO_CAI_TEMPLATE.md. Lệnh của Andy.
-# Trạng thái: **APPROVED v2.10** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.11 2026-10-30  Andy Tin #199 "vậy thì phải sửa tên để khg nhầm" / #200 "consutation request và report consutation" / #201 "ok": §5 + §4 + §12 tên tệp CONS bắt buộc
+#                   `_CONSULTATION_REQUEST_` (phiếu gửi đi) / `_CONSULTATION_REPORT_` (tổng hợp sau tư vấn) ngay sau ngày, khớp dòng `Loại:`; check_docs chặn. CONS-001…010 đổi tên (NAME_MAP). Lệnh của Andy.
+# Trạng thái: **APPROVED v2.11** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -76,7 +78,7 @@ Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần �
 | **Thí nghiệm / đánh giá** (một thư mục) | thư mục `ALN-EXP-NNN_YYYYMMDD_TEN/` (README.md · config.yaml · RUN_INFO.json · results/ · figs/ · report_vX.Y.docx) | **mở thư mục trước khi chạy**, điền kết quả khi xong | mẫu `experiments/EXP_TEMPLATE.md` (§13.1) | `experiments/` (trong git); phần nặng `runs/ALN-EXP-NNN/` ngoài git |
 | **Báo cáo tổng hợp / gửi người khác** | thư mục `ALN-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | khi cần tổng hợp / gửi khách | tóm tắt cho người đọc đó; số trích từ EXP (link) | `docs/records/reports/` |
 | **Quyết định lớn** | `ALN-DEC-NNN_YYYYMMDD_TEN.md` | khi Andy chốt điều đổi phạm vi / kiến trúc / chuẩn | bối cảnh · phương án · quyết định · ai, ngày · hệ quả | `docs/records/decisions/` |
-| **Tư vấn kiểm chéo** (AI khác / dev) | `ALN-CONS-NNN_YYYYMMDD_TEN.md` + thư mục nguyên văn `ALN-CONS-NNN/` | khi cần ý kiến ngoài cho quyết định khó (§12) | mẫu `consultations/CONS_TEMPLATE.md` | `docs/records/consultations/` |
+| **Tư vấn kiểm chéo** (AI khác / dev) | `ALN-CONS-NNN_YYYYMMDD_CONSULTATION_REQUEST_TEN.md` (phiếu gửi đi) / `ALN-CONS-NNN_YYYYMMDD_CONSULTATION_REPORT_TEN.md` (tổng hợp sau tư vấn) + thư mục nguyên văn `ALN-CONS-NNN/` | khi cần ý kiến ngoài cho quyết định khó (§12) | mẫu `consultations/CONS_TEMPLATE.md` | `docs/records/consultations/` |
 | **Thẻ dataset** | `ALN-DS-NNN_YYYYMMDD_TEN.md` | khi đưa một bộ dữ liệu vào dự án | mẫu `datasets/DS_TEMPLATE.md` | `docs/records/datasets/` (dữ liệu ở `data/raw/<tên>/`, ngoài git) |
 | **Tài liệu tham khảo** | `ALN-REF-NNN_YYYYMMDD_TEN.md` (+ thư mục tệp gốc `ALN-REF-NNN/`) | khi Andy `lưu tham khảo` / xử lý inbox | mẫu `references/REF_TEMPLATE.md` | `docs/records/references/` |
 | **Biên bản họp** | `ALN-MOM-YYYYMMDD-NN.md` | sau họp | người dự · nội dung · quyết định · việc (PA / CT / TP) | `docs/records/meetings/` |
@@ -90,6 +92,7 @@ Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần �
 
 ## 5. ĐẶT TÊN, MÃ PHIÊN BẢN, TÊN CŨ / TÊN MỚI
 **Tên tệp:** chữ HOA không dấu cho phần TEN, nối `_`, không dấu cách; ngày `YYYYMMDD` = ngày tạo (không đổi khi sửa). Nguồn đầu vào giữ tên gốc.
+**Tên tệp CONS (Andy Tin #199–#201):** ngay sau ngày bắt buộc ghi loại — `_CONSULTATION_REQUEST_` = phiếu gửi đi (`Loại: PHIẾU YÊU CẦU`) · `_CONSULTATION_REPORT_` = báo cáo tổng hợp sau tư vấn (`Loại: TỔNG HỢP TƯ VẤN`). Vd `ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md` → `ALN-CONS-010_20261030_CONSULTATION_REPORT_CHIA_GOLD_HYDRO.md`. Tên lệch dòng `Loại:` → check_docs báo lỗi.
 **Header bắt buộc** (FID, EXP, RPT, DEC — dòng 2 và 3):
 ```
 ID: ALN-<LOẠI>-NNN | Version: vX.Y | Status: DRAFT / APPROVED / DONE / SUPERSEDED | Date: YYYY-MM-DD
@@ -310,7 +313,7 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 | L7 Cuối phiên (`end` 4d) | Claude **hỏi Andy**: "Phiên này cần cập nhật chi tiết gì vào sổ cái?" — kèm danh sách sự kiện chính của phiên mà Claude định ghi. Andy nêu → ghi theo ý Andy. Andy không nêu / "không" / không trả lời → **Claude tự ghi theo L1–L4**: mỗi sự kiện chính một mục, điểm nổi bật + biểu đồ / hình minh hoạ + chú thích "Cách đọc" + link tham khảo. Sau đó sinh lại `Daily Reports.docx` (Word đang mở → báo Andy đóng rồi chạy lại); `check_docs` 0 vi phạm |
 
 ## 12. TƯ VẤN KIỂM CHÉO (AI khác / dev) — ít hồ sơ, kiểm chéo thật
-**Hình thức:** mỗi lượt = **1 tệp chính** `docs/records/consultations/ALN-CONS-NNN_YYYYMMDD_TEN.md` (mẫu `CONS_TEMPLATE.md`) + **1 thư mục nguyên văn**
+**Hình thức:** mỗi lượt = **1 tệp chính** `docs/records/consultations/ALN-CONS-NNN_YYYYMMDD_CONSULTATION_REQUEST_TEN.md` (mẫu `CONS_TEMPLATE.md`) hoặc `…_CONSULTATION_REPORT_TEN.md` (mẫu `CONS_TONG_HOP_TEMPLATE.md`) — §5 + **1 thư mục nguyên văn**
 `ALN-CONS-NNN/` (`gpt.md`, `grok.md`, `copilot.md`, `dev_<tên>.md` — dán y nguyên, không sửa).
 | Luật | Nội dung |
 |---|---|

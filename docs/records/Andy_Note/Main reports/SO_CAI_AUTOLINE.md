@@ -87,7 +87,7 @@ Hình: [figs/SC-20261030-05_BO_HOLDOUT_HYDRO/](figs/SC-20261030-05_BO_HOLDOUT_HY
 
 **Hình**
 
-> **Hình — Holdout 20 % lấy mất quá nhiều nhóm ở lớp hiếm** (EXP-010, V0). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp khi dùng 5-fold (phương án B, đã chọn); cột đỏ = số nhóm rơi vào holdout 20 % nếu giữ (phương án A, đã bỏ). 6 / 7 lớp cột đỏ dưới vạch 10 → không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md).
+> **Hình — Holdout 20 % lấy mất quá nhiều nhóm ở lớp hiếm** (EXP-010, V0). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp khi dùng 5-fold (phương án B, đã chọn); cột đỏ = số nhóm rơi vào holdout 20 % nếu giữ (phương án A, đã bỏ). 6 / 7 lớp cột đỏ dưới vạch 10 → không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md).
 
 ![SC-20261030-05](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png)
 
@@ -174,7 +174,7 @@ Số của H4: [H4_leak_sim.json](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG
 ### SC-20261030-01 — Chia gold Hydro: phiếu tư vấn CONS-009, 3 trả lời, bảng Excel chia theo mục đích (Tin #151–#156)
 Hình: [figs/SC-20261030-01_CHIA_GOLD_TU_VAN/](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/)
 **Làm gì**
-- Andy: "split dataset is the most important for autoline". Viết phiếu [ALN-CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md) (§1 tiếng Anh, Q1–Q10, phương án A / B / C / D).
+- Andy: "split dataset is the most important for autoline". Viết phiếu [ALN-CONS-009](../../consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md) (§1 tiếng Anh, Q1–Q10, phương án A / B / C / D).
 - Copilot, Grok và GPT trả lời (nguyên văn đang ở `Andy_Note/COPILOT.md`, `GROK.md`, `GPT.md`). Claude đánh giá từng bên và so sánh 3 nguồn trong chat.
 - Bảng Excel chia dữ liệu theo mục đích, 9 sheet (RPT-003 v0.3).
 
@@ -186,7 +186,7 @@ Hình: [figs/SC-20261030-01_CHIA_GOLD_TU_VAN/](figs/SC-20261030-01_CHIA_GOLD_TU_
 
 **Hình**
 
-> **Hình — Vì sao 3 / 3 tư vấn phản đối holdout 20 %** (EXP-010 `split_sensitivity.json`, V0 — `scripts/so_cai_aln_figs.py`). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp nếu chia B (5-fold, mỗi nhóm chấm 1 lần); cột đỏ = số nhóm rơi vào holdout 20 % (A). 6 / 7 lớp chỉ còn 3–7 nhóm, dưới vạch đỏ 10 → phía holdout không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md) · [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md).
+> **Hình — Vì sao 3 / 3 tư vấn phản đối holdout 20 %** (EXP-010 `split_sensitivity.json`, V0 — `scripts/so_cai_aln_figs.py`). **Cách đọc:** cột xanh = số nhóm được chấm theo lớp nếu chia B (5-fold, mỗi nhóm chấm 1 lần); cột đỏ = số nhóm rơi vào holdout 20 % (A). 6 / 7 lớp chỉ còn 3–7 nhóm, dưới vạch đỏ 10 → phía holdout không kết luận được theo lớp. Chi tiết: [CONS-009](../../consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md) · [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md).
 
 ![SC-20261030-01](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/holdout_vs_kfold_theo_lop.png)
 

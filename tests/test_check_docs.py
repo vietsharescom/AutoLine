@@ -74,15 +74,18 @@ def test_consultation_rules(tmp_path):
     head = "ID: ALN-CONS-001 | Version: v1.0 | Status: DONE | Date: 2026-10-12"
     (c / "ALN-CONS-001_20261012_GATE.md").write_text(f"# t\n{head}\n## 1. Câu hỏi\n## 2. Bảng đối chiếu\n", encoding="utf-8")
     errs = " | ".join(_finish(r))
+    assert "_CONSULTATION_REQUEST_" in errs                                              # ten thieu loai
+    (c / "ALN-CONS-001_20261012_GATE.md").rename(c / "ALN-CONS-001_20261012_CONSULTATION_REPORT_GATE.md")
+    errs = " | ".join(_finish(r))
     assert "## 3. Kết luận" in errs and "thieu thu muc nguyen van" in errs              # thieu muc + DONE khong nguyen van
-    (c / "ALN-CONS-001_20261012_GATE.md").write_text(
+    (c / "ALN-CONS-001_20261012_CONSULTATION_REPORT_GATE.md").write_text(
         f"# t\n{head}\n## 1. Câu hỏi\n## 2. Bảng đối chiếu\n## 3. Kết luận\n## 4. Không nhận\n", encoding="utf-8")
     (c / "ALN-CONS-001").mkdir()
     (c / "ALN-CONS-001" / "gpt.md").write_text("nguyên văn", encoding="utf-8")
     assert _finish(r) == []
     # QĐ 20: tu CONS-005 phai ghi Loai; phieu yeu cau du 6 muc con; bao cao tong hop du 6 muc
     head5 = "ID: ALN-CONS-005 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29"
-    f5 = c / "ALN-CONS-005_20261029_SPLIT.md"
+    f5 = c / "ALN-CONS-005_20261029_CONSULTATION_REQUEST_SPLIT.md"
     f5.write_text(f"# t\n{head5}\n## 1. Câu hỏi\n- Q1 x\n", encoding="utf-8")
     assert "thieu dong 'Loại" in " | ".join(_finish(r))
     f5.write_text(f"# t\n{head5}\nLoại: PHIẾU YÊU CẦU\n## 1. Phiếu yêu cầu tư vấn\n- Q1 x\n", encoding="utf-8")
@@ -92,12 +95,22 @@ def test_consultation_rules(tmp_path):
            "### 1.4 Hướng chúng tôi đề xuất\n### 1.5 Kế hoạch thử nghiệm\n### 1.6 Câu hỏi\n- Q1 x\n")
     f5.write_text(f"# t\n{head5}\nLoại: PHIẾU YÊU CẦU\n{req}", encoding="utf-8")
     assert _finish(r) == []
-    f6 = c / "ALN-CONS-006_20261029_SPLIT_TONG_HOP.md"
+    f6 = c / "ALN-CONS-006_20261029_CONSULTATION_REQUEST_SPLIT.md"
     head6 = "ID: ALN-CONS-006 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29"
     f6.write_text(f"# t\n{head6}\nLoại: TỔNG HỢP TƯ VẤN\n## 1. Nguồn tư vấn\n", encoding="utf-8")
-    assert "## 4. Phương án tốt nhất" in " | ".join(_finish(r))
+    errs = " | ".join(_finish(r))
+    assert "## 4. Phương án tốt nhất" in errs and "ten ghi REQUEST" in errs              # ten lech Loai
+    f6 = f6.rename(c / "ALN-CONS-006_20261029_CONSULTATION_REPORT_SPLIT.md")
     f6.write_text(f"# t\n{head6}\nLoại: TỔNG HỢP TƯ VẤN\n## 1. Nguồn tư vấn\n## 2. Phân tích từng báo cáo\n## 3. So sánh\n"
                   "## 4. Phương án tốt nhất\n## 5. Không nhận\n## 6. Việc tiếp theo\n", encoding="utf-8")
+    assert _finish(r) == []
+    # tong hop DONE: nguyen van o thu muc cua phieu, khai o dong "Nguồn tư vấn:"
+    secs = "## 1. Nguồn tư vấn\n## 2. Phân tích từng báo cáo\n## 3. So sánh\n## 4. Phương án tốt nhất\n## 5. Không nhận\n## 6. Việc tiếp theo\n"
+    f7 = c / "ALN-CONS-007_20261029_CONSULTATION_REPORT_SPLIT.md"
+    head7 = "ID: ALN-CONS-007 | Version: v1.0 | Status: DONE | Date: 2026-10-29"
+    f7.write_text(f"# t\n{head7}\nLoại: TỔNG HỢP TƯ VẤN\n{secs}", encoding="utf-8")
+    assert "thieu thu muc nguyen van ALN-CONS-007/" in " | ".join(_finish(r))
+    f7.write_text(f"# t\n{head7}\nLoại: TỔNG HỢP TƯ VẤN\nNguồn tư vấn: GPT — nguyên văn ở `ALN-CONS-001/`\n{secs}", encoding="utf-8")
     assert _finish(r) == []
 
 

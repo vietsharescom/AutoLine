@@ -82,7 +82,7 @@ Chúng tôi muốn chốt **một thước đo (measurement standard)** cho toà
 ## 2. Đã gửi cho ai · trả lời ở đâu
 | Gửi cho | Ngày | Báo cáo tổng hợp trả lời (ALN-CONS-…, mẫu CONS_TONG_HOP_TEMPLATE.md) |
 |---|---|---|
-| GPT | 2026-10-29 | [ALN-CONS-007](ALN-CONS-007_20261029_TONG_HOP_MOT_THUOC_DO.md) |
+| GPT | 2026-10-29 | [ALN-CONS-007](ALN-CONS-007_20261029_CONSULTATION_REPORT_MOT_THUOC_DO.md) |
 
 ## 3. Lịch sử
 | Version | Date | Thay đổi |

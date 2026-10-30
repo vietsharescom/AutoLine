@@ -72,5 +72,5 @@ Andy tin #114–#115: "trường hợp 2: bỏ vì không có thông tin mới �
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v0.2 APPROVED | 2026-10-29 | **Andy duyệt** (tin #118, qua [ALN-CONS-004](../../docs/records/consultations/ALN-CONS-004_20261029_PILOT_GROK_GPT_GROUP_EDA.md) v0.3 §4). Kế hoạch + tiêu chí T1–T6 chốt, không sửa sau |
+| v0.2 APPROVED | 2026-10-29 | **Andy duyệt** (tin #118, qua [ALN-CONS-004](../../docs/records/consultations/ALN-CONS-004_20261029_CONSULTATION_REPORT_PILOT_GROK_GPT_GROUP_EDA.md) v0.3 §4). Kế hoạch + tiêu chí T1–T6 chốt, không sửa sau |
 | v0.1 | 2026-10-29 | Kế hoạch (Andy tin #114–#115 "vì sao không thử"): thử khả thi đo dịch chuyển dọc cáp LineVue bằng che phần đứng yên + tương quan pha; đối chứng Hydro; tiêu chí T1–T6 |

@@ -1,295 +1,342 @@
-Đánh giá tổng thể: FID-007 khá tốt (8.5–9/10), đủ chặt để khóa ontology trước khi ALN-031 bắt đầu, nhưng vẫn còn 3 điểm tôi sẽ sửa trước khi APPROVED.
-
-Điểm mạnh
-1. Chốt đúng vấn đề CA-067
-
-Tôi hoàn toàn đồng ý với tư tưởng:
+Đây là một bản phân tích rò rỉ (leakage analysis) rất mạnh. Nếu tôi review ở mức nghiên cứu, tôi cho khoảng 9/10. Điểm mạnh nhất là lần đầu tiên AutoLine đã chuyển từ:
 
 Plain Text
-Class first
-Annotation later
+"đừng để train và test trùng ảnh"
 
-Thay vì:
-
-Plain Text
-Vẽ trước
-Đổi ontology sau
-
-CA-067 đã chứng minh chuyện này cực đắt.
-
-Nên:
+sang:
 
 Plain Text
-FID-007 APPROVED
-↓
-ALN-031
+"liệt kê toàn bộ cơ chế có thể làm điểm số lạc quan giả"
 
-là đúng.
+Tuy nhiên tôi thấy có 3 nhóm cần phân biệt rõ hơn.
 
-2. Một nguồn chân lý (single source of truth)
+1. Nên tách thành 3 cấp độ rủi ro
 
-Rất thích phần:
+Hiện bảng đang trộn:
 
 Plain Text
-configs/projects/autoline.project.yaml
+Leak thật
+Bias
+Instability
+
+vào một chỗ.
+
+Tôi sẽ tách:
+
+A. True Leakage
+
+Ví dụ:
+
+Plain Text
+R01 R02 R03 R04
+R20 R21
+R26 R27
+R31
+R32
+R33
+
+Những cái này nếu xảy ra thì:
+
+Plain Text
+điểm chắc chắn cao giả
+B. Near-Leakage / Information Bleed
+
+Ví dụ:
+
+Plain Text
+R05 buffer
+R07 vị trí gần nhau
+R08 near duplicate
+R17 filename metadata
+
+Không nhất thiết là leak.
+
+Nhưng có thể làm:
+
+Plain Text
+score lạc quan
+C. Instability / Statistical weakness
+
+Ví dụ:
+
+Plain Text
+R09
+R10
+R11
+R12
+R13
+R38
+R39
+
+Đây không phải leak.
+
+Đây là:
+
+Plain Text
+uncertainty
+
+Tôi sẽ tách riêng.
+
+2. Quan trọng nhất hiện nay
+
+Tôi nghĩ top 5 rủi ro thực sự của AutoLine là:
+
+R04
+
+Shared-frame leakage
+
+Đã chứng minh bằng dữ liệu:
+
+Plain Text
+511 images
+chứa nhiều anomaly groups
+
+(V0)
+
+Đây là lý do ra đời:
+
+Plain Text
+shared-frame cluster
+
+Tôi đánh giá:
+
+Plain Text
+R04 = #1
+R05
+
+Buffer leakage
+
+Đã có số:
+
+Plain Text
+22.5%
  
-classes:
 
-là nguồn duy nhất.
+evaluation images còn hàng xóm trong train.
 
-Tức là:
+Đây là rủi ro lớn nhất chưa đóng.
 
-Plain Text
-CVAT
-Evaluation
-Training
-Reports
+R16
 
-đều đọc cùng một cấu hình.
+Folder-name leakage
 
-Đây là hướng đúng.
+Tôi rất thích việc đưa mục này vào.
 
-3. Không tạo lớp AutoLine riêng
-
-Giữ:
+Ví dụ:
 
 Plain Text
-broken strand
-welded strand
-bent strand
-long scratch
-crushed
-spaced strand
-deposit
+anomaly/
+good/
 
-đúng Hydro.
+hoặc:
+
+Plain Text
+val_anomaly_...
+
+là leakage thật đối với:
+
+Plain Text
+VLM
+prompt
+LLM
+
+Nhiều người bỏ sót.
+
+R20
+
+Gold video contamination
+
+Tôi xem đây là:
+
+Plain Text
+ship stopper
+
+Nếu:
+
+Plain Text
+gold video
+
+lọt vào train thì mọi thứ vô nghĩa.
+
+R29
+
+Gold-from-prediction bias
+
+Rất nhiều dự án annotation mắc lỗi này.
+
+Tôi hoàn toàn đồng ý giữ mục này.
+
+3. Shared-frame Cluster cần thêm hình minh họa
+
+Hiện tại người đọc rất khó hiểu:
+
+Plain Text
+114 clusters
+
+vì sao lại quan trọng.
+
+Tôi sẽ thêm:
+
+Plain Text
+Frame 950
+ 
+Group A
+Group B
+
+↓
+
+Plain Text
+A --share frame-- B
+
+↓
+
+Plain Text
+Cluster 17
+
+Một hình như vậy sẽ giúp giải thích toàn bộ R04.
+
+4. R07 cần ưu tiên cao hơn
+
+Hiện đang:
+
+Plain Text
+CHƯA KIỂM
 
 Tôi đồng ý.
 
-Việc tạo:
+Nhưng tôi nghĩ đây là rủi ro lớn nhất còn chưa đo.
+
+Nếu có metadata vị trí:
 
 Plain Text
-overheating
-other
-surface_dirt
-...
-
-ở giai đoạn này chỉ làm tăng ambiguity.
-
-4. Tách lớp và mức
-
-Tôi đánh giá đây là quyết định đúng nhất của tài liệu.
-
-Plain Text
-Train:
-class only
- 
-Keep metadata:
-severity
-
-Vì Hydro đã cho thấy:
-
-Plain Text
-severity
-
-rất không ổn định giữa các pass và frame.
-
-Điểm cần chỉnh
-1. V2 "ngoài 7 lớp = không vẽ"
-
-Tôi sẽ sửa câu chữ.
-
-Hiện tại:
-
-Plain Text
-Ảnh chỉ có mold
-→ không lỗi
-
-có thể bị hiểu sai.
-
-Tôi sẽ đổi thành:
-
-Plain Text
-Không phải đối tượng mục tiêu của AutoLine.
-Không được gán nhãn.
-Không được dùng làm positive sample.
-
-Không nên viết:
-
-Plain Text
-không lỗi
-
-vì về mặt kỹ thuật:
-
-Plain Text
-mold
-corrosion
-discoloration
-
-vẫn có thể là hiện tượng thật.
-
-Chỉ là:
-
-Plain Text
-ngoài phạm vi ontology.
-2. V5 "mức theo ảnh đó"
-
-Đúng.
-
-Nhưng nên ghi thêm:
-
-Plain Text
-Severity là thuộc tính frame-level.
-Không suy diễn severity của toàn defect/group.
-
-Bởi EXP-010 đã chứng minh:
-
-Plain Text
-A01
-A02
-A03
-
-cùng anomaly group có thể nhìn rất khác nhau.
-
-Nếu không ghi rõ thì sau này người dùng sẽ nhầm:
-
-Plain Text
-group severity
-
-với:
-
-Plain Text
-frame severity.
- 
-3. Thiếu quy tắc multi-box overlap
-
-Hiện có:
-
-Plain Text
-Một box = một lớp.
-
-Tốt.
-
-Nhưng tôi chưa thấy:
-
-Trường hợp
-Plain Text
-broken strand
-
-nằm ngay trong:
-
-Plain Text
-spaced strand
-
-Hydro có nhiều anomaly group đa nhãn.
-
-Tôi sẽ thêm một dòng:
-
-Plain Text
-Các box khác lớp được phép chồng lấn.
-Không ép gộp thành một box.
-
-Nếu không sau này annotator sẽ tự xử theo cảm tính.
-
-Điều tôi đặc biệt thích
-48 exemplar images
-
-Mục 3.5.
-
-Tôi nghĩ đây là ROI cao nhất trong toàn FID.
-
-Với một annotator:
-
-Plain Text
-Andy
+distance_along_cable
 
 thì:
 
 Plain Text
-3 ví dụ/lớp/mức
+Group A
+Group B
 
-có giá trị hơn rất nhiều so với:
+không share frame nhưng chỉ cách nhau vài cm dọc cáp.
 
-Plain Text
-định nghĩa bằng chữ.
+Điều này gần với thực tế hơn nhiều so với cluster.
 
-Tôi sẽ làm cái này trước cả CVAT.
-
-Rủi ro tôi còn thấy
-Welded strand
-
-Từ EXP-010:
+Tôi sẽ đẩy:
 
 Plain Text
-17 groups
+R07
 
-và:
+lên đầu EXP-012.
 
-Plain Text
-15 multi-class groups
+5. R14 (green tape) rất đáng lo
 
-Nghĩa là welded gần như không bao giờ đứng riêng.
+Đây là điểm mà nhiều benchmark công nghiệp mắc phải.
 
-Đây là lớp dễ bị gán sai nhất.
-
-Tôi sẽ đưa nó vào:
+Nếu tồn tại:
 
 Plain Text
-High Review Priority Class
+green tape
 
-trong guideline.
-
-Tôi sẽ thêm 2 tiêu chí đạt
-T6
-Plain Text
-48 exemplar crops generated
-and reviewed
-T7
-
-Một bài kiểm tra nhỏ:
+tương quan hoàn toàn với:
 
 Plain Text
-20 random Hydro boxes
+defect
 
-Andy đọc guideline.
-
-So với:
+thì model có thể học:
 
 Plain Text
-Hydro original labels
+tape detector
 
-Đo:
+chứ không học defect.
+
+Tôi đồng ý đây phải là mục ưu tiên kiểm.
+
+6. Tôi sẽ bổ sung một leak mới
+R40 — Class Card Leakage
+
+Sau khi có:
 
 Plain Text
-Agreement %
- 
+48 exemplar crops
 
-Không cần cao.
+(FID-007)
 
-Chỉ để phát hiện:
+cần kiểm:
 
 Plain Text
-Hiểu sai định nghĩa lớp.
+Exemplar crops
+∩
+Evaluation groups
+= ?
 
-trước khi bắt đầu ALN-031.
+Nếu exemplar được lấy từ:
+
+Plain Text
+gold/evaluation groups
+
+thì prompt hoặc human guideline đã nhìn thấy tập chấm.
+
+Đây gần với R30 nhưng nên ghi riêng.
+
+7. Đánh giá danh sách kiểm
+
+Tôi nghĩ:
+
+Đã CHẶN thật
+Plain Text
+R01
+R02
+R03
+R04
+R25
+
+Đồng ý.
+
+Đã có LUẬT nhưng cần code gấp
+Plain Text
+R05
+R20
+R26
+R27
+R31
+
+Nếu là tôi, đây là nhóm ưu tiên cao nhất.
+
+MỞ đáng làm trước ALN-028
+
+Tôi hoàn toàn đồng ý với:
+
+Plain Text
+R07
+R08
+R14
+R36
+R37
+
+là gói EXP-012.
 
 Kết luận
 
-Tôi sẽ:
+Nếu phải xếp hạng theo mức ảnh hưởng tới "điểm cao giả", tôi sẽ ưu tiên:
 
 Plain Text
-APPROVE FID-007
+#1 R04 Shared-frame leakage
+#2 R05 Neighbor leakage (buffer)
+#3 R20 Gold-video contamination
+#4 R16 Folder/path leakage
+#5 R14 Green-tape shortcut
+#6 R07 Physical-neighbor dependency
+ 
 
-sau khi thêm:
+Và theo tôi, tài liệu này đã trả lời khá thuyết phục câu hỏi:
 
-Làm rõ V2 (ngoài ontology ≠ không lỗi).
-Ghi severity là frame-level.
-Cho phép box khác lớp chồng lấn.
-Bắt buộc tạo bộ 48 exemplar images.
+"Tại sao AutoLine không thể dùng 70/15/15 random split như dataset thông thường?"
 
-Nếu sửa bốn điểm đó, tôi đánh giá:
+Bởi vì EXP-010 đã chứng minh rằng dữ liệu Hydro không gồm 4.798 mẫu độc lập mà gồm:
 
 Plain Text
-FID-007 = 9.5/10
+193 anomaly groups
+↓
+114 shared-frame clusters
 
-và đủ tốt để khóa ontology trước khi Andy bắt đầu vẽ dataset LineVue.
+với nhiều tầng phụ thuộc (frame, pass, side, cable, neighboring position), nên split phải được thiết kế quanh các đơn vị phụ thuộc đó thay vì quanh ảnh đơn lẻ.

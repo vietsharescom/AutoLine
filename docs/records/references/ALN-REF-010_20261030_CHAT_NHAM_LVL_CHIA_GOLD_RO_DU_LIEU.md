@@ -11,7 +11,7 @@ Dự án: AutoLine (project_id: autoline)
 - §2 của tệp có 6 đề nghị a–f (Andy chưa quyết; mục (a) phân tầng theo mức cần Andy quyết).
 
 ## 2. Dùng cho
-FID-001 (chia gold Hydro) · [ALN-CONS-009](../consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md) · EXP-000 (điểm lạ bước khung) · EXP-010 (`group_summary.csv`: tên cột) · FID-000 (chấm theo lớp) · CT-018 (vùng đệm).
+FID-001 (chia gold Hydro) · [ALN-CONS-009](../consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md) · EXP-000 (điểm lạ bước khung) · EXP-010 (`group_summary.csv`: tên cột) · FID-000 (chấm theo lớp) · CT-018 (vùng đệm).
 
 ## 3. Nội dung (tệp gốc trong ALN-REF-010/, chép nguyên byte 2026-10-30)
 | Tệp (trong thư mục REF) | Nguồn LVL (`D:\LineVue_Label\…`) | sha256 | Bytes |

@@ -1,401 +1,465 @@
-Đánh giá FID bộ lớp AutoLine
+Tôi đánh giá báo cáo này đã đạt mức một risk register có thể dùng để thiết kế kiểm soát rò rỉ cho AutoLine, không còn chỉ là danh sách các khả năng chung chung. Điểm mạnh nhất là bạn đã phân biệt được ba vấn đề thường bị trộn lẫn:
+1. Leakage thực sự: phần chấm có thông tin hoặc vật thể đã xuất hiện trong train.
+2. Optimism / instability: điểm cao hoặc biến động do điều kiện thu thập, mất cân bằng, hoặc cách lấy mẫu.
+3. Label uncertainty: dữ liệu chấm không đủ chắc để kết luận mô hình đúng hay sai.
+Tuy nhiên, tôi chưa khuyến nghị khóa ALN-028 ngay dựa trên báo cáo hiện tại. Có một số điểm cần chỉnh, trong đó có hai vấn đề về trạng thái kiểm soát và thứ tự ưu tiên.
 1. Kết luận tổng thể
-Chưa nên APPROVE để code ngay
-Tôi đánh giá bản FID này đúng hướng và có nền tảng tốt, đặc biệt ở quyết định khóa bộ 7 lớp Hydro trước khi Andy bắt đầu vẽ LineVue. Nó xử lý đúng bài học CA-067: taxonomy, cách vẽ và nguồn cấu hình phải thống nhất trước annotation, không để đến khi train mới phát hiện nhãn không tương thích.
+Đạt về phạm vi phân tích
+ Chưa đủ điều kiện khóa split
 
-Tuy nhiên, hiện có một số điểm cần sửa trước khi đóng FID. Rủi ro lớn nhất không nằm ở việc thiếu test code, mà nằm ở ranh giới giữa taxonomy Hydro, quy tắc áp dụng trên ảnh LineVue và ngữ nghĩa của nhãn mức. Nếu ba phần này chưa được định nghĩa đủ chặt, một file YAML hoàn hảo vẫn có thể tạo ra một bộ dữ liệu không nhất quán.
+Hạng mục	Đánh giá
+Bao phủ nguồn rò	Tốt, 39 cơ chế đã được nhận diện
+Bằng chứng thực nghiệm	Mạnh nhất ở R01–R08, đặc biệt H4
+Phân biệt leak và optimism	Đúng hướng
+Phân biệt luật và code	Đã nhận ra, nhưng trạng thái còn một số chỗ chưa nhất quán
+Kiểm soát Hydro split	Chưa hoàn tất do R05, R07, R08, R14, R36, R37
+Kiểm soát LineVue gold	Chưa đủ để chạy Baseline A
+Kiểm soát pipeline	Chưa đủ vì R29–R34 chưa được chuyển thành yêu cầu có thể kiểm tra
 
-Tôi đề xuất trạng thái:
-- APPROVE WITH CONDITIONS cho kiến trúc và hướng thiết kế.
-- Chưa APPROVE triển khai ALN-043 cho đến khi xử lý các điều kiện P0 bên dưới.
-- Chưa cho Andy vẽ ALN-031 trước khi có xác nhận và một vòng kiểm tra khả năng áp dụng quy tắc trên ảnh LineVue thực tế.
+Điểm tôi muốn nhấn mạnh:
 
-2. Những điểm thiết kế tốt cần giữ nguyên
-Thành phần	Đánh giá	Lý do
-Chốt đúng 7 lớp Hydro	Tốt	Giữ taxonomy nhất quán giữa annotation, train và evaluation
-Không thêm other	Tốt, có điều kiện	Tránh làm thay đổi taxonomy; nhưng cần định nghĩa rõ cách xử lý vật thể không thuộc 7 lớp
-Không train theo mức	Tốt	Phù hợp quyết định SRS-DATA-003; mức là metadata, không phải class
-Một box = một lớp	Tốt	Tránh một box mang nhiều class không rõ ngữ nghĩa
-Box theo phần lỗi nhìn thấy	Đúng hướng	Giảm việc box bao cả đoạn cáp
-Một nguồn classes duy nhất	Rất tốt	Giảm drift giữa CVAT, train và evaluation
-Sinh cấu hình CVAT bằng code	Rất tốt	Tránh sai khác do cấu hình thủ công
-Test taxonomy và mức	Cần thiết	Phát hiện thay đổi không được phép
-Bảng ảnh mẫu từ Hydro	Rất nên làm	Giảm bất đồng giữa người vẽ và quy tắc bằng chữ
+Chia theo cụm chung khung là điều kiện cần, không phải điều kiện đủ để tuyên bố dữ liệu đã sạch rò rỉ.
 
-Có một nguyên tắc nên được ghi rõ ngay trong FID:
-Taxonomy, annotation policy và evaluation policy là ba lớp khác nhau. Chúng phải tương thích, nhưng không được nhập làm một.
+H4 chứng minh được một điều rất quan trọng: chia ngẫu nhiên theo ảnh là không hợp lệ trong dữ liệu này. Nhưng H4 chưa chứng minh được rằng phương án chia theo cụm đã loại bỏ mọi dạng phụ thuộc giữa train và phần chấm.
 
-Ví dụ: taxonomy có 7 lớp; annotation policy quyết định vẽ gì trên ảnh LineVue; evaluation policy quyết định box nào được xem là TP/FP/FN. Việc cùng dùng một danh sách lớp không tự động giải quyết được hai chính sách còn lại.
+2. Những điểm cần sửa trước khi đưa báo cáo thành căn cứ quyết định
+P0. Ranh giới giữa CHẶN và LUẬT chưa nhất quán
+Đây là vấn đề quản trị bằng chứng quan trọng nhất.
 
-3. Các vấn đề cần sửa trước khi APPROVE
-P0-1 — Chưa đủ cơ sở để khẳng định định nghĩa mức Hydro có thể áp dụng trực tiếp trên LineVue
-Đây là điểm quan trọng nhất.
+Bạn định nghĩa:
+- CHẶN = luật đã chốt và đã kiểm.
+- LUẬT = đã chốt, chưa có code.
+Nhưng R25 được ghi:
+CHẶN (luật)
 
-FID đang lấy bảng S1 làm chuẩn và yêu cầu Andy gán mức trên ảnh LineVue theo bề rộng một sợi. Nhưng hai nguồn ảnh có đặc điểm khác nhau:
-- Hydro: bề rộng sợi đo được khoảng 33 px ở median.
-- LineVue: ước lượng trước đó khoảng 72–78 px.
-- Hình học, góc nhìn, độ phân giải và cách thể hiện lỗi có thể khác nhau.
-Dùng tỷ lệ theo bề rộng sợi thay vì ngưỡng pixel tuyệt đối là quyết định hợp lý. Nhưng điều đó chưa chứng minh rằng các ranh giới mức vẫn có thể được Andy áp dụng ổn định trên LineVue.
+Trong khi bằng chứng của R25 là QĐ 10 / SRS-CS-002 cấm dùng nhãn LineVue v1.5. Điều này chứng minh đã có quyết định chính sách, không tự động chứng minh code đã ngăn được việc sử dụng nhãn đó.
+
+Tương tự, R01–R04 cần tách rõ ba tầng:
+Tầng	Điều có thể kết luận
+Quy tắc thiết kế	Không chia cùng vết / cụm sang nhiều fold
+Mô phỏng	9 mô phỏng không vi phạm theo các kiểm tra đã chạy
+Enforcement	Code thực tế từ chối split sai và kiểm tra lại trên manifest chính thức
+
+Nếu chưa có enforcement ở tầng thứ ba, không nên để người đọc hiểu rằng pipeline đã chặn rò.
+
+Đề nghị đổi hệ thống trạng thái thành bốn trạng thái rõ hơn:
+- DECIDED: đã có quyết định.
+- SIMULATED: đã kiểm bằng mô phỏng.
+- ENFORCED: đã có code ngăn vi phạm.
+- VERIFIED_ON_MANIFEST: đã chạy kiểm trên manifest chính thức.
+Có thể giữ các từ CHẶN / LUẬT / MỞ trong tài liệu tiếng Việt, nhưng cần thêm trường implementation_status để không nhầm chính sách với năng lực thực tế của code.
+
+R25 nên là DECIDED, chỉ chuyển ENFORCED khi pipeline thực sự từ chối nhãn bị cấm.
+P0. R05 phải là điều kiện khóa split, không chỉ là một mục sẽ làm sau
+H4 cho thấy:
+- Chia theo cụm: 0% ảnh chấm có vết đã thấy trong train.
+- Nhưng 22,5% ảnh chấm vẫn có khung kề trong train.
+R05 là phần còn lại cần xử lý.
+
+Báo cáo viết:
+Vùng đệm theo thời gian (QĐ 26 (3)); cỡ chốt sau Bước 2.
+
+Đây là cách tiếp cận đúng. Nhưng nếu cỡ vùng đệm chưa được chốt thì chưa thể khóa phép chia cuối cùng.
+
+Tôi đề nghị ALN-028 phải nhận một split specification có đủ:
+1. Đơn vị chia: shared-frame cluster.
+2. Quy tắc gom các anomaly cùng ảnh và hai mặt A/B.
+3. Quy tắc vùng đệm.
+4. Quy tắc gán khung sạch.
+5. Quy tắc xử lý ảnh trùng và gần trùng.
+6. Seed và thuật toán tạo fold.
+7. Manifest đầu ra có hash.
+8. Bộ kiểm tra xác nhận không có vi phạm.
+Một điểm kỹ thuật quan trọng: vùng đệm phải tính theo thời gian hoặc khoảng cách khung hình đã chuẩn hóa trong từng video, không lấy một số thứ tự frame chung rồi áp dụng tùy tiện cho tất cả video.
+
+Hai video 30 fps và các video có tốc độ lấy mẫu khác nhau không thể dùng cùng một ngưỡng số frame mà mặc nhiên xem là cùng một khoảng thời gian.
+
+Đồng thời, 22,5% là tỷ lệ ảnh chấm có ảnh kề trong train theo định nghĩa H4. Nó không chứng minh rằng 22,5% ảnh đó chắc chắn bị leak. EXP-012 cần đo riêng:
+- Bao nhiêu cặp nằm trong buffer theo từng ngưỡng.
+- Bao nhiêu ảnh train bị loại.
+- Bao nhiêu ảnh chấm bị ảnh hưởng.
+- Bao nhiêu group / class / pass bị mất đại diện.
+- Kết quả có ổn định khi thay đổi ngưỡng hay không.
+Không nên chọn buffer chỉ vì nó làm tỷ lệ rò giảm mạnh nhất. Phải nhìn cả chi phí mất dữ liệu.
+P0. R06: đếm theo nhóm không giải quyết được mật độ mẫu train
+Bạn đã phát hiện hai video 30 fps (C01_A03, C01_B03) có mật độ khung cao hơn các video khác.
+
+Câu:
+Đếm / chấm theo nhóm, không theo box.
+
+là đúng cho một phần của vấn đề, nhưng chưa giải quyết hết.
+
+Có hai vấn đề riêng:
+
+Vấn đề A — metric bị chi phối bởi nhóm lớn
+
+Được giảm thiểu bằng cách chấm ở cấp group, hoặc macro-average theo group.
+
+Vấn đề B — model training bị chi phối bởi nhóm có nhiều frame gần trùng
+
+Chấm theo group không làm mất ảnh hưởng này. Một group có nhiều frame vẫn có thể đóng góp nhiều gradient hơn, khiến mô hình học quá nhiều từ một vùng vật lý.
+
+Vì vậy, R06 nên có thêm kiểm tra:
+- Số ảnh / group / pass.
+- Số box / group / pass.
+- Tỷ lệ đóng góp của từng group vào tổng số ảnh train.
+- Tỷ lệ đóng góp của từng group vào tổng số box.
+- Kết quả giữa full-frame và các tập lấy thưa.
+Tôi không đề nghị quyết định ngay rằng phải giảm về 10 fps. Bài báo dùng 10 fps không có nghĩa AutoLine bắt buộc phải dùng 10 fps.
+
+Nên giữ ba nhánh thí nghiệm:
+Nhánh	Cách lấy dữ liệu	Mục đích
+F0	Giữ toàn bộ frame	Baseline dữ liệu đầy đủ
+F1	Một frame / pass / group theo quy tắc cố định	Đo ảnh hưởng giảm mật độ
+F2	Hai frame bổ sung thông tin / pass / group	Đo cân bằng giữa thông tin và trùng lặp
+
+Các nhánh chỉ tạo subset thí nghiệm, tuyệt đối không xóa ảnh nguồn.
+
+3. Phản biện theo từng nhóm rủi ro
+3.1. Hydro: R01–R08
+Hướng xử lý tốt
+R01–R04 là phần vững nhất của báo cáo. Đặc biệt, R04 giải thích vì sao chia theo anomaly_id đơn thuần không đủ.
+
+Tôi đồng ý với quyết định dùng shared-frame cluster làm đơn vị tối thiểu để chia.
+
+Nhưng cần bổ sung hai điều:
+
+R07 — Vết gần nhau dọc cáp
+
+Đây là một giả thuyết đáng kiểm tra, nhưng cần cẩn thận khi diễn giải.
+
+Hai anomaly khác ID, khác cluster, nằm gần nhau về vật lý chưa chắc là cùng một đối tượng hay cùng một mẫu độc lập. Tuy nhiên, nếu chúng cùng nằm trong một đoạn cáp / cùng vùng thu nhận và có điều kiện nền gần như giống nhau, việc chia sang hai fold có thể làm đánh giá lạc quan.
+
+EXP-012 nên kiểm tra:
+- Metadata có tọa độ dọc cáp hay không.
+- Có định danh đoạn cáp / vị trí vật lý hay không.
+- Hai anomaly có giao nhau về vùng ảnh hay không.
+- Khoảng cách vật lý giữa các anomaly có thể tính được không.
+Nếu không có metadata vị trí, ghi rõ NOT_AVAILABLE, không suy ra vị trí từ anomaly_id.
+
+R08 — Gần trùng khác vai
+
+Tôi không muốn chỉ lấy một mẫu ngẫu nhiên nhỏ rồi kết luận không có near-duplicate leakage.
+
+Nên chia kiểm tra thành:
+- Exact hash: toàn bộ dataset.
+- Perceptual hash: toàn bộ dataset nếu khả thi.
+- Similarity sau alignment: lấy các cặp ứng viên vượt ngưỡng.
+- Kiểm tra thủ công: mẫu đại diện từ các cặp nghi ngờ.
+Kết quả phải phân biệt:
+- Trùng ảnh.
+- Cùng khung được resize / encode lại.
+- Cùng khung có crop khác nhau.
+- Khung liền kề của cùng đoạn video.
+Bốn trường hợp này có mức độ rủi ro khác nhau.
+3.2. R09–R13: điều kiện thu thập và mất cân bằng
+Tôi đồng ý với cách tiếp cận: không nhất thiết biến mọi yếu tố này thành hard gate, nhưng phải báo cáo.
+
+Có một bổ sung quan trọng cho R09:
+
+Báo cáo theo cáp không chỉ là bảng điểm từng cáp. Phải cho biết từng fold có bao nhiêu group / class / pass của từng cáp. Nếu một fold chủ yếu chứa cáp 1 và một fold chủ yếu chứa cáp 2, chênh lệch điểm có thể do cả dữ liệu lẫn điều kiện thu.
+
+Với R10, tôi đồng ý ghi rõ 114 cụm không đồng nghĩa 114 mẫu độc lập. Bootstrap theo cluster là phù hợp với đơn vị lấy mẫu hiện tại, nhưng vẫn có nguy cơ phụ thuộc ở cấp cao hơn như cáp / buổi quay.
+
+Vì chỉ có ba cáp, không nên diễn giải bootstrap theo 114 cụm như thể đã có một mẫu lớn độc lập đại diện cho mọi cáp.
+
+R11 và R12 cần giữ nguyên:
+- bent: 15 group.
+- welded: 17 group.
+- welded: 15/17 group đồng xuất hiện với lớp khác.
+Không được để một lớp hiếm bị loại khỏi báo cáo chỉ vì chưa đủ số group để làm gate. Phải báo cáo số lượng, khoảng tin cậy và trạng thái thiếu bằng chứng.
+3.3. R14–R19: shortcut
+Đây là nhóm tôi muốn EXP-012 xử lý nghiêm túc hơn.
+
+R14 / R15 — Dải xanh và băng dán
+
+Hai rủi ro này có liên quan nhưng không nên gộp.
+- R14: dải xanh có che đủ băng đánh dấu lỗi trong tất cả ảnh Hydro hay không?
+- R15: dải xanh có trở thành dấu hiệu nhận diện domain Hydro hay không?
+Cần kiểm tra cả hai.
+
+Ngoài ra, nếu che hoặc crop dải xanh, cần xác minh không làm mất phần cáp / defect ở vùng sát biên. Không thể chỉ kiểm tra rằng dải xanh đã biến mất; phải kiểm tra phần thông tin lỗi vẫn còn.
+
+R16 — Tên file và thư mục LineVue
+
+Tôi đánh giá đây là P0 trước khi đưa ảnh vào bất kỳ pipeline VLM nào.
+
+Cần phân biệt:
+- Tên file.
+- Đường dẫn đầy đủ.
+- Tên thư mục cha.
+- Metadata trong manifest.
+- Prompt / log gửi đến VLM.
+- Tên ảnh hoặc ID hiển thị trong giao diện.
+Chỉ đổi tên file sang SHA không đủ nếu prompt vẫn chứa đường dẫn anomaly/ hoặc good/.
+
+Kiến trúc nên tách:
+- opaque_image_id: ID không mang nhãn, dùng cho model / prompt.
+- label_metadata: nhãn và provenance, chỉ evaluator hoặc data governance được truy cập.
+- source_metadata: video, frame, pass, domain; chỉ dùng cho các bước cần thiết.
+Đặc biệt, không được xóa metadata nguồn trước bước split. Metadata cần thiết để chặn leakage vẫn phải được bảo tồn, nhưng không được truyền thành feature đầu vào cho mô hình.
+
+R18 — 39 ảnh và old_defect_folder
+
+Tôi đồng ý với việc so ba danh sách.
+
+Nhưng chưa nên ghi quyết định “loại hoặc tách” trước khi biết 39 ảnh đó thực sự là tập nào.
+
+Thứ tự đúng:
+1. So hash ảnh.
+2. So perceptual hash.
+3. So tên / provenance.
+4. Kiểm tra xem old_defect_folder có phải bản sao của tập khác không.
+5. Xác định nguồn nhãn và mục đích ban đầu.
+6. Sau đó mới quyết định đưa vào train, giữ làm reference, hay loại khỏi phạm vi.
+Không nên loại ảnh chỉ vì tên thư mục đáng ngờ.
+
+R19 — Giá kim loại / nền cố định
+
+Tôi chưa thấy bằng chứng đủ mạnh để kết luận cần che nền này.
+
+EXP-000 T6 của LineVue đã được xác định là không hợp lệ để suy luận về overlap vì phép ghép bị hút vào rack đứng yên. Kết quả đó không chứng minh mô hình chắc chắn học rack.
+
+Đề nghị giữ R19 là giả thuyết và kiểm bằng ablation:
+- Ảnh gốc.
+- Ảnh che vùng nền cố định.
+- Crop ROI cáp.
+- So sánh hiệu quả trên cùng split và cùng nhóm.
+Không được biến một phép đo alignment thất bại thành căn cứ mặc định để crop dữ liệu.
+3.4. R20–R25: rò giữa dự án và mô hình kế thừa
+Đây là nhóm có nguy cơ làm hỏng toàn bộ kết luận về LineVue gold.
+
+R20 — Cấm video gold đi vào train
+
+Tôi đồng ý phải chặn theo video, không theo ảnh.
+
+Nhưng cần mở rộng kiểm tra tới mọi dạng dữ liệu dẫn xuất:
+- Ảnh gốc.
+- Ảnh crop.
+- Ảnh resize / augment.
+- Pseudo-label.
+- Cache.
+- Dataset đóng gói.
+- Checkpoint được train từ dữ liệu đó.
+Một lệnh train chỉ kiểm manifest ảnh gốc hiện tại chưa đủ nếu checkpoint đã học từ ảnh gold ở một giai đoạn trước.
+
+R23 — Checkpoint LVL Baseline A
+
+Đây là điểm chặn bắt buộc trước khi chạy Baseline A.
+
+Nếu không có manifest train của LVL-EXP-056, không thể xác nhận checkpoint đó chưa thấy new_inspection_09 / _14.
+
+Tôi đề nghị chia kết quả kiểm tra thành ba trạng thái:
+- CLEAN_PROVEN: có manifest đầy đủ và không chứa gold.
+- CONTAMINATED: xác định có gold hoặc dữ liệu dẫn xuất từ gold.
+- UNKNOWN_PROVENANCE: không đủ manifest để xác minh.
+UNKNOWN_PROVENANCE không được xem là sạch.
+
+Trong trường hợp đó, checkpoint chỉ có thể được ghi nhận như một thử nghiệm tham khảo không đủ điều kiện làm baseline hợp lệ trên gold.
+
+R24 — Mô hình pretrained đã thấy CableInspect-AD
+
+Bạn xử lý đúng khi không dùng Hydro làm cổng khách hàng. Tuy nhiên, cần ghi rõ giới hạn:
+
+Việc không dùng Hydro làm gate giúp tránh kết luận sai về khả năng triển khai trên LineVue, nhưng không loại bỏ khả năng mô hình đã từng tiếp xúc dữ liệu Hydro trong quá trình pretraining.
+
+Đây là giới hạn provenance, không phải vấn đề mà split Hydro có thể tự giải quyết.
+3.5. R26–R35: rò qua con người và pipeline
+Tôi đồng ý với hướng xử lý, nhưng cần bổ sung khả năng kiểm tra tự động.
+
+R27 — Đọc gold nhiều lần
+
+Hash khóa holdout là tốt, nhưng không nên chỉ khóa lệnh chấm.
+
+Phải ghi lại:
+- Ai / tiến trình nào đọc gold.
+- Đọc lúc nào.
+- Đọc file nào.
+- Đọc ở chế độ nào.
+- Kết quả nào được hiển thị.
+- Có thay đổi threshold / model sau khi đọc hay không.
+Hash đảm bảo dữ liệu không bị thay đổi; nó không đảm bảo con người không học được thông tin từ kết quả đã xem.
+
+R29 — Gold vẽ mới từ đầu
+
+Tôi đồng ý hoàn toàn.
+
+Đây không chỉ là một chi tiết về annotation. Đây là điều kiện để gold độc lập với pipeline dự đoán.
+
+Tôi đề nghị thêm các điều kiện:
+- Người gán nhãn không thấy prediction / draft.
+- Không lấy nhãn pseudo-label làm điểm khởi đầu.
+- Ghi provenance của từng lần tạo annotation.
+- Có quy trình adjudication riêng cho bất đồng.
+- Chỉ mở prediction để đối chiếu sau khi bản gold độc lập đã được khóa.
+R30 — Class card / prompt anchor
+
+Kiểm SHA ảnh mẫu không nằm trong gold là cần thiết, nhưng chưa đủ.
+
+Một ảnh crop hoặc ảnh resize từ gold có thể có hash khác ảnh gốc.
+
+Nên kiểm thêm perceptual hash / similarity, và lưu lineage của mọi anchor:
+
+anchor_id → source_image_id → source_video → transformation → hash
+
+Nếu không xác định được nguồn của anchor thì không được dùng trong prompt của lần đánh giá gold.
+
+R32 / R33 — Preprocessing và augmentation
+
+Tôi đồng ý chuyển về FID train / FID-005.
+
+Cần phân biệt:
+- Tham số preprocessing cố định được quy định trước: có thể dùng chung.
+- Tham số được fit từ dữ liệu: chỉ fit trên train của fold.
+- Augmentation: chỉ tạo từ dữ liệu thuộc train của fold.
+- Ảnh dẫn xuất: phải có lineage về ảnh gốc.
+Không nên coi mọi thao tác preprocessing dùng chung là leakage. Rò xảy ra khi thông tin từ phần chấm được dùng để fit hoặc quyết định quá trình xử lý.
+3.6. R36–R39: định nghĩa nhãn
+Đây là nhóm rất quan trọng vì có thể tạo ra kết quả sai ngay cả khi split hoàn toàn sạch.
+
+R36 — Khung sạch không đồng nghĩa khung không có box
+
+Tôi đồng ý không dùng khung trong khoảng hở làm clean frame.
+
+Nhưng cần có ít nhất ba trạng thái:
+- CONFIRMED_CLEAN: đã xác nhận không có lỗi trong phạm vi quan sát.
+- DEFECT_PRESENT: có lỗi được xác nhận.
+- UNKNOWN_OR_UNOBSERVABLE: không đủ thông tin để xác nhận sạch.
+Không được ép trạng thái thứ ba thành clean chỉ vì không có box.
+
+R37 — Gán khung sạch theo nhóm gần nhất
+
+Tôi cho rằng nên sửa quy tắc gốc: không gán role của clean frame chỉ bằng khoảng cách tới anomaly gần nhất.
+
+Thay vào đó:
+- Xác định segment / vùng thời gian của video.
+- Xác định provenance của segment.
+- Gán segment vào fold.
+- Kiểm tra segment có chạm vùng buffer hoặc vùng theo dõi không.
+- Chỉ dùng clean frame nếu có bằng chứng xác nhận trạng thái sạch.
+Đây là cách ít phụ thuộc vào một thuật toán “nearest group” hơn.
+
+R38 — Chấm theo lớp, không theo mức
+
+Đồng ý đưa câu này vào FID-000.
+
+Mức lỗi có thể được dùng để phân tích độ khó / phân bố annotation, nhưng không nên vô tình trở thành target class hoặc tiêu chí gate nếu FID-000 chưa quy định như vậy.
+
+R39 — Bỏ sót lỗi nhẹ
+
+Cần thận trọng với cách diễn giải FP.
+
+Một prediction trên vùng không có annotation không nhất thiết là false positive nếu annotation có thể bỏ sót lỗi nhẹ.
+
+Đề nghị có trạng thái ADJUDICATION_REQUIRED cho những FP nghi ngờ thuộc vùng lỗi nhẹ, kèm log quyết định cuối cùng. Không được tự động sửa ground truth chỉ vì model phát hiện thêm.
+
+4. Tôi đề nghị chỉnh lại ưu tiên trước ALN-028
+Danh sách hiện tại của bạn ưu tiên R07, R08, R14, R36, R37. Tôi đồng ý, nhưng còn thiếu R05.
+
+Đề nghị chia thành ba cổng:
+Gate A — Điều kiện để khóa split Hydro
+Chặn ALN-028
+Rủi ro	Việc phải hoàn thành
+R05	Chốt phương pháp và ngưỡng temporal buffer
+R07	Kiểm tra metadata vị trí vật lý
+R08	Kiểm tra near-duplicate cross-role
+R14	Xác minh dải xanh che đủ băng đánh dấu
+R36	Đánh dấu các khoảng hở không được coi là clean
+R37	Chốt cách gán clean frame / segment vào fold
+R01–R04	Chạy kiểm integrity trên manifest cuối
+
+Kết quả Gate A phải là một split manifest chính thức, không chỉ là báo cáo mô phỏng.
+Gate B — Điều kiện trước LineVue gold và Baseline A
+Chặn Baseline A
+Rủi ro	Việc phải hoàn thành
+R16	Ẩn danh đường dẫn / tên file trước pipeline
+R18	Xác minh 39 ảnh và old_defect_folder
+R21	Kiểm tra trùng ảnh cắt ngang video gold
+R23	Xác minh manifest train của checkpoint LVL
+R29	Gold được vẽ độc lập, không xem draft
+R30	Anchor / class card không dùng ảnh gold hoặc ảnh dẫn xuất từ gold
+R20–R31	Có enforcement loại gold khỏi toàn bộ train / pseudo-label
+
+Tôi muốn nhấn mạnh: R23 là điều kiện bắt buộc nếu vẫn muốn sử dụng checkpoint LVL-EXP-056 làm Baseline A hợp lệ trên LineVue gold.
+Gate C — Điều kiện trước khi đánh giá hiệu quả pipeline
+Rủi ro	Việc phải hoàn thành
+R06	Thử nghiệm mật độ frame
+R09–R13	Báo cáo theo cáp / group / class / mức
+R19	Kiểm tra shortcut nền bằng ablation
+R32–R33	Fit preprocessing theo fold, quản lý lineage augmentation
+R34	Chốt quy tắc chọn frame độc lập với kết quả
+R38–R39	Chốt quy trình đánh giá nhãn và adjudication
+
+Gate C có thể tiếp tục được triển khai sau khi split đã khóa, nhưng không được dùng kết quả chưa kiểm soát để đưa ra kết luận hiệu quả mô hình.
+
+5. Thiết kế EXP-012 nên bổ sung gì?
+Tôi đề nghị EXP-012 không chỉ là một script chạy K1–K4. Nó nên là một Leakage Verification Suite, chia thành bốn nhóm kiểm tra.
+Nhóm	Nội dung	Kết quả bắt buộc
+A. Split integrity	K1–K4, shared-frame, fold, buffer	Không có vi phạm quy tắc split
+B. Content contamination	Exact / near duplicate, marker tape, vị trí vật lý	Danh sách cặp nghi ngờ và quyết định xử lý
+C. Clean-frame validity	Khoảng hở, segment, clean-frame provenance	Không có frame không xác định bị ép thành clean
+D. Provenance	Source video, image lineage, annotation lineage	Truy được nguồn của mọi ảnh trong fold
+
+Đầu ra không nên chỉ là PASS/FAIL.
+
+Tôi đề nghị mỗi kiểm tra có:
+- status: PASS / FAIL / INCONCLUSIVE / NOT_APPLICABLE.
+- checked_count.
+- violation_count.
+- evidence_path.
+- input_manifest_sha256.
+- config_sha256.
+- code_version.
+- timestamp.
+- limitations.
+Đặc biệt, INCONCLUSIVE không được tự động chuyển thành PASS.
+
+Ví dụ: R07 không có metadata vị trí vật lý thì kết quả là INCONCLUSIVE hoặc NOT_AVAILABLE, không phải PASS.
+Một nguyên tắc cần bổ sung
+Không được để EXP-012 vừa phát hiện lỗi, vừa tự động sửa dữ liệu rồi tuyên bố PASS mà không lưu trạng thái trước và sau sửa.
+
+Nên lưu:
+1. Manifest đầu vào.
+2. Báo cáo vi phạm.
+3. Quyết định xử lý.
+4. Manifest sau xử lý.
+5. Báo cáo kiểm tra lại.
+Như vậy, có thể chứng minh được chính xác tại sao một split được chấp nhận.
+
+6. Một điểm còn thiếu: báo cáo phải phân biệt “không có leakage” với “không phát hiện leakage”
+Hai kết luận này không giống nhau.
 
 Ví dụ:
-- bent strand: cong lệch nhỏ hơn hay lớn hơn một bề rộng sợi.
-- long scratch: bề rộng vết xước nhỏ hơn hay lớn hơn 1/3 bề rộng sợi.
-- deposit: kích thước chất bám nhỏ hơn hay lớn hơn một bề rộng sợi.
-Cần xác định chính xác đại lượng nào được đo:
-- Bề rộng sợi tham chiếu là bề rộng của sợi gần lỗi nhất, sợi bình thường kế bên hay ước lượng trung bình tại vùng đó?
-- Khi sợi bị che khuất, cong, xoắn hoặc biến dạng, lấy vị trí nào làm tham chiếu?
-- Nếu ảnh không đủ rõ để đo, Andy được phép chọn mức nào?
-Đề xuất sửa:
+- Exact hash toàn bộ Hydro: không tìm thấy trùng.
+- Near-duplicate khác vai: chưa đo.
+- Vị trí vật lý: chưa có metadata.
+- Pretrained model đã thấy Hydro: không thể xác minh đầy đủ.
+Do đó, không nên có một kết luận tổng thể kiểu LEAK_FREE = TRUE.
 
-Thêm vào §3.2 một quy tắc chung:
-1. Đo trên chính ảnh đang annotation, không quy đổi pixel từ Hydro.
-2. Dùng sợi bình thường gần vùng lỗi nhất làm tham chiếu, nếu quan sát được.
-3. Không đo ở vùng sợi bị biến dạng nếu có thể tìm được đoạn sợi bình thường lân cận.
-4. Nếu không xác định được bề rộng tham chiếu hoặc không phân biệt được hai mức, không tự suy đoán mức.
-5. Ghi nhận trường hợp không thể gán mức theo cơ chế đã thống nhất với FID-002; không tự tạo giá trị mức thứ ba hoặc unknown vào taxonomy nếu chưa được định nghĩa.
-Đây là đề xuất cần chuyên gia xác nhận, không phải nội dung đã được chứng minh từ S1.
-P0-2 — Quy tắc V2 có thể làm mất thông tin về ảnh không đủ điều kiện phân loại
-V2 nói ảnh chỉ có lỗi ngoài 7 lớp được xem là “không lỗi theo chuẩn Hydro”.
+Tôi đề nghị kết quả cuối cùng của EXP-012 có dạng:
+Nhóm	Kết luận
+Structural leakage	PASS / FAIL
+Duplicate leakage	PASS / FAIL / INCONCLUSIVE
+Temporal exposure	PASS / FAIL / INCONCLUSIVE
+Clean-frame validity	PASS / FAIL / INCONCLUSIVE
+Provenance	PASS / FAIL / INCONCLUSIVE
+External pretraining exposure	KNOWN / UNKNOWN / NOT_VERIFIABLE
 
-Cách diễn đạt này dễ bị hiểu sai thành:
-Ảnh không có box = ảnh sạch.
+Chỉ cần một điều kiện bắt buộc là INCONCLUSIVE thì không được tuyên bố toàn bộ split đã được chứng minh sạch rò rỉ.
 
-Hai trạng thái này không tương đương:
-- Không có lỗi thuộc 7 lớp.
-- Có lỗi hoặc bất thường nhưng nằm ngoài phạm vi taxonomy.
-- Không thể kết luận vì ảnh mờ, che khuất hoặc không đủ thông tin.
-Nếu FID-002 đã có trạng thái nhãn, FID này không nên tự tạo thêm hệ trạng thái. Nhưng cần làm rõ rằng “không có box thuộc 7 lớp” không tự động có nghĩa là “ảnh sạch tuyệt đối”.
+Điều này không có nghĩa phải dừng mọi nghiên cứu. Nó chỉ có nghĩa phải ghi rõ giới hạn của kết luận.
 
-Đề xuất sửa câu V2 thành:
-Các hiện tượng ngoài 7 lớp không được annotation thành defect box trong taxonomy AutoLine. Ảnh chỉ chứa hiện tượng ngoài phạm vi taxonomy không được tính là có defect thuộc 7 lớp. Việc xác nhận ảnh đó là negative/clean hay cần trạng thái khác tuân theo FID-002.
+7. Kết luận quyết định
+Tôi đề xuất Andy duyệt báo cáo này theo hướng APPROVE AS RISK REGISTER — NOT YET APPROVED AS SPLIT RELEASE.
 
-Điều này giúp tránh đưa ảnh có mold, shadow hoặc corrosion vào tập clean negatives một cách máy móc.
-P0-3 — V3 “một box = một lớp” chưa giải quyết đầy đủ trường hợp hai lớp chồng lấn
-Ví dụ spaced strand bên trái và welded strand bên phải là hai vùng khác nhau. Hai box là hợp lý.
-
-Nhưng cần có quy tắc cho tình huống:
-- Hai lớp cùng xuất hiện trên một vùng vật lý.
-- Một vùng lỗi có biểu hiện của hai lớp nhưng không thể tách thành hai vùng.
-- Hai box chồng lấn một phần.
-- Một lớp là nguyên nhân, lớp còn lại là biểu hiện.
-Nếu không quy định, hai annotator có thể tạo hai bộ nhãn khác nhau dù nhìn cùng một ảnh.
-
-Đề xuất:
-- Hai vùng lỗi có thể phân biệt: tạo hai box, mỗi box một lớp.
-- Hai lớp cùng hiện diện nhưng vùng biểu hiện có thể phân tách: tạo hai box theo phần quan sát được.
-- Hai lớp cùng hiện diện trên một vùng không thể phân tách: không tự động tạo hai box trùng nhau. Ghi nhận để xử lý theo quy tắc bất đồng của FID-002 hoặc xin quyết định chuyên gia.
-- Không gán hai class cho một box.
-Điểm cuối cùng phù hợp V3; ba điểm trước cần được bổ sung.
-P0-4 — “Box bao trọn phần lỗi nhìn thấy” chưa đủ cụ thể để đảm bảo tính nhất quán
-V4 là đúng hướng nhưng cần quy định thêm:
-- Có bao gồm vùng chuyển tiếp giữa lỗi và phần bình thường không?
-- Có bao gồm phần bị che khuất hoặc phần suy đoán nằm ngoài vùng quan sát không?
-- Nếu lỗi kéo dài qua nhiều khung hình, mỗi khung chỉ vẽ phần nhìn thấy hay suy diễn hình dạng từ khung trước?
-- Box có được phép bao gồm một phần sợi bình thường nếu không thể tách ranh giới chính xác?
-Đề xuất thêm nguyên tắc:
-Box chỉ bao vùng lỗi có thể quan sát và xác định trên ảnh hiện tại. Không nội suy phần bị che khuất, không kéo box sang vùng không quan sát được, và không dùng khung hình khác để mở rộng box của khung hiện tại.
-
-Cần có 5–10 ảnh ví dụ để kiểm tra tính áp dụng trước khi chốt.
-P0-5 — V7 đang tham chiếu một thành phần thuộc FID-002 chưa được định nghĩa đủ
-V7 nói khi không chắc thì dùng trạng thái “không chắc” của FID-002.
-
-Đây là một phụ thuộc quan trọng. FID này cần chốt được:
-- Trạng thái đó áp dụng cho class, box hay toàn ảnh?
-- Một ảnh có thể có box đã xác định và đồng thời có một vùng không chắc không?
-- Box không chắc có được đưa vào train không?
-- Box không chắc có được tính trong evaluation không?
-- Người vẽ có được tiếp tục annotation các vùng chắc chắn khác trong ảnh không?
-Nếu chưa giải quyết trong FID-002, FID này không nên giả định các câu trả lời.
-
-Đề xuất: V7 chỉ được giữ như một interface reference, ghi rõ FID-002 là nguồn định nghĩa trạng thái. FID bộ lớp chỉ định nghĩa rằng trạng thái bất định không phải là một class Hydro và không được tự thêm vào danh sách 7 lớp.
-
-P0-6 — Chưa tách rõ Hydro ID, AutoLine ID và CVAT label ID
-Bảng hiện ghi class_id (Hydro id). Nhưng §3.4 nói YAML có id, rồi sinh cấu hình CVAT.
-
-Đây là một điểm dễ gây lỗi tích hợp: ID trong file Hydro không mặc nhiên là ID nội bộ CVAT, và cũng không nên để code train phụ thuộc vào thứ tự ID mà CVAT tự sinh.
-
-Tôi đề xuất cấu trúc có định danh rõ ràng:
-Trường	Ý nghĩa	Quy tắc
-autoline_class_id	ID ổn định của AutoLine	Do AutoLine quản lý, không đổi tùy tiện
-hydro_class_id	ID lớp gốc trong Hydro	Giữ nguyên 1–7
-name	Tên lớp chuẩn	Giữ nguyên chính tả, chữ thường
-levels	Các mức hợp lệ	Chỉ các mức thuộc lớp đó
-source	Nguồn định nghĩa	ALN-REF-007 / S1
-cvat_label_id	ID nội bộ do CVAT tạo	Sinh/ánh xạ khi tạo project, không coi là ID chuẩn
-
-Nếu hiện tại muốn dùng Hydro ID làm AutoLine ID thì vẫn được, nhưng phải ghi rõ đó là quyết định dùng chung ID, không phải ngầm đồng nhất hai hệ thống.
-P0-7 — T1/T2 có thể bị bỏ qua trên laptop, khiến CI không còn kiểm tra được nguồn gốc taxonomy
-Đoạn:
-Test bỏ qua T1 / T2 khi máy không có data/raw/.
-
-có thể hợp lý cho laptop không chứa dữ liệu Hydro, nhưng nguy hiểm nếu CI cũng bỏ qua. Khi đó, YAML vẫn có thể bị sửa tên hoặc mức mà pipeline không phát hiện.
-
-Tôi đề xuất tách kiểm tra thành hai tầng:
-1. Contract test — luôn chạy: so YAML với một manifest chuẩn đã khóa trong repository, gồm Hydro ID, tên lớp và tập mức. Manifest phải có nguồn, phiên bản, ngày trích xuất và checksum.
-2. Source verification — chạy khi có dữ liệu gốc: so manifest với categories trong cả ba file cable_1/2/3.json.
-Như vậy:
-- Laptop không có data/raw/ vẫn kiểm tra được hợp đồng.
-- CI luôn phát hiện thay đổi taxonomy ngoài ý muốn.
-- Khi có dữ liệu Hydro, kiểm tra thêm được tính toàn vẹn với nguồn gốc.
-Không nên để việc thiếu dataset làm mất khả năng kiểm tra T1/T2.
-P0-8 — “Mức bắt buộc” chưa chắc được đảm bảo chỉ bằng cấu hình CVAT
-FID ghi thuộc tính muc kiểu select, bắt buộc chọn. Nhưng tiêu chí T4 hiện chỉ kiểm tra JSON được sinh ra có 7 label và thuộc tính muc bắt buộc.
-
-Có thuộc tính trong cấu hình không đồng nghĩa người vẽ không thể bỏ trống thuộc tính đó. Cần kiểm tra hành vi thực tế của phiên bản CVAT mà AutoLine đang sử dụng: cấu hình select, giá trị mặc định, cách export annotation và cách API thể hiện thuộc tính chưa được gán.
-
-Tôi đề xuất:
-- Không mặc định giá trị đầu tiên là mức mặc định cho mọi box.
-- Nếu CVAT không cưỡng chế được việc chọn mức, thêm validation sau export: box thiếu muc hoặc có giá trị không hợp lệ thì không được chuyển sang trạng thái annotation hoàn tất.
-- Có test cho cả trường hợp thiếu thuộc tính, không chỉ test cấu hình sinh ra.
-- Kiểm tra round-trip: tạo cấu hình → import vào CVAT → vẽ thử → export → đọc lại → xác nhận class và muc không bị mất hoặc đổi.
-Đây là điều kiện quan trọng vì mục tiêu của FID là ngăn lỗi trước khi Andy vẽ, không chỉ tạo ra một file JSON đúng hình thức.
-
-4. Tối ưu thiết kế từng mục
-4.1 §3.1 — Bảng 7 lớp
-Nên giữ nguyên 7 lớp, tên lớp và 16 cặp lớp × mức. Không có lý do để mở rộng taxonomy trong FID này.
-
-Tuy nhiên, cần bổ sung một số trường trong bảng dữ liệu chuẩn:
-Trường bổ sung	Mục đích
-class_id	ID ổn định của lớp AutoLine
-hydro_class_id	ID gốc Hydro
-name	Tên lớp chuẩn
-levels	Danh sách mức hợp lệ
-level_definitions	Định nghĩa từng mức
-level_measurement_rule	Đại lượng dùng để so sánh
-source_ref	Tài liệu/phiên bản nguồn
-source_version	Phiên bản dữ liệu định nghĩa
-
-Không nên đưa số lượng box Hydro theo mức thành thuộc tính của taxonomy runtime. Các số 119, 102, 359… là thống kê của snapshot dữ liệu V0, không phải đặc tính cố định của lớp. Nên để trong một báo cáo provenance riêng, có ngày và nguồn đếm.
-
-Một lưu ý nữa: 3.864 box là số lượng box trong dữ liệu Hydro, không phải 3.864 defect độc lập. Không dùng các số này để diễn giải độ phổ biến thực tế của lỗi hoặc độ lớn mẫu độc lập.
-4.2 §3.2 — Luật vẽ LineVue
-Tôi đề xuất phân chia các luật thành ba nhóm để Andy dễ áp dụng:
-
-Nhóm A — Phạm vi taxonomy
-- Vẽ các lỗi thuộc 7 lớp, kể cả mức light.
-- Không tạo lớp ngoài 7 lớp.
-- Hiện tượng ngoài taxonomy không tự động được xem là ảnh clean.
-- Không tự tạo other, unknown hoặc mức mới.
-Nhóm B — Box và class
-- Một box chỉ mang một class.
-- Hai vùng lỗi khác class và phân biệt được thì vẽ hai box.
-- Không tạo hai box trùng nhau chỉ vì chưa rõ cách phân loại vùng lỗi.
-- Box chỉ bao phần lỗi nhìn thấy trên ảnh hiện tại.
-- Không nội suy phần bị che khuất hoặc suy diễn từ frame khác.
-Nhóm C — Gán mức
-- Mức được xác định trên chính frame đang vẽ.
-- Dùng bề rộng sợi làm tham chiếu tương đối, không dùng ngưỡng pixel Hydro.
-- Nếu không có tham chiếu đáng tin cậy hoặc không phân biệt được mức, chuyển theo quy trình bất định của FID-002.
-- Không tự động suy mức từ frame liền kề hoặc từ mức của cùng một vết ở pass khác.
-Cách chia này giúp phân biệt ba câu hỏi mà Andy phải trả lời khi vẽ:
-1. Có thuộc taxonomy AutoLine không?
-2. Box nào đại diện cho vùng lỗi?
-3. Nếu thuộc lớp đó thì mức nào?
-4.3 §3.3 — Cấu hình CVAT
-Tôi khuyến nghị bổ sung một vòng kiểm tra CVAT thực tế, không chỉ kiểm tra JSON.
-
-Các điểm cần khóa:
-- Tên 7 label phải đúng tuyệt đối, bao gồm chữ thường và dấu cách.
-- Không thêm label ngoài taxonomy.
-- muc là thuộc tính của từng shape/box, không phải tag ảnh.
-- aln_checklist vẫn là tag ảnh và không bị chuyển thành label.
-- Thuộc tính mã vết và trạng thái nhãn thuộc FID-002; FID bộ lớp không tự định nghĩa lại chúng.
-- Không cho phép giá trị mức của lớp này xuất hiện trên lớp khác.
-Ví dụ: broken strand không được nhận superficial, vì mức đó không thuộc danh sách của lớp này.
-4.4 §3.4 — YAML và module đọc
-Tôi đồng ý với quyết định một nguồn cấu hình chuẩn duy nhất. Nhưng nên coi đây là một contract có version, không đơn thuần là một file YAML.
-
-Cấu trúc đề xuất:
-schema_version: "1.0"
-taxonomy_id: "ALN-HYDRO-7"
-taxonomy_version: "1.0"
-source:
-  reference: "ALN-REF-007"
-  source_dataset: "Hydro-Quebec"
-  source_snapshot: "2026-10-30"
-
-classes:
-  - class_id: 1
-    hydro_class_id: 1
-    name: "broken strand"
-    levels:
-      - id: "partial"
-        definition: "..."
-      - id: "complete"
-        definition: "..."
-      - id: "extracted"
-        definition: "..."
-
-
-Đây là ví dụ cấu trúc, không phải nội dung YAML cuối cùng; định nghĩa mức phải được lấy nguyên văn hoặc dịch sát theo S1 đã khóa.
-
-classes.py nên có các trách nhiệm:
-1. Đọc và validate schema.
-2. Kiểm tra đúng 7 lớp.
-3. Kiểm tra class ID và tên không trùng.
-4. Kiểm tra từng lớp có đúng danh sách mức.
-5. Từ chối mức không hợp lệ theo lớp.
-6. Sinh cấu hình CVAT.
-7. Cung cấp mapping chuẩn cho train và evaluation.
-8. Xuất taxonomy version/hash để ghi vào metadata của mỗi experiment.
-Một điểm quan trọng: model chỉ dùng 7 class; thuộc tính muc được giữ trong annotation và metadata. Module chuyển đổi dữ liệu phải loại muc khỏi target class của model một cách có chủ đích, không phải vô tình bỏ qua.
-4.5 §3.5 — Bảng ảnh tham chiếu
-Tôi ủng hộ làm, nhưng không nên chỉ cắt 3 box ngẫu nhiên cho mỗi cặp lớp × mức.
-Nên làm trước ALN-031
-Tôi đề xuất bộ tham chiếu có 3 thành phần:
-- Crop: vùng lỗi đủ lớn để quan sát chi tiết.
-- Context: ảnh rộng hơn, cho thấy vị trí lỗi trên sợi/cáp.
-- Reference overlay: box chuyên gia và một dấu chỉ vị trí bề rộng sợi tham chiếu nếu xác định được.
-Mỗi ô cần ghi:
-- Class và mức.
-- Cable ID.
-- Anomaly ID.
-- Pass/frame.
-- Hydro box ID hoặc chỉ số truy xuất tương ứng.
-- Nguồn và giấy phép.
-Đặc biệt, 3 ví dụ không nhất thiết đại diện cho toàn bộ biến thiên của một mức. Nên ưu tiên khác biệt về góc nhìn, kích thước, vị trí và cable, đồng thời tránh chọn ba frame gần như trùng nhau của cùng một anomaly group.
-
-Rủi ro bản quyền cần xử lý trước khi đưa ảnh vào tài liệu nội bộ hoặc phân phối: nội dung được ghi là CC BY-NC-SA 4.0. Đây là giấy phép có điều khoản NonCommercial và ShareAlike. Không nên mặc định việc dùng trong dự án AutoLine có mục đích thương mại là được phép. Cần kiểm tra phạm vi quyền sử dụng, điều kiện ghi công và việc tạo crop/biến thể; nếu mục đích sử dụng có yếu tố thương mại, cần xác nhận quyền hoặc xin phép phù hợp trước khi dùng.
-
-5. Tối ưu tiêu chí đạt và test
-T1–T5 hiện tại là nền tảng tốt, nhưng còn thiên về kiểm tra cấu trúc. Mục tiêu thực tế là ngăn lỗi taxonomy và annotation lọt vào dữ liệu trước khi Andy vẽ.
-
-Tôi đề xuất mở rộng như sau:
-ID	Tiêu chí tối ưu	Phép kiểm tra	Mức
-T1	Có đúng 7 class	So với manifest chuẩn và Hydro source	P0
-T2	Có đúng 16 cặp class × level	So tập mức từng class với S1	P0
-T3	Không có class ngoài 7	Negative test với other, overheating	P0
-T4	CVAT config sinh đúng 7 labels và thuộc tính muc	Kiểm tra cấu hình sinh ra	P0
-T5	Không thể hoàn tất annotation với mức thiếu/sai	Kiểm tra CVAT thực tế và export validator	P0
-T6	Không có mức sai class	Canary: broken strand + superficial phải bị từ chối	P0
-T7	ID Hydro và ID AutoLine có mapping rõ	Test mapping và tính duy nhất	P0
-T8	Export/import không làm mất class hoặc mức	Round-trip test	P0
-T9	Train/evaluation đọc cùng taxonomy version	Kiểm tra metadata và mapping	P0
-T10	Andy xác nhận quy tắc trên ảnh LineVue thực tế	Annotation pilot và ghi nhận bất đồng	P0
-T11	Reference images có provenance và quyền sử dụng	Manifest, attribution, license review	P1
-T12	Thay đổi taxonomy phải đổi version/hash	Versioning test	P1
-
-Canary test nên bổ sung
-Ngoài ba canary hiện tại, cần tối thiểu:
-1. Thêm class thứ 8 → lỗi.
-2. Đổi deposit thành Deposit → lỗi.
-3. Thiếu extracted → lỗi.
-4. Thêm mức superficial vào broken strand → lỗi.
-5. Gán mức light cho welded strand → lỗi.
-6. Trùng class_id → lỗi.
-7. Trùng tên class → lỗi.
-8. Box không có muc → export validator báo lỗi.
-9. Box có muc không hợp lệ → báo lỗi.
-10. Taxonomy version khác với version được ghi trong experiment → không cho chạy evaluation mà không có xác nhận tương thích.
-Đặc biệt: test không được chỉ kiểm tra YAML. Phải kiểm tra cả đường đi:
-
-YAML → classes.py → CVAT config → CVAT annotation export → dataset loader → training/evaluation mapping.
-
-Nếu chỉ test YAML và JSON sinh ra, ta mới chứng minh được cấu hình đúng, chưa chứng minh được dữ liệu thực tế sẽ được đọc đúng.
-
-6. Các câu hỏi cần Andy xác nhận
-Tôi đồng ý với ba câu hỏi ban đầu, nhưng đề xuất bổ sung một câu hỏi thứ tư. Không nên gộp những câu hỏi có ảnh hưởng khác nhau vào một quyết định chung.
-Câu 1 — Có bắt buộc chọn mức cho từng box không?
-Khuyến nghị: Có
-Lý do: mức là thông tin cần lưu từ lúc annotation; nếu để trống rồi quay lại bổ sung sau, sẽ phát sinh chi phí và nguy cơ mất thông tin.
-
-Điều kiện: CVAT hoặc export validator phải thực sự phát hiện mức bị thiếu, không chỉ hiển thị thuộc tính trên giao diện.
-
-Câu 2 — Một vết có hai lớp thì vẽ hai box không?
-Khuyến nghị: Có, nếu hai vùng có thể phân biệt
-Không tạo hai box trùng nhau khi hai lớp không thể tách biệt trên ảnh. Trường hợp không phân biệt được phải chuyển theo quy trình bất đồng, không tự đoán.
-
-Câu 3 — Có làm bảng ảnh mẫu 48 ô trước khi vẽ không?
-Khuyến nghị: Có, sau khi xác nhận quyền sử dụng ảnh
-Bộ ảnh tham chiếu cần có crop, context và provenance; ưu tiên khác biệt về cable, pass và góc nhìn, không lấy ba frame gần như giống nhau của cùng một anomaly group.
-
-Câu 4 — Có chấp nhận quy tắc đo mức bằng bề rộng sợi trên ảnh LineVue không?
-Cần xác nhận bằng pilot
-Đề nghị Andy thử trên một tập ảnh đại diện có các mức khác nhau. Nếu không thể áp dụng ổn định, phải sửa quy tắc trước khi vẽ ALN-031.
-
-
-7. Quy trình pilot nên thêm trước ALN-031
-Tôi không khuyến nghị để Andy bắt đầu ngay trên toàn bộ bộ kiểm. Nên có một vòng pilot nhỏ nhưng được thiết kế để kiểm tra khả năng áp dụng FID.
-ALN-030 — Taxonomy & Annotation Rule Pilot
-Mục tiêu không phải tạo thêm dữ liệu train, mà kiểm tra xem bộ quy tắc có thể được áp dụng nhất quán trên LineVue hay không.
-
-Đề xuất thực hiện:
-1. Chọn một tập ảnh LineVue đại diện, bao gồm ảnh có lỗi rõ, lỗi nhẹ, nhiều lớp cùng xuất hiện, ảnh khó xác định và ảnh không có lỗi thuộc 7 lớp.
-2. Andy annotation theo FID dự thảo.
-3. Ghi lại mọi trường hợp:
-   - Không xác định được class.
-   - Không phân biệt được mức.
-   - Không xác định được bề rộng sợi tham chiếu.
-   - Hai lớp chồng lấn.
-   - Không xác định được ranh giới box.
-   - Ảnh có hiện tượng ngoài taxonomy.
-4. Đối chiếu với chuyên gia hoặc người review thứ hai.
-5. Phân loại bất đồng theo nguyên nhân: taxonomy, định nghĩa mức, box geometry, ảnh không đủ thông tin hay quy trình.
-6. Sửa FID và test tương ứng trước khi khóa.
-Không nên đặt một con số pilot tùy ý rồi tuyên bố đủ đại diện. Kích thước pilot cần bao phủ được các trường hợp khó nêu trên; nếu không có ví dụ cho một tình huống thì tình huống đó vẫn chưa được xác nhận.
-
-Điều kiện qua ALN-030:
-- Không còn câu hỏi P0 chưa có quyết định.
-- Các trường hợp bất định có cách xử lý thống nhất.
-- Andy có thể áp dụng quy tắc mà không phải tự phát minh cách xử lý.
-- Bộ test phản ánh các quyết định đã được chốt.
-- FID và taxonomy version được khóa trước ALN-031.
-
-8. Rủi ro còn lại sau khi tối ưu
-Rủi ro	Mức độ	Biện pháp
-Mức Hydro không chuyển giao ổn định sang LineVue	Cao	Pilot trước ALN-031
-Ảnh ngoài 7 lớp bị hiểu nhầm là clean	Cao	Tách taxonomy scope khỏi trạng thái ảnh trong FID-002
-Box chồng lấn nhiều lớp không có quy tắc	Cao	Thêm quy tắc V3 và canary
-CVAT cho phép box thiếu mức	Cao	Export validator và round-trip test
-ID Hydro/CVAT/AutoLine bị nhầm	Cao	Mapping ID rõ ràng
-Người vẽ hiểu khác nhau về ranh giới box	Trung bình–cao	Reference images và pilot
-Ảnh mẫu Hydro không đủ quyền sử dụng	Cao	Xác nhận license trước khi phân phối
-Thay đổi YAML làm thay đổi kết quả cũ	Cao	Version/hash trong mọi experiment
-Mức bị đưa nhầm thành class khi train	Trung bình–cao	Dataset loader test và kiểm tra target schema
-
-
-9. Đề xuất thứ tự triển khai tối ưu
-1. Bước 1 — Khóa nội dung taxonomy
-   
-   Xác minh 7 class, 16 cặp mức, ID, tên và định nghĩa S1. Tạo manifest có provenance.
-   Có thể thực hiện ngay
-2. Bước 2 — Sửa FID bộ lớp
-   
-   Bổ sung P0-1 đến P0-8, tách rõ taxonomy, annotation policy và evaluation policy.
-3. Bước 3 — Andy xác nhận quy tắc
-   
-   Chốt 4 câu hỏi ở §7 và ghi nhận quyết định. Không để các lựa chọn quan trọng chỉ nằm trong trao đổi miệng.
-4. Bước 4 — ALN-030 pilot
-   
-   Kiểm tra quy tắc trên ảnh LineVue thực tế, ghi lại trường hợp khó và bất đồng.
-5. Bước 5 — ALN-043 implementation
-   
-   Viết YAML, classes.py, CVAT generator, validator và test. Kiểm tra round-trip.
-6. Bước 6 — Khóa taxonomy và cấu hình CVAT
-   
-   Đóng version/hash, lưu cấu hình sinh ra và biên bản xác nhận.
-7. Bước 7 — ALN-031
-   
-   Andy bắt đầu annotation bộ kiểm theo FID đã APPROVED.
-
-Lưu ý về thứ tự: nếu ALN-030 hiện được định nghĩa trong hệ thống là bước chọn ảnh bộ kiểm hoặc chốt nhãn bộ kiểm, thì không được thay đổi phạm vi của ALN-030 chỉ để đưa pilot vào. Có thể tạo một task con riêng, hoặc một hoạt động pilot trước ALN-030. Cần giữ đúng ranh giới đã được phê duyệt của FID-002.
-
-10. Quyết định cuối cùng tôi đề xuất
-Nội dung	Quyết định
-7 lớp Hydro	Giữ nguyên
-16 cặp lớp × mức S1	Giữ nguyên
-Train và chấm theo class, không theo mức	Giữ nguyên
-Lưu mức trong annotation	Giữ nguyên
-Bắt buộc chọn mức	Đồng ý có điều kiện
-Một box = một class	Giữ nguyên
-Hai lớp có vùng riêng biệt → hai box	Giữ nguyên, bổ sung trường hợp chồng lấn
-Không vẽ ngoài 7 lớp	Giữ nguyên, sửa cách diễn giải clean
-Mức đo theo bề rộng sợi LineVue	Giữ nguyên nguyên tắc, cần pilot xác nhận
-CVAT config sinh bằng code	Giữ nguyên, bổ sung round-trip test
-YAML là nguồn cấu hình chuẩn	Giữ nguyên, thêm manifest/version/hash
-48 ảnh mẫu Hydro	Nên làm, sau license review và kiểm tra tính đại diện
-Cho Andy bắt đầu ALN-031 ngay	Chưa
-
-Kết luận: FID có kiến trúc đúng và nên được giữ làm nền tảng cho taxonomy AutoLine. Nhưng chưa nên APPROVE triển khai chỉ dựa trên T1–T5 hiện tại. Tôi sẽ yêu cầu xử lý trước ba nhóm vấn đề: (1) định nghĩa mức có áp dụng được trên LineVue hay không, (2) ranh giới giữa defect ngoài taxonomy và ảnh clean, (3) tính cưỡng chế của thuộc tính mức trên CVAT. Sau đó chạy pilot, khóa version và mới bắt đầu vẽ bộ kiểm.
-
-Điều quan trọng nhất: đừng để ALN-043 chỉ tạo ra một cấu hình đúng về mặt kỹ thuật nhưng chưa chứng minh được Andy có thể annotation đúng và nhất quán theo cấu hình đó.
+Nghĩa là:
+- Chấp nhận 39 mục R01–R39 làm danh mục rủi ro chính thức để triển khai kiểm soát.
+- Chưa tuyên bố toàn bộ rủi ro đã được chặn.
+- Chưa khóa ALN-028 cho đến khi hoàn thành Gate A.
+- Chưa chạy Baseline A trên LineVue gold cho đến khi hoàn thành Gate B.
+- Giữ R06, R19 và các vấn đề pipeline ở Gate C để tiếp tục kiểm tra.
+Ba thay đổi tôi coi là bắt buộc trước khi Andy ký duyệt:
+1. Sửa trạng thái CHẶN / LUẬT để không nhầm luật đã ban hành với code đã enforcement và manifest đã kiểm.
+2. Đưa R05 vào điều kiện khóa split, không để nó chỉ là việc sẽ hoàn thành sau.
+3. Thêm INCONCLUSIVE và provenance vào đầu ra EXP-012, tránh kết luận PASS khi chưa đủ dữ liệu kiểm.
+Điểm cốt lõi: báo cáo đã xác định khá tốt AutoLine có thể rò ở đâu. Bước kế tiếp phải chứng minh mỗi cơ chế rò đã được ngăn bằng cách nào, kiểm bằng dữ liệu nào, và còn giới hạn gì chưa thể chứng minh. Đó mới là căn cứ đủ chặt để khóa split và bảo vệ độ tin cậy của kết quả sau này.

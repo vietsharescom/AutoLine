@@ -167,6 +167,7 @@ Result: R2 hit 6 / 7 classes for the 20 % holdout, so R3 applies: 5-fold for dev
 ## 2. Đã gửi cho ai · trả lời ở đâu
 | Gửi cho | Ngày | Báo cáo tổng hợp trả lời (ALN-CONS-…, mẫu CONS_TONG_HOP_TEMPLATE.md) |
 |---|---|---|
+| Copilot · Grok · GPT (Andy gửi) | 2026-10-30 | [ALN-CONS-010](ALN-CONS-010_20261030_CONSULTATION_REPORT_CHIA_GOLD_HYDRO.md) — nguyên văn ở `ALN-CONS-009/` |
 
 ## 3. Lịch sử
 | Version | Date | Thay đổi |

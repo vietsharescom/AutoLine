@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v0.3 | Status: DRAFT | Date: 2026-10-30
+ID: ALN-FID-007 | Version: v0.4 | Status: DRAFT | Date: 2026-10-30
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -76,6 +76,11 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 ### 3.5 Bảng ảnh mẫu tham chiếu (**bắt buộc**, làm trước CVAT — T9)
 - Mỗi cặp lớp × mức **3 ví dụ** (16 × 3 = 48) + **3 ví dụ welded đi kèm lớp khác** (D2) = 51 ô, chọn bằng seed cố định, **ưu tiên khác cáp / khác lượt / khác nhóm vết**; không lấy 2 khung gần trùng của cùng một nhóm.
 - Mỗi ô 3 phần: **ảnh cắt** quanh box (đủ lớn để xem chi tiết) · **ảnh ngữ cảnh** (rộng hơn, thấy vị trí trên cáp) · **lớp phủ** box chuyên gia + vạch đánh dấu bề rộng 1 sợi tham chiếu (nếu xác định được). Ghi: lớp, mức, cáp, mã vết, lượt / khung, chỉ số box Hydro, nguồn + giấy phép.
+- **Dùng cho ai (QĐ 27 (4), Andy Tin #221 — R40 ALN-RPT-007):** bảng này **chỉ cho người** đọc khi vẽ gold LineVue. Khi ảnh mẫu đưa vào **prompt / class card / anchor của VLM** (SRS-CS-001):
+  1. chấm trên Hydro → anchor lấy **theo fold, chỉ từ phía train** (5 bộ class card, chọn bằng seed cố định);
+  2. chấm trên gold LineVue → anchor không lấy từ video gold (`new_inspection_09` / `_14`) hay ảnh dẫn xuất của chúng;
+  3. mỗi anchor ghi dòng dõi `anchor_id → source_image_id → source_video → transformation → hash`;
+  4. **không** dành riêng tập dữ liệu nào cho anchor.
 - Lưu `docs/records/references/ALN-REF-011/` + danh sách box (để T10 không trùng). Chỉ đọc `data/raw/cableinspect_ad/`. **Giấy phép:** CC BY-NC-SA 4.0 — dùng nội bộ làm tài liệu hướng dẫn vẽ nằm trong phạm vi đã duyệt (QĐ 3 giấy phép Kinectrics · QĐ 8 duyệt bản quyền); luôn ghi nguồn Hydro-Québec; không phát hành ra ngoài. Hạn chế: bent / important chỉ có 16 box V0 → đủ 3 ví dụ nhưng ít đa dạng.
 
 ### 3.6 Bài kiểm hiểu định nghĩa trên Hydro (T10 — đề xuất Copilot)
@@ -122,3 +127,4 @@ Bài học áp dụng: `ALN-REF-008 BH-L*` (bộ lớp chốt trước khi vẽ 
 | v0.1 | 2026-10-30 | Bản đầu (ALN-041, QĐ 24 ưu tiên 2): 7 lớp + S1 + số box V0 · luật vẽ V1–V7 · CVAT · T1–T5 · 3 câu hỏi |
 | v0.2 | 2026-10-30 | Phản biện Copilot (`Andy_Note/COPILOT.md`, Andy Tin #176): nhận 6 / 6 — V2 câu chữ · box khác lớp chồng · mức frame-level · welded rà kỹ · bảng mẫu bắt buộc · bài kiểm 20 box; Claude thêm "cùng lớp cùng vết = 1 box" |
 | v0.3 | 2026-10-30 | Phản biện GPT (`Andy_Note/GPT.md`, Andy Tin #177 — GPT đọc v0.1): tách 3 lớp chính sách · luật vẽ chia nhóm A / B / C / D · đo mức trên ảnh LineVue (C3–C5) · ảnh ngoài 7 lớp ≠ ảnh sạch (A2) · box chồng: **dữ liệu V0 phân xử** Copilot vs GPT (B2 / B3: 342 cặp chồng, 0 cặp IoU ≥ 0,5) · box chỉ phần thấy, không nội suy (B5) · bất định = giao diện FID-002 (D1) · ID AutoLine / Hydro / CVAT (T7) · manifest khoá + test hợp đồng luôn chạy (T1) · validator + round-trip CVAT (T5 / T8) · bảng mẫu có ngữ cảnh + nguồn · pilot LineVue ALN-044 (không dùng video gold — Claude thêm) · T1–T12, 10 canary. Không nhận: giấy phép là điều kiện chặn (đã có QĐ 3 / 8) · số box V0 đưa vào cấu hình chạy (chỉ để provenance) |
+| v0.4 | 2026-10-30 | §3.5 thêm luật **dùng cho ai** của bảng ảnh mẫu (QĐ 27 (4), Andy Tin #221 — R40 ALN-RPT-007 / CONS-012): chỉ cho người; khi vào prompt VLM thì anchor theo fold từ phía train, không từ video gold, có dòng dõi, không dành riêng tập dữ liệu |
