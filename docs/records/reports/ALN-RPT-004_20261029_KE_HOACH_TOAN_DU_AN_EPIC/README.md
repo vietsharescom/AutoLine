@@ -109,6 +109,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E2 | FID-000 · CV | chưa có tệp |
 | 7 | ALN-FID-005 | chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7) | E4 | song song | chưa có tệp |
 | 7 | ALN-FID-006 | chép code đợt 3b (store / gold / split / split_audit) | E4 | FID-001 · FID-005 | chưa có tệp |
+| 7 | ALN-FID-013 | bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train | E2 | ALN-RPT-007 | v1.0 APPROVED |
 | 8 | ALN-EXP-003 | benchmark Qwen (giây / ảnh, VRAM) | E5 | GPU rảnh | chưa có tệp |
 | 8 | ALN-EXP-004 | lát mỏng: baseline A + zero-shot + model chỉ train Hydro (QĐ 22 B4) + cổng Good enough? trên gold LineVue | E5 | 30–50 ảnh bộ kiểm · FID-005 / 006 (train ngắn nhánh Hydro) | chưa có tệp |
 | 9 | ALN-EXP-009 | lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) | E5 | EXP-004 | chưa có tệp |

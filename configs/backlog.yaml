@@ -443,11 +443,11 @@ items:
   cha: ALN-003
   ten: Bộ chặn rò (governance code) — 13 mục 🛡️ ALN-RPT-007 §3f (R16 / R17 mã ảnh mờ · R20 / R31 / R23 bộ chặn gold + nguồn gốc checkpoint · R25 · R26 / R27 sổ chọn + sổ đọc · R29 CVAT gold 0 annotation · R30 / R40 sổ anchor · R32 / R33 · R35)
   uu_tien: 1
-  trang_thai: To Do
-  ghi_chu: Andy Tin #246 "đồng ý". Phần R16 / R17 + R30 / R40 phải xong TRƯỚC lần gọi VLM zero-shot đầu tiên (baseline chính, QĐ 29); R20 / R31 trước lần train / gán nhãn giả đầu tiên. Cần FID APPROVED trước khi code (AIMS §8 L2)
+  trang_thai: In Progress
+  ghi_chu: Andy Tin #246 "đồng ý"; FID-013 v1.0 APPROVED (QĐ 30). Phần R16 / R17 + R30 / R40 phải xong TRƯỚC lần gọi VLM zero-shot đầu tiên (baseline chính, QĐ 29); R20 / R31 trước lần train / gán nhãn giả đầu tiên. Cần FID APPROVED trước khi code (AIMS §8 L2)
   nguoi: Claude
   dod: FID bộ chặn rò APPROVED + code + test canary đỏ khi vi phạm (vd ảnh ni_09 trong manifest train · tên val_anomaly_ trong prompt) + RPT-007 cập nhật ENFORCED
-  tai_lieu: ALN-RPT-007 v1.6 §3f
+  tai_lieu: ALN-FID-013 v1.0 APPROVED, ALN-RPT-007 §3f
   ma_cu: 'hàng đợi #124 / #125'
 - key: ALN-050
   loai: Task

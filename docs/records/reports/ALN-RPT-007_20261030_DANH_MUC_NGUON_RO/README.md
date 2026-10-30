@@ -1,5 +1,5 @@
 # ALN-RPT-007 — Danh mục đủ các nguồn rò dữ liệu tiềm năng (trước khi chia Hydro + dựng gold LineVue)
-ID: ALN-RPT-007 | Version: v1.6 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-RPT-007 | Version: v1.8 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ:
@@ -60,7 +60,8 @@ Hình minh hoạ "khung dùng chung → cụm" (cụm 4: 000_02 —12 khung— 0
 - **Trạng thái — 4 tầng** (GPT, CONS-012; sửa lỗi v0.1, CA-006):
   - **DECIDED** = đã có quyết định / luật;
   - **SIMULATED** = đã kiểm trên mô phỏng;
-  - **ENFORCED** = code đã ngăn vi phạm;
+  - **IMPLEMENTED_UNWIRED** = có code + canary, chưa nối vào điểm vào (thêm v1.8, QĐ 30);
+  - **ENFORCED** = code đã ngăn vi phạm, đủ 6 điều FID-013 §3.10;
   - **VERIFIED** = đã kiểm trên manifest chính thức;
   - **MỞ** = chưa quyết cách chặn;
   - **CHƯA KIỂM** = chưa biết có hay không;
@@ -339,7 +340,11 @@ Andy Tin #243: *"đã hạn chế được phần nào ghi rõ vào done hay cod
 | 📊 **BÁO CÁO** | không chặn được, chỉ in bảng / hình kèm kết quả để người đọc biết |
 | ⏳ **ĐỂ SAU** / ⛔ **KHÔNG THỂ** | chưa tới bước / không có dữ liệu để đo → ghi giới hạn |
 
-**Hiện chưa có dòng code chặn nào chạy thật (0 ENFORCED).** Phần 🛡️ là kế hoạch. Gom vào **việc backlog ALN-047 "bộ chặn rò"** (Andy Tin #246 "đồng ý"), làm **trước lần gọi VLM zero-shot đầu tiên trên LineVue** (baseline chính, QĐ 29).
+**Cập nhật đợt A1 ALN-047 (2026-10-30, FID-013 v1.0 APPROVED — QĐ 30):** đã có [`leak_guard.py`](../../../../src/autoline/leak_guard.py) + 46 test, trạng thái **`IMPLEMENTED_UNWIRED`** (có code + canary, **chưa nối vào điểm vào nào**) cho 10 mục: R16, R17, R18, R20, R21, R23, R25, R27 (hàm thuần), R29, R31.
+- **Kiểm test có răng:** tắt từng bộ kiểm trong 13 bộ → test đều đỏ (V0).
+- **Chạy trên dữ liệu thật** (`scripts/leak_guard_inventory.py`, V0): 7.039 ảnh = **420 gold** (194 + 226) · **39 cách ly** · **6.580 đủ điều kiện**. Mã mờ 0 va chạm; 9 nhóm cùng pixel (khớp R21). `preflight(train)` trên tập đủ điều kiện: PASS. Cùng lệnh trên kho thô: **dừng R20, 420 ảnh**. Không ảnh nào cùng nội dung cắt ngang 2 video — theo sha tệp **và** sha pixel, trên cả LineVue lẫn Hydro.
+
+**Vẫn chưa có luật nào chặn thật trong pipeline (0 ENFORCED).** Một luật chỉ ENFORCED khi đủ 6 điều (FID-013 §3.10); pipeline chưa có code train / VLM để nối. Gom vào **việc backlog ALN-047 "bộ chặn rò"** (Andy Tin #246 "đồng ý"), làm **trước lần gọi VLM zero-shot đầu tiên trên LineVue** (baseline chính, QĐ 29).
 
 | Mã | Rủi ro | Đã làm (proof · hình) | Cách xử lý tiếp | Chi tiết: làm thế nào · hình sẽ có · test | Trước bước nào |
 |---|---|---|---|---|---|
@@ -358,7 +363,7 @@ Andy Tin #243: *"đã hạn chế được phần nào ghi rõ vào done hay cod
 | R13 | Mức lệch giữa fold | ✅ 53 / 193 · hình **H1** | 📊 BÁO CÁO | EXP-012 in phân bố mức mỗi fold. **Hình:** bảng nhiệt fold × mức | ALN-028 |
 | R14 | **Băng dán / dải xanh che chưa đủ** | ⚠️ chỉ hình minh hoạ **R14** (chưa đo) | 🔍 KHẢO SÁT + 🛡️ CODE | **Khảo sát (EXP-012):**<br>- tìm dải xanh (màu cố định) trên **mọi** ảnh Hydro: chiều cao dải, ảnh không có dải / dải lệch;<br>- box chạm mép dải.<br>**Hình:** phân bố chiều cao dải + ảnh lạ.<br>**Code:** che / cắt dải khi chuẩn hoá (FID-003) + test không cắt mất box | lần train đầu (đo sớm ở EXP-012) |
 | R15 | Dải xanh = "Hydro" khi gộp | — | ⏳ ĐỂ SAU + 🛡️ CODE | che / cắt ở FID-003 (cùng code R14) | khi gộp dữ liệu |
-| R16 | **Tên tệp / thư mục LineVue mang nhãn** | ✅ số V0: 1.250 `anomaly/` · 991 `good/` · tên `val_anomaly_…` | 🛡️ CODE | **Mã ảnh mờ:** mỗi ảnh có `opaque_image_id` (từ sha256); bảng nối mã → tên / nhãn / video **chỉ bộ chấm đọc**; bước gọi VLM / mô hình **chỉ nhận ảnh + mã mờ**.<br>**Test:**<br>(1) quét mọi prompt + log gửi VLM: **không** chứa `anomaly`, `good`, `normal`, tên 7 lớp, đường dẫn tệp;<br>(2) manifest đầu vào mô hình không có cột nhãn;<br>(3) canary: nhét 1 tên tệp `val_anomaly_x` vào prompt → test phải **đỏ** | **trước lần gọi VLM zero-shot đầu tiên** |
+| R16 | **Tên tệp / thư mục LineVue mang nhãn** | ✅ số V0: 1.250 `anomaly/` · 991 `good/` · tên `val_anomaly_…` | 🛡️ CODE | **Mã ảnh mờ:** mỗi ảnh có `opaque_image_id` (từ sha256); bảng nối mã → tên / nhãn / video **chỉ bộ chấm đọc**; bước gọi VLM / mô hình **chỉ nhận ảnh + mã mờ**.<br>**Test:**<br>(1) **hai ảnh khác nhãn phải cho prompt giống hệt, chỉ khác mã mờ** (tên lớp được phép nằm trong mẫu prompt cố định — class card bắt buộc nêu lớp; v1.6 ghi cấm tên lớp là **sai**, sửa theo FID-013);<br>(2) quét prompt + log: không có đường dẫn, tên tệp, mã video;<br>(3) manifest đầu vào mô hình không có cột nhãn;<br>(4) canary: nhét 1 tên tệp `val_anomaly_x` vào prompt → test phải **đỏ** | **trước lần gọi VLM zero-shot đầu tiên** |
 | R17 | Tên tệp Hydro mang vị trí | ✅ (bài báo) | 🛡️ CODE | cùng module mã mờ R16, áp cho Hydro | trước VLM đầu tiên |
 | R18 | 39 ảnh `old_defect_folder` | ✅ cùng 39 ảnh · hình **R21 / R18** · QĐ 29 (5) | 🛡️ CODE | manifest gold **từ chối** ảnh `old_defect_folder`; train chỉ sau chuẩn hoá cỡ / định dạng (FID-003) | dựng gold |
 | R19 | Giá kim loại cố định | ⚠️ bằng chứng phụ: hình **R21 xem tay** | ⏳ ĐỂ SAU | ablation (gốc / che nền / cắt vùng cáp) khi có mô hình | sau baseline |
@@ -402,7 +407,8 @@ Kiểm tổng: 4 + 3 + 6 + 13 + 3 + 5 + 4 + 2 = 40.
 **Vì sao R16 / R17 phải là code, không phải khảo sát:**
 - Rủi ro đã chắc chắn có (V0: tên tệp ghi sẵn `anomaly` / `good`). Khảo sát thêm không đổi gì.
 - Cái cần là **chặn**: chỉ cần một lần gọi VLM có đường dẫn tệp trong prompt là mô hình đọc được đáp án.
-- Lần gọi VLM đầu tiên sẽ là **baseline zero-shot** (QĐ 29) → bộ chặn R16 phải xong **trước** lần đó, nếu không chính baseline sẽ bị rò.
+- Lần gọi VLM đầu tiên sẽ là **baseline zero-shot** (QĐ 29) → bộ chặn R16 phải xong **trước** lần đó, để chính baseline không có nguy cơ rò.
+- **Đính chính (v1.7, đọc code LVL V0):** `vlm_run.ask` mở ảnh bằng `Image.open`, **không** đưa đường dẫn vào prompt. Khả năng rò R16 ở nhánh local thấp hơn đánh giá trước; rủi ro nằm ở code mới, nhánh API và log. Mức hại không đổi. Thiết kế chi tiết: [ALN-FID-013](../../../features/ALN-FID-013_20261030_BO_CHAN_RO.md) (ALN-047).
 
 ## 4. Tóm tắt
 **Theo trạng thái** (40 mục; R08 tách 2 phần):
@@ -499,3 +505,5 @@ Kiểm tổng: 4 + 18 + 11 + 5 + 1 = 39 mục, cộng R08 (1 phần VERIFIED + 1
 | v1.4 | 2026-10-30 | **Khảo sát QĐ 28** (Andy Tin #233): §3e kết quả R23 / R21 / R18 + 3 hình mới + 2 script / 2 JSON. **R23: `new_inspection_09` NHIỄM** trong checkpoint EXP-056 (3 ảnh train) · R21: 0 cắt ngang gold (gần trùng dHash = báo nhầm do giá cố định) · R18: cùng 39 ảnh `old_defect_folder`. §0 thêm cột "Khảo sát?"; §3b / §3c / §3d cập nhật. 2 câu chờ Andy |
 | v1.5 | 2026-10-30 | §3e câu 1 → **QĐ 29** (Andy Tin #239): zero-shot làm baseline chính; R23 trạng thái cập nhật. Câu 2 (39 ảnh) còn chờ → cùng ngày QĐ 29 (5) (Tin #241): không vào gold, R18 → DECIDED |
 | v1.6 | 2026-10-30 | Thêm **§3f kế hoạch xử lý từng rủi ro** (Andy Tin #243): mỗi mục ghi đã làm (proof · hình) · cách xử lý (✅ / 🔍 / 🛡️ / 📋 / 📊 / ⏳ / ⛔) · làm thế nào + hình sẽ có + test · trước bước nào. 13 mục cần code → đề xuất việc backlog "bộ chặn rò", làm trước lần gọi VLM zero-shot đầu tiên. Không đổi quyết định |
+| v1.7 | 2026-10-30 | Đính chính §3f R16: bỏ test "cấm tên 7 lớp trong prompt" (sai — class card phải nêu lớp) → bất biến "prompt chỉ khác mã mờ"; ghi V0 `vlm_run.ask` không đưa đường dẫn vào prompt; trỏ ALN-FID-013 |
+| v1.8 | 2026-10-30 | Kết quả đợt A1 ALN-047 ở §3f: 10 mục `IMPLEMENTED_UNWIRED`, kiểm trên 7.039 ảnh thật; vẫn 0 ENFORCED. QĐ 29 (5) thu chặt bởi QĐ 30 (`old_defect_folder` QUARANTINED) |

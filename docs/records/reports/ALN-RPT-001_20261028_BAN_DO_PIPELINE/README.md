@@ -8,7 +8,7 @@ Trang **sống**: khối giữa hai dấu AUTO do `python scripts/progress.py` s
 <!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->
 
 ### Tổng (tự đếm từ README — đến 2026-10-30)
-Hồ sơ tìm thấy: **3 FID** (`docs/features/ALN-FID-*.md`) · **3 EXP** (`experiments/ALN-EXP-*/README.md`). FID: **1 / 3 APPROVED** · EXP: **2 DONE** · 1 APPROVED (đang chạy) · 0 DRAFT · 0 SUPERSEDED. **APPROVED = được bắt đầu; nghiệm thu = DONE** (cổng epic chỉ tính DONE).
+Hồ sơ tìm thấy: **4 FID** (`docs/features/ALN-FID-*.md`) · **3 EXP** (`experiments/ALN-EXP-*/README.md`). FID: **2 / 4 APPROVED** · EXP: **2 DONE** · 1 APPROVED (đang chạy) · 0 DRAFT · 0 SUPERSEDED. **APPROVED = được bắt đầu; nghiệm thu = DONE** (cổng epic chỉ tính DONE).
 
 ### Tiến độ Phase → Epic → Cổng (configs/pipeline_map.yaml `phases` / `epics`; cổng tự đánh giá từ repo)
 Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · làm song song được, nhưng chưa qua cổng thì không tính sang phase sau.
@@ -50,7 +50,7 @@ Epic XONG khi mọi cổng ✅ · Phase QUA khi mọi epic trong phase XONG · l
 |---|---|---|---|---|
 | 0. Kho dữ liệu + manifest (nhập từng nguồn) | ✅ | — | — | A2 xong 29/10: ALN-DS-001…006 + SAM 3 + baseline A, sha256 đủ, data/DATASET_TABLE.md (data_table.py); nguồn ngoài tải mạng = tuỳ chọn, chỉ nhập khi FID-011 (e) cần |
 | 1. Define class (7 lớp Hydro — QĐ 18 không other) | ⚠️ | FID-007 v0.4 DRAFT | — | A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2) |
-| 2. Gold set + split theo vết | ❌ | FID-001 v0.1 DRAFT | **EXP-000** v1.0 DONE: ĐẠT (theo luật cả lượt README §2): T1 khớp 12 / 12 · T2 ĐẠT — ngưỡng 30 khung, 107 cụm · T3 có số · T4 / T7 có số · T6 có số (LineVue V3, có lý do) · T5 INCONCLUSIVE có lý do → FID-003 tự đo cỡ sợi + dải cáp.<br>**EXP-010** v1.2 DONE: ĐẠT (theo luật cả lượt §2): T1 khớp 9 / 9 · kiểm tổng T3 đúng · T2, T4–T6, T8 có số và có tệp · T9 S8 phủ 100 % · T7 áp xong luật. | N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012 |
+| 2. Gold set + split theo vết | ❌ | FID-001 v0.1 DRAFT · FID-013 v1.0 APPROVED | **EXP-000** v1.0 DONE: ĐẠT (theo luật cả lượt README §2): T1 khớp 12 / 12 · T2 ĐẠT — ngưỡng 30 khung, 107 cụm · T3 có số · T4 / T7 có số · T6 có số (LineVue V3, có lý do) · T5 INCONCLUSIVE có lý do → FID-003 tự đo cỡ sợi + dải cáp.<br>**EXP-010** v1.2 DONE: ĐẠT (theo luật cả lượt §2): T1 khớp 9 / 9 · kiểm tổng T3 đúng · T2, T4–T6, T8 có số và có tệp · T9 S8 phủ 100 % · T7 áp xong luật. | N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012 |
 | Thu gọn khung video | ❌ | — | **EXP-011** v0.2 APPROVED: (chưa chạy) | N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005 |
 | 3. VLM tìm vật (Qwen local / GPT khi được phép) | ❌ | — | — | A5 — SRS-CS-004 |
 | 4. SAM 3 mask → OBB | ❌ | — | — | A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng) |

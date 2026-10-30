@@ -1,0 +1,15 @@
+# So bo chan ro ALN-FID-013 §3.3–§3.4 (QD 30). Doi tep nay phai Andy duyet; sha tep ghi vao moi guard_report.
+schema_version: 1
+# Video bao ve: cach ly theo video. Ung vien chua chot (FID-002) van coi nhu gold (QD 30 cau 2).
+gold_videos:
+- {video: new_inspection_09, so_anh: 194, trang_thai: ung_vien}
+- {video: new_inspection_14, so_anh: 226, trang_thai: ung_vien}
+# Cach ly mac dinh; chi ra khoi cach ly qua `releases` (co muc dich + bang chung) — normalized khong phai giay phep (QD 30 cau 5).
+quarantined_videos:
+- {video: old_old_defect_folder, so_anh: 39, ly_do: 'R18: khac co + PNG + toan anomaly, nguon chua ro'}
+releases: []
+banned_label_sources:
+- linevue_v15
+# Model da kiem: nhiem bat ke artifact khai gi (RPT-007 §3e).
+contaminated_models:
+- {model_id: baseline_a_exp056, video: new_inspection_09, nguon: 'LVL-EXP-056, RPT-007 §3e R23'}

@@ -11,7 +11,7 @@ tang:
          thieu: "A2 xong 29/10: ALN-DS-001…006 + SAM 3 + baseline A, sha256 đủ, data/DATASET_TABLE.md (data_table.py); nguồn ngoài tải mạng = tuỳ chọn, chỉ nhập khi FID-011 (e) cần"}
       - {id: a_class, ten: "1. Define class (7 lớp Hydro — QĐ 18 không other)", fid: [FID-007], exp: [], trang_thai: mot_phan,
          thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
-      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [FID-001], exp: [EXP-000, EXP-010], trang_thai: chua,
+      - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [FID-001, FID-013], exp: [EXP-000, EXP-010], trang_thai: chua,
          thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
       - {id: a_frames, ten: "Thu gọn khung video", fid: [], exp: [EXP-011], trang_thai: chua,
          thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005"}
@@ -103,6 +103,7 @@ thu_tu:
   - {n: 5, ma: FID-002, epic: E2, viec: "bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3)", can_truoc: "FID-000 · CV"}
   - {n: 7, ma: FID-005, epic: E4, viec: "chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7)", can_truoc: "song song"}
   - {n: 7, ma: FID-006, epic: E4, viec: "chép code đợt 3b (store / gold / split / split_audit)", can_truoc: "FID-001 · FID-005"}
+  - {n: 7, ma: FID-013, epic: E2, viec: "bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train", can_truoc: "ALN-RPT-007"}
   - {n: 8, ma: EXP-003, epic: E5, viec: "benchmark Qwen (giây / ảnh, VRAM)", can_truoc: "GPU rảnh"}
   - {n: 8, ma: EXP-004, epic: E5, viec: "lát mỏng: baseline A + zero-shot + model chỉ train Hydro (QĐ 22 B4) + cổng Good enough? trên gold LineVue", can_truoc: "30–50 ảnh bộ kiểm · FID-005 / 006 (train ngắn nhánh Hydro)"}
   - {n: 9, ma: EXP-009, epic: E5, viec: "lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro)", can_truoc: "EXP-004"}

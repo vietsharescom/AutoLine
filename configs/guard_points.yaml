@@ -1,0 +1,12 @@
+# Ma tran diem vao × bo chan (ALN-FID-013 §3.1). `points` = ham that goi preflight, dien khi noi day (dot B–D): "tep.py:ham".
+# tests/test_guard_wiring.py: ham nhay cam chua khai → do; ham da khai bo goi preflight → do.
+schema_version: 1
+entries:
+  vlm_call: {guards: [LG-1, LG-6], dot: C, points: []}
+  train: {guards: [LG-2, LG-3, LG-7], dot: D, points: []}
+  pseudo_label: {guards: [LG-2], dot: D, points: []}
+  score_eval: {guards: [LG-4], dot: D, points: []}
+  score_gold: {guards: [LG-2, LG-5], dot: B, points: []}
+  official_compare: {guards: [LG-4], dot: D, points: []}
+  import_data: {guards: [LG-3], dot: B, points: []}
+  gold_task: {guards: [LG-3, LG-7], dot: C, points: []}

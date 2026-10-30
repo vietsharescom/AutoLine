@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.11 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.12 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -32,7 +32,8 @@
 #                   nhịp phiên (14.4) · bộ tệp copy sang dự án mới (14.5) · đưa vào khuôn D:\ISO (14.6, chờ Andy). Mẫu: BACKLOG_TEMPLATE.yaml · SO_CAI_TEMPLATE.md. Lệnh của Andy.
 # v2.11 2026-10-30  Andy Tin #199 "vậy thì phải sửa tên để khg nhầm" / #200 "consutation request và report consutation" / #201 "ok": §5 + §4 + §12 tên tệp CONS bắt buộc
 #                   `_CONSULTATION_REQUEST_` (phiếu gửi đi) / `_CONSULTATION_REPORT_` (tổng hợp sau tư vấn) ngay sau ngày, khớp dòng `Loại:`; check_docs chặn. CONS-001…010 đổi tên (NAME_MAP). Lệnh của Andy.
-# Trạng thái: **APPROVED v2.11** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.12 2026-10-30  QĐ 30 (Andy Tin #254): §6 đăng ký tệp bộ chặn rò ALN-FID-013. Lệnh của Andy.
+# Trạng thái: **APPROVED v2.12** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -127,6 +128,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `pyproject.toml` | khai package `autoline` (src layout) + cấu hình pytest | SOFTWARE_ARCHITECTURE §4b | Claude · khi thêm package / phụ thuộc |
 | `configs/backlog.yaml` · `configs/BACKLOG_TEMPLATE.yaml` *(mẫu dự án mới — §14.5)* · `scripts/backlog.py` · `tests/test_backlog.py` | **BACKLOG — nguồn duy nhất của kế hoạch** (chuẩn Jira / WBS, ALN-RPT-006, Andy Tin #170 / #172): mỗi việc **một mã `ALN-nnn`** (dải theo epic) · loại Epic / Story / Task / Decision (sub-task = cha là Story) · trạng thái Backlog / To Do / In Progress / Waiting Andy / Blocked / Done · cha · người · `blocked_by` · DoD · tài liệu · mã cũ · `kiem` (máy tự tính Done; To Do ↔ Blocked theo `blocked_by`; Epic Done khi mọi việc con Done; Done không `kiem` phải có `xac_nhan`). `progress.py` vẽ bảng backlog đầu `pipeline.html` (nhóm Waiting Andy trên cùng, lọc theo trạng thái / chữ). **Claude nói về việc luôn kèm mã ALN**; việc mới = mã kế tiếp trong dải epic; mã CT- / PA- / A1 / N2 / F0 / cổng cũ thôi dùng (tra ngược ALN-RPT-006 §4) | `start` 5b · `end` 4b · `pipeline.html` | Claude · khi việc đổi trạng thái / có việc mới |
 | `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái — Andy Tin #165; tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
+| `configs/gold_registry.yaml` · `configs/guard_points.yaml` · `scripts/leak_guard_inventory.py` · `tests/test_leak_guard.py` · `tests/test_guard_wiring.py` | **bộ chặn rò** ALN-FID-013: sổ video gold / cách ly / model nhiễm (đổi phải Andy duyệt) · ma trận điểm vào × bộ chặn · dựng 4 manifest + chạy trên dữ liệu thật (ghi `runs/ALN-047/`, ngoài git) · canary từng luật + test nối dây | `leak_guard.py`, FID-013, RPT-007 §3f | Claude · khi thêm điểm vào / đổi gold (FID-002) |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
 | `docs/iso/SRS.md` · `SOFTWARE_ARCHITECTURE.md` · `AIMS_MANUAL.md` | tài liệu nền (§1) | README, CLAUDE.md | Claude sửa, Andy duyệt |

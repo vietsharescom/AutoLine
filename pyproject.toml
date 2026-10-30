@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["pyyaml"]
 
 [project.optional-dependencies]
-test = ["pytest>=7.0.0"]
+test = ["pytest>=7.0.0", "pillow"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
