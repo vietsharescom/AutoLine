@@ -1,0 +1,113 @@
+{
+ "box_moi_nhom": {
+  "n": 193,
+  "min": 1,
+  "trung_vi": 15,
+  "trung_binh": 20.02,
+  "p75": 23,
+  "p90": 36,
+  "max": 116
+ },
+ "theo_lop": {
+  "bent strand": {
+   "n": 15,
+   "min": 2,
+   "trung_vi": 10,
+   "trung_binh": 10.87,
+   "p75": 15,
+   "p90": 22,
+   "max": 23
+  },
+  "broken strand": {
+   "n": 31,
+   "min": 3,
+   "trung_vi": 13,
+   "trung_binh": 18.71,
+   "p75": 18,
+   "p90": 38,
+   "max": 90
+  },
+  "crushed": {
+   "n": 29,
+   "min": 3,
+   "trung_vi": 12,
+   "trung_binh": 13.76,
+   "p75": 16,
+   "p90": 22,
+   "max": 36
+  },
+  "deposit": {
+   "n": 39,
+   "min": 4,
+   "trung_vi": 16,
+   "trung_binh": 15.64,
+   "p75": 19,
+   "p90": 20,
+   "max": 28
+  },
+  "long scratch": {
+   "n": 24,
+   "min": 4,
+   "trung_vi": 18.5,
+   "trung_binh": 21.46,
+   "p75": 28,
+   "p90": 32,
+   "max": 57
+  },
+  "spaced strand": {
+   "n": 81,
+   "min": 1,
+   "trung_vi": 15,
+   "trung_binh": 16.16,
+   "p75": 22,
+   "p90": 27,
+   "max": 63
+  },
+  "welded strand": {
+   "n": 17,
+   "min": 13,
+   "trung_vi": 17,
+   "trung_binh": 16.94,
+   "p75": 19,
+   "p90": 21,
+   "max": 25
+  }
+ },
+ "theo_cap": {
+  "C1": {
+   "n": 76,
+   "min": 1,
+   "trung_vi": 20.5,
+   "trung_binh": 23.42,
+   "p75": 30,
+   "p90": 45,
+   "max": 88
+  },
+  "C2": {
+   "n": 66,
+   "min": 4,
+   "trung_vi": 13.0,
+   "trung_binh": 16.58,
+   "p75": 18,
+   "p90": 27,
+   "max": 116
+  },
+  "C3": {
+   "n": 51,
+   "min": 3,
+   "trung_vi": 16,
+   "trung_binh": 19.41,
+   "p75": 20,
+   "p90": 28,
+   "max": 111
+  }
+ },
+ "tach_3_nguon": {
+  "a_nhom_khung": 3290,
+  "b_them_do_nhieu_lop": 489,
+  "c_them_do_cung_lop_tach_box": 85,
+  "kiem_tong": true,
+  "box": 3864,
+  "giai_thich": "box = (a) số cặp (nhóm, khung) + (b) lớp thứ 2–n của nhóm trên cùng khung + (c) box cùng lớp thừa trên cùng khung"
+ }
+}

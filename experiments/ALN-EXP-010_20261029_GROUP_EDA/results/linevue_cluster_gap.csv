@@ -1,0 +1,19 @@
+video,anh,anomaly,good,cum,anh_moi_cum_tv,khung_moi_cum_tv,doan_good,khung_moi_doan_good_tv,anh_moi_doan_good_tv,khoang_giua_cum,khoang_co_good,khoang_giua_cum_tv,ghi_chu
+new_inspection_04,173,79,94,12,5.0,21.0,4,2797.0,25.0,11,3,1776,
+new_inspection_05,148,38,110,6,5.5,30.0,5,1716,27,5,4,10338,
+new_inspection_09,194,103,91,11,7,51,3,2448,38,10,2,1149.5,
+new_inspection_14,226,120,106,8,14.0,96.0,5,954,10,7,4,3876,
+new_inspection_15,119,9,110,1,9,55,2,3900.0,55.0,0,0,,
+new_inspection_19,284,198,86,20,10.5,66.0,7,1800,12,19,6,4743,
+new_inspection_20,252,252,0,23,10,60,0,,,22,0,1451.5,chỉ có anomaly
+new_inspection_22,107,107,0,7,12,78,0,,,6,0,4317.5,chỉ có anomaly
+new_inspection_29,255,138,117,5,26,183,5,1388,13,4,3,7446.5,
+new_inspection_40,138,61,77,7,4,21,1,2826,77,6,0,3390.5,
+new_inspection_46,11,11,0,1,11,60,0,,,0,0,,chỉ có anomaly
+new_inspection_47,73,73,0,4,18.5,90.0,0,,,3,0,7740,chỉ có anomaly
+new_inspection_49,22,22,0,2,11.0,67.5,0,,,1,0,16146,chỉ có anomaly
+old_defect_folder,39,39,0,13,1,0,0,,,12,0,62.5,không phải video — không tính
+old_video_1,73,0,73,0,,,1,24900,73,0,0,,chỉ có good
+old_video_2,65,0,65,0,,,1,23760,65,0,0,,chỉ có good
+old_video_3,40,0,40,0,,,1,21960,40,0,0,,chỉ có good
+old_video_4,22,0,22,0,,,1,10740,22,0,0,,chỉ có good

@@ -1,0 +1,640 @@
+nhom,lop,video,box,dien_tich_trung_vi,ti_le_so_luot_lon_nhat,muc_thay
+C1:000_01,spaced strand,C1_A02,2,37271,1.0,rõ
+C1:000_02,spaced strand,C1_A02,3,26277,0.639,rõ
+C1:000_02,spaced strand,C1_A03,12,41134,1.0,rõ
+C1:001_00,spaced strand,C1_A02,6,50239,1.0,rõ
+C1:001_00,spaced strand,C1_A03,0,0,0,không có
+C1:001_00,welded strand,C1_A02,5,24930,1.0,rõ
+C1:001_00,welded strand,C1_A03,16,16523,0.663,rõ
+C1:001_01,spaced strand,C1_A03,15,51778,1.0,rõ
+C1:001_02,spaced strand,C1_A02,3,47458,1.0,rõ
+C1:001_03,broken strand,C1_A02,5,2443,1.0,rõ
+C1:001_04,crushed,C1_A03,11,7171,1.0,rõ
+C1:002_00,spaced strand,C1_A02,6,28517,1.0,rõ
+C1:002_00,spaced strand,C1_A03,1,27833,0.976,rõ
+C1:002_00,welded strand,C1_A02,5,17508,1.0,rõ
+C1:002_00,welded strand,C1_A03,12,11030,0.63,rõ
+C1:002_01,spaced strand,C1_A03,13,71831,1.0,rõ
+C1:002_02,spaced strand,C1_A02,4,52135,1.0,rõ
+C1:003_00,spaced strand,C1_A02,3,43984,0.998,rõ
+C1:003_00,spaced strand,C1_A03,13,44094,1.0,rõ
+C1:003_00,welded strand,C1_A02,4,18963,1.0,rõ
+C1:003_00,welded strand,C1_A03,11,9807,0.517,rõ
+C1:003_01,deposit,C1_A01,1,662,1.0,rõ
+C1:003_01,deposit,C1_A02,4,600,0.907,rõ
+C1:003_03,spaced strand,C1_A01,2,92576,1.0,rõ
+C1:003_03,spaced strand,C1_A02,5,67260,0.727,rõ
+C1:003_03,spaced strand,C1_A03,15,63768,0.689,rõ
+C1:003_04,spaced strand,C1_A03,1,27926,1.0,rõ
+C1:004_00,broken strand,C1_A01,0,0,0,không có
+C1:004_00,broken strand,C1_A02,0,0,0,không có
+C1:004_00,broken strand,C1_A03,23,36269,1.0,rõ
+C1:004_00,spaced strand,C1_A01,8,69125,0.615,rõ
+C1:004_00,spaced strand,C1_A02,8,112353,1.0,rõ
+C1:004_00,spaced strand,C1_A03,24,74596,0.664,rõ
+C1:004_00,welded strand,C1_A01,3,34198,1.0,rõ
+C1:004_00,welded strand,C1_A02,4,31079,0.909,rõ
+C1:004_00,welded strand,C1_A03,18,14280,0.418,một phần
+C1:004_01,spaced strand,C1_A01,3,62787,0.818,rõ
+C1:004_01,spaced strand,C1_A02,4,76757,1.0,rõ
+C1:004_01,spaced strand,C1_A03,16,57266,0.746,rõ
+C1:004_03,long scratch,C1_A01,4,31801,0.762,rõ
+C1:004_03,long scratch,C1_A02,6,36031,0.864,rõ
+C1:004_03,long scratch,C1_A03,19,41716,1.0,rõ
+C1:004_04,long scratch,C1_A02,14,78784,1.0,rõ
+C1:004_04,long scratch,C1_A03,43,74953,0.951,rõ
+C1:004_06,spaced strand,C1_A03,11,38872,1.0,rõ
+C1:005_00,spaced strand,C1_A01,4,86515,1.0,rõ
+C1:005_00,spaced strand,C1_A02,4,78942,0.912,rõ
+C1:005_00,spaced strand,C1_A03,0,0,0,không có
+C1:005_00,welded strand,C1_A01,4,40431,0.949,rõ
+C1:005_00,welded strand,C1_A02,5,42608,1.0,rõ
+C1:005_00,welded strand,C1_A03,12,21084,0.495,một phần
+C1:005_01,long scratch,C1_A01,11,60731,0.984,rõ
+C1:005_01,long scratch,C1_A02,11,60132,0.974,rõ
+C1:005_01,long scratch,C1_A03,35,61706,1.0,rõ
+C1:005_03,spaced strand,C1_A01,4,45141,0.599,rõ
+C1:005_03,spaced strand,C1_A02,4,75331,1.0,rõ
+C1:005_03,spaced strand,C1_A03,14,63633,0.845,rõ
+C1:006_00,spaced strand,C1_A01,4,38809,0.813,rõ
+C1:006_00,spaced strand,C1_A02,4,44638,0.935,rõ
+C1:006_00,spaced strand,C1_A03,10,47725,1.0,rõ
+C1:006_00,welded strand,C1_A01,4,20933,0.887,rõ
+C1:006_00,welded strand,C1_A02,4,23611,1.0,rõ
+C1:006_00,welded strand,C1_A03,11,15403,0.652,rõ
+C1:007_00,deposit,C1_A01,3,15292,0.886,rõ
+C1:007_00,deposit,C1_A02,4,17265,1.0,rõ
+C1:007_00,deposit,C1_A03,10,17098,0.99,rõ
+C1:008_00,deposit,C1_A01,3,14753,1.0,rõ
+C1:008_00,deposit,C1_A02,4,14360,0.973,rõ
+C1:008_00,deposit,C1_A03,10,13752,0.932,rõ
+C1:009_00,deposit,C1_A01,3,14340,0.773,rõ
+C1:009_00,deposit,C1_A02,4,16850,0.909,rõ
+C1:009_00,deposit,C1_A03,11,18545,1.0,rõ
+C1:010_00,deposit,C1_A01,3,31052,1.0,rõ
+C1:010_00,deposit,C1_A02,4,26371,0.849,rõ
+C1:010_00,deposit,C1_A03,11,26376,0.849,rõ
+C1:011_00,deposit,C1_A01,3,12892,1.0,rõ
+C1:011_00,deposit,C1_A02,4,10824,0.84,rõ
+C1:011_00,deposit,C1_A03,8,9756,0.757,rõ
+C1:012_00,deposit,C1_A01,3,8028,0.814,rõ
+C1:012_00,deposit,C1_A02,4,9858,1.0,rõ
+C1:012_00,deposit,C1_A03,9,9704,0.984,rõ
+C1:013_00,deposit,C1_A01,3,23358,1.0,rõ
+C1:013_00,deposit,C1_A02,4,20939,0.896,rõ
+C1:013_00,deposit,C1_A03,10,11082,0.474,một phần
+C1:014_00,broken strand,C1_A01,3,4713,1.0,rõ
+C1:014_00,broken strand,C1_A02,4,3724,0.79,rõ
+C1:014_00,broken strand,C1_A03,11,3785,0.803,rõ
+C1:014_00,spaced strand,C1_A01,6,57661,0.511,rõ
+C1:014_00,spaced strand,C1_A02,9,57327,0.508,rõ
+C1:014_00,spaced strand,C1_A03,12,112852,1.0,rõ
+C1:014_01,broken strand,C1_A03,12,16643,1.0,rõ
+C1:014_03,spaced strand,C1_A02,6,45603,0.953,rõ
+C1:014_03,spaced strand,C1_A03,13,47830,1.0,rõ
+C1:015_00,broken strand,C1_A01,3,10453,1.0,rõ
+C1:015_00,broken strand,C1_A02,5,8268,0.791,rõ
+C1:015_00,broken strand,C1_A03,12,7650,0.732,rõ
+C1:015_00,spaced strand,C1_A01,2,25119,0.587,rõ
+C1:015_00,spaced strand,C1_A02,5,42773,1.0,rõ
+C1:015_00,spaced strand,C1_A03,0,0,0,không có
+C1:015_01,broken strand,C1_A03,13,20532,1.0,rõ
+C1:015_02,deposit,C1_A01,4,3020,0.801,rõ
+C1:015_02,deposit,C1_A02,5,2630,0.698,rõ
+C1:015_02,deposit,C1_A03,11,3770,1.0,rõ
+C1:015_02,spaced strand,C1_A01,1,57252,1.0,rõ
+C1:015_02,spaced strand,C1_A02,0,0,0,không có
+C1:015_02,spaced strand,C1_A03,0,0,0,không có
+C1:015_03,spaced strand,C1_A02,4,64912,1.0,rõ
+C1:015_03,spaced strand,C1_A03,8,35743,0.551,rõ
+C1:016_00,broken strand,C1_A01,3,3181,0.201,một phần
+C1:016_00,broken strand,C1_A02,4,15824,1.0,rõ
+C1:016_00,broken strand,C1_A03,10,6926,0.438,một phần
+C1:016_00,spaced strand,C1_A01,3,22702,0.871,rõ
+C1:016_00,spaced strand,C1_A02,4,26053,1.0,rõ
+C1:016_00,spaced strand,C1_A03,0,0,0,không có
+C1:017_00,broken strand,C1_A01,3,3576,1.0,rõ
+C1:017_00,broken strand,C1_A02,5,2563,0.717,rõ
+C1:017_00,broken strand,C1_A03,10,3232,0.904,rõ
+C1:017_00,spaced strand,C1_A01,4,26282,0.65,rõ
+C1:017_00,spaced strand,C1_A02,5,40443,1.0,rõ
+C1:017_00,spaced strand,C1_A03,9,24850,0.614,rõ
+C1:018_00,broken strand,C1_A01,2,3232,1.0,rõ
+C1:018_00,broken strand,C1_A02,4,1687,0.522,rõ
+C1:018_00,broken strand,C1_A03,11,933,0.289,một phần
+C1:018_00,spaced strand,C1_A01,4,42557,0.703,rõ
+C1:018_00,spaced strand,C1_A02,6,60567,1.0,rõ
+C1:018_00,spaced strand,C1_A03,13,46036,0.76,rõ
+C1:018_01,broken strand,C1_A01,0,0,0,không có
+C1:018_01,broken strand,C1_A02,0,0,0,không có
+C1:018_01,broken strand,C1_A03,12,19142,1.0,rõ
+C1:018_01,spaced strand,C1_A01,4,43439,0.69,rõ
+C1:018_01,spaced strand,C1_A02,4,21859,0.347,một phần
+C1:018_01,spaced strand,C1_A03,3,62938,1.0,rõ
+C1:019_00,spaced strand,C1_A01,9,338746,1.0,rõ
+C1:019_00,spaced strand,C1_A02,11,290488,0.858,rõ
+C1:019_00,spaced strand,C1_A03,43,204346,0.603,rõ
+C1:020_00,spaced strand,C1_A01,7,293344,0.689,rõ
+C1:020_00,spaced strand,C1_A02,10,307515,0.723,rõ
+C1:020_00,spaced strand,C1_A03,31,425474,1.0,rõ
+C1:021_00,spaced strand,C1_A01,7,316609,0.895,rõ
+C1:021_00,spaced strand,C1_A02,10,253168,0.716,rõ
+C1:021_00,spaced strand,C1_A03,25,353792,1.0,rõ
+C1:021_01,spaced strand,C1_A01,4,37427,0.853,rõ
+C1:021_01,spaced strand,C1_A02,3,36666,0.836,rõ
+C1:021_01,spaced strand,C1_A03,9,43885,1.0,rõ
+C1:022_00,crushed,C1_B01,4,11660,1.0,rõ
+C1:022_00,crushed,C1_B02,1,11260,0.966,rõ
+C1:022_00,crushed,C1_B03,10,9267,0.795,rõ
+C1:022_01,crushed,C1_B01,5,3536,1.0,rõ
+C1:023_00,crushed,C1_B01,4,7558,1.0,rõ
+C1:023_00,crushed,C1_B02,4,5913,0.782,rõ
+C1:023_00,crushed,C1_B03,9,3607,0.477,một phần
+C1:023_01,deposit,C1_B03,8,36760,1.0,rõ
+C1:024_00,crushed,C1_B01,4,9095,1.0,rõ
+C1:024_00,crushed,C1_B02,4,4679,0.514,rõ
+C1:024_00,crushed,C1_B03,8,4379,0.481,một phần
+C1:024_00,spaced strand,C1_B01,3,42943,1.0,rõ
+C1:024_00,spaced strand,C1_B02,6,15775,0.367,một phần
+C1:024_00,spaced strand,C1_B03,9,21006,0.489,một phần
+C1:024_04,spaced strand,C1_B01,3,26243,0.889,rõ
+C1:024_04,spaced strand,C1_B02,9,28218,0.956,rõ
+C1:024_04,spaced strand,C1_B03,18,29523,1.0,rõ
+C1:024_05,spaced strand,C1_B01,8,44213,1.0,rõ
+C1:024_05,spaced strand,C1_B03,1,16888,0.382,một phần
+C1:025_00,crushed,C1_B01,8,19456,1.0,rõ
+C1:025_00,crushed,C1_B02,5,10295,0.529,rõ
+C1:025_00,crushed,C1_B03,15,14725,0.757,rõ
+C1:025_00,spaced strand,C1_B01,0,0,0,không có
+C1:025_00,spaced strand,C1_B02,5,51420,1.0,rõ
+C1:025_00,spaced strand,C1_B03,16,35292,0.686,rõ
+C1:025_01,broken strand,C1_B01,10,31065,1.0,rõ
+C1:025_02,spaced strand,C1_B01,8,29375,1.0,rõ
+C1:026_00,crushed,C1_B01,4,11778,1.0,rõ
+C1:026_00,crushed,C1_B02,4,10869,0.923,rõ
+C1:026_00,crushed,C1_B03,12,8903,0.756,rõ
+C1:026_00,spaced strand,C1_B01,0,0,0,không có
+C1:026_00,spaced strand,C1_B02,6,34242,1.0,rõ
+C1:026_00,spaced strand,C1_B03,0,0,0,không có
+C1:026_01,deposit,C1_B01,3,2712,0.504,rõ
+C1:026_01,deposit,C1_B02,3,5381,1.0,rõ
+C1:026_01,deposit,C1_B03,9,2226,0.414,một phần
+C1:027_00,crushed,C1_B01,4,6425,0.954,rõ
+C1:027_00,crushed,C1_B02,4,6738,1.0,rõ
+C1:027_00,crushed,C1_B03,12,4162,0.618,rõ
+C1:027_00,spaced strand,C1_B01,3,55104,0.812,rõ
+C1:027_00,spaced strand,C1_B02,4,40226,0.593,rõ
+C1:027_00,spaced strand,C1_B03,14,67840,1.0,rõ
+C1:027_01,deposit,C1_B01,4,9019,1.0,rõ
+C1:028_00,long scratch,C1_B01,7,68147,1.0,rõ
+C1:028_00,long scratch,C1_B02,5,43118,0.633,rõ
+C1:028_00,long scratch,C1_B03,15,37416,0.549,rõ
+C1:029_00,long scratch,C1_B01,6,185242,1.0,rõ
+C1:029_00,long scratch,C1_B02,5,166863,0.901,rõ
+C1:029_00,long scratch,C1_B03,18,134429,0.726,rõ
+C1:030_00,long scratch,C1_B01,7,139727,0.918,rõ
+C1:030_00,long scratch,C1_B02,4,123350,0.81,rõ
+C1:030_00,long scratch,C1_B03,11,152285,1.0,rõ
+C1:031_00,long scratch,C1_B01,8,135286,0.83,rõ
+C1:031_00,long scratch,C1_B02,6,162915,1.0,rõ
+C1:031_00,long scratch,C1_B03,18,145109,0.891,rõ
+C1:031_01,deposit,C1_B01,6,84469,1.0,rõ
+C1:031_01,deposit,C1_B02,4,51376,0.608,rõ
+C1:031_01,deposit,C1_B03,10,48007,0.568,rõ
+C1:032_00,bent strand,C1_B01,6,9342,0.725,rõ
+C1:032_00,bent strand,C1_B02,5,12303,0.955,rõ
+C1:032_00,bent strand,C1_B03,11,12889,1.0,rõ
+C1:032_00,spaced strand,C1_B01,6,78701,1.0,rõ
+C1:032_00,spaced strand,C1_B02,5,67570,0.859,rõ
+C1:032_00,spaced strand,C1_B03,12,67692,0.86,rõ
+C1:032_01,broken strand,C1_B01,5,18857,1.0,rõ
+C1:032_01,broken strand,C1_B02,3,13617,0.722,rõ
+C1:032_01,broken strand,C1_B03,5,7761,0.412,một phần
+C1:033_00,crushed,C1_B01,0,0,0,không có
+C1:033_00,crushed,C1_B02,4,3101,0.79,rõ
+C1:033_00,crushed,C1_B03,10,3927,1.0,rõ
+C1:033_00,spaced strand,C1_B01,5,122817,1.0,rõ
+C1:033_00,spaced strand,C1_B02,4,79313,0.646,rõ
+C1:033_00,spaced strand,C1_B03,7,38474,0.313,một phần
+C1:034_00,crushed,C1_B02,3,17873,1.0,rõ
+C1:034_00,crushed,C1_B03,9,6804,0.381,một phần
+C1:034_01,crushed,C1_B02,7,56104,0.851,rõ
+C1:034_01,crushed,C1_B03,15,65925,1.0,rõ
+C1:035_00,bent strand,C1_B02,4,38025,1.0,rõ
+C1:035_00,bent strand,C1_B03,10,34525,0.908,rõ
+C1:035_01,crushed,C1_B02,10,72372,0.862,rõ
+C1:035_01,crushed,C1_B03,26,83965,1.0,rõ
+C1:036_00,bent strand,C1_B02,4,92681,1.0,rõ
+C1:036_00,bent strand,C1_B03,11,85432,0.922,rõ
+C1:037_00,spaced strand,C1_B02,6,352656,1.0,rõ
+C1:037_00,spaced strand,C1_B03,20,348244,0.987,rõ
+C1:038_00,spaced strand,C1_B02,6,284809,0.705,rõ
+C1:038_00,spaced strand,C1_B03,21,403927,1.0,rõ
+C1:038_01,deposit,C1_B02,4,4024,1.0,rõ
+C1:038_01,deposit,C1_B03,11,1874,0.466,một phần
+C1:039_00,spaced strand,C1_B02,9,120873,0.313,một phần
+C1:039_00,spaced strand,C1_B03,25,385749,1.0,rõ
+C2:039_01,deposit,C2_A01,5,28813,1.0,rõ
+C2:039_01,deposit,C2_A02,4,4283,0.149,rất nhỏ
+C2:039_01,deposit,C2_A03,6,3746,0.13,rất nhỏ
+C2:039_01,spaced strand,C2_A01,2,30257,1.0,rõ
+C2:039_01,spaced strand,C2_A02,0,0,0,không có
+C2:039_01,spaced strand,C2_A03,0,0,0,không có
+C2:040_00,welded strand,C2_A01,4,28858,1.0,rõ
+C2:040_00,welded strand,C2_A02,4,16320,0.566,rõ
+C2:040_00,welded strand,C2_A03,6,1346,0.047,rất nhỏ
+C2:040_01,long scratch,C2_A01,4,19104,0.817,rõ
+C2:040_01,long scratch,C2_A02,4,19519,0.835,rõ
+C2:040_01,long scratch,C2_A03,4,23376,1.0,rõ
+C2:041_00,spaced strand,C2_A01,4,46100,1.0,rõ
+C2:041_00,spaced strand,C2_A02,5,36223,0.786,rõ
+C2:041_00,spaced strand,C2_A03,5,27048,0.587,rõ
+C2:041_00,welded strand,C2_A01,5,5827,0.333,một phần
+C2:041_00,welded strand,C2_A02,4,17487,1.0,rõ
+C2:041_00,welded strand,C2_A03,4,11546,0.66,rõ
+C2:041_01,spaced strand,C2_A01,5,56109,1.0,rõ
+C2:041_01,spaced strand,C2_A02,3,48977,0.873,rõ
+C2:041_01,spaced strand,C2_A03,4,31773,0.566,rõ
+C2:042_00,spaced strand,C2_A01,4,94859,1.0,rõ
+C2:042_00,spaced strand,C2_A02,5,63871,0.673,rõ
+C2:042_00,spaced strand,C2_A03,6,41219,0.435,một phần
+C2:042_00,welded strand,C2_A01,4,19175,0.75,rõ
+C2:042_00,welded strand,C2_A02,4,25572,1.0,rõ
+C2:042_00,welded strand,C2_A03,5,13617,0.533,rõ
+C2:042_02,spaced strand,C2_A01,4,32548,0.449,một phần
+C2:042_02,spaced strand,C2_A02,5,58354,0.805,rõ
+C2:042_02,spaced strand,C2_A03,3,72486,1.0,rõ
+C2:043_00,broken strand,C2_A01,6,39388,0.791,rõ
+C2:043_00,broken strand,C2_A02,6,49776,1.0,rõ
+C2:043_00,broken strand,C2_A03,6,42478,0.853,rõ
+C2:043_00,spaced strand,C2_A01,10,53685,0.705,rõ
+C2:043_00,spaced strand,C2_A02,4,45679,0.6,rõ
+C2:043_00,spaced strand,C2_A03,5,76164,1.0,rõ
+C2:043_00,welded strand,C2_A01,5,15956,0.541,rõ
+C2:043_00,welded strand,C2_A02,4,29518,1.0,rõ
+C2:043_00,welded strand,C2_A03,4,13190,0.447,một phần
+C2:044_00,spaced strand,C2_A01,6,218857,1.0,rõ
+C2:044_00,spaced strand,C2_A02,5,165165,0.755,rõ
+C2:044_00,spaced strand,C2_A03,6,167093,0.763,rõ
+C2:045_00,spaced strand,C2_A01,4,87635,1.0,rõ
+C2:045_00,spaced strand,C2_A02,0,0,0,không có
+C2:045_00,spaced strand,C2_A03,0,0,0,không có
+C2:045_00,welded strand,C2_A01,5,16316,0.686,rõ
+C2:045_00,welded strand,C2_A02,5,23796,1.0,rõ
+C2:045_00,welded strand,C2_A03,4,14791,0.622,rõ
+C2:045_01,spaced strand,C2_A01,4,22847,1.0,rõ
+C2:045_02,spaced strand,C2_A01,4,31061,1.0,rõ
+C2:046_00,welded strand,C2_A01,4,20063,0.574,rõ
+C2:046_00,welded strand,C2_A02,4,34974,1.0,rõ
+C2:046_00,welded strand,C2_A03,5,20966,0.599,rõ
+C2:046_01,spaced strand,C2_A01,5,102848,1.0,rõ
+C2:046_01,spaced strand,C2_A02,4,48524,0.472,một phần
+C2:046_01,spaced strand,C2_A03,4,37993,0.369,một phần
+C2:047_00,broken strand,C2_A01,6,44117,0.578,rõ
+C2:047_00,broken strand,C2_A02,5,32848,0.43,một phần
+C2:047_00,broken strand,C2_A03,7,29814,0.39,một phần
+C2:047_00,broken strand,C2_B01,6,28050,0.367,một phần
+C2:047_00,broken strand,C2_B02,5,43027,0.563,rõ
+C2:047_00,broken strand,C2_B03,9,76375,1.0,rõ
+C2:047_00,spaced strand,C2_A01,6,71917,0.701,rõ
+C2:047_00,spaced strand,C2_A02,5,102549,1.0,rõ
+C2:047_00,spaced strand,C2_A03,4,36507,0.356,một phần
+C2:047_00,spaced strand,C2_B01,5,45327,0.442,một phần
+C2:047_00,spaced strand,C2_B02,0,0,0,không có
+C2:047_00,spaced strand,C2_B03,7,65042,0.634,rõ
+C2:047_00,welded strand,C2_A01,4,16277,0.544,rõ
+C2:047_00,welded strand,C2_A02,5,29905,1.0,rõ
+C2:047_00,welded strand,C2_A03,5,19104,0.639,rõ
+C2:047_00,welded strand,C2_B01,0,0,0,không có
+C2:047_00,welded strand,C2_B02,0,0,0,không có
+C2:047_00,welded strand,C2_B03,0,0,0,không có
+C2:047_01,spaced strand,C2_A01,4,50547,1.0,rõ
+C2:047_01,spaced strand,C2_A02,5,34120,0.675,rõ
+C2:047_01,spaced strand,C2_A03,5,28653,0.567,rõ
+C2:048_00,deposit,C2_A01,4,14436,0.512,rõ
+C2:048_00,deposit,C2_A02,3,28194,1.0,rõ
+C2:048_00,deposit,C2_A03,3,20473,0.726,rõ
+C2:049_00,deposit,C2_A01,4,14639,0.69,rõ
+C2:049_00,deposit,C2_A02,5,21207,1.0,rõ
+C2:049_00,deposit,C2_A03,5,14135,0.667,rõ
+C2:050_00,deposit,C2_A01,3,10734,0.479,một phần
+C2:050_00,deposit,C2_A02,5,22405,1.0,rõ
+C2:050_00,deposit,C2_A03,7,20593,0.919,rõ
+C2:051_00,deposit,C2_A01,9,22540,0.556,rõ
+C2:051_00,deposit,C2_A02,8,40572,1.0,rõ
+C2:051_00,deposit,C2_A03,11,19293,0.476,một phần
+C2:051_01,long scratch,C2_A03,4,5112,1.0,rõ
+C2:052_00,deposit,C2_A01,6,49851,0.332,một phần
+C2:052_00,deposit,C2_A02,5,71551,0.477,một phần
+C2:052_00,deposit,C2_A03,5,149965,1.0,rõ
+C2:053_00,deposit,C2_A01,6,7536,0.333,một phần
+C2:053_00,deposit,C2_A02,5,22616,1.0,rõ
+C2:053_00,deposit,C2_A03,4,12157,0.538,rõ
+C2:054_00,deposit,C2_A01,5,19148,0.679,rõ
+C2:054_00,deposit,C2_A02,3,28195,1.0,rõ
+C2:054_00,deposit,C2_A03,4,8025,0.285,một phần
+C2:054_01,spaced strand,C2_A03,4,19728,1.0,rõ
+C2:055_00,broken strand,C2_A01,4,1954,1.0,rõ
+C2:055_00,broken strand,C2_A02,3,1691,0.866,rõ
+C2:055_01,broken strand,C2_A03,5,12823,1.0,rõ
+C2:056_00,broken strand,C2_A01,5,2909,0.932,rõ
+C2:056_00,broken strand,C2_A02,4,3120,1.0,rõ
+C2:057_00,bent strand,C2_A01,2,65584,1.0,rõ
+C2:057_00,bent strand,C2_A02,0,0,0,không có
+C2:057_00,bent strand,C2_A03,0,0,0,không có
+C2:057_00,bent strand,C2_B01,0,0,0,không có
+C2:057_00,bent strand,C2_B02,0,0,0,không có
+C2:057_00,bent strand,C2_B03,0,0,0,không có
+C2:057_00,broken strand,C2_A01,11,14966,0.272,một phần
+C2:057_00,broken strand,C2_A02,17,38846,0.707,rõ
+C2:057_00,broken strand,C2_A03,26,25441,0.463,một phần
+C2:057_00,broken strand,C2_B01,11,27913,0.508,rõ
+C2:057_00,broken strand,C2_B02,15,16488,0.3,một phần
+C2:057_00,broken strand,C2_B03,10,54972,1.0,rõ
+C2:057_00,spaced strand,C2_A01,4,51871,0.403,một phần
+C2:057_00,spaced strand,C2_A02,7,128706,1.0,rõ
+C2:057_00,spaced strand,C2_A03,13,40417,0.314,một phần
+C2:057_00,spaced strand,C2_B01,0,0,0,không có
+C2:057_00,spaced strand,C2_B02,0,0,0,không có
+C2:057_00,spaced strand,C2_B03,0,0,0,không có
+C2:057_01,bent strand,C2_A03,7,20540,1.0,rõ
+C2:058_00,broken strand,C2_A01,4,3476,0.834,rõ
+C2:058_00,broken strand,C2_A02,4,3199,0.768,rõ
+C2:058_00,broken strand,C2_A03,5,4167,1.0,rõ
+C2:058_01,broken strand,C2_A03,6,15247,1.0,rõ
+C2:059_00,broken strand,C2_A01,4,5689,1.0,rõ
+C2:059_00,broken strand,C2_A02,5,5008,0.88,rõ
+C2:059_00,broken strand,C2_A03,4,2453,0.431,một phần
+C2:059_01,bent strand,C2_A03,5,7394,1.0,rõ
+C2:059_02,spaced strand,C2_A03,5,19715,1.0,rõ
+C2:060_00,spaced strand,C2_A01,8,189260,0.558,rõ
+C2:060_00,spaced strand,C2_A02,8,270995,0.8,rõ
+C2:060_00,spaced strand,C2_A03,8,338927,1.0,rõ
+C2:061_00,spaced strand,C2_A01,5,224341,0.77,rõ
+C2:061_00,spaced strand,C2_A02,7,221035,0.758,rõ
+C2:061_00,spaced strand,C2_A03,6,291455,1.0,rõ
+C2:062_00,spaced strand,C2_A01,8,241061,0.611,rõ
+C2:062_00,spaced strand,C2_A02,6,394805,1.0,rõ
+C2:062_00,spaced strand,C2_A03,10,347381,0.88,rõ
+C2:062_01,deposit,C2_B02,4,7215,1.0,rõ
+C2:063_00,crushed,C2_B01,4,18165,0.833,rõ
+C2:063_00,crushed,C2_B02,3,21817,1.0,rõ
+C2:063_00,crushed,C2_B03,4,13738,0.63,rõ
+C2:063_01,spaced strand,C2_B01,4,21105,0.914,rõ
+C2:063_01,spaced strand,C2_B03,3,23100,1.0,rõ
+C2:064_00,crushed,C2_B01,6,20283,1.0,rõ
+C2:064_00,crushed,C2_B02,4,13920,0.686,rõ
+C2:064_00,crushed,C2_B03,5,13120,0.647,rõ
+C2:064_02,broken strand,C2_B02,7,22596,1.0,rõ
+C2:064_03,spaced strand,C2_B02,6,24792,1.0,rõ
+C2:064_04,spaced strand,C2_B02,5,20927,1.0,rõ
+C2:065_00,crushed,C2_B01,7,13270,0.836,rõ
+C2:065_00,crushed,C2_B02,5,15877,1.0,rõ
+C2:065_00,crushed,C2_B03,6,5594,0.352,một phần
+C2:066_00,crushed,C2_B01,3,11029,1.0,rõ
+C2:066_00,crushed,C2_B02,3,10519,0.954,rõ
+C2:066_00,crushed,C2_B03,5,6672,0.605,rõ
+C2:066_01,long scratch,C2_B01,4,15162,0.769,rõ
+C2:066_01,long scratch,C2_B02,4,19720,1.0,rõ
+C2:066_01,long scratch,C2_B03,5,15296,0.776,rõ
+C2:066_02,long scratch,C2_B01,5,8328,0.37,một phần
+C2:066_02,long scratch,C2_B02,3,22525,1.0,rõ
+C2:066_02,long scratch,C2_B03,5,13543,0.601,rõ
+C2:067_00,crushed,C2_B01,4,9974,1.0,rõ
+C2:067_00,crushed,C2_B02,3,7510,0.753,rõ
+C2:067_00,crushed,C2_B03,5,4013,0.402,một phần
+C2:067_01,spaced strand,C2_B02,4,69151,1.0,rõ
+C2:068_00,crushed,C2_B01,4,22813,1.0,rõ
+C2:068_00,crushed,C2_B03,5,16057,0.704,rõ
+C2:068_02,spaced strand,C2_B01,4,14918,0.233,một phần
+C2:068_02,spaced strand,C2_B02,3,64133,1.0,rõ
+C2:068_02,spaced strand,C2_B03,4,18223,0.284,một phần
+C2:069_00,long scratch,C2_B01,8,64230,1.0,rõ
+C2:069_00,long scratch,C2_B02,7,58732,0.914,rõ
+C2:069_00,long scratch,C2_B03,9,15709,0.245,một phần
+C2:070_00,long scratch,C2_B01,6,61983,0.897,rõ
+C2:070_00,long scratch,C2_B02,6,69129,1.0,rõ
+C2:070_00,long scratch,C2_B03,6,59346,0.858,rõ
+C2:071_00,long scratch,C2_B01,6,186815,1.0,rõ
+C2:071_00,long scratch,C2_B02,4,108628,0.581,rõ
+C2:071_00,long scratch,C2_B03,5,182480,0.977,rõ
+C2:072_00,long scratch,C2_B01,7,87111,0.858,rõ
+C2:072_00,long scratch,C2_B02,6,101470,1.0,rõ
+C2:072_00,long scratch,C2_B03,6,96529,0.951,rõ
+C2:073_00,bent strand,C2_B01,4,40654,0.713,rõ
+C2:073_00,bent strand,C2_B02,4,57021,1.0,rõ
+C2:074_00,bent strand,C2_B02,4,86048,1.0,rõ
+C2:075_00,bent strand,C2_B01,10,28833,0.464,một phần
+C2:075_00,bent strand,C2_B02,7,23822,0.383,một phần
+C2:075_00,bent strand,C2_B03,6,62190,1.0,rõ
+C2:075_01,broken strand,C2_B01,11,21622,0.475,một phần
+C2:075_01,broken strand,C2_B02,11,45473,1.0,rõ
+C2:075_01,broken strand,C2_B03,14,15585,0.343,một phần
+C2:075_01,spaced strand,C2_B01,2,41556,0.437,một phần
+C2:075_01,spaced strand,C2_B02,11,53453,0.562,rõ
+C2:075_01,spaced strand,C2_B03,4,95145,1.0,rõ
+C2:076_00,bent strand,C2_B01,4,48044,1.0,rõ
+C2:076_00,bent strand,C2_B02,7,26912,0.56,rõ
+C2:076_00,bent strand,C2_B03,6,36099,0.751,rõ
+C2:077_00,bent strand,C2_B01,3,67217,1.0,rõ
+C2:077_00,bent strand,C2_B02,4,36500,0.543,rõ
+C2:077_00,bent strand,C2_B03,4,55563,0.827,rõ
+C2:078_00,spaced strand,C2_B01,7,223972,0.483,một phần
+C2:078_00,spaced strand,C2_B02,5,463832,1.0,rõ
+C2:078_00,spaced strand,C2_B03,10,361711,0.78,rõ
+C2:079_00,spaced strand,C2_B01,2,213108,0.711,rõ
+C2:079_00,spaced strand,C2_B02,4,299768,1.0,rõ
+C2:079_00,spaced strand,C2_B03,8,283900,0.947,rõ
+C2:080_00,spaced strand,C2_B02,7,209135,0.469,một phần
+C2:080_00,spaced strand,C2_B03,9,446141,1.0,rõ
+C3:080_01,deposit,C3_A01,1,26639,0.236,một phần
+C3:080_01,deposit,C3_A02,8,112755,1.0,rõ
+C3:080_01,deposit,C3_A03,7,79085,0.701,rõ
+C3:081_00,spaced strand,C3_A01,7,36953,0.535,rõ
+C3:081_00,spaced strand,C3_A02,7,69063,1.0,rõ
+C3:081_00,spaced strand,C3_A03,0,0,0,không có
+C3:081_00,welded strand,C3_A01,7,24316,1.0,rõ
+C3:081_00,welded strand,C3_A02,7,22478,0.924,rõ
+C3:081_00,welded strand,C3_A03,7,19335,0.795,rõ
+C3:082_00,spaced strand,C3_A01,7,27067,0.656,rõ
+C3:082_00,spaced strand,C3_A02,6,41230,1.0,rõ
+C3:082_00,spaced strand,C3_A03,0,0,0,không có
+C3:082_00,welded strand,C3_A01,7,16753,0.915,rõ
+C3:082_00,welded strand,C3_A02,6,18313,1.0,rõ
+C3:082_00,welded strand,C3_A03,6,15541,0.849,rõ
+C3:082_01,deposit,C3_A01,8,12943,0.837,rõ
+C3:082_01,deposit,C3_A02,6,15455,1.0,rõ
+C3:082_01,deposit,C3_A03,5,8268,0.535,rõ
+C3:082_02,deposit,C3_A01,8,26009,0.489,một phần
+C3:082_02,deposit,C3_A02,7,25202,0.474,một phần
+C3:082_02,deposit,C3_A03,5,53157,1.0,rõ
+C3:083_00,spaced strand,C3_A01,7,28841,0.469,một phần
+C3:083_00,spaced strand,C3_A02,8,61482,1.0,rõ
+C3:083_00,spaced strand,C3_A03,5,27030,0.44,một phần
+C3:083_00,welded strand,C3_A01,7,12064,0.719,rõ
+C3:083_00,welded strand,C3_A02,7,16783,1.0,rõ
+C3:083_00,welded strand,C3_A03,5,11321,0.675,rõ
+C3:083_01,deposit,C3_A01,7,3574,1.0,rõ
+C3:083_01,deposit,C3_A02,6,2866,0.802,rõ
+C3:083_01,deposit,C3_A03,5,2694,0.754,rõ
+C3:084_00,broken strand,C3_A01,10,103934,0.812,rõ
+C3:084_00,broken strand,C3_A02,9,97991,0.765,rõ
+C3:084_00,broken strand,C3_A03,8,128012,1.0,rõ
+C3:084_00,broken strand,C3_B01,12,100701,0.787,rõ
+C3:084_00,broken strand,C3_B02,9,38635,0.302,một phần
+C3:084_00,broken strand,C3_B03,9,88025,0.688,rõ
+C3:084_00,spaced strand,C3_A01,7,101624,0.807,rõ
+C3:084_00,spaced strand,C3_A02,7,96096,0.763,rõ
+C3:084_00,spaced strand,C3_A03,6,102797,0.816,rõ
+C3:084_00,spaced strand,C3_B01,5,82216,0.653,rõ
+C3:084_00,spaced strand,C3_B02,7,125927,1.0,rõ
+C3:084_00,spaced strand,C3_B03,5,55403,0.44,một phần
+C3:084_00,welded strand,C3_A01,6,22147,1.0,rõ
+C3:084_00,welded strand,C3_A02,6,21327,0.963,rõ
+C3:084_00,welded strand,C3_A03,5,22027,0.995,rõ
+C3:084_00,welded strand,C3_B01,0,0,0,không có
+C3:084_00,welded strand,C3_B02,0,0,0,không có
+C3:084_00,welded strand,C3_B03,0,0,0,không có
+C3:084_01,crushed,C3_A01,6,6894,0.8,rõ
+C3:084_01,crushed,C3_A02,5,8613,1.0,rõ
+C3:084_01,crushed,C3_A03,4,6757,0.784,rõ
+C3:085_00,deposit,C3_A01,5,48022,0.935,rõ
+C3:085_00,deposit,C3_A02,6,49835,0.971,rõ
+C3:085_00,deposit,C3_A03,5,51343,1.0,rõ
+C3:085_01,deposit,C3_A01,6,101293,1.0,rõ
+C3:085_01,deposit,C3_A02,7,65563,0.647,rõ
+C3:085_01,deposit,C3_A03,6,59400,0.586,rõ
+C3:085_02,deposit,C3_A01,7,20480,0.689,rõ
+C3:085_02,deposit,C3_A03,5,29705,1.0,rõ
+C3:086_00,deposit,C3_A01,8,115222,1.0,rõ
+C3:086_00,deposit,C3_A02,7,97389,0.845,rõ
+C3:086_00,deposit,C3_A03,6,97414,0.845,rõ
+C3:086_01,deposit,C3_A01,7,101139,0.782,rõ
+C3:086_01,deposit,C3_A02,7,129415,1.0,rõ
+C3:086_01,deposit,C3_A03,6,100541,0.777,rõ
+C3:087_00,deposit,C3_A01,6,65382,0.963,rõ
+C3:087_00,deposit,C3_A02,5,44840,0.661,rõ
+C3:087_00,deposit,C3_A03,5,67865,1.0,rõ
+C3:087_00,deposit,C3_B03,5,16556,0.244,một phần
+C3:087_01,deposit,C3_A01,6,61801,0.844,rõ
+C3:087_01,deposit,C3_A02,6,73189,1.0,rõ
+C3:087_01,deposit,C3_A03,5,37969,0.519,rõ
+C3:087_01,long scratch,C3_A01,6,35944,0.908,rõ
+C3:087_01,long scratch,C3_A02,0,0,0,không có
+C3:087_01,long scratch,C3_A03,5,39580,1.0,rõ
+C3:087_02,deposit,C3_A01,5,14443,0.767,rõ
+C3:087_02,deposit,C3_A02,5,18825,1.0,rõ
+C3:087_02,deposit,C3_A03,5,10469,0.556,rõ
+C3:088_00,crushed,C3_A01,5,6713,0.658,rõ
+C3:088_00,crushed,C3_A02,6,10210,1.0,rõ
+C3:088_00,crushed,C3_A03,4,5625,0.551,rõ
+C3:089_00,deposit,C3_A01,7,116354,1.0,rõ
+C3:089_00,deposit,C3_A02,6,80155,0.689,rõ
+C3:089_00,deposit,C3_A03,6,115577,0.993,rõ
+C3:089_01,deposit,C3_A01,7,91350,0.713,rõ
+C3:089_01,deposit,C3_A02,6,128053,1.0,rõ
+C3:089_01,deposit,C3_A03,6,96284,0.752,rõ
+C3:090_00,broken strand,C3_A01,6,4344,1.0,rõ
+C3:090_00,broken strand,C3_A02,6,2649,0.61,rõ
+C3:090_00,broken strand,C3_A03,4,2820,0.649,rõ
+C3:090_01,crushed,C3_A01,6,3027,0.663,rõ
+C3:090_01,crushed,C3_A02,6,4569,1.0,rõ
+C3:090_02,crushed,C3_A01,4,6571,0.796,rõ
+C3:090_02,crushed,C3_A02,5,8259,1.0,rõ
+C3:090_02,crushed,C3_A03,3,7876,0.954,rõ
+C3:091_00,broken strand,C3_A01,5,2625,0.465,một phần
+C3:091_00,broken strand,C3_A02,4,2707,0.479,một phần
+C3:091_00,broken strand,C3_A03,5,5646,1.0,rõ
+C3:092_00,broken strand,C3_A01,10,17063,0.24,một phần
+C3:092_00,broken strand,C3_A02,12,14571,0.205,một phần
+C3:092_00,broken strand,C3_A03,12,14284,0.201,một phần
+C3:092_00,broken strand,C3_B01,5,71034,1.0,rõ
+C3:092_00,broken strand,C3_B02,5,68291,0.961,rõ
+C3:092_00,broken strand,C3_B03,5,29818,0.42,một phần
+C3:092_00,spaced strand,C3_A01,5,53595,0.505,rõ
+C3:092_00,spaced strand,C3_A02,5,27151,0.256,một phần
+C3:092_00,spaced strand,C3_A03,6,83278,0.784,rõ
+C3:092_00,spaced strand,C3_B01,4,34552,0.325,một phần
+C3:092_00,spaced strand,C3_B02,4,58988,0.555,rõ
+C3:092_00,spaced strand,C3_B03,1,106214,1.0,rõ
+C3:092_02,deposit,C3_A01,5,14562,0.969,rõ
+C3:092_02,deposit,C3_A02,4,13024,0.867,rõ
+C3:092_02,deposit,C3_A03,4,15023,1.0,rõ
+C3:093_00,broken strand,C3_A01,5,2417,1.0,rõ
+C3:093_00,broken strand,C3_A02,5,1845,0.763,rõ
+C3:093_00,broken strand,C3_A03,4,1605,0.664,rõ
+C3:094_00,spaced strand,C3_A01,7,188389,0.674,rõ
+C3:094_00,spaced strand,C3_A02,7,233515,0.836,rõ
+C3:094_00,spaced strand,C3_A03,8,279448,1.0,rõ
+C3:095_00,spaced strand,C3_A01,4,187277,0.654,rõ
+C3:095_00,spaced strand,C3_A02,7,180924,0.632,rõ
+C3:095_00,spaced strand,C3_A03,6,286487,1.0,rõ
+C3:096_00,crushed,C3_B01,6,18877,1.0,rõ
+C3:097_00,crushed,C3_B01,5,30454,0.604,rõ
+C3:097_00,crushed,C3_B02,2,50453,1.0,rõ
+C3:097_00,crushed,C3_B03,5,3245,0.064,rất nhỏ
+C3:098_00,crushed,C3_B01,4,41169,1.0,rõ
+C3:098_00,crushed,C3_B02,4,37733,0.917,rõ
+C3:098_00,crushed,C3_B03,4,7540,0.183,rất nhỏ
+C3:099_00,crushed,C3_B01,4,21610,0.897,rõ
+C3:099_00,crushed,C3_B02,4,24085,1.0,rõ
+C3:099_00,crushed,C3_B03,4,3226,0.134,rất nhỏ
+C3:100_00,long scratch,C3_B01,5,48321,1.0,rõ
+C3:100_00,long scratch,C3_B02,5,38309,0.793,rõ
+C3:100_00,long scratch,C3_B03,5,39355,0.814,rõ
+C3:100_01,long scratch,C3_B01,5,36589,1.0,rõ
+C3:100_01,long scratch,C3_B02,5,29310,0.801,rõ
+C3:100_01,long scratch,C3_B03,4,30309,0.828,rõ
+C3:100_02,long scratch,C3_B01,5,62875,0.804,rõ
+C3:100_02,long scratch,C3_B02,4,78156,1.0,rõ
+C3:100_02,long scratch,C3_B03,3,51968,0.665,rõ
+C3:101_00,long scratch,C3_B01,14,58816,0.342,một phần
+C3:101_00,long scratch,C3_B02,6,171730,1.0,rõ
+C3:101_00,long scratch,C3_B03,8,30607,0.178,rất nhỏ
+C3:101_02,broken strand,C3_B03,3,961,1.0,rõ
+C3:102_00,long scratch,C3_B01,6,65958,1.0,rõ
+C3:102_00,long scratch,C3_B02,6,50505,0.766,rõ
+C3:102_00,long scratch,C3_B03,5,39630,0.601,rõ
+C3:103_00,long scratch,C3_B01,7,226250,1.0,rõ
+C3:103_00,long scratch,C3_B02,6,168072,0.743,rõ
+C3:103_00,long scratch,C3_B03,6,94255,0.417,một phần
+C3:104_00,long scratch,C3_B01,7,99639,1.0,rõ
+C3:104_00,long scratch,C3_B02,7,69996,0.702,rõ
+C3:104_00,long scratch,C3_B03,6,53951,0.541,rõ
+C3:105_00,bent strand,C3_B01,0,0,0,không có
+C3:105_00,bent strand,C3_B03,4,12491,1.0,rõ
+C3:105_00,crushed,C3_B01,4,4743,1.0,rõ
+C3:105_00,crushed,C3_B03,0,0,0,không có
+C3:105_00,spaced strand,C3_B01,0,0,0,không có
+C3:105_00,spaced strand,C3_B03,4,40339,1.0,rõ
+C3:105_01,crushed,C3_B02,3,3958,1.0,rõ
+C3:105_03,deposit,C3_B01,7,53699,1.0,rõ
+C3:105_03,deposit,C3_B03,4,51673,0.962,rõ
+C3:106_00,bent strand,C3_B01,4,25245,1.0,rõ
+C3:106_00,bent strand,C3_B02,3,6643,0.263,một phần
+C3:106_00,bent strand,C3_B03,3,8290,0.328,một phần
+C3:106_00,spaced strand,C3_B01,0,0,0,không có
+C3:106_00,spaced strand,C3_B02,3,22908,1.0,rõ
+C3:106_00,spaced strand,C3_B03,3,22722,0.992,rõ
+C3:106_01,broken strand,C3_B01,0,0,0,không có
+C3:106_01,broken strand,C3_B02,0,0,0,không có
+C3:106_01,broken strand,C3_B03,3,5315,1.0,rõ
+C3:106_01,long scratch,C3_B01,4,23633,0.58,rõ
+C3:106_01,long scratch,C3_B02,4,40765,1.0,rõ
+C3:106_01,long scratch,C3_B03,0,0,0,không có
+C3:107_00,bent strand,C3_B01,4,52372,1.0,rõ
+C3:107_00,bent strand,C3_B02,4,12490,0.238,một phần
+C3:107_00,bent strand,C3_B03,4,20675,0.395,một phần
+C3:108_00,bent strand,C3_B01,5,8264,1.0,rõ
+C3:108_00,bent strand,C3_B02,0,0,0,không có
+C3:108_00,bent strand,C3_B03,4,2990,0.362,một phần
+C3:108_00,crushed,C3_B01,0,0,0,không có
+C3:108_00,crushed,C3_B02,4,2670,1.0,rõ
+C3:108_00,crushed,C3_B03,0,0,0,không có
+C3:108_01,broken strand,C3_B03,4,2781,1.0,rõ
+C3:109_00,spaced strand,C3_B01,8,259590,0.917,rõ
+C3:109_00,spaced strand,C3_B02,5,283175,1.0,rõ
+C3:109_00,spaced strand,C3_B03,7,204964,0.724,rõ
+C3:110_00,spaced strand,C3_B01,3,157490,0.509,rõ
+C3:110_00,spaced strand,C3_B02,6,207819,0.672,rõ
+C3:110_00,spaced strand,C3_B03,5,309177,1.0,rõ

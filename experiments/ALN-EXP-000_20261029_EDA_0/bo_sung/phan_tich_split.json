@@ -1,0 +1,653 @@
+{
+ "tom_tat": {
+  "vet": 193,
+  "box": 3864,
+  "khung_co_box": 2639,
+  "lop": 7,
+  "vet_nhieu_lop": 37,
+  "vet_hai_mat": 5,
+  "so_video_moi_vet": {
+   "1": 35,
+   "2": 28,
+   "3": 125,
+   "4": 1,
+   "6": 4
+  },
+  "cum_chung_khung": {
+   "so_cum": 114,
+   "lon_nhat": 9,
+   "vet_don_le": 74
+  },
+  "cum_chung_khung_hoac_canh_30": {
+   "so_cum": 8,
+   "lon_nhat": 60,
+   "vet_don_le": 0
+  },
+  "muc_phuc_tap": {
+   "đơn giản": 60,
+   "vừa": 125,
+   "phức tạp": 8
+  },
+  "box_moi_vet": {
+   "trung_vi": 15,
+   "max": 116,
+   "min": 1,
+   "top10pct_vet_giu_ti_le_box": 0.293
+  },
+  "khung_moi_luot": {
+   "trung_vi": 5.0,
+   "p10": 3,
+   "p90": 11,
+   "so_luot_vet": 494
+  },
+  "holdout_20": {
+   "vet_test": 39,
+   "box_test": 878,
+   "lop_test_duoi_10": [
+    "bent strand",
+    "broken strand",
+    "crushed",
+    "deposit",
+    "long scratch",
+    "welded strand"
+   ],
+   "train_bo_vung_dem": {
+    "box": 681,
+    "khung": 518,
+    "vet": 58
+   }
+  },
+  "kfold": {
+   "k": 5,
+   "vet_moi_fold": [
+    38,
+    39,
+    38,
+    39,
+    39
+   ],
+   "box_train_bo_moi_fold": [
+    616,
+    606,
+    625,
+    669,
+    783
+   ]
+  },
+  "vung_dem": [
+   [
+    0,
+    113,
+    9,
+    74,
+    0.047
+   ],
+   [
+    3,
+    105,
+    10,
+    65,
+    0.052
+   ],
+   [
+    6,
+    90,
+    12,
+    51,
+    0.062
+   ],
+   [
+    9,
+    68,
+    22,
+    40,
+    0.114
+   ],
+   [
+    15,
+    41,
+    24,
+    16,
+    0.124
+   ],
+   [
+    30,
+    8,
+    60,
+    0,
+    0.311
+   ]
+  ],
+  "tien_to": {
+   "nhom": 54,
+   "tron_1_cum": 29
+  },
+  "so_lop_moi_vet": {
+   "1": 156,
+   "2": 31,
+   "3": 6
+  },
+  "linevue": [
+   [
+    "Ảnh / cụm anomaly",
+    107,
+    1,
+    6,
+    10,
+    14,
+    21,
+    47
+   ],
+   [
+    "Độ dài cụm anomaly (khung)",
+    107,
+    0,
+    24,
+    57,
+    90,
+    123,
+    258
+   ],
+   [
+    "Độ dài đoạn good (khung)",
+    36,
+    0,
+    954,
+    2349.0,
+    4548,
+    21960,
+    57749
+   ],
+   [
+    "Ảnh / đoạn good",
+    36,
+    1,
+    10,
+    23.0,
+    39,
+    68,
+    77
+   ],
+   [
+    "Khoảng giữa 2 cụm anomaly liền nhau (khung)",
+    94,
+    31,
+    1011,
+    3193.5,
+    7580,
+    16146,
+    63581
+   ]
+  ],
+  "s4_giong_nhau": [
+   [
+    "Khung liền nhau, CÙNG lượt",
+    3271,
+    0,
+    13,
+    18,
+    25,
+    48,
+    0.178
+   ],
+   [
+    "Khung giữa của 2 lượt KHÁC nhau",
+    566,
+    2,
+    21,
+    26.0,
+    31,
+    48,
+    0.051
+   ]
+  ]
+ },
+ "lop": [
+  [
+   "bent strand",
+   15,
+   0.078,
+   10,
+   5,
+   163,
+   163,
+   10.9,
+   10,
+   3,
+   8,
+   4,
+   "light:147, important:16",
+   "DƯỚI 30 VẾT"
+  ],
+  [
+   "broken strand",
+   31,
+   0.161,
+   17,
+   14,
+   580,
+   492,
+   18.7,
+   13,
+   12,
+   11,
+   8,
+   "extracted:359, partial:119, complete:102",
+   ""
+  ],
+  [
+   "crushed",
+   29,
+   0.15,
+   22,
+   7,
+   399,
+   385,
+   13.8,
+   12,
+   12,
+   6,
+   11,
+   "light:316, important:83",
+   "DƯỚI 30 VẾT"
+  ],
+  [
+   "deposit",
+   39,
+   0.202,
+   36,
+   3,
+   610,
+   542,
+   15.6,
+   16,
+   14,
+   9,
+   16,
+   "light:402, important:208",
+   ""
+  ],
+  [
+   "long scratch",
+   24,
+   0.124,
+   22,
+   2,
+   515,
+   419,
+   21.5,
+   18.5,
+   7,
+   8,
+   9,
+   "light:394, important:121",
+   "DƯỚI 30 VẾT"
+  ],
+  [
+   "spaced strand",
+   81,
+   0.42,
+   47,
+   34,
+   1309,
+   1249,
+   16.2,
+   15,
+   42,
+   28,
+   11,
+   "light:943, important:366",
+   ""
+  ],
+  [
+   "welded strand",
+   17,
+   0.088,
+   2,
+   15,
+   288,
+   288,
+   16.9,
+   17,
+   6,
+   7,
+   4,
+   "deep:115, partial:93, superficial:80",
+   "DƯỚI 30 VẾT"
+  ]
+ ],
+ "goc_nhin": [
+  [
+   "bent strand",
+   15,
+   12,
+   4,
+   4,
+   4,
+   1.69,
+   0.031
+  ],
+  [
+   "broken strand",
+   31,
+   22,
+   5,
+   14,
+   3,
+   1.51,
+   0.059
+  ],
+  [
+   "crushed",
+   29,
+   25,
+   7,
+   11,
+   7,
+   1.65,
+   0.018
+  ],
+  [
+   "deposit",
+   39,
+   36,
+   17,
+   13,
+   6,
+   1.45,
+   0.021
+  ],
+  [
+   "long scratch",
+   24,
+   23,
+   12,
+   8,
+   3,
+   1.345,
+   0.052
+  ],
+  [
+   "spaced strand",
+   81,
+   66,
+   23,
+   35,
+   8,
+   1.54,
+   0.001
+  ],
+  [
+   "welded strand",
+   17,
+   17,
+   5,
+   11,
+   1,
+   1.61,
+   0.031
+  ]
+ ],
+ "theo_cap": [
+  [
+   "bent strand",
+   3,
+   8,
+   4
+  ],
+  [
+   "broken strand",
+   12,
+   11,
+   8
+  ],
+  [
+   "crushed",
+   12,
+   6,
+   11
+  ],
+  [
+   "deposit",
+   14,
+   9,
+   16
+  ],
+  [
+   "long scratch",
+   7,
+   8,
+   9
+  ],
+  [
+   "spaced strand",
+   42,
+   28,
+   11
+  ],
+  [
+   "welded strand",
+   6,
+   7,
+   4
+  ]
+ ],
+ "holdout": [
+  [
+   "bent strand",
+   15,
+   12,
+   3,
+   0.2,
+   0.361,
+   "không đủ để kết luận theo lớp"
+  ],
+  [
+   "broken strand",
+   31,
+   24,
+   7,
+   0.23,
+   0.282,
+   "không đủ để kết luận theo lớp"
+  ],
+  [
+   "crushed",
+   29,
+   23,
+   6,
+   0.21,
+   0.297,
+   "không đủ để kết luận theo lớp"
+  ],
+  [
+   "deposit",
+   39,
+   32,
+   7,
+   0.18,
+   0.282,
+   "không đủ để kết luận theo lớp"
+  ],
+  [
+   "long scratch",
+   24,
+   18,
+   6,
+   0.25,
+   0.297,
+   "không đủ để kết luận theo lớp"
+  ],
+  [
+   "spaced strand",
+   81,
+   65,
+   16,
+   0.2,
+   0.205,
+   ""
+  ],
+  [
+   "welded strand",
+   17,
+   14,
+   3,
+   0.18,
+   0.361,
+   "không đủ để kết luận theo lớp"
+  ]
+ ],
+ "kfold": [
+  [
+   "bent strand",
+   15,
+   3,
+   3,
+   3,
+   3,
+   3,
+   0.211
+  ],
+  [
+   "broken strand",
+   31,
+   6,
+   6,
+   7,
+   6,
+   6,
+   0.154
+  ],
+  [
+   "crushed",
+   29,
+   6,
+   6,
+   6,
+   6,
+   5,
+   0.158
+  ],
+  [
+   "deposit",
+   39,
+   8,
+   8,
+   8,
+   7,
+   8,
+   0.138
+  ],
+  [
+   "long scratch",
+   24,
+   5,
+   4,
+   5,
+   5,
+   5,
+   0.172
+  ],
+  [
+   "spaced strand",
+   81,
+   17,
+   16,
+   16,
+   16,
+   16,
+   0.098
+  ],
+  [
+   "welded strand",
+   17,
+   3,
+   4,
+   4,
+   3,
+   3,
+   0.2
+  ],
+  [
+   "(số vết)",
+   193,
+   38,
+   39,
+   38,
+   39,
+   39,
+   0.064
+  ],
+  [
+   "(số box)",
+   3864,
+   989,
+   664,
+   811,
+   670,
+   730,
+   null
+  ],
+  [
+   "(box train phải bỏ — vùng đệm 30 khung)",
+   null,
+   616,
+   606,
+   625,
+   669,
+   783,
+   null
+  ]
+ ],
+ "box_lop": [
+  [
+   "bent strand",
+   10,
+   2,
+   23,
+   0.141
+  ],
+  [
+   "broken strand",
+   13,
+   3,
+   90,
+   0.155
+  ],
+  [
+   "crushed",
+   12,
+   3,
+   36,
+   0.09
+  ],
+  [
+   "deposit",
+   16,
+   4,
+   28,
+   0.046
+  ],
+  [
+   "long scratch",
+   18.5,
+   4,
+   57,
+   0.111
+  ],
+  [
+   "spaced strand",
+   15,
+   1,
+   63,
+   0.048
+  ],
+  [
+   "welded strand",
+   17,
+   13,
+   25,
+   0.087
+  ]
+ ]
+}

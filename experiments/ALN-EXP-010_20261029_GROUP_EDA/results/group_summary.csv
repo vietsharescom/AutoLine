@@ -1,0 +1,194 @@
+nhom,cap,lop,so_lop,muc,box,khung,so_video,video,mat,cum_chung_khung,holdout,fold
+C1:000_01,1,spaced strand,1,light,2,2,1,C1_A02,A,40,train,2
+C1:000_02,1,spaced strand,1,light,15,15,2,C1_A02;C1_A03,A,4,train,5
+C1:001_00,1,spaced strand;welded strand,2,light;partial;superficial,27,22,2,C1_A02;C1_A03,A,4,train,5
+C1:001_01,1,spaced strand,1,light,15,15,1,C1_A03,A,4,train,5
+C1:001_02,1,spaced strand,1,light,3,3,1,C1_A02,A,20,cham,5
+C1:001_03,1,broken strand,1,partial,5,5,1,C1_A02,A,20,cham,5
+C1:001_04,1,crushed,1,light,11,11,1,C1_A03,A,4,train,5
+C1:002_00,1,spaced strand;welded strand,2,light;superficial,24,18,2,C1_A02;C1_A03,A,21,train,4
+C1:002_01,1,spaced strand,1,light,13,13,1,C1_A03,A,21,train,4
+C1:002_02,1,spaced strand,1,light,4,4,1,C1_A02,A,41,train,5
+C1:003_00,1,spaced strand;welded strand,2,light;superficial,31,17,2,C1_A02;C1_A03,A,9,train,4
+C1:003_01,1,deposit,1,light,5,5,2,C1_A01;C1_A02,A,9,train,4
+C1:003_03,1,spaced strand,1,light,22,22,3,C1_A01;C1_A02;C1_A03,A,9,train,4
+C1:003_04,1,spaced strand,1,light,1,1,1,C1_A03,A,42,train,1
+C1:004_00,1,broken strand;spaced strand;welded strand,3,deep;extracted;important;light,88,51,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:004_01,1,spaced strand,1,light,23,23,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:004_03,1,long scratch,1,light,29,29,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:004_04,1,long scratch,1,light,57,57,2,C1_A02;C1_A03,A,0,train,1
+C1:004_06,1,spaced strand,1,light,11,11,1,C1_A03,A,0,train,1
+C1:005_00,1,spaced strand;welded strand,2,light;partial,29,21,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:005_01,1,long scratch,1,light,57,57,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:005_03,1,spaced strand,1,light,22,22,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:006_00,1,spaced strand;welded strand,2,light;partial,37,19,3,C1_A01;C1_A02;C1_A03,A,0,train,1
+C1:007_00,1,deposit,1,important,17,17,3,C1_A01;C1_A02;C1_A03,A,43,cham,5
+C1:008_00,1,deposit,1,important,17,17,3,C1_A01;C1_A02;C1_A03,A,44,train,2
+C1:009_00,1,deposit,1,important;light,18,18,3,C1_A01;C1_A02;C1_A03,A,45,cham,1
+C1:010_00,1,deposit,1,important,18,18,3,C1_A01;C1_A02;C1_A03,A,46,cham,5
+C1:011_00,1,deposit,1,light,15,15,3,C1_A01;C1_A02;C1_A03,A,47,train,1
+C1:012_00,1,deposit,1,light,16,16,3,C1_A01;C1_A02;C1_A03,A,48,train,4
+C1:013_00,1,deposit,1,important,17,17,3,C1_A01;C1_A02;C1_A03,A,49,train,5
+C1:014_00,1,broken strand;spaced strand,2,complete;important;light,45,24,3,C1_A01;C1_A02;C1_A03,A,10,train,4
+C1:014_01,1,broken strand,1,extracted,12,12,1,C1_A03,A,10,train,4
+C1:014_03,1,spaced strand,1,light,19,19,2,C1_A02;C1_A03,A,10,train,4
+C1:015_00,1,broken strand;spaced strand,2,light;partial,27,20,3,C1_A01;C1_A02;C1_A03,A,5,train,5
+C1:015_01,1,broken strand,1,extracted,13,13,1,C1_A03,A,5,train,5
+C1:015_02,1,deposit;spaced strand,2,light,21,20,3,C1_A01;C1_A02;C1_A03,A,5,train,5
+C1:015_03,1,spaced strand,1,light,12,12,2,C1_A02;C1_A03,A,5,train,5
+C1:016_00,1,broken strand;spaced strand,2,light;partial,24,17,3,C1_A01;C1_A02;C1_A03,A,50,train,3
+C1:017_00,1,broken strand;spaced strand,2,light;partial,36,21,3,C1_A01;C1_A02;C1_A03,A,51,train,1
+C1:018_00,1,broken strand;spaced strand,2,complete;light,40,23,3,C1_A01;C1_A02;C1_A03,A,11,train,1
+C1:018_01,1,broken strand;spaced strand,2,extracted;light,23,23,3,C1_A01;C1_A02;C1_A03,A,11,train,1
+C1:019_00,1,spaced strand,1,important;light,63,51,3,C1_A01;C1_A02;C1_A03,A,11,train,1
+C1:020_00,1,spaced strand,1,important,48,48,3,C1_A01;C1_A02;C1_A03,A,52,train,5
+C1:021_00,1,spaced strand,1,important;light,42,42,3,C1_A01;C1_A02;C1_A03,A,22,train,1
+C1:021_01,1,spaced strand,1,light,16,16,3,C1_A01;C1_A02;C1_A03,A,22,train,1
+C1:022_00,1,crushed,1,light,15,15,3,C1_B01;C1_B02;C1_B03,B,23,train,2
+C1:022_01,1,crushed,1,light,5,5,1,C1_B01,B,23,train,2
+C1:023_00,1,crushed,1,light,17,17,3,C1_B01;C1_B02;C1_B03,B,24,train,4
+C1:023_01,1,deposit,1,light,8,8,1,C1_B03,B,24,train,4
+C1:024_00,1,crushed;spaced strand,2,light,34,17,3,C1_B01;C1_B02;C1_B03,B,53,train,1
+C1:024_04,1,spaced strand,1,light,30,30,3,C1_B01;C1_B02;C1_B03,B,54,train,4
+C1:024_05,1,spaced strand,1,light,9,9,2,C1_B01;C1_B03,B,6,cham,3
+C1:025_00,1,crushed;spaced strand,2,important;light,49,29,3,C1_B01;C1_B02;C1_B03,B,6,cham,3
+C1:025_01,1,broken strand,1,extracted,10,10,1,C1_B01,B,6,cham,3
+C1:025_02,1,spaced strand,1,light,8,8,1,C1_B01,B,6,cham,3
+C1:026_00,1,crushed;spaced strand,2,important;light,26,23,3,C1_B01;C1_B02;C1_B03,B,25,train,2
+C1:026_01,1,deposit,1,light,15,15,3,C1_B01;C1_B02;C1_B03,B,25,train,2
+C1:027_00,1,crushed;spaced strand,2,light,41,22,3,C1_B01;C1_B02;C1_B03,B,26,train,3
+C1:027_01,1,deposit,1,light,4,4,1,C1_B01,B,26,train,3
+C1:028_00,1,long scratch,1,light,27,27,3,C1_B01;C1_B02;C1_B03,B,55,train,5
+C1:029_00,1,long scratch,1,light,29,29,3,C1_B01;C1_B02;C1_B03,B,56,cham,3
+C1:030_00,1,long scratch,1,important,22,22,3,C1_B01;C1_B02;C1_B03,B,57,train,4
+C1:031_00,1,long scratch,1,important,32,32,3,C1_B01;C1_B02;C1_B03,B,58,train,1
+C1:031_01,1,deposit,1,light,20,20,3,C1_B01;C1_B02;C1_B03,B,12,train,5
+C1:032_00,1,bent strand;spaced strand,2,light,45,23,3,C1_B01;C1_B02;C1_B03,B,12,train,5
+C1:032_01,1,broken strand,1,extracted,13,13,3,C1_B01;C1_B02;C1_B03,B,12,train,5
+C1:033_00,1,crushed;spaced strand,2,important;light,30,20,3,C1_B01;C1_B02;C1_B03,B,59,train,1
+C1:034_00,1,crushed,1,light,12,12,2,C1_B02;C1_B03,B,60,cham,1
+C1:034_01,1,crushed,1,light,22,22,2,C1_B02;C1_B03,B,7,train,1
+C1:035_00,1,bent strand,1,light,14,14,2,C1_B02;C1_B03,B,7,train,1
+C1:035_01,1,crushed,1,light,36,36,2,C1_B02;C1_B03,B,7,train,1
+C1:036_00,1,bent strand,1,light,15,15,2,C1_B02;C1_B03,B,7,train,1
+C1:037_00,1,spaced strand,1,important,26,26,2,C1_B02;C1_B03,B,61,train,5
+C1:038_00,1,spaced strand,1,important,27,27,2,C1_B02;C1_B03,B,27,train,2
+C1:038_01,1,deposit,1,light,15,15,2,C1_B02;C1_B03,B,27,train,2
+C1:039_00,1,spaced strand,1,important;light,34,32,2,C1_B02;C1_B03,B,62,train,5
+C2:039_01,2,deposit;spaced strand,2,light,17,17,3,C2_A01;C2_A02;C2_A03,A,63,train,1
+C2:040_00,2,welded strand,1,superficial,14,14,3,C2_A01;C2_A02;C2_A03,A,28,train,3
+C2:040_01,2,long scratch,1,light,12,12,3,C2_A01;C2_A02;C2_A03,A,28,train,3
+C2:041_00,2,spaced strand;welded strand,2,light;superficial,27,16,3,C2_A01;C2_A02;C2_A03,A,29,train,4
+C2:041_01,2,spaced strand,1,light,12,12,3,C2_A01;C2_A02;C2_A03,A,29,train,4
+C2:042_00,2,spaced strand;welded strand,2,important;light;partial;superficial,28,16,3,C2_A01;C2_A02;C2_A03,A,13,cham,3
+C2:042_02,2,spaced strand,1,light,12,12,3,C2_A01;C2_A02;C2_A03,A,13,cham,3
+C2:043_00,2,broken strand;spaced strand;welded strand,3,deep;extracted;important;light,50,19,3,C2_A01;C2_A02;C2_A03,A,13,cham,3
+C2:044_00,2,spaced strand,1,light,17,17,3,C2_A01;C2_A02;C2_A03,A,64,cham,3
+C2:045_00,2,spaced strand;welded strand,2,light;partial,18,14,3,C2_A01;C2_A02;C2_A03,A,30,train,2
+C2:045_01,2,spaced strand,1,light,4,4,1,C2_A01,A,30,train,2
+C2:045_02,2,spaced strand,1,light,4,4,1,C2_A01,A,1,train,2
+C2:046_00,2,welded strand,1,deep,13,13,3,C2_A01;C2_A02;C2_A03,A,1,train,2
+C2:046_01,2,spaced strand,1,light,13,13,3,C2_A01;C2_A02;C2_A03,A,1,train,2
+C2:047_00,2,broken strand;spaced strand;welded strand,3,deep;extracted;important;light,79,46,6,C2_A01;C2_A02;C2_A03;C2_B01;C2_B02;C2_B03,AB,1,train,2
+C2:047_01,2,spaced strand,1,light,14,14,3,C2_A01;C2_A02;C2_A03,A,1,train,2
+C2:048_00,2,deposit,1,light,10,10,3,C2_A01;C2_A02;C2_A03,A,65,train,2
+C2:049_00,2,deposit,1,light,14,14,3,C2_A01;C2_A02;C2_A03,A,66,cham,3
+C2:050_00,2,deposit,1,important;light,15,15,3,C2_A01;C2_A02;C2_A03,A,67,cham,1
+C2:051_00,2,deposit,1,important;light,28,17,3,C2_A01;C2_A02;C2_A03,A,68,train,5
+C2:051_01,2,long scratch,1,light,4,4,1,C2_A03,A,31,train,4
+C2:052_00,2,deposit,1,important;light,16,16,3,C2_A01;C2_A02;C2_A03,A,31,train,4
+C2:053_00,2,deposit,1,important;light,15,15,3,C2_A01;C2_A02;C2_A03,A,69,train,2
+C2:054_00,2,deposit,1,important;light,12,12,3,C2_A01;C2_A02;C2_A03,A,70,train,3
+C2:054_01,2,spaced strand,1,light,4,4,1,C2_A03,A,71,train,3
+C2:055_00,2,broken strand,1,partial,7,7,2,C2_A01;C2_A02,A,72,train,2
+C2:055_01,2,broken strand,1,extracted,5,5,1,C2_A03,A,73,train,2
+C2:056_00,2,broken strand,1,partial,9,9,2,C2_A01;C2_A02,A,74,train,5
+C2:057_00,2,bent strand;broken strand;spaced strand,3,complete;extracted;important;light;partial,116,71,6,C2_A01;C2_A02;C2_A03;C2_B01;C2_B02;C2_B03,AB,8,cham,3
+C2:057_01,2,bent strand,1,light,7,7,1,C2_A03,A,8,cham,3
+C2:058_00,2,broken strand,1,complete;partial,13,13,3,C2_A01;C2_A02;C2_A03,A,32,train,1
+C2:058_01,2,broken strand,1,extracted,6,6,1,C2_A03,A,32,train,1
+C2:059_00,2,broken strand,1,partial,13,13,3,C2_A01;C2_A02;C2_A03,A,14,train,2
+C2:059_01,2,bent strand,1,light,5,5,1,C2_A03,A,14,train,2
+C2:059_02,2,spaced strand,1,light,5,5,1,C2_A03,A,14,train,2
+C2:060_00,2,spaced strand,1,important,24,24,3,C2_A01;C2_A02;C2_A03,A,75,cham,2
+C2:061_00,2,spaced strand,1,important;light,18,18,3,C2_A01;C2_A02;C2_A03,A,76,cham,4
+C2:062_00,2,spaced strand,1,important,24,24,3,C2_A01;C2_A02;C2_A03,A,77,cham,1
+C2:062_01,2,deposit,1,important,4,4,1,C2_B02,B,78,cham,4
+C2:063_00,2,crushed,1,important,11,11,3,C2_B01;C2_B02;C2_B03,B,79,cham,4
+C2:063_01,2,spaced strand,1,light,7,7,2,C2_B01;C2_B03,B,80,train,3
+C2:064_00,2,crushed,1,light,15,15,3,C2_B01;C2_B02;C2_B03,B,81,train,3
+C2:064_02,2,broken strand,1,extracted,7,7,1,C2_B02,B,15,train,4
+C2:064_03,2,spaced strand,1,light,6,6,1,C2_B02,B,15,train,4
+C2:064_04,2,spaced strand,1,light,5,5,1,C2_B02,B,82,train,5
+C2:065_00,2,crushed,1,light,18,18,3,C2_B01;C2_B02;C2_B03,B,15,train,4
+C2:066_00,2,crushed,1,light,11,11,3,C2_B01;C2_B02;C2_B03,B,83,cham,5
+C2:066_01,2,long scratch,1,light,13,13,3,C2_B01;C2_B02;C2_B03,B,16,train,5
+C2:066_02,2,long scratch,1,light,13,13,3,C2_B01;C2_B02;C2_B03,B,16,train,5
+C2:067_00,2,crushed,1,light,12,12,3,C2_B01;C2_B02;C2_B03,B,16,train,5
+C2:067_01,2,spaced strand,1,light,4,4,1,C2_B02,B,1,train,2
+C2:068_00,2,crushed,1,light,9,9,2,C2_B01;C2_B03,B,1,train,2
+C2:068_02,2,spaced strand,1,light,11,11,3,C2_B01;C2_B02;C2_B03,B,84,train,2
+C2:069_00,2,long scratch,1,light,24,24,3,C2_B01;C2_B02;C2_B03,B,85,train,4
+C2:070_00,2,long scratch,1,light,18,18,3,C2_B01;C2_B02;C2_B03,B,86,cham,3
+C2:071_00,2,long scratch,1,important,15,15,3,C2_B01;C2_B02;C2_B03,B,87,train,2
+C2:072_00,2,long scratch,1,important,19,19,3,C2_B01;C2_B02;C2_B03,B,88,train,4
+C2:073_00,2,bent strand,1,light,8,8,2,C2_B01;C2_B02,B,89,train,2
+C2:074_00,2,bent strand,1,light,4,4,1,C2_B02,B,90,train,1
+C2:075_00,2,bent strand,1,important;light,23,23,3,C2_B01;C2_B02;C2_B03,B,8,cham,3
+C2:075_01,2,broken strand;spaced strand,2,extracted;important;light,53,41,3,C2_B01;C2_B02;C2_B03,B,8,cham,3
+C2:076_00,2,bent strand,1,light,17,17,3,C2_B01;C2_B02;C2_B03,B,91,train,5
+C2:077_00,2,bent strand,1,light,11,11,3,C2_B01;C2_B02;C2_B03,B,92,train,4
+C2:078_00,2,spaced strand,1,important;light,22,22,3,C2_B01;C2_B02;C2_B03,B,93,train,4
+C2:079_00,2,spaced strand,1,important;light,14,14,3,C2_B01;C2_B02;C2_B03,B,94,train,4
+C2:080_00,2,spaced strand,1,important,16,16,2,C2_B02;C2_B03,B,95,train,3
+C3:080_01,3,deposit,1,light,16,16,3,C3_A01;C3_A02;C3_A03,A,33,train,5
+C3:081_00,3,spaced strand;welded strand,2,deep;light;partial,35,21,3,C3_A01;C3_A02;C3_A03,A,33,train,5
+C3:082_00,3,spaced strand;welded strand,2,light;partial,32,19,3,C3_A01;C3_A02;C3_A03,A,34,train,3
+C3:082_01,3,deposit,1,light,19,19,3,C3_A01;C3_A02;C3_A03,A,34,train,3
+C3:082_02,3,deposit,1,light,20,20,3,C3_A01;C3_A02;C3_A03,A,35,train,5
+C3:083_00,3,spaced strand;welded strand,2,deep;light,39,22,3,C3_A01;C3_A02;C3_A03,A,35,train,5
+C3:083_01,3,deposit,1,light,18,18,3,C3_A01;C3_A02;C3_A03,A,17,cham,2
+C3:084_00,3,broken strand;spaced strand;welded strand,3,deep;extracted;important;light,111,56,6,C3_A01;C3_A02;C3_A03;C3_B01;C3_B02;C3_B03,AB,17,cham,2
+C3:084_01,3,crushed,1,light,15,15,3,C3_A01;C3_A02;C3_A03,A,18,train,1
+C3:085_00,3,deposit,1,important;light,16,16,3,C3_A01;C3_A02;C3_A03,A,18,train,1
+C3:085_01,3,deposit,1,important;light,19,19,3,C3_A01;C3_A02;C3_A03,A,18,train,1
+C3:085_02,3,deposit,1,light,12,12,2,C3_A01;C3_A03,A,96,train,4
+C3:086_00,3,deposit,1,important;light,21,21,3,C3_A01;C3_A02;C3_A03,A,36,train,2
+C3:086_01,3,deposit,1,important;light,20,20,3,C3_A01;C3_A02;C3_A03,A,36,train,2
+C3:087_00,3,deposit,1,important,21,21,4,C3_A01;C3_A02;C3_A03;C3_B03,AB,2,train,3
+C3:087_01,3,deposit;long scratch,2,important;light,28,28,3,C3_A01;C3_A02;C3_A03,A,2,train,3
+C3:087_02,3,deposit,1,important;light,15,15,3,C3_A01;C3_A02;C3_A03,A,2,train,3
+C3:088_00,3,crushed,1,light,15,15,3,C3_A01;C3_A02;C3_A03,A,2,train,3
+C3:089_00,3,deposit,1,light,19,19,3,C3_A01;C3_A02;C3_A03,A,37,train,1
+C3:089_01,3,deposit,1,light,19,19,3,C3_A01;C3_A02;C3_A03,A,37,train,1
+C3:090_00,3,broken strand,1,complete,16,16,3,C3_A01;C3_A02;C3_A03,A,38,train,3
+C3:090_01,3,crushed,1,light,12,12,2,C3_A01;C3_A02,A,38,train,3
+C3:090_02,3,crushed,1,light,12,12,3,C3_A01;C3_A02;C3_A03,A,97,train,3
+C3:091_00,3,broken strand,1,complete,14,14,3,C3_A01;C3_A02;C3_A03,A,98,cham,2
+C3:092_00,3,broken strand;spaced strand,2,complete;extracted;important;light,74,37,6,C3_A01;C3_A02;C3_A03;C3_B01;C3_B02;C3_B03,AB,3,train,4
+C3:092_02,3,deposit,1,light,13,13,3,C3_A01;C3_A02;C3_A03,A,99,train,3
+C3:093_00,3,broken strand,1,complete;partial,14,14,3,C3_A01;C3_A02;C3_A03,A,100,train,4
+C3:094_00,3,spaced strand,1,important,22,22,3,C3_A01;C3_A02;C3_A03,A,101,cham,4
+C3:095_00,3,spaced strand,1,light,17,17,3,C3_A01;C3_A02;C3_A03,A,102,train,2
+C3:096_00,3,crushed,1,important,6,6,1,C3_B01,B,103,cham,4
+C3:097_00,3,crushed,1,important;light,12,12,3,C3_B01;C3_B02;C3_B03,B,104,train,4
+C3:098_00,3,crushed,1,light,12,12,3,C3_B01;C3_B02;C3_B03,B,105,train,5
+C3:099_00,3,crushed,1,important,12,12,3,C3_B01;C3_B02;C3_B03,B,17,cham,2
+C3:100_00,3,long scratch,1,light,15,15,3,C3_B01;C3_B02;C3_B03,B,19,cham,2
+C3:100_01,3,long scratch,1,light,14,14,3,C3_B01;C3_B02;C3_B03,B,19,cham,2
+C3:100_02,3,long scratch,1,light,12,12,3,C3_B01;C3_B02;C3_B03,B,19,cham,2
+C3:101_00,3,long scratch,1,light,28,20,3,C3_B01;C3_B02;C3_B03,B,106,train,5
+C3:101_02,3,broken strand,1,partial,3,3,1,C3_B03,B,107,train,3
+C3:102_00,3,long scratch,1,important;light,17,17,3,C3_B01;C3_B02;C3_B03,B,108,cham,5
+C3:103_00,3,long scratch,1,important;light,19,19,3,C3_B01;C3_B02;C3_B03,B,2,train,3
+C3:104_00,3,long scratch,1,important;light,20,20,3,C3_B01;C3_B02;C3_B03,B,109,train,1
+C3:105_00,3,bent strand;crushed;spaced strand,3,light,12,8,2,C3_B01;C3_B03,B,110,train,2
+C3:105_01,3,crushed,1,light,3,3,1,C3_B02,B,111,train,4
+C3:105_03,3,deposit,1,light,11,11,2,C3_B01;C3_B03,B,3,train,4
+C3:106_00,3,bent strand;spaced strand,2,light,16,10,3,C3_B01;C3_B02;C3_B03,B,3,train,4
+C3:106_01,3,broken strand;long scratch,2,light;partial,11,11,3,C3_B01;C3_B02;C3_B03,B,3,train,4
+C3:107_00,3,bent strand,1,light,12,12,3,C3_B01;C3_B02;C3_B03,B,3,train,4
+C3:108_00,3,bent strand;crushed,2,light,13,13,3,C3_B01;C3_B02;C3_B03,B,39,train,5
+C3:108_01,3,broken strand,1,complete,4,4,1,C3_B03,B,39,train,5
+C3:109_00,3,spaced strand,1,light,20,20,3,C3_B01;C3_B02;C3_B03,B,112,train,5
+C3:110_00,3,spaced strand,1,light,14,14,3,C3_B01;C3_B02;C3_B03,B,113,cham,3

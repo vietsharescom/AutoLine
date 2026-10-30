@@ -17,7 +17,9 @@
 #                   hook SessionStart tự sinh lại tiến độ (§8.4). Không đổi quyết định đã duyệt.
 # v2.2  2026-10-29  QĐ 17 (Andy tin #50 — source/20261029_andy_aln_qd17_claude_truong_ky_thuat.md): §2 Claude AutoLine = trưởng kỹ thuật; AI / phiên LVL / dev = tham vấn. Quyết định của Andy, không cần duyệt lại.
 # v2.3  2026-10-29  QĐ 18 (Andy tin #52): E10 (c) bỏ lớp `other` — chỉ 7 lớp Hydro.
-# Trạng thái: **APPROVED v2.3** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.4  2026-10-29  QĐ 20 (Andy tin #107 — source/20261029_andy_aln_qd20_phieu_cons_request_du_noi_dung.md): §12 C2 phiếu yêu cầu tư vấn bắt buộc 6 phần
+#                   + §3 ③ luồng phiếu CONS → EXP (cần thử nghiệm) / FID (không cần). Quyết định của Andy, không cần duyệt lại.
+# Trạng thái: **APPROVED v2.4** (Andy 2026-10-29). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -44,7 +46,8 @@ Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md
 ```
 ① GHI VIỆC      → PROJECT_STATUS "VIỆC MỞ" (PA / CT / TP)
 ② CÓ YÊU CẦU?   → truy về ≥ 1 dòng SRS-…, mà dòng đó truy về một tệp trong docs/records/source/; chưa có → thêm vào SRS (DRAFT) → Andy duyệt
-③ ĐẶC TẢ        → tính năng / code: ALN-FID → Andy APPROVE (+ thiết kế vào SOFTWARE_ARCHITECTURE §5)
+③ ĐẶC TẢ        → việc cần ý kiến ngoài (§12 C1): phiếu ALN-CONS §1 đủ 6 phần (QĐ 20) → trả lời → đối chiếu → rồi mới:
+                   tính năng / code (không cần thử nghiệm): ALN-FID → Andy APPROVE (+ thiết kế vào SOFTWARE_ARCHITECTURE §5)
                    phép đo / thí nghiệm: thư mục experiments/ALN-EXP-…/README.md mục 1–2 (kế hoạch + tiêu chí chốt TRƯỚC) → Andy APPROVE
 ④ LÀM           → code ở src/ + tests
 ⑤ KIỂM          → test xanh + check_docs sạch; phép đo → chạy bằng `scripts/run_exp.py` (tự ghi RUN_INFO), số V0
@@ -287,12 +290,14 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 | Luật | Nội dung |
 |---|---|
 | C1 Khi nào hỏi | Chỉ cho quyết định tốn kém / khó đảo ngược, hoặc thiết kế còn mơ hồ. Điều **đo được / đọc được** → Claude tự kiểm, không hỏi AI |
-| C2 Câu hỏi | Claude soạn: bối cảnh + bằng chứng (mã EXP / SRS), câu hỏi đánh số Q1…, khuôn trả lời (quan điểm · lý do · nguồn có link · độ tin cậy) + câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai". **Không** đưa dữ liệu khách không công khai ra ngoài (L3) |
+| C0 Hai loại (QĐ 20) | Dòng `Loại:` ở header. **PHIẾU YÊU CẦU** (gửi đi, mẫu `CONS_TEMPLATE.md`) — khi mình cần hỏi. **TỔNG HỢP TƯ VẤN** (nhận về, mẫu `CONS_TONG_HOP_TEMPLATE.md`) — khi có người tư vấn gửi ý kiến (theo phiếu hoặc Andy tự hỏi): lưu nguyên văn → **§2 phân tích từng báo cáo** → **§3 so sánh các báo cáo** (+ kiểm chứng C4) → **§4 phương án tốt nhất + kế hoạch thử nghiệm nếu cần** → §5 không nhận → §6 việc tiếp theo. Tổng hợp **không phải** phiếu. CONS-001…003 lập trước QĐ 20 giữ dạng cũ |
+| C2 Phiếu yêu cầu (QĐ 20) | §1 của tệp CONS loại PHIẾU = **phiếu gửi đi, phải đủ hết**, tự đủ nghĩa (người được hỏi không đọc repo). Bắt buộc 6 mục con, đúng thứ tự: **1.1 Mục đích** (chúng tôi muốn gì) · **1.2 Hiện trạng** (đã có gì: dataset, đơn vị nhãn — `anomaly_id` / nhóm / box / ảnh — kèm định nghĩa, số liệu V0 kèm mã EXP, hình / biểu đồ công khai + "hình cho thấy gì") · **1.3 Vấn đề** (đang phân vân gì, cần tư vấn gì, ngoài phạm vi) · **1.4 Hướng chúng tôi đề xuất** (phương án A / B / C, đang nghiêng về gì vì sao, chỗ cần chi tiết hơn) · **1.5 Kế hoạch thử nghiệm đề xuất — nhờ tư vấn** (mục tiêu, phương án so, dữ liệu + mẫu / cỡ mẫu + đơn vị đếm + cách chia, tiêu chí ĐẠT chốt trước, test rò, chi phí; hoặc "không cần thử nghiệm, vì …") · **1.6 Câu hỏi + khuôn trả lời** (Q1…; mỗi Q: quan điểm · lý do · nguồn có link · độ tin cậy; câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai"). Dòng **Ai soạn:** Claude, hoặc "Andy tự hỏi" + câu gốc chép nguyên. **Không** đưa dữ liệu khách không công khai ra ngoài (L3). Chỉ dán §1 cho người ngoài. Áp dụng từ CONS-005 (check_docs chặn; thiếu dòng `Loại:` cũng chặn) |
+| C2b Sau tư vấn | Ý nhận cần **thử nghiệm** → README EXP (mục 1–2 lấy từ 1.3–1.5 đã đối chiếu) → Andy APPROVE → chạy. **Không cần thử nghiệm** → FID → Andy APPROVE → code. Tệp CONS ghi mã EXP / FID ở cột "Đưa vào" |
 | C3 Nguyên văn | Andy dán trả lời vào chat + "lưu CONS-NNN <nguồn>" → Claude lưu nguyên văn vào thư mục `ALN-CONS-NNN/`, ghi tên nguồn đúng (O05) |
 | C4 Kiểm chứng | Mỗi ý một dòng bảng đối chiếu; **cột kiểm chứng bắt buộc** (V0 đo lại / V1 đọc nguồn gốc / SAI / V3 chưa kiểm). **Hai AI cùng ý ≠ đúng.** Ý V3 không được đưa vào SRS / FID |
 | C5 Đóng vòng | Ý nhận → vào SRS / FID / DEC **kèm mã CONS**; ý không nhận → mục 4 "vì sao"; việc mới → PA / CT. Status: DRAFT → DONE |
 | C6 Không hỏi lại | Trước khi soạn lượt mới, đọc mục 4 các CONS cũ cùng chủ đề (tra INDEX) |
-`check_docs` kiểm: tên đúng mẫu, header, đủ 4 mục, CONS đã DONE phải có thư mục nguyên văn không rỗng.
+`check_docs` kiểm: tên đúng mẫu, header, dòng `Loại:` (từ CONS-005), đủ mục theo loại (phiếu 1.1–1.6 · tổng hợp §1–§6), tổng hợp đã DONE phải có thư mục nguyên văn không rỗng.
 
 ## 13. LƯU TRỮ THÍ NGHIỆM, DATASET, THAM KHẢO, CỬA VÀO
 **Gom theo MÃ, không chia theo loại tệp** (kiểu MLflow / W&B / Hydra); mọi nơi khác chỉ trỏ bằng mã.

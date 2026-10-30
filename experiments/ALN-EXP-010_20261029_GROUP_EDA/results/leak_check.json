@@ -1,0 +1,86 @@
+{
+ "schemes": [
+  [
+   "holdout 20 %",
+   154,
+   39,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "5-fold, fold 1",
+   155,
+   38,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "5-fold, fold 2",
+   154,
+   39,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "5-fold, fold 3",
+   155,
+   38,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "5-fold, fold 4",
+   154,
+   39,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "5-fold, fold 5",
+   154,
+   39,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "cable 1 held out",
+   117,
+   76,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "cable 2 held out",
+   127,
+   66,
+   0,
+   0,
+   "PASS"
+  ],
+  [
+   "cable 3 held out",
+   142,
+   51,
+   0,
+   0,
+   "PASS"
+  ]
+ ],
+ "clusters": 114,
+ "clusters_split_across_sides": 0,
+ "groups": 193,
+ "groups_seen_in_several_videos": 158,
+ "rule": "group = (cable, anomaly_id), so every frame / pass / side of a group carries the same key and is assigned once; clusters = connected components of groups sharing >= 1 frame; the ±15-frame train drop is an extra guard, not the split unit",
+ "F0_scope": {
+  "hydro_frames": 4798,
+  "frames_with_boxes_F0": 2639,
+  "clean_frames_not_in_S8": 2159
+ }
+}

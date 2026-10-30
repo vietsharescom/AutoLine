@@ -1,0 +1,422 @@
+{
+ "vung_dem": [
+  {
+   "vung_dem": 0,
+   "so_cum": 114,
+   "cum_lon_nhat": 9,
+   "nhom_dung_rieng": 74,
+   "cum_lon_nhat_ti_le": 0.047
+  },
+  {
+   "vung_dem": 3,
+   "so_cum": 105,
+   "cum_lon_nhat": 10,
+   "nhom_dung_rieng": 65,
+   "cum_lon_nhat_ti_le": 0.052
+  },
+  {
+   "vung_dem": 6,
+   "so_cum": 90,
+   "cum_lon_nhat": 12,
+   "nhom_dung_rieng": 51,
+   "cum_lon_nhat_ti_le": 0.062
+  },
+  {
+   "vung_dem": 9,
+   "so_cum": 68,
+   "cum_lon_nhat": 22,
+   "nhom_dung_rieng": 40,
+   "cum_lon_nhat_ti_le": 0.114
+  },
+  {
+   "vung_dem": 15,
+   "so_cum": 41,
+   "cum_lon_nhat": 24,
+   "nhom_dung_rieng": 16,
+   "cum_lon_nhat_ti_le": 0.124
+  },
+  {
+   "vung_dem": 30,
+   "so_cum": 8,
+   "cum_lon_nhat": 60,
+   "nhom_dung_rieng": 0,
+   "cum_lon_nhat_ti_le": 0.311
+  }
+ ],
+ "holdout": {
+  "phuong_an": "holdout 20% theo cụm",
+  "nhom_cham": 39,
+  "box_cham": 878,
+  "nhom_cham_theo_lop": {
+   "bent strand": 3,
+   "broken strand": 7,
+   "crushed": 6,
+   "deposit": 7,
+   "long scratch": 6,
+   "spaced strand": 16,
+   "welded strand": 3
+  },
+  "ktc_theo_lop": {
+   "bent strand": 0.361,
+   "broken strand": 0.282,
+   "crushed": 0.297,
+   "deposit": 0.282,
+   "long scratch": 0.297,
+   "spaced strand": 0.205,
+   "welded strand": 0.361
+  },
+  "lop_R2_khong_ket_luan": [
+   "bent strand",
+   "broken strand",
+   "crushed",
+   "deposit",
+   "long scratch",
+   "welded strand"
+  ],
+  "train_bo_vung_dem": {
+   "box": 227,
+   "khung": 180,
+   "nhom": 29,
+   "khung_sach": 548
+  },
+  "khung_dung_chung_train_cham": 0
+ },
+ "kfold": {
+  "phuong_an": "5-fold theo cụm",
+  "fold": [
+   {
+    "phuong_an": "fold 1",
+    "nhom_cham": 38,
+    "box_cham": 989,
+    "nhom_cham_theo_lop": {
+     "bent strand": 3,
+     "broken strand": 6,
+     "crushed": 6,
+     "deposit": 8,
+     "long scratch": 5,
+     "spaced strand": 17,
+     "welded strand": 3
+    },
+    "ktc_theo_lop": {
+     "bent strand": 0.361,
+     "broken strand": 0.297,
+     "crushed": 0.297,
+     "deposit": 0.269,
+     "long scratch": 0.314,
+     "spaced strand": 0.2,
+     "welded strand": 0.361
+    },
+    "lop_R2_khong_ket_luan": [
+     "bent strand",
+     "broken strand",
+     "crushed",
+     "deposit",
+     "long scratch",
+     "welded strand"
+    ],
+    "train_bo_vung_dem": {
+     "box": 204,
+     "khung": 152,
+     "nhom": 23,
+     "khung_sach": 521
+    },
+    "khung_dung_chung_train_cham": 0
+   },
+   {
+    "phuong_an": "fold 2",
+    "nhom_cham": 39,
+    "box_cham": 664,
+    "nhom_cham_theo_lop": {
+     "bent strand": 3,
+     "broken strand": 6,
+     "crushed": 6,
+     "deposit": 8,
+     "long scratch": 4,
+     "spaced strand": 16,
+     "welded strand": 4
+    },
+    "ktc_theo_lop": {
+     "bent strand": 0.361,
+     "broken strand": 0.297,
+     "crushed": 0.297,
+     "deposit": 0.269,
+     "long scratch": 0.335,
+     "spaced strand": 0.205,
+     "welded strand": 0.335
+    },
+    "lop_R2_khong_ket_luan": [
+     "bent strand",
+     "broken strand",
+     "crushed",
+     "deposit",
+     "long scratch",
+     "welded strand"
+    ],
+    "train_bo_vung_dem": {
+     "box": 211,
+     "khung": 161,
+     "nhom": 31,
+     "khung_sach": 495
+    },
+    "khung_dung_chung_train_cham": 0
+   },
+   {
+    "phuong_an": "fold 3",
+    "nhom_cham": 38,
+    "box_cham": 811,
+    "nhom_cham_theo_lop": {
+     "bent strand": 3,
+     "broken strand": 7,
+     "crushed": 6,
+     "deposit": 8,
+     "long scratch": 5,
+     "spaced strand": 16,
+     "welded strand": 4
+    },
+    "ktc_theo_lop": {
+     "bent strand": 0.361,
+     "broken strand": 0.282,
+     "crushed": 0.297,
+     "deposit": 0.269,
+     "long scratch": 0.314,
+     "spaced strand": 0.205,
+     "welded strand": 0.335
+    },
+    "lop_R2_khong_ket_luan": [
+     "bent strand",
+     "broken strand",
+     "crushed",
+     "deposit",
+     "long scratch",
+     "welded strand"
+    ],
+    "train_bo_vung_dem": {
+     "box": 250,
+     "khung": 191,
+     "nhom": 29,
+     "khung_sach": 487
+    },
+    "khung_dung_chung_train_cham": 0
+   },
+   {
+    "phuong_an": "fold 4",
+    "nhom_cham": 39,
+    "box_cham": 670,
+    "nhom_cham_theo_lop": {
+     "bent strand": 3,
+     "broken strand": 6,
+     "crushed": 6,
+     "deposit": 7,
+     "long scratch": 5,
+     "spaced strand": 16,
+     "welded strand": 3
+    },
+    "ktc_theo_lop": {
+     "bent strand": 0.361,
+     "broken strand": 0.297,
+     "crushed": 0.297,
+     "deposit": 0.282,
+     "long scratch": 0.314,
+     "spaced strand": 0.205,
+     "welded strand": 0.361
+    },
+    "lop_R2_khong_ket_luan": [
+     "bent strand",
+     "broken strand",
+     "crushed",
+     "deposit",
+     "long scratch",
+     "welded strand"
+    ],
+    "train_bo_vung_dem": {
+     "box": 254,
+     "khung": 178,
+     "nhom": 29,
+     "khung_sach": 580
+    },
+    "khung_dung_chung_train_cham": 0
+   },
+   {
+    "phuong_an": "fold 5",
+    "nhom_cham": 39,
+    "box_cham": 730,
+    "nhom_cham_theo_lop": {
+     "bent strand": 3,
+     "broken strand": 6,
+     "crushed": 5,
+     "deposit": 8,
+     "long scratch": 5,
+     "spaced strand": 16,
+     "welded strand": 3
+    },
+    "ktc_theo_lop": {
+     "bent strand": 0.361,
+     "broken strand": 0.297,
+     "crushed": 0.314,
+     "deposit": 0.269,
+     "long scratch": 0.314,
+     "spaced strand": 0.205,
+     "welded strand": 0.361
+    },
+    "lop_R2_khong_ket_luan": [
+     "bent strand",
+     "broken strand",
+     "crushed",
+     "deposit",
+     "long scratch",
+     "welded strand"
+    ],
+    "train_bo_vung_dem": {
+     "box": 254,
+     "khung": 196,
+     "nhom": 28,
+     "khung_sach": 558
+    },
+    "khung_dung_chung_train_cham": 0
+   }
+  ],
+  "nhom_cham_gop_theo_lop": {
+   "bent strand": 15,
+   "broken strand": 31,
+   "crushed": 29,
+   "deposit": 39,
+   "long scratch": 24,
+   "spaced strand": 81,
+   "welded strand": 17
+  },
+  "ktc_gop_theo_lop": {
+   "bent strand": 0.211,
+   "broken strand": 0.154,
+   "crushed": 0.158,
+   "deposit": 0.138,
+   "long scratch": 0.172,
+   "spaced strand": 0.098,
+   "welded strand": 0.2
+  },
+  "lop_R2_khong_ket_luan_khi_gop": []
+ },
+ "giu_1_cap": [
+  {
+   "phuong_an": "giữ cáp 1 làm test",
+   "nhom_cham": 76,
+   "box_cham": 1780,
+   "nhom_cham_theo_lop": {
+    "bent strand": 3,
+    "broken strand": 12,
+    "crushed": 12,
+    "deposit": 14,
+    "long scratch": 7,
+    "spaced strand": 42,
+    "welded strand": 6
+   },
+   "ktc_theo_lop": {
+    "bent strand": 0.361,
+    "broken strand": 0.231,
+    "crushed": 0.231,
+    "deposit": 0.217,
+    "long scratch": 0.282,
+    "spaced strand": 0.134,
+    "welded strand": 0.297
+   },
+   "lop_R2_khong_ket_luan": [
+    "bent strand",
+    "long scratch",
+    "welded strand"
+   ],
+   "train_bo_vung_dem": {
+    "box": 0,
+    "khung": 0,
+    "nhom": 0,
+    "khung_sach": 806
+   },
+   "khung_dung_chung_train_cham": 0
+  },
+  {
+   "phuong_an": "giữ cáp 2 làm test",
+   "nhom_cham": 66,
+   "box_cham": 1094,
+   "nhom_cham_theo_lop": {
+    "bent strand": 8,
+    "broken strand": 11,
+    "crushed": 6,
+    "deposit": 9,
+    "long scratch": 8,
+    "spaced strand": 28,
+    "welded strand": 7
+   },
+   "ktc_theo_lop": {
+    "bent strand": 0.269,
+    "broken strand": 0.239,
+    "crushed": 0.297,
+    "deposit": 0.258,
+    "long scratch": 0.269,
+    "spaced strand": 0.161,
+    "welded strand": 0.282
+   },
+   "lop_R2_khong_ket_luan": [
+    "bent strand",
+    "crushed",
+    "deposit",
+    "long scratch",
+    "welded strand"
+   ],
+   "train_bo_vung_dem": {
+    "box": 0,
+    "khung": 0,
+    "nhom": 0,
+    "khung_sach": 632
+   },
+   "khung_dung_chung_train_cham": 0
+  },
+  {
+   "phuong_an": "giữ cáp 3 làm test",
+   "nhom_cham": 51,
+   "box_cham": 990,
+   "nhom_cham_theo_lop": {
+    "bent strand": 4,
+    "broken strand": 8,
+    "crushed": 11,
+    "deposit": 16,
+    "long scratch": 9,
+    "spaced strand": 11,
+    "welded strand": 4
+   },
+   "ktc_theo_lop": {
+    "bent strand": 0.335,
+    "broken strand": 0.269,
+    "crushed": 0.239,
+    "deposit": 0.205,
+    "long scratch": 0.258,
+    "spaced strand": 0.239,
+    "welded strand": 0.335
+   },
+   "lop_R2_khong_ket_luan": [
+    "bent strand",
+    "broken strand",
+    "long scratch",
+    "welded strand"
+   ],
+   "train_bo_vung_dem": {
+    "box": 0,
+    "khung": 0,
+    "nhom": 0,
+    "khung_sach": 469
+   },
+   "khung_dung_chung_train_cham": 0
+  }
+ ],
+ "T7": {
+  "R1": "đơn vị chia = cụm nhóm chung khung: 114 cụm (lớn nhất 9 nhóm)",
+  "R2_holdout": [
+   "bent strand",
+   "broken strand",
+   "crushed",
+   "deposit",
+   "long scratch",
+   "welded strand"
+  ],
+  "R3": "holdout làm 6 / 7 lớp rơi vào R2 → đề xuất k-fold theo cụm cho phần chấm phát triển; holdout chỉ báo số tổng",
+  "R4": "không cáp nào đủ ≥ 10 nhóm cho mọi lớp → không đề xuất giữ 1 cáp làm test",
+  "de_xuat": "k-fold theo cụm"
+ }
+}

@@ -31,11 +31,18 @@ FOLDER_CODED = {  # ho so dang THU MUC (AIMS_MANUAL §13.1): thu muc -> (mau ten
 }
 RECORD_SUBDIRS = {"sessions", "daily", "reports", "decisions", "meetings", "consultations", "datasets", "references", "sent", "Andy_Note", *SOURCE_DIRS}
 RECORD_ROOT_FILES = {"COPY_MANIFEST.md", "NAME_MAP.md", "INDEX.md", "SO_KE_THUA.md"}  # SO_KE_THUA: code / ket qua chep tu LVL (QD 170)
-SKIP_NAMES = {".gitkeep", "FID_TEMPLATE.md", "CONS_TEMPLATE.md", "DS_TEMPLATE.md", "REF_TEMPLATE.md", "EXP_TEMPLATE.md"}
+SKIP_NAMES = {".gitkeep", "FID_TEMPLATE.md", "CONS_TEMPLATE.md", "CONS_TONG_HOP_TEMPLATE.md", "DS_TEMPLATE.md", "REF_TEMPLATE.md", "EXP_TEMPLATE.md"}
 GEN_HEAD_RE = re.compile(r"^ID: ALN-(DS|REF)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
 HEAD_RE = re.compile(r"^ID: ALN-(FID|EXP|RPT|DEC)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
 CONS_HEAD_RE = re.compile(r"^ID: ALN-CONS-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
-CONS_SECTIONS = ("## 1. Câu hỏi", "## 2. Bảng đối chiếu", "## 3. Kết luận", "## 4. Không nhận")
+CONS_SECTIONS = ("## 2. Bảng đối chiếu", "## 3. Kết luận", "## 4. Không nhận")
+# QĐ 20: tu CONS-005, muc 1 = phieu yeu cau du 6 muc con (AIMS_MANUAL §12 C2); CONS-001..004 lap truoc QĐ 20 giu "## 1. Câu hỏi"
+CONS_REQ_FROM = 5
+CONS_KIND_RE = re.compile(r"^Loại: (PHIẾU YÊU CẦU|TỔNG HỢP TƯ VẤN)\s*$", re.M)
+CONS_SUM_PARTS = ("## 1. Nguồn tư vấn", "## 2. Phân tích từng báo cáo", "## 3. So sánh", "## 4. Phương án tốt nhất",
+                  "## 5. Không nhận", "## 6. Việc tiếp theo")
+CONS_REQ_PARTS = ("## 1. Phiếu yêu cầu tư vấn", "Ai soạn:", "### 1.1 Mục đích", "### 1.2 Hiện trạng", "### 1.3 Vấn đề",
+                  "### 1.4 Hướng chúng tôi đề xuất", "### 1.5 Kế hoạch thử nghiệm", "### 1.6 Câu hỏi", "Q1")
 SIMPLE_HEAD_RE = re.compile(r"^ID: ALN-(SES-\d{8}-\d{2}|DAY-\d{8}|MOM-\d{8}-\d{2}) \| Date: \d{4}-\d{2}-\d{2}")
 SRS_ID_RE = re.compile(r"\bSRS-[A-Z0-9]+-\d{3}\b")
 FID_ID_RE = re.compile(r"\bALN-FID-\d{3}\b")
@@ -216,9 +223,18 @@ def check(root: Path = ROOT) -> list:
             body = _txt(p)
             if len(lines) < 2 or not CONS_HEAD_RE.match(lines[1]):
                 errs.append(f"{p.name}: dong 2 phai la 'ID: ALN-CONS-NNN | Version: vX.Y | Status: … | Date: YYYY-MM-DD'")
-            errs += [f"{p.name}: thieu muc '{h}' (AIMS_MANUAL §12)" for h in CONS_SECTIONS if h not in body]
+            kind_m = CONS_KIND_RE.search(body)
+            if kind_m and kind_m.group(1) == "PHIẾU YÊU CẦU":
+                errs += [f"{p.name}: phieu yeu cau thieu '{h}' (AIMS_MANUAL §12 C2, QĐ 20)" for h in CONS_REQ_PARTS if h not in body]
+            elif kind_m:
+                errs += [f"{p.name}: bao cao tong hop thieu '{h}' (AIMS_MANUAL §12 C3–C5, QĐ 20)" for h in CONS_SUM_PARTS if h not in body]
+            elif int(p.name[9:12]) >= CONS_REQ_FROM:
+                errs.append(f"{p.name}: thieu dong 'Loại: PHIẾU YÊU CẦU' hoac 'Loại: TỔNG HỢP TƯ VẤN' (QĐ 20)")
+            else:  # CONS-001..004 lap truoc QĐ 20
+                errs += [f"{p.name}: thieu muc '{h}' (AIMS_MANUAL §12)" for h in ("## 1. Câu hỏi",) + CONS_SECTIONS if h not in body]
             raw = p.parent / p.name[:12]
-            if "Status: DONE" in (lines[1] if len(lines) > 1 else "") and not (raw.is_dir() and any(raw.iterdir())):
+            need_raw = not (kind_m and kind_m.group(1) == "PHIẾU YÊU CẦU")
+            if need_raw and "Status: DONE" in (lines[1] if len(lines) > 1 else "") and not (raw.is_dir() and any(raw.iterdir())):
                 errs.append(f"{p.name}: DONE nhung thieu thu muc nguyen van {raw.name}/ (AIMS_MANUAL §12 C3)")
         elif kind in ("DS", "REF"):
             if len(lines) < 2 or not GEN_HEAD_RE.match(lines[1]):

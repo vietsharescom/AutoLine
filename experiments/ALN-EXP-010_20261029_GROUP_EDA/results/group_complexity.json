@@ -1,0 +1,222 @@
+{
+ "so_lop_moi_nhom": {
+  "1": 156,
+  "2": 31,
+  "3": 6
+ },
+ "thong_ke": {
+  "n": 193,
+  "min": 1,
+  "trung_vi": 1,
+  "trung_binh": 1.22,
+  "p75": 1,
+  "p90": 2,
+  "max": 3
+ },
+ "nhom_nhieu_lop": {
+  "C1:001_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:002_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:003_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:004_00": [
+   "broken strand",
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:005_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:006_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C1:014_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:015_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:015_02": [
+   "deposit",
+   "spaced strand"
+  ],
+  "C1:016_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:017_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:018_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:018_01": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C1:024_00": [
+   "crushed",
+   "spaced strand"
+  ],
+  "C1:025_00": [
+   "crushed",
+   "spaced strand"
+  ],
+  "C1:026_00": [
+   "crushed",
+   "spaced strand"
+  ],
+  "C1:027_00": [
+   "crushed",
+   "spaced strand"
+  ],
+  "C1:032_00": [
+   "bent strand",
+   "spaced strand"
+  ],
+  "C1:033_00": [
+   "crushed",
+   "spaced strand"
+  ],
+  "C2:039_01": [
+   "deposit",
+   "spaced strand"
+  ],
+  "C2:041_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C2:042_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C2:043_00": [
+   "broken strand",
+   "spaced strand",
+   "welded strand"
+  ],
+  "C2:045_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C2:047_00": [
+   "broken strand",
+   "spaced strand",
+   "welded strand"
+  ],
+  "C2:057_00": [
+   "bent strand",
+   "broken strand",
+   "spaced strand"
+  ],
+  "C2:075_01": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C3:081_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C3:082_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C3:083_00": [
+   "spaced strand",
+   "welded strand"
+  ],
+  "C3:084_00": [
+   "broken strand",
+   "spaced strand",
+   "welded strand"
+  ],
+  "C3:087_01": [
+   "deposit",
+   "long scratch"
+  ],
+  "C3:092_00": [
+   "broken strand",
+   "spaced strand"
+  ],
+  "C3:105_00": [
+   "bent strand",
+   "crushed",
+   "spaced strand"
+  ],
+  "C3:106_00": [
+   "bent strand",
+   "spaced strand"
+  ],
+  "C3:106_01": [
+   "broken strand",
+   "long scratch"
+  ],
+  "C3:108_00": [
+   "bent strand",
+   "crushed"
+  ]
+ },
+ "luot_gan_lop_them": 43,
+ "to_hop": {
+  "spaced strand + welded strand": 11,
+  "broken strand + spaced strand": 8,
+  "crushed + spaced strand": 5,
+  "broken strand + spaced strand + welded strand": 4,
+  "deposit + spaced strand": 2,
+  "bent strand + spaced strand": 2,
+  "bent strand + broken strand + spaced strand": 1,
+  "deposit + long scratch": 1,
+  "bent strand + crushed + spaced strand": 1,
+  "broken strand + long scratch": 1,
+  "bent strand + crushed": 1
+ },
+ "ma_tran_ghi_chu": "đường chéo = nhóm chỉ có đúng 1 lớp đó; ngoài chéo = số nhóm có cả 2 lớp",
+ "so_lop_theo_lop": {
+  "bent strand": {
+   "1": 10,
+   "2": 3,
+   "3": 2
+  },
+  "broken strand": {
+   "1": 17,
+   "2": 9,
+   "3": 5
+  },
+  "crushed": {
+   "1": 22,
+   "2": 6,
+   "3": 1
+  },
+  "deposit": {
+   "1": 36,
+   "2": 3
+  },
+  "long scratch": {
+   "1": 22,
+   "2": 2
+  },
+  "spaced strand": {
+   "1": 47,
+   "2": 28,
+   "3": 6
+  },
+  "welded strand": {
+   "1": 2,
+   "2": 11,
+   "3": 4
+  }
+ }
+}

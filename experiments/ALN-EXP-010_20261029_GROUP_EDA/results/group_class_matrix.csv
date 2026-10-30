@@ -1,0 +1,8 @@
+lop,bent strand,broken strand,crushed,deposit,long scratch,spaced strand,welded strand
+bent strand,10,1,2,0,0,4,0
+broken strand,1,17,0,0,1,13,4
+crushed,2,0,22,0,0,6,0
+deposit,0,0,0,36,1,2,0
+long scratch,0,1,0,1,22,0,0
+spaced strand,4,13,6,2,0,47,15
+welded strand,0,4,0,0,0,15,2

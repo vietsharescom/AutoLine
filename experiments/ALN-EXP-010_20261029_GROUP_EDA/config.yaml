@@ -1,0 +1,38 @@
+# ALN-EXP-010 — tham số chốt cùng README v0.2 APPROVED (Andy tin #118). Sửa sau APPROVED = mã mới (AIMS E4).
+seed: 20261029
+data:
+  hydro: data/raw/cableinspect_ad      # ALN-DS-002
+  linevue: data/raw/linevue            # ALN-DS-003
+doi_chieu:                             # T1 — số V0 đã biết (EXP-000 v1.0, Tin #91–#102)
+  hydro_khung: 4798
+  hydro_khung_co_box: 2639
+  hydro_box: 3864
+  hydro_nhom: 193
+  hydro_cap_nhom_lop: 236
+  hydro_lop: 7
+  hydro_nhom_hai_mat: 5
+  linevue_anh: 2241
+  linevue_cum_30: 107
+lop_it_nhom: 30                        # QĐ 11 — dưới mức này = "chưa đủ kết luận"
+s4:
+  gian: 1.5                            # crop = box giãn 1,5 lần + 16 px
+  them_px: 16
+  co: 64                               # crop đưa về 64 × 64 xám
+s6:                                    # mức thấy: diện tích box trung vị của lượt / lượt lớn nhất cùng (nhóm, lớp)
+  ro: 0.5
+  mot_phan: 0.2
+s7:
+  vung_dem_do_nhay: [0, 3, 6, 9, 15, 30]
+  gop_cum_vung_dem: 0                  # Andy tin #118: gộp cụm theo chung khung
+  bo_train_vung_dem: 15                # Andy tin #118: bỏ khung train ±15 khung quanh nhóm chấm (cùng video)
+  holdout: 0.20
+  k: 5
+  so_lan_tim: 5000                     # tìm cách chia holdout cân lớp nhất (seed cố định)
+  ktc_recall_gia_dinh: 0.7
+  mau_dieu_kien_anh: 40                # S7+ (v0.3): khung mẫu / video để đo sáng, nét, bề rộng dải cáp
+luat:                                  # T7 — viết trước, máy chỉ áp
+  r2_nhom_toi_thieu: 10
+  r3_so_lop_toi_da: 4
+linevue:
+  cum_khung: 30                        # EXP-000 T2
+  bo_qua_nhom: [old_defect_folder]

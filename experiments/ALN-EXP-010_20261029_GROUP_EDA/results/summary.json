@@ -1,0 +1,781 @@
+{
+ "dry_run": false,
+ "T1": {
+  "hydro_khung": {
+   "mong_doi": 4798,
+   "thuc_te": 4798,
+   "khop": true
+  },
+  "hydro_khung_co_box": {
+   "mong_doi": 2639,
+   "thuc_te": 2639,
+   "khop": true
+  },
+  "hydro_box": {
+   "mong_doi": 3864,
+   "thuc_te": 3864,
+   "khop": true
+  },
+  "hydro_nhom": {
+   "mong_doi": 193,
+   "thuc_te": 193,
+   "khop": true
+  },
+  "hydro_cap_nhom_lop": {
+   "mong_doi": 236,
+   "thuc_te": 236,
+   "khop": true
+  },
+  "hydro_lop": {
+   "mong_doi": 7,
+   "thuc_te": 7,
+   "khop": true
+  },
+  "hydro_nhom_hai_mat": {
+   "mong_doi": 5,
+   "thuc_te": 5,
+   "khop": true
+  },
+  "linevue_anh": {
+   "mong_doi": 2241,
+   "thuc_te": 2241,
+   "khop": true
+  },
+  "linevue_cum_30": {
+   "mong_doi": 107,
+   "thuc_te": 107,
+   "khop": true
+  }
+ },
+ "S1": {
+  "so_lop_moi_nhom": {
+   "1": 156,
+   "2": 31,
+   "3": 6
+  },
+  "thong_ke": {
+   "n": 193,
+   "min": 1,
+   "trung_vi": 1,
+   "trung_binh": 1.22,
+   "p75": 1,
+   "p90": 2,
+   "max": 3
+  },
+  "luot_gan_lop_them": 43,
+  "so_lop_theo_lop": {
+   "bent strand": {
+    "1": 10,
+    "2": 3,
+    "3": 2
+   },
+   "broken strand": {
+    "1": 17,
+    "2": 9,
+    "3": 5
+   },
+   "crushed": {
+    "1": 22,
+    "2": 6,
+    "3": 1
+   },
+   "deposit": {
+    "1": 36,
+    "2": 3
+   },
+   "long scratch": {
+    "1": 22,
+    "2": 2
+   },
+   "spaced strand": {
+    "1": 47,
+    "2": 28,
+    "3": 6
+   },
+   "welded strand": {
+    "1": 2,
+    "2": 11,
+    "3": 4
+   }
+  }
+ },
+ "S2": {
+  "box_moi_nhom": {
+   "n": 193,
+   "min": 1,
+   "trung_vi": 15,
+   "trung_binh": 20.02,
+   "p75": 23,
+   "p90": 36,
+   "max": 116
+  },
+  "theo_lop": {
+   "bent strand": {
+    "n": 15,
+    "min": 2,
+    "trung_vi": 10,
+    "trung_binh": 10.87,
+    "p75": 15,
+    "p90": 22,
+    "max": 23
+   },
+   "broken strand": {
+    "n": 31,
+    "min": 3,
+    "trung_vi": 13,
+    "trung_binh": 18.71,
+    "p75": 18,
+    "p90": 38,
+    "max": 90
+   },
+   "crushed": {
+    "n": 29,
+    "min": 3,
+    "trung_vi": 12,
+    "trung_binh": 13.76,
+    "p75": 16,
+    "p90": 22,
+    "max": 36
+   },
+   "deposit": {
+    "n": 39,
+    "min": 4,
+    "trung_vi": 16,
+    "trung_binh": 15.64,
+    "p75": 19,
+    "p90": 20,
+    "max": 28
+   },
+   "long scratch": {
+    "n": 24,
+    "min": 4,
+    "trung_vi": 18.5,
+    "trung_binh": 21.46,
+    "p75": 28,
+    "p90": 32,
+    "max": 57
+   },
+   "spaced strand": {
+    "n": 81,
+    "min": 1,
+    "trung_vi": 15,
+    "trung_binh": 16.16,
+    "p75": 22,
+    "p90": 27,
+    "max": 63
+   },
+   "welded strand": {
+    "n": 17,
+    "min": 13,
+    "trung_vi": 17,
+    "trung_binh": 16.94,
+    "p75": 19,
+    "p90": 21,
+    "max": 25
+   }
+  },
+  "theo_cap": {
+   "C1": {
+    "n": 76,
+    "min": 1,
+    "trung_vi": 20.5,
+    "trung_binh": 23.42,
+    "p75": 30,
+    "p90": 45,
+    "max": 88
+   },
+   "C2": {
+    "n": 66,
+    "min": 4,
+    "trung_vi": 13.0,
+    "trung_binh": 16.58,
+    "p75": 18,
+    "p90": 27,
+    "max": 116
+   },
+   "C3": {
+    "n": 51,
+    "min": 3,
+    "trung_vi": 16,
+    "trung_binh": 19.41,
+    "p75": 20,
+    "p90": 28,
+    "max": 111
+   }
+  },
+  "tach_3_nguon": {
+   "a_nhom_khung": 3290,
+   "b_them_do_nhieu_lop": 489,
+   "c_them_do_cung_lop_tach_box": 85,
+   "kiem_tong": true,
+   "box": 3864,
+   "giai_thich": "box = (a) số cặp (nhóm, khung) + (b) lớp thứ 2–n của nhóm trên cùng khung + (c) box cùng lớp thừa trên cùng khung"
+  }
+ },
+ "S3": {
+  "khung_moi_nhom_video": {
+   "n": 494,
+   "min": 1,
+   "trung_vi": 5.0,
+   "trung_binh": 6.66,
+   "p75": 7,
+   "p90": 11,
+   "max": 43
+  },
+  "so_video_moi_nhom": {
+   "1": 35,
+   "2": 28,
+   "3": 125,
+   "4": 1,
+   "6": 4
+  },
+  "so_luot_moi_nhom": {
+   "1": 35,
+   "2": 28,
+   "3": 130
+  },
+  "lop_theo_luot": {
+   "bent strand": {
+    "01": 9,
+    "02": 10,
+    "03": 12
+   },
+   "broken strand": {
+    "01": 20,
+    "02": 21,
+    "03": 26
+   },
+   "crushed": {
+    "01": 22,
+    "02": 24,
+    "03": 23
+   },
+   "deposit": {
+    "01": 36,
+    "02": 35,
+    "03": 36
+   },
+   "long scratch": {
+    "01": 22,
+    "02": 22,
+    "03": 23
+   },
+   "spaced strand": {
+    "01": 55,
+    "02": 66,
+    "03": 62
+   },
+   "welded strand": {
+    "01": 14,
+    "02": 17,
+    "03": 17
+   }
+  },
+  "khung_trong_khoang": {
+   "cap_nhom_video": 494,
+   "co_khung_trong_khong_box": 6,
+   "tong_khung_trong": 39,
+   "trong_do_khung_sach": 32,
+   "khung_trong_moi_cap": {
+    "n": 494,
+    "min": 0,
+    "trung_vi": 0.0,
+    "trung_binh": 0.08,
+    "p75": 0,
+    "p90": 0,
+    "max": 20
+   }
+  }
+ },
+ "S4": {
+  "trong_luot": {
+   "cap": 3186,
+   "hamming": {
+    "n": 3186,
+    "min": 0,
+    "trung_vi": 18.0,
+    "trung_binh": 18.23,
+    "p75": 24,
+    "p90": 30,
+    "max": 47
+   },
+   "ssim": {
+    "n": 3186,
+    "min": -0.4369,
+    "trung_vi": 0.54295,
+    "trung_binh": 0.53,
+    "p75": 0.7277,
+    "p90": 0.8359,
+    "max": 0.9805
+   },
+   "dinh_pha": {
+    "n": 3186,
+    "min": -0.2463,
+    "trung_vi": 0.5329,
+    "trung_binh": 0.54,
+    "p75": 0.853,
+    "p90": 0.9471,
+    "max": 1.1277
+   },
+   "ssim_can_chinh": {
+    "n": 3186,
+    "min": -0.169,
+    "trung_vi": 0.6550499999999999,
+    "trung_binh": 0.6,
+    "p75": 0.8138,
+    "p90": 0.8958,
+    "max": 0.977
+   },
+   "orb_ti_le_khop": {
+    "n": 3186,
+    "min": 0.0,
+    "trung_vi": 0.19805,
+    "trung_binh": 0.22,
+    "p75": 0.2841,
+    "p90": 0.3726,
+    "max": 6.0
+   },
+   "ti_le_co_b_tren_a": {
+    "n": 3186,
+    "min": 0.027,
+    "trung_vi": 1.0,
+    "trung_binh": 1.21,
+    "p75": 1.113,
+    "p90": 1.659,
+    "max": 58.322
+   },
+   "lech_vi_tri_dai": {
+    "n": 3127,
+    "min": 0.0,
+    "trung_vi": 0.038000000000000034,
+    "trung_binh": 0.25,
+    "p75": 0.16899999999999998,
+    "p90": 0.5710000000000002,
+    "max": 9.872
+   },
+   "cap_co_vi_tri_dai": 3127
+  },
+  "giua_luot": {
+   "cap": 566,
+   "hamming": {
+    "n": 566,
+    "min": 1,
+    "trung_vi": 26.0,
+    "trung_binh": 24.69,
+    "p75": 31,
+    "p90": 33,
+    "max": 47
+   },
+   "ssim": {
+    "n": 566,
+    "min": -0.1557,
+    "trung_vi": 0.357,
+    "trung_binh": 0.34,
+    "p75": 0.5136,
+    "p90": 0.6243,
+    "max": 0.8553
+   },
+   "dinh_pha": {
+    "n": 566,
+    "min": -0.2437,
+    "trung_vi": 0.29000000000000004,
+    "trung_binh": 0.31,
+    "p75": 0.4691,
+    "p90": 0.6131,
+    "max": 1.1008
+   },
+   "ssim_can_chinh": {
+    "n": 566,
+    "min": -0.2117,
+    "trung_vi": 0.3281,
+    "trung_binh": 0.32,
+    "p75": 0.4608,
+    "p90": 0.5765,
+    "max": 0.8544
+   },
+   "orb_ti_le_khop": {
+    "n": 566,
+    "min": 0.0,
+    "trung_vi": 0.08555,
+    "trung_binh": 0.09,
+    "p75": 0.1237,
+    "p90": 0.1616,
+    "max": 0.3275
+   },
+   "ti_le_co_b_tren_a": {
+    "n": 566,
+    "min": 0.048,
+    "trung_vi": 0.954,
+    "trung_binh": 1.11,
+    "p75": 1.334,
+    "p90": 1.897,
+    "max": 6.525
+   },
+   "lech_vi_tri_dai": {
+    "n": 558,
+    "min": 0.001000000000000112,
+    "trung_vi": 0.31400000000000006,
+    "trung_binh": 0.62,
+    "p75": 0.823,
+    "p90": 1.5470000000000002,
+    "max": 6.987
+   },
+   "cap_co_vi_tri_dai": 558
+  },
+  "ghi_chu": "chỉ báo số, không kết luận trùng bằng một ngưỡng (README T5). Hamming nhỏ / SSIM lớn / đỉnh pha lớn / ORB lớn = giống; lệch vị trí trong dải cáp: 0 = cùng chỗ trên mặt cắt, lớn = vết xoay ra chỗ khác (V3, dải cáp đo cục bộ)"
+ },
+ "S6": {
+  "muc_thay": {
+   "rõ": 509,
+   "không có": 46,
+   "một phần": 77,
+   "rất nhỏ": 7
+  },
+  "lop_chi_thay_1_video_trong_khi_nhom_co_nhieu_video": 13,
+  "ro_va_rat_nho_hoac_khong": 34,
+  "tong_cap_nhom_lop": 236
+ },
+ "S7_vung_dem": [
+  {
+   "vung_dem": 0,
+   "so_cum": 114,
+   "cum_lon_nhat": 9,
+   "nhom_dung_rieng": 74,
+   "cum_lon_nhat_ti_le": 0.047
+  },
+  {
+   "vung_dem": 3,
+   "so_cum": 105,
+   "cum_lon_nhat": 10,
+   "nhom_dung_rieng": 65,
+   "cum_lon_nhat_ti_le": 0.052
+  },
+  {
+   "vung_dem": 6,
+   "so_cum": 90,
+   "cum_lon_nhat": 12,
+   "nhom_dung_rieng": 51,
+   "cum_lon_nhat_ti_le": 0.062
+  },
+  {
+   "vung_dem": 9,
+   "so_cum": 68,
+   "cum_lon_nhat": 22,
+   "nhom_dung_rieng": 40,
+   "cum_lon_nhat_ti_le": 0.114
+  },
+  {
+   "vung_dem": 15,
+   "so_cum": 41,
+   "cum_lon_nhat": 24,
+   "nhom_dung_rieng": 16,
+   "cum_lon_nhat_ti_le": 0.124
+  },
+  {
+   "vung_dem": 30,
+   "so_cum": 8,
+   "cum_lon_nhat": 60,
+   "nhom_dung_rieng": 0,
+   "cum_lon_nhat_ti_le": 0.311
+  }
+ ],
+ "S7_plus": {
+  "theo_luot": {
+   "01": {
+    "box": 976,
+    "nhom": 148,
+    "lop": {
+     "deposit": 181,
+     "spaced strand": 287,
+     "welded strand": 69,
+     "long scratch": 142,
+     "broken strand": 150,
+     "crushed": 105,
+     "bent strand": 42
+    },
+    "dien_tich_box_trung_vi": 29151,
+    "net_box_trung_vi": 10287
+   },
+   "02": {
+    "box": 1077,
+    "nhom": 163,
+    "lop": {
+     "spaced strand": 379,
+     "welded strand": 83,
+     "broken strand": 162,
+     "deposit": 176,
+     "long scratch": 128,
+     "crushed": 103,
+     "bent strand": 46
+    },
+    "dien_tich_box_trung_vi": 34268,
+    "net_box_trung_vi": 9539
+   },
+   "03": {
+    "box": 1811,
+    "nhom": 170,
+    "lop": {
+     "spaced strand": 643,
+     "welded strand": 136,
+     "crushed": 191,
+     "broken strand": 268,
+     "long scratch": 245,
+     "deposit": 253,
+     "bent strand": 75
+    },
+    "dien_tich_box_trung_vi": 29360,
+    "net_box_trung_vi": 7419
+   }
+  },
+  "dieu_kien_anh": {
+   "video": {
+    "C1_A01": {
+     "khung_mau": 40,
+     "sang_tv": 114.0,
+     "net_tv": 6475.65,
+     "dai_cap_tv": 289.0
+    },
+    "C1_A02": {
+     "khung_mau": 40,
+     "sang_tv": 113.55,
+     "net_tv": 6864.799999999999,
+     "dai_cap_tv": 289.5
+    },
+    "C1_A03": {
+     "khung_mau": 40,
+     "sang_tv": 114.19999999999999,
+     "net_tv": 6306.75,
+     "dai_cap_tv": 282.5
+    },
+    "C1_B01": {
+     "khung_mau": 40,
+     "sang_tv": 113.7,
+     "net_tv": 7101.75,
+     "dai_cap_tv": 289.0
+    },
+    "C1_B02": {
+     "khung_mau": 40,
+     "sang_tv": 113.05,
+     "net_tv": 7090.35,
+     "dai_cap_tv": 291.0
+    },
+    "C1_B03": {
+     "khung_mau": 40,
+     "sang_tv": 112.6,
+     "net_tv": 5170.05,
+     "dai_cap_tv": 292.0
+    },
+    "C2_A01": {
+     "khung_mau": 40,
+     "sang_tv": 145.35000000000002,
+     "net_tv": 160.7,
+     "dai_cap_tv": 331.0
+    },
+    "C2_A02": {
+     "khung_mau": 40,
+     "sang_tv": 146.05,
+     "net_tv": 272.5,
+     "dai_cap_tv": 310.5
+    },
+    "C2_A03": {
+     "khung_mau": 40,
+     "sang_tv": 148.1,
+     "net_tv": 234.0,
+     "dai_cap_tv": 293.5
+    },
+    "C2_B01": {
+     "khung_mau": 40,
+     "sang_tv": 145.9,
+     "net_tv": 4766.85,
+     "dai_cap_tv": 318.5
+    },
+    "C2_B02": {
+     "khung_mau": 40,
+     "sang_tv": 144.6,
+     "net_tv": 4910.799999999999,
+     "dai_cap_tv": 273.5
+    },
+    "C2_B03": {
+     "khung_mau": 40,
+     "sang_tv": 146.6,
+     "net_tv": 5052.3,
+     "dai_cap_tv": 305.0
+    },
+    "C3_A01": {
+     "khung_mau": 40,
+     "sang_tv": 122.5,
+     "net_tv": 13488.5,
+     "dai_cap_tv": 231.5
+    },
+    "C3_A02": {
+     "khung_mau": 40,
+     "sang_tv": 120.55,
+     "net_tv": 9893.5,
+     "dai_cap_tv": 259.5
+    },
+    "C3_A03": {
+     "khung_mau": 40,
+     "sang_tv": 127.5,
+     "net_tv": 10723.05,
+     "dai_cap_tv": 232.5
+    },
+    "C3_B01": {
+     "khung_mau": 40,
+     "sang_tv": 120.15,
+     "net_tv": 13309.900000000001,
+     "dai_cap_tv": 267.0
+    },
+    "C3_B02": {
+     "khung_mau": 40,
+     "sang_tv": 120.2,
+     "net_tv": 12885.3,
+     "dai_cap_tv": 260.5
+    },
+    "C3_B03": {
+     "khung_mau": 40,
+     "sang_tv": 114.55,
+     "net_tv": 14523.95,
+     "dai_cap_tv": 277.5
+    }
+   },
+   "cap": {
+    "1": {
+     "khung_mau": 240,
+     "sang_tv": 113.55,
+     "net_tv": 6546.6,
+     "dai_cap_tv": 289.0
+    },
+    "2": {
+     "khung_mau": 240,
+     "sang_tv": 146.0,
+     "net_tv": 523.95,
+     "dai_cap_tv": 312.5
+    },
+    "3": {
+     "khung_mau": 240,
+     "sang_tv": 120.75,
+     "net_tv": 12524.55,
+     "dai_cap_tv": 260.0
+    }
+   },
+   "luot": {
+    "01": {
+     "khung_mau": 240,
+     "sang_tv": 120.8,
+     "net_tv": 6783.1,
+     "dai_cap_tv": 288.0
+    },
+    "02": {
+     "khung_mau": 240,
+     "sang_tv": 120.25,
+     "net_tv": 7073.1,
+     "dai_cap_tv": 286.0
+    },
+    "03": {
+     "khung_mau": 240,
+     "sang_tv": 120.85,
+     "net_tv": 6215.25,
+     "dai_cap_tv": 283.0
+    }
+   }
+  }
+ },
+ "S8": {
+  "F0": {
+   "khung_giu": 2639,
+   "khung_co_box": 2639,
+   "giam_khung": 0.0,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 1.0,
+   "phu_box": 1.0,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 27.96
+  },
+  "F1": {
+   "khung_giu": 481,
+   "khung_co_box": 2639,
+   "giam_khung": 0.818,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 0.9915,
+   "phu_box": 0.2094,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 24.28
+  },
+  "F2": {
+   "khung_giu": 924,
+   "khung_co_box": 2639,
+   "giam_khung": 0.65,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 1.0,
+   "phu_box": 0.3851,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 28.95
+  }
+ },
+ "T9_S8_phu_100": true,
+ "T7": {
+  "R1": "đơn vị chia = cụm nhóm chung khung: 114 cụm (lớn nhất 9 nhóm)",
+  "R2_holdout": [
+   "bent strand",
+   "broken strand",
+   "crushed",
+   "deposit",
+   "long scratch",
+   "welded strand"
+  ],
+  "R3": "holdout làm 6 / 7 lớp rơi vào R2 → đề xuất k-fold theo cụm cho phần chấm phát triển; holdout chỉ báo số tổng",
+  "R4": "không cáp nào đủ ≥ 10 nhóm cho mọi lớp → không đề xuất giữ 1 cáp làm test",
+  "de_xuat": "k-fold theo cụm"
+ },
+ "linevue": {
+  "anh_moi_cum": {
+   "n": 107,
+   "min": 1,
+   "trung_vi": 10,
+   "trung_binh": 11.32,
+   "p75": 14,
+   "p90": 21,
+   "max": 47
+  },
+  "khung_moi_cum": {
+   "n": 107,
+   "min": 0,
+   "trung_vi": 57,
+   "trung_binh": 63.93,
+   "p75": 90,
+   "p90": 123,
+   "max": 258
+  },
+  "khung_moi_doan_good": {
+   "n": 36,
+   "min": 0,
+   "trung_vi": 2349.0,
+   "trung_binh": 5885.31,
+   "p75": 4548,
+   "p90": 21960,
+   "max": 57749
+  },
+  "anh_moi_doan_good": {
+   "n": 36,
+   "min": 1,
+   "trung_vi": 23.0,
+   "trung_binh": 27.53,
+   "p75": 39,
+   "p90": 68,
+   "max": 77
+  },
+  "khoang_giua_cum": {
+   "n": 94,
+   "min": 31,
+   "trung_vi": 3193.5,
+   "trung_binh": 7917.09,
+   "p75": 7580,
+   "p90": 16146,
+   "max": 63581
+  },
+  "khoang_giua_cum_co_anh_good": {
+   "co": 22,
+   "tong": 94
+  }
+ }
+}

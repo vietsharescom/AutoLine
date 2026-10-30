@@ -1,0 +1,36 @@
+{
+ "phuong_an": {
+  "F0": {
+   "khung_giu": 2639,
+   "khung_co_box": 2639,
+   "giam_khung": 0.0,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 1.0,
+   "phu_box": 1.0,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 27.96
+  },
+  "F1": {
+   "khung_giu": 481,
+   "khung_co_box": 2639,
+   "giam_khung": 0.818,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 0.9915,
+   "phu_box": 0.2094,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 24.28
+  },
+  "F2": {
+   "khung_giu": 924,
+   "khung_co_box": 2639,
+   "giam_khung": 0.65,
+   "phu_nhom": 1.0,
+   "phu_nhom_lop": 1.0,
+   "phu_box": 0.3851,
+   "phu_luot_nhom_video": 1.0,
+   "da_dang_hamming_tb": 28.95
+  }
+ },
+ "T9_phu_nhom_va_luot_100": true,
+ "ghi_chu": "chỉ so sánh; số khung / lượt do EXP-001 chốt (README v0.3 S8)"
+}

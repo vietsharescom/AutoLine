@@ -1,0 +1,10 @@
+scheme,train_groups,eval_groups,groups_on_both_sides,frames_shared_by_both_sides,result
+holdout 20 %,154,39,0,0,PASS
+"5-fold, fold 1",155,38,0,0,PASS
+"5-fold, fold 2",154,39,0,0,PASS
+"5-fold, fold 3",155,38,0,0,PASS
+"5-fold, fold 4",154,39,0,0,PASS
+"5-fold, fold 5",154,39,0,0,PASS
+cable 1 held out,117,76,0,0,PASS
+cable 2 held out,127,66,0,0,PASS
+cable 3 held out,142,51,0,0,PASS

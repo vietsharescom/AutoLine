@@ -1,0 +1,137 @@
+{
+ "trong_luot": {
+  "cap": 3186,
+  "hamming": {
+   "n": 3186,
+   "min": 0,
+   "trung_vi": 18.0,
+   "trung_binh": 18.23,
+   "p75": 24,
+   "p90": 30,
+   "max": 47
+  },
+  "ssim": {
+   "n": 3186,
+   "min": -0.4369,
+   "trung_vi": 0.54295,
+   "trung_binh": 0.53,
+   "p75": 0.7277,
+   "p90": 0.8359,
+   "max": 0.9805
+  },
+  "dinh_pha": {
+   "n": 3186,
+   "min": -0.2463,
+   "trung_vi": 0.5329,
+   "trung_binh": 0.54,
+   "p75": 0.853,
+   "p90": 0.9471,
+   "max": 1.1277
+  },
+  "ssim_can_chinh": {
+   "n": 3186,
+   "min": -0.169,
+   "trung_vi": 0.6550499999999999,
+   "trung_binh": 0.6,
+   "p75": 0.8138,
+   "p90": 0.8958,
+   "max": 0.977
+  },
+  "orb_ti_le_khop": {
+   "n": 3186,
+   "min": 0.0,
+   "trung_vi": 0.19805,
+   "trung_binh": 0.22,
+   "p75": 0.2841,
+   "p90": 0.3726,
+   "max": 6.0
+  },
+  "ti_le_co_b_tren_a": {
+   "n": 3186,
+   "min": 0.027,
+   "trung_vi": 1.0,
+   "trung_binh": 1.21,
+   "p75": 1.113,
+   "p90": 1.659,
+   "max": 58.322
+  },
+  "lech_vi_tri_dai": {
+   "n": 3127,
+   "min": 0.0,
+   "trung_vi": 0.038000000000000034,
+   "trung_binh": 0.25,
+   "p75": 0.16899999999999998,
+   "p90": 0.5710000000000002,
+   "max": 9.872
+  },
+  "cap_co_vi_tri_dai": 3127
+ },
+ "giua_luot": {
+  "cap": 566,
+  "hamming": {
+   "n": 566,
+   "min": 1,
+   "trung_vi": 26.0,
+   "trung_binh": 24.69,
+   "p75": 31,
+   "p90": 33,
+   "max": 47
+  },
+  "ssim": {
+   "n": 566,
+   "min": -0.1557,
+   "trung_vi": 0.357,
+   "trung_binh": 0.34,
+   "p75": 0.5136,
+   "p90": 0.6243,
+   "max": 0.8553
+  },
+  "dinh_pha": {
+   "n": 566,
+   "min": -0.2437,
+   "trung_vi": 0.29000000000000004,
+   "trung_binh": 0.31,
+   "p75": 0.4691,
+   "p90": 0.6131,
+   "max": 1.1008
+  },
+  "ssim_can_chinh": {
+   "n": 566,
+   "min": -0.2117,
+   "trung_vi": 0.3281,
+   "trung_binh": 0.32,
+   "p75": 0.4608,
+   "p90": 0.5765,
+   "max": 0.8544
+  },
+  "orb_ti_le_khop": {
+   "n": 566,
+   "min": 0.0,
+   "trung_vi": 0.08555,
+   "trung_binh": 0.09,
+   "p75": 0.1237,
+   "p90": 0.1616,
+   "max": 0.3275
+  },
+  "ti_le_co_b_tren_a": {
+   "n": 566,
+   "min": 0.048,
+   "trung_vi": 0.954,
+   "trung_binh": 1.11,
+   "p75": 1.334,
+   "p90": 1.897,
+   "max": 6.525
+  },
+  "lech_vi_tri_dai": {
+   "n": 558,
+   "min": 0.001000000000000112,
+   "trung_vi": 0.31400000000000006,
+   "trung_binh": 0.62,
+   "p75": 0.823,
+   "p90": 1.5470000000000002,
+   "max": 6.987
+  },
+  "cap_co_vi_tri_dai": 558
+ },
+ "ghi_chu": "chỉ báo số, không kết luận trùng bằng một ngưỡng (README T5). Hamming nhỏ / SSIM lớn / đỉnh pha lớn / ORB lớn = giống; lệch vị trí trong dải cáp: 0 = cùng chỗ trên mặt cắt, lớn = vết xoay ra chỗ khác (V3, dải cáp đo cục bộ)"
+}

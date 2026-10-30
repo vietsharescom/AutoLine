@@ -1,0 +1,201 @@
+{
+ "theo_luot": {
+  "01": {
+   "box": 976,
+   "nhom": 148,
+   "lop": {
+    "deposit": 181,
+    "spaced strand": 287,
+    "welded strand": 69,
+    "long scratch": 142,
+    "broken strand": 150,
+    "crushed": 105,
+    "bent strand": 42
+   },
+   "dien_tich_box_trung_vi": 29151,
+   "net_box_trung_vi": 10287
+  },
+  "02": {
+   "box": 1077,
+   "nhom": 163,
+   "lop": {
+    "spaced strand": 379,
+    "welded strand": 83,
+    "broken strand": 162,
+    "deposit": 176,
+    "long scratch": 128,
+    "crushed": 103,
+    "bent strand": 46
+   },
+   "dien_tich_box_trung_vi": 34268,
+   "net_box_trung_vi": 9539
+  },
+  "03": {
+   "box": 1811,
+   "nhom": 170,
+   "lop": {
+    "spaced strand": 643,
+    "welded strand": 136,
+    "crushed": 191,
+    "broken strand": 268,
+    "long scratch": 245,
+    "deposit": 253,
+    "bent strand": 75
+   },
+   "dien_tich_box_trung_vi": 29360,
+   "net_box_trung_vi": 7419
+  }
+ },
+ "dieu_kien_anh": {
+  "video": {
+   "C1_A01": {
+    "khung_mau": 40,
+    "sang_tv": 114.0,
+    "net_tv": 6475.65,
+    "dai_cap_tv": 289.0
+   },
+   "C1_A02": {
+    "khung_mau": 40,
+    "sang_tv": 113.55,
+    "net_tv": 6864.799999999999,
+    "dai_cap_tv": 289.5
+   },
+   "C1_A03": {
+    "khung_mau": 40,
+    "sang_tv": 114.19999999999999,
+    "net_tv": 6306.75,
+    "dai_cap_tv": 282.5
+   },
+   "C1_B01": {
+    "khung_mau": 40,
+    "sang_tv": 113.7,
+    "net_tv": 7101.75,
+    "dai_cap_tv": 289.0
+   },
+   "C1_B02": {
+    "khung_mau": 40,
+    "sang_tv": 113.05,
+    "net_tv": 7090.35,
+    "dai_cap_tv": 291.0
+   },
+   "C1_B03": {
+    "khung_mau": 40,
+    "sang_tv": 112.6,
+    "net_tv": 5170.05,
+    "dai_cap_tv": 292.0
+   },
+   "C2_A01": {
+    "khung_mau": 40,
+    "sang_tv": 145.35000000000002,
+    "net_tv": 160.7,
+    "dai_cap_tv": 331.0
+   },
+   "C2_A02": {
+    "khung_mau": 40,
+    "sang_tv": 146.05,
+    "net_tv": 272.5,
+    "dai_cap_tv": 310.5
+   },
+   "C2_A03": {
+    "khung_mau": 40,
+    "sang_tv": 148.1,
+    "net_tv": 234.0,
+    "dai_cap_tv": 293.5
+   },
+   "C2_B01": {
+    "khung_mau": 40,
+    "sang_tv": 145.9,
+    "net_tv": 4766.85,
+    "dai_cap_tv": 318.5
+   },
+   "C2_B02": {
+    "khung_mau": 40,
+    "sang_tv": 144.6,
+    "net_tv": 4910.799999999999,
+    "dai_cap_tv": 273.5
+   },
+   "C2_B03": {
+    "khung_mau": 40,
+    "sang_tv": 146.6,
+    "net_tv": 5052.3,
+    "dai_cap_tv": 305.0
+   },
+   "C3_A01": {
+    "khung_mau": 40,
+    "sang_tv": 122.5,
+    "net_tv": 13488.5,
+    "dai_cap_tv": 231.5
+   },
+   "C3_A02": {
+    "khung_mau": 40,
+    "sang_tv": 120.55,
+    "net_tv": 9893.5,
+    "dai_cap_tv": 259.5
+   },
+   "C3_A03": {
+    "khung_mau": 40,
+    "sang_tv": 127.5,
+    "net_tv": 10723.05,
+    "dai_cap_tv": 232.5
+   },
+   "C3_B01": {
+    "khung_mau": 40,
+    "sang_tv": 120.15,
+    "net_tv": 13309.900000000001,
+    "dai_cap_tv": 267.0
+   },
+   "C3_B02": {
+    "khung_mau": 40,
+    "sang_tv": 120.2,
+    "net_tv": 12885.3,
+    "dai_cap_tv": 260.5
+   },
+   "C3_B03": {
+    "khung_mau": 40,
+    "sang_tv": 114.55,
+    "net_tv": 14523.95,
+    "dai_cap_tv": 277.5
+   }
+  },
+  "cap": {
+   "1": {
+    "khung_mau": 240,
+    "sang_tv": 113.55,
+    "net_tv": 6546.6,
+    "dai_cap_tv": 289.0
+   },
+   "2": {
+    "khung_mau": 240,
+    "sang_tv": 146.0,
+    "net_tv": 523.95,
+    "dai_cap_tv": 312.5
+   },
+   "3": {
+    "khung_mau": 240,
+    "sang_tv": 120.75,
+    "net_tv": 12524.55,
+    "dai_cap_tv": 260.0
+   }
+  },
+  "luot": {
+   "01": {
+    "khung_mau": 240,
+    "sang_tv": 120.8,
+    "net_tv": 6783.1,
+    "dai_cap_tv": 288.0
+   },
+   "02": {
+    "khung_mau": 240,
+    "sang_tv": 120.25,
+    "net_tv": 7073.1,
+    "dai_cap_tv": 286.0
+   },
+   "03": {
+    "khung_mau": 240,
+    "sang_tv": 120.85,
+    "net_tv": 6215.25,
+    "dai_cap_tv": 283.0
+   }
+  }
+ }
+}
