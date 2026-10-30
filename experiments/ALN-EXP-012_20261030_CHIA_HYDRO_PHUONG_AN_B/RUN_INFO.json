@@ -1,0 +1,18 @@
+{
+ "exp": "ALN-EXP-012",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/split_sim.py",
+  "--config",
+  "experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/config.yaml"
+ ],
+ "git_commit": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-30T20:00:07+00:00",
+ "log": "runs/ALN-EXP-012/stdout.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-30T20:12:06+00:00"
+}

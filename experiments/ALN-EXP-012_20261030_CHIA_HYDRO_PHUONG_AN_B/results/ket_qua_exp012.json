@@ -1,0 +1,2216 @@
+{
+ "T1": {
+  "khung": 4798,
+  "khung_co_box": 2639,
+  "box": 3864,
+  "nhom": 193,
+  "cap": 236,
+  "cum": 114,
+  "tep_kho": {
+   ".png": 4798,
+   ".json": 6,
+   ".txt": 2
+  },
+  "khung_ngoai_kho": 0,
+  "dat": true
+ },
+ "T4": {
+  "chon": "S1",
+  "D_tb": [
+   7.67,
+   8.6
+  ],
+  "D_trung_vi": [
+   7.5,
+   8.25
+  ],
+  "D_max": [
+   9.0,
+   11.5
+  ],
+  "seed_S2_thang": 3,
+  "chenh_tung_seed": [
+   0.0,
+   -1.0,
+   -1.0,
+   0.5,
+   -1.0,
+   -3.0,
+   -0.5,
+   -1.0,
+   1.0,
+   -0.5,
+   -4.0,
+   -2.5,
+   0.0,
+   -0.5,
+   0.0,
+   -1.5,
+   -0.5,
+   -3.5,
+   0.0,
+   0.5
+  ],
+  "D_truoc_sua_T3_tb": [
+   12.0,
+   20.98
+  ],
+  "T3_dat_moi_seed": {
+   "S1": 20,
+   "S2": 20
+  }
+ },
+ "T3": {
+  "fold_x_lop": {
+   "bent strand": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "broken strand": [
+    7,
+    6,
+    6,
+    6,
+    6
+   ],
+   "crushed": [
+    6,
+    6,
+    5,
+    6,
+    6
+   ],
+   "deposit": [
+    8,
+    8,
+    8,
+    7,
+    8
+   ],
+   "long scratch": [
+    4,
+    5,
+    5,
+    5,
+    5
+   ],
+   "spaced strand": [
+    16,
+    17,
+    16,
+    16,
+    16
+   ],
+   "welded strand": [
+    4,
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  "dat": true
+ },
+ "fold_x_cap": {
+  "1": [
+   16,
+   15,
+   15,
+   15,
+   15
+  ],
+  "2": [
+   13,
+   13,
+   13,
+   13,
+   14
+  ],
+  "3": [
+   10,
+   10,
+   10,
+   11,
+   10
+  ]
+ },
+ "nhom_moi_fold": [
+  39,
+  38,
+  38,
+  39,
+  39
+ ],
+ "fold_lech_1_5": [
+  0.0021,
+  -0.0031,
+  -0.0031,
+  0.0021,
+  0.0021
+ ],
+ "fold_x_muc": {
+  "light": [
+   28,
+   29,
+   30,
+   33,
+   34
+  ],
+  "complete": [
+   3,
+   2,
+   2,
+   1,
+   1
+  ],
+  "superficial": [
+   0,
+   2,
+   1,
+   0,
+   3
+  ],
+  "partial": [
+   4,
+   5,
+   4,
+   3,
+   3
+  ],
+  "deep": [
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "important": [
+   11,
+   16,
+   15,
+   6,
+   7
+  ],
+  "extracted": [
+   4,
+   3,
+   2,
+   3,
+   3
+  ]
+ },
+ "lop_hiem_maxmin_20_seed": {
+  "bent strand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "welded strand": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "long scratch": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "trang_thai_khung": {
+  "DEFECT_PRESENT": 2639,
+  "CONFIRMED_CLEAN": 2127,
+  "UNKNOWN_OR_UNOBSERVABLE": 32
+ },
+ "T5": {
+  "K1": {
+   "giu": 2127,
+   "giu_ti_le": 1.0,
+   "unknown_trong_am": 0,
+   "co_exposure_le_co_tam": 740,
+   "co_exposure": 2127,
+   "kc_s_min_tv_p95": [
+    0.03,
+    0.7,
+    2.33
+   ],
+   "theo_video": {
+    "C01_A01": 27,
+    "C01_B01": 21,
+    "C01_A02": 37,
+    "C01_B02": 33,
+    "C01_A03": 95,
+    "C01_B03": 114,
+    "C02_A01": 52,
+    "C02_B01": 30,
+    "C02_A02": 52,
+    "C02_B02": 41,
+    "C02_A03": 45,
+    "C02_B03": 37,
+    "C03_A01": 21,
+    "C03_B01": 26,
+    "C03_A02": 21,
+    "C03_B02": 32,
+    "C03_A03": 27,
+    "C03_B03": 29
+   },
+   "theo_fold": {
+    "4": 157,
+    "0": 135,
+    "1": 153,
+    "3": 134,
+    "2": 161
+   },
+   "cap": 740,
+   "theo_lop": {
+    "spaced strand": 267,
+    "deposit": 151,
+    "broken strand": 112,
+    "crushed": 95,
+    "long scratch": 113,
+    "welded strand": 35,
+    "bent strand": 54
+   },
+   "ly_do": {
+    "gan_nhat": 2005,
+    "gan_nhat_tie_fold_nho": 122
+   }
+  },
+  "K2": {
+   "giu": 2127,
+   "giu_ti_le": 1.0,
+   "unknown_trong_am": 0,
+   "co_exposure_le_co_tam": 742,
+   "co_exposure": 2127,
+   "kc_s_min_tv_p95": [
+    0.03,
+    0.7,
+    2.33
+   ],
+   "theo_video": {
+    "C01_A01": 27,
+    "C01_B01": 21,
+    "C01_A02": 37,
+    "C01_B02": 33,
+    "C01_A03": 95,
+    "C01_B03": 114,
+    "C02_A01": 52,
+    "C02_B01": 30,
+    "C02_A02": 52,
+    "C02_B02": 41,
+    "C02_A03": 47,
+    "C02_B03": 37,
+    "C03_A01": 21,
+    "C03_B01": 26,
+    "C03_A02": 21,
+    "C03_B02": 32,
+    "C03_A03": 27,
+    "C03_B03": 29
+   },
+   "theo_fold": {
+    "4": 157,
+    "0": 135,
+    "1": 155,
+    "3": 134,
+    "2": 161
+   },
+   "cap": 742,
+   "theo_lop": {
+    "spaced strand": 267,
+    "deposit": 153,
+    "broken strand": 112,
+    "crushed": 95,
+    "long scratch": 113,
+    "welded strand": 35,
+    "bent strand": 54
+   },
+   "ly_do": {
+    "chia_giua": 1507,
+    "cung_fold": 337,
+    "bien_video": 283
+   }
+  },
+  "k1_khac_k2_anh": 2,
+  "chon": "K1",
+  "canh_bao_giu": false,
+  "khung_loai_video_khong_vet": 0
+ },
+ "T6": {
+  "thoi_gian": {
+   "0": [
+    {
+     "fold": 0,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 12.4,
+     "kc_khung_goc_tv_p5": [
+      15,
+      3
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 13.8,
+     "kc_khung_goc_tv_p5": [
+      12,
+      3
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 10.3,
+     "kc_khung_goc_tv_p5": [
+      18,
+      3
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 14.7,
+     "kc_khung_goc_tv_p5": [
+      12,
+      3
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 15.7,
+     "kc_khung_goc_tv_p5": [
+      12,
+      3
+     ]
+    }
+   ],
+   "0.1": [
+    {
+     "fold": 0,
+     "anh_mat": 108,
+     "box_mat": 16,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.015,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      6
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 135,
+     "box_mat": 35,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 115,
+     "box_mat": 9,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      6
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 137,
+     "box_mat": 19,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 137,
+     "box_mat": 4,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    }
+   ],
+   "0.3": [
+    {
+     "fold": 0,
+     "anh_mat": 319,
+     "box_mat": 122,
+     "cap_mat": 2,
+     "cap_mat_max_ti_le_lop": 0.031,
+     "cap_mat_theo_lop": {
+      "spaced strand": 2
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      24,
+      12
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 405,
+     "box_mat": 275,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.016,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 63,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      12
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 345,
+     "box_mat": 136,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      12
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 411,
+     "box_mat": 196,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      12
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 411,
+     "box_mat": 169,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.015,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      12
+     ]
+    }
+   ],
+   "0.5": [
+    {
+     "fold": 0,
+     "anh_mat": 522,
+     "box_mat": 304,
+     "cap_mat": 5,
+     "cap_mat_max_ti_le_lop": 0.083,
+     "cap_mat_theo_lop": {
+      "bent strand": 1,
+      "spaced strand": 2,
+      "broken strand": 1,
+      "crushed": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 11,
+      "broken strand": 23,
+      "crushed": 22,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      30,
+      18
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 668,
+     "box_mat": 582,
+     "cap_mat": 12,
+     "cap_mat_max_ti_le_lop": 0.13,
+     "cap_mat_theo_lop": {
+      "spaced strand": 5,
+      "broken strand": 1,
+      "crushed": 3,
+      "long scratch": 1,
+      "deposit": 2
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 20,
+      "deposit": 29,
+      "long scratch": 18,
+      "spaced strand": 59,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      18
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 560,
+     "box_mat": 352,
+     "cap_mat": 8,
+     "cap_mat_max_ti_le_lop": 0.077,
+     "cap_mat_theo_lop": {
+      "long scratch": 1,
+      "spaced strand": 5,
+      "broken strand": 1,
+      "deposit": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 24,
+      "deposit": 30,
+      "long scratch": 18,
+      "spaced strand": 60,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      36,
+      18
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 676,
+     "box_mat": 476,
+     "cap_mat": 9,
+     "cap_mat_max_ti_le_lop": 0.12,
+     "cap_mat_theo_lop": {
+      "spaced strand": 3,
+      "crushed": 1,
+      "broken strand": 3,
+      "deposit": 2
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 22,
+      "crushed": 22,
+      "deposit": 30,
+      "long scratch": 19,
+      "spaced strand": 62,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      28,
+      18
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 676,
+     "box_mat": 476,
+     "cap_mat": 7,
+     "cap_mat_max_ti_le_lop": 0.13,
+     "cap_mat_theo_lop": {
+      "crushed": 3,
+      "deposit": 2,
+      "spaced strand": 1,
+      "broken strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 20,
+      "deposit": 29,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      18
+     ]
+    }
+   ]
+  },
+  "thoi_gian_chi_box": {
+   "0": [
+    {
+     "fold": 0,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 461,
+     "pct_anh_cham_con_khung_ke": 2.6,
+     "kc_khung_goc_tv_p5": [
+      18,
+      6
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 572,
+     "pct_anh_cham_con_khung_ke": 2.4,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 606,
+     "pct_anh_cham_con_khung_ke": 1.7,
+     "kc_khung_goc_tv_p5": [
+      18,
+      6
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 513,
+     "pct_anh_cham_con_khung_ke": 2.9,
+     "kc_khung_goc_tv_p5": [
+      15,
+      5
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 0,
+     "box_mat": 0,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 0,
+     "anh_cham": 487,
+     "pct_anh_cham_con_khung_ke": 3.7,
+     "kc_khung_goc_tv_p5": [
+      12,
+      5
+     ]
+    }
+   ],
+   "0.1": [
+    {
+     "fold": 0,
+     "anh_mat": 12,
+     "box_mat": 10,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.015,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 7,
+     "anh_cham": 461,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      6
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 14,
+     "box_mat": 12,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 9,
+     "anh_cham": 572,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 10,
+     "box_mat": 4,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 5,
+     "anh_cham": 606,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      6
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 16,
+     "box_mat": 11,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 11,
+     "anh_cham": 513,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      15,
+      6
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 20,
+     "box_mat": 4,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 12,
+     "anh_cham": 487,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      12,
+      6
+     ]
+    }
+   ],
+   "0.3": [
+    {
+     "fold": 0,
+     "anh_mat": 87,
+     "box_mat": 51,
+     "cap_mat": 2,
+     "cap_mat_max_ti_le_lop": 0.031,
+     "cap_mat_theo_lop": {
+      "spaced strand": 2
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 461,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      12
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 174,
+     "box_mat": 138,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 16,
+     "anh_cham": 572,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      12
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 103,
+     "box_mat": 56,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 15,
+     "anh_cham": 606,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      12
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 171,
+     "box_mat": 110,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 513,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      12
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 186,
+     "box_mat": 87,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 487,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      17,
+      12
+     ]
+    }
+   ],
+   "0.5": [
+    {
+     "fold": 0,
+     "anh_mat": 226,
+     "box_mat": 144,
+     "cap_mat": 4,
+     "cap_mat_max_ti_le_lop": 0.043,
+     "cap_mat_theo_lop": {
+      "spaced strand": 2,
+      "broken strand": 1,
+      "crushed": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 23,
+      "crushed": 22,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 461,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      24,
+      18
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 395,
+     "box_mat": 386,
+     "cap_mat": 6,
+     "cap_mat_max_ti_le_lop": 0.062,
+     "cap_mat_theo_lop": {
+      "spaced strand": 4,
+      "deposit": 1,
+      "broken strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 30,
+      "long scratch": 19,
+      "spaced strand": 60,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 572,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      24,
+      18
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 297,
+     "box_mat": 192,
+     "cap_mat": 3,
+     "cap_mat_max_ti_le_lop": 0.053,
+     "cap_mat_theo_lop": {
+      "spaced strand": 2,
+      "long scratch": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 18,
+      "spaced strand": 63,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 606,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      18
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 396,
+     "box_mat": 315,
+     "cap_mat": 3,
+     "cap_mat_max_ti_le_lop": 0.043,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1,
+      "broken strand": 1,
+      "crushed": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 22,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 513,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      22,
+      17
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 428,
+     "box_mat": 301,
+     "cap_mat": 2,
+     "cap_mat_max_ti_le_lop": 0.032,
+     "cap_mat_theo_lop": {
+      "deposit": 1,
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 30,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 487,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      18
+     ]
+    }
+   ]
+  },
+  "so_anh": {
+   "1": [
+    {
+     "fold": 0,
+     "anh_mat": 97,
+     "box_mat": 14,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.015,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 1.4,
+     "kc_khung_goc_tv_p5": [
+      16,
+      6
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 108,
+     "box_mat": 30,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 2.9,
+     "kc_khung_goc_tv_p5": [
+      15,
+      5
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 96,
+     "box_mat": 7,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 1.8,
+     "kc_khung_goc_tv_p5": [
+      21,
+      6
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 111,
+     "box_mat": 14,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 2.8,
+     "kc_khung_goc_tv_p5": [
+      15,
+      5
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 116,
+     "box_mat": 2,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 2.5,
+     "kc_khung_goc_tv_p5": [
+      14,
+      5
+     ]
+    }
+   ],
+   "3": [
+    {
+     "fold": 0,
+     "anh_mat": 286,
+     "box_mat": 111,
+     "cap_mat": 2,
+     "cap_mat_max_ti_le_lop": 0.031,
+     "cap_mat_theo_lop": {
+      "spaced strand": 2
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      23,
+      11
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 324,
+     "box_mat": 202,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.016,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 63,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      7
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 288,
+     "box_mat": 90,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      9
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 333,
+     "box_mat": 141,
+     "cap_mat": 0,
+     "cap_mat_max_ti_le_lop": 0.0,
+     "cap_mat_theo_lop": {},
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 65,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      21,
+      7
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 348,
+     "box_mat": 135,
+     "cap_mat": 1,
+     "cap_mat_max_ti_le_lop": 0.015,
+     "cap_mat_theo_lop": {
+      "spaced strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 23,
+      "deposit": 31,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      18,
+      7
+     ]
+    }
+   ],
+   "5": [
+    {
+     "fold": 0,
+     "anh_mat": 467,
+     "box_mat": 267,
+     "cap_mat": 5,
+     "cap_mat_max_ti_le_lop": 0.083,
+     "cap_mat_theo_lop": {
+      "bent strand": 1,
+      "spaced strand": 2,
+      "broken strand": 1,
+      "crushed": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 11,
+      "broken strand": 23,
+      "crushed": 22,
+      "deposit": 31,
+      "long scratch": 20,
+      "spaced strand": 63,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 874,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      29,
+      13
+     ]
+    },
+    {
+     "fold": 1,
+     "anh_mat": 533,
+     "box_mat": 429,
+     "cap_mat": 7,
+     "cap_mat_max_ti_le_lop": 0.062,
+     "cap_mat_theo_lop": {
+      "spaced strand": 4,
+      "crushed": 1,
+      "long scratch": 1,
+      "deposit": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 22,
+      "deposit": 30,
+      "long scratch": 18,
+      "spaced strand": 60,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 975,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      9
+     ]
+    },
+    {
+     "fold": 2,
+     "anh_mat": 472,
+     "box_mat": 252,
+     "cap_mat": 4,
+     "cap_mat_max_ti_le_lop": 0.053,
+     "cap_mat_theo_lop": {
+      "spaced strand": 3,
+      "long scratch": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 25,
+      "crushed": 24,
+      "deposit": 31,
+      "long scratch": 18,
+      "spaced strand": 62,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 1121,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      33,
+      11
+     ]
+    },
+    {
+     "fold": 3,
+     "anh_mat": 546,
+     "box_mat": 348,
+     "cap_mat": 5,
+     "cap_mat_max_ti_le_lop": 0.046,
+     "cap_mat_theo_lop": {
+      "spaced strand": 3,
+      "crushed": 1,
+      "broken strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 22,
+      "deposit": 32,
+      "long scratch": 19,
+      "spaced strand": 62,
+      "welded strand": 14
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 926,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      27,
+      9
+     ]
+    },
+    {
+     "fold": 4,
+     "anh_mat": 571,
+     "box_mat": 375,
+     "cap_mat": 5,
+     "cap_mat_max_ti_le_lop": 0.087,
+     "cap_mat_theo_lop": {
+      "crushed": 2,
+      "spaced strand": 1,
+      "deposit": 1,
+      "broken strand": 1
+     },
+     "nhom_con_theo_lop": {
+      "bent strand": 12,
+      "broken strand": 24,
+      "crushed": 21,
+      "deposit": 30,
+      "long scratch": 19,
+      "spaced strand": 64,
+      "welded strand": 13
+     },
+     "video_anh_huong": 18,
+     "anh_cham": 870,
+     "pct_anh_cham_con_khung_ke": 0.0,
+     "kc_khung_goc_tv_p5": [
+      24,
+      9
+     ]
+    }
+   ]
+  },
+  "co_tam_s": 0.5,
+  "canh_bao": {
+   "thoi_gian": false,
+   "thoi_gian_chi_box": false
+  },
+  "on_dinh_20_seed": {
+   "1001": {
+    "cap_mat": 51,
+    "max_ti_le": 0.138,
+    "pct_ke_tb": 0.0
+   },
+   "1002": {
+    "cap_mat": 42,
+    "max_ti_le": 0.174,
+    "pct_ke_tb": 0.0
+   },
+   "1003": {
+    "cap_mat": 46,
+    "max_ti_le": 0.125,
+    "pct_ke_tb": 0.0
+   },
+   "1004": {
+    "cap_mat": 38,
+    "max_ti_le": 0.174,
+    "pct_ke_tb": 0.0
+   },
+   "1005": {
+    "cap_mat": 43,
+    "max_ti_le": 0.167,
+    "pct_ke_tb": 0.0
+   },
+   "1006": {
+    "cap_mat": 47,
+    "max_ti_le": 0.174,
+    "pct_ke_tb": 0.0
+   },
+   "1007": {
+    "cap_mat": 42,
+    "max_ti_le": 0.125,
+    "pct_ke_tb": 0.0
+   },
+   "1008": {
+    "cap_mat": 46,
+    "max_ti_le": 0.16,
+    "pct_ke_tb": 0.0
+   },
+   "1009": {
+    "cap_mat": 43,
+    "max_ti_le": 0.208,
+    "pct_ke_tb": 0.0
+   },
+   "1010": {
+    "cap_mat": 51,
+    "max_ti_le": 0.13,
+    "pct_ke_tb": 0.0
+   },
+   "1011": {
+    "cap_mat": 47,
+    "max_ti_le": 0.13,
+    "pct_ke_tb": 0.0
+   },
+   "1012": {
+    "cap_mat": 45,
+    "max_ti_le": 0.167,
+    "pct_ke_tb": 0.0
+   },
+   "1013": {
+    "cap_mat": 39,
+    "max_ti_le": 0.174,
+    "pct_ke_tb": 0.0
+   },
+   "1014": {
+    "cap_mat": 44,
+    "max_ti_le": 0.125,
+    "pct_ke_tb": 0.0
+   },
+   "1015": {
+    "cap_mat": 42,
+    "max_ti_le": 0.208,
+    "pct_ke_tb": 0.0
+   },
+   "1016": {
+    "cap_mat": 42,
+    "max_ti_le": 0.123,
+    "pct_ke_tb": 0.0
+   },
+   "1017": {
+    "cap_mat": 40,
+    "max_ti_le": 0.13,
+    "pct_ke_tb": 0.0
+   },
+   "1018": {
+    "cap_mat": 51,
+    "max_ti_le": 0.217,
+    "pct_ke_tb": 0.0
+   },
+   "1019": {
+    "cap_mat": 45,
+    "max_ti_le": 0.167,
+    "pct_ke_tb": 0.0
+   },
+   "1020": {
+    "cap_mat": 46,
+    "max_ti_le": 0.16,
+    "pct_ke_tb": 0.0
+   }
+  }
+ },
+ "E": {
+  "anh": 4798,
+  "co_dai": 4798,
+  "cao_tv": 180.0,
+  "cao_khac": [
+   [
+    180,
+    4798
+   ]
+  ],
+  "box_cham_dai": 0
+ },
+ "T9": {
+  "theo_cap": {
+   "1": {
+    "anh": 2054,
+    "do_duoc": 1.0,
+    "tam_box_trong": 0.9528,
+    "box": 1780
+   },
+   "2": {
+    "anh": 1567,
+    "do_duoc": 1.0,
+    "tam_box_trong": 0.8446,
+    "box": 1094
+   },
+   "3": {
+    "anh": 1177,
+    "do_duoc": 1.0,
+    "tam_box_trong": 0.898,
+    "box": 990
+   }
+  },
+  "dat": false,
+  "roi_hong": []
+ },
+ "G": {
+  "dung_duoc": false,
+  "theo_cap_luot": {
+   "cap1_luot01": {
+    "anh": 341,
+    "net_tv": 6566.6,
+    "sang_tv": 162.1,
+    "rong_tv": 296
+   },
+   "cap1_luot02": {
+    "anh": 461,
+    "net_tv": 6869.0,
+    "sang_tv": 161.9,
+    "rong_tv": 295
+   },
+   "cap1_luot03": {
+    "anh": 1252,
+    "net_tv": 5709.5,
+    "sang_tv": 162.85000000000002,
+    "rong_tv": 294.0
+   },
+   "cap2_luot01": {
+    "anh": 512,
+    "net_tv": 9296.8,
+    "sang_tv": 142.6,
+    "rong_tv": 294.0
+   },
+   "cap2_luot02": {
+    "anh": 501,
+    "net_tv": 9622.1,
+    "sang_tv": 142.6,
+    "rong_tv": 292
+   },
+   "cap2_luot03": {
+    "anh": 554,
+    "net_tv": 8977.35,
+    "sang_tv": 141.1,
+    "rong_tv": 293.0
+   },
+   "cap3_luot01": {
+    "anh": 429,
+    "net_tv": 12811.4,
+    "sang_tv": 159.2,
+    "rong_tv": 290
+   },
+   "cap3_luot02": {
+    "anh": 388,
+    "net_tv": 10671.8,
+    "sang_tv": 159.35000000000002,
+    "rong_tv": 291.0
+   },
+   "cap3_luot03": {
+    "anh": 360,
+    "net_tv": 11658.25,
+    "sang_tv": 158.1,
+    "rong_tv": 291.0
+   }
+  },
+  "R02_lech_vi_tri_tv": {
+   "giua_luot": 0.187,
+   "trong_luot": 0.043,
+   "cap_giua": 430,
+   "cap_trong": 3370
+  }
+ },
+ "T7": {
+  "ung_vien_theo_nguong": {
+   "2": 1,
+   "4": 9,
+   "6": 95,
+   "8": 943
+  },
+  "theo_loai": {
+   "UNRESOLVED": 89,
+   "SAME_VIDEO_ADJACENT": 6
+  },
+  "anh_da_hash": 4798,
+  "anh_khong_co_vai": 32
+ },
+ "T2": {
+  "so_phep_chia": 44,
+  "theo_README_24": 24,
+  "tong_vi_pham": 0,
+  "dat": true,
+  "muc": [
+   "L06_anh_thieu_nguon",
+   "L07_pixel_khac_vai",
+   "L07_sha_tep_khac_vai",
+   "L12_fold_ngoai_mien",
+   "L12_nhom_khong_fold",
+   "L13_am_khong_confirmed",
+   "R01_nhom_nhieu_vai",
+   "R02_vet_tach_luot",
+   "R03_vet_tach_mat",
+   "R04_anh_chung_nhieu_vai",
+   "R04_cum_nhieu_vai"
+  ],
+  "chi_tiet_ung_vien": {
+   "L06_anh_thieu_nguon": 0,
+   "L07_pixel_khac_vai": 0,
+   "L07_sha_tep_khac_vai": 0,
+   "L12_fold_ngoai_mien": 0,
+   "L12_nhom_khong_fold": 0,
+   "L13_am_khong_confirmed": 0,
+   "R01_nhom_nhieu_vai": 0,
+   "R02_vet_tach_luot": 0,
+   "R03_vet_tach_mat": 0,
+   "R04_anh_chung_nhieu_vai": 0,
+   "R04_cum_nhieu_vai": 0
+  },
+  "phep_vi_pham": {}
+ },
+ "kiem": [
+  {
+   "kiem": "T1",
+   "status": "PASS",
+   "checked_count": 4798,
+   "violation_count": 0,
+   "evidence_path": "ket_qua_exp012.json#T1",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T2",
+   "status": "PASS",
+   "checked_count": 44,
+   "violation_count": 0,
+   "evidence_path": "ket_qua_exp012.json#T2",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T3",
+   "status": "PASS",
+   "checked_count": 35,
+   "violation_count": 0,
+   "evidence_path": "ket_qua_exp012.json#T3",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T4",
+   "status": "PASS",
+   "checked_count": 20,
+   "violation_count": 0,
+   "evidence_path": "ket_qua_exp012.json#T4",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "chon S1 Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T5a",
+   "status": "PASS",
+   "checked_count": 2127,
+   "violation_count": 0,
+   "evidence_path": "bang_anh.csv",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T7",
+   "status": "INCONCLUSIVE",
+   "checked_count": 4798,
+   "violation_count": 89,
+   "evidence_path": "ung_vien_gan_trung.json",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Hash chi sinh ung vien, khong chung minh khong sot. UNRESOLVED cho xem tay. Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T8",
+   "status": "INCONCLUSIVE",
+   "checked_count": 60,
+   "violation_count": 0,
+   "evidence_path": "mau_dai_xanh_60.json",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Cho Claude xem + Andy xac nhan; chi la khong phat hien trong mau da xem. Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "T9",
+   "status": "FAIL",
+   "checked_count": 4798,
+   "violation_count": 1,
+   "evidence_path": "ket_qua_exp012.json#T9",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "R07",
+   "status": "NOT_AVAILABLE",
+   "checked_count": 0,
+   "violation_count": 0,
+   "evidence_path": "",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  },
+  {
+   "kiem": "R24_pretrain",
+   "status": "NOT_APPLICABLE",
+   "checked_count": 0,
+   "violation_count": 0,
+   "evidence_path": "",
+   "input_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+   "config_sha256": "3f3a5858181e6597fff210ee4eb37c0cdb126ee7850ddccf9862cf65869848e8",
+   "code_sha256": "3478e6181c8b8d2248573b4b3f1a1e42fa8f691ee596eaf34764c935872c663d",
+   "code_version": "91e2b744e8b64580d85c7d1d101da87c05fcc098",
+   "timestamp": "2026-10-30T20:00:08+00:00",
+   "limitations": "Khong co model trong EXP nay. Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10)."
+  }
+ ],
+ "ket_luan_tam": "FAIL",
+ "limitations": "Khong kiem duoc tuong quan vat ly doc cap (R07 NOT_AVAILABLE) va muc doc lap that cua 114 cum (R10). Khong co ket luan LEAK_FREE."
+}

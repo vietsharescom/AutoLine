@@ -110,15 +110,37 @@ Thêm: mỗi ảnh đúng một `source_video` và một vai · L06 · L07 (sha 
 - Ước công (V3, chưa đo): phần nặng là hash cảm nhận + dò dải trên 4.798 ảnh, cỡ vài phút CPU; xem tay 60 ảnh + cặp nghi ngờ cần Andy xác nhận.
 
 ## 4. Kết quả (số ghi mức V0–V3; hình chèn tại chỗ)
-(điền sau khi chạy)
+**Lượt chính thức 1** (V0, 2026-10-30 16:00–16:12, `RUN_INFO.json`: commit `91e2b74`, `git_dirty: true`, code chưa commit; `code_sha256` trong [ket_qua_exp012.json](results/ket_qua_exp012.json)):
+| Tiêu chí | Kết quả | Số |
+|---|---|---|
+| T1 | PASS | 4.798 khung · 2.639 có box · 3.864 box · 193 nhóm · 236 cặp · 114 cụm, 6 / 6 khớp |
+| T2 | PASS | 44 phép chia, 0 vi phạm R01–R04, L06, L07, L12, L13 |
+| T3 | PASS | mọi lớp ≥ 3 nhóm mỗi fold ở seed chính; S1, S2 đạt 20 / 20 seed; bent 3 / fold, welded 3–4 |
+| T4 | Chọn **S1** | D trung bình S1 7,67 / S2 8,60 (trước `repair` 12,00 / 20,98); S2 thắng 3 / 20 seed |
+| T5a | PASS | 2.127 `CONFIRMED_CLEAN`, 0 UNKNOWN trong tập âm (32 UNKNOWN không gán) |
+| T5b | Chọn **K1** | K1 740 / K2 742 khung exposure ≤ 0,5 s; chỉ khác 2 khung; giữ 100 % |
+| T6 | Không cảnh báo | ±0,5 s phạm vi toàn bộ: mất 3.102 ảnh · 2.190 box · 41 cặp · lớp mất nhiều nhất 13 % ở seed chính, 21,7 % ở seed xấu nhất (20 seed); chỉ box: 1.742 ảnh · 1.338 box · 18 cặp |
+| T7 | INCONCLUSIVE | 95 cặp khác vai Hamming ≤ 6: 6 kề + **89 `UNRESOLVED`**, chưa xem tay; SSIM cao nhất 0,83 |
+| T8 | INCONCLUSIVE | 4.798 / 4.798 ảnh có dải cao 180 px; 0 box chạm dải; 60 ảnh chưa xem |
+| **T9** | **FAIL** | tâm box trong vùng cáp: cáp 1 95,3 % · cáp 2 84,5 % · cáp 3 89,8 % (cần ≥ 98 %); dò được 100 % |
+
+Giới hạn số T6: "khung kề" = cách ≤ 3 khung gốc, nên đệm từ ±0,1 s trở lên cho 0 % theo định nghĩa, không phải bằng chứng hết rò. Phần G (gồm R02 0,187 / 0,043) **không dùng** vì T9 không đạt.
+
+**Chẩn đoán T9 (ngoài kế hoạch, không đổi kết quả):** xem [12 box ngoài vùng](figs/t9_box_ngoai_vung_cap_12_mau.jpg): vùng dò đúng thân cáp; box ngoài vùng là sợi đứt chìa khỏi thân. 83 % box ngoài vùng là `broken strand` (294 / 355). Bỏ lớp này: 99,5 / 95,9 / 97,8 %, vẫn dưới 98 % ở cáp 2, 3, nên **chưa giải thích hết**. Box chạm vùng: 97,2 / 94,8 / 96,2 %.
 
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
-(điền sau khi chạy)
+**Lượt 1: KHÔNG ĐẠT** (T9 FAIL; T7, T8 INCONCLUSIVE). Không nới ngưỡng T9 sau khi thấy số. Chờ Andy quyết hướng xử lý T9. Status vẫn APPROVED, chưa DONE.
 
 **Đầu ra cho FID-001 v0.2 / ALN-028, theo 8 phần (GPT, CONS-014):** (1) phạm vi + inventory · (2) đơn vị độc lập + cấu trúc nhóm · (3) phân tầng S1 / S2 · (4) khung sạch + gán vai · (5) vùng đệm R05 · (6) gần trùng R08 + dải xanh R14 · (7) toàn vẹn + nguồn gốc · (8) kết luận, giới hạn, điều kiện ALN-028. 8 mục đặc tả cũ (RPT-007 §5) nằm trọn trong các phần này.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
-(điền sau khi chạy)
+**Sai khác so với kế hoạch §2, Andy chấp nhận (Tin #280 "ok"):**
+1. Bước `repair` (đạt T3 rồi giảm D) áp như nhau cho S1 và S2; T4 chọn theo D sau sửa, báo kèm D trước sửa.
+2. T6 đo 2 phạm vi vùng chấm: "toàn bộ khung vai chấm" là số chính, "chỉ khung có box" để so.
+3. Không có ngưỡng SSIM (§2 không đặt): mọi cặp không kề là `UNRESOLVED` tới khi xem tay; SSIM chỉ sắp thứ tự xem.
+4. Phần F kiểm 44 phép chia (S1 + S2 × 20 seed + 4 seed của thuật toán được chọn), rộng hơn 24 phép của T2.
+
+(phần còn lại điền sau khi chạy)
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |

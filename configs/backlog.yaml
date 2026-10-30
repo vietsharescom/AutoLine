@@ -65,9 +65,10 @@ items:
   loai: Decision
   cha: ALN-001
   ten: Cho phép đưa bộ chuẩn §14.5 vào khuôn D:\ISO\ISO_lean_template (đổi @source sang AutoLine, thêm TEMPLATE_FILES) — ghi ngoài D:\AutoLine
-  trang_thai: Waiting Andy
-  nguoi: Andy
-  blocked_by: [ALN-017]
+  trang_thai: Blocked
+  ghi_chu: 'Andy cho phép Tin #304 "ALN-018 ok" (30/10), theo đề nghị Tin #301: làm sau ALN-028'
+  nguoi: Claude
+  blocked_by: [ALN-017, ALN-028]
   dod: Andy cho phép → sync_template.py pull + test khuôn xanh
   tai_lieu: AIMS §14.6
 - key: ALN-002
@@ -210,7 +211,7 @@ items:
   ten: Bộ kiểm rò + mô phỏng chia phương án B × vùng đệm × seed (CPU)
   uu_tien: 1
   trang_thai: In Progress
-  ghi_chu: README v1.0 APPROVED (QĐ 31) — viết split_sim.py, thử khô, chạy
+  ghi_chu: README v1.0 APPROVED (QĐ 31) — lượt 1 KHÔNG ĐẠT (30/10), T9 FAIL, T7 / T8 chưa xem tay; chờ Andy quyết T9. T1–T5a PASS, chọn S1 + K1
   nguoi: Claude
   blocked_by:
   - ALN-026
@@ -449,6 +450,16 @@ items:
   dod: FID bộ chặn rò APPROVED + code + test canary đỏ khi vi phạm (vd ảnh ni_09 trong manifest train · tên val_anomaly_ trong prompt) + RPT-007 cập nhật ENFORCED
   tai_lieu: ALN-FID-013 v1.0 APPROVED, ALN-RPT-007 §3f
   ma_cu: 'hàng đợi #124 / #125'
+- key: ALN-048
+  loai: Task
+  cha: ALN-005
+  ten: ALN-CONS-011 báo cáo tổng hợp phản biện FID-007 (nguyên văn đã lưu)
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude
+  dod: tệp CONS-011 CONSULTATION_REPORT đủ mục mẫu
+  tai_lieu: ALN-CONS-011/, FID-007 §7
+  ma_cu: 'WORKING_ON ALN-026 bước 2'
 - key: ALN-050
   loai: Task
   cha: ALN-006
