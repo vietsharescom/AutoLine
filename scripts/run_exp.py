@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Chay mot thi nghiem va TU GHI RUN_INFO.json (docs/iso/AIMS_MANUAL.md §13.1 E3).
-  python scripts/run_exp.py ALN-EXP-001 -- python src/bench.py --config experiments/ALN-EXP-001_.../config.yaml
+"""Chay mot thi nghiem va TU GHI RUN_INFO.json (docs/iso/AIMS_MANUAL.md §13.1 E3, ALN-FID-005 v1.3 §3.3).
+  python scripts/run_exp.py ALN-EXP-001 [--run-id MA] [--parent-run-id MA_CHA] [--official] -- python src/bench.py --config ...
 - Tu choi neu README.md cua thu muc chua Status APPROVED (ke hoach + tieu chi chua duyet).
-- Ghi experiments/<thu muc>/RUN_INFO.json: commit code, co sua chua commit khong, lenh, ma thoat, gio bat dau / ket thuc, Python, may, GPU.
-- Ghi stdout + stderr vao runs/<ma>/stdout.log (ngoai git)."""
+- Moi luot mot thu muc runs/<ma>/run-<run_id>/ tao nguyen tu (mkdir khong cho ton tai): RUN_INFO.json + stdout.log (ngoai git).
+- RUN_INFO.json: RUNNING -> COMPLETED (ma thoat 0) / FAILED, ghi tam roi doi ten. Thu muc luot khong co RUN_INFO COMPLETED / FAILED = INCOMPLETE.
+- Khong co co ghi de, khong tu tiep tuc, khong dung lai thu muc cu. Da co luot -> chay lai phai la luot moi + --parent-run-id.
+- --official: lech requirements.lock -> tu choi. Luot nao cung ghi phien ban that.
+- Luot ket thuc chep sang experiments/<thu muc>/: RUN_INFO.json luot dau, RUN_INFO_<run_id>.json cac luot sau (khong ghi de)."""
 import json
+import os
 import platform
 import re
 import subprocess
 import sys
+import uuid
 from datetime import datetime, timezone
+from importlib import metadata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+REFUSED = 4
+RUN_ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
+PACKAGES = ("numpy", "scipy", "pillow", "pycocotools", "opencv-python-headless")
 
 
 def find_dir(code: str, root: Path = ROOT) -> Path:
@@ -43,7 +52,92 @@ def _gpu() -> str:
         return ""
 
 
-def run(code: str, cmd: list, root: Path = ROOT) -> int:
+def new_run_id() -> str:
+    return f"{datetime.now(timezone.utc):%Y%m%dt%H%M%Sz}-{uuid.uuid4().hex[:6]}"
+
+
+def parse_lock(text: str) -> dict:
+    """requirements.lock -> {ten: phien ban}; cot hash sau phien ban bo qua."""
+    out = {}
+    for line in text.splitlines():
+        m = re.match(r"([A-Za-z0-9_.-]+)==(\S+)", line.strip())
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def env_versions() -> dict:
+    """Phien ban that: goi doc qua importlib.metadata (khong dua __version__), cv2 theo ban nap thuc."""
+    out = {"python": platform.python_version()}
+    for p in PACKAGES:
+        try:
+            out[p] = metadata.version(p)
+        except metadata.PackageNotFoundError:
+            out[p] = None
+    try:
+        import cv2
+        out["cv2"] = cv2.__version__
+    except ImportError:
+        out["cv2"] = None
+    return out
+
+
+def lock_mismatch(lock: dict, versions: dict) -> dict:
+    out = {}
+    for k, v in lock.items():
+        that = versions.get(k)
+        if that is None:
+            try:
+                that = metadata.version(k)
+            except metadata.PackageNotFoundError:
+                that = None
+        if that != v:
+            out[k] = {"khoa": v, "that": that}
+    return out
+
+
+def run_state(run_dir: Path) -> str:
+    """COMPLETED / FAILED chi khi RUN_INFO ghi xong dung trang thai do; moi truong hop khac = INCOMPLETE."""
+    try:
+        st = json.loads((Path(run_dir) / "RUN_INFO.json").read_text(encoding="utf-8")).get("status")
+    except (OSError, ValueError, AttributeError):
+        return "INCOMPLETE"
+    return st if st in ("COMPLETED", "FAILED") else "INCOMPLETE"
+
+
+def _write_atomic(path: Path, info: dict) -> None:
+    tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
+    tmp.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _spawn(cmd: list, root: Path, log_path: Path) -> int:
+    with open(log_path, "x", encoding="utf-8") as log:
+        try:
+            return subprocess.run(cmd, cwd=root, stdout=log, stderr=subprocess.STDOUT).returncode
+        except OSError as e:
+            log.write(f"[run_exp] khong chay duoc lenh: {e}\n")
+            return 127
+
+
+def _publish(exp: Path, run_id: str, info: dict) -> Path:
+    """Chep ket qua luot vao thu muc thi nghiem, khong ghi de ban co san."""
+    for p in (exp / "RUN_INFO.json", exp / f"RUN_INFO_{run_id}.json"):
+        try:
+            with open(p, "x", encoding="utf-8") as f:
+                f.write(json.dumps(info, ensure_ascii=False, indent=1))
+            return p
+        except FileExistsError:
+            continue
+    raise SystemExit(f"[run_exp] da co RUN_INFO cua luot {run_id}")
+
+
+def _refuse(msg: str) -> int:
+    print(f"[run_exp] TU CHOI: {msg}", file=sys.stderr)
+    return REFUSED
+
+
+def run(code: str, cmd: list, root: Path = ROOT, run_id: str = None, parent_run_id: str = None, official: bool = False) -> int:
     exp = find_dir(code, root)
     st = status_of(exp)
     if st not in ("APPROVED",):
@@ -53,18 +147,46 @@ def run(code: str, cmd: list, root: Path = ROOT) -> int:
     if not cmd:
         print("[run_exp] thieu lenh sau '--'", file=sys.stderr)
         return 2
-    run_dir = root / "runs" / code
-    run_dir.mkdir(parents=True, exist_ok=True)
-    info = {"exp": code, "command": cmd, "git_commit": _git(["rev-parse", "HEAD"], root),
-            "git_dirty": bool(_git(["status", "--porcelain"], root)), "python": sys.version.split()[0],
-            "platform": platform.platform(), "gpu": _gpu(), "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "log": f"runs/{code}/stdout.log"}
-    with open(run_dir / "stdout.log", "w", encoding="utf-8") as log:
-        r = subprocess.run(cmd, cwd=root, stdout=log, stderr=subprocess.STDOUT)
-    info.update({"exit_code": r.returncode, "ended_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-    (exp / "RUN_INFO.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[run_exp] {code}: exit {r.returncode} — RUN_INFO.json ghi tai {exp.relative_to(root)}; log {info['log']}")
-    return r.returncode
+    run_id = new_run_id() if run_id is None else run_id
+    if not RUN_ID.fullmatch(run_id):
+        print(f"[run_exp] ma luot sai dinh dang: {run_id!r}", file=sys.stderr)
+        return 2
+    base = root / "runs" / code
+    if parent_run_id is None:
+        co = sorted(d.name for d in base.glob("run-*") if d.is_dir())
+        if co:
+            return _refuse(f"da co luot {co}; chay lai phai la luot moi kem --parent-run-id")
+    elif not (base / f"run-{parent_run_id}").is_dir():
+        return _refuse(f"luot cha {parent_run_id} khong ton tai")
+    versions = env_versions()
+    lock_file = root / "requirements.lock"
+    if official and not lock_file.is_file():
+        return _refuse("luot chinh thuc can requirements.lock")
+    lech = lock_mismatch(parse_lock(lock_file.read_text(encoding="utf-8")), versions) if lock_file.is_file() else {}
+    if official and lech:
+        return _refuse(f"moi truong lech requirements.lock: {lech}")
+    base.mkdir(parents=True, exist_ok=True)
+    run_dir = base / f"run-{run_id}"
+    try:
+        run_dir.mkdir(exist_ok=False)
+    except FileExistsError:
+        return _refuse(f"thu muc luot {run_dir.name} da ton tai, khong ghi de, khong tiep tuc")
+    log = f"runs/{code}/{run_dir.name}/stdout.log"
+    info = {"exp": code, "run_id": run_id, "parent_run_id": parent_run_id, "official": official, "status": "RUNNING", "command": cmd,
+            "git_commit": _git(["rev-parse", "HEAD"], root), "git_dirty": bool(_git(["status", "--porcelain"], root)), "python": sys.version.split()[0],
+            "packages": versions, "env_lock_mismatch": lech, "platform": platform.platform(), "gpu": _gpu(),
+            "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "log": log}
+    _write_atomic(run_dir / "RUN_INFO.json", info)
+    try:
+        rc = _spawn(cmd, root, root / log)
+    except BaseException:
+        _write_atomic(run_dir / "RUN_INFO.json", {**info, "status": "FAILED", "exit_code": None, "ended_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        raise
+    info.update({"status": "COMPLETED" if rc == 0 else "FAILED", "exit_code": rc, "ended_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    _write_atomic(run_dir / "RUN_INFO.json", info)
+    p = _publish(exp, run_id, info)
+    print(f"[run_exp] {code}: exit {rc} — {info['status']}; {p.relative_to(root)}; log {log}")
+    return rc
 
 
 def main(argv) -> int:
@@ -72,7 +194,20 @@ def main(argv) -> int:
         print(__doc__)
         return 2
     k = argv.index("--")
-    return run(argv[0], argv[k + 1:])
+    head, opts = argv[:k], {}
+    i = 1
+    while i < len(head):
+        if head[i] == "--official":
+            opts["official"] = True
+            i += 1
+        elif head[i] in ("--run-id", "--parent-run-id", "--root") and i + 1 < len(head):
+            opts[head[i][2:].replace("-", "_")] = head[i + 1]
+            i += 2
+        else:
+            print(f"[run_exp] tuy chon la: {head[i]} (khong co co ghi de / tiep tuc)", file=sys.stderr)
+            return 2
+    root = Path(opts.pop("root", ROOT))
+    return run(head[0], argv[k + 1:], root, **opts)
 
 
 if __name__ == "__main__":

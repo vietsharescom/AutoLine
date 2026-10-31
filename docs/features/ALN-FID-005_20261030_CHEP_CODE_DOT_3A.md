@@ -295,6 +295,14 @@ Kết quả ghi backlog ALN-040, SO_KE_THUA.
 18. **`annotation_policy_version` chưa có giá trị** (ALN-043 chưa làm): `data` ghi rõ `CHUA_KHOA`; `taxonomy_version` tạm = sha khối `categories`. Thay khi có manifest FID-007.
 19. **Trường `pass` trong schema §3.1 đặt tên `pass_id`** vì `pass` là từ khoá Python. Không đổi nghĩa.
 
+**Câu mở phát sinh khi code đợt 3a-2 (2026-10-31) — chưa duyệt; code hiện chọn bảo thủ:**
+20. **`role` là khái niệm thêm.** MF9 ghi "`usage: development`", nhưng `development` không thuộc 5 giá trị AIMS §13.2 D2 nên MF5 đã chặn trước. Để MF9 có nghĩa và tách "vai trò với quyền dùng" (§3.3): `usage` giữ 5 giá trị, thêm trường `role` (`development` · `evaluation` · `gold` · `reference`). **Khuyến nghị: duyệt.**
+21. **`physical_unit_id` LineVue để `None` ở manifest**, chờ FID-002 có quy tắc được duyệt. Ảnh không nhận dạng được video mà xin `development` / `train_candidate` → từ chối (không chứng minh được ngoài gold). **Khuyến nghị: duyệt.**
+22. **"Chấm chính thức cần `LINEAGE_VERIFIED`" mới có hàm `provenance.require_lineage`, chưa nối vào đường chấm** vì chưa có điểm vào chấm chính thức; `report_block` vẫn nhận `provenance_status` tuỳ ý. Nối ở FID-013 đợt B / EXP-004. Trạng thái: `IMPLEMENTED_UNWIRED`, chưa ENFORCED. Tương tự `manifest.build`, `prep.mask_from_manifest` chưa có nơi gọi. **Khuyến nghị: giữ, nối khi có điểm vào.**
+23. **`leak_guard.write_manifest` chưa ghi nguyên tử** (FID-013 A1); `manifest.write` đã nguyên tử nhưng manifest dẫn xuất FID-003 đi qua `leak_guard.write_manifest`. Không sửa trong đợt này (ngoài §2). **Khuyến nghị: sửa khi code FID-003 / FID-006.**
+24. **`prep.check_k5` dùng trục cạnh dài của thiết kế**: đảo rộng / cao là lỗi K5, dù tập cạnh giống nhau. **Khuyến nghị: duyệt.**
+25. **`RUN_INFO` nhiều lượt:** lượt đầu ghi `RUN_INFO.json`, lượt sau `RUN_INFO_<run_id>.json` cạnh đó, để không ghi đè tệp trong git. Lượt cũ (trước 2026-10-31) giữ nguyên; thư mục cũ không có `run-*` không tính là "đã có lượt". **Khuyến nghị: duyệt.**
+
 **Kết quả (QĐ 47, Andy Tin #507 "ĐỒNG Ý CLAUDE"):** câu 13 (gộp cụm có ảnh trùng khi bootstrap) + câu 14 duyệt → v1.3 APPROVED. Q1–Q3 vẫn chờ. [Nguồn](../records/source/20261030_andy_aln_qd47_duyet_fid005_v13.md)
 
 **Kết quả (QĐ 46, Andy Tin #501 "duyệt FID-005 v1.2"):** câu 12 duyệt → v1.2 APPROVED. [Nguồn](../records/source/20261030_andy_aln_qd46_duyet_fid005_v12.md)

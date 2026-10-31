@@ -359,7 +359,7 @@ items:
   trang_thai: In Progress
   nguoi: Claude
   dod: FID-005 DONE
-  ghi_chu: Đợt 3a-1 đo đã code (geometry, masks, score, stats, data + T5 thật + T3), chưa commit; còn 3a-2 bảo vệ + T4 b–d. Câu mở 15–19 FID-005 §6
+  ghi_chu: Đợt 3a-1 đo + 3a-2 bảo vệ (manifest, provenance, prep, run_exp) + T4 b–d đã code, T3 83 / 83 (3a-2), chưa commit. FID-005 chưa DONE — chờ Andy câu 15–25 §6, T1 đối chiếu tag LVL (hook chặn git LVL). Bảo vệ chưa nối điểm vào (IMPLEMENTED_UNWIRED)
   tai_lieu: FID-005 v1.3 APPROVED (QĐ 44–47, Q1–Q3 mở khoá bởi QĐ 50), 2 đợt 3a-1 đo / 3a-2 bảo vệ, 93 canary
   ma_cu: A3, CT-004, N7
   kiem:

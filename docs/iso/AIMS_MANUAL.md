@@ -33,7 +33,8 @@
 # v2.11 2026-10-30  Andy Tin #199 "vậy thì phải sửa tên để khg nhầm" / #200 "consutation request và report consutation" / #201 "ok": §5 + §4 + §12 tên tệp CONS bắt buộc
 #                   `_CONSULTATION_REQUEST_` (phiếu gửi đi) / `_CONSULTATION_REPORT_` (tổng hợp sau tư vấn) ngay sau ngày, khớp dòng `Loại:`; check_docs chặn. CONS-001…010 đổi tên (NAME_MAP). Lệnh của Andy.
 # v2.12 2026-10-30  QĐ 30 (Andy Tin #254): §6 đăng ký tệp bộ chặn rò ALN-FID-013. Lệnh của Andy.
-# Trạng thái: **APPROVED v2.12** (Andy 2026-10-30). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# v2.13 2026-10-31  Hệ quả ALN-FID-005 v1.3 đợt 3a-2 (Andy "làm 3a-2"): §6 đăng ký `manifest`, `provenance`, `prep`, test + `tests/mutation_3a2/`; §13.1 cấu trúc lượt `runs/<mã>/run-<run_id>/` + `RUN_INFO_<run_id>.json`, E3 không ghi đè.
+# Trạng thái: **APPROVED v2.12** (Andy 2026-10-30); v2.13 chờ Andy xác nhận. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -130,6 +131,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `configs/backlog.yaml` · `configs/BACKLOG_TEMPLATE.yaml` *(mẫu dự án mới — §14.5)* · `scripts/backlog.py` · `tests/test_backlog.py` | **BACKLOG — nguồn duy nhất của kế hoạch** (chuẩn Jira / WBS, ALN-RPT-006, Andy Tin #170 / #172): mỗi việc **một mã `ALN-nnn`** (dải theo epic) · loại Epic / Story / Task / Decision (sub-task = cha là Story) · trạng thái Backlog / To Do / In Progress / Waiting Andy / Blocked / Done · cha · người · `blocked_by` · DoD · tài liệu · mã cũ · `kiem` (máy tự tính Done; To Do ↔ Blocked theo `blocked_by`; Epic Done khi mọi việc con Done; Done không `kiem` phải có `xac_nhan`). `progress.py` vẽ bảng backlog đầu `pipeline.html` (nhóm Waiting Andy trên cùng, lọc theo trạng thái / chữ). **Claude nói về việc luôn kèm mã ALN**; việc mới = mã kế tiếp trong dải epic; mã CT- / PA- / A1 / N2 / F0 / cổng cũ thôi dùng (tra ngược ALN-RPT-006 §4) | `start` 5b · `end` 4b · `pipeline.html` | Claude · khi việc đổi trạng thái / có việc mới |
 | `configs/pipeline_map.yaml` · `scripts/progress.py` · `tests/test_progress.py` | bản đồ pipeline + kế hoạch + **phase → epic → cổng** (nguồn) → sinh khối tự động ALN-RPT-001 + `docs/records/Andy_Note/Main reports/pipeline.html` (cạnh sổ cái — Andy Tin #165; tự chạy mỗi lần mở phiên); `--plan` cho `start`. Luật tiến độ: epic XONG khi mọi cổng đạt; phase QUA khi mọi epic trong phase xong; cổng `tay` chỉ đổi `dat: true` khi có người xác nhận (ghi `xac_nhan`) | README, `start`, `end` | Claude · mỗi `end` và khi thêm EXP / FID |
 | `src/autoline/geometry.py` · `src/autoline/masks.py` · `src/autoline/score.py` · `src/autoline/stats.py` · `src/autoline/data.py` · `tests/test_geometry.py` · `tests/test_masks.py` · `tests/test_score.py` · `tests/test_stats.py` · `tests/test_data.py` · `tests/test_data_hydro.py` · `tests/mutation_3a1/` *(script phá thử T3, chạy tay: `python tests/mutation_3a1/mut_b2.py D:\AutoLine`)* | **code đo đợt 3a-1** ALN-FID-005 v1.3 (ALN-040): hình học box / mask, quy ước toạ độ một bản, chính sách mask rỗng · thước FID-000 v0.6 (ghép, chỉ số, cổng, báo cáo) · bootstrap KTC; canary `005.G*`, `005.M*`, `005.S*`, `005.ST*`, `005.GA*`, C01–C28 | FID-005, SO_KE_THUA §A | Claude · khi đổi quy ước / chép thêm (FID mới) |
+| `src/autoline/manifest.py` · `src/autoline/provenance.py` · `src/autoline/prep.py` · `tests/test_manifest.py` · `tests/test_provenance.py` · `tests/test_prep.py` · `tests/mutation_3a2/` *(script phá thử T3, chạy tay trên BẢN CHÉP repo: `python tests/mutation_3a2/mut_c1.py <bản chép>`)* | **code bảo vệ đợt 3a-2** ALN-FID-005 v1.3 (ALN-040): manifest ảnh khách (`usage`, vai trò, hash một lần đọc, ghi nguyên tử) · provenance 2 tầng `SCHEMA_VALID` / `LINEAGE_VERIFIED` · chuẩn bị ảnh, mask từ manifest dẫn xuất FID-003, cổng K5; canary `005.MF*`, `005.P*`, `005.PR*`, `005.R*` | FID-005, SO_KE_THUA §A | Claude · khi đổi hợp đồng (FID mới) |
 | `src/autoline/split/hydro.py` · `tests/test_split_hydro.py` · `configs/projects/autoline.project.yaml` | chia gold Hydro ALN-FID-001: 6 kiểm toàn vẹn, tệp khoá `projects/autoline/split/` | FID-001, ALN-028 | Claude · khi đổi tham số chia (phiên bản FID mới) |
 | `configs/gold_registry.yaml` · `configs/guard_points.yaml` · `scripts/leak_guard_inventory.py` · `tests/test_leak_guard.py` · `tests/test_guard_wiring.py` | **bộ chặn rò** ALN-FID-013: sổ video gold / cách ly / model nhiễm (đổi phải Andy duyệt) · ma trận điểm vào × bộ chặn · dựng 4 manifest + chạy trên dữ liệu thật (ghi `runs/ALN-047/`, ngoài git) · canary từng luật + test nối dây | `leak_guard.py`, FID-013, RPT-007 §3f | Claude · khi thêm điểm vào / đổi gold (FID-002) |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
@@ -341,17 +343,18 @@ experiments/ALN-EXP-001_YYYYMMDD_TEN/     TRONG GIT
   README.md        header + 1 Mục tiêu (Truy vết SRS) · 2 Kế hoạch + TIÊU CHÍ ĐẠT chốt trước · 3 Cách chạy · 4 Kết quả (hình chèn tại chỗ)
                    · 5 Kết luận ĐẠT / KHÔNG ĐẠT · 6 Đánh giá, bài học, vì sao không chọn phương án khác
   config.yaml      tham số (seed, model, dữ liệu, ngưỡng) — chốt cùng kế hoạch
-  RUN_INFO.json    TỰ SINH bởi scripts/run_exp.py: commit code (+ có sửa chưa commit không), lệnh, mã thoát, giờ bắt đầu / kết thúc, Python, máy, GPU
+  RUN_INFO.json    TỰ SINH bởi scripts/run_exp.py: commit code (+ có sửa chưa commit không), lệnh, trạng thái, mã thoát, giờ bắt đầu / kết thúc, Python, phiên bản gói, máy, GPU
+                   (lượt đầu; các lượt sau ghi RUN_INFO_<run_id>.json, không ghi đè)
   results/         metrics.json, mẫu dự đoán nhỏ
   figs/            hình — README phải liên kết từng hình
   report_vX.Y.docx bản Word (nếu cần) — cùng thư mục, đúng version
-runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout.log)
+runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ; mỗi lượt một thư mục run-<run_id>/ (RUN_INFO.json + stdout.log); lượt trước 2026-10-31 giữ stdout.log ngay dưới runs/<mã>/
 ```
 | Luật | Nội dung |
 |---|---|
 | E1 | Một mã → một thư mục; không tách báo cáo / hình / Word / số liệu ra nơi khác. SRS, INDEX, RPT chỉ **trỏ bằng mã** |
 | E2 | Kế hoạch và kết quả cùng README: Status `DRAFT` → `APPROVED` (Andy duyệt kế hoạch + tiêu chí) → chạy → `DONE` (có kết luận). Phép đo không cần FID riêng; FID chỉ cho tính năng / code |
-| E3 | Chạy **bằng** `python scripts/run_exp.py ALN-EXP-NNN -- <lệnh>`: từ chối nếu README chưa APPROVED; tự ghi RUN_INFO.json + `runs/<mã>/stdout.log` |
+| E3 | Chạy **bằng** `python scripts/run_exp.py ALN-EXP-NNN -- <lệnh>`: từ chối nếu README chưa APPROVED; mỗi lượt một thư mục `runs/<mã>/run-<run_id>/` tạo nguyên tử, tự ghi RUN_INFO.json (RUNNING → COMPLETED / FAILED; không xong = INCOMPLETE) + `stdout.log`; không cờ ghi đè, chạy lại = lượt mới `--parent-run-id`; `--official` từ chối khi lệch `requirements.lock` (FID-005 §3.3) |
 | E4 | DONE = đóng băng. Chạy lại / đổi tiêu chí → mã mới, README ghi "thay cho …"; bản cũ Status SUPERSEDED |
 | E5 | Số trong README ghi mức V0–V3; hình trong `figs/` đều được README liên kết |
 | E6 | INDEX tự sinh **sổ kết quả**: mã · tên · Status · kết luận ĐẠT / KHÔNG ĐẠT · ngày |
