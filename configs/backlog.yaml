@@ -370,7 +370,7 @@ items:
   ten: Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)
   uu_tien: 2
   trang_thai: Waiting Andy
-  ghi_chu: FID-007 v1.0 APPROVED (QĐ 38); bảng mẫu + bài kiểm ALN-REF-011 đã sinh — chờ Andy xem + làm bài (T9, T10)
+  ghi_chu: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm bài kiểm 20 box, chấm cham_bai_kiem.py đúng lớp 11 / 20, đúng mức 4 / 11; bài kiểm 2 (sau bảng hướng dẫn) đúng lớp 11 / 20, đúng mức 8 / 11 (chỉ báo, không đạt / trượt); còn xem lại lớp lệch broken, deposit, spaced cùng ảnh mẫu (huong_dan_phan_biet.html) rồi sửa câu chữ §3.1–3.2 (T10); chờ Andy duyệt hướng làm nhẹ việc vẽ (mức ước bằng mắt, bỏ đo C4 khi vẽ · lớp không chắc → bất định · ưu tiên vị trí) và luật bent ↔ spaced
   nguoi: Claude → Andy
   dod: FID-007 DONE
   tai_lieu: FID-007
@@ -412,6 +412,7 @@ items:
   uu_tien: 2
   trang_thai: Blocked
   nguoi: Claude + Andy
+  ghi_chu: 'Andy phiên 6: tự vẽ trước, không GPT / model khi vẽ, chọn ảnh ngẫu nhiên có seed; chờ Andy xác nhận nơi vẽ (CVAT / trang web) + Claude rà sau vòng vẽ lại'
   blocked_by:
   - ALN-041
   dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)

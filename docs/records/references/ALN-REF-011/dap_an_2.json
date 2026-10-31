@@ -1,0 +1,274 @@
+{
+"seed": 20261032,
+"phan_tang": {
+"broken strand": 3,
+"welded strand": 3,
+"bent strand": 2,
+"long scratch": 3,
+"crushed": 3,
+"spaced strand": 3,
+"deposit": 3
+},
+"bai": [
+{
+"q": "q00",
+"lop": "crushed",
+"muc": "important",
+"tep": "Cable_1/images/03/C01_B03_frame_000124.png",
+"bbox": [
+1105.6,
+391.81,
+132.3,
+138.54
+],
+"ma_vet": "025_00"
+},
+{
+"q": "q01",
+"lop": "crushed",
+"muc": "light",
+"tep": "Cable_1/images/01/C01_B01_frame_000066.png",
+"bbox": [
+1524.34,
+530.54,
+170.36,
+83.15
+],
+"ma_vet": "022_00"
+},
+{
+"q": "q02",
+"lop": "welded strand",
+"muc": "deep",
+"tep": "Cable_3/images/03/C03_A03_frame_000042.png",
+"bbox": [
+1160.27,
+514.14,
+158.73,
+135.92
+],
+"ma_vet": "081_00"
+},
+{
+"q": "q03",
+"lop": "broken strand",
+"muc": "complete",
+"tep": "Cable_1/images/02/C01_A02_frame_000552.png",
+"bbox": [
+1176.43,
+514.88,
+35.09,
+48.08
+],
+"ma_vet": "018_00"
+},
+{
+"q": "q04",
+"lop": "welded strand",
+"muc": "partial",
+"tep": "Cable_1/images/03/C01_A03_frame_000159.png",
+"bbox": [
+1436.04,
+500.39,
+177.01,
+123.83
+],
+"ma_vet": "005_00"
+},
+{
+"q": "q05",
+"lop": "crushed",
+"muc": "light",
+"tep": "Cable_1/images/03/C01_B03_frame_000398.png",
+"bbox": [
+591.27,
+348.54,
+170.57,
+38.86
+],
+"ma_vet": "034_00"
+},
+{
+"q": "q06",
+"lop": "long scratch",
+"muc": "light",
+"tep": "Cable_3/images/03/C03_A03_frame_000354.png",
+"bbox": [
+1146.08,
+487.15,
+732.07,
+54.86
+],
+"ma_vet": "087_01"
+},
+{
+"q": "q07",
+"lop": "broken strand",
+"muc": "partial",
+"tep": "Cable_1/images/03/C01_A03_frame_000418.png",
+"bbox": [
+652.69,
+498.4,
+124.71,
+65.89
+],
+"ma_vet": "016_00"
+},
+{
+"q": "q08",
+"lop": "welded strand",
+"muc": "superficial",
+"tep": "Cable_2/images/01/C02_A01_frame_000110.png",
+"bbox": [
+1831.61,
+333.8,
+88.39,
+65.92
+],
+"ma_vet": "041_00"
+},
+{
+"q": "q09",
+"lop": "deposit",
+"muc": "light",
+"tep": "Cable_3/images/02/C03_A02_frame_000475.png",
+"bbox": [
+954.77,
+374.99,
+394.06,
+212.96
+],
+"ma_vet": "089_00"
+},
+{
+"q": "q10",
+"lop": "long scratch",
+"muc": "light",
+"tep": "Cable_2/images/01/C02_B01_frame_000388.png",
+"bbox": [
+0.0,
+513.2,
+423.21,
+60.8
+],
+"ma_vet": "069_00"
+},
+{
+"q": "q11",
+"lop": "broken strand",
+"muc": "extracted",
+"tep": "Cable_1/images/03/C01_B03_frame_000361.png",
+"bbox": [
+1229.28,
+302.83,
+397.22,
+35.31
+],
+"ma_vet": "032_01"
+},
+{
+"q": "q12",
+"lop": "bent strand",
+"muc": "important",
+"tep": "Cable_2/images/01/C02_B01_frame_000610.png",
+"bbox": [
+1696.87,
+540.58,
+221.92,
+107.9
+],
+"ma_vet": "075_00"
+},
+{
+"q": "q13",
+"lop": "spaced strand",
+"muc": "light",
+"tep": "Cable_3/images/02/C03_A02_frame_000703.png",
+"bbox": [
+1713.46,
+331.67,
+206.54,
+216.0
+],
+"ma_vet": "095_00"
+},
+{
+"q": "q14",
+"lop": "bent strand",
+"muc": "light",
+"tep": "Cable_2/images/03/C02_A03_frame_000806.png",
+"bbox": [
+1032.79,
+373.38,
+176.85,
+41.81
+],
+"ma_vet": "059_01"
+},
+{
+"q": "q15",
+"lop": "deposit",
+"muc": "light",
+"tep": "Cable_3/images/01/C03_A01_frame_000282.png",
+"bbox": [
+0.0,
+446.84,
+561.1,
+173.51
+],
+"ma_vet": "086_01"
+},
+{
+"q": "q16",
+"lop": "spaced strand",
+"muc": "light",
+"tep": "Cable_2/images/03/C02_B03_frame_000318.png",
+"bbox": [
+47.8,
+507.5,
+372.7,
+117.7
+],
+"ma_vet": "047_00"
+},
+{
+"q": "q17",
+"lop": "spaced strand",
+"muc": "important",
+"tep": "Cable_2/images/01/C02_A01_frame_000143.png",
+"bbox": [
+1309.81,
+392.72,
+487.97,
+193.72
+],
+"ma_vet": "042_00"
+},
+{
+"q": "q18",
+"lop": "deposit",
+"muc": "important",
+"tep": "Cable_3/images/02/C03_A02_frame_000298.png",
+"bbox": [
+869.58,
+410.19,
+697.02,
+157.07
+],
+"ma_vet": "086_00"
+},
+{
+"q": "q19",
+"lop": "long scratch",
+"muc": "important",
+"tep": "Cable_1/images/03/C01_B03_frame_000321.png",
+"bbox": [
+0.0,
+389.42,
+316.25,
+49.38
+],
+"ma_vet": "031_00"
+}
+]
+}

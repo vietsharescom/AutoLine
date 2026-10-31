@@ -11,13 +11,13 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 |---|---|---|
 | Đề bài | 3 slide James 09/10: cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → vòng gán nhãn 2 stage với model pre-label riêng dự án → Phase 1 | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
 | Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec, 7 lớp** (QĐ 2 / 18) | [CLAUDE.md](../../../../CLAUDE.md) |
-| Tài liệu hệ thống | SRS v3.1 · AIMS v2.6 · kiến trúc v1.1 — **APPROVED** (QĐ 16) | `docs/iso/` |
+| Tài liệu hệ thống | SRS · AIMS · kiến trúc **APPROVED** (QĐ 16) · FID nền: 000 v0.6 · 003 v1.2 · 005 v1.3 · 006 v1.0 · 007 v1.1 APPROVED · 001 v1.2 DONE | `docs/iso/` · `docs/features/` |
 | Kế hoạch | P0 **QUA** (E0 4/4 · E1 4/4) · đang ở **E2 "Thước đo + gold"** | [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) · `python scripts/progress.py --plan` |
 | Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
 | Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
 | LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · **chưa có nhãn chuẩn mới** (QĐ 10 / 12) | EXP-000 / EXP-010 (V0) |
-| Đang chờ quyết | cách chia gold Hydro (FID-001 v0.1 DRAFT; CONS-009 có 3 trả lời) · QĐ 22 B2 holdout · EXP-012 · đề nghị a–f (ALN-REF-010) | PROJECT_STATUS hàng đợi |
-| Git | HEAD `a96b835` (2026-10-29); **chưa push lần nào**; nhiều tệp chưa commit từ 30/10 | `git log` (V0) |
+| Đang chờ quyết | FID-001 v1.3 · câu 15–17 FID-005 · hướng làm nhẹ việc vẽ + pilot ALN-044 · hỏi James | PROJECT_STATUS WORKING_ON |
+| Git | HEAD `14afce6`; đã push tới `eff4951`; 1 commit chưa push (V0, cuối phiên 6) | `git log` (V0) |
 
 ### Hành trình toàn dự án (chặng LVL → AutoLine; chi tiết LVL ở Phần B2, AutoLine ở Phần B)
 | Chặng | Ngày | Điểm chính |
@@ -51,10 +51,61 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | 30/10 | [SC-20261030-04](#sc-20261030-04) | gộp 1 sổ toàn dự án + biểu đồ mỗi ngày + luật cập nhật cuối phiên (AIMS §11d L7) |
 | 30/10 | [SC-20261030-05](#sc-20261030-05) | **QĐ 25** bỏ holdout Hydro (phương án B), giữ holdout khách |
 | 30/10 | [SC-20261030-06](#sc-20261030-06) | backlog chuẩn ALN-nnn + AIMS §14 + QĐ 24 ưu tiên + FID-007 v0.3 |
+| 30/10 | [SC-20261030-07](#sc-20261030-07) | code đo đợt 3a-1: 341 test, 104 đột biến, T5 Hydro thật 9 / 9 |
+| 30/10 | [SC-20261030-08](#sc-20261030-08) | bài kiểm bộ lớp: khớp lớp 22 / 40, rủi ro gold theo lớp |
 
 ---
 
 ## Phần B — Sự kiện (mới nhất ở trên)
+
+*Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261030-08"></a>
+### SC-20261030-08 — Bài kiểm bộ lớp: Andy khớp lớp 22 / 40 với chuyên gia Hydro, rủi ro cho gold theo lớp (phiên 6)
+Hình: [figs/SC-20261030-08_BAI_KIEM_BO_LOP/](figs/SC-20261030-08_BAI_KIEM_BO_LOP/)
+**Làm gì**
+- Andy làm 2 bài 20 box ([bài 1](../../references/ALN-REF-011/bai_kiem.html), [bài 2](../../references/ALN-REF-011/bai_kiem_2.html)) · [trang hướng dẫn phân biệt lớp](../../references/ALN-REF-011/huong_dan_phan_biet.html) · ALN-041, FID-007 §3.6. Không phải đạt / trượt.
+
+**Nổi bật**
+1. Bài 1: đúng lớp 11 / 20, đúng mức 4 / 11. Bài 2, sau hướng dẫn: đúng lớp 11 / 20, đúng mức 8 / 11 (V0). Mỗi lớp chỉ 2–3 câu, đề khác nhau: chỉ là gợi ý.
+2. Hydro **không công bố định nghĩa lớp**, S1 chỉ định nghĩa mức; chuyên gia gán theo hình dạng (V1). 110 / 193 lỗi do nhóm tự tạo, nên nhãn có thể không chỉ dựa vào ảnh (V3).
+3. `broken` không đòi đứt: `partial` là sợi còn nối (S1). Mức `spaced` xét có thấy lớp sợi dưới, không đo độ rộng khe (S1). Cùng một vết đổi mức theo video (V0).
+4. Bent ↔ spaced chưa phân xử được: vết `C1:036_00` thấy khe + lớp dưới mà chuyên gia ghi bent (V0).
+5. Mức không vào train / chấm, nên việc khó nhất lại ít ảnh hưởng nhất. Trên LineVue, đo vị trí tin được hơn đo theo lớp (V3).
+
+**Chờ Andy:** hướng làm nhẹ việc vẽ · luật bent ↔ spaced · pilot ALN-044 · hỏi James.
+
+**Hình**
+
+> **Hình — Đúng lớp theo từng lớp, hai bài** (V0, [so_cai_s6_figs.py](scripts/so_cai_s6_figs.py)). **Cách đọc:** mỗi lớp 2 thanh, xanh là bài 1, cam là bài 2; số bên phải là đúng / số câu. Thanh càng dài càng khớp nhãn chuyên gia. Không so hai thanh như một phép đo chính xác vì mỗi lớp rất ít câu. Chi tiết: [ALN-SES-20261030-06](../../sessions/2026-10/ALN-SES-20261030-06.md).
+
+![SC-20261030-08](figs/SC-20261030-08_BAI_KIEM_BO_LOP/dung_lop_hai_bai.png)
+
+---
+
+<a id="sc-20261030-07"></a>
+### SC-20261030-07 — Code đo đợt 3a-1: thước FID-000 thành code, phá thử 104 đột biến, khớp từng phần tử Hydro thật (phiên 6)
+Hình: [figs/SC-20261030-07_CODE_DO_DOT_3A1/](figs/SC-20261030-07_CODE_DO_DOT_3A1/)
+**Làm gì**
+- ALN-040, [FID-005 v1.3](../../../features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md): `geometry`, `masks`, `score`, `stats`, `data`, `requirements.lock`. Test đỏ viết trước, expected tính tay (QĐ 42). Commit `14afce6`.
+- GPT kiểm chéo: [CONS-021](../../consultations/ALN-CONS-021_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID001.md) FID-001 → v1.3 DRAFT · [CONS-022](../../consultations/ALN-CONS-022_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID007.md) FID-007 → v1.1 APPROVED (QĐ 52).
+
+**Nổi bật**
+1. 341 test xanh; 91 mã canary đợt 3a-1 đủ (V0). FID-005 **chưa DONE**: còn đợt 3a-2, T4 b–d.
+2. Phá thử bắt 5 lỗ ở test mà lần chạy xanh không lộ, ví dụ bỏ ưu tiên số cặp chỉ lộ ở ca 3 cặp thấp so với 2 cặp cao (V0).
+3. T5 đầy đủ: 4.798 khung · 3.864 box · 193 nhóm · 236 cặp · 114 cụm · 260 box xoay · 108 lệch khớp từng phần tử; **0 ảnh trùng pixel** (V0).
+4. Phép chia khoá `774c59f3…` đúng: dựng lại cụm độc lập trùng 114 / 114 (V0). Thiếu thật: hàm `fold_view` (684 lượt-khung chấm nằm trong cột drop của fold chọn).
+5. Cổng chưa bao giờ ra YES tới khi Andy duyệt luật đủ dữ liệu; ngưỡng còn TẠM nên mọi kết quả mang `PROVISIONAL`.
+
+**Chờ Andy:** "làm 3a-2" · duyệt FID-001 v1.3 · câu 15–17 FID-005 §6.
+
+**Hình**
+
+> **Hình — Test và phá thử theo module** (V0, [so_cai_s6_figs.py](scripts/so_cai_s6_figs.py)). **Cách đọc:** trái là số test tự động; phải là số lần cố ý làm hỏng code, mỗi lần đều phải có test đỏ đúng nguyên nhân. `score` lớn nhất vì chứa thước đo, cổng và báo cáo. T5 chạy trên dữ liệu thật nên không phá thử riêng. Chi tiết: [ALN-SES-20261030-06](../../sessions/2026-10/ALN-SES-20261030-06.md).
+
+![SC-20261030-07](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+
+---
 
 <a id="sc-20261030-06"></a>
 ### SC-20261030-06 — Backlog chuẩn ALN-nnn + chuẩn quản lý dự án AIMS §14 + QĐ 24 ưu tiên đường găng + FID-007 bộ lớp v0.3 (Tin #169–#177)
@@ -510,6 +561,8 @@ James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never 
 ## Phần C — Danh mục thư mục hình
 | Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
 |---|---|---|---|
+| SC-20261030-08 | [figs/SC-20261030-08_BAI_KIEM_BO_LOP/](figs/SC-20261030-08_BAI_KIEM_BO_LOP/) | dung_lop_hai_bai | vẽ mới: [so_cai_s6_figs.py](scripts/so_cai_s6_figs.py) |
+| SC-20261030-07 | [figs/SC-20261030-07_CODE_DO_DOT_3A1/](figs/SC-20261030-07_CODE_DO_DOT_3A1/) | test_va_pha_thu | vẽ mới: [so_cai_s6_figs.py](scripts/so_cai_s6_figs.py) |
 | SC-20261030-06 | [figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/](figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/) | pipeline_backlog | chụp `pipeline.html` (Edge headless) |
 | SC-20261030-05 | [figs/SC-20261030-05_BO_HOLDOUT_HYDRO/](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/) | holdout_vs_kfold_theo_lop | chép từ SC-20261030-01 (vẽ bằng so_cai_aln_figs.py) |
 | SC-20261030-04 | [figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/](figs/SC-20261030-04_GOP_SO_CAI_TOAN_DU_AN/) | hanh_trinh_du_an | vẽ mới: [hanh_trinh_du_an.py](scripts/hanh_trinh_du_an.py) |

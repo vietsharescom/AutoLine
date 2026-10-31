@@ -120,7 +120,15 @@ def main():
     # FID-007 v1.1 §3.6 (QD 52): co "khong chac"; o muc chi hien muc hop le cua lop da chon
     js = ("<script>var LOP=" + json.dumps(LOP, ensure_ascii=False) + ";function doi(i){var l=document.getElementById('l'+i).value,m=document.getElementById('m'+i);"
           "m.innerHTML='<option value=\"\">mức</option>';(LOP[l]||[]).forEach(function(x){m.innerHTML+='<option>'+x+'</option>'});"
-          "m.innerHTML+='<option value=\"khong_chac\">không chắc mức</option>';m.disabled=(l==='khong_chac')}</script>")
+          "m.innerHTML+='<option value=\"khong_chac\">không chắc mức</option>';m.disabled=(l==='khong_chac')}"
+          # luu khong phu thuoc tai tep: tu giu trong trinh duyet moi lan chon + nut Luu hien ket qua thanh chu de sao chep
+          f"var N={len(bai)},K='aln_bai_kiem_20';function lay(){{var r=[];for(var i=0;i<N;i++)r.push({{q:i,lop:document.getElementById('l'+i).value,muc:document.getElementById('m'+i).value}});return r}}"
+          "function giu(){try{localStorage.setItem(K,JSON.stringify(lay()))}catch(e){}}"
+          "function nap(){var r=null;try{r=JSON.parse(localStorage.getItem(K))}catch(e){}if(!r)return;r.forEach(function(x){var l=document.getElementById('l'+x.q);l.value=x.lop;doi(x.q);document.getElementById('m'+x.q).value=x.muc})}"
+          "function luu(){var s=JSON.stringify(lay()),t=document.getElementById('kq');t.value=s;t.style.display='block';t.select();giu();"
+          "var m=document.getElementById('tb');try{navigator.clipboard.writeText(s).then(function(){m.textContent='Đã chép vào clipboard: dán (Ctrl+V) vào chat cho Claude.'},function(){m.textContent='Bấm vào ô dưới, Ctrl+A, Ctrl+C rồi dán vào chat cho Claude.'})}catch(e){m.textContent='Bấm vào ô dưới, Ctrl+A, Ctrl+C rồi dán vào chat cho Claude.'}"
+          "try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='bai_kiem_andy.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}}"
+          "window.addEventListener('DOMContentLoaded',function(){nap();document.body.addEventListener('change',giu)})</script>")
     q = ["<!DOCTYPE html><meta charset=utf-8><title>Bai kiem 20 box</title><style>body{font:14px sans-serif;margin:16px}.q{border:1px solid #bbb;padding:6px;margin:8px 0}img{width:420px}select{font-size:14px;margin:4px}</style>" + js
          + "<h1>Bài kiểm 20 box (FID-007 §3.6)</h1><p>Khung vàng = box chuyên gia. Ảnh trái: cắt sát. Ảnh phải: ngữ cảnh. Chọn lớp rồi mức theo bảng mẫu; không đủ thông tin thì chọn <b>không chắc</b>, đừng đoán. Không mở dap_an.json. Xong bấm Lưu, gửi tệp tải về cho Claude. Không phải cổng đạt / trượt.</p>"]
     for i, b in enumerate(bai):
@@ -131,7 +139,7 @@ def main():
         dap.append({"q": ten, "lop": b["lop"], "muc": b["muc"], "tep": b["fn"], "bbox": b["bbox"], "ma_vet": b["g"][1]})
         q.append(f"<div class=q><b>Câu {i + 1}</b><br><img src=bai_kiem/{ten}_cat.jpg> <img src=bai_kiem/{ten}_nen.jpg><br><select id=l{i} onchange=doi({i})><option value=''>lớp</option>" + "".join(f"<option>{k}</option>" for k in LOP)
                  + f"<option value=khong_chac>không chắc lớp</option></select><select id=m{i}><option value=''>mức (chọn lớp trước)</option></select></div>")
-    q.append(f"<button onclick=\"var r=[];for(var i=0;i<{len(bai)};i++)r.push({{q:i,lop:document.getElementById('l'+i).value,muc:document.getElementById('m'+i).value}});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{{type:'application/json'}}));a.download='bai_kiem_andy.json';a.click()\">Lưu</button>")
+    q.append("<button onclick=luu()>Lưu</button> <b id=tb></b><textarea id=kq readonly style='display:none;width:100%;height:120px;margin-top:8px'></textarea>")
     (HERE / "bai_kiem.html").write_text("".join(q), encoding="utf-8")
     (HERE / "dap_an.json").write_text(json.dumps({"seed": SEED + 1, "phan_tang": so, "bai": dap}, ensure_ascii=False, indent=0), encoding="utf-8")
     print("o", len(rows), collections.Counter(r["diversity_status"] for r in rows), "bai", len(bai), collections.Counter(b["lop"] for b in bai), "trung", sum(khoa(b) in dung for b in bai))
