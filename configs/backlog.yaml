@@ -184,13 +184,13 @@ items:
   cha: ALN-003
   ten: Chia gold Hydro
   uu_tien: 1
-  trang_thai: Done
+  trang_thai: Waiting Andy
   nguoi: Claude → Andy
   blocked_by:
   - ALN-026
   - ALN-027
   dod: FID-001 DONE + test chia + 2 kiểm rò
-  ghi_chu: FID-001 v1.2 APPROVED (QĐ 34, 35, 36); hydro.py + 11 test xong; tái lập đúng ứng viên, 6 kiểm 0 vi phạm; tệp khoá đã commit
+  ghi_chu: FID-001 v1.2 APPROVED (QĐ 34, 35, 36); hydro.py + 11 test xong; tái lập đúng ứng viên, 6 kiểm 0 vi phạm; tệp khoá đã commit. Mở lại 30/10 phiên 6 (CONS-021, QĐ 51) — v1.3 DRAFT chờ Andy duyệt rồi code fold_view + kiểm sha pixel + trường tệp khoá; phép chia đã khoá không đổi
   tai_lieu: FID-001 v1.2 DONE, CONS-009
   ma_cu: 'cổng E2-4, CT-024, F0, #80 / #81'
   kiem:
@@ -272,6 +272,8 @@ items:
   blocked_by:
   - ALN-030
   - ALN-044
+  - ALN-043
+  ghi_chu: QĐ 52 (FID-007 v1.1) — chặn thêm ALN-043 (T12a phiên bản + hash trên CVAT trước khi vẽ); còn câu mở D1 (5) vùng bất định khi chấm (FID-002 + FID-000) phải xong trước
   dod: moc_gio_ve_tay.json
   tai_lieu: SRS-S1-007
   ma_cu: cổng E2-9, N2
@@ -354,10 +356,11 @@ items:
   cha: ALN-005
   ten: Chép code đợt 3a (hình học / chấm điểm / manifest) + run_exp không ghi đè
   uu_tien: 4
-  trang_thai: To Do
+  trang_thai: In Progress
   nguoi: Claude
   dod: FID-005 DONE
-  tai_lieu: FID-005 v1.3 APPROVED (QĐ 44–47), 2 đợt 3a-1 đo / 3a-2 bảo vệ, 93 canary; Q1–Q3 FID-000 chờ Andy (D5, S9, S12)
+  ghi_chu: Đợt 3a-1 đo đã code (geometry, masks, score, stats, data + T5 thật + T3), chưa commit; còn 3a-2 bảo vệ + T4 b–d. Câu mở 15–19 FID-005 §6
+  tai_lieu: FID-005 v1.3 APPROVED (QĐ 44–47, Q1–Q3 mở khoá bởi QĐ 50), 2 đợt 3a-1 đo / 3a-2 bảo vệ, 93 canary
   ma_cu: A3, CT-004, N7
   kiem:
   - fid:FID-005

@@ -31,7 +31,7 @@ def cat(im, b, le, ve=True):
     a = im.copy()
     if ve:
         cv2.rectangle(a, (x, y), (x + w, y + h), (0, 255, 255), 2)
-    y1, y2, x1, x2 = max(0, y - le), min(900, y + h + le), max(0, x - le), min(1920, x + w + le)
+    y1, y2, x1, x2 = max(0, y - le), min(im.shape[0], y + h + le), max(0, x - le), min(im.shape[1], x + w + le)
     return a[y1:y2, x1:x2]
 
 
@@ -117,14 +117,20 @@ def main():
                 bai.append(b)
     rng2.shuffle(bai)
     dap = []
-    q = ["<!DOCTYPE html><meta charset=utf-8><title>Bai kiem 20 box</title><style>body{font:14px sans-serif;margin:16px}.q{border:1px solid #bbb;padding:6px;margin:8px 0}img{width:420px}select{font-size:14px;margin:4px}</style><h1>Bài kiểm 20 box (FID-007 §3.6)</h1><p>Chọn lớp + mức theo bảng mẫu, không mở dap_an.json. Xong bấm Lưu, gửi tệp tải về cho Claude. Không phải cổng đạt / trượt.</p>"]
+    # FID-007 v1.1 §3.6 (QD 52): co "khong chac"; o muc chi hien muc hop le cua lop da chon
+    js = ("<script>var LOP=" + json.dumps(LOP, ensure_ascii=False) + ";function doi(i){var l=document.getElementById('l'+i).value,m=document.getElementById('m'+i);"
+          "m.innerHTML='<option value=\"\">mức</option>';(LOP[l]||[]).forEach(function(x){m.innerHTML+='<option>'+x+'</option>'});"
+          "m.innerHTML+='<option value=\"khong_chac\">không chắc mức</option>';m.disabled=(l==='khong_chac')}</script>")
+    q = ["<!DOCTYPE html><meta charset=utf-8><title>Bai kiem 20 box</title><style>body{font:14px sans-serif;margin:16px}.q{border:1px solid #bbb;padding:6px;margin:8px 0}img{width:420px}select{font-size:14px;margin:4px}</style>" + js
+         + "<h1>Bài kiểm 20 box (FID-007 §3.6)</h1><p>Khung vàng = box chuyên gia. Ảnh trái: cắt sát. Ảnh phải: ngữ cảnh. Chọn lớp rồi mức theo bảng mẫu; không đủ thông tin thì chọn <b>không chắc</b>, đừng đoán. Không mở dap_an.json. Xong bấm Lưu, gửi tệp tải về cho Claude. Không phải cổng đạt / trượt.</p>"]
     for i, b in enumerate(bai):
         im = doc(b["fn"])
         ten = f"q{i:02d}"
         luu(cat(im, b["bbox"], 40), bk / f"{ten}_cat.jpg", 420)
         luu(cat(im, b["bbox"], 260), bk / f"{ten}_nen.jpg", 420)
         dap.append({"q": ten, "lop": b["lop"], "muc": b["muc"], "tep": b["fn"], "bbox": b["bbox"], "ma_vet": b["g"][1]})
-        q.append(f"<div class=q><b>Câu {i + 1}</b><br><img src=bai_kiem/{ten}_cat.jpg> <img src=bai_kiem/{ten}_nen.jpg><br><select id=l{i}><option value=''>lớp</option>" + "".join(f"<option>{k}</option>" for k in LOP) + f"</select><select id=m{i}><option value=''>mức</option>" + "".join(f"<option>{k}</option>" for k in sorted({x for v in LOP.values() for x in v})) + "</select></div>")
+        q.append(f"<div class=q><b>Câu {i + 1}</b><br><img src=bai_kiem/{ten}_cat.jpg> <img src=bai_kiem/{ten}_nen.jpg><br><select id=l{i} onchange=doi({i})><option value=''>lớp</option>" + "".join(f"<option>{k}</option>" for k in LOP)
+                 + f"<option value=khong_chac>không chắc lớp</option></select><select id=m{i}><option value=''>mức (chọn lớp trước)</option></select></div>")
     q.append(f"<button onclick=\"var r=[];for(var i=0;i<{len(bai)};i++)r.push({{q:i,lop:document.getElementById('l'+i).value,muc:document.getElementById('m'+i).value}});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{{type:'application/json'}}));a.download='bai_kiem_andy.json';a.click()\">Lưu</button>")
     (HERE / "bai_kiem.html").write_text("".join(q), encoding="utf-8")
     (HERE / "dap_an.json").write_text(json.dumps({"seed": SEED + 1, "phan_tang": so, "bai": dap}, ensure_ascii=False, indent=0), encoding="utf-8")

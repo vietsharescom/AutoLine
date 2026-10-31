@@ -1,0 +1,4 @@
+# Andy: QĐ 52 — duyệt FID-007 v1.1 (2026-10-30, phiên 6)
+Nguyên văn (Andy): "duyệt FID-007 v1.1""
+Trả lời tin Claude trình FID-007 v1.1 DRAFT (theo GPT tư vấn v1.0, CONS-022) và nói: duyệt bằng "duyệt FID-007 v1.1" (câu 6 §6). Áp cho câu 6 theo khuyến nghị: `hydro7_manifest.yaml` là nguồn lớp + mức duy nhất, `autoline.project.yaml` chỉ trỏ · validator 3 loại annotation (box chắc / vùng bất định / chưa hoàn tất) · `muc` không vào phép chia · bent / important chỉ 1 nhóm (INSUFFICIENT) · C4 6 bước + lưu vị trí đo · vùng bất định không mức mặc định · bảng tình huống pilot + đếm B3 + đo C4 lặp · bài kiểm có "không chắc" + báo cáo theo lớp · T12a 3 cấp · quyền dùng mặc định không · canary 14–17 · D1 (5) là câu mở chặn ALN-031 · backlog ALN-031 chặn thêm bởi ALN-043.
+7 lớp, 16 mức, luật A / B / C / D đã duyệt (QĐ 38) giữ nguyên. Không phải lệnh code.

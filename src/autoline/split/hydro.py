@@ -23,6 +23,21 @@ class SplitError(Exception):
     """Mot kiem toan ven that bai: khong duoc ghi tep."""
 
 
+class GroupKeyError(ValueError):
+    """Cap / anomaly_id khong dung duoc khoa nhom: bao loi, khong tu sua. data.DataError ke thua de mot kieu loi o phia data."""
+
+
+def group_key(cap, anomaly_id):
+    """Khoa nhom duy nhat `C{cap}:{anomaly_id}`, chung cho split va data (FID-005 §3.1). Cap "1" / "01" / 1 -> mot khoa; cap la, thieu anomaly_id -> loi."""
+    try:
+        n = int(cap) if not isinstance(cap, bool) else None
+    except (TypeError, ValueError):
+        n = None
+    if n not in CAP or not anomaly_id or not isinstance(anomaly_id, str):
+        raise GroupKeyError(f"khoa nhom loi: cap {cap!r}, anomaly_id {anomaly_id!r}")
+    return f"C{n}:{anomaly_id}"
+
+
 def load(raw):
     """-> frames[fn] = (video, so khung, cap, mat, luot) · boxes = [{fn, g, lop}]"""
     frames, boxes = {}, []
@@ -247,7 +262,7 @@ def build(frames, boxes, cfg, sha_tep=None, assignment=None):
     t, fps = cfg["vung_dem_tam_s"], cfg["fps_goc"]
     drop = buffer_drop(vid, role, k, t, fps)
     kq = audit(frames, cl, box_fn, fold_g, role, state, vid, drop, k, t, fps, sha_tep)
-    fold_cum = [{"nhom": [f"C{g[0]}:{g[1]}" for g in gs], "fold": f} for gs, f in zip(cl, a)]
+    fold_cum = [{"nhom": [group_key(*g) for g in gs], "fold": f} for gs, f in zip(cl, a)]
     return {"cl": cl, "a": a, "fold_g": fold_g, "state": state, "clean": clean, "role": role, "drop": drop, "box_fn": box_fn, "kiem": kq, "fold_cum": fold_cum, "bang_lop": tally(prof, a, k, cls)[0]}
 
 
@@ -283,7 +298,7 @@ def main():
             v, f, *_x = frames[fn]
             st = r["state"][fn]
             why = r["clean"][fn][1] if fn in r["clean"] else "co_box" if fn in r["box_fn"] else "khong_gan"
-            cw.writerow([fn, v, f, "|".join(f"C{g[0]}:{g[1]}" for g in sorted(r["box_fn"].get(fn, ()))), r["role"].get(fn, ""), st, "dataset_nominal" if st == "CONFIRMED_CLEAN" else "", why] + [int(fn in d) for d in r["drop"]])
+            cw.writerow([fn, v, f, "|".join(group_key(*g) for g in sorted(r["box_fn"].get(fn, ()))), r["role"].get(fn, ""), st, "dataset_nominal" if st == "CONFIRMED_CLEAN" else "", why] + [int(fn in d) for d in r["drop"]])
     lock = {"fid": "ALN-FID-001 v1.1", "seed": cfg["seed"], "thuat_toan": "S1", "khung_sach": "K1", "vung_dem_tam_s": cfg["vung_dem_tam_s"], "fold_cum": r["fold_cum"], "sha256": sha_lock(r["fold_cum"]),
             "sha_nhan_nguon": {f"cable_{c}.json": sha.get(f"cable_{c}.json") for c in CAP}, "kiem": r["kiem"], "r08": "ACCEPTED_RISK (QD 35)", "bang_lop": r["bang_lop"]}
     (out / "split_hydro_lock.json").write_text(json.dumps(lock, ensure_ascii=False, indent=0), encoding="utf-8")

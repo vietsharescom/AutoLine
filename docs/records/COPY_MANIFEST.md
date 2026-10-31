@@ -33,6 +33,8 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261030_andy_aln_qd29_zero_shot_baseline_chinh.md | chat phiên ALN, Andy 2026-10-30 Tin #235–#239 — **QĐ 29** zero-shot làm baseline chính (Baseline A LVL nhiễm `ni_09`) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_nguyen_tac_lop_bao_ve_ro.md | chat phiên ALN, Andy 2026-10-30 Tin #252 — nguyên tắc bảy bộ chặn là lớp tối thiểu, EXP-012 + kiểm tay là lớp bổ sung (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_muc_tieu_che_nen_khong_mat_loi.md | chat phiên ALN, Andy 2026-10-30 Tin #451 — mục tiêu che nền, không mất lỗi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd52_duyet_fid007_v11.md | chat phiên ALN 6, Andy 2026-10-30 "duyệt FID-007 v1.1" — QĐ 52 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd51_k1_giu_cons021_fid001_v13.md | chat phiên ALN 6, Andy 2026-10-30 "ĐỒNG Ý CLAUDE" + "CẦN KHI NÀO HAI LÀM LUÔN" — QĐ 51 K1 hoà giữ, viết CONS-021 / FID-001 v1.3 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd50_duyet_fid000_v06.md | chat phiên ALN, Andy 2026-10-30 Tin #527 — QĐ 50 duyệt FID-000 v0.6 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd48_qd49_duyet_fid003_fid006.md | chat phiên ALN, Andy 2026-10-30 Tin #523 — QĐ 48 duyệt FID-003 v1.2, QĐ 49 duyệt FID-006 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd47_duyet_fid005_v13.md | chat phiên ALN, Andy 2026-10-30 Tin #507 — QĐ 47 duyệt FID-005 v1.3 + câu 13 (viết tại dự án, không chép) | — | — |

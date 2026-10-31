@@ -1,0 +1,11 @@
+# ALN-FID-005 v1.3 §3 — moi truong ghim chinh xac cho code do (dot 3a). Doi phien ban = cau hinh cham khac.
+# Phien ban doc bang importlib.metadata (khong dung __version__), 2026-10-30. Cot 3 = sha256 tep RECORD cua goi da cai (16 ky tu dau).
+# opencv: FID-005 chua liet ke; geometry / masks chep tu LVL can cv2 -> ghim them. May dang cai CA HAI opencv-python 5.0.0.93
+# va opencv-python-headless 4.10.0.84 chung thu muc cv2; cv2 nap thuc = 4.10.0 -> ghim theo ban nap thuc (dong cv2 duoi).
+python==3.11.9
+numpy==2.4.4            07dad54450aea225
+scipy==1.17.1           a436eab649f66385
+pillow==12.2.0          8c794dadaf1c4221
+pycocotools==2.0.11     000c69090eed1acc
+opencv-python-headless==4.10.0.84  82299465936ed3b4
+cv2==4.10.0
