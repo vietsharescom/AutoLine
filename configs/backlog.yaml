@@ -314,15 +314,15 @@ items:
 - key: ALN-036
   loai: Story
   cha: ALN-004
-  ten: Chuẩn hoá S1–S5 + dải xanh + thu gọn khung cách (d)
+  ten: Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003)
   uu_tien: 6
   trang_thai: To Do
-  ghi_chu: 'Bắt buộc che thước trước lần train / VLM đầu (QĐ 36), không khảo sát thêm R14. Làm sau (Andy Tin #373, QĐ 33): nền chuẩn mọi dataset = tô toàn bộ ảnh ngoài mask, ảnh gốc giữ nguyên. Sửa viền xanh + đầu sợi chìa; chọn một màu cố định theo tương phản (đen · xanh dương đậm / tím · xám 128, loại xanh lá) qua so ảnh gốc trên cùng detector, xem riêng broken strand, cả Hydro + LineVue; đo ánh xanh hắt lên cáp. Thử 180 ảnh: EXP-013 §4'
+  ghi_chu: 'FID-003 v1.0 APPROVED (QĐ 41). S1–S5 + thu gọn khung cách (d) tách sang FID riêng, chưa có mã (QĐ 41 câu 7). Code chờ FID-006 (dòng dõi `write_manifest`); EXP §3.6 chờ code train. Bắt buộc che thước trước lần train / VLM đầu (QĐ 36), không khảo sát thêm R14. Làm sau (Andy Tin #373, QĐ 33): nền chuẩn mọi dataset = tô toàn bộ ảnh ngoài mask, ảnh gốc giữ nguyên. Sửa viền xanh + đầu sợi chìa; chọn một màu cố định theo tương phản (đen · xanh dương đậm / tím · xám 128, loại xanh lá) qua so ảnh gốc trên cùng detector, xem riêng broken strand, cả Hydro + LineVue; đo ánh xanh hắt lên cáp. Thử 180 ảnh: EXP-013 §4'
   nguoi: Claude
   blocked_by:
   - ALN-022
   dod: FID-003 DONE
-  tai_lieu: FID-003 v0.2 DRAFT, chờ Andy 7 câu §6
+  tai_lieu: FID-003 v1.2 APPROVED (QĐ 41, 48)
   ma_cu: CT-014, CT-007
   kiem:
   - fid:FID-003
@@ -357,7 +357,7 @@ items:
   trang_thai: To Do
   nguoi: Claude
   dod: FID-005 DONE
-  tai_lieu: FID-005 v0.2 DRAFT, chờ tư vấn + duyệt
+  tai_lieu: FID-005 v1.3 APPROVED (QĐ 44–47), 2 đợt 3a-1 đo / 3a-2 bảo vệ, 93 canary; Q1–Q3 FID-000 chờ Andy (D5, S9, S12)
   ma_cu: A3, CT-004, N7
   kiem:
   - fid:FID-005
@@ -377,9 +377,10 @@ items:
 - key: ALN-042
   loai: Story
   cha: ALN-005
-  ten: Chép code đợt 3b (store / gold / split / split_audit)
+  ten: Chép code đợt 3b (store / gold / split_audit / train_gate + vá leak_guard H1–H3)
   uu_tien: 4
   trang_thai: Blocked
+  ghi_chu: 'FID-006 v1.0 APPROVED (QĐ 49). Cần FID-005 đợt 3a-2 xong trước; thứ tự: store + StateLog → vá H1–H3 → gold → train_gate'
   nguoi: Claude
   blocked_by:
   - ALN-025

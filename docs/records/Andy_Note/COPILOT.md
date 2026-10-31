@@ -1,330 +1,407 @@
-Đây là đánh giá ở góc nhìn computer vision industrial inspection, không phải góc nhìn phần mềm thuần.
+Đây là FID tôi đánh giá thuộc nhóm P0/P1 của AutoLine, ngang mức quan trọng với FID-000 và FID-001.
 
-Kết luận ngắn
-
-Tôi đồng ý với mục tiêu của FID-003 nhưng chưa đồng ý khóa thiết kế hiện tại.
-
-Điểm mạnh:
+Lý do đơn giản:
 
 Plain Text
-R14 (thước)
-R15 (dải xanh)
-R19 (giá đỡ)
+FID-000 = Luật chấm
  
-
-đều là shortcut risk thật.
-
-Điểm tôi phản đối:
-
-FID-003 hiện đang nhảy từ "có nguy cơ shortcut" sang "che toàn bộ nền ngoài cable" quá nhanh, trong khi chưa có bằng chứng detector thực sự hưởng lợi từ việc đó.
-
-Điều đúng nhất trong FID-003
-1. Tách Đợt 1 và Đợt 2
-
-Tôi hoàn toàn đồng ý:
-
-Plain Text
-Đợt 1:
-mask
-background suppression
-lineage
+FID-001 = Chia dữ liệu
  
-Đợt 2:
-rotation
-strand width
-frame thinning
+FID-006 = Cảnh sát bắt mọi người tuân luật
 
-Đây là trình tự đúng.
-
-Nếu làm ngược:
+Nếu FID-000 sai:
 
 Plain Text
-rotate
-resize
-crop
+Điểm sai.
 
-trước khi xử lý artifact,
-
-thì rất khó biết cải thiện do đâu.
-
-2. Không đụng raw
-
-Tôi đánh giá đây là quyết định rất đúng.
+Nếu FID-001 sai:
 
 Plain Text
-raw
+Leak.
+
+Nếu FID-006 không tồn tại:
+
+Plain Text
+Luật đúng
 ↓
-derived
-
-giúp:
-
-Plain Text
-reproducibility
-audit
-rollback
-
-rất tốt.
-
-3. Lineage cho derived
-
-Phần:
-
-Plain Text
-raw
-→ sha
-→ mask
-→ color
-→ version
-
-rất mạnh.
-
-Đây chính là:
-
-Plain Text
-LG-2
-
-cho dữ liệu ảnh.
-
-Chỗ tôi lo nhất
-1. "Model nhìn cáp chứ không nhìn nền"
-
-Đây là giả định chưa được chứng minh.
-
-Ví dụ:
-
-Plain Text
-Hydro:
-green background
- 
-LineVue:
-real background
-
-Nếu bạn train hoàn toàn trên:
-
-Plain Text
-cable-only
-
-thì rất có thể model học:
-
-Plain Text
-cropped laboratory style images
-
-chứ không học:
-
-Plain Text
-real inspection environment
-Nguy cơ
-
-Sau này khi chạy:
-
-Plain Text
-raw LineVue
-
-hoặc:
-
-Plain Text
-imperfect mask
-
-hiệu năng có thể tụt mạnh.
-
-Điều tôi muốn thấy
-
-Một EXP rất nhỏ:
-
-Plain Text
-RAW
-vs
-Masked
-vs
-Bottom-strip-only
-
-trước khi khóa luật.
-
-Không cần model lớn.
-
-Chỉ cần RF-DETR baseline.
-
-2. SAM 3 là mắt xích yếu nhất
-
-Hydro:
-
-✅ khá dễ.
-
-LineVue:
-
-❌ khó hơn nhiều.
-
-Bạn hiện đang đặt:
-
-Plain Text
-Qwen → SAM3 → cable mask
-
-làm điều kiện trước train.
-
-Tôi sẽ hỏi:
-
-Nếu SAM3 sai thì chuyện gì xảy ra?
-
-Ví dụ:
-
-Plain Text
-broken strand
-
-nằm ngoài thân cáp.
-
-EXP-013 đã chứng minh chuyện này xảy ra.
-
-Tôi đề xuất
-
-Lưu thêm:
-
-Plain Text
-mask_confidence
-mask_area
-
-cho mỗi ảnh.
-
-Nếu:
-
-Plain Text
-mask_area
-
-quá nhỏ hoặc bất thường:
-
-Plain Text
-skip normalization
-
-thay vì dùng mask lỗi.
-
-3. T1 không phải metric tốt
-
-Hiện:
-
-Plain Text
-0 white ruler pixels
-
-Tôi không thích.
-
-Vì:
-
-Plain Text
-white pixel
- 
-
-không đồng nghĩa:
-
-Plain Text
-ruler information
-Đề xuất
-
-Đổi thành:
-
-Plain Text
-No ruler markings
-visible outside mask.
-
-đánh giá bằng:
-
-Plain Text
-sample audit
-
-thay vì pixel-level.
-
-4. T2 có thể quá khắt khe
-
-Hiện:
-
-Plain Text
-99.5%
-98%
-
-Đây là ngưỡng rất cao.
-
-Tôi không phản đối.
-
-Nhưng:
-
-Plain Text
-180 images
-
-là sample nhỏ.
-
-Tôi sẽ ghi:
-
-Plain Text
-provisional threshold
-
-không ghi:
-
-Plain Text
-production threshold
-Tôi nghĩ FID-003 nên đổi mục tiêu
-
-Hiện đọc như:
-
-Plain Text
-Background removal
-
-Nhưng mục tiêu thật nên là:
-
-Plain Text
-Artifact suppression
-
-Cụ thể:
-
-Plain Text
-Green strip
-Ruler
-Fixed metal structure
-Non-cable background
-Điều tôi muốn bổ sung
-T6
-Plain Text
-Mask success rate
-
-Ví dụ:
-
-Plain Text
-Hydro:
-99%
- 
-LineVue:
-95%
-T7
-Plain Text
-Broken-strand preservation
-
-Đo riêng:
-
-Plain Text
-broken strand
-
-vì đây là lớp chịu ảnh hưởng lớn nhất từ masking.
-
-Phán quyết
-Hạng mục	Đánh giáMục tiêu	✅
-Lineage	✅
-Artifact removal	✅
-Background color lock	⚠️ cần EXP
-SAM3 dependency	⚠️ cần guard
-T1	⚠️ nên sửa
-T2	✅ tạm thời
-Khuyến nghị cuối
-
-Không khóa FID-003 v1.0 ngay.
+Nhưng ai đó vẫn có thể lách luật.
+Đánh giá tổng thể
+Hạng mục	Đánh giáMục tiêu	10/10
+Thiết kế chống leak	9.5/10
+Khả năng audit	10/10
+Canary	10/10
+Rủi ro còn lại	2 điểm nhỏ
 
 Tôi sẽ:
 
-APPROVE kiến trúc tổng thể.
-Yêu cầu một EXP nhỏ để chứng minh:
 Plain Text
-RAW vs MASKED vs STRIP-REMOVED
-Chỉ sau đó mới khóa:
-Plain Text
-background color
-Bổ sung:
-Plain Text
-Mask failure handling
-trước khi train đầu tiên.
+APPROVE
 
-Theo góc nhìn chuyên gia CV công nghiệp, đây là FID rất quan trọng vì nó không chỉ là preprocessing. Nó quyết định liệu AutoLine học defect morphology hay học dataset artifacts.
+với vài chỉnh sửa nhỏ.
+
+Điều mạnh nhất của FID-006
+GatePass
+
+Đây là ý tưởng đúng nhất trong tài liệu.
+
+Hiện nay nhiều hệ thống làm:
+
+Python
+train(images)
+
+Ai cũng có thể truyền:
+
+Plain Text
+folder bất kỳ
+manifest bất kỳ
+ 
+
+vào train.
+
+FID-006 chuyển thành:
+
+Python
+GatePass
+↓
+train(GatePass)
+
+Nghĩa là:
+
+Plain Text
+Muốn train
+↓
+phải qua guard
+↓
+guard duyệt
+↓
+mới có GatePass
+
+Đây là cách duy nhất để:
+
+Plain Text
+R20
+R23
+R31
+
+thực sự bị chặn.
+
+H1-H3 rất giá trị
+
+Đây là phần tôi thích nhất.
+
+H1
+
+Hiện:
+
+Plain Text
+parent_image_id
+
+có thể bị bỏ trống.
+
+Đây là lỗ hổng thật.
+
+Nếu không vá:
+
+Plain Text
+gold
+↓
+crop
+↓
+rename
+↓
+đổi source_video
+
+có thể đi qua guard.
+
+Việc chuyển:
+
+Plain Text
+missing parent
+↓
+INCONCLUSIVE R20
+
+là đúng.
+
+H2
+
+Hiện guard tin:
+
+Plain Text
+manifest
+
+nhưng chưa tin:
+
+Plain Text
+file thật
+
+Tôi hoàn toàn đồng ý phải:
+
+Plain Text
+rehash
+
+toàn bộ file.
+
+H3
+
+Đây là lỗ hổng nguy hiểm nhất của Hydro.
+
+Hydro không có:
+
+Plain Text
+gold video
+
+mà có:
+
+Plain Text
+fold evaluation
+
+Do đó:
+
+Plain Text
+eval fold
+
+cũng phải được xem như:
+
+Plain Text
+protected region
+
+Tôi đồng ý hoàn toàn.
+
+Đánh giá Canary
+
+Rất tốt.
+
+Nhóm L1–L16
+
+Thực chất là:
+
+Plain Text
+Leakage lineage tests
+
+Đây là bộ canary quan trọng nhất.
+
+L14
+Plain Text
+copy image
+rename file
+
+↓
+
+Plain Text
+R20
+
+Đây là chính xác thứ tôi muốn có.
+
+L15
+
+Đây là canary hay nhất.
+
+Plain Text
+manifest đúng
+file bị sửa
+
+↓
+
+Plain Text
+FAIL
+
+Nếu L15 PASS thì provenance vô nghĩa.
+
+Chỗ tôi muốn bổ sung
+L17
+
+Hiện có:
+
+Plain Text
+same pixel
+
+nhưng chưa có:
+
+Plain Text
+same image
+different compression
+
+Ví dụ:
+
+Plain Text
+gold.jpg
+↓
+re-save
+↓
+gold_v2.jpg
+
+Pixel gần như giống hệt.
+
+SHA khác.
+
+Canary:
+
+Plain Text
+L17
+
+nên tồn tại.
+
+Vì sau này chính R08 sẽ đụng loại trường hợp này.
+
+Store
+
+Tôi rất thích:
+
+Plain Text
+IsolationError
+
+cho:
+
+Plain Text
+ST1
+ST2
+ST3
+
+Điều này biến:
+
+Plain Text
+ProjectStore
+
+thành sandbox thực sự.
+
+Gold
+G3
+
+R29:
+
+Plain Text
+gold từ nháp
+
+↓
+
+Plain Text
+không freeze được.
+
+Tôi cực kỳ thích.
+
+Vì đây là loại leak khó phát hiện nhất.
+
+Điều tôi sẽ đổi
+IMPLEMENTED_WIRED_GATE
+
+Hiện trạng thái này hơi khó hiểu.
+
+Tôi đề nghị chuẩn hóa thành:
+
+Plain Text
+DESIGNED
+IMPLEMENTED
+WIRED
+ENFORCED
+VERIFIED
+
+Ví dụ:
+
+Plain Text
+R20 = WIRED
+ 
+R20 sau train loop = ENFORCED
+
+Đọc audit dễ hơn.
+
+Liên hệ với FID-003
+
+Bạn nói đúng:
+
+Plain Text
+FID-003
+↔
+FID-006
+
+rất liên quan.
+
+Hiện FID-003 sinh:
+
+Plain Text
+derived images
+
+FID-006 phải chứng minh:
+
+Plain Text
+derived image
+↓
+truy được parent
+↓
+truy tới gold
+↓
+chặn
+
+Tức là:
+
+Plain Text
+FID-003 tạo dòng dõi
+ 
+FID-006 thực thi dòng dõi
+
+Hai FID này phụ thuộc chặt chẽ vào nhau.
+
+Nếu FID-003 không ghi:
+
+Plain Text
+parent_image_id
+transformation
+sha
+
+thì H1-H2 không thể hoạt động.
+
+Điều tôi nghĩ FID-006 thực sự đang làm
+
+Bề ngoài:
+
+Plain Text
+project
+store
+gold
+split_audit
+
+Thực chất:
+
+FID-006 đang xây "chain of custody" cho dữ liệu.
+
+Giống pháp y:
+
+Plain Text
+Evidence
+↓
+Transformation
+↓
+Artifact
+↓
+Checkpoint
+
+đều truy ngược được.
+
+Đó là cách duy nhất để AutoLine chứng minh sau này:
+
+Plain Text
+Model chưa từng nhìn thấy gold.
+Kết luận cuối
+
+Tôi sẽ duyệt FID-006 gần như nguyên trạng.
+
+Ba quyết định tôi muốn Andy duyệt ngay:
+
+✅ GatePass là đường duy nhất vào train.
+ ✅ Vá H1-H3.
+ ✅ Derived image của FID-003 bắt buộc mang lineage.
+
+Và tôi sẽ bổ sung:
+
+Plain Text
+L17
+recompressed image lineage test
+
+Ngoài ra, đây là một trong những FID mạnh nhất của AutoLine vì lần đầu tiên các luật:
+
+Plain Text
+R20
+R23
+R25
+R31
+
+không còn nằm trong báo cáo mà bắt đầu trở thành hành vi bắt buộc của hệ thống.

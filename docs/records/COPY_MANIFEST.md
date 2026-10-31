@@ -33,6 +33,15 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261030_andy_aln_qd29_zero_shot_baseline_chinh.md | chat phiên ALN, Andy 2026-10-30 Tin #235–#239 — **QĐ 29** zero-shot làm baseline chính (Baseline A LVL nhiễm `ni_09`) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_nguyen_tac_lop_bao_ve_ro.md | chat phiên ALN, Andy 2026-10-30 Tin #252 — nguyên tắc bảy bộ chặn là lớp tối thiểu, EXP-012 + kiểm tay là lớp bổ sung (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_muc_tieu_che_nen_khong_mat_loi.md | chat phiên ALN, Andy 2026-10-30 Tin #451 — mục tiêu che nền, không mất lỗi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd50_duyet_fid000_v06.md | chat phiên ALN, Andy 2026-10-30 Tin #527 — QĐ 50 duyệt FID-000 v0.6 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd48_qd49_duyet_fid003_fid006.md | chat phiên ALN, Andy 2026-10-30 Tin #523 — QĐ 48 duyệt FID-003 v1.2, QĐ 49 duyệt FID-006 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd47_duyet_fid005_v13.md | chat phiên ALN, Andy 2026-10-30 Tin #507 — QĐ 47 duyệt FID-005 v1.3 + câu 13 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd46_duyet_fid005_v12.md | chat phiên ALN, Andy 2026-10-30 Tin #501 — QĐ 46 duyệt FID-005 v1.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd45_duyet_fid005_v11.md | chat phiên ALN, Andy 2026-10-30 Tin #495 — QĐ 45 duyệt FID-005 v1.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd44_duyet_fid005.md | chat phiên ALN, Andy 2026-10-30 Tin #485 — QĐ 44 duyệt FID-005 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd43_fid000_q1q3_sua_fid005.md | chat phiên ALN, Andy 2026-10-30 Tin #479 — QĐ 43 FID-000 Q1–Q3 + cho sửa FID-005 v0.3 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd42_khong_sua_expected_canary.md | chat phiên ALN, Andy 2026-10-30 Tin #475 — QĐ 42 không sửa expected canary (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261030_andy_aln_qd41_duyet_fid003.md | chat phiên ALN, Andy 2026-10-30 Tin #469 — QĐ 41 duyệt FID-003 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd39_duyet_exp003_chep_qwen.md | chat phiên ALN, Andy 2026-10-30 Tin #441 — QĐ 39 duyệt EXP-003, chép model Qwen (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd38_duyet_fid007.md | chat phiên ALN, Andy 2026-10-30 Tin #423 — QĐ 38 duyệt FID-007 v0.5 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd37_commit_vao_phan_chinh.md | chat phiên ALN, Andy 2026-10-30 Tin #409–#415 — QĐ 37 commit, vào phần chính, 3 câu GPT FID-007 (viết tại dự án, không chép) | — | — |

@@ -1,5 +1,5 @@
 # ALN-CONS-017 — Tổng hợp tư vấn: Copilot + Grok + GPT phản biện FID-003 v0.1
-ID: ALN-CONS-017 | Version: v0.3 | Status: DRAFT | Date: 2026-10-30
+ID: ALN-CONS-017 | Version: v1.0 | Status: DONE | Date: 2026-10-30
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: ALN-FID-003 v0.1 DRAFT · QĐ 32, 33, 36 · EXP-013 · FID-006 v0.2
 Nguồn tư vấn: Copilot · Grok · GPT — nguyên văn ở `ALN-CONS-017/` (không sửa)
@@ -112,7 +112,7 @@ Hai nguồn cùng ý ≠ đúng (C4). Ý V3 không đưa vào SRS / FID.
 - T2 "trên 180 ảnh": 180 ảnh là thử trước, không phải mẫu đo T2.
 
 ## 6. Việc tiếp theo
-Sửa FID-003 v0.2 sau khi đọc `sam3_run`, `prep`, code mask LVL theo CA-011.
+Sửa FID-003 v0.2 sau khi đọc `sam3_run`, `prep`, code mask LVL theo CA-011. **Xong:** FID-003 v0.2 viết theo §4, Andy duyệt → v1.0 APPROVED (QĐ 41).
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
@@ -120,3 +120,4 @@ Sửa FID-003 v0.2 sau khi đọc `sam3_run`, `prep`, code mask LVL theo CA-011.
 | v0.1 | 2026-10-30 | Tạo (Andy Tin #443) |
 | v0.2 | 2026-10-30 | Thêm Grok, bảng so sánh, gộp đề xuất (Andy Tin #445) |
 | v0.3 | 2026-10-30 | Thêm GPT: vòng phụ thuộc bootstrap, T2 sửa mạnh, học biên mask (Andy Tin #449) |
+| v1.0 | 2026-10-30 | DONE: FID-003 v1.0 APPROVED theo phương án §4 (QĐ 41, Andy Tin #469) |

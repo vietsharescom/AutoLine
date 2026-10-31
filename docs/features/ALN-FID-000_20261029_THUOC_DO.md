@@ -1,5 +1,5 @@
 # ALN-FID-000 — Thước đo AutoLine (hợp đồng chỉ số): một bộ luật đo · 2 tầng · đơn vị · mẫu số · ghép · KTC · nghiệm thu · báo cáo
-ID: ALN-FID-000 | Version: v0.5 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-FID-000 | Version: v0.6 | Status: APPROVED | Date: 2026-10-30
 Truy vết: SRS-CS-002, SRS-CS-006, SRS-CS-009, SRS-CS-010, SRS-S1-004, SRS-S1-006, SRS-S1-007, SRS-S2-004, SRS-DATA-014, BO-04, ACC-03, ACC-04, ACC-05, OPN-07
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: đặc tả (văn bản này) → code `src/autoline/score/` khi chép đợt 3a (FID-005) + test canary
 Dự án: AutoLine (project_id: autoline)
@@ -44,10 +44,11 @@ HYDRO — miền nguồn                                      LINEVUE — miền
 ```
 | Tập | Dùng để | Có train không |
 |---|---|---|
-| **Tập hiệu chỉnh** (validation Hydro, theo cụm; sau này thêm tập hiệu chỉnh LineVue) | chọn cấu hình, checkpoint, **ngưỡng confidence** | không, trong fold đó |
+| **Tập hiệu chỉnh** (validation Hydro, theo cụm, **lấy bên trong 4 / 5 phần train của fold đó — không bao giờ là 1 / 5 phần chấm**, QĐ 26 (2); sau này thêm tập hiệu chỉnh LineVue) | chọn cấu hình, checkpoint, **ngưỡng confidence** | không, trong fold đó |
 | Phần chấm k-fold Hydro | phát triển, giữ / bỏ thay đổi (QĐ 15); mỗi nhóm chấm đúng 1 lần, gộp dự đoán 5 fold | có, ở fold khác |
 | ~~Holdout Hydro~~ | **BỎ — QĐ 25** (2026-10-30): Hydro không có holdout; toàn bộ vào 5-fold theo cụm. Bộ test cuối (CS-009, ACC-05) = gold khách LineVue | — |
 | **Gold LineVue** | **cổng nghiệm thu**; **không** dùng để chọn model / ngưỡng | không bao giờ |
+- **Làm rõ sơ đồ (v0.6, GPT P0-1; luật đã có ở QĐ 26 (2), không đổi):** mỗi fold ngoài = 4 / 5 cụm **train ngoài** (trong đó tách **train trong** + **hiệu chỉnh trong** để chọn cấu hình / checkpoint / ngưỡng) + 1 / 5 cụm **chấm ngoài** (chỉ chấm, không chọn gì). Dò hướng: train 3 / chọn 1 / chấm 1. Gộp dự đoán chấm ngoài của 5 fold → mỗi nhóm chấm đúng 1 lần. Cụm đã dùng để chọn thì không là phần chấm độc lập của fold đó.
 - Hôm nay thước chỉ chấm được trên Hydro; LineVue chỉ chấm khi có gold FID-002. Trước đó mọi số LineVue là **thăm dò**.
 - **Nguồn đáp án** (BH-M4): chỉ do người (Hydro: chuyên gia Hydro-Québec; LineVue: Andy theo chuẩn Hydro). Không dùng nhãn v1.5 (QĐ 12) hay box do model đang chấm sinh ra. Chỉ 7 lớp Hydro (QĐ 18).
 - **Gold giữ nguyên như người vẽ:** **không tự gộp** các box cùng lớp, cùng nhóm, cùng khung (85 box — EXP-010 S2), vì có thể là 2 vết thật (CONS-008). Báo riêng số ca. Nếu cần gộp thì Andy phân xử trên ảnh mẫu, ghi thành phiên bản gold mới.
@@ -106,7 +107,7 @@ Hai tầng **không cộng thành một điểm**. Chỉ số kỹ thuật khôn
 
 ### 3.6 R@10 (SRS-S1-006 · E11-4) — số phụ, không làm cổng
 - **10 box tổng cộng mỗi ảnh**, không phải 10 box / lớp.
-- **NMS chạy trước** (cùng lớp, IoU 0,5), rồi mới lấy 10 box điểm cao nhất.
+- **NMS chạy trước** (cùng lớp, IoU 0,5), rồi mới lấy 10 box điểm cao nhất. **Làm rõ (v0.6):** sau NMS theo lớp, xếp **toàn bộ** box còn lại của ảnh theo confidence, lấy tối đa 10 / ảnh — không lấy top-10 từng lớp.
 - Cặp (nhóm, lớp) được tính tìm thấy khi **≥ 1 khung** có box đúng trong top 10.
 - K = 10 khoá. Nguồn không có điểm → không tính, ghi lý do.
 - Canary: hai vết thật nằm sát nhau, NMS không được xoá box đúng của vết thứ hai (C17).
@@ -150,7 +151,7 @@ Ngưỡng tầng 1 được chọn lại từ **mức chất lượng tối thi�
 
 ### 3.10 So sánh hai ứng viên — 3 trạng thái (BH-M5 · SRS-S2-004)
 - Hiệu ghép cặp (paired bootstrap theo §3.9, cùng tập, cùng thước, cùng ngưỡng confidence): ứng viên mới − mốc.
-- **ĐẠT** = cận dưới KTC 95 % của hiệu > 0 và hiệu ≥ **δ** · **KHÔNG ĐẠT** = cận trên ≤ 0 · còn lại **INCONCLUSIVE**.
+- **ĐẠT** = cận dưới KTC 95 % của hiệu > 0 và hiệu ≥ **δ** · **KHÔNG ĐẠT** = cận trên ≤ 0 · còn lại **INCONCLUSIVE**. **Làm rõ (v0.6, GPT P0-7):** "hiệu ≥ δ" là **ước lượng điểm** của Δ = mới − mốc (không đòi cận dưới ≥ δ); bootstrap ghép cặp dùng **cùng chỉ số cụm rút** cho 2 model (FID-005 v1.3 `stats`).
 - **δ = 0,03 TẠM, chưa khoá**: chốt theo mức cải thiện có ý nghĩa với công sửa.
 - Chọn trên tập hiệu chỉnh; giữ / bỏ trên phần chấm k-fold Hydro; cổng trên gold LineVue; ~~holdout Hydro 1 lần~~ (bỏ — QĐ 25); bộ test cuối = gold khách 1 lần (BH-M7 / M8).
 - So hai model chỉ trên **cùng phiên bản gold, cùng chia, cùng cấu hình suy luận, cùng ngưỡng**.
@@ -183,6 +184,29 @@ Bằng chứng hiện có: phân chia thử EXP-010 đạt 9 / 9 PASS.
 - có quyết định của Andy.
 
 Gold đã khoá không sửa âm thầm; sửa thì ra phiên bản mới. Sổ đăng ký miền viết khi có khách thứ hai.
+
+### 3.14 Bổ sung v0.6 — **APPROVED, QĐ 50** (Andy Tin #527 "duyệt FID-000", câu 8–15)
+Các câu "Làm rõ (v0.6…)" tại §3.1, §3.6, §3.10 hiệu lực cùng mục này.
+Căn cứ: CONS-018 §2.4 (kiểm `score`, `data` trên dữ liệu thật) · [ALN-CONS-020](../records/consultations/ALN-CONS-020_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID000.md) (GPT kiểm chéo v0.5). Chia 2 loại: **(L) làm rõ luật đã duyệt** — không đổi đại lượng · **(M) luật mới** — cần Andy duyệt từng câu ở §6.
+
+| Mã | Loại | Nội dung | Nguồn |
+|---|---|---|---|
+| **Q1** | M | **Box gold Hydro từ box xoay = `rotation_correct`** (bao đa giác xoay sau khi cắt theo khung ảnh); cách lấy box ghi trong phiên bản gold (§3.11 mục 7); đổi cách = phiên bản gold mới. V0: 260 / 3.864 box có góc xoay, **108** box IoU < 0,5 giữa hai cách | CONS-018 §2.4 D-b |
+| **Q2** | M | **Số chính không NMS trước ghép**; chấm đầu ra model như vận hành, sau ngưỡng confidence; model tự có NMS bên trong thì ghi trong cấu hình suy luận. NMS cùng lớp chỉ trong R@10. Dự đoán không phải box (điểm, cạnh 0) không ghép số chính (làm rõ §3.5) | CONS-018 S-c · GPT P1-3 |
+| **Q3** | M | **Trạng thái khung + 3 nhóm FP.** Hydro: `DEFECT_PRESENT` 2.639 · `CONFIRMED_CLEAN` 2.127 · `UNKNOWN_OR_UNOBSERVABLE` 32 (tệp chia FID-001). Khung UNKNOWN **không vào mẫu số nào**. Báo FP thành 3 nhóm: (a) trên khung có gold, không ghép được · (b) trên `CONFIRMED_CLEAN` · (c) trên UNKNOWN — **báo riêng, không vào Precision, không vào báo nhầm khung sạch**. Báo nhầm khung sạch Hydro: tính trên K1, **chỉ báo, không vào cổng**. `customer good flag` không bao giờ là bằng chứng âm | CONS-018 D-d / D-e · GPT P0-3 |
+| A1 | L | Tập hiệu chỉnh nằm trong 4 / 5 train của fold (đã sửa §3.1) | QĐ 26 (2) · GPT P0-1 |
+| A2 | L | δ là ước lượng điểm; bootstrap ghép cặp cùng chỉ số cụm (đã sửa §3.10) | GPT P0-7 |
+| A3 | L | R@10: NMS theo lớp → xếp toàn ảnh → 10 / ảnh (đã sửa §3.6) | GPT P1-4 |
+| A4 | L | **Tầng cổng:** tầng 1 chỉ xét chỉ số **được khai là điều kiện cổng, có ngưỡng hiệu lực và đủ dữ liệu**; báo nhầm khung sạch **chưa vào cổng** tới khi đặt ngưỡng (đúng §3.8 "chưa đặt"). Tầng 2 thiếu mốc giờ / thiếu dữ liệu → **INCONCLUSIVE**, không coi là "không áp dụng". Tầng 2 = **cả hai**: tiết kiệm ≥ 20 % **và** recall phát hiện (nhóm, lớp) của từng lớp đủ vết không giảm (cận dưới hiệu ghép cặp ≥ −0,03), cùng tập ảnh / vết | §3.8, SRS-S1-004 · GPT P0-6 |
+| A5 | L | Ngưỡng còn TẠM → mọi trạng thái cổng mang `threshold_status: PROVISIONAL`, không phải nghiệm thu chính thức; JSON ghi phiên bản chính sách ngưỡng, ngưỡng, ngưỡng confidence, tập hiệu chỉnh | §3.8 · GPT P1-6 |
+| A6 | L | KTC: FID-000 giữ **nguyên tắc** (đơn vị lấy mẫu theo chỉ số, 95 %, 2.000 lần, seed); **thuật toán thực thi = FID-005 v1.3 `stats`** (phân vị, không rút bù, > 5 % lần bỏ → INCONCLUSIVE, gộp cụm có ảnh trùng — QĐ 47). Code không được đổi đơn vị lấy mẫu | GPT P1-1 |
+| A7 | L | Báo **cùng lúc** Recall phát hiện (nhóm, lớp) · Raw-frame Coverage · Coverage theo box, kèm câu "Recall phát hiện ≠ phát hiện đủ vết" ngay trong bảng báo cáo | §3.3 · GPT P1-2 |
+| A8 | L | Phạm vi lớp hỗ trợ khoá **trước khi chấm**, gắn taxonomy, ánh xạ lớp, phiên bản gold, cấu hình chấm; không loại lớp sau khi xem kết quả. Phân biệt "lớp không cam kết" với "lớp cam kết nhưng INCONCLUSIVE" | §3.7 · GPT P1-5 |
+| A9 | L | `fid000_version` ghi phiên bản **đã duyệt hiệu lực** (v0.5 / v0.6), không ghi "v0.4" (nhãn lịch sử trong §1, §3.3) | GPT §4 |
+| **B1** | M | **Retention Coverage** = box gold nằm trong khung được giữ sau thu gọn / tổng box gold trên khung đủ điều kiện. **Báo bắt buộc** cạnh Workflow Coverage; Workflow Coverage không được báo một mình. Cổng = luật thắng EXP-001 đã có (phủ 100 % clip anomaly LineVue, ≥ 99 % Hydro); không thêm ngưỡng tầng 1 mới | GPT P0-2 |
+| **B2** | M | **LineVue:** báo nhầm khung sạch và Precision lấy mẫu theo **đoạn video sạch / đoạn có vết** (khung liền kề tương quan), không theo từng khung; báo số vết · số khung · số video; không báo KTC như thể đã lấy mẫu cấp video khi chỉ có 2 video | GPT P0-4 |
+| **B3** | M | **Đủ dữ liệu theo chỉ số** (§3.7): luôn báo số đơn vị đếm (cặp, nhóm, lượt, cụm, video, đoạn sạch). Luật đã có: lớp < 30 nhóm → INCONCLUSIVE theo lớp (QĐ 11). Thêm: **LineVue, lớp chỉ có ở 1 trong 2 video gold → INCONCLUSIVE theo lớp**. Không thêm ngưỡng số khác khi chưa có căn cứ; `domain_status` không tự đặt ngưỡng | GPT P0-5 |
+| **B4** | M | **Đơn vị vết LineVue** = mã vết do FID-002 cấp (join manifest / nhãn đã khoá, không suy từ tên tệp / thư mục). Không có mã vết → **không tính** Recall (nhóm, lớp) LineVue (INCONCLUSIVE). Mã vết trùng giữa 2 video mà không có bằng chứng cùng vết vật lý → **không tự gộp**, báo | GPT P0-8 |
 
 **Đầu ra code (FID-005):**
 - `match(pred, gold, iou=0.5, by_class=True)` · `recall_detect_pair()` · `recall_detect_group()` · `coverage(kind="raw"|"workflow", per="group_pass")` · `clean_fp()` · `r_at_k(k=10, nms_first=True)`
@@ -228,6 +252,7 @@ Thêm:
 - **3 trạng thái:** KTC trên ngưỡng → YES · dưới → NO · cắt qua → INCONCLUSIVE · một chỉ số INCONCLUSIVE → không YES · tầng 1 YES + tầng 2 INCONCLUSIVE → cổng INCONCLUSIVE.
 - **Phạm vi lớp:** 1 lớp INCONCLUSIVE → báo cáo không được ghi "hỗ trợ đủ 7 lớp".
 - **Hydro không vào cổng** · `compare()` trên holdout đã đọc → từ chối · `report_block()` thiếu phần theo cáp / video, phiên bản gold hoặc tập hiệu chỉnh → lỗi.
+- **Canary v0.6 (GPT §5, Claude chọn lọc):** C19 phần chấm ngoài bị dùng chọn ngưỡng → từ chối (R26) · C20 khung có gold bị loại khi thu gọn → Retention Coverage giảm, Workflow Coverage không được báo một mình (B1) · C21 dự đoán không ghép trên UNKNOWN → không vào báo nhầm khung sạch, không vào Precision (Q3) · C22 cụm xuyên 2 tầng → từ chối (FID-005 D16) · C23 2 video có mã vết trùng, không bằng chứng → không tự gộp (B4) · C24 tầng 1 YES, tầng 2 thiếu mốc giờ → tổng INCONCLUSIVE (A4) · C25 chỉ số chính chưa có ngưỡng hiệu lực → không vào cổng, không tự YES (A4) · C26 ngưỡng tạm cho kết quả đạt → `PROVISIONAL`, không nghiệm thu chính thức (A5) · C27 dự đoán điểm ở tâm gold → 0 TP số chính (Q2) · C28 đổi `rotation_correct` ↔ bbox thô → phiên bản gold khác (Q1).
 - **Phản chứng tổng hợp:**
   1. tốt Hydro, rất kém LineVue → NO dù số gộp cao;
   2. trung bình cả hai;
@@ -247,6 +272,18 @@ Thêm:
 6. Rủi ro: 4 / 7 lớp Hydro < 30 nhóm → "đủ bằng chứng cho X / 7 lớp" có thể thấp ở vòng đầu.
 7. Rủi ro: chưa có tập hiệu chỉnh LineVue → dùng ngưỡng confidence chọn trên Hydro, có thể lệch trên LineVue; ghi rõ trong báo cáo.
 
+**Câu hỏi v0.6 (§3.14; duyệt bằng tên "FID-000", từng câu hoặc cả bộ):**
+8. **Q1** box gold Hydro = `rotation_correct`? **Khuyến nghị: duyệt.**
+9. **Q2** số chính không NMS trước ghép? **Khuyến nghị: duyệt.**
+10. **Q3** 3 nhóm FP; UNKNOWN ngoài mọi mẫu số; khung sạch Hydro chỉ báo? **Khuyến nghị: duyệt.**
+11. **B1** Retention Coverage báo bắt buộc cạnh Workflow Coverage (cổng = luật EXP-001 đã có)? **Khuyến nghị: duyệt.**
+12. **B2** LineVue lấy mẫu Precision / báo nhầm khung sạch theo đoạn video? **Khuyến nghị: duyệt.**
+13. **B3** LineVue lớp chỉ ở 1 / 2 video gold → INCONCLUSIVE theo lớp; không thêm ngưỡng số khác? **Khuyến nghị: duyệt.**
+14. **B4** đơn vị vết LineVue = mã vết FID-002; không mã → không tính Recall LineVue; mã trùng 2 video không tự gộp? **Khuyến nghị: duyệt.**
+15. **A1–A9** làm rõ, không đổi luật? **Khuyến nghị: duyệt.**
+
+**Kết quả (QĐ 50, Andy Tin #527 "duyệt FID-000"):** câu 8–15 duyệt theo khuyến nghị → v0.6 APPROVED. [Nguồn](../records/source/20261030_andy_aln_qd50_duyet_fid000_v06.md)
+
 Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` · `BH-M4` · `BH-M5` · `BH-M6` (§5) · `BH-M7 / M8` · `BH-M9` (§3.12) · AIMS E10 / E11.
 
 ## 7. Lịch sử
@@ -254,6 +291,7 @@ Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` ·
 |---|---|---|
 | v0.4 APPROVED | 2026-10-29 | **Andy duyệt** (tin #145 "ok"; QĐ 23): hợp đồng chỉ số §3.0–§3.7, §3.9, §3.11–§3.12 + cổng tầng 1 + tầng 2, A nay / D sau, Hydro không vào cổng + câu 6 (IoU 0,5 chính). **Ngưỡng §3.8 + δ vẫn TẠM** — chốt ở phiên bản sau khi có S1-007 / EXP-004 / EXP-006. AIMS E11-3 sửa cho khớp (v2.5) |
 | v0.4 | 2026-10-29 | **Hợp đồng chỉ số** (GPT phản biện v0.3 → tổng hợp ALN-CONS-008 → Andy tin #144 "ok"). **Sửa lỗi v0.3:** precision 0,30 = **2,33** box sai / box đúng (v0.3 ghi "~2") · Coverage tách **Raw-frame / Workflow**, chốt mẫu số (lượt không có quan sát không tính sót) · bootstrap Hydro theo **114 cụm** (v0.3 theo nhóm) · **bỏ tự gộp** 85 box cùng lớp / nhóm / khung. **Thêm:** **2 tầng** (kỹ thuật + hiệu quả quy trình S1-004 / S1-007, nơi đo FID-010 / EXP-006) · đơn vị lấy mẫu lại theo từng chỉ số · **phạm vi lớp hỗ trợ** + "đủ bằng chứng cho X / 7 lớp" · tập hiệu chỉnh ngưỡng confidence (không dùng gold; ngưỡng theo miền cần tập hiệu chỉnh của miền) · R@10 khoá cách tính (10 / ảnh, NMS trước, số phụ) · canary C17 / C18 · phản chứng 8. **Thu hẹp:** chỉ đầu ra **box** (OBB / mask để sau). **Đổi tên:** Recall phát hiện (nhóm, lớp). **Ngưỡng 0,50 / 0,50 / 0,30 và δ 0,03 → TẠM**, chưa khoá; cổng thật = tầng 2 (giờ −20 %, SRS-S1-004) |
+| v0.6 APPROVED | 2026-10-30 | **QĐ 50** (Andy Tin #527 "duyệt FID-000", câu 8–15). Nội dung soạn ở bản đề xuất §3.14: Q1–Q3 (CONS-018 §2.4, chờ Andy từ Tin #473) + GPT kiểm chéo v0.5 (CONS-020, Andy Tin #525): 7 câu luật mới (Q1–Q3, B1–B4) + 9 làm rõ (A1–A9, sửa tại chỗ §3.1, §3.6, §3.10) · canary C19–C28 · câu 8–15 §6 |
 | v0.5 | 2026-10-30 | QĐ 25 (Andy Tin #183): bỏ holdout Hydro — dòng tập "Holdout Hydro" + sơ đồ + luật chọn; bộ test cuối = gold khách. Không đổi hợp đồng chỉ số khác |
 | v0.3 | 2026-10-29 | Andy tin #138 → phiếu CONS-006 → tổng hợp CONS-007 → tin #142: một thước 4 tầng · vai trò miền · cổng A nay / D sau · recall (nhóm, lớp) · luật ghép chặt · báo nhầm khung sạch · canary C01–C16 |
 | v0.2 | 2026-10-29 | Andy tin #136 + EXP-010 v1.2, CONS-002…005, QĐ 22: bộ × tập · Coverage theo (nhóm, lượt) · báo cáo 6 phần · chống rò |

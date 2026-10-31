@@ -13,10 +13,10 @@ tang:
          thieu: "A4 — SRS-CS-001 / DATA-001; class_id = nhãn gốc chuyên gia Hydro (QĐ 2)"}
       - {id: a_gold, ten: "2. Gold set + split theo vết", fid: [FID-001, FID-006, FID-013], exp: [EXP-000, EXP-010, EXP-012, EXP-013], trang_thai: chua,
          thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
-      - {id: a_frames, ten: "Thu gọn khung video", fid: [FID-003], exp: [EXP-011], trang_thai: chua,
-         thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005"}
-      - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [], exp: [EXP-003], trang_thai: chua,
-         thieu: "A5 — SRS-CS-004"}
+      - {id: a_frames, ten: "Thu gọn khung video", fid: [], exp: [EXP-011], trang_thai: chua,
+         thieu: "N1 (thay LVL-EXP-063 DRAFT) — SRS-DATA-005; FID riêng chưa có mã (tách khỏi FID-003, QĐ 41)"}
+      - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [FID-003], exp: [EXP-003], trang_thai: chua,
+         thieu: "A5 — SRS-CS-004; đầu vào VLM chính thức = ảnh đã chuẩn hoá PASS (FID-003 §3.5, QĐ 41)"}
       - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
       - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000, FID-005], exp: [], trang_thai: chua,
@@ -60,7 +60,7 @@ epics:
       {tieu_chi: "holdout + bộ kiểm LineVue khoá (tệp khoá sha256)", kiem: "file:projects/autoline/gold/holdout_linevue_lock.json"},
       {tieu_chi: "mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù)", kiem: "file:projects/autoline/reports/moc_gio_ve_tay.json"}]}
   - {id: E3, ten: "Chuẩn hoá ảnh + thu gọn khung (code)", phase: P1, ke_hoach: [F0], cong: [
-      {tieu_chi: "FID-003 chuẩn hoá S1–S5 + dải xanh + thu gọn khung DONE (sợi ≈ 75 px tạm — QĐ 14)", kiem: "fid:FID-003"}]}
+      {tieu_chi: "FID-003 chuẩn hoá ảnh: tách vùng cáp + bỏ thước, dải xanh, không mất lỗi DONE (S1–S5 + thu gọn khung sang FID riêng — QĐ 41)", kiem: "fid:FID-003"}]}
   - {id: E4, ten: "Code nền + bộ lớp (chép LVL theo nhu cầu, danh mục PL-A)", phase: P1, ke_hoach: [A3, A4], cong: [
       {tieu_chi: "FID-005 đợt 3a DONE (5 mục / tệp, grep tên cũ = 0, run_exp không ghi đè)", kiem: "fid:FID-005"},
       {tieu_chi: "FID-006 đợt 3b DONE (khoá gold + split_audit)", kiem: "fid:FID-006"},
@@ -97,7 +97,7 @@ thu_tu:
   - {n: 1, ma: EXP-011, epic: E3, viec: "LineVue: đo dịch chuyển dọc cáp (che phần đứng yên + tương quan pha, đối chứng Hydro) → khung trùng nội dung — tiền xử lý cho khách mới", can_truoc: "Andy duyệt README; song song EXP-010"}
   - {n: 1, ma: FID-000, epic: E2, viec: "thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC", can_truoc: "EXP-000 · Andy duyệt ngưỡng"}
   - {n: 2, ma: FID-001, epic: E2, viec: "chia gold Hydro (5-fold theo cụm trên cả 193 nhóm, không holdout — QĐ 25)", can_truoc: "FID-000 · EXP-010"}
-  - {n: 3, ma: FID-003, epic: E3, viec: "chuẩn hoá S1–S5 + thu gọn khung cách (d) + dải xanh", can_truoc: "FID-000 · CT-014"}
+  - {n: 3, ma: FID-003, epic: E3, viec: "chuẩn hoá ảnh: tách vùng cáp + bỏ thước, dải xanh (S1–S5 + thu gọn khung cách (d) sang FID riêng — QĐ 41)", can_truoc: "FID-000 · CT-014"}
   - {n: 4, ma: FID-007, epic: E4, viec: "bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ", can_truoc: "—"}
   - {n: 5, ma: EXP-001, epic: E2, viec: "thu gọn khung LineVue (CPU) — giảm công vẽ, 100 % clip anomaly; Hydro không thu gọn (QĐ 22 B1)", can_truoc: "FID-003 · EXP-011"}
   - {n: 5, ma: FID-002, epic: E2, viec: "bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3)", can_truoc: "FID-000 · CV"}

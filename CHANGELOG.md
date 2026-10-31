@@ -1,6 +1,7 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-10-30: **4 FID nền APPROVED sau kiểm chéo Copilot / Grok / GPT** — FID-000 v0.6 (QĐ 50: box xoay, không NMS trước ghép, UNKNOWN, Retention Coverage…) · FID-003 v1.2 (QĐ 41, 48) · FID-005 v1.3 (QĐ 44–47, 93 canary) · FID-006 v1.0 (QĐ 49) · QĐ 42 không sửa expected canary · QĐ 43 huỷ · CONS-018, 019, 020 · CA-013, 014 · `end` ALN-SES-20261030-05 [A1]
 - 2026-10-30: **Khoá phép chia Hydro** (FID-001 DONE, `hydro.py`, sha `774c59f3…`) · **EXP-013** thước lộ 26,7 % · QĐ 32–39 · **FID-007 APPROVED** + bảng mẫu REF-011 · FID-003, 005, 006 DRAFT · CONS-015, 016, 017 · EXP-003 2B xong, 4B INVALID RUN · RPT-007 v2.3 · CA-009…012.
 - 2026-10-30: **EXP-012 lượt 1 KHÔNG ĐẠT** (T9 FAIL; T1–T5a PASS; T7, T8 chưa xem tay): `split_sim.py` đủ phần A–G, phép chia ứng viên S1 + K1, chưa khoá · CA-008 · sửa `ke_hoach` F0, N2 · ALN-018 được phép, làm sau ALN-028 [A1]
 - 2026-10-30: **Bộ chặn rò đợt A1 + A2** (`leak_guard.py`, FID-013, SRS-CS-011; 14 / 16 mục `IMPLEMENTED_UNWIRED`, 0 ENFORCED) · **RPT-007 danh mục 40 nguồn rò** · QĐ 26–31 · EXP-012 v1.0 APPROVED · R23 Baseline A nhiễm `ni_09` · CA-007 "cáp 2 mờ" sai đo · 10 tệp CONS đổi tên.
