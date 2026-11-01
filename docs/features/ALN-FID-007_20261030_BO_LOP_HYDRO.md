@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v1.2 | Status: APPROVED | Date: 2026-11-01
+ID: ALN-FID-007 | Version: v1.4 | Status: APPROVED | Date: 2026-11-01
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -13,6 +13,8 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 - **Không làm:** lớp ngoài 7 lớp (không `other`, `overheating`, mold, shadow, discolouration — QĐ 18) · luật "quá nhẹ" riêng (QĐ 9) · **trạng thái nhãn (không chắc / bất định), mã vết xuyên khung, chọn ảnh bộ kiểm, tập "sạch đã xác nhận"** → **FID-002 / ALN-030** · luật chấm → FID-000 · chuẩn hoá cỡ sợi → FID-003.
 
 ## 3. Cách làm
+**Phạm vi + phụ thuộc (v1.4, CONS-030 P0.1):** FID-007 = **hợp đồng taxonomy**: 7 lớp, ID, 16 cặp mức S1, luật vẽ, hợp đồng bất định D1 / D1b, manifest. **Chưa tuyên bố đã có đủ định nghĩa nhận diện lớp cho model.** Định nghĩa nhận diện bằng hình ảnh, thuộc tính, luật phân biệt lớp, hành vi bất định của engine = **FID-014 v1.1** (và bản sau); mỗi dòng mang nhãn nguồn `HYDRO_SOURCE` / `HYDRO_DATA` / `AUTOLINE_OPERATIONAL` / `HYPOTHESIS` / `UNRESOLVED` theo **ALN-REF-014** (QĐ 63); bằng chứng xây ở **ALN-126**. Mọi class card, prompt, anchor phải ghi `taxonomy_version` khớp manifest này; **không prompt / card nào được tự đổi taxonomy**.
+
 ### 3.1 Taxonomy (nguồn: `categories` `cable_1/2/3.json` — V0 2026-10-30, giống nhau cả 3 tệp · định nghĩa mức: bảng S1 nguyên văn ALN-REF-007 §3.1, V1)
 | `class_id` | `hydro_class_id` | `name` (nhãn gốc, chữ thường, giữ dấu cách) | Mức hợp lệ (S1) | Định nghĩa mức (S1, dịch sát) |
 |---|---|---|---|---|
@@ -59,6 +61,14 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 | # | Luật | Căn cứ |
 |---|---|---|
 | D1 | Không chắc lớp / mức / có lỗi → **không đoán**. Bất định **không phải** lớp Hydro, không vào taxonomy. **Hợp đồng tối thiểu với FID-002 (chưa viết, FID-002 không được làm trái):** (1) bất định ghi ở **cấp vùng** (box), có lý do; cấp ảnh dùng khi cả ảnh không đọc được · (2) vùng chắc chắn trong cùng ảnh **vẫn vẽ** · (3) box bất định **có export**, mang cờ + lý do, không có lớp chắc · (4) box bất định **không vào train** · (5) khi chấm, tính thế nào do FID-000 / FID-002 quyết, không tính là FP / FN mặc định · (6) lý do: `khong_chac_lop` · `khong_chac_co_loi` · 3 lý do mức ở C5. **Mục (5) là câu mở (v1.1, CONS-022 P0.6): FID-000 v0.6 chưa có luật vùng bất định → phải có trước ALN-031** (FID-002 định schema lưu; FID-000 bổ sung tác động lên ghép, FP / FN, mẫu số; không mặc định là vùng sạch, không mặc định dự đoán trên đó là FP). Không chặn code Hydro (ALN-040). Test bắt buộc: một ảnh có box chắc + vùng bất định + vùng ngoài taxonomy → bộ đọc, train, chấm giữ đúng 3 loại | GPT P0-5 v0.4; CONS-022 P0.6 |
+| D1b | **(v1.3, CONS-028 F17 + FID-014 v1.1) 4 loại bất định tách riêng** — mỗi vùng bất định mang 3 trường: `uncertainty_type` · `uncertainty_reason` (danh sách **đóng**, phải thuộc đúng loại) · `uncertainty_source` (ai / cái gì tạo + phiên bản). Không trộn loại; **không loại nào vào train** (D1 (4)).
+  | `uncertainty_type` | Ai tạo (`uncertainty_source`) | `uncertainty_reason` hợp lệ |
+  |---|---|---|
+  | `nguoi_duyet` | người trong CVAT (mã người + `annotation_policy_version`) | `khong_chac_lop` · `khong_chac_co_loi` · `khong_do_duoc` · `dung_ranh_gioi` · `dinh_tinh_khong_ro` (5 mã cũ D1 (6) + C5, không đổi) |
+  | `may` | engine gọi tên FID-014 (`g5` + `tu_dien_version` + `prompt_version` + model) hoặc model nền (checkpoint) | `khong_dau_hieu` · **`thieu_thong_tin`** (v1.4) · `thuoc_tinh_xung_dot` · `tu_dien_phu_quyet` · `phieu_lech` · `phu_dinh` |
+  | `chua_co_luat` | engine FID-014 khi cặp lớp không có luật chuyên gia | `luat_cap_chua_co` (hiện: bent ↔ spaced) |
+  | `ngoai_pham_vi` | engine FID-014 (T11a / T11b) hoặc người (A2) | `ngoai_7_lop` (vết thật ngoài 7 lớp: gỉ, sơn, đổi màu… — ứng viên lớp mới, EXP-009) · `khong_phai_loi` (bóng, phản xạ, cây cỏ, phụ kiện, thước) |
+  Luật: (1) mã máy (`may`, `chua_co_luat`) là **gợi ý**; người duyệt chốt — giữ bất định thì ghi loại `nguoi_duyet` với mã của người (không chép mã máy sang) · (2) `ngoai_pham_vi` **không** phải ảnh / vùng sạch (A2) và không phải FP mặc định · (3) mã lạ, mã sai loại, thiếu `uncertainty_source` → validator lỗi · (4) FID-002 / FID-000 đếm **riêng theo loại** (độ phủ máy ≠ bất định người) · **(5) (v1.4, P0.4)** `ngoai_7_lop` và `khong_phai_loi` **giữ riêng từng mã** khi export, train và chấm: không mã nào được đổi thành nền / ảnh sạch / mẫu âm khi train; FID-000 / FID-002 báo **tách 2 mã** (`ngoai_7_lop` = ứng viên lớp mới, EXP-009; `khong_phai_loi` = nhiễu) · **(6) (v1.4, P1)** người chốt **không ghi đè** đề xuất máy: bản ghi giữ `de_xuat_may {uncertainty_type, uncertainty_reason, uncertainty_source, suggested_class}` nguyên văn + quyết định người ở trường riêng (`quyet_dinh_nguoi`) | CONS-028 F17 · FID-014 v1.1 §3.6 · QĐ 60 câu 3 |
 | D2 | **Rà kỹ `welded strand`**: V0 17 nhóm, chỉ 2 đứng riêng, 15 đi kèm lớp khác (thường spaced / broken) → dễ gán nhầm thành spaced hoặc bỏ sót phần welded. Thấy sợi dính / dấu nóng chảy trong vùng spaced / broken → xem có box welded riêng không (B2) | EXP-010 S1 / S5; Copilot |
 
 ### 3.3 Cấu hình nhãn CVAT (org `AUTOLINE`, QĐ 13)
@@ -134,6 +144,7 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 
 ## 5. Test / phép đo
 `tests/test_classes.py` — test hợp đồng **luôn chạy** (không cần `data/raw/`) + kiểm nguồn (bỏ qua khi không có dữ liệu — laptop, AIMS §11c M6). Canary: (1) thêm lớp thứ 8 · (2) `deposit` → `Deposit` · (3) thiếu `extracted` · (4) `broken strand` thêm `superficial` · (5) `welded strand` nhận `light` · (6) trùng `class_id` · (7) trùng tên · (8) box không có `muc` → validator lỗi · (9) `muc` không hợp lệ → lỗi · (10) bộ chuyển dữ liệu đưa `muc` vào target → lỗi · (11) `muc` mất khỏi dữ liệu chuẩn → lỗi · (12) bản ghi báo cáo thiếu `muc` → lỗi · (13) export thiếu hash manifest → lỗi · **(v1.1)** (14) bộ chuyển tự gán mức mặc định → lỗi · (15) vùng bất định thành box chắc khi chuyển → lỗi · (16) vùng bất định có `uncertainty_reason` → validator **cho qua**, vùng bất định không lý do → chặn · (17) `autoline.project.yaml` chứa danh sách lớp, hoặc sha manifest lệch → lỗi. Đường kiểm đủ: cấu hình → `classes.py` → cấu hình CVAT → export CVAT (round-trip T8) → bộ đọc dữ liệu → ánh xạ train / chấm. Kết quả ghi ở backlog ALN-041 / 043 / 044.
+**Canary v1.3 (D1b):** (a) `uncertainty_reason` lạ → lỗi · (b) `phieu_lech` với `uncertainty_type: nguoi_duyet` (sai loại) → lỗi · (c) thiếu `uncertainty_type` / `uncertainty_source` → lỗi · (d) `ngoai_pham_vi` có `lop` / `muc` → lỗi · (e) vùng bất định bất kỳ loại vào bộ chuyển train → lỗi · (f) 5 mã cũ vẫn hợp lệ với `nguoi_duyet` (không gãy dữ liệu cũ) · **(g) (v1.4)** thuộc tính bắt buộc của lớp ứng viên là `unclear` → `thieu_thong_tin`, **không** `khong_dau_hieu` · **(h)** `ngoai_7_lop` / `khong_phai_loi` qua export + bộ chuyển train giữ đúng mã, không thành nền / sạch · **(i)** người chốt khác máy → `de_xuat_may` còn nguyên.
 
 ## 6. Rủi ro + câu hỏi cho Andy (khuyến nghị in đậm)
 **Đã chốt (QĐ 37):** mức đúng ranh giới chuyển bất định · version + hash trên CVAT trước ALN-031 · vẽ lặp ~10 ảnh.
@@ -145,9 +156,43 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 5. Rủi ro còn lại: cách đo C4 và B3 không có chuyên gia Hydro xác nhận · lớp hiếm trên LineVue có thể gần như không có → "chưa đủ kết luận" (QĐ 11) · một người vẽ, chưa đo đồng thuận · giấy phép CC BY-NC-SA cho việc giao khách chưa được kiểm pháp lý.
 Bài học áp dụng: `ALN-REF-008 BH-L*` (bộ lớp chốt trước khi vẽ — CA-067) · `BH-R8` (số trích ghi nguồn + ngày đếm) · `BH-M*` (tách luật vẽ khỏi luật chấm).
 
+7. **(v1.3) Duyệt D1b — 4 loại bất định (`nguoi_duyet` · `may` · `chua_co_luat` · `ngoai_pham_vi`), mỗi loại danh sách mã đóng + `uncertainty_source`; mã máy chỉ là gợi ý, người chốt bằng mã của người?** Nguồn: CONS-028 F17 (QĐ 59) + FID-014 v1.1 (QĐ 60 câu 3). Thêm 2 mã mới `ngoai_7_lop`, `khong_phai_loi` cho T11a / T11b. **Khuyến nghị: duyệt.** Code: `classes.validate_annotation` + hàm kiểm bản ghi máy (ALN-043 / ALN-056).
+
+**Kết quả (QĐ 64, Andy #405 "FID-007 v1.3 DRAFT approve được rồi"):** câu 7 duyệt + 4 sửa CONS-030 (P0.1 phạm vi + phụ thuộc FID-014 · P0.3 `thieu_thong_tin` · P0.4 giữ riêng 2 mã ngoài phạm vi · P1 giữ `de_xuat_may`) → **v1.4 APPROVED với nghĩa hợp đồng taxonomy** — chưa phải chuẩn nhận diện lớp cho model (ALN-126). Ma trận 21 cặp (P0.2) làm ở ALN-126 bước 1. [Nguồn](../records/source/20261101_andy_aln_qd64_duyet_fid007_v14.md)
+
+## Phụ lục V13 — Để kiểm chéo v1.3 (tệp tự đủ — Andy #386, #393)
+**Chỉ kiểm phần mới của v1.3: dòng D1b (§3.2), canary v1.3 (§5), câu 7 (§6).** Các phần khác đã duyệt ở v1.0–v1.2 (QĐ 38, 55, 57), không cần kiểm lại.
+
+**V13.1 Bối cảnh D1b.** CONS-028 F17 (QĐ 59): *"4 loại bất định tách riêng (model · người duyệt · chưa có luật chuyên gia · ngoài phạm vi), mỗi loại có mã lý do + nguồn tạo; không vào train."* FID-014 v1.1 (QĐ 60–61) = engine gọi tên theo 12 thuộc tính GPT trả lời (yes / no / unclear) → luật → **lớp gợi ý** hoặc `uncertain` + mã lý do; người duyệt chọn lớp cuối. Hai thuộc tính T11a / T11b tách vùng không thuộc 7 lớp.
+
+**V13.2 Nghĩa từng mã máy (từ FID-014 v1.1 §3.6)**
+| Mã | Loại | Sinh khi |
+|---|---|---|
+| `khong_dau_hieu` | `may` | (v1.4) không lớp nào thoả luật bắt buộc **và các thuộc tính cần xét đều đã quan sát được** (yes / no, không `unclear`) |
+| `thieu_thong_tin` | `may` | (v1.4, P0.3) không lớp nào thoả, nhưng **có lớp sẽ thoả nếu các thuộc tính đang `unclear` là yes** — thiếu thông tin, không phải "không có dấu hiệu" |
+| `thuoc_tinh_xung_dot` | `may` | ≥ 2 lớp thoả và luật cặp không phân xử được; hoặc T11a / T11b = yes nhưng có dấu hiệu lỗi |
+| `tu_dien_phu_quyet` | `may` | (chỉ chế độ từ điển M3a) chữ tự do của GPT là từ đồng nghĩa trỏ lớp khác lớp luật |
+| `phieu_lech` | `may` | 3 lượt GPT lệch ≥ 3 / 12 thuộc tính giữa 2 lượt bất kỳ |
+| `phu_dinh` | `may` | chữ tự do phủ định ("intact", "no defect") trong khi luật ra lớp |
+| `luat_cap_chua_co` | `chua_co_luat` | 2 lớp ứng viên thuộc cặp chưa có luật chuyên gia (hiện: bent ↔ spaced) |
+| `ngoai_7_lop` | `ngoai_pham_vi` | T11a = yes, không dấu hiệu lỗi: vết thật ngoài 7 lớp (gỉ, sơn, đổi màu) |
+| `khong_phai_loi` | `ngoai_pham_vi` | T11b = yes, không dấu hiệu lỗi: bóng, phản xạ, cây cỏ, phụ kiện, thước |
+Mã người (`nguoi_duyet`, đã có từ v1.1): `khong_chac_lop` · `khong_chac_co_loi` · `khong_do_duoc` (ảnh không rõ / không có sợi tham chiếu) · `dung_ranh_gioi` (đo được nhưng đúng ngưỡng S1) · `dinh_tinh_khong_ro` (mức định tính không phân biệt được).
+
+**V13.3 Câu hỏi kiểm** — trả lời **theo bảng**: mục · ĐỒNG Ý / SỬA / KHÔNG · **P0** (chặn duyệt) / P1 / P2 · lý do ngắn · sửa thế nào. Chỉ nêu điều làm đổi quyết định duyệt; không đề xuất kiến trúc mới.
+- **Q1.** D1b có đúng và đủ F17 (4 loại, mã + nguồn tạo, không vào train) không?
+- **Q2.** Mã nào **xếp sai loại**, trùng nghĩa, hoặc thiếu (tình huống thực tế không có mã nào phù hợp)?
+- **Q3.** Luật "mã máy chỉ là gợi ý — người giữ bất định thì ghi mã của người, không chép mã máy" có làm **mất thông tin** cần cho chấm điểm / FID-002 không?
+- **Q4.** `ngoai_pham_vi` để trong D1 (bất định) hay nên là trạng thái riêng ngoài D1? (Hiện: trong D1b, nhưng ghi rõ không phải vùng sạch, không phải FP mặc định.)
+- **Q5.** Canary (a)–(f) có bắt đủ lỗi không? Thiếu ca nào?
+- **Q6.** Kết luận một dòng: **SẴN SÀNG DUYỆT** hoặc **CHƯA — còn P0 ở …**.
+
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.4 | 2026-11-01 | **APPROVED — QĐ 64** (Andy #405): v1.3 + 4 sửa đã thống nhất ở ALN-CONS-030 / QĐ 63 mục 4b — P0.1 §3 phạm vi = hợp đồng taxonomy, phụ thuộc FID-014 + REF-014 · P0.3 mã `thieu_thong_tin` (13 mã) · P0.4 D1b luật (5) · P1 D1b luật (6) `de_xuat_may` · canary (g)–(i) · Phụ lục V13.2. P0.2 (ma trận 21 cặp) → ALN-126 |
+| v1.3 DRAFT | 2026-11-01 | CONS-028 F17 + FID-014 v1.1 (QĐ 60 câu 3, QĐ 61; Andy #390 "việc tiếp theo là FID-007 v1.3"): **D1b** 4 loại bất định + 3 trường + 12 mã (5 cũ + 7 mới) · canary (a)–(f) · câu 7. Phần đã duyệt v1.2 giữ nguyên; v1.2 vẫn hiệu lực tới khi v1.3 được duyệt |
+| v1.3 · tự đủ | 2026-11-01 | Andy #393 "file này gửi gpt cross check?": thêm **Phụ lục V13** (bối cảnh F17 · nghĩa 8 mã máy + 5 mã người · 6 câu hỏi kiểm) để gửi GPT riêng tệp này. Nội dung D1b không đổi |
 | v1.2 | 2026-11-01 | QĐ 57 (Andy "tôi đồng ý" — source/20261101_andy_aln_qd57_khach_moi_khong_ve_lai.md): §3.7 T11 pilot = Andy **kiểm / sửa đề xuất máy**, không vẽ tay; vòng lặp = kiểm lại. Lời Andy là duyệt |
 | v0.1 | 2026-10-30 | Bản đầu (ALN-041, QĐ 24 ưu tiên 2): 7 lớp + S1 + số box V0 · luật vẽ V1–V7 · CVAT · T1–T5 · 3 câu hỏi |
 | v0.2 | 2026-10-30 | Phản biện Copilot (`Andy_Note/COPILOT.md`, Andy Tin #176): nhận 6 / 6 — V2 câu chữ · box khác lớp chồng · mức frame-level · welded rà kỹ · bảng mẫu bắt buộc · bài kiểm 20 box; Claude thêm "cùng lớp cùng vết = 1 box" |

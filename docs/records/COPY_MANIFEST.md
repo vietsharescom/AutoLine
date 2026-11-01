@@ -41,6 +41,11 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261101_andy_aln_qd57_khach_moi_khong_ve_lai.md | chat phiên ALN 2026-11-01, Andy "tôi đồng ý …" — QĐ 57 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd58_duyet_cons028.md | chat phiên ALN 2026-11-01, Andy "đồng ý gpt claude trên" — QĐ 58 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd59_cons028_final.md | chat phiên ALN 2026-11-01, Andy "ghi cho tôi chữ final … ĐÂY LÀ FILE CLAUDE PHẢI DỰA THEO ĐỂ LÀM VIỆC" — QĐ 59 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd60_duyet_fid014.md | chat phiên ALN 2026-11-01, Andy "…ALN-FID-014_20261031_KHAI_BAO_LOP.md approve" — QĐ 60 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd61_duyet_fid014_v11.md | chat phiên ALN 2026-11-01, Andy "ok" + "duyệt" đề xuất FID-014 v1.1 — QĐ 61 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd62_khong_tim_chuyen_gia.md | chat phiên ALN 2026-11-01, Andy "Có tìm chuyên gia cáp không? không có" — QĐ 62 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd63_chuan_lop_co_bang_chung.md | chat phiên ALN 2026-11-01, Andy "vậy andy sẽ làm" · "đồng ý. ghi vào báo cáo và hướng dẫn" — QĐ 63 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd64_duyet_fid007_v14.md | chat phiên ALN 2026-11-01, Andy "FID-007 v1.3 DRAFT approve được rồi" — QĐ 64 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd51_k1_giu_cons021_fid001_v13.md | chat phiên ALN 6, Andy 2026-10-30 "ĐỒNG Ý CLAUDE" + "CẦN KHI NÀO HAI LÀM LUÔN" — QĐ 51 K1 hoà giữ, viết CONS-021 / FID-001 v1.3 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd50_duyet_fid000_v06.md | chat phiên ALN, Andy 2026-10-30 Tin #527 — QĐ 50 duyệt FID-000 v0.6 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd48_qd49_duyet_fid003_fid006.md | chat phiên ALN, Andy 2026-10-30 Tin #523 — QĐ 48 duyệt FID-003 v1.2, QĐ 49 duyệt FID-006 (viết tại dự án, không chép) | — | — |

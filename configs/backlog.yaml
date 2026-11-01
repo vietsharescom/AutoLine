@@ -142,6 +142,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-043
   - ALN-055
   - ALN-056
+  - ALN-126
   - ALN-119
   - ALN-123
 - buoc: 3
@@ -802,7 +803,7 @@ items:
   kiem:
   - fid_ok:FID-014
   ten: 'FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14)'
-  trang_thai: To Do
+  trang_thai: Done
   uu_tien: 2
   ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59); bản nháp nội dung ở CONS-026 §4.18.6'
 - key: ALN-056
@@ -810,7 +811,7 @@ items:
   cha: ALN-005
   ten: Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version)
   uu_tien: 5
-  trang_thai: Blocked
+  trang_thai: To Do
   nguoi: Claude
   blocked_by:
   - ALN-055
@@ -1246,15 +1247,27 @@ items:
   ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; box giữ v0.6, mask / OBB khoá trước bước 7'
   dod: 'FID-000 v0.7 APPROVED'
   tai_lieu: CONS-028 F16
+- key: ALN-126
+  loai: Story
+  cha: ALN-005
+  ten: 'Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn'
+  uu_tien: 2
+  trang_thai: In Progress
+  nguoi: Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm)
+  ghi_chu: 'ALN-CONS-030 §4 — hướng đồng thuận GPT – Claude; không chuyên gia (QĐ 62); việc đầu: bước 1 + 2 (không cần giờ Andy)'
+  dod: 'card 7 lớp có nhãn nguồn từng dòng; mọi luật AUTOLINE_OPERATIONAL / HYDRO_DATA qua bài kiểm mù; ô chưa căn cứ = UNRESOLVED'
+  tai_lieu: ALN-REF-014 · ALN-CONS-030
 - key: ALN-123
   loai: Task
   cha: ALN-005
   ten: 'FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17)'
   uu_tien: 3
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude; Andy duyệt
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H · xong ở v1.4 APPROVED (QĐ 64) = hợp đồng taxonomy + 4 sửa CONS-030'
   dod: 'FID-007 v1.3 APPROVED'
+  kiem:
+  - fid_ok:FID-007
   tai_lieu: CONS-028 F17
 - key: ALN-124
   loai: Task

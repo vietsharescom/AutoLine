@@ -19,6 +19,9 @@ docs/records/Andy_Note/Main reports/pipeline.html   KẾ HOẠCH BẮT BUỘC B�
 docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md
                                   KẾ HOẠCH BẮT BUỘC BÁM cùng pipeline.html (Andy Tin #381, 2026-11-01): bảng F §4, thứ tự F28
                                   — mỗi việc phải chỉ ra bước pipeline + mục F; không có trong 2 tệp → hỏi Andy
+GỬI AI TƯ VẤN / VERIFY (Andy Tin #386, 2026-11-01): AI mới / phiên ngữ cảnh mới → gửi kèm
+                                  docs/records/references/ALN-REF-013_20261101_BOI_CANH_DU_AN_CHO_AI_TU_VAN.md;
+                                  AI đã tư vấn trước → CHỈ gửi đúng tệp cần kiểm (vd FID) → tệp đó phải TỰ ĐỦ (phụ lục nội dung + câu hỏi)
 docs/records/reports/ALN-RPT-008_20261031_QUY_TRINH_THEO_LUU_DO_VA_HIEN_TRANG/README.md   quy trình + hiện trạng theo bước (cập nhật khi đổi bước / cuối phiên)
 docs/iso/AIMS_MANUAL.md           Sổ tay: vai trò · trình tự §3 · hồ sơ §4 · đặt tên + phiên bản §5 · lưu trữ §6 · truy vết §7
                                   · kiểm soát AI 5 lớp §8 · kiểm tra bằng code §9 · mở / đóng phiên §11 · dữ liệu + chép từ LVL §13
