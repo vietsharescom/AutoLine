@@ -1,7 +1,7 @@
 # ALN-FID-000 — Thước đo AutoLine (hợp đồng chỉ số): một bộ luật đo · 2 tầng · đơn vị · mẫu số · ghép · KTC · nghiệm thu · báo cáo
 ID: ALN-FID-000 | Version: v0.6 | Status: APPROVED | Date: 2026-10-30
-Truy vết: SRS-CS-002, SRS-CS-006, SRS-CS-009, SRS-CS-010, SRS-S1-004, SRS-S1-006, SRS-S1-007, SRS-S2-004, SRS-DATA-014, BO-04, ACC-03, ACC-04, ACC-05, OPN-07
-Owner: Andy Phan | Author: Claude AutoLine | Làm ở: đặc tả (văn bản này) → code `src/autoline/score/` khi chép đợt 3a (FID-005) + test canary
+Truy vết: SRS-CS-002, SRS-CS-006, SRS-CS-009, SRS-CS-010, SRS-S1-004, SRS-S1-006, SRS-S1-007, SRS-S2-004, SRS-DATA-014, BO-04, ACC-03, ACC-04, ACC-05, OPN-07 | Bước pipeline: 5 · J02 (dùng lại ở bước 8 · J05)
+Owner: Andy Phan | Author: Claude AutoLine | Làm ở: đặc tả (văn bản này) → code `src/autoline/score.py` · `src/autoline/stats.py` (chép đợt 3a, FID-005) + test canary
 Dự án: AutoLine (project_id: autoline)
 Đầu vào: ALN-EXP-000 v1.0 · ALN-EXP-010 v1.2 (V0) · ALN-CONS-002…005 · ALN-CONS-006 / 007 (một thước) · **ALN-CONS-008 (GPT phản biện v0.3)** · QĐ 5 / 11 / 15 / 18 / 22 · Andy tin #138, #142, #144 ("ok" hướng v0.4)
 
@@ -296,3 +296,4 @@ Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` ·
 | v0.3 | 2026-10-29 | Andy tin #138 → phiếu CONS-006 → tổng hợp CONS-007 → tin #142: một thước 4 tầng · vai trò miền · cổng A nay / D sau · recall (nhóm, lớp) · luật ghép chặt · báo nhầm khung sạch · canary C01–C16 |
 | v0.2 | 2026-10-29 | Andy tin #136 + EXP-010 v1.2, CONS-002…005, QĐ 22: bộ × tập · Coverage theo (nhóm, lượt) · báo cáo 6 phần · chống rò |
 | v0.1 | 2026-10-29 | Bản đầu (Andy tin #87; đầu vào EXP-000 v1.0) |
+| v0.6 · ghi chú | 2026-10-31 | Sửa chữ theo QĐ 55 (Andy "ok hết"), không đổi nội dung đã duyệt: dòng "Làm ở" ghi đúng tệp `score.py` + `stats.py` (trước ghi thư mục `score/` không có) · dòng "Bước pipeline: 5" |

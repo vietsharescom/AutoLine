@@ -1,5 +1,5 @@
 # ALN-EXP-011 — LineVue: đo dịch chuyển dọc cáp giữa các khung để tìm khung trùng nội dung (thử khả thi, CPU)
-ID: ALN-EXP-011 | Version: v0.2 | Status: APPROVED | Date: 2026-10-29
+ID: ALN-EXP-011 | Version: v1.0 | Status: DONE | Date: 2026-10-29
 Truy vết: SRS-DATA-005, SRS-DATA-014
 Owner: Andy Phan | Author: Claude AutoLine | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-011 -- python experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/dich_chuyen.py --config experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/config.yaml` | Phần nặng: `runs/ALN-EXP-011/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG (không train) | Chỉ số chính theo E10: **không áp dụng**, vì đây là phép đo hình học, không có model và không có dự đoán vết
@@ -57,10 +57,21 @@ Andy tin #114–#115: "trường hợp 2: bỏ vì không có thông tin mới �
 - **Script:** `dich_chuyen.py` viết mới sau khi README được duyệt; dùng lại `LV_VID` / `LV_FR` / `dhash` của `eda0.py`.
 
 ## 4. Kết quả
-(chưa chạy, chờ APPROVED)
+**Lượt chính thức** 2026-10-31 (V0, [RUN_INFO.json](RUN_INFO.json), lượt `run-20261031t185116z-1aaae1`, script [dich_chuyen.py](dich_chuyen.py) + [config.yaml](config.yaml) viết sau khi duyệt, đúng phương pháp §3). Thử khô 30 cặp trước đó (`runs/ALN-EXP-011/dry/`): T1 414 px, 90 % ghép được — mẫu nhỏ, không dùng làm kết quả. Số: [results/tong_hop.json](results/tong_hop.json) · [results/cap_dich_chuyen.csv](results/cap_dich_chuyen.csv) · [results/hydro_t1.csv](results/hydro_t1.csv) · [results/bo_ba.csv](results/bo_ba.csv) · [results/giam_khung.json](results/giam_khung.json).
+| Tiêu chí | Kết quả | Ngưỡng | Đạt |
+|---|---|---|---|
+| T1 Hydro đối chứng | 200 cặp, 95 % ghép được, **dịch dọc trục trung vị 347 px** | 380–480 px **và** ≥ 90 % | **KHÔNG** |
+| T2 tỉ lệ ghép LineVue | 1.352 cặp: 97,4 % (anomaly 99,1 % · good 89,9 %) | ≥ 80 % | có |
+| T3 tự nhất quán | 1.068 bộ ba: **18,6 %** đạt | ≥ 80 % | **KHÔNG** |
+| T4 không bám vật đứng yên | 1,7 % cặp nghi bám | ≤ 5 % | có |
+| T5 kiểm mắt | không đưa Andy chấm (T1 đã hỏng, ảnh ở `runs/ALN-EXP-011/kiem_mat/`, ngoài git) | — | — |
+| T6 mức giảm (chỉ báo) | X = 100 %: bỏ 680 / 1.117 khung anomaly · 76 / 256 good. X = 80 %: bỏ 1.094 / 1.117 · 223 / 256 — gần như mọi khung, **không tin được** vì T1, T3 hỏng | — | — |
+- Ghép "được" (đỉnh cao) nhưng **độ dịch không cộng nhất quán** (T3 18,6 %) và **lệch mốc Hydro** (347 so 412–434 px): đỉnh tương quan cao không chứng minh độ dịch đúng.
+- `old_video_*` không có cặp nào cách ≤ 30 khung nên không vào T2–T6. T5: 20 ảnh "trùng" + 0 "không trùng" sinh ra, chỉ để tra cứu.
+- Chưa kiểm riêng phần tính T3 bằng tay (V2); kết luận không phụ thuộc T3 vì T1 đã không đạt.
 
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
-(chưa chạy)
+**KHÔNG ĐẠT** (luật §2: T1 không đạt → phương pháp hỏng). Che phần đứng yên + tương quan pha trên cả ảnh **không đo được độ dịch dọc cáp tin được**, kể cả trên Hydro. Không dùng để thu gọn khung LineVue. Hệ quả: thu gọn khung (ALN-117 / EXP-001) cần **dải cáp tìm trước** (phần LineVue của FID-003, mask SAM 3) hoặc cách khác — Andy quyết. Chạy lại với tham số khác = mã EXP mới (E4), không sửa README này.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
 - **Vì sao thử ngay, không chờ FID-003:** che phần đứng yên theo thời gian không cần tìm dải cáp. Nếu ĐẠT thì có luôn bước tiền xử lý cho khách mới. Nếu INCONCLUSIVE thì biết chắc phải chờ FID-003, và T1–T4 cho biết hỏng ở đâu.
@@ -72,5 +83,6 @@ Andy tin #114–#115: "trường hợp 2: bỏ vì không có thông tin mới �
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 DONE | 2026-10-31 | Lượt chính thức (Andy "tiếp"): **KHÔNG ĐẠT** — T1 347 px ngoài 380–480, T3 18,6 %. Script + config viết sau duyệt theo §3 |
 | v0.2 APPROVED | 2026-10-29 | **Andy duyệt** (tin #118, qua [ALN-CONS-004](../../docs/records/consultations/ALN-CONS-004_20261029_CONSULTATION_REPORT_PILOT_GROK_GPT_GROUP_EDA.md) v0.3 §4). Kế hoạch + tiêu chí T1–T6 chốt, không sửa sau |
 | v0.1 | 2026-10-29 | Kế hoạch (Andy tin #114–#115 "vì sao không thử"): thử khả thi đo dịch chuyển dọc cáp LineVue bằng che phần đứng yên + tương quan pha; đối chứng Hydro; tiêu chí T1–T6 |

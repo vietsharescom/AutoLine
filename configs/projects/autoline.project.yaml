@@ -13,3 +13,8 @@ split_hydro:                         # ALN-FID-001 v1.0 (QD 34)
   doi_chieu: {khung: 4798, khung_co_box: 2639, box: 3864, nhom: 193, cap_nhom_lop: 236, cum: 114}
   phep_chia_ung_vien: experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/results/phep_chia_ung_vien.json
   thu_muc_ra: projects/autoline/split
+taxonomy:                            # ALN-FID-007 v1.1 §3.4 — CHỈ TRỎ manifest, không chép lớp / mức
+  taxonomy_id: ALN-HYDRO-7
+  taxonomy_version: '1.0.0'
+  manifest_path: configs/taxonomy/hydro7_manifest.yaml
+  manifest_sha256: bead6ff39c9849810a562b5a73f8e60eec9873aa9c31d85a2a1be4c43512d277

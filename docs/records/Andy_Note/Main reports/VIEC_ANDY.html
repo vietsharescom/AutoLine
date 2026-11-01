@@ -1,0 +1,53 @@
+<!DOCTYPE html><meta charset=utf-8><title>Việc của Andy — AutoLine</title>
+<style>body{font:15px sans-serif;max-width:1100px;margin:20px auto;line-height:1.5;padding:0 12px}table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid #bbb;padding:5px 8px;vertical-align:top;text-align:left}th{background:#eee}.ok{color:#070;font-weight:600}.no{color:#a00;font-weight:600}
+.wait{color:#a60;font-weight:600}code{background:#f3f3f3;padding:0 3px}h2{margin-top:28px;border-bottom:2px solid #ccc}.now{background:#fff6dc}</style>
+<h1>Việc của Andy — AutoLine</h1>
+<p>Cập nhật 2026-10-31 (Claude soạn, hàng đợi #271 — xếp theo <b>bước pipeline</b>, AIMS §14.0 L8). Kế hoạch + bước đang làm: <a href="pipeline.html">pipeline.html</a>.
+Andy chỉ cần 2 trang: <b>pipeline.html</b> (kế hoạch) và <b>trang này</b> (việc của Andy). Thời gian là ước tính (V3).</p>
+
+<h2>1. Bước đang làm: bước 2 · J01 "Define class" — việc của Andy theo thứ tự</h2>
+<table><tr><th>#</th><th>Việc</th><th>Mục đích</th><th>Làm thế nào</th><th>Thời gian</th><th>Mã</th></tr>
+<tr class=now><td>1</td><td><b>Xem lại 9 câu nhầm</b> của 2 bài kiểm (broken, deposit, spaced lệch nhiều nhất)</td><td>Hiểu chỗ lệch với chuyên gia Hydro trước pilot (T10)</td>
+<td><a href="../../references/ALN-REF-011/huong_dan_phan_biet.html">hướng dẫn phân biệt</a> (mục câu nhầm) + <a href="../../references/ALN-REF-011/bang_mau.html">bảng mẫu 51 ô</a></td><td>15 phút</td><td>ALN-041</td></tr>
+<tr class=now><td>2</td><td><b>Pilot vẽ LineVue vòng 1</b>: 25 ảnh, vẽ box + lớp + mức, ghi chỗ vướng</td><td>Kiểm luật vẽ áp được trên LineVue (FID-007 T11). Không phải nhãn train, không chấm đạt / trượt</td>
+<td><a href="file:///D:/AutoLine/runs/ALN-044/pilot/huong_dan_pilot.html">hướng dẫn pilot</a> → trang vẽ. Xong: bấm "Xuất kết quả", <b>dán chữ vào chat</b> → Claude chạy <code>ra_pilot.py</code> rà ngay</td><td>45–60 phút</td><td>ALN-044</td></tr>
+<tr class=now><td>3</td><td><b>Thử bộ lớp trên CVAT thật (T8)</b> — project thử, xoá sau (QĐ 55)</td><td>Kiểm cấu hình nhãn CVAT sinh từ manifest không mất / đổi lớp, mức; validator chặn box chưa chọn mức (FID-007 T8, T12a)</td>
+<td>Terminal ở <code>D:\AutoLine</code>:<br>① <code>python scripts/cvat_t8.py tao</code><br>② mở CVAT → task "ALN-T8 task": vẽ <b>7 box, mỗi lớp 1</b>, chọn mức; vẽ thêm <b>1 box deposit để nguyên mức <code>__chua_chon__</code></b>; Save<br>
+③ <code>python scripts/cvat_t8.py kiem</code> → báo ĐẠT / KHÔNG ĐẠT<br>④ <code>python scripts/cvat_t8.py xoa --chac</code></td><td>10 phút</td><td>ALN-043</td></tr>
+<tr class=now><td>4</td><td><b>Duyệt FID-014 v0.1</b> — class card + prompt + anchor (phần "anchors, prompts" của ô J01)</td><td>Ô J01 chưa đủ nếu thiếu phần này</td><td><b>Trước:</b> gửi §1 của <a href="../../consultations/ALN-CONS-023_20261031_CONSULTATION_REQUEST_KHAI_BAO_LOP_ZEROSHOT.md">phiếu tư vấn ALN-CONS-023</a> cho GPT · Grok · Copilot, dán trả lời vào chat → Claude tổng hợp, sửa FID-014. <b>Sau:</b> duyệt <a href="../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md">FID-014</a> §6</td><td>gửi 10 phút</td><td>ALN-055</td></tr>
+<tr><td>5</td><td><b>Pilot vòng 2 (lặp)</b>: 10 ảnh đã xáo, không xem lại vòng 1</td><td>Đo nhất quán của chính Andy (QĐ 37)</td>
+<td><a href="file:///D:/AutoLine/runs/ALN-044/pilot/ve_vong2.html">trang vẽ vòng 2</a> — <b>sau vòng 1 ít nhất 1 ngày</b>; dán bản xuất vào chat</td><td>15–20 phút</td><td>ALN-044</td></tr>
+</table>
+<p>Xong 1–5 + Claude rà, sửa luật vẽ → <b>FID-007 DONE</b> (khoá bộ lớp) → sang bước 3. Trong lúc này <b>không mở ảnh video <code>new_inspection_09</code>, <code>new_inspection_14</code></b> (gold dự kiến, giữ cho lượt vẽ mù). Không dùng GPT / model khi vẽ.
+Đã xong ở bước 2: bài kiểm 20 box lần 1 + 2 (<a href="../../references/ALN-REF-011/bai_kiem.html">bài 1</a> · <a href="../../references/ALN-REF-011/bai_kiem_2.html">bài 2</a>: lớp 11 / 20 mỗi bài, mức 4 / 11 → 8 / 11).</p>
+
+<h2>2. Phiếu quyết định — xếp theo bước (trả lời theo mã, vd "Q6 ok · Q19 duyệt")</h2>
+<table><tr><th>Bước</th><th>Mã</th><th>Câu hỏi</th><th>Khuyến nghị Claude</th><th>Mở khoá</th></tr>
+<tr><td>2</td><td>Q3</td><td>Bent ↔ spaced khi S1 + số đo không phân xử được (vết C1:036_00)</td><td>Ghi "không chắc lớp" (D1), không đoán</td><td>ALN-041</td></tr>
+<tr><td>2</td><td>Q6</td><td>Duyệt FID-014 v0.1 (5 câu §6)</td><td>Duyệt theo khuyến nghị</td><td>ALN-055 → ALN-056</td></tr>
+<tr><td>3</td><td>Q19</td><td>Duyệt README ALN-EXP-015 (dải cáp LineVue Qwen → SAM 3, ngưỡng M1–M5, Andy chấm 30 ảnh)</td><td>Duyệt</td><td>ALN-038</td></tr>
+<tr><td>5</td><td>Q1</td><td>Duyệt FID-001 v1.3 (<code>fold_view</code> + kiểm pixel; phép chia đã khoá không đổi)</td><td>Duyệt</td><td>ALN-025 → ALN-042</td></tr>
+<tr><td>5, 8</td><td>Q2</td><td>Câu 15–25 FID-005 §6</td><td>Duyệt theo khuyến nghị từng câu</td><td>FID-005 DONE</td></tr>
+<tr><td>6</td><td>Q7</td><td>EXP-014 thử Stage 0 ~50 ảnh (ô J19). GPT = gửi ảnh LineVue ra ngoài</td><td>Có; Qwen 2B trước, GPT chỉ khi Andy xác nhận riêng</td><td>ALN-057</td></tr>
+<tr><td>6</td><td>Q12</td><td>Sửa nạp Qwen 4B (INVALID RUN, ô J20)</td><td>Hoãn; dùng 2B</td><td>ALN-050</td></tr>
+<tr><td>8</td><td>Q8</td><td>Nhánh NO của "Good enough?" (ô J07): ACC-04 ↔ SRS-CS-006</td><td>Giữ QĐ 19, sửa ACC-04</td><td>ALN-115</td></tr>
+<tr><td>8</td><td>Q9</td><td>Cổng vòng đầu chưa thể ra YES chính thức</td><td>Vòng đầu PROVISIONAL</td><td>ALN-116</td></tr>
+<tr><td>—</td><td>Q11b</td><td>SRS-CS-010 còn "sau tách holdout" + cột trạng thái SRS (phần còn lại của ALN-118)</td><td>Sửa (SRS phiên bản mới)</td><td>ALN-118</td></tr>
+<tr><td>—</td><td>Q14</td><td>2 Word RPT-007 v1.2, v1.3 bị xoá trên đĩa</td><td>Khôi phục từ git</td><td>—</td></tr>
+<tr><td>—</td><td>Q15</td><td>CA-013: commit <code>4d8a700</code> do Andy làm / đã duyệt?</td><td>—</td><td>CA-013</td></tr>
+<tr><td>—</td><td>Q16</td><td>Gỡ 1 trong 2 bản OpenCV</td><td>Gỡ <code>opencv-python</code> 5.0, giữ headless 4.10</td><td>—</td></tr>
+<tr><td>—</td><td>Q17</td><td>Commit thay đổi phiên 2026-10-31; push</td><td>Commit; push khi Andy muốn</td><td>—</td></tr>
+<tr><td>—</td><td>Q18</td><td>Việc chờ cũ ALN-110 · 111 · 112 · 113</td><td>Xem pipeline.html</td><td>—</td></tr>
+</table>
+<p style="color:#666">Đã trả lời (QĐ 54, 55): Q4 trang web cho pilot · Q5 Claude rà · Q10 thứ tự theo bước (thay bằng QĐ 54) · Q11 phần kiến trúc + CLAUDE.md · Q13 AIMS v2.15 APPROVED · T8 làm theo (a).</p>
+
+<h2>3. Chưa làm được — và ở bước nào</h2>
+<table><tr><th>Bước</th><th>Việc</th><th>Vì sao chưa</th><th>Mã</th></tr>
+<tr><td>3</td><td>Andy chấm 30 ảnh mask dải cáp (EXP-015 M2)</td><td>Chờ Q19 + Claude code <code>dai_cap.py</code></td><td>ALN-038</td></tr>
+<tr><td>3</td><td>Duyệt mẫu chuẩn hoá ảnh Hydro</td><td>Chưa code FID-003</td><td>ALN-036</td></tr>
+<tr><td>5</td><td><b>Vẽ gold LineVue lượt 1 (vẽ mù, đo mốc giờ)</b> rồi lượt 2</td><td>Chưa có FID-002; chưa thu gọn khung (bước 4); bộ lớp chưa khoá (bước 2)</td><td>ALN-030, 031</td></tr>
+<tr><td>6</td><td>Xem nháp VLM bằng mắt (~50 ảnh, ô J19)</td><td>Chờ duyệt FID-014 + Q7 → EXP-014</td><td>ALN-057</td></tr>
+<tr><td>9</td><td>Sửa nháp trong CVAT (Stage 1), đo giờ người</td><td>Chưa có Stage 0 chính thức</td><td>ALN-060, 070</td></tr>
+<tr><td>—</td><td>Vẽ toàn bộ 2.241 ảnh LineVue</td><td><b>Không có trong kế hoạch, Claude không khuyến nghị</b> (~75 % khung liền kề gần trùng; mục tiêu là giảm công vẽ)</td><td>—</td></tr>
+</table>

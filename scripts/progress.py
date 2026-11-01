@@ -72,7 +72,28 @@ def read_doc(path, kind):
             first = next((l for l in s5.splitlines()[1:] if l.strip() and not l.startswith("|---")), "")
             d["summary"] = _clean(first) if first else _clean(res or "")
         d["stale_s0"] = d["status"] == "DONE" and bool(res) and bool(STALE_RE.search(res))
+        s5 = _section(text + "\n## 9.", 5)
+        m5 = KQ_RE.search(next((l for l in s5.splitlines()[1:] if l.strip()), ""))
+        d["ket_qua"] = m5.group(0) if m5 else ""
+    else:
+        hl = re.search(r"(v[\d.]+) DONE vẫn hiệu lực", lines[1]) if len(lines) > 1 else None
+        d["done_hieu_luc"] = hl.group(1) if hl else ""
+        lam = next((l for l in lines[2:10] if "Làm ở:" in l), "")
+        d["code_files"] = [f for p in re.findall(r"`([^`]+)`", lam.split("Làm ở:", 1)[1] if lam else "")
+                           for f in _expand(p) if "/" in f and not f.endswith("/")]   # bỏ chữ trong `…` không phải tệp (vd `taxonomy`)
     return d
+
+
+KQ_RE = re.compile(r"KHÔNG ĐẠT|INCONCLUSIVE|Chưa ĐẠT|ĐẠT")
+BRACE = re.compile(r"\{([^{}]+)\}")
+
+
+def _expand(p):
+    """`src/{a,b}.py` -> [src/a.py, src/b.py]."""
+    m = BRACE.search(p)
+    if not m:
+        return [p]
+    return [x for v in m.group(1).split(",") for x in _expand(p[:m.start()] + v.strip() + p[m.end():])]
 
 
 def collect():
@@ -101,7 +122,197 @@ def problems(docs, pmap):
         out += [f"ke_hoach {k.get('id')}: {c} không có tệp" for c in k.get("lien_quan", []) if c not in docs]
         if k.get("trang_thai") != "xong" and not (k.get("ai") and k.get("tiep_theo")):
             out.append(f"ke_hoach {k.get('id')}: việc chưa xong phải có `ai` + `tiep_theo`")
-    return out + epic_problems(pmap) + order_problems(pmap)
+    return out + epic_problems(pmap) + order_problems(pmap) + qt_problems(docs, pmap)
+
+
+# ---- QUY TRINH TUNG BUOC (Andy 2026-10-31): buoc -> FID (viet / duyet / code / nghiem thu) -> EXP (chay / ket qua) -> buoc ke ----
+QT_STATE = {"xong": ("✅", "XONG", "ok"), "dang": ("▶", "một phần", "mot_phan"), "chua": ("…", "chưa", "chua")}
+
+
+def qt_problems(docs, pmap):
+    qt = pmap.get("quy_trinh")
+    if not qt:
+        return []
+    used = {c for s in qt for c in s.get("fid", []) + s.get("exp", [])}
+    out = [f"{c}: chưa có trong quy_trinh (pipeline_map.yaml)" for c in sorted(docs) if c not in used]
+    dl = pmap.get("dang_lam") or {}
+    if dl and dl.get("buoc") not in {s["so"] for s in qt}:
+        out.append(f"dang_lam: bước {dl.get('buoc')} không có trong quy_trinh")
+    jo = [o["id"] for sl in pmap.get("james_luu_do", []) for o in sl.get("o", [])]
+    if jo:
+        jd = {j for s in qt for j in s.get("j", [])}
+        out += [f"lưu đồ James: ô {j} chưa gắn bước nào trong quy_trinh" for j in jo if j not in jd]
+        out += [f"quy_trinh: ô {j} không có trong james_luu_do" for j in sorted(jd - set(jo))]
+    return out
+
+
+def build_james_html(docs, pmap, root=None):
+    """Luu do goc James danh so J01…: moi o -> buoc cua minh + trang thai buoc (mau)."""
+    e = html.escape
+    sl = pmap.get("james_luu_do") or []
+    if not sl:
+        return ""
+    steps = quy_trinh(docs, pmap, root)
+    by_j = {}
+    for s in steps:
+        for j in s.get("j", []):
+            by_j.setdefault(j, []).append(s)
+    out = ['<h3 style="margin:14px 0 6px">Lưu đồ gốc James — đánh số từng ô (J01…)</h3><div class="flow">']
+    for x in sl:
+        boxes = []
+        for o in x.get("o", []):
+            ss = by_j.get(o["id"], [])
+            st = "xong" if ss and all(s["trang_thai"] == "xong" for s in ss) else ("dang" if any(s["trang_thai"] != "chua" for s in ss) else "chua")
+            buoc = " · ".join(f"→ bước {s['so']}" for s in ss) or "→ chưa gắn bước"
+            boxes.append(f'<div class="fbox flow-{st}"><b>{e(o["id"])} · {e(o["ten"])}</b>'
+                         f'<span class="st">{e(o.get("mo_ta", ""))}</span><div class="nhanh">{e(buoc)}</div></div>')
+        out.append(f'<div class="lane"><h3>{e(x["slide"])}</h3><div class="boxes">{"".join(boxes)}</div></div>')
+    out.append('<div class="counts">Mỗi ô = một ô trên slide gốc James (docs/records/source/20261009_james_slides/), đánh số J01… theo thứ tự đọc. '
+               'Màu = trạng thái bước của mình gắn với ô đó. Bước không có ô J = bước THÊM.</div></div>')
+    return "".join(out)
+
+
+def _fid_cell(c, docs, root, over, names=None):
+    names = names or {}
+    d = docs.get(c)
+    if d is None:
+        return {"ma": c, "ten": names.get(c, ""), "viet": False, "duyet": "chưa viết", "code": (0, 0), "nghiem_thu": False}
+    files = over.get(c) or d.get("code_files", [])
+    st = d.get("status", "?")
+    duyet = {"DONE": "đã duyệt", "APPROVED": "đã duyệt", "DRAFT": "chờ duyệt"}.get(st, st)
+    cu = d.get("done_hieu_luc", "")
+    if cu:
+        duyet = f"bản mới chờ duyệt ({cu} DONE hiệu lực)"
+    return {"ma": c, "ten": d.get("title", ""), "viet": True, "version": d.get("version", "?"), "status": st, "duyet": duyet,
+            "code": (sum((Path(root) / f).exists() for f in files), len(files)), "nghiem_thu": st == "DONE" or bool(cu)}
+
+
+def _exp_cell(c, docs, names=None):
+    d = docs.get(c)
+    if d is None:
+        return {"ma": c, "ten": (names or {}).get(c, ""), "viet": False, "status": "", "chay": False, "ket_qua": ""}
+    st = d.get("status", "?")
+    return {"ma": c, "ten": d.get("title", ""), "viet": True, "version": d.get("version", "?"), "status": st,
+            "chay": st == "DONE", "ket_qua": d.get("ket_qua", "") if st == "DONE" else ""}
+
+
+def quy_trinh(docs, pmap, root=None):
+    """Moi buoc -> o FID / EXP tinh tu ho so. XONG = moi FID DONE + moi EXP DONE (hoac xong_tay co bang chung)."""
+    root = root or ROOT
+    over = pmap.get("code_tep") or {}
+    out = []
+    for s in pmap.get("quy_trinh", []):
+        names = pmap.get("ten_chua_viet") or {}
+        f = [_fid_cell(c, docs, root, over, names) for c in s.get("fid", [])]
+        x = [_exp_cell(c, docs, names) for c in s.get("exp", [])]
+        if s.get("xong_tay") or ((f or x) and all(i["nghiem_thu"] for i in f) and all(i["chay"] for i in x)):
+            tt = "xong"
+        elif any(i["viet"] for i in f + x):
+            tt = "dang"
+        else:
+            tt = "chua"
+        out.append({**s, "fid": f, "exp": x, "trang_thai": tt})
+    return out
+
+
+FLOW_CSS = (".flow{display:grid;gap:10px;margin:12px 0 18px}.lane{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel)}"
+            ".lane h3{margin:0 0 6px;font-size:.8rem;color:var(--muted);font-weight:600}.boxes{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}"
+            ".fbox{border-radius:8px;padding:6px 9px;min-width:120px;max-width:190px;font-size:.78rem;border:1px solid var(--line)}"
+            ".fbox b{display:block}.fbox .st{font-size:.7rem}.flow-ok{background:var(--ok-bg)}.flow-dang{background:var(--part-bg)}"
+            ".flow-chua{background:var(--no-bg)}.flow-cur{outline:3px solid var(--accent)}.arr{align-self:center;color:var(--muted)}"
+            ".them{border-style:dashed}.nhanh{font-size:.7rem;color:var(--muted);margin-top:4px}")
+
+
+def build_flow_html(docs, pmap, root=None):
+    """Luu do pipeline: lan (slide James / chuan bi) -> o buoc, mau theo trang thai, o dang lam vien dam."""
+    e = html.escape
+    steps = quy_trinh(docs, pmap, root)
+    if not steps:
+        return ""
+    cur = (pmap.get("dang_lam") or {}).get("buoc")
+    lanes = []
+    for s in steps:
+        if not lanes or lanes[-1][0] != s.get("lan", ""):
+            lanes.append((s.get("lan", ""), []))
+        lanes[-1][1].append(s)
+    out = [f"<style>{FLOW_CSS}</style><div class=\"flow\">"]
+    for lan, ss in lanes:
+        boxes = []
+        for s in ss:
+            k = QT_STATE[s["trang_thai"]]
+            cls = f'fbox flow-{s["trang_thai"]}' + (" flow-cur" if s["so"] == cur else "") + (" them" if str(s.get("james", "")).startswith("thêm") else "")
+            nh = f'<div class="nhanh">{e(str(s["nhanh"]))}</div>' if s.get("nhanh") else ""
+            jt = " ".join(s.get("j", [])) or "THÊM"
+            boxes.append(f'<div class="{cls}"><b>{e(str(s["so"]))}. {e(str(s.get("ngan") or s["ten"]))}</b><span class="code">{e(jt)}</span><br>'
+                         f'<span class="st">{k[0]} {k[1]} · {e(str(s.get("epic", "")))} · {e(str(s.get("james", "")))[:40]}</span>{nh}</div>')
+        out.append(f'<div class="lane"><h3>{e(lan)}</h3><div class="boxes">{"<span class=arr>→</span>".join(boxes)}</div></div>')
+    out.append('<div class="counts">Viền đứt = bước thêm ngoài slide James (có nguồn QĐ) · viền đậm = đang làm · '
+               'xanh XONG · vàng một phần · đỏ chưa</div></div>')
+    return "".join(out)
+
+
+def _yn(ok, yes, no, part=False):
+    cls = "ok" if ok else ("mot_phan" if part else "chua")
+    return f'<span class="pill {cls}">{html.escape(yes if ok else no)}</span>'
+
+
+def build_quy_trinh_html(docs, pmap, root=None):
+    e = html.escape
+    steps = quy_trinh(docs, pmap, root)
+    if not steps:
+        return ""
+    dl = pmap.get("dang_lam") or {}
+    items = {}
+    if BL.SRC.exists():
+        try:
+            items = BL.compute(BL.load(), docs, root or ROOT)
+        except Exception:                          # trang van sinh duoc khi backlog loi; loi backlog bao o BL.problems
+            items = {}
+    parts = ['<section><h2>▶ Quy trình từng bước — bám 3 slide James</h2><div class="counts">Mỗi bước: FID (đã viết? đã duyệt? '
+             'có tệp code? nghiệm thu DONE?) → thí nghiệm (đã chạy? ĐẠT?) → xong mới sang bước kế. Máy tính từ hồ sơ, không sửa tay. '
+             'Quy trình: ALN-REF-012 · QĐ 54 · báo cáo ALN-RPT-008.</div>', build_flow_html(docs, pmap, root), build_james_html(docs, pmap, root)]
+    if dl:
+        parts.append(f'<div class="tbl"><table><tbody><tr class="mot_phan"><td class="step">ĐANG LÀM</td><td>'
+                     f'<b>Bước {e(str(dl.get("buoc")))}</b> · <span class="code">{e(str(dl.get("ma", "")))}</span> · {e(str(dl.get("viec", "")))}'
+                     f'<p class="exp"><b>Còn thiếu:</b> {e(str(dl.get("thieu", "—")))}</p>'
+                     f'<p class="exp"><b>Sẽ làm:</b> {e(str(dl.get("se_lam", "—")))}</p></td></tr></tbody></table></div>')
+    parts.append('<div class="tbl"><table><thead><tr><th>Bước</th><th>James</th><th>Trạng thái</th><th>FID: viết · duyệt · code · nghiệm thu</th>'
+                 '<th>Thí nghiệm: chạy · kết quả</th><th>Việc backlog</th></tr></thead><tbody>')
+    for s in steps:
+        k = QT_STATE[s["trang_thai"]]
+        cur = ' style="outline:2px solid var(--accent)"' if dl.get("buoc") == s["so"] else ""
+        fr = []
+        for f in s["fid"]:
+            if not f["viet"]:
+                fr.append(f'<p class="exp"><span class="code">{e(f["ma"])}</span> {_yn(False, "", "chưa viết")}'
+                          f'<br><span class="st">{e(f["ten"])}</span></p>')
+                continue
+            n, m = f["code"]
+            code = _yn(m > 0 and n == m, f"code {n}/{m}", f"code {n}/{m}" if m else "code —", part=0 < n < m)
+            fr.append(f'<p class="exp"><span class="code">{e(f["ma"])}</span> <span class="st">{e(f["version"])} {e(f["status"])}</span> '
+                      f'{_yn(True, "viết", "")} {_yn(f["duyet"] == "đã duyệt", "duyệt", f["duyet"])} {code} '
+                      f'{_yn(f["nghiem_thu"], "nghiệm thu", "chưa nghiệm thu")}<br><span class="st">{e(f["ten"])}</span></p>')
+        xr = []
+        for x in s["exp"]:
+            if not x["viet"]:
+                xr.append(f'<p class="exp"><span class="code">{e(x["ma"])}</span> {_yn(False, "", "chưa viết")}'
+                          f'<br><span class="st">{e(x["ten"])}</span></p>')
+                continue
+            kq = x["ket_qua"]
+            res = (_yn(kq == "ĐẠT", kq, kq or "?", part=kq in ("INCONCLUSIVE", "Chưa ĐẠT")) if x["chay"]
+                   else _yn(False, "", "chưa chạy" + (" · chờ duyệt README" if x["status"] == "DRAFT" else ""), part=x["status"] == "APPROVED"))
+            xr.append(f'<p class="exp"><span class="code">{e(x["ma"])}</span> <span class="st">{e(x["version"])} {e(x["status"])}</span> {res}'
+                      f'<br><span class="st">{e(x["ten"])}</span></p>')
+        if s.get("xong_tay"):
+            xr.append(f'<p class="exp">{_yn(True, "có bằng chứng", "")} {e(str(s["xong_tay"]))}</p>')
+        vc = "<br>".join(f'<span class="code">{e(v)}</span> <span class="st">{e(items.get(v, {}).get("st", "?"))}</span>'
+                         for v in s.get("viec", [])) or "—"
+        cg = f'<br><span class="st">Cổng sang bước kế: {e(str(s["cong"]))}</span>' if s.get("cong") else ""
+        parts.append(f'<tr class="{k[2]}"{cur}><td class="step">{e(str(s["so"]))}. {e(s["ten"])}<br><span class="st">{e(str(s.get("epic", "")))}</span>{cg}</td>'
+                     f'<td class="note"><span class="code">{e(" ".join(s.get("j", [])) or "THÊM")}</span><br>{e(str(s.get("james", "")))}</td><td><span class="pill {k[2]}">{k[0]} {k[1]}</span></td>'
+                     f'<td>{"".join(fr) or "—"}</td><td>{"".join(xr) or "—"}</td><td>{vc}</td></tr>')
+    parts.append("</tbody></table></div></section>")
+    return "".join(parts)
 
 
 CODE_RE = re.compile(r"^(FID|EXP)-\d{3}$")
@@ -308,9 +519,20 @@ def build_html(docs, pmap):
              f'<div class="tile"><b>{c["exp_done"]}</b><span>thí nghiệm DONE</span></div>'
              f'<div class="tile"><b>{c["exp_appr"]}</b><span>đang chạy (APPROVED)</span></div>'
              f'<div class="tile"><b>{c["exp_draft"]}</b><span>DRAFT chưa chạy</span></div></div>']
-    if BL.SRC.exists():
+    parts.append(build_quy_trinh_html(docs, pmap))
+    if BL.SRC.exists():                            # QĐ 55: bảng cũ (cổng epic, kế hoạch A / N / F0, bước cũ) bỏ khỏi trang — còn ở RPT-001 / RPT-004
         parts.append(BL.build_html(BL.load(), docs))
-        parts.append('<details><summary><b>Chi tiết cũ — cổng Phase → Epic, kế hoạch A / N / F0, bước pipeline</b> (giữ để tra cứu trong lúc chuyển sang backlog; mã cũ ↔ mới: ALN-RPT-006 §4)</summary><div style="display:grid;gap:28px;margin-top:16px">')
+    if not BL.SRC.exists():
+        parts += _old_sections(docs, pmap)
+    parts.append('<footer>Nguồn: configs/pipeline_map.yaml (quy_trinh, james_luu_do, dang_lam) + configs/backlog.yaml + README từng EXP / FID '
+                 '(phiên bản, trạng thái, số chính). Không sửa trang này bằng tay — chạy lại scripts/progress.py. Bảng cũ: ALN-RPT-001 / RPT-004.</footer></div>')
+    return "\n".join(parts) + "\n"
+
+
+def _old_sections(docs, pmap):
+    """Bang cu (du an chua co backlog — khuon moi): cong Phase -> Epic, ke hoach, buoc tang."""
+    e = html.escape
+    parts = []
     if pmap.get("phases"):
         st = epic_status(pmap, docs)
         n_ep = sum(len(p["epics"]) for p in st)
@@ -361,11 +583,7 @@ def build_html(docs, pmap):
             parts.append(f'<tr class="{k}"><td class="step">{e(b["ten"])}</td><td><span class="pill {k}">{STATE[k][0]} {e(STATE[k][1])}'
                          f'</span></td><td>{fid}</td><td>{exps}</td><td class="note">{e(b["thieu"])}</td></tr>')
         parts.append("</tbody></table></div></section>")
-    if BL.SRC.exists():
-        parts.append('</div></details>')
-    parts.append('<footer>Nguồn: configs/backlog.yaml (kế hoạch, nguồn duy nhất) + configs/pipeline_map.yaml (chi tiết cũ) + README từng EXP / FID (phiên bản, trạng thái, '
-                 'số chính). Không sửa trang này bằng tay — chạy lại scripts/progress.py.</footer></div>')
-    return "\n".join(parts) + "\n"
+    return parts
 
 
 def splice(readme_text, block, name="RPT-001"):
@@ -388,17 +606,16 @@ def sync_block(readme, block, name, check):
 
 
 def run(check=False):
-    if RPT is None:
-        return ["không tìm thấy thư mục ALN-RPT-001_*"]
-    if RPT4 is None:
-        return ["không tìm thấy thư mục ALN-RPT-004_*"]
+    """RPT-001 / RPT-004 la tuy chon: du an moi tu khuon ISO chua co thi chi sinh pipeline.html (AIMS §14.5, ALN-018)."""
     pmap = yaml.safe_load(MAP.read_text(encoding="utf-8"))
     docs = collect()
     errs = problems(docs, pmap)
     if BL.SRC.exists():
         errs += BL.problems(BL.load(), docs)
-    errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
-    errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
+    if RPT is not None:
+        errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
+    if RPT4 is not None:
+        errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
     page = build_html(docs, pmap)
     hp = HTML_OUT
     hp.parent.mkdir(parents=True, exist_ok=True)

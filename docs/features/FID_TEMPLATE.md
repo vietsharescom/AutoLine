@@ -1,6 +1,6 @@
 # ALN-FID-NNN — <Tên việc ngắn>
 ID: ALN-FID-NNN | Version: v0.1 | Status: DRAFT | Date: YYYY-MM-DD
-Truy vết: SRS-…, SRS-…
+Truy vết: SRS-…, SRS-… | Bước pipeline: N (configs/pipeline_map.yaml `quy_trinh`; một FID một bước — AIMS §14.0 L3)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/autoline/` (module / tệp)
 Dự án: AutoLine (project_id: autoline)
 

@@ -37,48 +37,51 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 ### Phase → Epic → Cổng (hiện trạng)
 | Phase | Epic | Cổng | | Bằng chứng |
 |---|---|---|---|---|
-| **P0** Chuẩn bị — nền ISO + kho dữ liệu — ✅ QUA | **E0** Nền tảng + nhận bàn giao (4 / 4 ✅) | SRS APPROVED (PA-001) | ✅ | docs/iso/SRS.md |
+| **P0** Chuẩn bị — nền ISO + kho dữ liệu — ✅ QUA | **E0** Nền ISO + nhận bàn giao (4 / 4 ✅) | SRS APPROVED (PA-001) | ✅ | docs/iso/SRS.md |
 |  |  | AIMS_MANUAL APPROVED | ✅ | docs/iso/AIMS_MANUAL.md |
 |  |  | SOFTWARE_ARCHITECTURE APPROVED | ✅ | docs/iso/SOFTWARE_ARCHITECTURE.md |
 |  |  | A1 xong (commit đầu + kế hoạch YAML) | ✅ | ke_hoach A1: xong |
-|  | **E1** Kho dữ liệu + độc lập khỏi LVL (4 / 4 ✅) | Hydro + LineVue nhập, có thẻ + manifest (data_sources.yaml) | ✅ | configs/data_sources.yaml |
+|  | **E1** Dữ liệu + EDA (bước 0–1, thêm) (6 / 6 ✅) | Hydro + LineVue nhập, có thẻ + manifest (data_sources.yaml) | ✅ | configs/data_sources.yaml |
 |  |  | bảng kho tự cập nhật (data_table.py) có test canary | ✅ | tests/test_data_table.py |
 |  |  | G7: 0 đường dẫn chạy sang dự án chỉ đọc (test, kiến trúc luật 4) | ✅ | tests/test_no_runtime_lvl.py |
 |  |  | A2 xong (nguồn bắt buộc đã nhập; nguồn ngoài = tuỳ chọn) | ✅ | ke_hoach A2: xong |
-| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Thước đo + gold (đường găng) (3 / 9) | EXP-000 EDA-0 DONE (CPU, 0 USD, 0 giờ Andy: video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue) | ✅ | EXP-000 v1.0 DONE |
-|  |  | EXP-010 EDA theo nhóm vết Hydro (S1–S7) + cụm / đoạn good LineVue DONE (CPU — đầu vào FID-001 / EXP-001, ALN-CONS-004) | ✅ | EXP-010 v1.3 DONE |
-|  |  | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE — Andy duyệt ngưỡng) | ❌ | FID-000 v0.6 APPROVED |
-|  |  | FID-001 chia gold Hydro DONE (nhóm không cắt, gán theo 114 cụm chung khung · 5-fold theo cụm trên cả 193 nhóm, không holdout Hydro (QĐ 25) · 2 kiểm rò) | ❌ | FID-001 v1.3 DRAFT |
-|  |  | phép chia 5-fold Hydro khoá (tệp khoá sha256; không holdout Hydro — QĐ 25) | ✅ | projects/autoline/split/split_hydro_lock.json |
-|  |  | EXP-001 thu gọn khung LineVue DONE (phủ 100 % clip anomaly, giảm khung ≥ 50 % — giảm công vẽ; Hydro train đủ khung, cân theo nhóm — QĐ 22 B1) | ❌ | EXP-001 chưa có tệp |
+|  |  | EXP-000 EDA-0 DONE (Hydro + LineVue) | ✅ | EXP-000 v1.0 DONE |
+|  |  | EXP-010 EDA theo nhóm vết Hydro + cụm / đoạn good LineVue DONE | ✅ | EXP-010 v1.3 DONE |
+| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Define class — type · anchors · prompts (bước 2 · slide 1 bước 1) (0 / 2) | FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067) | ❌ | FID-007 v1.1 APPROVED |
+|  |  | FID-014 khai báo lớp: class card + anchor + prompt DONE | ❌ | FID-014 v0.1 DRAFT |
+|  | **E3** Chuẩn bị ảnh — chuẩn hoá + thu gọn khung (bước 3–4, thêm) (0 / 3) | FID-003 chuẩn hoá ảnh DONE (tách vùng cáp + bỏ thước, dải xanh, không mất lỗi) | ❌ | FID-003 v1.2 APPROVED |
+|  |  | EXP-015 dải cáp LineVue DONE (mask Qwen → SAM 3, QĐ 53) | ❌ | EXP-015 v0.1 DRAFT |
+|  |  | EXP-001 thu gọn khung LineVue DONE (phủ 100 % clip anomaly, giảm khung ≥ 50 % — QĐ 22 B1) | ❌ | EXP-001 chưa có tệp |
+|  | **E4** Gold + thước đo (bước 5 · slide 1 bước 2) (1 / 9) | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE) | ❌ | FID-000 v0.6 APPROVED |
+|  |  | FID-001 chia gold Hydro DONE (5-fold theo cụm, không holdout Hydro — QĐ 25) | ❌ | FID-001 v1.3 DRAFT |
+|  |  | phép chia 5-fold Hydro khoá (tệp khoá sha256) | ✅ | projects/autoline/split/split_hydro_lock.json |
 |  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 chưa có tệp |
 |  |  | holdout + bộ kiểm LineVue khoá (tệp khoá sha256) | ❌ | projects/autoline/gold/holdout_linevue_lock.json |
 |  |  | mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù) | ❌ | projects/autoline/reports/moc_gio_ve_tay.json |
-|  | **E3** Chuẩn hoá ảnh + thu gọn khung (code) (0 / 1) | FID-003 chuẩn hoá ảnh: tách vùng cáp + bỏ thước, dải xanh, không mất lỗi DONE (S1–S5 + thu gọn khung sang FID riêng — QĐ 41) | ❌ | FID-003 v1.2 APPROVED |
-|  | **E4** Code nền + bộ lớp (chép LVL theo nhu cầu, danh mục PL-A) (0 / 4) | FID-005 đợt 3a DONE (5 mục / tệp, grep tên cũ = 0, run_exp không ghi đè) | ❌ | FID-005 v1.3 APPROVED |
-|  |  | FID-006 đợt 3b DONE (khoá gold + split_audit) | ❌ | FID-006 v1.0 APPROVED |
-|  |  | FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067) | ❌ | FID-007 v1.1 APPROVED |
-|  |  | A3 + A4 xong | ❌ | ke_hoach A4: sau |
-|  | **E5** Cold start / Stage 0 + lớp mới (0 / 5) | FID-008 Stage 0 DONE (chạy thật V0 — BH-P1) | ❌ | FID-008 chưa có tệp |
-|  |  | EXP-003 benchmark Qwen DONE (giây / ảnh, VRAM — GPU rảnh khi Andy vẽ) | ❌ | EXP-003 v1.0 APPROVED |
-|  |  | EXP-004 lát mỏng: baseline A + zero-shot + model chỉ train Hydro (QĐ 22 B4) + cổng Good enough? trên gold LineVue DONE (30–50 ảnh bộ kiểm đầu) | ❌ | EXP-004 chưa có tệp |
-|  |  | EXP-009 lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) DONE — slide 1 | ❌ | EXP-009 chưa có tệp |
+|  |  | FID-005 code chấm + manifest DONE (đã nối) | ❌ | FID-005 v1.3 APPROVED |
+|  |  | FID-006 khoá gold + cổng train DONE | ❌ | FID-006 v1.0 APPROVED |
+|  |  | FID-013 bộ chặn rò DONE (nối điểm vào) | ❌ | FID-013 v1.1 APPROVED |
+|  | **E5** Stage 0 — VLM → SAM 3 → Good enough? (bước 6–8 · slide 1 bước 3–5 · slide 3 mục 1–2) (0 / 6) | EXP-003 benchmark Qwen DONE (slide 3 mục 2) | ❌ | EXP-003 v1.0 APPROVED |
+|  |  | EXP-014 thử Stage 0 sớm ~50 ảnh, xem bằng mắt DONE (slide 3 mục 1) | ❌ | EXP-014 chưa có tệp |
+|  |  | FID-008 Stage 0 DONE (VLM → SAM 3 → OBB chạy thật V0) | ❌ | FID-008 chưa có tệp |
+|  |  | EXP-004 lát mỏng: zero-shot + model chỉ Hydro + cổng Good enough? trên gold LineVue DONE | ❌ | EXP-004 chưa có tệp |
+|  |  | EXP-009 lớp mới (giấu 1 lớp) DONE — slide 1 | ❌ | EXP-009 chưa có tệp |
 |  |  | ACC-04 (a) cổng đúng nhánh + (b) báo chất lượng nháp theo lớp — Andy đọc kết luận | ❌ | chờ người xác nhận |
-| **P2** Stage 1 — lô ảnh, nháp, người sửa CVAT, phân xử nguồn nháp — ⏳ chưa qua | **E6** Stage 1 — lô + CVAT riêng (0 / 3) | FID-009 Stage 1 DONE (CVAT riêng QĐ 13) | ❌ | FID-009 chưa có tệp |
+| **P2** Stage 1 — lô ảnh, nháp, người sửa CVAT, phân xử nguồn nháp — ⏳ chưa qua | **E6** Stage 1 — lô + CVAT + phân xử nguồn nháp (bước 9 · slide 2 trên) (0 / 5) | FID-009 Stage 1 DONE (CVAT riêng QĐ 13) | ❌ | FID-009 chưa có tệp |
 |  |  | EXP-005 cả ảnh vs ô dải cáp DONE (S1-008) | ❌ | EXP-005 chưa có tệp |
 |  |  | ≥ 1 lô chạy thật, nhãn đã sửa lưu (S1-001) | ❌ | projects/autoline/state/stage1_lo_001.json |
-|  | **E7** Phân xử nguồn nháp (0 / 2) | FID-010 phân xử + mốc giờ DONE (đo thêm: box xoá / vẽ thêm, % ảnh không nháp hữu ích, VRAM, chi phí API) | ❌ | FID-010 chưa có tệp |
+|  |  | FID-010 phân xử + mốc giờ DONE | ❌ | FID-010 chưa có tệp |
 |  |  | EXP-006 vẽ tay / A / C DONE (giờ −20 %, không giảm recall — S1-004) | ❌ | EXP-006 chưa có tệp |
-| **P3** Stage 2 — kho gộp + model nền + model dự án, retrain, giữ khi tốt hơn trên gold — ⏳ chưa qua | **E8** Stage 2 + kho gộp + model nền (0 / 5) | FID-004 kho gộp có phiên bản DONE (QĐ 4 / 19) | ❌ | FID-004 chưa có tệp |
+| **P3** Stage 2 — kho gộp + model nền + model dự án, retrain, giữ khi tốt hơn trên gold — ⏳ chưa qua | **E7** Stage 2 + kho gộp + model nền (bước 10 · slide 2 dưới) (0 / 5) | FID-004 kho gộp có phiên bản DONE (QĐ 4 / 19) | ❌ | FID-004 chưa có tệp |
 |  |  | EXP-002 cỡ ảnh 48 vs 75 px DONE (cần model đã train) | ❌ | EXP-002 chưa có tệp |
 |  |  | FID-011 Stage 2 + model nền DONE | ❌ | FID-011 chưa có tệp |
 |  |  | EXP-007 giữ / bỏ trên phần chấm k-fold DONE | ❌ | EXP-007 chưa có tệp |
 |  |  | gold không vào train — test split_audit có (pytest chặn commit khi đỏ) | ❌ | tests/test_split_audit.py |
-| **P4** Pipeline một người dùng + bàn giao (holdout một lần) + GitHub — ⏳ chưa qua | **E9** Pipeline một người dùng + bàn giao + GitHub (0 / 3) | FID-012 pipeline một lệnh DONE (chạy thật đầu → cuối — BO-03) | ❌ | FID-012 chưa có tệp |
+| **P4** Pipeline một người dùng + bàn giao (holdout một lần) + GitHub — ⏳ chưa qua | **E8** Pipeline một người dùng + bàn giao + GitHub (bước 11 · slide 3 mục 3) (0 / 3) | FID-012 pipeline một lệnh DONE (chạy thật đầu → cuối — BO-03) | ❌ | FID-012 chưa có tệp |
 |  |  | EXP-008 holdout chạy một lần DONE (ACC-05) | ❌ | EXP-008 chưa có tệp |
 |  |  | A7 GitHub xong (Andy confirm push) | ❌ | ke_hoach A7: sau |
 
-### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật 2026-10-30)
+### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật 2026-10-31)
 | # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |
 |---|---|---|---|---|---|
 | A1 | Nhận bàn giao LVL (QĐ 174): kiểm chỉ đọc → sửa lệch → commit đầu (PA-002, xong 0fd34f0) → kéo kế hoạch (Y-04) → Andy duyệt SRS / AIMS / kiến trúc (PA-001 — QĐ 16: SRS v2.0 · AIMS v2.0 · kiến trúc v1.0 APPROVED) | ✅ xong | Claude ALN, Andy quyết | XONG 2026-10-29: commit 0fd34f0 + kế hoạch 8fe18e7 + PA-001 APPROVED (QĐ 16) | — |
@@ -86,11 +89,11 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | S0 | Hồ sơ sống cho Andy: bảng dataset Excel tự cập nhật (data/DATASET_TABLE.xlsx — AIMS §13.2 D5) + sổ cái duy nhất toàn dự án (Andy_Note/Main reports/SO_CAI_AUTOLINE.md + Daily Reports.docx + pipeline.html — AIMS §11d) | ✅ xong | Claude, Andy yêu cầu | XONG 2026-10-30 (Tin #159 / #161–#165): Excel 9 sheet tự sinh cùng data_table.py; sổ cái mỗi mục ≥ 1 biểu đồ; cuối phiên hỏi Andy, không thì Claude tự ghi (§11d L7) | — |
 | CV | Dựng CVAT riêng AutoLine (QĐ 13): org AUTOLINE + biến ALN_CVAT_* (PA-010) | ✅ xong | Andy | XONG 2026-10-29: org AUTOLINE (tách org linevue), đăng nhập ĐẠT — Claude kiểm V0 | — |
 | F0 | Viết + duyệt FID đặc tả trước code: FID-000 thước đo → FID-001 chia gold Hydro → FID-003 chuẩn hoá + thu gọn khung → FID-002 bộ kiểm LineVue → FID-007 bộ lớp; FID-004 / 011 (P3) | ▶ đang làm | Claude → Andy duyệt | XONG: EXP-000 · EXP-010 · FID-000 APPROVED · CONS-010 DONE (QĐ 25 bỏ holdout Hydro) · FID-013 APPROVED. ĐANG — EXP-012 lượt 1 KHÔNG ĐẠT; EXP-013 DONE KHÔNG ĐẠT (N1 1,83 %), R08 bỏ qua (QĐ 35) (ALN-027 Done). FID-001 v1.0 APPROVED (QĐ 34), code chia + 12 test xong, tái lập đúng ứng viên, 6 kiểm 0 vi phạm (ALN-025). Tệp khoá đã commit (ALN-028 Done). TIẾP: FID-007 v0.5 → FID-002 → FID-003 · FID-005 song song. Sau đó FID-007 bộ lớp → FID-002 bộ kiểm LineVue → FID-003 | a_gold · a_frames · a_pipeline |
-| A3 | Chép code theo NHU CẦU của FID / EXP kế tiếp (danh mục PL-A — SO_KE_THUA §A3): 3a hình học / chấm điểm / manifest trước, 3b khi chạy chia gold | … sau | Claude | song song F0 + Andy vẽ; mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè | a_good |
+| A3 | Chép code theo NHU CẦU của FID / EXP kế tiếp (danh mục PL-A — SO_KE_THUA §A3): 3a hình học / chấm điểm / manifest trước, 3b khi chạy chia gold | ▶ đang làm | Claude | song song F0 + Andy vẽ; mỗi tệp danh sách kiểm 5 mục + cột CT-004 + SO_KE_THUA; N7 run_exp không ghi đè | a_good |
 | A4 | autoline.project.yaml: 7 nhãn gốc Hydro (không other — QĐ 18), mô tả / mức theo bảng S1 (ALN-REF-007) | … sau | Claude | đặc tả FID-007 chốt TRƯỚC khi Andy vẽ (CA-067); code sau; QĐ 2 / 7 / 9 | a_class |
 | N1 | Thu gọn khung video (làm lại LVL-EXP-063): Hydro + LineVue, gom 3 video / mặt cáp — CPU | … sau | Claude | ngay sau FID-003 + phần hình học tối thiểu của 3a (không cần bộ lớp); README EXP-001 Andy duyệt; luật thắng: phủ vết ≥ 99 % Hydro / 100 % clip LineVue, giảm khung ≥ 50 % | a_frames |
 | N2 | Gold: chia Hydro (FID-001, không holdout Hydro — QĐ 25) + Andy vẽ bộ kiểm LineVue 2 lượt (lượt 1 mù = mốc giờ S1-007; lượt 2 rà vết sót) → khoá sha256 | … sau | Claude (chia), Andy (vẽ) | sau N1 + FID-002 + CVAT (CV) + bộ lớp chốt; SONG SONG A3 / A4 + EXP-003 Qwen benchmark lúc GPU rảnh; QĐ 10 / 11 / 15 | a_gold |
-| A5 | Stage 0 / 1: lát mỏng EXP-004 (baseline A + zero-shot trên 30–50 ảnh bộ kiểm đầu) → EXP-009 lớp mới → FID-008 / 009 (VLM → SAM 3 → OBB → CVAT, xếp hạng nháp) | … sau | Claude | lát mỏng ngay khi có 30–50 ảnh bộ kiểm; ALN-REF-008 §11b (prompt trung tính, 7 luật giữ; cả ảnh vs ô = EXP-005); SAM 3 = models/sam3; Andy chốt OPN-09 + Y-08 (khoá GPT) | a_vlm · a_sam3 · a_stage1 |
+| A5 | Stage 0 / 1: FID-014 khai báo lớp → EXP-014 thử sớm → lát mỏng EXP-004 (zero-shot trên 30–50 ảnh bộ kiểm đầu) → EXP-009 lớp mới → FID-008 / 009 (VLM → SAM 3 → OBB → CVAT, xếp hạng nháp) | … sau | Claude | lát mỏng ngay khi có 30–50 ảnh bộ kiểm; ALN-REF-008 §11b (prompt trung tính, 7 luật giữ; cả ảnh vs ô = EXP-005); SAM 3 = models/sam3; Andy chốt OPN-09 + Y-08 (khoá GPT) | a_vlm · a_sam3 · a_stage1 |
 | N3 | Phân xử nguồn nháp: vẽ tay / A (chỉ tham chiếu — QĐ 12) / C trên bộ kiểm mới (FID-010, EXP-006) | … sau | Claude, Andy sửa nháp | sau A5 + mốc giờ; README luật thắng ghi trước (giờ −20 % so mốc, không giảm recall; thêm box xoá / vẽ thêm, % ảnh không nháp hữu ích) — Andy duyệt | a_vlm · a_stage1 |
 | A6 | P3 + P4: kho gộp (FID-004) + EXP-002 cỡ ảnh + Stage 2 / model nền (FID-011) → giữ nếu tốt hơn trên phần chấm k-fold → pipeline (FID-012) → holdout một lần | … sau | Claude | sau N3; CS-009 / ACC-05; QĐ 15 / 19 | a_stage2 · a_pipeline |
 | A7 | GitHub private vietsharescom/AutoLine (+ .gitattributes giữ nguyên byte source/ references/) | … sau | Andy confirm | sau A6; Andy confirm từng lần push | — |
@@ -98,34 +101,37 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 ### Thứ tự viết FID / EXP (`thu_tu` — cùng số = song song)
 | # | Mã | Nội dung | Epic | Cần trước | Hiện trạng |
 |---|---|---|---|---|---|
-| 0 | ALN-EXP-000 | EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue | E2 | — (cổng đầu E2, CT-013) | v1.0 DONE |
-| 1 | ALN-EXP-010 | EDA theo nhóm vết Hydro S1–S7 (lớp / nhóm, box / nhóm, khung / lượt, trong lượt vs giữa lượt, độ nhạy split) + cụm / đoạn good LineVue | E2 | EXP-000 · Andy duyệt README + vùng đệm / holdout / k | v1.3 DONE |
-| 1 | ALN-EXP-011 | LineVue: đo dịch chuyển dọc cáp (che phần đứng yên + tương quan pha, đối chứng Hydro) → khung trùng nội dung — tiền xử lý cho khách mới | E3 | Andy duyệt README; song song EXP-010 | v0.2 APPROVED |
-| 1 | ALN-FID-000 | thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC | E2 | EXP-000 · Andy duyệt ngưỡng | v0.6 APPROVED |
-| 2 | ALN-FID-001 | chia gold Hydro (5-fold theo cụm trên cả 193 nhóm, không holdout — QĐ 25) | E2 | FID-000 · EXP-010 | v1.3 DRAFT |
-| 2 | ALN-EXP-012 | bộ kiểm rò + mô phỏng chia phương án B (CPU) → đặc tả 8 phần cho FID-001 v0.2 / ALN-028 | E2 | ALN-RPT-007 · QĐ 25–28 | v1.1 DONE |
-| 2 | ALN-EXP-013 | vùng cáp theo thân nghiêng · gần trùng khác vai · thước lộ (thay T7–T9 EXP-012) | E2 | EXP-012 | v1.1 DONE |
+| 0 | ALN-EXP-000 | EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue | E1 | — (cổng đầu E2, CT-013) | v1.0 DONE |
+| 1 | ALN-EXP-010 | EDA theo nhóm vết Hydro S1–S7 (lớp / nhóm, box / nhóm, khung / lượt, trong lượt vs giữa lượt, độ nhạy split) + cụm / đoạn good LineVue | E1 | EXP-000 · Andy duyệt README + vùng đệm / holdout / k | v1.3 DONE |
+| 1 | ALN-EXP-011 | LineVue: đo dịch chuyển dọc cáp (che phần đứng yên + tương quan pha, đối chứng Hydro) → khung trùng nội dung — tiền xử lý cho khách mới | E3 | Andy duyệt README; song song EXP-010 | v1.0 DONE |
+| 1 | ALN-FID-000 | thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC | E4 | EXP-000 · Andy duyệt ngưỡng | v0.6 APPROVED |
+| 2 | ALN-FID-001 | chia gold Hydro (5-fold theo cụm trên cả 193 nhóm, không holdout — QĐ 25) | E4 | FID-000 · EXP-010 | v1.3 DRAFT |
+| 2 | ALN-EXP-012 | bộ kiểm rò + mô phỏng chia phương án B (CPU) → đặc tả 8 phần cho FID-001 v0.2 / ALN-028 | E4 | ALN-RPT-007 · QĐ 25–28 | v1.1 DONE |
+| 2 | ALN-EXP-013 | vùng cáp theo thân nghiêng · gần trùng khác vai · thước lộ (thay T7–T9 EXP-012) | E3 | EXP-012 | v1.1 DONE |
 | 3 | ALN-FID-003 | chuẩn hoá ảnh: tách vùng cáp + bỏ thước, dải xanh (S1–S5 + thu gọn khung cách (d) sang FID riêng — QĐ 41) | E3 | FID-000 · CT-014 | v1.2 APPROVED |
-| 4 | ALN-FID-007 | bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ | E4 | — | v1.1 APPROVED |
-| 5 | ALN-EXP-001 | thu gọn khung LineVue (CPU) — giảm công vẽ, 100 % clip anomaly; Hydro không thu gọn (QĐ 22 B1) | E2 | FID-003 · EXP-011 | chưa có tệp |
-| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E2 | FID-000 · CV | chưa có tệp |
+| 4 | ALN-FID-007 | bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ | E2 | — | v1.1 APPROVED |
+| 5 | ALN-EXP-015 | LineVue: dải cáp Qwen box → SAM 3 → mask + cờ (FID-003 v1.2 §3.2) trên ảnh không gold; nối bộ chặn R16 / R17 lần đầu — đầu vào thu gọn khung (QĐ 53) | E3 | Andy duyệt README · EXP-011 | v0.1 DRAFT |
+| 5 | ALN-EXP-001 | thu gọn khung LineVue (CPU) — giảm công vẽ, 100 % clip anomaly; Hydro không thu gọn (QĐ 22 B1) | E3 | FID-003 · EXP-011 | chưa có tệp |
+| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E4 | FID-000 · CV | chưa có tệp |
 | 7 | ALN-FID-005 | chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7) | E4 | song song | v1.3 APPROVED |
 | 7 | ALN-FID-006 | chép code đợt 3b (store / gold / split / split_audit) | E4 | FID-001 · FID-005 | v1.0 APPROVED |
-| 7 | ALN-FID-013 | bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train | E2 | ALN-RPT-007 | v1.1 APPROVED |
+| 7 | ALN-FID-013 | bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train | E4 | ALN-RPT-007 | v1.1 APPROVED |
 | 8 | ALN-EXP-003 | benchmark Qwen (giây / ảnh, VRAM) | E5 | GPU rảnh | v1.0 APPROVED |
-| 8 | ALN-EXP-004 | lát mỏng: baseline A + zero-shot + model chỉ train Hydro (QĐ 22 B4) + cổng Good enough? trên gold LineVue | E5 | 30–50 ảnh bộ kiểm · FID-005 / 006 (train ngắn nhánh Hydro) | chưa có tệp |
+| 8 | ALN-EXP-004 | lát mỏng: zero-shot (baseline chính, QĐ 29) + model chỉ train Hydro (QĐ 22 B4) + cổng Good enough? trên gold LineVue | E5 | 30–50 ảnh bộ kiểm · FID-005 / 006 · FID-014 | chưa có tệp |
+| 8 | ALN-FID-014 | khai báo lớp: class card + anchor + prompt (slide 1 bước 1) | E2 | Andy cho viết | v0.1 DRAFT |
+| 8 | ALN-EXP-014 | thử Stage 0 sớm ~50 ảnh, Qwen + GPT, xem bằng mắt (slide 3 mục 1) | E5 | FID-014 | chưa có tệp |
 | 9 | ALN-EXP-009 | lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) | E5 | EXP-004 | chưa có tệp |
 | 9 | ALN-FID-008 | Stage 0 (VLM → SAM 3 → OBB) | E5 | EXP-004 | chưa có tệp |
 | 10 | ALN-FID-009 | Stage 1 (lô + CVAT riêng) | E6 | FID-008 | chưa có tệp |
 | 10 | ALN-EXP-005 | cả ảnh vs ô dải cáp (S1-008) | E6 | FID-008 | chưa có tệp |
-| 11 | ALN-FID-010 | phân xử + mốc giờ (+ box xoá / thêm, % ảnh không nháp hữu ích, VRAM, chi phí API) | E7 | mốc giờ | chưa có tệp |
-| 11 | ALN-EXP-006 | vẽ tay / A / C (giờ −20 %, không giảm recall) | E7 | FID-010 | chưa có tệp |
-| 12 | ALN-FID-004 | kho gộp có phiên bản (QĐ 4 / 19) | E8 | nhãn LineVue vẽ mới | chưa có tệp |
-| 12 | ALN-EXP-002 | cỡ ảnh 48 vs 75 px | E8 | model đã train | chưa có tệp |
-| 13 | ALN-FID-011 | Stage 2 + model nền | E8 | FID-004 | chưa có tệp |
-| 13 | ALN-EXP-007 | giữ / bỏ trên phần chấm k-fold | E8 | FID-011 | chưa có tệp |
-| 14 | ALN-FID-012 | pipeline một lệnh | E9 | E8 | chưa có tệp |
-| 14 | ALN-EXP-008 | holdout chạy một lần | E9 | FID-012 | chưa có tệp |
+| 11 | ALN-FID-010 | phân xử + mốc giờ (+ box xoá / thêm, % ảnh không nháp hữu ích, VRAM, chi phí API) | E6 | mốc giờ | chưa có tệp |
+| 11 | ALN-EXP-006 | vẽ tay / A / C (giờ −20 %, không giảm recall) | E6 | FID-010 | chưa có tệp |
+| 12 | ALN-FID-004 | kho gộp có phiên bản (QĐ 4 / 19) | E7 | nhãn LineVue vẽ mới | chưa có tệp |
+| 12 | ALN-EXP-002 | cỡ ảnh 48 vs 75 px | E7 | model đã train | chưa có tệp |
+| 13 | ALN-FID-011 | Stage 2 + model nền | E7 | FID-004 | chưa có tệp |
+| 13 | ALN-EXP-007 | giữ / bỏ trên phần chấm k-fold | E7 | FID-011 | chưa có tệp |
+| 14 | ALN-FID-012 | pipeline một lệnh | E8 | E7 | chưa có tệp |
+| 14 | ALN-EXP-008 | holdout chạy một lần | E8 | FID-012 | chưa có tệp |
 
 <!-- AUTO:END -->
 

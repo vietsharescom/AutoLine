@@ -1,0 +1,121 @@
+# ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
+ID: ALN-RPT-008 | Version: v1.0 | Status: DONE | Date: 2026-10-31
+Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
+Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
+Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
+
+**Cách dùng báo cáo này:** số trạng thái chụp ngày 31/10. Trạng thái **sống** luôn ở `docs/records/Andy_Note/Main reports/pipeline.html` (máy sinh từ hồ sơ). Báo cáo này cập nhật khi đổi bước hoặc cuối phiên (AIMS §14.0 L8 (c)).
+
+## 1. Tóm tắt
+- **Quy trình mới:** quản lý theo **lưu đồ gốc James**, không theo đợt viết code. 21 ô trên 3 slide được đánh số **J01–J21**; 12 bước của dự án (0–11) gắn vào các ô đó; mỗi bước có FID (viết · duyệt · code · nghiệm thu) + EXP (chạy · kết quả) + cổng sang bước kế. Chuẩn căn cứ: ISO/IEC 5338, ISO/IEC/IEEE 29148, CRISP-ML(Q) ([ALN-REF-012](../../references/ALN-REF-012_20261031_QUY_TRINH_PIPELINE_TEMPLATE.md)).
+- **Bắt buộc từ nay (AIMS §14.0 L8):** mọi việc phải thuộc một bước trên `pipeline.html`; làm xong cập nhật ô ĐANG LÀM + sinh lại trang; đổi bước / cuối phiên cập nhật báo cáo này.
+- **Hiện trạng:** bước 0–1 XONG · bước 2–6, 8 một phần · bước 7, 9–11 chưa. **Đang làm bước 2 (J01 Define class)**: code FID-007 xong hôm nay, còn T8 CVAT + T11 pilot (Andy) + FID-014 (chờ Andy cho viết).
+- **Không FID nào phải viết lại.** 2 lỗi code đã biết chưa vá (bước 5) · 7 chỗ hồ sơ lệch cần sửa chữ · 1 chồng lấn cần canh.
+
+## 2. Quy trình ISO mới (sẽ làm khuôn cho dự án sau)
+| Tầng | AutoLine | Ở đâu |
+|---|---|---|
+| Lưu đồ nguồn | 3 slide James, ô J01–J21 | `docs/records/source/20261009_james_slides/` · `configs/pipeline_map.yaml` mục `james_luu_do` |
+| Giai đoạn | P0 chuẩn bị · P1 cold start · P2 Stage 1 · P3 Stage 2 · P4 bàn giao | `pipeline_map.yaml` `phases` |
+| Epic = đoạn liền của lưu đồ | E0 nền · E1 bước 0–1 · E2 bước 2 · E3 bước 3–4 · E4 bước 5 · E5 bước 6–8 · E6 bước 9 · E7 bước 10 · E8 bước 11 | `epics` + backlog ALN-001…010 |
+| Bước | 12 bước 0–11, có tên ngắn, làn, cổng | `quy_trinh` (một nguồn thứ tự; backlog `thu_tu_chuan` phải trùng — test) |
+| FID / code / EXP | ô tính máy: viết · duyệt · code x/y · nghiệm thu · chạy · ĐẠT | `scripts/progress.py` đọc README + dòng "Làm ở:" |
+| Đang làm | bước · mã · còn thiếu · sẽ làm | `dang_lam` |
+
+**Tám luật (AIMS §14.0):** L1 lưu đồ là gốc · L2 mỗi bước đủ ô · L3 một FID một bước (mẫu FID / EXP có ô "Bước pipeline") · L4 code phải nối vào chỗ chạy · L5 EXP là cổng, tiêu chí chốt trước · L6 xong bước mới sang bước kế (song song chỉ khi chờ người) · L7 một bảng máy sinh · **L8 bắt buộc bám `pipeline.html` + cập nhật báo cáo này**.
+
+**Làm khuôn cho dự án sau:** bài mẫu [ALN-REF-012](../../references/ALN-REF-012_20261031_QUY_TRINH_PIPELINE_TEMPLATE.md) (có YAML mẫu + checklist mở dự án). Chép vào khuôn chung `D:\ISO\ISO_lean_template` (cùng `progress.py` mới + mục `quy_trinh` / `james_luu_do` / `dang_lam`) là ghi ra ngoài `D:\AutoLine` → **chờ Andy cho phép**.
+
+## 3. Lưu đồ gốc James đánh số (J01–J21) → bước của dự án
+| Ô | Slide | Chữ trên slide (nguyên văn) | Bước dự án |
+|---|---|---|---|
+| J01 | 1 | 1 · Define class — Type, anchors, prompts | **2** |
+| J02 | 1 | 2 · Build gold set — People label a small set; it is never trained on | **5** |
+| J03 | 1 | 3 · VLM finds items — Boxes or points. Qwen locally; GPT only if data is public | **6** |
+| J04 | 1 | 4 · SAM 3 makes masks — Box prompt → mask → OBB | **7** |
+| J05 | 1 | 5 · Good enough? — Score the drafts on the gold set | **8** |
+| J06 | 1 | YES · VLM + SAM 3 draft — In Stage 1: people check and adjust | **8** |
+| J07 | 1 | NO · People label — Stage 1 starts from scratch in CVAT | **8** |
+| J08 | 1 | Go to labeling loop — Stage 1, next slide | **8** |
+| J09 | 2 | Next batch — Of client images | **9** |
+| J10 | 2 | VLM finds items — Qwen local; GPT if public | **9** |
+| J11 | 2 | SAM 3 masks — Box → mask → OBB | **9** |
+| J12 | 2 | People verify — Fix drafts in CVAT; labels saved | **9** |
+| J13 | 2 | Enough labels to train? — NO → next batch, repeat Stage 1 | **9** |
+| J14 | 2 | Train model v1 — On all verified labels | **10** |
+| J15 | 2 | Model drafts — Pre-label model: boxes and masks | **10** |
+| J16 | 2 | People verify — Fix drafts in CVAT, labels saved | **10** |
+| J17 | 2 | Retrain due? — N new labels since last train; NO → next batch, repeat Stage 2 | **10** |
+| J18 | 2 | YES · Retrain — Kept if better on the gold set | **10** |
+| J19 | 3 | 1 · LineVue GPT Test — LineVue data, ~50 images, visual inspection | **6** (EXP-014) |
+| J20 | 3 | 2 · Open Source Models — Qwen family, benchmark local, compare box accuracy | **6** (EXP-003) |
+| J21 | 3 | 3 · Pipeline Build — single-user pipeline, auto-labeling loop, base infrastructure | **11** |
+
+**Bước THÊM (không có ô James, có nguồn):** 0 kho dữ liệu (AIMS §13.2) · 1 EDA (CT-013) · 3 chuẩn hoá ảnh (QĐ 32, 33, 36, 41, 53) · 4 thu gọn khung LineVue (SRS-DATA-005). Máy kiểm: mỗi ô J phải gắn ≥ 1 bước (`progress.py --check`).
+
+## 4. Bảng kế hoạch mới (`pipeline.html`) có gì
+1. **Lưu đồ dự án** — 5 làn (chuẩn bị · cold start · Stage 1 · Stage 2 · bàn giao), mỗi ô = một bước, ghi ô J hoặc THÊM, màu xanh / vàng / đỏ, viền đứt = bước thêm, viền đậm = đang làm.
+2. **Lưu đồ gốc James J01–J21** — từng ô gốc, ghi "→ bước N" và màu theo trạng thái bước.
+3. **Ô ĐANG LÀM** — bước · mã · còn thiếu · sẽ làm.
+4. **Bảng từng bước** — James · trạng thái · cổng sang bước kế · FID (viết · duyệt · code x/y · nghiệm thu) · EXP (chạy · kết quả) · việc backlog.
+5. Phía dưới: backlog (việc tiếp, epic, toàn bộ việc) + chi tiết cũ (giữ để tra; đề nghị bỏ — §6.3).
+
+## 5. Việc đã làm — theo bước (V0, rà tệp thật 31/10)
+| Bước | Ô J | FID | Code | EXP | Đúng / sai / lệch |
+|---|---|---|---|---|---|
+| 0 Kho dữ liệu | THÊM | — | `data_table.py` | — | XONG |
+| 1 EDA | THÊM | — | — | 000 ĐẠT · 010 ĐẠT | XONG |
+| 2 Define class | J01 | 007 APPROVED · 014 chưa viết | 007: 4/4 (hôm nay, 21 test, phá thử 12 / 12) | — | Đúng. FID-007 dòng 81 còn ghi "chưa tạo tệp" (cũ) |
+| 3 Chuẩn hoá ảnh | THÊM | 003 APPROVED | 0/2 | 013 KHÔNG ĐẠT · 015 DRAFT | FID-003 còn ghi LineVue "đợt sau" ↔ QĐ 53 |
+| 4 Thu gọn khung | THÊM | chưa viết | — | 011 KHÔNG ĐẠT · 001 chưa viết | Chờ bước 3 |
+| 5 Gold set | J02 | 000 · 001 (v1.2 DONE, v1.3 chờ) · 002 chưa viết · 006 · 013 | 000 2/2 · 001 có · 006 2/8 · 013 có, **0 chỗ gọi** | 012 KHÔNG ĐẠT | **Lỗi code đã biết:** `leak_guard` H1–H3, `write_manifest` không nguyên tử (vá ở ALN-042). FID-000 ghi sai đường dẫn `score/` |
+| 6 VLM | J03 J19 J20 | 014 · 008 chưa viết · 013 | — | 003 chưa xong (4B lỗi nạp) · 014 chưa viết | FID-013 hẹn nối VLM "đợt C / FID-008" ↔ EXP-015 nối trước |
+| 7 SAM 3 → OBB | J04 | 008 chưa viết | — | — | — |
+| 8 Good enough? | J05–J08 | 000 · 005 | 005 9/9, **chưa nối** | 004 · 009 chưa viết | ALN-115 nhánh NO, ALN-116 cổng tạm, ALN-059 chấm mask: chờ Andy |
+| 9 Stage 1 | J09–J13 | 009 · 010 chưa viết | — | 005 · 006 | — |
+| 10 Stage 2 | J14–J18 | 004 · 011 chưa viết | — | 002 · 007 | — |
+| 11 Pipeline | J21 | 012 chưa viết | — | 008 | — |
+
+**Hồ sơ lệch khác:** kiến trúc T1 còn "holdout tách" (QĐ 15) ↔ QĐ 25 · `CLAUDE.md` còn `other` ↔ QĐ 18 (cả hai: ALN-118) · AIMS v2.13–v2.15 chờ Andy xác nhận.
+**Chồng lấn cần canh:** FID-006 `project.py` "khớp autoline.project.yaml, FID-007" → phải **gọi** `classes.load()`, không viết lại phần kiểm bộ lớp.
+**Bài học:** trước đây làm theo thứ tự đường găng (QĐ 24) + lệnh từng việc, nên bước 2 bị bỏ qua; ALN-043 (code FID-007) bị khoá vòng sau ALN-041 nên không hiện "sẵn sàng" — đã gỡ (#266).
+
+## 6. Việc tiếp — theo thứ tự bước
+### 6.1 Claude làm ngay được (không chờ Andy)
+| # | Bước | Việc | Mã |
+|---|---|---|---|
+| 1 | 2 | T12b: ghi `taxonomy_version` + hash manifest vào `RUN_INFO` mọi lượt (`run_exp.py` gọi `classes.version_info`) — test đỏ trước | ALN-043 |
+| 2 | 2 | Soạn script T8 round-trip CVAT (sinh nhãn từ `classes.cvat_labels` → tạo project → Andy vẽ 1 box mỗi lớp → export → `check_export` + so lớp / mức) — Andy chạy | ALN-043 |
+| 3 | 2 | Chuẩn bị bảng rà pilot (phân loại bất đồng theo nguyên nhân, FID-007 §3.7) để rà ngay khi Andy vẽ xong | ALN-044 |
+
+### 6.2 Cần Andy (theo thứ tự bước)
+| Bước | Việc | Mã |
+|---|---|---|
+| 2 | **Pilot vẽ 25 ảnh LineVue** (T11) → vòng 2 sau ≥ 1 ngày | ALN-044 |
+| 2 | Chạy round-trip CVAT (T8) bằng script ở 6.1 #2 | ALN-043 |
+| 2 | **Q6: cho viết FID-014** (anchor, prompt — J01) | ALN-055 |
+| 3 | Duyệt README EXP-015 (dải cáp LineVue) | ALN-038 |
+| 5 | Duyệt FID-001 v1.3 · FID-005 §6 câu 15–25 | ALN-025, 040 |
+| 6 | Quyết sửa / bỏ Qwen 4B (EXP-003) · cho gửi ảnh LineVue lên GPT (J19, EXP-014) | ALN-050, 057 |
+| 8 | ALN-115 nhánh NO · ALN-116 cổng tạm · ALN-059 chấm mask | — |
+| — | Xác nhận AIMS v2.13–v2.15 · commit | — |
+
+### 6.3 Sửa hồ sơ (sửa chữ, không đổi cách làm đã duyệt) — chờ Andy "ok"
+FID-003 thêm dòng QĐ 53 · FID-000 sửa đường dẫn `score.py` / `stats.py` · FID-007 dòng 81 · FID-013 + `guard_points.yaml`: EXP-015 là chỗ nối VLM đầu · kiến trúc T1 + `CLAUDE.md` `other` (ALN-118) · thêm dòng "Bước pipeline" vào 7 FID cũ (L3) · bỏ bảng "chi tiết cũ" khỏi `pipeline.html`.
+
+### 6.4 Để sau theo thứ tự (làm được nhưng L6: xong bước trước)
+Code FID-003 + EXP-015 (bước 3, sau duyệt) → FID thu gọn khung + EXP-001 (bước 4) → FID-002 + vá `leak_guard` H1–H3 + code FID-006 (bước 5) → FID-008 (bước 6–7).
+
+## 7. Quy định bắt buộc (đã ghi vào hệ thống, 31/10)
+| Nơi | Ghi gì |
+|---|---|
+| [AIMS §14.0](../../../iso/AIMS_MANUAL.md) L8 (v2.15) | Trước việc: phải thuộc một bước · sau việc: `dang_lam` + `progress.py` · đổi bước / cuối phiên: cập nhật RPT-008 · ô J01–J21 phải gắn bước |
+| `CLAUDE.md` mục ĐỌC GÌ | con trỏ tới `pipeline.html` (kế hoạch bắt buộc bám) + RPT-008 |
+| `.claude/commands/start.md` 5a | đầu phiên báo: bước · ô James · FID / EXP · còn thiếu · sẽ làm |
+| `.claude/commands/end.md` 4a | cuối phiên: cập nhật `dang_lam` → sinh lại trang → cập nhật RPT-008 |
+| `tests/test_progress.py` | đỏ khi: FID / EXP không thuộc bước · ô J chưa gắn bước · backlog `thu_tu_chuan` lệch `quy_trinh` · `pipeline.html` cũ |
+
+## 8. Lịch sử
+| Version | Date | Thay đổi |
+|---|---|---|
+| v1.0 | 2026-10-31 | Tạo (Andy hàng đợi #268): quy trình ISO mới · lưu đồ James J01–J21 → bước · bảng kế hoạch mới · hiện trạng theo bước + lỗi / lệch · việc tiếp · quy định bắt buộc L8 |

@@ -1,0 +1,16 @@
+# ALN-EXP-011 — tham số chốt theo README v0.2 APPROVED §2–§3 (sửa sau khi chạy = mã mới, AIMS E4).
+seed: 20261029
+data:
+  linevue: data/raw/linevue            # ALN-DS-003
+  hydro: data/raw/cableinspect_ad      # ALN-DS-002 (T1 đối chứng dương)
+thu_nho: 0.25                          # cỡ ảnh khi ghép (1920 → 480 px); dịch đo được nhân lại 1 / thu_nho
+che:
+  nguong_dong_bat_dong: 3.0            # độ lệch tuyệt đối trung vị theo thời gian (mức xám 0–255, ảnh thu nhỏ) < ngưỡng → điểm đứng yên, che
+  so_khung_toi_da_uoc: 60              # mỗi video ước mặt nạ trên tối đa 60 cặp liền nhau (seed)
+dinh_toi_thieu: 0.10                   # đỉnh tương quan ≥ ngưỡng = ghép được — giữ đúng EXP-000 T6 (chốt trước, không chỉnh theo LineVue)
+T1: {so_cap: 200, cach_khung: 3, dich_khoang_px: [380, 480], ti_le_ghep_toi_thieu: 0.90}
+T2: {cach_toi_da: 30, ti_le_ghep_toi_thieu: 0.80}
+T3: {sai_lech_toi_da: 0.10, ti_le_toi_thieu: 0.80}
+T4: {dx_gan_0_px: 5, dhash_khac: 10, ti_le_toi_da: 0.05}
+T5: {so_trung: 20, so_khong_trung: 10}
+T6: {phu_X: [1.00, 0.80]}

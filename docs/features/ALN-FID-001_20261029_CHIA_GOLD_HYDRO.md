@@ -1,6 +1,6 @@
 # ALN-FID-001 — Chia gold Hydro: 5-fold theo cụm, khung sạch, vùng đệm tạm, tệp khoá
 ID: ALN-FID-001 | Version: v1.3 | Status: DRAFT (v1.2 DONE vẫn hiệu lực tới khi duyệt; phép chia đã khoá không đổi) | Date: 2026-10-30
-Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-CS-011
+Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-CS-011 | Bước pipeline: 5 · J02
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/hydro.py` (mới) + `tests/test_split_hydro.py` · đầu ra `projects/autoline/split/`
 Dự án: AutoLine (project_id: autoline)
 Đầu vào: ALN-FID-000 v0.5 · [ALN-EXP-012](../../experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/README.md) lượt chính thức 1 · [ALN-EXP-013](../../experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md) · [ALN-RPT-007](../records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md) · QĐ 25, 26, 29, 33, 35, 36
@@ -145,3 +145,4 @@ Bài học áp dụng: `ALN-REF-008 BH-D3 / BH-M9` (giao nhau = 0, kiểm bằng
 | v1.1 APPROVED | 2026-10-30 | QĐ 35: bỏ R08 khỏi điều kiện khoá, còn 4 điều kiện |
 | v1.2 DONE | 2026-10-30 | QĐ 36: giữ luôn ±0,5 s, không đo cỡ cuối. Đủ 4 điều kiện §3.8; tệp khoá sha `774c59f3…` + README trong `projects/autoline/split/` |
 | v1.3 DRAFT | 2026-10-30 | Theo GPT kiểm chéo v1.2 ([CONS-021](../records/consultations/ALN-CONS-021_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID001.md), QĐ 51): V0 phép chia đúng (114 cụm bắc cầu, join 0 / 0 / 0, 0 khung lệch fold) · thêm §3.3b `fold_view` + số từng lượt · kiểm sha pixel (code v1.2 chỉ sha tệp) · sửa cột CSV (không có `cum`), nhãn bảng cặp / nhóm, số 3.102 = lượt-khung (2.851 khung) · định nghĩa vùng đệm · K1 hoà giữ (QĐ 51) · tệp khoá thêm trường · test mới · câu 7–8. Phép chia đã khoá không đổi |
+| ghi chú | 2026-10-31 | Sửa chữ theo QĐ 55 (Andy "ok hết"), không đổi nội dung đã duyệt: dòng "Bước pipeline" (AIMS §14.0 L3) |

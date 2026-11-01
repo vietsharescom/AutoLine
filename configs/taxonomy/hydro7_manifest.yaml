@@ -1,0 +1,90 @@
+# Manifest bộ lớp AutoLine — NGUỒN CHUẨN DUY NHẤT của lớp + mức (ALN-FID-007 v1.1 §3.4, CONS-022 P0.1).
+# Đổi lớp / mức → đổi taxonomy_version + categories_sha256 / levels_sha256 + ghi lich_su (src/autoline/classes.py kiểm).
+# Đổi luật vẽ §3.2 mà không đổi 7 lớp → chỉ đổi annotation_policy_version. Sửa tệp này → sha đổi → sửa autoline.project.yaml.
+taxonomy_id: ALN-HYDRO-7
+taxonomy_version: '1.0.0'
+schema_version: 1
+annotation_policy_version: '1.1.0'   # = luật vẽ FID-007 v1.1 §3.2; pilot ALN-044 (T11) có thể đổi số này
+categories_sha256: 9bf79c61443550001ff428158c5f8ab004ca853989084274106ba137349492de   # sha JSON chuẩn (sort_keys) khối categories cable_1/2/3.json — 3 tệp giống nhau (V0)
+levels_sha256: 9b1df52aafc0475d3023b6b25abc0e5a69aa74f32ba3b8cd4df13f4fda6dea45   # sha {tên lớp: [mức]} theo bảng S1
+nguon:
+  fid: ALN-FID-007 v1.1 APPROVED (QĐ 52)
+  categories: data/raw/cableinspect_ad/cable_1.json, cable_2.json, cable_3.json (ALN-DS-002, khối categories)
+  muc: CableInspect-AD Table S1 tr. 16 (ALN-REF-007 §3.1); nguồn Hydro-Québec, CC BY-NC-SA 4.0
+classes:
+  - class_id: 1
+    hydro_class_id: 1
+    name: broken strand
+    muc: [partial, complete, extracted]
+    dinh_nghia_s1:
+      partial: "The strand is modified but still connected."
+      complete: "The strand is completely cut but still in place."
+      extracted: "The strand is cut; part of it is seen outside of the cable."
+    dich:
+      partial: "sợi bị biến dạng nhưng còn nối"
+      complete: "sợi đứt hẳn nhưng còn nằm chỗ cũ"
+      extracted: "sợi đứt, một phần thò ra ngoài cáp"
+  - class_id: 2
+    hydro_class_id: 2
+    name: welded strand
+    muc: [superficial, partial, deep]
+    dinh_nghia_s1:
+      superficial: "Each strand is identifiable."
+      partial: "Strands are fused together."
+      deep: "A strand is completely disconnected by the fusion."
+    dich:
+      superficial: "còn nhận ra từng sợi"
+      partial: "các sợi dính vào nhau"
+      deep: "một sợi bị đứt rời do nóng chảy"
+  - class_id: 3
+    hydro_class_id: 3
+    name: bent strand
+    muc: [light, important]
+    dinh_nghia_s1:
+      light: "Distortion smaller than the width of a strand."
+      important: "Distortion bigger than the width of a strand."
+    dich:
+      light: "cong lệch < bề rộng 1 sợi"
+      important: "> bề rộng 1 sợi"
+  - class_id: 4
+    hydro_class_id: 4
+    name: long scratch
+    muc: [light, important]
+    dinh_nghia_s1:
+      light: "Scratch width smaller than 1/3 of a strand width."
+      important: "Scratch width bigger than 1/3 of a strand width."
+    dich:
+      light: "bề rộng vết xước < 1/3 bề rộng sợi"
+      important: "> 1/3"
+  - class_id: 5
+    hydro_class_id: 5
+    name: crushed
+    muc: [light, important]
+    dinh_nghia_s1:
+      light: "Crushed part is smaller than the width of a strand."
+      important: "Crushed part is bigger than the width of a strand."
+    dich:
+      light: "phần bị dập < bề rộng 1 sợi"
+      important: "> 1 sợi"
+  - class_id: 6
+    hydro_class_id: 6
+    name: spaced strand
+    muc: [light, important]
+    dinh_nghia_s1:
+      light: "Slightly spaced, the next layer of strands cannot be seen."
+      important: "Next layer of strands can be seen."
+    dich:
+      light: "hở nhẹ, chưa thấy lớp sợi bên dưới"
+      important: "thấy lớp sợi bên dưới"
+  - class_id: 7
+    hydro_class_id: 7
+    name: deposit
+    muc: [light, important]
+    dinh_nghia_s1:
+      light: "Deposit is smaller than the width of a strand."
+      important: "Deposit is bigger than the width of a strand."
+    dich:
+      light: "chất bám < bề rộng 1 sợi"
+      important: "> 1 sợi"
+lich_su:
+  - {taxonomy_version: '1.0.0', ngay: '2026-10-31', ly_do: 'Tạo theo FID-007 v1.1 §3.1 (ALN-043, hàng đợi #266)'}

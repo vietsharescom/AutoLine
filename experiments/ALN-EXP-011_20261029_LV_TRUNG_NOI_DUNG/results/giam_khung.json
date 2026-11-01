@@ -1,0 +1,232 @@
+{
+ "X=1.00": {
+  "tong": {
+   "anomaly_khung": 1117,
+   "anomaly_bo": 680,
+   "good_khung": 256,
+   "good_bo": 76
+  },
+  "theo_video_nhom": {
+   "new_inspection_04|anomaly": {
+    "khung": 68,
+    "giu": 35,
+    "bo": 33
+   },
+   "new_inspection_04|good": {
+    "khung": 21,
+    "giu": 13,
+    "bo": 8
+   },
+   "new_inspection_05|anomaly": {
+    "khung": 33,
+    "giu": 19,
+    "bo": 14
+   },
+   "new_inspection_05|good": {
+    "khung": 30,
+    "giu": 28,
+    "bo": 2
+   },
+   "new_inspection_09|anomaly": {
+    "khung": 93,
+    "giu": 23,
+    "bo": 70
+   },
+   "new_inspection_09|good": {
+    "khung": 44,
+    "giu": 30,
+    "bo": 14
+   },
+   "new_inspection_14|anomaly": {
+    "khung": 113,
+    "giu": 104,
+    "bo": 9
+   },
+   "new_inspection_14|good": {
+    "khung": 27,
+    "giu": 26,
+    "bo": 1
+   },
+   "new_inspection_15|anomaly": {
+    "khung": 9,
+    "giu": 9,
+    "bo": 0
+   },
+   "new_inspection_15|good": {
+    "khung": 34,
+    "giu": 30,
+    "bo": 4
+   },
+   "new_inspection_19|anomaly": {
+    "khung": 179,
+    "giu": 23,
+    "bo": 156
+   },
+   "new_inspection_19|good": {
+    "khung": 16,
+    "giu": 6,
+    "bo": 10
+   },
+   "new_inspection_20|anomaly": {
+    "khung": 230,
+    "giu": 39,
+    "bo": 191
+   },
+   "new_inspection_22|anomaly": {
+    "khung": 101,
+    "giu": 32,
+    "bo": 69
+   },
+   "new_inspection_29|anomaly": {
+    "khung": 134,
+    "giu": 91,
+    "bo": 43
+   },
+   "new_inspection_29|good": {
+    "khung": 36,
+    "giu": 17,
+    "bo": 19
+   },
+   "new_inspection_40|anomaly": {
+    "khung": 55,
+    "giu": 25,
+    "bo": 30
+   },
+   "new_inspection_40|good": {
+    "khung": 48,
+    "giu": 30,
+    "bo": 18
+   },
+   "new_inspection_46|anomaly": {
+    "khung": 11,
+    "giu": 11,
+    "bo": 0
+   },
+   "new_inspection_47|anomaly": {
+    "khung": 70,
+    "giu": 14,
+    "bo": 56
+   },
+   "new_inspection_49|anomaly": {
+    "khung": 21,
+    "giu": 12,
+    "bo": 9
+   }
+  }
+ },
+ "X=0.80": {
+  "tong": {
+   "anomaly_khung": 1117,
+   "anomaly_bo": 1094,
+   "good_khung": 256,
+   "good_bo": 223
+  },
+  "theo_video_nhom": {
+   "new_inspection_04|anomaly": {
+    "khung": 68,
+    "giu": 1,
+    "bo": 67
+   },
+   "new_inspection_04|good": {
+    "khung": 21,
+    "giu": 4,
+    "bo": 17
+   },
+   "new_inspection_05|anomaly": {
+    "khung": 33,
+    "giu": 2,
+    "bo": 31
+   },
+   "new_inspection_05|good": {
+    "khung": 30,
+    "giu": 9,
+    "bo": 21
+   },
+   "new_inspection_09|anomaly": {
+    "khung": 93,
+    "giu": 1,
+    "bo": 92
+   },
+   "new_inspection_09|good": {
+    "khung": 44,
+    "giu": 3,
+    "bo": 41
+   },
+   "new_inspection_14|anomaly": {
+    "khung": 113,
+    "giu": 4,
+    "bo": 109
+   },
+   "new_inspection_14|good": {
+    "khung": 27,
+    "giu": 9,
+    "bo": 18
+   },
+   "new_inspection_15|anomaly": {
+    "khung": 9,
+    "giu": 1,
+    "bo": 8
+   },
+   "new_inspection_15|good": {
+    "khung": 34,
+    "giu": 5,
+    "bo": 29
+   },
+   "new_inspection_19|anomaly": {
+    "khung": 179,
+    "giu": 1,
+    "bo": 178
+   },
+   "new_inspection_19|good": {
+    "khung": 16,
+    "giu": 1,
+    "bo": 15
+   },
+   "new_inspection_20|anomaly": {
+    "khung": 230,
+    "giu": 1,
+    "bo": 229
+   },
+   "new_inspection_22|anomaly": {
+    "khung": 101,
+    "giu": 1,
+    "bo": 100
+   },
+   "new_inspection_29|anomaly": {
+    "khung": 134,
+    "giu": 7,
+    "bo": 127
+   },
+   "new_inspection_29|good": {
+    "khung": 36,
+    "giu": 1,
+    "bo": 35
+   },
+   "new_inspection_40|anomaly": {
+    "khung": 55,
+    "giu": 1,
+    "bo": 54
+   },
+   "new_inspection_40|good": {
+    "khung": 48,
+    "giu": 1,
+    "bo": 47
+   },
+   "new_inspection_46|anomaly": {
+    "khung": 11,
+    "giu": 1,
+    "bo": 10
+   },
+   "new_inspection_47|anomaly": {
+    "khung": 70,
+    "giu": 1,
+    "bo": 69
+   },
+   "new_inspection_49|anomaly": {
+    "khung": 21,
+    "giu": 1,
+    "bo": 20
+   }
+  }
+ }
+}

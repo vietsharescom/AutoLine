@@ -31,6 +31,17 @@ def find_dir(code: str, root: Path = ROOT) -> Path:
     return hits[0]
 
 
+def taxonomy_info(root: Path):
+    """ALN-FID-007 §4 T12b: phien ban bo lop + hash manifest cho RUN_INFO. Loi / thieu -> (None, ly do), khong chan luot."""
+    try:
+        sys.path.insert(0, str(ROOT / "src"))
+        from autoline import classes
+        tax = classes.load(root / "configs" / "taxonomy" / "hydro7_manifest.yaml", root / "configs" / "projects" / "autoline.project.yaml")
+        return classes.version_info(tax), None
+    except Exception as ex:                       # ghi ly do vao RUN_INFO thay vi dung luot
+        return None, f"{type(ex).__name__}: {ex}"
+
+
 def status_of(exp_dir: Path) -> str:
     lines = (exp_dir / "README.md").read_text(encoding="utf-8").splitlines() if (exp_dir / "README.md").exists() else []
     m = re.search(r"Status: (\w+)", lines[1]) if len(lines) > 1 else None
@@ -172,7 +183,8 @@ def run(code: str, cmd: list, root: Path = ROOT, run_id: str = None, parent_run_
     except FileExistsError:
         return _refuse(f"thu muc luot {run_dir.name} da ton tai, khong ghi de, khong tiep tuc")
     log = f"runs/{code}/{run_dir.name}/stdout.log"
-    info = {"exp": code, "run_id": run_id, "parent_run_id": parent_run_id, "official": official, "status": "RUNNING", "command": cmd,
+    tax, tax_loi = taxonomy_info(root)
+    info = {"taxonomy": tax, **({"taxonomy_loi": tax_loi} if tax_loi else {}),"exp": code, "run_id": run_id, "parent_run_id": parent_run_id, "official": official, "status": "RUNNING", "command": cmd,
             "git_commit": _git(["rev-parse", "HEAD"], root), "git_dirty": bool(_git(["status", "--porcelain"], root)), "python": sys.version.split()[0],
             "packages": versions, "env_lock_mismatch": lech, "platform": platform.platform(), "gpu": _gpu(),
             "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "log": log}

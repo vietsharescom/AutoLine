@@ -1,6 +1,6 @@
 # ALN-FID-013 — Bộ chặn rò: kiểm bằng code, từ chối chạy khi vi phạm hoặc thiếu bằng chứng
 ID: ALN-FID-013 | Version: v1.1 | Status: APPROVED | Date: 2026-10-30
-Truy vết: SRS-CS-011, SRS-CS-001, SRS-CS-003, SRS-CS-004, SRS-CS-009, SRS-NFR-006
+Truy vết: SRS-CS-011, SRS-CS-001, SRS-CS-003, SRS-CS-004, SRS-CS-009, SRS-NFR-006 | Bước pipeline: 5 · J02 (nối thêm ở bước 6 · J03, bước 10 · J14)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/autoline/leak_guard.py` · `configs/gold_registry.yaml` · `configs/guard_points.yaml` · `tests/test_leak_guard.py` · `tests/test_guard_wiring.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-047** (ưu tiên 1) · Căn cứ: [ALN-RPT-007](../records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md) §3f · QĐ 26–29 · [nguyên tắc Andy Tin #252](../records/source/20261030_andy_aln_nguyen_tac_lop_bao_ve_ro.md) · phản biện [ALN-CONS-013](../records/consultations/ALN-CONS-013_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID013.md)
 
@@ -134,7 +134,7 @@ Biến những luật chống rò có thể gây **hỏng kết quả nghiêm tr
 | **A1** | schema + `preflight` + report · 4 manifest · LG-2 · LG-3 · R29 · LG-1 (`build_request`, bất biến) · hàm thuần LG-5 · T14 tĩnh · T15 · T16 | không (chỉ cần FID APPROVED) | `IMPLEMENTED_UNWIRED` |
 | **A2** | LG-4 · LG-6 | không | `IMPLEMENTED_UNWIRED` |
 | **B** | nối `store` / `gold` / `split_audit` / `provenance` | ALN-042 (đợt 3b) | R20, R23, R25, R27 → ENFORCED khi đủ 6 điều. **Xong trước khi chấm gold bằng model / đưa dữ liệu vào train chính thức** |
-| **C** | nối VLM + anchor + CVAT | đợt 3c (FID-008) | R16, R17, R29, R30, R40. **R29 trước khi tạo task gold (ALN-031); R16 / R30 trước lần gọi VLM zero-shot đầu tiên** |
+| **C** | nối VLM + anchor + CVAT | đợt 3c (FID-008); **chỗ nối VLM đầu tiên = `dai_cap.py` của ALN-EXP-015 (bước 3, QĐ 53 / 55), trước FID-008** | R16, R17, R29, R30, R40. **R29 trước khi tạo task gold (ALN-031); R16 / R30 trước lần gọi VLM zero-shot đầu tiên** |
 | **D** | nối train + chọn + so; R32 / R33 | FID-011 / FID train | R26, R31–R33, R35 |
 
 R29 xếp đợt đầu vì không sửa lại được: ALN-031 Andy vẽ đứng trước code nền, gold đã vẽ từ nháp thì phải vẽ lại. Nếu task gold tạo trước đợt C, chạy hàm kiểm R29 bằng tay trên export CVAT.
@@ -197,3 +197,4 @@ Bài học áp dụng: `ALN-REF-008 BH-M9` (rò qua video) · `ALN-REF-008 BH-D3
 | v0.3 | 2026-10-30 | Phản biện GPT (CONS-013 v0.2, Andy Tin #252) + nguyên tắc lớp bảo vệ Andy: guard đọc bằng chứng, không đọc lời khai · provenance tính từ manifest, đệ quy model cha, `EXTERNAL_PRETRAIN_UNVERIFIED` · 2 hash + `build_request`, bất biến cả request · LG-5 tách hành động (`rescore_holdout` từ chối theo SRS-CS-009, **không** mở campaign mới trên bộ cũ) · LG-7 bỏ bằng chứng tự khai, snapshot task gold · 4 manifest · `official_compare` / `diagnostic_analysis` · ma trận canary từng luật + ma trận điểm vào · `IMPLEMENTED_UNWIRED` + 6 điều cho ENFORCED · câu 5 cách ly `old_defect_folder` |
 | v1.0 | 2026-10-30 | **APPROVED** (QĐ 30, Andy Tin #254 "ok"): đủ 5 câu §6; thêm SRS-CS-011 (SRS v3.3); `old_defect_folder` QUARANTINED thu chặt QĐ 29 (5) |
 | v1.1 | 2026-10-30 | Sửa nhỏ khi code đợt A2: LG-6 tra fold theo ảnh nguồn từ tệp split (không so `source_group` tự ghi) · khai điểm vào `diagnostic_analysis`. Không đổi quyết định |
+| v1.1 · ghi chú | 2026-10-31 | Sửa chữ theo QĐ 55 (Andy "ok hết"), không đổi nội dung đã duyệt: §… đợt C ghi EXP-015 là chỗ nối VLM đầu (QĐ 53) · dòng "Bước pipeline: 5" |

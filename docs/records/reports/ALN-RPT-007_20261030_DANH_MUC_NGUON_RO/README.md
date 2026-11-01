@@ -1,5 +1,5 @@
 # ALN-RPT-007 — Danh mục đủ các nguồn rò dữ liệu tiềm năng (trước khi chia Hydro + dựng gold LineVue)
-ID: ALN-RPT-007 | Version: v2.3 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-RPT-007 | Version: v2.4 | Status: APPROVED | Date: 2026-10-31
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ:
@@ -29,9 +29,9 @@ Andy quyết dừng nghiên cứu leak để vào phần chính (Tin #393, #407,
 | Cổng | Chặn bước nào | Phải xong | Khảo sát? (QĐ 28 — chỉ khi kết quả đổi việc làm) | Ở đâu |
 |---|---|---|---|---|
 | **A** | khoá phép chia Hydro (**ALN-028**) | R01–R04 kiểm trên **manifest cuối** · R08 gần trùng toàn bộ · R36 / R37 khung sạch (3 trạng thái, gán theo đoạn) · R05 **phương pháp + cỡ tạm** (QĐ 27: phương án a) · R07 ghi `NOT_AVAILABLE` + giới hạn | **Có — trong EXP-012:** R08 · R14 · R36 / R37 · chi phí R05 · kiểm lại R01–R04 | **EXP-012** (bộ kiểm rò) |
-| **B** | dựng gold LineVue + chạy Baseline A | **R23** nguồn gốc checkpoint LVL · **R16** định danh không mang nhãn · **R21** trùng cắt ngang video gold · **R29** gold vẽ độc lập · **R30 / R40** dòng dõi ảnh mẫu · R18 tập 39 ảnh | **XONG 2026-10-30 (§3e):** R23 `ni_09` **NHIỄM** · R21 0 cắt ngang · R18 cùng 39 ảnh. Còn lại (R16, R29, R30) = luật / code | việc mới (chưa mã) + FID-002 / FID-007 |
+| **B** | dựng gold LineVue + chạy Baseline A | **R23** nguồn gốc checkpoint LVL · **R16 / R17** định danh không mang nhãn / vị trí · **R21** trùng cắt ngang video gold · **R29** gold vẽ độc lập · **R30 / R40** dòng dõi ảnh mẫu · R18 tập 39 ảnh | **XONG 2026-10-30 (§3e):** R23 `ni_09` **NHIỄM** · R21 0 cắt ngang · R18 cùng 39 ảnh. Còn lại (R16, R17, R29, R30) = luật / code | việc mới (chưa mã) + FID-002 / FID-007 |
 | **C** | lần train / đánh giá đầu tiên | **R20 / R31** code chặn video gold kể cả dẫn xuất + checkpoint · **R14** dải xanh (kiểm sớm trong EXP-012 vì rẻ) · **R26 / R27** chọn + sổ đọc · R32 / R33 fit theo fold · R06 đóng góp mỗi nhóm · R15 · R19 ablation · R22 · R25 code · R28 · R34 · R35 · R38 · R39 · R09–R13 báo cáo | **Không** — luật / code khi tới bước; R06 đo trong EXP-001; R15 / R19 / R22 / R39 để sau | FID train / FID-005 / EXP-001 |
-| **—** | không chặn; ghi giới hạn | R24 phơi nhiễm lúc huấn luyện trước · R10 (3 cáp) · R17 | **Không** | báo cáo kết quả |
+| **—** | không chặn; ghi giới hạn | R24 phơi nhiễm lúc huấn luyện trước · R10 (3 cáp) | **Không** | báo cáo kết quả |
 
 **Thứ tự viết code chặn** (Copilot + GPT): R20 / R31 → R26 / R27 → R05.
 
@@ -183,7 +183,7 @@ Hình (bấm để xem):
 | R14 | Thước / tape đánh dấu vị trí lỗi (bản đầu ghi "dán lên cáp": bài báo không nói vậy) | Tape đặt dưới cáp, có vạch + chữ mét | Mô hình học vị trí nếu dải xanh che không đủ | **1.280 / 4.798 ảnh lộ** · có box 24,9 % / không box 28,8 % · theo video 0–99 % (EXP-013 V0) | **Số + hình** | Che ở FID-003 (QĐ 36) | Cao → **phải chặn trước train / VLM** |
 | R15 | Dải xanh chỉ có ở Hydro | Cách Hydro che băng | Gộp với LineVue → "dải xanh = Hydro" | Bài báo tr. 16; ảnh LineVue không có dải xanh | **Tài liệu** | Khi chuẩn hoá (FID-003) | Vừa → khảo sát **khi gộp dữ liệu** |
 | R16 | Tên tệp / thư mục LineVue ghi sẵn nhãn | Cách khách đặt tên | Đường dẫn lọt vào prompt VLM = cho đáp án | **1.250** tệp trong `anomaly/`, **991** trong `good/`; tên dạng `val_anomaly_new_inspection_04_…` (đếm phiên này) | **Số** | Không cần khảo sát — cần **thiết kế** mã ảnh không mang nhãn | Cực cao × cao → **luật + code** |
-| R17 | Tên tệp Hydro mang cáp / lượt / số khung | Cách Hydro đặt tên | Suy ra khung kề (không ra lớp) | `C02_B01_frame_000376` (bài báo tr. 30) | **Tài liệu** | Không | Thấp → **không** |
+| R17 | Tên tệp Hydro mang cáp / lượt / số khung | Cách Hydro đặt tên | Suy ra khung kề (không ra lớp) | `C02_B01_frame_000376` (bài báo tr. 30) | **Tài liệu** | Không | Thấp → **code**, chặn chung module mã mờ R16 (§3f; v2.4) |
 | R18 | 39 ảnh LineVue lạ (khác cỡ, PNG đuôi .jpg, `old_defect_folder` toàn anomaly) | Thư mục cũ của khách | Cỡ / định dạng = nhãn → mô hình học mẹo | **Cùng một tập 39 ảnh** = `old_defect_folder`: khác cỡ ∩ PNG ∩ old_defect = 39 / 39 / 39 · [hình R21 / R18](figs/r21_r18_khao_sat.png) | **Có** | Không — chỉ còn quyết cách dùng (§3e) | Vừa → **xong khảo sát** |
 | R19 | Giá kim loại đứng yên trong khung LineVue | Camera gắn trên giá | Mô hình học nền thay vì lỗi | Chỉ thấy phép ghép ảnh EXP-000 T6 thất bại; không phải bằng chứng | **Chưa** | Ablation khi có mô hình | Thấp → **không, bây giờ** |
 | R20 | Ảnh video gold LineVue lọt vào train | Pipeline tự gán nhãn chạy trên mọi ảnh | Chấm trên ảnh đã học = vô nghĩa | Luật SRS-CS-003; pipeline chưa có | **—** | Không khảo sát — **viết code chặn** (cả dẫn xuất + checkpoint) | Cực cao × cao → **code** |
@@ -523,6 +523,7 @@ Kiểm tổng: 4 + 18 + 11 + 5 + 1 = 39 mục, cộng R08 (1 phần VERIFIED + 1
 | v1.7 | 2026-10-30 | Đính chính §3f R16: bỏ test "cấm tên 7 lớp trong prompt" (sai — class card phải nêu lớp) → bất biến "prompt chỉ khác mã mờ"; ghi V0 `vlm_run.ask` không đưa đường dẫn vào prompt; trỏ ALN-FID-013 |
 | v1.8 | 2026-10-30 | Kết quả đợt A1 ALN-047 ở §3f: 10 mục `IMPLEMENTED_UNWIRED`, kiểm trên 7.039 ảnh thật; vẫn 0 ENFORCED. QĐ 29 (5) thu chặt bởi QĐ 30 (`old_defect_folder` QUARANTINED) |
 | v1.9 | 2026-10-30 | Kết quả đợt A2: thêm R26, R30, R35, R40 → 14 / 16 mục `IMPLEMENTED_UNWIRED`; vẫn 0 ENFORCED |
+| v2.4 | 2026-10-31 | Sửa lệch R17: §0 cổng "—" / §3b "không chặn" trái §3f "CODE" (code đã có: `leak_guard.HYDRO_RE`, FID-013) → R17 vào cổng B cùng R16, §3b ghi code. Mức hại giữ "thấp". Andy "ok" (phiên 2026-10-31, hàng đợi #258). Word chưa sinh lại |
 | v2.3 | 2026-10-30 | Thêm §0a: phần nào bỏ, phần nào giữ (Andy Tin #411); sửa R05, R08, R14, R36, R37 ở §3b / §3f; sinh Word v2.3 |
 | v2.2 | 2026-10-30 | QĐ 36: R14 không khảo sát thêm, vẫn che; R05 giữ ±0,5 s, không đo cỡ cuối. Word chưa sinh lại |
 | v2.1 | 2026-10-30 | EXP-013: R14 đã đo; R08 ACCEPTED_RISK (QĐ 35). Word chưa sinh lại |

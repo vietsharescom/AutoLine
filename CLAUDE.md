@@ -8,12 +8,14 @@ QĐ 173 dưới **hết hiệu lực** từ QĐ 174 (Andy: "ok. làm theo kế h
 
 ## DỰ ÁN
 Owner: Andy Phan (Viet) | Maple Leaf Group, Canada | tiếng Việt mặc định (tài liệu gửi khách: tiếng Anh).
-AutoLine = **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo đề bài 3 slide James (cold start → Stage 1 → Stage 2, gold không bao giờ train). Dự án đầu `project_id: autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec** (7 lớp + `other`). Làm mới thay LineVue_Label (LVL, đóng băng 2026-10-28) — chép code chọn lọc theo giai đoạn (QĐ 170). Chi tiết: docs/iso/SRS.md.
+AutoLine = **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo đề bài 3 slide James (cold start → Stage 1 → Stage 2, gold không bao giờ train). Dự án đầu `project_id: autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec** (7 lớp, không có `other` — QĐ 18). Làm mới thay LineVue_Label (LVL, đóng băng 2026-10-28) — chép code chọn lọc theo giai đoạn (QĐ 170). Chi tiết: docs/iso/SRS.md.
 **MỌI YÊU CẦU / THIẾT KẾ CHỈ DỰA VÀO `docs/records/source/`** (3 slide James + lời Andy nguyên văn); LVL và `D:\Auto_Label` không phải nguồn yêu cầu.
 
 ## ĐỌC GÌ
 ```
 PROJECT_STATUS.md                 ĐẦU MỖI PHIÊN — WORKING_ON, hàng đợi, việc tiếp, việc mở, quyết định
+docs/records/Andy_Note/Main reports/pipeline.html   KẾ HOẠCH BẮT BUỘC BÁM (AIMS §14.0 L8): lưu đồ James J01–J21 → 12 bước → FID / EXP; ô ĐANG LÀM
+docs/records/reports/ALN-RPT-008_20261031_QUY_TRINH_THEO_LUU_DO_VA_HIEN_TRANG/README.md   quy trình + hiện trạng theo bước (cập nhật khi đổi bước / cuối phiên)
 docs/iso/AIMS_MANUAL.md           Sổ tay: vai trò · trình tự §3 · hồ sơ §4 · đặt tên + phiên bản §5 · lưu trữ §6 · truy vết §7
                                   · kiểm soát AI 5 lớp §8 · kiểm tra bằng code §9 · mở / đóng phiên §11 · dữ liệu + chép từ LVL §13
 docs/iso/SRS.md                   Yêu cầu + truy vết (CÁI GÌ) + câu mở OPN
@@ -25,7 +27,7 @@ Bàn giao từ LVL: `D:\LineVue_Label\docs\records\reports\LVL-RPT-041_20261028_
 ## 5 ĐIỀU KHÔNG BAO GIỜ QUÊN (tóm tắt AIMS_MANUAL §8 — bản đầy đủ ở đó)
 1. Không claim khi chưa có bằng chứng (V0–V3); không bịa đường dẫn, lệnh, số.
 2. Không làm khi việc chưa có trong SRS / FID chưa APPROVED; mỗi yêu cầu truy về một tệp trong `docs/records/source/`.
-3. Chỉ ghi trong `D:\AutoLine`; **`D:\LineVue_Label` + `D:\Auto_Label` CHỈ ĐỌC** (hook chặn); không secrets; dữ liệu khách ngoài git; **gộp dữ liệu để train chỉ khi đủ điều kiện SRS-DATA-013** (QĐ 4 — quyền đọc ≠ quyền train; gold không bao giờ train); lớp = 7 nhãn gốc chuyên gia Hydro, `other` không tính chỉ số chính (QĐ 2); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171).
+3. Chỉ ghi trong `D:\AutoLine`; **`D:\LineVue_Label` + `D:\Auto_Label` CHỈ ĐỌC** (hook chặn); không secrets; dữ liệu khách ngoài git; **gộp dữ liệu để train chỉ khi đủ điều kiện SRS-DATA-013** (QĐ 4 — quyền đọc ≠ quyền train; gold không bao giờ train); lớp = 7 nhãn gốc chuyên gia Hydro, không có lớp `other` (QĐ 18, thay QĐ 2); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171).
 4. Hỏi Andy trước: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định.
 5. Ghi ngay (hàng đợi, WORKING_ON, việc, quyết định, sai sót) vào PROJECT_STATUS; cuối phiên `end`.
 

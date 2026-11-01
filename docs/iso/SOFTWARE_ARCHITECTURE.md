@@ -1,5 +1,6 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.1 APPROVED
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.2 APPROVED
 # Version History:
+# v1.2  2026-10-31  QĐ 55 (Andy "ok hết", ALN-118 phần kiến trúc): T1 theo QĐ 25 — bỏ holdout Hydro (thay QĐ 15).
 # v1.1  2026-10-29  QĐ 18 (Andy tin #52): luật 6 + §5 T2 bỏ lớp `other` — chỉ 7 lớp Hydro.
 # v1.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v0.7 (+ T1 QĐ 15). Chi tiết theo tầng (§5) điền khi viết FID.
 # v0.7  2026-10-29  Phiên ALN (Andy tin #18 "Cho sửa tất cả"): QĐ 12 — nhánh dự phòng = người tự gán (§1) · §3 + luật 8 gỡ ràng buộc an toàn / luật 9 prompt khoá bằng test (ALN-REF-008 §11b) ·
@@ -29,7 +30,7 @@ Nguồn nháp theo thứ tự: zero-shot Qwen / GPT luôn chạy ở cold start 
 | Tầng | Làm gì | SRS | Module (chép LVL ở A3 → đổi tên `autoline`; V0 docstring LVL) |
 |---|---|---|---|
 | T0 Dữ liệu + cấu hình | kho `data/raw/<nguồn>/` + manifest sha256 có `usage`; kho gộp có phiên bản; cấu hình dự án; chuẩn hoá S1–S5 + thu gọn khung video (qua EXP) | SRS-DATA-005…013, SRS-P1-003, SRS-CS-001 | `manifest` `data` `provenance` `project` `store` (3a / 3b) · chuẩn hoá / thu gọn khung: viết theo EXP N1 |
-| T1 Gold + chia | **QĐ 15: holdout tách + khoá trước, phần còn lại k-fold theo vết nguyên khối** (SRS-CS-002 v1.3) · gold riêng dự án — **gold chính Hydro chia lại + bộ kiểm LineVue vẽ mới theo Hydro (QĐ 10)**, khoá sha256; split theo vết; chặn gold khỏi train; **holdout chạy một lần** — sổ lượt đọc, lệnh chấm lần hai bị từ chối | SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-DATA-012, SRS-NFR-006 | `gold` `split` `split_audit` (3b) |
+| T1 Gold + chia | **QĐ 25: Hydro không holdout — toàn bộ chia k-fold theo cụm, nhóm vết nguyên khối** (SRS-CS-002 v3.2; thay QĐ 15) · gold riêng dự án — **gold chính Hydro chia lại + bộ kiểm LineVue vẽ mới theo Hydro (QĐ 10)**, khoá sha256; split theo vết; chặn gold khỏi train; **holdout chạy một lần** — sổ lượt đọc, lệnh chấm lần hai bị từ chối | SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-DATA-012, SRS-NFR-006 | `gold` `split` `split_audit` (3b) |
 | T2 Cold start / Stage 1 | khai lớp (anchors, class card) → nguồn nháp (zero-shot / model nền / dự phòng) → chuẩn bị ảnh cho nguồn nháp (`prep`: cắt dải cáp, ô, zoom) → SAM 3 mask → OBB → gộp nguồn nháp cho CVAT (`fuse`) → chấm trên gold → quyết định → người sửa CVAT | SRS-CS-001…007, SRS-S1-001…004, SRS-P1-006 | `anchors` `class_card` `prep` `fuse` `geometry` `masks` `score` `score_mask` `decide` `cvat_client` (3a / 3b) — VLM / SAM 3 ở A5 |
 | T3 Stage 2 | chọn lô · vai trò dữ liệu · train model dự án (và model nền — FID riêng) → nháp → retrain due → giữ / bỏ (promotion) | SRS-S2-001…004, SRS-DATA-013 | `batch_select` `data_roles` `promotion` `stage2*` `rfdetr_tiles` (A6) |
 | T4 Pipeline | một lệnh nối T0–T3, ghi lượt chạy | SRS-P1-001…003 | `monitor` (3a) + A6 |

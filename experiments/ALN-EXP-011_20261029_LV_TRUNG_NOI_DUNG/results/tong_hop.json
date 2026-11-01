@@ -1,0 +1,60 @@
+{
+ "T1": {
+  "cap": 200,
+  "ghep_duoc": 0.95,
+  "dich_doc_trung_vi_px": 347.12673988065933,
+  "dat": false
+ },
+ "T2": {
+  "cap": 1352,
+  "ti_le": 0.9741,
+  "anomaly": 0.9909,
+  "good": 0.8992,
+  "theo_video": {
+   "new_inspection_04": 0.9655,
+   "new_inspection_05": 0.8525,
+   "new_inspection_09": 0.9852,
+   "new_inspection_14": 0.9203,
+   "new_inspection_15": 0.9024,
+   "new_inspection_19": 1.0,
+   "new_inspection_20": 1.0,
+   "new_inspection_22": 1.0,
+   "new_inspection_29": 0.9643,
+   "new_inspection_40": 1.0,
+   "new_inspection_46": 1.0,
+   "new_inspection_47": 1.0,
+   "new_inspection_49": 1.0
+  },
+  "dat": true
+ },
+ "T3": {
+  "bo_ba": 1068,
+  "ti_le_dat": 0.1863,
+  "dat": 0.0
+ },
+ "T4": {
+  "cap_ghep_duoc": 1317,
+  "ti_le_nghi_bam": 0.0167,
+  "dat": 1.0
+ },
+ "T5": {
+  "so_cap": 20,
+  "trung": 20,
+  "khong_trung": 0,
+  "trang_thai": "CHỜ ANDY chấm (runs/ALN-EXP-011/kiem_mat)"
+ },
+ "T6_tong": {
+  "X=1.00": {
+   "anomaly_khung": 1117,
+   "anomaly_bo": 680,
+   "good_khung": 256,
+   "good_bo": 76
+  },
+  "X=0.80": {
+   "anomaly_khung": 1117,
+   "anomaly_bo": 1094,
+   "good_khung": 256,
+   "good_bo": 223
+  }
+ }
+}

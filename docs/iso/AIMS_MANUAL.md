@@ -1,4 +1,4 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.12 APPROVED
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.15 APPROVED
 # Version History:
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -33,6 +33,8 @@
 # v2.11 2026-10-30  Andy Tin #199 "vậy thì phải sửa tên để khg nhầm" / #200 "consutation request và report consutation" / #201 "ok": §5 + §4 + §12 tên tệp CONS bắt buộc
 #                   `_CONSULTATION_REQUEST_` (phiếu gửi đi) / `_CONSULTATION_REPORT_` (tổng hợp sau tư vấn) ngay sau ngày, khớp dòng `Loại:`; check_docs chặn. CONS-001…010 đổi tên (NAME_MAP). Lệnh của Andy.
 # v2.12 2026-10-30  QĐ 30 (Andy Tin #254): §6 đăng ký tệp bộ chặn rò ALN-FID-013. Lệnh của Andy.
+# v2.15 2026-10-31  Andy hàng đợi #268 "ghi vào quy định hệ thống từ đây bắt buộc phải bám theo html và cập nhật báo cáo": §14.0 L8 (trước việc: thuộc bước; sau việc: dang_lam + sinh lại pipeline.html; cập nhật ALN-RPT-008; ô James J01–J21). **APPROVED v2.13–v2.15 — QĐ 55 (Andy "ok hết").**
+# v2.14 2026-10-31  QĐ 54 (Andy "thực hiện cho dự án autoline này đúng bài quản lý dự án này"): §14.0 quản lý theo lưu đồ pipeline — luật L1–L7, epic theo bước, một nguồn thứ tự `quy_trinh` (ALN-REF-012).
 # v2.13 2026-10-31  Hệ quả ALN-FID-005 v1.3 đợt 3a-2 (Andy "làm 3a-2"): §6 đăng ký `manifest`, `provenance`, `prep`, test + `tests/mutation_3a2/`; §13.1 cấu trúc lượt `runs/<mã>/run-<run_id>/` + `RUN_INFO_<run_id>.json`, E3 không ghi đè.
 # Trạng thái: **APPROVED v2.12** (Andy 2026-10-30); v2.13 chờ Andy xác nhận. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
@@ -133,6 +135,9 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `src/autoline/geometry.py` · `src/autoline/masks.py` · `src/autoline/score.py` · `src/autoline/stats.py` · `src/autoline/data.py` · `tests/test_geometry.py` · `tests/test_masks.py` · `tests/test_score.py` · `tests/test_stats.py` · `tests/test_data.py` · `tests/test_data_hydro.py` · `tests/mutation_3a1/` *(script phá thử T3, chạy tay: `python tests/mutation_3a1/mut_b2.py D:\AutoLine`)* | **code đo đợt 3a-1** ALN-FID-005 v1.3 (ALN-040): hình học box / mask, quy ước toạ độ một bản, chính sách mask rỗng · thước FID-000 v0.6 (ghép, chỉ số, cổng, báo cáo) · bootstrap KTC; canary `005.G*`, `005.M*`, `005.S*`, `005.ST*`, `005.GA*`, C01–C28 | FID-005, SO_KE_THUA §A | Claude · khi đổi quy ước / chép thêm (FID mới) |
 | `src/autoline/manifest.py` · `src/autoline/provenance.py` · `src/autoline/prep.py` · `tests/test_manifest.py` · `tests/test_provenance.py` · `tests/test_prep.py` · `tests/mutation_3a2/` *(script phá thử T3, chạy tay trên BẢN CHÉP repo: `python tests/mutation_3a2/mut_c1.py <bản chép>`)* | **code bảo vệ đợt 3a-2** ALN-FID-005 v1.3 (ALN-040): manifest ảnh khách (`usage`, vai trò, hash một lần đọc, ghi nguyên tử) · provenance 2 tầng `SCHEMA_VALID` / `LINEAGE_VERIFIED` · chuẩn bị ảnh, mask từ manifest dẫn xuất FID-003, cổng K5; canary `005.MF*`, `005.P*`, `005.PR*`, `005.R*` | FID-005, SO_KE_THUA §A | Claude · khi đổi hợp đồng (FID mới) |
 | `src/autoline/split/hydro.py` · `tests/test_split_hydro.py` · `configs/projects/autoline.project.yaml` | chia gold Hydro ALN-FID-001: 6 kiểm toàn vẹn, tệp khoá `projects/autoline/split/` | FID-001, ALN-028 | Claude · khi đổi tham số chia (phiên bản FID mới) |
+| `scripts/cvat_t8.py` · `tests/test_cvat_t8.py` | **T8 round-trip CVAT** bộ lớp (FID-007 §4 T8 + T12a, bước 2, QĐ 55): `tao` project thử `ALN-T8` (nhãn từ `classes.cvat_labels`) · `kiem` đọc lại + kiểm · `xoa --chac`; Andy chạy (biến `ALN_CVAT_*`); kết quả `runs/ALN-043/t8/` | FID-007, ALN-043 | Claude · khi đổi cấu hình nhãn CVAT |
+| `tests/test_ra_pilot.py` (+ `docs/records/references/ALN-REF-011/ra_pilot.py`) | **rà pilot luật vẽ** ALN-044 (FID-007 §3.7, bước 2): kiểm box qua `classes.py` · so vòng 1 ↔ 2 · đếm vướng / B3; đầu ra `runs/ALN-044/ra/` (ngoài git) | FID-007, ALN-044 | Claude · khi đổi định dạng trang vẽ pilot |
+| `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py` | **bộ lớp** ALN-FID-007 (bước 2 pipeline): manifest khoá = nguồn duy nhất 7 lớp + mức (sha categories + sha mức); `autoline.project.yaml` mục `taxonomy` chỉ trỏ + sha; validator 3 loại annotation, cấu hình CVAT, bỏ mức khỏi target | FID-007, ALN-043 | Claude · khi đổi lớp / mức / luật vẽ (đổi `taxonomy_version` / `annotation_policy_version` + sha) |
 | `configs/gold_registry.yaml` · `configs/guard_points.yaml` · `scripts/leak_guard_inventory.py` · `tests/test_leak_guard.py` · `tests/test_guard_wiring.py` | **bộ chặn rò** ALN-FID-013: sổ video gold / cách ly / model nhiễm (đổi phải Andy duyệt) · ma trận điểm vào × bộ chặn · dựng 4 manifest + chạy trên dữ liệu thật (ghi `runs/ALN-047/`, ngoài git) · canary từng luật + test nối dây | `leak_guard.py`, FID-013, RPT-007 §3f | Claude · khi thêm điểm vào / đổi gold (FID-002) |
 | `docs/records/SO_KE_THUA.md` | sổ kế thừa: code / kết quả chép từ LVL (§13.4) | SRS §3 cột "Đã có", SOFTWARE_ARCHITECTURE §4b | Claude · mỗi đợt chép |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §11 | Claude · khi §4 / §11 đổi |
@@ -418,6 +423,21 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 
 ## 14. CHUẨN QUẢN LÝ DỰ ÁN — bộ mang sang dự án mới (Andy Tin #173, 2026-10-30)
 **Mục đích:** mọi dự án dùng **cùng một chuẩn** để lập kế hoạch, theo dõi tiến độ và báo cáo cho chủ dự án. Dự án mới **chỉ cần copy bộ tệp ở §14.5**, thay mã dự án, là đủ chuẩn. Ba thứ chủ dự án xem: **trang tiến độ** (`pipeline.html`), **sổ cái** (bản Word `Daily Reports.docx`), **bảng dataset** (`data/DATASET_TABLE.xlsx`) — đều tự sinh, không sửa tay. [Nguồn](../records/source/20261030_andy_aln_chuan_quan_ly_du_an.md)
+
+### 14.0 Quản lý theo lưu đồ pipeline (QĐ 54 — [ALN-REF-012](../records/references/ALN-REF-012_20261031_QUY_TRINH_PIPELINE_TEMPLATE.md))
+Kế hoạch đi theo **lưu đồ nguồn** (AutoLine: 3 slide James), không theo đợt viết code. Căn cứ: ISO/IEC 5338 (vòng đời AI) · ISO/IEC/IEEE 29148 (ma trận truy vết) · CRISP-ML(Q).
+| Luật | Nội dung |
+|---|---|
+| L1 Lưu đồ là gốc | Bước = ô trên lưu đồ. Bước thêm ngoài lưu đồ ghi nguồn (QĐ / SRS) ngay cạnh |
+| L2 Đủ ô | Mỗi bước: FID · code · EXP · việc backlog · cổng sang bước kế |
+| L3 Một FID một bước | FID mới khai bước ở dòng đầu (`Bước pipeline: N`). Không viết FID kiểu "đợt chép code" gom nhiều bước |
+| L4 Code phải nối | Code viết khi bước cần và nối ngay vào chỗ chạy; chưa nối = `IMPLEMENTED_UNWIRED`, không tính xong |
+| L5 EXP là cổng | README + tiêu chí chốt trước khi chạy; kết luận ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE theo luật đã chốt |
+| L6 Theo thứ tự | Xong bước mới sang bước kế; làm song song chỉ khi bước trước chờ người, ghi ở `dang_lam` |
+| L7 Một bảng máy sinh | Một nguồn thứ tự: `configs/pipeline_map.yaml` mục `quy_trinh` (+ `dang_lam`); backlog `thu_tu_chuan` phải trùng (test). `progress.py` sinh lưu đồ + bảng "Quy trình từng bước" đầu `pipeline.html` |
+| Epic | 1 epic = 1 đoạn liền của lưu đồ (E0 nền ISO · E1 bước 0–1 · E2 bước 2 · E3 bước 3–4 · E4 bước 5 · E5 bước 6–8 · E6 bước 9 · E7 bước 10 · E8 bước 11) |
+| Báo cáo | Mỗi lần báo việc: **bước mấy · ô James (J01…) · FID / EXP nào · còn thiếu · sẽ làm** |
+| **L8 BẮT BUỘC bám `pipeline.html`** (Andy 2026-10-31, hàng đợi #268) | (a) **Trước** khi làm việc nào: việc đó phải nằm trong một bước của `quy_trinh` (có mã ALN); không có → hỏi Andy / thêm vào bước trước, không làm ngoài bảng. (b) **Sau** mỗi việc: cập nhật `dang_lam` (bước · mã · còn thiếu · sẽ làm) → `python scripts/progress.py` → `pipeline.html` khớp hồ sơ. (c) Cuối phiên / khi đổi bước: cập nhật **ALN-RPT-008** (quy trình + hiện trạng theo bước). (d) Ô James J01–J21 (`james_luu_do`) là đề bài gốc; mọi ô phải gắn ≥ 1 bước (máy kiểm); bước không có ô J ghi rõ THÊM + nguồn QĐ |
 
 ### 14.1 Kế hoạch = backlog chuẩn (kiểu Jira / WBS)
 | Luật | Nội dung |

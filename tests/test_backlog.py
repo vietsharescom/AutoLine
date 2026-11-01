@@ -3,6 +3,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 _s = importlib.util.spec_from_file_location("backlog", ROOT / "scripts" / "backlog.py")
@@ -43,6 +45,67 @@ def test_bat_loi():                                            # canary: ma trun
     for s in ("mã trùng ALN-011", "cha 'ALN-999'", "ALN-404 không có", "vòng phụ thuộc", "Done nhưng không có kiem", "ghi Done nhưng kiểm chưa đạt",
               "EXP-001 có tệp nhưng chưa gắn"):
         assert s in e, s
+
+
+def test_epic_thieu_ke_hoach_bi_bat():                         # canary: epic_ke_hoach bat -> epic phai ghi dot, phu_trach, khi_nao
+    bl = _bl()
+    bl["epic_ke_hoach"] = True
+    bl["items"][0].update({"dot": 1, "phu_trach": "Claude"})
+    assert any("thiếu khi_nao" in x for x in BL.problems(bl, DOCS))
+
+
+def test_html_bang_epic_dau_trang():
+    h = BL.build_html(BL.load(), progress.collect())
+    assert 'id="bl-epic"' in h and h.index('id="bl-epic"') < h.index('id="bl-wa"')
+    assert "Phụ trách" in h and "Khi nào làm" in h and "Việc kế tiếp" in h
+
+
+def test_nen_mong_tinh_tu_backlog():                           # trang thai may tinh tu viec con, khong go tay
+    it = {"A": {"st": "Done"}, "B": {"st": "Waiting Andy"}, "C": {"st": "Blocked"}}
+    assert BL.nhom_st(["A"], it) == "XONG" and BL.nhom_st(["A", "C"], it) == "MỘT PHẦN"
+    assert BL.nhom_st(["B"], it) == "CHỜ ANDY" and BL.nhom_st(["C"], it) == "CHƯA"
+
+
+NHOM = {"nen_mong": [{"ten": "n", "da_co": "-", "con_thieu": "-", "viec": ["ALN-011"]}],
+        "thu_tu_chuan": [{"buoc": 1, "ten": "t", "slide": "-", "dieu_kien": "-", "viec": ["ALN-011"]}],
+        "viec_tiep": {"ngay": "2026-01-01", "claude": [{"ten": "c", "vi_sao": "-", "viec": ["ALN-011"]}], "andy": []}}
+
+
+def _bl_nhom():
+    return _bl({"key": "ALN-011", "loai": "Task", "cha": "ALN-001", "ten": "a", "trang_thai": "Waiting Andy"}) | NHOM
+
+
+def test_ma_la_trong_nen_mong_bi_bat():
+    bl = _bl_nhom()
+    bl["nen_mong"] = [{"ten": "n", "da_co": "-", "con_thieu": "-", "viec": ["ALN-999"]}]
+    assert any("ALN-999" in x for x in BL.problems(bl, {}))
+
+
+def test_ma_la_trong_thu_tu_bi_bat():
+    bl = _bl_nhom()
+    bl["thu_tu_chuan"] = [{"buoc": 1, "ten": "t", "slide": "-", "dieu_kien": "-", "viec": ["ALN-998"]}]
+    assert any("ALN-998" in x for x in BL.problems(bl, {}))
+
+
+def test_html_nen_mong_va_thu_tu_dau_trang():
+    h = BL.build_html(_bl_nhom(), {})
+    assert 'id="bl-nen"' in h and 'id="bl-tt"' in h
+    assert h.index('id="bl-nen"') < h.index('id="bl-tt"') < h.index('id="bl-epic"')
+
+
+def test_viec_tiep_dau_trang_va_ma_la_bi_bat():
+    bl = _bl_nhom()
+    h = BL.build_html(bl, {})
+    assert 'id="bl-tiep"' in h and h.index('id="bl-tiep"') < h.index('id="bl-nen"')
+    bl["viec_tiep"] = {"ngay": "x", "claude": [{"ten": "c", "vi_sao": "-", "viec": ["ALN-997"]}], "andy": []}
+    assert any("ALN-997" in x for x in BL.problems(bl, {}))
+
+
+def test_ve_gold_sau_thu_gon_khung():                          # rieng du an: SRS-CS-002 anh gold chon sau thu gon khung
+    it = {i["key"]: i for i in BL.load()["items"]}
+    if "ALN-031" not in it:
+        pytest.skip("backlog du an khac")
+    assert "ALN-037" in it["ALN-031"]["blocked_by"]
 
 
 def test_html_co_bang_va_loc():

@@ -221,4 +221,29 @@ def test_t005_R5_goi_khong_cai_la_lech():
 
 
 def test_t005_R5_tep_khoa_that_khop_may():
+    if not (ROOT / "requirements.lock").is_file():
+        pytest.skip("du an chua ghim moi truong (requirements.lock)")
     assert rx.lock_mismatch(rx.parse_lock((ROOT / "requirements.lock").read_text(encoding="utf-8")), rx.env_versions()) == {}
+
+
+# ---- ALN-FID-007 §4 T12b (bước 2, J01): RUN_INFO mọi lượt ghi phiên bản bộ lớp + hash manifest ----
+def _bo_lop(tmp_path):
+    import shutil
+    for rel in ("configs/taxonomy/hydro7_manifest.yaml", "configs/projects/autoline.project.yaml"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, tmp_path / rel)
+
+
+def test_T12b_run_info_ghi_bo_lop(tmp_path):
+    from autoline import classes
+    _exp(tmp_path, "APPROVED")
+    _bo_lop(tmp_path)
+    assert rx.run(CODE, OK, tmp_path, run_id="a") == 0
+    assert _info(tmp_path, "a")["taxonomy"] == classes.version_info(classes.load())
+
+
+def test_T12b_bo_lop_loi_van_ghi_ly_do(tmp_path):
+    _exp(tmp_path, "APPROVED")                                            # không có manifest trong repo tạm
+    assert rx.run(CODE, OK, tmp_path, run_id="a") == 0
+    info = _info(tmp_path, "a")
+    assert info["taxonomy"] is None and info["taxonomy_loi"]

@@ -1,407 +1,476 @@
-Đây là FID tôi đánh giá thuộc nhóm P0/P1 của AutoLine, ngang mức quan trọng với FID-000 và FID-001.
+Executive Summary
 
-Lý do đơn giản:
+Quan điểm chính: Với các kết quả R1–R13 hiện có, tôi cho rằng giả định:
+
+“Define class = prompt + anchor ⇒ zero-shot tìm đúng defect và gọi đúng 7 lớp”
+
+không được dữ liệu hiện tại ủng hộ, đặc biệt trên LineVue. Chính các kết quả R3–R10 cho thấy bài toán thực sự bị tách làm hai:
 
 Plain Text
-FID-000 = Luật chấm
+(1) Localization (tìm vùng lỗi)
+≠
+(2) Classification (gọi đúng loại lỗi)
+
+và hiện nay:
+
+Plain Text
+Localization
+→ đôi khi làm được
  
-FID-001 = Chia dữ liệu
+Classification
+→ gần như chưa làm được bằng prompt + anchor thuần.
+
+Do đó tôi khuyến nghị:
+
+Phương án chính (P1)
+
+Giữ nguyên lưu đồ hiện tại nhưng sửa cách diễn giải Step 1:
+
+Plain Text
+Class Card
++
+Prompt
++
+(Anchor chỉ dùng nghiên cứu)
  
-FID-006 = Cảnh sát bắt mọi người tuân luật
-
-Nếu FID-000 sai:
-
-Plain Text
-Điểm sai.
-
-Nếu FID-001 sai:
-
-Plain Text
-Leak.
-
-Nếu FID-006 không tồn tại:
-
-Plain Text
-Luật đúng
 ↓
-Nhưng ai đó vẫn có thể lách luật.
-Đánh giá tổng thể
-Hạng mục	Đánh giáMục tiêu	10/10
-Thiết kế chống leak	9.5/10
-Khả năng audit	10/10
-Canary	10/10
-Rủi ro còn lại	2 điểm nhỏ
+Zero-shot
+ 
+↓
+Chỉ tìm "defect"
+ 
+↓
+SAM 3
+ 
+↓
+Human correction
+ 
+↓
+Stage 2 detector đa lớp
 
-Tôi sẽ:
+Không yêu cầu VLM gọi đúng 7 lớp ở cold-start.
 
-Plain Text
-APPROVE
+Phương án thử song song
 
-với vài chỉnh sửa nhỏ.
-
-Điều mạnh nhất của FID-006
-GatePass
-
-Đây là ý tưởng đúng nhất trong tài liệu.
-
-Hiện nay nhiều hệ thống làm:
-
-Python
-train(images)
-
-Ai cũng có thể truyền:
+Ưu tiên:
 
 Plain Text
-folder bất kỳ
-manifest bất kỳ
+2d Model nền Hydro
+
+hơn:
+
+Plain Text
+2a
+2b
+2e
+
+vì đây là hướng duy nhất đã có bằng chứng V0 từ chính dự án.
+
+Q1. Prompt + Anchor có khả thi không?
+Quan điểm
+
+Không khả thi nếu hiểu theo nghĩa mạnh:
+
+Plain Text
+Prompt + Anchor
+↓
+Tìm đúng defect
+↓
+Gọi đúng 7 lớp
+↓
+Không cần nhãn người
+
+Trên dữ liệu LineVue hiện tại.
+
+Lý do
+Tìm vùng
+
+Hydro:
+
+Plain Text
+GPT-6 Astra
+F1 ≈ 72%
+
+(R1)
+
+=> Có tiềm năng. (V0)
+
+Gọi đúng lớp
+
+Các kết quả đều tiêu cực:
+
+Plain Text
+R4
+Qwen tự đặt tên lớp
+→ thất bại
+Plain Text
+R6
+GPT hỏi theo từng lớp
+→ trả lời "có" cho gần mọi lớp
+Plain Text
+R8
+few-shot prompt
+→ không giúp
+Plain Text
+R10
+anchor + kNN
+→ không hơn baseline đơn giản
+
+(V0)
+
+Kết luận
+
+Prompt + anchor hiện tại chỉ đáng tin cho:
+
+Plain Text
+defectness
+
+chứ chưa đáng tin cho:
+
+Plain Text
+7-class classification
+Độ tin cậy
+
+Cao.
+
+Q2. Phương án 1 có đúng không?
+Quan điểm
+
+Đúng hướng.
+
+Tôi đồng ý với:
+
+Plain Text
+VLM
+=
+detector defect
+ 
+KHÔNG
+=
+classifier 7 lớp
+Điều tôi sẽ sửa
+
+Thay vì viết:
+
+Plain Text
+Anchor mặc định không dùng
+
+tôi sẽ viết:
+
+Plain Text
+Anchor:
+experimental feature
+not part of baseline.
+
+Vì đề bài khách nhắc tới anchor.
+
+Nên vẫn phải được đánh giá.
+
+Điều tôi giữ nguyên
+
+✅ VLM chỉ tìm defect.
+
+✅ Người hoặc Stage 2 mới quyết class.
+
+✅ Prompt trung tính.
+
+✅ Không cho prompt thấy ontology 7 lớp.
+
+Độ tin cậy
+
+Cao.
+
+Q3. Anchor nên dùng ở đâu?
+Quan điểm
+
+Thứ tự hiệu quả:
+
+Plain Text
+1. Classifier
+2. Detector
+3. SAM
+4. Prompt
+1. Anchor cho classifier
+
+Đây là nơi đáng thử nhất.
+
+Luồng:
+
+Plain Text
+Box đã tìm đúng
+ 
+↓
+ 
+DINOv2 embedding
+ 
+↓
+ 
+Top-k nearest anchors
+ 
+↓
+ 
+Class suggestion
+
+Đây chính là trường hợp R9.
+
+Vì sao?
+
+Anchor mạnh nhất khi:
+
+Plain Text
+Localization
+đã đúng.
+
+và dữ liệu Hydro chứng minh điều này.
+
+2. Anchor cho detector
+
+Open-vocabulary detector:
+
+Plain Text
+Grounding DINO
+OWL-V2
+YOLO-World
  
 
-vào train.
+đáng thử.
 
-FID-006 chuyển thành:
+Nhưng tôi không kỳ vọng nhiều trên defect nhỏ.
 
-Python
-GatePass
-↓
-train(GatePass)
+3. Anchor cho SAM
 
-Nghĩa là:
+Tôi không ưu tiên.
 
-Plain Text
-Muốn train
-↓
-phải qua guard
-↓
-guard duyệt
-↓
-mới có GatePass
-
-Đây là cách duy nhất để:
+SAM mạnh về:
 
 Plain Text
-R20
-R23
-R31
+segmentation
 
-thực sự bị chặn.
-
-H1-H3 rất giá trị
-
-Đây là phần tôi thích nhất.
-
-H1
-
-Hiện:
+không mạnh về:
 
 Plain Text
-parent_image_id
+semantic defect class.
+4. Anchor trong prompt
 
-có thể bị bỏ trống.
+Kết quả R8 đang chống lại hướng này.
 
-Đây là lỗ hổng thật.
+Tôi xem đây là hướng ít hứa hẹn nhất.
 
-Nếu không vá:
+Độ tin cậy
 
+Vừa-Cao.
+
+Q4. Ba hướng đáng thử nhất trên RTX 2060
+2d. Hydro Foundation Detector
+Đề xuất
 Plain Text
-gold
-↓
-crop
-↓
-rename
-↓
-đổi source_video
-
-có thể đi qua guard.
-
-Việc chuyển:
-
-Plain Text
-missing parent
-↓
-INCONCLUSIVE R20
-
-là đúng.
-
-H2
-
-Hiện guard tin:
-
-Plain Text
-manifest
-
-nhưng chưa tin:
-
-Plain Text
-file thật
-
-Tôi hoàn toàn đồng ý phải:
-
-Plain Text
-rehash
-
-toàn bộ file.
-
-H3
-
-Đây là lỗ hổng nguy hiểm nhất của Hydro.
-
-Hydro không có:
-
-Plain Text
-gold video
-
-mà có:
-
-Plain Text
-fold evaluation
-
-Do đó:
-
-Plain Text
-eval fold
-
-cũng phải được xem như:
-
-Plain Text
-protected region
-
-Tôi đồng ý hoàn toàn.
-
-Đánh giá Canary
-
-Rất tốt.
-
-Nhóm L1–L16
-
-Thực chất là:
-
-Plain Text
-Leakage lineage tests
-
-Đây là bộ canary quan trọng nhất.
-
-L14
-Plain Text
-copy image
-rename file
+RF-DETR
+Hydro 7 classes
 
 ↓
 
-Plain Text
-R20
+few-shot LineVue
 
-Đây là chính xác thứ tôi muốn có.
+Vì sao?
 
-L15
-
-Đây là canary hay nhất.
+Đây là hướng duy nhất đã có bằng chứng V0:
 
 Plain Text
-manifest đúng
-file bị sửa
+R12
+R13
+Rủi ro
 
-↓
+Domain shift.
 
-Plain Text
-FAIL
+2c. Defectness First
 
-Nếu L15 PASS thì provenance vô nghĩa.
-
-Chỗ tôi muốn bổ sung
-L17
-
-Hiện có:
+Luồng:
 
 Plain Text
-same pixel
-
-nhưng chưa có:
-
-Plain Text
-same image
-different compression
-
-Ví dụ:
-
-Plain Text
-gold.jpg
-↓
-re-save
-↓
-gold_v2.jpg
-
-Pixel gần như giống hệt.
-
-SHA khác.
-
-Canary:
-
-Plain Text
-L17
-
-nên tồn tại.
-
-Vì sau này chính R08 sẽ đụng loại trường hợp này.
-
-Store
-
-Tôi rất thích:
-
-Plain Text
-IsolationError
-
-cho:
-
-Plain Text
-ST1
-ST2
-ST3
-
-Điều này biến:
-
-Plain Text
-ProjectStore
-
-thành sandbox thực sự.
-
-Gold
-G3
-
-R29:
-
-Plain Text
-gold từ nháp
-
-↓
-
-Plain Text
-không freeze được.
-
-Tôi cực kỳ thích.
-
-Vì đây là loại leak khó phát hiện nhất.
-
-Điều tôi sẽ đổi
-IMPLEMENTED_WIRED_GATE
-
-Hiện trạng thái này hơi khó hiểu.
-
-Tôi đề nghị chuẩn hóa thành:
-
-Plain Text
-DESIGNED
-IMPLEMENTED
-WIRED
-ENFORCED
-VERIFIED
-
-Ví dụ:
-
-Plain Text
-R20 = WIRED
+Anomaly detector
  
-R20 sau train loop = ENFORCED
-
-Đọc audit dễ hơn.
-
-Liên hệ với FID-003
-
-Bạn nói đúng:
-
-Plain Text
-FID-003
-↔
-FID-006
-
-rất liên quan.
-
-Hiện FID-003 sinh:
-
-Plain Text
-derived images
-
-FID-006 phải chứng minh:
-
-Plain Text
-derived image
 ↓
-truy được parent
-↓
-truy tới gold
-↓
-chặn
-
-Tức là:
-
-Plain Text
-FID-003 tạo dòng dõi
  
-FID-006 thực thi dòng dõi
-
-Hai FID này phụ thuộc chặt chẽ vào nhau.
-
-Nếu FID-003 không ghi:
-
-Plain Text
-parent_image_id
-transformation
-sha
-
-thì H1-H2 không thể hoạt động.
-
-Điều tôi nghĩ FID-006 thực sự đang làm
-
-Bề ngoài:
-
-Plain Text
-project
-store
-gold
-split_audit
-
-Thực chất:
-
-FID-006 đang xây "chain of custody" cho dữ liệu.
-
-Giống pháp y:
-
-Plain Text
-Evidence
+Region proposal
+ 
 ↓
-Transformation
-↓
-Artifact
-↓
-Checkpoint
+ 
+Class suggestion
+Vì sao?
 
-đều truy ngược được.
-
-Đó là cách duy nhất để AutoLine chứng minh sau này:
+R11 khá mạnh:
 
 Plain Text
-Model chưa từng nhìn thấy gold.
-Kết luận cuối
+AUROC 0.845
 
-Tôi sẽ duyệt FID-006 gần như nguyên trạng.
+(V0)
 
-Ba quyết định tôi muốn Andy duyệt ngay:
+GPU
 
-✅ GatePass là đường duy nhất vào train.
- ✅ Vá H1-H3.
- ✅ Derived image của FID-003 bắt buộc mang lineage.
+2060 chạy được.
 
-Và tôi sẽ bổ sung:
+2b. Grounding DINO
+Vai trò
+
+Open-vocabulary baseline.
+
+Mong đợi
+
+Không thắng detector train.
+
+Nhưng đáng có làm đối chứng.
+
+Không ưu tiên
+
+LoRA VLM (2e)
+
+trong giai đoạn hiện tại.
+
+Q5. Class Card cho model nên viết thế nào?
+Quan điểm
+
+Ngắn.
+
+Không quá 5–7 dòng.
+
+Mẫu
+Plain Text
+Broken Strand
+ 
+Definition:
+A strand that is visibly broken.
+ 
+Not this class:
+Spaced strand
+Bent strand
+ 
+Visual cue:
+Visible separation of strand material.
+Không nên
+
+Nhét:
 
 Plain Text
-L17
-recompressed image lineage test
+hydro severity table
+technical paragraphs
 
-Ngoài ra, đây là một trong những FID mạnh nhất của AutoLine vì lần đầu tiên các luật:
+vào prompt.
+
+Vì sao?
+
+R6 cho thấy:
 
 Plain Text
-R20
-R23
-R25
-R31
+thêm định nghĩa chữ
 
-không còn nằm trong báo cáo mà bắt đầu trở thành hành vi bắt buộc của hệ thống.
+không cứu được VLM.
+
+(V0)
+
+Độ tin cậy
+
+Cao.
+
+Q6. Dùng 5–20 ảnh nhãn thế nào?
+Quan điểm
+
+Không dùng cho prompt.
+
+Dùng cho train.
+
+0 ảnh
+Plain Text
+Zero-shot
+
+chỉ làm baseline.
+
+5 ảnh
+Plain Text
+Fine-tune detector
+
+đáng giá hơn:
+
+Plain Text
+5-shot prompt
+20 ảnh
+
+Tôi gần như chắc chắn:
+
+Plain Text
+RF-DETR few-shot
+
+sẽ cho ROI tốt hơn mọi biến thể prompt engineering.
+
+Kết quả R12 và R13 đang chỉ theo hướng đó.
+
+Độ tin cậy
+
+Cao.
+
+Q7. Kế hoạch còn thiếu gì?
+Thiếu 1
+
+Tách rõ:
+
+Plain Text
+Localization
+Classification
+
+thành hai benchmark.
+
+Hiện chúng đang bị trộn.
+
+Thiếu 2
+
+Một baseline cực kỳ đơn giản:
+
+Plain Text
+Most frequent class
+
+cho bài toán gọi tên.
+
+Thiếu 3
+
+Báo riêng:
+
+Plain Text
+Top-1
+Top-3
+
+classification.
+
+Vì R9 cho thấy:
+
+Plain Text
+Top-3
+ 
+
+tốt hơn nhiều.
+
+Điều tôi nghĩ nhóm có thể đang sai
+
+Sai lầm lớn nhất là giả định:
+
+"Vì đề bài viết prompt + anchor nên hệ thống cuối cùng phải gọi đúng 7 lớp bằng prompt + anchor."
+
+Các kết quả R4–R10 đang nói điều ngược lại:
+
+Plain Text
+Prompt + Anchor
+≈ hỗ trợ
+ 
+Nhãn người + train
+≈ đòn bẩy chính
+
+Do đó tôi sẽ trình bày với khách:
+
+Plain Text
+Prompt + Anchor
+=
+Cold Start Tool
+ 
+Detector Trained
+=
+Production Solution
+
+chứ không xem prompt + anchor là giải pháp cuối cùng. Đây là kết luận mạnh nhất tôi rút ra từ toàn bộ R1–R13.

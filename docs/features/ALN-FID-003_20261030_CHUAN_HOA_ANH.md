@@ -1,6 +1,6 @@
 # ALN-FID-003 — Chuẩn hoá ảnh: tách vùng cáp + loại artifact nền, không làm mất lỗi
 ID: ALN-FID-003 | Version: v1.2 | Status: APPROVED | Date: 2026-10-30
-Truy vết: SRS-DATA-006, SRS-DATA-007, SRS-DATA-013, SRS-CS-011
+Truy vết: SRS-DATA-006, SRS-DATA-007, SRS-DATA-013, SRS-CS-011 | Bước pipeline: 3 · THÊM
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/normalize.py` (mới) · `tests/test_normalize.py`
 Dự án: AutoLine (project_id: autoline)
 Căn cứ: QĐ 32, 33, 36, 41 · [ALN-CONS-017](../records/consultations/ALN-CONS-017_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID003.md) · [ALN-CONS-019 v0.4](../records/consultations/ALN-CONS-019_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID006.md) (phần FID-006 đòi ở phía tạo dẫn xuất; §2.5 GPT kiểm chéo FID-003 v1.1; §2.6 GPT kiểm chéo FID-006) · EXP-013 · FID-005 v1.3 · FID-006 v0.6
@@ -12,7 +12,7 @@ Căn cứ: QĐ 32, 33, 36, 41 · [ALN-CONS-017](../records/consultations/ALN-CON
 **Làm (FID này quản lý):**
 - **Hydro, bắt buộc trước train chính thức:** mask + bỏ thước, dải xanh + cổng chất lượng mask + dòng dõi.
 - EXP chọn cách xử lý nền.
-- **LineVue, đợt sau:** cùng hợp đồng, mask SAM 3. Ảnh chưa qua không vào train chung (R15, SRS-DATA-013).
+- **LineVue (QĐ 53: phần dải cáp làm ngay, trước thu gọn khung — ALN-038 / EXP-015):** cùng hợp đồng, mask SAM 3. Ảnh chưa qua không vào train chung (R15, SRS-DATA-013).
 
 **Không làm:** sửa `data/raw` · S1 xoay, S2 cắt, S3 cỡ sợi, S5 metadata, thu gọn khung (FID riêng; pipeline_map sẽ sửa) · crop, resize trong bước này · dán nền ngẫu nhiên · khảo sát thêm R14 (QĐ 36) · xoá màu thật trên cáp.
 
@@ -39,7 +39,7 @@ Không dùng dilation trơn để nối sợi: có thể kéo cả thước vào
 5. `U` còn gồm dải sát mép mask, chưa chắc.
 6. **Không dùng box gold để tạo mask** (không giữ / tô theo vị trí box): xử lý khác nhau giữa ảnh có lỗi và không lỗi là tín hiệu rò nhãn (QĐ 32: cùng cách xử lý mọi ảnh). Box chỉ dùng để **kiểm** sau (T2).
 
-**LineVue (đợt sau):** Qwen box "the cable" → SAM 3 → mask, chạy tuần tự, dọn VRAM giữa 2 model. Cờ chất lượng: `no_box` · `empty_mask` · `mask_lt_1pct` · `mask_gt_40pct` · `sam3_iou_lt_0.9` (theo script LVL-EXP-022, chép lại khi làm).
+**LineVue (QĐ 53: làm ngay — ALN-038 / EXP-015):** Qwen box "the cable" → SAM 3 → mask, chạy tuần tự, dọn VRAM giữa 2 model. Cờ chất lượng: `no_box` · `empty_mask` · `mask_lt_1pct` · `mask_gt_40pct` · `sam3_iou_lt_0.9` (theo script LVL-EXP-022, chép lại khi làm).
 
 **Bootstrap có ghi:** Qwen nhìn ảnh gốc chỉ để tìm cáp là **ngoại lệ**: không phải bước VLM tìm lỗi, kết quả không thành nhãn giả, ghi model, revision, hash box.
 
@@ -217,3 +217,4 @@ Bài học áp dụng: `ALN-REF-008 BH-D1` · CA-008, CA-010, CA-011 · FID-013 
 | v1.0 | 2026-10-30 | APPROVED — QĐ 41 (Andy Tin #469 "duyệt FID-003"), 7 câu §6 theo khuyến nghị. Nội dung không đổi so với v0.2 |
 | v1.1 | 2026-10-30 | DRAFT — bổ sung phía tạo dẫn xuất theo tư vấn FID-006 (CONS-019 v0.2; Andy Tin #491, chọn "FID-003 + FID-006"): §3.5 thêm `transformation` · §3.5b (1 parent, dựng lại tất định, mask gắn đúng ảnh, vai trò kế thừa, manifest nguyên tử, `status`) · T7 2 tiến trình · N17–N23 · câu 8 §6. Phần đã duyệt ở v1.0 giữ nguyên; v1.0 vẫn hiệu lực tới khi v1.1 được duyệt |
 | v1.2 | 2026-10-30 | DRAFT — theo GPT kiểm chéo FID-003 v1.1 với FID-005 / FID-006 (CONS-019 v0.3 §2.5, Andy Tin #511 "FID 03 và 06 double check lần nữa"): 9 P0 + P1 nhận (trừ "box gold → `U`": không nhận, dùng nhãn để tạo mask là rò) · §3.2 thành phần lớn nhất = ứng viên, còn lại → `U`, không dùng box gold · luật màu = ứng viên `BG` · 2 đường gold chấm / LineVue train · báo cáo loại trừ · schema 20 trường + tên hash theo FID-005 v1.3 + `annotation_ref` · §3.5b mask artefact, hợp đồng ghi tệp, danh mục phép biến đổi, FID-006 tính lại vai trò, parent trùng pixel · EXP §3.6 ghép cặp + RAW không trộn · T2d, T7, T9 · N24–N37 · câu 9 thay câu 8. **APPROVED — QĐ 48** (Andy Tin #523 "duyệt FID-003 v1.2") |
+| v1.2 · ghi chú | 2026-10-31 | Sửa chữ theo QĐ 55 (Andy "ok hết"), không đổi nội dung đã duyệt: §2 + §3.2 phần LineVue ghi QĐ 53 (làm ngay, trước thu gọn khung) thay "đợt sau"; đường (a) tiền xử lý LineVue cho train vẫn làm sau · dòng "Bước pipeline: 3" |

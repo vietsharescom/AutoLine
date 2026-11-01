@@ -88,6 +88,8 @@ def problems(bl, docs, root=None):
         if i.get("loai") == "Epic":
             if cha not in PHASES:
                 errs.append(f"backlog: epic {k} phải có cha P0…P4")
+            if bl.get("epic_ke_hoach"):
+                errs += [f"backlog: epic {k} thiếu {f}" for f in ("dot", "phu_trach", "khi_nao") if f not in i]
         elif cha not in items or items[cha]["loai"] not in ("Epic", "Story"):
             errs.append(f"backlog: {k} cha '{cha}' phải là Epic hoặc Story (sub-task) có thật")
         elif items[cha]["loai"] == "Story" and items[cha].get("cha") not in items:
@@ -101,6 +103,11 @@ def problems(bl, docs, root=None):
             errs.append(f"backlog: {k} Done nhưng không có kiem / xac_nhan")
         if i.get("trang_thai") == "Done" and i.get("kiem") and not items[k]["kiem_dat"]:
             errs.append(f"backlog: {k} ghi Done nhưng kiểm chưa đạt ({items[k]['bang_chung']})")
+    vt = bl.get("viec_tiep") or {}
+    for bang, rows in [("nen_mong", bl.get("nen_mong", [])), ("thu_tu_chuan", bl.get("thu_tu_chuan", [])),
+                       ("viec_tiep", vt.get("claude", []) + vt.get("andy", []))]:
+        for r in rows:
+            errs += [f"backlog: {bang} '{r.get('ten')}' trỏ {m} không có" for m in r.get("viec", []) if m not in items]
     # vong phu thuoc
     state = {}
 
@@ -144,6 +151,54 @@ def _pill(st):
     return f'<span class="pill s-{st.replace(" ", "-")}">{html.escape(st)}</span>'
 
 
+def nhom_st(viec, items):
+    """Trang thai mot nhom viec, may tinh: het Done = XONG · co viec Done / dang lam = MOT PHAN · chi con cho Andy = CHO ANDY · con lai = CHUA."""
+    st = [items[k]["st"] for k in viec]
+    if st and all(s == "Done" for s in st):
+        return "XONG"
+    if any(s in ("Done", "In Progress") for s in st):
+        return "MỘT PHẦN"
+    return "CHỜ ANDY" if "Waiting Andy" in st else "CHƯA"
+
+
+NHOM_PILL = {"XONG": "Done", "MỘT PHẦN": "In Progress", "CHỜ ANDY": "Waiting Andy", "CHƯA": "Blocked"}
+
+
+def _bang_nhom(bl, items):
+    """2 bang dau trang: nen mong + thu tu chuan theo pipeline tong."""
+    e = html.escape
+
+    def ma(viec):
+        return " ".join(f'<span class="key">{e(k)}</span>' for k in viec) or "—"
+
+    def pill(viec):
+        s = nhom_st(viec, items)
+        return f'<span class="pill s-{NHOM_PILL[s].replace(" ", "-")}">{e(s)}</span>'
+    out = []
+    vt = bl.get("viec_tiep")
+    if vt:
+        out.append(f'<h2>▶ Việc tiếp theo — ai làm gì, theo ưu tiên</h2><div class="counts">cập nhật {e(str(vt.get("ngay", "?")))} · trạng thái do máy tính từ backlog · '
+                   'phiếu quyết định + bài làm của Andy: <a href="VIEC_ANDY.html">VIEC_ANDY.html</a></div>'
+                   '<div class="tbl"><table id="bl-tiep"><thead><tr><th>Ai</th><th>#</th><th>Việc</th><th>Vì sao trước</th><th>Trạng thái</th><th>Mã</th></tr></thead><tbody>')
+        for ai, rows in (("Claude", vt.get("claude", [])), ("Andy", vt.get("andy", []))):
+            out += [f'<tr><td class="step">{e(ai)}</td><td class="key">{n}</td><td class="step">{e(r["ten"])}</td><td class="small">{e(r["vi_sao"])}</td>'
+                    f'<td>{pill(r["viec"])}</td><td class="small">{ma(r["viec"])}</td></tr>' for n, r in enumerate(rows, 1)]
+        out.append("</tbody></table></div>")
+    if bl.get("nen_mong"):
+        out.append('<h2>Nền móng — đã xong chưa</h2><div class="counts">trạng thái do máy tính từ việc con trong backlog; XONG khi mọi việc Done</div>'
+                   '<div class="tbl"><table id="bl-nen"><thead><tr><th>Nền móng</th><th>Trạng thái</th><th>Đã có</th><th>Còn thiếu</th><th>Việc</th></tr></thead><tbody>')
+        out += [f'<tr><td class="step">{e(r["ten"])}</td><td>{pill(r["viec"])}</td><td class="small">{e(r["da_co"])}</td><td class="small">{e(r["con_thieu"])}</td>'
+                f'<td class="small">{ma(r["viec"])}</td></tr>' for r in bl["nen_mong"]]
+        out.append("</tbody></table></div>")
+    if bl.get("thu_tu_chuan"):
+        out.append('<h2>Thứ tự chuẩn theo pipeline tổng — việc gì trước</h2><div class="counts">cùng số bước = làm song song · cột Slide = ô tương ứng trong đề bài James · chưa có ngày lịch</div>'
+                   '<div class="tbl"><table id="bl-tt"><thead><tr><th>Bước</th><th>Việc</th><th>Slide</th><th>Trạng thái</th><th>Điều kiện qua bước</th><th>Mã</th></tr></thead><tbody>')
+        out += [f'<tr><td class="key">{e(str(r["buoc"]))}</td><td class="step">{e(r["ten"])}</td><td class="small">{e(r["slide"])}</td><td>{pill(r["viec"])}</td>'
+                f'<td class="small">{e(r["dieu_kien"])}</td><td class="small">{ma(r["viec"])}</td></tr>' for r in bl["thu_tu_chuan"]]
+        out.append("</tbody></table></div>")
+    return out
+
+
 def build_html(bl, docs, root=None):
     e = html.escape
     items = compute(bl, docs, root)
@@ -174,6 +229,21 @@ def build_html(bl, docs, root=None):
                 f'<td class="small">{e(it.get("ma_cu", "—"))}</td></tr>')
     head = ('<div class="tbl"><table id="{id}"><thead><tr><th>Mã</th><th>Loại</th><th>Tên</th><th>Trạng thái</th><th>Người</th>'
             '<th>Blocked by</th><th>DoD (tiêu chí xong)</th><th>Tài liệu</th><th>Mã cũ</th></tr></thead><tbody>')
+    out += _bang_nhom(bl, items)
+    eps = sorted((items[k] for k in order if items[k]["loai"] == "Epic"), key=lambda x: (x.get("dot", 99), order.index(x["key"])))
+    if eps:
+        out.append('<h2>Kế hoạch theo Epic — ai phụ trách, khi nào làm</h2><div class="counts">xếp theo đợt; epic cùng đợt làm song song · '
+                   '"khi nào" là điều kiện bắt đầu, chưa có ngày lịch vì chưa ước công · tiến độ + việc kế tiếp do máy tính từ backlog</div>'
+                   '<div class="tbl"><table id="bl-epic"><thead><tr><th>Đợt</th><th>Epic</th><th>Phụ trách</th><th>Khi nào làm</th><th>Trạng thái</th>'
+                   '<th>Tiến độ</th><th>Việc kế tiếp</th></tr></thead><tbody>')
+        for ep in eps:
+            kids = [items[x] for x in order if items[x]["loai"] != "Epic" and epic_of(items, items[x]) == ep["key"]]
+            mo = [x for x in kids if x["st"] in ("In Progress", "Waiting Andy", "To Do")][:3]
+            tiep = "<br>".join(f'<span class="key">{e(x["key"])}</span> {e(x["ten"][:70])} {_pill(x["st"])}' for x in mo) or ("—" if ep["st"] == "Done" else "chờ việc trước")
+            out.append(f'<tr><td class="key">{e(str(ep.get("dot", "—")))}</td><td><span class="key">{e(ep["key"])}</span> {e(ep["ten"])}<br><span class="st">{e(ep["cha"])}</span></td>'
+                       f'<td class="small">{e(ep.get("phu_trach", "—"))}</td><td class="small">{e(ep.get("khi_nao", "—"))}</td><td>{_pill(ep["st"])}</td>'
+                       f'<td class="small">{sum(x["st"] == "Done" for x in kids)} / {len(kids)}</td><td class="small">{tiep}</td></tr>')
+        out.append("</tbody></table></div>")
     wa = [items[k] for k in order if items[k]["st"] == "Waiting Andy"]
     if wa:
         out.append('<h2>⏳ Đang chờ Andy</h2>' + head.format(id="bl-wa") + "".join(row(x) for x in wa) + "</tbody></table></div>")

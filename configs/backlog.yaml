@@ -5,10 +5,237 @@
 # kiem: exp:EXP-nnn = DONE · fid:FID-nnn = DONE · fid_ok:FID-nnn = APPROVED/DONE · file:<tệp> có · has:<tệp>|<chữ>. Không có kiem = người cập nhật trang_thai.
 # uu_tien: 1–5 = thứ tự đường găng (QĐ 24, Andy Tin #175: ưu tiên 1 chia gold Hydro · 2 bộ lớp + đặc tả bộ kiểm LineVue · 3 Andy vẽ · 4 code nền + thước đo · 5 EXP-004) · 6 = sau / khi rảnh.
 # Sửa tay: trang_thai / ghi_chu / blocked_by / thêm việc mới (mã kế tiếp trong dải epic). Test: tests/test_backlog.py.
-backlog_ngay: '2026-10-30'
+backlog_ngay: '2026-10-31'
+epic_ke_hoach: true   # moi Epic phai co dot · phu_trach · khi_nao (Andy 2026-10-31); dot cung so = song song; khi_nao la dieu kien, khong phai ngay lich
+viec_tiep:
+  ngay: '2026-10-31'
+  claude:
+  - ten: 'Bước 2 — code bộ lớp FID-007 (manifest + classes.py + test đỏ trước)'
+    vi_sao: Bước 2 lưu đồ James (Define class) chưa xong; FID-007 APPROVED cho code; khoá sai đã gỡ
+    viec:
+    - ALN-043
+  - ten: 'EXP-015 dải cáp LineVue: README v0.1 DRAFT xong, chờ Andy duyệt → code dai_cap.py (test đỏ trước) → kho → qa (Andy chấm 30 ảnh) → du'
+    vi_sao: EXP-011 KHÔNG ĐẠT; thu gọn khung cần dải cáp trước — đầu đường găng gold LineVue
+    viec:
+    - ALN-038
+  - ten: Viết FID thu gọn khung + README EXP-001 (DRAFT cho Andy duyệt)
+    vi_sao: Chưa có ai nhận (QĐ 41); cần trước khi Andy vẽ gold
+    viec:
+    - ALN-117
+  - ten: 'Code FID-003 phần Hydro: tách vùng cáp, bỏ thước (test đỏ trước)'
+    vi_sao: FID APPROVED; cần trước VLM chính thức + train
+    viec:
+    - ALN-036
+  - ten: Báo cáo tổng hợp CONS-011
+    vi_sao: Hồ sơ còn nợ, không gấp
+    viec:
+    - ALN-048
+  andy:
+  - ten: 'Làm pilot: xem 9 câu nhầm (L3) → vẽ vòng 1 (L1) → sau ≥ 1 ngày vòng 2 (L2)'
+    vi_sao: Khoá bộ lớp → FID-002 → Andy vẽ gold; nút thắt lớn nhất
+    viec:
+    - ALN-044
+    - ALN-041
+  - ten: 'Q1: duyệt FID-001 v1.3'
+    vi_sao: Mở ALN-042 (khoá gold + cổng train)
+    viec:
+    - ALN-025
+  - ten: 'Q6 + Q7: cho viết FID-014, mở EXP-014 thử Stage 0 sớm'
+    vi_sao: Bước 1 đề bài James + thử Stage 0 không chờ vẽ gold
+    viec:
+    - ALN-055
+    - ALN-057
+  - ten: Các câu Q còn lại trong phiếu + commit (Q17); bỏ ALN-036 khỏi chặn ALN-037?
+    vi_sao: Gỡ xung đột hồ sơ, rút ngắn đường găng
+    viec:
+    - ALN-115
+    - ALN-116
+    - ALN-118
+nen_mong:
+- ten: Kho dữ liệu
+  da_co: 9 bộ, 32.617 tệp, sha256, 0 biến động
+  con_thieu: Không
+  viec:
+  - ALN-014
+  - ALN-015
+  - ALN-016
+- ten: Bộ lớp
+  da_co: FID-007 v1.1 APPROVED, 7 lớp Hydro, bảng mẫu 51 ô, bài kiểm 2 lần (22 / 40)
+  con_thieu: 'FID-007 chưa DONE: chưa pilot, chưa manifest khoá; project.yaml chưa khai lớp'
+  viec:
+  - ALN-041
+  - ALN-043
+  - ALN-044
+- ten: Khai báo lớp (anchor, prompt, class card)
+  da_co: Câu prompt trong SRS-CS-004, luật R40
+  con_thieu: Chưa có FID-014, chưa có code
+  viec:
+  - ALN-055
+  - ALN-056
+- ten: Tiêu chuẩn chấm điểm
+  da_co: FID-000 v0.6 APPROVED; code score + stats, test đỏ trước, T3 đạt
+  con_thieu: Ngưỡng + δ TẠM; cổng chưa ra YES chính thức; chưa chấm mask; FID-000 chưa DONE
+  viec:
+  - ALN-022
+  - ALN-023
+  - ALN-024
+  - ALN-116
+- ten: Split Hydro
+  da_co: 5-fold 114 cụm, tệp khoá sha 774c59f3…, 6 kiểm 0 vi phạm
+  con_thieu: fold_view chưa code (FID-001 v1.3 DRAFT) nên chưa chia vai từng lượt chấm được
+  viec:
+  - ALN-025
+  - ALN-027
+  - ALN-028
+- ten: Gold Hydro
+  da_co: 4.798 khung, 3.864 box, 193 nhóm, T5 từng phần tử 9 / 9
+  con_thieu: Chưa có đường chấm chính thức (chờ fold_view, ALN-042)
+  viec:
+  - ALN-025
+  - ALN-040
+  - ALN-042
+- ten: Gold + split LineVue
+  da_co: 2 video ứng viên ni_09, ni_14 trong sổ gold
+  con_thieu: FID-002 chưa viết, 0 ảnh vẽ, chưa khoá. Đây là nút thắt lớn nhất
+  viec:
+  - ALN-030
+  - ALN-031
+  - ALN-032
+- ten: Chuẩn hoá ảnh + thu gọn khung
+  da_co: FID-003 v1.2 APPROVED (gồm cách làm dải cáp LineVue §3.2), EXP-011 DONE KHÔNG ĐẠT
+  con_thieu: 0 dòng code FID-003; README EXP dải cáp LineVue chưa có; thu gọn khung chưa có FID, EXP-001 chưa có
+  viec:
+  - ALN-035
+  - ALN-038
+  - ALN-036
+  - ALN-117
+  - ALN-037
+- ten: Code nền + bảo vệ
+  da_co: 3a-1, 3a-2 đã code, 539 test, FID-013 hàm + canary
+  con_thieu: FID-005 chưa DONE; 3b chưa code; 0 bộ chặn ENFORCED, guard_points 0 điểm nối
+  viec:
+  - ALN-040
+  - ALN-042
+  - ALN-047
+thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_map quy_trinh (test_qt_khop_backlog)
+- buoc: 0
+  ten: "Kho dữ liệu + manifest"
+  slide: "thêm — AIMS §13.2 (nhập từng nguồn, sha256)"
+  dieu_kien: "đủ sha256, 0 biến động"
+  viec:
+  - ALN-014
+  - ALN-015
+  - ALN-016
+- buoc: 1
+  ten: "EDA"
+  slide: "thêm — CT-013 (hiểu dữ liệu trước khi chia)"
+  dieu_kien: "EXP-000, EXP-010 ĐẠT"
+  viec:
+  - ALN-020
+  - ALN-021
+  - ALN-103
+- buoc: 2
+  ten: "Define class: type · anchors · prompts"
+  slide: "Slide 1 bước 1"
+  dieu_kien: "FID-007 DONE (khoá bộ lớp trước khi Andy vẽ) + FID-014 DONE"
+  viec:
+  - ALN-041
+  - ALN-044
+  - ALN-043
+  - ALN-055
+  - ALN-056
+- buoc: 3
+  ten: "Chuẩn hoá ảnh: tách vùng cáp, bỏ thước, tô nền (Hydro luật màu · LineVue Qwen → SAM 3)"
+  slide: "thêm — QĐ 32, 33, 36, 41, 53"
+  dieu_kien: "FID-003 DONE + EXP-015 ĐẠT"
+  viec:
+  - ALN-036
+  - ALN-038
+- buoc: 4
+  ten: "Thu gọn khung LineVue"
+  slide: "thêm — SRS-DATA-005 (trước vẽ / chia gold LineVue)"
+  dieu_kien: "FID thu gọn khung DONE + EXP-001 ĐẠT (phủ 100 % clip, giảm ≥ 50 %)"
+  viec:
+  - ALN-035
+  - ALN-117
+  - ALN-037
+- buoc: 5
+  ten: "Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)"
+  slide: "Slide 1 bước 2"
+  dieu_kien: "FID-000 / 001 / 002 / 006 / 013 DONE · gold khoá sha256 · bộ chặn nối điểm vào"
+  viec:
+  - ALN-022
+  - ALN-023
+  - ALN-025
+  - ALN-028
+  - ALN-030
+  - ALN-031
+  - ALN-032
+  - ALN-042
+  - ALN-047
+- buoc: 6
+  ten: "VLM finds items — Qwen local · GPT chỉ dữ liệu công khai"
+  slide: "Slide 1 bước 3 · Slide 3 mục 1, 2"
+  dieu_kien: "EXP-003 + EXP-014 DONE · R16 / R17 nối"
+  viec:
+  - ALN-050
+  - ALN-057
+  - ALN-058
+  - ALN-053
+- buoc: 7
+  ten: "SAM 3 makes masks: box → mask → OBB"
+  slide: "Slide 1 bước 4"
+  dieu_kien: "FID-008 DONE (box → mask → OBB chạy thật)"
+  viec:
+  - ALN-053
+  - ALN-059
+- buoc: 8
+  ten: "Good enough? — chấm nháp trên gold → YES / NO"
+  slide: "Slide 1 bước 5"
+  dieu_kien: "EXP-004 DONE · ACC-04 Andy đọc kết luận"
+  viec:
+  - ALN-040
+  - ALN-051
+  - ALN-052
+  - ALN-054
+  - ALN-115
+  - ALN-116
+- buoc: 9
+  ten: "Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn?"
+  slide: "Slide 2 trên"
+  dieu_kien: "≥ 1 lô thật, nhãn lưu · EXP-006 giờ −20 %, không giảm recall"
+  viec:
+  - ALN-029
+  - ALN-060
+  - ALN-061
+  - ALN-062
+  - ALN-070
+  - ALN-071
+  - ALN-024
+- buoc: 10
+  ten: "Stage 2: train v1 → model nháp → sửa → retrain, giữ khi tốt hơn trên gold"
+  slide: "Slide 2 dưới"
+  dieu_kien: "giữ model khi tốt hơn trên gold (k-fold)"
+  viec:
+  - ALN-080
+  - ALN-081
+  - ALN-082
+  - ALN-083
+  - ALN-084
+- buoc: 11
+  ten: "Pipeline một người dùng + bàn giao"
+  slide: "Slide 3 mục 3"
+  dieu_kien: "chạy thật đầu → cuối · holdout một lần"
+  viec:
+  - ALN-090
+  - ALN-091
+  - ALN-092
 items:
 - key: ALN-001
   loai: Epic
+  dot: 0
+  phu_trach: Claude; Andy duyệt
+  khi_nao: 'Phần chính xong 29/10 (bàn giao, SRS / AIMS / kiến trúc, sổ cái, AIMS §14). Còn 4 việc lẻ, không chặn pipeline: ALN-018 (Claude, ghi ra D:\ISO — xác nhận lại) · ALN-110, ALN-112, ALN-118 (chờ Andy)'
   cha: P0
   ten: Nền tảng + nhận bàn giao
   trang_thai: Done
@@ -65,7 +292,8 @@ items:
   loai: Decision
   cha: ALN-001
   ten: Cho phép đưa bộ chuẩn §14.5 vào khuôn D:\ISO\ISO_lean_template (đổi @source sang AutoLine, thêm TEMPLATE_FILES) — ghi ngoài D:\AutoLine
-  trang_thai: Blocked
+  trang_thai: Done
+  xac_nhan: 'Khuôn D:/ISO/ISO_lean_template ghi 2026-10-31 (Andy LÀM NGAY): @source AutoLine, bộ §14.5, test khuôn 6 / 6 xanh; chưa commit khuôn'
   ghi_chu: 'Andy cho phép Tin #304 "ALN-018 ok" (30/10), theo đề nghị Tin #301: làm sau ALN-028'
   nguoi: Claude
   blocked_by: [ALN-017, ALN-028]
@@ -73,8 +301,11 @@ items:
   tai_lieu: AIMS §14.6
 - key: ALN-002
   loai: Epic
+  dot: 0
+  phu_trach: Claude; Andy duyệt nhập dữ liệu
+  khi_nao: Xong (29/10)
   cha: P0
-  ten: Kho dữ liệu + độc lập khỏi LVL
+  ten: "Dữ liệu + EDA (bước 0–1, thêm)"
   trang_thai: Done
   nguoi: Claude
   dod: mọi việc con Done
@@ -115,15 +346,18 @@ items:
   - has:tests/test_no_runtime_lvl.py|def test_no_runtime_path_to_readonly_projects
 - key: ALN-003
   loai: Epic
+  dot: 1
+  phu_trach: Claude chia + đặc tả; Andy vẽ bộ kiểm LineVue
+  khi_nao: Đang làm. Chia Hydro đã khoá; phần LineVue bắt đầu khi Andy chốt bộ lớp (ALN-041), sau đó viết FID-002 rồi Andy vẽ
   cha: P1
-  ten: Thước đo + gold (đường găng)
+  ten: "Gold + thước đo (bước 5 · slide 1 bước 2)"
   trang_thai: In Progress
   nguoi: Claude
   dod: mọi việc con Done
   ma_cu: E2
 - key: ALN-020
   loai: Task
-  cha: ALN-003
+  cha: ALN-002
   ten: EDA-0 Hydro + LineVue
   trang_thai: Done
   nguoi: Claude
@@ -134,7 +368,7 @@ items:
   - exp:EXP-000
 - key: ALN-021
   loai: Task
-  cha: ALN-003
+  cha: ALN-002
   ten: EDA theo nhóm vết
   trang_thai: Done
   nguoi: Claude
@@ -270,6 +504,7 @@ items:
   trang_thai: Blocked
   nguoi: Andy
   blocked_by:
+  - ALN-037
   - ALN-030
   - ALN-044
   - ALN-043
@@ -294,8 +529,11 @@ items:
   - file:projects/autoline/gold/holdout_linevue_lock.json
 - key: ALN-004
   loai: Epic
+  dot: 2
+  phu_trach: Claude; Andy duyệt mẫu
+  khi_nao: Sau ALN-042 (thứ tự Andy, #216). FID-003 đã APPROVED, chưa code
   cha: P1
-  ten: Chuẩn hoá ảnh + thu gọn khung
+  ten: "Chuẩn bị ảnh — chuẩn hoá + thu gọn khung (bước 3–4, thêm)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -304,9 +542,9 @@ items:
   loai: Task
   cha: ALN-004
   ten: Khung trùng nội dung LineVue
-  uu_tien: 6
+  uu_tien: 3
   trang_thai: To Do
-  ghi_chu: README APPROVED
+  ghi_chu: EXP-011 đã chạy 2026-10-31 — DONE KHÔNG ĐẠT (đo dịch không có dải cáp không tin được). Đo lại sau ALN-038 bằng mã EXP mới (QĐ 53)
   nguoi: Claude + Andy
   dod: EXP-011 DONE
   tai_lieu: EXP-011 v0.2
@@ -317,7 +555,7 @@ items:
   loai: Story
   cha: ALN-004
   ten: Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003)
-  uu_tien: 6
+  uu_tien: 3
   trang_thai: To Do
   ghi_chu: 'FID-003 v1.0 APPROVED (QĐ 41). S1–S5 + thu gọn khung cách (d) tách sang FID riêng, chưa có mã (QĐ 41 câu 7). Code chờ FID-006 (dòng dõi `write_manifest`); EXP §3.6 chờ code train. Bắt buộc che thước trước lần train / VLM đầu (QĐ 36), không khảo sát thêm R14. Làm sau (Andy Tin #373, QĐ 33): nền chuẩn mọi dataset = tô toàn bộ ảnh ngoài mask, ảnh gốc giữ nguyên. Sửa viền xanh + đầu sợi chìa; chọn một màu cố định theo tương phản (đen · xanh dương đậm / tím · xám 128, loại xanh lá) qua so ảnh gốc trên cùng detector, xem riêng broken strand, cả Hydro + LineVue; đo ánh xanh hắt lên cáp. Thử 180 ảnh: EXP-013 §4'
   nguoi: Claude
@@ -328,14 +566,25 @@ items:
   ma_cu: CT-014, CT-007
   kiem:
   - fid:FID-003
+- key: ALN-038
+  loai: Story
+  cha: ALN-004
+  ten: Dải cáp LineVue (FID-003 phần LineVue — Qwen "the cable" → SAM 3 → mask + cờ chất lượng), làm trước thu gọn khung (QĐ 53)
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude → Andy
+  ghi_chu: Cách làm + cờ chất lượng đã APPROVED ở FID-003 v1.2 §3.2 (QĐ 48) — không viết FID mới. README ALN-EXP-015 v0.1 DRAFT xong 2026-10-31 → chờ Andy duyệt. Lần gọi Qwen đầu cần nối R16 / R17 (ALN-047) trước
+  dod: mask LineVue có cờ PASS / REVIEW / FAIL, đo chất lượng trên mẫu, Andy duyệt
+  tai_lieu: FID-003 §3.2, QĐ 53, EXP-011, EXP-015 v0.1 DRAFT
 - key: ALN-037
   loai: Task
   cha: ALN-004
   ten: Thu gọn khung LineVue (giảm công vẽ)
-  uu_tien: 6
+  uu_tien: 3
   trang_thai: Blocked
   nguoi: Claude
   blocked_by:
+  - ALN-117
   - ALN-035
   - ALN-036
   dod: EXP-001 DONE (phủ 100 % clip, giảm ≥ 50 %)
@@ -345,15 +594,18 @@ items:
   - exp:EXP-001
 - key: ALN-005
   loai: Epic
+  dot: 1
+  phu_trach: Claude code; Andy duyệt FID
+  khi_nao: "Chờ Andy: pilot vẽ (ALN-044) → khoá bộ lớp (ALN-041); Q6 cho viết FID-014 (ALN-055)"
   cha: P1
-  ten: Code nền + bộ lớp
+  ten: "Define class — type · anchors · prompts (bước 2 · slide 1 bước 1)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
   ma_cu: E4
 - key: ALN-040
   loai: Story
-  cha: ALN-005
+  cha: ALN-003
   ten: Chép code đợt 3a (hình học / chấm điểm / manifest) + run_exp không ghi đè
   uu_tien: 4
   trang_thai: In Progress
@@ -379,7 +631,7 @@ items:
   - fid:FID-007
 - key: ALN-042
   loai: Story
-  cha: ALN-005
+  cha: ALN-003
   ten: Chép code đợt 3b (store / gold / split_audit / train_gate + vá leak_guard H1–H3)
   uu_tien: 4
   trang_thai: Blocked
@@ -396,13 +648,12 @@ items:
 - key: ALN-043
   loai: Task
   cha: ALN-005
-  ten: autoline.project.yaml theo bộ lớp
+  ten: Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau)
   uu_tien: 4
-  trang_thai: Blocked
+  trang_thai: In Progress
   nguoi: Claude
-  blocked_by:
-  - ALN-041
   dod: tệp cấu hình + test
+  ghi_chu: 'Code xong 2026-10-31: hydro7_manifest.yaml (sha categories 9bf79c61…, sha mức 9b1df52a…) + classes.py + test_classes.py 21 test (T1–T7, T12a, canary §5; kiểm nguồn 3 tệp Hydro 16 cặp, 0 box thiếu mức); phá thử 12 / 12 bị bắt. T12b xong 2026-10-31 (run_exp ghi `taxonomy` vào RUN_INFO mọi lượt, 2 test). T8: script scripts/cvat_t8.py (tao / kiem / xoa, 8 test, QĐ 55) — chờ Andy chạy, T11 pilot (ALN-044), nối classes.py vào bộ đọc CVAT / train khi có (bước 5, 9). Sửa 2026-10-31 (hàng đợi #266): bỏ blocked_by ALN-041 — khoá vòng (ALN-041 DONE cần chính code này); FID-007 APPROVED cho phép code (§3.4). Khoá sai làm bước 2 không hiện là sẵn sàng → Claude làm bước khác trước'
   tai_lieu: QĐ 2 / 7 / 9
   ma_cu: A4 (code)
 - key: ALN-044
@@ -410,17 +661,18 @@ items:
   cha: ALN-005
   ten: Kiểm luật vẽ trước khi vẽ bộ kiểm — bảng mẫu 51 ô (REF-011) + bài kiểm 20 box Hydro + pilot ~20–30 ảnh LineVue (không dùng video gold ni_09 / ni_14)
   uu_tien: 2
-  trang_thai: Blocked
-  nguoi: Claude + Andy
-  ghi_chu: 'Andy phiên 6: tự vẽ trước, không GPT / model khi vẽ, chọn ảnh ngẫu nhiên có seed; chờ Andy xác nhận nơi vẽ (CVAT / trang web) + Claude rà sau vòng vẽ lại'
-  blocked_by:
-  - ALN-041
+  trang_thai: To Do
+  nguoi: Andy (vẽ) + Claude (rà)
+  ghi_chu: 'Script rà sẵn 2026-10-31: docs/records/references/ALN-REF-011/ra_pilot.py (kiểm box qua classes.py, so vòng 1 ↔ 2, vướng, B3; 5 test) — Andy dán bản xuất → Claude chạy. Andy phiên 6: tự vẽ trước, không GPT / model khi vẽ, chọn ảnh ngẫu nhiên có seed; đã chuẩn bị bộ pilot 25 ảnh + trang vẽ + hướng dẫn (runs/ALN-044/pilot, tao_pilot.py). Bỏ chặn bởi ALN-041 vì vòng tròn: ALN-041 DONE cần T11 pilot. Chờ Andy Q4, Q5 (VIEC_ANDY.html)'
   dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
   tai_lieu: FID-007 §3.5–3.7
 - key: ALN-006
   loai: Epic
+  dot: 2
+  phu_trach: Claude; Andy xem nháp, quyết nhánh
+  khi_nao: Bước 1 (ALN-055) làm ngay khi Andy cho, thử sớm Stage 0 (ALN-057) ngay sau đó. Đo chính thức trên LineVue (ALN-051) sau khi Andy vẽ xong bộ kiểm + xong ALN-042
   cha: P1
-  ten: Cold start / Stage 0 + lớp mới
+  ten: "Stage 0 — VLM → SAM 3 → Good enough? (bước 6–8 · slide 1 bước 3–5 · slide 3 mục 1–2)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -429,9 +681,9 @@ items:
   loai: Task
   cha: ALN-005
   ten: Trả lời Andy — class card + prompt anchor (đề bài James nêu từ đầu) ở đâu trong kế hoạch / SRS
-  uu_tien: 2
-  trang_thai: To Do
-  ghi_chu: Andy Tin #189 "khi nào tiện thì trả lời" — kiểm docs/records/source + SRS + FID-007 trước khi trả lời
+  trang_thai: Done
+  xac_nhan: Đã trả lời Andy 2026-10-31 (hàng đợi #235); phần thiếu chuyển ALN-055, ALN-056
+  ghi_chu: Andy Tin #189 "khi nào tiện thì trả lời". Đã kiểm 2026-10-31 — slide 1 bước 1 "Type, anchors, prompts" (SRS-CS-001 chưa làm), chưa có FID + việc backlog nào dựng; ALN-051 chưa bị chặn bởi việc này. Chờ Andy cho viết FID class card + anchor + prompt
   nguoi: Claude
   dod: Andy nhận câu trả lời; thiếu → thêm vào SRS / FID
   tai_lieu: docs/records/source (3 slide James)
@@ -485,13 +737,16 @@ items:
 - key: ALN-051
   loai: Task
   cha: ALN-006
-  ten: 'Lát mỏng: baseline A + zero-shot + model chỉ Hydro + cổng Good enough?'
+  ten: 'Lát mỏng: zero-shot + model chỉ Hydro + cổng Good enough? (baseline A bỏ — QĐ 29)'
   uu_tien: 5
   trang_thai: Blocked
   nguoi: Claude
   blocked_by:
   - ALN-032
   - ALN-042
+  - ALN-056
+  - ALN-036
+  ghi_chu: Đầu vào VLM chính thức = ảnh đã chuẩn hoá PASS (FID-003 §3.5, QĐ 41) nên chờ ALN-036
   dod: EXP-004 DONE
   tai_lieu: EXP-004, QĐ 22 B4
   ma_cu: A5
@@ -534,10 +789,109 @@ items:
   dod: 'Andy xác nhận (ghi Tin #)'
   tai_lieu: SRS ACC-04
   ma_cu: cổng E5 "tay"
+- key: ALN-055
+  loai: Task
+  cha: ALN-005
+  ten: Viết FID-014 khai báo lớp — class card + anchor + prompt (slide 1 bước 1 "Type, anchors, prompts")
+  uu_tien: 5
+  trang_thai: Waiting Andy
+  nguoi: Claude → Andy
+  ghi_chu: FID-014 v0.1 DRAFT viết 2026-10-31 (Andy "làm cho xong 2. Define class" = Q6). Tư vấn vòng 1 ALN-CONS-024 v0.4; vòng 2 ALN-CONS-025 v0.7 chờ Andy gửi — duyệt FID-014 sau tổng hợp CONS-026. Gửi tư vấn ALN-CONS-023 (Phương án 1 theo lưu đồ + Phương án 2 tự do, 13 kết quả cũ) — duyệt sau khi có tổng hợp. Phải chốt anchor dùng vào việc gì (SRS-S1-005 cấm gọi tên bằng ảnh mẫu) và đường đi từ mô tả + câu yêu cầu của khách sang class card (QĐ 19)
+  dod: FID-014 APPROVED
+  tai_lieu: SRS-CS-001, SRS-CS-004, QĐ 19
+  kiem:
+  - fid_ok:FID-014
+- key: ALN-056
+  loai: Task
+  cha: ALN-005
+  ten: Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version)
+  uu_tien: 5
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-055
+  dod: FID-014 DONE, test trên tệp khoá Hydro thật
+  tai_lieu: FID-014
+  kiem:
+  - fid:FID-014
+- key: ALN-057
+  loai: Task
+  cha: ALN-006
+  ten: Thử Stage 0 sớm trên mẫu nhỏ (EXP-014) — ~50 ảnh, Qwen 2B + GPT, Andy xem bằng mắt (slide 3 mục 1)
+  uu_tien: 5
+  trang_thai: Blocked
+  nguoi: Claude + Andy
+  blocked_by:
+  - ALN-055
+  ghi_chu: Không chờ Andy vẽ gold. Có thể thêm ảnh Hydro để chấm thử bằng nhãn chuyên gia. Gửi ảnh lên GPT = gửi ra ngoài, Andy xác nhận riêng. Chỉ chẩn đoán (ảnh chưa chuẩn hoá), chưa phải kết quả cổng Good enough? Trước khi gọi VLM cần README EXP-014 APPROVED, nối R16 / R17 + R30 / R40 (ALN-047), script tối thiểu VLM → SAM 3 → OBB (code chính thức ở FID-008)
+  dod: EXP-014 DONE
+  tai_lieu: EXP-014, SRS-P1-004
+  kiem:
+  - exp:EXP-014
+- key: ALN-058
+  loai: Task
+  cha: ALN-006
+  ten: So độ chính xác box Qwen với GPT (slide 3 mục 2)
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-051
+  dod: số P / R / F1 hai model trên cùng gold
+  tai_lieu: SRS-P1-005, BO-04
+- key: ALN-059
+  loai: Decision
+  cha: ALN-006
+  ten: Có chấm mask trên gold không — James có mask và "boxes and masks", FID-000 chỉ chấm box
+  trang_thai: Backlog
+  nguoi: Andy + Claude
+  dod: FID-000 phiên bản mới hoặc ghi rõ không chấm mask
+  tai_lieu: FID-000, SRS-CS-005
+- key: ALN-115
+  loai: Decision
+  cha: ALN-006
+  ten: Chốt nhánh NO của Good enough? — ACC-04 ghi người gán từ đầu, SRS-CS-006 ghi lặp theo QĐ 19
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  ghi_chu: Khuyến nghị giữ QĐ 19, sửa ACC-04
+  dod: ACC-04 và SRS-CS-006 khớp nhau
+  tai_lieu: QĐ 19, ACC-04
+- key: ALN-116
+  loai: Decision
+  cha: ALN-006
+  ten: Cổng Good enough? chưa thể ra YES chính thức — ngưỡng TẠM chốt sau EXP-006 (đứng sau Stage 0), domain_status chưa có luật đủ dữ liệu
+  trang_thai: Waiting Andy
+  nguoi: Andy + Claude
+  ghi_chu: Khuyến nghị cho vòng Stage 0 đầu đi tiếp với kết quả PROVISIONAL, Andy đọc và quyết nhánh, ngưỡng chốt sau EXP-006. FID-005 §6 câu 16
+  dod: FID-000 ghi rõ cách qua cổng vòng đầu
+  tai_lieu: FID-000 §3.8, ACC-04
+- key: ALN-117
+  loai: Task
+  cha: ALN-004
+  ten: Viết FID thu gọn khung + README EXP-001 (tách khỏi FID-003 theo QĐ 41, hiện chưa có tệp)
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude → Andy
+  blocked_by:
+  - ALN-038
+  ghi_chu: EXP-011 KHÔNG ĐẠT (2026-10-31) — đo dịch không cần dải cáp không tin được; FID thu gọn khung dựa dải cáp (FID-003 v1.2 §3.2, SAM 3) — QĐ 53
+  dod: FID + README EXP-001 APPROVED
+  tai_lieu: SRS-DATA-005, QĐ 41
+- key: ALN-118
+  loai: Task
+  cha: ALN-001
+  ten: Sửa hồ sơ lệch — kiến trúc T1 còn holdout Hydro (trái QĐ 25) · SRS-CS-010 còn "tách holdout" · CLAUDE.md còn `other` (trái QĐ 18) · cột trạng thái SRS chưa cập nhật
+  trang_thai: To Do
+  ghi_chu: 'QĐ 55 (31/10) đã sửa: kiến trúc T1 (v1.2, QĐ 25) + CLAUDE.md `other` (QĐ 18). Còn: SRS-CS-010 "sau tách holdout" + cột trạng thái SRS (cần SRS phiên bản mới)'
+  nguoi: Claude → Andy
+  dod: check_docs sạch, không còn câu trái QĐ 18, QĐ 25
+  tai_lieu: QĐ 18, QĐ 25
 - key: ALN-007
   loai: Epic
+  dot: 3
+  phu_trach: Claude chạy lô; Andy sửa nháp trong CVAT
+  khi_nao: Sau Stage 0 (ALN-053, FID-008), CVAT riêng đã có
   cha: P2
-  ten: Stage 1 — lô + CVAT
+  ten: "Stage 1 — lô + CVAT + phân xử nguồn nháp (bước 9 · slide 2 trên)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -580,9 +934,12 @@ items:
   kiem:
   - file:projects/autoline/state/stage1_lo_001.json
 - key: ALN-008
-  loai: Epic
-  cha: P2
-  ten: Phân xử nguồn nháp
+  loai: Story
+  dot: 3
+  phu_trach: Claude; Andy sửa nháp, đo giờ
+  khi_nao: Sau Stage 1 + có mốc giờ vẽ tay (ALN-031)
+  cha: ALN-007
+  ten: "Phân xử nguồn nháp (thuộc epic Stage 1 — QĐ 54)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -616,8 +973,11 @@ items:
   - exp:EXP-006
 - key: ALN-009
   loai: Epic
+  dot: 4
+  phu_trach: Claude train; Andy duyệt giữ / bỏ
+  khi_nao: Sau khi có nhãn LineVue vẽ mới + xong phân xử; cổng train FID-006 phải bật trước
   cha: P3
-  ten: Stage 2 + kho gộp + model nền
+  ten: "Stage 2 + kho gộp + model nền (bước 10 · slide 2 dưới)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -687,8 +1047,11 @@ items:
   - has:tests/test_split_audit.py|def test_
 - key: ALN-010
   loai: Epic
+  dot: 5
+  phu_trach: Claude; Andy xác nhận từng lần push
+  khi_nao: Sau Stage 2; holdout chạy một lần cuối cùng
   cha: P4
-  ten: Pipeline + bàn giao + GitHub
+  ten: "Pipeline một người dùng + bàn giao + GitHub (bước 11 · slide 3 mục 3)"
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -764,7 +1127,7 @@ items:
   ma_cu: CT-018
 - key: ALN-103
   loai: Task
-  cha: ALN-003
+  cha: ALN-002
   ten: README EXP-000 v1.1 trỏ EXP-010 + bảng Excel
   trang_thai: Backlog
   nguoi: Claude

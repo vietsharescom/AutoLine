@@ -1,6 +1,6 @@
 # ALN-EXP-NNN — <Tên thí nghiệm ngắn>
 ID: ALN-EXP-NNN | Version: v0.1 | Status: DRAFT | Date: YYYY-MM-DD
-Truy vết: SRS-…, SRS-…
+Truy vết: SRS-…, SRS-… | Bước pipeline: N (kiểm bước nào — AIMS §14.0)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py ALN-EXP-NNN -- <lệnh>` | Phần nặng: `runs/ALN-EXP-NNN/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG / CÓ — đủ điều kiện (a)–(f) SRS-DATA-013 (AIMS §13.2 D3) | Chỉ số chính theo E10 (§13.1)
 
