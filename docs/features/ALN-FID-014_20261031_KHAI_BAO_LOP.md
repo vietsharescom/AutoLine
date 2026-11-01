@@ -1,5 +1,5 @@
 # ALN-FID-014 — Khai báo lớp: class card + prompt + anchor + gọi tên theo thuộc tính (ô James J01 "Define class — Type, anchors, prompts")
-ID: ALN-FID-014 | Version: v1.1 | Status: APPROVED | Date: 2026-11-01
+ID: ALN-FID-014 | Version: v1.2 | Status: APPROVED | Date: 2026-11-01
 Truy vết: SRS-CS-001, SRS-CS-004, SRS-S1-005, SRS-DATA-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `configs/class_cards/hydro7_tu_dien.yaml` · `configs/prompts/vlm_tim_vung.yaml` · `configs/prompts/vlm_thuoc_tinh.yaml` · `configs/prompts/vlm_chon_lop.yaml` · `configs/prompts/vlm_thuoc_tinh.schema.json` · `configs/prompts/vlm_chon_lop.schema.json` · `src/autoline/declare.py` · `src/autoline/g5.py` · `tests/test_declare.py` · `tests/test_g5.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-055** (FID) · **ALN-056** (code + 3 chỗ vướng) · **ALN-119** (README N1 — dùng FID này) · Căn cứ: slide 1 ô J01 · **[ALN-CONS-028 v1.2 APPROVED](../records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59) F05, F07–F14, F29** · nháp nội dung [ALN-CONS-026](../records/consultations/ALN-CONS-026_20261031_CONSULTATION_REPORT_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) §4.18.5–§4.18.6 · QĐ 19 · QĐ 8 · QĐ 27 (4) · QĐ 29 · QĐ 57 · FID-007 v1.2 · FID-013 v1.1 LG-1, LG-6
@@ -24,6 +24,10 @@ Hoàn tất ô J01: mỗi lớp có **type** (FID-007) + **class card** + **prom
 ## 3. Cách làm
 ### 3.1 Type — dùng nguyên FID-007
 `declare.py` đọc lớp + mức **chỉ qua** `classes.load()`; từ điển có lớp / mức không có trong manifest, hoặc `categories_sha256` / `levels_sha256` lệch manifest → lỗi. Không định nghĩa lớp lần thứ hai.
+
+### 3.1b Nhãn nguồn 5 loại (v1.2 — QĐ 63, ALN-REF-014; khớp FID-007 v1.4 §3)
+Mọi dòng card / thuộc tính / luật / luật cặp trong YAML mang **một** trường `nguon` ∈ `HYDRO_SOURCE` · `HYDRO_DATA` · `AUTOLINE_OPERATIONAL` · `HYPOTHESIS` · `UNRESOLVED`. Đổi nhãn cũ: **S1 → `HYDRO_SOURCE`** · **ĐO → `HYPOTHESIS`** cho tới khi ALN-126 đo lại trên box chuyên gia trong kho AutoLine (số REF-011 đo ở LVL, V2) rồi mới thành `HYDRO_DATA` · **SUY, LVL → `HYPOTHESIS`** · cặp bent ↔ spaced → **`UNRESOLVED`**. Sau ALN-126: luật Andy đặt qua bài kiểm mù → `AUTOLINE_OPERATIONAL`; không qua → `UNRESOLVED`.
+**Engine dùng luật theo nhãn:** `HYDRO_SOURCE` · `HYDRO_DATA` · `AUTOLINE_OPERATIONAL` = dùng ở chế độ chạy chính · `HYPOTHESIS` = **chỉ** dùng khi chạy thí nghiệm (cờ `che_do: thi_nghiem`, vd N1 đo M2) — ghi `rule_sources` vào `goi_ten.jsonl` · `UNRESOLVED` = **không bao giờ** dùng làm luật; cặp / lớp rơi vào đó → `uncertain`, loại `chua_co_luat`.
 
 ### 3.2 Một tệp YAML: `configs/class_cards/hydro7_tu_dien.yaml` (`tu_dien_version`, sha)
 Khuôn và nội dung **lấy nguyên CONS-026 §4.18.6 (a)**, sửa theo CONS-028:
@@ -66,11 +70,12 @@ Gửi **2 ảnh**: (1) ảnh gốc thu nhỏ có **khung** vẽ quanh vùng hỏ
 | 1 | **T11b = yes** và không thuộc tính lỗi nào (T1–T8) `yes` → `not_defect` · **T11a = yes** và không thuộc tính lỗi nào `yes` → `out_of_scope` (vết ngoài 7 lớp — ghi để xét lớp mới, EXP-009) · T11a / T11b = yes **và** có thuộc tính lỗi `yes` → `uncertain`, `thuoc_tinh_xung_dot` | |
 | 2 | Lớp có `bat_buoc` / `bat_buoc_mot_trong` thoả (`unclear` = không thoả) | ứng viên |
 | 3 | Bỏ lớp bị `loai_tru` — chỉ khi chắc sang lớp khác; **cặp có luật thì không loại trừ, để bước 4** | ứng viên còn lại |
-| 4 | 0 → `uncertain`, `khong_dau_hieu` · 1 → lớp đó · ≥ 2 → `luat_cap` từng đôi; không phân xử được → `uncertain`, `luat_cap_chua_co` / `thuoc_tinh_xung_dot` | |
+| 4 | 0 ứng viên → **(v1.2, khớp FID-007 v1.4 P0.3)** nếu có lớp **sẽ thoả khi các thuộc tính đang `unclear` là yes** → `uncertain`, **`thieu_thong_tin`**; nếu mọi thuộc tính cần xét đã quan sát (yes / no) → `uncertain`, `khong_dau_hieu` · 1 → lớp đó · ≥ 2 → `luat_cap` từng đôi; không phân xử được → `uncertain`, `luat_cap_chua_co` / `thuoc_tinh_xung_dot` | |
 | 5 | Từ điển trên `free_text` (sau `chuan_hoa_chu`) — **chỉ ở M3a / M3b** (F09): **M3a phủ quyết** (nhãn thay thế trỏ lớp khác → `uncertain`, `tu_dien_phu_quyet`; phủ định → `uncertain`, `phu_dinh`) · **M3b phải trùng** (lớp luật phải nằm trong tập từ điển trỏ tới, không → `uncertain`) · từ lạ / chung chung → **không tác động** · từ điển chỉ áp trên từ **đã xác minh** | |
 | 6 | **3 lượt** cùng crop (F14): "lệch" = cùng trường khác giá trị giữa 2 lượt, **`unclear` ≠ yes / no tính là lệch**, trên **12 trường**. **≥ 3 / 12 trường lệch giữa bất kỳ 2 lượt → `uncertain`, `phieu_lech` ngay**; không → đa số ≥ 2 / 3 **từng trường** rồi chạy lại bước 1–5 trên thuộc tính đa số. Báo riêng biến thiên giữa lượt và nhất quán qua khung kề (K20). Ngưỡng 3 / 12 + cách đếm **đăng ký trước N1**, không dò lại sau khi thấy kết quả | `suggested_class` |
 | 7 | Ghi `goi_ten.jsonl` | |
 `suggested_class` chỉ là **gợi ý**; người chọn lớp cuối (SRS-S1-005). Mức (light / important…) **không** do engine đoán — FID-007 C5.
+**(v1.2) Mỗi bản ghi `uncertain` / `out_of_scope` / `not_defect` mang 3 trường FID-007 D1b:** `uncertainty_type` (`may` · `chua_co_luat` · `ngoai_pham_vi`) · `uncertainty_reason` (danh sách đóng 13 mã) · `uncertainty_source` (`g5` + `tu_dien_version` + `prompt_version` + model). Khi đưa vào CVAT, cả bản ghi máy giữ nguyên ở `de_xuat_may` — người chốt ghi trường riêng (FID-007 D1b (6)).
 **Mã `status`:** `suggested` · `uncertain` · `out_of_scope` · `not_defect` · `error`. **Mã `uncertainty_reason` mới** (`khong_dau_hieu`, `thuoc_tinh_xung_dot`, `luat_cap_chua_co`, `tu_dien_phu_quyet`, `phieu_lech`, `phu_dinh`) **phải thêm vào hợp đồng D1 của FID-007** (đang có `khong_do_duoc`, `dung_ranh_gioi`, `dinh_tinh_khong_ro` cho mức) → FID-007 v1.3 (backlog mục H, CONS-028).
 
 ### 3.7 Từ điển — lập + khoá (F09, CONS-026 §4.18.4)
@@ -106,9 +111,10 @@ Lưu nguyên văn vào `configs/projects/<project>.project.yaml` mục `khach:` 
 | T9 | Anchor: thiếu trường · video gold · fold đang chấm · `audience: human` · thiếu `permitted_use` · thiếu mã nhóm vết · 3 anchor cùng nhóm vết → chặn | canary + bộ đọc tệp khoá thật | P0 |
 | T10 | Phiên bản (`tu_dien_version`, `prompt_version`, `schema_sha256`, `anchor_set_version`) có trong request + `RUN_INFO` + `goi_ten.jsonl` | test | P0 |
 | T11 | Chữ khách không vào prompt; lớp khách ngoài taxonomy → `ngoai_taxonomy` | canary | P0 |
+| T14 | (v1.2) Mọi dòng luật có `nguon` hợp lệ (5 nhãn) · luật `UNRESOLVED` không bao giờ được engine dùng · luật `HYPOTHESIS` chỉ chạy khi `che_do: thi_nghiem` · `unclear` ở thuộc tính bắt buộc → `thieu_thong_tin`, không `khong_dau_hieu` · bản ghi bất định có đủ 3 trường D1b | canary: luật thiếu `nguon` · bật luật `UNRESOLVED` · chạy chính dùng luật `HYPOTHESIS` · T5 = unclear ở deposit | P0 |
 | T13 | (v1.1) **Nhất quán `class_id` / tên lớp** giữa card · danh sách lớp prompt M1 / M1b · enum schema `vlm_chon_lop` · bản ghi anchor — tất cả trùng manifest FID-007; lệch bất kỳ chỗ nào → lỗi | test + canary (đổi tên 1 lớp trong prompt M1 · anchor `class_id` 9 · anchor `class_id` khác lớp của nhóm vết) | P0 |
 | T12 | Andy đọc 7 card lớp + 12 câu thuộc tính và xác nhận **không thêm chữ ngoài nguồn** (không phải xác nhận "đúng chuyên gia" — QĐ 57 không có chuyên gia) | Andy xác nhận | P0 |
-**FID DONE** khi T1–T13 đạt. **Không đo chất lượng gọi tên ở FID này** — N1 (ALN-119) đo M2 vs M1 theo luật quyết định F07 / F29 (PASS · INCONCLUSIVE · FAIL), README chép nguyên văn luật trước khi chạy.
+**FID DONE** khi T1–T14 đạt. **Không đo chất lượng gọi tên ở FID này** — N1 (ALN-119) đo M2 vs M1 theo luật quyết định F07 / F29 (PASS · INCONCLUSIVE · FAIL), README chép nguyên văn luật trước khi chạy.
 
 ## 5. Test / phép đo
 `tests/test_declare.py` + `tests/test_g5.py` (test đỏ trước) — canary CONS-026 §4.18.6 (f) + v0.1 §5: lớp lạ trong từ điển · sửa 1 dòng không đổi version · GPT trả ngoài enum · từ lạ không đổi kết quả · từ mơ hồ không ép lớp · bent ↔ spaced luôn `uncertain` · T11a = yes + T3 = yes → `uncertain` · T11b = yes + không dấu hiệu → `not_defect` · đổi thứ tự trường · từ điển từ fold chấm · prompt thêm "may need repair" · prompt bỏ "Only consider the cable itself" · prompt có tên lớp (lượt 1) · chữ khách chứa `val_anomaly_x.jpg` · anchor từ `new_inspection_09` · anchor cùng fold chấm · 3 anchor cùng nhóm vết · request thiếu `prompt_version`. Phá thử: mỗi luật tắt → ≥ 1 test đỏ. Kết quả ghi ALN-055 / ALN-056.
@@ -119,8 +125,12 @@ Lưu nguyên văn vào `configs/projects/<project>.project.yaml` mục `khach:` 
 3. **6 mã `uncertainty_reason` mới thêm vào FID-007 D1 qua FID-007 v1.3 (mục H)?** **Khuyến nghị: có**, viết FID-007 v1.3 ngay sau khi duyệt FID này (cùng bước 2).
 4. **Giữ v0.1: chữ khách chỉ lưu hồ sơ · anchor Hydro theo fold · tiếng Anh cho bản model, Việt + Anh cho bản người?** **Khuyến nghị: có.**
 5. ~~(v0.1) VLM chỉ tìm vùng, không gọi tên~~ — **thay bởi CONS-028 F07 / F29**: gọi tên bằng VLM là đối tượng đo của N1 (M1, M2), không mặc định; người chọn lớp cuối (SRS-S1-005).
+6. **(v1.2) Duyệt 3 sửa:** (a) 5 nhãn nguồn + quy tắc engine dùng luật theo nhãn (§3.1b) · (b) `thieu_thong_tin` tách khỏi `khong_dau_hieu` (§3.6 bước 4) · (c) bản ghi bất định mang 3 trường D1b + `de_xuat_may` khi vào CVAT? **Khuyến nghị: duyệt** — chỉ làm FID-014 khớp FID-007 v1.4 (QĐ 64) và QĐ 63, không đổi kiến trúc.
+
 Rủi ro: luật thuộc tính chủ yếu SUY / ĐO trên Hydro → có thể sai trên LineVue (kết quả N1 **không** suy cho LineVue — F07) · GPT có thể trả `unclear` nhiều → độ phủ thấp (đo ở N1) · 3 lượt nhân 3 chi phí (README N1 ghi USD / ảnh, USD / vết) · từ điển rỗng ở 0.1.0 nên M3a / M3b chỉ có ý nghĩa sau khi thu từ trên fold train.
 Bài học áp dụng: `ALN-REF-008 BH-P5` (snapshot prompt) · `BH-X5` · `BH-TOP5` · CA-017 (bám thứ tự bước — FID này là việc bước 2).
+
+**Kết quả (QĐ 65, Andy #408 "duyệt FID-014 v1.2"):** câu 6 duyệt → **v1.2 APPROVED**. [Nguồn](../records/source/20261101_andy_aln_qd65_duyet_fid014_v12.md)
 
 **Kết quả (QĐ 61, Andy #389–#390):** v1.1 APPROVED — 3 sửa CONS-029 §4. [Nguồn](../records/source/20261101_andy_aln_qd61_duyet_fid014_v11.md)
 
@@ -195,5 +205,7 @@ Trả lời **theo bảng**: mỗi ý một dòng — `mục` · ĐỒNG Ý / S�
 | v0.1 | 2026-10-31 | Bản đầu (hàng đợi #272): class card từ nguồn có sẵn · prompt tìm vùng trung tính khoá sha · đầu vào khách chỉ lưu hồ sơ · anchor là biến thể theo fold · 3 chỗ vướng ALN-056 · T1–T9 · 5 câu hỏi |
 | v0.2 | 2026-11-01 | Viết lại theo ALN-CONS-028 v1.2 APPROVED (QĐ 59) F05, F07–F14, F29 + nháp CONS-026 §4.18.5–§4.18.6 (Andy #384 "quay lại bước 2 ngay", sau CA-017): một YAML từ điển + card thuộc tính 12 trường (T11a / T11b) + card lớp + 7 luật cặp · prompt lượt 1 theo F05 · lượt 2 M2 / M1 / M1b + JSON Schema · ảnh lượt 2 (F12) · engine 7 bước · bỏ phiếu 3 / 12 (F14) · từ điển M3a / M3b (F09) · anchor theo nhóm vết (F13) · T1–T12 · 5 câu hỏi. Chờ Andy duyệt |
 | v0.2 · tự đủ | 2026-11-01 | Andy #386 (AI đã tư vấn chỉ nhận đúng tệp FID): thêm **Phụ lục A** nội dung khoá (12 câu thuộc tính — T11a / T11b mới · card lớp + luật · 7 luật cặp · từ điển 0.1.0 · 3 ví dụ · bản ghi) + **Phụ lục B** câu hỏi kiểm B1–B6. 16 / 16 câu S1 trùng nguyên văn manifest (V0). Nội dung §1–§6 không đổi |
+| v1.2 | 2026-11-01 | **APPROVED — QĐ 65** (Andy #408 "duyệt FID-014 v1.2") |
+| v1.2 DRAFT | 2026-11-01 | Andy #407 thứ tự ① (ALN-127): §3.1b 5 nhãn nguồn (QĐ 63, REF-014) + engine dùng luật theo nhãn (`UNRESOLVED` không dùng, `HYPOTHESIS` chỉ thí nghiệm) · §3.6 bước 4 `thieu_thong_tin` (khớp FID-007 v1.4) · 3 trường D1b + `de_xuat_may` · T14 · câu 6. Phụ lục A giữ nhãn S1 / ĐO / SUY cũ, đổi theo bảng §3.1b khi viết YAML. v1.1 vẫn hiệu lực tới khi v1.2 được duyệt |
 | v1.1 | 2026-11-01 | **APPROVED — QĐ 61** (Andy #389 "ok" + #390 "duyệt" cho đề xuất CONS-029 §4): (a) anchor bắt buộc `class_id`, `check_anchors` kiểm trong manifest · (b) T13 nhất quán `class_id` / tên giữa card · prompt M1 · schema · anchor · (c) bảng J01 ↔ FID-014 ở §1. Không nhận: định nghĩa lớp vào M2 · so 1 / 5 anchor (CONS-029 §5) |
 | v1.0 | 2026-11-01 | **APPROVED — QĐ 60** (Andy #387 "…ALN-FID-014… approve"): 5 câu §6 theo khuyến nghị; nội dung = v0.2 không đổi chữ. Mở ALN-056 (code) + ALN-119 (README N1); FID-007 v1.3 thêm 6 mã `uncertainty_reason` |

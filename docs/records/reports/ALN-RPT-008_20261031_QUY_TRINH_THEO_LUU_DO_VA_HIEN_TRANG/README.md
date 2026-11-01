@@ -1,5 +1,5 @@
 # ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
-ID: ALN-RPT-008 | Version: v1.1 | Status: DONE | Date: 2026-11-01
+ID: ALN-RPT-008 | Version: v1.2 | Status: DONE | Date: 2026-11-01
 Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
@@ -65,8 +65,8 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 |---|---|---|---|---|---|
 | 0 Kho dữ liệu | THÊM | — | `data_table.py` | — | XONG |
 | 1 EDA | THÊM | — | — | 000 ĐẠT · 010 ĐẠT | XONG |
-| 2 Define class | J01 | 007 APPROVED · 014 chưa viết | 007: 4/4 (hôm nay, 21 test, phá thử 12 / 12) | — | Đúng. FID-007 dòng 81 còn ghi "chưa tạo tệp" (cũ) |
-| 3 Chuẩn hoá ảnh | THÊM | 003 APPROVED | 0/2 | 013 KHÔNG ĐẠT · 015 DRAFT | FID-003 còn ghi LineVue "đợt sau" ↔ QĐ 53 |
+| 2 Define class | J01 | **007 v1.4 APPROVED (QĐ 64) · 014 v1.2 APPROVED (QĐ 65)** (cập nhật 01/11 phiên 9) | 007: 4/4 (chưa kiểm 13 mã D1b — ALN-043) · 014: 0/10 (ALN-056) | — | Chuẩn nhận diện lớp chưa có → ALN-126 (QĐ 63) |
+| 3 Chuẩn hoá ảnh | THÊM | 003 APPROVED | **2/2** (`normalize.py`, 44 test, `a11fa74`); toàn Hydro **4.798 / 4.798 PASS** (`data/derived/cableinspect_ad_nen_v1_xam128`, 5,45 GB) — chưa báo cáo T1–T9 (ALN-036) | 013 KHÔNG ĐẠT · 015 DRAFT | FID-003 còn ghi LineVue "đợt sau" ↔ QĐ 53 |
 | 4 Thu gọn khung | THÊM | chưa viết | — | 011 KHÔNG ĐẠT · 001 chưa viết | Chờ bước 3 |
 | 5 Gold set | J02 | 000 · 001 (v1.2 DONE, v1.3 chờ) · 002 chưa viết · 006 · 013 | 000 2/2 · 001 có · 006 2/8 · 013 có, **0 chỗ gọi** | 012 KHÔNG ĐẠT | **Lỗi code đã biết:** `leak_guard` H1–H3, `write_manifest` không nguyên tử (vá ở ALN-042). FID-000 ghi sai đường dẫn `score/` |
 | 6 VLM | J03 J19 J20 | 014 · 008 chưa viết · 013 | — | 003 chưa xong (4B lỗi nạp) · 014 chưa viết | FID-013 hẹn nối VLM "đợt C / FID-008" ↔ EXP-015 nối trước |
@@ -90,7 +90,21 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
-### 6.1 Claude làm ngay được (không chờ Andy)
+### 6.0 Việc phát sinh — phiên 9 (2026-11-01) — mã · nội dung · vì sao · truy ở đâu · trạng thái
+| Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
+|---|---|---|---|---|
+| **ALN-036** | Code chuẩn hoá ảnh Hydro FID-003 (4 vùng, tô nền, dòng dõi) + chạy toàn Hydro | CONS-028 F28 đợt 0 · Andy #381 "bắt tay vào làm", #384 "có cho chạy toàn Hydro" | `src/autoline/normalize.py` · `configs/transformations.yaml` · `tests/test_normalize.py` · `data/derived/cableinspect_ad_nen_v1_xam128/RUN_INFO.json` · commit `a11fa74` · CA-017 (làm trước bước 2, trái L6) | In Progress — 4.798 PASS; chờ báo cáo T1–T9 + audit T6 (144 ảnh số đo bất thường) |
+| ALN-055 | Viết FID-014 v0.2 → v1.0 → v1.1 (G5 12 trường, M1 / M1b / M2, phụ lục tự đủ, `class_id` anchor, T13) | CONS-028 F05, F07–F14 · QĐ 60, 61 | [FID-014](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · [CONS-029](../../consultations/ALN-CONS-029_20261101_CONSULTATION_REPORT_GPT_Y_KIEN_FID014.md) | Done |
+| ALN-123 | FID-007 v1.3 → v1.4: D1b 4 loại bất định, 13 mã, `thieu_thong_tin`, `de_xuat_may` | CONS-028 F17 · GPT kiểm (CONS-030 P0) · QĐ 64 | [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) §3, D1b · [CONS-030](../../consultations/ALN-CONS-030_20261101_CONSULTATION_REPORT_GPT_FID007_CHUAN_LOP.md) | Done |
+| **ALN-126** (mới) | **Chuẩn lớp có bằng chứng**: (1) bảng phân tích khoảng trống 7 lớp × 21 cặp × mức S1 · (2) đo `HYDRO_DATA` trên 3.864 box chuyên gia Hydro · (3) trang ca khó — Andy viết luật 1 câu hoặc "không tách được → uncertain" · (4) bài kiểm mù, ngưỡng chốt trước · (5) card 7 lớp có nhãn nguồn từng dòng | GPT CONS-030 P0.1–P0.2 + giải pháp · Andy #396 "p0 vẫn chưa được định nghĩa đủ…" · **QĐ 62** không tìm chuyên gia · **QĐ 63** Andy quyết luật, nhãn chuyên gia Hydro kiểm, Claude đo / dựng / chấm | cách làm: [REF-014](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) · vì sao: [CONS-030](../../consultations/ALN-CONS-030_20261101_CONSULTATION_REPORT_GPT_FID007_CHUAN_LOP.md) §4 · QĐ 62, 63 (`docs/records/source/`) · backlog ALN-126 · kết quả: **ALN-EXP-016** (đo, bước 2) + **ALN-RPT-009** (bảng + ca khó + bài kiểm + card, bước 1, 3–5) — **đề xuất #409, chờ Andy** | In Progress — chưa đo |
+| **ALN-127** (mới) | FID-014 v1.2: 5 nhãn nguồn + engine dùng luật theo nhãn · `thieu_thong_tin` · 3 trường D1b | khớp FID-007 v1.4 (QĐ 64) + QĐ 63 · Andy #407 thứ tự ① · QĐ 65 | [FID-014](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) §3.1b, §3.6, T14 | Done |
+| ALN-056 | Code FID-014 (`declare.py`, `g5.py`, YAML / schema, 3 chỗ `leak_guard`) | Andy #407 thứ tự ③ | FID-014 v1.2 §3, §4 | To Do — code được |
+| ALN-043 | Code FID-007 v1.4: `classes.py` kiểm 13 mã + `de_xuat_may` | Andy #407 thứ tự ③ | FID-007 v1.4 D1b, canary (a)–(i) | In Progress — phần D1b chưa code |
+| ALN-119 | README N1 (M2 vs M1) — dùng bài kiểm mù ALN-126 làm tập đo | CONS-028 F29 · Andy #407 thứ tự ⑤ | FID-014 · CONS-028 §2.10 | Blocked — sau ALN-056 + ALN-126 |
+**Thứ tự bước 2 (Andy #407):** ① ALN-127 ✔ → ② ALN-126 bước 1 + 2 → ③ ALN-056 ∥ ALN-043 → ④ ALN-126 bước 3–5 (Andy) → ⑤ ALN-119.
+**Sai sót phiên:** CA-017 (nhảy sang bước 3 khi bước 2 còn việc của Claude) · RPT-008 không cập nhật từ #374 tới #410 (trái L8 (c)) — sửa ở v1.2 này.
+
+### 6.1 Claude làm ngay được (không chờ Andy) — bản 31/10 (lịch sử)
 | # | Bước | Việc | Mã |
 |---|---|---|---|
 | 1 | 2 | T12b: ghi `taxonomy_version` + hash manifest vào `RUN_INFO` mọi lượt (`run_exp.py` gọi `classes.version_info`) — test đỏ trước | ALN-043 |
@@ -127,5 +141,6 @@ Code FID-003 + EXP-015 (bước 3, sau duyệt) → FID thu gọn khung + EXP-00
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-11-01 | Andy #410 "thường thì trong báo cáo có record lại tất cả task phát sinh … trace ở đâu" + #411 "ALN-126 truy ở đâu nói gì": §5 cập nhật bước 2, 3 · **§6.0 bảng việc phát sinh phiên 9** (mã · nội dung · vì sao · truy ở đâu · trạng thái) · ghi lỗi không cập nhật RPT-008 từ #374 |
 | v1.1 | 2026-11-01 | Andy #374: §6 thêm kế hoạch hiện hành theo ALN-CONS-028 v1.1 FINAL (QĐ 59) — 4 đợt F28 + mã backlog; phần 31/10 giữ làm lịch sử |
 | v1.0 | 2026-10-31 | Tạo (Andy hàng đợi #268): quy trình ISO mới · lưu đồ James J01–J21 → bước · bảng kế hoạch mới · hiện trạng theo bước + lỗi / lệch · việc tiếp · quy định bắt buộc L8 |

@@ -33,6 +33,7 @@
 # v2.11 2026-10-30  Andy Tin #199 "vậy thì phải sửa tên để khg nhầm" / #200 "consutation request và report consutation" / #201 "ok": §5 + §4 + §12 tên tệp CONS bắt buộc
 #                   `_CONSULTATION_REQUEST_` (phiếu gửi đi) / `_CONSULTATION_REPORT_` (tổng hợp sau tư vấn) ngay sau ngày, khớp dòng `Loại:`; check_docs chặn. CONS-001…010 đổi tên (NAME_MAP). Lệnh của Andy.
 # v2.12 2026-10-30  QĐ 30 (Andy Tin #254): §6 đăng ký tệp bộ chặn rò ALN-FID-013. Lệnh của Andy.
+# v2.17 2026-11-01  QĐ 66 (Andy #414 / #416): §11d sổ cái **cập nhật liên tục cùng lượt**, máy chặn `check_docs.so_cai_thieu` + khối tự sinh Phần A (`progress.py`) + dòng nhắc; L7 cuối phiên chỉ rà; `Daily Reports.docx` **chỉ khi Andy yêu cầu** (§11d, §14.2 R6). Lệnh của Andy.
 # v2.16 2026-11-01  Hệ quả ALN-FID-003 v1.2 code (ALN-036, Andy Tin #381 "bắt tay vào làm"): §6 đăng ký `normalize.py`, `configs/transformations.yaml`, `tests/test_normalize.py`. **Chờ Andy xác nhận.**
 # v2.15 2026-10-31  Andy hàng đợi #268 "ghi vào quy định hệ thống từ đây bắt buộc phải bám theo html và cập nhật báo cáo": §14.0 L8 (trước việc: thuộc bước; sau việc: dang_lam + sinh lại pipeline.html; cập nhật ALN-RPT-008; ô James J01–J21). **APPROVED v2.13–v2.15 — QĐ 55 (Andy "ok hết").**
 # v2.14 2026-10-31  QĐ 54 (Andy "thực hiện cho dự án autoline này đúng bài quản lý dự án này"): §14.0 quản lý theo lưu đồ pipeline — luật L1–L7, epic theo bước, một nguồn thứ tự `quy_trinh` (ALN-REF-012).
@@ -164,7 +165,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/NAME_MAP.md` | sổ tên cũ → tên mới | §5, README | Claude · cùng commit mỗi lần đổi tên |
 | `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
 | `scripts/run_exp.py` · `tests/test_run_exp.py` | chạy thí nghiệm + tự ghi RUN_INFO (§13.1) + test | §13.1 | Claude · khi quy định chạy đổi |
-| `scripts/check_docs.py` · `tests/test_check_docs.py` | kiểm quy định bằng code + test của nó | §9 | Claude · khi quy định đổi |
+| `scripts/check_docs.py` · `tests/test_check_docs.py` · `tests/test_so_cai_du.py` | kiểm quy định bằng code + test của nó (`so_cai_thieu`: sổ cái đủ QĐ / CA / FID ngay khi phát sinh — Andy #414, CA-018) | §9 | Claude · khi quy định đổi |
 | `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
@@ -315,7 +316,7 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 | M6 Ngoài git | `data/`, `models/`, `runs/` không lên GitHub → không tự sang máy kia; cần thì Andy chép tay, ghi trong thẻ DS. Hook dùng thư mục thật của repo, không dùng chữ `D:\…` trong tài liệu |
 
 ### 11d. SỔ CÁI DỰ ÁN — sổ duy nhất, sự kiện chính kèm biểu đồ (Andy Tin #161 / #163 / #164, 2026-10-30)
-**Nơi lưu:** `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` — **sổ cái DUY NHẤT của toàn dự án** (LVL 09/10 → AutoLine), Andy đọc đầu tiên khi muốn biết dự án đã đi tới đâu. **Bản Word để đọc:** `Main reports/Daily Reports.docx`, sinh từ sổ bằng `python scripts/md_to_docx.py SO_CAI_AUTOLINE.md "Daily Reports.docx"` (chạy trong thư mục `Main reports`), không sửa tay. SES / DAY ghi theo phiên / ngày; sổ cái chỉ ghi **điểm nổi bật**; chi tiết nằm ở báo cáo gốc (link). Sổ LVL cũ `Daily Reports.md` đã gộp, chỉ tra cứu. [Nguồn 1](../records/source/20261030_andy_aln_so_cai_du_an.md) · [Nguồn 2](../records/source/20261030_andy_aln_so_cai_cuoi_phien.md)
+**Nơi lưu:** `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` — **sổ cái DUY NHẤT của toàn dự án** (LVL 09/10 → AutoLine), Andy đọc đầu tiên khi muốn biết dự án đã đi tới đâu. **Bản Word:** `Main reports/Daily Reports.docx` — **chỉ sinh khi Andy yêu cầu** (QĐ 66), bằng `python scripts/md_to_docx.py SO_CAI_AUTOLINE.md "Daily Reports.docx"` (chạy trong thư mục `Main reports`), không sửa tay. SES / DAY ghi theo phiên / ngày; sổ cái chỉ ghi **điểm nổi bật**; chi tiết nằm ở báo cáo gốc (link). Sổ LVL cũ `Daily Reports.md` đã gộp, chỉ tra cứu. [Nguồn 1](../records/source/20261030_andy_aln_so_cai_du_an.md) · [Nguồn 2](../records/source/20261030_andy_aln_so_cai_cuoi_phien.md)
 | Luật | Nội dung |
 |---|---|
 | L1 Khi nào ghi | **Trong cùng lượt** khi có sự kiện chính: QĐ mới · FID APPROVED · EXP DONE (ĐẠT / KHÔNG ĐẠT) · báo cáo RPT · tư vấn đã có trả lời · sai sót CA · đổi kế hoạch / dữ liệu lớn · mốc phase / epic. Cuối phiên làm theo L7 |
@@ -324,7 +325,7 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 | L4 Hình | **Mỗi mục có ít nhất 1 hình**, ưu tiên **biểu đồ số liệu** (dễ hình dung nhất), đặt ngay sau ý nó minh hoạ; chú thích `> **Hình — …** **Cách đọc:** …` (nhìn vào đâu, rút ra gì) + link báo cáo nguồn. Thư mục **`figs/<mã mục>_<TÊN_NGẮN>/`**; dòng đầu mục `Hình:` + link thư mục. Ưu tiên chép **nguyên byte** hình gốc (EXP / RPT `figs/`, không di chuyển bản gốc); không có hình gốc → **vẽ biểu đồ từ số liệu thật** của mục, script lưu ở `Main reports/scripts/`. Phần C liệt kê thư mục + gốc. Ảnh Hydro ghi nguồn (CC BY-NC-SA 4.0); ảnh khách LineVue chỉ nội bộ |
 | L5 Không sửa mục cũ | Sai → đính chính ở mục mới (ghi mã mục bị sửa) |
 | L6 Máy kiểm | `check_docs` báo vi phạm khi: thư mục `figs/SC-*` không được sổ cái nhắc tới · link hình / thư mục trong sổ cái hỏng · mục `SC-…` thiếu dòng `Hình:` hoặc **không có hình nhúng nào** |
-| L7 Cuối phiên (`end` 4d) | Claude **hỏi Andy**: "Phiên này cần cập nhật chi tiết gì vào sổ cái?" — kèm danh sách sự kiện chính của phiên mà Claude định ghi. Andy nêu → ghi theo ý Andy. Andy không nêu / "không" / không trả lời → **Claude tự ghi theo L1–L4**: mỗi sự kiện chính một mục, điểm nổi bật + biểu đồ / hình minh hoạ + chú thích "Cách đọc" + link tham khảo. Sau đó sinh lại `Daily Reports.docx` (Word đang mở → báo Andy đóng rồi chạy lại); `check_docs` 0 vi phạm |
+| L7 Cuối phiên (`end` 4d) | Sổ đã phải đủ từ trong phiên (L1, QĐ 66 — **cập nhật liên tục, cùng lượt**); cuối phiên chỉ **rà lại**: `check_docs` 0 vi phạm (gồm `so_cai_thieu`), khối tự sinh Phần A mới (`progress.py`). Thiếu → tự ghi theo L1–L4, không chờ Andy. **Không sinh `Daily Reports.docx`** trừ khi Andy yêu cầu (QĐ 66) |
 
 ## 12. TƯ VẤN KIỂM CHÉO (AI khác / dev) — ít hồ sơ, kiểm chéo thật
 **Hình thức:** mỗi lượt = **1 tệp chính** `docs/records/consultations/ALN-CONS-NNN_YYYYMMDD_CONSULTATION_REQUEST_TEN.md` (mẫu `CONS_TEMPLATE.md`) hoặc `…_CONSULTATION_REPORT_TEN.md` (mẫu `CONS_TONG_HOP_TEMPLATE.md`) — §5 + **1 thư mục nguyên văn**
@@ -463,7 +464,7 @@ Kế hoạch đi theo **lưu đồ nguồn** (AutoLine: 3 slide James), không t
 | R3 Nội dung mục | Làm gì (link hồ sơ + mã backlog) · Nổi bật (số có mức V0–V3) · Chờ Andy · **≥ 1 hình, ưu tiên biểu đồ**, chú thích "Cách đọc" + link báo cáo gốc; chi tiết để ở báo cáo gốc |
 | R4 Hình | thư mục `figs/<mã mục>_<TÊN>/`; chép nguyên byte hình gốc, không có thì vẽ biểu đồ từ số thật (script ở `Main reports/scripts/`) |
 | R5 Khi ghi | trong cùng lượt khi có sự kiện chính; **cuối phiên hỏi chủ dự án cần cập nhật gì, không có thì Claude tự ghi** (§11d L7) |
-| R6 Bản Word | `Daily Reports.docx` sinh từ sổ (`Main reports/scripts/md_to_docx.py`), không sửa tay; trang tiến độ `pipeline.html` tự sinh cùng thư mục |
+| R6 Bản Word | `Daily Reports.docx` sinh từ sổ (`Main reports/scripts/md_to_docx.py`) **chỉ khi chủ dự án yêu cầu** (QĐ 66), không sửa tay; trang tiến độ `pipeline.html` tự sinh cùng thư mục |
 Luật chi tiết từng điểm: §11d L1–L7.
 
 ### 14.3 Bảng dataset

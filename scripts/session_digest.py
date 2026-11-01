@@ -73,10 +73,28 @@ def build() -> str:
     return "\n".join(out)
 
 
+def so_cai_line() -> str:
+    """So cai thieu su kien chinh (AIMS §11d L1, Andy #414, CA-018) — dung chung ham voi check_docs. Loi doc -> bao, khong im lang."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_docs", Path(__file__).with_name("check_docs.py"))
+        cd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cd)
+        miss = cd.so_cai_thieu()
+    except Exception as e:      # noqa: BLE001
+        return f"[Sổ cái] không kiểm được ({type(e).__name__}) — tự kiểm SO_CAI trước khi trả lời"
+    if not miss:
+        return ""
+    return "[Sổ cái THIẾU — ghi mục SC-… NGAY trong lượt này] " + " · ".join(miss)
+
+
 def main(argv) -> int:
     if "--line" in argv:
         print(_block(_read(MANUAL), "REMIND-LINE"))
         print(queue(_read(STATUS)))
+        s = so_cai_line()
+        if s:
+            print(s)
     elif "--json" in argv:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": build()}}, ensure_ascii=False))
     else:

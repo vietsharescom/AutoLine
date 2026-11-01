@@ -586,6 +586,34 @@ def _old_sections(docs, pmap):
     return parts
 
 
+SO_CAI = HTML_OUT.with_name("SO_CAI_AUTOLINE.md")
+
+
+def build_so_cai_md(docs, pmap):
+    """Khoi tu sinh Phan A so cai (Andy #415, CA-018): buoc dang lam + MOI viec ALN cua buoc do va viec tiep — ma · noi dung · trang thai · truy o dau · ai."""
+    items = BL.compute(BL.load(), docs) if BL.SRC.exists() else {}
+    dl = pmap.get("dang_lam", {})
+    buoc = dl.get("buoc")
+    step = next((s for s in pmap.get("quy_trinh", []) if s.get("so") == buoc), {})
+    tiep = [k for nh in ("claude", "andy") for g in (BL.load().get("viec_tiep", {}).get(nh) or []) for k in g.get("viec", [])] if BL.SRC.exists() else []
+    keys = list(dict.fromkeys(list(step.get("viec", [])) + tiep))
+
+    def cell(x):
+        return str(x or "—").replace("|", "/").replace("\n", " ")
+    out = [BEGIN, "", f"### Việc ALN — bước đang làm (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)",
+           f"**Bước {buoc} · {cell(step.get('ten'))}** · ô James {', '.join(step.get('j', [])) or '—'} · cổng: {cell(step.get('cong'))}", "",
+           f"**Đang làm:** {cell(dl.get('viec'))}", "", f"**Còn thiếu:** {cell(dl.get('thieu'))}", "",
+           "| Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |", "|---|---|---|---|---|---|"]
+    for k in keys:
+        it = items.get(k)
+        if not it:
+            out.append(f"| {k} | (không có trong backlog) | — | — | — | — |")
+            continue
+        out.append(f"| {k} | {cell(it.get('ten'))} | {cell(it.get('st'))} | {cell(it.get('nguoi'))} | {cell(it.get('tai_lieu'))} | {cell(it.get('ghi_chu'))[:220]} |")
+    out += ["", "Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát sinh theo phiên: ALN-RPT-008 §6.0.", "", END]
+    return "\n".join(out)
+
+
 def splice(readme_text, block, name="RPT-001"):
     if BEGIN in readme_text and END in readme_text:
         a, rest = readme_text.split(BEGIN, 1)
@@ -616,6 +644,8 @@ def run(check=False):
         errs += sync_block(RPT / "README.md", build_md(docs, pmap), "RPT-001", check)
     if RPT4 is not None:
         errs += sync_block(RPT4 / "README.md", build_plan_md(docs, pmap), "RPT-004", check)
+    if SO_CAI.exists() and BEGIN in SO_CAI.read_text(encoding="utf-8"):
+        errs += sync_block(SO_CAI, build_so_cai_md(docs, pmap), "SO_CAI", check)
     page = build_html(docs, pmap)
     hp = HTML_OUT
     hp.parent.mkdir(parents=True, exist_ok=True)

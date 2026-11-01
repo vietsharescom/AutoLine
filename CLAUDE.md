@@ -37,6 +37,8 @@ Bàn giao từ LVL: `D:\LineVue_Label\docs\records\reports\LVL-RPT-041_20261028_
 3. Chỉ ghi trong `D:\AutoLine`; **`D:\LineVue_Label` + `D:\Auto_Label` CHỈ ĐỌC** (hook chặn); không secrets; dữ liệu khách ngoài git; **gộp dữ liệu để train chỉ khi đủ điều kiện SRS-DATA-013** (QĐ 4 — quyền đọc ≠ quyền train; gold không bao giờ train); lớp = 7 nhãn gốc chuyên gia Hydro, không có lớp `other` (QĐ 18, thay QĐ 2); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171).
 4. Hỏi Andy trước: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định.
 5. Ghi ngay (hàng đợi, WORKING_ON, việc, quyết định, sai sót) vào PROJECT_STATUS; cuối phiên `end`.
+6. **SỔ CÁI `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` BẮT BUỘC CẬP NHẬT LIÊN TỤC, CÙNG LƯỢT** (QĐ 66, Andy #414 / #416, CA-018; AIMS §11d L1): có thay đổi / biến động — QĐ mới · FID APPROVED / DONE · EXP DONE · tư vấn có trả lời · CA · đổi kế hoạch / dữ liệu → **trong chính lượt đó** ghi mục `SC-YYYYMMDD-NN` (+ hình) + chạy `python scripts/progress.py` (khối việc ALN tự sinh Phần A) + dòng việc phát sinh ở ALN-RPT-008 §6.0. **Không chờ cuối phiên, không chờ Andy.** **`Daily Reports.docx` CHỈ sinh khi Andy yêu cầu** (QĐ 66).
+   **Máy chặn:** `scripts/check_docs.py` → `so_cai_thieu()` (QĐ ≥ 53 · CA ≥ 016 · FID APPROVED / DONE bản hiện hành chưa có trong sổ = vi phạm → test đỏ, hook chặn commit) · `scripts/session_digest.py --line` in **"[Sổ cái THIẾU …]"** ở mỗi tin nhắn khi còn lỗ — thấy dòng này thì ghi sổ trước khi làm việc khác. Test: `tests/test_so_cai_du.py`.
 
 `start` / `note` / `end` → `.claude/commands/`.
 

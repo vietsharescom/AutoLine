@@ -337,6 +337,7 @@ def check(root: Path = ROOT) -> list:
         if BANNED.search(Path(name).stem):
             errs.append(f"ten cam (master/final/synthesis/new/copy): {f}")
     errs += so_cai_issues(root)
+    errs += [f"so cai thieu su kien chinh: {x} — ghi muc SC-… NGAY (AIMS §11d L1, CA-018)" for x in so_cai_thieu(root)]
     return errs
 
 
@@ -380,6 +381,49 @@ def so_cai_issues(root: Path) -> list:
         if not re.search(r"!\[[^\]]*\]\(figs/", body):
             errs.append(f"so cai: muc {parts[i]} khong co hinh nhung nao — moi muc >= 1 hinh / bieu do (AIMS §11d L4, Andy Tin #163)")
     return errs
+
+
+# So cai DU su kien chinh ngay khi phat sinh (AIMS §11d L1, Andy #414, CA-018). Moc: truoc moc la giai doan chua co luat / da ghi bu bang DAY.
+QD_TU, CA_TU = 53, 16
+QD_FILE_RE = re.compile(r"_aln_((?:qd\d+_?)+)")
+QD_TEXT_RE = re.compile(r"QĐ\s*(\d+(?:\s*(?:,|–|-|/|và)\s*\d+)*)")
+FID_HEAD_RE = re.compile(r"^ID: ALN-(FID-(\d{3})) \| Version: (v[\d.]+) \| Status: (\w+)", re.M)
+
+
+def _qd_in(text: str) -> set:
+    """So QĐ nhac trong so cai: 'QĐ 60' · 'QĐ 54, 55' · 'QĐ 56–59' (khoang)."""
+    out = set()
+    for grp in QD_TEXT_RE.findall(text):
+        for part in re.split(r"\s*(?:,|/|và)\s*", grp):
+            ab = [x for x in re.split(r"\s*[–-]\s*", part.strip()) if x]
+            if len(ab) == 2:
+                out.update(range(int(ab[0]), int(ab[1]) + 1))
+            elif len(ab) == 1 and ab[0].isdigit():
+                out.add(int(ab[0]))
+    return out
+
+
+def so_cai_thieu(root: Path = ROOT) -> list:
+    """Su kien chinh chua co trong so cai: QĐ AutoLine >= QD_TU · CA >= CA_TU · FID APPROVED / DONE ban hien hanh."""
+    found = so_cai_path(root)
+    if len(found) != 1:
+        return []
+    text = found[0].read_text(encoding="utf-8")
+    out = []
+    src = root / "docs/records/source"
+    qd = sorted({int(n) for f in (src.glob("*.md") if src.exists() else []) for m in QD_FILE_RE.findall(f.name) for n in re.findall(r"\d+", m)})
+    co = _qd_in(text)
+    out += [f"QĐ {n}" for n in qd if n >= QD_TU and n not in co]
+    st = _txt(root / "PROJECT_STATUS.md") if (root / "PROJECT_STATUS.md").exists() else ""
+    sec = st.split("## SAI SÓT", 1)[1].split("\n## ", 1)[0] if "## SAI SÓT" in st else ""
+    for ca, so in sorted(set(re.findall(r"^\| (CA-(\d{3})) \|", sec, re.M))):
+        if int(so) >= CA_TU and ca not in text:
+            out.append(ca)
+    for f in sorted((root / "docs/features").glob("ALN-FID-*.md")) if (root / "docs/features").exists() else []:
+        m = FID_HEAD_RE.search(f.read_text(encoding="utf-8"))
+        if m and m.group(4) in ("APPROVED", "DONE") and f"{m.group(1)} {m.group(3)}" not in text and f"{m.group(2)} {m.group(3)}" not in text:
+            out.append(f"{m.group(1)} {m.group(3)} {m.group(4)}")
+    return out
 
 
 def main(argv) -> int:
