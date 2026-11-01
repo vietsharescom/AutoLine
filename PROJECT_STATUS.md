@@ -32,6 +32,8 @@ Pipeline tự gán nhãn lỗi dây cáp điện cao thế theo 3 slide James (c
 |---|---|---|---|
 | 253 | "ok a" (phiên 2026-10-31, sau EXP-011) | 2026-10-31 | XONG ghi → QĐ 53 · backlog ALN-038 (dải cáp LineVue), ALN-117 chặn bởi ALN-038. Bước kế: README EXP dải cáp, Andy duyệt trước khi gọi Qwen (sửa ở #254: không viết FID-003 v1.3) |
 | 333 | "claude trình báo cáo bảng tổng hợp duyệt lần cuối mới bắt đầu làm." (phiên 8) | 2026-11-01 | XONG → ALN-CONS-026 v0.24 §4.23 bảng duyệt D01–D20 — **chờ Andy duyệt, chưa làm việc nào** |
+| 380 | "Commit hồ sơ phiên 8 trước" (phiên 9) | 2026-11-01 | XONG → commit SES-08 · DAY-20261101 · INDEX · NAME_MAP · PROJECT_STATUS (chưa push — chờ Andy) |
+| 379 | "END" (phiên 8) | 2026-11-01 | XONG → SES-20261101-08 · DAY-20261101 · NAME_MAP · LỊCH SỬ · sổ cái chờ Andy |
 | 378 | "COMMIT VÀ QUA PHIÊN SAU LÀM TIẾP 16% COMPACT" (phiên 8) | 2026-11-01 | XONG → WORKING_ON ghi điểm bắt đầu phiên sau (ALN-036) · commit (chưa push) |
 | 377 | "OK" (sau Tin #376) (phiên 8) | 2026-11-01 | XONG → hiểu là ghi nhận F07 v1.2; không suy thành commit / bắt đầu code (bài học CA-012) — hỏi lại 1 câu |
 | 376 | "CẬP NHẬT F7 VÀO ĐÂY CHƯA …ALN-CONS-028…ANDY_DUYET.md" (phiên 8) | 2026-11-01 | XONG → trước đó chỉ ở §2.10, F07 chưa có → thêm vào F07 · CONS-028 **v1.2 APPROVED** (bổ sung QĐ 59) · nguồn QĐ 59 ghi bổ sung |
@@ -567,6 +569,7 @@ Sổ AutoLine bắt đầu từ QĐ 1. QĐ còn hiệu lực từ LVL **mang the
 
 ## LỊCH SỬ (mới nhất trên đầu)
 - 2026-10-31 (phiên 7, hàng đợi #232–#288): code 3a-2 `e32deff` · QĐ 53, 54, 55 · quản lý theo lưu đồ James (12 bước, J01–J21, epic theo bước, L1–L8, AIMS v2.15) · ALN-REF-012 · ALN-RPT-008 · FID-007 code (classes.py) · FID-014 v0.1 DRAFT · EXP-011 DONE KHÔNG ĐẠT · EXP-015 DRAFT · CONS-023 → 024 (3 AI) → CONS-025 v0.7 (chưa gửi) · Andy_Note/CLAUDE.md. Chưa commit phần sau `e32deff`. [ALN-SES-20261031-07](docs/records/sessions/2026-10/ALN-SES-20261031-07.md)
+- **2026-11-01 — phiên 8** ([ALN-SES-20261101-08](docs/records/sessions/2026-11/ALN-SES-20261101-08.md)): tư vấn vòng 2 + kiểm 2 lần → **ALN-CONS-028 v1.2 FINAL** (QĐ 56–59; QĐ 57 khách mới không vẽ lại) · SRS v3.4 · FID-002 v0.3 · FID-007 v1.2 · REF-013 · backlog + pipeline.html theo CONS-028 · CA-016 · commit `a9d6102`, `0c87f56`. Phiên sau: ALN-036.
 - 2026-10-30 (phiên 6, hàng đợi #214–#231): push phiên 5 · code đo đợt 3a-1 `14afce6` (341 test, 104 đột biến, T5 đầy đủ 9 / 9, 0 ảnh trùng pixel) · QĐ 51, 52 · CONS-021, 022 · FID-001 v1.3 DRAFT · FID-007 v1.1 APPROVED · bài kiểm bộ lớp 22 / 40 · SC-20261030-07, -08 · CA-015. [ALN-SES-20261030-06](docs/records/sessions/2026-10/ALN-SES-20261030-06.md)
 - 2026-10-30 (phiên 5, Tin #465–#527): 4 FID nền APPROVED sau kiểm chéo Copilot / Grok / GPT — FID-000 v0.6 (QĐ 50) · FID-003 v1.2 (QĐ 41, 48) · FID-005 v1.3 (QĐ 44–47) · FID-006 v1.0 (QĐ 49) · QĐ 42 không sửa expected canary · QĐ 43 huỷ (CA-014) · CONS-018, 019, 020 · CA-013, 014. Chưa commit, chưa push, chưa code. [ALN-SES-20261030-05](docs/records/sessions/2026-10/ALN-SES-20261030-05.md)
 - 2026-10-30 (phiên 4, Tin #327–#463): phép chia khoá `774c59f3…` (commit `09c7b21`) · EXP-013 thước 26,7 % · QĐ 32–39 · FID-007 APPROVED · FID-003, 005, 006 DRAFT · EXP-003 2B xong, 4B crash. [ALN-SES-20261030-04](docs/records/sessions/2026-10/ALN-SES-20261030-04.md). Chưa push.

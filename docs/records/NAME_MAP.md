@@ -13,3 +13,4 @@ Quy tắc: docs/iso/AIMS_MANUAL.md §5. Mỗi lần đổi tên / chuyển chỗ
 | 2026-10-30 | consultations/ALN-CONS-008_20261029_TONG_HOP_PHAN_BIEN_FID000_V03.md | consultations/ALN-CONS-008_20261029_CONSULTATION_REPORT_PHAN_BIEN_FID000_V03.md | như trên | chưa commit |
 | 2026-10-30 | consultations/ALN-CONS-009_20261030_PHIEU_CHIA_GOLD_HYDRO.md | consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md | như trên (Andy Tin #199) | chưa commit |
 | 2026-10-30 | consultations/ALN-CONS-010_20261030_TONG_HOP_CHIA_GOLD_HYDRO.md (chưa từng commit) | consultations/ALN-CONS-010_20261030_CONSULTATION_REPORT_CHIA_GOLD_HYDRO.md | như trên | chưa commit |
+| 2026-11-01 | consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_SAU_VERIFY.md | consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md | Andy #372–#373 "VẬY GHI ANDY" (AIMS §5 cấm "final" trong tên) | `0c87f56` |
