@@ -26,7 +26,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 **Đang làm:** Thứ tự Andy duyệt #407 (L6 — xong bước 2 trước): ① ALN-127 FID-014 v1.2 (thieu_thong_tin + 5 nhãn nguồn, Andy duyệt) → ② ALN-126 bước 1 + 2 (gap analysis 7 lớp × 21 cặp × S1 + đo HYDRO_DATA trên 3.864 box chuyên gia — Claude, không cần giờ Andy) → ③ song song ALN-056 code FID-014 + ALN-043 code FID-007 v1.4 (classes.py 13 mã, de_xuat_may) → ④ ALN-126 bước 3–5 (Andy: ca khó + bài kiểm mù) → ⑤ ALN-119 README N1
 
-**Còn thiếu:** ALN-126 chưa đo (đang làm ②) · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6
+**Còn thiếu:** ALN-126: EXP-016 README v0.1 DRAFT chờ Andy duyệt §2 trước khi chạy · RPT-009 khung · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6
 
 | Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | In Progress | Claude | QĐ 2 / 7 / 9 | Code xong 2026-10-31: hydro7_manifest.yaml (sha categories 9bf79c61…, sha mức 9b1df52a…) + classes.py + test_classes.py 21 test (T1–T7, T12a, canary §5; kiểm nguồn 3 tệp Hydro 16 cặp, 0 box thiếu mức); phá thử 12 / 12 bị |
 | ALN-055 | FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14) | Done | Claude → Andy | SRS-CS-001, SRS-CS-004, QĐ 19 | ALN-CONS-028 v1.1 FINAL (QĐ 59); bản nháp nội dung ở CONS-026 §4.18.6 |
 | ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | To Do | Claude | FID-014 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
-| ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | In Progress | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 | CHỜ ANDY (#409): đồng ý tạo ALN-EXP-016 (đo HYDRO_DATA, README duyệt trước khi chạy) + ALN-RPT-009 (bảng khoảng trống · ca khó · bài kiểm mù · card) để ghi kết quả? · ALN-CONS-030 §4 hướng đồng thuận GPT – Claude; không  |
+| ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | In Progress | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả) | Andy #417 đồng ý EXP-016 + RPT-009 · CHỜ ANDY duyệt README EXP-016 §2 (tiêu chí Q1–Q5) trước khi chạy · ALN-CONS-030 §4 hướng đồng thuận GPT – Claude; không chuyên gia (QĐ 62); việc đầu: bước 1 + 2 (không cần giờ Andy) |
 | ALN-127 | FID-014 v1.2 — engine tách thieu_thong_tin (khớp FID-007 v1.4) · YAML 5 nhãn nguồn (REF-014) · dòng UNRESOLVED không dùng làm luật | Done | Claude → Andy duyệt | FID-014 · FID-007 v1.4 · REF-014 | QĐ 63, QĐ 64; Andy #407 thứ tự ① |
 | ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | Blocked | Claude | CONS-028 F29 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10) |
 | ALN-123 | FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17) | Done | Claude; Andy duyệt | CONS-028 F17 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H · xong ở v1.4 APPROVED (QĐ 64) = hợp đồng taxonomy + 4 sửa CONS-030 |
@@ -92,6 +92,11 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-10](#sc-20261101-10) | **QĐ 68** RPT-009 v0.3 + REF-014 v1.2: bài kiểm mù nội bộ, bằng chứng tách luật, nhật ký tiếp xúc |
+| 01/11 | [SC-20261101-09](#sc-20261101-09) | GPT kiểm chéo RPT-009: chưa duyệt, 4 P0 — khoá tập kiểm trước luật, truy vết giả thuyết |
+| 01/11 | [SC-20261101-08](#sc-20261101-08) | **QĐ 67** chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 · RPT-009 · sổ đếm lượt nhìn |
+| 01/11 | [SC-20261101-07](#sc-20261101-07) | chống hậu nghiệm hoá: 5 khoá GPT + một lần chia cho luật người + đếm lượt nhìn |
+| 01/11 | [SC-20261101-06](#sc-20261101-06) | GPT duyệt có điều kiện EXP-016 · đơn vị độc lập = nhóm vết (236 cặp nhóm × lớp) |
 | 01/11 | [SC-20261101-05](#sc-20261101-05) | **QĐ 66** sổ cái tự kiểm (máy chặn + khối việc ALN tự sinh) · Word chỉ khi Andy cần |
 
 ---
@@ -99,6 +104,114 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-10"></a>
+### SC-20261101-10 — QĐ 68: RPT-009 v0.3 + REF-014 v1.2 — bài kiểm mù nội bộ khoá tập kiểm trước luật, bằng chứng tách khỏi luật, nhật ký tiếp xúc (phiên 9)
+Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/) (dùng chung hình chuỗi truy vết)
+**Làm gì**
+- Andy #428 "ok" → **QĐ 68**: [RPT-009 v0.3](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) · [REF-014 v1.2](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) · `scripts/so_nhin.py` (13 test) · [CONS-032](../../consultations/ALN-CONS-032_20261101_CONSULTATION_REPORT_GPT_KIEM_RPT009.md) DONE.
+
+**Nổi bật**
+1. **Bằng chứng tách khỏi luật:** mỗi ô có cột "trạng thái bằng chứng" và cột "trạng thái luật" riêng; "cặp lớp" báo 4 nghĩa tách (V1).
+2. **Bài kiểm mù nội bộ:** tập kiểm khoá **trước** luật · Andy không thấy nhãn trước khi nộp · loại nhóm vết Andy đã xem · PASS / FAIL / INCONCLUSIVE / UNRESOLVED; PASS chỉ thành `AUTOLINE_OPERATIONAL`, không phải chuyên gia xác nhận (V1).
+3. REF-014: bỏ luật mẫu do Claude viết (tránh dẫn dắt Andy) · số LVL ghi rõ V2 chờ đo lại (V1).
+4. Sổ lượt nhìn thành **nhật ký tiếp xúc**: loại nội dung · tệp · người · quyết định; đặt luật bắt buộc ghi quyết định (V0, test).
+
+**Chờ Andy:** đọc duyệt văn bản REF-014 v1.2.
+
+**Hình**
+
+> **Hình — Chuỗi truy vết một luật** (V1, cùng hình SC-20261101-09). **Cách đọc:** QĐ 68 đưa chuỗi này vào RPT-009 §3 (mã `H-nn`) — thiếu mắt xích nào thì luật không vào card.
+
+![SC-20261101-10](figs/SC-20261101-09_GPT_KIEM_RPT009/chuoi_truy_vet.png)
+
+---
+
+<a id="sc-20261101-09"></a>
+### SC-20261101-09 — GPT kiểm chéo RPT-009 v0.2: chưa duyệt, 4 P0 — tách trạng thái, khoá tập kiểm trước luật, truy vết giả thuyết (phiên 9)
+Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/)
+**Làm gì**
+- Andy gửi [RPT-009 v0.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) → GPT trả lời → Claude đánh giá chéo [ALN-CONS-032](../../consultations/ALN-CONS-032_20261101_CONSULTATION_REPORT_GPT_KIEM_RPT009.md) (Andy #426).
+
+**Nổi bật**
+1. GPT: **chưa duyệt v0.2, đồng ý hướng**; 4 P0 + 3 P1; không đổi kiến trúc (V1).
+2. Điểm mới quan trọng nhất: **tập kiểm mù phải khoá TRƯỚC khi Andy đặt luật**; Andy vừa đặt vừa áp luật → chỉ gọi **bài kiểm mù nội bộ**, không phải xác nhận độc lập (V1).
+3. Mỗi luật có mã giả thuyết + thời điểm, truy được từ phát hiện tới card (hình) (V1).
+4. Claude nhận 8 / 9 ý; sửa 1 (cột chuyên gia ghi "không có — QĐ 62"); ý "sửa M1 trước" đã làm ở EXP-016 v0.2 (V1).
+
+**Chờ Andy:** duyệt CONS-032 §4 → RPT-009 v0.3 + `so_nhin.py` mở rộng.
+
+**Hình**
+
+> **Hình — Chuỗi truy vết một luật** (V1, minh hoạ CONS-032 P0.4, [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py)). **Cách đọc:** đọc trái → phải; ô xanh dương (tập kiểm) phải khoá **trước** ô cam (luật); thiếu một mắt xích thì luật không được vào card.
+
+![SC-20261101-09](figs/SC-20261101-09_GPT_KIEM_RPT009/chuoi_truy_vet.png)
+
+---
+
+<a id="sc-20261101-08"></a>
+### SC-20261101-08 — QĐ 67 chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 luật 7 · RPT-009 thêm mục khám phá / sai lệch · sổ đếm lượt nhìn (phiên 9)
+Hình: [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/)
+**Làm gì**
+- Andy #425 "ĐỒNG Y" → **QĐ 67**. [EXP-016 v0.3](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) §2.1 · [REF-014 v1.1](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) §5 luật 7 · [RPT-009 v0.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §6–§7 · `scripts/so_nhin.py` + 8 test.
+
+**Nổi bật**
+1. Mọi kết quả mang 1 trong 4 trạng thái: theo kế hoạch · khám phá · chưa đủ bằng chứng · không kiểm; điều thấy **sau** khi xem số chỉ là khám phá → giả thuyết mới (V1).
+2. Luật máy theo từng fold; luật người (Andy) **một lần chia**, bỏ nhóm vết Andy đã xem (V1).
+3. **Sổ đếm lượt nhìn** fold Hydro: chỉ ghi thêm, chuỗi sha — sửa / xoá dòng cũ bị phát hiện (test); "lần thứ mấy" do máy đếm (V0).
+
+**Chờ Andy:** duyệt chạy EXP-016 v0.3.
+
+**Hình**
+
+> **Hình — Số lần nhìn mỗi fold Hydro: mốc 0 trước EXP-016** (V0, `scripts/so_nhin.py bao`, [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py)). **Cách đọc:** mỗi cột là số lần đã mô tả / đặt luật / chấm trên fold đó, tính từ khi có sổ (01/11); mọi báo cáo sau phải ghi số này — cột càng cao, kết quả trên fold đó càng dễ bị "may đo".
+
+![SC-20261101-08](figs/SC-20261101-08_SO_NHIN_FOLD/so_lan_nhin.png)
+
+---
+
+<a id="sc-20261101-07"></a>
+### SC-20261101-07 — Chống hậu nghiệm hoá (HARKing): GPT đề xuất 5 khoá cho EXP-016; Claude sửa phần fold cho luật người (phiên 9)
+Hình: [figs/SC-20261101-07_CHONG_HARKING/](figs/SC-20261101-07_CHONG_HARKING/)
+**Làm gì**
+- Andy #423 hỏi rủi ro lớn nhất CONS-028 là HARKing → GPT trả lời (#424) → [ALN-CONS-031](../../consultations/ALN-CONS-031_20261101_CONSULTATION_REPORT_GPT_DUYET_EXP016.md) v1.1 (nguyên văn `ALN-CONS-031/gpt_20261101_harking.md`).
+
+**Nổi bật**
+1. Rủi ro **phương pháp** lớn nhất: không chuyên gia, không holdout Hydro (QĐ 25), không gold LineVue (QĐ 57) → mọi quyết định đặt **và** kiểm trên cùng 193 nhóm vết Hydro (V1).
+2. GPT: 5 khoá — đăng ký trước · khoá phương pháp + hash · tách kết quả theo kế hoạch / khám phá · không dùng fold kiểm để đặt luật · luật mới qua bài kiểm riêng. **Báo theo fold không tự ngăn HARKing** (V1).
+3. Claude sửa: luật **người** (Andy) không chia 5 fold được (không thể quên ảnh đã xem) → **một lần chia**: ca khó từ 4 fold, bài kiểm mù từ fold còn lại, bỏ nhóm vết Andy đã xem ở REF-011. Thêm **đếm lượt nhìn** trên fold (R28 — `leak_guard` tự ghi chưa phủ) (V3, đề xuất).
+
+**Chờ Andy:** duyệt 5 khoá + 2 sửa của Claude → EXP-016 v0.3 · REF-014 · RPT-009.
+
+**Hình**
+
+> **Hình — Việc gì được / không được làm với 5 fold** (V1, minh hoạ bảng GPT §4 + sửa của Claude, [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py)). **Cách đọc:** xanh = được làm; đỏ = hậu nghiệm hoá / rò, không được làm.
+
+![SC-20261101-07](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png)
+
+---
+
+<a id="sc-20261101-06"></a>
+### SC-20261101-06 — GPT duyệt có điều kiện EXP-016 (đo HYDRO_DATA): khoá cách đo bề rộng sợi; đơn vị độc lập là nhóm vết (phiên 9)
+Hình: [figs/SC-20261101-06_GPT_DUYET_EXP016/](figs/SC-20261101-06_GPT_DUYET_EXP016/)
+**Làm gì**
+- Andy gửi README [ALN-EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) (có phụ lục tự đủ) → GPT trả lời → [ALN-CONS-031](../../consultations/ALN-CONS-031_20261101_CONSULTATION_REPORT_GPT_DUYET_EXP016.md) → README **v0.2** (ALN-126).
+
+**Nổi bật**
+1. GPT: **duyệt có điều kiện** — đồng ý mục tiêu, đếm theo nhóm vết, báo theo 5 fold, chỉ đo không đặt luật; **1 P0**: khoá cách đo bề rộng sợi (chọn đỉnh, khung không đo được có mã lý do, không ép số, kiểm tay theo seed). Đã áp vào v0.2 (V1).
+2. GPT xác nhận cách hiểu của Andy: **khai thác nhãn chuyên gia đã có để xây bằng chứng**, không tìm lại nhãn (V1).
+3. **Đơn vị độc lập là nhóm vết:** 3.864 box nhưng chỉ **236 cặp (nhóm vết, lớp)**; bent 15, welded 17 nhóm — gần ngưỡng "chưa đủ bằng chứng" (V0, hình).
+4. Andy hỏi rủi ro **hậu nghiệm hoá (HARKing)** — Claude đánh giá ở chat #423; chặn: luật Andy đặt chỉ kiểm trên nhóm vết chưa thấy, ngưỡng chốt trước (CONS-031 §6).
+
+**Chờ Andy:** duyệt README EXP-016 v0.2 để chạy.
+
+**Hình**
+
+> **Hình — Box so với nhóm vết theo lớp** (V0, `cable_{1,2,3}.json`, [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py)). **Cách đọc:** trái là số box (phồng vì một vết quay ở nhiều khung); phải là số nhóm vết — đơn vị độc lập thật; vạch đỏ = 10 nhóm (dưới đó ghi "chưa đủ bằng chứng"). Spaced nhiều nhất (81 nhóm), bent ít nhất (15).
+
+![SC-20261101-06](figs/SC-20261101-06_GPT_DUYET_EXP016/box_vs_nhom_vet.png)
+
+---
 
 <a id="sc-20261101-05"></a>
 ### SC-20261101-05 — Sổ cái tự kiểm: máy chặn khi thiếu, khối việc ALN tự sinh, Word chỉ khi Andy cần (QĐ 66, phiên 9)
@@ -722,6 +835,10 @@ James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never 
 ## Phần C — Danh mục thư mục hình
 | Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
 |---|---|---|---|
+| SC-20261101-09 | [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/) | chuoi_truy_vet | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
+| SC-20261101-08 | [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/) | so_lan_nhin | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
+| SC-20261101-07 | [figs/SC-20261101-07_CHONG_HARKING/](figs/SC-20261101-07_CHONG_HARKING/) | duoc_khong_duoc | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
+| SC-20261101-06 | [figs/SC-20261101-06_GPT_DUYET_EXP016/](figs/SC-20261101-06_GPT_DUYET_EXP016/) | box_vs_nhom_vet | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-05 | [figs/SC-20261101-05_SO_CAI_TU_KIEM/](figs/SC-20261101-05_SO_CAI_TU_KIEM/) | thieu_truoc_sau | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-04 | [figs/SC-20261101-04_SAI_SOT_CA017_CA018/](figs/SC-20261101-04_SAI_SOT_CA017_CA018/) | so_muc_theo_ngay | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-03 | [figs/SC-20261101-03_BUOC2_FID_CHUAN_LOP/](figs/SC-20261101-03_BUOC2_FID_CHUAN_LOP/) | nam_nhan_nguon | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |

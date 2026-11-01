@@ -114,6 +114,91 @@ def thieu_truoc_sau():
     fig.savefig(out("SC-20261101-05_SO_CAI_TU_KIEM") / "thieu_truoc_sau.png", dpi=130)
 
 
+def box_vs_nhom():
+    """V0: data/raw/cableinspect_ad/cable_{1,2,3}.json — so box va so nhom vet (cap + anomaly_id) theo lop."""
+    box, nhom = {}, {}
+    for c in (1, 2, 3):
+        d = json.loads((ROOT / f"data/raw/cableinspect_ad/cable_{c}.json").read_text(encoding="utf-8"))
+        ten = {x["id"]: x["name"] for x in d["categories"]}
+        for a in d["annotations"]:
+            k = ten[a["category_id"]]
+            box[k] = box.get(k, 0) + 1
+            nhom.setdefault(k, set()).add((c, a["attributes"]["anomaly_id"]))
+    lop = sorted(box, key=lambda k: -box[k])
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+    b = ax[0].barh(lop[::-1], [box[k] for k in lop[::-1]], color="#9aa5b1")
+    ax[0].bar_label(b, padding=3)
+    ax[0].set_title(f"box: {sum(box.values())}")
+    n = [len(nhom[k]) for k in lop[::-1]]
+    b = ax[1].barh(lop[::-1], n, color=["#b5524a" if x < 10 else "#4a7fb5" for x in n])
+    ax[1].bar_label(b, padding=3)
+    ax[1].axvline(10, color="#b5524a", ls="--", lw=1)
+    ax[1].set_title(f"nhóm vết (cặp nhóm, lớp): {sum(len(v) for v in nhom.values())} — đỏ < 10")
+    fig.suptitle("Đơn vị độc lập là nhóm vết, không phải box (V0)")
+    fig.tight_layout()
+    fig.savefig(out("SC-20261101-06_GPT_DUYET_EXP016") / "box_vs_nhom_vet.png", dpi=130)
+    return box, {k: len(v) for k, v in nhom.items()}
+
+
+def duoc_khong_duoc():
+    """V1: bang GPT ALN-CONS-031/gpt_20261101_harking.md §4 + sua cua Claude (luat nguoi: mot lan chia) — hinh minh hoa."""
+    dong = [("Mô tả phân bố kích thước trên toàn Hydro (ghi là mô tả)", True),
+            ("Luật MÁY: đặt từ train fold k → chấm fold k", True),
+            ("Luật NGƯỜI: ca khó từ 4 fold → bài kiểm mù fold còn lại (bỏ nhóm Andy đã xem)", True),
+            ("Kết quả khám phá → giả thuyết mới → đăng ký bài kiểm mù mới", True),
+            ("Xem kết quả fold k rồi sửa luật và chấm lại fold k", False),
+            ("Xem cả 5 fold, chọn ngưỡng đẹp nhất, báo CV như đánh giá độc lập", False),
+            ("Andy đặt luật 5 lần cho 5 fold sau khi đã xem ảnh mọi fold", False)]
+    fig, ax = plt.subplots(figsize=(10, 3.9))
+    for i, (s, ok) in enumerate(dong):
+        y = len(dong) - i
+        ax.barh(y, 0.6, color="#2f9e6e" if ok else "#b5524a")
+        ax.text(0.3, y, "ĐƯỢC" if ok else "KHÔNG", ha="center", va="center", color="white", fontweight="bold", fontsize=9)
+        ax.text(0.7, y, s, va="center", fontsize=10)
+    ax.set_xlim(0, 10)
+    ax.axis("off")
+    ax.set_title("Chống hậu nghiệm hoá với 5 fold Hydro (GPT §4 + sửa của Claude)", loc="left")
+    fig.tight_layout()
+    fig.savefig(out("SC-20261101-07_CHONG_HARKING") / "duoc_khong_duoc.png", dpi=130)
+
+
+def so_lan_nhin():
+    """V0: scripts/so_nhin.py dem() — so lan nhin moi fold Hydro (moc truoc EXP-016)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("so_nhin", ROOT / "scripts/so_nhin.py")
+    sn = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sn)
+    d = sn.dem()
+    fold = [1, 2, 3, 4, 5]
+    fig, ax = plt.subplots(figsize=(7, 3.4))
+    b = ax.bar([f"fold {f}" for f in fold], [d.get(f, 0) for f in fold], color="#4a7fb5")
+    ax.bar_label(b, padding=3)
+    ax.set_ylim(0, max(5, max(d.values(), default=0) + 1))
+    ax.set_ylabel("số lần nhìn")
+    ax.set_title("Sổ đếm lượt nhìn fold Hydro (QĐ 67) — V0")
+    fig.tight_layout()
+    fig.savefig(out("SC-20261101-08_SO_NHIN_FOLD") / "so_lan_nhin.png", dpi=130)
+
+
+def chuoi_truy_vet():
+    """V1: chuoi truy vet gia thuyet de nghi o ALN-CONS-032 (GPT P0.4) — hinh minh hoa."""
+    buoc = ["Phát hiện\n(EXP-016, EXPLORATORY)", "Giả thuyết\n(mã H-nn, thời điểm)", "Luật vN\n(Andy, khoá lúc …)",
+            "Tập kiểm mù\n(khoá TRƯỚC luật)", "Kết quả\nPASS / FAIL /\nINCONCLUSIVE", "Card\n(nhãn nguồn)"]
+    fig, ax = plt.subplots(figsize=(11, 2.6))
+    for i, s in enumerate(buoc):
+        ax.add_patch(plt.Rectangle((i * 1.8, 0), 1.5, 1, color=["#9aa5b1", "#e08a2c", "#e08a2c", "#4a7fb5", "#4a7fb5", "#2f9e6e"][i]))
+        ax.text(i * 1.8 + 0.75, 0.5, s, ha="center", va="center", color="white", fontsize=9, fontweight="bold")
+        if i < len(buoc) - 1:
+            ax.annotate("", xy=(i * 1.8 + 1.78, 0.5), xytext=(i * 1.8 + 1.52, 0.5), arrowprops=dict(arrowstyle="->"))
+    ax.set_xlim(-0.1, 10.8)
+    ax.set_ylim(-0.1, 1.1)
+    ax.axis("off")
+    ax.set_title("Mỗi luật phải truy được: phát hiện → giả thuyết → luật → tập kiểm (khoá trước) → kết quả → card", loc="left", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(out("SC-20261101-09_GPT_KIEM_RPT009") / "chuoi_truy_vet.png", dpi=130)
+
+
 if __name__ == "__main__":
-    so_test(); dot_f28(); hydro_nen(); nhan_nguon(); so_cai_tre(); thieu_truoc_sau()
+    so_test(); dot_f28(); hydro_nen(); nhan_nguon(); so_cai_tre(); thieu_truoc_sau(); duoc_khong_duoc(); so_lan_nhin(); chuoi_truy_vet()
+    print(box_vs_nhom())
     print("ok")

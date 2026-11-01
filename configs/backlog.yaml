@@ -1269,9 +1269,9 @@ items:
   uu_tien: 2
   trang_thai: In Progress
   nguoi: Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm)
-  ghi_chu: 'CHỜ ANDY (#409): đồng ý tạo ALN-EXP-016 (đo HYDRO_DATA, README duyệt trước khi chạy) + ALN-RPT-009 (bảng khoảng trống · ca khó · bài kiểm mù · card) để ghi kết quả? · ALN-CONS-030 §4 hướng đồng thuận GPT – Claude; không chuyên gia (QĐ 62); việc đầu: bước 1 + 2 (không cần giờ Andy)'
+  ghi_chu: 'Andy #417 đồng ý EXP-016 + RPT-009 · CHỜ ANDY duyệt README EXP-016 §2 (tiêu chí Q1–Q5) trước khi chạy · ALN-CONS-030 §4 hướng đồng thuận GPT – Claude; không chuyên gia (QĐ 62); việc đầu: bước 1 + 2 (không cần giờ Andy)'
   dod: 'card 7 lớp có nhãn nguồn từng dòng; mọi luật AUTOLINE_OPERATIONAL / HYDRO_DATA qua bài kiểm mù; ô chưa căn cứ = UNRESOLVED'
-  tai_lieu: ALN-REF-014 · ALN-CONS-030
+  tai_lieu: ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả)
 - key: ALN-123
   loai: Task
   cha: ALN-005

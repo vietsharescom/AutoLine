@@ -165,6 +165,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/NAME_MAP.md` | sổ tên cũ → tên mới | §5, README | Claude · cùng commit mỗi lần đổi tên |
 | `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
 | `scripts/run_exp.py` · `tests/test_run_exp.py` | chạy thí nghiệm + tự ghi RUN_INFO (§13.1) + test | §13.1 | Claude · khi quy định chạy đổi |
+| `scripts/so_nhin.py` · `tests/test_so_nhin.py` · `docs/records/SO_NHIN_FOLD.jsonl` | **sổ đếm lượt nhìn fold Hydro** (QĐ 67): chỉ ghi thêm, chuỗi sha chống sửa; báo cáo ghi "đã nhìn N lần" | ALN-REF-014 §5 (7) | Claude · mỗi lượt mô tả / đặt luật / chấm trên fold Hydro |
 | `scripts/check_docs.py` · `tests/test_check_docs.py` · `tests/test_so_cai_du.py` | kiểm quy định bằng code + test của nó (`so_cai_thieu`: sổ cái đủ QĐ / CA / FID ngay khi phát sinh — Andy #414, CA-018) | §9 | Claude · khi quy định đổi |
 | `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
