@@ -8,7 +8,7 @@ Dự án: AutoLine (project_id: autoline)
 <!-- Andy 2026-10-31: COPILOT.md → v0.1 · GROK.md → v0.2 · "viết vào báo cáo cả 2 tư vấn" → v0.3 ·
      "tôi đồng ý gpt khó nhưng có giải pháp. phải tổng hợp sức mạnh từ các ai và andy sẽ làm được. …\Andy_Note\GPT.md" → v0.4 -->
 
-> **[2026-11-01] DONE — thay bởi bảng chốt APPROVED (QĐ 58). TỔNG HỢP CUỐI = [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_SAU_VERIFY.md)** (gộp vòng 1 này + vòng 2 + kiểm A + QĐ 56 / 57). Tệp này là hồ sơ quá trình; khi lệch, theo CONS-028.
+> **[2026-11-01] DONE — thay bởi bảng chốt APPROVED (QĐ 58). TỔNG HỢP CUỐI = [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)** (gộp vòng 1 này + vòng 2 + kiểm A + QĐ 56 / 57). Tệp này là hồ sơ quá trình; khi lệch, theo CONS-028.
 
 ## 1. Nguồn tư vấn
 | Nguồn | Tệp nguyên văn (byte, sha256) | Trả lời cho | Ngày |

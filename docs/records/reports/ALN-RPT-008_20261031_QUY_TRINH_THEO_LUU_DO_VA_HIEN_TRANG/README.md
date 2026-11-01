@@ -1,5 +1,5 @@
 # ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
-ID: ALN-RPT-008 | Version: v1.0 | Status: DONE | Date: 2026-10-31
+ID: ALN-RPT-008 | Version: v1.1 | Status: DONE | Date: 2026-11-01
 Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
@@ -81,6 +81,15 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 **Bài học:** trước đây làm theo thứ tự đường găng (QĐ 24) + lệnh từng việc, nên bước 2 bị bỏ qua; ALN-043 (code FID-007) bị khoá vòng sau ALN-041 nên không hiện "sẵn sàng" — đã gỡ (#266).
 
 ## 6. Việc tiếp — theo thứ tự bước
+> **[v1.1 — 2026-11-01] KẾ HOẠCH HIỆN HÀNH = [ALN-CONS-028 v1.1 FINAL](../../consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59), bảng F01–F32, thứ tự F28.** Phần 6.1–6.2 dưới là bản 31/10 (lịch sử). Thay đổi lớn: khách mới không vẽ lại / không vẽ gold (QĐ 57); model nền Hydro train sớm làm nguồn nháp; thu gọn khung không chặn.
+> | Đợt | Việc (mã backlog) | Ai |
+> |---|---|---|
+> | **0** | code FID-003 Hydro (ALN-036) → FID-011 + EXP-004 model nền 5-fold + checkpoint toàn Hydro (ALN-082, ALN-051) ∥ FID-014 v0.2 G5 + code + N1 M2 vs M1 (ALN-055, ALN-056, ALN-119) ∥ benchmark vẽ tay ~10 ảnh D-B (ALN-031) ∥ pilot T11 kiểm đề xuất (ALN-044) | Claude · Andy |
+> | **1** | N2 GPT tìm vùng Hydro + N8 open-vocab (ALN-120) ∥ EXP-015 dải cáp 3 tầng (ALN-038) → **khoá pipeline v0** (ALN-121) | Claude · Andy duyệt |
+> | **2** | lô sửa đầu LineVue → cổng tạm F26 (giờ R, cận trên KTC < −0,20 + `human_added`, `uncertain`) (ALN-071) | Andy kiểm · Claude đo |
+> | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
+> | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
+> FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
 ### 6.1 Claude làm ngay được (không chờ Andy)
 | # | Bước | Việc | Mã |
 |---|---|---|---|
@@ -118,4 +127,5 @@ Code FID-003 + EXP-015 (bước 3, sau duyệt) → FID thu gọn khung + EXP-00
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-11-01 | Andy #374: §6 thêm kế hoạch hiện hành theo ALN-CONS-028 v1.1 FINAL (QĐ 59) — 4 đợt F28 + mã backlog; phần 31/10 giữ làm lịch sử |
 | v1.0 | 2026-10-31 | Tạo (Andy hàng đợi #268): quy trình ISO mới · lưu đồ James J01–J21 → bước · bảng kế hoạch mới · hiện trạng theo bước + lỗi / lệch · việc tiếp · quy định bắt buộc L8 |

@@ -101,11 +101,12 @@ def test_viec_tiep_dau_trang_va_ma_la_bi_bat():
     assert any("ALN-997" in x for x in BL.problems(bl, {}))
 
 
-def test_ve_gold_sau_thu_gon_khung():                          # rieng du an: SRS-CS-002 anh gold chon sau thu gon khung
-    it = {i["key"]: i for i in BL.load()["items"]}
+def test_thu_gon_khung_khong_chan_nghiem_thu():                # rieng du an: QD 57 (SRS v3.4 DATA-005, CS-002) — thu gon khung KHONG chan ve / nghiem thu
+    it = {i["key"]: i for i in BL.load()["items"]}              # thay test cu "ve gold sau thu gon khung" (luat cu bi QD 57 bo — CONS-028 F19)
     if "ALN-031" not in it:
         pytest.skip("backlog du an khac")
-    assert "ALN-037" in it["ALN-031"]["blocked_by"]
+    for k in ("ALN-030", "ALN-031", "ALN-051"):
+        assert "ALN-037" not in (it[k].get("blocked_by") or [])
 
 
 def test_html_co_bang_va_loc():
