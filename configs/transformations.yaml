@@ -1,0 +1,66 @@
+# Danh muc phep bien doi chuan hoa anh (ALN-FID-003 v1.2 §3.5b). Moi muc BAT BIEN sau khi da tao du lieu: doi cau hinh = transformation_id MOI.
+# processor_config_hash = sha256 JSON chuan {normalize_version, background_color, config}; serialization_contract_sha256 = sha256 JSON chuan hop dong ghi tep.
+# normalize.load_catalog kiem lai 2 hash moi lan doc (N35). status THU_NGHIEM: mau nen chua chot (§3.6 EXP so cach xu ly nen quyet).
+# Nguong tu EXP-013 config (xanh_le, dai dac, khep_doc_px, mo_px, thuoc_cach_than_px = le_mep_px, thuoc_dien_tich_min);
+# ke_than_px, ext_day_toi_da_px, thuoc_ke_px, ke_u_px, core_ti_le_*: Claude dat khi code ALN-036, CHUA do — kiem o T6 (audit 60 anh), sua = ma moi.
+schema_version: 1
+transformations:
+- transformation_id: hydro_nen_v1_den
+  normalize_version: '1.0'
+  background_color:
+  - 0
+  - 0
+  - 0
+  config: &id001
+    xanh_le: 12
+    dai_dac_rgb:
+    - 0
+    - 128
+    - 0
+    dai_dac_sai: 12
+    dai_dac_ti_le_hang: 0.95
+    khep_doc_px: 61
+    mo_px: 9
+    ke_than_px: 15
+    ext_day_toi_da_px: 40
+    thuoc_cach_than_px: 60
+    thuoc_dien_tich_min: 200
+    thuoc_ke_px: 10
+    ke_u_px: 5
+    core_ti_le_min: 0.05
+    core_ti_le_max: 0.7
+  serialization_contract: &id002
+    library: pillow==12.2.0
+    mode: RGB
+    format: PNG
+    compress_level: 6
+    optimize: false
+    metadata: none
+  status: THU_NGHIEM
+  code_commit: null
+  processor_config_hash: 985f75076b530971ec05ad32e75dd6be7e7fe574ff75be7461d5bc876b386957
+  serialization_contract_sha256: 94cca9e79f2dc30945b848420cd322d1adbc1cbf0a792e55145b7f3d91582ef4
+- transformation_id: hydro_nen_v1_xanh_duong_dam
+  normalize_version: '1.0'
+  background_color:
+  - 0
+  - 0
+  - 128
+  config: *id001
+  serialization_contract: *id002
+  status: THU_NGHIEM
+  code_commit: null
+  processor_config_hash: 28fdbb859903f0cfd313914ddc975bc6307eb8ec6ea7f324294e942a656d4743
+  serialization_contract_sha256: 94cca9e79f2dc30945b848420cd322d1adbc1cbf0a792e55145b7f3d91582ef4
+- transformation_id: hydro_nen_v1_xam128
+  normalize_version: '1.0'
+  background_color:
+  - 128
+  - 128
+  - 128
+  config: *id001
+  serialization_contract: *id002
+  status: THU_NGHIEM
+  code_commit: null
+  processor_config_hash: 48bfbc9937163c8966d65a531238934b745950b1da987479f9e1ce2aa719a2d5
+  serialization_contract_sha256: 94cca9e79f2dc30945b848420cd322d1adbc1cbf0a792e55145b7f3d91582ef4

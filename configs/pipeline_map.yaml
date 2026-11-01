@@ -13,7 +13,7 @@ dang_lam:
   buoc: 2
   ma: 'FID-007 + FID-014 (+ đợt 0 song song — FID-003 code bước 3, FID-011 / EXP-004 bước 6)'
   viec: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) — kế hoạch theo F28 · đợt 0 = ALN-036 code FID-003 → ALN-082 FID-011 + ALN-051 EXP-004 ∥ ALN-055 FID-014 v0.2 + ALN-119 N1 ∥ ALN-031 benchmark vẽ tay (D-B)'
-  thieu: 'FID-003 chưa code (chặn train model nền) · FID-014 v0.2 chưa viết · FID-011 chưa viết · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất)'
+  thieu: 'FID-003 code cấu trúc xong (normalize.py, 42 canary), chưa chạy toàn Hydro + T1–T9 (chặn train model nền) · FID-014 v0.2 chưa viết · FID-011 chưa viết · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất)'
   se_lam: 'đợt 0 → đợt 1 (N2 + N8, EXP-015, khoá pipeline v0) → đợt 2 (lô sửa đầu, cổng tạm F26) → đợt 3 (nghiệm thu `_09` B0–B4) — CONS-028 F28'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản

@@ -16,6 +16,9 @@ AutoLine = **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo �
 docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md   **FINAL (QĐ 59) — TỆP PHẢI DỰA THEO ĐỂ LÀM VIỆC: bảng F01–F32 §4, thứ tự F28; đổi dòng nào → QĐ mới**
 PROJECT_STATUS.md                 ĐẦU MỖI PHIÊN — WORKING_ON, hàng đợi, việc tiếp, việc mở, quyết định
 docs/records/Andy_Note/Main reports/pipeline.html   KẾ HOẠCH BẮT BUỘC BÁM (AIMS §14.0 L8): lưu đồ James J01–J21 → 12 bước → FID / EXP; ô ĐANG LÀM
+docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md
+                                  KẾ HOẠCH BẮT BUỘC BÁM cùng pipeline.html (Andy Tin #381, 2026-11-01): bảng F §4, thứ tự F28
+                                  — mỗi việc phải chỉ ra bước pipeline + mục F; không có trong 2 tệp → hỏi Andy
 docs/records/reports/ALN-RPT-008_20261031_QUY_TRINH_THEO_LUU_DO_VA_HIEN_TRANG/README.md   quy trình + hiện trạng theo bước (cập nhật khi đổi bước / cuối phiên)
 docs/iso/AIMS_MANUAL.md           Sổ tay: vai trò · trình tự §3 · hồ sơ §4 · đặt tên + phiên bản §5 · lưu trữ §6 · truy vết §7
                                   · kiểm soát AI 5 lớp §8 · kiểm tra bằng code §9 · mở / đóng phiên §11 · dữ liệu + chép từ LVL §13
