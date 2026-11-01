@@ -34,10 +34,10 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | ALN-044 | Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro | To Do | Andy (vẽ) + Claude (rà) | FID-007 §3.5–3.7 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F18, F20: không vẽ tay; số bài kiểm Hydro báo cạnh, không suy cho LineVue |
 | ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | In Progress | Claude | QĐ 2 / 7 / 9 | Code xong 2026-10-31: hydro7_manifest.yaml (sha categories 9bf79c61…, sha mức 9b1df52a…) + classes.py + test_classes.py 21 test (T1–T7, T12a, canary §5; kiểm nguồn 3 tệp Hydro 16 cặp, 0 box thiếu mức); phá thử 12 / 12 bị |
 | ALN-055 | FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14) | Done | Claude → Andy | SRS-CS-001, SRS-CS-004, QĐ 19 | ALN-CONS-028 v1.1 FINAL (QĐ 59); bản nháp nội dung ở CONS-026 §4.18.6 |
-| ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | To Do | Claude | FID-014 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
+| ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | Done | Claude | FID-014 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
 | ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | In Progress | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả) | Andy #417 đồng ý EXP-016 + RPT-009 · CHỜ ANDY duyệt README EXP-016 §2 (tiêu chí Q1–Q5) trước khi chạy · ALN-CONS-030 §4 hướng đồng thuận GPT – Claude; không chuyên gia (QĐ 62); việc đầu: bước 1 + 2 (không cần giờ Andy) |
 | ALN-127 | FID-014 v1.2 — engine tách thieu_thong_tin (khớp FID-007 v1.4) · YAML 5 nhãn nguồn (REF-014) · dòng UNRESOLVED không dùng làm luật | Done | Claude → Andy duyệt | FID-014 · FID-007 v1.4 · REF-014 | QĐ 63, QĐ 64; Andy #407 thứ tự ① |
-| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | Blocked | Claude | CONS-028 F29 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10) |
+| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | To Do | Claude | CONS-028 F29 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10) |
 | ALN-123 | FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17) | Done | Claude; Andy duyệt | CONS-028 F17 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H · xong ở v1.4 APPROVED (QĐ 64) = hợp đồng taxonomy + 4 sửa CONS-030 |
 | ALN-036 | Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003) | In Progress | Claude | FID-003 v1.2 APPROVED (QĐ 41, 48) | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 ĐỢT 0 — việc đầu tiên: code FID-003 phần Hydro (che thước, tô nền, cỡ sợi, ánh xạ toạ độ crop ↔ gốc), test đỏ trước |
 | ALN-082 | FID-011 model nền Hydro — nguồn nháp Stage 0 ngay (QĐ 57) + model thích nghi khách + retrain theo F32 | To Do | Claude | FID-011 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F03, F04, F32; viết FID → Andy duyệt |
@@ -92,6 +92,7 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-21](#sc-20261101-21) | **QĐ 77** FID-014 v1.3 DONE — khai báo lớp + engine G5 + prompt / schema có test (50 test) |
 | 01/11 | [SC-20261101-20](#sc-20261101-20) | **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
 | 01/11 | [SC-20261101-19](#sc-20261101-19) | **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
 | 01/11 | [SC-20261101-18](#sc-20261101-18) | **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
@@ -114,6 +115,24 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-21"></a>
+### SC-20261101-21 — QĐ 77: FID-014 v1.3 DONE — ô James J01 "Define class" có code + test (phiên 10)
+Hình: [figs/SC-20261101-21_FID014_DONE/](figs/SC-20261101-21_FID014_DONE/)
+**Làm gì**
+- ALN-056 đợt 1 (`56f9eae`): [từ điển](../../../../configs/class_cards/hydro7_tu_dien.yaml) + `declare.py` + `g5.py` · đợt 2: [prompt + schema](../../../../configs/prompts/) + 3 chỗ vướng `leak_guard` + RUN_INFO phiên bản · Andy #494 "ct12 ok" → **QĐ 77** [FID-014 v1.3 DONE](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md).
+
+**Nổi bật**
+1. Engine G5 chạy đúng card có bằng chứng: bent↔spaced, spaced↔broken, spaced↔welded ra lớp gợi ý; deposit↔welded luôn `uncertain`; luật giả thuyết chỉ ở chế độ thí nghiệm (V0, 50 test viết trước + phá thử 4 / 4).
+2. Prompt / schema **sinh từ từ điển** → tên lớp, thuộc tính không thể lệch card (T13); câu gửi GPT bỏ chữ "deposit" (từ điển 0.2.1) (V0).
+
+**Chờ Andy:** không — tiếp ALN-043 → ALN-119 N1.
+
+**Hình**
+
+![Bằng chứng luật](figs/SC-20261101-21_FID014_DONE/bang_chung_luat.png)
+
+> **Hình — Bằng chứng của các luật engine dùng** (V0, cùng hình SC-16). **Cách đọc:** chỉ luật PASS (xanh lá) được engine dùng ở chạy chính; luật INCONCLUSIVE → `uncertain`.
 
 <a id="sc-20261101-20"></a>
 ### SC-20261101-20 — QĐ 76: FID-014 v1.3 APPROVED + ALN-REF-015 chuẩn 7 lớp có hình — vào code (phiên 10)

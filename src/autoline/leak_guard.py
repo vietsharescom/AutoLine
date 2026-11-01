@@ -18,7 +18,7 @@ KINDS = ("raw_inventory", "training_eligible", "gold_protected", "quarantined", 
 ENTRIES = ("vlm_call", "train", "pseudo_label", "score_eval", "score_gold", "official_compare", "diagnostic_analysis", "import_data", "gold_task")
 LIMIT = "Leak Guard chi chan cac luat da code. Khong phu R24 (pretrain), R28 (thu nhieu lan tren k-fold), va tri nho nguoi."
 MIME = "image/jpeg"
-REQUEST_KEYS = {"system", "user", "mime", "opaque_image_id", "template_sha256", "params", "pixels"}
+REQUEST_KEYS = {"system", "user", "mime", "opaque_image_id", "template_sha256", "params", "pixels", "images", "versions"}  # images / versions: FID-014 §3.10
 PATH_RE = re.compile(r"[A-Za-z]:[\\/]|[\\/][\w.-]+[\\/]|\.(?:jpe?g|png)\b", re.I)
 LABEL_RE = re.compile(r"\b(?:anomaly|good|normal)[\\/_]|\bval_|new_inspection|\bold_", re.I)
 HYDRO_RE = re.compile(r"\bC0\d_[AB]\d|_frame_\d", re.I)
@@ -260,6 +260,8 @@ def check_request(req):
     extra = set(req) - REQUEST_KEYS
     if extra or req.get("mime") != MIME:
         raise LeakGuardError("R16", f"truong la / MIME la: {sorted(extra)} {req.get('mime')}")
+    if ("images" in req or "versions" in req) and set(PHIEN_BAN_REQ) - set(req.get("versions") or {}):
+        raise LeakGuardError("R16", f"request luot 2 thieu phien ban: {sorted(set(PHIEN_BAN_REQ) - set(req.get('versions') or {}))}")
     check_text({k: v for k, v in req.items() if k != "pixels"})
 
 
@@ -491,3 +493,54 @@ def preflight(entry, *, manifest=None, model=None, inventory=None, request=None,
         _report(out_dir, entry, e.status, checked, e.violations, e.code, sha, reg["sha256"], extra)
         raise
     return _report(out_dir, entry, "PASS", checked, [], None, sha, reg["sha256"], extra)
+
+
+# ---------------------------------------------------------------- ALN-FID-014 v1.3 §3.8, §3.10 (ALN-056 dot 2): 3 cho vuong
+PHIEN_BAN_REQ = ("tu_dien_version", "prompt_version", "schema_sha256", "anchor_set_version")
+
+
+def build_request_nhieu(template, anh, versions, params=None):
+    """§3.10 (2)+(3): nhieu anh (anh thu nho co khung + crop + anchor), moi anh ma mo rieng, cung luat bat bien; kem phien ban."""
+    if sha256_bytes((template["system"] + "\n" + template["user"]).encode("utf-8")) != template["sha256"]:
+        raise LeakGuardError("R16", "mau prompt khong khop sha")
+    ids = [i for i, _ in anh]
+    return {"system": template["system"], "user": template["user"].replace("{image_id}", ", ".join(ids)), "mime": MIME,
+            "template_sha256": template["sha256"], "params": dict(params or {}),
+            "images": [{"opaque_image_id": i, "pixels": p} for i, p in anh],
+            "versions": {k: versions.get(k) for k in PHIEN_BAN_REQ}}
+
+
+def doc_tep_chia_khoa(split_dir):
+    """§3.10 (1): doc tep chia khoa THAT (FID-001: hydro_split_v1.csv) -> {"videos", "image_fold"} cho kiem anchor."""
+    import csv
+    image_fold, videos = {}, set()
+    with open(Path(split_dir) / "hydro_split_v1.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            videos.add(r["video"])
+            if r["fold"] != "":
+                image_fold[Path(r["tep"]).stem] = int(r["fold"])
+    return {"videos": videos, "image_fold": image_fold}
+
+
+def check_anchor_fid014(anchors, tax, split, eval_fold):
+    """§3.8 / T9: du truong + class_id trong manifest + permitted_use model_anchor + ma nhom vet + ly do; khong fold dang cham;
+    moi lop toi da 1 anchor / nhom vet (3 anh / lop tu 3 nhom khac nhau). Fold tra tu tep chia, khong tin truong tu ghi."""
+    ids = {c["class_id"] for c in tax["classes"]}
+    da = {}
+    for a in anchors:
+        if any(not a.get(k) for k in ANCHOR_KEYS + ("class_id", "permitted_use", "nhom", "ly_do")):
+            raise LeakGuardError("R30", f"anchor thieu truong: {a.get('anchor_id')}")
+        if a["class_id"] not in ids or a["permitted_use"] != "model_anchor":
+            raise LeakGuardError("R30", f"anchor class_id / permitted_use sai: {a['anchor_id']}")
+        if a["audience"] != "model":
+            raise LeakGuardError("R40", f"anchor danh cho nguoi: {a['anchor_id']}")
+        fold = split["image_fold"].get(a["source_image_id"])
+        if fold is None:
+            raise LeakGuardInconclusive("R40", f"anh nguon anchor khong co trong tep chia: {a['anchor_id']}")
+        if fold == eval_fold:
+            raise LeakGuardError("R40", f"anchor tu fold dang cham: {a['anchor_id']}")
+        k = (a["class_id"], a["nhom"])
+        if k in da:
+            raise LeakGuardError("R30", f"2 anchor cung lop cung nhom vet {a['nhom']}: {da[k]}, {a['anchor_id']}")
+        da[k] = a["anchor_id"]
+    return len(anchors)

@@ -3,7 +3,7 @@
 # Moi luat co `nguon` ∈ HYDRO_SOURCE · HYDRO_DATA · AUTOLINE_OPERATIONAL · HYPOTHESIS · UNRESOLVED (§3.1b): chay chinh chi dung 3 nhan dau;
 # HYPOTHESIS chi `che_do: thi_nghiem`; UNRESOLVED khong bao gio dung. Gia tri thuoc tinh viet trong nhay ("yes") de YAML khong doi thanh bool.
 tu_dien_id: ALN-HYDRO7-TU-DIEN
-tu_dien_version: '0.2.0'
+tu_dien_version: '0.2.1'
 fid: ALN-FID-014 v1.3 (QĐ 76)
 taxonomy_id: ALN-HYDRO-7
 taxonomy_version: '1.0.0'
@@ -52,7 +52,7 @@ thuoc_tinh:   # 12 truong — phan DUY NHAT gui GPT o M2 (khong ten lop). unclea
     hoi: Are strands merged together or is there melted / beaded metal?
     gia_tri: ['yes', 'no', 'unclear']
     look_for: strands lose their outline and join, melted look
-    not_this: a deposit sitting on top
+    not_this: material sitting on top, strands intact underneath
     unclear_when: strands still identifiable
     nguon: HYDRO_SOURCE
   - ma: T7_flattened
@@ -84,7 +84,7 @@ thuoc_tinh:   # 12 truong — phan DUY NHAT gui GPT o M2 (khong ten lop). unclea
     unclear_when: ''
     nguon: HYPOTHESIS
   - ma: T11a_other_mark
-    hoi: Is this region only a surface mark outside strand damage - rust colour, paint or discolouration - with no deformation, cut, gap or deposit?
+    hoi: Is this region only a surface mark outside strand damage - rust colour, paint or discolouration - with no deformation, cut, gap or material on top?
     gia_tri: ['yes', 'no', 'unclear']
     look_for: colour / paint change on intact strands
     not_this: dark seam, shadow
@@ -225,4 +225,5 @@ tu_dien:   # A.4 — chi ap o M3a / M3b
   nguong_xep_tu: {n_toi_thieu: 3, mot_lop: 0.80, ung_vien: 0.20}
 
 lich_su:
+  - {version: '0.2.1', ngay: '2026-11-01', thay_doi: 'Bỏ tên lớp khỏi câu thuộc tính gửi GPT (FID-014 T3 / T5: M2 không tên lớp): T6 not_this "a deposit sitting on top" → "material sitting on top, strands intact underneath"; T11a "gap or deposit" → "gap or material on top" — không thêm ý'}
   - {version: '0.2.0', ngay: '2026-11-01', thay_doi: 'Tạo theo FID-014 v1.3 (QĐ 76): 12 thuộc tính A.1 + 7 card RPT-009 §5.1 + luật cặp §3.12 (H-01, H-03 v2, H-04 AUTOLINE_OPERATIONAL; deposit ↔ welded UNRESOLVED) + A.3 HYPOTHESIS + từ điển A.4'}

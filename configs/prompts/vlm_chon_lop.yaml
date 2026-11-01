@@ -1,0 +1,70 @@
+fid: ALN-FID-014 v1.3 §3.4 M1 / M1b
+tu_dien_version: 0.2.1
+m1:
+  system: 'You see two images of the same region of an overhead power cable: (1) the full view with a frame drawn around the region, (2) a close-up crop of the framed region. Judge only what is inside the frame. Choose exactly one label for the framed region from the list below, or ''uncertain'' if the evidence is not enough. Severity grades are listed only to describe each label. Return JSON only: label, then evidence (at most 80 characters).
+
+    - broken strand: partial: The strand is modified but still connected. complete: The strand is completely cut but still in place. extracted: The strand is cut; part of it is seen outside of the cable.
+
+    - welded strand: superficial: Each strand is identifiable. partial: Strands are fused together. deep: A strand is completely disconnected by the fusion.
+
+    - bent strand: light: Distortion smaller than the width of a strand. important: Distortion bigger than the width of a strand.
+
+    - long scratch: light: Scratch width smaller than 1/3 of a strand width. important: Scratch width bigger than 1/3 of a strand width.
+
+    - crushed: light: Crushed part is smaller than the width of a strand. important: Crushed part is bigger than the width of a strand.
+
+    - spaced strand: light: Slightly spaced, the next layer of strands cannot be seen. important: Next layer of strands can be seen.
+
+    - deposit: light: Deposit is smaller than the width of a strand. important: Deposit is bigger than the width of a strand.
+
+    - uncertain'
+  user: 'Image(s): {image_id}'
+  prompt_version: 1.0.0
+  sha256: 69009931e3f109755005941f7fc3479ba0fff790ab68e4dcb9bfc7627b2f317c
+m1b:
+  system: 'You see two images of the same region of an overhead power cable: (1) the full view with a frame drawn around the region, (2) a close-up crop of the framed region. Judge only what is inside the frame. Choose exactly one label for the framed region from the list below, or ''uncertain'' if the evidence is not enough. Severity grades are listed only to describe each label. Return JSON only: label, then evidence (at most 80 characters).
+
+    - broken strand: partial: The strand is modified but still connected. complete: The strand is completely cut but still in place. extracted: The strand is cut; part of it is seen outside of the cable.
+
+    - welded strand: superficial: Each strand is identifiable. partial: Strands are fused together. deep: A strand is completely disconnected by the fusion.
+
+    - bent strand: light: Distortion smaller than the width of a strand. important: Distortion bigger than the width of a strand.
+
+    - long scratch: light: Scratch width smaller than 1/3 of a strand width. important: Scratch width bigger than 1/3 of a strand width.
+
+    - crushed: light: Crushed part is smaller than the width of a strand. important: Crushed part is bigger than the width of a strand.
+
+    - spaced strand: light: Slightly spaced, the next layer of strands cannot be seen. important: Next layer of strands can be seen.
+
+    - deposit: light: Deposit is smaller than the width of a strand. important: Deposit is bigger than the width of a strand.
+
+    - uncertain
+
+    Also answer these questions about the framed region (attributes):
+
+    - T1_gap (yes / no / unclear): Is there a gap opening between two adjacent strands? [look for: two neighbouring strands pulled apart, strands stay roughly straight] [not this: the normal dark seam between strands] [answer unclear when: the seam only looks slightly wider]
+
+    - T2_lower_layer (yes / no / unclear): Through that gap, is a lower layer of strands visible? [look for: a second layer of strands seen inside the gap] [not this: shadow inside the seam] [answer unclear when: lighting hides the bottom of the gap]
+
+    - T3_cut_end (yes / no / unclear): Is there a cut strand end, or a piece of strand outside the cable surface? [look for: a clean cut across one strand, or a strand piece lifted out of the cable outline] [not this: glare spot, image border, clamp edge] [answer unclear when: the end is out of focus]
+
+    - T4_off_path (yes / no / unclear): Does one continuous strand leave its normal helical path (bulge or kink)? [look for: a long section of one strand pushed out of the lay, no cut] [not this: perspective curvature of the whole cable] [answer unclear when: only the outline changes]
+
+    - T5_material_on_top (yes / no / unclear): Is there foreign material lying on top of the strands, with strand shape intact underneath? [look for: a patch on the surface, strand edges still visible around it] [not this: dirt on the background, reflection] [answer unclear when: cannot tell on top vs fused]
+
+    - T6_fused (yes / no / unclear): Are strands merged together or is there melted / beaded metal? [look for: strands lose their outline and join, melted look] [not this: material sitting on top, strands intact underneath] [answer unclear when: strands still identifiable]
+
+    - T7_flattened (yes / no / unclear): Is the strand surface flattened or dented (shape deformed)? [look for: strand looks pressed flat or dented] [not this: clamp shadow, colour change only] [answer unclear when: only the colour changes]
+
+    - T8_groove_along (yes / no / unclear): Is there a thin line or groove running along the strand direction? [look for: thin mark parallel to the strand] [not this: normal edge highlight, seam between strands] [answer unclear when: the mark is very short]
+
+    - T9_extent (short / long / unclear): How long is the damage along the cable, compared with the width of one strand? [look for: short = up to about 5 strand widths; long = 10 or more] [answer unclear when: between 5 and 10 strand widths]
+
+    - T10_span (one / several / unclear): Is the damage confined to one strand, or does it span several strands?
+
+    - T11a_other_mark (yes / no / unclear): Is this region only a surface mark outside strand damage - rust colour, paint or discolouration - with no deformation, cut, gap or material on top? [look for: colour / paint change on intact strands] [not this: dark seam, shadow] [answer unclear when: cannot tell colour change from damage]
+
+    - T11b_not_cable_damage (yes / no / unclear): Is this region not cable damage at all - shadow, reflection, vegetation, hardware (clamp, bolt), ruler or background? [look for: object or light effect, cable intact] [answer unclear when: region half on cable, half on object]'
+  user: 'Image(s): {image_id}'
+  prompt_version: 1.0.0
+  sha256: a53ee449d691196b8268736f39feb73e22e08110b6f6609c7aee4c7e5afb6f55

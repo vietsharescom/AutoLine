@@ -99,3 +99,146 @@ def load_tu_dien(path=TU_DIEN, tax=None):
     d["versions"] = {"tu_dien_id": d["tu_dien_id"], "tu_dien_version": str(d["tu_dien_version"]), "tu_dien_sha256": lk["noi_dung_sha256"],
                      **classes.version_info(tax)}
     return d
+
+
+# ---------------------------------------------------------------- dot 2: prompt + schema + du an (FID-014 §3.3–§3.5, §3.9, T3–T5, T10, T11, T13)
+PROMPTS = ROOT / "configs" / "prompts"
+PROMPT_VERSION = "1.0.0"
+TIM_VUNG_SYSTEM = ("You are inspecting one image of an overhead power cable. Only consider the cable itself; ignore the background, clamps, "
+                   "bolts and support hardware. Scan the cable from one end to the other and list every visible defect region, including "
+                   "small or light ones. Do not limit the number of regions. Do not name defect types. Keep a region even if you are not "
+                   "sure what kind of defect it is. Return JSON only: {\"regions\": [{\"box_2d\": [x1, y1, x2, y2], \"note\": \"<= 5 words\"}]}.")
+Y_TIM_VUNG = ("Only consider the cable itself; ignore the background, clamps, bolts and support hardware", "from one end to the other",
+              "including small or light ones", "Do not limit the number of regions", "Do not name defect types",
+              "Keep a region even if you are not sure")
+CAU_CAM = ("may need repair", "natural wear", "NOT defects")
+USER = "Image(s): {image_id}"
+HAI_ANH = ("You see two images of the same region of an overhead power cable: (1) the full view with a frame drawn around the region, "
+           "(2) a close-up crop of the framed region. Judge only what is inside the frame.")
+
+
+def _sha_mau(t):
+    return hashlib.sha256((t["system"] + "\n" + t["user"]).encode("utf-8")).hexdigest()
+
+
+def _cau_thuoc_tinh(td):
+    out = []
+    for t in td["thuoc_tinh"]:
+        dong = f"- {t['ma']} ({' / '.join(t['gia_tri'])}): {t['hoi']}"
+        for k, nhan in (("look_for", "look for"), ("not_this", "not this"), ("unclear_when", "answer unclear when")):
+            if t.get(k):
+                dong += f" [{nhan}: {t[k]}]"
+        out.append(dong)
+    return "\n".join(out)
+
+
+def _lop_m1(td):
+    return "\n".join(f"- {c['ten']}: " + " ".join(f"{m}: {v}" for m, v in c["muc_s1"].items()) for c in td["lop"])
+
+
+def tao_mau(td):
+    """Sinh prompt M2 / M1 / M1b + schema tu tu dien (T13: ten lop, thuoc tinh luon khop card)."""
+    m2 = {"system": HAI_ANH + " Answer every question below about the framed region. Use 'unclear' when the images do not show enough. "
+                    "Do not name defect types. Return JSON only: attributes first, then evidence (at most 80 characters) and free_text "
+                    "(at most 80 characters, your own short description).\n" + _cau_thuoc_tinh(td), "user": USER}
+    m1 = {"system": HAI_ANH + " Choose exactly one label for the framed region from the list below, or 'uncertain' if the evidence is "
+                    "not enough. Severity grades are listed only to describe each label. Return JSON only: label, then evidence "
+                    "(at most 80 characters).\n" + _lop_m1(td) + "\n- uncertain", "user": USER}
+    m1b = {"system": m1["system"] + "\nAlso answer these questions about the framed region (attributes):\n" + _cau_thuoc_tinh(td), "user": USER}
+    for t in (m2, m1, m1b):
+        t.update(prompt_version=PROMPT_VERSION, sha256=_sha_mau(t))
+    thuoc = {"type": "object", "additionalProperties": False, "required": list(THUOC_TINH),
+             "properties": {k: {"type": "string", "enum": list(GIA_TRI[k])} for k in THUOC_TINH}}
+    chu = {"type": "string", "maxLength": 80}
+    nhan = {"type": "string", "enum": [c["ten"] for c in td["lop"]] + ["uncertain"]}
+    sc = {"m2": {"type": "object", "additionalProperties": False, "required": ["attributes", "evidence", "free_text"],
+                 "properties": {"attributes": thuoc, "evidence": chu, "free_text": chu}},
+          "m1": {"type": "object", "additionalProperties": False, "required": ["label", "evidence"], "properties": {"label": nhan, "evidence": chu}},
+          "m1b": {"type": "object", "additionalProperties": False, "required": ["label", "attributes", "evidence"],
+                  "properties": {"label": nhan, "attributes": thuoc, "evidence": chu}}}
+    return {"m2": m2, "m1": m1, "m1b": m1b}, sc
+
+
+def _dump(d):
+    return yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=10000)
+
+
+def ghi_prompt(td, tax, out=PROMPTS):
+    """Ghi 3 tep prompt + 2 tep schema (sinh tu tu dien). Chay lai khi tang tu_dien_version."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    mau, sc = tao_mau(td)
+    tv = {"system": TIM_VUNG_SYSTEM, "user": USER, "prompt_version": PROMPT_VERSION}
+    tv["sha256"] = _sha_mau(tv)
+    kiem_tim_vung(tv, tax)
+    (out / "vlm_tim_vung.yaml").write_text(_dump({"fid": "ALN-FID-014 v1.3 §3.3", **tv}), encoding="utf-8", newline="\n")
+    (out / "vlm_thuoc_tinh.yaml").write_text(_dump({"fid": "ALN-FID-014 v1.3 §3.4 M2", "tu_dien_version": td["tu_dien_version"], **mau["m2"]}),
+                                             encoding="utf-8", newline="\n")
+    (out / "vlm_chon_lop.yaml").write_text(_dump({"fid": "ALN-FID-014 v1.3 §3.4 M1 / M1b", "tu_dien_version": td["tu_dien_version"],
+                                                  "m1": mau["m1"], "m1b": mau["m1b"]}), encoding="utf-8", newline="\n")
+    (out / "vlm_thuoc_tinh.schema.json").write_text(json.dumps(sc["m2"], indent=1) + "\n", encoding="utf-8", newline="\n")
+    (out / "vlm_chon_lop.schema.json").write_text(json.dumps({"m1": sc["m1"], "m1b": sc["m1b"]}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
+def kiem_tim_vung(t, tax):
+    """T3: sha khop · du 6 y bat buoc F05 · khong cau cam · khong ten lop · khong '#' · dung 1 cho trong {image_id}."""
+    if _sha_mau(t) != t.get("sha256"):
+        raise DeclareError("prompt tim vung: sha lech")
+    chu = t["system"] + " " + t["user"]
+    if any(y.lower() not in chu.lower() for y in Y_TIM_VUNG):
+        raise DeclareError("prompt tim vung thieu y bat buoc F05")
+    if any(c.lower() in chu.lower() for c in CAU_CAM) or "#" in chu or t["user"].count("{image_id}") != 1:
+        raise DeclareError("prompt tim vung co cau cam / '#' / sai cho trong")
+    if any(c["name"] in chu.lower() for c in tax["classes"]):
+        raise DeclareError("prompt tim vung co ten lop (luot 1 khong goi ten)")
+
+
+def _bon(d):
+    return {k: d[k] for k in ("system", "user", "prompt_version", "sha256")}
+
+
+def load_project(prompts_dir=PROMPTS, tu_dien=TU_DIEN):
+    """-> {taxonomy, tu_dien, prompts{tim_vung, m1, m1b, m2}, schemas{m1, m1b, m2}, anchor_set, versions{ten: {...}}} (§3.11)."""
+    tax = classes.load()
+    td = load_tu_dien(tu_dien, tax)
+    p = Path(prompts_dir)
+
+    def rd(f):
+        return yaml.safe_load((p / f).read_text(encoding="utf-8"))
+    tv = _bon(rd("vlm_tim_vung.yaml"))
+    kiem_tim_vung(tv, tax)
+    m2, cl = rd("vlm_thuoc_tinh.yaml"), rd("vlm_chon_lop.yaml")
+    mau, sc_mong = tao_mau(td)
+    co = {"m2": _bon(m2), "m1": _bon(cl["m1"]), "m1b": _bon(cl["m1b"])}
+    for k in co:
+        if co[k] != mau[k] or _sha_mau(co[k]) != co[k]["sha256"]:
+            raise DeclareError(f"prompt {k} lech tu dien / sha (T13) — chay declare.ghi_prompt()")
+    sc = {"m2": json.loads((p / "vlm_thuoc_tinh.schema.json").read_text(encoding="utf-8")),
+          **json.loads((p / "vlm_chon_lop.schema.json").read_text(encoding="utf-8"))}
+    if sc != sc_mong:
+        raise DeclareError("schema lech tu dien / manifest (T13)")
+    prompts = {"tim_vung": tv, **co}
+    ver = {k: {"tu_dien_version": td["tu_dien_version"], "prompt_version": t["prompt_version"], "prompt_sha256": t["sha256"],
+               "schema_sha256": hashlib.sha256(json.dumps(sc[k], sort_keys=True).encode()).hexdigest() if k in sc else None,
+               "anchor_set_version": None, "model": None} for k, t in prompts.items()}
+    return {"taxonomy": tax, "tu_dien": td, "prompts": prompts, "schemas": sc, "anchor_set": None, "versions": ver}
+
+
+def tao_request(pj, ten, anh, params=None):
+    """Request luot 2 (nhieu anh, ma mo) qua leak_guard + kiem (T4, T10)."""
+    from . import leak_guard
+    req = leak_guard.build_request_nhieu(pj["prompts"][ten], anh, pj["versions"][ten], params)
+    leak_guard.check_request(req)
+    return req
+
+
+def kiem_khach(khach, pj, tax):
+    """§3.9 / T11: chu khach la ho so, khong vao prompt; lop khach ngoai taxonomy -> ngoai_taxonomy (bao Andy)."""
+    ten = {c["name"] for c in tax["classes"]}
+    ngoai = [l for l in khach.get("lop", []) if l not in ten]
+    chu = " ".join(t["system"] + " " + t["user"] for t in pj["prompts"].values()).lower()
+    for s in list(khach.get("mo_ta", [])) + ngoai:
+        if s.lower() in chu:
+            raise DeclareError(f"chu khach lot vao prompt: {s[:40]}")
+    return {"ngoai_taxonomy": ngoai}

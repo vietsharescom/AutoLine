@@ -37,7 +37,13 @@ def taxonomy_info(root: Path):
         sys.path.insert(0, str(ROOT / "src"))
         from autoline import classes
         tax = classes.load(root / "configs" / "taxonomy" / "hydro7_manifest.yaml", root / "configs" / "projects" / "autoline.project.yaml")
-        return classes.version_info(tax), None
+        info = classes.version_info(tax)
+        td_path = root / "configs" / "class_cards" / "hydro7_tu_dien.yaml"
+        if td_path.exists():                      # FID-014 v1.3 T10: phien ban tu dien vao RUN_INFO
+            from autoline import declare
+            v = declare.load_tu_dien(td_path, tax)["versions"]
+            info.update(tu_dien_version=v["tu_dien_version"], tu_dien_sha256=v["tu_dien_sha256"])
+        return info, None
     except Exception as ex:                       # ghi ly do vao RUN_INFO thay vi dung luot
         return None, f"{type(ex).__name__}: {ex}"
 

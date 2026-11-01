@@ -1,0 +1,135 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "attributes",
+  "evidence",
+  "free_text"
+ ],
+ "properties": {
+  "attributes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "T1_gap",
+    "T2_lower_layer",
+    "T3_cut_end",
+    "T4_off_path",
+    "T5_material_on_top",
+    "T6_fused",
+    "T7_flattened",
+    "T8_groove_along",
+    "T9_extent",
+    "T10_span",
+    "T11a_other_mark",
+    "T11b_not_cable_damage"
+   ],
+   "properties": {
+    "T1_gap": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T2_lower_layer": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T3_cut_end": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T4_off_path": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T5_material_on_top": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T6_fused": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T7_flattened": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T8_groove_along": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T9_extent": {
+     "type": "string",
+     "enum": [
+      "short",
+      "long",
+      "unclear"
+     ]
+    },
+    "T10_span": {
+     "type": "string",
+     "enum": [
+      "one",
+      "several",
+      "unclear"
+     ]
+    },
+    "T11a_other_mark": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "T11b_not_cable_damage": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    }
+   }
+  },
+  "evidence": {
+   "type": "string",
+   "maxLength": 80
+  },
+  "free_text": {
+   "type": "string",
+   "maxLength": 80
+  }
+ }
+}
