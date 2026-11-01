@@ -1,0 +1,11 @@
+{"ma": "T03", "nguoi": "claude (AI ap luat — Andy #481 'claude lam cho toi test')", "nop_luc": "2026-11-01 phien 10 (truoc khi mo dap_an_T03.json)", "luat": "H-02, H-03 v2 (sha 26bc2cb3bb89bcd1de32426b8b8a030c6e2a10497dc83f4ce0ef977444f6e055) + H-01, H-04 v1", "gioi_han": "Claude da thay dap an T01 va tao tap T03 bang script (khong in dap an); khong mu hoan toan", "bai": [
+{"ma":"T03-01","lop":"spaced strand"},{"ma":"T03-02","lop":"deposit"},{"ma":"T03-03","lop":"welded strand"},{"ma":"T03-04","lop":"deposit"},
+{"ma":"T03-05","lop":"welded strand"},{"ma":"T03-06","lop":"welded strand"},{"ma":"T03-07","lop":"deposit"},{"ma":"T03-08","lop":"spaced strand"},
+{"ma":"T03-09","lop":"welded strand"},{"ma":"T03-10","lop":"welded strand"},{"ma":"T03-11","lop":"spaced strand"},{"ma":"T03-12","lop":"spaced strand"},
+{"ma":"T03-13","lop":"spaced strand"},{"ma":"T03-14","lop":"welded strand"},{"ma":"T03-15","lop":"spaced strand"},{"ma":"T03-16","lop":"deposit"},
+{"ma":"T03-17","lop":"welded strand"},{"ma":"T03-18","lop":"welded strand"},{"ma":"T03-19","lop":"spaced strand"},{"ma":"T03-20","lop":"welded strand"},
+{"ma":"T03-21","lop":"spaced strand"},{"ma":"T03-22","lop":"welded strand"},{"ma":"T03-23","lop":"welded strand"},{"ma":"T03-24","lop":"deposit"},
+{"ma":"T03-25","lop":"deposit"},{"ma":"T03-26","lop":"welded strand"},{"ma":"T03-27","lop":"welded strand"},{"ma":"T03-28","lop":"welded strand"},
+{"ma":"T03-29","lop":"deposit"},{"ma":"T03-30","lop":"welded strand"},{"ma":"T03-31","lop":"welded strand"},{"ma":"T03-32","lop":"deposit"},
+{"ma":"T03-33","lop":"welded strand"},{"ma":"T03-34","lop":"spaced strand"},{"ma":"T03-35","lop":"deposit"},{"ma":"T03-36","lop":"uncertain"},
+{"ma":"T03-37","lop":"spaced strand"}]}

@@ -1,0 +1,537 @@
+{
+ "ma": "T01",
+ "sha_dap_an": "1280d383e1002a774070457dbecac7711d0e280fe00985eeb5dec15f17509a6b",
+ "sha_luat": "cf9a68995a3d9cd083a603d78c414ddce622fd331802ea0bbfd7a35901fae765",
+ "tong": {
+  "n": 41,
+  "dung": 37
+ },
+ "theo_cap": [
+  {
+   "ma": "H-01",
+   "cap": "bent strand | spaced strand",
+   "n": 18,
+   "dung": 16,
+   "ti_le": 0.8888888888888888,
+   "ktc95": [
+    0.6720023466389031,
+    0.9689804776352089
+   ],
+   "so_vet_moi_lop": {
+    "bent strand": 8,
+    "spaced strand": 10
+   },
+   "ket_qua": "PASS"
+  },
+  {
+   "ma": "H-02",
+   "cap": "deposit | welded strand",
+   "n": 13,
+   "dung": 12,
+   "ti_le": 0.9230769230769231,
+   "ktc95": [
+    0.666860488286395,
+    0.986289578909774
+   ],
+   "so_vet_moi_lop": {
+    "deposit": 10,
+    "welded strand": 3
+   },
+   "ket_qua": "INCONCLUSIVE"
+  },
+  {
+   "ma": "H-03",
+   "cap": "spaced strand | welded strand",
+   "n": 13,
+   "dung": 10,
+   "ti_le": 0.7692307692307693,
+   "ktc95": [
+    0.49743623839480355,
+    0.918204713457304
+   ],
+   "so_vet_moi_lop": {
+    "spaced strand": 10,
+    "welded strand": 3
+   },
+   "ket_qua": "INCONCLUSIVE"
+  },
+  {
+   "ma": "H-04",
+   "cap": "spaced strand | broken strand",
+   "n": 20,
+   "dung": 17,
+   "ti_le": 0.85,
+   "ktc95": [
+    0.6395811333571357,
+    0.9476312545132735
+   ],
+   "so_vet_moi_lop": {
+    "spaced strand": 10,
+    "broken strand": 10
+   },
+   "ket_qua": "PASS"
+  }
+ ],
+ "theo_lop": {
+  "bent strand": {
+   "n": 8,
+   "dung": 8,
+   "uncertain": 0
+  },
+  "broken strand": {
+   "n": 10,
+   "dung": 9,
+   "uncertain": 1
+  },
+  "deposit": {
+   "n": 10,
+   "dung": 10,
+   "uncertain": 0
+  },
+  "spaced strand": {
+   "n": 10,
+   "dung": 8,
+   "uncertain": 0
+  },
+  "welded strand": {
+   "n": 3,
+   "dung": 2,
+   "uncertain": 0
+  }
+ },
+ "nham": [
+  {
+   "that": "broken strand",
+   "chon": "uncertain",
+   "so": 1
+  },
+  {
+   "that": "spaced strand",
+   "chon": "bent strand",
+   "so": 2
+  },
+  {
+   "that": "welded strand",
+   "chon": "broken strand",
+   "so": 1
+  }
+ ],
+ "cau": [
+  {
+   "q": 0,
+   "cau": 1,
+   "nhom": "C3:085_00",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 1,
+   "cau": 2,
+   "nhom": "C2:057_01",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 2,
+   "cau": 3,
+   "nhom": "C1:027_01",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 3,
+   "cau": 4,
+   "nhom": "C1:010_00",
+   "lop": "deposit",
+   "muc": "important",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 4,
+   "cau": 5,
+   "nhom": "C1:032_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [
+    "spaced strand"
+   ],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 5,
+   "cau": 6,
+   "nhom": "C2:063_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 6,
+   "cau": 7,
+   "nhom": "C2:073_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 7,
+   "cau": 8,
+   "nhom": "C1:002_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "q": 8,
+   "cau": 9,
+   "nhom": "C1:018_01",
+   "lop": "broken strand",
+   "muc": "extracted",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 9,
+   "cau": 10,
+   "nhom": "C1:023_01",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 10,
+   "cau": 11,
+   "nhom": "C1:003_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "q": 11,
+   "cau": 12,
+   "nhom": "C2:043_00",
+   "lop": "broken strand",
+   "muc": "extracted",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 12,
+   "cau": 13,
+   "nhom": "C1:011_00",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 13,
+   "cau": 14,
+   "nhom": "C2:047_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 14,
+   "cau": 15,
+   "nhom": "C3:106_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 15,
+   "cau": 16,
+   "nhom": "C3:106_00",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [
+    "bent strand"
+   ],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 16,
+   "cau": 17,
+   "nhom": "C2:045_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 17,
+   "cau": 18,
+   "nhom": "C1:014_03",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 18,
+   "cau": 19,
+   "nhom": "C2:056_00",
+   "lop": "broken strand",
+   "muc": "partial",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 19,
+   "cau": 20,
+   "nhom": "C2:043_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": false
+  },
+  {
+   "q": 20,
+   "cau": 21,
+   "nhom": "C3:093_00",
+   "lop": "broken strand",
+   "muc": "complete",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 21,
+   "cau": 22,
+   "nhom": "C1:035_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [
+    "crushed"
+   ],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 22,
+   "cau": 23,
+   "nhom": "C2:042_02",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 23,
+   "cau": 24,
+   "nhom": "C1:017_00",
+   "lop": "broken strand",
+   "muc": "partial",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 24,
+   "cau": 25,
+   "nhom": "C2:053_00",
+   "lop": "deposit",
+   "muc": "important",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 25,
+   "cau": 26,
+   "nhom": "C3:083_01",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 26,
+   "cau": 27,
+   "nhom": "C2:055_01",
+   "lop": "broken strand",
+   "muc": "extracted",
+   "da_nhan": [],
+   "tra_loi": "uncertain",
+   "dung": false
+  },
+  {
+   "q": 27,
+   "cau": 28,
+   "nhom": "C2:048_00",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 28,
+   "cau": 29,
+   "nhom": "C2:062_01",
+   "lop": "deposit",
+   "muc": "important",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 29,
+   "cau": 30,
+   "nhom": "C3:082_01",
+   "lop": "deposit",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "q": 30,
+   "cau": 31,
+   "nhom": "C1:021_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 31,
+   "cau": 32,
+   "nhom": "C3:106_01",
+   "lop": "broken strand",
+   "muc": "partial",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 32,
+   "cau": 33,
+   "nhom": "C1:037_00",
+   "lop": "spaced strand",
+   "muc": "important",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": false
+  },
+  {
+   "q": 33,
+   "cau": 34,
+   "nhom": "C2:046_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "q": 34,
+   "cau": 35,
+   "nhom": "C1:002_00",
+   "lop": "spaced strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": false
+  },
+  {
+   "q": 35,
+   "cau": 36,
+   "nhom": "C2:077_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 36,
+   "cau": 37,
+   "nhom": "C2:076_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 37,
+   "cau": 38,
+   "nhom": "C2:074_00",
+   "lop": "bent strand",
+   "muc": "light",
+   "da_nhan": [],
+   "tra_loi": "bent strand",
+   "dung": true
+  },
+  {
+   "q": 38,
+   "cau": 39,
+   "nhom": "C3:108_01",
+   "lop": "broken strand",
+   "muc": "complete",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 39,
+   "cau": 40,
+   "nhom": "C1:015_01",
+   "lop": "broken strand",
+   "muc": "extracted",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  },
+  {
+   "q": 40,
+   "cau": 41,
+   "nhom": "C1:014_01",
+   "lop": "broken strand",
+   "muc": "extracted",
+   "da_nhan": [],
+   "tra_loi": "broken strand",
+   "dung": true
+  }
+ ]
+}

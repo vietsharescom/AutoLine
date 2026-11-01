@@ -1,0 +1,33 @@
+{
+ "ma": "H-01..H-04",
+ "phien_ban": "v1",
+ "khoa_luc": "2026-11-01T14:47:08-05:00",
+ "tap_kiem": "T01 (sha dap an 1280d383e1002a774070457dbecac7711d0e280fe00985eeb5dec15f17509a6b)",
+ "nguon": "Andy #473 — dán kết quả nút Lưu của ca_kho.html",
+ "luat": [
+  {
+   "ma": "H-01",
+   "cap": "bent strand | spaced strand",
+   "luat": "Nhìn sợi ngay tại khe hở, kể cả khi khe rộng và thấy lớp dưới: nếu sợi bị cong / gập ngay chỗ khe (khe hình thang, như C3:107_00, C3:105_00) → bent strand; nếu khe nằm giữa hai sợi vẫn song song, không cong (khe hình chữ nhật, như C3:094_00, C1:027_00, C3:082_00) → spaced strand; không nhìn rõ sợi có cong hay không → uncertain.",
+   "khong_tach": false
+  },
+  {
+   "ma": "H-02",
+   "cap": "deposit | welded strand",
+   "luat": "Nếu chính sợi bị nóng chảy: sợi dính liền vào nhau, hoặc sợi vẫn còn nhưng bị rỗ bề mặt (welded superficial) → welded strand; nếu là lớp bám phủ lên trên sợi, bản thân sợi không bị chảy / rỗ → deposit; không nhìn ra → uncertain.",
+   "khong_tach": false
+  },
+  {
+   "ma": "H-03",
+   "cap": "spaced strand | welded strand",
+   "luat": "Nếu chính sợi bị nóng chảy: sợi dính liền vào nhau, hoặc sợi vẫn còn nhưng bị rỗ bề mặt → welded strand; nếu sợi không bị chảy / rỗ, chỉ có khe hở giữa hai sợi vẫn song song (khe hình chữ nhật) → spaced strand; không nhìn ra → uncertain.",
+   "khong_tach": false
+  },
+  {
+   "ma": "H-04",
+   "cap": "spaced strand | broken strand",
+   "luat": "Nếu chính sợi bị cắt / đứt, hoặc bị biến dạng nhưng vẫn còn nối, kể cả đoạn sợi lòi ra ngoài cáp → broken strand; nếu sợi nguyên vẹn, chỉ có khe hở giữa hai sợi vẫn song song → spaced strand; không nhìn ra → uncertain.",
+   "khong_tach": false
+  }
+ ]
+}

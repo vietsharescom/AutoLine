@@ -1,0 +1,128 @@
+[
+ {
+  "cap": 1,
+  "goc_deg": 12.72544,
+  "image_id": "C01_A03_frame_000246",
+  "thu_tu": 0,
+  "y_ranh": [
+   433.3,
+   468.3,
+   506.7,
+   542.3
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 1,
+  "goc_deg": 11.549776,
+  "image_id": "C01_A03_frame_000487",
+  "thu_tu": 1,
+  "y_ranh": [
+   417.0,
+   452.0,
+   490.3,
+   527.7
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 1,
+  "goc_deg": 11.000264,
+  "image_id": "C01_A01_frame_000318",
+  "thu_tu": 2,
+  "y_ranh": [
+   515.0,
+   551.7,
+   590.0,
+   626.7
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 2,
+  "goc_deg": 15.018349,
+  "image_id": "C02_B02_frame_000398",
+  "thu_tu": 0,
+  "y_ranh": [
+   453.0,
+   489.7,
+   528.0,
+   566.3
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 2,
+  "goc_deg": 16.380324,
+  "image_id": "C02_A01_frame_000749",
+  "thu_tu": 1,
+  "y_ranh": [
+   529.7,
+   566.3,
+   604.7,
+   641.3
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 2,
+  "goc_deg": 13.760134,
+  "image_id": "C02_B02_frame_000137",
+  "thu_tu": 2,
+  "y_ranh": [
+   451.0,
+   490.3,
+   529.3,
+   567.0
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 3,
+  "goc_deg": 11.982524,
+  "image_id": "C03_A03_frame_000348",
+  "thu_tu": 0,
+  "y_ranh": [
+   443.3,
+   479.0,
+   515.7,
+   551.3
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 3,
+  "goc_deg": 11.649988,
+  "image_id": "C03_B03_frame_000207",
+  "thu_tu": 1,
+  "y_ranh": [
+   429.3,
+   467.7,
+   504.3,
+   541.0
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ },
+ {
+  "cap": 3,
+  "goc_deg": 12.464431,
+  "image_id": "C03_A03_frame_000456",
+  "thu_tu": 2,
+  "y_ranh": [
+   476.0,
+   516.0,
+   554.3,
+   589.3
+  ],
+  "nguoi_doc": "claude",
+  "ghi_chu": "doc tren vach thuoc mep trai, trong dai giua; KHONG mu that: Claude da thay so may 9 khung nay o thu kho luot 1"
+ }
+]

@@ -13,7 +13,7 @@ dang_lam:
   buoc: 2
   ma: 'FID-007 v1.4 + FID-014 v1.2 APPROVED (QĐ 65) + ALN-126 chuẩn lớp có bằng chứng (QĐ 63)'
   viec: 'Thứ tự Andy duyệt #407 (L6 — xong bước 2 trước): ① ALN-127 FID-014 v1.2 (thieu_thong_tin + 5 nhãn nguồn, Andy duyệt) → ② ALN-126 bước 1 + 2 (gap analysis 7 lớp × 21 cặp × S1 + đo HYDRO_DATA trên 3.864 box chuyên gia — Claude, không cần giờ Andy) → ③ song song ALN-056 code FID-014 + ALN-043 code FID-007 v1.4 (classes.py 13 mã, de_xuat_may) → ④ ALN-126 bước 3–5 (Andy: ca khó + bài kiểm mù) → ⑤ ALN-119 README N1'
-  thieu: 'ALN-126: EXP-016 README v0.1 DRAFT chờ Andy duyệt §2 trước khi chạy · RPT-009 khung · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6'
+  thieu: 'ALN-126 xong bước 1–5 (QĐ 70–75, RPT-009 v1.2: H-01, H-03, H-04 AUTOLINE_OPERATIONAL) · còn: ALN-056 đưa card vào YAML · RPT-009 khung · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6'
   se_lam: 'xong bước 2 (cổng: FID-007 DONE + FID-014 DONE + ALN-126 + N1) → đợt 0 tiếp: ALN-036 T1–T9 → FID-011 / EXP-004 (model nền) → đợt 1–3 theo CONS-028 F28'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản

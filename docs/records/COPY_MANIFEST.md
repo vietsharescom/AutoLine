@@ -51,6 +51,16 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261101_andy_aln_qd67_chong_hau_nghiem_hoa.md | chat phiên ALN 2026-11-01, Andy "ĐỒNG Y" + 4 việc chống hậu nghiệm hoá — QĐ 67 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd68_duyet_cons032_ref014.md | chat phiên ALN 2026-11-01, Andy "ok" duyệt CONS-032 §4 + REF-014 v1.2 — QĐ 68 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd69_gon_ho_so_3_noi.md | chat phiên ALN 2026-11-01, Andy "đồng ý" gọn hồ sơ — QĐ 69 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd70_duyet_exp016_v10.md | chat phiên ALN 2026-11-01, Andy "ok Andy duyệt README EXP-016 v0.4 → APPROVED" — QĐ 70 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd71_chia_bai_kiem_mu_theo_da_xem.md | chat phiên ALN 2026-11-01, Andy chọn "Chia theo đã xem" + "Kế hoạch ③ ④ ⑤" — QĐ 71 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd72_chot_tieu_chi_bai_kiem_mu_t01.md | chat phiên ALN 2026-11-01, Andy "đồng ý tiêu chí §4.2" — QĐ 72 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd73_luat_h01_h04.md | chat phiên ALN 2026-11-01, Andy dán kết quả Lưu ca_kho.html (4 luật) — QĐ 73 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd74_duyet_card_rpt009_h05.md | chat phiên ALN 2026-11-01, Andy "ok" duyệt card + H-05 — QĐ 74 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd75_nang_h03_commit.md | chat phiên ALN 2026-11-01, Andy "ok làm nhanh" — QĐ 75 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_ca_kho_cap1_bent_spaced_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 1 trang ca khó + ảnh đánh dấu (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_ca_kho_cap2_deposit_welded_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 2 trang ca khó + ảnh (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_ca_kho_cap3_spaced_welded_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 3 trang ca khó + ảnh (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_ca_kho_cap4_spaced_broken_nhan_xet.md | chat phiên ALN 2026-11-01, Andy "broken strand tôi hiểu hoàn toàn" — cặp 4 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd51_k1_giu_cons021_fid001_v13.md | chat phiên ALN 6, Andy 2026-10-30 "ĐỒNG Ý CLAUDE" + "CẦN KHI NÀO HAI LÀM LUÔN" — QĐ 51 K1 hoà giữ, viết CONS-021 / FID-001 v1.3 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd50_duyet_fid000_v06.md | chat phiên ALN, Andy 2026-10-30 Tin #527 — QĐ 50 duyệt FID-000 v0.6 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261030_andy_aln_qd48_qd49_duyet_fid003_fid006.md | chat phiên ALN, Andy 2026-10-30 Tin #523 — QĐ 48 duyệt FID-003 v1.2, QĐ 49 duyệt FID-006 (viết tại dự án, không chép) | — | — |

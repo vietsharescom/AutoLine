@@ -30,7 +30,7 @@ FOLDER_CODED = {  # ho so dang THU MUC (AIMS_MANUAL §13.1): thu muc -> (mau ten
     "docs/records/reports": (re.compile(r"^ALN-RPT-\d{3}_\d{8}_[A-Z0-9_]+$"), "RPT"),
 }
 RECORD_SUBDIRS = {"sessions", "daily", "reports", "decisions", "meetings", "consultations", "datasets", "references", "sent", "Andy_Note", *SOURCE_DIRS}
-RECORD_ROOT_FILES = {"COPY_MANIFEST.md", "NAME_MAP.md", "INDEX.md", "SO_KE_THUA.md"}  # SO_KE_THUA: code / ket qua chep tu LVL (QD 170)
+RECORD_ROOT_FILES = {"COPY_MANIFEST.md", "NAME_MAP.md", "INDEX.md", "SO_KE_THUA.md", "SO_NHIN_FOLD.jsonl"}  # SO_KE_THUA: code / ket qua chep tu LVL (QD 170) · SO_NHIN_FOLD: so dem luot nhin fold (QD 67, scripts/so_nhin.py)
 SKIP_NAMES = {".gitkeep", "FID_TEMPLATE.md", "CONS_TEMPLATE.md", "CONS_TONG_HOP_TEMPLATE.md", "DS_TEMPLATE.md", "REF_TEMPLATE.md", "EXP_TEMPLATE.md"}
 GEN_HEAD_RE = re.compile(r"^ID: ALN-(DS|REF)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
 HEAD_RE = re.compile(r"^ID: ALN-(FID|EXP|RPT|DEC)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")

@@ -1,0 +1,652 @@
+{
+ "ma": "T03",
+ "nguoi_ap": "claude",
+ "tong": {
+  "n": 37,
+  "dung": 31
+ },
+ "theo_cap": [
+  {
+   "ma": "H-02 v2",
+   "cap": "deposit | welded strand",
+   "n": 27,
+   "dung": 21,
+   "ti_le": 0.7777777777777778,
+   "ktc95": [
+    0.5924307097600273,
+    0.8939276060943778
+   ],
+   "so_vet_moi_lop": {
+    "deposit": 10,
+    "welded strand": 17
+   },
+   "ket_qua": "INCONCLUSIVE"
+  },
+  {
+   "ma": "H-03 v2",
+   "cap": "spaced strand | welded strand",
+   "n": 27,
+   "dung": 24,
+   "ti_le": 0.8888888888888888,
+   "ktc95": [
+    0.7194219901786143,
+    0.9614796520175526
+   ],
+   "so_vet_moi_lop": {
+    "spaced strand": 10,
+    "welded strand": 17
+   },
+   "ket_qua": "PASS"
+  }
+ ],
+ "theo_lop": {
+  "deposit": {
+   "n": 10,
+   "dung": 7
+  },
+  "spaced strand": {
+   "n": 10,
+   "dung": 10
+  },
+  "welded strand": {
+   "n": 17,
+   "dung": 14
+  }
+ },
+ "cau": [
+  {
+   "ma": "T03-01",
+   "nhom": "C2:068_02",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C02_B01_frame_000346",
+   "bbox": [
+    1312.51,
+    452.56,
+    266.26,
+    68.65
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-02",
+   "nhom": "C3:086_01",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C03_A01_frame_000285",
+   "bbox": [
+    0.0,
+    456.3,
+    228.51,
+    173.51
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-03",
+   "nhom": "C3:083_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C03_A03_frame_000126",
+   "bbox": [
+    792.87,
+    556.57,
+    134.53,
+    84.15
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-04",
+   "nhom": "C2:051_00",
+   "lop": "deposit",
+   "muc": "important",
+   "khung": "C02_A02_frame_000399",
+   "bbox": [
+    1048.23,
+    418.21,
+    272.79,
+    182.53
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-05",
+   "nhom": "C1:002_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "khung": "C01_A03_frame_000051",
+   "bbox": [
+    965.04,
+    526.42,
+    131.5,
+    85.94
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-06",
+   "nhom": "C2:043_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C02_A01_frame_000167",
+   "bbox": [
+    1760.62,
+    276.0,
+    159.38,
+    114.59
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-07",
+   "nhom": "C2:053_00",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C02_A01_frame_000443",
+   "bbox": [
+    1118.52,
+    448.09,
+    149.98,
+    48.69
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-08",
+   "nhom": "C1:038_00",
+   "lop": "spaced strand",
+   "muc": "important",
+   "khung": "C01_B03_frame_000513",
+   "bbox": [
+    1639.04,
+    293.28,
+    279.0,
+    365.14
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-09",
+   "nhom": "C2:047_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C02_A02_frame_000273",
+   "bbox": [
+    1855.44,
+    443.22,
+    64.56,
+    164.28
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-10",
+   "nhom": "C2:041_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "khung": "C02_A03_frame_000131",
+   "bbox": [
+    1053.84,
+    577.24,
+    127.36,
+    90.66
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-11",
+   "nhom": "C1:021_00",
+   "lop": "spaced strand",
+   "muc": "important",
+   "khung": "C01_A02_frame_000723",
+   "bbox": [
+    0.0,
+    447.4,
+    1642.0,
+    295.1
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-12",
+   "nhom": "C2:041_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C02_A03_frame_000140",
+   "bbox": [
+    700.58,
+    514.84,
+    306.68,
+    86.38
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-13",
+   "nhom": "C1:001_02",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C01_A02_frame_000042",
+   "bbox": [
+    574.79,
+    507.97,
+    472.03,
+    100.54
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-14",
+   "nhom": "C3:092_02",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C03_A03_frame_000516",
+   "bbox": [
+    1508.11,
+    573.28,
+    249.62,
+    64.49
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": false
+  },
+  {
+   "ma": "T03-15",
+   "nhom": "C2:079_00",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C02_B03_frame_000801",
+   "bbox": [
+    0.0,
+    291.7,
+    972.39,
+    358.39
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-16",
+   "nhom": "C2:049_00",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C02_A02_frame_000363",
+   "bbox": [
+    387.3,
+    511.67,
+    159.63,
+    132.85
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-17",
+   "nhom": "C1:038_01",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C01_B03_frame_000527",
+   "bbox": [
+    1479.51,
+    469.54,
+    52.72,
+    35.55
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": false
+  },
+  {
+   "ma": "T03-18",
+   "nhom": "C1:006_00",
+   "lop": "welded strand",
+   "muc": "partial",
+   "khung": "C01_A03_frame_000195",
+   "bbox": [
+    0.0,
+    517.29,
+    150.82,
+    99.31
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-19",
+   "nhom": "C2:064_04",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C02_B02_frame_000212",
+   "bbox": [
+    262.02,
+    431.76,
+    257.94,
+    81.13
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-20",
+   "nhom": "C2:046_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C02_A02_frame_000252",
+   "bbox": [
+    573.3,
+    493.59,
+    192.67,
+    181.52
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-21",
+   "nhom": "C3:095_00",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C03_A03_frame_000603",
+   "bbox": [
+    366.61,
+    351.77,
+    1034.81,
+    340.87
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-22",
+   "nhom": "C2:042_00",
+   "lop": "welded strand",
+   "muc": "partial",
+   "khung": "C02_A02_frame_000135",
+   "bbox": [
+    1776.34,
+    480.74,
+    143.66,
+    153.13
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-23",
+   "nhom": "C1:001_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "khung": "C01_A03_frame_000013",
+   "bbox": [
+    997.7,
+    540.91,
+    158.4,
+    108.42
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-24",
+   "nhom": "C1:013_00",
+   "lop": "deposit",
+   "muc": "important",
+   "khung": "C01_A03_frame_000334",
+   "bbox": [
+    247.68,
+    472.47,
+    118.92,
+    93.18
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-25",
+   "nhom": "C3:089_01",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C03_A01_frame_000462",
+   "bbox": [
+    566.14,
+    419.36,
+    518.06,
+    183.55
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-26",
+   "nhom": "C3:083_01",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C03_A03_frame_000138",
+   "bbox": [
+    1557.47,
+    525.13,
+    78.47,
+    34.33
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": false
+  },
+  {
+   "ma": "T03-27",
+   "nhom": "C1:005_00",
+   "lop": "welded strand",
+   "muc": "partial",
+   "khung": "C01_A03_frame_000166",
+   "bbox": [
+    256.67,
+    506.48,
+    161.43,
+    123.83
+   ],
+   "da_nhan": [
+    "long scratch"
+   ],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-28",
+   "nhom": "C3:081_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C03_A03_frame_000045",
+   "bbox": [
+    818.74,
+    521.14,
+    149.56,
+    134.26
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-29",
+   "nhom": "C2:045_00",
+   "lop": "welded strand",
+   "muc": "partial",
+   "khung": "C02_A03_frame_000236",
+   "bbox": [
+    1091.26,
+    632.29,
+    165.13,
+    89.57
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": false
+  },
+  {
+   "ma": "T03-30",
+   "nhom": "C1:004_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C01_A03_frame_000126",
+   "bbox": [
+    1567.49,
+    542.62,
+    205.91,
+    64.48
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-31",
+   "nhom": "C3:084_00",
+   "lop": "welded strand",
+   "muc": "deep",
+   "khung": "C03_A03_frame_000168",
+   "bbox": [
+    0.0,
+    513.03,
+    162.92,
+    140.3
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-32",
+   "nhom": "C2:040_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "khung": "C02_A01_frame_000086",
+   "bbox": [
+    3.21,
+    521.41,
+    213.97,
+    134.87
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": false
+  },
+  {
+   "ma": "T03-33",
+   "nhom": "C1:003_00",
+   "lop": "welded strand",
+   "muc": "superficial",
+   "khung": "C01_A03_frame_000082",
+   "bbox": [
+    856.65,
+    530.16,
+    139.94,
+    71.11
+   ],
+   "da_nhan": [],
+   "tra_loi": "welded strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-34",
+   "nhom": "C1:000_02",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C01_A03_frame_000007",
+   "bbox": [
+    1132.71,
+    449.16,
+    379.86,
+    109.68
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  },
+  {
+   "ma": "T03-35",
+   "nhom": "C2:048_00",
+   "lop": "deposit",
+   "muc": "light",
+   "khung": "C02_A03_frame_000362",
+   "bbox": [
+    766.22,
+    595.05,
+    182.4,
+    112.25
+   ],
+   "da_nhan": [],
+   "tra_loi": "deposit",
+   "dung": true
+  },
+  {
+   "ma": "T03-36",
+   "nhom": "C3:082_00",
+   "lop": "welded strand",
+   "muc": "partial",
+   "khung": "C03_A03_frame_000093",
+   "bbox": [
+    0.0,
+    564.83,
+    60.39,
+    112.24
+   ],
+   "da_nhan": [],
+   "tra_loi": "uncertain",
+   "dung": false
+  },
+  {
+   "ma": "T03-37",
+   "nhom": "C2:075_01",
+   "lop": "spaced strand",
+   "muc": "light",
+   "khung": "C02_B02_frame_000599",
+   "bbox": [
+    0.0,
+    569.05,
+    378.52,
+    122.71
+   ],
+   "da_nhan": [],
+   "tra_loi": "spaced strand",
+   "dung": true
+  }
+ ]
+}

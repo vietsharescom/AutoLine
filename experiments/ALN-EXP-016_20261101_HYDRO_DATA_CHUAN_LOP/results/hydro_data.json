@@ -1,0 +1,4718 @@
+{
+ "M1": {
+  "khung_sach_exploratory": {
+   "1": {
+    "cv": 0.022973,
+    "cv_px": 0.022194,
+    "iqr_ti_le": [
+     0.120942,
+     0.123958
+    ],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 0,
+     "phinh": 0
+    },
+    "n_do": 47,
+    "n_khong_do": 0,
+    "n_khung": 47,
+    "ti_le_khong_do": 0.0,
+    "ti_le_tv": 0.122615,
+    "trang_thai": "EXPLORATORY",
+    "w_tv": 35.99395
+   },
+   "2": {
+    "cv": 0.029895,
+    "cv_px": 0.031888,
+    "iqr_ti_le": [
+     0.124212,
+     0.129788
+    ],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 0,
+     "phinh": 0
+    },
+    "n_do": 63,
+    "n_khong_do": 0,
+    "n_khung": 63,
+    "ti_le_khong_do": 0.0,
+    "ti_le_tv": 0.126619,
+    "trang_thai": "EXPLORATORY",
+    "w_tv": 37.195211
+   },
+   "3": {
+    "cv": 0.032861,
+    "cv_px": 0.033071,
+    "iqr_ti_le": [
+     0.11719,
+     0.123578
+    ],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 0,
+     "phinh": 0
+    },
+    "n_do": 53,
+    "n_khong_do": 0,
+    "n_khung": 53,
+    "ti_le_khong_do": 0.0,
+    "ti_le_tv": 0.121528,
+    "trang_thai": "EXPLORATORY",
+    "w_tv": 35.200325
+   }
+  },
+  "q1": true,
+  "q2_mau": [
+   "C01_A03_frame_000246",
+   "C01_A03_frame_000487",
+   "C01_A01_frame_000318",
+   "C01_B03_frame_000142",
+   "C01_A01_frame_000450",
+   "C01_B03_frame_000299",
+   "C01_A01_frame_000045",
+   "C01_A03_frame_000034",
+   "C02_B02_frame_000398",
+   "C02_A01_frame_000749",
+   "C02_B02_frame_000137",
+   "C02_A02_frame_000516",
+   "C02_A01_frame_000296",
+   "C02_A01_frame_000689",
+   "C02_B03_frame_000486",
+   "C02_A03_frame_000917",
+   "C03_A03_frame_000348",
+   "C03_B03_frame_000207",
+   "C03_A03_frame_000456",
+   "C03_A02_frame_000124",
+   "C03_B03_frame_000273",
+   "C03_A02_frame_000223",
+   "C03_A02_frame_000208",
+   "C03_A01_frame_000006"
+  ],
+  "theo_cap": {
+   "1": {
+    "cv": 0.028998,
+    "cv_px": 0.032221,
+    "dat": true,
+    "iqr_ti_le": [
+     0.119829,
+     0.124418
+    ],
+    "ly_do": [],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 1,
+     "phinh": 2
+    },
+    "n_do": 117,
+    "n_khong_do": 3,
+    "n_khung": 120,
+    "ti_le_khong_do": 0.025,
+    "ti_le_tv": 0.122841,
+    "w_tv": 36.091057
+   },
+   "2": {
+    "cv": 0.035245,
+    "cv_px": 0.050042,
+    "dat": true,
+    "iqr_ti_le": [
+     0.12303,
+     0.129424
+    ],
+    "ly_do": [],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 0,
+     "phinh": 2
+    },
+    "n_do": 118,
+    "n_khong_do": 2,
+    "n_khung": 120,
+    "ti_le_khong_do": 0.016667,
+    "ti_le_tv": 0.12637,
+    "w_tv": 37.071681
+   },
+   "3": {
+    "cv": 0.033523,
+    "cv_px": 0.039927,
+    "dat": true,
+    "iqr_ti_le": [
+     0.117998,
+     0.123364
+    ],
+    "ly_do": [],
+    "ly_do_khong_do": {
+     "cap_ngan": 0,
+     "hai_dinh": 0,
+     "khong_dinh": 0,
+     "mo": 0,
+     "phinh": 0
+    },
+    "n_do": 120,
+    "n_khong_do": 0,
+    "n_khung": 120,
+    "ti_le_khong_do": 0.0,
+    "ti_le_tv": 0.120711,
+    "w_tv": 35.224331
+   }
+  }
+ },
+ "Q": {
+  "o_chua_du": 7,
+  "q1": true,
+  "q2": null,
+  "q3": true,
+  "q4": true,
+  "q5": null
+ },
+ "cap_m2_m4": [
+  1,
+  2,
+  3
+ ],
+ "doi_chieu": {
+  "box": 3864,
+  "nhom": 193
+ },
+ "dung_duoc": {
+  "M2": true,
+  "M3": true,
+  "M4": true
+ },
+ "exp": "ALN-EXP-016",
+ "ket_luan": "CHO_Q2",
+ "kho": false,
+ "khoa": {
+  "config_sha256": "75cddcae3f06660e1e35e95c430fdb6b89daf3a759adbd265c823dcbe4eb7809",
+  "do_py_sha256": "c554c133ceed8de76afe55778741a1bebb6839a4c4e10cb097a651216ebc2615"
+ },
+ "limit_frames": 0,
+ "readme": "v1.0",
+ "seed": 20261101,
+ "theo_pham_vi": {
+  "fold_0": {
+   "M2": {
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.662825,
+      "q3": 3.167913,
+      "tv": 1.729296
+     },
+     "dai": {
+      "q1": 5.34766,
+      "q3": 10.931908,
+      "tv": 6.639261
+     },
+     "n_box": 17,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.269209,
+      "q3": 1.315767,
+      "tv": 1.311171
+     },
+     "dai": {
+      "q1": 1.73308,
+      "q3": 2.158014,
+      "tv": 1.757086
+     },
+     "n_box": 23,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.56514,
+      "q3": 1.982839,
+      "tv": 1.747879
+     },
+     "dai": {
+      "q1": 7.435959,
+      "q3": 14.98026,
+      "tv": 10.975849
+     },
+     "n_box": 44,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.584118,
+      "q3": 1.584118,
+      "tv": 1.584118
+     },
+     "dai": {
+      "q1": 1.63335,
+      "q3": 1.63335,
+      "tv": 1.63335
+     },
+     "n_box": 8,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.85802,
+      "q3": 3.867394,
+      "tv": 3.862707
+     },
+     "dai": {
+      "q1": 3.238318,
+      "q3": 3.471013,
+      "tv": 3.354666
+     },
+     "n_box": 39,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.401804,
+      "q3": 2.176562,
+      "tv": 1.521761
+     },
+     "dai": {
+      "q1": 2.107273,
+      "q3": 2.637339,
+      "tv": 2.415937
+     },
+     "n_box": 26,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.937608,
+      "q3": 5.180961,
+      "tv": 4.269558
+     },
+     "dai": {
+      "q1": 4.8722,
+      "q3": 16.88899,
+      "tv": 10.770655
+     },
+     "n_box": 32,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 2.053046,
+      "q3": 5.390556,
+      "tv": 3.058133
+     },
+     "dai": {
+      "q1": 4.083483,
+      "q3": 16.317133,
+      "tv": 5.053068
+     },
+     "n_box": 82,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 6.406874,
+      "q3": 6.406874,
+      "tv": 6.406874
+     },
+     "dai": {
+      "q1": 16.686746,
+      "q3": 16.686746,
+      "tv": 16.686746
+     },
+     "n_box": 15,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.196383,
+      "q3": 1.282133,
+      "tv": 1.25775
+     },
+     "dai": {
+      "q1": 37.207173,
+      "q3": 49.198131,
+      "tv": 46.748513
+     },
+     "n_box": 143,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 7.844721,
+      "q3": 10.697375,
+      "tv": 9.636215
+     },
+     "dai": {
+      "q1": 20.005502,
+      "q3": 24.355879,
+      "tv": 22.445095
+     },
+     "n_box": 61,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.920959,
+      "q3": 3.922523,
+      "tv": 3.441162
+     },
+     "dai": {
+      "q1": 11.06175,
+      "q3": 13.797841,
+      "tv": 11.748991
+     },
+     "n_box": 198,
+     "n_nhom": 14,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.58728,
+      "q3": 3.667058,
+      "tv": 3.127169
+     },
+     "dai": {
+      "q1": 4.569905,
+      "q3": 5.389892,
+      "tv": 4.979898
+     },
+     "n_box": 39,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.147144,
+      "q3": 3.934539,
+      "tv": 3.490735
+     },
+     "dai": {
+      "q1": 4.437119,
+      "q3": 4.740898,
+      "tv": 4.531455
+     },
+     "n_box": 47,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.201438,
+      "n_cap_box": 4,
+      "n_nhom": 1,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 10,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.016037,
+      "n_cap_box": 17,
+      "n_nhom": 1,
+      "ti_le_cham": 0.705882
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.13346,
+      "n_cap_box": 20,
+      "n_nhom": 1,
+      "ti_le_cham": 0.85
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.106715,
+      "n_cap_box": 60,
+      "n_nhom": 4,
+      "ti_le_cham": 0.816667
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 3,
+     "bent strand|broken strand": 0,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 1,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 7,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 0,
+     "broken strand|spaced strand": 1,
+     "broken strand|welded strand": 1,
+     "crushed|crushed": 6,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 2,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 8,
+     "deposit|long scratch": 0,
+     "deposit|spaced strand": 0,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 4,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 16,
+     "spaced strand|welded strand": 4,
+     "welded strand|welded strand": 4
+    }
+   },
+   "M4": {
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 2,
+     "ktc95": [
+      0.34238,
+      1.0
+     ],
+     "n_nhom": 2,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.489891
+     ],
+     "n_nhom": 4,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 4,
+     "ktc95": [
+      0.510109,
+      1.0
+     ],
+     "n_nhom": 4,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.35433
+     ],
+     "n_nhom": 7,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 39
+  },
+  "fold_1": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.781844,
+      "q3": 2.93061,
+      "tv": 1.839687
+     },
+     "dai": {
+      "q1": 9.658098,
+      "q3": 11.370873,
+      "tv": 9.843938
+     },
+     "n_box": 16,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.760228,
+      "q3": 3.068542,
+      "tv": 2.414385
+     },
+     "dai": {
+      "q1": 1.981063,
+      "q3": 3.386822,
+      "tv": 2.683943
+     },
+     "n_box": 14,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.522788,
+      "q3": 1.775523,
+      "tv": 1.687589
+     },
+     "dai": {
+      "q1": 12.32017,
+      "q3": 12.732109,
+      "tv": 12.669188
+     },
+     "n_box": 123,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.38633,
+      "q3": 1.530127,
+      "tv": 1.482258
+     },
+     "dai": {
+      "q1": 1.079585,
+      "q3": 4.255568,
+      "tv": 2.614598
+     },
+     "n_box": 39,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 2.403263,
+      "q3": 4.258239,
+      "tv": 3.608389
+     },
+     "dai": {
+      "q1": 3.272979,
+      "q3": 6.364093,
+      "tv": 4.386817
+     },
+     "n_box": 12,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 2.45221,
+      "q3": 3.581716,
+      "tv": 3.090565
+     },
+     "dai": {
+      "q1": 1.795765,
+      "q3": 3.056785,
+      "tv": 1.846551
+     },
+     "n_box": 58,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.625376,
+      "q3": 4.244487,
+      "tv": 3.247893
+     },
+     "dai": {
+      "q1": 4.231889,
+      "q3": 9.035823,
+      "tv": 6.183031
+     },
+     "n_box": 59,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.314678,
+      "q3": 4.339393,
+      "tv": 2.517875
+     },
+     "dai": {
+      "q1": 3.720639,
+      "q3": 8.338817,
+      "tv": 6.31413
+     },
+     "n_box": 80,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 4.282492,
+      "q3": 6.698598,
+      "tv": 5.344535
+     },
+     "dai": {
+      "q1": 19.670864,
+      "q3": 24.445687,
+      "tv": 23.569867
+     },
+     "n_box": 60,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.193112,
+      "q3": 1.658798,
+      "tv": 1.325703
+     },
+     "dai": {
+      "q1": 10.807226,
+      "q3": 19.584321,
+      "tv": 12.181947
+     },
+     "n_box": 37,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 5.069112,
+      "q3": 9.329512,
+      "tv": 7.123935
+     },
+     "dai": {
+      "q1": 18.466291,
+      "q3": 21.092262,
+      "tv": 19.376325
+     },
+     "n_box": 57,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.928631,
+      "q3": 3.599761,
+      "tv": 3.313343
+     },
+     "dai": {
+      "q1": 9.706564,
+      "q3": 11.779771,
+      "tv": 10.54486
+     },
+     "n_box": 195,
+     "n_nhom": 16,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 3.085545,
+      "q3": 3.085545,
+      "tv": 3.085545
+     },
+     "dai": {
+      "q1": 3.790825,
+      "q3": 3.790825,
+      "tv": 3.790825
+     },
+     "n_box": 19,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 4.451658,
+      "q3": 4.451658,
+      "tv": 4.451658
+     },
+     "dai": {
+      "q1": 4.55554,
+      "q3": 4.55554,
+      "tv": 4.55554
+     },
+     "n_box": 5,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.62335,
+      "q3": 2.921496,
+      "tv": 2.772423
+     },
+     "dai": {
+      "q1": 3.709807,
+      "q3": 4.232391,
+      "tv": 3.971099
+     },
+     "n_box": 29,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 63,
+      "n_nhom": 3,
+      "ti_le_cham": 0.460317
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 10,
+      "n_nhom": 1,
+      "ti_le_cham": 0.1
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.173357,
+      "n_cap_box": 33,
+      "n_nhom": 3,
+      "ti_le_cham": 0.727273
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 3,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 0,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 1,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 6,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 0,
+     "broken strand|spaced strand": 3,
+     "broken strand|welded strand": 0,
+     "crushed|crushed": 6,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 1,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 8,
+     "deposit|long scratch": 0,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 5,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 17,
+     "spaced strand|welded strand": 3,
+     "welded strand|welded strand": 3
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 3,
+     "ktc95": [
+      0.438503,
+      1.0
+     ],
+     "n_nhom": 3,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 5,
+     "ktc95": [
+      0.565518,
+      1.0
+     ],
+     "n_nhom": 5,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.390334
+     ],
+     "n_nhom": 6,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 3,
+     "ktc95": [
+      0.438503,
+      1.0
+     ],
+     "n_nhom": 3,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 38
+  },
+  "fold_2": {
+   "M2": {
+    "bent strand|light": {
+     "cao": {
+      "q1": 2.875566,
+      "q3": 3.667638,
+      "tv": 2.989423
+     },
+     "dai": {
+      "q1": 10.594994,
+      "q3": 14.47799,
+      "tv": 11.036364
+     },
+     "n_box": 46,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.134389,
+      "q3": 1.528649,
+      "tv": 1.331519
+     },
+     "dai": {
+      "q1": 1.051395,
+      "q3": 1.548939,
+      "tv": 1.300167
+     },
+     "n_box": 33,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.572981,
+      "q3": 2.132266,
+      "tv": 1.852623
+     },
+     "dai": {
+      "q1": 13.176079,
+      "q3": 13.762844,
+      "tv": 13.469462
+     },
+     "n_box": 30,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.402939,
+      "q3": 1.673331,
+      "tv": 1.538135
+     },
+     "dai": {
+      "q1": 1.532904,
+      "q3": 2.623212,
+      "tv": 2.078058
+     },
+     "n_box": 24,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.665225,
+      "q3": 2.964983,
+      "tv": 2.033289
+     },
+     "dai": {
+      "q1": 1.950771,
+      "q3": 21.348509,
+      "tv": 4.992646
+     },
+     "n_box": 97,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 3.157148,
+      "q3": 4.173166,
+      "tv": 3.372343
+     },
+     "dai": {
+      "q1": 5.158586,
+      "q3": 9.53885,
+      "tv": 6.707583
+     },
+     "n_box": 91,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 2.542613,
+      "q3": 5.849673,
+      "tv": 3.07591
+     },
+     "dai": {
+      "q1": 4.519643,
+      "q3": 12.496298,
+      "tv": 6.092206
+     },
+     "n_box": 64,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 4.70859,
+      "q3": 6.254774,
+      "tv": 5.481682
+     },
+     "dai": {
+      "q1": 22.560378,
+      "q3": 23.450484,
+      "tv": 23.005431
+     },
+     "n_box": 32,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 2.30791,
+      "q3": 3.288327,
+      "tv": 2.657187
+     },
+     "dai": {
+      "q1": 19.8263,
+      "q3": 21.232457,
+      "tv": 20.73738
+     },
+     "n_box": 62,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 7.260512,
+      "q3": 9.605236,
+      "tv": 9.288679
+     },
+     "dai": {
+      "q1": 17.766151,
+      "q3": 23.667964,
+      "tv": 22.852039
+     },
+     "n_box": 157,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 3.151215,
+      "q3": 4.926362,
+      "tv": 3.591042
+     },
+     "dai": {
+      "q1": 9.368174,
+      "q3": 16.467422,
+      "tv": 11.251623
+     },
+     "n_box": 139,
+     "n_nhom": 13,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.904025,
+      "q3": 2.904025,
+      "tv": 2.904025
+     },
+     "dai": {
+      "q1": 4.370793,
+      "q3": 4.370793,
+      "tv": 4.370793
+     },
+     "n_box": 13,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 2.911867,
+      "q3": 3.291574,
+      "tv": 3.10172
+     },
+     "dai": {
+      "q1": 4.57035,
+      "q3": 4.610747,
+      "tv": 4.590548
+     },
+     "n_box": 22,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.345067,
+      "q3": 2.345067,
+      "tv": 2.345067
+     },
+     "dai": {
+      "q1": 4.169423,
+      "q3": 4.169423,
+      "tv": 4.169423
+     },
+     "n_box": 5,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "broken strand|spaced strand": {
+      "iou_tv": 0.006037,
+      "n_cap_box": 42,
+      "n_nhom": 3,
+      "ti_le_cham": 0.619048
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 13,
+      "n_nhom": 1,
+      "ti_le_cham": 0.076923
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.025229,
+      "n_cap_box": 33,
+      "n_nhom": 3,
+      "ti_le_cham": 0.666667
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 3,
+     "bent strand|broken strand": 0,
+     "bent strand|crushed": 0,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 0,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 6,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 0,
+     "broken strand|spaced strand": 4,
+     "broken strand|welded strand": 1,
+     "crushed|crushed": 5,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 0,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 8,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 0,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 5,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 16,
+     "spaced strand|welded strand": 3,
+     "welded strand|welded strand": 3
+    }
+   },
+   "M4": {
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 6,
+     "ktc95": [
+      0.609666,
+      1.0
+     ],
+     "n_nhom": 6,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 2,
+     "ktc95": [
+      0.34238,
+      1.0
+     ],
+     "n_nhom": 2,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.489891
+     ],
+     "n_nhom": 4,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 38
+  },
+  "fold_3": {
+   "M2": {
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.673503,
+      "q3": 2.855453,
+      "tv": 2.149854
+     },
+     "dai": {
+      "q1": 4.927718,
+      "q3": 8.940703,
+      "tv": 5.080423
+     },
+     "n_box": 38,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.802225,
+      "q3": 1.802225,
+      "tv": 1.802225
+     },
+     "dai": {
+      "q1": 1.667152,
+      "q3": 1.667152,
+      "tv": 1.667152
+     },
+     "n_box": 18,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.351787,
+      "q3": 1.848027,
+      "tv": 1.678793
+     },
+     "dai": {
+      "q1": 12.0892,
+      "q3": 14.464576,
+      "tv": 13.422824
+     },
+     "n_box": 63,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.416041,
+      "q3": 1.899466,
+      "tv": 1.657754
+     },
+     "dai": {
+      "q1": 1.820355,
+      "q3": 1.866405,
+      "tv": 1.84338
+     },
+     "n_box": 22,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.249967,
+      "q3": 3.249967,
+      "tv": 3.249967
+     },
+     "dai": {
+      "q1": 2.340281,
+      "q3": 2.340281,
+      "tv": 2.340281
+     },
+     "n_box": 20,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 3.638652,
+      "q3": 4.375469,
+      "tv": 3.655413
+     },
+     "dai": {
+      "q1": 1.231975,
+      "q3": 3.414982,
+      "tv": 1.453637
+     },
+     "n_box": 66,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.722828,
+      "q3": 2.722828,
+      "tv": 2.722828
+     },
+     "dai": {
+      "q1": 4.001023,
+      "q3": 4.001023,
+      "tv": 4.001023
+     },
+     "n_box": 17,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 2.000073,
+      "q3": 3.058358,
+      "tv": 2.470781
+     },
+     "dai": {
+      "q1": 3.567596,
+      "q3": 6.852679,
+      "tv": 5.404512
+     },
+     "n_box": 89,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.548765,
+      "q3": 3.548765,
+      "tv": 3.548765
+     },
+     "dai": {
+      "q1": 24.453174,
+      "q3": 24.453174,
+      "tv": 24.453174
+     },
+     "n_box": 14,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 2.522993,
+      "q3": 5.260454,
+      "tv": 4.509507
+     },
+     "dai": {
+      "q1": 15.155803,
+      "q3": 25.673839,
+      "tv": 15.395069
+     },
+     "n_box": 71,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 4.488747,
+      "q3": 6.385742,
+      "tv": 5.306243
+     },
+     "dai": {
+      "q1": 14.360117,
+      "q3": 19.795742,
+      "tv": 14.431251
+     },
+     "n_box": 25,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.940156,
+      "q3": 4.812298,
+      "tv": 3.411137
+     },
+     "dai": {
+      "q1": 8.321079,
+      "q3": 15.06601,
+      "tv": 11.566459
+     },
+     "n_box": 240,
+     "n_nhom": 16,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.934694,
+      "q3": 3.200311,
+      "tv": 3.067503
+     },
+     "dai": {
+      "q1": 4.837066,
+      "q3": 4.843025,
+      "tv": 4.840045
+     },
+     "n_box": 27,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.697703,
+      "q3": 3.697703,
+      "tv": 3.697703
+     },
+     "dai": {
+      "q1": 3.867462,
+      "q3": 3.867462,
+      "tv": 3.867462
+     },
+     "n_box": 19,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.124051,
+      "n_cap_box": 22,
+      "n_nhom": 1,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 43,
+      "n_nhom": 2,
+      "ti_le_cham": 0.255814
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 10,
+      "n_nhom": 1,
+      "ti_le_cham": 0.3
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 20,
+      "n_nhom": 2,
+      "ti_le_cham": 0.25
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.180962,
+      "n_cap_box": 24,
+      "n_nhom": 2,
+      "ti_le_cham": 0.75
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 3,
+     "bent strand|broken strand": 0,
+     "bent strand|crushed": 0,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 1,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 6,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 0,
+     "broken strand|spaced strand": 2,
+     "broken strand|welded strand": 1,
+     "crushed|crushed": 6,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 2,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 7,
+     "deposit|long scratch": 0,
+     "deposit|spaced strand": 0,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 5,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 16,
+     "spaced strand|welded strand": 2,
+     "welded strand|welded strand": 3
+    }
+   },
+   "M4": {
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.390334
+     ],
+     "n_nhom": 6,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 39
+  },
+  "fold_4": {
+   "M2": {
+    "bent strand|light": {
+     "cao": {
+      "q1": 2.530657,
+      "q3": 3.149361,
+      "tv": 3.033162
+     },
+     "dai": {
+      "q1": 6.701938,
+      "q3": 8.974853,
+      "tv": 7.642761
+     },
+     "n_box": 30,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.435886,
+      "q3": 1.435886,
+      "tv": 1.435886
+     },
+     "dai": {
+      "q1": 1.187406,
+      "q3": 1.187406,
+      "tv": 1.187406
+     },
+     "n_box": 14,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 2.469279,
+      "q3": 3.476982,
+      "tv": 2.990355
+     },
+     "dai": {
+      "q1": 14.302131,
+      "q3": 19.618711,
+      "tv": 19.088878
+     },
+     "n_box": 99,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.791736,
+      "q3": 1.861799,
+      "tv": 1.852732
+     },
+     "dai": {
+      "q1": 1.271533,
+      "q3": 1.934046,
+      "tv": 1.482808
+     },
+     "n_box": 26,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 4.063203,
+      "q3": 4.063203,
+      "tv": 4.063203
+     },
+     "dai": {
+      "q1": 3.716218,
+      "q3": 3.716218,
+      "tv": 3.716218
+     },
+     "n_box": 12,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.730615,
+      "q3": 2.523977,
+      "tv": 2.111624
+     },
+     "dai": {
+      "q1": 2.031468,
+      "q3": 3.830422,
+      "tv": 2.882541
+     },
+     "n_box": 69,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.995124,
+      "q3": 4.985291,
+      "tv": 3.990207
+     },
+     "dai": {
+      "q1": 7.40575,
+      "q3": 16.00583,
+      "tv": 11.70579
+     },
+     "n_box": 9,
+     "n_nhom": 2,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.664314,
+      "q3": 2.41137,
+      "tv": 2.23239
+     },
+     "dai": {
+      "q1": 3.256641,
+      "q3": 8.301736,
+      "tv": 4.26328
+     },
+     "n_box": 87,
+     "n_nhom": 8,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 2.169691,
+      "q3": 4.829483,
+      "tv": 4.406079
+     },
+     "dai": {
+      "q1": 5.387192,
+      "q3": 12.747612,
+      "tv": 8.231529
+     },
+     "n_box": 81,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 4.151386,
+      "q3": 7.851617,
+      "tv": 5.862095
+     },
+     "dai": {
+      "q1": 14.917537,
+      "q3": 19.138744,
+      "tv": 17.494895
+     },
+     "n_box": 66,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 3.017747,
+      "q3": 4.366153,
+      "tv": 3.713075
+     },
+     "dai": {
+      "q1": 9.679945,
+      "q3": 14.346152,
+      "tv": 12.803897
+     },
+     "n_box": 171,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 3.924143,
+      "q3": 3.924143,
+      "tv": 3.924143
+     },
+     "dai": {
+      "q1": 4.607607,
+      "q3": 4.607607,
+      "tv": 4.607607
+     },
+     "n_box": 17,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.033197,
+      "q3": 2.289774,
+      "tv": 2.040731
+     },
+     "dai": {
+      "q1": 3.762864,
+      "q3": 4.887559,
+      "tv": 3.828595
+     },
+     "n_box": 46,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.089146,
+      "n_cap_box": 6,
+      "n_nhom": 1,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.002374,
+      "n_cap_box": 91,
+      "n_nhom": 3,
+      "ti_le_cham": 0.527473
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 15,
+      "n_nhom": 1,
+      "ti_le_cham": 0.066667
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.044651,
+      "n_cap_box": 19,
+      "n_nhom": 1,
+      "ti_le_cham": 0.684211
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.147266,
+      "n_cap_box": 36,
+      "n_nhom": 3,
+      "ti_le_cham": 0.833333
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 3,
+     "bent strand|broken strand": 0,
+     "bent strand|crushed": 0,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 1,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 6,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 3,
+     "broken strand|welded strand": 1,
+     "crushed|crushed": 6,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 1,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 8,
+     "deposit|long scratch": 0,
+     "deposit|spaced strand": 0,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 5,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 16,
+     "spaced strand|welded strand": 3,
+     "welded strand|welded strand": 4
+    }
+   },
+   "M4": {
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.561497
+     ],
+     "n_nhom": 3,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 2,
+     "ktc95": [
+      0.34238,
+      1.0
+     ],
+     "n_nhom": 2,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.022417,
+      0.470888
+     ],
+     "n_nhom": 8,
+     "ti_le": 0.125,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.434482
+     ],
+     "n_nhom": 5,
+     "ti_le": 0.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 39
+  },
+  "tat_ca": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.784491,
+      "q3": 3.413305,
+      "tv": 2.761709
+     },
+     "dai": {
+      "q1": 6.200188,
+      "q3": 11.918673,
+      "tv": 9.843938
+     },
+     "n_box": 147,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.227247,
+      "q3": 1.725779,
+      "tv": 1.320363
+     },
+     "dai": {
+      "q1": 1.278183,
+      "q3": 1.797711,
+      "tv": 1.709074
+     },
+     "n_box": 102,
+     "n_nhom": 9,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.55254,
+      "q3": 2.097282,
+      "tv": 1.863456
+     },
+     "dai": {
+      "q1": 11.363364,
+      "q3": 14.938337,
+      "tv": 12.882697
+     },
+     "n_box": 359,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.417738,
+      "q3": 1.819578,
+      "tv": 1.607142
+     },
+     "dai": {
+      "q1": 1.16114,
+      "q3": 2.581055,
+      "tv": 1.71534
+     },
+     "n_box": 119,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.429178,
+      "q3": 3.967642,
+      "tv": 3.853333
+     },
+     "dai": {
+      "q1": 2.731126,
+      "q3": 4.051517,
+      "tv": 3.587361
+     },
+     "n_box": 83,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.652876,
+      "q3": 3.675824,
+      "tv": 2.673118
+     },
+     "dai": {
+      "q1": 1.746467,
+      "q3": 3.870276,
+      "tv": 2.415937
+     },
+     "n_box": 316,
+     "n_nhom": 24,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.725626,
+      "q3": 4.877355,
+      "tv": 3.372343
+     },
+     "dai": {
+      "q1": 4.316097,
+      "q3": 10.469261,
+      "tv": 6.318074
+     },
+     "n_box": 208,
+     "n_nhom": 18,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.744823,
+      "q3": 3.889833,
+      "tv": 2.505426
+     },
+     "dai": {
+      "q1": 3.809442,
+      "q3": 12.617719,
+      "tv": 5.437617
+     },
+     "n_box": 402,
+     "n_nhom": 32,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.742131,
+      "q3": 6.71737,
+      "tv": 5.344535
+     },
+     "dai": {
+      "q1": 19.401036,
+      "q3": 24.174355,
+      "tv": 23.569867
+     },
+     "n_box": 121,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.320906,
+      "q3": 4.431936,
+      "tv": 2.306595
+     },
+     "dai": {
+      "q1": 12.606196,
+      "q3": 25.746987,
+      "tv": 18.940818
+     },
+     "n_box": 394,
+     "n_nhom": 20,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 5.080226,
+      "q3": 9.511276,
+      "tv": 8.117901
+     },
+     "dai": {
+      "q1": 14.996736,
+      "q3": 23.10084,
+      "tv": 20.10917
+     },
+     "n_box": 366,
+     "n_nhom": 22,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.920959,
+      "q3": 4.130439,
+      "tv": 3.43794
+     },
+     "dai": {
+      "q1": 9.400498,
+      "q3": 14.056726,
+      "tv": 11.37068
+     },
+     "n_box": 943,
+     "n_nhom": 74,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.852955,
+      "q3": 3.628631,
+      "tv": 3.085545
+     },
+     "dai": {
+      "q1": 4.265352,
+      "q3": 4.840045,
+      "tv": 4.607607
+     },
+     "n_box": 115,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.14249,
+      "q3": 4.038023,
+      "tv": 3.490735
+     },
+     "dai": {
+      "q1": 4.437119,
+      "q3": 4.593242,
+      "tv": 4.550152
+     },
+     "n_box": 93,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.116815,
+      "q3": 2.522681,
+      "tv": 2.409672
+     },
+     "dai": {
+      "q1": 3.729998,
+      "q3": 4.412618,
+      "tv": 3.999009
+     },
+     "n_box": 80,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.120663,
+      "n_cap_box": 32,
+      "n_nhom": 3,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 249,
+      "n_nhom": 12,
+      "ti_le_cham": 0.457831
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 55,
+      "n_nhom": 4,
+      "ti_le_cham": 0.309091
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.002058,
+      "n_cap_box": 69,
+      "n_nhom": 5,
+      "ti_le_cham": 0.521739
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.106715,
+      "n_cap_box": 186,
+      "n_nhom": 15,
+      "ti_le_cham": 0.768817
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 15,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 4,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 31,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 13,
+     "broken strand|welded strand": 4,
+     "crushed|crushed": 29,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 6,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 39,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 24,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 81,
+     "spaced strand|welded strand": 15,
+     "welded strand|welded strand": 17
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.203883
+     ],
+     "n_nhom": 15,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 7,
+     "ktc95": [
+      0.64567,
+      1.0
+     ],
+     "n_nhom": 7,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.137976
+     ],
+     "n_nhom": 24,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 18,
+     "ktc95": [
+      0.824121,
+      1.0
+     ],
+     "n_nhom": 18,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.005538,
+      0.157443
+     ],
+     "n_nhom": 32,
+     "ti_le": 0.03125,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 7,
+     "ktc95": [
+      0.64567,
+      1.0
+     ],
+     "n_nhom": 7,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.161125
+     ],
+     "n_nhom": 20,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 193
+  },
+  "train_0": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.981035,
+      "q3": 3.339432,
+      "tv": 2.875566
+     },
+     "dai": {
+      "q1": 7.172349,
+      "q3": 11.477519,
+      "tv": 9.998781
+     },
+     "n_box": 130,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.188524,
+      "q3": 1.783113,
+      "tv": 1.580833
+     },
+     "dai": {
+      "q1": 1.2101,
+      "q3": 1.765071,
+      "tv": 1.472668
+     },
+     "n_box": 79,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.51839,
+      "q3": 2.214585,
+      "tv": 1.863456
+     },
+     "dai": {
+      "q1": 12.32017,
+      "q3": 14.781277,
+      "tv": 12.882697
+     },
+     "n_box": 315,
+     "n_nhom": 11,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.367739,
+      "q3": 1.830629,
+      "tv": 1.630167
+     },
+     "dai": {
+      "q1": 1.127512,
+      "q3": 2.776825,
+      "tv": 1.797331
+     },
+     "n_box": 111,
+     "n_nhom": 11,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.249967,
+      "q3": 4.063203,
+      "tv": 3.608389
+     },
+     "dai": {
+      "q1": 2.340281,
+      "q3": 4.386817,
+      "tv": 3.716218
+     },
+     "n_box": 44,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.95762,
+      "q3": 3.675824,
+      "tv": 2.893621
+     },
+     "dai": {
+      "q1": 1.741363,
+      "q3": 4.208992,
+      "tv": 2.457005
+     },
+     "n_box": 290,
+     "n_nhom": 20,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.725626,
+      "q3": 4.389774,
+      "tv": 3.307261
+     },
+     "dai": {
+      "q1": 4.24773,
+      "q3": 10.057294,
+      "tv": 6.318074
+     },
+     "n_box": 176,
+     "n_nhom": 14,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.863871,
+      "q3": 3.173252,
+      "tv": 2.397476
+     },
+     "dai": {
+      "q1": 3.522725,
+      "q3": 8.849724,
+      "tv": 5.822165
+     },
+     "n_box": 320,
+     "n_nhom": 25,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.645448,
+      "q3": 6.607034,
+      "tv": 4.640016
+     },
+     "dai": {
+      "q1": 22.478961,
+      "q3": 24.313765,
+      "tv": 23.732702
+     },
+     "n_box": 106,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 2.113916,
+      "q3": 4.509507,
+      "tv": 2.522993
+     },
+     "dai": {
+      "q1": 12.181947,
+      "q3": 22.640894,
+      "tv": 15.395069
+     },
+     "n_box": 251,
+     "n_nhom": 17,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 4.968739,
+      "q3": 9.448542,
+      "tv": 7.381294
+     },
+     "dai": {
+      "q1": 14.80484,
+      "q3": 23.013773,
+      "tv": 19.376325
+     },
+     "n_box": 305,
+     "n_nhom": 18,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.932192,
+      "q3": 4.202326,
+      "tv": 3.43794
+     },
+     "dai": {
+      "q1": 9.247224,
+      "q3": 14.182422,
+      "tv": 11.211213
+     },
+     "n_box": 745,
+     "n_nhom": 60,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.904025,
+      "q3": 3.33312,
+      "tv": 3.085545
+     },
+     "dai": {
+      "q1": 4.370793,
+      "q3": 4.834086,
+      "tv": 4.607607
+     },
+     "n_box": 76,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.291574,
+      "q3": 3.886192,
+      "tv": 3.589566
+     },
+     "dai": {
+      "q1": 4.379479,
+      "q3": 4.574391,
+      "tv": 4.552846
+     },
+     "n_box": 46,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.116815,
+      "q3": 2.522681,
+      "tv": 2.409672
+     },
+     "dai": {
+      "q1": 3.729998,
+      "q3": 4.412618,
+      "tv": 3.999009
+     },
+     "n_box": 80,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.117935,
+      "n_cap_box": 28,
+      "n_nhom": 2,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 239,
+      "n_nhom": 11,
+      "ti_le_cham": 0.476987
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 38,
+      "n_nhom": 3,
+      "ti_le_cham": 0.131579
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 49,
+      "n_nhom": 4,
+      "ti_le_cham": 0.387755
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.103513,
+      "n_cap_box": 126,
+      "n_nhom": 11,
+      "ti_le_cham": 0.746032
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 12,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 0,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 3,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 24,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 12,
+     "broken strand|welded strand": 3,
+     "crushed|crushed": 23,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 4,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 31,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 20,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 65,
+     "spaced strand|welded strand": 11,
+     "welded strand|welded strand": 13
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.242494
+     ],
+     "n_nhom": 12,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 5,
+     "ktc95": [
+      0.565518,
+      1.0
+     ],
+     "n_nhom": 5,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.161125
+     ],
+     "n_nhom": 20,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 14,
+     "ktc95": [
+      0.784689,
+      1.0
+     ],
+     "n_nhom": 14,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.007096,
+      0.195441
+     ],
+     "n_nhom": 25,
+     "ti_le": 0.04,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 6,
+     "ktc95": [
+      0.609666,
+      1.0
+     ],
+     "n_nhom": 6,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.184318
+     ],
+     "n_nhom": 17,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 154
+  },
+  "train_1": {
+   "M2": {
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.953438,
+      "q3": 3.339432,
+      "tv": 2.875566
+     },
+     "dai": {
+      "q1": 5.590942,
+      "q3": 11.477519,
+      "tv": 8.898192
+     },
+     "n_box": 131,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.269209,
+      "q3": 1.580833,
+      "tv": 1.320363
+     },
+     "dai": {
+      "q1": 1.427279,
+      "q3": 1.777398,
+      "tv": 1.709074
+     },
+     "n_box": 88,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.56514,
+      "q3": 2.235955,
+      "tv": 1.93311
+     },
+     "dai": {
+      "q1": 10.445528,
+      "q3": 15.832246,
+      "tv": 13.739526
+     },
+     "n_box": 236,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.505024,
+      "q3": 1.857265,
+      "tv": 1.769633
+     },
+     "dai": {
+      "q1": 1.377171,
+      "q3": 2.013393,
+      "tv": 1.71534
+     },
+     "n_box": 80,
+     "n_nhom": 8,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.702492,
+      "q3": 3.919861,
+      "tv": 3.862707
+     },
+     "dai": {
+      "q1": 2.926549,
+      "q3": 3.619575,
+      "tv": 3.354666
+     },
+     "n_box": 71,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.640527,
+      "q3": 3.696236,
+      "tv": 2.523977
+     },
+     "dai": {
+      "q1": 1.721713,
+      "q3": 3.910131,
+      "tv": 2.555035
+     },
+     "n_box": 258,
+     "n_nhom": 19,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.734018,
+      "q3": 5.054359,
+      "tv": 3.378056
+     },
+     "dai": {
+      "q1": 4.378627,
+      "q3": 10.493087,
+      "tv": 6.453118
+     },
+     "n_box": 149,
+     "n_nhom": 13,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.963531,
+      "q3": 3.148917,
+      "tv": 2.505426
+     },
+     "dai": {
+      "q1": 3.94497,
+      "q3": 14.488457,
+      "tv": 4.786355
+     },
+     "n_box": 322,
+     "n_nhom": 26,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.838814,
+      "q3": 6.562122,
+      "tv": 5.171186
+     },
+     "dai": {
+      "q1": 20.758181,
+      "q3": 24.034946,
+      "tv": 23.005431
+     },
+     "n_box": 61,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 2.113916,
+      "q3": 4.509507,
+      "tv": 2.522993
+     },
+     "dai": {
+      "q1": 13.759478,
+      "q3": 25.673839,
+      "tv": 20.711782
+     },
+     "n_box": 357,
+     "n_nhom": 17,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 5.126962,
+      "q3": 9.511276,
+      "tv": 8.117901
+     },
+     "dai": {
+      "q1": 14.495216,
+      "q3": 23.10084,
+      "tv": 21.229599
+     },
+     "n_box": 309,
+     "n_nhom": 18,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.920959,
+      "q3": 4.251548,
+      "tv": 3.55048
+     },
+     "dai": {
+      "q1": 9.392484,
+      "q3": 14.81656,
+      "tv": 11.617024
+     },
+     "n_box": 748,
+     "n_nhom": 58,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.827421,
+      "q3": 3.776387,
+      "tv": 3.118572
+     },
+     "dai": {
+      "q1": 4.429996,
+      "q3": 4.843025,
+      "tv": 4.720847
+     },
+     "n_box": 96,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 2.973021,
+      "q3": 3.645961,
+      "tv": 3.486081
+     },
+     "dai": {
+      "q1": 4.389951,
+      "q3": 4.610747,
+      "tv": 4.540804
+     },
+     "n_box": 88,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.036964,
+      "q3": 2.393504,
+      "tv": 2.192899
+     },
+     "dai": {
+      "q1": 3.795729,
+      "q3": 4.613698,
+      "tv": 3.999009
+     },
+     "n_box": 51,
+     "n_nhom": 4,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.120663,
+      "n_cap_box": 32,
+      "n_nhom": 3,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 186,
+      "n_nhom": 9,
+      "ti_le_cham": 0.456989
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 55,
+      "n_nhom": 4,
+      "ti_le_cham": 0.309091
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.027065,
+      "n_cap_box": 59,
+      "n_nhom": 4,
+      "ti_le_cham": 0.59322
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.092936,
+      "n_cap_box": 153,
+      "n_nhom": 12,
+      "ti_le_cham": 0.777778
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 12,
+     "bent strand|broken strand": 0,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 3,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 25,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 10,
+     "broken strand|welded strand": 4,
+     "crushed|crushed": 23,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 5,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 31,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 0,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 19,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 64,
+     "spaced strand|welded strand": 12,
+     "welded strand|welded strand": 14
+    }
+   },
+   "M4": {
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.242494
+     ],
+     "n_nhom": 12,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 4,
+     "ktc95": [
+      0.510109,
+      1.0
+     ],
+     "n_nhom": 4,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.168179
+     ],
+     "n_nhom": 19,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 13,
+     "ktc95": [
+      0.771905,
+      1.0
+     ],
+     "n_nhom": 13,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.006822,
+      0.188928
+     ],
+     "n_nhom": 26,
+     "ti_le": 0.038462,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 4,
+     "ktc95": [
+      0.510109,
+      1.0
+     ],
+     "n_nhom": 4,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.184318
+     ],
+     "n_nhom": 17,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 155
+  },
+  "train_2": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.727973,
+      "q3": 3.339432,
+      "tv": 2.089003
+     },
+     "dai": {
+      "q1": 5.590942,
+      "q3": 10.930455,
+      "tv": 8.557509
+     },
+     "n_box": 101,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.269209,
+      "q3": 1.619055,
+      "tv": 1.320363
+     },
+     "dai": {
+      "q1": 1.472668,
+      "q3": 2.158014,
+      "tv": 1.709074
+     },
+     "n_box": 69,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.57774,
+      "q3": 2.017261,
+      "tv": 1.863456
+     },
+     "dai": {
+      "q1": 10.755576,
+      "q3": 15.506328,
+      "tv": 12.79503
+     },
+     "n_box": 329,
+     "n_nhom": 13,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.474997,
+      "q3": 1.822234,
+      "tv": 1.607142
+     },
+     "dai": {
+      "q1": 1.266777,
+      "q3": 2.261321,
+      "tv": 1.71534
+     },
+     "n_box": 95,
+     "n_nhom": 10,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.429178,
+      "q3": 3.967642,
+      "tv": 3.853333
+     },
+     "dai": {
+      "q1": 2.731126,
+      "q3": 4.051517,
+      "tv": 3.587361
+     },
+     "n_box": 83,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.673222,
+      "q3": 3.757088,
+      "tv": 2.822258
+     },
+     "dai": {
+      "q1": 1.697169,
+      "q3": 3.235884,
+      "tv": 2.276839
+     },
+     "n_box": 219,
+     "n_nhom": 19,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.623298,
+      "q3": 5.031394,
+      "tv": 3.366325
+     },
+     "dai": {
+      "q1": 4.174173,
+      "q3": 14.566863,
+      "tv": 5.609878
+     },
+     "n_box": 117,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.379187,
+      "q3": 3.419153,
+      "tv": 2.392413
+     },
+     "dai": {
+      "q1": 3.462287,
+      "q3": 10.915854,
+      "tv": 5.053068
+     },
+     "n_box": 338,
+     "n_nhom": 27,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.548765,
+      "q3": 6.406874,
+      "tv": 5.344535
+     },
+     "dai": {
+      "q1": 16.686746,
+      "q3": 24.453174,
+      "tv": 23.569867
+     },
+     "n_box": 89,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.294324,
+      "q3": 4.589501,
+      "tv": 2.205153
+     },
+     "dai": {
+      "q1": 11.494587,
+      "q3": 26.221497,
+      "tv": 15.275436
+     },
+     "n_box": 332,
+     "n_nhom": 16,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 4.992877,
+      "q3": 9.321498,
+      "tv": 7.297347
+     },
+     "dai": {
+      "q1": 15.30636,
+      "q3": 22.445095,
+      "tv": 19.313185
+     },
+     "n_box": 209,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.914954,
+      "q3": 4.089661,
+      "tv": 3.428536
+     },
+     "dai": {
+      "q1": 9.465411,
+      "q3": 13.827139,
+      "tv": 11.420393
+     },
+     "n_box": 804,
+     "n_nhom": 61,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.872801,
+      "q3": 3.776387,
+      "tv": 3.209332
+     },
+     "dai": {
+      "q1": 4.271835,
+      "q3": 4.843025,
+      "tv": 4.720847
+     },
+     "n_box": 102,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.490735,
+      "q3": 4.378343,
+      "tv": 3.697703
+     },
+     "dai": {
+      "q1": 4.342783,
+      "q3": 4.55554,
+      "tv": 4.531455
+     },
+     "n_box": 71,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.040731,
+      "q3": 2.538816,
+      "tv": 2.474276
+     },
+     "dai": {
+      "q1": 3.697133,
+      "q3": 4.493683,
+      "tv": 3.828595
+     },
+     "n_box": 75,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.120663,
+      "n_cap_box": 32,
+      "n_nhom": 3,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 207,
+      "n_nhom": 9,
+      "ti_le_cham": 0.425121
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 42,
+      "n_nhom": 3,
+      "ti_le_cham": 0.380952
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.002058,
+      "n_cap_box": 69,
+      "n_nhom": 5,
+      "ti_le_cham": 0.521739
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.127262,
+      "n_cap_box": 153,
+      "n_nhom": 12,
+      "ti_le_cham": 0.79085
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 12,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 4,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 25,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 9,
+     "broken strand|welded strand": 3,
+     "crushed|crushed": 24,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 6,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 31,
+     "deposit|long scratch": 0,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 19,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 65,
+     "spaced strand|welded strand": 12,
+     "welded strand|welded strand": 14
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.242494
+     ],
+     "n_nhom": 12,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 7,
+     "ktc95": [
+      0.64567,
+      1.0
+     ],
+     "n_nhom": 7,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.168179
+     ],
+     "n_nhom": 19,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 12,
+     "ktc95": [
+      0.757506,
+      1.0
+     ],
+     "n_nhom": 12,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.006568,
+      0.182835
+     ],
+     "n_nhom": 27,
+     "ti_le": 0.037037,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 5,
+     "ktc95": [
+      0.565518,
+      1.0
+     ],
+     "n_nhom": 5,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.193608
+     ],
+     "n_nhom": 16,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 155
+  },
+  "train_3": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.812089,
+      "q3": 3.454553,
+      "tv": 2.875566
+     },
+     "dai": {
+      "q1": 7.391886,
+      "q3": 11.501726,
+      "tv": 9.998781
+     },
+     "n_box": 109,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.196953,
+      "q3": 1.50836,
+      "tv": 1.315767
+     },
+     "dai": {
+      "q1": 1.255489,
+      "q3": 1.988019,
+      "tv": 1.73308
+     },
+     "n_box": 84,
+     "n_nhom": 8,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.56514,
+      "q3": 2.235955,
+      "tv": 1.890737
+     },
+     "dai": {
+      "q1": 11.357211,
+      "q3": 14.98026,
+      "tv": 12.838864
+     },
+     "n_box": 296,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.474997,
+      "q3": 1.78908,
+      "tv": 1.607142
+     },
+     "dai": {
+      "q1": 1.093885,
+      "q3": 2.972595,
+      "tv": 1.558079
+     },
+     "n_box": 97,
+     "n_nhom": 10,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.669625,
+      "q3": 4.015422,
+      "tv": 3.862707
+     },
+     "dai": {
+      "q1": 3.238318,
+      "q3": 4.219167,
+      "tv": 3.651789
+     },
+     "n_box": 63,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.521761,
+      "q3": 3.33614,
+      "tv": 2.111624
+     },
+     "dai": {
+      "q1": 1.845703,
+      "q3": 3.910131,
+      "tv": 2.555035
+     },
+     "n_box": 250,
+     "n_nhom": 19,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.734018,
+      "q3": 5.023739,
+      "tv": 3.378056
+     },
+     "dai": {
+      "q1": 4.378627,
+      "q3": 10.493087,
+      "tv": 6.453118
+     },
+     "n_box": 191,
+     "n_nhom": 17,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.506726,
+      "q3": 4.339393,
+      "tv": 2.505426
+     },
+     "dai": {
+      "q1": 3.948139,
+      "q3": 12.860562,
+      "tv": 5.437617
+     },
+     "n_box": 313,
+     "n_nhom": 26,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 4.287757,
+      "q3": 6.872618,
+      "tv": 5.875705
+     },
+     "dai": {
+      "q1": 18.043891,
+      "q3": 23.81412,
+      "tv": 22.842596
+     },
+     "n_box": 107,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.282133,
+      "q3": 3.634856,
+      "tv": 2.113916
+     },
+     "dai": {
+      "q1": 10.807226,
+      "q3": 25.141032,
+      "tv": 20.711782
+     },
+     "n_box": 323,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 5.09325,
+      "q3": 9.611534,
+      "tv": 9.128571
+     },
+     "dai": {
+      "q1": 16.161682,
+      "q3": 23.089788,
+      "tv": 20.778876
+     },
+     "n_box": 341,
+     "n_nhom": 19,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.920959,
+      "q3": 4.117903,
+      "tv": 3.478279
+     },
+     "dai": {
+      "q1": 9.829337,
+      "q3": 13.738903,
+      "tv": 11.309042
+     },
+     "n_box": 703,
+     "n_nhom": 58,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.904025,
+      "q3": 3.924143,
+      "tv": 3.085545
+     },
+     "dai": {
+      "q1": 4.159911,
+      "q3": 4.607607,
+      "tv": 4.370793
+     },
+     "n_box": 88,
+     "n_nhom": 5,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 2.973021,
+      "q3": 4.156441,
+      "tv": 3.486081
+     },
+     "dai": {
+      "q1": 4.536129,
+      "q3": 4.612094,
+      "tv": 4.552846
+     },
+     "n_box": 74,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.116815,
+      "q3": 2.522681,
+      "tv": 2.409672
+     },
+     "dai": {
+      "q1": 3.729998,
+      "q3": 4.412618,
+      "tv": 3.999009
+     },
+     "n_box": 80,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.110882,
+      "n_cap_box": 10,
+      "n_nhom": 2,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.00014,
+      "n_cap_box": 206,
+      "n_nhom": 10,
+      "ti_le_cham": 0.5
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 45,
+      "n_nhom": 3,
+      "ti_le_cham": 0.311111
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.043786,
+      "n_cap_box": 49,
+      "n_nhom": 3,
+      "ti_le_cham": 0.632653
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.083346,
+      "n_cap_box": 162,
+      "n_nhom": 13,
+      "ti_le_cham": 0.771605
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 12,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 3,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 25,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 1,
+     "broken strand|spaced strand": 11,
+     "broken strand|welded strand": 3,
+     "crushed|crushed": 23,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 4,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 32,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 19,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 65,
+     "spaced strand|welded strand": 13,
+     "welded strand|welded strand": 14
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.242494
+     ],
+     "n_nhom": 12,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 6,
+     "ktc95": [
+      0.609666,
+      1.0
+     ],
+     "n_nhom": 6,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.168179
+     ],
+     "n_nhom": 19,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 17,
+     "ktc95": [
+      0.815682,
+      1.0
+     ],
+     "n_nhom": 17,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.006822,
+      0.188928
+     ],
+     "n_nhom": 26,
+     "ti_le": 0.038462,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 6,
+     "ktc95": [
+      0.609666,
+      1.0
+     ],
+     "n_nhom": 6,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.203883
+     ],
+     "n_nhom": 15,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 154
+  },
+  "train_4": {
+   "M2": {
+    "bent strand|important": {
+     "cao": {
+      "q1": 2.740314,
+      "q3": 2.740314,
+      "tv": 2.740314
+     },
+     "dai": {
+      "q1": 9.863892,
+      "q3": 9.863892,
+      "tv": 9.863892
+     },
+     "n_box": 16,
+     "n_nhom": 1,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "cao": {
+      "q1": 1.727973,
+      "q3": 3.676172,
+      "tv": 2.455782
+     },
+     "dai": {
+      "q1": 6.249552,
+      "q3": 12.825189,
+      "tv": 9.998781
+     },
+     "n_box": 117,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "cao": {
+      "q1": 1.196953,
+      "q3": 1.744891,
+      "tv": 1.315767
+     },
+     "dai": {
+      "q1": 1.56991,
+      "q3": 1.988019,
+      "tv": 1.73308
+     },
+     "n_box": 88,
+     "n_nhom": 8,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "broken strand|extracted": {
+     "cao": {
+      "q1": 1.485001,
+      "q3": 1.942828,
+      "tv": 1.683191
+     },
+     "dai": {
+      "q1": 11.667258,
+      "q3": 14.134757,
+      "tv": 12.838864
+     },
+     "n_box": 260,
+     "n_nhom": 12,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|partial": {
+     "cao": {
+      "q1": 1.267743,
+      "q3": 1.630167,
+      "tv": 1.49678
+     },
+     "dai": {
+      "q1": 1.194767,
+      "q3": 3.168365,
+      "tv": 1.797331
+     },
+     "n_box": 93,
+     "n_nhom": 9,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|important": {
+     "cao": {
+      "q1": 3.339572,
+      "q3": 3.867394,
+      "tv": 3.730861
+     },
+     "dai": {
+      "q1": 2.535704,
+      "q3": 4.186953,
+      "tv": 3.354666
+     },
+     "n_box": 71,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "cao": {
+      "q1": 1.640527,
+      "q3": 3.696236,
+      "tv": 2.964983
+     },
+     "dai": {
+      "q1": 1.588364,
+      "q3": 4.140715,
+      "tv": 2.276839
+     },
+     "n_box": 247,
+     "n_nhom": 19,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "cao": {
+      "q1": 2.731221,
+      "q3": 4.584587,
+      "tv": 3.372343
+     },
+     "dai": {
+      "q1": 4.357783,
+      "q3": 10.42161,
+      "tv": 6.318074
+     },
+     "n_box": 199,
+     "n_nhom": 16,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "cao": {
+      "q1": 1.790021,
+      "q3": 4.970648,
+      "tv": 2.888274
+     },
+     "dai": {
+      "q1": 4.024882,
+      "q3": 12.617719,
+      "tv": 5.957186
+     },
+     "n_box": 315,
+     "n_nhom": 24,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "cao": {
+      "q1": 3.742131,
+      "q3": 6.71737,
+      "tv": 5.344535
+     },
+     "dai": {
+      "q1": 19.401036,
+      "q3": 24.174355,
+      "tv": 23.569867
+     },
+     "n_box": 121,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "cao": {
+      "q1": 1.316109,
+      "q3": 3.634856,
+      "tv": 2.240616
+     },
+     "dai": {
+      "q1": 15.275436,
+      "q3": 26.476563,
+      "tv": 20.762978
+     },
+     "n_box": 313,
+     "n_nhom": 15,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "cao": {
+      "q1": 5.166035,
+      "q3": 9.65694,
+      "tv": 8.949566
+     },
+     "dai": {
+      "q1": 14.996736,
+      "q3": 23.979155,
+      "tv": 21.72931
+     },
+     "n_box": 300,
+     "n_nhom": 18,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|light": {
+     "cao": {
+      "q1": 2.926965,
+      "q3": 4.108489,
+      "tv": 3.428536
+     },
+     "dai": {
+      "q1": 9.373517,
+      "q3": 13.729251,
+      "tv": 11.297117
+     },
+     "n_box": 772,
+     "n_nhom": 59,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "welded strand|deep": {
+     "cao": {
+      "q1": 2.827421,
+      "q3": 3.271226,
+      "tv": 2.994785
+     },
+     "dai": {
+      "q1": 4.212632,
+      "q3": 4.843025,
+      "tv": 4.60244
+     },
+     "n_box": 98,
+     "n_nhom": 6,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|partial": {
+     "cao": {
+      "q1": 3.14249,
+      "q3": 4.038023,
+      "tv": 3.490735
+     },
+     "dai": {
+      "q1": 4.437119,
+      "q3": 4.593242,
+      "tv": 4.550152
+     },
+     "n_box": 93,
+     "n_nhom": 7,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "welded strand|superficial": {
+     "cao": {
+      "q1": 2.409672,
+      "q3": 2.772423,
+      "tv": 2.474276
+     },
+     "dai": {
+      "q1": 3.808969,
+      "q3": 4.331553,
+      "tv": 4.169423
+     },
+     "n_box": 34,
+     "n_nhom": 3,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    }
+   },
+   "M3": {
+    "iou": {
+     "bent strand|spaced strand": {
+      "iou_tv": 0.126865,
+      "n_cap_box": 26,
+      "n_nhom": 2,
+      "ti_le_cham": 1.0
+     },
+     "broken strand|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 158,
+      "n_nhom": 9,
+      "ti_le_cham": 0.417722
+     },
+     "broken strand|welded strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 40,
+      "n_nhom": 3,
+      "ti_le_cham": 0.4
+     },
+     "crushed|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 50,
+      "n_nhom": 4,
+      "ti_le_cham": 0.46
+     },
+     "deposit|spaced strand": {
+      "iou_tv": 0.0,
+      "n_cap_box": 1,
+      "n_nhom": 1,
+      "ti_le_cham": 0.0
+     },
+     "spaced strand|welded strand": {
+      "iou_tv": 0.094773,
+      "n_cap_box": 150,
+      "n_nhom": 12,
+      "ti_le_cham": 0.753333
+     }
+    },
+    "ma_tran": {
+     "bent strand|bent strand": 12,
+     "bent strand|broken strand": 1,
+     "bent strand|crushed": 2,
+     "bent strand|deposit": 0,
+     "bent strand|long scratch": 0,
+     "bent strand|spaced strand": 3,
+     "bent strand|welded strand": 0,
+     "broken strand|broken strand": 25,
+     "broken strand|crushed": 0,
+     "broken strand|deposit": 0,
+     "broken strand|long scratch": 0,
+     "broken strand|spaced strand": 10,
+     "broken strand|welded strand": 3,
+     "crushed|crushed": 23,
+     "crushed|deposit": 0,
+     "crushed|long scratch": 0,
+     "crushed|spaced strand": 5,
+     "crushed|welded strand": 0,
+     "deposit|deposit": 31,
+     "deposit|long scratch": 1,
+     "deposit|spaced strand": 2,
+     "deposit|welded strand": 0,
+     "long scratch|long scratch": 19,
+     "long scratch|spaced strand": 0,
+     "long scratch|welded strand": 0,
+     "spaced strand|spaced strand": 65,
+     "spaced strand|welded strand": 12,
+     "welded strand|welded strand": 13
+    }
+   },
+   "M4": {
+    "bent strand|important": {
+     "chieu": "max",
+     "khop": 1,
+     "ktc95": [
+      0.206549,
+      1.0
+     ],
+     "n_nhom": 1,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "bent strand|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.242494
+     ],
+     "n_nhom": 12,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "broken strand|complete": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|extracted": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "broken strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "crushed|important": {
+     "chieu": "max",
+     "khop": 6,
+     "ktc95": [
+      0.609666,
+      1.0
+     ],
+     "n_nhom": 6,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "crushed|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.168179
+     ],
+     "n_nhom": 19,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|important": {
+     "chieu": "max",
+     "khop": 16,
+     "ktc95": [
+      0.806392,
+      1.0
+     ],
+     "n_nhom": 16,
+     "ti_le": 1.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "deposit|light": {
+     "chieu": "max",
+     "khop": 0,
+     "ktc95": [
+      0.0,
+      0.137976
+     ],
+     "n_nhom": 24,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "long scratch|important": {
+     "chieu": "min",
+     "khop": 7,
+     "ktc95": [
+      0.64567,
+      1.0
+     ],
+     "n_nhom": 7,
+     "ti_le": 1.0,
+     "trang_thai": "INSUFFICIENT_EVIDENCE"
+    },
+    "long scratch|light": {
+     "chieu": "min",
+     "khop": 0,
+     "ktc95": [
+      -0.0,
+      0.203883
+     ],
+     "n_nhom": 15,
+     "ti_le": 0.0,
+     "trang_thai": "PRE_REGISTERED"
+    },
+    "spaced strand|important": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "spaced strand|light": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|deep": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|partial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    },
+    "welded strand|superficial": {
+     "ly_do": "nguong S1 dinh tinh",
+     "trang_thai": "NOT_TESTED"
+    }
+   },
+   "n_nhom": 154
+  }
+ }
+}

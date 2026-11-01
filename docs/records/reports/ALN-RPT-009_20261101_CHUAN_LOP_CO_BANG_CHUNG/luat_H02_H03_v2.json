@@ -1,0 +1,23 @@
+{
+ "ma": "H-02, H-03",
+ "phien_ban": "v2",
+ "khoa_luc": "2026-11-01T15:08:10-05:00",
+ "nguon": "Andy #481 chọn 'v2 thêm deep (Recommended)' — câu thêm đúng như phương án Andy chọn",
+ "tap_kiem": "T03 (khoá sau tệp này)",
+ "luat": [
+  {
+   "ma": "H-02",
+   "cap": "deposit | welded strand",
+   "luat": "Nếu chính sợi bị nóng chảy: sợi dính liền vào nhau, hoặc sợi vẫn còn nhưng bị rỗ bề mặt (welded superficial) → welded strand; nếu là lớp bám phủ lên trên sợi, bản thân sợi không bị chảy / rỗ → deposit; không nhìn ra → uncertain. Kể cả sợi bị đứt hẳn tại chỗ hàn (welded deep, S1: \"A strand is completely disconnected by the fusion\") → welded strand, không phải broken.",
+   "khong_tach": false,
+   "phien_ban": "v2"
+  },
+  {
+   "ma": "H-03",
+   "cap": "spaced strand | welded strand",
+   "luat": "Nếu chính sợi bị nóng chảy: sợi dính liền vào nhau, hoặc sợi vẫn còn nhưng bị rỗ bề mặt → welded strand; nếu sợi không bị chảy / rỗ, chỉ có khe hở giữa hai sợi vẫn song song (khe hình chữ nhật) → spaced strand; không nhìn ra → uncertain. Kể cả sợi bị đứt hẳn tại chỗ hàn (welded deep, S1: \"A strand is completely disconnected by the fusion\") → welded strand, không phải broken.",
+   "khong_tach": false,
+   "phien_ban": "v2"
+  }
+ ]
+}

@@ -26,7 +26,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 **Đang làm:** Thứ tự Andy duyệt #407 (L6 — xong bước 2 trước): ① ALN-127 FID-014 v1.2 (thieu_thong_tin + 5 nhãn nguồn, Andy duyệt) → ② ALN-126 bước 1 + 2 (gap analysis 7 lớp × 21 cặp × S1 + đo HYDRO_DATA trên 3.864 box chuyên gia — Claude, không cần giờ Andy) → ③ song song ALN-056 code FID-014 + ALN-043 code FID-007 v1.4 (classes.py 13 mã, de_xuat_may) → ④ ALN-126 bước 3–5 (Andy: ca khó + bài kiểm mù) → ⑤ ALN-119 README N1
 
-**Còn thiếu:** ALN-126: EXP-016 README v0.1 DRAFT chờ Andy duyệt §2 trước khi chạy · RPT-009 khung · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6
+**Còn thiếu:** ALN-126 xong bước 1–5 (QĐ 70–75, RPT-009 v1.2: H-01, H-03, H-04 AUTOLINE_OPERATIONAL) · còn: ALN-056 đưa card vào YAML · RPT-009 khung · FID-014 chưa code (ALN-056) · classes.py chưa kiểm 13 mã (ALN-043) · N1 chưa có README · FID-007 T8 / T10 / T11 (T11 = kiểm đề xuất) · (bước 3, song song đã chạy) ALN-036: toàn Hydro 4.798 / 4.798 PASS, chưa báo cáo + audit T6
 
 | Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |
 |---|---|---|---|---|---|
@@ -92,6 +92,14 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-19](#sc-20261101-19) | **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
+| 01/11 | [SC-20261101-18](#sc-20261101-18) | **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
+| 01/11 | [SC-20261101-17](#sc-20261101-17) | **QĐ 74** card 7 lớp v0.1 duyệt — RPT-009 v1.0 APPROVED; engine dùng H-01, H-04 + S1, phần còn lại `uncertain` |
+| 01/11 | [SC-20261101-16](#sc-20261101-16) | **Bài kiểm mù T01**: 37 / 41 đúng · H-01 bent↔spaced PASS · H-04 spaced↔broken PASS · 2 cặp có welded INCONCLUSIVE (welded 3 vết) |
+| 01/11 | [SC-20261101-15](#sc-20261101-15) | **QĐ 73** Andy đặt 4 luật 1 câu H-01…H-04 (cả 4 cặp tách được) — khoá trước bài kiểm mù; mức spaced / deposit lệch nhãn (E-01…E-04) |
+| 01/11 | [SC-20261101-14](#sc-20261101-14) | **QĐ 71–72** bài kiểm mù chia theo "đã xem" · khoá T01 (41 vết) · chốt tiêu chí PASS / FAIL · trang ca khó 4 cặp chờ Andy đặt luật |
+| 01/11 | [SC-20261101-13](#sc-20261101-13) | **EXP-016 DONE — ĐẠT**: 1 sợi ≈ 12,3 % bề ngang cáp; box không cho lại mức S1 light (1 / 91); chỉ spaced↔welded, spaced↔broken đi cùng ≥ 10 nhóm |
+| 01/11 | [SC-20261101-12](#sc-20261101-12) | **QĐ 70** EXP-016 v1.0 APPROVED: đo bề rộng sợi (thử khô 18 / 18 video, 13 / 15 khung kiểm tay ≤ 6,2 %) → khoá sha, chạy chính thức |
 | 01/11 | [SC-20261101-11](#sc-20261101-11) | **tổng kết phiên 9**: 9 QĐ · 5 duyệt · 4 tư vấn · CA-017…019 · test 654 |
 | 01/11 | [SC-20261101-10](#sc-20261101-10) | **QĐ 68** RPT-009 v0.3 + REF-014 v1.2: bài kiểm mù nội bộ, bằng chứng tách luật, nhật ký tiếp xúc |
 | 01/11 | [SC-20261101-09](#sc-20261101-09) | GPT kiểm chéo RPT-009: chưa duyệt, 4 P0 — khoá tập kiểm trước luật, truy vết giả thuyết |
@@ -105,6 +113,164 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-19"></a>
+### SC-20261101-19 — QĐ 75: card có 3 luật cặp đã kiểm (H-01, H-03, H-04) — ALN-126 xong (phiên 10)
+Hình: [figs/SC-20261101-19_H03_OPERATIONAL/](figs/SC-20261101-19_H03_OPERATIONAL/)
+**Làm gì**
+- Andy #484 "ok làm nhanh" → **QĐ 75**: H-03 v2 spaced ↔ welded → `AUTOLINE_OPERATIONAL` ([RPT-009 v1.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §5.1) · commit phiên 10.
+
+**Nổi bật**
+1. Card: **3 luật cặp đã qua kiểm** — bent↔spaced (Andy 16 / 18), spaced↔broken (Andy 17 / 20), spaced↔welded (Claude áp 24 / 27, không mù hoàn toàn) (V0).
+2. Còn `UNRESOLVED`: deposit↔welded (H-02 v3 = giả thuyết "bề mặt kim loại chảy / hư mới là welded", cần dữ liệu welded mới), crushed, long scratch, mọi mức đo bằng box (V0).
+
+**Chờ Andy:** không — tiếp ③ ALN-056 ∥ ALN-043.
+
+**Hình**
+
+![H-03](figs/SC-20261101-19_H03_OPERATIONAL/h03_bang_chung_t03.png)
+
+> **Hình — Bằng chứng H-03** (V0, cùng hình SC-18). **Cách đọc:** dòng xanh lá dưới = H-03 v2 PASS (cận dưới KTC 72 % ≥ 60 %) → vào card; dòng cam trên = H-02 chưa qua → `UNRESOLVED`.
+
+<a id="sc-20261101-18"></a>
+### SC-20261101-18 — T03: đóng welded bằng người áp khác Andy — H-03 PASS, H-02 vẫn chưa (phiên 10)
+Hình: [figs/SC-20261101-18_T03_WELDED/](figs/SC-20261101-18_T03_WELDED/)
+**Làm gì**
+- Andy #481 "làm cho xong" → chọn "claude làm cho tôi test" + "v2 thêm deep" → khoá luật v2 → khoá T03 (mọi 17 nhóm welded + 10 deposit + 10 spaced, ảnh tên trung tính) → Claude áp luật, lưu bài trước khi chấm → [RPT-009 v1.1 §4.5](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
+
+**Nổi bật**
+1. **H-03 v2 spaced ↔ welded PASS** 24 / 27 (89%, KTC 72%–96%) — luật Andy truyền được cho người áp khác (V0; người áp = Claude, không mù hoàn toàn).
+2. **H-02 v2 deposit ↔ welded INCONCLUSIVE** 21 / 27 (78%, cận dưới 59% < 60 %): 3 deposit có **chấm đen** bị gọi welded theo dấu hiệu "rỗ"; 2 welded nhẹ trông như lớp bám (V0).
+3. Welded nhận 14 / 17 — dễ nhận khi có kim loại chảy / cục bóng; khó khi chỉ là vệt / chấm (V0).
+
+**Chờ Andy:** nâng H-03 lên `AUTOLINE_OPERATIONAL` dù người áp là Claude? · H-02 cần dấu hiệu tách chấm đen deposit với lỗ rỗ welded.
+
+**Hình**
+
+![T03](figs/SC-20261101-18_T03_WELDED/t03_ket_qua.png)
+
+> **Hình — T03, luật welded v2 do Claude áp** (V0). **Cách đọc:** chấm = tỉ lệ đúng, vạch = KTC 95 %; vùng xanh ≥ 80 %. Xanh lá = PASS; cam = INCONCLUSIVE (cận dưới < 60 %).
+
+<a id="sc-20261101-17"></a>
+### SC-20261101-17 — QĐ 74: card 7 lớp có bằng chứng (v0.1) — RPT-009 v1.0 APPROVED, ALN-126 bước 3–5 xong (phiên 10)
+Hình: [figs/SC-20261101-17_CARD_V01/](figs/SC-20261101-17_CARD_V01/)
+**Làm gì**
+- Andy #476 "làm card" → Claude soạn card truy từng trường tới bằng chứng → Andy #478 "ok" → **QĐ 74**: [RPT-009 v1.0 APPROVED](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §5.1 card · §3.2 H-05 · §7 nhật ký tiếp xúc.
+
+**Nổi bật**
+1. **Chuẩn lớp có bằng chứng đầu tiên:** 2 luật `AUTOLINE_OPERATIONAL` — H-01 bent ↔ spaced (thay "luôn uncertain" cũ), H-04 spaced ↔ broken (V0, T01).
+2. **Phần còn lại trung thực là `UNRESOLVED`:** welded (3 vết chưa xem), crushed, long scratch, và **mọi mức đo bằng box** → engine gán `uncertain` / giữ nhãn người (V0).
+3. H-05 (mức deposit theo độ nhô) ghi là `HYPOTHESIS`, cần tập kiểm mới. Sổ lượt nhìn: mỗi fold đã nhìn **3 lần**; dòng ca khó **ghi bù** (Claude quên ghi lúc xảy ra) (V0).
+
+**Chờ Andy:** không — tiếp ③ ALN-056 (đưa card vào `hydro7_tu_dien.yaml`) ∥ ALN-043 · commit.
+
+**Hình**
+
+![Bằng chứng card](figs/SC-20261101-17_CARD_V01/card_bang_chung_t01.png)
+
+> **Hình — Bằng chứng cho card v0.1** (V0, cùng hình SC-16). **Cách đọc:** chỉ 2 luật xanh lá (PASS) được vào card với nhãn `AUTOLINE_OPERATIONAL`; 2 luật cam (INCONCLUSIVE) vào card là `UNRESOLVED` — engine không dùng.
+
+<a id="sc-20261101-16"></a>
+### SC-20261101-16 — Bài kiểm mù T01: 2 luật PASS, 2 INCONCLUSIVE vì thiếu welded (phiên 10)
+Hình: [figs/SC-20261101-16_KET_QUA_T01/](figs/SC-20261101-16_KET_QUA_T01/)
+**Làm gì**
+- Andy áp 4 luật H-01…H-04 trên 41 box chuyên gia **chưa từng xem** (T01) → Claude chấm theo tiêu chí chốt trước (QĐ 72), kiểm sha đáp án + luật trước khi chấm → [RPT-009 v0.7 §4.4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
+
+**Nổi bật**
+1. **H-01 bent ↔ spaced PASS** 16 / 18 (89 %, KTC 67–97 %) · **H-04 spaced ↔ broken PASS** 17 / 20 (85 %, KTC 64–95 %) → đủ điều kiện nhãn `AUTOLINE_OPERATIONAL` (V0).
+2. **H-02 deposit ↔ welded** 12 / 13, **H-03 spaced ↔ welded** 10 / 13 → **INCONCLUSIVE** vì welded chỉ 3 vết chưa xem (luật chốt trước: ≥ 5 / lớp) — giới hạn dữ liệu (V0).
+3. **4 câu sai** gợi ý sửa card: 2 spaced → bent; welded **deep** (sợi đứt do hàn) → broken; broken **extracted** (sợi lòi ra ngoài cáp, trên nền) → uncertain (V0).
+
+**Chờ Andy:** bước 5 — duyệt card 7 lớp (H-01, H-04 vào card; H-02, H-03 `UNRESOLVED`).
+
+**Hình**
+
+![T01](figs/SC-20261101-16_KET_QUA_T01/t01_ket_qua.png)
+
+> **Hình — Kết quả bài kiểm mù T01** (V0). **Cách đọc:** mỗi dòng một luật; chấm = tỉ lệ đúng, vạch = KTC 95 %; vùng xanh = ≥ 80 %. Xanh lá = PASS; cam = INCONCLUSIVE (welded chỉ 3 vết).
+
+<a id="sc-20261101-15"></a>
+### SC-20261101-15 — QĐ 73: Andy đặt 4 luật 1 câu phân biệt lớp (H-01…H-04) — khoá trước bài kiểm mù (phiên 10)
+Hình: [figs/SC-20261101-15_LUAT_H01_H04/](figs/SC-20261101-15_LUAT_H01_H04/)
+**Làm gì**
+- Andy xem trang ca khó (67 nhóm đã xem), khoanh ảnh, nhận xét từng cặp (#452–#472) → Claude viết gọn → Andy nộp 4 luật → **QĐ 73** khoá v1 2026-11-01T14:47:08-05:00 (sha cf9a6899…) — [RPT-009 v0.6 §3.1](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
+
+**Nổi bật**
+1. **H-01 bent ↔ spaced:** sợi **cong / gập ngay tại khe** (khe hình thang) → bent; khe giữa **hai sợi song song** → spaced — kể cả khi thấy lớp dưới (V1, lời Andy).
+2. **H-02 deposit ↔ welded:** **chính sợi nóng chảy** (dính liền / rỗ bề mặt) → welded; lớp bám **phủ lên** sợi → deposit. H-03 spaced ↔ welded, H-04 spaced ↔ broken ghép từ cùng các dấu hiệu + S1 broken (V1).
+3. **Mức lệch nhãn chuyên gia** (E-01…E-04, `EXPLORATORY`): mức đổi theo khung trong cùng vết (39 / 236 cặp nhóm × lớp); spaced "trông light mà important" khi box sát mép ảnh (26 / 27, 19 / 24); spaced "thấy lớp dưới mà light" ở 5 vết, nhãn ổn định → mức spaced / deposit để `UNRESOLVED` (V0).
+
+**Chờ Andy:** làm `bai_kiem_mu_T01.html` (41 câu) · H-05 (mức deposit theo độ nhô) ghi hay không.
+
+**Hình**
+
+![Andy khoanh H-01](figs/SC-20261101-15_LUAT_H01_H04/h01_andy_vong_do_xanh.png)
+
+> **Hình — Andy khoanh bằng chứng cho H-01** (V1). **Cách đọc:** vòng đỏ (cột bent) = sợi cong / gập ngay chỗ khe; vòng xanh (cột spaced) = khe giữa hai sợi vẫn song song. Ảnh chỉ từ nhóm vết Andy đã xem, không thuộc bài kiểm.
+
+<a id="sc-20261101-14"></a>
+### SC-20261101-14 — QĐ 71–72: bài kiểm mù ALN-126 chia theo "đã xem" · khoá tập T01 · chốt tiêu chí · trang ca khó (phiên 10)
+Hình: [figs/SC-20261101-14_BAI_KIEM_MU_T01/](figs/SC-20261101-14_BAI_KIEM_MU_T01/)
+**Làm gì**
+- Andy #447–#448 "3,4,5" → chọn "Chia theo đã xem" → **QĐ 71**: ca khó chỉ dùng 67 nhóm vết Andy đã xem (REF-011); bài kiểm mù = nhóm chưa xem ở 5 fold. Khoá **T01** trước khi Andy đặt luật ([RPT-009 v0.5 §4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md)) · dựng [trang ca khó](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/ca_kho.html) 4 cặp.
+
+**Nổi bật**
+1. **T01 khoá trước luật:** 41 vết (deposit 10 · spaced 10 · broken 10 · bent 8 · welded 3), sha đáp án 1280d383…; 0 nhóm trùng ca khó (V0).
+2. **welded chỉ còn 3 nhóm chưa xem** → cặp có welded chắc INCONCLUSIVE — giới hạn dữ liệu, không phải lỗi luật (V0).
+4. **QĐ 72 — tiêu chí chốt trước luật** (Andy #451): PASS = đúng ≥ 80 % + cận dưới KTC ≥ 60 % + mỗi lớp ≥ 5 vết; FAIL = cận trên < 80 %; còn lại INCONCLUSIVE; "không tách được" = UNRESOLVED (V0).
+3. **Sai sót Claude:** câu hỏi gửi Andy báo bent 11 / welded 6 chưa xem — đúng là 8 / 3 (bỏ sót nhóm bài kiểm 1 + 2); đính chính ở nguồn QĐ 71 (V0).
+
+**Chờ Andy:** mở `ca_kho.html` viết 4 luật 1 câu → khoá luật → làm `bai_kiem_mu_T01.html`.
+
+**Hình**
+
+![Chia T01](figs/SC-20261101-14_BAI_KIEM_MU_T01/t01_chia.png)
+
+> **Hình — Chia theo tiếp xúc (QĐ 71)** (V0). **Cách đọc:** mỗi lớp 3 thanh: xanh = nhóm Andy đã xem (dùng ở trang ca khó), cam = nhóm chưa xem (được vào bài kiểm), xanh lá = số vào T01. Welded chỉ 3 nhóm chưa xem.
+
+<a id="sc-20261101-13"></a>
+### SC-20261101-13 — EXP-016 DONE (ĐẠT): đo HYDRO_DATA trên 3.864 box chuyên gia — RPT-009 §2 có số (phiên 10)
+Hình: [figs/SC-20261101-13_EXP016_KET_QUA/](figs/SC-20261101-13_EXP016_KET_QUA/)
+**Làm gì**
+- QĐ 70 → 2 lượt chính thức qua `run_exp.py --official` (trùng từng byte) → ghi sổ lượt nhìn (mỗi fold 1 lần) → Claude đọc thước Q2 9 khung → [EXP-016 v1.0 DONE](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) · [RPT-009 v0.4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §2 điền số.
+
+**Nổi bật**
+1. **Thước "1 sợi" tin được:** 1 sợi = 12,3 / 12,6 / 12,1 % bề ngang cáp (≈ 36 / 37 / 35 px), CV ≤ 3,5 %, đo được 355 / 360 khung; kiểm tay 9 / 9 lệch ≤ 9,0 % (V0; Q2 V1 — Claude đọc, không mù thật).
+2. **Box không cho lại mức S1 "light":** chỉ 1 / 91 nhóm vết light có box nhỏ hơn ngưỡng (1 sợi; ⅓ sợi cho long scratch) — box là khung bao, lớn hơn vết. Mức S1 **không** suy được từ kích thước box → bước 3 cần luật dựa trên hình hoặc giữ nhãn người (V0, chỉ tả — QĐ 67).
+3. **Cặp lớp đi cùng:** chỉ spaced ↔ welded (15 nhóm) và spaced ↔ broken (13) ≥ 10 nhóm; 13 / 21 cặp không bao giờ đi cùng. "Đi cùng" ≠ "khó phân biệt" — cái đó chỉ đo được ở bài kiểm mù (V0).
+4. 7 / 16 ô lớp × mức < 10 nhóm vết (welded cả 3 mức, bent important…) → `INSUFFICIENT_EVIDENCE`, không kết luận.
+
+**Chờ Andy:** xem RPT-009 §2 → ALN-126 bước 3 (Andy đặt luật cặp khó / mức) theo REF-014.
+
+**Hình**
+
+![M4](figs/SC-20261101-13_EXP016_KET_QUA/m4_s1.png)
+
+> **Hình — M4: kích thước box so với ngưỡng S1** (V0). **Cách đọc:** mỗi dòng một lớp; chấm xanh = mức light (kỳ vọng nhỏ hơn ngưỡng), cam = important (kỳ vọng lớn hơn); vạch ngang = KTC 95 %; số bên phải = nhóm khớp / tổng. Xanh dồn về 0 % = box light gần như luôn lớn hơn ngưỡng.
+
+![M3](figs/SC-20261101-13_EXP016_KET_QUA/m3_cap.png)
+
+> **Hình — M3: số nhóm vết có cả hai lớp** (V0). **Cách đọc:** ô đậm = nhiều nhóm vết chứa cả hai lớp; đường chéo (chữ xám) = số nhóm của từng lớp. Spaced strand đi cùng welded (15) và broken (13) nhiều nhất.
+
+<a id="sc-20261101-12"></a>
+### SC-20261101-12 — QĐ 70: EXP-016 v1.0 APPROVED — phép đo bề rộng sợi qua thử khô, khoá sha trước lượt chính thức (phiên 10)
+Hình: [figs/SC-20261101-12_EXP016_KHOA/](figs/SC-20261101-12_EXP016_KHOA/)
+**Làm gì**
+- ALN-126 ② (Andy #437): viết test trước (42 test) → [`do.py`](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/do.py) + `config.yaml` (120 khung M1 / cáp theo seed) → thử khô 3 lượt (chỉ M1, **không tính số M2–M4**) → README v0.4 → Andy #441 duyệt → **QĐ 70**, [EXP-016 v1.0 APPROVED](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md).
+
+**Nổi bật**
+1. **Bề rộng sợi đo được ổn định:** tỉ lệ sợi / bề ngang cáp 0,122 / 0,127 / 0,121 (≈ 36 / 37 / 35 px), CV 3,0 / 3,8 / 3,3 % trên 40 khung thử khô / cáp — dưới ngưỡng Q1 5 % (V0, thử khô, chưa phải kết quả).
+2. **Thử khô sửa 3 lỗi trước khoá:** camera phóng to làm px đổi → đo tỉ lệ sợi / cáp; khoảng chu kỳ theo khung; thuỳ phụ cửa sổ làm giả đỉnh → lọc thông cao + Blackman (V0, test).
+3. **Mẫu đủ rộng:** 18 / 18 video, trải đầu → cuối video (V0). **Kiểm tay 15 khung:** 13 đọc được lệch ≤ 6,2 %; 2 vạch thước rơi vào vết lỗi (V1 — Claude đọc, chưa mù).
+4. **Khoá:** sha256 `do.py` c554c133… · `config.yaml` 75cddcae…; Q2 đọc mù, vướng vết → khung dự phòng kế (Andy #439).
+
+**Chờ Andy:** không — tiếp: chạy chính thức 2 lượt → Q2 → RPT-009 §2.
+
+**Hình**
+
+![Thước đọc Q2](figs/SC-20261101-12_EXP016_KHOA/q2_thuoc_mau.png)
+
+> **Hình — Hình đọc thước Q2** (V0, thử khô, khung `C03_A02_frame_000124`). **Cách đọc:** cột giữa ảnh ± 60 px phóng × 3; vạch đỏ 10 px (số mỗi 50 px); 2 vạch xanh = dải giữa. Người đọc ghi hàng các rãnh tối ở vạch thước trong dải xanh → khoảng cách × cos(góc sợi) = bề rộng sợi tay.
 
 <a id="sc-20261101-11"></a>
 ### SC-20261101-11 — Tổng kết phiên 9 (tin #380–#433): 9 QĐ · 5 lần duyệt văn bản · 4 tư vấn · 2 CA (+ CA-019) · test 590 → 654
