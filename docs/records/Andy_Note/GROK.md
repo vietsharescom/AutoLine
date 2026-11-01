@@ -1,90 +1,4 @@
-Tư vấn chuyên sâu: Thiết kế bước “Define class” cho AutoLineDưới đây là câu trả lời từng câu theo đúng khuôn yêu cầu.Q1. Zero-shot “prompt + anchor” tìm và gọi đúng 7 loại lỗi cáp có khả thi không?Quan điểm:
-
-Với công nghệ hiện nay (2025–2026), zero-shot thuần túy bằng prompt + anchor để vừa tìm vùng vừa gọi đúng 7 lớp chi tiết trên ảnh hiện trường là gần như không khả thi ở mức độ dùng được. Cần nói thẳng với khách rằng phải có một lượng nhãn người (vài chục đến vài trăm ảnh) mới đạt chất lượng chấp nhận được.Lý do:
-
-Bảng R1–R13 của các bạn cho thấy rất rõ:
-Tìm vùng (localization): VLM làm được ở mức “nháp chấp nhận được” trên dữ liệu dễ (Hydro, phông xanh, cáp to), nhưng yếu rõ trên LineVue (vết nhỏ, nền phức tạp).
-Gọi tên 7 lớp: gần như thất bại (R6 đặc biệt nặng — GPT trả lời “có” cho hầu hết lớp được hỏi).
-Few-shot trong prompt và anchor ảnh mẫu chỉ giúp khi vùng đã được người khoanh đúng (R9), không giúp khi vùng do máy đề xuất (R10).
-Bước nhảy lớn nhất đến từ nhãn người + train detector (R12, R13).
-Giới hạn thật nằm ở:
-Lỗi nhỏ (nhiều vết ≤ 13 px).
-Các lớp rất gần nhau về hình thái (spaced / welded / broken / crushed).
-Nền hiện trường thay đổi mạnh.
-VLM hiện tại vẫn mạnh về hiểu ngữ nghĩa chung, yếu về phân biệt tinh tế trong domain công nghiệp hẹp.
-Nguồn: Tổng hợp từ kết quả R1–R13 do các bạn đo + xu hướng chung của open-vocabulary detection và VLM trên industrial defect (không có paper cụ thể nào chứng minh zero-shot 7-class cable strand defect đạt mức production).
-
-Độ tin cậy: Cao.Chỗ có thể sai: Nếu dùng model lớn hơn nhiều (GPT-4o / Gemini cấp cao) + cắt dải cáp rất tốt + prompt cực kỳ được tinh chỉnh, số liệu localization có thể tốt hơn R5. Nhưng phần gọi tên 7 lớp vẫn rất khó.Q2. Phương án 1 có sai / thiếu gì? Bỏ VLM gọi tên có đúng không?Quan điểm:
-
-Phương án 1 hợp lý và thực tế. Việc bỏ VLM gọi tên ở bản đầu là đúng.Lý do:
-Đúng với bằng chứng R6 (VLM gần như không phân lớp được).
-Tách “tìm vùng” và “gọi tên” là chiến lược đúng đắn.
-Giữ prompt trung tính “defect” giúp đo được khả năng localization thuần túy.
-Nhược điểm duy nhất là lệch kỳ vọng của khách (“chỉ cần prompt + anchor”). Cần quản lý kỳ vọng rõ ràng.
-Thiếu sót nhỏ: Nên có biến thể P1 + cắt dải cáp (vì R5 cho thấy cắt dải giúp rõ). Anchor nên để là biến thể thí nghiệm, không phải mặc định tắt hẳn.Nguồn: Logic từ R3–R7, R9–R10.
-
-Độ tin cậy: Cao.Q3. Anchor nên dùng ở đâu để có ích nhất?Quan điểm:
-
-Thứ tự ưu tiên sử dụng anchor:
-Bộ gọi tên (kNN / prototype) sau khi đã có vùng — hữu ích nhất.
-Detector open-vocabulary (nếu dùng).
-SAM 3 (như visual prompt) — đáng thử.
-Trong prompt VLM — ít hữu ích nhất theo R8.
-Lý do:
-
-R9 cho thấy khi vùng đã đúng, anchor ảnh mẫu giúp gọi tên khá tốt trên Hydro. R8 và R10 cho thấy đưa anchor vào prompt VLM gần như không giúp.Số lượng: bắt đầu với 3–5 ảnh/lớp (đủ đa dạng góc nhìn, mức độ, cáp). Chọn anchor từ Hydro phía train của fold, ưu tiên ảnh rõ, điển hình, khác nhau về mức và góc.Nguồn: R8, R9, R10.
-
-Độ tin cậy: Cao với dữ liệu hiện có.Chỗ có thể sai: Trên LineVue, nếu phân bố lớp rất lệch, kNN có thể bị kéo về lớp đa số.Q4. Phương án 2 — đề xuất tối đa 3 hướng đáng thử nhất trên GPU 6 GBQuan điểm: Ba hướng đáng thử nhất:Hướng 1: Anomaly detection → vùng nghi ngờ → gọi tên bằng prototype/kNN
-Cách làm: Dùng DINOv2 / PatchCore / EfficientAD (hoặc tương đương nhẹ) train trên ảnh cáp “sạch” để tìm vùng bất thường → lấy crop → so với anchor để gợi ý top-3 lớp.
-Vì sao hợp: R11 cho AUROC ảnh khá cao; không cần nhãn lỗi để tìm vùng.
-Rủi ro: Anomaly detection dễ bắt cả bóng, bẩn, thay đổi ánh sáng.
-Đo: Recall vùng + top-1/top-3 trên vùng tìm đúng.
-Hướng 2: Open-vocabulary detector nhẹ (OWLv2 / YOLO-World / Grounding DINO phiên bản nhỏ) + text hoặc image prompt
-Cách làm: Cho text “broken strand”, “spaced strand”… hoặc image prompt từ anchor.
-Vì sao hợp: Đúng tinh thần “prompt + anchor” của đề bài hơn VLM thuần.
-Rủi ro: Model nhỏ trên 6 GB có thể yếu với vết rất nhỏ; cần kiểm VRAM.
-Đo: F1 / R@10 theo lớp.
-Hướng 3: Model nền train trên Hydro 7 lớp → few-shot / fine-tune nhẹ trên 5–20 ảnh LineVue
-Cách làm: RF-DETR hoặc detector tương đương train trên Hydro, sau đó fine-tune hoặc prototype adaptation trên ít ảnh khách.
-Vì sao hợp: R12 và R13 cho thấy nhãn người + train là đòn bẩy lớn nhất.
-Rủi ro: Domain gap Hydro → LineVue (cáp ngang vs dọc, nền khác).
-Đo: So sánh zero-shot transfer vs sau khi thấy 5/20 ảnh khách.
-Nguồn: Suy luận từ R9–R13 + khả năng chạy trên 6 GB.
-
-Độ tin cậy: Trung bình (chưa chạy trên đúng stack này).Q5. Class card cho model nên viết thế nào? Có bằng chứng giúp phân lớp không?Quan điểm:
-
-Class card chữ gần như không giúp VLM phân 7 lớp (R6 đã chứng minh). Nên viết ngắn, tiếng Anh, tập trung vào đặc điểm nhìn thấy được, tránh ngôn ngữ trừu tượng.Lý do:
-
-R6 cho thấy định nghĩa chữ gần như không sửa được hành vi “trả lời có cho mọi lớp”. Class card vẫn cần cho người và cho các phương pháp dùng text embedding (open-vocabulary detector), nhưng không nên kỳ vọng VLM hiểu sâu sự khác biệt “partial vs complete” hay “light vs important”.Độ dài: 1–3 câu/lớp. Có thể nêu kích thước tương đối (“wider than one strand”) nhưng đừng kỳ vọng model đo chính xác.Nguồn: R6.
-
-Độ tin cậy: Cao.Q6. Cách dùng 5–20 ảnh có nhãn của khách hiệu quả nhất?Quan điểm:
-
-Thứ tự hiệu quả dự kiến:
-Train / fine-tune detector (mạnh nhất theo R12).
-Prototype / kNN adaptation trên feature của vùng.
-Few-shot trong prompt VLM (yếu nhất theo R8).
-Lý do:
-
-Với số lượng rất nhỏ, fine-tune toàn bộ dễ overfit, nhưng fine-tune nhẹ hoặc thay head + prototype thường cho nhảy vọt rõ. Few-shot prompt gần như không mang lại lợi ích trên dữ liệu này.Nguồn: R8, R12.
-
-Độ tin cậy: Trung bình–Cao.Q7. Kế hoạch 1.5 còn thiếu / sai gì?Quan điểm:
-
-Kế hoạch cơ bản đúng hướng, nhưng cần bổ sung:
-Luôn có biến thể cắt dải cáp (R5 cho thấy khác biệt lớn).
-Tách rõ hai chỉ số: localization và classification trên vùng đã đúng.
-Thêm mốc mạnh: “detector train trên Hydro zero-shot transfer sang LineVue”.
-Với 5–20 ảnh khách, ưu tiên thử fine-tune / prototype trước few-shot prompt.
-Báo cáo theo lớp và ghi rõ lớp nào “chưa đủ kết luận”.
-Không chọn cấu hình trên tập chấm (đã nêu — giữ vững).
-Tôi sẽ làm khác:
-
-Chạy song song 3 trục:
-P1 (VLM defect-only) ± cắt dải ± anchor
-Anomaly → prototype naming
-Hydro-pretrained detector ± 5/20 ảnh khách
-Sau đó mới quyết định phương án chính thức cho FID-014.Nguồn: Tổng hợp R1–R13.
-
-Độ tin cậy: Cao.Tóm tắt khuyến nghị chiến lược
+Q6. BẢNG CHỐT CUỐI CÙNG
 
 
 
@@ -109,9 +23,308 @@ Sau đó mới quyết định phương án chính thức cho FID-014.Nguồn: T
 
 
 
-Mục tiêu khách hàngThực tế nên làmChỉ cần prompt + anchorKhông đủ cho 7 lớp chi tiết trên ảnh hiện trườngTìm được lỗi ngayCó thể đạt mức nháp bằng VLM / anomaly / open-vocabGọi đúng loại lỗiCần nhãn người hoặc model đã trainÍt nhãn nhất có thể5–20 ảnh đã có ích rõ nếu dùng để fine-tune / prototypePhương án chính nên giữ:
 
-P1 (VLM chỉ tìm “defect”, không gọi tên) → người gán lớp → Stage 1/2 train.Phương án song song đáng thử nhất trên 6 GB:
-Anomaly detection + prototype naming
-Open-vocabulary detector nhẹ
-Detector pretrained trên Hydro + adaptation với ít ảnh khách
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MãNội dung sẽ thực hiện (câu chốt)Thay đổi so với PHẦN BMức nếu đổiF01Giữ khung lưu đồ James 12 bước; đổi nội dung từng ô — ô "VLM finds items" dùng model nền Hydro và / hoặc VLM (SRS-S1-003 v3.4).giữ nguyên—F02Mọi việc phục vụ 4 câu: Q-A model nền Hydro tìm được vết trên LineVue không · Q-B nháp giảm ≥ 20 % giờ người không · Q-C người không chuyên kiểm có làm trôi chuẩn Hydro không · Q-D gọi tên theo thuộc tính có nhất quán + đúng hơn GPT chọn thẳng không. Mỗi EXP ghi rõ câu nó trả lời + quyết định phụ thuộc kết quả.giữ nguyên—F03Model nền = RF-DETR Small 7 lớp Hydro (không thiết kế 2 đầu riêng); "có lỗi" suy ra khi có box thuộc 7 lớp. Train 5-fold theo cụm trên Hydro đã chuẩn hoá (che thước, tô nền, chuẩn cỡ sợi) ngay sau bước chuẩn hoá ảnh; chạy LineVue bằng tiền xử lý LineVue đã định nghĩa (dải cáp, cỡ sợi); số LineVue gắn nhãn chế độ ZERO_SHOT_PRETRAINED = "0 nhãn của miền khách". Được làm nguồn nháp ngay; cổng F27. Kiểm peak VRAM thật với cấu hình chạy. Bắt buộc đo và báo riêng F1/R theo lớp (đặc biệt long scratch + crushed) trên lô sửa đầu trước khi tuyên bố dùng rộng.sửaP0F04Model nền chung + model thích nghi từng khách; mỗi checkpoint truy được dữ liệu, nhãn, split, tiền xử lý, code, cấu hình train.giữ nguyên—F05GPT lượt 1: prompt trung tính (quét cáp đầu → cuối, mọi vết kể cả nhẹ, không giới hạn số, không tên lớp, không bỏ ứng viên vì chưa rõ loại, giữ "chỉ xét cáp"). Cắt dải ×2 = mốc có căn cứ (K2), không mặc định tối ưu. N2 so: nguyên khung · ×1 · ×2 · ×3 · nhánh T2: card lớp trong prompt tìm vùng · cửa sổ chồng lấn 30–50 % — hợp box bằng WBF IoU 0,5 (chốt trước), box mảnh bị cắt biên nối khi lệch góc < 15° và hở < 1,5 bề rộng sợi, không nối → cờ edge_cut; toạ độ quy về ảnh gốc · prompt cũ vs mới · tô nền = nhánh đối chứng. Cùng tập ảnh, cùng cách chấm. N8 open-vocabulary (Grounding DINO / OWLv2 / YOLO-World, chạy local) thử Metric A trên Hydro cạnh N2; thua GPT cắt ×2 thì dừng.giữ nguyên—F06Qwen không dùng tìm vết (K9); dùng tìm dải cáp → SAM 3 mask chỉ khi EXP-015 đạt; xác minh vùng = tuỳ chọn.giữ nguyên—F07GPT lượt 2 trả thuộc tính (yes / no / unclear + bằng chứng, JSON Schema enum): T1–T10 + T11a (vết ngoài 7 lớp) + T11b (vùng không phải cáp / không phải lỗi). Luật (bắt buộc → loại trừ → 7 luật cặp) = giả thuyết tới khi N1 đo; ngưỡng cỡ K21 chỉ là ngưỡng ứng viên, không thành luật cứng; bent ↔ spaced luôn uncertain. Ra suggested_class; người chọn lớp cuối. Card lớp (cho người + luật, không gửi GPT) theo 7 luật. Từ điển có phiên bản + sha, chỉ dựng từ phần train.giữ nguyên—F08QUYẾT BẰNG N1: lượt 2 có / không đưa tên 7 lớp (M1b vs M2), cùng crop, fold, anchor, điều kiện.giữ nguyên—F09QUYẾT BẰNG N1: từ điển phủ quyết (M3a) vs phải trùng (M3b); từ điển chỉ áp trong phạm vi từ đã xác minh.giữ nguyên—F10Cỡ do máy đo từ mask / OBB ÷ bề rộng sợi đo tại chỗ; lưu nguồn đo + lỗi đo; mask kém → cờ, không dùng cỡ đó. Tạm khi chưa có mask: GPT so thô T9 / T10, cờ size_source: vlm_coarse.giữ nguyên—F11confidence GPT không dùng trong luật.giữ nguyên—F12Lượt 2 gửi ảnh gốc thu nhỏ có khung + crop; khung không che vùng cần nhìn; lưu kích thước + phép biến đổi toạ độ.giữ nguyên—F13Anchor chỉ ở lượt 2, so 0 vs 3 ảnh / lớp; 3 ảnh lấy từ 3 nhóm vết khác nhau ở phần train của fold (không fold chấm, không 2 video LineVue cách ly); mỗi anchor ghi mã nhóm vết + lý do chọn. Không gọi tên bằng kNN (K10). Thứ tự dùng anchor: 1 tham chiếu cho người · 2 SAM 3 exemplar · 3 ảnh mẫu lượt 2 GPT · 4 embedding DINOv2 chỉ làm mốc · 5 open-vocab.giữ nguyên—F14Chạy lượt 2 3 lần: nếu ≥ 3 / 11 thuộc tính lệch giữa bất kỳ 2 lượt → uncertain ngay; nếu không → đa số ≥ 2 / 3. Báo riêng biến thiên giữa lượt và nhất quán qua khung kề. Ngưỡng đăng ký trước N1.giữ nguyên—F15SAM 3 từ box = mốc mask; đo mIoU + giờ sửa mask; so box nguồn GPT / model / chuyên gia (Hydro). Nhánh "model có đầu mask train" chỉ khi có mask Hydro hợp lệ đã kiểm chất lượng, tách khỏi phần chấm.giữ nguyên—F16Chấm A (vị trí) · B (lớp) · G (hình học) · C (cả chuỗi); luật ghép = FID-000 v0.6 (đã khoá); báo P/R/F1 theo lớp, độ phủ, % uncertain, FP trên confirmed_clean, KTC bootstrap theo nhóm / video; lớp < ~30 vết độc lập → "chưa đủ".giữ nguyên—F174 loại bất định tách riêng (model · người duyệt · chưa có luật chuyên gia · ngoài phạm vi), mỗi loại có mã lý do + nguồn tạo; không vào train.giữ nguyên—F18K17 (11/20) là bài kiểm người duyệt trên Hydro — báo cạnh số mức lớp, không suy thành độ tin của nhãn LineVue; độ khớp trên LineVue không đo được → ghi "chưa đo".giữ nguyên—F19Chọn khung 2 video cách ly theo cụm thời gian ≤ 30 khung (cả anomaly + good), khung giữa mỗi cụm, cụm > 90 khung lấy 2. Giới hạn ghi rõ: người duyệt đã từng xem 2 video ở dự án trước (K22) → nghiệm thu không gọi là độc lập hoàn toàn.giữ nguyên—F20Không có chuyên gia; người duyệt không vẽ tay từ đầu (QĐ 57). Lớp trọng yếu = lớp ≥ ~30 vết độc lập và xuất hiện ở ≥ 2 video trong nhãn đã kiểm; báo số nhóm + số video cạnh mọi số lớp.giữ nguyên—F21Nghiệm thu một lần trên _09 (~10 ảnh): N-1 chấm điểm mù chỗ có lỗi trước khi thấy đề xuất → N-2 kiểm đề xuất từ ≥ 2 nguồn (model Hydro + GPT), ẩn tên nguồn; giữ/xoá/sửa hình; lớp trong đề xuất hoặc uncertain; quét thêm vết sót gắn human_added → N-3 đo: điểm mù không trùng box · tỉ lệ human_added · recall mỗi nguồn so điểm mù · cờ "lạc quan". Khoá sha256; cấm toàn bộ khung 2 video khỏi train/anchor/prompt. Thêm: nếu human_added / ảnh > mức chốt trước (đăng ký từ mốc vẽ tay) thì dừng và báo INCONCLUSIVE cho nguồn nháp đó.sửaP0F22_14 = holdout bàn giao, mở một lần sau khi khoá model, prompt, ngưỡng, pipeline, cùng cách F21; _09 cũng chỉ đọc một lần cho nghiệm thu.giữ nguyên—F23Cờ ngoai_pham_vi · confirmed_clean = người duyệt xác nhận sạch theo quy trình vận hành · kiểm hình box human_added so phân bố Hydro = chỉ cảnh báo. Nhãn LineVue báo khách là "operational reference labels — Hydro-model proposals verified by a non-expert reviewer".giữ nguyên—F24Không có chuyên gia, không thuê (QĐ 57). Không tuyên bố "expert-validated" cho nhãn LineVue.giữ nguyên—F25Đo giờ trên ảnh train của khách, 2 tập ảnh riêng cân bằng theo video/cụm, gán ngẫu nhiên, đảo thứ tự phiên; không cho người làm cùng ảnh bằng 2 cách. Tập 1: mốc vẽ tay ~10 ảnh (nhãn không vào train). Tập 2: lô sửa đầu — người kiểm đề xuất; code ghi % box giữ/xoá/sửa hình/đổi lớp/uncertain, số human_added/ảnh, phút/ảnh, cả thời gian sinh nháp/API. Nhánh: GPT (sớm) · model nền. Nhãn lô sửa vào train.giữ nguyên—F26Luật thắng ghi trước: giờ ≤ −20 % so mốc vẽ tay (KTC của chênh không vượt −20 % mới tính thắng) và human_added/ảnh ≤ mức chốt từ N-3 và recall nguồn nháp so điểm mù (F21) không thấp hơn mức chốt trước. KTC chưa đủ hẹp → INCONCLUSIVE. ~10–20 ảnh = pilot. Ngưỡng recall suy từ giờ người theo công thức đã ghi.giữ nguyên—F27H6: model nền vẽ nháp, người sửa, train lại, lặp. Bật "sửa nháp" cho khách khi qua F26 trên lô sửa đầu, xét theo từng lớp trọng yếu, không suy giảm theo video. Luật duyệt: xoá/thêm/sửa hình tự do · đổi lớp chỉ khi thuộc tính khớp luật F07 · cặp khó → uncertain · không tự tạo luật · log mọi lần đổi lớp. Lưu riêng nhãn người sửa / model đề xuất; chưa duyệt không vào train. Tự nhận nháp: chưa; sau này chỉ khi cận dưới KTC precision từng lớp ≥ ngưỡng chốt trước, lớp INCONCLUSIVE không bao giờ tự nhận, mỗi lô cài ảnh chấm điểm mù làm canary.giữ nguyên—F28Đợt 0: code chuẩn hoá ảnh Hydro (FID-003) → train model nền 5-fold (F03) ∥ N1 trên Hydro (F29) ∥ mốc vẽ tay ~10 ảnh (F25). Đợt 1: N2 GPT tìm vùng trên Hydro (F05) + EXP-015 dải cáp LineVue (F06). Đợt 2: nghiệm thu _09 (F21). Đợt 3: lô sửa đầu LineVue (F25–F27) → train lại → đường học theo số vết đã sửa. Sau: SAM 3 exemplar, open-vocab, mask-train, N1 trên LineVue. Một người: không chạy 2 nhánh chưa có quyết định cùng lúc. Luật dừng: N1 một vòng rồi khoá bước khai báo lớp.giữ nguyên—F29N1 trên box chuyên gia Hydro (fold khoá). So sánh chính đăng ký trước: M2 (thuộc tính + luật) vs M1 (GPT chọn 1 trong 7 + uncertain); các nhánh khác = khám phá. Báo top-1 macro trên toàn mẫu (uncertain = sai) + độ đúng trên phần không uncertain + độ phủ + ma trận nhầm + nhất quán 3 lượt + độ đúng từng thuộc tính T1–T10. Ghi số ảnh, crop, lượt gọi, model/version, token, chi phí thật; dự toán chi phí từ số crop trước khi chạy.giữ nguyên—F30Khách khác miền: ngoài phạm vi FID hiện tại; định hướng giữ hạ tầng, bộ lớp mới là dự án/QĐ riêng.giữ nguyên—F31Chọn ảnh chủ động cho lô Stage 1: ưu tiên ảnh model nền không chắc / đa dạng video, không lấy ảnh liên tiếp gần trùng → ghi vào FID-009.giữ nguyên—F32"Đủ nhãn để train?" đếm theo vết độc lập / lớp, không theo số ảnh: 0 vết = model nền/zero-shot · 1–5 = chỉ gợi ý · ~10–30 = hiệu chỉnh nhẹ · ≥ ~30 vết + nhiều video + nhãn đã kiểm → Stage 2. Ngưỡng chốt bằng EXP-004.giữ nguyên—Kết luận: CHƯA — còn P0 ở: F03, F21.Q1. Kiểm 16 dòng VÒNG B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MãKết luậnNếu SỬA: câu thayLý do + bằng chứngMứcF03SỬAThêm: Bắt buộc đo và báo riêng F1/R theo lớp (đặc biệt long scratch + crushed) trên lô sửa đầu trước khi tuyên bố dùng rộng.K12 (long scratch 0,18 · bent 0,00 trên Hydro); K14 (chưa có số Hydro→LineVue). Không đo sớm thì cổng F27 dễ bị lạc quan.P0F05ĐỒNG ÝK2 + thiết kế WBF + nối box mảnh đã hợp lý.P1F07ĐỒNG Ýbent↔spaced luôn uncertain + luật = giả thuyết tới N1 là đúng (K21, K18).P0F13ĐỒNG ÝThứ tự dùng anchor rõ, tránh K10.P1F14ĐỒNG ÝNgưỡng ≥3/11 lệch đã đo được, hợp lý.P1F19ĐỒNG ÝGiới hạn K22 được ghi rõ là đủ.P1F20ĐỒNG ÝĐịnh nghĩa lớp trọng yếu + báo số nhóm/video đúng.P1F21SỬAThêm điều kiện dừng: nếu human_added/ảnh > mức chốt trước (đăng ký từ mốc vẽ tay) thì dừng và báo INCONCLUSIVE cho nguồn nháp đó.~10 ảnh rất nhỏ; K3 + K11 cho thấy nguy cơ bỏ sót cao. Cần ngưỡng cứng sớm.P0F22ĐỒNG ÝMột lần đọc là đúng.P1F25ĐỒNG Ý2 tập riêng + không làm cùng ảnh 2 cách là thiết kế tốt.P0F26ĐỒNG ÝLuật thắng có KTC + human_added + recall so điểm mù là chặt.P0F27ĐỒNG ÝCổng theo lớp trọng yếu + canary điểm mù phù hợp QĐ 57.P0F28ĐỒNG ÝThứ tự ưu tiên chuẩn hoá + model nền + N1 là đúng đường găng.P0F29ĐỒNG ÝSo sánh chính M2 vs M1 đăng ký trước là chuẩn.P0F31ĐỒNG ÝChọn ảnh chủ động cần thiết với K20 (khung gần trùng).P1F32ĐỒNG ÝĐếm theo vết độc lập đúng bản chất (K13).P1Q2. Không có lỗi P0 trong 16 dòng CHỐT.Q3. Có lỗ hổng P0 nhỏ: với ~10 ảnh nghiệm thu, phương sai của human_added và recall so điểm mù rất lớn → dễ INCONCLUSIVE hoặc quyết định sai.
+
+Cách sửa không đòi gold/chuyên gia: (1) đăng ký trước ngưỡng human_added/ảnh từ mốc vẽ tay F25; (2) nếu vượt ngưỡng thì tự động INCONCLUSIVE và mở rộng thêm 10 ảnh cùng quy trình N-1/N-2 trước khi quyết định nguồn nháp.Q4. Không có mâu thuẫn nghiêm trọng giữa các dòng F, cũng không mâu thuẫn với §5 "Không nhận".Q5. Không bỏ sót ý quan trọng nào của 3 vòng tư vấn. Các điểm then chốt (cắt dải ×2, thuộc tính + luật, không kNN, đo giờ chéo, 4 loại bất định, domain shift phải đo) đều đã được xử lý trong bảng F v0.3.

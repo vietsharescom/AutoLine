@@ -1,5 +1,5 @@
 # ALN-CONS-024 — Tổng hợp tư vấn: khai báo lớp bằng prompt + anchor (zero-shot / ít dữ liệu) — giải pháp tổng hợp 3 AI
-ID: ALN-CONS-024 | Version: v0.4 | Status: DRAFT | Date: 2026-10-31
+ID: ALN-CONS-024 | Version: v0.4 | Status: DONE | Date: 2026-10-31
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: phiếu ALN-CONS-023 v0.1 · ALN-FID-014 (bước 2 · J01) · ALN-FID-000 (hợp đồng đo) · ALN-055, 057 · ALN-EXP-004 (nhánh "model chỉ train Hydro", QĐ 22 B4) · ALN-EXP-015 (dải cáp LineVue)
 Nguồn tư vấn: Copilot · Grok · GPT (Andy gửi, 2026-10-31) — nguyên văn ở `ALN-CONS-023/` và §8
@@ -7,6 +7,8 @@ Dự án: AutoLine (project_id: autoline)
 
 <!-- Andy 2026-10-31: COPILOT.md → v0.1 · GROK.md → v0.2 · "viết vào báo cáo cả 2 tư vấn" → v0.3 ·
      "tôi đồng ý gpt khó nhưng có giải pháp. phải tổng hợp sức mạnh từ các ai và andy sẽ làm được. …\Andy_Note\GPT.md" → v0.4 -->
+
+> **[2026-11-01] DONE — thay bởi bảng chốt APPROVED (QĐ 58). TỔNG HỢP CUỐI = [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_SAU_VERIFY.md)** (gộp vòng 1 này + vòng 2 + kiểm A + QĐ 56 / 57). Tệp này là hồ sơ quá trình; khi lệch, theo CONS-028.
 
 ## 1. Nguồn tư vấn
 | Nguồn | Tệp nguyên văn (byte, sha256) | Trả lời cho | Ngày |

@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v1.1 | Status: APPROVED | Date: 2026-10-30
+ID: ALN-FID-007 | Version: v1.2 | Status: APPROVED | Date: 2026-11-01
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -99,7 +99,7 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 ### 3.7 Pilot luật vẽ trên ảnh LineVue (T11 — đề xuất GPT; việc mới **ALN-044**, trước ALN-031)
 - **Mục đích:** kiểm luật §3.2 **áp dụng được và nhất quán trên LineVue** (dây khác, nền khác, cỡ sợi khác) — không phải tạo nhãn train.
 - **Chọn ảnh:** Claude chọn ~20–30 ảnh LineVue phủ đủ tình huống khó (lỗi rõ · lỗi nhẹ · nhiều lớp cùng vùng · ảnh khó / mờ · ảnh chỉ có hiện tượng ngoài 7 lớp · ảnh không lỗi), **chỉ từ video KHÔNG dùng làm gold** — **loại `new_inspection_09` + `new_inspection_14`** (ứng viên gold, FID-000 §3.1) để không nhìn trước bộ kiểm. Không có ví dụ cho một tình huống → ghi "chưa xác nhận tình huống đó".
-- **Andy vẽ theo FID dự thảo**, ghi mọi chỗ vướng: không xác định lớp · không phân biệt mức · không tìm được sợi tham chiếu · hai lớp chồng · không rõ ranh giới box · hiện tượng ngoài taxonomy.
+- **[QĐ 57 — 2026-11-01] ĐỔI cách pilot:** Andy **không vẽ tay từ đầu**; Claude chạy đề xuất máy (GPT cắt dải ×2; model nền Hydro khi có) trên các ảnh pilot → Andy **kiểm / sửa** theo FID này (giữ / xoá / sửa hình, chọn lớp trong đề xuất hoặc `uncertain`, thêm vết sót gắn `human_added`) và ghi mọi chỗ vướng như dưới. Vòng lặp vẽ lại → **kiểm lại** cùng ảnh sau ≥ 1 ngày. **Bản trước:** Andy vẽ theo FID dự thảo, ghi mọi chỗ vướng: không xác định lớp · không phân biệt mức · không tìm được sợi tham chiếu · hai lớp chồng · không rõ ranh giới box · hiện tượng ngoài taxonomy.
 - **Vòng lặp (QĐ 37):** sau ít nhất 1 ngày, vẽ lại ~10 ảnh đã xáo, không xem kết quả cũ; so lớp, mức, số box, hình học; ghi nguyên nhân thay đổi. Đo **nhất quán nội tại**, không phải đồng thuận hai người, không đặt ngưỡng.
 - **(v1.1, CONS-022 P0.2–P0.4) Bảng tình huống để pilot kết luận** — không phải định nghĩa Hydro, không đặt thứ tự ưu tiên lớp từ tên lớp; mỗi ô ghi kết quả pilot hoặc "chưa xác nhận":
   | Tình huống | Cách xử lý trong pilot |
@@ -148,6 +148,7 @@ Bài học áp dụng: `ALN-REF-008 BH-L*` (bộ lớp chốt trước khi vẽ 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-11-01 | QĐ 57 (Andy "tôi đồng ý" — source/20261101_andy_aln_qd57_khach_moi_khong_ve_lai.md): §3.7 T11 pilot = Andy **kiểm / sửa đề xuất máy**, không vẽ tay; vòng lặp = kiểm lại. Lời Andy là duyệt |
 | v0.1 | 2026-10-30 | Bản đầu (ALN-041, QĐ 24 ưu tiên 2): 7 lớp + S1 + số box V0 · luật vẽ V1–V7 · CVAT · T1–T5 · 3 câu hỏi |
 | v0.2 | 2026-10-30 | Phản biện Copilot (`Andy_Note/COPILOT.md`, Andy Tin #176): nhận 6 / 6 — V2 câu chữ · box khác lớp chồng · mức frame-level · welded rà kỹ · bảng mẫu bắt buộc · bài kiểm 20 box; Claude thêm "cùng lớp cùng vết = 1 box" |
 | v0.3 | 2026-10-30 | Phản biện GPT (`Andy_Note/GPT.md`, Andy Tin #177 — GPT đọc v0.1): tách 3 lớp chính sách · luật vẽ chia nhóm A / B / C / D · đo mức trên ảnh LineVue (C3–C5) · ảnh ngoài 7 lớp ≠ ảnh sạch (A2) · box chồng: **dữ liệu V0 phân xử** Copilot vs GPT (B2 / B3: 342 cặp chồng, 0 cặp IoU ≥ 0,5) · box chỉ phần thấy, không nội suy (B5) · bất định = giao diện FID-002 (D1) · ID AutoLine / Hydro / CVAT (T7) · manifest khoá + test hợp đồng luôn chạy (T1) · validator + round-trip CVAT (T5 / T8) · bảng mẫu có ngữ cảnh + nguồn · pilot LineVue ALN-044 (không dùng video gold — Claude thêm) · T1–T12, 10 canary. Không nhận: giấy phép là điều kiện chặn (đã có QĐ 3 / 8) · số box V0 đưa vào cấu hình chạy (chỉ để provenance) |
