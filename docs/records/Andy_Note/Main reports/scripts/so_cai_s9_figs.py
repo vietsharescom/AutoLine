@@ -198,7 +198,21 @@ def chuoi_truy_vet():
     fig.savefig(out("SC-20261101-09_GPT_KIEM_RPT009") / "chuoi_truy_vet.png", dpi=130)
 
 
+def tong_ket_phien9():
+    """V0: dem tu PROJECT_STATUS / git — phien 9: 9 QĐ (60–68) · 5 lan duyet van ban (FID-014 v1.0, v1.1, v1.2 · FID-007 v1.4 · REF-014 v1.2)
+    · 4 tu van (CONS-029…032) · 2 CA (017, 018) · 6 commit (31f792a, a11fa74, c115dca, 746691d, eadaa91, a801f73) · test +64 (590 → 654)."""
+    ten = ["QĐ", "duyệt văn bản", "tư vấn GPT", "CA (sai sót)", "commit", "test mới ÷ 10"]
+    n = [9, 5, 4, 2, 6, 6.4]
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    b = ax.bar(ten, n, color=["#4a7fb5", "#2f9e6e", "#9aa5b1", "#b5524a", "#7d6bb3", "#e08a2c"])
+    ax.bar_label(b, labels=["9", "5", "4", "2", "6", "+64"], padding=3)
+    ax.set_title("Phiên 9 (01/11, tin #380–#433) — V0")
+    fig.tight_layout()
+    fig.savefig(out("SC-20261101-11_TONG_KET_PHIEN_9") / "tong_ket.png", dpi=130)
+
+
 if __name__ == "__main__":
+    tong_ket_phien9()
     so_test(); dot_f28(); hydro_nen(); nhan_nguon(); so_cai_tre(); thieu_truoc_sau(); duoc_khong_duoc(); so_lan_nhin(); chuoi_truy_vet()
     print(box_vs_nhom())
     print("ok")

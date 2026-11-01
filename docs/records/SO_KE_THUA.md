@@ -4,6 +4,8 @@ Quy tắc: docs/iso/AIMS_MANUAL.md §13.4 (QĐ 170 câu 1). LVL chỉ đọc, đ
 **Mốc test LVL lúc bàn giao (V0 2026-10-29, `python -m pytest tests -q` ở `D:\LineVue_Label`):** **625 passed + 2 skipped** — 2 skip vì không còn dữ liệu Hydro tại chỗ sau dọn ổ 28/10 (`tests/test_lvl_gold.py:178` G-579 · `tests/test_lvl_split.py:308` LVL-DS-001). Hồ sơ LVL cũ ghi "626 test" — không dùng con số gộp này; ghi rõ passed / skipped + lý do skip. Test LVL xanh **không** chứng minh AutoLine tương đương — phải chạy test + chạy thật ở AutoLine (A3 / A6).
 **Danh sách kiểm 5 mục** (mỗi tệp code chép): (1) import đủ · (2) grep `linevue` / `projects/linevue` / `LineVue_v1` / `mold` / `parents[2]` / `lvl` = 0 (trừ dòng ghi nguồn) · (3) mặc định đúng AutoLine · (4) test xanh · (5) dòng ở đây (+ COPY_MANIFEST nếu là nguồn đầu vào).
 
+**Ghi theo phiên:** phiên 9 (2026-11-01) — **0 tệp chép từ LVL** (V0: `normalize.py`, `so_nhin.py`, `so_cai_thieu`, `build_so_cai_md` viết mới; số LVL-DEC-001 chỉ **trích dẫn** ở REF-014 / EXP-016, ghi V2, chưa dùng làm kết quả).
+
 ## A. Code / công cụ đã chép
 | Tệp AutoLine | Nguồn LVL (commit cuối chạm tệp) | sha256 nguồn | Sửa khi chép | 5 mục | Ngày · đợt |
 |---|---|---|---|---|---|

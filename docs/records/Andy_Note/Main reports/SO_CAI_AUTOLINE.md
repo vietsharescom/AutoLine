@@ -16,8 +16,8 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
 | Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
 | LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · **chưa có nhãn chuẩn mới** (QĐ 10 / 12) | EXP-000 / EXP-010 (V0) |
-| Đang chờ quyết | EXP-016 + RPT-009 cho ALN-126 · audit T6 ALN-036 · push · FID-001 v1.3 · pilot ALN-044 | PROJECT_STATUS WORKING_ON |
-| Git | HEAD `c115dca`; 7 commit chưa push (V0, phiên 9) | `git log` (V0) |
+| Đang chờ quyết | xem cột "Trạng thái" / "Ghi chú" (Waiting Andy, CHỜ ANDY) ở **khối Việc ALN tự sinh** ngay dưới bảng này | khối tự sinh (`progress.py`) |
+| Git | **không ghi tay** (ghi tay luôn cũ — CA-019): xem `git log --oneline -5` · `git log origin/master..master` | `git` |
 
 <!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->
 
@@ -92,6 +92,7 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-11](#sc-20261101-11) | **tổng kết phiên 9**: 9 QĐ · 5 duyệt · 4 tư vấn · CA-017…019 · test 654 |
 | 01/11 | [SC-20261101-10](#sc-20261101-10) | **QĐ 68** RPT-009 v0.3 + REF-014 v1.2: bài kiểm mù nội bộ, bằng chứng tách luật, nhật ký tiếp xúc |
 | 01/11 | [SC-20261101-09](#sc-20261101-09) | GPT kiểm chéo RPT-009: chưa duyệt, 4 P0 — khoá tập kiểm trước luật, truy vết giả thuyết |
 | 01/11 | [SC-20261101-08](#sc-20261101-08) | **QĐ 67** chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 · RPT-009 · sổ đếm lượt nhìn |
@@ -104,6 +105,26 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-11"></a>
+### SC-20261101-11 — Tổng kết phiên 9 (tin #380–#433): 9 QĐ · 5 lần duyệt văn bản · 4 tư vấn · 2 CA (+ CA-019) · test 590 → 654
+Hình: [figs/SC-20261101-11_TONG_KET_PHIEN_9/](figs/SC-20261101-11_TONG_KET_PHIEN_9/)
+**Làm gì**
+- Biên bản [ALN-SES-20261101-09](../../sessions/2026-11/ALN-SES-20261101-09.md) (có **bảng 49 tin Andy**) · nhật ký [ALN-DAY-20261101](../../daily/2026-11/ALN-DAY-20261101.md) · commit `31f792a` … `a801f73`.
+
+**Nổi bật**
+1. **Kết quả:** ALN-036 chuẩn hoá ảnh Hydro 4.798 PASS (SC-…-02) · bước 2: FID-014 v1.2 + FID-007 v1.4 (SC-…-03) · chuẩn lớp có bằng chứng QĐ 62–63 + REF-014 v1.2 · EXP-016 v0.3 + RPT-009 v0.3 sẵn để chạy (SC-…-06…10) · sổ cái tự kiểm QĐ 66 (SC-…-05) · chống hậu nghiệm hoá QĐ 67–68 (V0).
+2. **Sai sót:** CA-017 nhảy bước · CA-018 sổ cái + RPT-008 bỏ trống 3 phiên · **CA-019** cuối phiên: biên bản không có tin Andy, sổ cái không có mục tổng kết, Phần A dòng Git cũ — Andy #433 chỉ ra (V0).
+3. **QĐ 69 (sau mục này, Andy #435):** gọn hồ sơ — 3 nơi Andy đọc (PROJECT_STATUS · SO_CAI · pipeline.html); SES / DAY máy sinh; bỏ RPT-008 §6.0 → ALN-128.
+4. **Phiên 10 bắt đầu:** ALN-126 EXP-016 `do.py` (test đỏ trước) → thử khô → khoá → chạy. Chờ Andy: push 10 commit.
+
+**Hình**
+
+> **Hình — Phiên 9 theo loại việc** (V0, đếm từ PROJECT_STATUS + `git log`, [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py)). **Cách đọc:** mỗi cột là số lần trong phiên; cột "test mới" vẽ ÷ 10 cho vừa trục (nhãn ghi số thật +64). Nhiều QĐ + duyệt văn bản = phiên chủ yếu chốt quy trình, ít chạy dữ liệu.
+
+![SC-20261101-11](figs/SC-20261101-11_TONG_KET_PHIEN_9/tong_ket.png)
+
+---
 
 <a id="sc-20261101-10"></a>
 ### SC-20261101-10 — QĐ 68: RPT-009 v0.3 + REF-014 v1.2 — bài kiểm mù nội bộ khoá tập kiểm trước luật, bằng chứng tách khỏi luật, nhật ký tiếp xúc (phiên 9)
@@ -835,6 +856,7 @@ James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never 
 ## Phần C — Danh mục thư mục hình
 | Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
 |---|---|---|---|
+| SC-20261101-11 | [figs/SC-20261101-11_TONG_KET_PHIEN_9/](figs/SC-20261101-11_TONG_KET_PHIEN_9/) | tong_ket | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-09 | [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/) | chuoi_truy_vet | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-08 | [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/) | so_lan_nhin | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-07 | [figs/SC-20261101-07_CHONG_HARKING/](figs/SC-20261101-07_CHONG_HARKING/) | duoc_khong_duoc | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |

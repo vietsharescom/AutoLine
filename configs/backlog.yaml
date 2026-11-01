@@ -1250,6 +1250,16 @@ items:
   ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; box giữ v0.6, mask / OBB khoá trước bước 7'
   dod: 'FID-000 v0.7 APPROVED'
   tai_lieu: CONS-028 F16
+- key: ALN-128
+  loai: Task
+  cha: ALN-001
+  ten: 'Gọn hồ sơ (QĐ 69): SES / DAY máy sinh từ hàng đợi + script + test · bỏ RPT-008 §6.0 · sửa AIMS §11 / §14 + end.md'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude → Andy duyệt AIMS
+  ghi_chu: 'Andy #434–#435; phiên 10'
+  dod: 'SES / DAY sinh bằng script, test đỏ khi thiếu tin; AIMS cập nhật'
+  tai_lieu: QĐ 69
 - key: ALN-127
   loai: Task
   cha: ALN-005
