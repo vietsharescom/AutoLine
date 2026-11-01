@@ -1,0 +1,78 @@
+{
+ "seed": 20261105,
+ "mau": {
+  "bent strand": [
+   {
+    "nhom": "C2:057_00",
+    "muc": "light",
+    "khung": "C02_A01_frame_000584"
+   },
+   {
+    "nhom": "C3:108_00",
+    "muc": "light",
+    "khung": "C03_B03_frame_000390"
+   }
+  ],
+  "spaced strand": [
+   {
+    "nhom": "C3:094_00",
+    "muc": "important",
+    "khung": "C03_A02_frame_000685"
+   },
+   {
+    "nhom": "C1:018_00",
+    "muc": "light",
+    "khung": "C01_A03_frame_000461"
+   }
+  ],
+  "broken strand": [
+   {
+    "nhom": "C1:032_01",
+    "muc": "extracted",
+    "khung": "C01_B03_frame_000360"
+   },
+   {
+    "nhom": "C1:016_00",
+    "muc": "partial",
+    "khung": "C01_A03_frame_000419"
+   }
+  ],
+  "welded strand": [],
+  "deposit": [
+   {
+    "nhom": "C3:089_00",
+    "muc": "light",
+    "khung": "C03_A01_frame_000459"
+   },
+   {
+    "nhom": "C3:086_00",
+    "muc": "light",
+    "khung": "C03_A01_frame_000267"
+   }
+  ],
+  "crushed": [
+   {
+    "nhom": "C1:022_00",
+    "muc": "light",
+    "khung": "C01_B02_frame_000000"
+   },
+   {
+    "nhom": "C1:034_00",
+    "muc": "light",
+    "khung": "C01_B03_frame_000395"
+   }
+  ],
+  "long scratch": [
+   {
+    "nhom": "C1:004_03",
+    "muc": "light",
+    "khung": "C01_A02_frame_000162"
+   },
+   {
+    "nhom": "C3:101_00",
+    "muc": "light",
+    "khung": "C03_B02_frame_000132"
+   }
+  ]
+ }
+}

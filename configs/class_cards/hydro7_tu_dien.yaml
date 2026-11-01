@@ -1,0 +1,228 @@
+# Tu dien + card thuoc tinh + card lop + luat — ALN-FID-014 v1.3 (QĐ 76). NGUON: FID-014 Phu luc A + §3.12 + ALN-RPT-009 v1.2 §5.1 + ALN-REF-015.
+# Lop / muc doc qua classes.load (FID-007); muc_s1 = nguyen van manifest. Sua bat ky dong -> tang tu_dien_version + chay declare.khoa() (T2).
+# Moi luat co `nguon` ∈ HYDRO_SOURCE · HYDRO_DATA · AUTOLINE_OPERATIONAL · HYPOTHESIS · UNRESOLVED (§3.1b): chay chinh chi dung 3 nhan dau;
+# HYPOTHESIS chi `che_do: thi_nghiem`; UNRESOLVED khong bao gio dung. Gia tri thuoc tinh viet trong nhay ("yes") de YAML khong doi thanh bool.
+tu_dien_id: ALN-HYDRO7-TU-DIEN
+tu_dien_version: '0.2.0'
+fid: ALN-FID-014 v1.3 (QĐ 76)
+taxonomy_id: ALN-HYDRO-7
+taxonomy_version: '1.0.0'
+annotation_policy_version: '1.1.0'
+categories_sha256: 9bf79c61443550001ff428158c5f8ab004ca853989084274106ba137349492de
+levels_sha256: 9b1df52aafc0475d3023b6b25abc0e5a69aa74f32ba3b8cd4df13f4fda6dea45
+chuan_hoa_chu: {chu_thuong: true, bo_dau_cau: true}
+
+thuoc_tinh:   # 12 truong — phan DUY NHAT gui GPT o M2 (khong ten lop). unclear = "khong thoa" khi xet luat bat buoc
+  - ma: T1_gap
+    hoi: Is there a gap opening between two adjacent strands?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: two neighbouring strands pulled apart, strands stay roughly straight
+    not_this: the normal dark seam between strands
+    unclear_when: the seam only looks slightly wider
+    nguon: HYPOTHESIS
+  - ma: T2_lower_layer
+    hoi: Through that gap, is a lower layer of strands visible?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: a second layer of strands seen inside the gap
+    not_this: shadow inside the seam
+    unclear_when: lighting hides the bottom of the gap
+    nguon: HYDRO_SOURCE
+  - ma: T3_cut_end
+    hoi: Is there a cut strand end, or a piece of strand outside the cable surface?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: a clean cut across one strand, or a strand piece lifted out of the cable outline
+    not_this: glare spot, image border, clamp edge
+    unclear_when: the end is out of focus
+    nguon: HYDRO_SOURCE
+  - ma: T4_off_path
+    hoi: Does one continuous strand leave its normal helical path (bulge or kink)?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: a long section of one strand pushed out of the lay, no cut
+    not_this: perspective curvature of the whole cable
+    unclear_when: only the outline changes
+    nguon: HYDRO_SOURCE
+  - ma: T5_material_on_top
+    hoi: Is there foreign material lying on top of the strands, with strand shape intact underneath?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: a patch on the surface, strand edges still visible around it
+    not_this: dirt on the background, reflection
+    unclear_when: cannot tell on top vs fused
+    nguon: HYPOTHESIS
+  - ma: T6_fused
+    hoi: Are strands merged together or is there melted / beaded metal?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: strands lose their outline and join, melted look
+    not_this: a deposit sitting on top
+    unclear_when: strands still identifiable
+    nguon: HYDRO_SOURCE
+  - ma: T7_flattened
+    hoi: Is the strand surface flattened or dented (shape deformed)?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: strand looks pressed flat or dented
+    not_this: clamp shadow, colour change only
+    unclear_when: only the colour changes
+    nguon: HYPOTHESIS
+  - ma: T8_groove_along
+    hoi: Is there a thin line or groove running along the strand direction?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: thin mark parallel to the strand
+    not_this: normal edge highlight, seam between strands
+    unclear_when: the mark is very short
+    nguon: HYPOTHESIS
+  - ma: T9_extent
+    hoi: How long is the damage along the cable, compared with the width of one strand?
+    gia_tri: ['short', 'long', 'unclear']
+    look_for: short = up to about 5 strand widths; long = 10 or more
+    not_this: ''
+    unclear_when: between 5 and 10 strand widths
+    nguon: HYPOTHESIS
+  - ma: T10_span
+    hoi: Is the damage confined to one strand, or does it span several strands?
+    gia_tri: ['one', 'several', 'unclear']
+    look_for: ''
+    not_this: ''
+    unclear_when: ''
+    nguon: HYPOTHESIS
+  - ma: T11a_other_mark
+    hoi: Is this region only a surface mark outside strand damage - rust colour, paint or discolouration - with no deformation, cut, gap or deposit?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: colour / paint change on intact strands
+    not_this: dark seam, shadow
+    unclear_when: cannot tell colour change from damage
+    nguon: HYPOTHESIS
+  - ma: T11b_not_cable_damage
+    hoi: Is this region not cable damage at all - shadow, reflection, vegetation, hardware (clamp, bolt), ruler or background?
+    gia_tri: ['yes', 'no', 'unclear']
+    look_for: object or light effect, cable intact
+    not_this: ''
+    unclear_when: region half on cable, half on object
+    nguon: HYPOTHESIS
+
+lop:   # card lop — chi cho nguoi + engine, KHONG gui GPT. Thu tu = class_id manifest
+  - class_id: 1
+    ten: broken strand
+    nhan_vi: sợi đứt
+    dinh_nghia_lop: {text: "Có sợi bị đứt, tính liên tục của sợi bị phá vỡ — kể cả đoạn sợi lòi ra ngoài cáp, nằm trên nền.", nguon: AUTOLINE_OPERATIONAL, ref: H-04}
+    muc_s1:
+      partial: "The strand is modified but still connected."
+      complete: "The strand is completely cut but still in place."
+      extracted: "The strand is cut; part of it is seen outside of the cable."
+    dau_hieu: [{text: "chính sợi bị cắt / đứt / biến dạng", nguon: AUTOLINE_OPERATIONAL, ref: H-04}]
+    khong_phai_trong_lop: [{text: "sợi nguyên, chỉ có khe giữa hai sợi song song → spaced", nguon: AUTOLINE_OPERATIONAL, ref: H-04}]
+    lien_quan: [{lop: welded strand, text: "welded deep (sợi đứt do hàn) dễ nhầm broken — T01 câu 20", nguon: HYDRO_SOURCE}]
+    bat_dinh: "không nhìn rõ sợi có đứt → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T3_cut_end: 'yes'}, nguon: AUTOLINE_OPERATIONAL, ref: H-04}
+      - {loai: mot_trong, nhom: [{T10_span: 'one', T3_cut_end: 'yes'}, {T10_span: 'one', T7_flattened: 'yes'}, {T10_span: 'one', T4_off_path: 'yes'}], nguon: HYPOTHESIS, ref: FID-014 A.2}
+      - {loai: loai_tru, dieu_kien: {T10_span: 'several'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+      - {loai: loai_tru, dieu_kien: {T6_fused: 'yes'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+  - class_id: 2
+    ten: welded strand
+    nhan_vi: sợi hàn / nóng chảy
+    dinh_nghia_lop: {text: "Kim loại chảy do nhiệt làm biến đổi sợi: còn nhận ra từng sợi (superficial), các sợi dính liền (partial), sợi đứt hẳn do chảy (deep).", nguon: AUTOLINE_OPERATIONAL, ref: H-03 v2}
+    muc_s1:
+      superficial: "Each strand is identifiable."
+      partial: "Strands are fused together."
+      deep: "A strand is completely disconnected by the fusion."
+    dau_hieu: [{text: "sợi chảy / dính liền / rỗ do chảy / đứt hẳn tại chỗ hàn", nguon: AUTOLINE_OPERATIONAL, ref: H-03 v2}]
+    khong_phai_trong_lop: [{text: "chỉ khe giữa hai sợi song song, sợi không chảy → spaced", nguon: AUTOLINE_OPERATIONAL, ref: H-03 v2}]
+    lien_quan: [{lop: deposit, text: "phân biệt deposit ↔ welded chưa có luật đã kiểm (H-02 v3 HYPOTHESIS)", nguon: UNRESOLVED}, {lop: broken strand, text: "deep dễ nhầm broken", nguon: HYDRO_SOURCE}]
+    bat_dinh: "phân biệt với deposit → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T6_fused: 'yes'}, nguon: AUTOLINE_OPERATIONAL, ref: H-03 v2}
+  - class_id: 3
+    ten: bent strand
+    nhan_vi: sợi cong / lệch
+    dinh_nghia_lop: {text: "Một sợi bị cong hoặc lệch khỏi đường đi bình thường — sợi cong / gập ngay tại khe.", nguon: AUTOLINE_OPERATIONAL, ref: H-01}
+    muc_s1:
+      light: "Distortion smaller than the width of a strand."
+      important: "Distortion bigger than the width of a strand."
+    dau_hieu: [{text: "sợi cong / gập ngay tại khe (khe hình thang)", nguon: AUTOLINE_OPERATIONAL, ref: H-01}]
+    khong_phai_trong_lop: [{text: "khe giữa hai sợi vẫn song song → spaced", nguon: AUTOLINE_OPERATIONAL, ref: H-01}]
+    lien_quan: [{lop: spaced strand, text: "T01: 2 spaced bị chọn bent", nguon: AUTOLINE_OPERATIONAL}]
+    bat_dinh: "không nhìn rõ sợi có cong → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T4_off_path: 'yes'}, nguon: AUTOLINE_OPERATIONAL, ref: H-01}
+      - {loai: bat_buoc, dieu_kien: {T3_cut_end: 'no'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+  - class_id: 4
+    ten: long scratch
+    nhan_vi: vết xước dài
+    dinh_nghia_lop: {text: "Vết xước / rãnh mảnh, dài, chạy theo hướng sợi (diễn giải — chưa kiểm).", nguon: UNRESOLVED, ref: REF-015 §3.7}
+    muc_s1:
+      light: "Scratch width smaller than 1/3 of a strand width."
+      important: "Scratch width bigger than 1/3 of a strand width."
+    dau_hieu: []
+    khong_phai_trong_lop: []
+    lien_quan: []
+    bat_dinh: "mọi cặp có long scratch → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T8_groove_along: 'yes', T9_extent: 'long'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+  - class_id: 5
+    ten: crushed
+    nhan_vi: dập / ép
+    dinh_nghia_lop: {text: "Cấu trúc cáp / sợi bị ép bẹp hoặc biến dạng do lực nén (diễn giải — chưa kiểm).", nguon: UNRESOLVED, ref: REF-015 §3.6}
+    muc_s1:
+      light: "Crushed part is smaller than the width of a strand."
+      important: "Crushed part is bigger than the width of a strand."
+    dau_hieu: []
+    khong_phai_trong_lop: []
+    lien_quan: []
+    bat_dinh: "mọi cặp có crushed → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T7_flattened: 'yes', T9_extent: 'short', T10_span: 'several'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+  - class_id: 6
+    ten: spaced strand
+    nhan_vi: sợi giãn khe
+    dinh_nghia_lop: {text: "Khoảng hở bất thường giữa hai sợi liền kề; hai sợi vẫn song song, sợi nguyên.", nguon: AUTOLINE_OPERATIONAL, ref: H-01 / H-03 v2 / H-04}
+    muc_s1:
+      light: "Slightly spaced, the next layer of strands cannot be seen."
+      important: "Next layer of strands can be seen."
+    dau_hieu: [{text: "khe giữa hai sợi vẫn song song, sợi nguyên, không chảy / đứt", nguon: AUTOLINE_OPERATIONAL, ref: H-01 / H-03 v2 / H-04}]
+    khong_phai_trong_lop: [{text: "sợi cong tại khe → bent; sợi đứt → broken; sợi chảy → welded", nguon: AUTOLINE_OPERATIONAL, ref: H-01 / H-03 v2 / H-04}]
+    lien_quan: [{lop: bent strand, text: "T01: 2 / 10 nhầm bent", nguon: AUTOLINE_OPERATIONAL}]
+    bat_dinh: "không rõ sợi cong / đứt / chảy → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T1_gap: 'yes'}, nguon: AUTOLINE_OPERATIONAL, ref: H-01}
+  - class_id: 7
+    ten: deposit
+    nhan_vi: chất bám
+    dinh_nghia_lop: {text: "Vật liệu bám phủ lên bề mặt sợi, sợi dưới còn nguyên; vết sém nhiệt nhẹ chưa hư kim loại vẫn là deposit (chưa kiểm).", nguon: UNRESOLVED, ref: REF-015 §3.5 / H-02 v3}
+    muc_s1:
+      light: "Deposit is smaller than the width of a strand."
+      important: "Deposit is bigger than the width of a strand."
+    dau_hieu: []
+    khong_phai_trong_lop: []
+    lien_quan: [{lop: welded strand, text: "deposit ↔ welded UNRESOLVED", nguon: UNRESOLVED}]
+    bat_dinh: "phân biệt với welded → uncertain"
+    nhan_thay_the: []
+    luat:
+      - {loai: bat_buoc, dieu_kien: {T5_material_on_top: 'yes', T6_fused: 'no'}, nguon: HYPOTHESIS, ref: FID-014 A.2}
+
+luat_cap:   # §3.12 (QĐ 76) + A.3. theo = thuoc tinh phan xu; ket_qua: gia tri -> lop (gia tri khac -> uncertain)
+  - {cap: [bent strand, spaced strand], theo: T4_off_path, ket_qua: {'yes': bent strand, 'no': spaced strand}, nguon: AUTOLINE_OPERATIONAL, ref: H-01 (T01 16/18)}
+  - {cap: [broken strand, spaced strand], theo: T3_cut_end, ket_qua: {'yes': broken strand, 'no': spaced strand}, nguon: AUTOLINE_OPERATIONAL, ref: H-04 (T01 17/20)}
+  - {cap: [spaced strand, welded strand], theo: T6_fused, ket_qua: {'yes': welded strand, 'no': spaced strand}, nguon: AUTOLINE_OPERATIONAL, ref: H-03 v2 (T03 24/27, Claude ap)}
+  - {cap: [deposit, welded strand], kich_hoat: {T5_material_on_top: ['yes', 'unclear']}, nguon: UNRESOLVED, ref: H-02 v1 / v2 INCONCLUSIVE; v3 HYPOTHESIS}
+  - {cap: [crushed, long scratch], theo: T9_extent, ket_qua: {'short': crushed, 'long': long scratch}, nguon: HYPOTHESIS, ref: FID-014 A.3 (ĐO)}
+  - {cap: [crushed, spaced strand], theo: T9_extent, ket_qua: {'short': crushed, 'long': spaced strand}, nguon: HYPOTHESIS, ref: FID-014 A.3 (ĐO)}
+  - {cap: [deposit, long scratch], theo: T9_extent, ket_qua: {'short': deposit, 'long': long scratch}, nguon: HYPOTHESIS, ref: FID-014 A.3 (ĐO)}
+  - {cap: [broken strand, crushed], theo: T10_span, ket_qua: {'one': broken strand, 'several': crushed}, nguon: HYPOTHESIS, ref: FID-014 A.3 (ĐO)}
+  - {cap: [bent strand, broken strand], theo: T3_cut_end, ket_qua: {'yes': broken strand, 'no': bent strand}, nguon: HYPOTHESIS, ref: FID-014 A.3 (SUY)}
+
+tu_dien:   # A.4 — chi ap o M3a / M3b
+  tu_mo_ho:
+    gouge: [crushed, long scratch]
+    abrasion: [long scratch]
+  tu_chung_chung: [damage, defect, wear, anomaly, irregularity]
+  ngoai_pham_vi: [mold, shadow, discolouration, corrosion, crack, paint, reflection, vegetation, clamp, bolt, ruler]
+  phu_dinh: [normal, intact, no defect, undamaged, clean]
+  nguong_xep_tu: {n_toi_thieu: 3, mot_lop: 0.80, ung_vien: 0.20}
+
+lich_su:
+  - {version: '0.2.0', ngay: '2026-11-01', thay_doi: 'Tạo theo FID-014 v1.3 (QĐ 76): 12 thuộc tính A.1 + 7 card RPT-009 §5.1 + luật cặp §3.12 (H-01, H-03 v2, H-04 AUTOLINE_OPERATIONAL; deposit ↔ welded UNRESOLVED) + A.3 HYPOTHESIS + từ điển A.4'}

@@ -21,3 +21,15 @@ Ghi chú: ảnh trên trang chỉ từ 67 nhóm vết Andy đã xem (QĐ 71), kh
 > tôi quan sát thấy gap tạp ra trái hình 5,10 ...thì bị bet cvà cong ngay gap. còn hình phải gap nhưng không bị bent mà gap bởi song gong hai sợi . xem vòng tròn đỏ và xanh
 
 Đối chiếu ảnh (Claude): vòng đỏ = bent strand light `C3:107_00` (số 5, ảnh cắt sát) và `C3:105_00` (số 10, ảnh cắt sát, chồng box spaced strand); vòng xanh = spaced strand `C3:094_00` (số 2, important), `C1:027_00` (số 4, light), `C3:082_00` (số 3, light, chồng box welded strand). → trả lời câu hỏi #454: phương án (b) — biên sợi tại khe hở.
+
+## Bổ sung (hàng đợi #485) — Andy dán ảnh chụp trả lời GPT + nguyên văn Andy
+Ảnh: [gpt_bent_spaced_dinh_nghia.png](../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/ca_kho_andy/gpt_bent_spaced_dinh_nghia.png) (Andy khoanh cột spaced strand).
+> định nghĩa gpt đúng
+
+Nội dung GPT trong ảnh (Claude chép tóm tắt, không phải nguyên văn đầy đủ): bent = "Sợi bị cong/uốn hoặc lệch khỏi hình dạng thông thường" — câu hỏi hình học "đường tâm hoặc quỹ đạo của một sợi có biến dạng không?"; spaced = "Các sợi có khoảng cách/khe hở bất thường" — "khoảng cách giữa các sợi liền kề có thay đổi bất thường không?"; GPT tự ghi: "không phải định nghĩa Hydro đã được chuyên gia xác nhận"; bảng: "Sợi bị lệch đồng thời tạo khe hở → có thể (cả hai)". Ảnh minh hoạ trong trả lời GPT **không phải ảnh Hydro** → không dùng làm bằng chứng.
+Ghi chú Claude: khớp nghĩa với H-01 (đã PASS T01 16 / 18): bent = sợi cong / lệch đường đi tại khe; spaced = khe giữa hai sợi vẫn song song.
+
+## Bổ sung (hàng đợi #486) — nguyên văn Andy
+> định nghĩa rất rõ D:\AutoLine\docsecords\Andy_Note\GPT.md
+
+Bản chép nguyên byte `Andy_Note/GPT.md` lúc này (sha256 `d9a88c8071ebbf1213ca340584e5dbc62b73443743d5df4fab01fe41a8ec3c73`): [gpt_bent_spaced_20261101.md](../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/ca_kho_andy/gpt_bent_spaced_20261101.md). Định nghĩa GPT: *bent strand: một sợi cáp bị cong hoặc lệch khỏi đường đi bình thường* · *spaced strand: có khoảng hở bất thường giữa hai sợi cáp liền kề*. GPT quy tắc 3 "vừa cong vừa có khe hở → uncertain" — khác H-01 ("sợi cong tại khe → bent", đã PASS T01 16 / 18).

@@ -57,6 +57,7 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261101_andy_aln_qd73_luat_h01_h04.md | chat phiên ALN 2026-11-01, Andy dán kết quả Lưu ca_kho.html (4 luật) — QĐ 73 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd74_duyet_card_rpt009_h05.md | chat phiên ALN 2026-11-01, Andy "ok" duyệt card + H-05 — QĐ 74 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd75_nang_h03_commit.md | chat phiên ALN 2026-11-01, Andy "ok làm nhanh" — QĐ 75 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd76_duyet_fid014_v13.md | chat phiên ALN 2026-11-01, Andy "ok" duyệt FID-014 v1.3 — QĐ 76 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_ca_kho_cap1_bent_spaced_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 1 trang ca khó + ảnh đánh dấu (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_ca_kho_cap2_deposit_welded_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 2 trang ca khó + ảnh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_ca_kho_cap3_spaced_welded_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 3 trang ca khó + ảnh (viết tại dự án, không chép) | — | — |

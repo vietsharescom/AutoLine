@@ -92,6 +92,7 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-20](#sc-20261101-20) | **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
 | 01/11 | [SC-20261101-19](#sc-20261101-19) | **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
 | 01/11 | [SC-20261101-18](#sc-20261101-18) | **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
 | 01/11 | [SC-20261101-17](#sc-20261101-17) | **QĐ 74** card 7 lớp v0.1 duyệt — RPT-009 v1.0 APPROVED; engine dùng H-01, H-04 + S1, phần còn lại `uncertain` |
@@ -113,6 +114,24 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-20"></a>
+### SC-20261101-20 — QĐ 76: FID-014 v1.3 APPROVED + ALN-REF-015 chuẩn 7 lớp có hình — vào code (phiên 10)
+Hình: [figs/SC-20261101-20_FID014_V13/](figs/SC-20261101-20_FID014_V13/)
+**Làm gì**
+- Andy #490 → [ALN-REF-015](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) (S1 + Figure 1 Hydro + 12 ảnh box chuyên gia + GPT diễn giải + H-01…H-04) · Andy #492 "ok" → **QĐ 76** [FID-014 v1.3 APPROVED](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) §3.12.
+
+**Nổi bật**
+1. Engine dùng **3 luật cặp có bằng chứng** qua thuộc tính: bent↔spaced (T4 / T1), spaced↔broken (T3 / T1), spaced↔welded (T6 / T1); deposit↔welded luôn `uncertain` (V0).
+2. Ảnh "GPT 7 CLASSES" **không phải Hydro** (lớp "melted", thiếu long scratch) — không dùng làm chuẩn ảnh; chữ GPT chỉ là diễn giải khi trùng luật đã kiểm (V1).
+
+**Chờ Andy:** không — Claude code ALN-056.
+
+**Hình**
+
+![Hydro Figure 1](figs/SC-20261101-20_FID014_V13/hydro_figure1.png)
+
+> **Hình — Ảnh mẫu Hydro (Figure 1 bài báo)** (V1). **Cách đọc:** ảnh thật, nhãn chuyên gia Hydro (lớp + mức) — chuẩn ảnh duy nhất từ Hydro; card AutoLine thêm luật đã kiểm, không thay ảnh này.
 
 <a id="sc-20261101-19"></a>
 ### SC-20261101-19 — QĐ 75: card có 3 luật cặp đã kiểm (H-01, H-03, H-04) — ALN-126 xong (phiên 10)
