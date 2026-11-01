@@ -75,3 +75,5 @@ Kết quả thí nghiệm LVL chỉ được dùng ở AutoLine khi ghi một d�
 | CA-074 | Dọn ổ trước khi nhập dữ liệu → DS-003 / 004 mất khỏi máy | **"Nhập trước, xoá sau"** (SRS R-P05, AIMS §13.2 D1); `D:\Auto_Label` cấm ghi / xoá |
 | (QĐ 10) | Nhãn LineVue v1.5 theo chuẩn riêng (mold / shadow) làm sai mọi số đo | **Chỉ Hydro làm chuẩn**; không dùng nhãn v1.5 làm đáp án / train / điểm xuất phát |
 
+
+- phiên 10 (2026-11-01): 0 tệp chép từ LVL (EXP-016, declare, g5, prompt viết mới tại AutoLine).

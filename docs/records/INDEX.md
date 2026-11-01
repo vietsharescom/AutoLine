@@ -23,6 +23,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261031-07 — Phiên 7: code 3a-2 · quản lý theo lưu đồ James · bộ lớp FID-007 code · tư vấn khai báo lớp (CONS-023 → 025) |  |  |  | 2026-10-31 | [ALN-SES-20261031-07.md](sessions/2026-10/ALN-SES-20261031-07.md) |
 | SES | ALN-SES-20261101-08 — Phiên 8: tư vấn vòng 2 + kiểm 2 lần → kế hoạch FINAL CONS-028 |  |  |  | 2026-11-01 | [ALN-SES-20261101-08.md](sessions/2026-11/ALN-SES-20261101-08.md) |
 | SES | ALN-SES-20261101-09 — Phiên 9: chuẩn hoá ảnh Hydro · bước 2 FID-014 / FID-007 duyệt · chuẩn lớp có bằng chứng · sổ cái tự kiểm · chống hậu nghiệm hoá |  |  |  | 2026-11-01 | [ALN-SES-20261101-09.md](sessions/2026-11/ALN-SES-20261101-09.md) |
+| SES | ALN-SES-20261101-10 — Phiên 10: EXP-016 ĐẠT · bài kiểm mù T01 / T03 · card 7 lớp có bằng chứng · FID-014 v1.3 DONE |  |  |  | 2026-11-01 | [ALN-SES-20261101-10.md](sessions/2026-11/ALN-SES-20261101-10.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |
