@@ -563,7 +563,7 @@ items:
   cha: ALN-004
   ten: Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003)
   trang_thai: In Progress
-  ghi_chu: '2026-11-01 phiên 9 (Andy #381): code phần cấu trúc FID-003 v1.2 XONG — src/autoline/normalize.py + configs/transformations.yaml (3 màu nền THU_NGHIEM) + tests/test_normalize.py 42 canary; thử ảnh Hydro thật 212 ảnh PASS, 0,36 s / ảnh (scratchpad, không ghi data/derived). CÒN: chạy toàn bộ Hydro ra data/derived (~4.806 ảnh, ước > 1 GB — hỏi Andy) → T1–T9 (T2c / T2d / T6 xem tận mắt, Andy xác nhận). Cỡ sợi + ánh xạ crop thuộc FID-003 v1.3 (ALN-124), chưa làm.'
+  ghi_chu: '2026-11-01 phiên 9: CHẠY TOÀN HYDRO XONG — 4.798 / 4.798 PASS, 5,45 GB, data/derived/cableinspect_ad_nen_v1_xam128 (so_do.jsonl: 144 ảnh số đo lệch = mẫu audit T6); ngưỡng thuoc_ke_px 4→10 đặt SAU khi xem ảnh (QĐ 67 — kiểm lại ở T6). CÒN: báo cáo T1–T9 + audit T6 (Andy xác nhận). (Trước:) code phần cấu trúc FID-003 v1.2 XONG — src/autoline/normalize.py + configs/transformations.yaml (3 màu nền THU_NGHIEM) + tests/test_normalize.py 42 canary; thử ảnh Hydro thật 212 ảnh PASS, 0,36 s / ảnh (scratchpad, không ghi data/derived). CÒN: chạy toàn bộ Hydro ra data/derived (~4.806 ảnh, ước > 1 GB — hỏi Andy) → T1–T9 (T2c / T2d / T6 xem tận mắt, Andy xác nhận). Cỡ sợi + ánh xạ crop thuộc FID-003 v1.3 (ALN-124), chưa làm.'
   nguoi: Claude
   blocked_by:
   - ALN-022
