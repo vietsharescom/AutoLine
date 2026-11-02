@@ -1,263 +1,406 @@
 1. Kết luận 3 dòng
-L1–L6 đúng hướng và phù hợp mục tiêu bàn giao, tốt hơn nhiều so với khóa cứng 7 lớp Hydro. Tôi ủng hộ chuyển sang Domain Pack + Class Catalog + Profile.
-Tôi sửa L2 và L5: luôn có other, nhưng other phải là trạng thái vận hành, không phải lớp chuyên môn mặc định để train trong mọi trường hợp.
-Không nên tiến lên ontology quá phức tạp hoặc multi-label toàn hệ thống lúc này. Với 1 người + GPU 6 GB, thiết kế 3 tầng hiện tại là điểm cân bằng tốt.
-2. Bảng theo mã
-Mã	Kết luận	Lý do	Đề xuấtL1	ĐỒNG Ý	Đúng tinh thần James: mỗi khách có bộ lớp riêng.	Mỗi domain pack gồm taxonomy + annotation policy + class card + prompts + anchors.
-L2	SỬA	"Chỉ thêm, không xóa" sẽ làm catalog phình rất nhanh sau vài khách hàng.	Giữ class_id bất biến nhưng cho phép trạng thái deprecated.
-L3	ĐỒNG Ý	Profile là ý tưởng mạnh nhất của toàn bản thiết kế.	Tất cả train/eval phải gắn profile_id.
-L4	ĐỒNG Ý	Bảo vệ dữ liệu cũ và khả năng so sánh.	Bổ sung migration manifest có version + sha.
-L5	SỬA	Một other duy nhất đang trộn nhiều thứ bản chất khác nhau.	Tách logic: other_defect, not_defect, unknown trong annotation; khi train có thể gộp lại tùy profile.
-L6	ĐỒNG Ý	Phân tách lõi và domain adapter là cách duy nhất để bàn giao đa ngành.	Giữ tất cả leakage, provenance, metrics ở lõi chung.
-3. Trả lời Q1–Q7
-Q1. L1–L4 đã đủ chưa?
+Tôi đồng ý hướng A, C, E, G; đồng ý có điều kiện với B, F; và cho rằng T11 hiện đang bị đánh giá hơi lạc quan.
+Kết quả N1 (0,579 vs 0,252) đủ mạnh để loại M2 khỏi luồng chính, nhưng chưa đủ để kết luận ontology thuộc tính là vô giá trị; nhiều thuộc tính vẫn đang ở trạng thái HYPOTHESIS.
+Rủi ro lớn nhất hiện nay không phải GPT, mà là: (1) diễn giải quá mức từ pilot LineVue không có chuyên gia; (2) profile/version drift; (3) nhầm lẫn giữa "workflow hoạt động" và "class đúng".
+2. Đánh giá nhanh A–G
+Mã	Đánh giá	Nhận xétA	ĐỒNG Ý	Đây là cách an toàn nhất hiện tại. GPT rất yếu ở bent/crushed nên chỉ nên dùng làm gợi ý.
+B	SỬA NHẸ	Thứ tự hợp lý, nhưng nên thử crop theo scale strand trước anchor.
+C	ĐỒNG Ý	8 vùng quá ít. Chưa nên kết luận khả năng từ chối.
+D	SỬA	10 ảnh hơi ít; nên báo cả Cohen-like agreement nội bộ ngoài thống kê box.
+E	ĐỒNG Ý MẠNH	Đây là hạng mục quan trọng nhất cho khả năng bàn giao.
+F	ĐỒNG Ý	Nên chạy N1-local. Chưa có dữ liệu nào cho thấy local VLM gọi tên được hay không.
+G	ĐỒNG Ý MẠNH	Đây là hướng đúng để mở rộng sang ngành khác mà không đập lõi.
+Q1. Crushed→Long Scratch và Bent→Spaced/Broken do đâu?
+Quan điểm
 
-Khá tốt. Tôi không khuyến nghị ontology phân cấp sâu lúc này.
-
-Nên dùng:
+Khả năng cao nhất hiện nay:
 
 Plain Text
-Domain Pack
-↓
-Class Catalog
-↓
-Profile
+(ii) Định nghĩa lớp chưa đủ mạnh
++
+(i) VLM khó với vết nhỏ trên nền lặp
+
+cao hơn:
+
+Plain Text
+(iv) LineVue khác hình thái
+Lý do
+Bent chỉ đúng 2/15 ngay trên Hydro.
+Crushed chỉ đúng 10/29 ngay trên Hydro.
+Sai đã xuất hiện trên dữ liệu chuyên gia gốc.
+Vì vậy lỗi không thể chỉ do LineVue.
+
+Đặc biệt:
+
+Plain Text
+Bent → Spaced
+Broken → Bent
+Crushed → Long Scratch
+
+đều là các cặp có đặc trưng hình thái gần nhau.
+
+Cách kiểm rẻ nhất
+
+Ưu tiên:
+
+Plain Text
+Blind Test:
+Crushed ↔ Long Scratch
+Crushed ↔ Broken
+
+trước khi sửa prompt.
+
+Độ tin cậy
+
+Cao
+
+Q2. Thứ tự cải thiện M1 có hợp lý?
+Quan điểm
+
+Tôi đổi thứ tự:
+
+Plain Text
+1. Luật crushed
+2. Crop theo strand width
+3. Anchor
+Lý do
+
+Anchor tốn:
+
+Plain Text
+≈ 1400 lượt gọi
+
+Nhưng chưa chắc giải quyết được lỗi hình học.
+
+Crop theo scale strand có chi phí cực thấp.
+
+Rủi ro Anchor
+Leakage nếu lấy sai fold.
+GPT học anchor thay vì đặc trưng.
+Anchor mang bias của Hydro.
+Độ tin cậy
+
+Vừa
+
+Q3. M1 nên dùng thế nào để giảm neo?
+Quan điểm
+
+Không hiển thị trực tiếp lớp GPT khi người vẽ lần đầu xem.
+
+Cách làm
+
+Vòng 1:
+
+Plain Text
+Andy gán nhãn độc lập
+
+Vòng 2:
+
+Plain Text
+Hiện GPT
+
+Với bent/crushed/deposit:
+
+Plain Text
+Hiện cờ:
+ 
+LOW CONFIDENCE CLASS
+
+thay vì hiện lớp nổi bật.
+
+Độ tin cậy
+
+Cao
+
+Q4. Đo not_defect thế nào?
+Quan điểm
+
+8 vùng là quá ít.
+
+Thiết kế tối thiểu
+
+Tạo:
+
+Plain Text
+50–100 vùng
+
+gồm:
+
+phản xạ
+bóng
+chấm đen
+clamp
+nền
+Chỉ số
+Plain Text
+False Positive Rate
+
+và:
+
+Plain Text
+Reject Accuracy
+Độ tin cậy
+
+Cao
+
+Q5. T11a/T11b/T11d có đủ căn cứ?
+Quan điểm
+
+ĐẠT tạm thời, chưa đủ mạnh để kết luận.
+
+Lỗ hổng
+
+"0 cờ vướng" có thể nghĩa:
+
+Plain Text
+luật tốt
+
+hoặc:
+
+Plain Text
+người vẽ chưa nhận ra tình huống khó
+
+Hiện tại chưa có chuyên gia độc lập nên chưa phân biệt được.
+
+Kiểm thêm
+
+Thêm:
+
+Plain Text
+5 ảnh edge case
+
+được chọn cố tình.
+
+Độ tin cậy
+
+Cao
+
+Q6. T11c có ổn không?
+Quan điểm
+
+10 ảnh đủ cho pilot.
+
+Không đủ cho kết luận mạnh.
+
+Chỉ số nên báo
+giữ nguyên lớp (%)
+giữ nguyên mức (%)
+thay đổi số box (%)
+IoU box
+nguyên nhân thay đổi
+Thiên lệch neo
+
+Không nên đổi ảnh.
+
+Chỉ cần:
+
+Plain Text
+không hiện kết quả cũ
+
+và ghi rõ trong biên bản:
+
+Plain Text
+đã biết GPT nhầm crushed
+Độ tin cậy
+
+Cao
+
+Q7. 5 trạng thái ngoài lớp đã đủ chưa?
+Quan điểm
+
+Rất tốt.
+
+Tôi không tách thêm.
+
+Lý do
+
+Hiện đã có:
+
+Plain Text
+not_defect
+other_defect
+uncertain
+out_of_scope
+not_assessed
+
+đủ để mô tả vòng đời nhãn.
+
+Rủi ro
+
+Dễ nhầm:
+
+Plain Text
+uncertain
+
+và
+
+Plain Text
+other_defect
+
+Cần ví dụ minh họa trong guide.
+
+Độ tin cậy
+
+Cao
+
+Q8. Bộ trường metadata đã đủ chưa?
+Quan điểm
+
+Gần đủ.
+
+Thiếu 2 trường
+Plain Text
+experiment_id
+
+và
+
+Plain Text
+profile_version
+
+phải luôn nằm cạnh metric.
+
+Nên bổ sung
+
+Model Card + Evaluation Card.
+
+Tối giản nhưng cực hữu ích khi bàn giao.
+
+Độ tin cậy
+
+Cao
+
+Q9. Ranh giới lõi/gói có đúng không?
+Quan điểm
+
+Đúng hướng.
+
+Lõi nên giữ
+profile
+catalog
+validator
+scoring
+provenance
+leakage guard
+Gói phải cung cấp
+
+Ít nhất:
+
+Plain Text
+reader
+split strategy
+annotation guide
+class cards
+gold definition
+evaluation config
+Độ tin cậy
+
+Cao
+
+Q10. GPT hay VLM local?
+Quan điểm
+
+Dài hạn:
+
+Plain Text
+Local VLM
+
+bắt buộc thắng.
+
+Lý do
+
+Bạn đã có ràng buộc:
+
+Plain Text
+không gửi ảnh khách ra ngoài
+
+thì GPT không thể là kiến trúc bàn giao cuối.
+
+Kế hoạch F
+
+Tôi đồng ý:
+
+Plain Text
+N1-local
+
+là thí nghiệm nên làm.
+
+Hướng thứ ba đáng cân nhắc
+Plain Text
+Detector chuyên biệt
++
+VLM xác minh
 
 thay vì:
 
 Plain Text
-Ontology nhiều tầng
+VLM làm tất cả
+Độ tin cậy
 
-vì:
+Cao
 
-dễ bàn giao,
-dễ kiểm toán,
-ít code hơn,
-ít rủi ro hơn cho 1 người duy trì.
+Q11. Thiếu gì trong kế hoạch?
+Thiếu lớn nhất
 
-Multi-label chỉ nên để tương lai.
-
-Q2. other nên xử lý thế nào?
-
-Tôi chọn mô hình:
+Một thử nghiệm:
 
 Plain Text
-other
-=
-vùng chưa thuộc lớp nào trong profile
+M1 + Anchor
+vs
+M1 không Anchor
 
-Khi train:
+đã đăng ký trước nhưng chưa có số.
 
-Không đưa vào metric precision/recall cho các lớp chính.
-Có thể dùng làm:
-hard negative
-unknown
-reject class
+Đây là thứ duy nhất trong các đề xuất hiện nay có khả năng nâng GPT lên đáng kể mà chưa được đo.
 
-Không nên mặc định train other như lớp thứ 8.
+Độ tin cậy
 
-"Không phải lỗi":
+Vừa
 
-Plain Text
-shadow
-reflection
-vegetation
-bolt
-clamp
+3 rủi ro lớn nhất
+R1. Nhầm workflow thành accuracy
 
-nên là:
+Hiện T11 dễ chứng minh:
 
 Plain Text
-not_defect
+dùng được
 
-không phải defect class.
-
-Q3. Ngành kiểm định thực tế phân loại thế nào?
-
-Thường theo cấu trúc:
+nhưng không chứng minh:
 
 Plain Text
-Loại lỗi
-↓
-Mức độ
+đúng
 
-Ví dụ trong thanh tra đường ống, bình áp lực, lò hơi:
+Giảm: luôn ghi rõ T11 là pilot workflow.
 
-corrosion
-crack
-pitting
-erosion
-deformation
-weld defect
+R2. Profile drift
 
-sau đó mới phân severity theo chuẩn. Các hệ thống công nghiệp thường dùng phân lớp phân cấp (defect type → severity), không chỉ một cấp nhãn. Các chuẩn thường gặp gồm các bộ tiêu chuẩn của ASME, API, AWS, NACE/AMPP tùy lĩnh vực. Tôi chắc về việc các ngành này dùng defect-type + severity; tôi không chắc nên ánh xạ trực tiếp sang AutoLine mà không có chuyên gia miền.
-
-Q4. Đổi profile giữa chừng xử lý thế nào?
-
-Giữ:
+Sau vài profile:
 
 Plain Text
-gold
-labels
-models
-metrics
+không biết metric thuộc hồ sơ nào.
 
-gắn với:
+Giảm: bắt buộc profile_sha, taxonomy_version, experiment_id.
 
-Plain Text
-profile_id
-profile_version
+R3. GPT overfitting vào Hydro
 
-Khi đổi profile:
+Nếu tối ưu M1 chỉ dựa trên Hydro:
 
 Plain Text
-hydro.spaced
-↓
-other
+LineVue
+hoặc ngành mới
 
-phải thông qua migration table.
+có thể kém.
 
-Không sửa nhãn cũ.
+Giảm: giữ Hydro làm benchmark nhưng đánh giá chuyển miền riêng.
 
-Không train lại lịch sử.
+Những chỗ tôi nghĩ nhóm có thể đang sai
+Có thể đang đánh giá thấp ảnh hưởng của định nghĩa crushed chưa kiểm lên kết quả GPT.
+Có thể đang quá tập trung vào prompt trong khi lỗi nằm ở bản thân taxonomy/visual definition.
+Có thể kỳ vọng GPT giải quyết bài toán mà chính chuyên gia Hydro cũng mất nhiều vòng mới thống nhất.
+T11 "ĐẠT" hiện nên hiểu là:
+Plain Text
+Workflow đạt
 
-Không đổi metric cũ.
-
-Q5. Có nên làm profile riêng cho LineVue ngay?
-
-Có, nhưng chưa nên tạo lớp mới.
-
-Tôi sẽ tạo:
+không phải:
 
 Plain Text
-linevue_v1
-
-với:
-
-Plain Text
-Hydro classes
-+
-other
-
-chứ chưa tạo:
-
-Plain Text
-mold
-black_dot
-corrosion
-
-vì hiện chưa có chuyên gia xác nhận.
-
-Q6. Ảnh hưởng tới phần đã làm?
-Giữ nguyên
-leakage guard
-provenance
-gold rules
-bootstrap/KTC
-experiment framework
-prompt generation
-CVAT integration
-Phải sửa
-manifest
-class loader
-N_LOP = 7
-validator cấm other
-profile-aware metrics
-Rủi ro
-
-Lớn nhất là:
-
-Plain Text
-Thước đo cũ đổi nghĩa
- 
-
-Nếu quên gắn:
-
-Plain Text
-profile_id
-
-thì kết quả lịch sử sẽ không còn so sánh được.
-
-Q7. Không nên làm gì bây giờ?
-
-Không nên:
-
-1.
-
-Tự định nghĩa lớp mới cho khách hàng.
-
-Ví dụ:
-
-Plain Text
-black_dot
-mold
-corrosion
-
-khi chưa có chuyên gia.
-
-2.
-
-Train 193 loại defect "tưởng tượng".
-
-Con số 193 chưa phải taxonomy vận hành.
-
-3.
-
-Đổi toàn bộ thiết kế sang ontology đa tầng.
-
-Chi phí lớn, giá trị ngắn hạn thấp.
-
-4. Ba rủi ro lớn nhất
-R1. other trở thành bãi rác
-
-Hậu quả:
-
-Plain Text
-other
-=
-30 loại hiện tượng khác nhau
-
-Giảm:
-
-lưu subtype nội bộ,
-cho phép tách lại sau.
-R2. Mất khả năng so với Hydro
-
-Hậu quả:
-
-Plain Text
-linevue_v3
-không còn so với hydro7
-
-Giảm:
-
-giữ catalog gốc,
-chỉ đổi profile.
-R3. Profile drift
-
-Hậu quả:
-
-Plain Text
-Mỗi khách
-một bộ lớp
- 
-
-→ kết quả không so sánh được.
-
-Giảm:
-
-bắt buộc version,
-migration table,
-provenance.
-5. Tôi không chắc chỗ nào
-Con số "193 defect" chưa có nguồn xác minh.
-Chưa rõ khách hàng bàn giao cuối sẽ yêu cầu single-label hay multi-label.
-Chưa có chuyên gia LineVue nên chưa rõ các chấm đen là:
-mốc,
-bụi,
-ăn mòn,
-hay không phải defect.
-Chưa có dữ liệu thực tế cho domain ngoài cáp (boiler/pressure).
-Chưa có số để quyết định other nên train hay chỉ giữ làm reject/unknown.
-
-Đánh giá tổng thể: Tôi sẽ duyệt hướng L1–L6 sau khi sửa L2 và L5, vì đây là bước chuyển cần thiết để AutoLine trở thành nền tảng bàn giao đa ngành thay vì một hệ thống khóa cứng 7 lớp Hydro.
+Taxonomy đạt

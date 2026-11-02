@@ -11,9 +11,9 @@
 #   Mọi FID / EXP có tệp PHẢI nằm trong ít nhất 1 bước (check đỏ). Mã chưa có tệp = "chưa viết" (tên ở ten_chua_viet).
 dang_lam:
   buoc: 2
-  ma: 'FID-007 v1.7 APPROVED (QĐ 83–84) + FID-014 v1.4 DONE + ALN-126 DONE + N1 DONE (FAIL → M1 gọi tên chính)'
+  ma: 'FID-007 v1.8 APPROVED (QĐ 83–85) + FID-014 v1.4 DONE + ALN-126 DONE + N1 DONE (FAIL → M1 gọi tên chính)'
   viec: 'QĐ 84 bộ lớp linh động (CONS-034 B01–B18): đợt 1 code xong (taxonomy.py + configs/domains/cable/ + N1–N12) · T11 pilot (ALN-044): vòng 1 vẽ mù xong, GPT M1 chạy 2 lần → biên bản T11a–d'
-  thieu: 'biên bản T11a–d (ALN-044) · vòng lặp T11c vẽ lại ~10 ảnh (từ 2026-11-03) · REF-013 v1.2 (đóng CA-020) · QĐ FID-007 DONE'
+  thieu: 'biên bản T11 RPT-010 v0.1 có (T11a / b / d ĐẠT) → vòng lặp T11c vẽ lại ~10 ảnh (từ 2026-11-03) · REF-013 v1.2 (đóng CA-020) · QĐ FID-007 DONE'
   se_lam: 'xong bước 2 (cổng: FID-007 DONE) → đợt 0 tiếp: ALN-036 T1–T9 → FID-011 / EXP-004 (model nền) → đợt 1–3 theo CONS-028 F28; đợt 2 bộ lớp (detector + thước số lớp động) ở Stage 2'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản

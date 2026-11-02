@@ -1,5 +1,5 @@
 # ALN-EXP-011 — LineVue: đo dịch chuyển dọc cáp giữa các khung để tìm khung trùng nội dung (thử khả thi, CPU)
-ID: ALN-EXP-011 | Version: v1.0 | Status: DONE | Date: 2026-10-29
+ID: ALN-EXP-011 | Version: v1.1 | Status: DONE | Date: 2026-10-29
 Truy vết: SRS-DATA-005, SRS-DATA-014
 Owner: Andy Phan | Author: Claude AutoLine | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-011 -- python experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/dich_chuyen.py --config experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/config.yaml` | Phần nặng: `runs/ALN-EXP-011/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG (không train) | Chỉ số chính theo E10: **không áp dụng**, vì đây là phép đo hình học, không có model và không có dự đoán vết
@@ -70,6 +70,9 @@ Andy tin #114–#115: "trường hợp 2: bỏ vì không có thông tin mới �
 - `old_video_*` không có cặp nào cách ≤ 30 khung nên không vào T2–T6. T5: 20 ảnh "trùng" + 0 "không trùng" sinh ra, chỉ để tra cứu.
 - Chưa kiểm riêng phần tính T3 bằng tay (V2); kết luận không phụ thuộc T3 vì T1 đã không đạt.
 
+![T1–T4 so ngưỡng + phân bố sai lệch bộ ba T3](figs/t1_t4_va_t3.png)
+*Hình 1 (V0, vẽ bù v1.1 bằng `figs/ve.py` từ `results/tong_hop.json` + `results/bo_ba.csv`, không ảnh khách):* trái — T1 và T3 không đạt; phải — chỉ 18,6 % bộ ba nằm dưới ngưỡng 10 %, ~280 bộ ba lệch ≥ 100 % (độ dịch a→c không bằng tổng hai bước).
+
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
 **KHÔNG ĐẠT** (luật §2: T1 không đạt → phương pháp hỏng). Che phần đứng yên + tương quan pha trên cả ảnh **không đo được độ dịch dọc cáp tin được**, kể cả trên Hydro. Không dùng để thu gọn khung LineVue. Hệ quả: thu gọn khung (ALN-117 / EXP-001) cần **dải cáp tìm trước** (phần LineVue của FID-003, mask SAM 3) hoặc cách khác — Andy quyết. Chạy lại với tham số khác = mã EXP mới (E4), không sửa README này.
 
@@ -83,6 +86,7 @@ Andy tin #114–#115: "trường hợp 2: bỏ vì không có thông tin mới �
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-11-02 | **Bổ sung trình bày, không chạy lại, không đổi số / kết luận** (Andy #626, CA-021, QĐ 86): `figs/ve.py` + hình T1–T4 / T3 từ `results/` chèn §4 |
 | v1.0 DONE | 2026-10-31 | Lượt chính thức (Andy "tiếp"): **KHÔNG ĐẠT** — T1 347 px ngoài 380–480, T3 18,6 %. Script + config viết sau duyệt theo §3 |
 | v0.2 APPROVED | 2026-10-29 | **Andy duyệt** (tin #118, qua [ALN-CONS-004](../../docs/records/consultations/ALN-CONS-004_20261029_CONSULTATION_REPORT_PILOT_GROK_GPT_GROUP_EDA.md) v0.3 §4). Kế hoạch + tiêu chí T1–T6 chốt, không sửa sau |
 | v0.1 | 2026-10-29 | Kế hoạch (Andy tin #114–#115 "vì sao không thử"): thử khả thi đo dịch chuyển dọc cáp LineVue bằng che phần đứng yên + tương quan pha; đối chứng Hydro; tiêu chí T1–T6 |

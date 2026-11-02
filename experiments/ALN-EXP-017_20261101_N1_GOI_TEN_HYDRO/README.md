@@ -1,5 +1,5 @@
 # ALN-EXP-017 — N1: gọi tên lớp trên box chuyên gia Hydro — so sánh chính M2 (thuộc tính + luật G5) vs M1 (GPT chọn thẳng)
-ID: ALN-EXP-017 | Version: v1.2 | Status: DONE | Date: 2026-11-01
+ID: ALN-EXP-017 | Version: v1.3 | Status: DONE | Date: 2026-11-01
 Truy vết: SRS-CS-001, SRS-S1-005 · CONS-028 F07, F08, F09, F13, F14, F28, F29 (QĐ 59) · FID-014 v1.3 DONE (QĐ 77) · FID-007 v1.4 D1b · FID-000 §3.9–§3.10 | Bước pipeline: 2 · J01 (cổng bước 2: "N1 xong")
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py ALN-EXP-017 -- python experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/n1.py --chinh-thuc` · thử khô: `python …/n1.py --thu-kho` | Phần nặng: `runs/ALN-EXP-017/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) · Backlog **ALN-119** | Train gộp nguồn? **KHÔNG** (không train; GPT chỉ đọc ảnh Hydro công khai — QĐ 3 / 8, CLAUDE.md điều 3) | Chỉ số chính: top-1 macro theo lớp (F29), không phải chỉ số E10 phát hiện
@@ -109,8 +109,17 @@ Trả lời **một câu đăng ký trước** (F29): trên cùng vùng Hydro c�
 | welded strand | 17 | 11 | **0** |
 | bent strand | 15 | 2 | **0** |
 
+![N1 theo lớp: M1 vs M2](figs/n1_theo_lop.png)
+*Hình 1 (V0, `figs/ve.py` từ `ket_qua.json`, v1.3):* tỉ lệ gọi đúng lớp chuyên gia theo từng lớp. M1 hơn M2 ở 6 / 7 lớp; M2 chỉ hơn ở crushed (17 vs 10). M2 = 0 ở deposit, welded, bent.
+
+![M1 ma trận nhầm](figs/ma_tran_nham_m1.png)
+*Hình 2 (V0):* ma trận nhầm M1 — hàng = lớp chuyên gia, cột = GPT gọi. Cặp nhầm nhiều: bent → spaced 6 / 15 · broken → bent 7 / 31 · crushed → long scratch 8 / 29, crushed → broken 5 / 29 · deposit → crushed / long scratch 5 + 5 / 39.
+
 **Báo thêm:**
 - M2 không gọi tên 116 / 236 đơn vị: `thieu_thong_tin` 57 · `phieu_lech` 26 · `khong_dau_hieu` 16 · `luat_cap_chua_co` 13 · `ngoai_7_lop` 4.
+
+![M2 lý do không gọi tên](figs/m2_ly_do_uncertain.png)
+*Hình 3 (V0):* gần một nửa phần M2 không gọi tên là do GPT trả "unclear" cho thuộc tính (`thieu_thong_tin` 57) — thuộc tính khó trả lời hơn tên lớp.
 - Nhất quán 3 lượt: M1 3 / 3 cùng nhãn 87 %; M2 lệch tối đa giữa 2 lượt 0 trường ở 103 đơn vị, ≥ 3 trường ở 26.
 - Mốc M0 (luôn đoán spaced): macro 0,143.
 - Tách tiếp xúc: không xem khi đặt luật (141) M1 0,577 / M2 0,253 · đã xem (95) M1 0,598 / M2 0,251 → thiên lệch tiếp xúc không đổi kết luận.
@@ -127,7 +136,20 @@ Trả lời **một câu đăng ký trước** (F29): trên cùng vùng Hydro c�
 - **Phạm vi:** chỉ trên box chuyên gia Hydro (F07: không suy cho LineVue).
 - Việc kéo theo (Andy quyết): sửa FID-014 (vai trò G5 → khám phá; M1 là cách gọi tên chính) · T11 pilot (ALN-044) dùng M1.
 
-## 6. Câu hỏi cho Andy — chốt trước khi APPROVED (khuyến nghị in đậm)
+## 6. Đánh giá, bài học, vì sao không chọn phương án khác (v1.3 — viết sau DONE, không đổi số / kết luận)
+**Chỉ số chuẩn (E10):** đầu ra = phân lớp trên box cho sẵn → chỉ số chính **top-1 macro theo lớp** (trung bình 7 lớp, không để lớp đông như spaced chi phối) + độ phủ; không có ghép box / IoU vì box là của chuyên gia.
+**Đánh giá:**
+1. **G5 thua vì đi đường vòng:** GPT phải trả 12 câu thuộc tính rồi luật mới suy ra lớp → mỗi câu "unclear" làm rơi cả vết (Hình 3: 57 vết thiếu thông tin); phần gọi được tên thì đúng ngang M1 (0,675 vs 0,661) → `uncertain` của M2 không lọc ra phần chắc hơn, chỉ làm mất độ phủ.
+2. **M1 yếu ở 3 lớp:** bent 2 / 15, crushed 10 / 29, deposit 23 / 39 (Hình 2). Định nghĩa làm việc của crushed / long scratch trong REF-015 còn `UNRESOLVED` (chưa kiểm mù) → không tách được lỗi do GPT hay do chính định nghĩa của chúng tôi. Lớp < 30 nhóm → chưa kết luận theo lớp (QĐ 11).
+3. **M1 dùng làm gợi ý, người chốt** (SRS-S1-005) — 0,58 đủ hơn mốc đoán bừa 0,14 nhưng chưa đủ làm nhãn nháp tự động cho bent / crushed / deposit.
+4. **M2 "thiếu thông tin" là GPT trả `unclear`, không liên quan phép đo** (Andy #623; tính lại từ `runs/ALN-EXP-017/chinh/goi_ten.jsonl` bằng `g5.decide`, khớp 57 — V0). Thuộc tính `unclear` sau bỏ phiếu trong 57 vết: T6 fused 25 · T7 flattened 21 · T2 lower layer 20 · T1 gap 19 · T5 material on top 18 · T11b 9 · T9 7 · T3 cut end 7 · T11a 6 · T10 1. Đếm theo lượt ≈ 3 lần → GPT nói `unclear` **nhất quán 3 lượt** (không phải do lượt lệch). Theo lớp chuyên gia (M2): deposit = 0 vì thiếu thông tin 14 · sai tên 9 · luật cặp chưa có 8 · ngoài 7 lớp 4 · khác 4; welded = 0 vì thiếu thông tin 8 · sai tên 3 · lệch phiếu 3 · luật cặp 3; long scratch: `khong_dau_hieu` 13 / 24 (Hydro: "long scratches are hard to spot"). → câu thuộc tính hỏi chi tiết nhỏ (chảy, ép bẹp, lớp dưới) mà 2 ảnh gửi không đủ rõ. **Hướng (QĐ 86):** thử **crop sát hơn / phân giải cao hơn trước** khi thêm luật thuộc tính / luật cặp / anchor — EXP mới, đăng ký trước.
+5. **Giả thuyết (EXPLORATORY, phát hiện sau khi xem kết quả):** crushed M2 17 / 29 > M1 10 / 29, và M2 chỉ 1 lần gọi crushed → long scratch (M1: 8). Câu "flattened / deformed" có thể giúp phân biệt crushed. **Không kết luận** (< 30 nhóm, QĐ 11; hậu nghiệm, QĐ 67; không còn vết Hydro chưa dùng) → kiểm trên dữ liệu mới, đăng ký trước.
+6. **Độ tin theo nhãn GPT gọi (đọc ma trận theo cột — QĐ 85):** spaced 68 / 76 (0,89) · deposit 23 / 30 (0,77) · welded 11 / 15 (0,73) · long scratch 22 / 41 (0,54) · broken 18 / 36 (0,50) · crushed 10 / 22 (0,45) · **bent 2 / 13 (0,15)** — 7 / 13 lần GPT gọi bent thật ra là broken. Dùng làm bảng khởi đầu cho hiển thị người duyệt ([FID-007](../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) v1.8 §3.8); **không** dùng để sửa prompt rồi chấm lại trên cùng 236 vết.
+**Ràng buộc đã xét (E13 — giá ràng buộc):** GPT chỉ xem ảnh Hydro công khai, 2 ảnh / vết, không anchor (F13 — anchor chỉ từ fold train, chưa dựng) · không chạy M1b / anchor (QĐ 78 câu 5, tiết kiệm ~2.100 lượt) → kết quả M1 có thể thấp hơn trần khả năng của GPT; đây là ràng buộc tự đặt, nới bằng EXP mới.
+**Vì sao không chọn phương án khác:** không giữ G5 dù đã đầu tư (F07 đăng ký trước) · không chạy thêm nhánh khám phá trong EXP này (E4: chạy lại / đổi tiêu chí = mã mới) · M3a / M3b chưa tính (sai lệch kế hoạch §4.1) — M3 = M2 + từ điển chỉ có thể thêm `uncertain`, không đổi kết luận.
+**Bài học:** (a) hình + đánh giá phải nằm trong thư mục EXP cùng lúc với DONE, không chỉ ở sổ cái (CA-021) · (b) thử cải thiện M1 theo thứ tự (QĐ 86): **crop sát / phân giải cao trước** → kiểm mù luật crushed ↔ long scratch / broken → anchor theo lớp (đưa vào tư vấn ALN-CONS-035).
+
+## 6a. Câu hỏi cho Andy — chốt trước khi APPROVED (khuyến nghị in đậm)
 1. **δ — mức cải thiện thực tế tối thiểu** của Δ top-1 macro (M2 − M1). Căn cứ duy nhất có: FID-000 §3.9 dự kiến KTC Hydro theo lớp ± 0,10–0,21 → δ nhỏ hơn ~0,05 gần như chắc ra INCONCLUSIVE. **Khuyến nghị: 0,10 (10 điểm %)** — M2 thêm một tầng (12 thuộc tính + luật) phải đáng công giữ; GPT không đưa số (§2.10: "không tự đặt khi chưa có cơ sở").
 2. **c_min — độ phủ M2 tối thiểu.** Chế độ thí nghiệm, deposit ↔ welded luôn `uncertain` → phủ chắc chắn < 100 %. **Khuyến nghị: 60 %** (dưới mức này người duyệt vẫn phải tự gọi tên phần lớn vết → G5 không giảm việc).
 3. **Mẫu tính chỉ số chính:** (a) **toàn bộ 236 đơn vị**, báo tách đã xem / không xem khi đặt luật · (b) chỉ 141 đơn vị không xem khi đặt luật (welded còn 3 → macro rất nhiễu). **Khuyến nghị: (a)** — thiên lệch tiếp xúc ghi giới hạn + báo tách; (b) làm số phụ.
@@ -145,6 +167,7 @@ Trả lời **một câu đăng ký trước** (F29): trên cùng vùng Hydro c�
 |---|---|---|
 | v0.1 | 2026-11-01 | Kế hoạch (Andy #499 "ALN-119 (viết README N1)"): đơn vị + mẫu V0 · nhánh F29 · chỉ số + bảng quyết định F07 nguyên văn · dự toán · 6 câu chốt trước |
 | v0.2 | 2026-11-01 | **QĐ 78** chốt câu 1–5 (δ 0,10 · c_min 60 % · 236 đơn vị · M1 3 lượt · không khám phá tốn tiền) · sửa chữ §2.1: "đã / không xem **khi đặt luật**" (cột không xem vẫn gồm 38 nhóm T01 xem sau). Câu 6 chờ → vẫn DRAFT |
+| v1.3 | 2026-11-02 | **Bổ sung trình bày, không chạy lại, không đổi số / tiêu chí / kết luận** (Andy #620–#621, CA-021): `figs/` + `ve.py` (3 hình từ `ket_qua.json`) chèn §4.1 · §6 đánh giá / bài học / E10 / E13 · câu hỏi lập kế hoạch đổi thành §6a · **QĐ 85** (#625): §6 mục 4–6 — thuộc tính `unclear` theo vết / lớp (tính lại từ `goi_ten.jsonl`), giả thuyết crushed M2, độ tin theo nhãn GPT gọi · **QĐ 86** (#626): hướng crop sát trước luật · Word [ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO_v1.3.docx](ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO_v1.3.docx) (tiếng Việt, sinh từ README bằng `md_to_docx.py`: 3 hình, 7 bảng) |
 | v1.2 | 2026-11-01 | **DONE — FAIL**: lượt chính thức 1.416 / 1.416 (0 lỗi, ~8,07 USD V2) · M1 0,579 · M2 0,252 · Δ −0,327 [−0,394; −0,260] · phủ M2 50,8 % · §4.1 + §5; M3a / M3b chưa tính (sai lệch kế hoạch, ghi §4.1) |
 | v1.1 | 2026-11-01 | **APPROVED chạy chính thức — QĐ 80** (Andy #508 "ok 11usd"): giá V2 $2 / $10 · trần 11 USD · phần chấm `cham()` + 5 test đỏ trước (27 test) · thử phần chấm trên kết quả giả (236 đơn vị, 114 cụm) · số phụ T9 không thêm |
 | v1.0 | 2026-11-01 | **APPROVED — QĐ 79** (Andy #502 khoá ở LVL `docs/.env`, #503 "ok" `gpt-6.1-sol` + code + thử khô) cho code + thử khô; lượt chính thức chờ trần USD · config + n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra |

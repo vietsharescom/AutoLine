@@ -127,9 +127,28 @@ def test_experiment_folder_rules(tmp_path):
     assert "RUN_INFO" in errs and "chua ghi ket luan" in errs and "figs/a.png" in errs and "bad_name" in errs and "V0" in errs
     (r / "experiments" / "bad_name").rmdir()
     (e / "RUN_INFO.json").write_text("{}", encoding="utf-8")
-    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-CS-001\n![a](figs/a.png)\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nKHÔNG ĐẠT — dưới ngưỡng.\n## 6. x\n", encoding="utf-8")
+    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-CS-001\n![a](figs/a.png)\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nKHÔNG ĐẠT — dưới ngưỡng.\n## 6. Đánh giá, bài học\n", encoding="utf-8")
     assert _finish(r) == []
     assert "| KHÔNG ĐẠT |" in (r / "docs/records/INDEX.md").read_text(encoding="utf-8")
+
+
+def test_exp_done_can_hinh_va_danh_gia(tmp_path):                      # CA-021: EXP DONE thieu hinh trong figs/ hoac thieu §6 danh gia
+    r = _mini(tmp_path)
+    (r / "docs/iso/AIMS_MANUAL.md").write_text(MANUAL.replace("| `docs/features/` | x |", "| `docs/features/` | x |\n| `experiments/` | x |"), encoding="utf-8")
+    e = r / "experiments" / "ALN-EXP-002_20261015_N"
+    e.mkdir(parents=True)
+    (e / "RUN_INFO.json").write_text("{}", encoding="utf-8")
+    head = "ID: ALN-EXP-002 | Version: v1.0 | Status: DONE | Date: 2026-10-15"
+    base = f"# t\n{head}\nTruy vết: SRS-CS-001\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nĐẠT.\n"
+    (e / "README.md").write_text(base + "## 6. Câu hỏi cho Andy\n", encoding="utf-8")
+    errs = " | ".join(_finish(r))
+    assert "thieu hinh trong figs/" in errs and "thieu muc 6 Đánh giá" in errs
+    (e / "README.md").write_text(base + "Không có hình: phép đo một con số.\n## 6. Đánh giá, bài học\n", encoding="utf-8")
+    assert _finish(r) == []                                             # mien tru phai ghi ly do trong README
+    (e / "figs").mkdir()
+    (e / "figs" / "b.png").write_bytes(b"x")
+    (e / "README.md").write_text(base + "[b](figs/b.png)\n## 6. Đánh giá, bài học\n", encoding="utf-8")
+    assert _finish(r) == []
 
 
 def test_orphan_broken_link_missing_fid_stale_index(tmp_path):

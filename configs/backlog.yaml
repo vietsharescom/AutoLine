@@ -677,7 +677,7 @@ items:
   dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
   tai_lieu: FID-007 §3.5–3.7
   ten: 'Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro'
-  ghi_chu: 'QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Còn: biên bản T11a–d + vòng lặp T11c (từ 2026-11-03)'
+  ghi_chu: 'QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Biên bản ALN-RPT-010 v0.1 DRAFT (2026-11-02): T11a / T11b / T11d ĐẠT. Còn: vòng lặp T11c 10 ảnh xáo (từ 2026-11-03) → RPT-010 v1.0'
 - key: ALN-006
   loai: Epic
   dot: 2

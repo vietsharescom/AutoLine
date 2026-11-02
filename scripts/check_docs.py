@@ -31,6 +31,7 @@ FOLDER_CODED = {  # ho so dang THU MUC (AIMS_MANUAL §13.1): thu muc -> (mau ten
 }
 RECORD_SUBDIRS = {"sessions", "daily", "reports", "decisions", "meetings", "consultations", "datasets", "references", "sent", "Andy_Note", *SOURCE_DIRS}
 RECORD_ROOT_FILES = {"COPY_MANIFEST.md", "NAME_MAP.md", "INDEX.md", "SO_KE_THUA.md", "SO_NHIN_FOLD.jsonl"}  # SO_KE_THUA: code / ket qua chep tu LVL (QD 170) · SO_NHIN_FOLD: so dem luot nhin fold (QD 67, scripts/so_nhin.py)
+EXP_THIEU_HINH_DA_BIET = {}                                       # CA-021: EXP-011 da ve bu (v1.1) — giu cho trong cho ngoai le co duyet
 SKIP_NAMES = {".gitkeep", "FID_TEMPLATE.md", "CONS_TEMPLATE.md", "CONS_TONG_HOP_TEMPLATE.md", "DS_TEMPLATE.md", "REF_TEMPLATE.md", "EXP_TEMPLATE.md"}
 GEN_HEAD_RE = re.compile(r"^ID: ALN-(DS|REF)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
 HEAD_RE = re.compile(r"^ID: ALN-(FID|EXP|RPT|DEC)-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
@@ -282,6 +283,11 @@ def check(root: Path = ROOT) -> list:
                 errs.append(f"{p.name}: DONE nhung muc 5 chua ghi ket luan ĐẠT / KHÔNG ĐẠT (§13.1)")
             if not re.search(r"\bV[0-3]\b", text):
                 errs.append(f"{p.name}: so lieu phai ghi muc V0–V3 (§13.1 E5, §8 O01)")
+            # CA-021: hinh + danh gia nam TRONG thu muc EXP (E1, mau EXP_TEMPLATE §4 / §6) — mien tru hinh phai ghi ly do
+            if not re.search(r"\]\(figs/[^)]+\)", text) and "Không có hình:" not in text and p.name[:11] not in EXP_THIEU_HINH_DA_BIET:
+                errs.append(f"{p.name}: DONE nhung thieu hinh trong figs/ (link tu README) — hoac ghi 'Không có hình: <ly do>' (§13.1 E1, CA-021)")
+            if not re.search(r"(?m)^## 6\. Đánh giá", text):
+                errs.append(f"{p.name}: DONE nhung thieu muc 6 Đánh giá, bài học (EXP_TEMPLATE, E13, CA-021)")
         for f in sorted((p / "figs").glob("*")) if (p / "figs").exists() else []:
             if f"figs/{f.name}" not in text:
                 errs.append(f"{p.name}: hinh figs/{f.name} khong duoc README lien ket (§13.1 E5)")

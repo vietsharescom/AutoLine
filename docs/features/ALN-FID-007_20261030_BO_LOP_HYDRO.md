@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v1.7 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-FID-007 | Version: v1.8 | Status: APPROVED | Date: 2026-11-02
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -129,6 +129,24 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 - **Rà:** không có chuyên gia thứ hai → Claude hỗ trợ rà nhất quán giữa nhãn, luật và ví dụ tham chiếu, **không phải đánh giá chuyên gia độc lập**; đối chiếu với bảng mẫu Hydro + luật, **phân loại bất đồng theo nguyên nhân** (taxonomy · định nghĩa mức · hình học box · ảnh thiếu thông tin · quy trình) → sửa FID + test trước khi khoá. Hạn chế ghi rõ: một người vẽ, chưa đo được đồng thuận giữa hai người.
 - **Qua pilot khi đủ 4:** **T11a** Andy hoàn thành không phải tự phát minh luật · **T11b** mọi câu hỏi P0 đã giải quyết hoặc chuyển có chủ đích sang FID-002 · **T11c** vòng lặp đã so và giải thích · **T11d** tình huống đã pilot có kết luận, tình huống chưa gặp ghi "chưa xác nhận". Khoá `taxonomy_version` + `annotation_policy_version`.
 
+### 3.8 Hiển thị đề xuất máy cho người duyệt — độ tin theo nhãn GPT gọi (**QĐ 85**, v1.8)
+- **Vì sao:** M1 (GPT chọn lớp) là cách gọi tên chính (QĐ 81) nhưng độ tin rất khác nhau theo **nhãn GPT gọi**; hiện một nhãn duy nhất cho mọi trường hợp làm người duyệt neo theo nhãn yếu. [Nguồn](../records/source/20261102_andy_aln_qd85_do_tin_theo_nhan_m1.md)
+- **Bảng khởi đầu** (N1 = [EXP-017](../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) §6, 236 vết Hydro, V0) — khi GPT gọi X, tỉ lệ chuyên gia cũng là X:
+  | GPT gọi | n | đúng | Hiển thị | Lớp ứng viên kèm theo (nhầm thường gặp) |
+  |---|---|---|---|---|
+  | spaced strand | 76 | 0,89 | 1 nhãn | — |
+  | deposit | 30 | 0,77 | 1 nhãn | — |
+  | welded strand | 15 | 0,73 | 1 nhãn | — |
+  | long scratch | 41 | 0,54 | **danh sách** | crushed · deposit |
+  | broken strand | 36 | 0,50 | **danh sách** | crushed · spaced · bent |
+  | crushed | 22 | 0,45 | **danh sách** | deposit |
+  | bent strand | 13 | 0,15 | **danh sách** | broken · spaced · crushed |
+  (Dòng "1 nhãn" không hiện ứng viên; dòng "danh sách": lớp chiếm ≥ 10 % cột.)
+- **Luật hiển thị (tham số trong hồ sơ, không viết cứng):** đúng < 0,70 **hoặc** n < 15 → hiện danh sách "nhãn GPT + lớp ứng viên", không chọn sẵn; còn lại hiện 1 nhãn có ghi "gợi ý máy". Lớp ứng viên = lớp chuyên gia chiếm ≥ 10 % cột của nhãn đó. Ngưỡng 0,70 / 15 / 10 % là **tạm, Claude đề xuất** — Andy đổi được, ghi phiên bản.
+- **Giới hạn:** số đo trên **Hydro** (box chuyên gia), không phải độ chính xác trên LineVue (T11: crushed 0 / 33 trùng Andy) → đo lại khi có gold LineVue, thay bảng theo hồ sơ. **Không** dùng bảng này để sửa prompt rồi chấm lại trên cùng 236 vết (QĐ 67).
+- **Ghi lại:** bản ghi `de_xuat_may` thêm `bang_do_tin_version` + danh sách ứng viên đã hiện; người chốt bằng mã của người (D1b) — không đổi luật lưu nhãn.
+- **Code:** chưa làm (bước 3 / Stage 1, khi dựng giao diện duyệt có đề xuất) — tiêu chí T13.
+
 ## 4. Tiêu chí đạt (chốt trước khi code)
 | # | Tiêu chí | Cách đo | Mức |
 |---|---|---|---|
@@ -145,6 +163,7 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 | T11 | Pilot LineVue §3.7 đủ T11a–d (ALN-044) | biên bản pilot + FID sửa theo | P0 |
 | T12a | `taxonomy_version` + `annotation_policy_version` + hash manifest ghi ở **3 cấp**: metadata CVAT project / task · tệp export · **manifest dữ liệu sau khi đọc export** (v1.1, CONS-022 P0.8) (QĐ 37). Đổi lớp / mức → đổi `taxonomy_version`; đổi luật §3.2 → đổi `annotation_policy_version` | test + round-trip T8 | **P0, trước ALN-031** |
 | T12b | Các số trên ghi trong `RUN_INFO` mọi lượt chạy | test (làm cùng ALN-040 / N7) | P1 |
+| T13 | (v1.8, QĐ 85) Hiển thị §3.8: nhãn dưới ngưỡng → danh sách ứng viên, không chọn sẵn; ngưỡng + bảng đọc từ hồ sơ có phiên bản; `de_xuat_may` ghi `bang_do_tin_version` | test (khi code giao diện duyệt) | P1 — không chặn FID DONE |
 **FID DONE** khi T1–T12a đạt; T12b làm cùng code nền, không chặn ALN-031. Duyệt FID không có nghĩa nhãn đã đúng chuyên môn.
 
 ## 5. Test / phép đo
@@ -195,6 +214,7 @@ Mã người (`nguoi_duyet`, đã có từ v1.1): `khong_chac_lop` · `khong_cha
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.8 | 2026-11-02 | **QĐ 85** (Andy #625 "ok duyệt"): §3.8 hiển thị độ tin theo nhãn GPT gọi (bảng khởi đầu từ N1, nhãn yếu → danh sách ứng viên) · T13 (P1, không chặn DONE). Không đổi 7 lớp / mức / luật vẽ. [Nguồn](../records/source/20261102_andy_aln_qd85_do_tin_theo_nhan_m1.md) |
 | v1.7 | 2026-11-02 | **QĐ 84** (Andy #589): khung bộ lớp linh động (CONS-034 B01–B18) — 7 lớp Hydro giữ nguyên làm hồ sơ `hydro7`; bỏ khoá N = 7 / cấm `other`; 5 trạng thái ngoài lớp; code đợt 1 trong bước 2. [Nguồn](../records/source/20261102_andy_aln_qd84_duyet_bo_lop_linh_dong.md) |
 | v1.6 | 2026-11-02 | **QĐ 83** (Andy #555 "Chốt A" + "3 USD"): §3.7 T11 = vẽ mù trước, thay QĐ 57; vòng 1 xong 25 / 25 (CVAT task 49, khoá) · trần GPT M1 3 USD · quy ước chấm đen · đề xuất mẫu âm `khong_phai_loi` chờ bước train. Không đổi 7 lớp / 16 mức / luật A–D / D1b. [Nguồn](../records/source/20261102_andy_aln_qd83_t11_mu_truoc.md) |
 | v1.5 | 2026-11-01 | **QĐ 81** (Andy #524 chọn "Đã xem" + "Đồng ý"): sửa chữ, không đổi 7 lớp / 16 mức / luật A–D — §3.2 dòng trỏ card RPT-009 §5.1 + REF-015 · §4 **T8 ĐẠT** (#523) · **T9 ĐẠT** · **T10 ĐẠT**. Còn T11 (ALN-044) → chưa DONE. [Nguồn](../records/source/20261101_andy_aln_qd81_t9_t10_ap_n1.md) |
