@@ -1,0 +1,18 @@
+# Danh muc lop goi tai san `cable` — ALN-CONS-034 v1.1 B02–B03 (QĐ 84). TEMPLATE cho chuyen gia ben nhan viet goi khac (vd configs/domains/boiler/).
+# 7 lop Hydro DOC tu manifest khoa (khong chep ten / muc vao day — mot nguon duy nhat). Chi ghi them vong doi + cha + lop moi.
+# Luat (taxonomy.load_catalog + catalog.lock.json): class_id bat bien, khong tai dung; ten / muc cua mot class_id KHONG doi;
+#   khong xoa lop — chi doi trang_thai: active | deprecated | merged | split | superseded (kem `thay_bang` khi merged / superseded).
+# Them lop moi (chi khi chuyen gia dinh nghia, B14): them muc vao `lop_them` (class_id >= 101) + tang catalog_version + chay taxonomy.ghi_khoa_catalog().
+goi_id: cable
+catalog_id: ALN-CABLE-CATALOG
+catalog_version: '1.0.0'
+nguon_lop_hydro: configs/taxonomy/hydro7_manifest.yaml
+vong_doi:            # theo class_id Hydro; cha = lop cha tuy chon (B03), de trong toi khi chuyen gia dinh nghia
+  1: {trang_thai: active, cha: null}
+  2: {trang_thai: active, cha: null}
+  3: {trang_thai: active, cha: null}
+  4: {trang_thai: active, cha: null}
+  5: {trang_thai: active, cha: null}
+  6: {trang_thai: active, cha: null}
+  7: {trang_thai: active, cha: null}
+lop_them: []         # vd {class_id: 101, ten: ..., muc: [...], nguon: <chuyen gia / tai lieu>, trang_thai: active, cha: null}

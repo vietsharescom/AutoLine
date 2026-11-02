@@ -1,5 +1,5 @@
 # ALN-CONS-034 — Tổng hợp tư vấn CONS-033: bộ lớp linh động (4 nguồn) → bảng chốt B01–B18 APPROVED (QĐ 84)
-ID: ALN-CONS-034 | Version: v1.0 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-CONS-034 | Version: v1.1 | Status: APPROVED | Date: 2026-11-02
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: [ALN-CONS-033](ALN-CONS-033_20261102_CONSULTATION_REQUEST_BO_LOP_LINH_DONG.md) (phiếu) · ALN-REF-013 v1.1 · ALN-FID-007 v1.6 · SRS-DATA-001 · QĐ 18 · source [lớp linh động](../source/20261102_andy_aln_lop_linh_dong_luon_co_other.md) · [không đoán mò](../source/20261102_andy_aln_khong_doan_mo_ban_giao_kinetrics.md)
 Nguồn tư vấn: Claude · Copilot · GPT · Grok — nguyên văn `ALN-CONS-033/` (không sửa)
@@ -85,6 +85,31 @@ Dự án: AutoLine (project_id: autoline)
 | B18 | **Thước đo phân tầng như lớp:** *lõi* (công thức ghép, P / R / F1, KTC, FP trên `not_defect`, giờ người, luật khoá trước khi chấm) dùng chung · *gói* (đơn vị lấy mẫu chống rò, box hay mask, ngưỡng IoU, ngưỡng cổng) · *hồ sơ* (lớp chấm, phiên bản). Trong `cable/` **một bộ tham số chung** cho Hydro + LineVue; khác cỡ vết cân bằng **chuẩn hoá ảnh** (bước 3), không đổi thước; báo thêm theo loại dây. Tách lấy mẫu "đoạn video sạch" Hydro khỏi `score.py` sang gói `cable` ở đợt 2. | Andy #582–#584 · GPT L6, Q6 · Claude |
 | B14 | **Không làm bây giờ:** tự định nghĩa lớp mới (chấm đen, mốc, gỉ, cháy, bong tróc) · taxonomy lò hơi / áp lực · bộ chuyển ngành khác · ontology engine / graph DB / giao diện quản lý · lấy "193" làm số lớp mục tiêu · tuyên bố hỗ trợ ngành mới chỉ vì thêm được lớp vào YAML. Danh sách chuẩn ngành (§3) chuyển chuyên gia bên nhận xác nhận. | 3 / 3 · Andy #556 |
 
+## 4.1 Cách hiểu kỹ thuật khoá trước khi code (v1.1 — GPT rà v1.0, Andy #590 "cơ bản là đồng thuận nhưng phải hiệu chỉnh")
+GPT rà v1.0 ([nguyên văn](ALN-CONS-034/gpt_20261102_ra_soat_v10.md), sha `b451b6ce`): **đồng ý giữ nguyên B01–B18, không mở lại tranh luận**; cần khoá 3 cách hiểu + chuyển B01–B18 thành checklist nghiệm thu đợt 1. Không đổi quyết định nào — chỉ làm rõ:
+| Mã | Cách hiểu khoá |
+|---|---|
+| B06 | `not_defect` **không có `class_id`, không phải lớp thứ 8 của detector**. Lưu như bản ghi nhãn có `trang_thai: not_defect`; khi train chuyển thành **nền / mẫu âm** theo cơ chế trainer hỗ trợ (vd vùng không box, hoặc cắt mẫu âm) — **không** tạo box mang nhãn `not_defect` cho detector. `to_target` loại nó như mọi trạng thái ngoài lớp. |
+| B09 | `not_assessed` ghi **theo cặp (ảnh, lớp mới)** là mặc định: ảnh chưa được xét toàn bộ cho lớp X → cả ảnh là `not_assessed` cho X. Chỉ hạ xuống **cấp vùng** khi người duyệt đánh dấu rõ vùng nào đã xét. **Vùng / ảnh chưa xét không bao giờ thành mẫu âm cho lớp mới.** |
+| B18 | Một bộ tham số chung Hydro + LineVue (IoU 0,5) là **cấu hình ban đầu**, không phải kết luận. Không tuyên bố IoU 0,5 hợp với mọi cỡ vết; làm Q9 (§6.6) ở bước 3 / 8 trước khi kết luận số LineVue. |
+| B11 | Chạy lại GPT trên pilot = **kiểm tra vận hành / prompt**, không phải đánh giá gold hay chứng minh độ chính xác trên LineVue. |
+
+## 4.2 Checklist nghiệm thu đợt 1 (B12) — mỗi dòng = test máy, viết TRƯỚC code
+| # | Kiểm | Chứng minh |
+|---|---|---|
+| N1 | Hồ sơ `hydro7` nạp ra **đúng** 7 `class_id` / tên / mức / `categories_sha256` / `levels_sha256` như `hydro7_manifest.yaml` hiện tại | Hydro không đổi (B01) |
+| N2 | Gold Hydro (`data.load_hydro`) đọc lại **y hệt**: 3.864 box, số box theo lớp, 193 nhóm, khoá chia fold | gold không bị sửa (B08, B10) |
+| N3 | Nhãn đã vẽ đọc lại không mất: T8 + T11 vòng 1 (82 box lớp + 8 `bat_dinh`); mã D1b ánh xạ sang trạng thái: mã `nguoi_duyet` → `uncertain` · `ngoai_7_lop` → `other_defect` · `khong_phai_loi` → `not_defect` | nhãn bất biến (B08) |
+| N4 | `class_id` bất biến: đổi tên / nghĩa lớp có sẵn hoặc tái dùng mã → lỗi; `deprecated` hợp lệ | B03 |
+| N5 | Thêm lớp: lớp mới vào danh mục + hồ sơ → mọi ảnh cũ là `not_assessed` cho lớp đó; không vào mẫu âm | B09 |
+| N6 | Bỏ lớp: hồ sơ không bật `broken strand` → nhãn broken **chiếu** thành `out_of_scope`, bản gốc không đổi | B04, B08 |
+| N7 | Gộp lớp: hồ sơ thử ánh xạ crushed + long scratch → 1 nhãn hiển thị; chiếu ngược lại được mã gốc | B04 |
+| N8 | `not_defect` không có `class_id`; `to_target` không sinh box cho nó; 5 trạng thái đều không vào target lớp | B05, B06 |
+| N9 | Nhãn CVAT sinh từ hồ sơ: 7 lớp như T8 (đã ĐẠT) + mục "other" dẫn tới `uncertain` / `out_of_scope` / `other_defect` + `not_defect` | B05 |
+| N10 | Prompt M1 sinh từ hồ sơ: chỉ lớp bật + được trả `uncertain` / `out_of_scope` / `not_defect`; khoá sha lại; `leak_guard` qua | B11 |
+| N11 | Model / số đo gắn sha hồ sơ; chạy với hồ sơ không tương thích → từ chối | B10 |
+| N12 | Chặn rò gold giữ nguyên (toàn bộ test `leak_guard` / `guard_wiring` xanh); toàn bộ test cũ xanh | B10 |
+
 ## 5. Không nhận
 - Train `other` như lớp thứ 8 (phương án L5-b) — 3 / 3 bác.
 - Ontology nhiều tầng bắt buộc cha–con — GPT, Copilot bác; chỉ giữ `cha` tuỳ chọn.
@@ -151,6 +176,7 @@ Ký hiệu: ✅ đồng ý / trả lời đủ · ⚠️ một phần / khác ch
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-11-02 | Andy #590 "cơ bản là đồng thuận nhưng phải hiệu chỉnh" + GPT rà v1.0 (đồng ý B01–B18): §4.1 khoá cách hiểu B06 / B09 / B18 / B11 · §4.2 checklist nghiệm thu đợt 1 N1–N12. Không đổi quyết định |
 | v1.0 | 2026-11-02 | **APPROVED — QĐ 84** (Andy #589 "Andy duyệt B01–B18 · commit") [Nguồn](../source/20261102_andy_aln_qd84_duyet_bo_lop_linh_dong.md) |
 | v0.4 | 2026-11-02 | Andy #588: §7 bảng tranh luận Andy ↔ 4 AI (7.1 theo ý Andy #527–#587 · 7.2 tranh luận giữa các AI); thêm B18 thước phân tầng; §6.6 câu hỏi mở Q8–Q11 |
 | v0.3 | 2026-11-02 | Andy #571–#572: thêm B15–B17 từ phân tích từng dòng GPT; §4.0 khuyến nghị Claude (phương án tốt nhất, đợt 1 tối thiểu) |

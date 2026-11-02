@@ -38,6 +38,18 @@ def test_so_khop():
     assert r["theo_lop"]["crushed"] == {"n": 2, "trung": 1, "uncertain": 1}
 
 
+def test_so_khop_ho_so_ngoai_lop():
+    """--ho-so (QĐ 84 B11): GPT trả not_defect / out_of_scope → tách riêng, không tính trùng / khác lớp; selective accuracy chỉ trên phần dám chọn lớp."""
+    u = T.don_vi(_vong1(), _pilot())
+    m1 = {"P01#b1": {"status": "suggested", "suggested_class": "crushed"},
+          "P01#b2": {"status": "suggested", "suggested_class": "not_defect"},
+          "P01#u1": {"status": "suggested", "suggested_class": "not_defect"},
+          "P02#b1": {"status": "suggested", "suggested_class": "long scratch"}}
+    r = T.so_khop(u, m1)
+    assert r["box_lop"] == {"n": 3, "trung": 1, "not_defect": 1, "khac_lop": 1}
+    assert r["selective_accuracy"] == 0.5 and r["bat_dinh"] == {"n": 1, "not_defect": 1}
+
+
 def test_thieu_ket_qua_la_error():
     u = T.don_vi(_vong1(), _pilot())
     r = T.so_khop(u, {})

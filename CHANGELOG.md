@@ -1,6 +1,7 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## [Unreleased]
+- 2026-11-02 (phiên 11): **N1 EXP-017 FAIL → M1 gọi tên chính** (QĐ 78–81) · REF-015 APPROVED (QĐ 82) · **T11 vẽ mù trên CVAT** (QĐ 83, `cvat_t11.py`, `t11_m1.py`) · **bộ lớp linh động** CONS-033 / 034, QĐ 84, SRS v3.5, FID-007 v1.7, `taxonomy.py` + N1–N12 · sổ cái Phần A theo pipeline (`progress.py` 1a–1d) · CA-020 · test 848 [A3]
 - 2026-10-31 (phiên 7): **quản lý theo lưu đồ James** — `progress.py` sinh lưu đồ dự án + lưu đồ gốc J01–J21 + bảng quy trình từng bước (QĐ 54, 55; AIMS v2.15) · **bộ lớp FID-007** (`hydro7_manifest.yaml`, `classes.py`, 21 test) · `cvat_t8.py` · `ra_pilot.py` · `run_exp` ghi `taxonomy` · FID-014 v0.1 DRAFT · ALN-REF-012 · ALN-RPT-008 · CONS-023 / 024 / 025 [A3]
 - 2026-10-31: **Code bảo vệ đợt 3a-2 FID-005** (`manifest`, `provenance` 2 tầng, `prep`, `run_exp` lượt nguyên tử không ghi đè) + T4 a–d · T3 83 đột biến · AIMS v2.13 (§6, §13.1 E3) · FID-005 §6 câu 20–25. Chưa nối điểm vào.
 - 2026-10-30: **Code đo đợt 3a-1 FID-005** (`geometry`, `masks`, `score`, `stats`, `data`, `requirements.lock`; 341 test, 104 đột biến, T5 Hydro thật 9 / 9, 0 ảnh trùng pixel) · **FID-007 v1.1 APPROVED** (QĐ 52) · FID-001 v1.3 DRAFT (QĐ 51) · CONS-021, 022 · bài kiểm bộ lớp 2 lần + trang hướng dẫn REF-011 · sổ cái SC-20261030-07, -08 · CA-015 · `end` ALN-SES-20261030-06 [A3]

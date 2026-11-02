@@ -16,7 +16,8 @@ CHANG = [
     ("4. Dừng Qwen, thước độc lập", date(2026, 10, 21), date(2026, 10, 24), "#d62728", "GT3: nháp chỉ tìm 21–28 % vết"),
     ("5. RF-DETR làm nguồn nháp", date(2026, 10, 25), date(2026, 10, 27), "#ff7f0e", "R@10 0,52 — nháp vẫn chưa tốt (~4 FP / ảnh)"),
     ("6. Chuẩn Hydro + đóng băng LVL", date(2026, 10, 28), date(2026, 10, 28), "#1f77b4", "7 lớp Hydro; nhãn v1.5 sai chuẩn → AutoLine"),
-    ("7. AutoLine: P0 + E2 thước đo", date(2026, 10, 29), date(2026, 10, 30), "#1f77b4", "EDA ĐẠT · 114 cụm · thước đo duyệt · chia gold chờ quyết"),
+    ("7. AutoLine bước 0–1 (E1) + bước 5 chia gold", date(2026, 10, 29), date(2026, 10, 30), "#1f77b4", "kho 9 bộ · EDA ĐẠT · 114 cụm · thước đo + chia gold khoá"),
+    ("8. AutoLine bước 2 Define class (E2) + bước 3 Hydro", date(2026, 10, 31), date(2026, 11, 2), "#1f77b4", "N1: M1 0,58 > M2 0,25 · bộ lớp linh động (QĐ 84)"),
 ]
 fig, ax = plt.subplots(figsize=(14, 5.2))
 for i, (ten, a, b, mau, kq) in enumerate(CHANG):
@@ -26,15 +27,15 @@ for i, (ten, a, b, mau, kq) in enumerate(CHANG):
             bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 ax.set_yticks(range(len(CHANG)))
 ax.set_yticklabels([c[0] for c in reversed(CHANG)], fontsize=10)
-ax.set_xticks([mdates.date2num(date(2026, 10, d)) for d in range(9, 31, 2)])
+ax.set_xticks([mdates.date2num(date(2026, 10, d)) for d in range(9, 32, 4)] + [mdates.date2num(date(2026, 11, 2))])
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
-ax.set_xlim(mdates.date2num(date(2026, 10, 8)), mdates.date2num(date(2026, 11, 14)))
+ax.set_xlim(mdates.date2num(date(2026, 10, 8)), mdates.date2num(date(2026, 11, 20)))
 ax.axvline(mdates.date2num(date(2026, 10, 28)) - 0.5, color="#1f77b4", ls="--", lw=1)
 ax.text(mdates.date2num(date(2026, 10, 28)) - 0.4, len(CHANG) - 0.45, "LVL → AutoLine", color="#1f77b4", fontsize=9)
 ax.grid(axis="x", alpha=0.3)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-ax.set_title("Hành trình dự án 09/10 → 30/10/2026 — màu: xanh lá = hướng hiệu quả · đỏ = không đạt · cam = chưa đủ tốt · xanh dương = AutoLine (V1)", fontsize=11)
+ax.set_title("Hành trình dự án 09/10 → 02/11/2026 (V1) — xanh lá hiệu quả · đỏ không đạt · cam chưa đủ tốt · xanh dương AutoLine", fontsize=11)
 plt.tight_layout()
 plt.savefig(sys.argv[1], dpi=150)
 print("ok", sys.argv[1])

@@ -6,33 +6,489 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 **Nguồn ảnh:** CableInspect-AD © Hydro-Québec (CC BY-NC-SA 4.0). Ảnh LineVue là dữ liệu khách — chỉ dùng nội bộ.
 ---
 
-## Phần A — Tổng dự án (cập nhật: 2026-11-01)
+## Phần A — Tổng dự án (cập nhật: 2026-11-02)
 | Mục | Trạng thái | Nguồn |
 |---|---|---|
 | Đề bài | 3 slide James 09/10: cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → vòng gán nhãn 2 stage với model pre-label riêng dự án → Phase 1 | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
-| Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec, 7 lớp** (QĐ 2 / 18) | [CLAUDE.md](../../../../CLAUDE.md) |
-| Tài liệu hệ thống | SRS v3.4 · AIMS v2.16 · kiến trúc **APPROVED** · FID: 000 v0.6 · 003 v1.2 · 005 v1.3 · 006 v1.0 · **007 v1.4 · 014 v1.2** · 013 v1.1 (bộ chặn rò) APPROVED · 001 v1.2 DONE | `docs/iso/` · `docs/features/` |
-| Kế hoạch | **ALN-CONS-028 FINAL** (QĐ 59) · quản lý theo lưu đồ James (QĐ 54) · đang ở **bước 2 J01 Define class** (+ bước 3 chuẩn hoá ảnh đã chạy) | [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) · `python scripts/progress.py --plan` |
+| Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec**; từ **QĐ 84** bộ lớp **linh động** (gói → danh mục → hồ sơ, luôn có "other"), 7 lớp Hydro = hồ sơ chuẩn đầu tiên `hydro7` | [CLAUDE.md](../../../../CLAUDE.md) |
+| Tài liệu hệ thống | SRS **v3.5** · AIMS · kiến trúc APPROVED · FID: 000 v0.6 · 003 v1.2 · 005 v1.3 · 006 v1.0 · **007 v1.7 APPROVED** · **014 v1.4 DONE** · 013 v1.1 APPROVED · 001 v1.2 DONE · tư vấn **CONS-034 v1.1 APPROVED** (bộ lớp linh động) | `docs/iso/` · `docs/features/` |
+| Kế hoạch | **ALN-CONS-028 FINAL** (QĐ 59) · quản lý theo lưu đồ James (QĐ 54) · đang ở **bước 2 J01 Define class** — còn biên bản T11 (ALN-044) → FID-007 DONE; QĐ 84 đợt 1 code xong | [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) · `python scripts/progress.py --plan` |
 | Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
 | Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
-| LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · **chưa có nhãn chuẩn mới** (QĐ 10 / 12) | EXP-000 / EXP-010 (V0) |
+| LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · ≥ 3 dạng dây (quan sát) · **pilot T11 25 ảnh vẽ mù** (82 box: xước 39 · crushed 33 · deposit 9 · welded 1) · chưa có nhãn chuẩn toàn bộ | EXP-000 / EXP-010 · T11 (V0) |
 | Đang chờ quyết | xem cột "Trạng thái" / "Ghi chú" (Waiting Andy, CHỜ ANDY) ở **khối Việc ALN tự sinh** ngay dưới bảng này | khối tự sinh (`progress.py`) |
 | Git | **không ghi tay** (ghi tay luôn cũ — CA-019): xem `git log --oneline -5` · `git log origin/master..master` | `git` |
 
 <!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->
 
-### Việc ALN — bước đang làm (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)
+### Kế hoạch theo lưu đồ James (tự sinh — cùng nguồn với pipeline.html)
+
+**(1a) Lưu đồ gốc James — từng ô J01… gắn với bước dự án** (✅ xong · ▶ một phần · … chưa)
+
+| Slide | Ô | Nội dung ô (James) | → Bước | Trạng thái |
+|---|---|---|---|---|
+| Slide 1 | J01 | **1 · Define class** — Type, anchors, prompts | 2 | ▶ một phần |
+| Slide 1 | J02 | **2 · Build gold set** — People label a small set; it is never trained on | 5 | ▶ một phần |
+| Slide 1 | J03 | **3 · VLM finds items** — Boxes or points. Qwen locally; GPT only if data is public | 6 | ▶ một phần |
+| Slide 1 | J04 | **4 · SAM 3 makes masks** — Box prompt → mask → OBB | 7 | … chưa |
+| Slide 1 | J05 | **5 · Good enough?** — Score the drafts on the gold set | 8 | ▶ một phần |
+| Slide 1 | J06 | **YES · VLM + SAM 3 draft** — In Stage 1: people check and adjust | 8 | ▶ một phần |
+| Slide 1 | J07 | **NO · People label** — Stage 1 starts from scratch in CVAT | 8 | ▶ một phần |
+| Slide 1 | J08 | **Go to labeling loop** — Stage 1, next slide | 8 | ▶ một phần |
+| Slide 2 | J09 | **Next batch** — Of client images | 9 | … chưa |
+| Slide 2 | J10 | **VLM finds items** — Qwen local; GPT if public | 9 | … chưa |
+| Slide 2 | J11 | **SAM 3 masks** — Box → mask → OBB | 9 | … chưa |
+| Slide 2 | J12 | **People verify** — Fix drafts in CVAT; labels saved | 9 | … chưa |
+| Slide 2 | J13 | **Enough labels to train?** — e.g. [ ] images · NO → next batch, repeat Stage 1 | 9 | … chưa |
+| Slide 2 | J14 | **Train model v1** — On all verified labels | 10 | … chưa |
+| Slide 2 | J15 | **Model drafts** — Pre-label model: boxes and masks | 10 | … chưa |
+| Slide 2 | J16 | **People verify** — Fix drafts in CVAT, labels saved | 10 | … chưa |
+| Slide 2 | J17 | **Retrain due?** — N new labels since last train · NO → next batch, repeat Stage 2 | 10 | … chưa |
+| Slide 2 | J18 | **YES · Retrain** — Kept if better on the gold set | 10 | … chưa |
+| Slide 3 | J19 | **1 · LineVue GPT Test** — LineVue data · small sample (~50 images) · visual inspection of output | 6 | ▶ một phần |
+| Slide 3 | J20 | **2 · Open Source Models** — Qwen family · benchmark local execution · compare box accuracy vs proprietary | 6 | ▶ một phần |
+| Slide 3 | J21 | **3 · Pipeline Build** — Single-user pipeline · auto-labeling loop integration · base infrastructure for Phase 1 | 11 | … chưa |
+
+**(1b) Đang làm:** Bước 2 · `FID-007 v1.7 APPROVED (QĐ 83–84) + FID-014 v1.4 DONE + ALN-126 DONE + N1 DONE (FAIL → M1 gọi tên chính)` · QĐ 84 bộ lớp linh động (CONS-034 B01–B18): đợt 1 code xong (taxonomy.py + configs/domains/cable/ + N1–N12) · T11 pilot (ALN-044): vòng 1 vẽ mù xong, GPT M1 chạy 2 lần → biên bản T11a–d
+
+**Còn thiếu:** biên bản T11a–d (ALN-044) · vòng lặp T11c vẽ lại ~10 ảnh (từ 2026-11-03) · REF-013 v1.2 (đóng CA-020) · QĐ FID-007 DONE
+
+**Sẽ làm:** xong bước 2 (cổng: FID-007 DONE) → đợt 0 tiếp: ALN-036 T1–T9 → FID-011 / EXP-004 (model nền) → đợt 1–3 theo CONS-028 F28; đợt 2 bộ lớp (detector + thước số lớp động) ở Stage 2
+
+**(1c) Tiến độ từng bước — FID / thí nghiệm / việc backlog**
+
+| Bước | Ô James | Trạng thái | FID (phiên bản · trạng thái · code · nghiệm thu) | Thí nghiệm (kết quả) | Việc backlog |
+|---|---|---|---|---|---|
+| **0. Kho dữ liệu + manifest** (E1) | THÊM | ✅ XONG | — | bằng chứng: 9 bộ · sha256 · data_table.py --check 0 biến động | ALN-014 Done · ALN-015 Done · ALN-016 Done |
+| **1. EDA** (E1) | THÊM | ✅ XONG | — | EXP-000 v1.0 DONE — ĐẠT ¦ EXP-010 v1.3 DONE — ĐẠT | ALN-020 Done · ALN-021 Done · ALN-103 Backlog |
+| **2. Define class: type · anchors · prompts** ◀ ĐANG LÀM (E2) | J01 | ▶ một phần | FID-007 v1.7 APPROVED · code 4/4 · chưa nghiệm thu ¦ FID-014 v1.4 DONE · code 10/10 · nghiệm thu | EXP-016 v1.0 DONE — ĐẠT ¦ EXP-017 v1.2 DONE — KHÔNG ĐẠT | ALN-041 Blocked · ALN-044 In Progress · ALN-043 Done · ALN-055 Done · ALN-056 Done · ALN-126 Done · ALN-127 Done · ALN-119 Done · ALN-123 Done |
+| **3. Chuẩn hoá ảnh: tách vùng cáp, bỏ thước, tô nền (Hydro luật màu · LineVue Qwen → SAM 3)** (E3) | THÊM | ▶ một phần | FID-003 v1.2 APPROVED · code 2/2 · chưa nghiệm thu | EXP-013 v1.1 DONE — KHÔNG ĐẠT ¦ EXP-015 v0.1 DRAFT | ALN-036 In Progress · ALN-038 To Do · ALN-124 To Do |
+| **4. Thu gọn khung LineVue** (E3) | THÊM | ▶ một phần | FID-015 chưa viết | EXP-011 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-001  chưa viết | ALN-035 Done · ALN-117 Blocked · ALN-037 Blocked |
+| **5. Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)** (E4) | J02 | ▶ một phần | FID-000 v0.6 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-001 v1.3 DRAFT · code 2/2 · nghiệm thu ¦ FID-002 v0.3 DRAFT · code 1/3 · chưa nghiệm thu ¦ FID-006 v1.0 APPROVED · code 2/8 · chưa nghiệm thu ¦ FID-013 v1.1 APPROVED · code 5/5 · chưa nghiệm thu | EXP-012 v1.1 DONE — KHÔNG ĐẠT | ALN-022 Done · ALN-023 Blocked · ALN-025 Waiting Andy · ALN-028 Done · ALN-030 Blocked · ALN-031 To Do · ALN-032 Blocked · ALN-042 Blocked · ALN-047 In Progress · ALN-122 To Do |
+| **6. VLM finds items — Qwen local · GPT chỉ dữ liệu công khai** (E5) | J03 J19 J20 | ▶ một phần | FID-014 v1.4 DONE · code 10/10 · nghiệm thu ¦ FID-008 chưa viết ¦ FID-013 v1.1 APPROVED · code 5/5 · chưa nghiệm thu ¦ FID-011 chưa viết | EXP-003 v1.0 APPROVED ¦ EXP-014  chưa viết ¦ EXP-004  chưa viết | ALN-050 To Do · ALN-057 To Do · ALN-058 Blocked · ALN-053 Blocked · ALN-051 Blocked · ALN-082 To Do · ALN-120 Blocked · ALN-121 Blocked |
+| **7. SAM 3 makes masks: box → mask → OBB** (E5) | J04 | … chưa | FID-008 chưa viết | — | ALN-053 Blocked · ALN-059 Done |
+| **8. Good enough? — chấm nháp trên gold → YES / NO** (E5) | J05 J06 J07 J08 | ▶ một phần | FID-000 v0.6 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-005 v1.3 APPROVED · code 9/9 · chưa nghiệm thu | EXP-009  chưa viết | ALN-040 In Progress · ALN-052 Blocked · ALN-054 Blocked · ALN-115 Done · ALN-116 Done |
+| **9. Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn?** (E6) | J09 J10 J11 J12 J13 | … chưa | FID-009 chưa viết ¦ FID-010 chưa viết | EXP-005  chưa viết ¦ EXP-006  chưa viết | ALN-029 Done · ALN-060 Blocked · ALN-061 Blocked · ALN-062 Blocked · ALN-070 Blocked · ALN-071 Blocked · ALN-024 Backlog |
+| **10. Stage 2: train v1 → model nháp → sửa → retrain, giữ khi tốt hơn trên gold** (E7) | J14 J15 J16 J17 J18 | … chưa | FID-004 chưa viết ¦ FID-011 chưa viết | EXP-002  chưa viết ¦ EXP-007  chưa viết | ALN-080 Blocked · ALN-081 Blocked · ALN-083 Blocked · ALN-084 Blocked |
+| **11. Pipeline một người dùng + bàn giao** (E8) | J21 | … chưa | FID-012 chưa viết | EXP-008  chưa viết | ALN-090 Blocked · ALN-091 Blocked · ALN-092 Backlog |
+
+**(1d) Chi tiết từng việc ALN theo thứ tự pipeline (bước 0 → 11)** — mỗi việc: trạng thái · hồ sơ (FID / thí nghiệm / báo cáo) · mục sổ cái theo ngày (Phần B) · hình chứng minh. Việc không có mục sổ cái / hình = chưa có bằng chứng ghi sổ.
+
+#### Bước 0. Kho dữ liệu + manifest — E1 · ô James THÊM · ✅ XONG
+
+- **ALN-014 — Nhập dữ liệu bắt buộc (9 bộ, sha256)** · [Done] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: [SC-20261029-02](#sc-20261029-02) (29/10)
+  - Hình: [kho_du_lieu](figs/SC-20261029-02_NHAP_DU_LIEU_P0/kho_du_lieu.png)
+  - Bằng chứng xong: DoD: data_sources.yaml có ALN-DS-003
+- **ALN-015 — Bảng kho tự cập nhật (.md + Excel) + test canary** · [Done] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: test_bat_bien_dong + test_excel_cu_bi_bat
+- **ALN-016 — Không đường dẫn chạy sang dự án chỉ đọc (G7)** · [Done] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: test_no_runtime_path_to_readonly_projects
+
+#### Bước 1. EDA — E1 · ô James THÊM · ✅ XONG
+
+**Hồ sơ của bước:** [EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md) · [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md)
+
+**Sổ cái nhắc tới:** [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261030-02](#sc-20261030-02) (30/10) · [SC-20261030-01](#sc-20261030-01) (30/10) · [SC-20261029-04](#sc-20261029-04) (29/10) · [SC-20261029-03](#sc-20261029-03) (29/10)
+
+**Hình thí nghiệm:** [co_soi](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/co_soi.png) · [hydro_khung_moi_vet](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/hydro_khung_moi_vet.png) · [linevue_cum_theo_video](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/linevue_cum_theo_video.png) · [lv_cum_va_khoang](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/lv_cum_va_khoang.png) · [s1_lop_moi_nhom](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/s1_lop_moi_nhom.png) · [s2_box_moi_nhom](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/s2_box_moi_nhom.png)
+
+- **ALN-020 — EDA-0 Hydro + LineVue** · [Done] · Claude
+  - Hồ sơ: [EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [co_soi](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/co_soi.png) · [hydro_khung_moi_vet](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/hydro_khung_moi_vet.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [linevue_cum_theo_video](figs/SC-20261029-03_EXP000_EDA0/linevue_cum_theo_video.png) · [hydro_khung_moi_vet](figs/SC-20261029-03_EXP000_EDA0/hydro_khung_moi_vet.png)
+  - Bằng chứng xong: DoD: EXP-000 DONE
+- **ALN-021 — EDA theo nhóm vết** · [Done] · Claude
+  - Hồ sơ: [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261030-02](#sc-20261030-02) (30/10) · [SC-20261030-01](#sc-20261030-01) (30/10) · [SC-20261029-04](#sc-20261029-04) (29/10)
+  - Hình: [lv_cum_va_khoang](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/lv_cum_va_khoang.png) · [s1_lop_moi_nhom](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/s1_lop_moi_nhom.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [holdout_vs_kfold_theo_lop](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png) · [H4_ro_theo_cach_chia](figs/SC-20261030-02_RO_DU_LIEU_CUM_CHUNG_KHUNG/H4_ro_theo_cach_chia.png)
+  - Bằng chứng xong: DoD: EXP-010 DONE
+- **ALN-103 — README EXP-000 v1.1 trỏ EXP-010 + bảng Excel** · [Backlog] · Claude
+  - Hồ sơ: [EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md) · [EXP-010](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/README.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261030-02](#sc-20261030-02) (30/10) · [SC-20261030-01](#sc-20261030-01) (30/10) · [SC-20261029-04](#sc-20261029-04) (29/10) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [co_soi](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/co_soi.png) · [hydro_khung_moi_vet](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/hydro_khung_moi_vet.png) · [lv_cum_va_khoang](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/lv_cum_va_khoang.png) · [s1_lop_moi_nhom](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/s1_lop_moi_nhom.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png)
+  - Bằng chứng xong: DoD: README v1.1
+
+#### Bước 2. Define class: type · anchors · prompts — E2 · ô James J01 · ▶ một phần
+
+**Hồ sơ của bước:** [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · [EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) · [EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md)
+
+**Sổ cái nhắc tới:** [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-25](#sc-20261101-25) (01/11) · [SC-20261101-24](#sc-20261101-24) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11) · [SC-20261101-22](#sc-20261101-22) (01/11)
+
+**Hình thí nghiệm:** [m3_cap](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m3_cap.png) · [m4_s1](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m4_s1.png)
+
+- **ALN-041 — Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)** · [Blocked] · Claude → Andy
+  - Hồ sơ: [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [RPT-009](../../../../docs/records/reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [dong_thuan](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+  - Bằng chứng xong: DoD: FID-007 DONE
+- **ALN-044 — Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro** · [In Progress] · Andy (vẽ) + Claude (rà)
+  - Hồ sơ: [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [dong_thuan](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+  - Bằng chứng xong: DoD: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
+- **ALN-043 — Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau)** · [Done] · Claude
+  - Hồ sơ: [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [dong_thuan](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+  - Bằng chứng xong: DoD đạt 2026-11-02 (Andy #607 rà bước 2): hydro7_manifest.yaml + classes.py + test (T1–T7, T12a, D1b 14 mã) + T8 CVAT ĐẠT (#523) + QĐ 84 đợt 1 taxonomy.py N1–N12 (848 test). Phần T11 thuộc ALN-044
+- **ALN-055 — FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14)** · [Done] · Claude → Andy
+  - Hồ sơ: [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) · [CONS-026](../../../../docs/records/consultations/ALN-CONS-026_20261031_CONSULTATION_REPORT_GPT_ZEROSHOT_TEN_NHAT_QUAN.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-22](#sc-20261101-22) (01/11) · [SC-20261101-21](#sc-20261101-21) (01/11) · [SC-20261101-20](#sc-20261101-20) (01/11) · [SC-20261101-11](#sc-20261101-11) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [cong_buoc2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png) · [n1_theo_lop](figs/SC-20261101-26_N1_FAIL/n1_theo_lop.png) · [test_phien10](figs/SC-20261101-22_TONG_KET_PHIEN_10/test_phien10.png)
+  - Bằng chứng xong: DoD: FID-014 APPROVED
+- **ALN-056 — Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_ve** · [Done] · Claude
+  - Hồ sơ: [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-22](#sc-20261101-22) (01/11) · [SC-20261101-21](#sc-20261101-21) (01/11) · [SC-20261101-20](#sc-20261101-20) (01/11) · [SC-20261101-19](#sc-20261101-19) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [cong_buoc2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png) · [n1_theo_lop](figs/SC-20261101-26_N1_FAIL/n1_theo_lop.png) · [test_phien10](figs/SC-20261101-22_TONG_KET_PHIEN_10/test_phien10.png)
+  - Bằng chứng xong: DoD: FID-014 DONE, test trên tệp khoá Hydro thật
+- **ALN-126 — Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luậ** · [Done] · Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm)
+  - Hồ sơ: [REF-014](../../../../docs/records/references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) · [CONS-030](../../../../docs/records/consultations/ALN-CONS-030_20261101_CONSULTATION_REPORT_GPT_FID007_CHUAN_LOP.md) · [EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) · [RPT-009](../../../../docs/records/reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-22](#sc-20261101-22) (01/11) · [SC-20261101-19](#sc-20261101-19) (01/11) · [SC-20261101-18](#sc-20261101-18) (01/11) · [SC-20261101-17](#sc-20261101-17) (01/11) · [SC-20261101-16](#sc-20261101-16) (01/11)
+  - Hình: [m3_cap](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m3_cap.png) · [m4_s1](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m4_s1.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [cong_buoc2](figs/SC-20261101-28_REF015_DUYET/cong_buoc2.png) · [cong_buoc2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png)
+  - Bằng chứng xong: DoD: card 7 lớp có nhãn nguồn từng dòng; mọi luật AUTOLINE_OPERATIONAL / HYDRO_DATA qua bài kiểm mù; ô chưa căn cứ = UNRESOLVED
+- **ALN-127 — FID-014 v1.2 — engine tách thieu_thong_tin (khớp FID-007 v1.4) · YAML 5 nhãn nguồn (REF-014) · dòng UNRESOLVED không dùng làm luật** · [Done] · Claude → Andy duyệt
+  - Hồ sơ: [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [REF-014](../../../../docs/records/references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [dong_thuan](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+  - Bằng chứng xong: DoD: FID-014 v1.2 APPROVED
+- **ALN-119 — N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy** · [Done] · Claude
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) · [EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) · [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-25](#sc-20261101-25) (01/11) · [SC-20261101-24](#sc-20261101-24) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [cong_buoc2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png)
+  - Bằng chứng xong: ALN-EXP-017 v1.2 DONE — FAIL (run_exp COMPLETED run-20261102t020746z-18f035; ket_qua.json)
+- **ALN-123 — FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17)** · [Done] · Claude; Andy duyệt
+  - Hồ sơ: [FID-007](../../../../docs/features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) · [CONS-030](../../../../docs/records/consultations/ALN-CONS-030_20261101_CONSULTATION_REPORT_GPT_FID007_CHUAN_LOP.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261102-02](#sc-20261102-02) (02/11) · [SC-20261102-01](#sc-20261102-01) (02/11) · [SC-20261101-28](#sc-20261101-28) (01/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [dong_thuan](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+  - Bằng chứng xong: DoD: FID-007 v1.3 APPROVED
+
+#### Bước 3. Chuẩn hoá ảnh: tách vùng cáp, bỏ thước, tô nền (Hydro luật màu · LineVue Qwen → SAM 3) — E3 · ô James THÊM · ▶ một phần
+
+**Hồ sơ của bước:** [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) · [EXP-013](../../../../experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md) · [EXP-015](../../../../experiments/ALN-EXP-015_20261031_LV_DAI_CAP_SAM3/README.md)
+
+**Sổ cái nhắc tới:** [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-02](#sc-20261101-02) (01/11) · [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261029-03](#sc-20261029-03) (29/10)
+
+**Hình thí nghiệm:** —
+
+- **ALN-036 — Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003)** · [In Progress] · Claude
+  - Hồ sơ: [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-11](#sc-20261101-11) (01/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-02](#sc-20261101-02) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [tong_ket](figs/SC-20261101-11_TONG_KET_PHIEN_9/tong_ket.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png)
+  - Bằng chứng xong: DoD: FID-003 DONE
+- **ALN-038 — Dải cáp LineVue — EXP-015 README v0.2 (3 tầng A mask / B crop / C so B0 vs B1–B2; CONS-028 §4 J) → Andy duyệt → chạy** · [To Do] · Claude → Andy
+  - Hồ sơ: [EXP-015](../../../../experiments/ALN-EXP-015_20261031_LV_DAI_CAP_SAM3/README.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) · [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) · [EXP-011](../../../../experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/README.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-02](#sc-20261101-02) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [so_do_toan_hydro](figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/so_do_toan_hydro.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: mask LineVue có cờ PASS / REVIEW / FAIL, đo chất lượng trên mẫu, Andy duyệt
+- **ALN-124 — FID-003 v1.3 — §3.5 ảnh tô nền cho VLM = nhánh đối chứng; cấp bề rộng sợi cho máy đo cỡ (CONS-028 F05, F10)** · [To Do] · Claude; Andy duyệt
+  - Hồ sơ: [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-02](#sc-20261101-02) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [so_do_toan_hydro](figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/so_do_toan_hydro.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: FID-003 v1.3 APPROVED
+
+#### Bước 4. Thu gọn khung LineVue — E3 · ô James THÊM · ▶ một phần
+
+**Hồ sơ của bước:** FID-015 (chưa viết) · [EXP-011](../../../../experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/README.md) · EXP-001 (chưa viết)
+
+**Sổ cái nhắc tới:** [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+
+**Hình thí nghiệm:** —
+
+- **ALN-035 — Khung trùng nội dung LineVue** · [Done] · Claude + Andy
+  - Hồ sơ: [EXP-011](../../../../experiments/ALN-EXP-011_20261029_LV_TRUNG_NOI_DUNG/README.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261031-01](#sc-20261031-01) (31/10)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [so_test_theo_phien](figs/SC-20261031-01_LUU_DO_JAMES_BO_LOP/so_test_theo_phien.png)
+  - Bằng chứng xong: DoD: EXP-011 DONE
+- **ALN-117 — Viết FID thu gọn khung + README EXP-001 (tách khỏi FID-003 theo QĐ 41, hiện chưa có tệp)** · [Blocked] · Claude → Andy
+  - Hồ sơ: EXP-001 · [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-02](#sc-20261101-02) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261029-05](#sc-20261029-05) (29/10) · [SC-20261029-03](#sc-20261029-03) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [so_do_toan_hydro](figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/so_do_toan_hydro.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: FID + README EXP-001 APPROVED
+- **ALN-037 — Thu gọn khung LineVue (giảm công vẽ)** · [Blocked] · Claude
+  - Hồ sơ: EXP-001 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-25](#sc-20261101-25) (01/11) · [SC-20261101-24](#sc-20261101-24) (01/11) · [SC-20261101-23](#sc-20261101-23) (01/11)
+  - Hình: [tong_ket](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [cong_buoc2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png)
+  - Bằng chứng xong: DoD: EXP-001 DONE (phủ 100 % clip, giảm ≥ 50 %)
+
+#### Bước 5. Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò) — E4 · ô James J02 · ▶ một phần
+
+**Hồ sơ của bước:** [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [FID-001](../../../../docs/features/ALN-FID-001_20261029_CHIA_GOLD_HYDRO.md) · [FID-002](../../../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · [FID-006](../../../../docs/features/ALN-FID-006_20261030_CHEP_CODE_DOT_3B.md) · [FID-013](../../../../docs/features/ALN-FID-013_20261030_BO_CHAN_RO.md) · [EXP-012](../../../../experiments/ALN-EXP-012_20261030_CHIA_HYDRO_PHUONG_AN_B/README.md)
+
+**Sổ cái nhắc tới:** [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-05](#sc-20261101-05) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261030-01](#sc-20261030-01) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+
+**Hình thí nghiệm:** —
+
+- **ALN-022 — Thước đo — đặc tả (hợp đồng chỉ số)** · [Done] · Claude → Andy
+  - Hồ sơ: [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png) · [holdout_vs_kfold_theo_lop](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png) · [lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png) · [lv_per_video](figs/SC-20261029-05_THUOC_DO_RPT005/lv_per_video.png)
+  - Bằng chứng xong: DoD: FID-000 APPROVED
+- **ALN-023 — Thước đo — code + test (ghép, IoU, R@K, đơn vị, KTC, INCONCLUSIVE)** · [Blocked] · Claude
+  - Hồ sơ: [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png) · [holdout_vs_kfold_theo_lop](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png) · [lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png) · [lv_per_video](figs/SC-20261029-05_THUOC_DO_RPT005/lv_per_video.png)
+  - Bằng chứng xong: DoD: module score + test canary xanh
+- **ALN-025 — Chia gold Hydro** · [Waiting Andy] · Claude → Andy
+  - Hồ sơ: [FID-001](../../../../docs/features/ALN-FID-001_20261029_CHIA_GOLD_HYDRO.md) · [CONS-009](../../../../docs/records/consultations/ALN-CONS-009_20261030_CONSULTATION_REQUEST_CHIA_GOLD_HYDRO.md) · [CONS-021](../../../../docs/records/consultations/ALN-CONS-021_20261030_CONSULTATION_REPORT_PHAN_BIEN_FID001.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261030-01](#sc-20261030-01) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10) · [SC-20261029-04](#sc-20261029-04) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png) · [holdout_vs_kfold_theo_lop](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png) · [holdout_vs_kfold_theo_lop](figs/SC-20261030-01_CHIA_GOLD_TU_VAN/holdout_vs_kfold_theo_lop.png) · [lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png)
+  - Bằng chứng xong: DoD: FID-001 DONE + test chia + 2 kiểm rò
+- **ALN-028 — Khoá phép chia 5-fold Hydro (sha256) — không holdout Hydro (QĐ 25)** · [Done] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: [SC-20261030-05](#sc-20261030-05) (30/10)
+  - Hình: [holdout_vs_kfold_theo_lop](figs/SC-20261030-05_BO_HOLDOUT_HYDRO/holdout_vs_kfold_theo_lop.png)
+  - Bằng chứng xong: DoD: split_hydro_lock.json (danh sách cụm → fold + sha256)
+- **ALN-030 — Nghiệm thu vận hành LineVue `_09` một lần (ALN-FID-002 v0.3; CONS-028 F19–F23: premarks N-1 → B0–B4 độc lập N-2a → duyệt cấu hình chọn N-2b)** · [Blocked] · Claude → Andy
+  - Hồ sơ: [FID-002](../../../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png)
+  - Bằng chứng xong: DoD: FID-002 DONE
+- **ALN-031 — Benchmark vẽ tay ~10 ảnh train LineVue (D-B, QĐ 58) → mốc giờ S1-007 — chỉ đo giờ, nhãn không vào train** · [To Do] · Andy
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: moc_gio_ve_tay.json
+- **ALN-032 — Khoá nghiệm thu `_09` + niêm phong `_14` (sha256, sổ lượt đọc)** · [Blocked] · Claude
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-03](#sc-20261102-03) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [khung_bo_lop](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png) · [gpt_truoc_sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: holdout_linevue_lock.json
+- **ALN-042 — Chép code đợt 3b (store / gold / split_audit / train_gate + vá leak_guard H1–H3)** · [Blocked] · Claude
+  - Hồ sơ: [FID-006](../../../../docs/features/ALN-FID-006_20261030_CHEP_CODE_DOT_3B.md) · [FID-005](../../../../docs/features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md)
+  - Sổ cái: [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261030-07](#sc-20261030-07) (30/10)
+  - Hình: [so_test_theo_phien](figs/SC-20261031-01_LUU_DO_JAMES_BO_LOP/so_test_theo_phien.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: DoD: FID-006 DONE
+- **ALN-047 — Bộ chặn rò (governance code) — 13 mục 🛡️ ALN-RPT-007 §3f (R16 / R17 mã ảnh mờ · R20 / R31 / R23 bộ chặn gold + nguồn gốc checkpoint · R25 · R26 / R27 ** · [In Progress] · Claude
+  - Hồ sơ: [RPT-007](../../../../docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md) · [FID-013](../../../../docs/features/ALN-FID-013_20261030_BO_CHAN_RO.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-05](#sc-20261101-05) (01/11)
+  - Hình: [r01_khung_lien_nhau](../../../../docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/figs/r01_khung_lien_nhau.png) · [r03_hai_mat](../../../../docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/figs/r03_hai_mat.png) · [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [thieu_truoc_sau](figs/SC-20261101-05_SO_CAI_TU_KIEM/thieu_truoc_sau.png)
+  - Bằng chứng xong: DoD: FID bộ chặn rò APPROVED + code + test canary đỏ khi vi phạm (vd ảnh ni_09 trong manifest train · tên val_anomaly_ trong prompt) + RPT-007 cập nhật ENFORCED
+- **ALN-122 — FID-000 v0.7 — Metric A / B / G / C, mask (IoU / Dice) + OBB riêng, độ phủ, báo động giả tập sạch vận hành (CONS-028 F16)** · [To Do] · Claude; Andy duyệt
+  - Hồ sơ: [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: DoD: FID-000 v0.7 APPROVED
+
+#### Bước 6. VLM finds items — Qwen local · GPT chỉ dữ liệu công khai — E5 · ô James J03 J19 J20 · ▶ một phần
+
+**Hồ sơ của bước:** [FID-014](../../../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) · FID-008 (chưa viết) · [FID-013](../../../../docs/features/ALN-FID-013_20261030_BO_CHAN_RO.md) · FID-011 (chưa viết) · [EXP-003](../../../../experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/README.md) · EXP-014 (chưa viết) · EXP-004 (chưa viết)
+
+**Sổ cái nhắc tới:** [SC-20261102-05](#sc-20261102-05) (02/11) · [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-27](#sc-20261101-27) (01/11) · [SC-20261101-26](#sc-20261101-26) (01/11) · [SC-20261101-22](#sc-20261101-22) (01/11) · [SC-20261101-21](#sc-20261101-21) (01/11) · [SC-20261101-20](#sc-20261101-20) (01/11) · [SC-20261101-11](#sc-20261101-11) (01/11) · [SC-20261101-05](#sc-20261101-05) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-03](#sc-20261101-03) (01/11) · [SC-20261031-01](#sc-20261031-01) (31/10)
+
+**Hình thí nghiệm:** —
+
+- **ALN-050 — Benchmark Qwen (giây / ảnh, VRAM)** · [To Do] · Claude
+  - Hồ sơ: [EXP-003](../../../../experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/README.md)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: EXP-003 DONE
+- **ALN-057 — Thử Stage 0 sớm trên mẫu nhỏ (EXP-014) — ~50 ảnh, Qwen 2B + GPT, Andy xem bằng mắt (slide 3 mục 1)** · [To Do] · Claude + Andy
+  - Hồ sơ: EXP-014 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: EXP-014 DONE
+- **ALN-058 — So độ chính xác box Qwen với GPT (slide 3 mục 2)** · [Blocked] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: số P / R / F1 hai model trên cùng gold
+- **ALN-053 — Stage 0 (VLM → SAM 3 → OBB)** · [Blocked] · Claude
+  - Hồ sơ: FID-008
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: FID-008 DONE
+- **ALN-051 — EXP-004 model nền RF-DETR Small 7 lớp Hydro: 5-fold theo cụm (development CV) + checkpoint toàn Hydro (CONS-028 F03, F28 đợt 0)** · [Blocked] · Claude
+  - Hồ sơ: EXP-004 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-06](#sc-20261030-06) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [pipeline_backlog](figs/SC-20261030-06_BACKLOG_CHUAN_UU_TIEN/pipeline_backlog.png) · [lv_timeline](figs/SC-20261029-05_THUOC_DO_RPT005/lv_timeline.png) · [lv_per_video](figs/SC-20261029-05_THUOC_DO_RPT005/lv_per_video.png)
+  - Bằng chứng xong: DoD: EXP-004 DONE
+- **ALN-082 — FID-011 model nền Hydro — nguồn nháp Stage 0 ngay (QĐ 57) + model thích nghi khách + retrain theo F32** · [To Do] · Claude
+  - Hồ sơ: FID-011 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: FID-011 DONE
+- **ALN-120 — N2 GPT tìm vùng trên Hydro (cắt dải ×2 vs nguyên khung, cửa sổ chồng lấn WBF) + N8 open-vocab (CONS-028 F05)** · [Blocked] · Claude
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: README N2 DONE
+- **ALN-121 — Khoá pipeline v0 (model nền + prompt + cấu hình + ngưỡng F21 / F26 + provenance) trước khi mở `_09` (CONS-028 F22, F28)** · [Blocked] · Claude; Andy duyệt
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: tệp khoá pipeline v0 + sha
+
+#### Bước 7. SAM 3 makes masks: box → mask → OBB — E5 · ô James J04 · … chưa
+
+**Hồ sơ của bước:** FID-008 (chưa viết)
+
+**Sổ cái nhắc tới:** —
+
+**Hình thí nghiệm:** —
+
+- **ALN-053 — Stage 0 (VLM → SAM 3 → OBB)** · [Blocked] · Claude
+  - Hồ sơ: FID-008
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: FID-008 DONE
+- **ALN-059 — Có chấm mask trên gold không — James có mask và "boxes and masks", FID-000 chỉ chấm box** · [Done] · Andy + Claude
+  - Hồ sơ: [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: ALN-CONS-028 v1.1 APPROVED — QĐ 59 (Andy 2026-11-01)
+
+#### Bước 8. Good enough? — chấm nháp trên gold → YES / NO — E5 · ô James J05 J06 J07 J08 · ▶ một phần
+
+**Hồ sơ của bước:** [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [FID-005](../../../../docs/features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md) · EXP-009 (chưa viết)
+
+**Sổ cái nhắc tới:** [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+
+**Hình thí nghiệm:** —
+
+- **ALN-040 — Chép code đợt 3a (hình học / chấm điểm / manifest) + run_exp không ghi đè** · [In Progress] · Claude
+  - Hồ sơ: [FID-005](../../../../docs/features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md)
+  - Sổ cái: [SC-20261031-01](#sc-20261031-01) (31/10) · [SC-20261030-07](#sc-20261030-07) (30/10)
+  - Hình: [so_test_theo_phien](figs/SC-20261031-01_LUU_DO_JAMES_BO_LOP/so_test_theo_phien.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: DoD: FID-005 DONE
+- **ALN-052 — Lớp mới (giấu 1 lớp)** · [Blocked] · Claude
+  - Hồ sơ: EXP-009
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: EXP-009 DONE
+- **ALN-054 — ACC-04: Andy đọc kết luận cổng + chất lượng nháp theo lớp** · [Blocked] · Andy
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: Andy xác nhận (ghi Tin #)
+- **ALN-115 — Chốt nhánh NO của Good enough? — ACC-04 ghi người gán từ đầu, SRS-CS-006 ghi lặp theo QĐ 19** · [Done] · Andy
+  - Hồ sơ: [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: ALN-CONS-028 v1.1 APPROVED — QĐ 59 (Andy 2026-11-01)
+- **ALN-116 — Cổng Good enough? chưa thể ra YES chính thức — ngưỡng TẠM chốt sau EXP-006 (đứng sau Stage 0), domain_status chưa có luật đủ dữ liệu** · [Done] · Andy + Claude
+  - Hồ sơ: EXP-006 · [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: ALN-CONS-028 v1.1 APPROVED — QĐ 59 (Andy 2026-11-01)
+
+#### Bước 9. Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn? — E6 · ô James J09 J10 J11 J12 J13 · … chưa
+
+**Hồ sơ của bước:** FID-009 (chưa viết) · FID-010 (chưa viết) · EXP-005 (chưa viết) · EXP-006 (chưa viết)
+
+**Sổ cái nhắc tới:** —
+
+**Hình thí nghiệm:** —
+
+- **ALN-029 — CVAT riêng AutoLine** · [Done] · Andy
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-13](#sc-20261101-13) (01/11) · [SC-20261101-12](#sc-20261101-12) (01/11)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [m4_s1](figs/SC-20261101-13_EXP016_KET_QUA/m4_s1.png) · [m3_cap](figs/SC-20261101-13_EXP016_KET_QUA/m3_cap.png) · [q2_thuoc_mau](figs/SC-20261101-12_EXP016_KHOA/q2_thuoc_mau.png)
+  - Bằng chứng xong: PA-010 đóng 29/10 — Claude kiểm đăng nhập V0
+- **ALN-060 — Stage 1 (lô + CVAT riêng)** · [Blocked] · Claude
+  - Hồ sơ: FID-009 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: FID-009 DONE
+- **ALN-061 — Cả ảnh vs ô dải cáp** · [Blocked] · Claude
+  - Hồ sơ: EXP-005 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: EXP-005 DONE
+- **ALN-062 — Lô 1 chạy thật, nhãn đã sửa lưu** · [Blocked] · Claude + Andy
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: stage1_lo_001.json
+- **ALN-070 — Phân xử + mốc giờ** · [Blocked] · Claude
+  - Hồ sơ: FID-010 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: FID-010 DONE
+- **ALN-071 — EXP-006 lô sửa đầu LineVue vs benchmark vẽ tay: R = (T_assisted − T_manual) / T_manual, cận trên KTC 95 % < −0,20 (CONS-028 F25–F26)** · [Blocked] · Claude + Andy
+  - Hồ sơ: EXP-006 · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png)
+  - Bằng chứng xong: DoD: EXP-006 DONE
+- **ALN-024 — Chốt ngưỡng nghiệm thu (0,50 / 0,50 / 0,30 + δ đang TẠM)** · [Backlog] · Andy + Claude
+  - Hồ sơ: [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [CONS-028](../../../../docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)
+  - Sổ cái: [SC-20261102-04](#sc-20261102-04) (02/11) · [SC-20261101-07](#sc-20261101-07) (01/11) · [SC-20261101-04](#sc-20261101-04) (01/11) · [SC-20261101-01](#sc-20261101-01) (01/11) · [SC-20261030-07](#sc-20261030-07) (30/10) · [SC-20261030-05](#sc-20261030-05) (30/10) · [SC-20261029-05](#sc-20261029-05) (29/10)
+  - Hình: [ma_tran_nham_hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png) · [phan_bo_hydro_linevue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png) · [duoc_khong_duoc](figs/SC-20261101-07_CHONG_HARKING/duoc_khong_duoc.png) · [so_muc_theo_ngay](figs/SC-20261101-04_SAI_SOT_CA017_CA018/so_muc_theo_ngay.png) · [thu_tu_f28](figs/SC-20261101-01_CONS028_FINAL/thu_tu_f28.png) · [test_va_pha_thu](figs/SC-20261030-07_CODE_DO_DOT_3A1/test_va_pha_thu.png)
+  - Bằng chứng xong: DoD: FID-000 phiên bản mới, ngưỡng chốt
+
+#### Bước 10. Stage 2: train v1 → model nháp → sửa → retrain, giữ khi tốt hơn trên gold — E7 · ô James J14 J15 J16 J17 J18 · … chưa
+
+**Hồ sơ của bước:** FID-004 (chưa viết) · FID-011 (chưa viết) · EXP-002 (chưa viết) · EXP-007 (chưa viết)
+
+**Sổ cái nhắc tới:** —
+
+**Hình thí nghiệm:** —
+
+- **ALN-080 — Kho gộp có phiên bản** · [Blocked] · Claude
+  - Hồ sơ: FID-004
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: FID-004 DONE
+- **ALN-081 — Cỡ ảnh 48 vs 75 px** · [Blocked] · Claude
+  - Hồ sơ: EXP-002
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: EXP-002 DONE
+- **ALN-083 — Giữ / bỏ trên phần chấm k-fold** · [Blocked] · Claude
+  - Hồ sơ: EXP-007
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: EXP-007 DONE
+- **ALN-084 — Test chặn gold vào train (split_audit)** · [Blocked] · Claude
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: tests/test_split_audit.py
+
+#### Bước 11. Pipeline một người dùng + bàn giao — E8 · ô James J21 · … chưa
+
+**Hồ sơ của bước:** FID-012 (chưa viết) · EXP-008 (chưa viết)
+
+**Sổ cái nhắc tới:** —
+
+**Hình thí nghiệm:** —
+
+- **ALN-090 — Pipeline một lệnh** · [Blocked] · Claude
+  - Hồ sơ: FID-012
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: FID-012 DONE
+- **ALN-091 — Holdout chạy một lần** · [Blocked] · Claude
+  - Hồ sơ: EXP-008
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: EXP-008 DONE
+- **ALN-092 — GitHub private + .gitattributes** · [Backlog] · Andy confirm
+  - Hồ sơ: — (không ghi mã FID / EXP / báo cáo)
+  - Sổ cái: — chưa có mục nào nhắc việc này
+  - Hình: — chưa có
+  - Bằng chứng xong: DoD: push đầu (Andy confirm)
+
+
+### Việc ALN của bước đang làm — chi tiết (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)
 **Bước 2 · Define class: type · anchors · prompts** · ô James J01 · cổng: FID-007 DONE (T11 = Andy kiểm đề xuất, QĐ 57) + FID-014 DONE (code ALN-056) + ALN-126 chuẩn lớp có bằng chứng (QĐ 63, REF-014) + N1 xong (CONS-028 F07–F14, F29)
 
-**Đang làm:** Thứ tự Andy duyệt #407 (L6 — xong bước 2 trước): ① ALN-127 FID-014 v1.2 (thieu_thong_tin + 5 nhãn nguồn, Andy duyệt) → ② ALN-126 bước 1 + 2 (gap analysis 7 lớp × 21 cặp × S1 + đo HYDRO_DATA trên 3.864 box chuyên gia — Claude, không cần giờ Andy) → ③ song song ALN-056 code FID-014 + ALN-043 code FID-007 v1.4 (classes.py 13 mã, de_xuat_may) → ④ ALN-126 bước 3–5 (Andy: ca khó + bài kiểm mù) → ⑤ ALN-119 README N1
+**Đang làm:** QĐ 84 bộ lớp linh động (CONS-034 B01–B18): đợt 1 code xong (taxonomy.py + configs/domains/cable/ + N1–N12) · T11 pilot (ALN-044): vòng 1 vẽ mù xong, GPT M1 chạy 2 lần → biên bản T11a–d
 
-**Còn thiếu:** ALN-043 classes.py kiểm 13 mã D1b + de_xuat_may (FID-007 T8 / T10 / T11) · N1 chưa có README (ALN-119) · (song song) ALN-036 báo cáo + audit T6
+**Còn thiếu:** biên bản T11a–d (ALN-044) · vòng lặp T11c vẽ lại ~10 ảnh (từ 2026-11-03) · REF-013 v1.2 (đóng CA-020) · QĐ FID-007 DONE
 
 | Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |
 |---|---|---|---|---|---|
-| ALN-041 | Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ) | Waiting Andy | Claude → Andy | FID-007 | QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiểm 1 + 2, luật cặp + card RPT-009 + T01); còn T11 (ALN-044) → FID-007 DONE. Trước: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm b |
-| ALN-044 | Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro | To Do | Andy (vẽ) + Claude (rà) | FID-007 §3.5–3.7 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F18, F20: không vẽ tay; số bài kiểm Hydro báo cạnh, không suy cho LineVue |
-| ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | In Progress | Claude | QĐ 2 / 7 / 9 | T8 ĐẠT 2026-11-01 (phiên 11, #523): CVAT project 9 / task 48 — cấu hình nhãn đọc lại khớp manifest, phiên bản ALN-HYDRO-7 1.0.0 / policy 1.1.0 / manifest bead6ff3… khớp, 7 / 7 lớp có box chắc, box __chua_chon__ bị chặn đ |
+| ALN-041 | Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ) | Blocked | Claude → Andy | FID-007 | QĐ 84 (2026-11-02): bộ lớp linh động, 7 lớp Hydro = hồ sơ hydro7; không còn chờ Andy — chờ T11 (ALN-044) xong → FID-007 DONE. QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiể |
+| ALN-044 | Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro | In Progress | Andy (vẽ) + Claude (rà) | FID-007 §3.5–3.7 | QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Còn: biên bản T11a–d + vòng lặp T11c (từ 2026-11-03) |
+| ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | Done | Claude | QĐ 2 / 7 / 9 | T8 ĐẠT 2026-11-01 (phiên 11, #523): CVAT project 9 / task 48 — cấu hình nhãn đọc lại khớp manifest, phiên bản ALN-HYDRO-7 1.0.0 / policy 1.1.0 / manifest bead6ff3… khớp, 7 / 7 lớp có box chắc, box __chua_chon__ bị chặn đ |
 | ALN-055 | FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14) | Done | Claude → Andy | SRS-CS-001, SRS-CS-004, QĐ 19 | ALN-CONS-028 v1.1 FINAL (QĐ 59); bản nháp nội dung ở CONS-026 §4.18.6 |
 | ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | Done | Claude | FID-014 | XONG phiên 10 (QĐ 77, FID-014 v1.3 DONE; commit 56f9eae + 59afbf7) — backlog ghi Done muộn ở phiên 11 (#513). ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
 | ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | Done | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả) | XONG phiên 10 (QĐ 70–75): EXP-016 DONE ĐẠT · T01 (Andy) + T03 (Claude áp) · RPT-009 v1.2 APPROVED — H-01, H-03 v2, H-04 AUTOLINE_OPERATIONAL; deposit ↔ welded UNRESOLVED (H-02 v3, H-05 HYPOTHESIS) |
@@ -44,16 +500,17 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | ALN-051 | EXP-004 model nền RF-DETR Small 7 lớp Hydro: 5-fold theo cụm (development CV) + checkpoint toàn Hydro (CONS-028 F03, F28 đợt 0) | Blocked | Claude | EXP-004, QĐ 22 B4 | ALN-CONS-028 v1.1 FINAL (QĐ 59): làm sớm ở đợt 0 (không chờ Stage 1); LineVue chạy ở F21 / F25 |
 | ALN-124 | FID-003 v1.3 — §3.5 ảnh tô nền cho VLM = nhánh đối chứng; cấp bề rộng sợi cho máy đo cỡ (CONS-028 F05, F10) | To Do | Claude; Andy duyệt | CONS-028 F05, F10 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; không chặn code FID-003 phần Hydro (ALN-036) |
 | ALN-122 | FID-000 v0.7 — Metric A / B / G / C, mask (IoU / Dice) + OBB riêng, độ phủ, báo động giả tập sạch vận hành (CONS-028 F16) | To Do | Claude; Andy duyệt | CONS-028 F16 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; box giữ v0.6, mask / OBB khoá trước bước 7 |
-| ALN-031 | Benchmark vẽ tay ~10 ảnh train LineVue (D-B, QĐ 58) → mốc giờ S1-007 — chỉ đo giờ, nhãn không vào train | Blocked | Andy | SRS-S1-007 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F25 Tập 1; ngoại lệ thí nghiệm D-B; không phải gold, không chờ thu gọn khung (QĐ 57) |
+| ALN-031 | Benchmark vẽ tay ~10 ảnh train LineVue (D-B, QĐ 58) → mốc giờ S1-007 — chỉ đo giờ, nhãn không vào train | To Do | Andy | SRS-S1-007 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F25 Tập 1; ngoại lệ thí nghiệm D-B; không phải gold, không chờ thu gọn khung (QĐ 57) |
 | ALN-030 | Nghiệm thu vận hành LineVue `_09` một lần (ALN-FID-002 v0.3; CONS-028 F19–F23: premarks N-1 → B0–B4 độc lập N-2a → duyệt cấu hình chọn N-2b) | Blocked | Claude → Andy | FID-002 (chưa viết) | ALN-CONS-028 v1.1 FINAL (QĐ 59): không vẽ gold (QĐ 57); FID-002 v0.3 DRAFT chờ Andy duyệt; chạy sau khi khoá pipeline v0 (F22, F28 đợt 3) |
 | ALN-038 | Dải cáp LineVue — EXP-015 README v0.2 (3 tầng A mask / B crop / C so B0 vs B1–B2; CONS-028 §4 J) → Andy duyệt → chạy | To Do | Claude → Andy | FID-003 §3.2, QĐ 53, EXP-011, EXP-015 v0.1 DRAFT | ALN-CONS-028 v1.1 FINAL (QĐ 59) F06, §4 J: nhánh phụ — không đạt thì dùng nguyên khung, không chặn đường găng |
 | ALN-025 | Chia gold Hydro | Waiting Andy | Claude → Andy | FID-001 v1.2 DONE, CONS-009 | FID-001 v1.2 APPROVED (QĐ 34, 35, 36); hydro.py + 11 test xong; tái lập đúng ứng viên, 6 kiểm 0 vi phạm; tệp khoá đã commit. Mở lại 30/10 phiên 6 (CONS-021, QĐ 51) — v1.3 DRAFT chờ Andy duyệt rồi code fold_view + kiểm sh |
 
 Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát sinh theo phiên: ALN-RPT-008 §6.0.
 
+
 <!-- AUTO:END -->
 
-### Hành trình toàn dự án (chặng LVL → AutoLine; chi tiết LVL ở Phần B2, AutoLine ở Phần B)
+### Hành trình toàn dự án — hình Gantt tổng: các CHẶNG từ đề bài (09/10) tới nay (02/11)
 | Chặng | Ngày | Điểm chính |
 |---|---|---|
 | 0. Đề bài | 09/10 | 3 slide James (cold start lớp mới → Stage 1 / Stage 2 → pipeline Phase 1) |
@@ -63,10 +520,11 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 4. Dừng Qwen, tìm nguồn nháp | 21–24/10 | Qwen 13 cấu hình F1 ≤ 0,19 → dừng tối ưu Qwen (QĐ 94); GPT S2 0,44; gold v1 thiếu vết + thiên lệch → GT3 vẽ mù: nháp chỉ tìm 21–28 % vết |
 | 5. RF-DETR thành nguồn nháp chính | 25–27/10 | RF-DETR ô dải cáp R@10 0,52 (PROVISIONAL_WINNER); pipeline FID-019 9 / 9 bước code; nháp vẫn chưa tốt (~4 FP / ảnh) |
 | 6. Chuẩn Hydro + đóng băng | 28/10 | 7 lớp Hydro + `other` (QĐ 164); nhãn LineVue v1.5 tự vẽ "sai chuẩn" → **đóng băng LVL**, chuyển sang AutoLine (QĐ 170) |
-| 7. Bàn giao + giám sát AutoLine | 29–30/10 | rà A–I tài liệu AutoLine; QĐ 174 / 176 (LVL chỉ đọc); phản biện kế hoạch, dataset, EDA, chia gold, rò dữ liệu |
+| 7. AutoLine bước 0–1 (E1) + bước 5 chia gold | 29–30/10 | nhận bàn giao (QĐ 174) · kho 9 bộ sha256 (ALN-014–016) · EDA ĐẠT EXP-000 / 010 (ALN-020, 021) · thước đo FID-000 · chia gold Hydro 5-fold theo cụm, khoá hash (FID-001) |
+| 8. AutoLine bước 2 Define class (E2) + bước 3 Hydro | 31/10–02/11 | chuẩn hoá 4.798 ảnh Hydro (ALN-036) · chuẩn lớp có bằng chứng EXP-016 / T01 / T03 (ALN-126) · N1 EXP-017 FAIL → M1 gọi tên chính (ALN-119) · T8 CVAT ĐẠT (ALN-043) · T11 vẽ mù (ALN-044) · **bộ lớp linh động QĐ 84** |
 
 
-> **Hình — Hành trình toàn dự án 09/10 → 30/10** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** mỗi thanh là một chặng, chữ bên phải là kết quả chính. Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
+> **Hình — Hành trình toàn dự án 09/10 → 02/11** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** trục ngang = ngày; mỗi thanh = một chặng (dài = số ngày), chữ bên phải = kết quả chính; vạch đứt = ngày chuyển LVL → AutoLine (28/10). Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
 
 ![hanh_trinh](figs/NK-TONG_QUAN_DU_AN/hanh_trinh_du_an.png)
 
@@ -88,37 +546,39 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 30/10 | [SC-20261030-07](#sc-20261030-07) | code đo đợt 3a-1: 341 test, 104 đột biến, T5 Hydro thật 9 / 9 |
 | 30/10 | [SC-20261030-08](#sc-20261030-08) | bài kiểm bộ lớp: khớp lớp 22 / 40, rủi ro gold theo lớp |
 | 31/10 | [SC-20261031-01](#sc-20261031-01) | quản lý theo lưu đồ James (QĐ 54, 55) · code 3a-2 + bộ lớp · tư vấn vòng 1 *(ghi bù)* |
-| 01/11 | [SC-20261101-01](#sc-20261101-01) | **CONS-028 FINAL** (QĐ 56–59) · khách mới không vẽ lại *(ghi bù)* |
-| 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
-| 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
-| 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
-| 02/11 | [SC-20261102-03](#sc-20261102-03) | **QĐ 84** duyệt B01–B18: bộ lớp linh động — Hydro 7 lớp giữ nguyên trong khung 3 tầng + khuôn nhãn, luôn có "other" (không train) · SRS v3.5 · FID-007 v1.7 · CA-020 |
-| 02/11 | [SC-20261102-02](#sc-20261102-02) | **Tư vấn bộ lớp linh động** (CONS-033 → CONS-034, 3 nguồn): bỏ khoá 7 lớp, Hydro thành bộ lớp chuẩn đầu tiên; danh mục + hồ sơ + 5 trạng thái ngoài lớp; bảng chốt B01–B14 chờ Andy · GPT M1 pilot: 44 / 82 trùng, crushed 0 / 33 |
-| 02/11 | [SC-20261102-01](#sc-20261102-01) | **QĐ 83** T11 vẽ mù trước (thay QĐ 57) · vòng 1 xong 25 / 25 trên CVAT local: 82 box (xước 39 · crushed 33 · deposit 9 · welded 1), không broken / bent / spaced · LineVue nhiều loại dây · trần GPT 3 USD |
-| 01/11 | [SC-20261101-28](#sc-20261101-28) | **QĐ 82** duyệt REF-015 chuẩn 7 lớp có hình — cổng bước 2 còn T11 pilot |
-| 01/11 | [SC-20261101-27](#sc-20261101-27) | **QĐ 81** FID-007 v1.5 T8 / T9 / T10 đạt · FID-014 v1.4 DONE: M1 gọi tên chính, G5 thành khám phá — cổng bước 2 còn REF-015 + T11 |
-| 01/11 | [SC-20261101-26](#sc-20261101-26) | **EXP-017 N1 DONE — FAIL**: GPT chọn lớp thẳng (M1 0,58) hơn thuộc tính + luật G5 (M2 0,25); Δ −0,33 [−0,39; −0,26] → bỏ G5 khỏi phân lớp chính · ~8,07 USD |
-| 01/11 | [SC-20261101-25](#sc-20261101-25) | **QĐ 80** trần 11 USD → N1 chạy chính thức 1.416 lượt `gpt-6.1-sol` (đang chạy) |
-| 01/11 | [SC-20261101-24](#sc-20261101-24) | **QĐ 79** N1 dùng `gpt-6.1-sol` · code + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra — chờ trần USD |
-| 01/11 | [SC-20261101-23](#sc-20261101-23) | **QĐ 78** chốt tiêu chí N1 trước khi chạy (δ 0,10 · độ phủ ≥ 60 % · 236 đơn vị) · ALN-043 D1b code xong |
-| 01/11 | [SC-20261101-22](#sc-20261101-22) | **tổng kết phiên 10**: 58 tin · QĐ 70–77 · EXP-016 DONE · FID-014 DONE · RPT-009 APPROVED · test 746 |
-| 01/11 | [SC-20261101-21](#sc-20261101-21) | **QĐ 77** FID-014 v1.3 DONE — khai báo lớp + engine G5 + prompt / schema có test (50 test) |
-| 01/11 | [SC-20261101-20](#sc-20261101-20) | **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
-| 01/11 | [SC-20261101-19](#sc-20261101-19) | **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
-| 01/11 | [SC-20261101-18](#sc-20261101-18) | **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
-| 01/11 | [SC-20261101-17](#sc-20261101-17) | **QĐ 74** card 7 lớp v0.1 duyệt — RPT-009 v1.0 APPROVED; engine dùng H-01, H-04 + S1, phần còn lại `uncertain` |
-| 01/11 | [SC-20261101-16](#sc-20261101-16) | **Bài kiểm mù T01**: 37 / 41 đúng · H-01 bent↔spaced PASS · H-04 spaced↔broken PASS · 2 cặp có welded INCONCLUSIVE (welded 3 vết) |
-| 01/11 | [SC-20261101-15](#sc-20261101-15) | **QĐ 73** Andy đặt 4 luật 1 câu H-01…H-04 (cả 4 cặp tách được) — khoá trước bài kiểm mù; mức spaced / deposit lệch nhãn (E-01…E-04) |
-| 01/11 | [SC-20261101-14](#sc-20261101-14) | **QĐ 71–72** bài kiểm mù chia theo "đã xem" · khoá T01 (41 vết) · chốt tiêu chí PASS / FAIL · trang ca khó 4 cặp chờ Andy đặt luật |
-| 01/11 | [SC-20261101-13](#sc-20261101-13) | **EXP-016 DONE — ĐẠT**: 1 sợi ≈ 12,3 % bề ngang cáp; box không cho lại mức S1 light (1 / 91); chỉ spaced↔welded, spaced↔broken đi cùng ≥ 10 nhóm |
-| 01/11 | [SC-20261101-12](#sc-20261101-12) | **QĐ 70** EXP-016 v1.0 APPROVED: đo bề rộng sợi (thử khô 18 / 18 video, 13 / 15 khung kiểm tay ≤ 6,2 %) → khoá sha, chạy chính thức |
-| 01/11 | [SC-20261101-11](#sc-20261101-11) | **tổng kết phiên 9**: 9 QĐ · 5 duyệt · 4 tư vấn · CA-017…019 · test 654 |
-| 01/11 | [SC-20261101-10](#sc-20261101-10) | **QĐ 68** RPT-009 v0.3 + REF-014 v1.2: bài kiểm mù nội bộ, bằng chứng tách luật, nhật ký tiếp xúc |
-| 01/11 | [SC-20261101-09](#sc-20261101-09) | GPT kiểm chéo RPT-009: chưa duyệt, 4 P0 — khoá tập kiểm trước luật, truy vết giả thuyết |
-| 01/11 | [SC-20261101-08](#sc-20261101-08) | **QĐ 67** chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 · RPT-009 · sổ đếm lượt nhìn |
-| 01/11 | [SC-20261101-07](#sc-20261101-07) | chống hậu nghiệm hoá: 5 khoá GPT + một lần chia cho luật người + đếm lượt nhìn |
-| 01/11 | [SC-20261101-06](#sc-20261101-06) | GPT duyệt có điều kiện EXP-016 · đơn vị độc lập = nhóm vết (236 cặp nhóm × lớp) |
-| 01/11 | [SC-20261101-05](#sc-20261101-05) | **QĐ 66** sổ cái tự kiểm (máy chặn + khối việc ALN tự sinh) · Word chỉ khi Andy cần |
+| 01/11 | [SC-20261101-01](#sc-20261101-01) | `[Kế hoạch tổng · CONS-028 FINAL (QĐ 56–59)]` **CONS-028 FINAL** (QĐ 56–59) · khách mới không vẽ lại *(ghi bù)* |
+| 01/11 | [SC-20261101-02](#sc-20261101-02) | `[Bước 3 · ALN-036 · FID-003 v1.2]` ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
+| 01/11 | [SC-20261101-03](#sc-20261101-03) | `[Bước 2 · J01 · ALN-127, ALN-123 · FID-014 v1.2 · FID-007 v1.4]` **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
+| 01/11 | [SC-20261101-04](#sc-20261101-04) | `[Quản lý dự án · CA-017 / 018]` sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 02/11 | [SC-20261102-05](#sc-20261102-05) | `[Quản lý phiên 11 · bước 2]` **tổng kết phiên 11**: 116 tin · QĐ 78–84 · N1 FAIL → M1 · T11 vẽ mù · bộ lớp linh động · test 848 |
+| 02/11 | [SC-20261102-04](#sc-20261102-04) | `[Bước 1–5 + 2 (tổng hợp) · ALN-041…056, 119, 126 · FID-007 / 014 · EXP-000 / 010 / 013 / 016 / 017]` **Tổng hợp bước 2 · J01 Define class** (type · class card · prompt · anchor) + **7 lớp Hydro dễ nhầm ở đâu** (người, GPT trên Hydro, GPT trên LineVue) + **Hydro khác LineVue** — ghi bù các ngày 31/10–02/11 |
+| 02/11 | [SC-20261102-03](#sc-20261102-03) | `[Bước 2 · J01 · ALN-041, ALN-043 · FID-007 v1.7 · CONS-034]` **QĐ 84** duyệt B01–B18: bộ lớp linh động — Hydro 7 lớp giữ nguyên trong khung 3 tầng + khuôn nhãn, luôn có "other" (không train) · SRS v3.5 · FID-007 v1.7 · CA-020 |
+| 02/11 | [SC-20261102-02](#sc-20261102-02) | `[Bước 2 · J01 · ALN-044, ALN-041 · FID-007 · CONS-033 / 034]` **Tư vấn bộ lớp linh động** (CONS-033 → CONS-034, 3 nguồn): bỏ khoá 7 lớp, Hydro thành bộ lớp chuẩn đầu tiên; danh mục + hồ sơ + 5 trạng thái ngoài lớp; bảng chốt B01–B14 chờ Andy · GPT M1 pilot: 44 / 82 trùng, crushed 0 / 33 |
+| 02/11 | [SC-20261102-01](#sc-20261102-01) | `[Bước 2 · J01 · ALN-044 (T11) · FID-007 v1.6]` **QĐ 83** T11 vẽ mù trước (thay QĐ 57) · vòng 1 xong 25 / 25 trên CVAT local: 82 box (xước 39 · crushed 33 · deposit 9 · welded 1), không broken / bent / spaced · LineVue nhiều loại dây · trần GPT 3 USD |
+| 01/11 | [SC-20261101-28](#sc-20261101-28) | `[Bước 2 · J01 · ALN-131 · FID-007 (REF-015)]` **QĐ 82** duyệt REF-015 chuẩn 7 lớp có hình — cổng bước 2 còn T11 pilot |
+| 01/11 | [SC-20261101-27](#sc-20261101-27) | `[Bước 2 · J01 · ALN-041, ALN-043 · FID-007 v1.5 · FID-014 v1.4]` **QĐ 81** FID-007 v1.5 T8 / T9 / T10 đạt · FID-014 v1.4 DONE: M1 gọi tên chính, G5 thành khám phá — cổng bước 2 còn REF-015 + T11 |
+| 01/11 | [SC-20261101-26](#sc-20261101-26) | `[Bước 2 · J01 · ALN-119 · EXP-017]` **EXP-017 N1 DONE — FAIL**: GPT chọn lớp thẳng (M1 0,58) hơn thuộc tính + luật G5 (M2 0,25); Δ −0,33 [−0,39; −0,26] → bỏ G5 khỏi phân lớp chính · ~8,07 USD |
+| 01/11 | [SC-20261101-25](#sc-20261101-25) | `[Bước 2 · J01 · ALN-119 · EXP-017]` **QĐ 80** trần 11 USD → N1 chạy chính thức 1.416 lượt `gpt-6.1-sol` (đang chạy) |
+| 01/11 | [SC-20261101-24](#sc-20261101-24) | `[Bước 2 · J01 · ALN-119 · EXP-017]` **QĐ 79** N1 dùng `gpt-6.1-sol` · code + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra — chờ trần USD |
+| 01/11 | [SC-20261101-23](#sc-20261101-23) | `[Bước 2 · J01 · ALN-119, ALN-043 · EXP-017 · FID-007]` **QĐ 78** chốt tiêu chí N1 trước khi chạy (δ 0,10 · độ phủ ≥ 60 % · 236 đơn vị) · ALN-043 D1b code xong |
+| 01/11 | [SC-20261101-22](#sc-20261101-22) | `[Quản lý phiên 10 · bước 2]` **tổng kết phiên 10**: 58 tin · QĐ 70–77 · EXP-016 DONE · FID-014 DONE · RPT-009 APPROVED · test 746 |
+| 01/11 | [SC-20261101-21](#sc-20261101-21) | `[Bước 2 · J01 · ALN-056 · FID-014 v1.3]` **QĐ 77** FID-014 v1.3 DONE — khai báo lớp + engine G5 + prompt / schema có test (50 test) |
+| 01/11 | [SC-20261101-20](#sc-20261101-20) | `[Bước 2 · J01 · ALN-056 · FID-014 v1.3]` **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
+| 01/11 | [SC-20261101-19](#sc-20261101-19) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
+| 01/11 | [SC-20261101-18](#sc-20261101-18) | `[Bước 2 · J01 · ALN-126 · RPT-009 (T03)]` **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
+| 01/11 | [SC-20261101-17](#sc-20261101-17) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 74** card 7 lớp v0.1 duyệt — RPT-009 v1.0 APPROVED; engine dùng H-01, H-04 + S1, phần còn lại `uncertain` |
+| 01/11 | [SC-20261101-16](#sc-20261101-16) | `[Bước 2 · J01 · ALN-126 · RPT-009 (T01)]` **Bài kiểm mù T01**: 37 / 41 đúng · H-01 bent↔spaced PASS · H-04 spaced↔broken PASS · 2 cặp có welded INCONCLUSIVE (welded 3 vết) |
+| 01/11 | [SC-20261101-15](#sc-20261101-15) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 73** Andy đặt 4 luật 1 câu H-01…H-04 (cả 4 cặp tách được) — khoá trước bài kiểm mù; mức spaced / deposit lệch nhãn (E-01…E-04) |
+| 01/11 | [SC-20261101-14](#sc-20261101-14) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 71–72** bài kiểm mù chia theo "đã xem" · khoá T01 (41 vết) · chốt tiêu chí PASS / FAIL · trang ca khó 4 cặp chờ Andy đặt luật |
+| 01/11 | [SC-20261101-13](#sc-20261101-13) | `[Bước 2 · J01 · ALN-126 · EXP-016]` **EXP-016 DONE — ĐẠT**: 1 sợi ≈ 12,3 % bề ngang cáp; box không cho lại mức S1 light (1 / 91); chỉ spaced↔welded, spaced↔broken đi cùng ≥ 10 nhóm |
+| 01/11 | [SC-20261101-12](#sc-20261101-12) | `[Bước 2 · J01 · ALN-126 · EXP-016]` **QĐ 70** EXP-016 v1.0 APPROVED: đo bề rộng sợi (thử khô 18 / 18 video, 13 / 15 khung kiểm tay ≤ 6,2 %) → khoá sha, chạy chính thức |
+| 01/11 | [SC-20261101-11](#sc-20261101-11) | `[Quản lý phiên 9]` **tổng kết phiên 9**: 9 QĐ · 5 duyệt · 4 tư vấn · CA-017…019 · test 654 |
+| 01/11 | [SC-20261101-10](#sc-20261101-10) | `[Bước 2 · J01 · ALN-126 · RPT-009 / REF-014]` **QĐ 68** RPT-009 v0.3 + REF-014 v1.2: bài kiểm mù nội bộ, bằng chứng tách luật, nhật ký tiếp xúc |
+| 01/11 | [SC-20261101-09](#sc-20261101-09) | `[Bước 2 · J01 · ALN-126 · RPT-009]` GPT kiểm chéo RPT-009: chưa duyệt, 4 P0 — khoá tập kiểm trước luật, truy vết giả thuyết |
+| 01/11 | [SC-20261101-08](#sc-20261101-08) | `[Bước 2 · J01 · ALN-126 · EXP-016]` **QĐ 67** chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 · RPT-009 · sổ đếm lượt nhìn |
+| 01/11 | [SC-20261101-07](#sc-20261101-07) | `[Bước 2 · J01 · ALN-126 · EXP-016]` chống hậu nghiệm hoá: 5 khoá GPT + một lần chia cho luật người + đếm lượt nhìn |
+| 01/11 | [SC-20261101-06](#sc-20261101-06) | `[Bước 2 · J01 · ALN-126 · EXP-016]` GPT duyệt có điều kiện EXP-016 · đơn vị độc lập = nhóm vết (236 cặp nhóm × lớp) |
+| 01/11 | [SC-20261101-05](#sc-20261101-05) | `[Quản lý dự án · sổ cái (QĐ 66)]` **QĐ 66** sổ cái tự kiểm (máy chặn + khối việc ALN tự sinh) · Word chỉ khi Andy cần |
 
 ---
 
@@ -126,9 +586,175 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
 
+<a id="sc-20261102-05"></a>
+### SC-20261102-05 — Tổng kết phiên 11 (01–02/11): 116 tin · QĐ 78–84 · test 746 → 848
+Hình: [figs/SC-20261102-05_TONG_KET_PHIEN_11/](figs/SC-20261102-05_TONG_KET_PHIEN_11/)
+**Kế hoạch:** Quản lý phiên 11 · bước 2 J01 (ALN-043, 044, 119, 041) + bước 3 (ALN-036) — xem Phần A (1c)
+**Làm gì**
+- Biên bản [ALN-SES-20261102-11](../../sessions/2026-11/ALN-SES-20261102-11.md) (bảng 116 tin Andy #497–#612) · [ALN-DAY-20261102](../../daily/2026-11/ALN-DAY-20261102.md).
+
+**Nổi bật**
+1. **N1 FAIL** (M1 0,58 vs M2 0,25) → GPT chọn thẳng là cách gọi tên chính (QĐ 81); FID-014 v1.4 DONE · REF-015 APPROVED (QĐ 82).
+2. **T11** vẽ mù trên CVAT (QĐ 83): 25 / 25 ảnh, 82 box; GPT trên pilot 2 lần ≈ 2,19 USD.
+3. **Bộ lớp linh động** (QĐ 84): 4 nguồn tư vấn → B01–B18 → SRS v3.5 · FID-007 v1.7 · `taxonomy.py` + 26 test nghiệm thu; CA-020.
+4. Báo cáo theo pipeline: Phần A (1a)–(1d) tự sinh; SC-20261102-04 tổng hợp bước 1–5.
+5. Bước 2: **7 / 9 việc Done**, còn T11 (ALN-044) → FID-007 DONE. Commit `5f2e45c` · `4a8eadd` · `a0af08e` · `14023b8`; 19 commit chưa push.
+
+**Chờ Andy:** commit hồ sơ cuối phiên · push.
+
+**Hình**
+
+![Tổng kết phiên 11](figs/SC-20261102-05_TONG_KET_PHIEN_11/tong_ket.png)
+
+> **Hình — Số đếm phiên 11** (V0; hàng đợi, bảng QĐ, pytest, git log). **Cách đọc:** mỗi thanh một loại việc; trục log nên thanh ngắn vẫn đọc được số. Chi tiết: [ALN-SES-20261102-11](../../sessions/2026-11/ALN-SES-20261102-11.md).
+<a id="sc-20261102-04"></a>
+### SC-20261102-04 — Tổng hợp bước 2 · J01 "Define class": type · class card · prompt · anchor — 7 lớp Hydro dễ nhầm ở đâu — Hydro khác LineVue (ghi bù 31/10–02/11, phiên 11)
+Hình: [figs/SC-20261102-04_CAP_DE_NHAM/](figs/SC-20261102-04_CAP_DE_NHAM/)
+**Kế hoạch:** Bước 1–5 + 2 (tổng hợp) · ALN-041…056, 119, 126 · FID-007 / 014 · EXP-000 / 010 / 013 / 016 / 017 — xem Phần A (1c)
+**Làm gì**
+- Andy #595–#596: đưa vào báo cáo phần các ngày trước chưa tổng hợp — sự khác nhau lớp Hydro / LineVue, các lớp chuyên gia Hydro định nghĩa dễ làm hệ thống nhầm (spaced, crushed ↔ long scratch…), và **define class thế nào: prompt, anchor**. Mục này **gom lại**, không thay các mục gốc (SC-20261101-12…28); số trích từ [ALN-RPT-009](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) (EXP-016, T01, T03) · [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) (N1) · pilot T11 (`runs/ALN-044/`, ngoài git).
+
+**0. Bước 1 · EDA — cỡ sợi và cách chia dữ liệu (nền cho mọi bước sau)**
+| Câu hỏi | Hydro | LineVue | Nguồn |
+|---|---|---|---|
+| **Cỡ sợi** (thước "1 sợi" để đo vết + đặt mức S1) | EXP-000 ước tự tương quan ~**33 px** (V3); EXP-016 đo chính thức: **1 sợi = 12,3 / 12,6 / 12,1 % bề ngang cáp ≈ 36 / 37 / 35 px** (3 cáp), CV ≤ 3,8 %, đo được 355 / 360 khung, kiểm tay 9 / 9 lệch ≤ 9 % (V0) | EXP-000 chỉ ước được vài ảnh **~56–74 px** (V3) — **INCONCLUSIVE**: nền cỏ / giá kim loại cùng độ sáng với cáp → cần tìm dải cáp trước (FID-003, bước 3); nay thêm: dây bản rộng làm "1 sợi" khác hẳn Hydro | [EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md) · [EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) |
+| **Đơn vị độc lập** (đếm gì khi chấm) | **nhóm vết** (193; một vết vật lý qua nhiều khung) / cặp (nhóm, lớp) 236 — không đếm box (box / nhóm trung vị 15, max 116) | **cụm ảnh anomaly @ 30 khung** (107 cụm), không đếm ảnh (2.241; 70,7 % cặp khung kề gần trùng) | EXP-000 T2 · EXP-010 |
+| **Cách chia (split)** | **5-fold theo cụm chung khung** (114 cụm) trên cả 193 nhóm, **không holdout Hydro** (QĐ 25 — 3 / 3 tư vấn: holdout 20 % để 6 / 7 lớp < 10 nhóm); không bao giờ cắt nhóm; bỏ khung train trong **±15 khung** quanh nhóm chấm (vùng đệm, tốn ~200–250 box / fold); khoá bằng hash (QĐ 26); kiểm rò 9 / 9 PASS | **chia theo video**; 2 video cách ly `new_inspection_09` + `_14` (19 cụm ≈ 18 %, có cả anomaly và good): `_09` nghiệm thu ~10 ảnh, `_14` holdout bàn giao chạy một lần; **không vẽ gold LineVue** (QĐ 57) | EXP-010 · FID-001 · FID-002 · QĐ 25, 26, 57 |
+| **Khoảng "good" giữa các cụm** | khung sạch Hydro theo **đoạn video sạch** (khối liền) | cụm anomaly ngắn (~10 ảnh) nhưng cách nhau rất xa (~3.200 khung); **chỉ 22 / 94 khoảng có ảnh good** → ít mẫu cáp sạch làm mẫu âm; thư mục "good" **không tin được** (82–88 % ảnh good có vết thật) | EXP-010 L1–L3 · REF-013 §4 |
+**0b. Bước 3 · Chuẩn hoá ảnh — tách vùng cáp + loại thước / nền (CPU, không model)**
+| Việc | Hydro | LineVue | Nguồn |
+|---|---|---|---|
+| **Vùng cáp theo thân cáp nghiêng** | cáp nằm nghiêng trên phông xanh; thử dải cáp = **đường thẳng** → KHÔNG ĐẠT (N1 1,83 % ảnh lệch > 1 %, hỏng ở chỗ cáp phình) → đổi sang **theo thân thật** (mặt nạ "không xanh", khép dọc lấp rãnh sợi) | chưa làm — nền cỏ / ruộng / giá kim loại cùng độ sáng với cáp; cần tìm dải cáp (Qwen → SAM 3 mask) trước | [EXP-013](../../../../experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/README.md) · [FID-003 v1.2](../../../features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md) |
+| **Ảnh gần trùng ở 2 vai của phép chia** (R08 — vd một ảnh ở train, ảnh gần như y hệt ở phía chấm) | chưa kiểm được; Andy quyết bỏ qua (QĐ 35) — 52 ứng viên không xem tay; phép chia đã có vùng đệm ±15 khung | 70,7 % cặp khung kề gần trùng → chia theo video, không theo ảnh | EXP-013 · QĐ 35 |
+| **Thước lộ trên dải xanh** (R14) | thước đánh dấu lộ ở **26,7 % ảnh**, theo video; mặt A cáp 1 không lộ → **tô ngoài mặt nạ** cáp (QĐ 33), không cắt hàng | không có thước | EXP-013 N3 |
+| **Tô nền 4 vùng** | `M_core` thân cáp (giữ) · `M_ext` sợi bung / đầu sợi sát thân (giữ) · `U` không chắc (**mặc định giữ**) · `BG` nền chắc chắn (chỉ vùng này bị tô xám 128); màu, không model, không đọc nhãn | — | `src/autoline/normalize.py` |
+| **Kết quả** | **4.798 / 4.798 ảnh PASS** (1.789 s, 5,45 GB); sợi bung dài, đầu sợi, vết cháy được giữ; 144 ảnh số đo bất thường làm mẫu audit — 100 % PASS **chưa chứng minh mask tốt** | — | SC-20261101-02 · ALN-036 (In Progress) |
+
+**Bước 3 đã xong tới đâu — 3 việc (backlog, V0 2026-11-02)**
+| Mã | Việc | Trạng thái | Còn thiếu |
+|---|---|---|---|
+| ALN-036 | Chuẩn hoá ảnh **Hydro** (FID-003 v1.2): `normalize.py` 4 vùng · che thước · tô nền · ánh xạ toạ độ — 44 test, chạy 4.798 ảnh | **In Progress** — code + chạy xong (**4.798 / 4.798 PASS**, SC-20261101-02) | **báo cáo nghiệm thu T1–T9** + **audit T6** (60 ảnh xem tận mắt, gồm 144 ảnh số đo bất thường) — chưa làm, vì CA-017 dừng để xong bước 2 trước |
+| ALN-038 | Dải cáp **LineVue** — EXP-015 (3 tầng: mask · crop · so nguyên khung với crop) | **To Do** | viết README v0.2 → Andy duyệt → chạy; là **nhánh phụ** (không đạt thì dùng nguyên khung, không chặn đường găng) |
+| ALN-124 | FID-003 **v1.3**: ảnh tô nền cho VLM = nhánh đối chứng · cấp bề rộng sợi cho máy đo cỡ | **To Do** | viết + Andy duyệt; không chặn ALN-036 |
+→ **Bước 3 mới xong phần code + chạy Hydro**; chưa có báo cáo nghiệm thu; phần LineVue chưa bắt đầu. Đây cũng là chỗ trả lời câu hỏi mở Q9 (vết LineVue nhỏ → chuẩn hoá cỡ sợi).
+**0c. Câu prompt VLM và luật anchor đã khoá trong SRS**
+- **SRS-CS-004 — prompt tìm vùng:** VLM tìm vật (box / point) — **Qwen chạy tại chỗ; GPT chỉ khi dữ liệu công khai** (ngoại lệ LineVue: QĐ 171). Câu prompt trung tính *"list every visible defect, including small or light ones"*; **giữ** *"Only consider the cable itself; ignore the background, clamps, bolts and support hardware"*; **không** dùng câu lọc ngầm *"may need repair"* / *"Natural wear … NOT defects"* (dự án trước: câu này làm mất hẳn lớp nhẹ — mold 1 / 82); câu chữ khoá bằng test snapshot.
+- **Luật R40 — ảnh mẫu dùng cho ai** (QĐ 27, FID-007 §3.5, FID-013 LG-6): bảng ảnh mẫu Hydro **chỉ cho người** đọc khi vẽ; khi ảnh đưa vào **prompt / class card / anchor của VLM** thì phải là anchor **có dòng dõi**, lấy từ **phần train của fold**, **không từ video gold**, không từ fold đang chấm — máy chặn ở `leak_guard` (sổ anchor LG-6).
+**0d. Bước 5 · J02 "Build gold set" — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)**
+| Việc | Hydro | LineVue | Nguồn |
+|---|---|---|---|
+| **Gold là gì** | nhãn chuyên gia Hydro (3.864 box, 193 nhóm vết) — **chỉ để chấm**, không train cấu hình / không làm anchor | **không vẽ gold riêng** (QĐ 57 — khách mới không vẽ lại; không có chuyên gia) | SRS-CS-002 · QĐ 57 |
+| **Chia** | **FID-001 v1.2** (QĐ 34, 35, 36): 5-fold theo **114 cụm** chung khung, **không holdout Hydro** (QĐ 25); mỗi nhóm chấm đúng 1 lần; vùng đệm ±15 khung; R08 ảnh gần trùng bỏ qua (QĐ 35) | 2 video cách ly: **`_09`** = nghiệm thu một lần (~10 ảnh, chấm mù rồi kiểm đề xuất) · **`_14`** = holdout bàn giao, chạy một lần | FID-001 · FID-002 · QĐ 25, 57 |
+| **Khoá** | phép chia + nhãn nguồn khoá bằng **hash** (`split_hydro_lock.json`, QĐ 26); sửa → dừng | video cách ly ghi trong `gold_registry.yaml` | FID-001 · `projects/autoline/split/` |
+| **Chặn rò (bằng code)** | bộ chặn LG-1…LG-7: tên tệp không vào prompt (mã mờ) · video gold không vào train · anchor không từ fold đang chấm / video gold · request kiểm trước khi gửi | như Hydro | [FID-013](../../../features/ALN-FID-013_20261030_BO_CHAN_RO.md) · `leak_guard.py` |
+| **Thước đo** | ghép box **IoU 0,5**; báo tổng + **theo lớp** + theo cáp; KTC 95 % bootstrap **theo cụm**; lớp < ~30 vết = "chưa đủ để kết luận" (QĐ 11); cấu hình khoá **trước** khi chấm | đơn vị = **cụm @ 30 khung**; cổng "Good enough?" đo trên **lô sửa đầu** (% box giữ / xoá / thêm, % đổi lớp, phút / ảnh) — luật thắng: **giờ −20 %** (QĐ 57); vết nhỏ → IoU 0,5 là cấu hình ban đầu (Q9) | [FID-000](../../../features/ALN-FID-000_20261029_THUOC_DO.md) v0.6 · SRS-S1-003 / 004 |
+| **Trạng thái** | **XONG** (chia + khoá + chặn rò có test) | nghiệm thu `_09` chưa làm | pipeline bước 5 |
+
+**Bộ chặn rò (governance code) — 13 mục, ALN-047** ([FID-013 v1.1](../../../features/ALN-FID-013_20261030_BO_CHAN_RO.md) APPROVED, QĐ 30; nguồn rủi ro ALN-RPT-007 §3f). Nguyên tắc: **kiểm bằng code, từ chối chạy khi vi phạm hoặc thiếu bằng chứng** — không dựa vào trí nhớ người.
+| Bộ chặn | Mục rủi ro | Chặn gì |
+|---|---|---|
+| LG-1 đầu vào sạch | R16, R17 | nhãn, tên tệp, nguồn ảnh không lọt vào request gửi mô hình (ảnh mang **mã mờ**) |
+| LG-2 sổ video gold | R20, R31, R23 | ảnh gold + dẫn xuất không vào train / nhãn giả; model phải truy được nguồn mới được chấm gold |
+| LG-3 cổng dữ liệu | R18, R21, R25 | nhãn LineVue cũ v1.5 bị từ chối · 39 ảnh `old_defect_folder` cách ly · ảnh trùng cắt ngang vai khi nhập mới |
+| LG-4 chọn + so | R26, R35 | không chọn cấu hình trên phần chấm; số chẩn đoán không vào so sánh chính thức |
+| LG-5 sổ đọc gold | R27 | ghi đủ mọi lần đọc gold; holdout chấm đúng một lần |
+| LG-6 sổ anchor | R30, R40 | anchor có dòng dõi; không từ gold, không từ fold đang chấm |
+| LG-7 fit + gold trắng | R29, R32, R33 | fit / augment chỉ từ train; task CVAT gold không có nhãn sẵn |
+- Trạng thái: **In Progress** — code `leak_guard.py` + 45 test `test_leak_guard.py` + `test_guard_wiring.py` (mọi hàm nhạy cảm — train, gọi VLM… — phải khai điểm chặn, không khai → test đỏ); LG-1 đã chạy thật ở N1 và T11 (mọi request GPT qua `preflight`, ảnh mã mờ); LG-6 có code + test nhưng chưa dùng thật (chưa có anchor, mặc định 0). Thứ tự bắt buộc: LG-1 / LG-6 xong **trước** lần gọi VLM zero-shot đầu; LG-2 **trước** lần train / gán nhãn giả đầu.
+**1. J01 "Define class (type, anchors, prompts)" — AutoLine làm thế nào**
+| Ô James J01 | AutoLine làm gì | Ở đâu | Trạng thái |
+|---|---|---|---|
+| **Type** | 7 lớp Hydro + mức S1 (Hydro chỉ công bố định nghĩa **mức**, không công bố định nghĩa **lớp**); từ QĐ 84 nằm trong khung **gói → danh mục → hồ sơ** + 5 trạng thái ngoài lớp | `hydro7_manifest.yaml` · `configs/domains/cable/` · [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) v1.7 | APPROVED (QĐ 84) |
+| **Class card** | mỗi lớp: định nghĩa ghép S1 · dấu hiệu dương / âm · lớp dễ nhầm · luật cặp; **mỗi dòng mang nhãn nguồn** (`HYDRO_SOURCE` · `HYDRO_DATA` · `AUTOLINE_OPERATIONAL` · `HYPOTHESIS` · `UNRESOLVED`) — không ghi gì là "định nghĩa chính thức Hydro" ngoài mức S1 | `configs/class_cards/hydro7_tu_dien.yaml` · RPT-009 §5.1 · [ALN-REF-015](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) (chuẩn 7 lớp có hình) | QĐ 74–76, 82 |
+| **Prompt lượt 1 — tìm vùng** | quét cáp đầu → cuối, liệt kê **mọi** vết kể cả nhỏ, **không giới hạn số**, **không tên lớp**, giữ vùng chưa rõ; cấm câu tự hạn chế ("may need repair", "natural wear…") vì dự án trước làm mất lớp nhẹ | `configs/prompts/vlm_tim_vung.yaml` | khoá chữ; đo ở bước 6 |
+| **Prompt lượt 2 — gọi tên** | gửi **2 ảnh** (ảnh thu nhỏ có khung quanh vùng + crop có lề); **M1** = chọn 1 lớp bật + được trả `uncertain` / `out_of_scope` / `not_defect` (QĐ 84) · M2 = hỏi 12 thuộc tính rồi luật G5 suy lớp | `vlm_chon_lop.yaml` · `declare.tao_m1_ho_so` | N1: **M1 0,58 vs M2 0,25 → M1 là cách gọi tên chính** (QĐ 81) |
+| **Anchor** | 3 ảnh / lớp từ **3 nhóm vết khác nhau**, chỉ ở phần train của fold (không fold đang chấm, không video gold `_09` / `_14`), có `class_id` + `permitted_use: model_anchor` + lý do; máy chặn (`leak_guard.check_anchor_fid014`) | FID-014 §3.8 | **mặc định 0 anchor (QĐ 29); chưa đo 0 vs 3 ảnh** |
+| **Chống rò** | tên tệp không vào prompt (mã ảnh mờ) · request kiểm trước khi gửi · gold không làm anchor | `leak_guard` | có test |
+
+**1b. Hai thí nghiệm nền của bước 2** (đã DONE, số V0)
+| Thí nghiệm | Hỏi gì | Kết quả chính |
+|---|---|---|
+| [EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) — HYDRO_DATA trên 3.864 box chuyên gia | (a) cỡ vết theo bề rộng sợi · (b) cặp lớp đi cùng nhau · (c) box có tách được mức S1 không | **ĐẠT.** (a) độ dài trung vị (sợi): broken partial 1,7 · crushed 2,4–3,6 · welded 4,0–4,6 · deposit 5,4–6,3 · bent 9,8 · spaced 11,4–20,1 · broken extracted 12,9 · long scratch 18,9–23,6. (b) chỉ 2 cặp đi cùng ≥ 10 nhóm vết: **spaced ↔ welded 15 · spaced ↔ broken 13**; 13 / 21 cặp không bao giờ cùng nhóm. (c) **box không cho lại mức light** (bent 0 / 15 · crushed 0 / 24 · deposit 1 / 32 · long scratch 0 / 20) → mức phải do người / luật hình ảnh |
+| [EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) — N1 gọi tên trên box chuyên gia | M2 (GPT trả 12 thuộc tính → luật G5 suy lớp) có hơn M1 (GPT chọn thẳng 1 trong 7) không? 236 vết, 3 lượt, KTC bootstrap theo 114 cụm | **KHÔNG ĐẠT (FAIL):** macro M1 **0,579** vs M2 **0,252**, Δ −0,33 [−0,39; −0,26]; độ phủ M1 0,99 / M2 0,51; ≈ 8,07 USD → **M1 là cách gọi tên chính, G5 chỉ khám phá** (QĐ 81). Đúng theo lớp (M1): long scratch 22 / 24 · spaced 68 / 81 · welded 11 / 17 · deposit 23 / 39 · broken 18 / 31 · crushed 10 / 29 · bent 2 / 15 |
+**2. 7 lớp Hydro dễ nhầm ở đâu** (người = bài kiểm mù nội bộ; GPT Hydro = N1, 236 vết, đa số 3 lượt; GPT LineVue = pilot 82 box, prompt theo hồ sơ — V0)
+| Cặp | Vì sao giống nhau | Người (bài kiểm mù) | GPT trên Hydro | GPT trên LineVue | Luật hiện có |
+|---|---|---|---|---|---|
+| **bent ↔ spaced** | cả hai có **khe giữa các sợi**; khác ở: sợi **cong / gập ngay tại khe** (khe hình thang) → bent · hai sợi **vẫn song song** (khe chữ nhật) → spaced | H-01 **PASS 16 / 18** | bent → spaced **6 / 15** · spaced → bent 2 / 81 | không gặp | `AUTOLINE_OPERATIONAL` (H-01) |
+| **spaced ↔ broken** | spaced important thấy lớp sợi dưới — trông như chỗ sợi mất; khác ở: **chính sợi bị cắt / đứt / biến dạng** → broken | H-04 **PASS 17 / 20** | spaced → broken 4 / 81 · broken → spaced 1 / 31 | không gặp | `AUTOLINE_OPERATIONAL` (H-04) |
+| **broken ↔ bent** | broken *partial* = sợi **biến dạng nhưng còn nối** — gần như bent | chưa kiểm | broken → bent **7 / 31** · bent → broken 4 / 15 | không gặp | `HYPOTHESIS` |
+| **spaced ↔ welded** | vùng hàn thường nằm trong vùng giãn khe (15 nhóm vết có cả hai) | H-03 v2 **PASS 24 / 27** (người áp: Claude) | spaced → welded 1 / 81 | — | `AUTOLINE_OPERATIONAL` (QĐ 75) |
+| **welded deep ↔ broken** | S1 *deep* = "sợi **đứt hẳn do hàn**" | T01: 1 / 3 welded deep chọn broken | welded → broken 2 / 17 | — | ghi chú người áp |
+| **deposit ↔ welded** | **chấm đen / lỗ tối** của deposit trông như **rỗ bề mặt** của welded; welded nhẹ trông như lớp bám | H-02 **INCONCLUSIVE** (T03 21 / 27, 6 câu sai đều ở chấm đen / rỗ) | welded → deposit 2 · deposit → welded 2 | chấm đen LineVue: Andy **không vẽ** (Hydro không gán) | `UNRESOLVED` |
+| **crushed ↔ long scratch** | cả hai là **vết trên mặt sợi**; Hydro tách bằng **độ dài theo sợi** (crushed trung vị 2,4–3,6 sợi · long scratch 18,9–23,6 sợi, EXP-016) | **chưa có bài kiểm** | crushed → long scratch **8 / 29** | crushed → long scratch **28 / 33** | `UNRESOLVED` — câu hỏi chuyên gia; dây bản rộng làm "độ dài theo sợi" khó đo |
+| **crushed ↔ broken** | sợi bị dập biến dạng vs sợi biến dạng còn nối | chưa (ALN-129 T02 chờ) | crushed → broken 5 / 29 | 1 / 33 | `UNRESOLVED` |
+| **deposit ↔ crushed / long scratch** | vết tối, ngắn trên mặt sợi | — | deposit → crushed 5 · → long scratch 5 / 39 | deposit → long scratch 2 / 9 | `UNRESOLVED` |
+- **Mức (light / important) còn khó hơn lớp:** box chuyên gia **không** cho lại mức S1 ở mức light (1 / 91 khớp, EXP-016 M4); mức **đổi giữa các khung** của cùng một vết (39 / 236 cặp — E-01); mức spaced theo ảnh lệch nhãn cả hai chiều (E-03, E-04) → **mức = nhãn người**, máy không đoán.
+- Dự án trước (V2, K8): GPT tự đặt tên **"gouge"** cho 17 vết crushed + 10 vết long scratch — cùng ranh giới khó.
+
+**3. Hydro khác LineVue thế nào**
+| | Hydro (CableInspect-AD) | LineVue (khách) |
+|---|---|---|
+| Ảnh | phông xanh, cáp nằm ngang to, có thước trong ảnh | nhìn từ trên xuống: rừng, ruộng, nền bê tông; giá kim loại ngay dưới cáp |
+| Dây | 3 cáp sợi tròn | **≥ 3 dạng** (quan sát Andy, Claude xem 1 khung / video — V2): sợi **bản rộng** (~90 % ảnh, cả 2 video gold) · sợi tròn nhỏ giống Hydro · dây mảnh ít sợi |
+| Cỡ vết | cạnh ngắn box trung vị **56–130 px** | pilot **27,8 px** (7 / 82 box < 16 px) → IoU 0,5 khắt khe hơn (câu hỏi mở Q9) |
+| Phân bố lớp | spaced 34 % · deposit 16 % · broken 15 % … | pilot: long scratch 48 % · crushed 40 % · deposit 11 % · welded 1 % · **broken / bent / spaced 0** |
+| Nhãn | 3.864 box chuyên gia, 193 nhóm vết | không có chuyên gia; thư mục "anomaly / good" **không tin được** (pilot: 2 ảnh anomaly không lỗi, 6 ảnh good có vết) |
+| Hệ quả | chuẩn lớp + gold + train | giữ đủ 7 lớp (lớp hiếm như broken nguy hiểm nhất) · hồ sơ `linevue_exploratory` chỉ để thử · cân lớp khi train (Q8) · báo kết quả tách theo loại dây |
+
+**4. Bước 2 đã xong chưa — 9 việc (backlog, V0 2026-11-02)**
+| Mã | Việc | Trạng thái | Ở đâu trong báo cáo |
+|---|---|---|---|
+| ALN-055 | FID-014 khai báo lớp (12 thuộc tính, luật, từ điển, JSON Schema) | **Done** | §1 (J01) · SC-20261101-21 |
+| ALN-056 | Code khai báo lớp FID-014 + 3 chỗ vướng `leak_guard` | **Done** | §1 · §0d chặn rò |
+| ALN-123 | FID-007 v1.3 — 4 loại bất định D1b (người duyệt · máy · chưa có luật · ngoài phạm vi) | **Done** | §1 (5 trạng thái thay cho D1b khi chiếu sang bộ lớp mới) · SC-03 |
+| ALN-126 | Chuẩn lớp có bằng chứng: EXP-016 · ca khó · bài kiểm mù T01 / T03 · card nhãn nguồn | **Done** | §1b · §2 (bảng cặp) · SC-20261101-13…19 |
+| ALN-127 | FID-014 v1.2 — engine tách `thieu_thong_tin` + 5 nhãn nguồn | **Done** | §1 (class card nhãn nguồn) |
+| ALN-119 | N1 = EXP-017: M2 vs M1 trên 236 vết Hydro | **Done — FAIL** (M1 0,58 vs M2 0,25 → M1 chính) | §1b · SC-20261101-26, 27 |
+| ALN-043 | Code bộ lớp FID-007: manifest + `classes.py` + test + **T8 CVAT ĐẠT** + đợt 1 bộ lớp linh động | **Done** (đóng 02/11 — DoD đạt) | §1 · SC-03 · SC-20261101-27 |
+| ALN-044 | **T11 pilot LineVue** (QĐ 83 vẽ mù trước) | **In Progress** — vòng 1 xong 25 / 25 · GPT M1 2 lần · **còn: biên bản T11a–d + vòng lặp T11c (vẽ lại ~10 ảnh, từ 03/11)** | SC-01, SC-03 |
+| ALN-041 | Bộ lớp (cổng = FID-007 DONE) | **Chờ ALN-044** (không còn chờ Andy — QĐ 84 đã quyết bộ lớp) | SC-03 |
+→ **Bước 2 chưa xong hết:** 7 / 9 Done; còn **T11 (ALN-044)** → khi xong thì **FID-007 DONE** → ALN-041 tự Done → đóng bước 2. Các bảng / hình của 7 việc đã xong đều có trong báo cáo (mục này + các mục gốc).
+**Nổi bật**
+1. J01 đã có đủ **type + class card + prompt** có phiên bản, máy kiểm; **anchor có luật chặn nhưng chưa đo** (mặc định 0).
+2. Cặp có luật đã kiểm: bent ↔ spaced, spaced ↔ broken, spaced ↔ welded. Cặp **chưa có luật**: deposit ↔ welded, **crushed ↔ long scratch**, crushed ↔ broken, broken ↔ bent → máy trả `uncertain`, người quyết.
+3. **crushed ↔ long scratch là ranh giới khó nhất trên LineVue** (GPT 28 / 33) — cần chuyên gia bên nhận; không tự đặt luật (Andy #556).
+
+**Chờ Andy:** không có quyết định mới — mục tổng hợp.
+
+**Hình**
+
+![Ma trận nhầm Hydro](figs/SC-20261102-04_CAP_DE_NHAM/ma_tran_nham_hydro.png)
+
+> **Hình — GPT M1 gọi tên 236 vết Hydro: ma trận nhầm lẫn** (V0, [EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) `ket_qua.json`). **Cách đọc:** hàng = lớp chuyên gia, cột = GPT gọi; số = số vết; màu đậm = tỉ lệ cao trong hàng. Đường chéo = đúng; ô đậm ngoài chéo = cặp dễ nhầm (bent → spaced, broken → bent, crushed → long scratch / broken).
+
+![Phân bố Hydro vs LineVue](figs/SC-20261102-04_CAP_DE_NHAM/phan_bo_hydro_linevue.png)
+
+> **Hình — Phân bố lớp: box chuyên gia Hydro vs box Andy vẽ mù trên pilot LineVue** (V0; LineVue chỉ 25 ảnh, một người không chuyên — không phải phân bố thật của LineVue). **Cách đọc:** xanh = Hydro, cam = LineVue; Hydro nhiều spaced / broken, LineVue gần như chỉ long scratch + crushed — lý do phải có bộ lớp linh động và cân lớp khi train.
+
+![Cỡ sợi](../../../../experiments/ALN-EXP-000_20261029_EDA_0/figs/co_soi.png)
+
+> **Hình — Cỡ sợi ước Hydro vs LineVue** (EXP-000, V3 tự tương quan). **Cách đọc:** xanh = Hydro tụ quanh 32–35 px (EXP-016 sau đo chính thức 35–37 px, V0); cam = LineVue chỉ ước được vài ảnh, 56–74 px — sợi LineVue to gấp ~2 lần và chưa đo tin được (chờ tìm dải cáp, bước 3).
+
+![Cụm và khoảng LineVue](../../../../experiments/ALN-EXP-010_20261029_GROUP_EDA/figs/lv_cum_va_khoang.png)
+
+> **Hình — LineVue: cỡ cụm anomaly và khoảng cách giữa các cụm** (EXP-010, V0). **Cách đọc:** trái — mỗi cụm thường < 20 ảnh; phải — khoảng cách giữa 2 cụm (trục log), xanh đậm = khoảng có ảnh good (22), xám = không có (72) → ít mẫu cáp sạch làm mẫu âm; chia theo video, không theo ảnh.
+
+![Box và mức S1](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m4_s1.png)
+
+> **Hình — Cỡ box chuyên gia có cho lại mức S1 không** (EXP-016 M4, V0). **Cách đọc:** mức light gần như không bao giờ khớp ngưỡng S1 theo cỡ box → box là khung bao, mức phải do người / luật hình ảnh.
+
+![Cặp đi cùng](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/figs/m3_cap.png)
+
+> **Hình — Cặp lớp cùng có mặt trong một nhóm vết** (EXP-016 M3, V0). **Cách đọc:** chỉ spaced ↔ welded và spaced ↔ broken đi cùng ≥ 10 nhóm; "đi cùng" không có nghĩa là "khó phân biệt" — khó phân biệt chỉ đo bằng bài kiểm mù.
+
+![Vùng cáp theo thân nghiêng](../../../../experiments/ALN-EXP-013_20261030_VUNG_CAP_GAN_TRUNG_THUOC_LO/figs/tk_vung_cap_nghieng_9.jpg)
+
+> **Hình — Vùng cáp Hydro theo thân cáp nghiêng, 9 ảnh mẫu** (EXP-013 thử khô, V0). **Cách đọc:** 2 đường đỏ = mép vùng cáp tìm bằng màu (không model); vết, sợi bung nằm trong vùng giữ; phần xanh ngoài vùng là nền sẽ bị tô. Chi tiết: [FID-003](../../../features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md).
+
 <a id="sc-20261102-03"></a>
 ### SC-20261102-03 — QĐ 84: duyệt bảng chốt B01–B18 — bộ lớp linh động · CA-020 (phiên 11)
 Hình: [figs/SC-20261102-03_QD84_BO_LOP/](figs/SC-20261102-03_QD84_BO_LOP/)
+**Kế hoạch:** Bước 2 · J01 · ALN-041, ALN-043 · FID-007 v1.7 · CONS-034 — xem Phần A (1c)
 **Làm gì**
 - Andy đọc [ALN-CONS-034 v0.4](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) (bảng chốt + §7 bảng tranh luận Andy ↔ 4 AI) → #589 **"Andy duyệt B01–B18 · commit"** → **QĐ 84**: CONS-034 v1.0 APPROVED · [SRS](../../../iso/SRS.md) v3.5 (DATA-001 ĐỔI) · [FID-007 v1.7](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · sửa phần lớp QĐ 18. [Nguồn](../../source/20261102_andy_aln_qd84_duyet_bo_lop_linh_dong.md)
 - **CA-020:** khoá 7 lớp lệch đề bài James ("lớp mới của từng dự án khách") và phiếu CONS-027 §1.3 (Claude soạn) đã dặn AI "đổi bộ lớp = ngoài phạm vi" → tư vấn không nêu sớm.
@@ -139,16 +765,57 @@ Hình: [figs/SC-20261102-03_QD84_BO_LOP/](figs/SC-20261102-03_QD84_BO_LOP/)
 3. Thước đo phân tầng như lớp (B18); vết LineVue nhỏ cân bằng chuẩn hoá ảnh, không đổi thước.
 4. Code **đợt 1** trong bước 2 (danh mục / hồ sơ / migration + test / CVAT + prompt / GPT pilot lại ≤ 1 USD); đợt 2 khi tới Stage 2.
 
-**Việc tiếp:** test (đỏ) → code đợt 1 → GPT pilot lại → đóng T11 → bước 2 DONE.
+- **CONS-034 v1.1 (Andy #590):** GPT rà v1.0 — đồng ý giữ B01–B18; khoá 3 cách hiểu (`not_defect` không phải lớp detector · `not_assessed` theo ảnh–lớp · IoU 0,5 chỉ là cấu hình ban đầu) + checklist nghiệm thu đợt 1 N1–N12.
 
+- **Đợt 1 code xong (Andy #591):** `taxonomy.py` + gói `configs/domains/cable/` (danh mục + khoá + hồ sơ `hydro7`) + checklist N1–N12 (26 test; N2 trên gold Hydro thật: 3.864 box / 193 nhóm đọc lại y hệt) · 848 test xanh. **GPT M1 theo hồ sơ** (được trả `not_defect` / `out_of_scope`, ≈ 1,11 USD): vùng không lỗi bị gán lỗi **6 / 7 → 3 / 7**; box lỗi trùng Andy 42 / 82 (trước 44), 3 box lỗi bị gọi `not_defect`; crushed vẫn 0 / 33 (V0, kiểm vận hành prompt — không phải chứng minh độ chính xác).
+
+**Việc tiếp:** biên bản T11a–d → FID-007 DONE → đóng bước 2 · REF-013 v1.2 (đóng CA-020) · vòng lặp T11c từ 2026-11-03.
+
+**Thay đổi kiến trúc bộ lớp — chi tiết (QĐ 84, Andy #593 "rất quan trọng")**
+
+**Yêu cầu đề bài — bộ lớp phải linh động.** Slide 1 của James: cold start chạy **"một lần / lớp / dự án"**, bước đầu là **J01 "Define class (type, anchors, prompts)"** — tức mỗi dự án khách tự khai báo lớp của mình; SRS §1 ghi mục tiêu là pipeline tự gán nhãn cho **"từng lớp mới của từng dự án khách"**. Andy (#560, #565): mỗi sản phẩm có phân loại lỗi khác nhau; Hydro chỉ là bộ lớp đầu tiên; thiết kế phải **linh động nhất có thể** — thêm lớp, bớt lớp, sang ngành khác mà không đập bỏ, và **luôn có "other"**. Thiết kế mới đáp ứng từng tình huống như sau:
+| Tình huống (ví dụ của Andy) | Làm thế nào | Sửa gì |
+|---|---|---|
+| **Thêm lớp** — chấm đen, mốc, đổi màu, bong tróc | chuyên gia định nghĩa → thêm 1 mục vào danh mục (`class_id` ≥ 101) + bật trong hồ sơ; ảnh cũ tự thành `not_assessed` cho lớp mới | 1 tệp YAML + khoá lại; không sửa code, không vẽ lại ảnh cũ |
+| **Bớt lớp** — bỏ bent / broken cho một loại cáp | bỏ khỏi danh sách `bat` của hồ sơ; nhãn cũ lớp đó tự chiếu thành `out_of_scope` | 1 dòng trong hồ sơ; nhãn gốc không mất |
+| **Gộp lớp** — crushed + long scratch khi không phân biệt được | `anh_xa` trong hồ sơ: 2 mã → 1 nhãn hiển thị | 1 dòng; chiếu ngược về mã gốc được |
+| **Sản phẩm / khách khác cùng ngành** — LineVue dây bản rộng | hồ sơ riêng ở tầng 3, dùng chung danh mục `cable` | 1 tệp hồ sơ |
+| **Ngành khác** — lò hơi, thiết bị áp lực, gỉ sét, ăn mòn | gói mới `boiler/` song song `cable/` (danh mục + hồ sơ + class card + bộ chuyển dữ liệu), theo template `cable/` | thư mục mới; Hydro không bị đụng |
+| **Chưa rõ là lỗi gì** | nút "other" → `uncertain` / `out_of_scope` / `other_defect`; không phải lỗi → `not_defect` | có sẵn trong lõi |
+
+**Vì sao phải đổi ngay.** Thiết kế cũ khoá cứng đúng 7 lớp Hydro, cấm `other` — lệch đề bài (CA-020). Pilot LineVue cho thấy hệ quả (V0): GPT bị ép chọn 1 trong 7 lớp nên gán lỗi cho 6 / 7 vùng Andy cho là không lỗi; LineVue gần như chỉ có xước / crushed / deposit; nhiều loại dây (quan sát Andy). Ngành khác (lò hơi, thiết bị áp lực) có lớp hoàn toàn khác. Chuyên gia hiện chỉ có Hydro.
+
+**Kiến trúc mới — 3 tầng cấu hình + 1 khuôn nhãn:**
+| Thành phần | Là gì | Hiện có | Sau này |
+|---|---|---|---|
+| Tầng 1 · gói tài sản | thư mục cấu hình một loại tài sản | `cable/` (Hydro + LineVue) | `boiler/`… do chuyên gia bên nhận viết theo template `cable/` |
+| Tầng 2 · danh mục lớp | mọi lớp của gói; `class_id` bất biến, chỉ đổi vòng đời (`deprecated / merged / split / superseded`) | 7 lớp Hydro, mã 1–7 | chuyên gia thêm lớp (mã ≥ 101) |
+| Tầng 3 · hồ sơ | lớp bật + ánh xạ hiển thị (gộp lớp) | `hydro7` (bật 7) | `linevue_exploratory` (thử) · hồ sơ theo khách |
+| Khuôn nhãn | mỗi box ghi: lớp · mức · hình học · trạng thái · thuộc tính tuỳ chọn | dùng chung mọi gói | không đổi |
+
+**5 trạng thái ngoài lớp (dùng chung):** `not_defect` (chấm đen, bóng… — **mẫu âm** khi train, không phải lớp) · `uncertain` · `out_of_scope` (lớp có trong danh mục nhưng không bật) · `other_defect` (lỗi thật chưa có lớp) · `not_assessed` (ảnh chưa xét lớp mới — không bao giờ thành mẫu âm). Nút **"other"** trên CVAT dẫn tới `uncertain` / `out_of_scope` / `other_defect` — đúng nguyên tắc Andy "bao giờ cũng có other".
+
+**Không đổi:** 7 lớp Hydro, gold Hydro (3.864 box / 193 nhóm đọc lại y hệt — test N2), chia fold, nhãn đã vẽ (T8, T11), số đo cũ, cấu hình CVAT T8, prompt M1 của EXP-017.
+
+**Thước đo phân tầng như lớp (B18):** lõi (công thức ghép, P / R, KTC, FP trên `not_defect`, giờ người) dùng chung · gói (đơn vị lấy mẫu, box hay mask, IoU) · hồ sơ (lớp chấm, phiên bản). Vết LineVue nhỏ (box trung vị 27,8 px vs Hydro 56–130 px) → cân bằng bằng chuẩn hoá ảnh, IoU 0,5 chỉ là cấu hình ban đầu.
+
+**Đã làm (đợt 1):** `src/autoline/taxonomy.py` + `configs/domains/cable/` + 26 test nghiệm thu N1–N12 (CONS-034 §4.2) · 848 test xanh · GPT theo hồ sơ: gán lỗi bừa 6 / 7 → 3 / 7. **Đợt 2 (Stage 2):** detector + thước chấm số lớp động.
+
+**Quy trình ra quyết định:** phiếu CONS-033 → 4 nguồn (Claude, Copilot, GPT, Grok) → tổng hợp CONS-034 (bảng chốt B01–B18 + bảng tranh luận Andy ↔ AI) → GPT rà lại, đồng ý → Andy duyệt (QĐ 84).
 **Hình**
 
 ![Khung bộ lớp](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png)
 
 > **Hình — Khung bộ lớp linh động sau QĐ 84** (sơ đồ, V0 theo CONS-034). **Cách đọc:** khối xanh = đang có (chỉ Hydro); khối xám = để trống cho chuyên gia bên nhận; khối trắng = khuôn nhãn dùng chung.
+
+![GPT trước / sau](figs/SC-20261102-03_QD84_BO_LOP/gpt_truoc_sau.png)
+
+> **Hình — GPT M1 trên 90 box pilot: prompt cũ (ép 7 lớp) vs prompt theo hồ sơ** (V0, kiểm vận hành prompt — không phải chứng minh độ chính xác). **Cách đọc:** cam = cũ, xanh = mới; trái: số vùng không lỗi bị gán lỗi (càng thấp càng tốt); giữa: box lỗi trùng lớp Andy; phải: box lỗi thật bị gọi `not_defect` (cái giá phải trả).
+
 <a id="sc-20261102-02"></a>
 ### SC-20261102-02 — Tư vấn bộ lớp linh động: CONS-033 → CONS-034 (3 nguồn), bảng chốt B01–B14 (phiên 11)
 Hình: [figs/SC-20261102-02_CONS034_BO_LOP/](figs/SC-20261102-02_CONS034_BO_LOP/)
+**Kế hoạch:** Bước 2 · J01 · ALN-044, ALN-041 · FID-007 · CONS-033 / 034 — xem Phần A (1c)
 **Làm gì**
 - T11 bước GPT M1 (QĐ 83, [scripts/t11_m1.py](../../../../scripts/t11_m1.py)): 90 box vòng 1 × 3 lượt ≈ **1,07 USD** → trùng Andy **44 / 82** (long scratch 38 / 39 · deposit 5 / 9 · welded 1 / 1 · **crushed 0 / 33**, 25 → long scratch); 7 / 8 vùng "không phải lỗi / chưa rõ" GPT vẫn gán lỗi (V0).
 - Andy #557–#565: bộ lớp phải **linh động** (thêm / bớt lớp, ngành khác), **luôn có other**; #556 không đoán mò — chuyên gia bên nhận cung cấp chi tiết. Claude soạn phiếu [ALN-CONS-033](../../consultations/ALN-CONS-033_20261102_CONSULTATION_REQUEST_BO_LOP_LINH_DONG.md); 3 nguồn trả lời (Claude · Copilot · GPT) → tổng hợp [ALN-CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) v0.1.
@@ -170,6 +837,7 @@ Hình: [figs/SC-20261102-02_CONS034_BO_LOP/](figs/SC-20261102-02_CONS034_BO_LOP/
 <a id="sc-20261102-01"></a>
 ### SC-20261102-01 — QĐ 83: T11 pilot vẽ mù trước (thay QĐ 57) · vòng 1 xong 25 / 25 (phiên 11)
 Hình: [figs/SC-20261102-01_T11_VONG1/](figs/SC-20261102-01_T11_VONG1/)
+**Kế hoạch:** Bước 2 · J01 · ALN-044 (T11) · FID-007 v1.6 — xem Phần A (1c)
 **Làm gì**
 - `ve.html` khó dùng (Andy #533–#534: không undo) → T11 chuyển sang **CVAT local** ([scripts/cvat_t11.py](../../../../scripts/cvat_t11.py) + 4 test; task 49, 25 ảnh, không đề xuất GPT). Andy vẽ mù vòng 1 xong 25 / 25, khoá `runs/ALN-044/cvat/vong1_khoa_20261102_b2.json` sha `1354d48b9079…` (bản 1 `cf94dadc…` giữ lại; bản 2 thêm 6 bat_dinh ở P09, vẫn mù).
 - Andy #555 → **QĐ 83**: T11 = **vẽ mù trước** (thiết kế A), thay QĐ 57 · trần GPT M1 pilot **3 USD** · mẫu âm `khong_phai_loi` ghi đề xuất, quyết ở bước train → [FID-007 v1.6](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) §3.7. [Nguồn](../../source/20261102_andy_aln_qd83_t11_mu_truoc.md)
@@ -190,6 +858,7 @@ Hình: [figs/SC-20261102-01_T11_VONG1/](figs/SC-20261102-01_T11_VONG1/)
 <a id="sc-20261101-28"></a>
 ### SC-20261101-28 — QĐ 82: duyệt ALN-REF-015 chuẩn 7 lớp có hình (phiên 11)
 Hình: [figs/SC-20261101-28_REF015_DUYET/](figs/SC-20261101-28_REF015_DUYET/)
+**Kế hoạch:** Bước 2 · J01 · ALN-131 · FID-007 (REF-015) — xem Phần A (1c)
 **Làm gì**
 - Andy #525 "duyệt ALN-131: duyệt REF-015" → **QĐ 82**: [ALN-REF-015 v1.0](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) APPROVED, nội dung không đổi; ALN-131 Done. [Nguồn](../../source/20261101_andy_aln_qd82_duyet_ref015.md)
 
@@ -208,6 +877,7 @@ Hình: [figs/SC-20261101-28_REF015_DUYET/](figs/SC-20261101-28_REF015_DUYET/)
 <a id="sc-20261101-27"></a>
 ### SC-20261101-27 — QĐ 81: FID-007 v1.5 (T8 / T9 / T10 đạt) · FID-014 v1.4 — M1 là cách gọi tên chính (phiên 11)
 Hình: [figs/SC-20261101-27_BUOC2_CONG/](figs/SC-20261101-27_BUOC2_CONG/)
+**Kế hoạch:** Bước 2 · J01 · ALN-041, ALN-043 · FID-007 v1.5 · FID-014 v1.4 — xem Phần A (1c)
 **Làm gì**
 - **T8 ĐẠT** (#523): CVAT project thử — 7 / 7 lớp, phiên bản + hash manifest khớp, box trống mức bị chặn; project đã xoá (QĐ 55). ALN-056, ALN-130 Done (`.gitattributes` 9 / 9 tệp khoá khớp sha).
 - Andy #524 chọn T9 "Đã xem", T10 + áp N1 "Đồng ý" → **QĐ 81**: [FID-007 v1.5](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) (T8–T10 đạt, §3.2 trỏ card RPT-009 + REF-015) · [FID-014 v1.4](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) DONE: M1 gọi tên chính, G5 khám phá. [Nguồn](../../source/20261101_andy_aln_qd81_t9_t10_ap_n1.md)
@@ -227,6 +897,7 @@ Hình: [figs/SC-20261101-27_BUOC2_CONG/](figs/SC-20261101-27_BUOC2_CONG/)
 <a id="sc-20261101-26"></a>
 ### SC-20261101-26 — EXP-017 N1 DONE — FAIL: GPT chọn lớp thẳng tốt hơn rõ so với thuộc tính + luật G5 (phiên 11)
 Hình: [figs/SC-20261101-26_N1_FAIL/](figs/SC-20261101-26_N1_FAIL/)
+**Kế hoạch:** Bước 2 · J01 · ALN-119 · EXP-017 — xem Phần A (1c)
 **Làm gì**
 - Lượt chính thức [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) (`run_exp` COMPLETED): 1.416 / 1.416 lượt `gpt-6.1-sol`, 0 lỗi; 236 vết Hydro × 3 lượt × 2 nhánh. Chấm theo tiêu chí khoá trước (QĐ 78) — [kết quả](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/ket_qua.json).
 
@@ -246,6 +917,7 @@ Hình: [figs/SC-20261101-26_N1_FAIL/](figs/SC-20261101-26_N1_FAIL/)
 <a id="sc-20261101-25"></a>
 ### SC-20261101-25 — QĐ 80: trần 11 USD — N1 bắt đầu lượt chính thức (phiên 11)
 Hình: [figs/SC-20261101-25_N1_TRAN_11USD/](figs/SC-20261101-25_N1_TRAN_11USD/)
+**Kế hoạch:** Bước 2 · J01 · ALN-119 · EXP-017 — xem Phần A (1c)
 **Làm gì**
 - Andy #508 "ok 11usd" → **QĐ 80**: giá V2 $2 / $10 mỗi 1 M token (chưa xác nhận), trần 11 USD tính cả lượt đã gọi; [README ALN-EXP-017 v1.1](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) APPROVED chạy chính thức. [Nguồn](../../source/20261101_andy_aln_qd80_n1_tran_11usd.md)
 - Phần chấm `cham()` + 5 test đỏ trước (27 test N1); thử trên kết quả giả: 236 đơn vị, 114 cụm, KTC Δ ngẫu nhiên ≈ ± 0,07.
@@ -266,6 +938,7 @@ Hình: [figs/SC-20261101-25_N1_TRAN_11USD/](figs/SC-20261101-25_N1_TRAN_11USD/)
 <a id="sc-20261101-24"></a>
 ### SC-20261101-24 — QĐ 79: N1 có code + thử khô đạt — chỉ còn chờ trần USD để chạy chính thức (phiên 11)
 Hình: [figs/SC-20261101-24_N1_THU_KHO/](figs/SC-20261101-24_N1_THU_KHO/)
+**Kế hoạch:** Bước 2 · J01 · ALN-119 · EXP-017 — xem Phần A (1c)
 **Làm gì**
 - Andy #502 chỉ khoá OpenAI ở LVL `docs/.env` (đọc lúc chạy, không chép / không in) · #503 "ok" → **QĐ 79**: model `gpt-6.1-sol`, [README ALN-EXP-017 v1.0](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) APPROVED cho code + thử khô. [Nguồn](../../source/20261101_andy_aln_qd79_n1_model_thu_kho.md)
 - `config.yaml` + `n1.py` + 22 test viết đỏ trước (chọn đơn vị, 2 ảnh khung ngoài box, đa số M1, macro `uncertain` = sai, bootstrap cụm ghép cặp, bảng F07, chặn chi phí), phá thử 5 / 5.
@@ -285,6 +958,7 @@ Hình: [figs/SC-20261101-24_N1_THU_KHO/](figs/SC-20261101-24_N1_THU_KHO/)
 <a id="sc-20261101-23"></a>
 ### SC-20261101-23 — QĐ 78: chốt tiêu chí N1 (gọi tên trên Hydro, M2 vs M1) trước khi chạy · ALN-043 D1b xong (phiên 11)
 Hình: [figs/SC-20261101-23_N1_README/](figs/SC-20261101-23_N1_README/)
+**Kế hoạch:** Bước 2 · J01 · ALN-119, ALN-043 · EXP-017 · FID-007 — xem Phần A (1c)
 **Làm gì**
 - ALN-043 (`5f2e45c`): [classes.py](../../../../src/autoline/classes.py) D1b — 4 loại bất định × 14 mã đóng, nguồn tạo bắt buộc, `de_xuat_may` không bị người ghi đè; 41 test viết trước, phá thử 8 / 8.
 - ALN-119: [README ALN-EXP-017 v0.2](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) — Andy chọn 4 khuyến nghị → **QĐ 78**: δ = 0,10 · độ phủ M2 ≥ 60 % · toàn bộ 236 đơn vị · M1 3 lượt, không nhánh khám phá tốn tiền. [Nguồn](../../source/20261101_andy_aln_qd78_chot_tieu_chi_n1.md)
@@ -304,6 +978,7 @@ Hình: [figs/SC-20261101-23_N1_README/](figs/SC-20261101-23_N1_README/)
 <a id="sc-20261101-22"></a>
 ### SC-20261101-22 — Tổng kết phiên 10 (tin #437–#494): 8 QĐ · 1 EXP DONE · 1 FID DONE · 2 bài kiểm mù · test 654 → 746
 Hình: [figs/SC-20261101-22_TONG_KET_PHIEN_10/](figs/SC-20261101-22_TONG_KET_PHIEN_10/)
+**Kế hoạch:** Quản lý phiên 10 · bước 2 — xem Phần A (1c)
 **Làm gì**
 - 58 tin Andy · QĐ 70–77 · duyệt: EXP-016 v1.0, tiêu chí T01, 4 luật, card v0.1, H-03, FID-014 v1.3, T12 · tư vấn: GPT (bản chép, không mở CONS) · CA: 0 (3 sai sót ghi ở [SES-10](../../sessions/2026-11/ALN-SES-20261101-10.md)) · commit cff73ee, 56f9eae, 59afbf7 (chưa push).
 
@@ -323,6 +998,7 @@ Hình: [figs/SC-20261101-22_TONG_KET_PHIEN_10/](figs/SC-20261101-22_TONG_KET_PHI
 <a id="sc-20261101-21"></a>
 ### SC-20261101-21 — QĐ 77: FID-014 v1.3 DONE — ô James J01 "Define class" có code + test (phiên 10)
 Hình: [figs/SC-20261101-21_FID014_DONE/](figs/SC-20261101-21_FID014_DONE/)
+**Kế hoạch:** Bước 2 · J01 · ALN-056 · FID-014 v1.3 — xem Phần A (1c)
 **Làm gì**
 - ALN-056 đợt 1 (`56f9eae`): [từ điển](../../../../configs/class_cards/hydro7_tu_dien.yaml) + `declare.py` + `g5.py` · đợt 2: [prompt + schema](../../../../configs/prompts/) + 3 chỗ vướng `leak_guard` + RUN_INFO phiên bản · Andy #494 "ct12 ok" → **QĐ 77** [FID-014 v1.3 DONE](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md).
 
@@ -341,6 +1017,7 @@ Hình: [figs/SC-20261101-21_FID014_DONE/](figs/SC-20261101-21_FID014_DONE/)
 <a id="sc-20261101-20"></a>
 ### SC-20261101-20 — QĐ 76: FID-014 v1.3 APPROVED + ALN-REF-015 chuẩn 7 lớp có hình — vào code (phiên 10)
 Hình: [figs/SC-20261101-20_FID014_V13/](figs/SC-20261101-20_FID014_V13/)
+**Kế hoạch:** Bước 2 · J01 · ALN-056 · FID-014 v1.3 — xem Phần A (1c)
 **Làm gì**
 - Andy #490 → [ALN-REF-015](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) (S1 + Figure 1 Hydro + 12 ảnh box chuyên gia + GPT diễn giải + H-01…H-04) · Andy #492 "ok" → **QĐ 76** [FID-014 v1.3 APPROVED](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) §3.12.
 
@@ -359,6 +1036,7 @@ Hình: [figs/SC-20261101-20_FID014_V13/](figs/SC-20261101-20_FID014_V13/)
 <a id="sc-20261101-19"></a>
 ### SC-20261101-19 — QĐ 75: card có 3 luật cặp đã kiểm (H-01, H-03, H-04) — ALN-126 xong (phiên 10)
 Hình: [figs/SC-20261101-19_H03_OPERATIONAL/](figs/SC-20261101-19_H03_OPERATIONAL/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 — xem Phần A (1c)
 **Làm gì**
 - Andy #484 "ok làm nhanh" → **QĐ 75**: H-03 v2 spaced ↔ welded → `AUTOLINE_OPERATIONAL` ([RPT-009 v1.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §5.1) · commit phiên 10.
 
@@ -377,6 +1055,7 @@ Hình: [figs/SC-20261101-19_H03_OPERATIONAL/](figs/SC-20261101-19_H03_OPERATIONA
 <a id="sc-20261101-18"></a>
 ### SC-20261101-18 — T03: đóng welded bằng người áp khác Andy — H-03 PASS, H-02 vẫn chưa (phiên 10)
 Hình: [figs/SC-20261101-18_T03_WELDED/](figs/SC-20261101-18_T03_WELDED/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 (T03) — xem Phần A (1c)
 **Làm gì**
 - Andy #481 "làm cho xong" → chọn "claude làm cho tôi test" + "v2 thêm deep" → khoá luật v2 → khoá T03 (mọi 17 nhóm welded + 10 deposit + 10 spaced, ảnh tên trung tính) → Claude áp luật, lưu bài trước khi chấm → [RPT-009 v1.1 §4.5](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
 
@@ -396,6 +1075,7 @@ Hình: [figs/SC-20261101-18_T03_WELDED/](figs/SC-20261101-18_T03_WELDED/)
 <a id="sc-20261101-17"></a>
 ### SC-20261101-17 — QĐ 74: card 7 lớp có bằng chứng (v0.1) — RPT-009 v1.0 APPROVED, ALN-126 bước 3–5 xong (phiên 10)
 Hình: [figs/SC-20261101-17_CARD_V01/](figs/SC-20261101-17_CARD_V01/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 — xem Phần A (1c)
 **Làm gì**
 - Andy #476 "làm card" → Claude soạn card truy từng trường tới bằng chứng → Andy #478 "ok" → **QĐ 74**: [RPT-009 v1.0 APPROVED](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §5.1 card · §3.2 H-05 · §7 nhật ký tiếp xúc.
 
@@ -415,6 +1095,7 @@ Hình: [figs/SC-20261101-17_CARD_V01/](figs/SC-20261101-17_CARD_V01/)
 <a id="sc-20261101-16"></a>
 ### SC-20261101-16 — Bài kiểm mù T01: 2 luật PASS, 2 INCONCLUSIVE vì thiếu welded (phiên 10)
 Hình: [figs/SC-20261101-16_KET_QUA_T01/](figs/SC-20261101-16_KET_QUA_T01/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 (T01) — xem Phần A (1c)
 **Làm gì**
 - Andy áp 4 luật H-01…H-04 trên 41 box chuyên gia **chưa từng xem** (T01) → Claude chấm theo tiêu chí chốt trước (QĐ 72), kiểm sha đáp án + luật trước khi chấm → [RPT-009 v0.7 §4.4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
 
@@ -434,6 +1115,7 @@ Hình: [figs/SC-20261101-16_KET_QUA_T01/](figs/SC-20261101-16_KET_QUA_T01/)
 <a id="sc-20261101-15"></a>
 ### SC-20261101-15 — QĐ 73: Andy đặt 4 luật 1 câu phân biệt lớp (H-01…H-04) — khoá trước bài kiểm mù (phiên 10)
 Hình: [figs/SC-20261101-15_LUAT_H01_H04/](figs/SC-20261101-15_LUAT_H01_H04/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 — xem Phần A (1c)
 **Làm gì**
 - Andy xem trang ca khó (67 nhóm đã xem), khoanh ảnh, nhận xét từng cặp (#452–#472) → Claude viết gọn → Andy nộp 4 luật → **QĐ 73** khoá v1 2026-11-01T14:47:08-05:00 (sha cf9a6899…) — [RPT-009 v0.6 §3.1](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md).
 
@@ -453,6 +1135,7 @@ Hình: [figs/SC-20261101-15_LUAT_H01_H04/](figs/SC-20261101-15_LUAT_H01_H04/)
 <a id="sc-20261101-14"></a>
 ### SC-20261101-14 — QĐ 71–72: bài kiểm mù ALN-126 chia theo "đã xem" · khoá tập T01 · chốt tiêu chí · trang ca khó (phiên 10)
 Hình: [figs/SC-20261101-14_BAI_KIEM_MU_T01/](figs/SC-20261101-14_BAI_KIEM_MU_T01/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 — xem Phần A (1c)
 **Làm gì**
 - Andy #447–#448 "3,4,5" → chọn "Chia theo đã xem" → **QĐ 71**: ca khó chỉ dùng 67 nhóm vết Andy đã xem (REF-011); bài kiểm mù = nhóm chưa xem ở 5 fold. Khoá **T01** trước khi Andy đặt luật ([RPT-009 v0.5 §4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md)) · dựng [trang ca khó](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/ca_kho.html) 4 cặp.
 
@@ -473,6 +1156,7 @@ Hình: [figs/SC-20261101-14_BAI_KIEM_MU_T01/](figs/SC-20261101-14_BAI_KIEM_MU_T0
 <a id="sc-20261101-13"></a>
 ### SC-20261101-13 — EXP-016 DONE (ĐẠT): đo HYDRO_DATA trên 3.864 box chuyên gia — RPT-009 §2 có số (phiên 10)
 Hình: [figs/SC-20261101-13_EXP016_KET_QUA/](figs/SC-20261101-13_EXP016_KET_QUA/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · EXP-016 — xem Phần A (1c)
 **Làm gì**
 - QĐ 70 → 2 lượt chính thức qua `run_exp.py --official` (trùng từng byte) → ghi sổ lượt nhìn (mỗi fold 1 lần) → Claude đọc thước Q2 9 khung → [EXP-016 v1.0 DONE](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) · [RPT-009 v0.4](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §2 điền số.
 
@@ -497,6 +1181,7 @@ Hình: [figs/SC-20261101-13_EXP016_KET_QUA/](figs/SC-20261101-13_EXP016_KET_QUA/
 <a id="sc-20261101-12"></a>
 ### SC-20261101-12 — QĐ 70: EXP-016 v1.0 APPROVED — phép đo bề rộng sợi qua thử khô, khoá sha trước lượt chính thức (phiên 10)
 Hình: [figs/SC-20261101-12_EXP016_KHOA/](figs/SC-20261101-12_EXP016_KHOA/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · EXP-016 — xem Phần A (1c)
 **Làm gì**
 - ALN-126 ② (Andy #437): viết test trước (42 test) → [`do.py`](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/do.py) + `config.yaml` (120 khung M1 / cáp theo seed) → thử khô 3 lượt (chỉ M1, **không tính số M2–M4**) → README v0.4 → Andy #441 duyệt → **QĐ 70**, [EXP-016 v1.0 APPROVED](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md).
 
@@ -517,6 +1202,7 @@ Hình: [figs/SC-20261101-12_EXP016_KHOA/](figs/SC-20261101-12_EXP016_KHOA/)
 <a id="sc-20261101-11"></a>
 ### SC-20261101-11 — Tổng kết phiên 9 (tin #380–#433): 9 QĐ · 5 lần duyệt văn bản · 4 tư vấn · 2 CA (+ CA-019) · test 590 → 654
 Hình: [figs/SC-20261101-11_TONG_KET_PHIEN_9/](figs/SC-20261101-11_TONG_KET_PHIEN_9/)
+**Kế hoạch:** Quản lý phiên 9 — xem Phần A (1c)
 **Làm gì**
 - Biên bản [ALN-SES-20261101-09](../../sessions/2026-11/ALN-SES-20261101-09.md) (có **bảng 49 tin Andy**) · nhật ký [ALN-DAY-20261101](../../daily/2026-11/ALN-DAY-20261101.md) · commit `31f792a` … `a801f73`.
 
@@ -537,6 +1223,7 @@ Hình: [figs/SC-20261101-11_TONG_KET_PHIEN_9/](figs/SC-20261101-11_TONG_KET_PHIE
 <a id="sc-20261101-10"></a>
 ### SC-20261101-10 — QĐ 68: RPT-009 v0.3 + REF-014 v1.2 — bài kiểm mù nội bộ khoá tập kiểm trước luật, bằng chứng tách khỏi luật, nhật ký tiếp xúc (phiên 9)
 Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/) (dùng chung hình chuỗi truy vết)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 / REF-014 — xem Phần A (1c)
 **Làm gì**
 - Andy #428 "ok" → **QĐ 68**: [RPT-009 v0.3](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) · [REF-014 v1.2](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) · `scripts/so_nhin.py` (13 test) · [CONS-032](../../consultations/ALN-CONS-032_20261101_CONSULTATION_REPORT_GPT_KIEM_RPT009.md) DONE.
 
@@ -559,6 +1246,7 @@ Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT00
 <a id="sc-20261101-09"></a>
 ### SC-20261101-09 — GPT kiểm chéo RPT-009 v0.2: chưa duyệt, 4 P0 — tách trạng thái, khoá tập kiểm trước luật, truy vết giả thuyết (phiên 9)
 Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · RPT-009 — xem Phần A (1c)
 **Làm gì**
 - Andy gửi [RPT-009 v0.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) → GPT trả lời → Claude đánh giá chéo [ALN-CONS-032](../../consultations/ALN-CONS-032_20261101_CONSULTATION_REPORT_GPT_KIEM_RPT009.md) (Andy #426).
 
@@ -581,6 +1269,7 @@ Hình: [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT00
 <a id="sc-20261101-08"></a>
 ### SC-20261101-08 — QĐ 67 chống hậu nghiệm hoá: EXP-016 v0.3 · REF-014 luật 7 · RPT-009 thêm mục khám phá / sai lệch · sổ đếm lượt nhìn (phiên 9)
 Hình: [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · EXP-016 — xem Phần A (1c)
 **Làm gì**
 - Andy #425 "ĐỒNG Y" → **QĐ 67**. [EXP-016 v0.3](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) §2.1 · [REF-014 v1.1](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) §5 luật 7 · [RPT-009 v0.2](../../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §6–§7 · `scripts/so_nhin.py` + 8 test.
 
@@ -602,6 +1291,7 @@ Hình: [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/)
 <a id="sc-20261101-07"></a>
 ### SC-20261101-07 — Chống hậu nghiệm hoá (HARKing): GPT đề xuất 5 khoá cho EXP-016; Claude sửa phần fold cho luật người (phiên 9)
 Hình: [figs/SC-20261101-07_CHONG_HARKING/](figs/SC-20261101-07_CHONG_HARKING/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · EXP-016 — xem Phần A (1c)
 **Làm gì**
 - Andy #423 hỏi rủi ro lớn nhất CONS-028 là HARKing → GPT trả lời (#424) → [ALN-CONS-031](../../consultations/ALN-CONS-031_20261101_CONSULTATION_REPORT_GPT_DUYET_EXP016.md) v1.1 (nguyên văn `ALN-CONS-031/gpt_20261101_harking.md`).
 
@@ -623,6 +1313,7 @@ Hình: [figs/SC-20261101-07_CHONG_HARKING/](figs/SC-20261101-07_CHONG_HARKING/)
 <a id="sc-20261101-06"></a>
 ### SC-20261101-06 — GPT duyệt có điều kiện EXP-016 (đo HYDRO_DATA): khoá cách đo bề rộng sợi; đơn vị độc lập là nhóm vết (phiên 9)
 Hình: [figs/SC-20261101-06_GPT_DUYET_EXP016/](figs/SC-20261101-06_GPT_DUYET_EXP016/)
+**Kế hoạch:** Bước 2 · J01 · ALN-126 · EXP-016 — xem Phần A (1c)
 **Làm gì**
 - Andy gửi README [ALN-EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) (có phụ lục tự đủ) → GPT trả lời → [ALN-CONS-031](../../consultations/ALN-CONS-031_20261101_CONSULTATION_REPORT_GPT_DUYET_EXP016.md) → README **v0.2** (ALN-126).
 
@@ -645,6 +1336,7 @@ Hình: [figs/SC-20261101-06_GPT_DUYET_EXP016/](figs/SC-20261101-06_GPT_DUYET_EXP
 <a id="sc-20261101-05"></a>
 ### SC-20261101-05 — Sổ cái tự kiểm: máy chặn khi thiếu, khối việc ALN tự sinh, Word chỉ khi Andy cần (QĐ 66, phiên 9)
 Hình: [figs/SC-20261101-05_SO_CAI_TU_KIEM/](figs/SC-20261101-05_SO_CAI_TU_KIEM/)
+**Kế hoạch:** Quản lý dự án · sổ cái (QĐ 66) — xem Phần A (1c)
 **Làm gì**
 - Andy #414 "phải setup code … cập nhật khi có thay đổi ngay" · #415 "verify lại mã này đã có chưa … có hiểu được ALN-126" · #416 "Daily Reports.docx chỉ khi nào andy cần … SO_CAI bắt buộc cập nhật liên tục" → **QĐ 66**. Code: `scripts/check_docs.py` `so_cai_thieu()` · `scripts/session_digest.py` · `scripts/progress.py` `build_so_cai_md()` · `tests/test_so_cai_du.py` · CLAUDE.md điều 6 · AIMS v2.17.
 
@@ -665,6 +1357,7 @@ Hình: [figs/SC-20261101-05_SO_CAI_TU_KIEM/](figs/SC-20261101-05_SO_CAI_TU_KIEM/
 <a id="sc-20261101-04"></a>
 ### SC-20261101-04 — Sai sót: nhảy bước (CA-017) · sổ cái + RPT-008 bỏ trống 2 phiên (CA-018) (phiên 9)
 Hình: [figs/SC-20261101-04_SAI_SOT_CA017_CA018/](figs/SC-20261101-04_SAI_SOT_CA017_CA018/)
+**Kế hoạch:** Quản lý dự án · CA-017 / 018 — xem Phần A (1c)
 **Làm gì**
 - Andy #383 "VÌ SAO 2. Define class … CHƯA LÀM MÀ NHẢY QUA FID 003" · #410–#412 "báo cáo phải record lại tất cả task phát sinh … quy định iso lâu này đã có". Ghi ở PROJECT_STATUS §SAI SÓT.
 
@@ -684,6 +1377,7 @@ Hình: [figs/SC-20261101-04_SAI_SOT_CA017_CA018/](figs/SC-20261101-04_SAI_SOT_CA
 <a id="sc-20261101-03"></a>
 ### SC-20261101-03 — Bước 2: FID-014 v1.2 + FID-007 v1.4 APPROVED · không chuyên gia → chuẩn lớp có bằng chứng (QĐ 60–65, phiên 9)
 Hình: [figs/SC-20261101-03_BUOC2_FID_CHUAN_LOP/](figs/SC-20261101-03_BUOC2_FID_CHUAN_LOP/)
+**Kế hoạch:** Bước 2 · J01 · ALN-127, ALN-123 · FID-014 v1.2 · FID-007 v1.4 — xem Phần A (1c)
 **Làm gì**
 - [FID-014](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) v0.2 → v1.0 (QĐ 60) → v1.1 (QĐ 61) → **v1.2 APPROVED (QĐ 65)** · [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) v1.3 → **v1.4 APPROVED (QĐ 64)** · tư vấn GPT [CONS-029](../../consultations/ALN-CONS-029_20261101_CONSULTATION_REPORT_GPT_Y_KIEN_FID014.md), [CONS-030](../../consultations/ALN-CONS-030_20261101_CONSULTATION_REPORT_GPT_FID007_CHUAN_LOP.md) · hướng dẫn [ALN-REF-014](../../references/ALN-REF-014_20261101_HUONG_DAN_CHUAN_LOP_CO_BANG_CHUNG.md) · bảng việc [RPT-008 §6.0](../../reports/ALN-RPT-008_20261031_QUY_TRINH_THEO_LUU_DO_VA_HIEN_TRANG/README.md).
 
@@ -706,6 +1400,7 @@ Hình: [figs/SC-20261101-03_BUOC2_FID_CHUAN_LOP/](figs/SC-20261101-03_BUOC2_FID_
 <a id="sc-20261101-02"></a>
 ### SC-20261101-02 — ALN-036: code chuẩn hoá ảnh Hydro + chạy toàn bộ 4.798 ảnh — 4.798 PASS (phiên 9)
 Hình: [figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/](figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/)
+**Kế hoạch:** Bước 3 · ALN-036 · FID-003 v1.2 — xem Phần A (1c)
 **Làm gì**
 - [FID-003 v1.2](../../../features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md): `src/autoline/normalize.py` (4 vùng `M_CORE` / `M_EXT` / `U` / `BG`, màu, không model, không đọc nhãn) · `configs/transformations.yaml` · 44 test · commit `a11fa74` · chạy ra `data/derived/cableinspect_ad_nen_v1_xam128` (ngoài git).
 
@@ -728,6 +1423,7 @@ Hình: [figs/SC-20261101-02_CHUAN_HOA_TOAN_HYDRO/](figs/SC-20261101-02_CHUAN_HOA
 <a id="sc-20261101-01"></a>
 ### SC-20261101-01 — Kế hoạch FINAL ALN-CONS-028: tư vấn 2 vòng + kiểm 2 lần · khách mới không vẽ lại (QĐ 56–59, phiên 8) *(ghi bù)*
 Hình: [figs/SC-20261101-01_CONS028_FINAL/](figs/SC-20261101-01_CONS028_FINAL/)
+**Kế hoạch:** Kế hoạch tổng · CONS-028 FINAL (QĐ 56–59) — xem Phần A (1c)
 **Làm gì**
 - Tổng hợp tư vấn vòng 2 (Copilot, Grok, GPT) → CONS-026 · phiếu kiểm CONS-027 → kiểm 2 lần → [ALN-CONS-028 v1.2 FINAL](../../consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (bảng F01–F32) · SRS v3.4 · FID-002 v0.3 · ALN-REF-013 · biên bản [ALN-SES-20261101-08](../../sessions/2026-11/ALN-SES-20261101-08.md).
 
@@ -1264,6 +1960,28 @@ James gửi **3 slide**: cold start cho lớp mới (VLM + SAM 3 + gold, "never 
 ## Phần C — Danh mục thư mục hình
 | Mục | Thư mục | Tệp | Gốc (chép nguyên byte) |
 |---|---|---|---|
+| SC-20261102-05 | [figs/SC-20261102-05_TONG_KET_PHIEN_11/](figs/SC-20261102-05_TONG_KET_PHIEN_11/) | tong_ket | vẽ mới: [ve.py](figs/SC-20261102-05_TONG_KET_PHIEN_11/ve.py) |
+| SC-20261102-04 | [figs/SC-20261102-04_CAP_DE_NHAM/](figs/SC-20261102-04_CAP_DE_NHAM/) | ma_tran_nham_hydro · phan_bo_hydro_linevue | vẽ mới: [ve.py](figs/SC-20261102-04_CAP_DE_NHAM/ve.py) · [ve_phan_bo.py](figs/SC-20261102-04_CAP_DE_NHAM/ve_phan_bo.py) |
+| SC-20261102-03 | [figs/SC-20261102-03_QD84_BO_LOP/](figs/SC-20261102-03_QD84_BO_LOP/) | gpt_truoc_sau · khung_bo_lop | vẽ mới: [ve.py](figs/SC-20261102-03_QD84_BO_LOP/ve.py) · [ve_gpt.py](figs/SC-20261102-03_QD84_BO_LOP/ve_gpt.py) |
+| SC-20261102-02 | [figs/SC-20261102-02_CONS034_BO_LOP/](figs/SC-20261102-02_CONS034_BO_LOP/) | dong_thuan | vẽ mới: [ve.py](figs/SC-20261102-02_CONS034_BO_LOP/ve.py) |
+| SC-20261102-01 | [figs/SC-20261102-01_T11_VONG1/](figs/SC-20261102-01_T11_VONG1/) | t11_vong1 | vẽ mới: [ve.py](figs/SC-20261102-01_T11_VONG1/ve.py) |
+| SC-20261101-28 | [figs/SC-20261101-28_REF015_DUYET/](figs/SC-20261101-28_REF015_DUYET/) | cong_buoc2 | vẽ mới: [ve.py](figs/SC-20261101-28_REF015_DUYET/ve.py) |
+| SC-20261101-27 | [figs/SC-20261101-27_BUOC2_CONG/](figs/SC-20261101-27_BUOC2_CONG/) | cong_buoc2 | vẽ mới: [ve.py](figs/SC-20261101-27_BUOC2_CONG/ve.py) |
+| SC-20261101-26 | [figs/SC-20261101-26_N1_FAIL/](figs/SC-20261101-26_N1_FAIL/) | n1_theo_lop | vẽ mới: [ve.py](figs/SC-20261101-26_N1_FAIL/ve.py) |
+| SC-20261101-25 | [figs/SC-20261101-25_N1_TRAN_11USD/](figs/SC-20261101-25_N1_TRAN_11USD/) | chi_phi_n1 | vẽ mới: [ve.py](figs/SC-20261101-25_N1_TRAN_11USD/ve.py) |
+| SC-20261101-24 | [figs/SC-20261101-24_N1_THU_KHO/](figs/SC-20261101-24_N1_THU_KHO/) | token_thu_kho | vẽ mới: [ve.py](figs/SC-20261101-24_N1_THU_KHO/ve.py) |
+| SC-20261101-23 | [figs/SC-20261101-23_N1_README/](figs/SC-20261101-23_N1_README/) | don_vi_n1 | vẽ mới: [ve.py](figs/SC-20261101-23_N1_README/ve.py) |
+| SC-20261101-22 | [figs/SC-20261101-22_TONG_KET_PHIEN_10/](figs/SC-20261101-22_TONG_KET_PHIEN_10/) | test_phien10 | vẽ mới: — |
+| SC-20261101-21 | [figs/SC-20261101-21_FID014_DONE/](figs/SC-20261101-21_FID014_DONE/) | bang_chung_luat | vẽ mới: — |
+| SC-20261101-20 | [figs/SC-20261101-20_FID014_V13/](figs/SC-20261101-20_FID014_V13/) | hydro_figure1 | vẽ mới: — |
+| SC-20261101-19 | [figs/SC-20261101-19_H03_OPERATIONAL/](figs/SC-20261101-19_H03_OPERATIONAL/) | h03_bang_chung_t03 | vẽ mới: — |
+| SC-20261101-18 | [figs/SC-20261101-18_T03_WELDED/](figs/SC-20261101-18_T03_WELDED/) | t03_ket_qua | vẽ mới: — |
+| SC-20261101-17 | [figs/SC-20261101-17_CARD_V01/](figs/SC-20261101-17_CARD_V01/) | card_bang_chung_t01 | vẽ mới: — |
+| SC-20261101-16 | [figs/SC-20261101-16_KET_QUA_T01/](figs/SC-20261101-16_KET_QUA_T01/) | t01_ket_qua | vẽ mới: — |
+| SC-20261101-15 | [figs/SC-20261101-15_LUAT_H01_H04/](figs/SC-20261101-15_LUAT_H01_H04/) | h01_andy_vong_do_xanh | vẽ mới: — |
+| SC-20261101-14 | [figs/SC-20261101-14_BAI_KIEM_MU_T01/](figs/SC-20261101-14_BAI_KIEM_MU_T01/) | t01_chia | vẽ mới: — |
+| SC-20261101-13 | [figs/SC-20261101-13_EXP016_KET_QUA/](figs/SC-20261101-13_EXP016_KET_QUA/) | m3_cap · m4_s1 | vẽ mới: — |
+| SC-20261101-12 | [figs/SC-20261101-12_EXP016_KHOA/](figs/SC-20261101-12_EXP016_KHOA/) | q2_thuoc_mau | vẽ mới: — |
 | SC-20261101-11 | [figs/SC-20261101-11_TONG_KET_PHIEN_9/](figs/SC-20261101-11_TONG_KET_PHIEN_9/) | tong_ket | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-09 | [figs/SC-20261101-09_GPT_KIEM_RPT009/](figs/SC-20261101-09_GPT_KIEM_RPT009/) | chuoi_truy_vet | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |
 | SC-20261101-08 | [figs/SC-20261101-08_SO_NHIN_FOLD/](figs/SC-20261101-08_SO_NHIN_FOLD/) | so_lan_nhin | vẽ mới: [so_cai_s9_figs.py](scripts/so_cai_s9_figs.py) |

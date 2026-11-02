@@ -1,0 +1,57 @@
+{
+ "catalog_id": "ALN-CABLE-CATALOG",
+ "catalog_version": "1.0.0",
+ "dinh_danh": {
+  "1": [
+   "broken strand",
+   [
+    "partial",
+    "complete",
+    "extracted"
+   ]
+  ],
+  "2": [
+   "welded strand",
+   [
+    "superficial",
+    "partial",
+    "deep"
+   ]
+  ],
+  "3": [
+   "bent strand",
+   [
+    "light",
+    "important"
+   ]
+  ],
+  "4": [
+   "long scratch",
+   [
+    "light",
+    "important"
+   ]
+  ],
+  "5": [
+   "crushed",
+   [
+    "light",
+    "important"
+   ]
+  ],
+  "6": [
+   "spaced strand",
+   [
+    "light",
+    "important"
+   ]
+  ],
+  "7": [
+   "deposit",
+   [
+    "light",
+    "important"
+   ]
+  ]
+ }
+}

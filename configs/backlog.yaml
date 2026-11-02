@@ -5,7 +5,7 @@
 # kiem: exp:EXP-nnn = DONE · fid:FID-nnn = DONE · fid_ok:FID-nnn = APPROVED/DONE · file:<tệp> có · has:<tệp>|<chữ>. Không có kiem = người cập nhật trang_thai.
 # uu_tien: 1–5 = thứ tự đường găng (QĐ 24, Andy Tin #175: ưu tiên 1 chia gold Hydro · 2 bộ lớp + đặc tả bộ kiểm LineVue · 3 Andy vẽ · 4 code nền + thước đo · 5 EXP-004) · 6 = sau / khi rảnh.
 # Sửa tay: trang_thai / ghi_chu / blocked_by / thêm việc mới (mã kế tiếp trong dải epic). Test: tests/test_backlog.py.
-backlog_ngay: '2026-11-01'
+backlog_ngay: '2026-11-02'
 epic_ke_hoach: true   # moi Epic phai co dot · phu_trach · khi_nao (Andy 2026-10-31); dot cung so = song song; khi_nao la dieu kien, khong phai ngay lich
 viec_tiep:
   ngay: '2026-11-01'
@@ -630,8 +630,10 @@ items:
   cha: ALN-005
   ten: Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)
   uu_tien: 2
-  trang_thai: Waiting Andy
-  ghi_chu: 'QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiểm 1 + 2, luật cặp + card RPT-009 + T01); còn T11 (ALN-044) → FID-007 DONE. Trước: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm bài kiểm 20 box, chấm cham_bai_kiem.py đúng lớp 11 / 20, đúng mức 4 / 11; bài kiểm 2 (sau bảng hướng dẫn) đúng lớp 11 / 20, đúng mức 8 / 11 (chỉ báo, không đạt / trượt); còn xem lại lớp lệch broken, deposit, spaced cùng ảnh mẫu (huong_dan_phan_biet.html) rồi sửa câu chữ §3.1–3.2 (T10); chờ Andy duyệt hướng làm nhẹ việc vẽ (mức ước bằng mắt, bỏ đo C4 khi vẽ · lớp không chắc → bất định · ưu tiên vị trí) và luật bent ↔ spaced'
+  trang_thai: To Do
+  blocked_by:
+  - ALN-044
+  ghi_chu: 'QĐ 84 (2026-11-02): bộ lớp linh động, 7 lớp Hydro = hồ sơ hydro7; không còn chờ Andy — chờ T11 (ALN-044) xong → FID-007 DONE. QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiểm 1 + 2, luật cặp + card RPT-009 + T01); còn T11 (ALN-044) → FID-007 DONE. Trước: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm bài kiểm 20 box, chấm cham_bai_kiem.py đúng lớp 11 / 20, đúng mức 4 / 11; bài kiểm 2 (sau bảng hướng dẫn) đúng lớp 11 / 20, đúng mức 8 / 11 (chỉ báo, không đạt / trượt); còn xem lại lớp lệch broken, deposit, spaced cùng ảnh mẫu (huong_dan_phan_biet.html) rồi sửa câu chữ §3.1–3.2 (T10); chờ Andy duyệt hướng làm nhẹ việc vẽ (mức ước bằng mắt, bỏ đo C4 khi vẽ · lớp không chắc → bất định · ưu tiên vị trí) và luật bent ↔ spaced'
   nguoi: Claude → Andy
   dod: FID-007 DONE
   tai_lieu: FID-007
@@ -659,9 +661,10 @@ items:
   cha: ALN-005
   ten: Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau)
   uu_tien: 4
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude
   dod: tệp cấu hình + test
+  xac_nhan: 'DoD đạt 2026-11-02 (Andy #607 rà bước 2): hydro7_manifest.yaml + classes.py + test (T1–T7, T12a, D1b 14 mã) + T8 CVAT ĐẠT (#523) + QĐ 84 đợt 1 taxonomy.py N1–N12 (848 test). Phần T11 thuộc ALN-044'
   ghi_chu: 'T8 ĐẠT 2026-11-01 (phiên 11, #523): CVAT project 9 / task 48 — cấu hình nhãn đọc lại khớp manifest, phiên bản ALN-HYDRO-7 1.0.0 / policy 1.1.0 / manifest bead6ff3… khớp, 7 / 7 lớp có box chắc, box __chua_chon__ bị chặn đúng; project thử đã xoá (QĐ 55); kết quả runs/ALN-043/t8/ket_qua.json. Lần 1–2 thiếu lớp / chưa chọn mức (validator chặn đúng). D1b xong 2026-11-01 (phiên 11, #497, FID-007 v1.4): classes.py UNCERTAINTY 4 loại × 14 mã đóng (5 người + 6 máy + 1 chưa có luật + 2 ngoài phạm vi) · uncertainty_source bắt buộc · target_anh giữ mã vùng loại trừ (luật 5) · de_xuat_may / chot_nguoi / validate_ban_ghi_duyet (luật 1 + 6) · 41 test viết đỏ trước, canary (a)–(f), (h), (i) ((g) ở test_g5) + test chống trôi mã g5 ↔ bảng D1b · phá thử 8 / 8 bị bắt. Còn: T8 round-trip CVAT thật (Andy chạy cvat_t8.py), T10 / T11 (ALN-044). Code xong 2026-10-31: hydro7_manifest.yaml (sha categories 9bf79c61…, sha mức 9b1df52a…) + classes.py + test_classes.py 21 test (T1–T7, T12a, canary §5; kiểm nguồn 3 tệp Hydro 16 cặp, 0 box thiếu mức); phá thử 12 / 12 bị bắt. T12b xong 2026-10-31 (run_exp ghi `taxonomy` vào RUN_INFO mọi lượt, 2 test). T8: script scripts/cvat_t8.py (tao / kiem / xoa, 8 test, QĐ 55) — chờ Andy chạy, T11 pilot (ALN-044), nối classes.py vào bộ đọc CVAT / train khi có (bước 5, 9). Sửa 2026-10-31 (hàng đợi #266): bỏ blocked_by ALN-041 — khoá vòng (ALN-041 DONE cần chính code này); FID-007 APPROVED cho phép code (§3.4). Khoá sai làm bước 2 không hiện là sẵn sàng → Claude làm bước khác trước'
   tai_lieu: QĐ 2 / 7 / 9
   ma_cu: A4 (code)
@@ -669,12 +672,12 @@ items:
   loai: Task
   cha: ALN-005
   uu_tien: 2
-  trang_thai: To Do
+  trang_thai: In Progress
   nguoi: Andy (vẽ) + Claude (rà)
   dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
   tai_lieu: FID-007 §3.5–3.7
   ten: 'Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro'
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) F18, F20: không vẽ tay; số bài kiểm Hydro báo cạnh, không suy cho LineVue'
+  ghi_chu: 'QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Còn: biên bản T11a–d + vòng lặp T11c (từ 2026-11-03)'
 - key: ALN-006
   loai: Epic
   dot: 2

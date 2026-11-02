@@ -159,6 +159,28 @@ def tao_mau(td):
     return {"m2": m2, "m1": m1, "m1b": m1b}, sc
 
 
+def tao_m1_ho_so(td, hs):
+    """M1 theo ho so (CONS-034 B05, B11, N10): chi lop bat (nhan hien thi sau anh xa) + duoc tra `uncertain` / `out_of_scope` / `not_defect`
+    — khong ep chon. Mo ta lop lay tu card (muc S1); lop gop cung nhan hien thi -> gom mo ta. Khong ghi tep (prompt goc m1 giu nguyen)."""
+    from . import taxonomy
+    card = {c["ten"]: c for c in td["lop"]}
+    dong = []
+    for t in taxonomy.lop_hien_thi(hs):
+        goc = [hs["_cat"]["lop"][cid]["ten"] for cid in hs["bat"] if taxonomy.nhan_hien_thi(cid, hs) == t]
+        mo_ta = " | ".join(" ".join(f"{m}: {v}" for m, v in card[g]["muc_s1"].items()) for g in goc if g in card)
+        dong.append(f"- {t}: {mo_ta}" if mo_ta else f"- {t}")
+    ngoai = ["uncertain", "out_of_scope", "not_defect"]
+    m = {"system": HAI_ANH + " Choose exactly one label for the framed region from the list below. Answer 'uncertain' if the evidence is "
+                   "not enough, 'out_of_scope' if it is cable damage that none of the listed labels describes, 'not_defect' if the region shows "
+                   "no damage (for example a stain, dirt spot, shadow or reflection). Severity grades are listed only to describe each label. "
+                   "Return JSON only: label, then evidence (at most 80 characters).\n" + "\n".join(dong) + "\n- " + "\n- ".join(ngoai),
+         "user": USER, "prompt_version": PROMPT_VERSION}
+    m["sha256"] = _sha_mau(m)
+    sc = {"type": "object", "additionalProperties": False, "required": ["label", "evidence"],
+          "properties": {"label": {"type": "string", "enum": taxonomy.lop_hien_thi(hs) + ngoai}, "evidence": {"type": "string", "maxLength": 80}}}
+    return m, sc
+
+
 def _dump(d):
     return yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=10000)
 

@@ -1,0 +1,10 @@
+# Ho so lop `hydro7` — ALN-CONS-034 v1.1 B04 (QĐ 84). Ho so chuan dau tien: bat du 7 lop Hydro, khong anh xa — tuong duong bo lop truoc QĐ 84.
+# bat = class_id duoc dung (CVAT, prompt, model, thuoc cham). Lop co trong danh muc nhung khong bat -> chieu thanh out_of_scope.
+# anh_xa = {class_id: nhan hien thi} de gop / doi ten hien thi (nhieu ve mot); nhan goc luon giu class_id danh muc (B08).
+ho_so_id: hydro7
+ho_so_version: '1.0.0'
+goi_id: cable
+catalog_version: '1.0.0'
+thu_nghiem: false
+bat: [1, 2, 3, 4, 5, 6, 7]
+anh_xa: {}

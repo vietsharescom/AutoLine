@@ -62,7 +62,7 @@ for ln in lines:
     if table:
         flush_table(table); table = []
     s = ln.strip()
-    if not s or s == "---" or s.startswith("<a "):  # neo HTML cua so cai
+    if not s or s == "---" or s.startswith("<a ") or (s.startswith("<!--") and s.endswith("-->")):  # neo HTML + chu thich may (AUTO:BEGIN / END)
         continue
     m = re.match(r"^(#{1,4})\s+(.*)", s)
     if m:
@@ -90,7 +90,7 @@ for ln in lines:
         p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(0.9); p.paragraph_format.first_line_indent = Cm(-0.5)
         p.add_run(m.group(1) + ". "); add_inline(p, m.group(2)); continue
     if s.startswith("- "):
-        p = doc.add_paragraph(style="List Bullet"); add_inline(p, s[2:]); continue
+        p = doc.add_paragraph(style="List Bullet 2" if ln.startswith("  ") else "List Bullet"); add_inline(p, s[2:]); continue  # dong con thut le
     p = doc.add_paragraph(); add_inline(p, s)
 if table:
     flush_table(table)

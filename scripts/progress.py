@@ -600,7 +600,7 @@ def build_so_cai_md(docs, pmap):
 
     def cell(x):
         return str(x or "—").replace("|", "/").replace("\n", " ")
-    out = [BEGIN, "", f"### Việc ALN — bước đang làm (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)",
+    out = [BEGIN, ""] + _so_cai_ke_hoach(docs, pmap, items, cell) + ["", f"### Việc ALN của bước đang làm — chi tiết (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)",
            f"**Bước {buoc} · {cell(step.get('ten'))}** · ô James {', '.join(step.get('j', [])) or '—'} · cổng: {cell(step.get('cong'))}", "",
            f"**Đang làm:** {cell(dl.get('viec'))}", "", f"**Còn thiếu:** {cell(dl.get('thieu'))}", "",
            "| Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |", "|---|---|---|---|---|---|"]
@@ -610,8 +610,123 @@ def build_so_cai_md(docs, pmap):
             out.append(f"| {k} | (không có trong backlog) | — | — | — | — |")
             continue
         out.append(f"| {k} | {cell(it.get('ten'))} | {cell(it.get('st'))} | {cell(it.get('nguoi'))} | {cell(it.get('tai_lieu'))} | {cell(it.get('ghi_chu'))[:220]} |")
-    out += ["", "Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát sinh theo phiên: ALN-RPT-008 §6.0.", "", END]
+    out += ["", "Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát sinh theo phiên: ALN-RPT-008 §6.0.", ""]
+    out += ["", END]
     return "\n".join(out)
+
+
+def _so_cai_ke_hoach(docs, pmap, items, cell):
+    """Andy #609: Phan A so cai trinh bay giong pipeline.html — (1a) luu do goc James J01… · (1b) dang lam · (1c) tien do tung buoc FID / EXP / ALN."""
+    steps = quy_trinh(docs, pmap)
+    dl = pmap.get("dang_lam") or {}
+    by_j = {}
+    for s in steps:
+        for j in s.get("j", []):
+            by_j.setdefault(j, []).append(s)
+    out = ["### Kế hoạch theo lưu đồ James (tự sinh — cùng nguồn với pipeline.html)", "",
+           "**(1a) Lưu đồ gốc James — từng ô J01… gắn với bước dự án** (✅ xong · ▶ một phần · … chưa)", "",
+           "| Slide | Ô | Nội dung ô (James) | → Bước | Trạng thái |", "|---|---|---|---|---|"]
+    for x in pmap.get("james_luu_do") or []:
+        for o in x.get("o", []):
+            ss = by_j.get(o["id"], [])
+            st = "xong" if ss and all(s["trang_thai"] == "xong" for s in ss) else ("dang" if any(s["trang_thai"] != "chua" for s in ss) else "chua")
+            k = QT_STATE[st]
+            out.append(f"| {cell(x.get('slide')).split('—')[0].strip()} | {o['id']} | **{cell(o.get('ten'))}** — {cell(o.get('mo_ta'))} | "
+                       f"{', '.join(str(s['so']) for s in ss) or '—'} | {k[0]} {k[1]} |")
+    out += ["", f"**(1b) Đang làm:** Bước {dl.get('buoc')} · `{cell(dl.get('ma'))}` · {cell(dl.get('viec'))}", "",
+            f"**Còn thiếu:** {cell(dl.get('thieu'))}", "", f"**Sẽ làm:** {cell(dl.get('se_lam'))}", "",
+            "**(1c) Tiến độ từng bước — FID / thí nghiệm / việc backlog**", "",
+            "| Bước | Ô James | Trạng thái | FID (phiên bản · trạng thái · code · nghiệm thu) | Thí nghiệm (kết quả) | Việc backlog |",
+            "|---|---|---|---|---|---|"]
+    for s in steps:
+        k = QT_STATE[s["trang_thai"]]
+        fr = []
+        for f in s["fid"]:
+            if not f["viet"]:
+                fr.append(f"{f['ma']} chưa viết")
+                continue
+            n, m = f["code"]
+            fr.append(f"{f['ma']} {f['version']} {f['status']} · code {n}/{m} · {'nghiệm thu' if f['nghiem_thu'] else 'chưa nghiệm thu'}")
+        xr = [f"{x['ma']} {x.get('version', '')} {x['status'] or 'chưa viết'}{(' — ' + x['ket_qua']) if x.get('ket_qua') else ''}" for x in s["exp"]]
+        if s.get("xong_tay"):
+            xr.append(f"bằng chứng: {cell(s['xong_tay'])[:80]}")
+        vc = " · ".join(f"{v} {items.get(v, {}).get('st', '?')}" for v in s.get("viec", []))
+        dang = " ◀ ĐANG LÀM" if s["so"] == dl.get("buoc") else ""
+        out.append(f"| **{s['so']}. {cell(s.get('ten'))}**{dang} ({cell(s.get('epic'))}) | {' '.join(s.get('j', [])) or 'THÊM'} | {k[0]} {k[1]} | "
+                   f"{' ¦ '.join(fr) or '—'} | {' ¦ '.join(xr) or '—'} | {vc or '—'} |")
+    return out + [""] + _chi_tiet_viec(steps, items, cell)
+
+
+SC_BLOCK = re.compile(r'<a id="(sc-\d{8}-\d\d)"></a>\s*\n### (SC-(\d{4})(\d\d)(\d\d)-\d\d) — ([^\n]*)\n(.*?)(?=\n<a id="|\n## Phần|\Z)', re.S)
+MA_HS = re.compile(r"\b(?:ALN-)?(FID-\d{3}|EXP-\d{3}|RPT-\d{3}|REF-\d{3}|CONS-\d{3})\b")
+ANH = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+
+
+def _so_cai_muc():
+    """Muc Phan B so cai: [(ma, ngay dd/mm, ten, than, [hinh])] — doc lai chinh so cai de noi viec ALN voi ngay + hinh."""
+    if not SO_CAI.exists():
+        return []
+    t = SO_CAI.read_text(encoding="utf-8")
+    t = t[t.find("## Phần B"):] if "## Phần B" in t else t
+    return [(m.group(2), f"{m.group(5)}/{m.group(4)}", m.group(6), m.group(7), ANH.findall(m.group(7))) for m in SC_BLOCK.finditer(t)]
+
+
+def _ho_so_link(ma):
+    """Ma FID / EXP / RPT / REF / CONS -> link tuong doi tu thu muc so cai (khong co tep -> chi ten)."""
+    pre, so = ma.split("-")
+    goc = {"FID": ("docs/features", f"ALN-FID-{so}_*.md"), "EXP": ("experiments", f"ALN-EXP-{so}_*"), "RPT": ("docs/records/reports", f"ALN-RPT-{so}_*"),
+           "REF": ("docs/records/references", f"ALN-REF-{so}_*.md"), "CONS": ("docs/records/consultations", f"ALN-CONS-{so}_*.md")}[pre]
+    hit = sorted((ROOT / goc[0]).glob(goc[1]))
+    if not hit:
+        return ma, None, []
+    p = hit[0] / "README.md" if hit[0].is_dir() else hit[0]
+    hinh = sorted((hit[0] / "figs").glob("*.png")) if hit[0].is_dir() else []
+    return ma, "../../../../" + p.relative_to(ROOT).as_posix(), ["../../../../" + h.relative_to(ROOT).as_posix() for h in hinh]
+
+
+def _chi_tiet_viec(steps, items, cell):
+    """Andy #611: duoi (1c) — tung viec ALN theo thu tu buoc 0 → 11: trang thai · ho so (FID / EXP / RPT…) · muc so cai theo ngay · hinh."""
+    muc = _so_cai_muc()
+    out = ["**(1d) Chi tiết từng việc ALN theo thứ tự pipeline (bước 0 → 11)** — mỗi việc: trạng thái · hồ sơ (FID / thí nghiệm / báo cáo) · "
+           "mục sổ cái theo ngày (Phần B) · hình chứng minh. Việc không có mục sổ cái / hình = chưa có bằng chứng ghi sổ.", ""]
+    for s in steps:
+        k = QT_STATE[s["trang_thai"]]
+        out += [f"#### Bước {s['so']}. {cell(s.get('ten'))} — {cell(s.get('epic'))} · ô James {' '.join(s.get('j', [])) or 'THÊM'} · {k[0]} {k[1]}", ""]
+        ma_b = [f["ma"] for f in s["fid"]] + [x["ma"] for x in s["exp"]]
+        if ma_b:
+            lk, hinh = [], []
+            for ma in ma_b:
+                ma, p, h = _ho_so_link(ma)
+                lk.append(f"[{ma}]({p})" if p else f"{ma} (chưa viết)")
+                hinh += h[:3]
+            scb = [x for x in muc if any(re.search(rf"\b(?:ALN-)?{re.escape(m)}\b", x[3] + " " + x[2]) for m in ma_b)]
+            out += [f"**Hồ sơ của bước:** {' · '.join(lk)}", "",
+                    f"**Sổ cái nhắc tới:** {' · '.join(f'[{x[0]}](#{x[0].lower()}) ({x[1]})' for x in scb[:12]) or '—'}", "",
+                    f"**Hình thí nghiệm:** {' · '.join(f'[{Path(h).stem}]({h})' for h in hinh[:8]) or '—'}", ""]
+        for v in s.get("viec", []):
+            it = items.get(v) or {}
+            chu = " ".join(str(it.get(f, "")) for f in ("ten", "tai_lieu", "dod", "ghi_chu", "xac_nhan", "kiem"))
+            hs = list(dict.fromkeys(MA_HS.findall(chu)))
+            lk, hinh = [], []
+            for ma in hs[:8]:
+                ma, p, h = _ho_so_link(ma)
+                lk.append(f"[{ma}]({p})" if p else ma)
+                hinh += h[:2]
+            tok = [v] + [x.strip() for x in str(it.get("ma_cu", "")).replace("(", ",").replace(")", ",").split(",")
+                         if re.fullmatch(r"[A-Z]{1,3}\d*(-\d+)?[a-z]?", x.strip() or "-")]
+            tok += hs[:8]
+            sc = [x for x in muc if any(re.search(rf"(?<![\w-])(?:ALN-)?{re.escape(tk)}(?![\w-])", x[3] + " " + x[2]) for tk in tok)]
+            for x in sc:
+                hinh += x[4][:2]
+            hinh = list(dict.fromkeys(hinh))
+            out.append(f"- **{v} — {cell(it.get('ten', '(không có trong backlog)'))[:150]}** · [{cell(it.get('st'))}] · {cell(it.get('nguoi'))}")
+            out.append(f"  - Hồ sơ: {' · '.join(lk) or '— (không ghi mã FID / EXP / báo cáo)'}")
+            out.append(f"  - Sổ cái: {' · '.join(f'[{x[0]}](#{x[0].lower()}) ({x[1]})' for x in sc[:8]) or '— chưa có mục nào nhắc việc này'}")
+            out.append(f"  - Hình: {' · '.join(f'[{Path(h).stem}]({h})' for h in hinh[:6]) or '— chưa có'}")
+            if it.get("xac_nhan") or it.get("dod"):
+                out.append(f"  - Bằng chứng xong: {cell(it.get('xac_nhan') or ('DoD: ' + str(it.get('dod'))))[:220]}")
+        out.append("")
+    return out
 
 
 def splice(readme_text, block, name="RPT-001"):

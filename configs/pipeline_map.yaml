@@ -11,10 +11,10 @@
 #   Mọi FID / EXP có tệp PHẢI nằm trong ít nhất 1 bước (check đỏ). Mã chưa có tệp = "chưa viết" (tên ở ten_chua_viet).
 dang_lam:
   buoc: 2
-  ma: 'FID-007 v1.4 APPROVED + FID-014 v1.3 DONE (QĐ 77) + ALN-126 DONE (QĐ 70–75)'
-  viec: 'Thứ tự Andy duyệt #407 (L6 — xong bước 2 trước): ① ALN-127 FID-014 v1.2 (thieu_thong_tin + 5 nhãn nguồn, Andy duyệt) → ② ALN-126 bước 1 + 2 (gap analysis 7 lớp × 21 cặp × S1 + đo HYDRO_DATA trên 3.864 box chuyên gia — Claude, không cần giờ Andy) → ③ song song ALN-056 code FID-014 + ALN-043 code FID-007 v1.4 (classes.py 13 mã, de_xuat_may) → ④ ALN-126 bước 3–5 (Andy: ca khó + bài kiểm mù) → ⑤ ALN-119 README N1'
-  thieu: 'ALN-043 classes.py kiểm 13 mã D1b + de_xuat_may (FID-007 T8 / T10 / T11) · N1 chưa có README (ALN-119) · (song song) ALN-036 báo cáo + audit T6'
-  se_lam: 'xong bước 2 (cổng: FID-007 DONE + FID-014 DONE + ALN-126 + N1) → đợt 0 tiếp: ALN-036 T1–T9 → FID-011 / EXP-004 (model nền) → đợt 1–3 theo CONS-028 F28'
+  ma: 'FID-007 v1.7 APPROVED (QĐ 83–84) + FID-014 v1.4 DONE + ALN-126 DONE + N1 DONE (FAIL → M1 gọi tên chính)'
+  viec: 'QĐ 84 bộ lớp linh động (CONS-034 B01–B18): đợt 1 code xong (taxonomy.py + configs/domains/cable/ + N1–N12) · T11 pilot (ALN-044): vòng 1 vẽ mù xong, GPT M1 chạy 2 lần → biên bản T11a–d'
+  thieu: 'biên bản T11a–d (ALN-044) · vòng lặp T11c vẽ lại ~10 ảnh (từ 2026-11-03) · REF-013 v1.2 (đóng CA-020) · QĐ FID-007 DONE'
+  se_lam: 'xong bước 2 (cổng: FID-007 DONE) → đợt 0 tiếp: ALN-036 T1–T9 → FID-011 / EXP-004 (model nền) → đợt 1–3 theo CONS-028 F28; đợt 2 bộ lớp (detector + thước số lớp động) ở Stage 2'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản
   FID-008: Stage 0 — VLM → SAM 3 → OBB
