@@ -1,0 +1,9 @@
+# ALN-130 (phiên 11, #513): tệp có sha256 khoá trong hồ sơ — giữ nguyên byte, không đổi LF <-> CRLF khi checkout (core.autocrlf=true).
+# Thêm tệp khoá mới vào đây cùng lượt ghi sha.
+configs/class_cards/hydro7_tu_dien.yaml -text
+configs/class_cards/hydro7_tu_dien.lock.json -text
+docs/records/reports/ALN-RPT-009_*/luat_H*.json -text
+docs/records/reports/ALN-RPT-009_*/**/dap_an_T0*.json -text
+experiments/ALN-EXP-016_*/do.py -text
+experiments/ALN-EXP-016_*/config.yaml -text
+experiments/ALN-EXP-017_*/config.yaml -text

@@ -1,5 +1,5 @@
 # ALN-FID-007 — Bộ lớp AutoLine: 7 lớp chuyên gia Hydro + mức S1 + luật vẽ + hợp đồng cấu hình (chốt TRƯỚC khi Andy vẽ bộ kiểm LineVue)
-ID: ALN-FID-007 | Version: v1.4 | Status: APPROVED | Date: 2026-11-01
+ID: ALN-FID-007 | Version: v1.5 | Status: APPROVED | Date: 2026-11-01
 Truy vết: SRS-DATA-001, SRS-DATA-002, SRS-DATA-003, SRS-CS-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude | Làm ở: `configs/projects/autoline.project.yaml` (mục `taxonomy`) · `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-041** (Story, ưu tiên 2 — QĐ 24) · việc theo sau: **ALN-044** pilot luật vẽ (trước ALN-031) · **ALN-043** code
@@ -29,6 +29,8 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 - Mức là **thuộc tính theo lớp**: cùng chữ "partial" ở broken và welded là hai giá trị khác nhau; mức của lớp này **không hợp lệ** ở lớp khác (vd `broken strand` + `superficial` → lỗi).
 - **Train + chấm theo lớp**, không tách mức (SRS-DATA-003). Bộ chuyển dữ liệu **bỏ `muc` khỏi target có chủ đích** (có test), giữ `muc` trong nhãn + metadata **chỉ để báo cáo / kiểm phân bố** — **không** vào mục tiêu hay bước `repair` của phép chia (QĐ 26 (5), FID-001 §3.3; V0: `hydro.py` không dùng `muc`). (v1.1 sửa câu "phân tầng khi chia" — CONS-022 P1.8.)
 - **Số liệu nguồn (provenance, KHÔNG đưa vào cấu hình chạy):** V0 2026-10-30 trên 3.864 **box** Hydro (box, không phải vết độc lập — 193 nhóm): broken 119 / 102 / 359 · welded 80 / 93 / 115 · bent 147 / 16 · long scratch 394 / 121 · crushed 316 / 83 · spaced 943 / 366 · deposit 402 / 208 (theo thứ tự mức ở bảng). Bộ mức trong JSON **trùng khít** S1 (16 cặp); **3.864 / 3.864 box có mức**.
+
+**(v1.5, QĐ 81 — T10) Phân biệt lớp khi vẽ / kiểm:** dùng **card 7 lớp [ALN-RPT-009](../records/reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) §5.1** (luật cặp H-01 bent ↔ spaced · H-03 v2 spaced ↔ welded · H-04 spaced ↔ broken = `AUTOLINE_OPERATIONAL`, qua bài kiểm mù T01 / T03; cặp chưa có luật → `uncertain`) + hình [ALN-REF-015](../records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md). Bảng §3.1 (7 lớp, 16 mức S1) và luật A–D dưới đây không đổi.
 
 ### 3.2 Luật vẽ trên ảnh LineVue — trả lời lần lượt 3 câu: thuộc taxonomy không? box nào? mức nào?
 **Nhóm A — Phạm vi**
@@ -134,9 +136,9 @@ Chốt **một bộ lớp duy nhất, có phiên bản, máy kiểm được** c
 | T5 | Validator chặn box thiếu / sai mức | canary | P0 |
 | T6 | Mức sai lớp bị từ chối (`broken strand` + `superficial`; `welded strand` + `light`) | canary | P0 |
 | T7 | Ánh xạ ID rõ: `class_id` = `hydro_class_id`, duy nhất; CVAT ánh xạ theo tên | test | P0 |
-| T8 | Round-trip CVAT thật không mất / đổi lớp + mức | chạy 1 lần, ghi kết quả vào ALN-043 | P0 |
-| T9 | Bảng mẫu §3.5 đã sinh (51 ô, có ngữ cảnh + nguồn) và Andy đã xem | REF-011 + Andy xác nhận | P0 |
-| T10 | Bài kiểm 20 box §3.6 đã làm, lớp lệch đã xem lại | bảng kết quả (chỉ báo, không ngưỡng) | P0 |
+| T8 | Round-trip CVAT thật không mất / đổi lớp + mức | chạy 1 lần, ghi kết quả vào ALN-043 | P0 — **ĐẠT 2026-11-01** (7 / 7 lớp, phiên bản + hash khớp, box trống mức bị chặn; ALN-043, `runs/ALN-043/t8/ket_qua.json`) |
+| T9 | Bảng mẫu §3.5 đã sinh (51 ô, có ngữ cảnh + nguồn) và Andy đã xem | REF-011 + Andy xác nhận | P0 — **ĐẠT (QĐ 81, Andy "Đã xem")** |
+| T10 | Bài kiểm 20 box §3.6 đã làm, lớp lệch đã xem lại | bảng kết quả (chỉ báo, không ngưỡng) | P0 — **ĐẠT (QĐ 81)**: bài kiểm 1 + 2 (11 / 20 lớp) · lớp lệch xử lý bằng luật cặp + card RPT-009 + T01 37 / 41 |
 | T11 | Pilot LineVue §3.7 đủ T11a–d (ALN-044) | biên bản pilot + FID sửa theo | P0 |
 | T12a | `taxonomy_version` + `annotation_policy_version` + hash manifest ghi ở **3 cấp**: metadata CVAT project / task · tệp export · **manifest dữ liệu sau khi đọc export** (v1.1, CONS-022 P0.8) (QĐ 37). Đổi lớp / mức → đổi `taxonomy_version`; đổi luật §3.2 → đổi `annotation_policy_version` | test + round-trip T8 | **P0, trước ALN-031** |
 | T12b | Các số trên ghi trong `RUN_INFO` mọi lượt chạy | test (làm cùng ALN-040 / N7) | P1 |
@@ -190,6 +192,7 @@ Mã người (`nguoi_duyet`, đã có từ v1.1): `khong_chac_lop` · `khong_cha
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.5 | 2026-11-01 | **QĐ 81** (Andy #524 chọn "Đã xem" + "Đồng ý"): sửa chữ, không đổi 7 lớp / 16 mức / luật A–D — §3.2 dòng trỏ card RPT-009 §5.1 + REF-015 · §4 **T8 ĐẠT** (#523) · **T9 ĐẠT** · **T10 ĐẠT**. Còn T11 (ALN-044) → chưa DONE. [Nguồn](../records/source/20261101_andy_aln_qd81_t9_t10_ap_n1.md) |
 | v1.4 | 2026-11-01 | **APPROVED — QĐ 64** (Andy #405): v1.3 + 4 sửa đã thống nhất ở ALN-CONS-030 / QĐ 63 mục 4b — P0.1 §3 phạm vi = hợp đồng taxonomy, phụ thuộc FID-014 + REF-014 · P0.3 mã `thieu_thong_tin` (13 mã) · P0.4 D1b luật (5) · P1 D1b luật (6) `de_xuat_may` · canary (g)–(i) · Phụ lục V13.2. P0.2 (ma trận 21 cặp) → ALN-126 |
 | v1.3 DRAFT | 2026-11-01 | CONS-028 F17 + FID-014 v1.1 (QĐ 60 câu 3, QĐ 61; Andy #390 "việc tiếp theo là FID-007 v1.3"): **D1b** 4 loại bất định + 3 trường + 12 mã (5 cũ + 7 mới) · canary (a)–(f) · câu 7. Phần đã duyệt v1.2 giữ nguyên; v1.2 vẫn hiệu lực tới khi v1.3 được duyệt |
 | v1.3 · tự đủ | 2026-11-01 | Andy #393 "file này gửi gpt cross check?": thêm **Phụ lục V13** (bối cảnh F17 · nghĩa 8 mã máy + 5 mã người · 6 câu hỏi kiểm) để gửi GPT riêng tệp này. Nội dung D1b không đổi |

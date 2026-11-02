@@ -60,6 +60,9 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261101_andy_aln_qd76_duyet_fid014_v13.md | chat phiên ALN 2026-11-01, Andy "ok" duyệt FID-014 v1.3 — QĐ 76 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd77_t12_fid014_done.md | chat phiên ALN 2026-11-01, Andy "ct12 ok commit và end" — QĐ 77 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_ca_kho_cap1_bent_spaced_nhan_xet.md | chat phiên ALN 2026-11-01, Andy nhận xét cặp 1 trang ca khó + ảnh đánh dấu (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd82_duyet_ref015.md | chat phiên ALN 2026-11-01 (phiên 11, #525), Andy "duyệt ALN-131: duyệt REF-015" — QĐ 82 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261102_andy_aln_quan_sat_linevue_khac_hydro.md | chat phiên ALN 2026-11-02 (phiên 11, #538), Andy quan sát dây LineVue khác Hydro sau vẽ pilot T11 vòng 1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261101_andy_aln_qd81_t9_t10_ap_n1.md | chat phiên ALN 2026-11-01 (phiên 11, #524), Andy chọn T9 "Đã xem" + T10 / áp N1 "Đồng ý" — QĐ 81 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd80_n1_tran_11usd.md | chat phiên ALN 2026-11-01 (phiên 11, #508), Andy "ok 11usd" — trần lượt chính thức N1 — QĐ 80 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd79_n1_model_thu_kho.md | chat phiên ALN 2026-11-01 (phiên 11, #502–#503), Andy chỉ khoá OpenAI ở LVL `docs/.env` + "ok" model `gpt-6.1-sol` + code + thử khô N1 — QĐ 79 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd78_chot_tieu_chi_n1.md | chat phiên ALN 2026-11-01 (phiên 11, #499), Andy chọn 4 khuyến nghị chốt tiêu chí N1 — QĐ 78 (viết tại dự án, không chép) | — | — |

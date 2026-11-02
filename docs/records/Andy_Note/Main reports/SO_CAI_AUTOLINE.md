@@ -30,14 +30,14 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 | Mã | Nội dung | Trạng thái | Ai | Truy ở đâu | Ghi chú |
 |---|---|---|---|---|---|
-| ALN-041 | Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ) | Waiting Andy | Claude → Andy | FID-007 | FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm bài kiểm 20 box, chấm cham_bai_kiem.py đúng lớp 11 / 20, đúng mức 4 / 11; bài kiểm 2 (sau bảng hướng dẫn) đúng lớp 11 / 20, đúng mức 8 / 11 (chỉ báo, không đạt / trượt); còn xem |
+| ALN-041 | Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ) | Waiting Andy | Claude → Andy | FID-007 | QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiểm 1 + 2, luật cặp + card RPT-009 + T01); còn T11 (ALN-044) → FID-007 DONE. Trước: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm b |
 | ALN-044 | Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro | To Do | Andy (vẽ) + Claude (rà) | FID-007 §3.5–3.7 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F18, F20: không vẽ tay; số bài kiểm Hydro báo cạnh, không suy cho LineVue |
-| ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | In Progress | Claude | QĐ 2 / 7 / 9 | D1b xong 2026-11-01 (phiên 11, #497, FID-007 v1.4): classes.py UNCERTAINTY 4 loại × 14 mã đóng (5 người + 6 máy + 1 chưa có luật + 2 ngoài phạm vi) · uncertainty_source bắt buộc · target_anh giữ mã vùng loại trừ (luật 5) |
+| ALN-043 | Code bộ lớp FID-007 — hydro7_manifest.yaml + classes.py + test (T1–T7, T12a; T8 round-trip CVAT sau) | In Progress | Claude | QĐ 2 / 7 / 9 | T8 ĐẠT 2026-11-01 (phiên 11, #523): CVAT project 9 / task 48 — cấu hình nhãn đọc lại khớp manifest, phiên bản ALN-HYDRO-7 1.0.0 / policy 1.1.0 / manifest bead6ff3… khớp, 7 / 7 lớp có box chắc, box __chua_chon__ bị chặn đ |
 | ALN-055 | FID-014 v0.2 khai báo lớp G5 — 12 trường thuộc tính, luật, 7 luật cặp, từ điển, JSON Schema (CONS-028 F07–F14) | Done | Claude → Andy | SRS-CS-001, SRS-CS-004, QĐ 19 | ALN-CONS-028 v1.1 FINAL (QĐ 59); bản nháp nội dung ở CONS-026 §4.18.6 |
-| ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | Done | Claude | FID-014 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
+| ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | Done | Claude | FID-014 | XONG phiên 10 (QĐ 77, FID-014 v1.3 DONE; commit 56f9eae + 59afbf7) — backlog ghi Done muộn ở phiên 11 (#513). ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
 | ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | Done | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả) | XONG phiên 10 (QĐ 70–75): EXP-016 DONE ĐẠT · T01 (Andy) + T03 (Claude áp) · RPT-009 v1.2 APPROVED — H-01, H-03 v2, H-04 AUTOLINE_OPERATIONAL; deposit ↔ welded UNRESOLVED (H-02 v3, H-05 HYPOTHESIS) |
 | ALN-127 | FID-014 v1.2 — engine tách thieu_thong_tin (khớp FID-007 v1.4) · YAML 5 nhãn nguồn (REF-014) · dòng UNRESOLVED không dùng làm luật | Done | Claude → Andy duyệt | FID-014 · FID-007 v1.4 · REF-014 | QĐ 63, QĐ 64; Andy #407 thứ tự ① |
-| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | In Progress | Claude | CONS-028 F29 · ALN-EXP-017 (README N1) | Phiên 11 (#503, QĐ 79): README v1.0 APPROVED cho code + thử khô · model gpt-6.1-sol · n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán 2,84 M token vào + 0,25 M ra · chờ Andy trần USD → phần chấm + lượt chính. (#499) RE |
+| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | Done | Claude | CONS-028 F29 · ALN-EXP-017 (README N1) | Phiên 11 (#516): N1 DONE — FAIL: M1 0,579 · M2 0,252 · Δ −0,327 [−0,394; −0,260] · phủ M2 50,8 % · ~8,07 USD → F07: G5 ra khỏi phân lớp chính, M1 gọi tên (chờ Andy áp FID-014). Phiên 11 (#503, QĐ 79): README v1.0 APPROVE |
 | ALN-123 | FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17) | Done | Claude; Andy duyệt | CONS-028 F17 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H · xong ở v1.4 APPROVED (QĐ 64) = hợp đồng taxonomy + 4 sửa CONS-030 |
 | ALN-036 | Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003) | In Progress | Claude | FID-003 v1.2 APPROVED (QĐ 41, 48) | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 ĐỢT 0 — việc đầu tiên: code FID-003 phần Hydro (che thước, tô nền, cỡ sợi, ánh xạ toạ độ crop ↔ gốc), test đỏ trước |
 | ALN-082 | FID-011 model nền Hydro — nguồn nháp Stage 0 ngay (QĐ 57) + model thích nghi khách + retrain theo F32 | To Do | Claude | FID-011 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F03, F04, F32; viết FID → Andy duyệt |
@@ -92,6 +92,9 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-28](#sc-20261101-28) | **QĐ 82** duyệt REF-015 chuẩn 7 lớp có hình — cổng bước 2 còn T11 pilot |
+| 01/11 | [SC-20261101-27](#sc-20261101-27) | **QĐ 81** FID-007 v1.5 T8 / T9 / T10 đạt · FID-014 v1.4 DONE: M1 gọi tên chính, G5 thành khám phá — cổng bước 2 còn REF-015 + T11 |
+| 01/11 | [SC-20261101-26](#sc-20261101-26) | **EXP-017 N1 DONE — FAIL**: GPT chọn lớp thẳng (M1 0,58) hơn thuộc tính + luật G5 (M2 0,25); Δ −0,33 [−0,39; −0,26] → bỏ G5 khỏi phân lớp chính · ~8,07 USD |
 | 01/11 | [SC-20261101-25](#sc-20261101-25) | **QĐ 80** trần 11 USD → N1 chạy chính thức 1.416 lượt `gpt-6.1-sol` (đang chạy) |
 | 01/11 | [SC-20261101-24](#sc-20261101-24) | **QĐ 79** N1 dùng `gpt-6.1-sol` · code + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra — chờ trần USD |
 | 01/11 | [SC-20261101-23](#sc-20261101-23) | **QĐ 78** chốt tiêu chí N1 trước khi chạy (δ 0,10 · độ phủ ≥ 60 % · 236 đơn vị) · ALN-043 D1b code xong |
@@ -119,6 +122,62 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-28"></a>
+### SC-20261101-28 — QĐ 82: duyệt ALN-REF-015 chuẩn 7 lớp có hình (phiên 11)
+Hình: [figs/SC-20261101-28_REF015_DUYET/](figs/SC-20261101-28_REF015_DUYET/)
+**Làm gì**
+- Andy #525 "duyệt ALN-131: duyệt REF-015" → **QĐ 82**: [ALN-REF-015 v1.0](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) APPROVED, nội dung không đổi; ALN-131 Done. [Nguồn](../../source/20261101_andy_aln_qd82_duyet_ref015.md)
+
+**Nổi bật**
+1. Người kiểm ở pilot T11 có chuẩn 7 lớp có hình đã duyệt (S1 + Figure 1 Hydro + luật H-01…H-04 + ảnh box chuyên gia), dùng cùng card RPT-009 (V0).
+2. Cổng bước 2: **8 / 9** — chỉ còn T11 pilot LineVue (ALN-044).
+
+**Chờ Andy:** "ok T11" để Claude dựng pilot.
+
+**Hình**
+
+![Cổng bước 2](figs/SC-20261101-28_REF015_DUYET/cong_buoc2.png)
+
+> **Hình — Cổng bước 2 sau QĐ 82** (V0). **Cách đọc:** chấm xanh = xong; còn 1 vòng xám = T11 pilot.
+
+<a id="sc-20261101-27"></a>
+### SC-20261101-27 — QĐ 81: FID-007 v1.5 (T8 / T9 / T10 đạt) · FID-014 v1.4 — M1 là cách gọi tên chính (phiên 11)
+Hình: [figs/SC-20261101-27_BUOC2_CONG/](figs/SC-20261101-27_BUOC2_CONG/)
+**Làm gì**
+- **T8 ĐẠT** (#523): CVAT project thử — 7 / 7 lớp, phiên bản + hash manifest khớp, box trống mức bị chặn; project đã xoá (QĐ 55). ALN-056, ALN-130 Done (`.gitattributes` 9 / 9 tệp khoá khớp sha).
+- Andy #524 chọn T9 "Đã xem", T10 + áp N1 "Đồng ý" → **QĐ 81**: [FID-007 v1.5](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) (T8–T10 đạt, §3.2 trỏ card RPT-009 + REF-015) · [FID-014 v1.4](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) DONE: M1 gọi tên chính, G5 khám phá. [Nguồn](../../source/20261101_andy_aln_qd81_t9_t10_ap_n1.md)
+
+**Nổi bật**
+1. Cổng bước 2: **7 / 9 mục xong**; còn ALN-131 (Andy duyệt REF-015) + T11 pilot LineVue (ALN-044, dùng M1) (V0).
+2. Quyết định G5 theo đúng luật đăng ký trước — không giữ vì đã đầu tư; code G5 giữ cho nghiên cứu, không xoá.
+
+**Chờ Andy:** duyệt REF-015 · cho Claude dựng T11 pilot (chọn 20–30 ảnh LineVue không gold + GPT M1, hỏi trần USD).
+
+**Hình**
+
+![Cổng bước 2](figs/SC-20261101-27_BUOC2_CONG/cong_buoc2.png)
+
+> **Hình — Cổng bước 2 · Define class sau QĐ 81** (V0). **Cách đọc:** chấm xanh = xong, vòng xám = còn; 2 mục còn lại đều cần giờ của Andy.
+
+<a id="sc-20261101-26"></a>
+### SC-20261101-26 — EXP-017 N1 DONE — FAIL: GPT chọn lớp thẳng tốt hơn rõ so với thuộc tính + luật G5 (phiên 11)
+Hình: [figs/SC-20261101-26_N1_FAIL/](figs/SC-20261101-26_N1_FAIL/)
+**Làm gì**
+- Lượt chính thức [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) (`run_exp` COMPLETED): 1.416 / 1.416 lượt `gpt-6.1-sol`, 0 lỗi; 236 vết Hydro × 3 lượt × 2 nhánh. Chấm theo tiêu chí khoá trước (QĐ 78) — [kết quả](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/ket_qua.json).
+
+**Nổi bật**
+1. **M1 (GPT chọn 1 trong 7) macro 0,579 · M2 (12 thuộc tính + luật) 0,252 · Δ −0,327, KTC [−0,394; −0,260] → FAIL** (V0). Độ phủ M2 51 % < 60 %.
+2. M2 gọi 0 / 39 deposit, 0 / 17 welded, 0 / 15 bent — luật deposit ↔ welded `UNRESOLVED` + thiếu thông tin; khi M2 có gọi tên thì đúng 0,675 ≈ M1 0,661 → `uncertain` không lọc ra phần chắc hơn (V0).
+3. Thiên lệch tiếp xúc không đổi kết luận (nhóm đã xem / không xem: M2 0,251 / 0,253). Chi phí ≈ 8,07 USD (giá V2), 0,034 USD / vết.
+
+**Chờ Andy:** áp quyết định F07 — G5 (thuộc tính → lớp) ra khỏi phân lớp chính, **M1 là cách gọi tên ứng viên**; sửa FID-014 + T11 pilot dùng M1.
+
+**Hình**
+
+![N1 theo lớp](figs/SC-20261101-26_N1_FAIL/n1_theo_lop.png)
+
+> **Hình — Tỉ lệ gọi đúng lớp chuyên gia, theo lớp** (V0, 236 vết Hydro). **Cách đọc:** xanh = GPT chọn lớp thẳng, cam = thuộc tính + luật; cam thấp hơn ở 6 / 7 lớp (chỉ crushed cao hơn), 3 lớp cam = 0 % → bỏ luật thuộc tính khỏi phân lớp chính.
 
 <a id="sc-20261101-25"></a>
 ### SC-20261101-25 — QĐ 80: trần 11 USD — N1 bắt đầu lượt chính thức (phiên 11)

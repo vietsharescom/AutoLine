@@ -1,0 +1,259 @@
+{
+ "so_don_vi": 236,
+ "chinh": {
+  "macro_m1": 0.5788259048013896,
+  "macro_m2": 0.25169770252269325,
+  "delta": {
+   "delta": -0.3271282022786964,
+   "low": -0.3939830934420059,
+   "high": -0.25963702753275864,
+   "n_cum": 114,
+   "n_lan": 2000,
+   "seed": 20261106,
+   "lan_thieu_lop": 0
+  },
+  "phu_m1": 0.9872881355932204,
+  "phu_m2": 0.5084745762711864,
+  "ket_luan": "FAIL",
+  "delta_min": 0.1,
+  "phu_min": 0.6
+ },
+ "kham_pha": {
+  "macro_m0": 0.14285714285714285,
+  "m0_theo_fold": {
+   "0": "spaced strand",
+   "1": "spaced strand",
+   "2": "spaced strand",
+   "3": "spaced strand",
+   "4": "spaced strand"
+  }
+ },
+ "bao_them": {
+  "dung_tren_phan_goi_ten": {
+   "m1": 0.6609442060085837,
+   "m2": 0.675
+  },
+  "theo_lop": {
+   "bent strand": {
+    "n": 15,
+    "m1": 2,
+    "m2": 0
+   },
+   "broken strand": {
+    "n": 31,
+    "m1": 18,
+    "m2": 12
+   },
+   "crushed": {
+    "n": 29,
+    "m1": 10,
+    "m2": 17
+   },
+   "deposit": {
+    "n": 39,
+    "m1": 23,
+    "m2": 0
+   },
+   "long scratch": {
+    "n": 24,
+    "m1": 22,
+    "m2": 5
+   },
+   "spaced strand": {
+    "n": 81,
+    "m1": 68,
+    "m2": 47
+   },
+   "welded strand": {
+    "n": 17,
+    "m1": 11,
+    "m2": 0
+   }
+  },
+  "ma_tran_m1": {
+   "spaced strand": {
+    "spaced strand": 68,
+    "broken strand": 4,
+    "long scratch": 4,
+    "bent strand": 2,
+    "uncertain": 1,
+    "welded strand": 1,
+    "crushed": 1
+   },
+   "welded strand": {
+    "welded strand": 11,
+    "deposit": 2,
+    "broken strand": 2,
+    "crushed": 2
+   },
+   "broken strand": {
+    "crushed": 2,
+    "broken strand": 18,
+    "long scratch": 1,
+    "bent strand": 7,
+    "deposit": 1,
+    "uncertain": 1,
+    "spaced strand": 1
+   },
+   "crushed": {
+    "crushed": 10,
+    "broken strand": 5,
+    "long scratch": 8,
+    "deposit": 3,
+    "bent strand": 2,
+    "welded strand": 1
+   },
+   "deposit": {
+    "deposit": 23,
+    "welded strand": 2,
+    "crushed": 5,
+    "long scratch": 5,
+    "spaced strand": 1,
+    "broken strand": 3
+   },
+   "long scratch": {
+    "long scratch": 22,
+    "deposit": 1,
+    "crushed": 1
+   },
+   "bent strand": {
+    "bent strand": 2,
+    "broken strand": 4,
+    "spaced strand": 6,
+    "long scratch": 1,
+    "crushed": 1,
+    "uncertain": 1
+   }
+  },
+  "ma_tran_m2": {
+   "spaced strand": {
+    "spaced strand": 47,
+    "uncertain": 27,
+    "broken strand": 1,
+    "long scratch": 3,
+    "crushed": 1,
+    "bent strand": 2
+   },
+   "welded strand": {
+    "uncertain": 14,
+    "crushed": 2,
+    "broken strand": 1
+   },
+   "broken strand": {
+    "uncertain": 11,
+    "broken strand": 12,
+    "crushed": 3,
+    "bent strand": 3,
+    "long scratch": 1,
+    "spaced strand": 1
+   },
+   "crushed": {
+    "crushed": 17,
+    "uncertain": 8,
+    "broken strand": 3,
+    "long scratch": 1
+   },
+   "deposit": {
+    "uncertain": 30,
+    "crushed": 5,
+    "long scratch": 4
+   },
+   "long scratch": {
+    "long scratch": 5,
+    "uncertain": 18,
+    "crushed": 1
+   },
+   "bent strand": {
+    "uncertain": 8,
+    "spaced strand": 4,
+    "long scratch": 1,
+    "crushed": 1,
+    "broken strand": 1
+   }
+  },
+  "status_m1": {
+   "suggested": 233,
+   "uncertain": 3
+  },
+  "status_m2": {
+   "suggested": 120,
+   "uncertain": 112,
+   "out_of_scope": 4
+  },
+  "ly_do_m2": {
+   "thieu_thong_tin": 57,
+   "phieu_lech": 26,
+   "luat_cap_chua_co": 13,
+   "ngoai_7_lop": 4,
+   "khong_dau_hieu": 16
+  },
+  "nhat_quan_m1_3_3": 0.8728813559322034,
+  "m2_lech_toi_da": {
+   "2": 45,
+   "1": 62,
+   "0": 103,
+   "3": 15,
+   "4": 8,
+   "5": 2,
+   "6": 1
+  },
+  "theo_cap": {
+   "1": {
+    "n": 96,
+    "macro_m1": 0.6683673469387755,
+    "macro_m2": 0.2602040816326531,
+    "phu_m1": 1.0,
+    "phu_m2": 0.5520833333333334
+   },
+   "2": {
+    "n": 77,
+    "macro_m1": 0.6052360338074624,
+    "macro_m2": 0.28385899814471244,
+    "phu_m1": 0.974025974025974,
+    "phu_m2": 0.45454545454545453
+   },
+   "3": {
+    "n": 63,
+    "macro_m1": 0.488997113997114,
+    "macro_m2": 0.2638888888888889,
+    "phu_m1": 0.9841269841269841,
+    "phu_m2": 0.5079365079365079
+   }
+  },
+  "khong_xem_khi_dat_luat": {
+   "n": 141,
+   "macro_m1": 0.5765795206971678,
+   "macro_m2": 0.2534391534391534,
+   "phu_m1": 0.9929078014184397,
+   "phu_m2": 0.5177304964539007
+  },
+  "da_xem_khi_dat_luat": {
+   "n": 95,
+   "macro_m1": 0.597694633408919,
+   "macro_m2": 0.2507558578987151,
+   "phu_m1": 0.9789473684210527,
+   "phu_m2": 0.49473684210526314
+  },
+  "so_phu_da_nhan": {
+   "m1": 0.584116910092395,
+   "m2": 0.25346137095302834
+  },
+  "co_edge_cut": 5,
+  "co_da_nhan": 14
+ },
+ "chi_phi": {
+  "luot_goi": 1416,
+  "tok_vao": 2834094,
+  "tok_ra": 240658,
+  "tok_vao_tb": 2001.4788135593221,
+  "tok_ra_tb": 169.95621468926555,
+  "usd": 8.074767999999999,
+  "usd_moi_anh": 0.03572906194690265,
+  "usd_moi_vet": 0.034215118644067795,
+  "crop_moi_anh": 1.0442477876106195,
+  "gia": "V2 bên thứ ba, chưa xác nhận"
+ },
+ "luot_loi_con_lai": 0,
+ "goi_ten_jsonl_sha256": "eef800b28e6eb3db68c8a3bc43d56b2c7528f23c5e728ed8fc668dbb0ee775e8",
+ "config_sha256": "7776b56c57af6723b41dfd29960b6a08a747e0774bdd6db0457a799f5ee43dfe"
+}

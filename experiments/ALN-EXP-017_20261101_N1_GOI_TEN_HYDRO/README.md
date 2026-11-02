@@ -1,5 +1,5 @@
 # ALN-EXP-017 — N1: gọi tên lớp trên box chuyên gia Hydro — so sánh chính M2 (thuộc tính + luật G5) vs M1 (GPT chọn thẳng)
-ID: ALN-EXP-017 | Version: v1.1 | Status: APPROVED | Date: 2026-11-01
+ID: ALN-EXP-017 | Version: v1.2 | Status: DONE | Date: 2026-11-01
 Truy vết: SRS-CS-001, SRS-S1-005 · CONS-028 F07, F08, F09, F13, F14, F28, F29 (QĐ 59) · FID-014 v1.3 DONE (QĐ 77) · FID-007 v1.4 D1b · FID-000 §3.9–§3.10 | Bước pipeline: 2 · J01 (cổng bước 2: "N1 xong")
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py ALN-EXP-017 -- python experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/n1.py --chinh-thuc` · thử khô: `python …/n1.py --thu-kho` | Phần nặng: `runs/ALN-EXP-017/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) · Backlog **ALN-119** | Train gộp nguồn? **KHÔNG** (không train; GPT chỉ đọc ảnh Hydro công khai — QĐ 3 / 8, CLAUDE.md điều 3) | Chỉ số chính: top-1 macro theo lớp (F29), không phải chỉ số E10 phát hiện
@@ -87,8 +87,45 @@ Trả lời **một câu đăng ký trước** (F29): trên cùng vùng Hydro c�
 - **Dự toán lượt chính** (708 lượt / nhánh): M1 ≈ 1,15 triệu token vào + 0,07 triệu ra · M2 ≈ 1,69 triệu vào + 0,19 triệu ra → **tổng ≈ 2,84 triệu token vào + 0,25 triệu token ra** (V3: ngoại suy từ 5 đơn vị). USD = token × đơn giá `gpt-6.1-sol` — hồ sơ chưa có đơn giá → Andy đặt trần.
 - Kiểm: 0 dòng chứa khoá trong `runs/ALN-EXP-017/dry/`; `runs/` ngoài git.
 
-## 5. Kết luận
-*(chưa chạy)*
+### 4.1 Lượt chính thức (2026-11-01, `run_exp` lượt `run-20261102t020746z-18f035`, COMPLETED — V0 [`ket_qua.json`](ket_qua.json))
+1.416 / 1.416 lượt gọi, **0 lỗi còn lại**, model trả `gpt-6.1-sol` · `goi_ten.jsonl` sha256 `eef800b28e6e…` (đủ trong `ket_qua.json`) · `config.yaml` sha256 `7776b56c57af…` (= bản commit `4a8eadd`). Sổ lượt nhìn: Claude đọc 1 lần, mục đích `cham` (mỗi fold đã nhìn 5 lần).
+
+**So sánh chính (QĐ 78):**
+| | M1 (GPT chọn lớp) | M2 (12 thuộc tính + g5) |
+|---|---|---|
+| top-1 macro (`uncertain` = sai) | **0,579** | **0,252** |
+| độ phủ (% gọi được tên) | 98,7 % | **50,8 %** (< 60 %) |
+| độ đúng trên phần gọi được tên | 0,661 | 0,675 |
+- **Δ = M2 − M1 = −0,327, KTC 95 % [−0,394; −0,260]** (bootstrap 2.000 lần theo 114 cụm, seed 20261106; 0 lần thiếu lớp).
+
+**Theo lớp** (đúng / n; lớp < 30 nhóm → chưa đủ kết luận theo lớp, QĐ 11):
+| Lớp | n | M1 | M2 |
+|---|---|---|---|
+| spaced strand | 81 | 68 | 47 |
+| deposit | 39 | 23 | **0** |
+| broken strand | 31 | 18 | 12 |
+| crushed | 29 | 10 | 17 |
+| long scratch | 24 | 22 | 5 |
+| welded strand | 17 | 11 | **0** |
+| bent strand | 15 | 2 | **0** |
+
+**Báo thêm:**
+- M2 không gọi tên 116 / 236 đơn vị: `thieu_thong_tin` 57 · `phieu_lech` 26 · `khong_dau_hieu` 16 · `luat_cap_chua_co` 13 · `ngoai_7_lop` 4.
+- Nhất quán 3 lượt: M1 3 / 3 cùng nhãn 87 %; M2 lệch tối đa giữa 2 lượt 0 trường ở 103 đơn vị, ≥ 3 trường ở 26.
+- Mốc M0 (luôn đoán spaced): macro 0,143.
+- Tách tiếp xúc: không xem khi đặt luật (141) M1 0,577 / M2 0,253 · đã xem (95) M1 0,598 / M2 0,251 → thiên lệch tiếp xúc không đổi kết luận.
+- Theo cáp: M1 0,668 / 0,605 / 0,489 · M2 0,260 / 0,284 / 0,264 (cáp 1 / 2 / 3).
+- Số phụ `da_nhan` (14 đơn vị box chồng): M1 0,584 · M2 0,253. `edge_cut`: 5 đơn vị.
+- **Chi phí thật:** 2.834.094 token vào + 240.658 ra (trung bình 2.001 + 170 / lượt) ≈ **8,07 USD** theo giá V2 (chưa xác nhận) · 0,036 USD / ảnh · 0,034 USD / vết · 1,04 crop / ảnh (226 ảnh).
+- M3a / M3b **chưa tính**: cần hàm dựng từ điển từ `free_text` phần train fold (FID-014 §3.7) — chưa code; không ảnh hưởng kết luận chính (M3 = M2 + từ điển, chỉ có thể thêm `uncertain`). Ghi là sai lệch so kế hoạch §2.2.
+
+## 5. Kết luận: **KHÔNG ĐẠT — FAIL** (bảng F07 §2.3 — cận trên KTC Δ = −0,260 ≤ 0)
+**KHÔNG ĐẠT (FAIL)** — so sánh chính đăng ký trước (QĐ 78): M2 không hơn M1; cả KTC của Δ nằm dưới 0.
+- **M2 (thuộc tính + luật G5) kém M1 (GPT chọn thẳng) rõ ràng trên Hydro:** Δ −0,33, cả khoảng tin cậy < 0; độ phủ M2 51 % cũng dưới mức 60 %.
+- **Quyết định theo F07 (đăng ký trước, CONS-028 §2.10):** **hạ cấp / bỏ luật thuộc tính → lớp khỏi phân lớp chính.** Gọi tên ứng viên dùng **M1** (người chọn lớp cuối — SRS-S1-005). Không giữ G5 vì đã đầu tư.
+- **3 thành phần (F07):** (1) trích 12 thuộc tính — chỉ giữ khi chứng minh giá trị độc lập (chưa có); (2) luật thuộc tính → 7 lớp — **bỏ khỏi phân lớp chính**; (3) cơ chế `uncertain` — M2 khi gọi tên đúng 0,675 ≈ M1 0,661, tức `uncertain` của M2 **không** lọc ra phần chắc hơn → chưa thấy ích lợi.
+- **Phạm vi:** chỉ trên box chuyên gia Hydro (F07: không suy cho LineVue).
+- Việc kéo theo (Andy quyết): sửa FID-014 (vai trò G5 → khám phá; M1 là cách gọi tên chính) · T11 pilot (ALN-044) dùng M1.
 
 ## 6. Câu hỏi cho Andy — chốt trước khi APPROVED (khuyến nghị in đậm)
 1. **δ — mức cải thiện thực tế tối thiểu** của Δ top-1 macro (M2 − M1). Căn cứ duy nhất có: FID-000 §3.9 dự kiến KTC Hydro theo lớp ± 0,10–0,21 → δ nhỏ hơn ~0,05 gần như chắc ra INCONCLUSIVE. **Khuyến nghị: 0,10 (10 điểm %)** — M2 thêm một tầng (12 thuộc tính + luật) phải đáng công giữ; GPT không đưa số (§2.10: "không tự đặt khi chưa có cơ sở").
@@ -108,5 +145,6 @@ Trả lời **một câu đăng ký trước** (F29): trên cùng vùng Hydro c�
 |---|---|---|
 | v0.1 | 2026-11-01 | Kế hoạch (Andy #499 "ALN-119 (viết README N1)"): đơn vị + mẫu V0 · nhánh F29 · chỉ số + bảng quyết định F07 nguyên văn · dự toán · 6 câu chốt trước |
 | v0.2 | 2026-11-01 | **QĐ 78** chốt câu 1–5 (δ 0,10 · c_min 60 % · 236 đơn vị · M1 3 lượt · không khám phá tốn tiền) · sửa chữ §2.1: "đã / không xem **khi đặt luật**" (cột không xem vẫn gồm 38 nhóm T01 xem sau). Câu 6 chờ → vẫn DRAFT |
+| v1.2 | 2026-11-01 | **DONE — FAIL**: lượt chính thức 1.416 / 1.416 (0 lỗi, ~8,07 USD V2) · M1 0,579 · M2 0,252 · Δ −0,327 [−0,394; −0,260] · phủ M2 50,8 % · §4.1 + §5; M3a / M3b chưa tính (sai lệch kế hoạch, ghi §4.1) |
 | v1.1 | 2026-11-01 | **APPROVED chạy chính thức — QĐ 80** (Andy #508 "ok 11usd"): giá V2 $2 / $10 · trần 11 USD · phần chấm `cham()` + 5 test đỏ trước (27 test) · thử phần chấm trên kết quả giả (236 đơn vị, 114 cụm) · số phụ T9 không thêm |
 | v1.0 | 2026-11-01 | **APPROVED — QĐ 79** (Andy #502 khoá ở LVL `docs/.env`, #503 "ok" `gpt-6.1-sol` + code + thử khô) cho code + thử khô; lượt chính thức chờ trần USD · config + n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra |

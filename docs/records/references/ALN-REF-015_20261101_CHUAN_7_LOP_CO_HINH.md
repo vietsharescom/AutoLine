@@ -1,5 +1,5 @@
 # ALN-REF-015 — Chuẩn 7 lớp có hình (tổng hợp Hydro + GPT + luật AutoLine đã kiểm)
-ID: ALN-REF-015 | Version: v1.0 | Status: DRAFT | Date: 2026-11-01
+ID: ALN-REF-015 | Version: v1.0 | Status: APPROVED | Date: 2026-11-01
 Nguồn: (1) bài báo Hydro CableInspect-AD, arXiv 2409.20353 — Table S1 tr. 16, Figure 1 tr. 2, tr. 4 / 31 ([ALN-REF-007](ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md); bản Andy tải lại `references/Documents/2409.20353v1.pdf` cùng sha `43898a1e…`) · (2) ảnh chụp bài báo `references/Documents/hydro/` · (3) GPT: `Andy_Note/GPT.md` (3 bản chép trong [`ca_kho_andy/`](../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/ca_kho_andy/)) + `references/Documents/GPT 7 CLASSES/` · (4) luật AutoLine đã kiểm: [ALN-RPT-009 v1.2](../reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md) (QĐ 70–75) | Độ tin cậy: S1 + Figure 1 = **V1**; luật AutoLine = **V0** (bài kiểm mù); GPT = **V3** (diễn giải)
 Dự án: AutoLine (project_id: autoline) | Andy #490: "hình ảnh và quy định trong file của hydro và cả của gpt là quá rõ … tổng hợp bản chuẩn có hình ảnh. và đi tiếp code"
 
@@ -84,4 +84,5 @@ Dự án: AutoLine (project_id: autoline) | Andy #490: "hình ảnh và quy đ�
 ## 6. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 | 2026-11-01 | **APPROVED — QĐ 82** (Andy #525 "duyệt ALN-131: duyệt REF-015"); nội dung không đổi. [Nguồn](../source/20261101_andy_aln_qd82_duyet_ref015.md) |
 | v1.0 | 2026-11-01 | Tạo theo Andy #490: tổng hợp S1 + Figure 1 Hydro + định nghĩa GPT + luật H-01…H-04 + 12 ảnh box chuyên gia (6 lớp; welded chỉ Figure 1). DRAFT — chờ Andy duyệt; nội dung luật = RPT-009 v1.2 (không thêm luật mới) |

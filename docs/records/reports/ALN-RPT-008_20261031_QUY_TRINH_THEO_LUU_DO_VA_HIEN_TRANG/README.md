@@ -94,7 +94,10 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|
 | ALN-043 | `classes.py` D1b: 4 loại × 14 mã đóng, `uncertainty_source`, `target_anh`, `de_xuat_may` / `chot_nguoi` | FID-007 v1.4 (QĐ 64) · Andy #497 | [classes.py](../../../../src/autoline/classes.py) · `tests/test_classes.py` · `5f2e45c` | code xong; còn T8 CVAT thật (Andy), T10 / T11 (ALN-044) |
-| ALN-119 | README N1 = ALN-EXP-017: M2 vs M1 trên 236 đơn vị Hydro, bảng F07 nguyên văn · code `n1.py` + 22 test · thử khô 10 / 10 | CONS-028 F29 · Andy #499, #502, #503 · **QĐ 78, 79** | [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) | v1.0 APPROVED (code + thử khô) — chờ trần USD cho lượt chính |
+| ALN-119 | README N1 = ALN-EXP-017: M2 vs M1 trên 236 đơn vị Hydro, bảng F07 nguyên văn · code `n1.py` + 22 test · thử khô 10 / 10 | CONS-028 F29 · Andy #499, #502, #503 · **QĐ 78, 79** | [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) | **DONE — FAIL** (QĐ 80 trần 11 USD; M1 0,579 vs M2 0,252, Δ −0,33 [−0,39; −0,26]) → G5 ra khỏi phân lớp chính, M1 gọi tên — chờ Andy áp vào FID-014 |
+| ALN-130 | `.gitattributes` `-text` 9 tệp khoá sha; 2 đáp án T01 / T03 renormalize theo byte CRLF đã khoá | Andy #513 "ok làm ngay" | [.gitattributes](../../../../.gitattributes) | Done — 9 / 9 khớp |
+| ALN-043 T8 | CVAT project 9 / task 48 — Andy vẽ → `cvat_t8.py kiem` (3 lần) → xoá project | FID-007 §4 T8 · Andy #513 | `scripts/cvat_t8.py` · `runs/ALN-043/t8/` | **ĐẠT** 7 / 7 (#523) |
+| ALN-041 (QĐ 81) | FID-007 v1.5: T9 + T10 đạt · FID-014 v1.4: M1 gọi tên chính, G5 khám phá | Andy #524 | [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [FID-014](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) | còn T11 (ALN-044) + REF-015 (ALN-131) |
 
 ### 6.0 Việc phát sinh — phiên 9 (2026-11-01) — mã · nội dung · vì sao · truy ở đâu · trạng thái
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
