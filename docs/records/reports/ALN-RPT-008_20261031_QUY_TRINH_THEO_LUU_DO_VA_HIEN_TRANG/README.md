@@ -90,6 +90,12 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 11 (2026-11-01)
+| Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
+|---|---|---|---|---|
+| ALN-043 | `classes.py` D1b: 4 loại × 14 mã đóng, `uncertainty_source`, `target_anh`, `de_xuat_may` / `chot_nguoi` | FID-007 v1.4 (QĐ 64) · Andy #497 | [classes.py](../../../../src/autoline/classes.py) · `tests/test_classes.py` · `5f2e45c` | code xong; còn T8 CVAT thật (Andy), T10 / T11 (ALN-044) |
+| ALN-119 | README N1 = ALN-EXP-017: M2 vs M1 trên 236 đơn vị Hydro, bảng F07 nguyên văn · code `n1.py` + 22 test · thử khô 10 / 10 | CONS-028 F29 · Andy #499, #502, #503 · **QĐ 78, 79** | [ALN-EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) | v1.0 APPROVED (code + thử khô) — chờ trần USD cho lượt chính |
+
 ### 6.0 Việc phát sinh — phiên 9 (2026-11-01) — mã · nội dung · vì sao · truy ở đâu · trạng thái
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|

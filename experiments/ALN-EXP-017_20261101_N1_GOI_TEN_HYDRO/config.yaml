@@ -1,0 +1,44 @@
+# ALN-EXP-017 N1 — khoá TRƯỚC khi chạy (README §2, QĐ 78, QĐ 79). Đổi dòng nào sau lượt chính = phiên bản README mới + lý do.
+exp: ALN-EXP-017
+du_lieu:                                  # dùng loader EXP-016 `nap` (cùng nguồn box + tệp chia khoá)
+  raw: data/raw/cableinspect_ad
+  mask: data/derived/cableinspect_ad_nen_v1_xam128
+  split: projects/autoline/split
+chon_don_vi:                              # README §2.1
+  seed: 20261105
+  canh_min_px: 8                          # box < 8 px một cạnh không chọn (như T01)
+  mep_px: 2                               # box cách mép ảnh <= 2 px = sát mép (`edge_cut`, E-03) — đề xuất Claude
+anh:                                      # FID-014 §3.5 (F12): 2 ảnh / lượt — đề xuất kỹ thuật Claude, khoá trước
+  thu_nho_canh_dai_px: 1024               # ảnh 1: ảnh gốc thu nhỏ, khung vẽ NGOÀI box
+  khung_le_px: 4                          # khung cách box 4 px (theo pixel gốc) — không che pixel trong box
+  khung_day_px: 3
+  khung_mau_bgr: [0, 255, 255]            # vàng, như REF-011
+  crop_le_ti_le: 0.5                      # ảnh 2: crop box + lề = 0,5 × cạnh dài box, tối thiểu 32 px
+  crop_le_min_px: 32
+  crop_canh_dai_px: 768                   # phóng / thu crop về cạnh dài 768
+  jpeg_q: 90                              # leak_guard MIME image/jpeg
+api:
+  env_file: D:/LineVue_Label/docs/.env    # Andy #502 — đọc lúc chạy, KHÔNG chép, KHÔNG in, KHÔNG ghi log
+  key_label: API Key
+  model: gpt-6.1-sol                      # QĐ 79 (LVL-EXP-037 config dòng 19)
+  max_completion_tokens: 2000
+  image_detail: high
+  response_format: json_schema            # schema FID-014, strict; giá trị ngoài schema → gọi lại 1 lần → error
+  goi_lai_khi_loi_mang: 3
+  luong: 4
+nhanh:                                    # README §2.2, QĐ 78
+  chinh: [M1, M2]
+  luot: 3
+  m2_che_do: thi_nghiem                   # FID-014 §3.1b: luật HYPOTHESIS dùng; UNRESOLVED không bao giờ
+chi_so:                                   # README §2.3, QĐ 78
+  delta_min: 0.10
+  phu_min: 0.60
+  bootstrap_n: 2000
+  bootstrap_seed: 20261106
+chi_phi:                                  # README §2.4 — QĐ 80 (Andy #508 "ok 11usd")
+  usd_moi_trieu_token_vao: 2.0            # giá V2 bên thứ ba (LVL-EXP-037 README_EN dòng 30), chưa xác nhận — đối chiếu usage OpenAI sau lượt
+  usd_moi_trieu_token_ra: 10.0
+  tran_usd: 11.0
+thu_kho:
+  so_don_vi: 5
+  luot: 1

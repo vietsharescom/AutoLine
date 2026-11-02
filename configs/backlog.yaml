@@ -1206,14 +1206,14 @@ items:
   cha: ALN-005
   ten: 'N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy'
   uu_tien: 2
-  trang_thai: Blocked
+  trang_thai: In Progress
   nguoi: Claude
   blocked_by:
   - ALN-055
   - ALN-056
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10)'
+  ghi_chu: 'Phiên 11 (#503, QĐ 79): README v1.0 APPROVED cho code + thử khô · model gpt-6.1-sol · n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán 2,84 M token vào + 0,25 M ra · chờ Andy trần USD → phần chấm + lượt chính. (#499) README ALN-EXP-017 v0.1 DRAFT — 236 đơn vị (nhóm, lớp) V0, nhánh F29, bảng quyết định F07 nguyên văn, dự toán 1.416 lượt gọi nhánh chính; chờ Andy 6 câu §6 (δ, c_min, mẫu, M1 3 lượt, khám phá, model + API + trần USD) → APPROVED → config + n1.py + test đỏ trước. ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10)'
   dod: 'README N1 DONE'
-  tai_lieu: CONS-028 F29
+  tai_lieu: CONS-028 F29 · ALN-EXP-017 (README N1)
 - key: ALN-120
   loai: Task
   cha: ALN-006

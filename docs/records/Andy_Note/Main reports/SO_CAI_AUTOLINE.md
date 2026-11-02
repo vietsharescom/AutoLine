@@ -37,7 +37,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | ALN-056 | Code khai báo lớp theo FID-014 + sửa 3 chỗ vướng (check_anchors đọc tệp khoá thật · build_request chỗ cho anchor · nguồn anchor_set_version, prompt_version) | Done | Claude | FID-014 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F07–F14: code engine G5 + canary (đỏ trước) |
 | ALN-126 | Chuẩn lớp có bằng chứng (QĐ 63, REF-014): gap analysis 7 lớp × 21 cặp × mức S1 · đo HYDRO_DATA trên 3.864 box chuyên gia · trang ca khó (Andy viết luật) · bài kiểm mù · ghi card nhãn nguồn | Done | Claude (đo, dựng, chấm); Andy (phân xử vận hành, bài kiểm) | ALN-REF-014 · ALN-CONS-030 · ALN-EXP-016 (đo) · ALN-RPT-009 (kết quả) | XONG phiên 10 (QĐ 70–75): EXP-016 DONE ĐẠT · T01 (Andy) + T03 (Claude áp) · RPT-009 v1.2 APPROVED — H-01, H-03 v2, H-04 AUTOLINE_OPERATIONAL; deposit ↔ welded UNRESOLVED (H-02 v3, H-05 HYPOTHESIS) |
 | ALN-127 | FID-014 v1.2 — engine tách thieu_thong_tin (khớp FID-007 v1.4) · YAML 5 nhãn nguồn (REF-014) · dòng UNRESOLVED không dùng làm luật | Done | Claude → Andy duyệt | FID-014 · FID-007 v1.4 · REF-014 | QĐ 63, QĐ 64; Andy #407 thứ tự ① |
-| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | To Do | Claude | CONS-028 F29 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10) |
+| ALN-119 | N1 gọi tên trên box chuyên gia Hydro — so sánh chính M2 vs M1 (CONS-028 F29): README chốt tiêu chí trước + chạy | In Progress | Claude | CONS-028 F29 · ALN-EXP-017 (README N1) | Phiên 11 (#503, QĐ 79): README v1.0 APPROVED cho code + thử khô · model gpt-6.1-sol · n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán 2,84 M token vào + 0,25 M ra · chờ Andy trần USD → phần chấm + lượt chính. (#499) RE |
 | ALN-123 | FID-007 v1.3 — D1 thêm 4 loại bất định (model / người duyệt / chưa có luật chuyên gia / ngoài phạm vi) (CONS-028 F17) | Done | Claude; Andy duyệt | CONS-028 F17 | ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H · xong ở v1.4 APPROVED (QĐ 64) = hợp đồng taxonomy + 4 sửa CONS-030 |
 | ALN-036 | Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003) | In Progress | Claude | FID-003 v1.2 APPROVED (QĐ 41, 48) | ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 ĐỢT 0 — việc đầu tiên: code FID-003 phần Hydro (che thước, tô nền, cỡ sợi, ánh xạ toạ độ crop ↔ gốc), test đỏ trước |
 | ALN-082 | FID-011 model nền Hydro — nguồn nháp Stage 0 ngay (QĐ 57) + model thích nghi khách + retrain theo F32 | To Do | Claude | FID-011 | ALN-CONS-028 v1.1 FINAL (QĐ 59) F03, F04, F32; viết FID → Andy duyệt |
@@ -92,6 +92,9 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 01/11 | [SC-20261101-25](#sc-20261101-25) | **QĐ 80** trần 11 USD → N1 chạy chính thức 1.416 lượt `gpt-6.1-sol` (đang chạy) |
+| 01/11 | [SC-20261101-24](#sc-20261101-24) | **QĐ 79** N1 dùng `gpt-6.1-sol` · code + 22 test · thử khô 10 / 10 hợp lệ, dự toán ≈ 2,84 M token vào + 0,25 M ra — chờ trần USD |
+| 01/11 | [SC-20261101-23](#sc-20261101-23) | **QĐ 78** chốt tiêu chí N1 trước khi chạy (δ 0,10 · độ phủ ≥ 60 % · 236 đơn vị) · ALN-043 D1b code xong |
 | 01/11 | [SC-20261101-22](#sc-20261101-22) | **tổng kết phiên 10**: 58 tin · QĐ 70–77 · EXP-016 DONE · FID-014 DONE · RPT-009 APPROVED · test 746 |
 | 01/11 | [SC-20261101-21](#sc-20261101-21) | **QĐ 77** FID-014 v1.3 DONE — khai báo lớp + engine G5 + prompt / schema có test (50 test) |
 | 01/11 | [SC-20261101-20](#sc-20261101-20) | **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
@@ -116,6 +119,64 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261101-25"></a>
+### SC-20261101-25 — QĐ 80: trần 11 USD — N1 bắt đầu lượt chính thức (phiên 11)
+Hình: [figs/SC-20261101-25_N1_TRAN_11USD/](figs/SC-20261101-25_N1_TRAN_11USD/)
+**Làm gì**
+- Andy #508 "ok 11usd" → **QĐ 80**: giá V2 $2 / $10 mỗi 1 M token (chưa xác nhận), trần 11 USD tính cả lượt đã gọi; [README ALN-EXP-017 v1.1](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) APPROVED chạy chính thức. [Nguồn](../../source/20261101_andy_aln_qd80_n1_tran_11usd.md)
+- Phần chấm `cham()` + 5 test đỏ trước (27 test N1); thử trên kết quả giả: 236 đơn vị, 114 cụm, KTC Δ ngẫu nhiên ≈ ± 0,07.
+- Chạy qua `run_exp.py` (lượt `run-20261102t020746z-18f035`); lúc ghi mục này 97 / 1.416 lượt, 0 lỗi, model trả `gpt-6.1-sol` (V0).
+
+**Nổi bật**
+1. Ước cũ backlog "2–3 USD" thấp ~3 lần — dự kiến thật ≈ 8,2 USD (V3 ngoại suy thử khô).
+2. Số phụ T9 GPT vs đo máy **không** thêm vào đăng ký trước (Andy chưa trả lời — CA-012).
+
+**Chờ Andy:** không — kết quả + kết luận F07 ghi mục sổ cái riêng khi chạy xong.
+
+**Hình**
+
+![Chi phí N1](figs/SC-20261101-25_N1_TRAN_11USD/chi_phi_n1.png)
+
+> **Hình — Chi phí N1: dự kiến so với trần** (V3 dự kiến, giá V2). **Cách đọc:** trần 11 USD cao hơn dự kiến ~35 % để bù lượt gọi lại và dao động token; vượt trần thì code dừng.
+
+<a id="sc-20261101-24"></a>
+### SC-20261101-24 — QĐ 79: N1 có code + thử khô đạt — chỉ còn chờ trần USD để chạy chính thức (phiên 11)
+Hình: [figs/SC-20261101-24_N1_THU_KHO/](figs/SC-20261101-24_N1_THU_KHO/)
+**Làm gì**
+- Andy #502 chỉ khoá OpenAI ở LVL `docs/.env` (đọc lúc chạy, không chép / không in) · #503 "ok" → **QĐ 79**: model `gpt-6.1-sol`, [README ALN-EXP-017 v1.0](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) APPROVED cho code + thử khô. [Nguồn](../../source/20261101_andy_aln_qd79_n1_model_thu_kho.md)
+- `config.yaml` + `n1.py` + 22 test viết đỏ trước (chọn đơn vị, 2 ảnh khung ngoài box, đa số M1, macro `uncertain` = sai, bootstrap cụm ghép cặp, bảng F07, chặn chi phí), phá thử 5 / 5.
+
+**Nổi bật**
+1. Thử khô 5 đơn vị × 2 nhánh: **10 / 10 lượt đúng schema**, 0 lần gọi lại; M2 ≈ 2.380 + 265 token / lượt, M1 ≈ 1.631 + 94 (V0). Không chấm đúng / sai ở thử khô.
+2. Lượt chính 1.416 lượt ≈ **2,84 triệu token vào + 0,25 triệu ra** (V3 ngoại suy); code chặn chạy chính thức khi chưa có đơn giá + trần.
+
+**Chờ Andy:** trần USD (+ đơn giá `gpt-6.1-sol` nếu Andy có) → Claude viết phần chấm + chạy chính thức.
+
+**Hình**
+
+![Token thử khô](figs/SC-20261101-24_N1_THU_KHO/token_thu_kho.png)
+
+> **Hình — Token trung bình mỗi lượt gọi GPT, thử khô N1** (V0, 5 lượt / nhánh). **Cách đọc:** M2 hỏi 12 thuộc tính nên prompt dài hơn và trả lời dài hơn M1 (~1,5 lần token); phần lớn chi phí là token vào (ảnh + prompt).
+
+<a id="sc-20261101-23"></a>
+### SC-20261101-23 — QĐ 78: chốt tiêu chí N1 (gọi tên trên Hydro, M2 vs M1) trước khi chạy · ALN-043 D1b xong (phiên 11)
+Hình: [figs/SC-20261101-23_N1_README/](figs/SC-20261101-23_N1_README/)
+**Làm gì**
+- ALN-043 (`5f2e45c`): [classes.py](../../../../src/autoline/classes.py) D1b — 4 loại bất định × 14 mã đóng, nguồn tạo bắt buộc, `de_xuat_may` không bị người ghi đè; 41 test viết trước, phá thử 8 / 8.
+- ALN-119: [README ALN-EXP-017 v0.2](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) — Andy chọn 4 khuyến nghị → **QĐ 78**: δ = 0,10 · độ phủ M2 ≥ 60 % · toàn bộ 236 đơn vị · M1 3 lượt, không nhánh khám phá tốn tiền. [Nguồn](../../source/20261101_andy_aln_qd78_chot_tieu_chi_n1.md)
+
+**Nổi bật**
+1. Luật PASS / INCONCLUSIVE / FAIL của G5 khoá **trước** khi có số nào — không chọn nhánh sau khi xem kết quả (F29) (V0).
+2. 95 / 236 đơn vị thuộc nhóm Andy đã xem khi đặt luật → kết quả trên các nhóm đó có thể lạc quan; báo tách (V0).
+
+**Chờ Andy:** câu 6 — model GPT + cách gọi API + trần USD → README APPROVED → viết `n1.py` + test đỏ trước.
+
+**Hình**
+
+![Đơn vị N1 theo lớp](figs/SC-20261101-23_N1_README/don_vi_n1.png)
+
+> **Hình — 236 đơn vị (nhóm vết, lớp) N1 theo lớp** (V0, đếm trên `data/raw`). **Cách đọc:** xanh = nhóm Andy không xem khi đặt luật, cam = đã xem; welded chỉ 3 đơn vị chưa xem → chỉ số chính dùng toàn bộ 236, báo tách hai phần.
 
 <a id="sc-20261101-22"></a>
 ### SC-20261101-22 — Tổng kết phiên 10 (tin #437–#494): 8 QĐ · 1 EXP DONE · 1 FID DONE · 2 bài kiểm mù · test 654 → 746
