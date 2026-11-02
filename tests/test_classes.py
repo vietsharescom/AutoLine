@@ -1,4 +1,4 @@
-"""ALN-FID-007 v1.1 — bộ lớp 7 lớp Hydro (§3.1, §3.3, §3.4; tiêu chí §4 T1–T7, T12a; canary §5).
+"""ALN-FID-007 v1.4 — bộ lớp 7 lớp Hydro (§3.1, §3.2 D1b, §3.3, §3.4; tiêu chí §4 T1–T7, T12a; canary §5 + v1.3 (a)–(i)).
 Test hợp đồng luôn chạy (không cần data/raw); kiểm nguồn bỏ qua khi không có dữ liệu (AIMS §11c M6). T8 round-trip CVAT: chạy tay (ALN-043)."""
 import copy
 import hashlib
@@ -113,12 +113,143 @@ def test_validator_box_chac(tax):
         C.validate_annotation({"lop": "mold", "muc": "light"}, tax)        # T3: ngoài 7 lớp
 
 
+NGUOI = {"nguoi": "andy", "annotation_policy_version": "1"}             # uncertainty_source của người (D1b)
+MAY = {"engine": "g5", "tu_dien_version": "0.2.1", "prompt_version": "p1", "model": "gpt"}
+
+
+def _bd(utype, reason, source=NGUOI, **kw):
+    return {"bat_dinh": True, "uncertainty_type": utype, "uncertainty_reason": reason, "uncertainty_source": source, **kw}
+
+
 def test_validator_bat_dinh(tax):
-    assert C.validate_annotation({"bat_dinh": True, "uncertainty_reason": "khong_chac_lop"}, tax) == "bat_dinh"
+    # v1.4 D1b: vùng bất định phải mang đủ 3 trường (canary c) — bản v1.1 chỉ có uncertainty_reason
+    assert C.validate_annotation(_bd("nguoi_duyet", "khong_chac_lop"), tax) == "bat_dinh"
     with pytest.raises(C.TaxonomyError):
         C.validate_annotation({"bat_dinh": True}, tax)                     # canary 16: không lý do → chặn
     with pytest.raises(C.TaxonomyError):
-        C.validate_annotation({"bat_dinh": True, "uncertainty_reason": "x", "muc": "light"}, tax)   # không có mức giả
+        C.validate_annotation(_bd("nguoi_duyet", "khong_chac_lop", muc="light"), tax)   # không có mức giả
+
+
+# ---- D1b (FID-007 v1.4): 4 loại bất định, mã đóng, nguồn tạo; canary §5 (a)–(i) ----
+D1B = {"nguoi_duyet": {"khong_chac_lop", "khong_chac_co_loi", "khong_do_duoc", "dung_ranh_gioi", "dinh_tinh_khong_ro"},
+       "may": {"khong_dau_hieu", "thieu_thong_tin", "thuoc_tinh_xung_dot", "tu_dien_phu_quyet", "phieu_lech", "phu_dinh"},
+       "chua_co_luat": {"luat_cap_chua_co"},
+       "ngoai_pham_vi": {"ngoai_7_lop", "khong_phai_loi"}}                 # bảng D1b — thước so, chép tay từ FID
+
+
+def test_D1b_bang_ma_dong():
+    assert {k: set(v) for k, v in C.UNCERTAINTY.items()} == D1B
+
+
+@pytest.mark.parametrize("utype,reason", [(t, r) for t, rs in sorted(D1B.items()) for r in sorted(rs)])
+def test_D1b_moi_ma_hop_le_dung_loai(tax, utype, reason):
+    src = NGUOI if utype == "nguoi_duyet" else MAY
+    assert C.validate_annotation(_bd(utype, reason, src), tax) == "bat_dinh"   # canary f: 5 mã cũ vẫn hợp lệ với nguoi_duyet
+
+
+@pytest.mark.parametrize("a", [
+    _bd("nguoi_duyet", "anh_mo"),                                          # (a) mã lạ
+    _bd("may", "khong_chac_lop", MAY),                                     # (a) mã người dưới loại máy
+    _bd("nguoi_duyet", "phieu_lech"),                                      # (b) mã máy dưới loại người
+    _bd("ngoai_pham_vi", "luat_cap_chua_co", MAY),                         # (b) sai loại
+    _bd("loai_la", "khong_chac_lop"),                                      # loại lạ
+    {"bat_dinh": True, "uncertainty_reason": "khong_chac_lop", "uncertainty_source": NGUOI},       # (c) thiếu type
+    {"bat_dinh": True, "uncertainty_type": "nguoi_duyet", "uncertainty_reason": "khong_chac_lop"},  # (c) thiếu source
+    _bd("nguoi_duyet", "khong_chac_lop", {}),                              # (c) source rỗng
+    _bd("ngoai_pham_vi", "ngoai_7_lop", MAY, lop="deposit"),               # (d) ngoài phạm vi mang lớp
+    _bd("ngoai_pham_vi", "khong_phai_loi", NGUOI, muc="light"),            # (d) ngoài phạm vi mang mức
+])
+def test_D1b_canary_a_b_c_d(tax, a):
+    with pytest.raises(C.TaxonomyError):
+        C.validate_annotation(a, tax)
+
+
+@pytest.mark.parametrize("utype,reason", [("nguoi_duyet", "khong_do_duoc"), ("may", "phieu_lech"),
+                                          ("chua_co_luat", "luat_cap_chua_co"), ("ngoai_pham_vi", "ngoai_7_lop")])
+def test_D1b_canary_e_khong_vao_train(tax, utype, reason):
+    with pytest.raises(C.TaxonomyError):
+        C.to_target(_bd(utype, reason, MAY, bbox=[1, 2, 3, 4]), tax)
+
+
+def test_D1b_canary_h_giu_rieng_2_ma_ngoai_pham_vi(tax):
+    anh = [{"lop": "deposit", "muc": "light", "bbox": [0, 0, 5, 5]},
+           _bd("ngoai_pham_vi", "ngoai_7_lop", MAY, bbox=[10, 10, 20, 20]),
+           _bd("ngoai_pham_vi", "khong_phai_loi", NGUOI, bbox=[30, 30, 40, 40]),
+           _bd("nguoi_duyet", "khong_chac_lop", bbox=[50, 50, 60, 60])]
+    for a in anh[1:]:                                                      # export: bản ghi chuẩn giữ nguyên mã
+        r = C.canonical_record(a, tax)
+        assert (r["uncertainty_type"], r["uncertainty_reason"]) == (a["uncertainty_type"], a["uncertainty_reason"])
+    t = C.target_anh(anh, tax)
+    assert t["targets"] == [{"class_id": 7, "bbox": [0, 0, 5, 5]}]
+    assert [(v["uncertainty_type"], v["uncertainty_reason"], v["bbox"]) for v in t["vung_loai_tru"]] == [
+        ("ngoai_pham_vi", "ngoai_7_lop", [10, 10, 20, 20]), ("ngoai_pham_vi", "khong_phai_loi", [30, 30, 40, 40]),
+        ("nguoi_duyet", "khong_chac_lop", [50, 50, 60, 60])]
+    assert set(t) == {"targets", "vung_loai_tru"}                          # không trường "ảnh sạch" / "nền": FID-002 quyết
+
+
+def _rec_g5(**kw):
+    r = {"status": "uncertain", "suggested_class": None, "uncertainty_type": "chua_co_luat",
+         "uncertainty_reason": "luat_cap_chua_co", "uncertainty_source": dict(MAY), "votes": {"T1": "yes"}}
+    r.update(kw)
+    return r
+
+
+def test_D1b_canary_i_nguoi_chot_khong_ghi_de_de_xuat_may(tax):
+    g5 = _rec_g5()
+    dx = C.de_xuat_may(g5)
+    assert dx == {"uncertainty_type": "chua_co_luat", "uncertainty_reason": "luat_cap_chua_co",
+                  "uncertainty_source": MAY, "suggested_class": None}
+    goc = copy.deepcopy(dx)
+    for qd in ({"lop": "spaced strand", "muc": "important"}, _bd("nguoi_duyet", "khong_chac_lop")):
+        rec = C.chot_nguoi(dx, qd, tax)
+        assert rec["de_xuat_may"] == goc and rec["quyet_dinh_nguoi"] == qd
+        rec["quyet_dinh_nguoi"]["x"] = 1
+        rec["de_xuat_may"]["uncertainty_source"]["model"] = "sua"
+        assert dx == goc and qd.get("x") is None                                                   # bản ghi không dùng chung đối tượng với đề xuất
+        assert C.validate_ban_ghi_duyet(rec, tax) in ("box_chac", "bat_dinh")
+    g5["uncertainty_source"]["model"] = "doi"                               # sửa bản g5 sau đó không lan sang đề xuất đã chép
+    assert dx == goc
+
+
+@pytest.mark.parametrize("qd", [_bd("may", "phieu_lech", MAY), _bd("chua_co_luat", "luat_cap_chua_co", MAY)])
+def test_D1b_luat_1_nguoi_khong_chep_ma_may(tax, qd):
+    with pytest.raises(C.TaxonomyError):
+        C.chot_nguoi(C.de_xuat_may(_rec_g5()), qd, tax)
+
+
+def test_D1b_nguoi_duoc_ghi_ngoai_pham_vi(tax):
+    rec = C.chot_nguoi(C.de_xuat_may(_rec_g5()), _bd("ngoai_pham_vi", "khong_phai_loi"), tax)   # A2: người tạo được
+    assert C.validate_ban_ghi_duyet(rec, tax) == "bat_dinh"
+
+
+@pytest.mark.parametrize("dx", [
+    {"uncertainty_type": "nguoi_duyet", "uncertainty_reason": "khong_chac_lop", "uncertainty_source": MAY, "suggested_class": None},
+    {"uncertainty_type": "may", "uncertainty_reason": "phieu_lech", "uncertainty_source": None, "suggested_class": None},
+    {"uncertainty_type": None, "uncertainty_reason": None, "uncertainty_source": None, "suggested_class": "mold"},
+    {"uncertainty_type": None, "uncertainty_reason": None, "uncertainty_source": None, "suggested_class": None},
+    {"uncertainty_type": "may", "uncertainty_reason": "phieu_lech", "uncertainty_source": MAY},
+])
+def test_D1b_de_xuat_may_sai_bi_chan(tax, dx):
+    with pytest.raises(C.TaxonomyError):
+        C.chot_nguoi(dx, {"lop": "deposit", "muc": "light"}, tax)
+
+
+def test_D1b_de_xuat_may_goi_ten_lop(tax):
+    dx = C.de_xuat_may(_rec_g5(status="suggested", suggested_class="bent strand", uncertainty_type=None,
+                               uncertainty_reason=None, uncertainty_source=None))
+    rec = C.chot_nguoi(dx, {"lop": "spaced strand", "muc": "light"}, tax)
+    assert rec["de_xuat_may"]["suggested_class"] == "bent strand" and C.validate_ban_ghi_duyet(rec, tax) == "box_chac"
+
+
+def test_D1b_ma_g5_nam_trong_bang_dong():
+    """Mã engine g5 (FID-014) sinh ra phải thuộc bảng D1b, đúng loại — chống trôi giữa 2 module."""
+    import re
+    src = (ROOT / "src" / "autoline" / "g5.py").read_text(encoding="utf-8")
+    cap = set()
+    for t, duoi in re.findall(r'_KQ\("\w+", "(\w+)", (.+)\)', src):          # đuôi có thể là "a" hoặc "a" if x else "b"
+        cap |= {(t, r) for r in re.findall(r'"(\w+)"', duoi)}
+    assert len(cap) == 9 and all(r in C.UNCERTAINTY.get(t, ()) for t, r in cap), cap
+    assert all(t != "nguoi_duyet" for t, _ in cap)
 
 
 # ---- T4: cấu hình CVAT sinh bằng code ----

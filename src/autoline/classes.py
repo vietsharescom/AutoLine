@@ -1,9 +1,10 @@
-"""Bộ lớp AutoLine — ALN-FID-007 v1.1 (§3.1 taxonomy, §3.3 CVAT + validator, §3.4 hợp đồng cấu hình).
+"""Bộ lớp AutoLine — ALN-FID-007 v1.4 (§3.1 taxonomy, §3.2 D1b bất định, §3.3 CVAT + validator, §3.4 hợp đồng cấu hình).
 
 Nguồn chuẩn DUY NHẤT của lớp + mức: `configs/taxonomy/hydro7_manifest.yaml` (manifest khoá).
 `configs/projects/autoline.project.yaml` mục `taxonomy:` chỉ trỏ (id · version · đường dẫn · sha), không chép lớp.
 Mọi đường CVAT / train / chấm / báo cáo đi qua module này (K-2, QĐ 7). Không chép code bộ lớp LVL (QĐ 10 / 12).
 """
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,15 @@ CHUA_CHON = "__chua_chon__"                     # CVAT bắt buộc có mặc đ
 N_LOP = 7
 CAM = {"other", "overheating", "mold", "shadow", "discolouration", "corrosion"}   # QĐ 18: không lớp ngoài 7
 VERSION_KEYS = ("taxonomy_id", "taxonomy_version", "annotation_policy_version", "manifest_sha256")
+# D1b (v1.3 / v1.4): 4 loại bất định, mỗi loại danh sách mã ĐÓNG; không loại nào vào train
+UNCERTAINTY = {
+    "nguoi_duyet": ("khong_chac_lop", "khong_chac_co_loi", "khong_do_duoc", "dung_ranh_gioi", "dinh_tinh_khong_ro"),
+    "may": ("khong_dau_hieu", "thieu_thong_tin", "thuoc_tinh_xung_dot", "tu_dien_phu_quyet", "phieu_lech", "phu_dinh"),
+    "chua_co_luat": ("luat_cap_chua_co",),
+    "ngoai_pham_vi": ("ngoai_7_lop", "khong_phai_loi"),
+}
+LOAI_MAY = ("may", "chua_co_luat")                # mã máy chỉ là gợi ý: người không chép sang quyết định (D1b luật 1)
+DE_XUAT_KEYS = ("uncertainty_type", "uncertainty_reason", "uncertainty_source", "suggested_class")
 
 
 class TaxonomyError(ValueError):
@@ -96,11 +106,22 @@ def version_info(tax):
     return {k: str(tax[k]) for k in VERSION_KEYS}
 
 
+def _kiem_bat_dinh(utype, reason, source):
+    """D1b: loại thuộc 4 loại · mã thuộc đúng danh sách đóng của loại · có nguồn tạo."""
+    if utype not in UNCERTAINTY:
+        raise TaxonomyError(f"uncertainty_type lạ / thiếu: {utype!r} (D1b: {sorted(UNCERTAINTY)})")
+    if reason not in UNCERTAINTY[utype]:
+        raise TaxonomyError(f"uncertainty_reason {reason!r} không thuộc loại {utype} (hợp lệ: {UNCERTAINTY[utype]})")
+    if not isinstance(source, dict) or not source:
+        raise TaxonomyError("vùng bất định thiếu uncertainty_source (ai / cái gì tạo + phiên bản — D1b)")
+
+
 def validate_annotation(a, tax):
     """3 loại (§3.3, CONS-022 P0.7): 'box_chac' · 'bat_dinh' · chưa hoàn tất → ChuaHoanTat. Sai → TaxonomyError."""
     if a.get("bat_dinh"):
         if not a.get("uncertainty_reason"):
             raise TaxonomyError("vùng bất định thiếu uncertainty_reason (FID-007 D1)")
+        _kiem_bat_dinh(a.get("uncertainty_type"), a["uncertainty_reason"], a.get("uncertainty_source"))
         if a.get("lop") or a.get("muc"):
             raise TaxonomyError("vùng bất định không mang lớp / mức (không dùng lớp giả, mức giả)")
         return "bat_dinh"
@@ -147,6 +168,59 @@ def to_target(rec, tax):
     if validate_annotation(rec, tax) != "box_chac":
         raise TaxonomyError("vùng bất định không vào target train")
     return {"class_id": class_id(rec["lop"], tax), "bbox": list(rec["bbox"])}
+
+
+def target_anh(annotations, tax):
+    """Bộ chuyển train cho 1 ảnh: box chắc → target; vùng bất định → `vung_loai_tru` GIỮ NGUYÊN loại + mã (D1b luật 5).
+    Không đổi vùng nào thành nền / ảnh sạch / mẫu âm — ảnh nào sạch do FID-002 quyết (A2, canary h)."""
+    targets, loai_tru = [], []
+    for a in annotations:
+        if validate_annotation(a, tax) == "box_chac":
+            targets.append(to_target(a, tax))
+        else:
+            loai_tru.append({"bbox": list(a["bbox"]), "uncertainty_type": a["uncertainty_type"],
+                             "uncertainty_reason": a["uncertainty_reason"]})
+    return {"targets": targets, "vung_loai_tru": loai_tru}
+
+
+def de_xuat_may(rec):
+    """Chép nguyên văn đề xuất máy (bản ghi g5 FID-014 / model nền) — 4 trường D1b luật 6, bản sao độc lập."""
+    return copy.deepcopy({k: rec.get(k) for k in DE_XUAT_KEYS})
+
+
+def _kiem_de_xuat(dx, tax):
+    if not isinstance(dx, dict) or set(dx) != set(DE_XUAT_KEYS):
+        raise TaxonomyError(f"de_xuat_may phải có đúng {DE_XUAT_KEYS}")
+    if dx["uncertainty_type"] is None:
+        if dx["suggested_class"] is None:
+            raise TaxonomyError("de_xuat_may không có lớp gợi ý cũng không có loại bất định")
+        class_id(dx["suggested_class"], tax)
+        return
+    if dx["uncertainty_type"] == "nguoi_duyet":
+        raise TaxonomyError("de_xuat_may không mang loại nguoi_duyet (mã người)")
+    _kiem_bat_dinh(dx["uncertainty_type"], dx["uncertainty_reason"], dx["uncertainty_source"])
+
+
+def _kiem_quyet_dinh(qd, tax):
+    kind = validate_annotation(qd, tax)
+    if kind == "bat_dinh" and qd["uncertainty_type"] in LOAI_MAY:
+        raise TaxonomyError(f"người giữ bất định phải ghi mã của người, không chép mã máy ({qd['uncertainty_type']} — D1b luật 1)")
+    return kind
+
+
+def chot_nguoi(dx, quyet_dinh, tax):
+    """Người chốt KHÔNG ghi đè đề xuất máy: bản ghi = `de_xuat_may` nguyên văn + `quyet_dinh_nguoi` riêng (D1b luật 6, canary i)."""
+    _kiem_de_xuat(dx, tax)
+    _kiem_quyet_dinh(quyet_dinh, tax)
+    return {"de_xuat_may": copy.deepcopy(dx), "quyet_dinh_nguoi": copy.deepcopy(quyet_dinh)}
+
+
+def validate_ban_ghi_duyet(rec, tax):
+    """Kiểm bản ghi đã duyệt (đọc lại từ tệp): đủ 2 phần, đúng luật 1 + 6. Trả loại của quyết định người."""
+    if set(rec) != {"de_xuat_may", "quyet_dinh_nguoi"}:
+        raise TaxonomyError("bản ghi duyệt phải có đúng `de_xuat_may` + `quyet_dinh_nguoi`")
+    _kiem_de_xuat(rec["de_xuat_may"], tax)
+    return _kiem_quyet_dinh(rec["quyet_dinh_nguoi"], tax)
 
 
 def check_source(tax, json_paths):

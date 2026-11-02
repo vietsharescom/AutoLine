@@ -33,6 +33,8 @@ Pipeline tự gán nhãn lỗi dây cáp điện cao thế theo 3 slide James (c
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 498 | "commit" (phiên 11) | 2026-11-01 | XONG → commit ALN-043 D1b (chưa push) |
+| 497 | "ALN-043: code bộ lớp FID-007 v1.4 (classes.py kiểm 13 mã + de_xuat_may)" (phiên 11) | 2026-11-01 | XONG code (chưa commit) → `classes.py` D1b: `UNCERTAINTY` 4 loại × 14 mã đóng · `uncertainty_source` bắt buộc · `target_anh` giữ mã vùng loại trừ · `de_xuat_may` / `chot_nguoi` / `validate_ban_ghi_duyet` · 41 test đỏ trước · phá thử 8 / 8 · 787 test xanh · test cũ `test_validator_bat_dinh` thêm type + source (hợp đồng v1.4 canary c) · còn T8 CVAT thật (Andy) + T10 / T11 (ALN-044) |
 | 253 | "ok a" (phiên 2026-10-31, sau EXP-011) | 2026-10-31 | XONG ghi → QĐ 53 · backlog ALN-038 (dải cáp LineVue), ALN-117 chặn bởi ALN-038. Bước kế: README EXP dải cáp, Andy duyệt trước khi gọi Qwen (sửa ở #254: không viết FID-003 v1.3) |
 | 333 | "claude trình báo cáo bảng tổng hợp duyệt lần cuối mới bắt đầu làm." (phiên 8) | 2026-11-01 | XONG → ALN-CONS-026 v0.24 §4.23 bảng duyệt D01–D20 — **chờ Andy duyệt, chưa làm việc nào** |
 | 495 | "commit" (phiên 10) | 2026-11-01 | XONG → commit hồ sơ cuối phiên 10 (chưa push) |
