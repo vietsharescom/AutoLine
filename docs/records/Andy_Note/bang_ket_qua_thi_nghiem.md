@@ -7,7 +7,7 @@
 | Đợt 2 đã đọc thêm | **LVL:** RPT-002, 008, 009, 015, 017, 029, 031, 034, 035, 036, 039.<br>**Auto_Label:** quét CLAIM_REGISTER theo tên model (OWLv2, DINOv3, WinCLIP, EfficientAD, RT-DETR, SAM 2 / 3 làm mịn, CogVLM) |
 | Chưa đọc kỹ | **LVL:** ~20 / 41 báo cáo còn lại — kế hoạch, họp, quản trị, không có kết quả model mới theo tiêu đề; 341 tệp `results/` (chỉ mở khi số mơ hồ); 251 phiếu tư vấn.<br>**Auto_Label:** CLAIM_REGISTER toàn văn; CAL-RES-026; các CAL-EXP về kiểm dữ liệu (007–013, 022, 023, 078, 079); bản Word.<br>**Không có** lượt chấm chất lượng cho DINOv3 / OWLv2 / EfficientAD / RT-DETR trong cả 3 dự án |
 | Không làm | Không chạy lại gì. Số LVL là số LVL đã ghi, chưa đo lại ở AutoLine |
-| Trạng thái | **v1.0 — bảng chính thức đợt 2** (Andy #705). Tài liệu tham chiếu bằng chứng (bậc 7 trong ALN-RPT-012) — **không phải quyết định**. Khuyến nghị ở §I.4 chờ Andy |
+| Trạng thái | **v1.1 — thêm §I.5 cấu hình + kết quả chi tiết 23 lượt train (epoch, batch, lr, độ phân giải, seed, thời gian, VRAM, nguồn — đọc README gốc CAL / LVL / ALN, Andy #713, phiên 15).** v1.0 — bảng chính thức đợt 2 (Andy #705). Tài liệu tham chiếu bằng chứng (bậc 7 trong ALN-RPT-012) — **không phải quyết định**. Khuyến nghị ở §I.4 chờ Andy |
 
 # PHẦN I — BẢNG CHÍNH THỨC (v1.0, 2026-11-02)
 
@@ -19,20 +19,20 @@
 
 ## I.1 Dữ liệu đã dùng
 
-> ⚠️ **MỌI SỐ LINEVUE CỦA LVL (GT1 / GT2 / GT3 / VALID / train_fit) ĐO TRÊN NHÃN ANDY TỰ DỰNG, TỰ VẼ BOX THEO CHUẨN ANDY (ontology v1.5).**
+> 🔒 **KHOÁ QĐ 92 (Andy #720, 2026-11-02): mọi nhãn + số LineVue của LVL theo chuẩn Andy v1.5 (các bộ test GT1 / GT2 / GT3 / VALID / train_fit, checkpoint baseline A) — CẤM DÙNG.** Không trích số, không làm thước, không train, không khởi tạo, không làm căn cứ chọn model. Danh sách khoá: `configs/cam_dung.yaml`. Lịch sử chi tiết chỉ còn ở Phần II A2 (hồ sơ).
+>
+> Lý do (giữ để hiểu, không để dùng):
 > - Bộ lớp gồm cả **mold, deposit (nghĩa Andy), discoloration, shadow, other** — không phải 7 lớp chuyên gia Hydro.
 > - QĐ 10 (Andy): "linevue làm bị sai do tính mold và shadow" → nhãn v1.5 **sai chuẩn**, không dùng làm bằng chứng chất lượng model.
-> - Mold + deposit chiếm 31 % vết train, 41 % VALID, 50 % GT3, nhưng chỉ 3,5 % ở bộ vẽ mù I-gold (LVL-RPT-035). Ngành không coi rêu / mốc / bóng là hư hại.
-> - Số LineVue ở bảng dưới chỉ là **tham chiếu thứ tự giữa các nguồn trên cùng thước**, không phải độ chính xác thật.
-> - Chỉ **pilot T11 (AutoLine, 25 ảnh)** được vẽ theo **luật 7 lớp Hydro**, nhưng người vẽ vẫn là Andy, không phải chuyên gia.
+> - Mold + deposit chiếm phần lớn vết ở các bộ test cũ — ngành không coi rêu / mốc / bóng là hư hại (số chi tiết: Phần II, KHOÁ QĐ 92).
+> - Chấm đen nhỏ / mốc / bóng Andy vẽ box ở v1.5 **không hợp kỹ thuật và không khớp chuẩn Hydro** (Andy #719).
+> - LineVue **dùng được:** ảnh · mask dải cáp 882 ảnh · **pilot T11 (AutoLine, 25 ảnh) vẽ theo luật 7 lớp Hydro** — người vẽ vẫn là Andy, không phải chuyên gia.
 
 | Bộ | Loại ảnh | Số lượng | Nhãn | Ai gán | Dùng ở |
 |---|---|---|---|---|---|
 | **Hydro CableInspect-AD** | Video trong phòng thí nghiệm, nền xanh, cáp ngang, 3 cáp, 1920 × 1080 | **4.798 khung · 3.864 box · 193 lỗi vật lý · 7 lớp + mức** | Box xoay + 644–~900 mask | **Chuyên gia Hydro-Québec** | CAL: train 2.514 khung / 2.418 box · val 579 / 441 / 29 lỗi · test 790 / 769 · LVL: TRAIN v3 3.296 khung · gold v1 289 khung / 494 nhãn · ALN: 5-fold 114 cụm |
-| **LineVue (Kinectrics)** | Video robot ngoài trời, cáp dọc, ≥ 3 loại dây, vết nhỏ (cạnh ngắn trung vị 22–44 px) | **2.241 ảnh / 18 nguồn video** (sạch 2.230) | Chỉ thư mục `good` / `anomaly` — **không khớp vết bề mặt** (90 % ảnh "good" có vết) | Khách | — |
-| LineVue — **GT1 / GT2** gold_dev (LVL) | như trên | 50 ảnh · GT1 188 vết (crushed 73 · long scratch 56 · spaced 36 · deposit 12 · other 8 · welded 3) · GT2 = GT1 + 59 vết (44 là chấm rất nhỏ) | Box = khung bao mask SAM 3 | **Andy tự dựng, tự chấm, theo chuẩn Andy** (không phải chuẩn Hydro); **dựng từ đề xuất máy** (126 / 188 vết từ bản đồ bất thường, 60 có GPT, Andy tự vẽ 2) | LVL — **thước lạc quan, không phải gold chuyên gia** |
-| LineVue — **GT3** (LVL) | như trên | 24 ảnh · 262 box = 254 vết + 7 shadow + 1 unsure; **mold 82** · discoloration 4 · crushed / long scratch / deposit … | Box, ontology **v1.5 của Andy** | **Andy vẽ mù, theo chuẩn Andy**; có lớp **mold, deposit, discoloration, shadow** | LVL — thước độc lập duy nhất **về cách lấy mẫu**, nhưng **sai chuẩn lớp** (QĐ 10) |
-| LineVue — VALID / train_fit (LVL) | như trên | VALID 15 ảnh / 172 vết · train 45 → 85 ảnh / 266 → 566 vết (crushed 224 · long scratch 126 · **mold 123** · deposit 50 · welded 21 · **discoloration 13** · other 9) | Box, ontology **v1.5 của Andy** | **Andy tự vẽ theo chuẩn Andy** | LVL-EXP-051 / 056 — train + chấm RF-DETR LineVue |
+| **LineVue (Kinectrics)** | Video robot ngoài trời, cáp dọc, ≥ 3 loại dây, vết nhỏ (cạnh ngắn trung vị 27,8 px — pilot T11) | **2.241 ảnh / 18 nguồn video** (sạch 2.230) | Chỉ thư mục `good` / `anomaly` — **không khớp vết bề mặt** (90 % ảnh "good" có vết) | Khách | — |
+| LineVue — nhãn v1.5 của LVL (5 bộ test cũ) | — | — | — | Andy, chuẩn Andy v1.5 | **KHOÁ QĐ 92 — cấm dùng** (lịch sử: Phần II A2) |
 | LineVue — **pilot T11** (ALN) | như trên, 15 video, không `_09` / `_14` | **25 ảnh · 82 box + 8 bất định** (long scratch 39 · crushed 33 · deposit 9 · welded 1) | Box **7 lớp Hydro** (FID-007), **không mold** (chấm đen không vẽ, QĐ 83) | **Andy vẽ mù theo luật vẽ chuẩn Hydro**, khoá sha — **vẫn là người không chuyên** (QĐ 62) | ALN — thước E1 (nhãn vận hành) |
 | `_09` / `_14` | như trên | 194 / 226 ảnh | — | — | Niêm phong (độc lập một phần) |
 | Ngoài: transmission-line · Wire Rope · RF100 · ARAZ | ảnh cáp khác | 1.185 · 16.524 (46 % trùng) · … | Box | bên thứ ba | CAL pretrain (+1,54, không đạt) |
@@ -42,20 +42,20 @@
 | Model | Kiểu | Bộ dữ liệu · số lượng | Kết quả tốt nhất | Mức tin | Đánh giá · nhận xét |
 |---|---|---|---|---|---|
 | **GPT-6 Astra** (API) | zero-shot | Hydro val **579 khung / 441 box** | **F1 72,1 @ IoU 0,3** · 57,3 @ 0,5 · AUROC ảnh 0,922 | **Mạnh** (đủ val, 1 lượt) | Zero-shot tốt nhất từng đo trên Hydro; **= RF-DETR train 44 box / lớp** |
-| **GPT-6.1 Sol** (API, AutoLine đang dùng) | zero-shot | Hydro 234 khung · H20 20 khung · LineVue GT1 50 ảnh / **GT3 24 ảnh (nhãn chuẩn Andy, có mold)** · Hydro 236 đơn vị (gọi tên) · LineVue 82 box T11 (gọi tên, luật Hydro) | tìm: 77,7 (Astra 81,7 cùng khung) · H20 0,69 · GT1 **0,44** (lạc quan) · **GT3 ghép tâm R 0,16 · P 0,80** · gọi tên Hydro **0,579** · gọi tên LineVue trùng Andy 54 %, crushed 0 / 33 · polygon mask 0,346 | Vừa | **Precision cao, recall thấp** ("trần mềm" ~2 box / ảnh, 8–9 / 24 ảnh trả 0 box). Nguồn nháp zero-shot tốt nhất cả hai miền nhưng **thiếu vết**. Gọi tên chỉ là gợi ý |
+| **GPT-6.1 Sol** (API, AutoLine đang dùng) | zero-shot | Hydro 234 khung · H20 20 khung · Hydro 236 đơn vị (gọi tên) · LineVue 82 box T11 (gọi tên, luật Hydro) | tìm: 77,7 (Astra 81,7 cùng khung) · H20 0,69 (P 0,92 · R 0,55) · gọi tên Hydro **0,579** · gọi tên LineVue trùng Andy 54 %, crushed 0 / 33 · polygon mask 0,346 | Vừa | Hydro: precision cao, recall vừa. **LineVue tìm vết: chưa có số hợp lệ — E1 là phép đo đầu tiên.** Gọi tên chỉ là gợi ý |
 | GPT-5.6 Sol · **GPT-4o** | zero-shot | Hydro 194 / 579 khung | 71,2 · **7,0** | Vừa | 4o không dùng được |
-| **Qwen3-VL 2B / 4B** (local) | zero-shot | Hydro gold 289 khung · LineVue 296 / 50 / 24 ảnh | Hydro không lớp F1 **0,49** (2B điểm), theo lớp 0,30–0,33 · LineVue **0,07–0,19** · cấp ảnh gần đoán mò · xếp hạng +0,041 AUROC · 2,0–2,6 s / ảnh | **Mạnh** (nhiều EXP cùng chiều) | **Loại khỏi vai trò tìm vết.** Có thể làm bước xác minh nhẹ, lợi nhỏ |
+| **Qwen3-VL 2B / 4B** (local) | zero-shot | Hydro gold 289 khung · LineVue 296 ảnh (nhãn thư mục khách) | Hydro không lớp F1 **0,49** (2B điểm), theo lớp 0,30–0,33 · LineVue cấp ảnh gần đoán mò · xếp hạng +0,041 AUROC · 2,0–2,6 s / ảnh | **Mạnh** (nhiều EXP cùng chiều) | **Loại khỏi vai trò tìm vết.** Có thể làm bước xác minh nhẹ, lợi nhỏ |
 | Qwen2.5-VL-3B · InternVL3-2B · LLaVA / Phi-4 / MiniCPM / Molmo | zero-shot | Hydro 579 | 22,4 · 3,1 · không chạy được (6 GB) | Vừa | **Loại** |
 | **Grounding DINO (+ SAM 2)** | zero-shot | Hydro 26 / 60 / 98 ảnh | F1 2,6; theo ô R 0,37 nhưng P 0,01 | Vừa | **Loại** — box cả ảnh hoặc chìm báo sai |
 | **SAM 3 đứng một mình** (prompt chữ) | zero-shot | Hydro 579 | F1 6,1 (1 prompt) | Vừa | **Loại làm bộ tìm** — chỉ dùng cho mask |
 | **SAM 3 / SAM 2** từ box | box → mask | Hydro 644 mask (SAM 3) · 101 mask val (SAM 2) | trần từ box chuyên gia: SAM 3 0,28 (spaced)…0,70 (welded) · SAM 2 TB 0,597 · từ box GPT 0,425 ≈ trần 0,483 · **box > điểm** (0,42 vs 0,27) · làm mịn mask Mask2Former: **kém hơn** | **Mạnh** trên Hydro · LineVue **chưa có thước** | Dùng **box** làm prompt; **lỗi dài / mảnh kém** (long scratch 0,32–0,40) |
-| **DINOv2** (đặc trưng) | bộ nhớ ảnh / ảnh mẫu | Hydro 26 ảnh (tìm) · **2.452 vùng / 164 lỗi** (gọi tên) · LineVue 296 ảnh (cấp ảnh) · 112 ảnh mẫu (gọi tên LV) | tìm theo ảnh mẫu AP 0,084 · **gọi tên Hydro top-1 0,70 / top-3 0,90** (out-of-fold) · cấp ảnh LineVue AUROC **0,845** · gọi tên LineVue 0,427 | Vừa | **Mạnh ở gọi tên (Hydro) và lọc ảnh nghi lỗi**; yếu ở tìm box |
-| **PatchCore / A8 anomaly-first / AnomalyCLIP** | bộ nhớ ảnh tốt / zero-shot | Hydro 98 / 579 · LineVue 296 / 50 / 24 ảnh | Hydro PatchCore AP **0,229**, báo sai ảnh lành 0,007 / ảnh · A8 F1 33,2 · LineVue cấp ảnh 0,76–0,78 · tìm vùng F1 ≤ 0,31 (GT2) · GT3 recall 21–28 % | Vừa | Không cần nhãn → **hợp khách chưa có nhãn**; không phân biệt mold / bẩn với cáp lành; hợp với GPT tăng recall nhưng chưa có cách lọc |
+| **DINOv2** (đặc trưng) | bộ nhớ ảnh / ảnh mẫu | Hydro 26 ảnh (tìm) · **2.452 vùng / 164 lỗi** (gọi tên) · LineVue 296 ảnh (cấp ảnh, nhãn thư mục khách) | tìm theo ảnh mẫu AP 0,084 · **gọi tên Hydro top-1 0,70 / top-3 0,90** (out-of-fold) · cấp ảnh LineVue (nhãn thư mục khách — Yếu) | Vừa | **Mạnh ở gọi tên (Hydro) và lọc ảnh nghi lỗi**; yếu ở tìm box |
+| **PatchCore / A8 anomaly-first / AnomalyCLIP** | bộ nhớ ảnh tốt / zero-shot | Hydro 98 / 579 · LineVue 296 ảnh (nhãn thư mục khách) | Hydro PatchCore AP **0,229**, báo sai ảnh lành 0,007 / ảnh · A8 F1 33,2 · LineVue cấp ảnh 0,76–0,78 (nhãn thư mục khách — Yếu) | Vừa | Không cần nhãn → **hợp khách chưa có nhãn**; không phân biệt mold / bẩn với cáp lành; hợp với GPT tăng recall nhưng chưa có cách lọc |
 | **RF-DETR Small** 1 lớp | fine-tune (COCO) | Hydro train 2.418 box → val 579 | **83,05 @ 0,3** (đáp án đúng) · 3 seed 82,28 ± 0,38 · **test 68,2** · 768 px +2,41 (44 / lớp) | **Mạnh** | **Detector tốt nhất khi có đủ nhãn cùng miền**; khoảng cách val → test lớn |
 | RF-DETR Small **7 lớp** | fine-tune | Hydro (CAL 579 val · LVL gold 289) | CAL tìm 78,5 / đúng lớp **69,0** · LVL **0,641–0,655 có lớp @ 0,3** · bent 0,00 · long scratch 0,18 | **Mạnh** | Lớp yếu: crushed, broken, bent, long scratch |
 | RF-DETR Small, **ít nhãn** | fine-tune | Hydro 44 box / lớp (~311 box) | **72,1** (= GPT-6 zero-shot), 3 seed | **Mạnh** | Với ~13 % số nhãn giữ ~89 % F1 |
-| RF-DETR học **Hydro → dùng thẳng LineVue** | fine-tune khác miền | LineVue 50 ảnh | **125 / 137 box ngoài cáp → 0 giữ** | Vừa | **Thất bại**; bản có chuẩn hoá chưa ai đo |
-| RF-DETR học **trên nhãn LineVue** | fine-tune | 41 ảnh / 130 box · 85 ảnh / 566 vết — **nhãn Andy chuẩn Andy v1.5, có mold 123 / discoloration 13** | 41 ảnh F1 0,03 · 85 ảnh: VALID R 0,52 (luật chạm) / **0,12–0,32 @ IoU 0,3** · GT3 R 0,45–0,52 (chạm) · ~4,5 s / ảnh, 1,3 GB | Vừa (nhãn v1.5, nhiễm `_09`) | Tăng theo số nhãn; **chưa đủ nhãn đúng chuẩn**; box mảnh khó khớp IoU |
+| RF-DETR học **Hydro → dùng thẳng LineVue** | fine-tune khác miền | LineVue 50 ảnh (đếm box ngoài dải cáp — hình học, không dùng nhãn Andy) | **125 / 137 box ngoài cáp → 0 giữ** | Vừa | **Thất bại**; bản có chuẩn hoá chưa ai đo |
+| RF-DETR học **trên nhãn LineVue v1.5** | — | — | **KHOÁ QĐ 92 — cấm dùng** | — | Chưa có lượt train nào trên nhãn LineVue chuẩn Hydro |
 | **YOLO11n** | fine-tune | Hydro 579 | 77,6 · 44 / lớp 64,4 | **Mạnh** | Thua RF-DETR ~5 điểm → không chọn |
 | **Mask2Former** Swin-T | fine-tune (COCO) | Hydro 433 khung mask → 101 mask val | mask-level F1 **84,7** · IoU đầu–cuối 0,54 · lỗi dài 0,50 · gọi lớp macro **72,5** (RF-DETR 62,8) · làm detector box 65,9 | Vừa–Mạnh | **Mask tốt nhất**; gọi lớp bù RF-DETR; licence checkpoint cần kiểm |
 | RF-DETR-Seg | fine-tune | Hydro | F1 74,2 · mask lỗi dài 0,29 | Vừa | Kém Mask2Former |
@@ -66,26 +66,26 @@
 
 ## I.3 Theo khâu — ai tốt nhất ở đâu
 
-| Khâu | Hydro (nhãn chuyên gia) | LineVue (nhãn Andy) | Khoảng trống |
+| Khâu | Hydro (nhãn chuyên gia) | LineVue (chỉ số hợp lệ; nhãn v1.5 KHOÁ QĐ 92) | Khoảng trống |
 |---|---|---|---|
-| **A — tìm vùng, 0 nhãn** | **GPT-6 Astra 72,1** · Qwen 0,30–0,49 · PatchCore AP 0,23 | *(thước = nhãn chuẩn Andy, có mold)* **GPT P 0,80 / R 0,16 trên GT3** · các nguồn GT3 R 21–28 % · Qwen 0,07 | **Recall thấp trên LineVue** — E1 đo lại GPT ×1 / ×2 trên 25 ảnh pilot |
-| **A — tìm vùng, có nhãn** | RF-DETR **83,05** (đủ) / 72,1 (44 / lớp) | RF-DETR 85 ảnh v1.5: R 0,12–0,32 @ 0,3 | Nhãn LineVue đúng chuẩn Hydro chưa có |
-| **B — gọi tên lớp** | DINOv2-kNN 0,70 (2.452 vùng) · RF-DETR 7 lớp 69,0 · Mask2Former macro 72,5 · GPT 0,579 | GPT trùng Andy 54 % · DINOv2 ảnh mẫu 0,427 | Cặp crushed / broken / welded / long scratch khó ở **mọi** model |
+| **A — tìm vùng, 0 nhãn** | **GPT-6 Astra 72,1** · Qwen 0,30–0,49 · PatchCore AP 0,23 | **chưa có số hợp lệ** | E1 đo GPT ×1 / ×2 trên 25 ảnh pilot T11 (lần đầu) |
+| **A — tìm vùng, có nhãn** | RF-DETR **83,05** (đủ) / 72,1 (44 / lớp) | chưa có | Nhãn LineVue đúng chuẩn Hydro chưa có |
+| **B — gọi tên lớp** | DINOv2-kNN 0,70 (2.452 vùng) · RF-DETR 7 lớp 69,0 · Mask2Former macro 72,5 · GPT 0,579 | GPT trùng nhãn Andy pilot T11 54 % (kiểm vận hành, không phải độ đúng) | Cặp crushed / broken / welded / long scratch khó ở **mọi** model |
 | **G — mask / OBB** | Mask2Former 0,54 · SAM từ box ≤ 0,60 · GPT polygon 0,37 | **Chưa có thước độc lập** | Thước mask / OBB (FID-000 v0.7) |
-| **C — cả chuỗi** | RF-DETR → Mask2Former 79,95 / 0,537 | Qwen + SAM 3: F1 0,01 · RF-DETR R1-tile pipeline ~4,5 s / ảnh | Chưa chạy với GPT |
+| **C — cả chuỗi** | RF-DETR → Mask2Former 79,95 / 0,537 | Qwen + SAM 3: 65–96 % nháp là box cả ảnh (đếm hình học) | Chưa chạy với GPT |
 | **T — giờ người** | duyệt mask AI ~60 s / khung (20 khung) | sửa nháp Qwen 20 ảnh ~45 phút ("chậm hơn vẽ tay") | **Chưa có cặp vẽ tay vs sửa nháp** → E2 / E3 |
 
 ## I.4 Khuyến nghị bố trí model (RECOMMENDATION — Claude đề xuất, chờ Andy; không thay QĐ 91 / kim chỉ nam)
 
 | Vị trí trong lưu đồ James | Đề xuất | Căn cứ | Điều kiện / việc cần đo |
 |---|---|---|---|
-| **Cold start — tìm vùng (ô 3), 0 nhãn khách** | **GPT-6.1 Sol, cắt dải cáp** (×1 / ×2); prompt trung tính | Zero-shot tốt nhất ở cả Hydro (72,1, model Astra) và LineVue (P 0,80) | **E1** đo trên 25 ảnh pilot; nếu R < 0,2 và P < 0,5 → không dùng (D6) |
-| Tăng recall cold start (tuỳ chọn) | GPT **∪** bản đồ bất thường (DINOv2 / PatchCore) có lọc | GPT thiếu vết (~2 box / ảnh); hợp nguồn tăng R (CAL: 0,28 + 0,37 → 0,50) nhưng P tụt | **Ngoài QĐ 91** — chỉ mở khi E1 cho thấy recall là nút thắt, cần QĐ |
+| **Cold start — tìm vùng (ô 3), 0 nhãn khách** | **GPT-6.1 Sol, cắt dải cáp** (×1 / ×2); prompt trung tính | Zero-shot tốt nhất trên Hydro (72,1, model Astra); LineVue **chưa có số hợp lệ** | **E1** đo trên 25 ảnh pilot; nếu R < 0,2 và P < 0,5 → không dùng (D6) |
+| Tăng recall cold start (tuỳ chọn) | GPT **∪** bản đồ bất thường (DINOv2 / PatchCore) có lọc | GPT thiếu vết trên Hydro (R 0,55, H20); hợp nguồn tăng R (CAL: 0,28 + 0,37 → 0,50) nhưng P tụt | **Ngoài QĐ 91** — chỉ mở khi E1 cho thấy recall là nút thắt, cần QĐ |
 | **Mask / OBB (ô 4)** | **SAM 3 (hoặc SAM 2) với prompt là box**, không dùng điểm | box > điểm; từ box GPT gần trần | Thước mask LineVue chưa có; lỗi dài kém |
 | **Gọi tên (gợi ý cho người)** | GPT M1 (đã có, 0,58 Hydro) — **người chốt** | EXP-017 | Ứng viên rẻ: DINOv2-kNN ảnh mẫu (0,70 Hydro) — so cùng 236 đơn vị **ngoài QĐ 91** |
 | **Cổng Good enough (ô 5)** | **F26 giờ người** (E2 / E3) | QĐ 57 / 59 / 91 | — |
 | **Stage 1 — người sửa** | CVAT + đếm 6 loại thao tác + ghi giờ | CAL: nhãn duyệt kỹ ≈ chuyên gia | Người không chuyên hay giữ báo sai → cờ / bước kiểm |
-| **Stage 2 — detector** | **RF-DETR Small** 1 lớp (tìm) ± 7 lớp (gợi ý lớp), train trên **nhãn LineVue đã duyệt** chuẩn Hydro; thử **768 px** | CAL 83,05; LVL tăng theo số nhãn; 768 px +2,41 | Đủ nhãn theo F32; **chuẩn hoá cỡ sợi** (QĐ 14) |
+| **Stage 2 — detector** | **RF-DETR Small** 1 lớp (tìm) ± 7 lớp (gợi ý lớp), train trên **nhãn LineVue đã duyệt** chuẩn Hydro; thử **768 px** | CAL 83,05; đường học Hydro (LVL-EXP-012 / 013); 768 px +2,41 | Đủ nhãn theo F32; **chuẩn hoá cỡ sợi** (QĐ 14) |
 | **Stage 2 — mask + gọi lớp** | **Mask2Former** (G1) + SAM 2 dự phòng + cờ 3 model | Production CAL; macro lớp 72,5 | Cần mask LineVue đã duyệt; licence checkpoint |
 | Model nền Hydro (khởi tạo) | Khởi tạo RF-DETR từ checkpoint Hydro (LVL-EXP-010) **chỉ là ứng viên** | Dùng thẳng thất bại; pretrain ngoài +1,5 (không đạt) | Câu hỏi treo T1 (kim chỉ nam); licence CC BY-NC-SA |
 | **Không dùng** | Qwen (tìm vết) · Grounding DINO · GPT-4o · VLM nhỏ local · SAM 3 prompt chữ làm bộ tìm · YOLO11n (thua RF-DETR) · CLAHE · copy-paste synthetic · SAHI · xoay augment · ưu tiên lỗi dài kiểu 213-D | Đều âm tính / thua rõ (Phần II) | Không mở lại nếu không có lý do mới |
@@ -95,9 +95,65 @@
 2. **Zero-shot chỉ đủ cho cold start.** Mọi bằng chứng đều cho thấy detector học trên **nhãn cùng miền đã duyệt** mới đạt chất lượng làm nháp chính (Hydro 83 so với 72 zero-shot).
 3. **Chưa có số giờ người** → chưa thể nói model nào "tiết kiệm công". E2 / E3 quyết định.
 
+
+## I.5 Cấu hình + kết quả chi tiết từng lượt train / fine-tune (v1.1 — Andy #713)
+Nguồn: README / báo cáo gốc. Số là số dự án đó đã ghi, chưa chạy lại.
+- **CAL** = Auto_Label (21/09–10/10).
+- **LVL** = LineVue_Label (09–28/10).
+- **ALN** = AutoLine (29/10–nay).
+
+**Thước:**
+- F1 box **không xét lớp**, ghép Hungarian @ IoU 0,3, trừ khi ghi khác.
+- **Ngưỡng điểm chọn trên chính tập chấm (val)** ở CAL, nên số lạc quan.
+- Ngày 09/10 phát hiện đáp án val CAL sai góc xoay 31 box. Chấm lại thì mọi số +2–3,7 điểm, thứ tự model không đổi.
+
+### A-I. Hydro, nhãn chuyên gia (CAL): train 2.514 khung / 2.418 box · val 579 khung / 441 box / 29 lỗi vật lý · test 790 khung / 769 box (đọc 1 lần)
+
+| # | Model · khởi tạo | Lớp | Dữ liệu train | Cấu hình | Thời gian · VRAM | Kết quả | Mức tin · giới hạn | Nguồn |
+|---|---|---|---|---|---|---|---|---|
+| A1 | RF-DETR Small · COCO | 1 | đủ 2.418 box | 15 epoch · batch 2 × accum 8 · lr 1e-4 · độ phân giải mặc định · chọn `best_total` · 1 seed | 1 giờ 43 phút | val **80,0 → 80,6** (P 86,1 · R 74,6 @ t 0,3); IoU 0,5: 71,9 · **test 68,2** (IoU 0,5: 56,1) · chấm lại đáp án đúng: **83,05** | Mạnh; 1 seed; khoảng cách val → test lớn chưa giải thích | CAL-RES-016 / 030, EXP-015 / 084 |
+| A2 | RF-DETR Small / Medium · COCO | 1 | đủ, nhãn đúng góc | như A1 · 3 seed | — | Small **82,28 ± 0,38** · Medium 81,64 (không hơn) · dao động seed + checkpoint ~2,9 điểm | Mạnh | CAL-EXP-080 / 081 |
+| A3 | RF-DETR Small · COCO | 1 | **44 box / lớp ≈ 311 box** | như A1 · 3 seed | — | **72,1** (đáp án đúng ~74,3) · **768 px: 74,0 (+2,0; chấm lại +2,41 ĐẠT)** · pretrain transmission-line → Hydro: 73,4 (+1,4 / +1,54 không đạt) · copy-paste synthetic −1,4 / −0,4 · xoay ±10° / 180°: 69,4 / 71,5 (âm) · CLAHE, SAHI, ưu tiên lỗi dài: âm | Mạnh; lợi ở ít nhãn chưa chắc giữ khi đủ nhãn | CAL-EXP-045 / 084, RES-030 |
+| A4 | RF-DETR Small · COCO | 1 | đường học **9 / 23 / 128 lỗi vật lý** | như A1 · 1 seed | — | 72,6 / 76,1 / 80,6 | Vừa; F1 tăng theo **số lỗi vật lý**, không theo số khung | CAL-RES-030 |
+| A5 | RF-DETR Small · COCO | **7** | đủ | **10 epoch** · còn lại như A1 | — | tìm lỗi 78,5 · **đúng lớp 69,0**; theo lớp: bent 0,95 (1 lỗi) · welded 0,91 · spaced 0,77 · deposit 0,75 · long scratch 0,59 · crushed 0,51 · broken 0,35 | Mạnh; crushed ↔ broken / welded nhầm | CAL-EXP-040 / 059 |
+| A6 | RF-DETR Medium · COCO | 1 | đủ | **576 px · 6 epoch** | ~15 phút / epoch | 77,4 (Small 15 ep 80,0); từng epoch nhỉnh hơn Small 5 / 6 | Chưa kết luận (chưa đủ epoch) | CAL-RES-030 |
+| A7 | RF-DETR Small · train tiếp | 1 | đủ, **ô 960 × 540** | 2 epoch | — | 77,7 | Âm tính | CAL-RES-030 |
+| A8 | **YOLO11n** · `yolo11n.pt` | 1 | đủ | **50 epoch · imgsz 640 · batch 16** · 1 seed | — | val 71,5 @ t 0,3 (chấm lại → **77,6**) · test 58,0 · 44 box / lớp **64,4** · gộp YOLO + RF-DETR 79,9 (không lợi) | Mạnh; thua RF-DETR ~5 | CAL-RES-016, EXP-014 / 057 |
+| A9 | **Mask2Former Swin-T** · COCO-instance | 7 (mask) | **433 khung có mask** chuyên gia | 20 epoch · đánh giá mỗi 4 epoch · input **1024 × 576** | 86 phút | **mask-level F1 84,7** · IoU đầu–cuối 0,541 · lỗi dài 0,50 · làm detector box 65,9 · gọi lớp macro **72,5** (RF-DETR 7 lớp 62,8) | Vừa–Mạnh; 101 mask val; licence checkpoint cần kiểm | CAL-EXP-033 / 062 / 073 |
+| A10 | RF-DETR-Seg Small · COCO | 1 | như A9 | 20 epoch | 63 phút | F1 74,2 · mask lỗi dài 0,29 | Vừa; kém Mask2Former | CAL-EXP-031 |
+| A11 | Chuỗi **RF-DETR → Mask2Former (ghép G1) + SAM 2 dự phòng + cờ 3 model** | — | A1 + A9 | — | — | box 79,95 · mask IoU 0,537 · lỗi dài trung vị 0,614 · cờ bắt mask kém **14 / 14** | Mạnh; production của CAL | CAL-RES-031 |
+| A12 | RF-DETR Small train trên **nhãn AI + người duyệt (mô phỏng)** | 1 | 2.158 khung · 1 seed | như A1 | — | duyệt **kỹ**: **79,7 vs 79,8** nhãn chuyên gia (Δ −0,1, KTC [−3,9; +3,5]) · duyệt **qua loa** (giữ 530 báo sai, bỏ 669 lỗi sót): 74,3 (**−5,5**); broken strand 53 → 13 % | Vừa; mô phỏng, 1 seed, chưa chứng minh "không kém" | CAL-EXP-044, RES-031 |
+| A13 | Mask2Former + **612 mask giả không duyệt** (trọng số 0,5) | mask | 433 + 612 | 3 seed | — | clDice lỗi dài +0,044 / −0,012 / −0,039 · phủ ≥ 90 % chiều dài +0,075…+0,100 | Không đạt (107 mask spaced sai chuẩn) | CAL-RES-031 (FID-214 B1) |
+| A14 | Đo giờ duyệt (người không chuyên) | — | 20 khung val / đợt | — | ~60 s / khung (R003) | gán loại đúng 41 % (R003) – 85 % (R001) | Mẫu nhỏ; nhầm deposit ↔ welded, crushed ↔ broken | CAL-RES-031 |
+
+### A-II. Hydro, nhãn chuyên gia (LVL) — TRAIN v3 3.296 khung (train 2.162 + train-val 538, tách theo đơn vị) · chấm **gold hydro_sim 289 khung** · F1 @ IoU 0,3 **có xét lớp**, trừ khi ghi khác
+
+| # | Model · khởi tạo | Lớp | Dữ liệu train | Cấu hình | Thời gian · VRAM | Kết quả | Mức tin · giới hạn | Nguồn |
+|---|---|---|---|---|---|---|---|---|
+| A15 | RF-DETR NANO + Seg NANO · COCO | 7 | 48 khung (thử khô) | 2 epoch | 15,7 s / epoch, 2.638 MB · Seg 22,3 s, 3.540 MB | Chỉ kiểm kỹ thuật | — | LVL-EXP-007 |
+| A16 | **RF-DETR Small · COCO** (không khởi tạo từ checkpoint CAL vì rò gold) | **7** | TRAIN v3 (2.162 khung train) | 15 epoch · batch 2 × accum 8 · lr 1e-4 · `best_total` · ngưỡng chọn trên train-val · **3 seed** | 2,6–3,0 giờ / seed · VRAM ≤ 4,70 GB | **có lớp 0,641 / 0,648 / 0,655** (P 0,73–0,81 · R 0,54–0,57) · không lớp 0,70 · point 0,42–0,60 · theo lớp (trung vị): welded 0,89 · spaced 0,83 · broken 0,75 · deposit 0,62 · crushed 0,55 · **long scratch 0,18 · bent 0,00** · train-val 0,72 / 0,69 / 0,72 | Mạnh trong miền; **licence: chỉ nội bộ** (Hydro CC BY-NC-SA) | LVL-EXP-010 |
+| A17 | Mask2Former Swin-T · COCO-instance | mask | 454 khung đủ mask + khung sạch | 20 epoch · input 1024 × 576 · 3 seed | 1,1–6,6 giờ / seed (tràn VRAM ở s0 / s1) | best epoch 4 / 12 / 4 · IoU đầu–cuối train-val 0,52 / 0,56 / 0,57 | Vừa | LVL-EXP-010 |
+| A18 | RF-DETR-Seg Small (cờ) | — | như A17 | 20 epoch · 1 seed | 1,1 giờ · 5,27 GB | cờ `MASK_DISAGREE` / `MASK_SHARED` gắn ~½ nháp — chỉ để xếp ưu tiên | — | LVL-EXP-010 |
+| A19 | RF-DETR Small · COCO — **đường học theo ảnh / lớp** | 7 | k = 10 / 20 / 50 / 100 / 200 ảnh / lớp, rút theo nhóm, lồng nhau | như A16, `num_workers` 2 · **2 seed** | — | k10 ~0,31 → **k200 0,66–0,68** (≈ 1.600 khung đạt 0,9 × A16); spaced đủ ở ~100; crushed k200 0,37 / 0,62 (lệch seed) | Mạnh; chưa bão hoà | LVL-EXP-012 |
+| A20 | RF-DETR Small · COCO — **đường học theo số lỗi / lớp** | 7 | u = 1 / 2 / 5 / 10 lỗi / lớp (cả video của lỗi) | như A16 · 2 seed | 22–76 phút / lượt · ≤ 4,6 GB | u5 0,53 / 0,64 · **u10 0,60–0,63** (~1.200 khung, chưa đạt 0,65) · welded / deposit / long scratch ≥ 0,7 từ ~5 lỗi · crushed ~0,35 · **bent 0** | Vừa; 2 seed, phân tán lớn ở u nhỏ | LVL-EXP-013 |
+
+### A-III. LineVue, nhãn chuẩn Andy v1.5 (LVL) — KHOÁ QĐ 92
+
+Hai lượt train RF-DETR trên nhãn v1.5 (LVL-EXP-051, 056) **bị khoá — cấm dùng**, kể cả cấu hình làm căn cứ. Lịch sử: Phần II A2 (L11, L14).
+
+### A-IV. AutoLine
+
+| # | Model | Dữ liệu | Cấu hình | Thời gian · VRAM | Kết quả | Ghi chú | Nguồn |
+|---|---|---|---|---|---|---|---|
+| A23 | RF-DETR Small | ô 512 từ ảnh Hydro gốc, **chưa chuẩn hoá cỡ** (bản V0 rơi 394 / 3.560 box; v2 9.552 ô, rơi 1) | 1 epoch | **1.108 s / epoch · 4.578 MB** | chỉ đo tốc độ | **Kế hoạch bị Andy bác** (trái QĐ 14) — không phải số chất lượng | ALN-EXP-018 B2 |
+
+**Chưa có lượt train nào** trên nhãn LineVue theo chuẩn Hydro.
+
 ---
 
 # PHẦN II — CHI TIẾT TỪNG LƯỢT
+
+> 🔒 **KHOÁ QĐ 92:** mọi dòng LineVue đo trên nhãn v1.5 (GT1 / GT2 / GT3 / VALID / train_fit) ở Phần II **chỉ là hồ sơ lịch sử — cấm trích, cấm dùng làm căn cứ.**
 
 ## ⚠️ ĐỌC TRƯỚC: các số KHÔNG so trực tiếp được với nhau
 1. **Thước khác nhau:**

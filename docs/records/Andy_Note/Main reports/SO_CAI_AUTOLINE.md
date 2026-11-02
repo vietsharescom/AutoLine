@@ -65,7 +65,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | **3. Chuẩn hoá ảnh: tách vùng cáp, bỏ thước, tô nền (Hydro luật màu · LineVue Qwen → SAM 3)** (E3) | THÊM | ▶ một phần | FID-003 v1.2 APPROVED · code 2/2 · chưa nghiệm thu | EXP-013 v1.1 DONE — KHÔNG ĐẠT ¦ EXP-015 v0.1 DRAFT | ALN-036 In Progress · ALN-038 To Do · ALN-124 To Do |
 | **4. Thu gọn khung LineVue** (E3) | THÊM | ▶ một phần | FID-015 chưa viết | EXP-011 v1.1 DONE — KHÔNG ĐẠT ¦ EXP-001  chưa viết | ALN-035 Done · ALN-117 Blocked · ALN-037 Blocked |
 | **5. Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)** (E4) | J02 | ▶ một phần | FID-000 v0.6 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-001 v1.3 DRAFT · code 2/2 · nghiệm thu ¦ FID-002 v0.4 DRAFT · code 1/3 · chưa nghiệm thu ¦ FID-006 v1.0 APPROVED · code 2/8 · chưa nghiệm thu ¦ FID-013 v1.1 APPROVED · code 5/5 · chưa nghiệm thu | EXP-012 v1.1 DONE — KHÔNG ĐẠT | ALN-022 Done · ALN-023 Blocked · ALN-025 Waiting Andy · ALN-028 Done · ALN-030 Blocked · ALN-031 Blocked · ALN-032 Blocked · ALN-042 Blocked · ALN-047 In Progress · ALN-122 To Do |
-| **6. VLM finds items — Qwen local · GPT chỉ dữ liệu công khai** ◀ ĐANG LÀM (E5) | J03 J19 J20 | ▶ một phần | FID-014 v1.4 DONE · code 10/10 · nghiệm thu ¦ FID-008 chưa viết ¦ FID-013 v1.1 APPROVED · code 5/5 · chưa nghiệm thu ¦ FID-011 chưa viết | EXP-003 v1.0 APPROVED ¦ EXP-014  chưa viết ¦ EXP-018 v0.2 DRAFT ¦ EXP-004  chưa viết | ALN-134 Done · ALN-132 To Do · ALN-136 To Do · ALN-137 Done · ALN-138 To Do · ALN-050 To Do · ALN-057 Backlog · ALN-058 Blocked · ALN-053 Blocked · ALN-051 Blocked · ALN-082 To Do · ALN-120 Blocked · ALN-121 Blocked |
+| **6. VLM finds items — Qwen local · GPT chỉ dữ liệu công khai** ◀ ĐANG LÀM (E5) | J03 J19 J20 | ▶ một phần | FID-014 v1.4 DONE · code 10/10 · nghiệm thu ¦ FID-008 chưa viết ¦ FID-013 v1.1 APPROVED · code 5/5 · chưa nghiệm thu ¦ FID-011 chưa viết | EXP-003 v1.0 APPROVED ¦ EXP-014  chưa viết ¦ EXP-018 v0.2 DRAFT ¦ EXP-004  chưa viết | ALN-134 Done · ALN-132 To Do · ALN-136 To Do · ALN-137 Done · ALN-138 Waiting Andy · ALN-050 To Do · ALN-057 Backlog · ALN-058 Blocked · ALN-053 Blocked · ALN-051 Blocked · ALN-082 To Do · ALN-120 Blocked · ALN-121 Blocked |
 | **7. SAM 3 makes masks: box → mask → OBB** (E5) | J04 | … chưa | FID-008 chưa viết | — | ALN-053 Blocked · ALN-059 Done |
 | **8. Good enough? — chấm nháp trên gold → YES / NO** (E5) | J05 J06 J07 J08 | ▶ một phần | FID-000 v0.6 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-005 v1.3 APPROVED · code 9/9 · chưa nghiệm thu | EXP-009  chưa viết | ALN-040 In Progress · ALN-052 Blocked · ALN-054 Blocked · ALN-115 Done · ALN-116 Done |
 | **9. Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn?** (E6) | J09 J10 J11 J12 J13 | … chưa | FID-009 chưa viết ¦ FID-010 chưa viết | EXP-005  chưa viết ¦ EXP-006  chưa viết | ALN-029 Done · ALN-060 Blocked · ALN-061 Blocked · ALN-062 Blocked · ALN-070 Blocked · ALN-135 To Do · ALN-133 Blocked · ALN-071 Blocked · ALN-024 Backlog |
@@ -302,13 +302,13 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
   - Bằng chứng xong: DoD: các README / tệp đổi trạng thái có dòng lịch sử ghi lý do + nguồn QĐ 91; không xoá kết quả cũ
 - **ALN-137 — Đọc hết kết quả thử nghiệm cũ ở hai dự án trước CAL + LVL, và tổng hợp cùng kết quả AutoLine — mọi model (GPT, Qwen, DINO, Grounding DINO, RF-DETR, YO** · [Done] · Claude
   - Hồ sơ: [RPT-012](../../../../docs/records/reports/ALN-RPT-012_20261102_KIM_CHI_NAM_AUTOLINE/README.md)
-  - Sổ cái: [SC-20261102-21](#sc-20261102-21) (02/11)
-  - Hình: [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
+  - Sổ cái: [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
+  - Hình: [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
   - Bằng chứng xong: Phiên 14 (Andy #703–#705): bang_ket_qua_thi_nghiem.md v1.0 Phần I chính thức (dữ liệu · ~25 model · theo khâu · khuyến nghị bố trí) + Phần II chi tiết A0 CAL 22 · A1 18 · A2 17 · A3 ALN 13 dòng; phần chưa đọc kỹ ghi rõ t
-- **ALN-138 — Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hy** · [To Do] · Claude → Andy gửi
-  - Hồ sơ: [RPT-012](../../../../docs/records/reports/ALN-RPT-012_20261102_KIM_CHI_NAM_AUTOLINE/README.md)
-  - Sổ cái: [SC-20261102-21](#sc-20261102-21) (02/11)
-  - Hình: [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
+- **ALN-138 — Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hy** · [Waiting Andy] · Claude → Andy gửi
+  - Hồ sơ: [RPT-012](../../../../docs/records/reports/ALN-RPT-012_20261102_KIM_CHI_NAM_AUTOLINE/README.md) · [CONS-039](../../../../docs/records/consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md)
+  - Sổ cái: [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
+  - Hình: [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
   - Bằng chứng xong: DoD: docs/records/consultations/ALN-CONS-0nn_…_CONSULTATION_REQUEST_….md tự đủ (phụ lục bảng dữ liệu + bảng kết quả rút gọn + câu hỏi) — Andy duyệt gửi
 - **ALN-050 — Benchmark Qwen (giây / ảnh, VRAM)** · [To Do] · Claude
   - Hồ sơ: [EXP-003](../../../../experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/README.md)
@@ -525,7 +525,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | ALN-132 | E1 — GPT tìm vùng (khâu A, bỏ lớp) cắt dải cáp ×1 / ×2: 25 ảnh pilot LineVue (nhãn Andy khoá, operational reference) + Hydro 226 khung EXP-017 (tách nhóm đã xem / chưa xem) + ~40 khung sạch — N2 (CONS-028 F05, F28 đợt 1) | To Do | Claude; Andy duyệt README | Andy_Note/ke_hoach_E1_E3.md §1.1 · CONS-028 F05 / F16 / F28 · FID-000 v0.6 §3.4–§3.5 | PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 ba |
 | ALN-136 | Chuẩn hoá hồ sơ D12 (giữ lịch sử + provenance, không chặn thí nghiệm): EXP-018 → REJECTED cho mục tiêu Hydro → LineVue (giữ dataset_v2 + code dataset) · EXP-003 4B ghi INVALID RUN do crash · sổ tiếp xúc `_09` / `_14` · audit.md / audit_v2.md → SUPERSEDED · harness ghi dòng cho tiến trình crash | To Do | Claude | QĐ 91 (D12) · Andy_Note/audit_v3_consolidated.md §8–§9.2 · ALN-NEXT-EXECUTION-001 §9 | PHIÊN 14. Tách khỏi việc chạy thí nghiệm (GPT điểm 6). Không đổi lịch sử, không xoá kết quả; mỗi đổi trạng thái phải có căn cứ trong hồ sơ |
 | ALN-137 | Đọc hết kết quả thử nghiệm cũ ở hai dự án trước CAL + LVL, và tổng hợp cùng kết quả AutoLine — mọi model (GPT, Qwen, DINO, Grounding DINO, RF-DETR, YOLO, Mask2Former, SAM 2 / 3, PatchCore…) → bảng kết quả + tài sản tận dụng được (chỉ đọc) | Done | Claude | Andy #703 (phiên 14) · ALN-RPT-012 §4 (bằng chứng) · audit_v3_consolidated §3 | Không sửa gì ở LVL / CAL (chỉ đọc, hook chặn). Phục vụ bằng chứng nền cho kim chỉ nam + chọn nguồn nháp E1 / Stage 2; không mở EXP mới |
-| ALN-138 | Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hydro) + 4 đề xuất #707 → hỏi AI tư vấn dùng lưu đồ nào, dữ liệu nào cho cold start / Stage 1 / Stage 2 / đánh giá | To Do | Claude → Andy gửi | Andy #709 (phiên 14) · Andy_Note/bang_ket_qua_thi_nghiem.md v1.0 · ALN-RPT-012 · QĐ 91 | Andy: "phiên mới viết". Không đổi QĐ 91; kết quả tư vấn chỉ thành quyết định khi Andy duyệt |
+| ALN-138 | Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hydro) + 4 đề xuất #707 → hỏi AI tư vấn dùng lưu đồ nào, dữ liệu nào cho cold start / Stage 1 / Stage 2 / đánh giá | Waiting Andy | Claude → Andy gửi | Andy #709 (phiên 14) · Andy_Note/bang_ket_qua_thi_nghiem.md v1.0 · ALN-RPT-012 · QĐ 91 | Andy: "phiên mới viết". Không đổi QĐ 91; kết quả tư vấn chỉ thành quyết định khi Andy duyệt. Phiên 15 (#710): đã soạn ALN-CONS-039 v0.1 DRAFT — chờ Andy duyệt + chọn nguồn gửi |
 | ALN-050 | Benchmark Qwen (giây / ảnh, VRAM) | To Do | Claude | EXP-003 | EXP-003 v1.1 chưa ĐẠT — 2B xong (sát trần VRAM), 4B INVALID RUN crash 139 lúc nạp; chờ Andy quyết sửa. QĐ 29 zero-shot baseline chính |
 | ALN-057 | Chạy thử Stage 0 — model nền RF-DETR 7 lớp Hydro đề xuất trên 25–50 ảnh LineVue → Andy sửa CVAT (kế hoạch S1, QĐ 89; thay Qwen 2B + GPT của bản cũ) | Backlog | Claude + Andy | ALN-EXP-018 · tư vấn ALN-CONS-037 → ALN-CONS-038 (tổng hợp, chờ Andy duyệt) | QĐ 91 (D12): EXP-018 sẽ đổi REJECTED ở ALN-136 (giữ lịch sử); S1 không làm tiếp trong phạm vi E1–E3 (D1 = i) → Backlog. DỪNG — PHIÊN 14 (Andy #689): "kế hoạch EXP-018 … viết sai. bỏ qua bên kế hoạch EXP-018" → KHÔNG chạy |
 | ALN-058 | So độ chính xác box Qwen với GPT (slide 3 mục 2) | Blocked | Claude | SRS-P1-005, BO-04 | — |
@@ -635,6 +635,35 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261102-23"></a>
+### SC-20261102-23 — QĐ 92: KHOÁ nhãn + số LineVue v1.5 của LVL (không xoá) · máy kiểm chặn trích dẫn (phiên 15)
+Hình: [figs/SC-20261102-23_QD92_KHOA_V15/](figs/SC-20261102-23_QD92_KHOA_V15/)
+**Kế hoạch:** bước 6 · QĐ 91 giữ nguyên · ALN-138
+**Làm gì**
+- Andy #719: "chấm đen nhỏ khi andy tạo ra vẽ box cho linevue không phù hợp cả kỹ thuật và match với hydro" · #720: khoá phần test của Andy trên LineVue. Andy chọn: **chỉ nhãn v1.5 LVL**, **khoá, không xoá**. [Nguồn](../../source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md)
+- Danh sách khoá `configs/cam_dung.yaml`; máy kiểm `check_docs.cam_dung_vi_pham()` + `tests/test_cam_dung.py` (canary).
+- Bỏ số v1.5 khỏi lập luận: CONS-040 v0.2 · ALN-RPT-012 v0.2 · bảng kết quả Phần I (Phần II giữ lịch sử, có dấu khoá). Checkpoint baseline A ghi cờ khoá trong `data_sources.yaml`.
+- Nhắc: CLAUDE.md điều 4 · dòng nhắc đầu tin (AIMS §8.1) · bộ nhớ Claude.
+**Kết quả:** trên LineVue **chưa có số tìm vết hợp lệ nào** — E1 (pilot T11 25 ảnh) là phép đo đầu tiên. Đề xuất X1 (đánh dấu chấm đen trước E1) lệch QĐ 83 → Claude đề xuất bỏ, chờ Andy.
+
+![Phần bị khoá và phần dùng được](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png)
+
+<a id="sc-20261102-22"></a>
+### SC-20261102-22 — Tư vấn CONS-039 có trả lời (Claude · Copilot · GPT) → tổng hợp CONS-040 trình Andy: 19 điểm thống nhất · 10 điểm chờ chọn (phiên 15)
+Hình: [figs/SC-20261102-22_CONS040/](figs/SC-20261102-22_CONS040/)
+**Kế hoạch:** bước 6 · ALN-138 · QĐ 91 giữ nguyên
+**Làm gì**
+- Phiếu [ALN-CONS-039](../../consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md) v0.3: pipeline 12 bước + F01–F32 + bộ lớp 3 tầng + Phụ lục A (23 lượt train) / B (16 lượt zero-shot).
+- [Bảng kết quả](../bang_ket_qua_thi_nghiem.md) v1.1 §I.5: cấu hình + kết quả chi tiết từng lượt train.
+- Trả lời: Claude (không độc lập) · Copilot 2 lượt (rõ 4 / 11 câu) · GPT (11 / 11, tốt nhất). Grok chưa gửi.
+- Tổng hợp [ALN-CONS-040](../../consultations/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v0.1 DRAFT.
+**Kết quả:**
+- Thống nhất: GPT zero-shot cold start · SAM 3 chỉ hình học · RF-DETR Hydro chỉ là ứng viên (F03 hiểu lại) · Stage 2 học nhãn khách, không gộp Hydro mặc định · Hydro = gold nghiên cứu duy nhất · J18 hai cổng · giữ bộ lớp 3 tầng.
+- Chờ Andy chọn X1–X10; **X1 (`not_defect`) + X2 (ngưỡng dừng D6) chặn E1**.
+- Chưa chạy EXP; chưa commit.
+
+![Mức trả lời 11 câu hỏi theo nguồn](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png)
 
 <a id="sc-20261102-21"></a>
 ### SC-20261102-21 — Tổng kết phiên 14: 19 tin · QĐ 91 · kim chỉ nam DRAFT · bảng kết quả 3 dự án · test 849

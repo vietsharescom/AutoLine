@@ -1,5 +1,5 @@
 # ALN-RPT-012 — KIM CHỈ NAM AUTOLINE: đề bài · quyết định hiệu lực · kết luận kiểm toán · kế hoạch thi hành · luật làm việc
-ID: ALN-RPT-012 | Version: v0.1 | Status: DRAFT | Date: 2026-11-02
+ID: ALN-RPT-012 | Version: v0.2 | Status: DRAFT | Date: 2026-11-02
 Truy vết: SRS-S1-004 (giờ người −20 %), SRS-S1-003 · 3 slide James (`docs/records/source/20261009_james_slides/`) · QĐ 2, 4, 5, 10, 14, 18, 25, 29, 56–59, 62, 88–91 · ALN-CONS-028 FINAL · Andy_Note/gpt_audit.md (lệnh GPT dòng 1–1567) · Andy_Note/audit_v3_consolidated.md
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Yêu cầu: Andy phiên 14 — "báo cáo toàn bộ thành 1 file sau audit đã thống nhất cuối cùng và toàn dự án xem đó là kim chỉ nam phải bám theo. viết lại cho tôi duyệt"
@@ -19,7 +19,7 @@ Yêu cầu: Andy phiên 14 — "báo cáo toàn bộ thành 1 file sau audit đ�
 3. **Hiện trạng thật (02/11):**
    - Chưa có số nào trả lời câu B. Chưa đo giờ người lần nào.
    - Chưa có pipeline chạy thông trong AutoLine.
-   - Nguồn nháp zero-shot (0 nhãn LineVue) tốt nhất đã đo là GPT cắt dải cáp ×2 (F1 0,44, số cũ của LVL), chưa đủ làm detector.
+   - Trên LineVue **chưa có số tìm vết hợp lệ nào**: mọi số LVL đo trên nhãn v1.5 (KHOÁ QĐ 92). GPT là ứng viên cold start dựa trên số Hydro (F1 72,1); E1 là phép đo LineVue đầu tiên.
    - Model RF-DETR học trên Hydro **cũng là zero-shot với LineVue** (`ZERO_SHOT_PRETRAINED`, CONS-028 F03). Dùng thẳng thì đã thất bại một lần (125 / 137 box rơi ngoài cáp).
    - Hai kiểu "zero-shot" khác nhau — xem §2.3.
 4. **Việc phải làm bây giờ (QĐ 91):** ba bằng chứng **E1** (GPT tìm vùng) · **E2** (vẽ tay bấm giờ) · **E3** (sửa nháp GPT bấm giờ), rồi qua cổng F26 để ra một trong ba kết luận: **bật tạm / không bật / chưa đủ bằng chứng** cho GPT vẽ nháp. Kế hoạch đã duyệt để **chuẩn bị**; **chưa duyệt chạy** cho đến khi Andy duyệt README E1.
@@ -89,7 +89,7 @@ Yêu cầu: Andy phiên 14 — "báo cáo toàn bộ thành 1 file sau audit đ�
 | Zero-shot với LineVue? | Có | **Có** (Andy đúng, #685) |
 | Lớp | Bất kỳ lớp nào viết được thành prompt → hợp yêu cầu "khách mới chỉ viết prompt" (QĐ 57) | **Chỉ 7 lớp Hydro**; khách có lớp khác thì không tìm được |
 | Phụ thuộc giống miền | Ít | **Nhiều** — LineVue khác Hydro: dây khác loại, vết nhỏ hơn 2–4 lần, ngoài trời |
-| Bằng chứng trên LineVue | GPT ×2 F1 0,44 · Qwen 0,07 | Dùng thẳng: 125 / 137 box ngoài cáp; **chưa có phép thử có chuẩn hoá** |
+| Bằng chứng trên LineVue | chưa có số hợp lệ (nhãn v1.5 KHOÁ QĐ 92) — E1 đo lần đầu | Dùng thẳng: 125 / 137 box ngoài cáp (đếm hình học); **chưa có phép thử có chuẩn hoá** |
 | Trong QĐ | QĐ 5 / 29: zero-shot chạy thật ở cold start, baseline chính | QĐ 5: chỉ là nguồn nháp khi qua cổng LineVue · QĐ 59 F03: được làm nháp ngay |
 
 **QĐ 91 không loại Z-PRE vì "không zero-shot".** Lý do Z-PRE chưa vào E3:
@@ -159,12 +159,12 @@ Số lấy từ README / tệp kết quả. "LVL" = thí nghiệm dự án trư�
 
 | Nguồn | Hydro (nhãn chuyên gia) | LineVue (nhãn Andy, vận hành) | Kết luận được phép |
 |---|---|---|---|
-| **GPT** | tìm vùng F1 0,69 (**chỉ 20 khung**, LVL-037) · gọi tên 0,58 (EXP-017) | cắt dải ×2 **F1 0,44** (P 0,77 · R 0,31) · nguyên khung 0,26 (LVL-038) | Ứng viên tốt nhất; **chưa đủ làm detector** |
-| **Qwen 2B / 4B** | F1 0,30–0,49 tuỳ cách hỏi (LVL-001 / 002 / 014) | F1 0,07; gần đoán mò (LVL-017 / 018 / 021 / 036 / 038) | **Loại khỏi vai trò tìm vết**; kiểm lần hai cũng không giúp (LVL-054) |
+| **GPT** | tìm vùng F1 0,69 (**chỉ 20 khung**, LVL-037) · gọi tên 0,58 (EXP-017) | chưa có số hợp lệ (KHOÁ QĐ 92) — E1 | Ứng viên tốt nhất; **chưa đủ làm detector** |
+| **Qwen 2B / 4B** | F1 0,30–0,49 tuỳ cách hỏi (LVL-001 / 002 / 014) | cấp ảnh gần đoán mò trên nhãn thư mục khách (LVL-017 / 018 / 021); box cả ảnh / ngoài cáp (LVL-036) | **Loại khỏi vai trò tìm vết**; kiểm lần hai cũng không giúp (LVL-054) |
 | **RF-DETR học Hydro** | F1 có lớp 0,641–0,655 **@ IoU 0,3** trên gold hydro_sim 289 khung, train 3.296 khung (LVL-010) | **dùng thẳng: 125 / 137 box ngoài cáp, 0 giữ** (LVL-038) | Mạnh trong miền; **chưa có phép thử chuyển giao hợp lệ** sang LineVue |
-| **RF-DETR học LineVue** | — | 85 ảnh nhãn v1.5 (sai chuẩn, lẫn mold, nhiễm 3 ảnh `_09`): R 0,52 theo **luật chạm lỏng**; **khớp vết IoU 0,3 chỉ R 0,12–0,32** (LVL-056) · 41 ảnh: F1 0,03 (LVL-051) | Tín hiệu cho Stage 2, **chưa sạch** |
+| **RF-DETR học LineVue** | — | train trên nhãn v1.5 — **KHOÁ QĐ 92, cấm dùng** | Chưa có lượt train trên nhãn LineVue chuẩn Hydro |
 | **SAM 3** | từ box chuyên gia: IoU 0,28 (spaced) … 0,70 (welded) (LVL-003 / 006) | **không có thước độc lập** (LVL-042 đo vòng tròn) | Chỉ hình học; lỗi dài / mảnh kém |
-| Cả chuỗi Qwen + SAM 3 | F1 ≤ 0,25 ở 6 / 7 lớp (LVL-011) | F1 0,010–0,013 (LVL-040) | Không dùng được |
+| Cả chuỗi Qwen + SAM 3 | F1 ≤ 0,25 ở 6 / 7 lớp (LVL-011) | 65–96 % nháp là box cả ảnh (LVL-040, đếm hình học) | Không dùng được |
 | Giờ người | sửa nháp Qwen tốn ~6–8 lần thao tác vẽ mới (LVL-005, 20 khung) | **chưa đo** | Nháp xấu làm **tăng** công |
 
 ### 4.3 Chưa có
@@ -180,7 +180,7 @@ Số lấy từ README / tệp kết quả. "LVL" = thí nghiệm dự án trư�
 | Loại | Có ở đâu | Dùng cho |
 |---|---|---|
 | **Expert gold** | **Chỉ Hydro**: 3.864 box, 193 nhóm | Đánh giá nghiên cứu (nhánh A). Không train phần chấm |
-| **Nhãn vận hành** | LineVue: 25 ảnh pilot (82 box, khoá `1354d48b…`), nhãn sửa nháp sau này. **Nhãn v1.5 đã loại** (QĐ 10) | Kiểm vận hành; train Stage 1 / 2 sau khi duyệt. **Không gọi là expert gold** |
+| **Nhãn vận hành** | LineVue: 25 ảnh pilot (82 box, khoá `1354d48b…`), nhãn sửa nháp sau này. **Nhãn v1.5: KHOÁ QĐ 92** (QĐ 10) | Kiểm vận hành; train Stage 1 / 2 sau khi duyệt. **Không gọi là expert gold** |
 | **Nhãn đo giờ** | E2 (sắp làm) | Chỉ đo giờ; không train, không làm thước |
 
 **`_09` (194 ảnh) / `_14` (226 ảnh) — độc lập một phần:**
@@ -201,7 +201,7 @@ Vẫn giữ vai trò F21 / F22. **Không dùng để train, tạo anchor, chỉn
 | "SAM 3 chưa chạy lần nào" | Chỉ đúng trong AutoLine; LVL có số trên Hydro |
 | Ngưỡng mặc định R ≥ 0,5 / P ≥ 0,5 | Không có căn cứ; ngưỡng phải dựng theo F26 / D9 |
 | "Số zero-shot Hydro EXP-017 bị nhiễm" | EXP-017 đã tách: chưa xem 0,577 ≈ đã xem 0,598 |
-| Số trong lệnh GPT "recall ~80 %, 0,4 %, 0,55 %"; "James yêu cầu quay lại Hydro" | Là F1 0,64–0,66 / 0,44 / ~0,56 (không phải %); quyết định Hydro là của Andy (QĐ 10) |
+| Số trong lệnh GPT "recall ~80 %, 0,4 %, 0,55 %"; "James yêu cầu quay lại Hydro" | Là F1 0,64–0,66 / (số LineVue v1.5 — KHOÁ QĐ 92) / ~0,56 (không phải %); quyết định Hydro là của Andy (QĐ 10) |
 
 ### 4.6 Vì sao trước đây làm sai dù đã có CONS-028 (bài học)
 1. Claude **không bám thứ tự F28**:
@@ -316,7 +316,7 @@ Checklist chi tiết từng dòng: [ke_hoach_E1_E3.md](../../../../docs/records/
 4. **Mỗi thí nghiệm:** 1 README (Andy duyệt) → chạy → báo cáo §5 / §6 + 1 mục sổ cái **cùng lượt**. Không mở phiếu tư vấn AI cho việc đã có trong §6. Chỉ mở khi đổi phạm vi.
 5. **Dữ liệu:**
    - gold không bao giờ train;
-   - không `_09` / `_14` / v1.5 / 50 ảnh Gold LVL trong E1–E3;
+   - không `_09` / `_14` / nhãn v1.5 (KHOÁ QĐ 92) / 50 ảnh Gold LVL trong E1–E3;
    - không gọi nhãn Andy là expert gold;
    - không gộp số Hydro với LineVue;
    - không chỉnh prompt / ngưỡng sau khi xem số phần chấm.
@@ -340,4 +340,5 @@ Checklist chi tiết từng dòng: [ke_hoach_E1_E3.md](../../../../docs/records/
 ## 10. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-11-02 | **KHOÁ QĐ 92** (Andy #720): bỏ mọi số LineVue nhãn v1.5 khỏi §0, §2.3, §4.2, §4.4, §8; LineVue chưa có số tìm vết hợp lệ — E1 đo lần đầu. Vẫn DRAFT chờ duyệt |
 | v0.1 | 2026-11-02 | Soạn theo yêu cầu Andy phiên 14: gom đề bài · QĐ hiệu lực (CONS-028 + QĐ 89 / 90 / 91) · kiểm toán bản cuối đã đính chính (audit_v3 + các rút lại) · kế hoạch E1–E3 (QĐ 91) · câu hỏi treo · luật làm việc. **DRAFT chờ Andy duyệt** |

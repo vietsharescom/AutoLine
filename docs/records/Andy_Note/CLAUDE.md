@@ -1,97 +1,208 @@
-# ALN-CONS-025 — Trả lời của Claude AutoLine (nội bộ, 2026-10-31)
-Người trả lời: Claude AutoLine — **không phải nguồn độc lập** (Claude soạn phiếu và đọc hết hồ sơ). Viết theo yêu cầu Andy "TƯ VẤN TOÀN BỘ FILE NÀY …ALN-CONS-025…" (hàng đợi #282), **trước khi** gửi 3 AI; khi tổng hợp sẽ đặt cạnh GPT · Grok · Copilot.
-Ký hiệu: **[số]** = có số đo trong phiếu §1.2 (mã A–F) · **[suy đoán]** = cách hiểu của Claude, chưa đo. Mã phương án G1–G4 / H1–H5 theo §1.4; bảng chiến lược S1–S8 theo §1.2 G.
+# ALN-CONS-039 — Trả lời tư vấn của Claude (phương án của chính Claude)
+Người trả lời: Claude AutoLine (Opus 5.5) | Ngày: 2026-11-02 | Yêu cầu: Andy #714 "claude cho tôi phương án của chính claude cho bảng yêu cầu tư vấn này thế nào. lưu vào claude cho tôi"
+Đã đọc: phiếu ALN-CONS-039 v0.3 §1 (gồm Phụ lục A / B) · ALN-RPT-012 v0.1 · bang_ket_qua_thi_nghiem.md v1.1 · CONS-028 F01–F32 · CONS-034 B01–B18
+Ký hiệu độ chắc: **V0** đã kiểm trên tệp · **V1** suy từ số đo · **V2** số dự án trước, chưa đo lại · **V3** ý kiến / ước lượng
 
-## Q0 — Tiếp tục hay đổi toàn bộ pipeline?
-**Quan điểm:** **Tiếp tục S1–S8, không đổi toàn bộ — nhưng đổi ưu tiên và vai trò.** Trục chính = **model nền train trên nhãn chuẩn Hydro rồi thêm dần LineVue** (S8, Stage 2 của lưu đồ); VLM (GPT / Qwen) = **nguồn nháp phụ** và là **phương án cho khách chưa có model nền**.
+> ⚠️ **Không phải ý kiến độc lập.** Claude soạn phiếu và đề xuất §1.4, nên dễ đồng ý với chính mình. Bài này cố tìm chỗ **đề xuất §1.4 sai**: có **6 chỗ Claude đổi ý** so với §1.4, đánh dấu ✎. Dùng để đặt cạnh GPT / Grok / Copilot, không thay họ.
+
+## 0. Kết luận 5 dòng
+1. **Cold start LineVue nên là VLM-first (GPT), không phải detector-first.**
+   - F01 / F03 coi model nền Hydro là nguồn chính, nhưng căn cứ chỉ là số **trong miền Hydro**.
+   - Bằng chứng chuyển miền duy nhất là âm (125 / 137 box ngoài cáp).
+   - Bộ lớp 3 tầng cần nguồn cold start **không gắn 7 lớp**.
+   - Model nền giữ làm ứng viên, quyết sau **một phép đo rẻ có chuẩn hoá**.
+2. ✎ **Tách "tìm" và "gọi tên":**
+   - Detector **1 lớp `defect`** (không lớp) làm phần tìm, dùng chung mọi khách.
+   - Gọi tên theo **hồ sơ** của từng khách (GPT M1 → sau này kNN / đầu phân loại).
+   - Đây là cách bộ lớp 3 tầng đứng vững khi khách khác lớp. Nó cũng giải quyết việc LineVue gần như **không có broken / bent / spaced** nên không lớp hiếm nào đạt 30 vết.
+3. ✎ **J02 gold vận hành của LineVue = 25 ảnh pilot đã khoá**, dùng lặp cho J05 và J18, không bao giờ train. Khớp slide James ("people label a small set; never trained on") mà không phải vẽ thêm gold.
+4. ✎ **Lúc chuyển giao GPT → detector: xen nguồn ngẫu nhiên theo ảnh**, không chạy song song kiểu một nguồn hiện, một nguồn ngầm. Người sửa bị neo vào nguồn được hiện, nên chấm ngầm sẽ thiên vị.
+5. ✎ **Ngưỡng dừng D6 ở E1 không được chỉ dựa trên IoU 0,5.** Box LineVue mảnh (cạnh ngắn trung vị ~28 px) nên IoU 0,5 có thể đánh trượt GPT dù tìm đúng chỗ. Nếu IoU 0,5 chạm ngưỡng mà ghép tâm thì không → **chưa đủ bằng chứng**, không kết luận "không bật".
+
+---
+
+## Q1 — Model ↔ ô ↔ dataset (bảng A)
+**Quan điểm:** bảng A đúng khung James và 12 bước. Sửa 3 ô.
+| Ô | Sửa | Lý do |
+|---|---|---|
+| J03 | GPT dải cáp ×2 **chia cửa sổ dọc dải** (F05 đã cho phép: chồng 30–50 %, WBF 0,5) — đo ×2 nguyên dải và ×2 chia cửa sổ trong E1 | "Trần mềm" ~2 box / ảnh là nút thắt recall chính của GPT (V2, hành vi đứng vững dù nhãn sai chuẩn). Chia cửa sổ = nhiều lần gọi → nhiều box hơn |
+| J04 / J11 | ✎ **Stage 1 LineVue chỉ duyệt box**; mask / OBB do SAM 3 sinh từ box đã duyệt, **người chỉ xem mask có cờ** | Long scratch chiếm ~½ vết LineVue và là lớp SAM kém nhất (0,36–0,40, V2). Bắt người sửa mọi mask sẽ ăn hết lợi ích giờ người. **LỆCH so với cách hiểu "người sửa cả mask" → cần QĐ** |
+| J14 | ✎ Detector Stage 2 = **RF-DETR 1 lớp** trước; 7 lớp / gọi tên tách riêng (Q3, Q8) | 1 lớp 83,05 > 7 lớp 78,5 trên Hydro (V2, khác số epoch) · F1 1 lớp với 9 lỗi vật lý đã 72,6 (A4, V2) |
+**Nguồn:** Phụ lục A (A1, A4, A5), B7, B13. **Độ tin cậy:** vừa.
+
+## Q2 — Model nền Hydro (F01 / F03)
+**Quan điểm:** **không còn đủ căn cứ để làm nguồn chính ở cold start.** Hạ thành ứng viên. Quyết bằng một phép đo rẻ, 0 USD:
+- **Model:** checkpoint RF-DETR Hydro đã có (LVL-EXP-010, train ở cỡ Hydro ~37 px / sợi). Chạy **không xét lớp**.
+- **Đầu vào:** 25 ảnh pilot, **cắt dải cáp + thu ×0,5** để sợi LineVue (~75 px) về ~37 px, cùng cỡ lúc train.
+- **Thước:** đúng thước E1 (IoU 0,5 ghép 1–1 + ghép tâm). Báo thêm số box ngoài dải.
+- **Luật dừng (ghi trước):**
+  - R (ghép tâm) < R của GPT ×2 **và** P < 0,5 → bỏ khỏi cold start, chỉ giữ làm khởi tạo cho Stage 2.
+  - Hơn GPT → đưa vào lượt so ở Q4.
+- **Chi phí:** < 1 giờ GPU.
+
 **Lý do:**
-- S1–S3 là điều kiện cho **mọi** phương án (một chuẩn, gold khoá, chặn rò). E3 thất bại vì **thiếu chuẩn** (box sai, `mold`), không phải vì chọn sai model. [số: E3]
-- Bằng chứng mạnh nhất nằm ở học có giám sát: E1 F1 80–83 % trong miền Hydro; E3 chỉ 85 ảnh LineVue (nhãn còn sai chuẩn) đã R@10 0,52. GPT tốt nhất chỉ R 0,31 trên LineVue. [số: E1, E3, A3]
-- Lưu đồ khách đã có chỗ cho model train (Stage 2) — không cần đổi lưu đồ, chỉ đổi trọng tâm.
-**Đổi ưu tiên cụ thể:**
-1. **Gold LineVue nhỏ làm sớm** (30–50 ảnh vẽ mù, từ 2 video giữ riêng) ngay sau khi khoá bộ lớp — mọi câu hỏi về LineVue đều chờ thước này.
-2. **Đo ngay câu chưa có số quan trọng nhất:** model Hydro (đã chuẩn hoá ảnh) chạy thẳng trên gold LineVue → rồi + 5 / 20 / 45 vết LineVue.
-3. **Thử gọi tên bằng GPT trên Hydro trước** (có nhãn chuyên gia, không chờ gold LineVue) — xem Q2, Q7.
-4. **Chấm 2 tầng** (Q9).
-**Rủi ro nếu tiếp tục:** chậm — còn 4 bước trước khi có số LineVue đầu tiên. Giảm bằng mục 1–3. **Rủi ro nếu đổi toàn bộ:** đuổi theo model mới khi chưa có thước LineVue → lặp lại vòng "thử nhiều, không kết luận" của dự án trước.
-**Chỗ có thể sai:** nếu Hydro → LineVue chuyển rất kém (cáp ngang / dọc, phông xanh / nền hiện trường) thì trục model nền yếu ở giai đoạn đầu và VLM quan trọng hơn — chính vì vậy phải đo mục 2 sớm.
-**Nguồn:** phiếu §1.2 E1, E3, A3, S1–S8 · **Độ tin cậy:** cao (hướng), vừa (mức chuyển giao).
+- Số Hydro 0,64–0,66 là trong miền. Thất bại 125 / 137 có thể do **tiền xử lý** (không cắt dải, sai cỡ), nên loại bây giờ là loại chưa đủ căn cứ.
+- Nhưng giữ làm nguồn chính khi chưa đo trên LineVue là trái QĐ 5.
+- Kể cả khi đạt, model này **chỉ phục vụ khách có hồ sơ ánh xạ vào `hydro7`**.
 
-## Q1 — Cơ chế
-**(a) Tìm chính xác nhưng dè dặt (~2 box / ảnh, 1/3 ảnh 0 box):**
-- Câu tự hạn chế trong prompt nâng ngưỡng "là lỗi" → mất lỗi nhẹ. [số: A6]
-- Vết 13–19 px trên ảnh 1920 px bị thu nhỏ khi model mã hoá ảnh → chi tiết dưới ngưỡng nhìn; cắt dải + phóng ×2 gần gấp đôi recall. [số: A2, A3]
-- Model được tinh chỉnh để **tránh bịa**, ưu tiên câu trả lời ngắn, nêu vài vùng nổi bật; số box không theo số vết. [suy đoán, khớp A4–A5]
-**(b) Tên hợp lý nhưng trôi từ:** GPT sinh **chữ tự do**, không có tập nhãn cố định; nó mô tả **bề ngoài** (abrasion, gouge, scratch), còn lớp Hydro định nghĩa theo **cơ chế + ngưỡng so với bề rộng sợi**. Hai hệ từ không khớp 1–1 → "gouge" rơi vào cả crushed lẫn long scratch. Lấy mẫu sinh chữ khiến từ đồng nghĩa đổi giữa các lần. [số: B5, B6; cơ chế: suy đoán]
-**(c) Hỏi từng lớp → "đồng ý giả":** câu hỏi dẫn dắt ("có spaced strand không?") làm model thiên về "có"; mỗi lượt độc lập nên các lớp **không cạnh tranh nhau** → một vùng nhận 2–7 lớp. [số: B2; cơ chế: suy đoán]
-**(d) Định nghĩa chữ không sửa được:** định nghĩa Hydro dựa trên **thước thị giác** ("hẹp hơn 1/3 bề rộng sợi") mà model không đo được từ chữ; chữ không thay được ví dụ nhìn thấy. [số: B3; cơ chế: suy đoán]
-**Độ tin cậy:** cao cho phần có số; vừa cho cơ chế.
+**Rủi ro:** thu ×0,5 làm vết LineVue còn ~14 px cạnh ngắn → có thể thua vì cỡ, không vì miền. Nếu thua, chưa kết luận được model Hydro train ở ~75 px (đúng QĐ 14) cũng thua. Bản đó cần train lại (~3 giờ / seed).
 
-## Q2 — Chọn G1–G4 + prompt
-**Quan điểm:** chạy **G1 làm mốc**, **G3 làm nhánh chính**, **G2 làm nhánh rẻ** (khác B2 vì buộc **chọn một trong danh sách** → các lớp cạnh tranh nhau; có thể bớt "đồng ý giả" — phải đo), **G4 song song**. Thêm **G3 + G4 lai**: DINOv2 / anchor đề xuất top-3 lớp → GPT chỉ chọn trong 3 lớp đó, kèm 1 ảnh mẫu mỗi lớp (ít ảnh hơn, bớt nhầm lớp hiếm).
-**Đo gọi tên trên Hydro trước** (nhãn chuyên gia, box đúng có sẵn theo fold) — tách sạch câu "GPT gọi tên được không" khỏi câu "GPT tìm được không".
-**Prompt lượt 1 (tìm vùng — trung tính, không câu tự hạn chế):**
-> You are inspecting one image of an overhead power cable. Only consider the cable itself; ignore the background, clamps, bolts and support hardware. List every visible defect region on the cable, including small or light ones; images usually contain several defects. Return JSON only: {"regions": [{"box_2d": [x1, y1, x2, y2], "note": "<= 5 words"}]}.
+**Lệch:** phép đo này nằm **ngoài QĐ 91 → cần QĐ**.
 
-**Prompt lượt 2 (gọi tên trên crop có lề ngữ cảnh, vùng ứng viên đóng khung đỏ):**
-> The image is a crop of a power cable. The red rectangle marks one candidate defect. Choose exactly one label for the marked region from this list: broken strand, welded strand, bent strand, long scratch, crushed, spaced strand, deposit, uncertain. Use "uncertain" if the evidence is not sufficient to choose. Definitions: <class card, model version>. Return JSON only: {"label": "<one label>", "evidence": "<= 10 words"}.
+**Nguồn:** A16, B12, RPT-012 §2.3, QĐ 5 / 14. **Độ tin cậy:** vừa.
 
-Đổi câu = phiên bản mới; không đổi prompt và cách cắt ảnh cùng lúc.
-**Nguồn:** B1–B6, D1–D3 · **Độ tin cậy:** vừa (chưa có số cho G2 / G3).
+## Q3 — Zero-shot / few-shot (bảng B, F32)
+**Quan điểm:** đồng ý cold start zero-shot VLM; few-shot VLM chưa làm. **Sửa cách đọc F32:**
+- ✎ **Cổng train Stage 2 v1 tính trên tổng vết độc lập (1 lớp `defect`)**, không chờ từng lớp đủ 30.
+  - Đề xuất **≥ ~100 vết vật lý độc lập, từ ≥ 5 video**.
+  - Theo pilot (82 vết / 25 ảnh), ~30–40 ảnh đã duyệt là đạt. Tức **E3 + 1–2 lô Stage 1**.
+- Mức 30 vết / lớp của F32 giữ cho **đầu gọi tên theo lớp** và **chỉ số theo lớp**, không cho việc tìm.
+- "Vết độc lập" trên LineVue = **vết vật lý**. Cùng vết thấy ở nhiều khung liên tiếp chỉ tính 1 (dHash / vị trí trên dây).
 
-## Q3 — Class card cho GPT
-**Quan điểm:** bản cho model **≤ 3 dòng / lớp, tiếng Anh**: (1) định nghĩa nhìn thấy được, lấy nguyên văn bảng S1 chuyên gia · (2) **dấu hiệu phân biệt** với lớp hay nhầm (lấy từ bảng phân biệt đã dùng cho người) · (3) "không phải lớp này khi …". Có ngưỡng "so với bề rộng 1 sợi" vì đó là cách chuyên gia phân biệt, nhưng **không kỳ vọng** model đo đúng. **Chữ + 1–2 ảnh mẫu / lớp chỉ ở lượt 2**, không ở lượt tìm vùng. Bản đầy đủ (mức, ví dụ, luật vẽ) chỉ cho người.
-**Lý do:** B3 cho thấy chữ không cứu hỏi-từng-lớp; trong G2 / G3 (chọn một) chưa đo → card là biến thể đo, không phải giả định thắng.
-**Độ tin cậy:** vừa.
+**Lý do:**
+- Pilot LineVue: long scratch 39 · crushed 33 · deposit 9 · welded 1 · **0 broken / bent / spaced** (V0). Theo luật 30 / lớp, lớp hiếm sẽ không bao giờ đạt → Stage 2 không bao giờ bắt đầu.
+- Hydro: 1 lớp đạt 72,6 chỉ với 9 lỗi vật lý; 44 box / lớp ≈ GPT zero-shot (V2).
 
-## Q4 — Chuẩn hoá tên
-**Quan điểm:** ưu tiên **ràng buộc cấu trúc** (danh sách đóng + enum + `uncertain`, G2 / G3) hơn sửa sau. Nếu dùng tên tự do (G1): chuẩn hoá theo nghĩa bằng LLM về 7 lớp + `uncertain`; từ mơ hồ ("gouge", "abrasion") → **không ép**, chuyển `needs_visual_classification` (lượt 2 / anchor / người). **Bỏ phiếu 3 lượt** (cùng crop) và qua **khung kề cùng vết**: đa số ≥ 2 / 3 thì nhận, không thì `uncertain`.
-**Lý do:** bảng từ khớp chính xác chỉ 4 / 43 – 28 / 51 [số: B6]; bỏ phiếu qua khung ở bộ gọi tên ảnh mẫu nâng đúng 0,68 → 0,89 trên 83 % vết [số: D4 — bộ khác, cùng nguyên lý].
-**Độ tin cậy:** cao (hướng), vừa (mức lợi với GPT).
+**Cảnh báo:**
+- Số Hydro có **nhiều khung / lỗi** (video), khác LineVue (ảnh thưa hơn). Ngưỡng 100 là V3, cần đường học LineVue thật.
+- Học ít nhãn dao động lớn theo seed (±2,2 điểm ở 44 / lớp). Phải chạy ≥ 2 seed.
 
-## Q5 — Xử lý ảnh cho GPT
-**Quan điểm:** **cắt dải cáp + phóng ×2 làm mặc định** [số: A3]. Chia đoạn chỉ khi có **lượt lọc sau** (lượt 2 GPT hoặc Qwen xác minh — Qwen hợp xác minh, AUROC 0,78 [số: A9]) để bù FP × 4 [số: A7]. **Thay nền**: chưa đo với GPT; rủi ro tô mất đầu sợi chìa / vết sát mép mask → chỉ thử như một nhánh khi có mask dải cáp đạt chất lượng (bước chuẩn hoá ảnh). Không màu nền tương phản, không CLAHE [số: C3].
-**Độ tin cậy:** cao cho cắt dải; thấp cho thay nền với GPT.
+**Nguồn:** A3, A4, A19, A20, T11. **Độ tin cậy:** vừa (hướng) · thấp (con số 100).
 
-## Q6 — Ảnh mẫu trong GPT
-**Quan điểm:** có thể có lợi **ở lượt 2**, chưa có số. 1–2 ảnh / lớp, lấy từ **Hydro phía train của fold** (chấm Hydro) hoặc từ ảnh LineVue **không thuộc video gold**; chọn đa dạng (khác cáp, khác mức); ảnh mẫu đánh nhãn rõ "reference", vùng hỏi đóng khung riêng. Để bớt "chép": dùng biến thể lai G3 + G4 (chỉ đưa ảnh mẫu của 3 lớp ứng viên), đo **có / không ảnh mẫu** trên cùng vùng. Few-shot kiểu "nhét ví dụ vào prompt" ở bài toán khác đã không giúp [số: B-hồ sơ EXP-049, ΔAUROC −0,013] → kỳ vọng thấp.
-**Độ tin cậy:** thấp–vừa.
+## Q4 — Kết hợp model (bảng C)
+**Quan điểm:** nối tiếp theo giai đoạn là đúng cho giờ người.
+- ✎ **Sửa cách so lúc chuyển giao:** **xen ngẫu nhiên nguồn theo ảnh** trong cùng lô (½ ảnh nháp GPT, ½ ảnh nháp detector, người không biết nguồn nào), đo **giờ / ảnh + 6 loại thao tác theo nguồn**.
+- Không dùng "chạy song song, chấm ngầm nguồn kia trên nhãn đã duyệt": nhãn duyệt sinh ra từ nguồn được hiện, nên nguồn đó luôn có lợi (người hay giữ box có sẵn — duyệt qua loa giữ 530 báo sai ở A12).
+- **Hợp nguồn ở cold start: không.** **Cascade** (detector đề xuất rộng → GPT xác minh / gọi tên) chỉ mở ở Stage 2, khi detector đã có và recall là nút thắt.
 
-## Q7 — Kế hoạch 1.5 thiếu gì
-1. **Thiếu đo gọi tên trên Hydro trước** (có nhãn chuyên gia ngay) — tách lỗi gọi tên khỏi lỗi tìm vùng.
-2. **Thiếu trần người:** độ tự nhất quán của người vẽ gold (vẽ lại sau ≥ 1 ngày) + mức khớp với chuyên gia (11 / 20 [số: F2]) — so model với trần này, không với 100 %.
-3. Chấm theo hợp đồng đo dự án (IoU 0,5) làm số chính, ghép tâm + IoU 0,3 chỉ để so số cũ.
-4. Báo **chi phí + giây / ảnh** và **% `uncertain`** (gọi tên nhiều `uncertain` thì người vẫn phải làm).
-5. Gold LineVue phải **vẽ mới** (không dùng gold v1 / GT3 nhãn cũ).
-**Độ tin cậy:** cao.
+**Lý do:** giờ người phụ thuộc nhiều vào **số box thừa phải xoá** (A12, LVL-EXP-005: nháp xấu ~6–8 thao tác / khung). Union làm báo sai × 4 (V2).
 
-## Q8 — PHẦN 2 tự do
-**Thiết kế đề xuất:**
-1. **Model nền** (RF-DETR Small; 1 lớp `defect` + đầu 7 lớp) train trên Hydro **đã chuẩn hoá ảnh** (bỏ thước, bỏ phông xanh) — RF-DETR đã train được trên GPU 6 GB này (VRAM 2,6–3,5 GB [số: hồ sơ EXP-007]).
-2. Đo **chuyển thẳng** sang gold LineVue → rồi **đường học** + 5 / 20 / 45 vết LineVue (đếm theo vết độc lập).
-3. GPT / VLM: **nháp cho vài chục ảnh đầu** (H4) để người vẽ nhanh hơn — đúng vòng James.
-4. Gọi tên: model nền đa lớp + anchor top-3 gợi ý → người chọn.
-**Xếp hạng:** H1 > H4 > H2 > H3 (H3 làm đối chứng zero-shot rẻ).
-**Khách mới cần bao nhiêu mẫu:** chưa biết cho LineVue. Trong miền Hydro: 10 vết / lớp → F1 0,60–0,63; đạt 0,9 × mức đầy đủ cần ~200 ảnh / lớp [số: hồ sơ EXP-012, EXP-013]. Khác miền chắc cần nhiều hơn [suy đoán].
-**Độ tin cậy:** vừa.
+**Nguồn:** A12, B15, RPT-012 §5. **Độ tin cậy:** cao (thiên vị neo) · vừa (thiết kế xen).
 
-## Q9 — Chuẩn / gold
+## Q5 — Train Stage 2
 **Quan điểm:**
-- **Chấm 2 tầng:** tầng 1 "có phải lỗi không" (vị trí) = số chính, khách quan hơn · tầng 2 "đúng lớp" = báo riêng theo lớp, có `uncertain`, ma trận nhầm.
-- **Trần thực tế tầng 2 ≈ mức đồng thuận người** — hiện Andy khớp chuyên gia ~55 % về lớp trên Hydro [số: F2]; sau pilot + bảng phân biệt có thể tăng. Không đặt mục tiêu model "đúng 7 lớp" cao hơn trần này.
-- Gold LineVue: vẽ theo luật đã khoá, có lớp `uncertain` cho vùng không phân xử được; đo **tự nhất quán** (vẽ lại ~10 ảnh); nếu được, một người thứ hai vẽ một phần để đo đồng thuận.
-- Lớp < ~30 vết độc lập: "chưa đủ để kết luận".
-- Báo phụ theo **nhóm dễ nhầm** (ví dụ crushed ↔ long scratch) để thấy lỗi nằm ở ranh giới nào — không đổi bộ lớp.
-**Lưu ý khi chấm LineVue theo chuẩn Hydro:** phân bố lớp khác hẳn (crushed + long scratch ~70 %) [số: F6] → số gộp bị 2 lớp này chi phối; long scratch là lớp model Hydro yếu nhất (F1 0,18) [số: F6].
-**Độ tin cậy:** cao.
+- **Khởi tạo:** so 2 cách, ≥ 2 seed: COCO và checkpoint Hydro. Rẻ, đáng làm.
+- **Gộp Hydro chuyên gia:** **thử có kiểm soát, không mặc định.** Ba nhánh:
+  - (a) chỉ LineVue;
+  - (b) LineVue + Hydro đã chuẩn hoá cỡ, tỉ lệ lấy mẫu ≤ 1 : 1;
+  - (c) khởi tạo Hydro + chỉ LineVue.
+  - Chấm trên gold vận hành J02 (Q6). Chọn nhánh theo luật ghi trước.
+- **Cấu hình, đổi so với Phụ lục A:**
+  - ✎ **Bỏ "768 px cả ảnh"** — với LineVue phải dùng **ô dải cáp ở độ phân giải gốc** (hoặc cỡ chuẩn QĐ 14).
+    - A21: 512 px cả ảnh làm vết 13 px còn ~3,5 px.
+    - A22: ô dải cho IoU ≥ 0,3 cao gấp ~1,8 lần.
+    - 768 px +2,41 chỉ là số Hydro.
+  - **15 epoch có thể thiếu** với tập rất nhỏ. Dùng nhiều epoch hơn + **dừng sớm trên tập kiểm chia theo video** (không chia theo ảnh).
+  - Lặp mẫu ô có vết; mẫu âm = vùng `not_defect` + ô dải không vết đã xác nhận.
+  - Không train từ ô thiếu nhãn (`annotation_complete`).
+- **Không dùng** checkpoint RF-DETR LineVue cũ (học mold).
 
-## Q10 — Khách mới
-**(a) Cùng miền (cáp điện, ảnh mới):** model nền + chuẩn hoá ảnh (tìm dải cáp, zoom) + vài chục vết của khách để tinh chỉnh + vòng người sửa. Gold nhỏ của khách là bắt buộc trước khi hứa số.
-**(b) Khác miền (lò hơi, thiết bị):** model Hydro gần như không dùng được. **Dùng lại:** khung quy trình (chuẩn nhãn có phiên bản, gold, chặn rò, thước đo 2 tầng), VLM làm nháp zero-shot, SAM 3 làm mask, vòng người sửa, pipeline. **Khách phải đưa:** định nghĩa lớp + 5–20 vết / lớp có ảnh mẫu + chấp nhận một gold nhỏ; lớp phải **nhìn thấy được** trên ảnh (ví dụ rò hơi không thấy trên ảnh tĩnh thì không đưa vào). Zero-shot ở miền mới = **bản nháp**, chưa phải nhãn đúng.
-**Độ tin cậy:** vừa–cao.
+**Lý do:**
+- Hydro rất khác miền: nền xanh, cáp ngang, vết to hơn 2–4 lần. Gộp có thể kéo model về miền Hydro.
+- Pretrain ngoài trên CAL chỉ +1,4 và không đạt.
+
+**Nguồn:** A3, A16, A21, A22, QĐ 14 / 89. **Độ tin cậy:** vừa.
+
+## Q6 — Gold (bảng D)
+**Quan điểm:** Hydro = gold nghiên cứu duy nhất (đồng ý).
+- ✎ **Với LineVue, đổi đề xuất §1.4 D:** **25 ảnh pilot = J02 "gold vận hành"** của LineVue.
+  - Người vẽ mù, khoá sha, **không bao giờ train**.
+  - Dùng lặp cho J05 (E1) và J18 (giữ / bỏ model).
+  - Đây đúng nghĩa ô J02 của James. Không cần vẽ gold mới, nên không phạm QĐ 57 / 62.
+  - Ghi rõ: "operational gold — non-expert, 1 người".
+- **Bổ sung để đỡ yếu:**
+  - (1) **Đánh dấu vùng `not_defect`** trên 25 ảnh trước E1 (P1).
+  - (2) Lúc đầu Stage 1, **đặt riêng ~10–15 % ảnh đã duyệt theo video** làm tập kiểm thứ hai (validation chọn checkpoint / dừng sớm), không train.
+  - (3) **Người duyệt xem lại mù ~10 % ảnh sau ≥ 1 tuần** để đo nhiễu nhãn (tự nhất quán, Q-C của F02).
+- Đề xuất cũ của §1.4 (lấy một phần nhãn đã duyệt làm tập J18) **kém hơn**: tập đó do chính nháp model sinh ra, nên thiên vị nguồn nháp.
+
+**Rủi ro:**
+- 25 ảnh → KTC rộng. J18 chỉ phát hiện được chênh lớn.
+- Dùng lặp nhiều lần → có nguy cơ quá khớp chọn model. Hạn chế bằng cách chỉ chấm model đã khoá, không dò siêu tham số trên nó.
+
+**Nguồn:** slide 1 (J02), QĐ 57 / 62, F02, F21. **Độ tin cậy:** vừa.
+
+## Q7 — Nhận dataset khách (bảng E)
+**Quan điểm:** bảng E thiếu 5 việc:
+1. **Kiểm quyền dùng / licence** dữ liệu khách trước khi gửi API (QĐ 89 chỉ nói cho dữ liệu thử nghiệm).
+2. **Lọc gần trùng** (dHash) giữa video / khung, **trước** khi chia. Không thì rò giữa phần niêm phong và train.
+3. **Ghi metadata đo cỡ** (bề rộng sợi / vật) cho bước chuẩn hoá — máy đo, không phải người.
+4. **Chọn bằng seed, trước khi ai xem ảnh:**
+   - phần niêm phong (đề xuất **1 video nghiệm thu + 1 video bàn giao**, hoặc ~10–15 % ảnh nếu ít video);
+   - **tập J02 gold vận hành** (~25 ảnh, ≥ 8 video), vẽ mù theo hồ sơ — **cần QĐ** vì đụng QĐ 57 "khách không vẽ lại" (người vẽ là đội mình, không phải khách).
+5. **Ghi hồ sơ lớp + phiên bản gói** vào manifest của dataset. Mọi nhãn, model, số đo truy về đó.
+
+**Nguồn:** AIMS §13, CONS-034 B08 / B10, bài học v1.5. **Độ tin cậy:** vừa.
+
+## Q8 — Bộ lớp 3 tầng với khách khác lớp (bảng F)
+**Quan điểm:** đứng vững **nếu tách "tìm" và "gọi tên"** (✎ điểm chính).
+- **Tìm:** VLM prompt trung tính (cold start) → detector **1 lớp `defect`** (Stage 2). Không phụ thuộc bộ lớp; dùng lại được khi khách thêm / bớt / gộp lớp. Khác tài sản thì phải train lại.
+- **Gọi tên:** theo hồ sơ — GPT M1 (cold start) → đầu phân loại / kNN trên embedding vùng đã duyệt (Stage 2, ứng viên DINOv2-kNN 0,70 trên Hydro). Thêm lớp chỉ cần thêm ảnh mẫu + nhãn lớp mới, không train lại bộ tìm.
+- **Phần phải làm mới cho mỗi khách mà bảng F chưa có:**
+  - (1) **mô tả lớp cho VLM + ảnh mẫu** (tài sản quan trọng nhất của gói);
+  - (2) **luật vẽ** (box mảnh bám sợi hay box bao);
+  - (3) **ngưỡng ghép** theo cỡ vết của tài sản;
+  - (4) **bộ kiểm "đã xét lớp mới"** (`not_assessed` theo ảnh).
+- **Giảm phụ thuộc model nền 7 lớp Hydro: có.** Nó chỉ còn là một nguồn khởi tạo.
+
+**Nguồn:** A1 vs A5, B8, B9, CONS-034 B04 / B09 / B12. **Độ tin cậy:** vừa–cao (hướng) · thấp (đầu phân loại thay GPT — chưa đo trên cùng tập).
+
+## Q9 — P1–P4
+- **P1: đồng ý, kèm 2 điều kiện.**
+  - (a) Đánh dấu `not_defect` theo **luật cố định** (mọi chấm đen / mốc / bóng trên dải cáp) **trước khi chạy E1**, khoá sha. Andy chưa thấy box tìm vết của GPT nên còn làm mù được.
+  - (b) Báo **2 số P**: tính `not_defect` là FP (chính, chuẩn Hydro) và loại vùng `not_defect` khỏi chấm (độ nhạy). Chênh lớn → GPT "nhạy với vết bẩn", lỗi cần sửa prompt, không phải lỗi tìm.
+- **P2: đồng ý**, thêm một chiều: trên GT3, box GPT trúng **mold** được tính **TP** (vì v1.5 coi mold là lỗi). Theo chuẩn Hydro chúng là **FP** → **P 0,80 có thể bị thổi cao**, không chỉ R bị đánh giá thấp.
+- **P3: đồng ý, sửa:** khuyến nghị Stage 2 = **RF-DETR 1 lớp (ô dải cáp)** + gọi tên tách riêng + Mask2Former khi có mask duyệt.
+- **P4: đồng ý**, giải pháp đề xuất ở Q6.
+
+**Độ tin cậy:** cao (P1, P2) · vừa (P3).
+
+## Q10 — Số cũ còn dùng được gì
+**Quan điểm:** bỏ mọi **con số** P / R / F1 LineVue cũ. Giữ **6 bài học định tính** (đứng vững dù nhãn sai chuẩn):
+1. GPT có trần mềm ~2 box / ảnh; 8–9 / 24 ảnh trả 0 box.
+2. Thu cả ảnh về 512 px làm mất vết nhỏ (13 → 3,5 px).
+3. Ô dải cáp ở độ phân giải gốc tốt hơn cả ảnh khi đòi khớp vết.
+4. IoU 0,3 / 0,5 khắt khe với box mảnh bám sợi.
+5. Qwen tìm vết thất bại.
+6. Model Hydro chạy thẳng không tiền xử lý → box ngoài cáp.
+
+Thứ tự giữa các nguồn trên GT3: **không tin**, vì mold làm lệch nguồn này nhiều hơn nguồn kia (bản đồ bất thường bắt mold nhiều hơn GPT).
+
+**Độ tin cậy:** vừa.
+
+## Q11 — Dòng nào trong pipeline đã duyệt nên sửa
+| Dòng | Đề xuất sửa | Mức |
+|---|---|---|
+| **F01 / F03** | "Model nền Hydro là nguồn chính, làm nháp ngay" → **ứng viên, quyết bằng phép đo Q2**; cold start mặc định VLM | cần QĐ (giải luôn mâu thuẫn QĐ 5) |
+| **F16 / D6** | Giữ IoU 0,5 là thước chính, nhưng **ngưỡng dừng D6 phải xét cả ghép tâm**: IoU chạm, tâm không chạm → chưa đủ bằng chứng | cần QĐ (sửa D6 trước khi chạy E1) |
+| **F32** | Cổng train Stage 2 tính theo **tổng vết độc lập 1 lớp** (~100, ≥ 5 video, V3); mức / lớp chỉ cho gọi tên | cần QĐ |
+| **F25 / F26** | E2 ~10 ảnh và E3 ~20 ảnh → KTC rất rộng, **khả năng cao INCONCLUSIVE**. Ghi trước: INCONCLUSIVE = tiếp tục Stage 1 với nháp GPT **có theo dõi giờ**, không quay về vẽ tay toàn bộ | cần QĐ (luật xử lý INCONCLUSIVE) |
+| J04 / J11 | Người chỉ duyệt box; mask xem theo cờ | cần QĐ |
+| J02 | 25 ảnh pilot = gold vận hành J02, dùng lặp cho J05 / J18 | cần QĐ (trả lời câu hỏi treo T2) |
+
+---
+
+## Phương án tổng thể của Claude — một bảng
+| Bước · ô | Model | Chế độ | Dữ liệu | Cổng / ghi chú |
+|---|---|---|---|---|
+| 0–1 | — | — | ảnh khách → kho chỉ đọc, sha256, lọc gần trùng, niêm phong bằng seed | Q7 |
+| 2 · J01 | — | — | hồ sơ lớp (`hydro7` cho LineVue) → prompt, nhãn CVAT, thước | QĐ 84 |
+| 3 | Qwen → SAM 3 (dải cáp) | zero-shot | đưa về cỡ sợi chuẩn | QĐ 14 |
+| 5 · J02 | — | — | Hydro = gold nghiên cứu · **25 ảnh pilot = gold vận hành LineVue** (+ `not_defect`) | Q6 |
+| 6 · J03 | **GPT-6.1 Sol** dải ×2 (+ chia cửa sổ) · prompt trung tính | zero-shot | ảnh đã chuẩn hoá | E1; RF-DETR Hydro chỉ qua phép đo Q2 |
+| 6 · gọi tên | GPT M1 gợi ý, người chốt | zero-shot | box nháp | QĐ 88 |
+| 7 · J04 | SAM 3 từ box | zero-shot | box đã duyệt | người xem mask có cờ |
+| 8 · J05 | — | — | E2 / E3 giờ người + D6 (IoU + tâm) | F26; INCONCLUSIVE → tiếp tục có theo dõi |
+| 9 · J09–J13 | GPT nháp | zero-shot | lô chọn chủ động (F31), duyệt box + 5 trạng thái | đủ ~100 vết độc lập / ≥ 5 video → Stage 2 |
+| 10 · J14 | **RF-DETR Small 1 lớp**, ô dải cáp, ≥ 2 seed; khởi tạo COCO vs Hydro; ± gộp Hydro | few-shot → full | nhãn LineVue đã duyệt (trừ J02 + tập kiểm theo video) | Q5 |
+| 10 · J15 | detector tìm + **gọi tên theo hồ sơ** (GPT → kNN / đầu phân loại) · Mask2Former khi đủ mask | full | như trên | Q8 |
+| 10 · chuyển giao | GPT vs detector **xen ngẫu nhiên theo ảnh** | — | 1 lô | Q4 |
+| 10 · J18 | — | — | giữ model khi thắng trên J02 gold vận hành **và** giờ người lô sau không tăng | Q6 |
+| 11 · J21 | pipeline một lệnh | — | `_09` một lần · `_14` bàn giao một lần | F21 / F22 |
 
 ## Chỗ Claude có thể đang sai
-- Chuyển giao Hydro → LineVue có thể rất kém → trục model nền chậm cho kết quả.
-- GPT phiên bản mới có thể gọi tên tốt hơn số cũ (B2–B6 đo trên một phiên bản).
-- Trần 11 / 20 đo trước pilot, trên Hydro — trên LineVue sau khi khoá luật vẽ có thể khác.
-- Claude soạn phiếu nên có thiên lệch theo cách đặt câu hỏi của chính mình.
+- Ngưỡng ~100 vết, tỉ lệ niêm phong, 10 % xem lại là **ước lượng (V3)**, chưa có số LineVue.
+- 25 ảnh J02 có thể quá nhỏ để J18 phân biệt được model nào tốt hơn. Có thể cần tăng, và việc đó cần QĐ.
+- Tách tìm / gọi tên: DINOv2-kNN 0,70 vs GPT 0,58 **đo trên tập khác nhau**. Chưa chắc đầu gọi tên rẻ thắng GPT.
+- Thu ×0,5 trong phép đo Q2 có thể làm model Hydro thua vì cỡ chứ không vì miền. Kết quả âm của phép đo này **không** đủ để loại hẳn model nền.
+- Claude soạn phiếu → thiên lệch xác nhận. Cần ý kiến GPT / Grok / Copilot đối chiếu.

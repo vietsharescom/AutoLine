@@ -1277,11 +1277,11 @@ items:
   cha: ALN-001
   ten: 'Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hydro) + 4 đề xuất #707 → hỏi AI tư vấn dùng lưu đồ nào, dữ liệu nào cho cold start / Stage 1 / Stage 2 / đánh giá'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Waiting Andy
   nguoi: Claude → Andy gửi
   dod: 'docs/records/consultations/ALN-CONS-0nn_…_CONSULTATION_REQUEST_….md tự đủ (phụ lục bảng dữ liệu + bảng kết quả rút gọn + câu hỏi) — Andy duyệt gửi'
   tai_lieu: 'Andy #709 (phiên 14) · Andy_Note/bang_ket_qua_thi_nghiem.md v1.0 · ALN-RPT-012 · QĐ 91'
-  ghi_chu: 'Andy: "phiên mới viết". Không đổi QĐ 91; kết quả tư vấn chỉ thành quyết định khi Andy duyệt'
+  ghi_chu: 'Andy: "phiên mới viết". Không đổi QĐ 91; kết quả tư vấn chỉ thành quyết định khi Andy duyệt. Phiên 15 (#710): đã soạn ALN-CONS-039 v0.1 DRAFT — chờ Andy duyệt + chọn nguồn gửi'
 - key: ALN-137
   loai: Task
   cha: ALN-001

@@ -344,6 +344,31 @@ def check(root: Path = ROOT) -> list:
             errs.append(f"ten cam (master/final/synthesis/new/copy): {f}")
     errs += so_cai_issues(root)
     errs += [f"so cai thieu su kien chinh: {x} — ghi muc SC-… NGAY (AIMS §11d L1, CA-018)" for x in so_cai_thieu(root)]
+    errs += cam_dung_vi_pham(root)
+    return errs
+
+
+# QĐ 92 (Andy #720): nhan + so LineVue v1.5 cua LVL bi KHOA — tai lieu lap luan / quyet dinh (configs/cam_dung.yaml `tep_kiem`)
+# khong duoc trich; dong co `danh_dau` (vd "KHOÁ QĐ 92") la dong giai thich khoa, khong tinh.
+def cam_dung_vi_pham(root: Path = ROOT) -> list:
+    import yaml
+    cfg_p = root / "configs" / "cam_dung.yaml"
+    if not cfg_p.exists():
+        return []
+    cfg = yaml.safe_load(cfg_p.read_text(encoding="utf-8"))
+    mau = re.compile("|".join(f"(?:{m})" for m in cfg["mau_cam"]))
+    errs = []
+    for item in cfg["tep_kiem"]:
+        p = root / item["tep"]
+        if not p.exists():
+            errs.append(f"cam_dung: tep kiem khong ton tai: {item['tep']}")
+            continue
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if item.get("den") and line.startswith(item["den"]):
+                break
+            m = mau.search(line)
+            if m and cfg["danh_dau"] not in line:
+                errs.append(f"cam_dung QĐ {cfg['qd']}: {item['tep']}:{i} trich '{m.group(0)}' (nhan LineVue v1.5 bi khoa)")
     return errs
 
 

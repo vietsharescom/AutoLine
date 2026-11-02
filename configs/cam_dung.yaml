@@ -1,0 +1,46 @@
+# DANH SÁCH CẤM DÙNG — QĐ 92 (Andy #719 / #720, 2026-11-02)
+# Nguồn: docs/records/source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md
+# Khoá (không xoá): mọi nhãn + số LineVue của LVL theo chuẩn Andy v1.5 (có mold, shadow, chấm đen nhỏ, deposit nghĩa riêng, discoloration, other)
+# — không hợp kỹ thuật, không khớp chuẩn Hydro. KHÔNG trích số, KHÔNG làm thước, KHÔNG train, KHÔNG khởi tạo, KHÔNG làm căn cứ chọn model.
+# Nguyên văn tư vấn / biên bản cũ giữ nguyên (hồ sơ, không sửa). Lịch sử số chi tiết: bang_ket_qua_thi_nghiem.md Phần II A2.
+# KHÔNG thuộc khoá: pilot T11 25 ảnh (luật 7 lớp Hydro, thước E1 — QĐ 91) · ảnh LineVue · mask dải cáp 882 ảnh.
+# Máy kiểm: scripts/check_docs.py cam_dung_vi_pham() — dòng trong `tep_kiem` chứa `mau_cam` mà không có `danh_dau` → vi phạm (test đỏ).
+
+qd: 92
+danh_dau: "KHOÁ QĐ 92"            # dòng có chữ này được nhắc tới (để giải thích khoá), không tính vi phạm
+
+khoa:
+  bo_du_lieu:                      # bộ test / train LineVue của LVL trên nhãn v1.5
+    - GT1 / GT2 (gold_dev, 50 ảnh — dựng từ đề xuất máy)
+    - GT3 (24 ảnh vẽ mù, mold 82 / 254 vết)
+    - VALID / VALID_SELECTION (15 ảnh)
+    - train_fit (45 → 85 ảnh / 566 vết)
+    - 112 ảnh mẫu gọi tên LineVue (LVL-EXP-052)
+  thi_nghiem_lvl:                  # số LineVue của các lượt này đo / train trên nhãn v1.5
+    - LVL-EXP-038 · 046 · 048 · 049 · 050 · 051 · 052 · 053 · 054 · 056 (phần LineVue)
+    - LVL-RPT-024 · 026 · 028 · 032 (phần thước GT1 / GT2 / GT3)
+  checkpoint:
+    - models/baseline_a_lvl_exp056/R0-full (train trên nhãn v1.5)
+    - models/baseline_a_lvl_exp056/R1-tile (train trên nhãn v1.5)
+
+# Tài liệu lập luận / quyết định phải sạch (tep: đường dẫn; den: chỉ kiểm tới dòng bắt đầu bằng chữ này, bỏ trống = cả tệp)
+tep_kiem:
+  - {tep: "docs/records/consultations/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md", den: ""}
+  - {tep: "docs/records/reports/ALN-RPT-012_20261102_KIM_CHI_NAM_AUTOLINE/README.md", den: ""}
+  - {tep: "docs/records/Andy_Note/bang_ket_qua_thi_nghiem.md", den: "# PHẦN II"}
+
+# Mẫu (regex) nhận ra việc trích bộ / số bị khoá
+mau_cam:
+  - '\bGT[123]\b'
+  - 'gold_dev'
+  - 'VALID_SELECTION'
+  - 'train_fit'
+  - '\b0,44\b'
+  - 'R 0,16'
+  - 'P 0,80'
+  - '0,845'
+  - '21–28 %'
+  - 'R 0,52'
+  - '0,12–0,32'
+  - 'trần mềm'
+  - 'baseline_a_lvl_exp056'

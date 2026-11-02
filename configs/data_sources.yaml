@@ -40,7 +40,7 @@ models:
      sha256_tong: 6aba9a30f447, so_tep: 23, licence: "SAM License (Meta)", nhap: "2026-10-29", ghi_chu: "OPN-04 — Andy chọn chép (tin #15 all)"}
   - {ten: baseline_a_R0-full, path: models/baseline_a_lvl_exp056/R0-full/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R0-full\last.ckpt',
      manifest: models/baseline_a_lvl_exp056/R0-full/manifest_sha256.json, sha256_tong: 15e600b33680, licence: "RF-DETR Apache-2.0; train trên nhãn v1.5",
-     nhap: "2026-10-29", ghi_chu: "baseline A chỉ tham chiếu (N3); khớp manifest đóng băng LVL"}
+     nhap: "2026-10-29", ghi_chu: "KHOÁ QĐ 92 — CẤM DÙNG (train trên nhãn v1.5; không làm nguồn nháp / khởi tạo / số); giữ tệp, khớp manifest đóng băng LVL"}
   - {ten: baseline_a_R1-tile, path: models/baseline_a_lvl_exp056/R1-tile/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R1-tile\last.ckpt',
      manifest: models/baseline_a_lvl_exp056/R1-tile/manifest_sha256.json, sha256_tong: 8e6c7eb94641, licence: "RF-DETR Apache-2.0; train trên nhãn v1.5",
-     nhap: "2026-10-29", ghi_chu: "baseline A chỉ tham chiếu (N3); khớp manifest đóng băng LVL"}
+     nhap: "2026-10-29", ghi_chu: "KHOÁ QĐ 92 — CẤM DÙNG (train trên nhãn v1.5; không làm nguồn nháp / khởi tạo / số); giữ tệp, khớp manifest đóng băng LVL"}

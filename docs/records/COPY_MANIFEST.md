@@ -72,6 +72,7 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261102_andy_aln_qd89_go_bo_rang_buoc.md | chat phiên ALN 2026-11-02 (phiên 12, #647), Andy "gỡ bỏ hết ràng buộc" — QĐ 89 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd90_bo_t11c_fid007_done.md | chat phiên ALN 2026-11-02 (phiên 12, #655), Andy "không cần tại sao bắt andy làm" — QĐ 90 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd91_duyet_ke_hoach_e1_e3.md | chat phiên ALN 2026-11-02 (phiên 14, #697), Andy "TRONG PHẦN NÀY DUYỆT KẾ HOẠCH … TỪ DÒNG 1466 gpt_audit.md" — QĐ 91 (viết tại dự án, không chép; đoạn GPT dòng 1466–1567 sha `d3b28680…`) | — | — |
+| docs/records/source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md | chat phiên ALN 2026-11-02 (phiên 15, #719 / #720 + Andy chọn "Chỉ nhãn v1.5 LVL", "Khoá, không xoá") — QĐ 92 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_quan_sat_linevue_khac_hydro.md | chat phiên ALN 2026-11-02 (phiên 11, #538), Andy quan sát dây LineVue khác Hydro sau vẽ pilot T11 vòng 1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd81_t9_t10_ap_n1.md | chat phiên ALN 2026-11-01 (phiên 11, #524), Andy chọn T9 "Đã xem" + T10 / áp N1 "Đồng ý" — QĐ 81 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd80_n1_tran_11usd.md | chat phiên ALN 2026-11-01 (phiên 11, #508), Andy "ok 11usd" — trần lượt chính thức N1 — QĐ 80 (viết tại dự án, không chép) | — | — |

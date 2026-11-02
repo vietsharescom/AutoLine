@@ -178,6 +178,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `.gitattributes` | `-text` cho tệp có sha256 khoá trong hồ sơ (từ điển lớp, luật H, đáp án bài kiểm mù, `do.py` / `config.yaml` EXP khoá) — giữ nguyên byte khi checkout (`core.autocrlf=true`); thêm tệp khoá mới vào đây cùng lượt ghi sha | ALN-130 | Claude · khi có tệp khoá sha mới |
 | `tests/test_exp017_n1.py` | test ALN-EXP-017 N1 (`n1.py`, phần không gọi API): chọn đơn vị tái lập · 2 ảnh khung ngoài box · khoá không lộ · M1 đa số · macro (`uncertain` = sai) · bootstrap cụm ghép cặp · bảng F07 · chặn chi phí — viết trước code | ALN-EXP-017 v1.0 (QĐ 78–79), ALN-119 | Claude · khi đổi phiên bản EXP-017 |
 | `scripts/check_docs.py` · `tests/test_check_docs.py` · `tests/test_so_cai_du.py` | kiểm quy định bằng code + test của nó (`so_cai_thieu`: sổ cái đủ QĐ / CA / FID ngay khi phát sinh — Andy #414, CA-018) | §9 | Claude · khi quy định đổi |
+| `configs/cam_dung.yaml` · `tests/test_cam_dung.py` | **danh sách CẤM DÙNG** (QĐ 92: nhãn + số LineVue v1.5 của LVL) + test của nó — `check_docs.cam_dung_vi_pham()` chặn tài liệu quyết định trích số bị khoá | §9 | Claude · khi Andy đổi phạm vi khoá |
 | `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
@@ -213,7 +214,7 @@ ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiêu tiền · ghi ngay PROJECT_STATUS · theo CONS-028 detector-first · QĐ 89 thử nghiệm · trả lời ngắn.
+[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiền · ghi ngay PROJECT_STATUS · theo CONS-028 detector-first · QĐ 89 thử nghiệm · LineVue v1.5 KHOÁ (QĐ 92) · trả lời ngắn.
 <!-- REMIND-LINE-END -->
 
 ### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm)
