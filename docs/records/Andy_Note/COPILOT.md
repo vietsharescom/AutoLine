@@ -1,174 +1,263 @@
-Phần chưa làm
+1. Kết luận 3 dòng
+L1–L6 đúng hướng và phù hợp mục tiêu bàn giao, tốt hơn nhiều so với khóa cứng 7 lớp Hydro. Tôi ủng hộ chuyển sang Domain Pack + Class Catalog + Profile.
+Tôi sửa L2 và L5: luôn có other, nhưng other phải là trạng thái vận hành, không phải lớp chuyên môn mặc định để train trong mọi trường hợp.
+Không nên tiến lên ontology quá phức tạp hoặc multi-label toàn hệ thống lúc này. Với 1 người + GPU 6 GB, thiết kế 3 tầng hiện tại là điểm cân bằng tốt.
+2. Bảng theo mã
+Mã	Kết luận	Lý do	Đề xuấtL1	ĐỒNG Ý	Đúng tinh thần James: mỗi khách có bộ lớp riêng.	Mỗi domain pack gồm taxonomy + annotation policy + class card + prompts + anchors.
+L2	SỬA	"Chỉ thêm, không xóa" sẽ làm catalog phình rất nhanh sau vài khách hàng.	Giữ class_id bất biến nhưng cho phép trạng thái deprecated.
+L3	ĐỒNG Ý	Profile là ý tưởng mạnh nhất của toàn bản thiết kế.	Tất cả train/eval phải gắn profile_id.
+L4	ĐỒNG Ý	Bảo vệ dữ liệu cũ và khả năng so sánh.	Bổ sung migration manifest có version + sha.
+L5	SỬA	Một other duy nhất đang trộn nhiều thứ bản chất khác nhau.	Tách logic: other_defect, not_defect, unknown trong annotation; khi train có thể gộp lại tùy profile.
+L6	ĐỒNG Ý	Phân tách lõi và domain adapter là cách duy nhất để bàn giao đa ngành.	Giữ tất cả leakage, provenance, metrics ở lõi chung.
+3. Trả lời Q1–Q7
+Q1. L1–L4 đã đủ chưa?
 
-Đây mới là thứ quan trọng.
+Khá tốt. Tôi không khuyến nghị ontology phân cấp sâu lúc này.
 
-Bạn có ghi rõ:
-
-Plain Text
-ALN-124
-
-chưa làm.
-
-Bao gồm:
-
-Chuẩn cỡ sợi
-Plain Text
-strand width normalization
-
-Đây là phần F10 sau này phụ thuộc.
-
-Nếu chưa có thì:
+Nên dùng:
 
 Plain Text
-K21
+Domain Pack
+↓
+Class Catalog
+↓
+Profile
 
-mới chỉ là số đo tương đối.
-
-Ánh xạ crop ↔ gốc
-
-Đây là hạng mục rất quan trọng cho:
-
-Plain Text
-GPT
-SAM
-CVAT
-
-Nếu chưa có:
+thay vì:
 
 Plain Text
-bbox crop
+Ontology nhiều tầng
+
+vì:
+
+dễ bàn giao,
+dễ kiểm toán,
+ít code hơn,
+ít rủi ro hơn cho 1 người duy trì.
+
+Multi-label chỉ nên để tương lai.
+
+Q2. other nên xử lý thế nào?
+
+Tôi chọn mô hình:
+
+Plain Text
+other
+=
+vùng chưa thuộc lớp nào trong profile
+
+Khi train:
+
+Không đưa vào metric precision/recall cho các lớp chính.
+Có thể dùng làm:
+hard negative
+unknown
+reject class
+
+Không nên mặc định train other như lớp thứ 8.
+
+"Không phải lỗi":
+
+Plain Text
+shadow
+reflection
+vegetation
+bolt
+clamp
+
+nên là:
+
+Plain Text
+not_defect
+
+không phải defect class.
+
+Q3. Ngành kiểm định thực tế phân loại thế nào?
+
+Thường theo cấu trúc:
+
+Plain Text
+Loại lỗi
+↓
+Mức độ
+
+Ví dụ trong thanh tra đường ống, bình áp lực, lò hơi:
+
+corrosion
+crack
+pitting
+erosion
+deformation
+weld defect
+
+sau đó mới phân severity theo chuẩn. Các hệ thống công nghiệp thường dùng phân lớp phân cấp (defect type → severity), không chỉ một cấp nhãn. Các chuẩn thường gặp gồm các bộ tiêu chuẩn của ASME, API, AWS, NACE/AMPP tùy lĩnh vực. Tôi chắc về việc các ngành này dùng defect-type + severity; tôi không chắc nên ánh xạ trực tiếp sang AutoLine mà không có chuyên gia miền.
+
+Q4. Đổi profile giữa chừng xử lý thế nào?
+
+Giữ:
+
+Plain Text
+gold
+labels
+models
+metrics
+
+gắn với:
+
+Plain Text
+profile_id
+profile_version
+
+Khi đổi profile:
+
+Plain Text
+hydro.spaced
+↓
+other
+
+phải thông qua migration table.
+
+Không sửa nhãn cũ.
+
+Không train lại lịch sử.
+
+Không đổi metric cũ.
+
+Q5. Có nên làm profile riêng cho LineVue ngay?
+
+Có, nhưng chưa nên tạo lớp mới.
+
+Tôi sẽ tạo:
+
+Plain Text
+linevue_v1
+
+với:
+
+Plain Text
+Hydro classes
++
+other
+
+chứ chưa tạo:
+
+Plain Text
+mold
+black_dot
+corrosion
+
+vì hiện chưa có chuyên gia xác nhận.
+
+Q6. Ảnh hưởng tới phần đã làm?
+Giữ nguyên
+leakage guard
+provenance
+gold rules
+bootstrap/KTC
+experiment framework
+prompt generation
+CVAT integration
+Phải sửa
+manifest
+class loader
+N_LOP = 7
+validator cấm other
+profile-aware metrics
+Rủi ro
+
+Lớn nhất là:
+
+Plain Text
+Thước đo cũ đổi nghĩa
  
 
-chưa thể đưa về ảnh gốc một cách kiểm toán được.
-
-3 cờ vàng tôi thấy
-Cờ vàng số 1
-
-Claude tự đặt ngưỡng
-
-Bạn ghi:
+Nếu quên gắn:
 
 Plain Text
-khoảng cách sợi chìa
-vùng quanh thước
-tỉ lệ thân cáp
+profile_id
 
-được tự chọn.
+thì kết quả lịch sử sẽ không còn so sánh được.
 
-Đây chưa phải lỗi.
+Q7. Không nên làm gì bây giờ?
 
-Nhưng hiện các ngưỡng này là:
+Không nên:
 
-Plain Text
-engineering heuristic
+1.
 
-chưa phải:
+Tự định nghĩa lớp mới cho khách hàng.
 
-Plain Text
-measurement-backed
-
-nên T6 audit 60 ảnh là rất quan trọng.
-
-Cờ vàng số 2
-
-212/212 PASS
-
-Nghe rất đẹp nhưng hơi bất thường.
-
-Tôi sẽ hỏi:
+Ví dụ:
 
 Plain Text
-PASS rate thật sự của cả Hydro
-có thể là 100% không?
+black_dot
+mold
+corrosion
 
-Nếu toàn bộ 4798 ảnh sau này vẫn:
+khi chưa có chuyên gia.
 
-Plain Text
-4798 PASS
+2.
 
-thì nên kiểm tra lại tiêu chí PASS.
+Train 193 loại defect "tưởng tượng".
 
-Cờ vàng số 3
+Con số 193 chưa phải taxonomy vận hành.
 
-Hàng pixel đen ở mép trên
+3.
 
-Hiện tại:
+Đổi toàn bộ thiết kế sang ontology đa tầng.
 
-Plain Text
-giữ nguyên
+Chi phí lớn, giá trị ngắn hạn thấp.
 
-vì thuộc vùng không chắc.
+4. Ba rủi ro lớn nhất
+R1. other trở thành bãi rác
 
-Tôi đồng ý.
-
-Không nên sửa âm thầm.
-
-Nên để:
+Hậu quả:
 
 Plain Text
-known artifact
+other
+=
+30 loại hiện tượng khác nhau
 
-và theo dõi trong audit.
+Giảm:
 
-Quyết định quan trọng nhất đang chờ Andy
+lưu subtype nội bộ,
+cho phép tách lại sau.
+R2. Mất khả năng so với Hydro
 
-Thực ra chỉ còn 1 quyết định kỹ thuật lớn:
-
-Cho chạy toàn bộ 4.798 ảnh Hydro hay chưa?
-
-Theo tôi:
-
-Nên chạy.
-
-Lý do:
-
-Hiện mọi số liệu mới dựa trên:
+Hậu quả:
 
 Plain Text
-212 ảnh
-≈ 4.4%
+linevue_v3
+không còn so với hydro7
 
-dataset.
+Giảm:
 
-Trong khi:
+giữ catalog gốc,
+chỉ đổi profile.
+R3. Profile drift
 
-Plain Text
-T1
-T2c
-T2d
-T6
-
-đều cần thống kê toàn bộ Hydro.
-
-Nếu không chạy 4.798 ảnh:
+Hậu quả:
 
 Plain Text
-ALN-036
+Mỗi khách
+một bộ lớp
+ 
 
-vẫn ở trạng thái:
+→ kết quả không so sánh được.
 
-Plain Text
-implementation complete
-validation incomplete
+Giảm:
 
-chứ chưa thể đóng.
+bắt buộc version,
+migration table,
+provenance.
+5. Tôi không chắc chỗ nào
+Con số "193 defect" chưa có nguồn xác minh.
+Chưa rõ khách hàng bàn giao cuối sẽ yêu cầu single-label hay multi-label.
+Chưa có chuyên gia LineVue nên chưa rõ các chấm đen là:
+mốc,
+bụi,
+ăn mòn,
+hay không phải defect.
+Chưa có dữ liệu thực tế cho domain ngoài cáp (boiler/pressure).
+Chưa có số để quyết định other nên train hay chỉ giữ làm reject/unknown.
 
-Kết luận
-
-Đánh giá của tôi:
-
-Plain Text
-ALN-036
-Code v1.2: ~90-95% hoàn thành.
-Hạ tầng test: tốt.
-Leakage: chưa thấy dấu hiệu đáng lo.
-Chưa hoàn thành phần:
-chuẩn cỡ sợi
-ánh xạ crop ↔ gốc
-Chưa hoàn thành validation:
-chạy toàn bộ 4.798 ảnh
-audit 60 ảnh (T6)
-
-Nói ngắn gọn:
-
-Đây là một mốc kỹ thuật tốt. Nhưng về quản lý dự án, ALN-036 nên được ghi trạng thái "Code Complete, Validation Pending" thay vì "Done", cho tới khi chạy toàn bộ Hydro và hoàn tất audit T6.
+Đánh giá tổng thể: Tôi sẽ duyệt hướng L1–L6 sau khi sửa L2 và L5, vì đây là bước chuyển cần thiết để AutoLine trở thành nền tảng bàn giao đa ngành thay vì một hệ thống khóa cứng 7 lớp Hydro.

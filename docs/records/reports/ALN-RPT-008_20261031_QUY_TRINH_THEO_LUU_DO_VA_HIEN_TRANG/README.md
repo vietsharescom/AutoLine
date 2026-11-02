@@ -98,6 +98,9 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 | ALN-130 | `.gitattributes` `-text` 9 tệp khoá sha; 2 đáp án T01 / T03 renormalize theo byte CRLF đã khoá | Andy #513 "ok làm ngay" | [.gitattributes](../../../../.gitattributes) | Done — 9 / 9 khớp |
 | ALN-043 T8 | CVAT project 9 / task 48 — Andy vẽ → `cvat_t8.py kiem` (3 lần) → xoá project | FID-007 §4 T8 · Andy #513 | `scripts/cvat_t8.py` · `runs/ALN-043/t8/` | **ĐẠT** 7 / 7 (#523) |
 | ALN-041 (QĐ 81) | FID-007 v1.5: T9 + T10 đạt · FID-014 v1.4: M1 gọi tên chính, G5 khám phá | Andy #524 | [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [FID-014](../../../features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) | còn T11 (ALN-044) + REF-015 (ALN-131) |
+| ALN-044 (QĐ 83) | T11 pilot = vẽ mù trước (thay QĐ 57) trên CVAT local (`scripts/cvat_t11.py`, task 49); vòng 1 xong 25 / 25, khoá sha `1354d48b…`; trần GPT M1 3 USD | Andy #533–#555 | [FID-007 v1.6](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · [nguồn](../../source/20261102_andy_aln_qd83_t11_mu_truoc.md) | GPT M1 từ 2026-11-03 → Andy so + vẽ lại ~10 ảnh → biên bản T11a–d |
+| ALN-044 · CONS-033 / 034 | GPT M1 pilot 1,07 USD (44 / 82 trùng) · tư vấn bộ lớp linh động 3 nguồn → bảng chốt B01–B14 | Andy #552–#569 | [CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) | chờ Andy duyệt B01–B14 → QĐ + CA → code đợt 1 → đóng T11 |
+| ALN-041 (QĐ 84) · CA-020 | Duyệt B01–B18 bộ lớp linh động — SRS v3.5 · FID-007 v1.7 · CONS-034 v1.0 | Andy #589 | [CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) · [FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) | code đợt 1 (B12) → GPT pilot lại → đóng T11 |
 
 ### 6.0 Việc phát sinh — phiên 9 (2026-11-01) — mã · nội dung · vì sao · truy ở đâu · trạng thái
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |

@@ -1,183 +1,193 @@
-Tôi sẽ chuẩn hóa thành bảng tham chiếu 7 lớp cho AutoLine, tập trung vào dấu hiệu nhận dạng, cách phân biệt các cặp dễ nhầm và hướng xử lý khi không đủ bằng chứng.
+Tư vấn kiến trúc bộ lớp linh động cho AutoLine
+1. Kết luận 3 dòng
+Nên giữ hướng L1–L6, nhưng cần sửa kiến trúc trước khi triển khai; chưa cần đập bỏ lõi hiện tại.
+Điểm cần thay đổi lớn nhất: tách danh mục lớp chuẩn (taxonomy) khỏi hồ sơ lớp được bật cho từng sản phẩm/khách hàng, và tách other khỏi nhãn âm tính background / no defect.
+Tôi khuyến nghị thiết kế theo taxonomy có phân cấp + profile theo nhiệm vụ + thuộc tính quan sát + trạng thái chưa đánh giá, thay vì chỉ thêm một lớp other vào danh sách 7 lớp.
+
+Nhận định quan trọng từ dữ liệu LineVue: kết quả pilot 25 ảnh cho thấy ép GPT chọn một trong 7 lớp gây lỗi có hệ thống, đặc biệt crushed → long scratch và gán lớp lỗi cho vùng người vẽ đánh dấu chưa rõ/không phải lỗi. Nhưng pilot do một người không chuyên thực hiện, không có nhãn chuyên gia; vì vậy nó chứng minh được rủi ro của thiết kế ép chọn lớp, chưa chứng minh taxonomy Hydro sai hoặc taxonomy LineVue đúng.
+2. Đánh giá theo mã L1–L6
+Mã	Đánh giá	Lý do	Đề xuất cụ thể
+L1 – Domain pack	Sửa	Đúng hướng, nhưng domain không nhất thiết tương ứng một ngành duy nhất. Dây cáp, đường dây điện và cáp thép có thể khác nhau; thiết bị áp lực cũng có nhiều loại tài sản và tiêu chuẩn.	Dùng domain pack chứa thuật ngữ, taxonomy gốc, đơn vị hình học, quy tắc kiểm tra và nguồn tiêu chuẩn. Cho phép nhiều pack trong cùng ngành.
+L2 – Danh mục lớp	Sửa	Mã lớp bất biến là tốt, nhưng “chỉ thêm, không bao giờ xoá” có thể khiến danh mục tích lũy lớp trùng lặp hoặc lỗi thời. other không nên là một defect class bình thường.	Giữ class_id bất biến và không tái sử dụng ID; cho phép lớp deprecated, merged, split, superseded qua mapping có phiên bản. other là trạng thái phân loại, không phải lớp vật lý.
+L3 – Profile	Đồng ý, cần bổ sung	Tập con lớp theo sản phẩm/khách là hợp lý. Nhưng lớp ngoài profile không mặc nhiên là other: có thể là lớp chưa bật, chưa đánh giá hoặc chưa có trong taxonomy.	Profile phải ghi lớp được bật, lớp bị loại khỏi phạm vi, lớp chưa hỗ trợ, phiên bản taxonomy và chính sách unknown / out_of_scope.
+L4 – Versioning	Sửa	Chuyển lớp cũ thành other làm mất thông tin phân loại cũ nếu ghi đè nhãn gốc.	Không sửa nhãn gốc. Lưu annotation bất biến theo taxonomy/version; tạo lớp nhìn (projection) theo profile mới bằng mapping có nguồn gốc.
+L5 – other khi train	Bỏ cách coi other là một lựa chọn duy nhất	other có thể trộn lỗi ngoài taxonomy, vùng không phải lỗi, ảnh không rõ và vùng chưa được chuyên gia đánh giá. Các trường hợp này có ý nghĩa học khác nhau.	Tách background/no defect, unknown/uncertain, out_of_scope, unclassified_defect; chỉ train các trạng thái có ý nghĩa và nhãn đủ tin cậy.
+L6 – Ranh giới code	Đồng ý, cần mở rộng	Tách lõi chung và bộ chuyển theo lĩnh vực là đúng. Nhưng chia nhóm chống rò, đơn vị lấy mẫu và hình học không chỉ là adapter kỹ thuật; chúng còn là cấu hình/phương pháp đánh giá theo từng nhiệm vụ.	Core giữ provenance, versioning, annotation schema, workflow, split registry, metric engine; domain adapter cung cấp parser, geometry, sampling và evaluator.
+
+3. Trả lời Q1–Q7
+Q1. L1–L4 có đủ linh động không? Có nên dùng ontology, thuộc tính, đa nhãn?
+Có nền tảng đúng, nhưng tôi đề xuất mô hình 4 thành phần thay vì chỉ 3 tầng:
+1. Taxonomy: danh mục khái niệm có phân cấp, ID bất biến; ví dụ surface_damage → scratch → long_scratch.
+2. Domain / asset pack: ngữ cảnh ngành, loại tài sản, thuật ngữ, đơn vị đo, tiêu chuẩn và quy tắc kiểm định.
+3. Task profile: tập lớp được bật cho một sản phẩm, khách hàng hoặc lần kiểm tra cụ thể.
+4. Annotation schema: lớp, thuộc tính quan sát, severity, trạng thái chắc chắn, quan hệ giữa các lỗi và geometry.
+Không nên dùng ontology phân cấp để ép mọi lỗi vào cây cha–con nếu chúng thuộc các chiều khác nhau. Ví dụ corrosion là cơ chế hư hỏng, pitting là hình thái, severe là mức độ; chúng có thể là các chiều riêng, không nhất thiết là cha–con.
+
+Nên dùng thuộc tính độc lập với class: surface_material, shape, location, continuity, deformation, visible_corrosion, confidence/observability. Nhưng thuộc tính chỉ là bằng chứng quan sát, không tự động trở thành class.
+
+Đa nhãn: cho phép nhiều defect instance trong cùng ảnh và box chồng lấn; chỉ cho nhiều class trên cùng một instance khi chuyên gia quy định một vùng thực sự có nhiều dạng lỗi. Severity là trường riêng, không phải class.
+
+Với một người làm, không cần xây ontology engine phức tạp. Dùng YAML/JSON có schema, ID, quan hệ cha–con tùy chọn, mapping và validator là đủ cho V0.
+Q2. other nên train và chấm thế nào? Vùng không phải lỗi thuộc loại nào?
+Tôi không khuyến nghị phương án (b) train một lớp other gom tất cả. Cần ít nhất bốn trạng thái riêng:
+Trạng thái	Ý nghĩa	Train như thế nào?
+background / no_defect	Vùng đã được kiểm tra và xác nhận không có lỗi	Mẫu âm cho detector; không phải defect class
+uncertain	Có dấu hiệu nhưng không đủ bằng chứng để phân loại	Không train class; giữ để đo tỷ lệ bất định
+out_of_scope	Có lỗi nhưng ngoài phạm vi profile hiện tại	Không ép vào class đang bật; có thể đưa vào tập phát hiện ngoài phạm vi
+other_defect	Đã xác nhận là lỗi nhưng chưa có class phù hợp trong taxonomy	Giữ làm hàng chờ chuyên gia định nghĩa; chưa train như một lớp chung
+
+other nên luôn có trong giao diện, nhưng là kết quả định tuyến/abstention, không phải một nhãn defect đồng nhất.
+
+Metric:
+- Precision/recall 7 class Hydro: tính trên các class có nhãn chuẩn, không gộp other vào một class.
+- background: tính false positive trên vùng/ảnh đã xác nhận sạch.
+- uncertain: báo coverage và selective accuracy; không tính như một class đúng/sai thông thường.
+- out_of_scope và other_defect: báo tỷ lệ phát hiện/định tuyến, đánh giá riêng khi có bộ chuẩn phù hợp.
+Chấm other như một class sẽ làm metric mất ý nghĩa vì nó có thể chứa cả lỗi, không lỗi, lỗi chưa biết và lỗi ngoài phạm vi.
+Q3. Ngành kiểm định thực tế phân loại lỗi thế nào?
+Điểm quan trọng: không có một taxonomy hình ảnh duy nhất dùng chung cho điện, đường ống, nồi hơi và thiết bị áp lực. Tài liệu ngành thường tổ chức theo tài sản, cơ chế hư hỏng, hình thái, phương pháp kiểm tra và tiêu chí chấp nhận/sửa chữa. Đây là lý do AutoLine cần cấu hình theo domain và asset, không nên giả định một bộ class toàn ngành.
+Ngành / nguồn	Tài liệu thực tế và tổ chức	Nội dung có thể dùng cho thiết kế AutoLine
+Đường dây điện trên không	CIGRE Technical Brochure 708, Guide on repair of conductors and conductor-fitting systems (2017)	CIGRE mô tả các dạng hư hỏng conductor và phụ kiện, phương pháp sửa chữa và phân tích nguyên nhân. Một bài CIGRE về corrosion nêu ăn mòn lớp kẽm, ăn mòn khe ở strand nhôm, ăn mòn mối nối. 
+eCIGRE+1
+Đường dây điện trên không	CIGRE ELECTRA, Correct handling of fittings and conductors for overhead lines (2023)	Nêu nhóm hư hỏng bề mặt như nick, scratch, dent, smashed; phân biệt hư hỏng bề mặt với dây bị gouged hoặc broken. CIGRE cũng lưu ý discoloration sau vận chuyển bằng đường biển có thể không ảnh hưởng hiệu năng. 
+ELECTRA
+Kiểm tra đường dây phân phối	PG&E, Overhead Inspection Job Aid TD-2305M-JA02 (2022)	Một ví dụ quy trình nội bộ utility: conductor broken/damaged, burnt, corroded, loose, frayed, bird-caging. Đây là checklist của đơn vị vận hành, không phải taxonomy quốc tế phổ quát. 
+pge.com
+Đường ống công nghiệp	API 570 và API RP 574, American Petroleum Institute	API 570 quy định inspection, rating, repair, alteration cho hệ thống piping đang vận hành; RP 574 hướng dẫn thực hành kiểm tra pipe, valve, fitting. Đây là khung kiểm định và ra quyết định, không phải một danh sách class ảnh cố định. 
+API+2
+Thiết bị áp lực / thiết bị cố định	API RP 571, Damage Mechanisms Affecting Fixed Equipment in the Refining Industry	Tập trung vào damage mechanisms ảnh hưởng thiết bị cố định trong ngành lọc hóa dầu, hỗ trợ nhận diện cơ chế hư hỏng và lập kế hoạch kiểm tra. Có thể dùng làm nguồn tham chiếu cho domain pack, nhưng không thay thế định nghĩa hình ảnh do chuyên gia khách hàng xác nhận. 
+API
+Nồi hơi / bình chịu áp lực	National Board Inspection Code (NBIC), Part 2	Part 2 cung cấp hướng dẫn kiểm tra và lập hồ sơ cho pressure-retaining items; bao gồm NDE, failure mechanisms, fitness-for-service và risk-based assessment. NBIC là bộ quy tắc kiểm định/sửa chữa, không phải bộ nhãn ảnh phổ thông. 
+nationalboard.org
+Nồi hơi	ASM International, Failure Investigation of Boiler Tubes (2018); EPRI Boiler Tube Failure Program	Các nhóm cơ chế hỏng được đề cập gồm stress rupture, water-side corrosion, fire-side corrosion, erosion, fatigue và các dạng hư hỏng do vận hành. Corrosion còn có thể chia thành pitting, flow-accelerated corrosion, under-deposit corrosion, stress-corrosion cracking… 
+ASM Digital Library+2
+Mối hàn kim loại	ISO 6520-1:2007, International Organization for Standardization	Chuẩn phân loại và mô tả các geometric imperfections trong fusion welding; định nghĩa các loại khuyết tật và dùng hình minh họa khi cần. Đây là ví dụ tốt về taxonomy có mã và mô tả chuẩn hóa, nhưng chỉ áp dụng cho phạm vi mối hàn tương ứng. 
+Part 1: Fusion welding
+
+Kết luận Q3: nên thiết kế taxonomy theo các chiều có thể kết hợp: asset/component → damage mechanism → morphology/indication → severity/extent → disposition. Không nên sao chép nguyên danh sách của API, CIGRE hoặc NBIC thành class ảnh nếu chưa xác định mục tiêu ảnh và quy tắc annotation. Tên chuẩn nêu trên là nguồn tham khảo; khách hàng vẫn phải xác nhận phiên bản và phạm vi áp dụng trong hợp đồng kiểm định của họ.
+Q4. Đổi profile giữa chừng thì xử lý nhãn, model, gold và số đo cũ thế nào?
+Nguyên tắc: không ghi đè dữ liệu gốc; tạo một lớp diễn giải mới theo profile mới.
+Thành phần	Cách xử lý
+Nhãn cũ	Giữ nguyên class_id, taxonomy_version, profile_version, nguồn và lịch sử sửa. Không đổi nhãn cũ thành other trong dữ liệu gốc.
+Model cũ	Giữ checkpoint và manifest hash. Model chỉ được dùng với profile/version tương thích; không tự nhận model cũ hỗ trợ class mới.
+Gold	Bất biến, không train. Giữ nhãn theo taxonomy gốc; tạo bản đánh giá mới qua mapping hoặc adjudication khi cần.
+Số đo cũ	Giữ nguyên metric, profile và phiên bản taxonomy lúc chấm. Không so trực tiếp hai F1 nếu định nghĩa lớp khác nhau.
+Thêm class	Các annotation cũ được đánh dấu not_assessed_for_new_class, không coi là negative.
+Bỏ class	Giữ class gốc trong dữ liệu; profile mới có thể map thành out_of_scope, nhưng không xóa lịch sử.
+Gộp/tách class	Dùng bảng mapping có phiên bản; nếu mapping một-nhiều không thể suy ra từ nhãn cũ thì phải adjudicate hoặc để unresolved.
+
+Ví dụ: hydro.crushed không biến mất khi profile LineVue không bật lớp này. Profile LineVue có thể không cho phép người dùng chọn nó, nhưng dữ liệu gốc vẫn giữ hydro.crushed.
+
+So sánh metric qua phiên bản:
+- Báo metric theo từng profile/version.
+- Chỉ tính metric chung trên phần class có mapping tương đương và nêu rõ phần bị loại.
+- Khi class bị split, không tái sử dụng F1 cũ làm F1 của hai class mới.
+- Không gọi một profile mới là cải thiện chỉ vì nó có ít class hơn.
+Q5. Có nên dùng profile riêng theo loại dây LineVue ngay bây giờ?
+Chưa nên khóa profile chính thức
+Tôi đồng ý cần tách profile theo loại dây, nhưng dữ liệu hiện tại chưa đủ để định nghĩa chính thức linevue_ban_rong.
+
+Lý do:
+1. Pilot 25 ảnh do một người không chuyên gán nhãn, chưa có adjudication.
+2. crushed bị GPT đổi thành long scratch 25/33 trường hợp: có thể là vấn đề định nghĩa, hình thái dây bản rộng, prompt hoặc khả năng nhận diện; chưa chứng minh class crushed không tồn tại.
+3. Không có box broken, bent, spaced trong pilot không có nghĩa ba class này không tồn tại trong toàn bộ LineVue.
+4. Dữ liệu có nhiều loại dây; gộp thành một profile có thể tạo phân phối và hình thái rất khác nhau.
+Tôi đề xuất:
+Profile	Vai trò hiện tại
+hydro7	Giữ làm profile chuẩn để bảo toàn khả năng so sánh Hydro
+linevue_ban_rong_exploratory	Profile thử nghiệm, dùng các lớp người vẽ đã quan sát và other/uncertain; chưa tuyên bố đây là taxonomy khách
+linevue_day_soi_tron_exploratory	Chưa bật chính thức; chỉ tạo khi phân loại video/loại dây đủ chắc
+linevue_day_manh_exploratory	Chưa bật chính thức; cần kiểm tra riêng do hình thái khác
+
+Tôi sẽ không xóa 7 lớp Hydro khỏi danh mục LineVue chỉ dựa trên pilot 25 ảnh. Có thể tạo một profile hẹp để thử giao diện và prompt, nhưng phải đánh dấu kết quả là exploratory, không dùng để tuyên bố model đã nhận dạng đúng lỗi LineVue.
+Q6. Ảnh hưởng tới code và công việc đã làm?
+Phần lớn nền tảng có thể giữ lại; phần cần thay đổi chủ yếu là những nơi giả định có đúng 7 class và hình học dây cáp.
+Thành phần hiện tại	Quyết định	Công việc cần làm
+hydro7_manifest.yaml	Giữ, nâng cấp schema	Thêm taxonomy/profile/version/status/mapping; không còn khóa vào hash categories Hydro ở mọi dự án
+N_LOP = 7	Sửa	Thay bằng số class active từ profile; không hardcode số lớp
+Danh sách cấm other, mold, corrosion, discolouration	Sửa	Tách class ngoài taxonomy, trạng thái unknown, background và nhãn chưa bật
+Sinh nhãn CVAT	Giữ cơ chế, sửa đầu vào	Sinh từ profile snapshot; giữ mã canonical trong dữ liệu, ánh xạ sang tên hiển thị
+Prompt GPT	Giữ cơ chế, sửa nội dung	Chỉ yêu cầu chọn trong active classes hoặc uncertain / out_of_scope; cho phép abstain, không ép chọn
+Hydro data loader / chia nhóm video	Giữ adapter Hydro	Không áp dụng mặc định cho mọi ngành
+normalize.py tách nền dây cáp	Giữ cho Cable adapter	Không đưa vào core dùng cho boiler/pressure
+Luật vẽ theo sợi tham chiếu	Giữ trong Cable pack	Đổi sang quy tắc geometry theo asset khác khi chuyên gia định nghĩa
+12 thuộc tính dây cáp	Giữ ở Cable pack	Không biến thành bộ thuộc tính phổ quát cho ngành khác
+score.py	Sửa ranh giới	Tách metric engine chung khỏi evaluator theo profile/đơn vị lấy mẫu
+Provenance, hash, chống rò gold, logging	Giữ	Mở rộng để lưu taxonomy/profile/model/config hash
+821 tests	Giữ và mở rộng	Thêm test thêm/bỏ lớp, profile incompatibility, mapping một-nhiều, gold isolation, metric versioning
 
-Có một giới hạn quan trọng cần giữ rõ: FID-007 hiện xác định taxonomy 7 lớp và một số tiêu chí severity, nhưng chưa có định nghĩa nhận dạng hình ảnh đầy đủ, được Hydro xác nhận, cho cả 7 lớp. Vì vậy, bảng dưới đây cần phân biệt định nghĩa theo nguồn hiện có với mô tả quan sát tạm thời; không nên coi hình minh họa là ảnh chuẩn Hydro hay dùng chúng làm ground truth.
-1. Sơ đồ minh họa 7 class
+Ước lượng 2–3 giờ để đổi lõi là quá lạc quan nếu bao gồm toàn bộ yêu cầu. Nó có thể đủ cho một prototype đổi danh sách class từ manifest, nhưng không đủ để bảo đảm dữ liệu lịch sử, model, gold, metric và CVAT đều tương thích.
 
+Thứ tự thực hiện tôi đề xuất:
+1. Thiết kế schema taxonomy/profile và mapping; chưa đổi model.
+2. Viết validator, migration đọc dữ liệu cũ và test tính bất biến của nhãn.
+3. Sinh CVAT labels/prompt theo profile.
+4. Thử profile LineVue exploratory trên 25 ảnh hiện có.
+5. Kiểm tra model cũ không chạy nhầm với profile mới.
+6. Chỉ sau đó mới sửa detector/classifier và evaluator để hỗ trợ số class động.
+Q7. Điều gì không nên làm bây giờ?
+1. Không tự xây taxonomy cho boiler/pressure. Chuyên gia bên nhận phải cung cấp hoặc phê duyệt danh mục.
+2. Không tự tạo các lớp mold, corrosion, burnt chỉ vì thấy dấu hiệu trong ảnh. Chỉ ghi nhận quan sát tạm thời cho tới khi có người xác nhận.
+3. Không coi 25 ảnh LineVue là gold hoặc bằng chứng về phân phối class thực tế.
+4. Không train một lớp other gom mọi thứ. Nó sẽ làm nhiễu cả detector lẫn classifier.
+5. Không đổi tên hoặc tái sử dụng ID class Hydro; dữ liệu lịch sử và metric cần giữ được khả năng truy vết.
+6. Không xây ontology quá phức tạp, graph database hoặc hệ luật tự động lớn khi chưa có domain thứ hai.
+7. Không tuyên bố AutoLine đã hỗ trợ một ngành mới chỉ vì có thể thêm class vào YAML. Còn phải có domain adapter, quy tắc annotation và bộ đánh giá tương ứng.
+4. Ba rủi ro lớn nhất
+Rủi ro	Hậu quả	Cách giảm
+other trở thành thùng chứa mọi thứ	Model học khái niệm không nhất quán; metric không còn ý nghĩa	Tách background, uncertain, out_of_scope, other_defect; chỉ train nhãn có định nghĩa
+Thay profile làm mất tính so sánh	Không biết model tốt hơn hay chỉ thay đổi cách phân loại	Annotation bất biến, taxonomy/profile versioning, metric theo version và mapping có kiểm soát
+Tạo class theo dữ liệu nhỏ, không có chuyên gia	Overfit vào một loại dây hoặc nhãn của người không chuyên	Profile exploratory; expert adjudication trước khi khóa class và tạo gold
 
+5. Tôi không chắc chỗ nào
+Các điểm sau cần được xác minh trước khi phê duyệt thiết kế cuối:
+1. Con số 193 loại defect: chưa có nguồn trong tài liệu được cung cấp. Không nên lấy con số này làm yêu cầu kiến trúc hoặc số lượng class mục tiêu.
+2. Phân bố LineVue theo loại dây: 90% ảnh dây bản rộng là quan sát của chủ dự án; chưa có thống kê được kiểm chứng theo video và nhóm defect.
+3. Chấm đen là gì: bụi, mốc, ăn mòn, vật liệu bám hay bóng/ánh sáng? Ảnh không đủ để kết luận cơ chế hư hỏng.
+4. Tương thích model cũ: chưa có mã nguồn và schema đầy đủ trong nội dung yêu cầu này để xác định chính xác tất cả vị trí đang hardcode 7 class.
+5. Các chuẩn ngành: nguồn công khai xác nhận có những hệ thống hướng dẫn kiểm định và damage mechanism như API, NBIC, CIGRE, ISO; nhưng tôi chưa xác minh được một taxonomy ảnh duy nhất, miễn phí và áp dụng phổ quát cho mọi thiết bị áp lực/nồi hơi.
+6. Độ tin cậy của pilot: không có người kiểm độc lập nên chưa thể dùng 44/82 agreement để đánh giá độ chính xác của GPT hoặc người vẽ.
 
+6. Kiến trúc tôi khuyến nghị để Andy xem xét
+AutoLine – kiến trúc taxonomy/profile đề xuất
+L1 — Domain / Asset Pack
 
+Cable · Overhead line · Boiler · Pressure vessel · Piping
 
 
+L2 — Taxonomy
 
-bgbau-medien.de
+Canonical IDs · hierarchy · aliases · lifecycle · provenance
 
 
-Tôi cũng đã tạo một sơ đồ nét đơn giản để minh họa riêng 7 dạng hình học. Đây là sơ đồ khái niệm, không phải ảnh mẫu từ Hydro:
+L3 — Task Profile
 
+Active classes · excluded classes · version · customer/product scope
 
 
-2. Bảng định nghĩa 7 lớp
-Trong bảng này:
-- S1: nội dung severity theo nguồn Hydro.
-- ĐO: dấu hiệu/quan hệ được đề xuất từ phép đo trên các box Hydro.
-- SUY: giả thuyết vận hành, chưa được chuyên gia Hydro xác nhận.
-Class ID	Tên lớp	Định nghĩa và dấu hiệu nhận dạng	Không nên nhầm với
-1	broken strand	Một sợi bị biến dạng nhưng vẫn nối; bị cắt hoàn toàn nhưng vẫn nằm tại chỗ; hoặc bị cắt và một phần sợi lộ ra ngoài cáp. S1	crushed: ép biến dạng nhưng không nhất thiết có sợi bị cắt
-2	welded strand	Các sợi bị dính/hợp nhất. S1 chia thành superficial: từng sợi vẫn nhận diện được; partial: các sợi đã dính; deep: một sợi bị ngắt hoàn toàn do vùng hợp nhất. S1	deposit: vật liệu bám trên bề mặt nhưng sợi bên dưới còn nguyên
-3	bent strand	Sợi bị biến dạng, cong hoặc lệch khỏi đường xoắn bình thường. S1: light nhỏ hơn một bề rộng sợi; important lớn hơn một bề rộng sợi. S1	spaced strand: khe hở giữa hai sợi
-4	long scratch	Vết xước/rãnh trên sợi, có dạng đường mảnh chạy dọc theo hướng sợi. S1: chiều rộng vết xước nhỏ hơn hoặc lớn hơn 1/3 bề rộng sợi. S1	deposit: vật liệu phủ trên bề mặt; crushed: biến dạng cấu trúc
-5	crushed	Phần cáp/sợi bị ép, dẹt hoặc biến dạng do lực nén. S1: phần bị ép nhỏ hơn hoặc lớn hơn một bề rộng sợi. S1	broken strand: có dấu hiệu đứt sợi
-6	spaced strand	Hai sợi liền kề bị tách ra, tạo khoảng hở bất thường. S1: light chưa nhìn thấy lớp sợi tiếp theo; important nhìn thấy lớp sợi tiếp theo. S1	bent strand: sợi lệch đường đi nhưng chưa chắc có khe hở
-7	deposit	Có vật liệu lạ tích tụ/bám trên bề mặt sợi. S1: phần deposit nhỏ hơn hoặc lớn hơn một bề rộng sợi. S1	welded strand: các sợi bị hợp nhất, không chỉ có vật liệu phủ lên
+L4 — Annotation Schema
 
-Các mô tả S1 trên được giữ theo nội dung Hydro; các quy tắc phân biệt bổ sung trong dự án không được tự động coi là định nghĩa Hydro chính thức. Pasted markdown(3).md
- Pasted markdown(3).md
+Class · attributes · severity · geometry · uncertainty · relations
 
-3. Bảng phân biệt các cặp dễ nhầm
-A. spaced strand ↔ bent strand
 
+CVAT / VLM
 
+Sinh nhãn và prompt theo profile
 
+Model / Evaluator
 
+Checkpoint và metric gắn version
 
 
 
+Các trạng thái dùng chung, không phải defect class:
 
+background · uncertain · out_of_scope · other_defect · not_assessed
 
-Bent strand
-
-Dấu hiệu chính: đường đi của một sợi bị cong/lệch.
-
-
-
-
-
-
-
-
-
-
-Spaced strand
-
-Dấu hiệu chính: khe hở bất thường giữa các sợi.
-
-
-Câu hỏi	Bent	Spaced
-Một sợi rời đường xoắn bình thường?	Có thể là dấu hiệu chính	Không bắt buộc
-Có khe hở giữa hai sợi?	Có thể xuất hiện kèm	Dấu hiệu chính
-Có thể cùng tồn tại?	Có	Có
-
-Quy tắc AutoLine: nếu T4 (sợi lệch đường đi) và T1 (có khe hở) cùng là yes, không tự chọn một lớp. Để uncertain cho đến khi có luật phân biệt được kiểm chứng. Tài liệu FID-014 hiện quy định cặp này luôn uncertain vì chưa có luật chuyên gia. Pasted markdown(3).md
-
-B. deposit ↔ melted / welded strand
-
-
-
-
-
-
-
-
-
-Deposit
-
-Vật liệu nằm trên bề mặt; hình dạng sợi bên dưới còn nhận diện được.
-
-
-
-
-
-
-
-
-
-
-Welded / fused
-
-Các sợi dính vào nhau, mất đường biên riêng ở vùng hợp nhất.
-
-
-Dấu hiệu	deposit	welded strand
-Vật liệu nằm trên bề mặt	Có	Không phải dấu hiệu định danh chính
-Sợi bên dưới còn nguyên	Có thể quan sát được	Có thể mất đường biên do hợp nhất
-Các sợi dính vào nhau	Không phải điều kiện	Dấu hiệu chính
-
-Điểm cần sửa trong cách gọi: melted không phải class thứ tám trong taxonomy Hydro. Tài liệu AutoLine có thuộc tính T6 hỏi liệu các sợi có dính/hợp nhất hoặc có kim loại chảy/beaded metal hay không. T6 là thuộc tính để kiểm tra, không phải tên class. deposit được kiểm tra bằng T5 = có vật liệu phủ trên bề mặt và T6 = không có dấu hiệu hợp nhất. Đây là quy tắc vận hành/giả thuyết của AutoLine, không phải định nghĩa lớp Hydro đã được xác nhận. Pasted markdown(3).md
-
-C. crushed ↔ broken strand
-
-
-
-
-
-
-
-
-
-Crushed
-
-Cấu trúc bị ép dẹt hoặc biến dạng.
-
-
-
-
-
-
-
-
-
-
-Broken strand
-
-Có dấu hiệu đứt hoặc mất tính liên tục của sợi.
-
-
-Dấu hiệu	crushed	broken strand
-Bề mặt bị dẹt/lõm	Dấu hiệu chính	Không đủ để kết luận
-Có sợi bị cắt	Không bắt buộc	Dấu hiệu chính
-Phạm vi ảnh hưởng	Thường liên quan nhiều sợi	Có thể chỉ một sợi
-
-Tài liệu đo đề xuất T10 để phân biệt: one nghiêng về broken, several nghiêng về crushed; unclear thì uncertain. Đây là luật dựa trên số đo box (ĐO), không phải quy tắc nhận dạng Hydro đã xác nhận. Pasted markdown(3).md
-
-D. long scratch ↔ deposit
-Dấu hiệu	long scratch	deposit
-Hình thái	Đường/rãnh mảnh kéo dài	Mảng vật liệu tích tụ
-Hướng	Thường theo hướng sợi	Không nhất thiết theo hướng sợi
-Sợi bên dưới	Có vết xước/rãnh	Có thể còn nguyên
-T thuộc tính	T8 = yes	T5 = yes, T6 = no
-
-E. crushed ↔ long scratch
-Dấu hiệu	crushed	long scratch
-Biến dạng	Có dẹt/lõm	Không phải dấu hiệu chính
-Hình dạng	Vùng biến dạng	Đường xước/rãnh dài
-Phân biệt thử nghiệm	T9 = short	T9 = long
-
-T9 là so sánh chiều dài theo bề rộng sợi, hiện chỉ là quy tắc vận hành đề xuất; không dùng làm tiêu chí độc lập nếu hình ảnh không đủ rõ. Pasted markdown(3).md
-
-4. Bảng severity theo Hydro S1
-Class	Light	Important
-broken strand	Không dùng cùng quy tắc ngưỡng kích thước	Phân theo partial / complete / extracted
-welded strand	Phân theo superficial / partial / deep	Phân theo mức hợp nhất
-bent strand	Biến dạng nhỏ hơn 1 bề rộng sợi	Lớn hơn 1 bề rộng sợi
-long scratch	Rộng nhỏ hơn 1/3 bề rộng sợi	Lớn hơn 1/3 bề rộng sợi
-crushed	Phần bị ép nhỏ hơn 1 bề rộng sợi	Lớn hơn 1 bề rộng sợi
-spaced strand	Chưa thấy lớp sợi tiếp theo	Thấy lớp sợi tiếp theo
-deposit	Deposit nhỏ hơn 1 bề rộng sợi	Lớn hơn 1 bề rộng sợi
-
-Lưu ý: severity không phải class; model AutoLine không được tự suy ra severity chỉ từ tên class. Pasted markdown(3).md
-
-5. Quy tắc sử dụng trong AutoLine
-Tôi đề xuất dùng bảng này làm bản tham chiếu vận hành v0.1, chưa phải chuẩn Hydro đã phê duyệt.
-Trạng thái	Cách sử dụng
-HYDRO_SOURCE	Nội dung severity nguyên văn từ Hydro S1
-HYDRO_DATA	Số đo từ box chuyên gia Hydro
-AUTOLINE_OPERATIONAL	Quy tắc Andy đề xuất và đã qua bài kiểm tra mù
-SUY	Giả thuyết của dự án, chưa kiểm chứng
-UNRESOLVED	Chưa có đủ căn cứ để phân biệt
-uncertain	Đầu ra khi ảnh không đủ bằng chứng hoặc nhiều dấu hiệu xung đột
-
-Ba nguyên tắc quan trọng:
-1. Không biến melted thành class mới; giữ đúng 7 class ID.
-2. Không ép phân loại bent ↔ spaced khi cùng xuất hiện hai dấu hiệu.
-3. Không dùng ảnh minh họa tổng hợp ở trên làm anchor, training data hoặc bằng chứng rằng luật đã được Hydro xác nhận.
-Kết luận: Bảng này đủ để Andy và người annotation bắt đầu trao đổi cùng một ngôn ngữ, nhưng chưa đủ điều kiện để tuyên bố đã hoàn thiện Class Definition Standard cho AI. Bước tiếp theo nên là đưa các cặp chưa rõ vào RPT-009, chọn ảnh ca khó từ các nhóm vết Hydro và kiểm chứng luật trên nhóm độc lập trước khi khóa FID-014.
+Quyết định tôi khuyên Andy phê duyệt ở giai đoạn này:
+- Phê duyệt nguyên tắc taxonomy/profile linh động và giữ nguyên dữ liệu Hydro.
+- Phê duyệt việc bổ sung các trạng thái phân loại ngoài 7 class, nhưng không train other như một lớp duy nhất.
+- Cho phép tạo profile LineVue exploratory để thử nghiệm, chưa khóa thành chuẩn khách hàng.
+- Chưa phê duyệt taxonomy cho boiler/pressure; chờ chuyên gia bên nhận định nghĩa.
+- Yêu cầu Claude lập bảng migration và test tương thích trước khi thay đổi code hiện tại.
+Tôi sẽ không phê duyệt ngay việc thay toàn bộ 7 class Hydro bằng bộ lớp mới. Hướng đúng là biến 7 lớp Hydro thành một taxonomy/profile có phiên bản trong hệ thống linh động hơn, chứ không vứt bỏ chuẩn dữ liệu đã xây dựng.

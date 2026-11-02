@@ -92,6 +92,9 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-02](#sc-20261101-02) | ALN-036 chuẩn hoá ảnh Hydro: **4.798 / 4.798 PASS**, 144 ảnh cần audit |
 | 01/11 | [SC-20261101-03](#sc-20261101-03) | **FID-014 v1.2 + FID-007 v1.4 APPROVED** · QĐ 62 không chuyên gia → QĐ 63 chuẩn lớp có bằng chứng |
 | 01/11 | [SC-20261101-04](#sc-20261101-04) | sai sót CA-017 (nhảy bước) · CA-018 (sổ cái + RPT-008 bỏ trống) |
+| 02/11 | [SC-20261102-03](#sc-20261102-03) | **QĐ 84** duyệt B01–B18: bộ lớp linh động — Hydro 7 lớp giữ nguyên trong khung 3 tầng + khuôn nhãn, luôn có "other" (không train) · SRS v3.5 · FID-007 v1.7 · CA-020 |
+| 02/11 | [SC-20261102-02](#sc-20261102-02) | **Tư vấn bộ lớp linh động** (CONS-033 → CONS-034, 3 nguồn): bỏ khoá 7 lớp, Hydro thành bộ lớp chuẩn đầu tiên; danh mục + hồ sơ + 5 trạng thái ngoài lớp; bảng chốt B01–B14 chờ Andy · GPT M1 pilot: 44 / 82 trùng, crushed 0 / 33 |
+| 02/11 | [SC-20261102-01](#sc-20261102-01) | **QĐ 83** T11 vẽ mù trước (thay QĐ 57) · vòng 1 xong 25 / 25 trên CVAT local: 82 box (xước 39 · crushed 33 · deposit 9 · welded 1), không broken / bent / spaced · LineVue nhiều loại dây · trần GPT 3 USD |
 | 01/11 | [SC-20261101-28](#sc-20261101-28) | **QĐ 82** duyệt REF-015 chuẩn 7 lớp có hình — cổng bước 2 còn T11 pilot |
 | 01/11 | [SC-20261101-27](#sc-20261101-27) | **QĐ 81** FID-007 v1.5 T8 / T9 / T10 đạt · FID-014 v1.4 DONE: M1 gọi tên chính, G5 thành khám phá — cổng bước 2 còn REF-015 + T11 |
 | 01/11 | [SC-20261101-26](#sc-20261101-26) | **EXP-017 N1 DONE — FAIL**: GPT chọn lớp thẳng (M1 0,58) hơn thuộc tính + luật G5 (M2 0,25); Δ −0,33 [−0,39; −0,26] → bỏ G5 khỏi phân lớp chính · ~8,07 USD |
@@ -123,6 +126,67 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
 
+<a id="sc-20261102-03"></a>
+### SC-20261102-03 — QĐ 84: duyệt bảng chốt B01–B18 — bộ lớp linh động · CA-020 (phiên 11)
+Hình: [figs/SC-20261102-03_QD84_BO_LOP/](figs/SC-20261102-03_QD84_BO_LOP/)
+**Làm gì**
+- Andy đọc [ALN-CONS-034 v0.4](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) (bảng chốt + §7 bảng tranh luận Andy ↔ 4 AI) → #589 **"Andy duyệt B01–B18 · commit"** → **QĐ 84**: CONS-034 v1.0 APPROVED · [SRS](../../../iso/SRS.md) v3.5 (DATA-001 ĐỔI) · [FID-007 v1.7](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) · sửa phần lớp QĐ 18. [Nguồn](../../source/20261102_andy_aln_qd84_duyet_bo_lop_linh_dong.md)
+- **CA-020:** khoá 7 lớp lệch đề bài James ("lớp mới của từng dự án khách") và phiếu CONS-027 §1.3 (Claude soạn) đã dặn AI "đổi bộ lớp = ngoài phạm vi" → tư vấn không nêu sớm.
+
+**Nổi bật**
+1. **7 lớp Hydro giữ nguyên** (mã 1–7, gold, fold, nhãn đã vẽ không đổi) — đặt vào khung **gói tài sản → danh mục → hồ sơ + khuôn nhãn**.
+2. **Luôn có "other"** trên giao diện → `uncertain` / `out_of_scope` / `other_defect`, **không train như lớp**; `not_defect` (chấm đen…) = mẫu âm.
+3. Thước đo phân tầng như lớp (B18); vết LineVue nhỏ cân bằng chuẩn hoá ảnh, không đổi thước.
+4. Code **đợt 1** trong bước 2 (danh mục / hồ sơ / migration + test / CVAT + prompt / GPT pilot lại ≤ 1 USD); đợt 2 khi tới Stage 2.
+
+**Việc tiếp:** test (đỏ) → code đợt 1 → GPT pilot lại → đóng T11 → bước 2 DONE.
+
+**Hình**
+
+![Khung bộ lớp](figs/SC-20261102-03_QD84_BO_LOP/khung_bo_lop.png)
+
+> **Hình — Khung bộ lớp linh động sau QĐ 84** (sơ đồ, V0 theo CONS-034). **Cách đọc:** khối xanh = đang có (chỉ Hydro); khối xám = để trống cho chuyên gia bên nhận; khối trắng = khuôn nhãn dùng chung.
+<a id="sc-20261102-02"></a>
+### SC-20261102-02 — Tư vấn bộ lớp linh động: CONS-033 → CONS-034 (3 nguồn), bảng chốt B01–B14 (phiên 11)
+Hình: [figs/SC-20261102-02_CONS034_BO_LOP/](figs/SC-20261102-02_CONS034_BO_LOP/)
+**Làm gì**
+- T11 bước GPT M1 (QĐ 83, [scripts/t11_m1.py](../../../../scripts/t11_m1.py)): 90 box vòng 1 × 3 lượt ≈ **1,07 USD** → trùng Andy **44 / 82** (long scratch 38 / 39 · deposit 5 / 9 · welded 1 / 1 · **crushed 0 / 33**, 25 → long scratch); 7 / 8 vùng "không phải lỗi / chưa rõ" GPT vẫn gán lỗi (V0).
+- Andy #557–#565: bộ lớp phải **linh động** (thêm / bớt lớp, ngành khác), **luôn có other**; #556 không đoán mò — chuyên gia bên nhận cung cấp chi tiết. Claude soạn phiếu [ALN-CONS-033](../../consultations/ALN-CONS-033_20261102_CONSULTATION_REQUEST_BO_LOP_LINH_DONG.md); 3 nguồn trả lời (Claude · Copilot · GPT) → tổng hợp [ALN-CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) v0.1.
+
+**Nổi bật**
+1. 3 / 3 nguồn: giữ hướng, **không đập bỏ**; 7 lớp Hydro thành bộ lớp chuẩn đầu tiên có phiên bản; **không train `other` như một lớp**; nhãn gốc bất biến; không tự định nghĩa lớp mới.
+2. Bảng chốt **B01–B14**: gói tài sản → danh mục (`class_id` bất biến, `deprecated`, `cha` tuỳ chọn) → hồ sơ (lớp bật + ánh xạ) · 5 trạng thái ngoài lớp (`not_defect` = mẫu âm; `uncertain` / `out_of_scope` / `other_defect` / `not_assessed` = bỏ qua) · giao diện luôn có mục "other" · chia 2 đợt code.
+3. Sai sót phát hiện: phiếu CONS-027 §1.3 (Claude soạn) đã dặn AI "đổi bộ lớp = ngoài phạm vi" → sẽ ghi CA khi có QĐ.
+
+- **v0.2 (Andy #570):** thêm nguồn thứ 4 **Grok** — tích cực, ít phản biện; Claude phân tích sâu thấy 6 chỗ sai / mâu thuẫn (Q7 ghi "không nên để chuyên gia bên nhận làm domain pack" — ngược chính Grok · cho đổi nghĩa lớp trên cùng mã · `other` 2 nghĩa · thiếu `not_assessed` · nói Hydro công bố định nghĩa lớp — sai V0 · code trước FID). Nhận 1 ý: gói `cable` làm **template** cho chuyên gia bên nhận (B02). Hình giữ số 3 nguồn v0.1.
+
+**Chờ Andy:** duyệt B01–B14 → QĐ (thay SRS-DATA-001, sửa QĐ 18) + CA.
+
+**Hình**
+
+![Đồng thuận CONS-034](figs/SC-20261102-02_CONS034_BO_LOP/dong_thuan.png)
+
+> **Hình — Mức đồng thuận 3 nguồn trên 15 điểm so sánh** (V0, đếm từ §3 CONS-034). **Cách đọc:** xanh đậm = cả 3 đồng ý; xanh nhạt = 2 / 3, đã nhận; xám = khác nhau, bảng chốt chọn phương án gộp.
+<a id="sc-20261102-01"></a>
+### SC-20261102-01 — QĐ 83: T11 pilot vẽ mù trước (thay QĐ 57) · vòng 1 xong 25 / 25 (phiên 11)
+Hình: [figs/SC-20261102-01_T11_VONG1/](figs/SC-20261102-01_T11_VONG1/)
+**Làm gì**
+- `ve.html` khó dùng (Andy #533–#534: không undo) → T11 chuyển sang **CVAT local** ([scripts/cvat_t11.py](../../../../scripts/cvat_t11.py) + 4 test; task 49, 25 ảnh, không đề xuất GPT). Andy vẽ mù vòng 1 xong 25 / 25, khoá `runs/ALN-044/cvat/vong1_khoa_20261102_b2.json` sha `1354d48b9079…` (bản 1 `cf94dadc…` giữ lại; bản 2 thêm 6 bat_dinh ở P09, vẫn mù).
+- Andy #555 → **QĐ 83**: T11 = **vẽ mù trước** (thiết kế A), thay QĐ 57 · trần GPT M1 pilot **3 USD** · mẫu âm `khong_phai_loi` ghi đề xuất, quyết ở bước train → [FID-007 v1.6](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) §3.7. [Nguồn](../../source/20261102_andy_aln_qd83_t11_mu_truoc.md)
+
+**Nổi bật**
+1. Vòng 1: **82 box lớp** — long scratch 39 · crushed 33 · deposit 9 · welded 1; **broken / bent / spaced = 0** · 8 bat_dinh · 5 ảnh không lỗi (V0).
+2. Andy quan sát (#538–#547, [nguồn](../../source/20261102_andy_aln_quan_sat_linevue_khac_hydro.md)): **LineVue có nhiều loại dây** — video mới sợi bản rộng (~90 % ảnh, cả gold 09 / 14), video cũ sợi tròn nhỏ giống Hydro, `old_old_video_1` dây mảnh (Claude xem 1 khung / video, V2) → báo kết quả tách theo loại dây.
+3. Nhãn thư mục LineVue lệch Andy: 2 ảnh `anomaly` Andy thấy không lỗi, 6 ảnh `normal` Andy vẽ được box (V0).
+4. Quy ước: chấm đen **không vẽ** (không deposit, không mold — QĐ 18); vết đen bất định → `bat_dinh khong_phai_loi`.
+
+**Việc tiếp:** từ 2026-11-03 Claude chạy GPT M1 25 ảnh (≤ 3 USD) → Andy so + vẽ lại ~10 ảnh → biên bản T11a–d → FID-007 DONE → đóng bước 2.
+
+**Hình**
+
+![T11 vòng 1](figs/SC-20261102-01_T11_VONG1/t11_vong1.png)
+
+> **Hình — Số box theo lớp, T11 vòng 1 vẽ mù** (V0). **Cách đọc:** thanh xanh = box lớp Hydro; thanh xám = vùng bất định. Ba lớp về sợi (broken / bent / spaced) không gặp trên 25 ảnh.
 <a id="sc-20261101-28"></a>
 ### SC-20261101-28 — QĐ 82: duyệt ALN-REF-015 chuẩn 7 lớp có hình (phiên 11)
 Hình: [figs/SC-20261101-28_REF015_DUYET/](figs/SC-20261101-28_REF015_DUYET/)
