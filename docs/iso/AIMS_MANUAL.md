@@ -144,6 +144,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `configs/domains/cable/catalog.yaml` · `configs/domains/cable/catalog.lock.json` · `configs/domains/cable/profiles/hydro7.yaml` | **Bộ lớp linh động** (QĐ 84, CONS-034 B02–B04): gói `cable` = danh mục (7 lớp Hydro đọc từ manifest + vòng đời / cha / lớp mới) + khoá định danh (class_id → tên + mức, bất biến) + hồ sơ `hydro7` (bật 7). Template cho gói ngành khác | FID-007 v1.7, ALN-041 | Chuyên gia (lớp mới) · Claude chạy `taxonomy.ghi_khoa_catalog()` khi thêm lớp |
 | `src/autoline/taxonomy.py` · `tests/test_taxonomy.py` | Lớp trên `classes.py`: `load_catalog` (bất biến id / tên / mức) · `load_ho_so` · `chieu` (nhãn gốc → nhãn hồ sơ, lớp không bật → `out_of_scope`) · 5 trạng thái + `TU_D1B` · `target` (not_defect = vùng âm, còn lại bỏ qua, `not_assessed` theo ảnh–lớp) · `cvat_labels` (+ other, not_defect) · `kiem_tuong_thich`; `declare.tao_m1_ho_so`. Test = checklist N1–N12 CONS-034 §4.2 | FID-007 v1.7, CONS-034 | Claude · khi đổi B01–B18 |
 | `scripts/t11_m1.py` · `tests/test_t11_m1.py` | **T11 GPT M1 trên box vòng 1** (FID-007 v1.6 §3.7, QĐ 83, trần 3 USD): mỗi box Andy vẽ mù → M1 của ALN-EXP-017 (2 ảnh, leak_guard, đa số 3 lượt) → so lớp Andy; `--thu-kho` / `--chinh-thuc` / `--so` → `runs/ALN-044/m1/` | FID-007, ALN-044 | Claude · khi đổi thiết kế T11 |
+| `scripts/s1_stage0.py` · `models/pretrain/rf-detr-small.pth` (ngoài git, chép từ LVL, sha d81979a9…) | **S1 chạy thử Stage 0** (pipeline_map `ke_hoach` S1, ALN-057, Andy #661 cách A / #664): `dataset` ô 512 quanh thân cáp từ ảnh Hydro **gốc** (valid fold 0, train fold 1–4 bỏ đệm drop_f0) → `runs/S1/dataset/` · `train` RF-DETR Small 7 lớp → `runs/S1/models/` | S1, CONS-028 F03 | Claude · khi đổi cách dựng ô / tham số train |
 | `tests/test_ra_pilot.py` (+ `docs/records/references/ALN-REF-011/ra_pilot.py`) | **rà pilot luật vẽ** ALN-044 (FID-007 §3.7, bước 2): kiểm box qua `classes.py` · so vòng 1 ↔ 2 · đếm vướng / B3; đầu ra `runs/ALN-044/ra/` (ngoài git) | FID-007, ALN-044 | Claude · khi đổi định dạng trang vẽ pilot |
 | `configs/taxonomy/hydro7_manifest.yaml` · `src/autoline/classes.py` · `tests/test_classes.py` | **bộ lớp** ALN-FID-007 (bước 2 pipeline): manifest khoá = nguồn duy nhất 7 lớp + mức (sha categories + sha mức); `autoline.project.yaml` mục `taxonomy` chỉ trỏ + sha; validator 3 loại annotation, cấu hình CVAT, bỏ mức khỏi target | FID-007, ALN-043 | Claude · khi đổi lớp / mức / luật vẽ (đổi `taxonomy_version` / `annotation_policy_version` + sha) |
 | `configs/class_cards/hydro7_tu_dien.yaml` · `configs/class_cards/hydro7_tu_dien.lock.json` · `src/autoline/declare.py` · `src/autoline/g5.py` · `tests/test_declare.py` · `tests/test_g5.py` | **khai báo lớp + engine gọi tên G5** ALN-FID-014 v1.3 (bước 2, J01): 12 thuộc tính + 7 card + luật cặp có `nguon` (QĐ 76); tệp khoá sha — sửa YAML phải tăng `tu_dien_version` + `declare.khoa()`; engine chạy chính chỉ dùng nguồn HYDRO_SOURCE / HYDRO_DATA / AUTOLINE_OPERATIONAL | FID-014, ALN-056 | Claude · khi đổi card / luật (tăng `tu_dien_version`, ghi `lich_su`) |
@@ -204,16 +205,15 @@ Truy ngược: commit → CHANGELOG → FID / EXP → SRS → nguồn. Tên tệ
 
 ### 8.1 THẺ NHẮC (script đọc nguyên văn khối này — sửa ở đây là đổi lời nhắc; không chép ra nơi khác)
 <!-- REMIND-CARD-START -->
-ALN — 5 LỚP KIỂM SOÁT AI (docs/iso/AIMS_MANUAL.md §8)
-L1 OUTPUT: chỉ nói số / nội dung tệp / "đã làm" khi đã đọc hoặc chạy TRONG PHIÊN NÀY; ghi nguồn + mức V0 đã kiểm · V1 nguồn chính · V2 thứ cấp · V3 giả thuyết; không bịa đường dẫn, lệnh, URL, số, ngưỡng; không chắc → nói "chưa kiểm".
-L2 VALIDATION: trước khi làm — việc có trong SRS (truy về `docs/records/source/`) và FID đã APPROVED chưa? sau khi làm — kiểm lại bằng cách độc lập (chạy lại / đọc lại). Fail → dừng, báo Andy.
-L3 GOVERNANCE: chỉ làm trong D:\AutoLine; dự án khác chỉ ĐỌC — D:\LineVue_Label + D:\Auto_Label cấm ghi / xoá (hook chặn); yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git; gộp dữ liệu để train CHỈ KHI ĐỦ ĐIỀU KIỆN SRS-DATA-013 (quyền đọc ≠ quyền train; gold không bao giờ train); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171); tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
-L4 HUMAN GATE: HỎI ANDY TRƯỚC commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định; câu ngắn hai nghĩa → hỏi lại.
-L5 AUDIT: ghi NGAY vào PROJECT_STATUS (WORKING_ON trước mỗi việc, việc mở, quyết định, sai sót CA); cuối phiên `end` (ALN-SES).
-HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việc ĐANG LÀM; việc mới chen vào → CHỜ; đầu câu trả lời "Tin #NNN", cuối câu trả lời 1 dòng "Hàng đợi: …"; cuối phiên việc chưa xong → PA / CT.
+ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
+1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; ghi V0–V3; không chắc → nói "chưa kiểm".
+2 KẾ HOẠCH: việc phải có trong SRS / FID APPROVED + pipeline.html (ke_hoach / backlog ALN), yêu cầu truy về docs/records/source/; Andy nói "làm" mới bắt đầu.
+3 KIẾN TRÚC: theo CONS-028 detector-first (model nền RF-DETR 7 lớp Hydro là nguồn chính; GPT / VLM phụ) + QĐ 84 / 88.
+4 HỎI ANDY TRƯỚC: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định. Gold không bao giờ train. QĐ 89: Hydro / LineVue / Kinectrics + GPT / API dùng được, gộp train được (ghi nguồn).
+5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] Đọc tệp thật, V0–V3, không bịa · cần SRS + FID APPROVED · nguồn chỉ docs/records/source · chỉ ghi D:\AutoLine (LVL, Auto_Label chỉ đọc) · gộp train chỉ khi đủ DATA-013 · hỏi Andy trước commit/xoá/gửi · việc mới → HÀNG ĐỢI, 1 việc đang làm · đầu "Tin #", cuối "Hàng đợi" · WORKING_ON.
+[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiêu tiền · ghi ngay PROJECT_STATUS · theo CONS-028 detector-first · QĐ 89 thử nghiệm · trả lời ngắn.
 <!-- REMIND-LINE-END -->
 
 ### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm)
@@ -447,7 +447,7 @@ Kế hoạch đi theo **lưu đồ nguồn** (AutoLine: 3 slide James), không t
 | L3 Một FID một bước | FID mới khai bước ở dòng đầu (`Bước pipeline: N`). Không viết FID kiểu "đợt chép code" gom nhiều bước |
 | L4 Code phải nối | Code viết khi bước cần và nối ngay vào chỗ chạy; chưa nối = `IMPLEMENTED_UNWIRED`, không tính xong |
 | L5 EXP là cổng | README + tiêu chí chốt trước khi chạy; kết luận ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE theo luật đã chốt |
-| L6 Theo thứ tự | Xong bước mới sang bước kế; làm song song chỉ khi bước trước chờ người, ghi ở `dang_lam` |
+| L6 Theo thứ tự | **(QĐ 89) Cổng bước = báo tiến độ, KHÔNG chặn làm việc** — được làm bước sau khi bước trước còn việc chờ; ghi ở `dang_lam`. ~~Xong bước mới sang bước kế~~ |
 | L7 Một bảng máy sinh | Một nguồn thứ tự: `configs/pipeline_map.yaml` mục `quy_trinh` (+ `dang_lam`); backlog `thu_tu_chuan` phải trùng (test). `progress.py` sinh lưu đồ + bảng "Quy trình từng bước" đầu `pipeline.html` |
 | Epic | 1 epic = 1 đoạn liền của lưu đồ (E0 nền ISO · E1 bước 0–1 · E2 bước 2 · E3 bước 3–4 · E4 bước 5 · E5 bước 6–8 · E6 bước 9 · E7 bước 10 · E8 bước 11) |
 | Báo cáo | Mỗi lần báo việc: **bước mấy · ô James (J01…) · FID / EXP nào · còn thiếu · sẽ làm** |

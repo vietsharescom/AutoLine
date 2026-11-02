@@ -78,3 +78,5 @@ Kết quả thí nghiệm LVL chỉ được dùng ở AutoLine khi ghi một d�
 
 - phiên 10 (2026-11-01): 0 tệp chép từ LVL (EXP-016, declare, g5, prompt viết mới tại AutoLine).
 - phiên 11 (2026-11-01 → 02): 0 tệp chép từ LVL (n1.py, cvat_t11, t11_m1, taxonomy.py viết mới tại AutoLine; LVL chỉ đọc khoá OpenAI lúc chạy).
+
+- Phiên 12 (2026-11-02): **1 tệp chép từ LVL** — `models/pretrain/rf-detr-small.pth` (từ `D:\LineVue_Label\projects\linevue\models\pretrain\`, sha256 d81979a9…, Apache-2.0; ngoài git) cho S1 / EXP-018.

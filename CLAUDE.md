@@ -6,6 +6,11 @@
 QĐ 173 dưới **hết hiệu lực** từ QĐ 174 (Andy: "ok. làm theo kế hạoch và bàn giao cho autoline tự làm."): phiên Claude ở `D:\AutoLine` **được sửa / làm như bình thường**; việc tiếp ở PROJECT_STATUS WORKING_ON. [Nguồn](docs/records/source/20261029_andy_qd174_ban_giao_autoline_tu_lam.md)
 ~~Tới khi Andy tuyên bố **bàn giao hoàn thiện**, **chỉ phiên Claude ở `D:\LineVue_Label` được sửa tệp trong `D:\AutoLine`** (Andy: "tôi yêu cầu claude linevue là người sửa duy nhất cho đến khi hoàn thiện bàn giao cho autoline"). Phiên Claude mở ở `D:\AutoLine`: **chỉ đọc** — không sửa, không tạo, không commit; việc Andy giao → trả lời Andy rằng việc sửa do phiên LVL làm. ~~ Nhật ký các lần phiên LVL sửa: `D:\LineVue_Label\docs\records\reports\LVL-RPT-041_20261028_BAN_GIAO_LVL_SANG_AUTOLINE\NHAT_KY_LVL_SUA_AUTOLINE_20261029.md`. [Nguồn QĐ 173](docs/records/source/20261029_andy_qd173_lvl_nguoi_sua_duy_nhat_autoline.md)
 
+## ⚠️ 2 ĐIỀU PHẢI NHỚ (Andy #650, 2026-11-02)
+1. **Làm theo `docs/records/Andy_Note/Main reports/pipeline.html`** — **bất cứ task nào, kể cả mới chỉ có ý định / đề xuất đưa vào kế hoạch, cũng phải list trong pipeline.html** (Andy #665); mọi việc phải nằm trong kế hoạch ở đó (bước · mã ALN · `ke_hoach`) **trước khi làm**; chưa có → viết kế hoạch vào `configs/pipeline_map.yaml` / `configs/backlog.yaml`, sinh lại html, chờ Andy nói "làm". Không làm việc ngoài kế hoạch.
+2. **Làm theo biên bản đã thống nhất thiết kế kiến trúc** — [ALN-CONS-028](docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) FINAL (QĐ 59): **detector-first** — model nền RF-DETR Small 7 lớp Hydro là nguồn chính (F03), GPT / VLM chỉ nguồn phụ, bỏ nếu không cải thiện (F28); bộ lớp linh động QĐ 84 (CONS-034); GPT M1 chỉ gợi ý (QĐ 88, CONS-036); ràng buộc tự đặt đã gỡ (QĐ 89). Không tự dựng ràng buộc / nhánh mới lệch biên bản — lệch thì hỏi Andy.
+3. **Thử nghiệm / lượt chạy xong → báo cáo NGAY + ghi sổ cái cùng lượt** (Andy #659): kết quả vào README EXP / báo cáo nghiệm thu (có hình, §6 đánh giá) rồi mục `SC-…` trong sổ cái — không để "đã chạy nhưng chưa có báo cáo" (bài học ALN-036: chạy 01/11, báo cáo 02/11).
+
 ## DỰ ÁN
 Owner: Andy Phan (Viet) | Maple Leaf Group, Canada | tiếng Việt mặc định (tài liệu gửi khách: tiếng Anh).
 AutoLine = **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo đề bài 3 slide James (cold start → Stage 1 → Stage 2, gold không bao giờ train). Dự án đầu `project_id: autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec** (7 lớp, không có `other` — QĐ 18). Làm mới thay LineVue_Label (LVL, đóng băng 2026-10-28) — chép code chọn lọc theo giai đoạn (QĐ 170). Chi tiết: docs/iso/SRS.md.
@@ -31,13 +36,13 @@ docs/records/SO_KE_THUA.md        Code / kết quả chép từ LVL (sổ kế t
 ```
 Bàn giao từ LVL: `D:\LineVue_Label\docs\records\reports\LVL-RPT-041_20261028_BAN_GIAO_LVL_SANG_AUTOLINE\README.md` (chỉ đọc).
 
-## 5 ĐIỀU KHÔNG BAO GIỜ QUÊN (tóm tắt AIMS_MANUAL §8 — bản đầy đủ ở đó)
+## 5 ĐIỀU KHÔNG BAO GIỜ QUÊN (Andy #653 "giữ phần này lại" — nguyên văn Andy)
 1. Không claim khi chưa có bằng chứng (V0–V3); không bịa đường dẫn, lệnh, số.
 2. Không làm khi việc chưa có trong SRS / FID chưa APPROVED; mỗi yêu cầu truy về một tệp trong `docs/records/source/`.
-3. Chỉ ghi trong `D:\AutoLine`; **`D:\LineVue_Label` + `D:\Auto_Label` CHỈ ĐỌC** (hook chặn); không secrets; dữ liệu khách ngoài git; **gộp dữ liệu để train chỉ khi đủ điều kiện SRS-DATA-013** (QĐ 4 — quyền đọc ≠ quyền train; gold không bao giờ train); lớp = 7 nhãn gốc chuyên gia Hydro, không có lớp `other` (QĐ 18, thay QĐ 2); GPT chỉ dữ liệu công khai (ngoại lệ LineVue QĐ 171).
+3. **gold không bao giờ train**. **QĐ 89 (2026-11-02): đây là thử nghiệm — Hydro, LineVue / Kinectrics dùng được; GPT / API ngoài dùng được trên mọi bộ; gộp train được (ghi nguồn); bộ lớp linh động (QĐ 84).**
 4. Hỏi Andy trước: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định.
 5. Ghi ngay (hàng đợi, WORKING_ON, việc, quyết định, sai sót) vào PROJECT_STATUS; cuối phiên `end`.
-6. **SỔ CÁI `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` BẮT BUỘC CẬP NHẬT LIÊN TỤC, CÙNG LƯỢT** (QĐ 66, Andy #414 / #416, CA-018; AIMS §11d L1): có thay đổi / biến động — QĐ mới · FID APPROVED / DONE · EXP DONE · tư vấn có trả lời · CA · đổi kế hoạch / dữ liệu → **trong chính lượt đó** ghi mục `SC-YYYYMMDD-NN` (+ hình) + chạy `python scripts/progress.py` (khối việc ALN tự sinh Phần A) + dòng việc phát sinh ở ALN-RPT-008 §6.0. **Không chờ cuối phiên, không chờ Andy.** **`Daily Reports.docx` CHỈ sinh khi Andy yêu cầu** (QĐ 66).
+6. **SỔ CÁI `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md`** — ghi khi có việc chính (QĐ 89: không chặn làm việc / commit; phần dưới là cách ghi cũ, tham khảo) (QĐ 66, Andy #414 / #416, CA-018; AIMS §11d L1): có thay đổi / biến động — QĐ mới · FID APPROVED / DONE · EXP DONE · tư vấn có trả lời · CA · đổi kế hoạch / dữ liệu → **trong chính lượt đó** ghi mục `SC-YYYYMMDD-NN` (+ hình) + chạy `python scripts/progress.py` (khối việc ALN tự sinh Phần A) + dòng việc phát sinh ở ALN-RPT-008 §6.0. **Không chờ cuối phiên, không chờ Andy.** **`Daily Reports.docx` CHỈ sinh khi Andy yêu cầu** (QĐ 66).
    **Máy chặn:** `scripts/check_docs.py` → `so_cai_thieu()` (QĐ ≥ 53 · CA ≥ 016 · FID APPROVED / DONE bản hiện hành chưa có trong sổ = vi phạm → test đỏ, hook chặn commit) · `scripts/session_digest.py --line` in **"[Sổ cái THIẾU …]"** ở mỗi tin nhắn khi còn lỗ — thấy dòng này thì ghi sổ trước khi làm việc khác. Test: `tests/test_so_cai_du.py`.
 
 `start` / `note` / `end` → `.claude/commands/`.

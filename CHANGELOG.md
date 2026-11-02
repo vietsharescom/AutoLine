@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-02 phiên 12
+- QĐ 85–90 · bước 2 XONG (FID-007 v2.0 DONE) · CONS-035→036 · CONS-037→038 · RPT-010 v1.0 · RPT-011 · EXP-018 v0.1 + s1_stage0.py (dataset v2) · gỡ ràng buộc (QĐ 89) · CLAUDE.md 2 ĐIỀU + 5 ĐIỀU.
+
 ## [Unreleased]
 - 2026-11-02 (phiên 11): **N1 EXP-017 FAIL → M1 gọi tên chính** (QĐ 78–81) · REF-015 APPROVED (QĐ 82) · **T11 vẽ mù trên CVAT** (QĐ 83, `cvat_t11.py`, `t11_m1.py`) · **bộ lớp linh động** CONS-033 / 034, QĐ 84, SRS v3.5, FID-007 v1.7, `taxonomy.py` + N1–N12 · sổ cái Phần A theo pipeline (`progress.py` 1a–1d) · CA-020 · test 848 [A3]
 - 2026-10-31 (phiên 7): **quản lý theo lưu đồ James** — `progress.py` sinh lưu đồ dự án + lưu đồ gốc J01–J21 + bảng quy trình từng bước (QĐ 54, 55; AIMS v2.15) · **bộ lớp FID-007** (`hydro7_manifest.yaml`, `classes.py`, 21 test) · `cvat_t8.py` · `ra_pilot.py` · `run_exp` ghi `taxonomy` · FID-014 v0.1 DRAFT · ALN-REF-012 · ALN-RPT-008 · CONS-023 / 024 / 025 [A3]

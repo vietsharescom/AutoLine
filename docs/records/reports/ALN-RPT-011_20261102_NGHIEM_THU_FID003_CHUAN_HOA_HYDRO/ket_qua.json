@@ -1,0 +1,156 @@
+{
+ "lượt_chuẩn_hoá": {
+  "transformation_id": "hydro_nen_v1_xam128",
+  "raw": "D:\\AutoLine\\data\\raw\\cableinspect_ad",
+  "raw_manifest_sha256": "b2de04f6961806afbd2f5f2761c3f0a6079206ecf22cb50323b6be86625d2122",
+  "anh": 4798,
+  "status": {
+   "PASS": 4798
+  },
+  "giay": 1789.5,
+  "code_sha256": "3e7d072153317433048a796efa63cb0862cf307233e83caa88e014b7481bece4",
+  "catalog_sha256": "b5eca92c73036a7dc87bc2dae0b7c1b689efd8a94b1e90c918db36d88ab5f2b3",
+  "git_sha": "a11fa745bb0b2db9a3caff919f9a5d9ff3ee9c84",
+  "python": "3.11.9",
+  "timestamp": "2026-11-01T14:48:15+00:00"
+ },
+ "số_ảnh_kiểm": 4798,
+ "T8": {
+  "đạt": true,
+  "ghi": "require_pass_records: mọi bản ghi PASS + đủ trường"
+ },
+ "T3b": {
+  "đạt": true,
+  "ảnh_lệch": 0,
+  "trên": 4798
+ },
+ "T3a": {
+  "đạt": true,
+  "ảnh_lệch": 0,
+  "trên": 4798,
+  "ghi": "vùng BG = đúng màu nền (128,128,128); xanh ngoài vùng giữ đã tô hết theo luật màu EXP-013"
+ },
+ "T7": {
+  "đạt": true,
+  "ảnh_dựng_lại_lệch": 0,
+  "trên": 4798,
+  "lượt_độc_lập": 2,
+  "mẫu_lệch": []
+ },
+ "T2a": {
+  "bent strand": {
+   "n": 163,
+   "tam_trong_vung_giu": 1.0
+  },
+  "broken strand": {
+   "n": 580,
+   "tam_trong_vung_giu": 0.9241
+  },
+  "crushed": {
+   "n": 399,
+   "tam_trong_vung_giu": 1.0
+  },
+  "deposit": {
+   "n": 610,
+   "tam_trong_vung_giu": 1.0
+  },
+  "long scratch": {
+   "n": 515,
+   "tam_trong_vung_giu": 1.0
+  },
+  "spaced strand": {
+   "n": 1309,
+   "tam_trong_vung_giu": 1.0
+  },
+  "welded strand": {
+   "n": 288,
+   "tam_trong_vung_giu": 1.0
+  }
+ },
+ "T2b": {
+  "bent strand": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.81408,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 20
+  },
+  "broken strand": {
+   "giu_trung_vi": 0.8255,
+   "giu_p5": 0.42317000000000005,
+   "box_giu_duoi_50": 62,
+   "box_giu_50_90": 287
+  },
+  "crushed": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.94167,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 9
+  },
+  "deposit": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.88204,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 39
+  },
+  "long scratch": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.8168000000000001,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 46
+  },
+  "spaced strand": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.9159999999999999,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 43
+  },
+  "welded strand": {
+   "giu_trung_vi": 1.0,
+   "giu_p5": 0.939325,
+   "box_giu_duoi_50": 0,
+   "box_giu_50_90": 12
+  }
+ },
+ "T2d": {
+  "box_giao_BG": 1367,
+  "trên": 3864,
+  "theo_lop": {
+   "spaced strand": 385,
+   "welded strand": 103,
+   "broken strand": 395,
+   "deposit": 174,
+   "crushed": 64,
+   "long scratch": 186,
+   "bent strand": 60
+  },
+  "ghi": "phần số; 'xem tận mắt hết' + 0 lỗi nhìn thấy bị tô = Claude xem, Andy xác nhận (mau_xem.json)"
+ },
+ "T2c_danh_sach": {
+  "box_giu_duoi_50": 62,
+  "box_giu_50_90": 456
+ },
+ "T1_may": {
+  "anh_thuoc_cham_cap": 0,
+  "trên": 4798,
+  "ghi": "thước xa cáp → BG; còn lại xem tận mắt trên video có thước (EXP-013: C03_B01, C03_B02)"
+ },
+ "T9": {
+  "anh": {
+   "PASS": 4798
+  },
+  "box_tren_anh_bi_loai": 0,
+  "ti_le_loai_theo_lop": {
+   "bent strand": 0.0,
+   "broken strand": 0.0,
+   "crushed": 0.0,
+   "deposit": 0.0,
+   "long scratch": 0.0,
+   "spaced strand": 0.0,
+   "welded strand": 0.0
+  },
+  "cap_nhom_lop_bi_loai_het": [],
+  "ly_do": {},
+  "can_andy_quyet": false
+ },
+ "giay": 458.9
+}

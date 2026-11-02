@@ -1,5 +1,5 @@
 # ALN-CONS-033 — Phiếu yêu cầu tư vấn: thiết kế bộ lớp linh động (mở rộng / thu hẹp lớp, nhiều lĩnh vực kiểm định) và ảnh hưởng tới AutoLine hiện tại
-ID: ALN-CONS-033 | Version: v0.1 | Status: DRAFT | Date: 2026-11-02
+ID: ALN-CONS-033 | Version: v1.0 | Status: DONE | Date: 2026-11-02
 Loại: PHIẾU YÊU CẦU
 Liên quan: ALN-REF-013 (bối cảnh — dán trước nếu AI mới) · ALN-FID-007 v1.6 · SRS-DATA-001 · QĐ 18 · CONS-028 F30 · source `20261102_andy_aln_lop_linh_dong_luon_co_other.md`, `20261102_andy_aln_khong_doan_mo_ban_giao_kinetrics.md`
 Nguồn được hỏi: tuỳ Andy (GPT · Grok · Copilot · Gemini) — nguyên văn trả lời lưu `ALN-CONS-033/` (không sửa)
@@ -76,7 +76,16 @@ Nhờ bạn: (1) đánh giá hướng thiết kế ở §1.4, chỉ chỗ sai / 
 4. **3 rủi ro lớn nhất** nếu làm theo hướng này, mỗi rủi ro 1 cách giảm.
 5. **Bạn không chắc chỗ nào** — liệt kê.
 
-## 2. Lịch sử
+## 2. Đã gửi cho ai · trả lời ở đâu
+| Gửi cho | Ngày | Nguyên văn (không sửa) | Báo cáo tổng hợp |
+|---|---|---|---|
+| Claude (tự tư vấn) | 2026-11-02 | [claude_20261102_tu_van.md](ALN-CONS-033/claude_20261102_tu_van.md) | [ALN-CONS-034](ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) v1.1 APPROVED (QĐ 84) |
+| Copilot | 2026-11-02 | [copilot_20261102.md](ALN-CONS-033/copilot_20261102.md) | 〃 |
+| GPT | 2026-11-02 | [gpt_20261102.md](ALN-CONS-033/gpt_20261102.md) · phân tích từng dòng [claude_phan_tich_gpt_20261102.md](ALN-CONS-033/claude_phan_tich_gpt_20261102.md) | 〃 |
+| Grok | 2026-11-02 | [grok_20261102.md](ALN-CONS-033/grok_20261102.md) | 〃 |
+
+## 3. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 DONE | 2026-11-02 | Đóng hồ sơ (Andy #628 "CONS-033 chưa xong?"): 4 nguồn đã trả lời + lưu nguyên văn; tổng hợp CONS-034 → QĐ 84 (#589). Nội dung phiếu §1 không đổi; thêm §2 theo mẫu CONS_TEMPLATE |
 | v0.1 | 2026-11-02 | Soạn theo Andy #566; dữ kiện V0 từ pilot T11 vòng 1 + GPT M1 (`runs/ALN-044/`), manifest, tra code |

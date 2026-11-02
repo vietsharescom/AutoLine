@@ -21,6 +21,8 @@ Cho người tư vấn biết **đang có gì trong tay**:
 - Nhãn: đơn vị nhãn là gì (box, lớp, mã nhóm như `anomaly_id`…), **định nghĩa** từng thuật ngữ dùng bên dưới.
 - Kết quả / số liệu đã đo: bảng ngắn, số kèm mã (EXP-…, mức V0).
 - Hình / biểu đồ đính kèm (chỉ ảnh công khai hoặc được phép): tên tệp + một câu "hình này cho thấy gì".
+- **Kế hoạch gốc + nguồn chính hiện hành (BẮT BUỘC — CA-020, CA-022):** trích ngắn kế hoạch đang chạy (CONS-028 / `pipeline_map.yaml`: bước hiện tại, nguồn chính — vd model nền detector — và nhánh phụ) + những gì **đã thử và thất bại** (kể cả ở dự án trước). Câu hỏi về một nhánh phụ phải nói rõ đó là nhánh phụ. Không ghi "ngoài phạm vi" cho điều trái đề bài James.
+- **Không ghi sẵn phương án đã chọn** khi muốn hỏi chọn phương án / thứ tự — liệt kê các phương án ngang nhau (vòng 2 CONS-035: tư vấn đổi thứ tự theo phiếu).
 
 ### 1.3 Vấn đề — đang phân vân gì, cần tư vấn gì
 Vd: "Chúng tôi muốn split data nhưng chưa chắc nên chia theo gì và tránh rò thế nào." Ghi rõ:

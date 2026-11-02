@@ -47,7 +47,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  |  | A2 xong (nguồn bắt buộc đã nhập; nguồn ngoài = tuỳ chọn) | ✅ | ke_hoach A2: xong |
 |  |  | EXP-000 EDA-0 DONE (Hydro + LineVue) | ✅ | EXP-000 v1.0 DONE |
 |  |  | EXP-010 EDA theo nhóm vết Hydro + cụm / đoạn good LineVue DONE | ✅ | EXP-010 v1.3 DONE |
-| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Define class — type · anchors · prompts (bước 2 · slide 1 bước 1) (1 / 2) | FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067) | ❌ | FID-007 v1.8 APPROVED |
+| **P1** Cold start — thước đo + gold + code nền + Stage 0 (nháp đầu, cổng Good enough?, lớp mới) — ⏳ chưa qua | **E2** Define class — type · anchors · prompts (bước 2 · slide 1 bước 1) (2 / 2 ✅) | FID-007 bộ lớp 7 lớp Hydro DONE (chốt TRƯỚC khi Andy vẽ — CA-067) | ✅ | FID-007 v2.0 DONE |
 |  |  | FID-014 khai báo lớp: class card + anchor + prompt DONE | ✅ | FID-014 v1.4 DONE |
 |  | **E3** Chuẩn bị ảnh — chuẩn hoá + thu gọn khung (bước 3–4, thêm) (0 / 3) | FID-003 chuẩn hoá ảnh DONE (tách vùng cáp + bỏ thước, dải xanh, không mất lỗi) | ❌ | FID-003 v1.2 APPROVED |
 |  |  | EXP-015 dải cáp LineVue DONE (mask Qwen → SAM 3, QĐ 53) | ❌ | EXP-015 v0.1 DRAFT |
@@ -55,7 +55,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  | **E4** Gold + thước đo (bước 5 · slide 1 bước 2) (1 / 9) | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE) | ❌ | FID-000 v0.6 APPROVED |
 |  |  | FID-001 chia gold Hydro DONE (5-fold theo cụm, không holdout Hydro — QĐ 25) | ❌ | FID-001 v1.3 DRAFT |
 |  |  | phép chia 5-fold Hydro khoá (tệp khoá sha256) | ✅ | projects/autoline/split/split_hydro_lock.json |
-|  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 v0.3 DRAFT |
+|  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 v0.4 DRAFT |
 |  |  | holdout + bộ kiểm LineVue khoá (tệp khoá sha256) | ❌ | projects/autoline/gold/holdout_linevue_lock.json |
 |  |  | mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù) | ❌ | projects/autoline/reports/moc_gio_ve_tay.json |
 |  |  | FID-005 code chấm + manifest DONE (đã nối) | ❌ | FID-005 v1.3 APPROVED |
@@ -93,6 +93,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | A4 | autoline.project.yaml: 7 nhãn gốc Hydro (không other — QĐ 18), mô tả / mức theo bảng S1 (ALN-REF-007) | … sau | Claude | đặc tả FID-007 chốt TRƯỚC khi Andy vẽ (CA-067); code sau; QĐ 2 / 7 / 9 | a_class |
 | N1 | Thu gọn khung video (làm lại LVL-EXP-063): Hydro + LineVue, gom 3 video / mặt cáp — CPU | … sau | Claude | ngay sau FID-003 + phần hình học tối thiểu của 3a (không cần bộ lớp); README EXP-001 Andy duyệt; luật thắng: phủ vết ≥ 99 % Hydro / 100 % clip LineVue, giảm khung ≥ 50 % | a_frames |
 | N2 | Gold: chia Hydro (FID-001, không holdout Hydro — QĐ 25) + Andy vẽ bộ kiểm LineVue 2 lượt (lượt 1 mù = mốc giờ S1-007; lượt 2 rà vết sót) → khoá sha256 | … sau | Claude (chia), Andy (vẽ) | sau N1 + FID-002 + CVAT (CV) + bộ lớp chốt; SONG SONG A3 / A4 + EXP-003 Qwen benchmark lúc GPU rảnh; QĐ 10 / 11 / 15 | a_gold |
+| S1 | CHẠY THỬ STAGE 0 (QĐ 89, Andy #648–#649 — kế hoạch trước, làm khi Andy nói “làm”): model nền RF-DETR Small 7 lớp train trên Hydro đã chuẩn hoá → đề xuất box + lớp trên 25–50 ảnh LineVue → đẩy lên CVAT → Andy sửa → đo box giữ / xoá / thêm, đổi lớp, phút / ảnh. **Cách A (Andy #661): train trên ảnh Hydro GỐC (RAW), chạy trên ảnh LineVue gốc — không chờ EXP-015; cho số đầu tiên cho T5 FID-003 (RAW vs tô nền).** B1 chép trọng số pretrain RF-DETR Small (LVL, 386 MB) + script dựng dữ liệu từ ảnh Hydro RAW (dải cáp → ô 512, ~4 ô / ảnh, train fold 1–4, valid fold 0) ~1 giờ · B2 chạy thử ngắn đo giây / bước + VRAM ~30 phút → ra thời gian train · B3 train checkpoint toàn Hydro (một model, chưa 5-fold) — máy, ước nửa ngày – 1 đêm · B4 script suy luận LineVue + đẩy CVAT ~1–2 giờ (song song B3) · B5 Andy sửa trên CVAT ~1 giờ. Mốc: sớm nhất 03/11, muộn nhất 04/11. EXP-004 5-fold theo lớp chạy sau, không chặn | ▶ đang làm | Claude (B1–B4), Andy (B5) | B1 ĐANG CHẠY (2026-11-02): trọng số pretrain đã chép (sha d81979a9…) · scripts/s1_stage0.py dataset (thử 60 khung đạt) → B1 XONG: 5.834 ô 512 (train 4.690 · valid 1.144; 3.362 / 3.864 box vào ô — 502 box rơi ngoài ô / cắt < 50 %) → CHỜ README ALN-EXP-018 được duyệt rồi mới B2 / B3 train (luật 2). Song song: ALN-036 nghiệm thu đang chạy. ALN-038 hoãn sau S1 · ALN-124 hạ ưu tiên. Song song không chặn: T11c (Andy vẽ 10 ảnh) · báo cáo ALN-036 | a_vlm |
 | A5 | Stage 0 / 1: FID-014 khai báo lớp → EXP-014 thử sớm → lát mỏng EXP-004 (zero-shot trên 30–50 ảnh bộ kiểm đầu) → EXP-009 lớp mới → FID-008 / 009 (VLM → SAM 3 → OBB → CVAT, xếp hạng nháp) | … sau | Claude | lát mỏng ngay khi có 30–50 ảnh bộ kiểm; ALN-REF-008 §11b (prompt trung tính, 7 luật giữ; cả ảnh vs ô = EXP-005); SAM 3 = models/sam3; Andy chốt OPN-09 + Y-08 (khoá GPT) | a_vlm · a_sam3 · a_stage1 |
 | N3 | Phân xử nguồn nháp: vẽ tay / A (chỉ tham chiếu — QĐ 12) / C trên bộ kiểm mới (FID-010, EXP-006) | … sau | Claude, Andy sửa nháp | sau A5 + mốc giờ; README luật thắng ghi trước (giờ −20 % so mốc, không giảm recall; thêm box xoá / vẽ thêm, % ảnh không nháp hữu ích) — Andy duyệt | a_vlm · a_stage1 |
 | A6 | P3 + P4: kho gộp (FID-004) + EXP-002 cỡ ảnh + Stage 2 / model nền (FID-011) → giữ nếu tốt hơn trên phần chấm k-fold → pipeline (FID-012) → holdout một lần | … sau | Claude | sau N3; CS-009 / ACC-05; QĐ 15 / 19 | a_stage2 · a_pipeline |
@@ -109,10 +110,10 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 2 | ALN-EXP-012 | bộ kiểm rò + mô phỏng chia phương án B (CPU) → đặc tả 8 phần cho FID-001 v0.2 / ALN-028 | E4 | ALN-RPT-007 · QĐ 25–28 | v1.1 DONE |
 | 2 | ALN-EXP-013 | vùng cáp theo thân nghiêng · gần trùng khác vai · thước lộ (thay T7–T9 EXP-012) | E3 | EXP-012 | v1.1 DONE |
 | 3 | ALN-FID-003 | chuẩn hoá ảnh: tách vùng cáp + bỏ thước, dải xanh (S1–S5 + thu gọn khung cách (d) sang FID riêng — QĐ 41) | E3 | FID-000 · CT-014 | v1.2 APPROVED |
-| 4 | ALN-FID-007 | bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ | E2 | — | v1.8 APPROVED |
+| 4 | ALN-FID-007 | bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ | E2 | — | v2.0 DONE |
 | 5 | ALN-EXP-015 | LineVue: dải cáp Qwen box → SAM 3 → mask + cờ (FID-003 v1.2 §3.2) trên ảnh không gold; nối bộ chặn R16 / R17 lần đầu — đầu vào thu gọn khung (QĐ 53) | E3 | Andy duyệt README · EXP-011 | v0.1 DRAFT |
 | 5 | ALN-EXP-001 | thu gọn khung LineVue (CPU) — giảm công vẽ, 100 % clip anomaly; Hydro không thu gọn (QĐ 22 B1) | E3 | FID-003 · EXP-011 | chưa có tệp |
-| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E4 | FID-000 · CV | v0.3 DRAFT |
+| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E4 | FID-000 · CV | v0.4 DRAFT |
 | 7 | ALN-FID-005 | chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7) | E4 | song song | v1.3 APPROVED |
 | 7 | ALN-FID-006 | chép code đợt 3b (store / gold / split / split_audit) | E4 | FID-001 · FID-005 | v1.0 APPROVED |
 | 7 | ALN-FID-013 | bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train | E4 | ALN-RPT-007 | v1.1 APPROVED |

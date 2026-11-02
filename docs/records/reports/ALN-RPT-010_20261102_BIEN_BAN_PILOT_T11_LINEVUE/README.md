@@ -1,13 +1,13 @@
 # ALN-RPT-010 — Biên bản pilot T11 trên ảnh LineVue (T11a–d)
-ID: ALN-RPT-010 | Version: v0.1 | Status: DRAFT | Date: 2026-11-02
-Truy vết: SRS-DATA-001, SRS-DATA-002 · QĐ 37, 83, 84 · [ALN-FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) §3.7 + T11 · [ALN-CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) §4.1
+ID: ALN-RPT-010 | Version: v1.0 | Status: APPROVED | Date: 2026-11-02
+Truy vết: SRS-DATA-001, SRS-DATA-002 · QĐ 37, 83, 84, 87, 88 · [ALN-FID-007](../../../features/ALN-FID-007_20261030_BO_LOP_HYDRO.md) §3.7 + T11 · [ALN-CONS-034](../../consultations/ALN-CONS-034_20261102_CONSULTATION_REPORT_TONG_HOP_BO_LOP_LINH_DONG.md) §4.1
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Backlog: **ALN-044** (bước 2 · J01 Define class) · Andy #615 "ALN-044 biên bản T11a–d"
 
 ## 1. Tóm tắt
 - **Mục đích (FID-007 §3.7):** kiểm luật vẽ 7 lớp **áp được và nhất quán trên LineVue**. Không tạo nhãn train, không đo độ chính xác GPT, không phải đánh giá chuyên gia (một người vẽ).
 - **Đã làm:** vòng 1 Andy vẽ mù 25 / 25 ảnh (82 box lớp + 8 `bat_dinh`, khoá) · GPT M1 chạy 2 lần trên các box đó (kiểm vận hành prompt — CONS-034 B11).
-- **Kết luận tạm:** T11a **ĐẠT** · T11b **ĐẠT** (mọi câu đã giải quyết hoặc chuyển có chủ đích) · T11c **CHƯA LÀM** (vẽ lại 10 ảnh từ 2026-11-03) · T11d **ĐẠT** (bảng §6, 6 tình huống ghi "chưa xác nhận"). → FID-007 T11 **chưa đạt** tới khi xong T11c; sau đó báo cáo lên v1.0 → Andy duyệt → QĐ FID-007 DONE.
+- **Kết luận tạm (chữ theo QĐ 87 — CONS-036):** T11a **ĐẠT TẠM VỀ VẬN HÀNH** · T11b **ĐẠT VỀ XỬ LÝ** (đã giải quyết hoặc chuyển có chủ đích — không có nghĩa câu hỏi đã có đáp án) · T11c **CHƯA LÀM** (10 ảnh lặp, nhãn `T11c_CONTAMINATED_BY_MODEL_FEEDBACK`, + ≤ 5 ảnh ca khó, từ 2026-11-03) · T11d **ĐẠT MỘT PHẦN** (6 / 12 tình huống "chưa xác nhận"). **T11 = pilot quy trình: chứng minh "dùng được", không chứng minh bộ lớp đúng** (3 / 3 nguồn tư vấn). → FID-007 T11 **chưa đạt** tới khi xong T11c; sau đó báo cáo lên v1.0 → Andy duyệt → QĐ FID-007 DONE.
 - **Nguồn:** mọi số trong báo cáo đọc từ tệp ở §2 (V0, chạy lại được); tệp `runs/` ngoài git (ảnh khách LineVue).
 
 ## 2. Dữ liệu và cách làm
@@ -49,9 +49,9 @@ Claude rà nhất quán, **không** phân xử ai đúng (không có chuyên gia
 | Nhãn thư mục ≠ Andy (9 / 25) | **quy trình dữ liệu nguồn:** thư mục LineVue không phải nhãn lỗi | không dùng thư mục làm nhãn |
 
 ## 6. Đánh giá T11a–d
-**T11a — Andy hoàn thành không phải tự phát minh luật: ĐẠT.** 25 / 25 ảnh vẽ xong, 0 cờ vướng. Một quy ước thêm trong lúc vẽ (chấm đen không vẽ — Andy #547) là quy ước **phạm vi** theo QĐ 18 + Hydro không quan tâm chấm đen, không phải luật lớp mới; đã ghi FID-007 v1.6.
+**T11a — Andy hoàn thành không phải tự phát minh luật: ĐẠT TẠM VỀ VẬN HÀNH (QĐ 87).** 0 cờ vướng cho thấy quy trình không làm người vẽ phải dừng; **không** chứng minh người vẽ (không chuyên) nhận ra mọi tình huống khó. 25 / 25 ảnh vẽ xong, 0 cờ vướng. Một quy ước thêm trong lúc vẽ (chấm đen không vẽ — Andy #547) là quy ước **phạm vi** theo QĐ 18 + Hydro không quan tâm chấm đen, không phải luật lớp mới; đã ghi FID-007 v1.6.
 
-**T11b — câu hỏi P0 đã giải quyết hoặc chuyển có chủ đích:**
+**T11b — câu hỏi P0 đã giải quyết hoặc chuyển có chủ đích: ĐẠT VỀ XỬ LÝ (QĐ 87)** — chuyển sang bước khác không có nghĩa đã có đáp án:
 | Câu phát sinh | Trạng thái |
 |---|---|
 | Chấm đen gán vào đâu (#547) | giải quyết: không vẽ; QĐ 84 cho phép thêm lớp sau mà không đổi Hydro |
@@ -62,9 +62,11 @@ Claude rà nhất quán, **không** phân xử ai đúng (không có chuyên gia
 | Nhiều dạng dây LineVue, thuộc loại nào | **chuyển** câu hỏi mở chuyên gia bên nhận (§7 Q1, Andy #556 không đoán mò) |
 | crushed ↔ long scratch trên dây bản rộng | **chờ T11c**, rồi chuyển §7 Q2 nếu Andy nhất quán |
 
-**T11c — vòng lặp đã so và giải thích: CHƯA LÀM.** Kế hoạch: từ **2026-11-03** (≥ 1 ngày sau khoá vòng 1), Andy vẽ lại 10 ảnh đã xáo `P22, P07, P03, P04, P19, P05, P15, P02, P13, P12` (seed trong `danh_sach.json`), không xem vòng 1 / GPT; so lớp · mức · số box · hình học; ghi nguyên nhân thay đổi; không đặt ngưỡng (QĐ 37). Cần: `cvat_t11.py tao --vong 2` hiện tạo **25 ảnh theo thứ tự** → phải sửa để tạo task 10 ảnh theo thứ tự xáo (có Ctrl+Z, #534). **Giới hạn đã biết:** Andy đã thấy số tổng GPT (crushed 0 / 33 → long scratch, #561) trước vòng 2 → có thể neo ở cặp crushed ↔ long scratch; ghi khi so.
+**T11c — BỎ (QĐ 90, Andy #655 "không cần").** Giới hạn: **chưa đo nhất quán người vẽ** — sẽ thấy qua số Andy sửa đề xuất Stage 0. *(Kế hoạch cũ, không làm:)* Kế hoạch: từ **2026-11-03** (≥ 1 ngày sau khoá vòng 1), Andy vẽ lại 10 ảnh đã xáo `P22, P07, P03, P04, P19, P05, P15, P02, P13, P12` (seed trong `danh_sach.json`), không xem vòng 1 / GPT; so lớp · mức · số box · hình học; ghi nguyên nhân thay đổi; không đặt ngưỡng (QĐ 37). Cần: `cvat_t11.py tao --vong 2` hiện tạo **25 ảnh theo thứ tự** → phải sửa để tạo task 10 ảnh theo thứ tự xáo (có Ctrl+Z, #534). **Giới hạn đã biết:** Andy đã thấy số tổng GPT (crushed 0 / 33 → long scratch, #561) trước vòng 2 → có thể neo ở cặp crushed ↔ long scratch; ghi khi so.
+**(v0.2, QĐ 87 — CONS-036)** 10 ảnh lặp **giữ nguyên** (đổi ảnh làm mất cặp đo lặp; xáo thứ tự không xoá được thông tin đã biết), gắn nhãn **`T11c_CONTAMINATED_BY_MODEL_FEEDBACK`** — chỉ mô tả nhất quán *sau khi người vẽ đã biết một lỗi của GPT*, không phải nhất quán độc lập. Báo **6 chỉ số tách, không gộp thành một số đồng thuận**: box giữ (vòng 1 có box tương ứng vòng 2 / tổng) · box thêm / bớt · IoU trên box ghép · cùng lớp trên box ghép · cùng mức trên box ghép · lý do từng thay đổi (phát hiện mới · ranh giới · lớp · mức · hình học · ảnh mờ). Ghép **1–1** theo IoU + tâm; báo số box không ghép được; báo theo **ảnh và nhóm vết** (nhiều box một ảnh không phải quan sát độc lập). **(v0.3, QĐ 88)** Báo **riêng crushed và long scratch** (không chỉ trung bình) · khoảng cách tâm **chuẩn hoá theo cỡ box** · 10 ảnh lặp và ảnh ca khó **báo tách, không gộp**.
+**Ca khó (thêm, QĐ 87):** ≤ 5 ảnh LineVue **mới**, video không gold, Claude chọn có chủ đích cho 6 tình huống chưa xác nhận (T11d), vẽ mù cùng đợt (cùng task CVAT, xen thứ tự). Sau khi vẽ xong mới hỏi Andy: nhận ra tình huống khó nào · ghi riêng "không phát hiện vấn đề" và "phát hiện nhưng không biết xử lý". Không tìm được ảnh cho tình huống nào → giữ "chưa xác nhận". Không phải mẫu ngẫu nhiên.
 
-**T11d — tình huống đã pilot có kết luận, chưa gặp ghi "chưa xác nhận": ĐẠT** (bảng dưới).
+**T11d — tình huống đã pilot có kết luận, chưa gặp ghi "chưa xác nhận": ĐẠT MỘT PHẦN (QĐ 87)** — 6 / 12 chưa xác nhận; FID-007 §3.7 yêu cầu "thiếu → bổ sung có chủ đích" (v0.1 bỏ sót) → **≤ 5 ảnh ca khó** vẽ cùng đợt T11c (bảng dưới).
 | Tình huống (FID-007 §3.7) | Pilot |
 |---|---|
 | Lỗi rõ | gặp: welded deep (P09), deposit / long scratch important (9 box) |
@@ -90,10 +92,13 @@ Claude rà nhất quán, **không** phân xử ai đúng (không có chuyên gia
 Một người vẽ — chưa đo được đồng thuận hai người · 25 ảnh chọn có chủ đích, không ngẫu nhiên · 21 / 25 ảnh cùng một dạng dây · GPT M1 = kiểm vận hành prompt, không phải đánh giá gold (B11) · nguyên nhân §5 là giả thuyết.
 
 ## 9. Việc tiếp
-1. 2026-11-03: sửa `cvat_t11.py` cho vòng 2 (10 ảnh xáo) + test → Andy vẽ → `kiem --vong 2` → khoá.
-2. So vòng 1 ↔ vòng 2 → điền T11c → báo cáo v1.0 → Andy duyệt → QĐ FID-007 DONE → đóng bước 2.
+1. 2026-11-03: Claude chọn ≤ 5 ảnh ca khó (ghi lý do từng ảnh) · sửa `cvat_t11.py` cho vòng 2 (10 ảnh lặp xáo + ca khó, test đỏ trước) → Andy vẽ mù → `kiem --vong 2` → khoá sha.
+2. So vòng 1 ↔ vòng 2 (6 chỉ số, ghép 1–1) + hỏi Andy về ca khó → điền T11c / T11d → báo cáo v1.0 → Andy duyệt → QĐ FID-007 DONE → đóng bước 2.
 
 ## Lịch sử phiên bản
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
+| v1.0 APPROVED | 2026-11-02 | **QĐ 90**: T11c bỏ → biên bản chốt; FID-007 DONE |
+| v0.3 | 2026-11-02 | **QĐ 88** (CONS-036 FINAL câu 7): T11c báo riêng crushed / long scratch · khoảng cách tâm chuẩn hoá · ảnh lặp và ca khó báo tách |
+| v0.2 | 2026-11-02 | **QĐ 87** (CONS-036, 3 nguồn): chữ kết luận T11a "ĐẠT TẠM VỀ VẬN HÀNH" · T11b "ĐẠT VỀ XỬ LÝ" · T11d "ĐẠT MỘT PHẦN"; T11 = pilot quy trình, không chứng minh bộ lớp đúng · T11c giữ 10 ảnh + nhãn CONTAMINATED + 6 chỉ số tách + ghép 1–1 · thêm ≤ 5 ảnh ca khó · §5 thêm số Hydro crushed 10 / 29 (#619) |
 | v0.1 | 2026-11-02 | Tạo (Andy #615): T11a, T11b, T11d từ vòng 1 khoá b2 + GPT M1 hai lần; T11c chưa làm |

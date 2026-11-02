@@ -1,5 +1,5 @@
 # ALN-FID-002 — Thước LineVue: nghiệm thu một lần (~10 ảnh chấm điểm mù) + cổng trên lô sửa đầu — khách mới không vẽ lại
-ID: ALN-FID-002 | Version: v0.3 | Status: DRAFT | Date: 2026-11-01
+ID: ALN-FID-002 | Version: v0.4 | Status: DRAFT | Date: 2026-11-01
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-CS-011, SRS-S1-003, SRS-S1-004, SRS-DATA-004, SRS-DATA-005, SRS-DATA-012 | Bước pipeline: 5 · J02
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/linevue.py` (mới) · `configs/gold_registry.yaml` (thêm mục LineVue) · `tests/test_split_linevue.py` · đầu ra `projects/autoline/split/linevue/`
 Dự án: AutoLine (project_id: autoline)
@@ -48,11 +48,13 @@ Tệp khoá `projects/autoline/split/linevue/nghiem_thu_v1.json` (ảnh + sha256
 1. Cỡ nghiệm thu: **khuyến nghị 10 ảnh `_09`** (thêm 10 nếu (i) > 20 % số điểm mù — chốt trước).
 2. Mức `human_added` tối đa cho cổng lô sửa đầu: **khuyến nghị chốt sau khi có N-3 (dùng (ii) làm mốc)**, trước khi chạy khách thật.
 3. Có kiểm hình box (so phân bố box chuyên gia Hydro theo lớp, chỉ cờ) cho box `human_added` không? **Khuyến nghị: có.**
+**Yêu cầu thêm (QĐ 87 — CONS-036 §4.3 câu 3, chờ viết vào §3 khi duyệt bản sau):** dựng **bộ vùng `not_defect` đã xác nhận** ở bước này — 50–80 vùng hard negative + thường (phản xạ, bóng, chấm đen, kẹp / phụ kiện, nền) từ **nhiều video không gold**, xác nhận ở **cấp vùng** (không suy cả ảnh âm), lưu người xác nhận; đo GPT / model: FP trên vùng `not_defect` · cảnh báo sai / ảnh · tỉ lệ lỗi thật bị gọi `not_defect` · coverage · selective accuracy. 8 vùng pilot T11 không dùng để kết luận (0 lỗi trên 8 → cận trên 95 % vẫn ~31 %). [Nguồn](../records/source/20261102_andy_aln_qd87_duyet_cons036.md)
 Bài học áp dụng: ALN-REF-008 (LVL: gold dựng từ ứng viên máy → có lợi cho nguồn đó — CONS-025 F5; rò video VALID CA-075) · CA-016 (không áp luật nghiệm thu như quy trình cho mọi khách).
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.4 | 2026-11-02 | QĐ 87 (CONS-036 câu 3): §6 ghi yêu cầu bộ vùng `not_defect` đã xác nhận làm ở bước gold LineVue. Vẫn DRAFT |
 | v0.3 | 2026-11-01 | Theo CONS-028 v0.5 (GPT kiểm lần 2): độ phủ thay recall; đánh giá vận hành, không gold. Chi tiết còn lại (tự nhất quán ~5 ảnh, GPT chạy trên `_09`, luật dừng +10 ảnh) theo CONS-028 F21 — đồng bộ khi duyệt |
 | v0.2 | 2026-11-01 | **Viết lại theo QĐ 57**: bỏ vẽ gold từ đầu (G2 đếm, G3 hiệu chỉnh, G4 vẽ mù, G5 vẽ lại của v0.1) → nghiệm thu một lần N-1 chấm điểm mù ~10 ảnh + N-2 kiểm đề xuất ≥ 2 nguồn ẩn nguồn + N-3 đo độ bỏ sót / `human_added` / cờ lạc quan · `_14` holdout chạy một lần cùng cách · cổng mọi khách = lô sửa đầu (§3.4) · giữ chọn khung theo cụm, dữ liệu ghi, chặn rò từ v0.1 |
 | v0.1 | 2026-11-01 | Bản đầu theo QĐ 56 (vẽ mù gold G1–G6, P-a, lớp trọng yếu) + §3.5b mã vết xuyên khung, 3 trạng thái nhãn, tập sạch CT-019 — **bị thay bởi v0.2** |

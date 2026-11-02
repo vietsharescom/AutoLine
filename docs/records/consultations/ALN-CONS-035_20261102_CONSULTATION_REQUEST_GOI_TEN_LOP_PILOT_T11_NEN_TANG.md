@@ -1,5 +1,5 @@
 # ALN-CONS-035 — Phiếu yêu cầu tư vấn: GPT gọi tên lớp (Hydro + LineVue) · biên bản pilot T11 · nền tảng gán nhãn nhiều ngành
-ID: ALN-CONS-035 | Version: v0.3 | Status: DRAFT | Date: 2026-11-02
+ID: ALN-CONS-035 | Version: v1.0 | Status: DONE | Date: 2026-11-02
 Loại: PHIẾU YÊU CẦU
 Liên quan: ALN-EXP-017 (N1, DONE FAIL) · ALN-RPT-010 v0.1 (biên bản T11) · ALN-FID-007 §3.7 T11 · ALN-FID-014 v1.4 · ALN-REF-015 · ALN-CONS-034 B01–B18 (QĐ 84) · CONS-028 F06 · ALN-044 · ALN-050
 Nguồn được hỏi: tuỳ Andy (GPT · Grok · Copilot · Gemini) — nguyên văn trả lời lưu `ALN-CONS-035/` (không sửa)
@@ -150,10 +150,16 @@ Chi phí 2 lần ≈ 2,2 USD. Đây là **kiểm vận hành prompt**, không ph
 ## 2. Đã gửi cho ai · trả lời ở đâu
 | Gửi cho | Ngày | Báo cáo tổng hợp trả lời (ALN-CONS-…, mẫu CONS_TONG_HOP_TEMPLATE.md) |
 |---|---|---|
+| Copilot | 2026-11-02 | nguyên văn [copilot_20261102.md](ALN-CONS-035/copilot_20261102.md) (sha256 `29399564c66f…`, chép byte từ `Andy_Note/COPILOT.md`, commit `492ee41`; Andy #631 xác nhận thuộc CONS-035) · phân tích từng ý [claude_phan_tich_copilot_20261102.md](ALN-CONS-035/claude_phan_tich_copilot_20261102.md) · tổng hợp: chờ đủ nguồn → ALN-CONS-036 |
+| Grok | 2026-11-02 | nguyên văn [grok_20261102.md](ALN-CONS-035/grok_20261102.md) (chép byte từ `Andy_Note/GROK.md` lúc 11:34; trả lời Q1–Q11 — Andy gọi "cons 33", nội dung khớp CONS-035) · tổng hợp: [ALN-CONS-036](ALN-CONS-036_20261102_CONSULTATION_REPORT_TONG_HOP_GOI_TEN_PILOT_T11.md) |
+| GPT | 2026-11-02 | nguyên văn [gpt_20261102.md](ALN-CONS-035/gpt_20261102.md) (sha256 `ed7337b746a3…`, chép byte từ `Andy_Note/GPT.md` lúc 11:34; GPT tự đặt tiêu đề "Rà soát CONS-033", nội dung trả lời Q1–Q11 CONS-035) · tổng hợp: [ALN-CONS-036](ALN-CONS-036_20261102_CONSULTATION_REPORT_TONG_HOP_GOI_TEN_PILOT_T11.md) v0.2 (đủ 3 nguồn) |
+| Grok — vòng 2 | 2026-11-02 | nguyên văn [grok_20261102_v2.md](ALN-CONS-035/grok_20261102_v2.md) (sha256 `84b24f8adfd9…`, trả lời phiếu bản v0.2–v0.3) · tổng hợp: CONS-036 v1.1 §2.4 |
+| GPT — vòng 2 | 2026-11-02 | nguyên văn [gpt_20261102_v2.md](ALN-CONS-035/gpt_20261102_v2.md) (sha256 `711483820c78…`, phiếu bản v0.2–v0.3; tệp có 2 bản trả lời liền nhau) · tổng hợp: CONS-036 v1.1 §2.4 |
 
 ## 3. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 DONE | 2026-11-02 | Đóng phiếu (QĐ 88, Andy #642): 5 bài trả lời (Copilot · Grok · GPT + vòng 2 Grok · GPT) lưu byte `ALN-CONS-035/` · tổng hợp FINAL [ALN-CONS-036](ALN-CONS-036_20261102_CONSULTATION_REPORT_TONG_HOP_GOI_TEN_PILOT_T11.md) v2.0. Bài học CA-022: phiếu bỏ sót kế hoạch detector-first (§1.2 g) |
 | v0.3 | 2026-11-02 | QĐ 86 (Andy #626): §1.4 B đổi thứ tự — crop sát / phân giải cao trước luật / anchor |
 | v0.2 | 2026-11-02 | QĐ 85 (Andy #625 "ok duyệt"): §1.2 d thêm độ tin theo nhãn GPT gọi + lý do M2 không gọi tên + tín hiệu crushed · Q1–Q3 hỏi thêm |
 | v0.1 | 2026-11-02 | Soạn phiếu (Andy #616–#619): N1 Hydro theo lớp + ma trận nhầm M1 · pilot T11 (RPT-010 v0.1) + GPT M1 2 lần · kiến trúc QĐ 84 + 5 trạng thái · ràng buộc local · 11 câu hỏi |

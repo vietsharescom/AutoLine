@@ -356,7 +356,7 @@ items:
   loai: Epic
   dot: 1
   phu_trach: Claude chia + đặc tả; Andy vẽ bộ kiểm LineVue
-  khi_nao: Đang làm. Chia Hydro đã khoá; phần LineVue bắt đầu khi Andy chốt bộ lớp (ALN-041), sau đó viết FID-002 rồi Andy vẽ
+  khi_nao: "Chia Hydro đã khoá; bộ lớp đã chốt (ALN-041 Done, QĐ 90) → phần LineVue: viết FID-002 (gồm bộ not_defect) rồi Andy vẽ — sau S1"
   cha: P1
   ten: "Gold + thước đo (bước 5 · slide 1 bước 2)"
   trang_thai: In Progress
@@ -563,7 +563,7 @@ items:
   cha: ALN-004
   ten: Chuẩn hoá ảnh — tách vùng cáp + bỏ thước, dải xanh, không mất lỗi (FID-003)
   trang_thai: In Progress
-  ghi_chu: '2026-11-01 phiên 9: CHẠY TOÀN HYDRO XONG — 4.798 / 4.798 PASS, 5,45 GB, data/derived/cableinspect_ad_nen_v1_xam128 (so_do.jsonl: 144 ảnh số đo lệch = mẫu audit T6); ngưỡng thuoc_ke_px 4→10 đặt SAU khi xem ảnh (QĐ 67 — kiểm lại ở T6). CÒN: báo cáo T1–T9 + audit T6 (Andy xác nhận). (Trước:) code phần cấu trúc FID-003 v1.2 XONG — src/autoline/normalize.py + configs/transformations.yaml (3 màu nền THU_NGHIEM) + tests/test_normalize.py 42 canary; thử ảnh Hydro thật 212 ảnh PASS, 0,36 s / ảnh (scratchpad, không ghi data/derived). CÒN: chạy toàn bộ Hydro ra data/derived (~4.806 ảnh, ước > 1 GB — hỏi Andy) → T1–T9 (T2c / T2d / T6 xem tận mắt, Andy xác nhận). Cỡ sợi + ánh xạ crop thuộc FID-003 v1.3 (ALN-124), chưa làm.'
+  ghi_chu: '2026-11-02 phiên 12: ĐANG nghiệm thu — ALN-RPT-011 (nghiem_thu.py, máy kiểm T1 / T2 / T3 / T7 / T8 / T9 trên 4.798 ảnh; T2c / T2d / T6 xem tận mắt; T5 cần train). ·· 2026-11-01 phiên 9: CHẠY TOÀN HYDRO XONG — 4.798 / 4.798 PASS, 5,45 GB, data/derived/cableinspect_ad_nen_v1_xam128 (so_do.jsonl: 144 ảnh số đo lệch = mẫu audit T6); ngưỡng thuoc_ke_px 4→10 đặt SAU khi xem ảnh (QĐ 67 — kiểm lại ở T6). CÒN: báo cáo T1–T9 + audit T6 (Andy xác nhận). (Trước:) code phần cấu trúc FID-003 v1.2 XONG — src/autoline/normalize.py + configs/transformations.yaml (3 màu nền THU_NGHIEM) + tests/test_normalize.py 42 canary; thử ảnh Hydro thật 212 ảnh PASS, 0,36 s / ảnh (scratchpad, không ghi data/derived). CÒN: chạy toàn bộ Hydro ra data/derived (~4.806 ảnh, ước > 1 GB — hỏi Andy) → T1–T9 (T2c / T2d / T6 xem tận mắt, Andy xác nhận). Cỡ sợi + ánh xạ crop thuộc FID-003 v1.3 (ALN-124), chưa làm.'
   nguoi: Claude
   blocked_by:
   - ALN-022
@@ -582,8 +582,8 @@ items:
   dod: mask LineVue có cờ PASS / REVIEW / FAIL, đo chất lượng trên mẫu, Andy duyệt
   tai_lieu: FID-003 §3.2, QĐ 53, EXP-011, EXP-015 v0.1 DRAFT
   ten: 'Dải cáp LineVue — EXP-015 README v0.2 (3 tầng A mask / B crop / C so B0 vs B1–B2; CONS-028 §4 J) → Andy duyệt → chạy'
-  uu_tien: 3
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) F06, §4 J: nhánh phụ — không đạt thì dùng nguyên khung, không chặn đường găng'
+  uu_tien: 5
+  ghi_chu: 'HOÃN sau S1 (Andy #662–#664): S1 dùng ảnh gốc (cách A) nên không cần; làm khi T5 cho thấy tô nền tốt hơn hoặc tới bước 4 thu gọn khung · ALN-CONS-028 v1.1 FINAL (QĐ 59) F06, §4 J: nhánh phụ — không đạt thì dùng nguyên khung, không chặn đường găng'
 - key: ALN-037
   loai: Task
   cha: ALN-004
@@ -605,13 +605,14 @@ items:
   loai: Epic
   dot: 1
   phu_trach: Claude code; Andy duyệt FID
-  khi_nao: "Chờ Andy: pilot vẽ (ALN-044) → khoá bộ lớp (ALN-041); Q6 cho viết FID-014 (ALN-055)"
+  khi_nao: "XONG bước 2 (QĐ 90, FID-007 DONE; Andy #669: ALN-048 đóng, ALN-129 chuyển Stage 1)"
   cha: P1
   ten: "Define class — type · anchors · prompts (bước 2 · slide 1 bước 1)"
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude
   dod: mọi việc con Done
   ma_cu: E4
+  xac_nhan: 'QĐ 90 (2026-11-02): FID-007 v2.0 DONE — bước 2 XONG'
 - key: ALN-040
   loai: Story
   cha: ALN-003
@@ -630,7 +631,7 @@ items:
   cha: ALN-005
   ten: Bộ lớp 7 lớp Hydro (chốt trước khi Andy vẽ)
   uu_tien: 2
-  trang_thai: To Do
+  trang_thai: Done
   blocked_by:
   - ALN-044
   ghi_chu: 'QĐ 84 (2026-11-02): bộ lớp linh động, 7 lớp Hydro = hồ sơ hydro7; không còn chờ Andy — chờ T11 (ALN-044) xong → FID-007 DONE. QĐ 81 (phiên 11, #524): FID-007 v1.5 — T8 ĐẠT (#523) · T9 ĐẠT (Andy đã xem) · T10 ĐẠT (bài kiểm 1 + 2, luật cặp + card RPT-009 + T01); còn T11 (ALN-044) → FID-007 DONE. Trước: FID-007 v1.1 APPROVED (QĐ 52); Andy đã làm bài kiểm 20 box, chấm cham_bai_kiem.py đúng lớp 11 / 20, đúng mức 4 / 11; bài kiểm 2 (sau bảng hướng dẫn) đúng lớp 11 / 20, đúng mức 8 / 11 (chỉ báo, không đạt / trượt); còn xem lại lớp lệch broken, deposit, spaced cùng ảnh mẫu (huong_dan_phan_biet.html) rồi sửa câu chữ §3.1–3.2 (T10); chờ Andy duyệt hướng làm nhẹ việc vẽ (mức ước bằng mắt, bỏ đo C4 khi vẽ · lớp không chắc → bất định · ưu tiên vị trí) và luật bent ↔ spaced'
@@ -640,6 +641,7 @@ items:
   ma_cu: A4 (đặc tả), CA-067
   kiem:
   - fid:FID-007
+  xac_nhan: 'QĐ 90 (2026-11-02): FID-007 v2.0 DONE — bước 2 XONG'
 - key: ALN-042
   loai: Story
   cha: ALN-003
@@ -672,12 +674,13 @@ items:
   loai: Task
   cha: ALN-005
   uu_tien: 2
-  trang_thai: In Progress
+  trang_thai: Done
+  xac_nhan: 'QĐ 90 (2026-11-02): T11c bỏ; RPT-010 v1.0; FID-007 v2.0 DONE'
   nguoi: Andy (vẽ) + Claude (rà)
   dod: FID-007 T9 + T10 + T11 đạt (biên bản pilot, bất đồng phân loại theo nguyên nhân, FID sửa theo)
-  tai_lieu: FID-007 §3.5–3.7
+  tai_lieu: 'FID-007 §3.5–3.7 · RPT-010 · tư vấn CONS-035 → CONS-036 (QĐ 87, 88, 90)'
   ten: 'Pilot T11 = Andy kiểm / sửa đề xuất máy (QĐ 57, FID-007 v1.2) + 9 câu nhầm T10 + bài kiểm box Hydro'
-  ghi_chu: 'QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Biên bản ALN-RPT-010 v0.1 DRAFT (2026-11-02): T11a / T11b / T11d ĐẠT. Còn: vòng lặp T11c 10 ảnh xáo (từ 2026-11-03) → RPT-010 v1.0'
+  ghi_chu: 'QĐ 83 (2026-11-02) thay QĐ 57: vẽ mù trước — vòng 1 xong 25 / 25 CVAT task 49 (khoá b2 sha 1354d48b…); GPT M1 2 lần (ép 7 lớp 1,07 USD · theo hồ sơ QĐ 84 1,11 USD). Biên bản ALN-RPT-010 v0.3 DRAFT (QĐ 87–88): T11a tạm về vận hành / T11b về xử lý / T11d một phần. Còn (CT-025, từ 2026-11-03): ≤ 5 ảnh ca khó + T11c 10 ảnh lặp (nhãn CONTAMINATED), báo riêng crushed / long scratch → RPT-010 v1.0 → QĐ FID-007 DONE'
 - key: ALN-006
   loai: Epic
   dot: 2
@@ -728,11 +731,13 @@ items:
   cha: ALN-005
   ten: ALN-CONS-011 báo cáo tổng hợp phản biện FID-007 (nguyên văn đã lưu)
   uu_tien: 2
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude
   dod: tệp CONS-011 CONSULTATION_REPORT đủ mục mẫu
   tai_lieu: ALN-CONS-011/, FID-007 §7
   ma_cu: 'WORKING_ON ALN-026 bước 2'
+  xac_nhan: 'Andy #669 (2026-11-02): đóng — không cần báo cáo riêng; phản biện đã áp vào FID-007 (v2.0 DONE)'
+
 - key: ALN-050
   loai: Task
   cha: ALN-006
@@ -757,6 +762,7 @@ items:
   kiem:
   - exp:EXP-004
   ten: 'EXP-004 model nền RF-DETR Small 7 lớp Hydro: 5-fold theo cụm (development CV) + checkpoint toàn Hydro (CONS-028 F03, F28 đợt 0)'
+  ghi_chu: 'QĐ 88 (2026-11-02): NGUỒN CHÍNH — nhánh cải thiện GPT tạm dừng; báo theo lớp, đặc biệt crushed / bent / long scratch; so với GPT M1 trên cùng 236 đơn vị N1 làm số tham khảo; 4 trạng thái PASS / FAIL / INCONCLUSIVE / NOT_RUN'
   uu_tien: 1
   blocked_by:
   - ALN-036
@@ -829,17 +835,15 @@ items:
 - key: ALN-057
   loai: Task
   cha: ALN-006
-  ten: Thử Stage 0 sớm trên mẫu nhỏ (EXP-014) — ~50 ảnh, Qwen 2B + GPT, Andy xem bằng mắt (slide 3 mục 1)
-  uu_tien: 5
-  trang_thai: Blocked
+  ten: 'Chạy thử Stage 0 — model nền RF-DETR 7 lớp Hydro đề xuất trên 25–50 ảnh LineVue → Andy sửa CVAT (kế hoạch S1, QĐ 89; thay Qwen 2B + GPT của bản cũ)'
+  uu_tien: 1
+  trang_thai: In Progress
   nguoi: Claude + Andy
-  blocked_by:
-  - ALN-055
   dod: EXP-014 DONE
-  tai_lieu: EXP-014, SRS-P1-004
+  tai_lieu: 'ALN-EXP-018 · tư vấn ALN-CONS-037 → ALN-CONS-038 (tổng hợp, chờ Andy duyệt)'
   kiem:
-  - exp:EXP-014
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): thử Stage 0 GPT trên LineVue nay nằm trong F21 (B3) + F25 (lô sửa đầu, nhánh GPT); xem lại khi viết README'
+  - exp:EXP-018
+  ghi_chu: 'ĐANG LÀM (Andy #664 "làm ngay"): S1 cách A — train Hydro RAW, chạy LineVue gốc · Kế hoạch S1 (pipeline_map ke_hoach, Andy #648–#649): B1 dữ liệu ô 512 + pretrain ~1 giờ · B2 đo tốc độ ~30 phút · B3 train toàn Hydro (nửa ngày – 1 đêm) · B4 suy luận + đẩy CVAT · B5 Andy sửa ~1 giờ; mốc 03–04/11; chờ Andy nói làm. Bản cũ: Qwen 2B + GPT (QĐ 59 F21 / F25)'
 - key: ALN-058
   loai: Task
   cha: ALN-006
@@ -958,6 +962,7 @@ items:
   khi_nao: Sau Stage 1 + có mốc giờ vẽ tay (ALN-031)
   cha: ALN-007
   ten: "Phân xử nguồn nháp (thuộc epic Stage 1 — QĐ 54)"
+  ghi_chu: 'QĐ 88 (CONS-036 câu 8): gồm workflow benchmark — phút / ảnh, box giữ / xoá / thêm, đổi lớp / mức, lỗi bỏ sót, có / không gợi ý; hai tập ảnh cân bằng theo video / độ khó'
   trang_thai: To Do
   nguoi: Claude
   dod: mọi việc con Done
@@ -1217,7 +1222,7 @@ items:
   xac_nhan: 'ALN-EXP-017 v1.2 DONE — FAIL (run_exp COMPLETED run-20261102t020746z-18f035; ket_qua.json)'
   ghi_chu: 'Phiên 11 (#516): N1 DONE — FAIL: M1 0,579 · M2 0,252 · Δ −0,327 [−0,394; −0,260] · phủ M2 50,8 % · ~8,07 USD → F07: G5 ra khỏi phân lớp chính, M1 gọi tên (chờ Andy áp FID-014). Phiên 11 (#503, QĐ 79): README v1.0 APPROVED cho code + thử khô · model gpt-6.1-sol · n1.py + 22 test · thử khô 10 / 10 hợp lệ, dự toán 2,84 M token vào + 0,25 M ra · chờ Andy trần USD → phần chấm + lượt chính. (#499) README ALN-EXP-017 v0.1 DRAFT — 236 đơn vị (nhóm, lớp) V0, nhánh F29, bảng quyết định F07 nguyên văn, dự toán 1.416 lượt gọi nhánh chính; chờ Andy 6 câu §6 (δ, c_min, mẫu, M1 3 lượt, khám phá, model + API + trần USD) → APPROVED → config + n1.py + test đỏ trước. ALN-CONS-028 v1.1 FINAL (QĐ 59) F28 đợt 0; ~2–3 USD GPT, dự toán từ số crop; cần Andy cấp đường gọi API; README chép nguyên văn luật quyết định G5 sau N1 (CONS-028 §2.10)'
   dod: 'README N1 DONE'
-  tai_lieu: CONS-028 F29 · ALN-EXP-017 (README N1)
+  tai_lieu: 'CONS-028 F29 · ALN-EXP-017 (README N1) · tư vấn CONS-035 → CONS-036 (QĐ 85, 88)'
 - key: ALN-120
   loai: Task
   cha: ALN-006
@@ -1278,12 +1283,12 @@ items:
   tai_lieu: QĐ 67
 - key: ALN-129
   loai: Task
-  cha: ALN-126
+  cha: ALN-007
   ten: 'T02 — ca khó + bài kiểm mù cặp crushed ↔ broken (+ tuỳ chọn crushed ↔ long scratch): 17 crushed + 7 broken chưa xem, 0 vết có cả hai'
   uu_tien: 3
   trang_thai: Waiting Andy
   nguoi: Andy (luật, bài kiểm); Claude (dựng, chấm)
-  ghi_chu: 'đề xuất phiên 10 (#487–#488); GPT.md crushed / broken đã chép'
+  ghi_chu: 'Andy #669: chuyển sang Stage 1 (phục vụ người duyệt) · đề xuất phiên 10 (#487–#488); GPT.md crushed / broken đã chép · QĐ 88 (2026-11-02, CONS-036 FINAL câu 5–6): ƯU TIÊN — mở rộng crushed ↔ long scratch; "chưa xem" = nhóm vết Andy chưa xem (sổ tiếp xúc REF-014 / T01–T03), chia theo nhóm vết + video; thiếu mẫu → INCONCLUSIVE; phục vụ người duyệt, không phục vụ GPT'
   dod: 'luật H-06 qua T02 → card; hoặc UNRESOLVED'
   tai_lieu: ALN-RPT-009 · ALN-REF-015
 - key: ALN-128
@@ -1337,10 +1342,10 @@ items:
   loai: Task
   cha: ALN-004
   ten: 'FID-003 v1.3 — §3.5 ảnh tô nền cho VLM = nhánh đối chứng; cấp bề rộng sợi cho máy đo cỡ (CONS-028 F05, F10)'
-  uu_tien: 3
+  uu_tien: 5
   trang_thai: To Do
   nguoi: Claude; Andy duyệt
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; không chặn code FID-003 phần Hydro (ALN-036)'
+  ghi_chu: 'HẠ ƯU TIÊN (Andy #662–#664): phục vụ nhánh GPT / VLM phụ (QĐ 88); làm khi cần nhánh VLM hoặc đo cỡ vết · ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; không chặn code FID-003 phần Hydro (ALN-036)'
   dod: 'FID-003 v1.3 APPROVED'
   tai_lieu: CONS-028 F05, F10
 - key: ALN-125

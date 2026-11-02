@@ -1,406 +1,445 @@
-1. Kết luận 3 dòng
-Tôi đồng ý hướng A, C, E, G; đồng ý có điều kiện với B, F; và cho rằng T11 hiện đang bị đánh giá hơi lạc quan.
-Kết quả N1 (0,579 vs 0,252) đủ mạnh để loại M2 khỏi luồng chính, nhưng chưa đủ để kết luận ontology thuộc tính là vô giá trị; nhiều thuộc tính vẫn đang ở trạng thái HYPOTHESIS.
-Rủi ro lớn nhất hiện nay không phải GPT, mà là: (1) diễn giải quá mức từ pilot LineVue không có chuyên gia; (2) profile/version drift; (3) nhầm lẫn giữa "workflow hoạt động" và "class đúng".
-2. Đánh giá nhanh A–G
-Mã	Đánh giá	Nhận xétA	ĐỒNG Ý	Đây là cách an toàn nhất hiện tại. GPT rất yếu ở bent/crushed nên chỉ nên dùng làm gợi ý.
-B	SỬA NHẸ	Thứ tự hợp lý, nhưng nên thử crop theo scale strand trước anchor.
-C	ĐỒNG Ý	8 vùng quá ít. Chưa nên kết luận khả năng từ chối.
-D	SỬA	10 ảnh hơi ít; nên báo cả Cohen-like agreement nội bộ ngoài thống kê box.
-E	ĐỒNG Ý MẠNH	Đây là hạng mục quan trọng nhất cho khả năng bàn giao.
-F	ĐỒNG Ý	Nên chạy N1-local. Chưa có dữ liệu nào cho thấy local VLM gọi tên được hay không.
-G	ĐỒNG Ý MẠNH	Đây là hướng đúng để mở rộng sang ngành khác mà không đập lõi.
-Q1. Crushed→Long Scratch và Bent→Spaced/Broken do đâu?
+Kết luận ngắn
+Tôi ủng hộ chạy EXP-018 ngay, vì đây là lần đầu tiên các bạn kiểm chứng giả thuyết cốt lõi "Hydro → LineVue" bằng detector thực thay vì suy luận lý thuyết.
+Rủi ro lớn nhất không phải RF-DETR mà là dataset construction: 502/3864 box bị loại khỏi ô train, lệch miền Hydro→LineVue, và diễn giải quá mức kết quả LineVue từ nhãn người không chuyên.
+Tôi sẽ chọn: P1 (ảnh gốc) + O3 (ô lớn hơn) + N1 (1:1) + E2 (early stopping) + L1 (sliding windows) cho lần chạy đầu.
+Q1. S1-a…d có đúng thứ cần biết không?
 Quan điểm
 
-Khả năng cao nhất hiện nay:
+Đúng khoảng 85%.
 
-Plain Text
-(ii) Định nghĩa lớp chưa đủ mạnh
-+
-(i) VLM khó với vết nhỏ trên nền lặp
-
-cao hơn:
-
-Plain Text
-(iv) LineVue khác hình thái
 Lý do
-Bent chỉ đúng 2/15 ngay trên Hydro.
-Crushed chỉ đúng 10/29 ngay trên Hydro.
-Sai đã xuất hiện trên dữ liệu chuyên gia gốc.
-Vì vậy lỗi không thể chỉ do LineVue.
 
-Đặc biệt:
+S1-a, b, c trả lời 3 câu quan trọng nhất:
 
 Plain Text
-Bent → Spaced
-Broken → Bent
-Crushed → Long Scratch
+Train được không?
+↓
+Học được trên Hydro không?
+↓
+Transfer sang LineVue ra sao?
 
-đều là các cặp có đặc trưng hình thái gần nhau.
-
-Cách kiểm rẻ nhất
-
-Ưu tiên:
+Nhưng thiếu 1 câu:
 
 Plain Text
-Blind Test:
-Crushed ↔ Long Scratch
-Crushed ↔ Broken
+S1-e: 502 box bị rơi ngoài ô ảnh hưởng lớp nào?
 
-trước khi sửa prompt.
+Nếu 502 box tập trung vào:
+
+Plain Text
+broken
+
+thì toàn bộ kết quả broken sau này sẽ bị lệch.
+
+Cái các bạn có thể đang sai
+
+Hiện 502 box được xem như thống kê phụ.
+
+Tôi coi đây là một biến thực nghiệm chính.
 
 Độ tin cậy
 
 Cao
 
-Q2. Thứ tự cải thiện M1 có hợp lý?
+Q2. Chọn ảnh train + suy luận LineVue
 Quan điểm
 
-Tôi đổi thứ tự:
+P1 + L1
 
-Plain Text
-1. Luật crushed
-2. Crop theo strand width
-3. Anchor
 Lý do
 
-Anchor tốn:
+P2 (tô nền) tạo domain gap:
 
 Plain Text
-≈ 1400 lượt gọi
-
-Nhưng chưa chắc giải quyết được lỗi hình học.
-
-Crop theo scale strand có chi phí cực thấp.
-
-Rủi ro Anchor
-Leakage nếu lấy sai fold.
-GPT học anchor thay vì đặc trưng.
-Anchor mang bias của Hydro.
-Độ tin cậy
-
-Vừa
-
-Q3. M1 nên dùng thế nào để giảm neo?
-Quan điểm
-
-Không hiển thị trực tiếp lớp GPT khi người vẽ lần đầu xem.
-
-Cách làm
-
-Vòng 1:
-
-Plain Text
-Andy gán nhãn độc lập
-
-Vòng 2:
-
-Plain Text
-Hiện GPT
-
-Với bent/crushed/deposit:
-
-Plain Text
-Hiện cờ:
+Hydro: nền chuẩn hóa
  
-LOW CONFIDENCE CLASS
+LineVue: nền thật
 
-thay vì hiện lớp nổi bật.
+Trong khi hiện các bạn chưa có mask LineVue.
+
+Do đó lần đầu nên:
+
+Plain Text
+Train = ảnh gốc
+Infer = ảnh gốc
+
+tức P1.
+
+Suy luận
+
+L1:
+
+Plain Text
+sliding window 512
++
+10% overlap
++
+NMS
+
+an toàn nhất.
+
+Rủi ro Hydro → LineVue
+dây bản rộng khác Hydro
+defect nhỏ hơn Hydro (27,8 px)
+nền khác
+cấu trúc strand khác
+Đo thế nào?
+
+Báo riêng:
+
+Plain Text
+Video Hydro-like
+ 
+vs
+ 
+Video wide-flat
+
+nếu phân biệt được.
 
 Độ tin cậy
 
 Cao
 
-Q4. Đo not_defect thế nào?
+Q3. O1/O2/O3? 502 box ngoài ô?
 Quan điểm
 
-8 vùng là quá ít.
-
-Thiết kế tối thiểu
-
-Tạo:
-
-Plain Text
-50–100 vùng
-
-gồm:
-
-phản xạ
-bóng
-chấm đen
-clamp
-nền
-Chỉ số
-Plain Text
-False Positive Rate
-
-và:
-
-Plain Text
-Reject Accuracy
-Độ tin cậy
-
-Cao
-
-Q5. T11a/T11b/T11d có đủ căn cứ?
-Quan điểm
-
-ĐẠT tạm thời, chưa đủ mạnh để kết luận.
-
-Lỗ hổng
-
-"0 cờ vướng" có thể nghĩa:
-
-Plain Text
-luật tốt
-
-hoặc:
-
-Plain Text
-người vẽ chưa nhận ra tình huống khó
-
-Hiện tại chưa có chuyên gia độc lập nên chưa phân biệt được.
-
-Kiểm thêm
-
-Thêm:
-
-Plain Text
-5 ảnh edge case
-
-được chọn cố tình.
-
-Độ tin cậy
-
-Cao
-
-Q6. T11c có ổn không?
-Quan điểm
-
-10 ảnh đủ cho pilot.
-
-Không đủ cho kết luận mạnh.
-
-Chỉ số nên báo
-giữ nguyên lớp (%)
-giữ nguyên mức (%)
-thay đổi số box (%)
-IoU box
-nguyên nhân thay đổi
-Thiên lệch neo
-
-Không nên đổi ảnh.
-
-Chỉ cần:
-
-Plain Text
-không hiện kết quả cũ
-
-và ghi rõ trong biên bản:
-
-Plain Text
-đã biết GPT nhầm crushed
-Độ tin cậy
-
-Cao
-
-Q7. 5 trạng thái ngoài lớp đã đủ chưa?
-Quan điểm
-
-Rất tốt.
-
-Tôi không tách thêm.
+O3
 
 Lý do
 
-Hiện đã có:
+502/3864 ≈ 13%.
+
+Đây là tỷ lệ lớn.
+
+Nếu chủ yếu là:
 
 Plain Text
-not_defect
-other_defect
-uncertain
-out_of_scope
-not_assessed
+broken strand
 
-đủ để mô tả vòng đời nhãn.
+thì đang loại bỏ đúng lớp khó nhất.
 
-Rủi ro
+Tôi sẽ làm
 
-Dễ nhầm:
+Lần chạy đầu:
 
 Plain Text
-uncertain
+512
+vs
+768
 
-và
+trên một subset nhỏ.
+
+Không cần toàn bộ.
+
+Cái các bạn có thể đang sai
+
+Hiện đang giả định:
 
 Plain Text
-other_defect
+502 box
+=
+noise
 
-Cần ví dụ minh họa trong guide.
+Trong khi rất có thể:
+
+Plain Text
+502 box
+=
+signal của broken.
+Độ tin cậy
+
+Cao
+
+Q4. Ô không box + epoch
+Quan điểm
+
+N1 + E2
+
+Lý do
+
+N2:
+
+Plain Text
+giữ hết background
+
+dễ làm lệch phân bố.
+
+N3:
+
+Plain Text
+0.5 : 1
+
+chưa có lý do rõ hơn N1.
+
+Epoch
+
+RTX 2060 6GB:
+
+Plain Text
+batch 2
+accum 8
+
+Tôi sẽ hoàn toàn dùng:
+
+Plain Text
+early stopping
+
+thay vì số epoch cố định.
 
 Độ tin cậy
 
 Cao
 
-Q8. Bộ trường metadata đã đủ chưa?
+Q5. Đo S1-b
 Quan điểm
 
 Gần đủ.
 
-Thiếu 2 trường
-Plain Text
-experiment_id
+Tôi bổ sung
 
-và
+Ngoài:
 
 Plain Text
-profile_version
+IoU 0.3
+IoU 0.5
+mAP50
 
-phải luôn nằm cạnh metric.
+nên thêm:
 
-Nên bổ sung
+Plain Text
+Per-class recall
 
-Model Card + Evaluation Card.
+vì mục tiêu AutoLine là proposal.
 
-Tối giản nhưng cực hữu ích khi bàn giao.
+Recall quan trọng hơn mAP.
 
+Lớp ít mẫu
+
+Báo:
+
+Plain Text
+estimate
+
+nhưng không đưa vào cổng ra quyết định nếu:
+
+Plain Text
+n quá thấp.
 Độ tin cậy
 
 Cao
 
-Q9. Ranh giới lõi/gói có đúng không?
+Q6. Đọc S1-c thế nào?
 Quan điểm
 
-Đúng hướng.
-
-Lõi nên giữ
-profile
-catalog
-validator
-scoring
-provenance
-leakage guard
-Gói phải cung cấp
-
-Ít nhất:
+S1-c chỉ là:
 
 Plain Text
-reader
-split strategy
-annotation guide
-class cards
-gold definition
-evaluation config
-Độ tin cậy
+Operational signal
 
-Cao
-
-Q10. GPT hay VLM local?
-Quan điểm
-
-Dài hạn:
-
-Plain Text
-Local VLM
-
-bắt buộc thắng.
+không phải accuracy signal.
 
 Lý do
 
-Bạn đã có ràng buộc:
+LineVue không có chuyên gia.
+
+Andy không chuyên.
+
+Nên:
 
 Plain Text
-không gửi ảnh khách ra ngoài
+Recall = ?
+Precision = ?
 
-thì GPT không thể là kiến trúc bàn giao cuối.
+đều không phải ground truth.
 
-Kế hoạch F
+Đọc đúng
 
-Tôi đồng ý:
-
-Plain Text
-N1-local
-
-là thí nghiệm nên làm.
-
-Hướng thứ ba đáng cân nhắc
-Plain Text
-Detector chuyên biệt
-+
-VLM xác minh
-
-thay vì:
+Nếu detector tìm được:
 
 Plain Text
-VLM làm tất cả
+70/82 vết Andy vẽ
+
+thì kết luận:
+
+Plain Text
+Detector tạo proposal đáng xem
+
+KHÔNG phải:
+
+Plain Text
+Detector đúng 85%.
 Độ tin cậy
 
 Cao
 
-Q11. Thiếu gì trong kế hoạch?
-Thiếu lớn nhất
+Q7. Ngưỡng điểm tin
+Quan điểm
 
-Một thử nghiệm:
+T3
+
+Lý do
+
+Lần đầu tiên chưa biết calibration.
+
+Báo:
 
 Plain Text
-M1 + Anchor
-vs
-M1 không Anchor
+0.1
+0.3
+0.5
 
-đã đăng ký trước nhưng chưa có số.
+sẽ giàu thông tin nhất.
 
-Đây là thứ duy nhất trong các đề xuất hiện nay có khả năng nâng GPT lên đáng kể mà chưa được đo.
+Sau đó mới chốt T2.
 
 Độ tin cậy
 
-Vừa
+Cao
 
-3 rủi ro lớn nhất
-R1. Nhầm workflow thành accuracy
+Q8. Leakage / thiên lệch?
+Quan điểm
 
-Hiện T11 dễ chứng minh:
+Không thấy leakage nghiêm trọng.
 
-Plain Text
-dùng được
+Nhưng có 2 điểm cần kiểm
+A.
 
-nhưng không chứng minh:
-
-Plain Text
-đúng
-
-Giảm: luôn ghi rõ T11 là pilot workflow.
-
-R2. Profile drift
-
-Sau vài profile:
+Fold-0 được dùng:
 
 Plain Text
-không biết metric thuộc hồ sơ nào.
+validation
 
-Giảm: bắt buộc profile_sha, taxonomy_version, experiment_id.
-
-R3. GPT overfitting vào Hydro
-
-Nếu tối ưu M1 chỉ dựa trên Hydro:
+và:
 
 Plain Text
-LineVue
-hoặc ngành mới
+checkpoint selection
 
-có thể kém.
+là đúng.
 
-Giảm: giữ Hydro làm benchmark nhưng đánh giá chuyển miền riêng.
+Không được dùng thêm để tuning threshold nhiều lần.
 
-Những chỗ tôi nghĩ nhóm có thể đang sai
-Có thể đang đánh giá thấp ảnh hưởng của định nghĩa crushed chưa kiểm lên kết quả GPT.
-Có thể đang quá tập trung vào prompt trong khi lỗi nằm ở bản thân taxonomy/visual definition.
-Có thể kỳ vọng GPT giải quyết bài toán mà chính chuyên gia Hydro cũng mất nhiều vòng mới thống nhất.
-T11 "ĐẠT" hiện nên hiểu là:
-Plain Text
-Workflow đạt
+B.
 
-không phải:
+Mask thân cáp
+
+Nếu chỉ dùng để:
 
 Plain Text
-Taxonomy đạt
+đặt cửa sổ cắt ảnh
+
+thì OK.
+
+Nếu dùng thông tin mask để tạo label hoặc sample weighting thì cần xem lại.
+
+Độ tin cậy
+
+Vừa-Cao
+
+Q9. Nếu S1-c thấp?
+Quan điểm
+
+Đừng nhảy ngay sang domain adaptation.
+
+Thứ tự
+Phân tích lỗi
+Kiểm tra 502 box
+O3
+Crop strategy
+Domain adaptation
+Nếu S1-c tốt?
+
+Cổng Good Enough nên đo:
+
+Plain Text
+Recall proposal
++
+Human correction effort
+
+không phải class accuracy.
+
+Độ tin cậy
+
+Cao
+
+Q10. GPT hiện nay
+Quan điểm
+
+Hợp lý.
+
+Lý do
+
+Các số hiện có:
+
+Plain Text
+M1 = 0.579
+ 
+M2 = 0.252
+
+rất rõ.
+
+Detector nên là nguồn chính.
+
+GPT nên là:
+
+Plain Text
+secondary suggestion
+Cái các bạn có thể đang sai
+
+Đừng kết luận:
+
+Plain Text
+GPT vô dụng.
+
+GPT vẫn có thể hữu ích ở:
+
+Plain Text
+review
+triage
+explanation
+
+dù không tốt cho classification chính.
+
+Độ tin cậy
+
+Cao
+
+Điểm tôi lo nhất trước khi train
+1. 502 box ngoài ô
+
+Đây là rủi ro P0 thật sự.
+
+Tôi sẽ không train pipeline chính thức mà không có bảng:
+
+Plain Text
+502 box
+theo lớp
+2. Broken strand
+
+Hiện:
+
+Plain Text
+Broken
+↓
+box lòi xa
+↓
+bị mất nhiều nhất
+
+là giả thuyết rất đáng ngờ.
+
+3. Đọc LineVue quá lạc quan
+
+Hiện:
+
+Plain Text
+82 box
+
+chỉ là operational reference.
+
+Không phải truth set.
+
+Khuyến nghị cuối
+
+Nếu chỉ được thêm 1 việc trước khi train:
+
+Làm thống kê lớp của 502 box bị loại khỏi ô và so với phân bố giữ lại.
+
+Nếu broken bị loại nhiều bất thường thì O1 cần xem lại trước khi EXP-018 chạy chính thức.

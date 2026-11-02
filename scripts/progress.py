@@ -299,7 +299,9 @@ def build_quy_trinh_html(docs, pmap, root=None):
                           f'<br><span class="st">{e(x["ten"])}</span></p>')
                 continue
             kq = x["ket_qua"]
-            res = (_yn(kq == "ĐẠT", kq, kq or "?", part=kq in ("INCONCLUSIVE", "Chưa ĐẠT")) if x["chay"]
+            # KHÔNG ĐẠT = thí nghiệm đã chạy xong, có kết luận (giả thuyết bị bác) — không phải bước lỗi, không chặn bước (Andy #656)
+            res = (_yn(kq == "ĐẠT", kq, (kq + " · đã kết luận, không chặn bước") if kq == "KHÔNG ĐẠT" else (kq or "?"),
+                       part=kq in ("INCONCLUSIVE", "Chưa ĐẠT", "KHÔNG ĐẠT")) if x["chay"]
                    else _yn(False, "", "chưa chạy" + (" · chờ duyệt README" if x["status"] == "DRAFT" else ""), part=x["status"] == "APPROVED"))
             xr.append(f'<p class="exp"><span class="code">{e(x["ma"])}</span> <span class="st">{e(x["version"])} {e(x["status"])}</span> {res}'
                       f'<br><span class="st">{e(x["ten"])}</span></p>')
