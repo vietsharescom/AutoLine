@@ -3,7 +3,7 @@
 Model nền RF-DETR Small 7 lớp Hydro train trên ảnh Hydro GỐC (RAW, không tô nền) → đề xuất trên ảnh LineVue gốc → Andy sửa CVAT.
 
   python scripts/s1_stage0.py dataset [--limit N] [--neg 1.0]   # B1: ô 512 quanh thân cáp → runs/S1/dataset/{train,valid}/_annotations.coco.json
-  python scripts/s1_stage0.py train --epochs E [--max-steps N]  # B2 (đo nhanh) / B3 (train thật) → runs/S1/models/<tag>/
+  python scripts/s1_stage0.py train [--epochs 15] [--patience 3] [--dataset dataset_v2] [--max-steps N]  # B2 (đo nhanh) / B3 (train thật) → runs/S1/models/<tag>/
 
 Dữ liệu: data/raw/cableinspect_ad (ảnh gốc) + box chuyên gia (data.load_hydro, rotation_correct) + tệp chia khoá projects/autoline/split.
 Vị trí ô: hàng giữa của thân cáp lấy từ mask M_CORE của FID-003 (data/derived/…/manifest.json) — chỉ dùng để chọn vị trí cắt, điểm ảnh vẫn là ảnh GỐC.
@@ -143,24 +143,34 @@ def dataset(limit=None, neg=1.0):
     print(json.dumps(info, ensure_ascii=False))
 
 
-DATASET = "dataset"
+DATASET = "dataset_v2"   # B3 dùng dataset v2 (CONS-038 §4, rơi 1 / 3.560 box); V0 "dataset" chỉ còn để đối chiếu B1 / B2
+MAX_EPOCHS, PATIENCE = 15, 3   # đăng ký trước B3 (CONS-038 §4, GPT P0): dừng sớm khi mAP valid không tăng 3 epoch liền; lưu best + last
 
 
-def train(epochs, max_steps=None, tag=None, batch=2, accum=8, lr=1e-4):
+def _sha_ann(ds):
+    return {p: hashlib.sha256((ds / p / "_annotations.coco.json").read_bytes()).hexdigest() for p in ("train", "valid")}
+
+
+def train(epochs, max_steps=None, tag=None, batch=2, accum=8, lr=1e-4, patience=PATIENCE):
     import rfdetr
     import torch
+    ds = OUT / DATASET
+    sha = _sha_ann(ds)   # khoá dữ liệu train vào INFO trước khi chạy
     tag = tag or (f"thu_{max_steps}buoc" if max_steps else f"e{epochs}")
     out = OUT / "models" / tag
     out.mkdir(parents=True, exist_ok=True)
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
     m = rfdetr.RFDETRSmall(pretrain_weights=str(PRETRAIN))
-    kw = dict(dataset_dir=str(OUT / DATASET), output_dir=str(out), epochs=epochs, batch_size=batch, grad_accum_steps=accum, lr=lr,
+    kw = dict(dataset_dir=str(ds), output_dir=str(out), epochs=epochs, batch_size=batch, grad_accum_steps=accum, lr=lr,
               num_workers=0, tensorboard=False, seed=SEED)
+    if patience:
+        kw.update(early_stopping=True, early_stopping_patience=patience)
     if max_steps:
         kw["max_steps"] = max_steps
     m.train(**kw)
-    info = {"lenh": "train", "tag": tag, "epochs": epochs, "max_steps": max_steps, "batch": batch, "accum": accum, "lr": lr,
+    info = {"lenh": "train", "tag": tag, "dataset": DATASET, "sha_annotations": sha, "epochs": epochs, "patience": patience,
+            "max_steps": max_steps, "batch": batch, "accum": accum, "lr": lr,
             "giay": round(time.time() - t0, 1), "vram_dinh_mb": round(torch.cuda.max_memory_reserved() / 2 ** 20),
             "rfdetr": getattr(rfdetr, "__version__", "?"), "pretrain": str(PRETRAIN.relative_to(ROOT))}
     (out / "INFO.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -172,11 +182,12 @@ if __name__ == "__main__":
     ap.add_argument("lenh", choices=["dataset", "train"])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--neg", type=float, default=1.0)
-    ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--epochs", type=int, default=MAX_EPOCHS)
+    ap.add_argument("--patience", type=int, default=PATIENCE)   # 0 = tắt dừng sớm
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--tag")
     ap.add_argument("--ver", default="v1", choices=["v1", "v2"])
-    ap.add_argument("--dataset", default="dataset")
+    ap.add_argument("--dataset", default=DATASET)
     a = ap.parse_args()
-    VER = a.ver
-    dataset(a.limit, a.neg) if a.lenh == "dataset" else train(a.epochs, a.max_steps, a.tag)
+    VER, DATASET = a.ver, a.dataset   # trước đây --dataset đọc nhưng không dùng → train lấy nhầm V0
+    dataset(a.limit, a.neg) if a.lenh == "dataset" else train(a.epochs, a.max_steps, a.tag, patience=a.patience)

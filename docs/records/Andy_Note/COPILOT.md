@@ -1,445 +1,315 @@
-Kết luận ngắn
-Tôi ủng hộ chạy EXP-018 ngay, vì đây là lần đầu tiên các bạn kiểm chứng giả thuyết cốt lõi "Hydro → LineVue" bằng detector thực thay vì suy luận lý thuyết.
-Rủi ro lớn nhất không phải RF-DETR mà là dataset construction: 502/3864 box bị loại khỏi ô train, lệch miền Hydro→LineVue, và diễn giải quá mức kết quả LineVue từ nhãn người không chuyên.
-Tôi sẽ chọn: P1 (ảnh gốc) + O3 (ô lớn hơn) + N1 (1:1) + E2 (early stopping) + L1 (sliding windows) cho lần chạy đầu.
-Q1. S1-a…d có đúng thứ cần biết không?
-Quan điểm
+Sau khi đọc toàn bộ bang_ket_qua_thi_nghiem, tôi sẽ không đi theo hướng "model nào cao nhất". Tôi sẽ trả lời theo đúng câu hỏi của Andy:
 
-Đúng khoảng 85%.
+Nếu quay về đúng đề bài James (AI proposal → người sửa → train lại → lặp), thì nên chọn model nào, data nào và pipeline nào là tốt nhất dựa trên toàn bộ bằng chứng hiện có? turn90search6
 
-Lý do
+Kết luận điều hành (Executive Summary)
 
-S1-a, b, c trả lời 3 câu quan trọng nhất:
+Nếu hôm nay phải khóa kiến trúc AutoLine:
 
-Plain Text
-Train được không?
+``text Cold Start: GPT-6.1 Sol
+
 ↓
-Học được trên Hydro không?
+
+Stage 1: Người vẽ / sửa
+
 ↓
-Transfer sang LineVue ra sao?
 
-Nhưng thiếu 1 câu:
+Stage 2: RF-DETR Small
 
-Plain Text
-S1-e: 502 box bị rơi ngoài ô ảnh hưởng lớp nào?
+↓
 
-Nếu 502 box tập trung vào:
+Mask: SAM 3 hoặc SAM 2
 
-Plain Text
-broken
+↓
 
-thì toàn bộ kết quả broken sau này sẽ bị lệch.
+Production: RF-DETR + Human Review
 
-Cái các bạn có thể đang sai
 
-Hiện 502 box được xem như thống kê phụ.
+Đây là phương án có bằng chứng mạnh nhất hiện nay. turn90search6
 
-Tôi coi đây là một biến thực nghiệm chính.
+---
 
-Độ tin cậy
+# 1. Model nào thắng từng bài toán?
 
-Cao
+## A. Cold Start (không có nhãn khách)
 
-Q2. Chọn ảnh train + suy luận LineVue
-Quan điểm
+### gười thắng
 
-P1 + L1
+```text
+GPT-6 Astra / GPT-6.1 Sol
 
-Lý do
 
-P2 (tô nền) tạo domain gap:
+Lý do:
+
+Hydro:
 
 Plain Text
-Hydro: nền chuẩn hóa
+GPT-6 Astra
+F1 = 72.1
  
-LineVue: nền thật
 
-Trong khi hiện các bạn chưa có mask LineVue.
-
-Do đó lần đầu nên:
+gần bằng:
 
 Plain Text
-Train = ảnh gốc
-Infer = ảnh gốc
-
-tức P1.
-
-Suy luận
-
-L1:
-
-Plain Text
-sliding window 512
-+
-10% overlap
-+
-NMS
-
-an toàn nhất.
-
-Rủi ro Hydro → LineVue
-dây bản rộng khác Hydro
-defect nhỏ hơn Hydro (27,8 px)
-nền khác
-cấu trúc strand khác
-Đo thế nào?
-
-Báo riêng:
-
-Plain Text
-Video Hydro-like
- 
-vs
- 
-Video wide-flat
-
-nếu phân biệt được.
-
-Độ tin cậy
-
-Cao
-
-Q3. O1/O2/O3? 502 box ngoài ô?
-Quan điểm
-
-O3
-
-Lý do
-
-502/3864 ≈ 13%.
-
-Đây là tỷ lệ lớn.
-
-Nếu chủ yếu là:
-
-Plain Text
-broken strand
-
-thì đang loại bỏ đúng lớp khó nhất.
-
-Tôi sẽ làm
-
-Lần chạy đầu:
-
-Plain Text
-512
-vs
-768
-
-trên một subset nhỏ.
-
-Không cần toàn bộ.
-
-Cái các bạn có thể đang sai
-
-Hiện đang giả định:
-
-Plain Text
-502 box
+RF-DETR
+44 box/lớp
 =
-noise
+72.1
 
-Trong khi rất có thể:
+turn90search6
 
-Plain Text
-502 box
-=
-signal của broken.
-Độ tin cậy
-
-Cao
-
-Q4. Ô không box + epoch
-Quan điểm
-
-N1 + E2
-
-Lý do
-
-N2:
+LineVue:
 
 Plain Text
-giữ hết background
+GPT
+F1 ≈ 0.44
 
-dễ làm lệch phân bố.
+cao hơn toàn bộ Qwen, Grounding DINO, anomaly map turn90search6
 
-N3:
+Kết luận
 
-Plain Text
-0.5 : 1
-
-chưa có lý do rõ hơn N1.
-
-Epoch
-
-RTX 2060 6GB:
+Cold start:
 
 Plain Text
-batch 2
-accum 8
+GPT thắng.
+B. Detector sau khi có nhãn
+Người thắng tuyệt đối
+Plain Text
+RF-DETR Small
 
-Tôi sẽ hoàn toàn dùng:
+Hydro:
 
 Plain Text
-early stopping
+83.05
 
-thay vì số epoch cố định.
+cao nhất trong tất cả detector. turn90search6
 
-Độ tin cậy
+Kết luận
 
-Cao
-
-Q5. Đo S1-b
-Quan điểm
-
-Gần đủ.
-
-Tôi bổ sung
-
-Ngoài:
+Stage 2:
 
 Plain Text
-IoU 0.3
-IoU 0.5
-mAP50
+RF-DETR
 
-nên thêm:
+là lựa chọn đúng.
+
+C. Gọi tên lớp
+
+Hiện có:
+
+GPT M1
+Plain Text
+0.579
+
+turn90search6
+
+Kết luận
+
+Hiện tại:
 
 Plain Text
-Per-class recall
+GPT M1
 
-vì mục tiêu AutoLine là proposal.
+là nhánh vận hành.
 
-Recall quan trọng hơn mAP.
-
-Lớp ít mẫu
-
-Báo:
+Nhưng:
 
 Plain Text
-estimate
+DINOv-kNN
 
-nhưng không đưa vào cổng ra quyết định nếu:
+là ứng viên nghiên cứu đáng giá nhất trong tất cả các thứ còn lại.
 
-Plain Text
-n quá thấp.
-Độ tin cậy
+2. Data nào nên dùng?
+Hydro
 
-Cao
-
-Q6. Đọc S1-c thế nào?
-Quan điểm
-
-S1-c chỉ là:
+Vai trò:
 
 Plain Text
-Operational signal
+Foundation Dataset
 
-không phải accuracy signal.
-
-Lý do
-
-LineVue không có chuyên gia.
-
-Andy không chuyên.
-
-Nên:
+vì:
 
 Plain Text
-Recall = ?
-Precision = ?
-
-đều không phải ground truth.
-
-Đọc đúng
-
-Nếu detector tìm được:
-
-Plain Text
-70/82 vết Andy vẽ
-
-thì kết luận:
-
-Plain Text
-Detector tạo proposal đáng xem
-
-KHÔNG phải:
-
-Plain Text
-Detector đúng 85%.
-Độ tin cậy
-
-Cao
-
-Q7. Ngưỡng điểm tin
-Quan điểm
-
-T3
-
-Lý do
-
-Lần đầu tiên chưa biết calibration.
-
-Báo:
-
-Plain Text
-0.1
-0.3
-0.5
-
-sẽ giàu thông tin nhất.
-
-Sau đó mới chốt T2.
-
-Độ tin cậy
-
-Cao
-
-Q8. Leakage / thiên lệch?
-Quan điểm
-
-Không thấy leakage nghiêm trọng.
-
-Nhưng có 2 điểm cần kiểm
-A.
-
-Fold-0 được dùng:
-
-Plain Text
-validation
-
-và:
-
-Plain Text
-checkpoint selection
-
-là đúng.
-
-Không được dùng thêm để tuning threshold nhiều lần.
-
-B.
-
-Mask thân cáp
-
-Nếu chỉ dùng để:
-
-Plain Text
-đặt cửa sổ cắt ảnh
-
-thì OK.
-
-Nếu dùng thông tin mask để tạo label hoặc sample weighting thì cần xem lại.
-
-Độ tin cậy
-
-Vừa-Cao
-
-Q9. Nếu S1-c thấp?
-Quan điểm
-
-Đừng nhảy ngay sang domain adaptation.
-
-Thứ tự
-Phân tích lỗi
-Kiểm tra 502 box
-O3
-Crop strategy
-Domain adaptation
-Nếu S1-c tốt?
-
-Cổng Good Enough nên đo:
-
-Plain Text
-Recall proposal
-+
-Human correction effort
-
-không phải class accuracy.
-
-Độ tin cậy
-
-Cao
-
-Q10. GPT hiện nay
-Quan điểm
-
-Hợp lý.
-
-Lý do
-
-Các số hiện có:
-
-Plain Text
-M1 = 0.579
+3864 box
  
-M2 = 0.252
+193 lỗi độc lập
+ 
+chuyên gia thật
 
-rất rõ.
+turn90search6
 
-Detector nên là nguồn chính.
+Đây là tài sản số 1 của dự án.
 
-GPT nên là:
+LineVue
 
-Plain Text
-secondary suggestion
-Cái các bạn có thể đang sai
-
-Đừng kết luận:
+Vai trò:
 
 Plain Text
-GPT vô dụng.
+Operational Adaptaton Dataset
 
-GPT vẫn có thể hữu ích ở:
-
-Plain Text
-review
-triage
-explanation
-
-dù không tốt cho classification chính.
-
-Độ tin cậy
-
-Cao
-
-Điểm tôi lo nhất trước khi train
-1. 502 box ngoài ô
-
-Đây là rủi ro P0 thật sự.
-
-Tôi sẽ không train pipeline chính thức mà không có bảng:
+không phải:
 
 Plain Text
-502 box
-theo lớp
-2. Broken strand
+Ground Truth Dataset
 
-Hiện:
+vì:
 
 Plain Text
-Broken
+không có chuyên gia
+
+turn90search6
+
+3. Điều quan trọng nhất audit đã phát hiện
+
+Nhìn tất cả số liệu:
+
+GPT tốt nất zero-shot
+RF-DETR tốt nhất supervised
+Qwen thất bại
+Grounding DINO thất bại
+GPT M2 thất bại
+Detector Hydro → LineVue vẫn chưa được chứng minh
+
+Đây mới là lỗ hổng lớn nhất.
+
+4. Những gì nên dừng ngay
+Dừng 1
+
+Không đầu tư thêm vào:
+
+Plain Text
+GPT M2
+
+Kết quả:
+
+Plain Text
+0.252
+
+KTC không chứa 0. turn90search6
+
+Đã đủ bằng chứng.
+
+Dừng 2
+
+Không quay lại:
+
+Plain Text
+Qwen detect
+Grounding DINOGPT-4o
+
+Tất cả đều đã thất bại rõ. turn90search6
+
+Dừng 3
+
+Không mở rộng ontology mới.
+
+Hiện chưa bị chặn bởi taxonomy.
+
+Hiện bị hặn bởi:
+
+Plain Text
+proposal quality
+5. Những gì nên làm tiếp
+Ưu tiên #1
+
+EXP-018
+
+Câu hỏi:
+
+Plain Text
+Hydro RF-DETR
+ 
 ↓
-box lòi xa
-↓
-bị mất nhiều nhất
+ 
+LineVue
+ 
+có hoạt động không?
 
-là giả thuyết rất đáng ngờ.
+Đây là câu hỏi lớn nhất còn chưa có số. turn90search6
 
-3. Đọc LineVue quá lạc quan
+Ưu tiên #2
 
-Hiện:
+E2 / E3
+
+Tất cả báo cáo đều chỉ ra:
 
 Plain Text
-82 box
+Chưa có số giờ người hật.
 
-chỉ là operational reference.
+turn90search6
 
-Không phải truth set.
+Trong khi đề bài James thực chất là:
 
-Khuyến nghị cuối
+Plain Text
+Tiết kiệm công người hay không?
+Ưu tiên #3
 
-Nếu chỉ được thêm 1 việc trước khi train:
+Gold LineVue
 
-Làm thống kê lớp của 502 box bị loại khỏi ô và so với phân bố giữ lại.
+Không cần hoàn hảo.
 
-Nếu broken bị loại nhiều bất thường thì O1 cần xem lại trước khi EXP-018 chạy chính thức.
+Nhưng cần:
+
+Plain Text
+reference set
+
+độc lập hơn.
+
+6. Kết luận cuối cùng cho Andy
+
+Nếu tôi là CTO của AutoLine và phải chốt hôm nay:
+
+Pipeline
+Plain Text
+GPT-6.1 Sol
+(Cold Start)
+ 
+↓
+ 
+Người duyệt
+ 
+↓
+ 
+RF-DETR Small
+(Stage 2)
+ 
+↓
+ 
+SAM 3
+(mask)
+ 
+↓
+ 
+Người duyệt
+ 
+↓
+ 
+Train lại
+Dataset
+Plain Text
+Hydro
+=
+nguồn chân lý
+ 
+LineVue
+=
+nguồn thích nghi
+Việc tiếp theo
+Plain Text
+1. EXP-018
+2. E2 / E3
+3. Gold LineVue
+4. N1-local
+ 
+Không làm tiếp lúc này
+Plain Text
+M2 thuộc tính
+Qwen detect
+Grounding DINO
+Ontology mở rộng
+Class mới
+ 
+
+Với toàn bộ bằng chứng hiện có, đây là con đường ngắn nhất quay lại đúng bài toán gốc của James:
+
+Làm sao tạo proposal đủ tốt để giảm công người, rồi dùng nhãn đã duyệt để huấn luyện detector mạnh hơn theo thời gian.

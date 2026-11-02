@@ -1,5 +1,5 @@
 # ALN-EXP-018 — S1: chạy thử Stage 0 — model nền RF-DETR Small 7 lớp train trên ảnh Hydro gốc, đề xuất trên ảnh LineVue
-ID: ALN-EXP-018 | Version: v0.1 | Status: DRAFT | Date: 2026-11-02
+ID: ALN-EXP-018 | Version: v0.2 | Status: DRAFT | Date: 2026-11-02
 Truy vết: SRS-S1-003, SRS-S1-004, SRS-DATA-013 | Bước pipeline: 6 · J03 (kế hoạch `ke_hoach` S1, ALN-057) — song song bước 3 (QĐ 89)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py ALN-EXP-018 -- python scripts/s1_stage0.py <dataset|train|predict|so>` | Phần nặng: `runs/S1/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) | Train gộp nguồn? KHÔNG (chỉ Hydro) | Chỉ số chính theo E10: phát hiện có lớp — recall / precision ghép tâm 1–1 theo lớp (FID-000), mô tả
@@ -31,7 +31,7 @@ Chạy **lần đầu** đường Stage 0 detector-first (CONS-028 F03, QĐ 88):
 
 ## 3. Cách chạy
 - **Dữ liệu (B1, xong 2026-11-02):** `scripts/s1_stage0.py dataset` — ảnh Hydro **gốc** `data/raw/cableinspect_ad`, box chuyên gia `rotation_correct`, ô 512 × 512 (4 ô / khung theo x, y căn giữa thân cáp theo mask M_CORE của FID-003 — chỉ chọn vị trí, điểm ảnh gốc), box giữ khi ≥ 50 % trong ô, ô không box giữ 1 : 1 (seed 20261102). Kết quả `runs/S1/dataset/INFO.json`: train 4.690 ô / 2.687 box · valid 1.144 ô / 675 box · **502 / 3.864 box không vào ô** (ngoài dải 512 px quanh thân cáp hoặc cắt < 50 %) — giới hạn ghi ở §4. **Kiểm theo lớp (2026-11-02, CONS-037 Copilot, V0; tính trên 3.560 box sau bỏ vùng đệm): rơi 394 — long scratch 180 / 495 (36,4 %) · spaced 166 / 1.199 (13,8 %) · crushed 30 / 376 (8,0 %) · broken 17 / 514 (3,3 %) · deposit 1 · bent 0 · welded 0; nguyên nhân 393 / 394 = box dài bị cắt qua ranh ô, mỗi mảnh < 50 % (không phải ngoài dải cáp). → PHẢI sửa luật cắt trước B3** (vd giữ mảnh box khi mảnh ≥ 50 % HOẶC dài ≥ 64 px theo trục cáp; hoặc ô chồng lớn hơn).
-- **Model:** RF-DETR Small, trọng số pretrain `models/pretrain/rf-detr-small.pth` (sha `d81979a9…`, chép từ LVL, Apache-2.0); batch 2 · grad_accum 8 · lr 1e-4 (công thức LVL-EXP-056) · **số epoch = theo B2** (ghi vào `config.yaml` trước lượt chính) · seed 20261102.
+- **Model:** RF-DETR Small, trọng số pretrain `models/pretrain/rf-detr-small.pth` (sha `d81979a9…`, chép từ LVL, Apache-2.0); batch 2 · grad_accum 8 · lr 1e-4 (công thức LVL-EXP-056) · seed 20261102. **Đăng ký trước B3 (2026-11-02, CONS-038 §4):** dữ liệu `runs/S1/dataset_v2` (sha annotations train `47b6f824…` · valid `560ec845…`, ghi lại vào `INFO.json` lúc train) · **max_epochs 15 · dừng sớm patience 3** (mAP valid fold 0 không tăng 3 epoch liền) · lưu best + last — hằng số `DATASET` / `MAX_EPOCHS` / `PATIENCE` trong `scripts/s1_stage0.py`. Lệnh B3: `python scripts/s1_stage0.py train --tag b3_v2` (mặc định đã là v2 / 15 / 3). **Sửa lỗi 2026-11-02:** trước đó `--dataset` đọc nhưng không dùng → `train` lấy nhầm dataset V0; B2 đo tốc độ chạy trên V0 (đúng ý định khi ấy).
 - **Suy luận LineVue:** ảnh gốc, lưới ô 512 chồng 10 % phủ cả ảnh (chưa có mask dải cáp LineVue — EXP-015 hoãn) → gộp NMS → box + lớp + điểm tin.
 - **Phần cứng:** RTX 2060 6 GB.
 
@@ -57,3 +57,4 @@ Chạy **lần đầu** đường Stage 0 detector-first (CONS-028 F03, QĐ 88):
 | Version | Date | Thay đổi |
 |---|---|---|
 | v0.1 | 2026-11-02 | Kế hoạch (Andy #664 "làm ngay", #670 "làm tiếp theo trình tự đúng kế hoạch … chạy stage 0"): B1 dữ liệu xong; chờ B2 + Andy duyệt |
+| v0.2 | 2026-11-02 | Andy #682 "sửa cập nhật ngay": §3 đăng ký dataset_v2 + sha · max_epochs 15 · patience 3; sửa lỗi `--dataset` không dùng; **bỏ bước "GPT kiểm lại dataset v2"** (Claude tự thêm, không có trong CONS-038 §5 — QĐ 89). Còn: Andy duyệt → APPROVED → B3 |

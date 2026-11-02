@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch E1–E3</title>
+<style>
+:root{--bg:#ffffff;--fg:#1d2330;--mut:#5b6474;--line:#d9dee7;--head:#f2f5f9;--ok:#e3f4e8;--okf:#1d6b3a;--need:#fff3d6;--needf:#8a5a00;--miss:#fde4e4;--missf:#9b1c1c;--prop:#e8eefc;--propf:#2448a5;--na:#eef0f3;--naf:#555}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171c;--fg:#e6e9ee;--mut:#9aa3b2;--line:#2c323c;--head:#1c2027;--ok:#173323;--okf:#8fdcaa;--need:#3a2e10;--needf:#f3c968;--miss:#3d1a1a;--missf:#f3a3a3;--prop:#1a2544;--propf:#a9bdf5;--na:#22262d;--naf:#aab}}
+:root[data-theme="dark"]{--bg:#14171c;--fg:#e6e9ee;--mut:#9aa3b2;--line:#2c323c;--head:#1c2027;--ok:#173323;--okf:#8fdcaa;--need:#3a2e10;--needf:#f3c968;--miss:#3d1a1a;--missf:#f3a3a3;--prop:#1a2544;--propf:#a9bdf5;--na:#22262d;--naf:#aab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+p.sub{color:var(--mut);margin:0 0 12px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.k{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok);color:var(--okf)}.need{background:var(--need);color:var(--needf)}.miss{background:var(--miss);color:var(--missf)}.prop{background:var(--prop);color:var(--propf)}.na{background:var(--na);color:var(--naf)}
+code{font-size:12.5px;background:var(--head);padding:0 4px;border-radius:3px}
+.box{border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:var(--head);margin:8px 0}
+.legend span{margin-right:8px}
+blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>AutoLine — Kế hoạch thực thi E1–E3</h1>
+<div class="box" style="border-color:var(--needf)"><b>PHỤ LỤC CHI TIẾT — KẾ HOẠCH CHÍNH Ở <a href="Main%20reports/pipeline.html">pipeline.html</a></b> (sinh từ <code>configs/pipeline_map.yaml</code> + <code>configs/backlog.yaml</code>, Andy #695). Mã việc: <b>ALN-134</b> Andy quyết D1–D12 (xong — QĐ 91) · <b>ALN-135</b> chuẩn bị E2 / E3 · <b>ALN-136</b> hồ sơ D12 · <b>ALN-132</b> E1 · <b>ALN-031</b> E2 · <b>ALN-133</b> pipeline v0 tối thiểu · <b>ALN-071</b> E3 + F26 · kế hoạch <code>EV</code>. S1 / EXP-018 dừng (ALN-057). Khi lệch nhau, <b>pipeline.html đúng</b>.</div>
+<p class="sub">Trả lời ALN-NEXT-EXECUTION-001 · baseline audit_v3_consolidated v1.0 · bản <b>v0.2</b> · 2026-11-02 (phiên 14) · <b>QĐ 91: Andy duyệt theo đánh giá GPT — để CHUẨN BỊ, chưa duyệt chạy</b></p>
+<p class="legend"><span class="tag ok">ĐÃ DUYỆT</span><span class="tag need">CẦN ANDY</span><span class="tag miss">THIẾU</span><span class="tag prop">PROPOSED</span><span class="tag na">CHƯA CHẠY</span></p>
+
+<div class="box"><b>Câu hỏi duy nhất của giai đoạn:</b> có nên bật "GPT vẽ nháp" trong quy trình gán nhãn LineVue không? → kết luận cuối: <b>bật tạm</b> / <b>không bật</b> / <b>chưa đủ bằng chứng</b>. Hiện tại: <span class="tag na">CHƯA ĐỦ BẰNG CHỨNG</span></div>
+
+<h2>1. Ba bằng chứng</h2>
+<div class="wrap"><table>
+<tr><th>Mã</th><th>Câu hỏi</th><th>Làm gì</th><th>Dữ liệu</th><th>Ai</th><th>Backlog</th><th>Trạng thái</th></tr>
+<tr><td class="k">E1</td><td>GPT tìm vết tốt đến đâu?</td><td>GPT cắt dải cáp ×1, ×2 · khâu A (bỏ lớp)</td><td>LineVue: 25 ảnh pilot (82 box Andy, khoá) · Hydro: 226 khung (126 nhóm chưa xem / 67 đã xem) + ~40 ảnh sạch</td><td>Claude</td><td>mới (N2, F05 / F28)</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E2</td><td>Vẽ tay mất bao lâu?</td><td>Andy vẽ tay, bấm giờ</td><td>~10 ảnh LineVue mới (F25 tập 1)</td><td>Andy</td><td>ALN-031</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E3</td><td>Sửa nháp GPT có nhanh hơn?</td><td>Andy sửa nháp GPT, bấm giờ</td><td>~20 ảnh LineVue, tách hẳn E2 (F25 tập 2)</td><td>Andy + Claude</td><td>ALN-071 / EXP-006</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">F26</td><td>Có tiết kiệm ≥ 20 % giờ?</td><td>R = (T_assisted − T_manual) / T_manual · bootstrap theo video</td><td>E2 + E3</td><td>Claude</td><td>ALN-071</td><td><span class="tag na">CHƯA TÍNH</span></td></tr>
+</table></div>
+
+<h2>2. Checklist E1 — GPT tìm vùng</h2>
+<div class="wrap"><table>
+<tr><th>Mục</th><th>Nội dung</th><th>Trạng thái</th></tr>
+<tr><td class="k">Ảnh LineVue</td><td>P01–P25, <code>runs/ALN-044/pilot/danh_sach.json</code> (seed 20261031, có sha) · 15 video · không <code>_09</code> / <code>_14</code></td><td><span class="tag ok">CÓ</span></td></tr>
+<tr><td class="k">Nhãn LineVue</td><td>Andy vẽ mù, khoá <code>vong1_khoa_20261102_b2.json</code> (sha 1354d48b…): 82 box + 8 <code>bat_dinh</code> · <b>nhãn vận hành, không phải expert gold</b> · <code>bat_dinh</code> = vùng bỏ qua</td><td><span class="tag ok">CÓ</span> <span class="tag ok">ignore hình học — QĐ 91</span> (chi tiết khoá trong README)</td></tr>
+<tr><td class="k">Dải cáp LineVue</td><td>Bản đồ LVL (Qwen + SAM 3) chỉ phủ <b>13 / 25</b> ảnh</td><td><span class="tag ok">D4 (b) QĐ 91</span> Qwen + SAM 3 cùng cấu hình LVL — chưa chạy</td></tr>
+<tr><td class="k">Ảnh Hydro</td><td>226 khung đại diện EXP-017, tham chiếu = mọi box chuyên gia trên khung · + ~40 khung sạch</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><td class="k">Đã xem / chưa xem</td><td>Đơn vị: 141 chưa xem (126 nhóm) / 95 đã xem (67 nhóm). Mức khung: chưa tính (tính lúc chuẩn bị)</td><td><span class="tag ok">CÓ</span> / <span class="tag ok">quy tắc cấp khung — QĐ 91</span> (số chưa tính; khung hỗn hợp báo riêng)</td></tr>
+<tr><td class="k">Dải cáp Hydro</td><td>mask M_CORE FID-003, 4.798 / 4.798 ĐẠT (RPT-011)</td><td><span class="tag ok">CÓ</span></td></tr>
+<tr><td class="k">Model</td><td><code>gpt-6.1-sol</code> (như EXP-017, LVL-037 / 038)</td><td><span class="tag ok">CÓ</span></td></tr>
+<tr><td class="k">Prompt</td><td>Nội dung F05: trung tính, quét đầu → cuối, mọi vết kể cả nhẹ, không giới hạn số, không tên lớp, chỉ xét cáp · <b>văn bản chưa viết</b></td><td><span class="tag ok">nội dung</span> <span class="tag ok">D3 QĐ 91</span> văn bản trong README, Andy duyệt</td></tr>
+<tr><td class="k">Crop</td><td>×1 = cắt dải giữ cỡ · ×2 = cắt dải + phóng ×2 LANCZOS · box quy về ảnh gốc</td><td><span class="tag ok">F05</span></td></tr>
+<tr><td class="k">Lặp</td><td>1 lượt / ảnh / crop + 3 lượt trên 5 ảnh để đo ổn định</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><td class="k">Ghép</td><td>IoU 0,5 ghép 1–1 trong khung, bỏ lớp · chẩn đoán: ghép tâm, IoU 0,3 (so số LVL 0,44)</td><td><span class="tag ok">FID-000 v0.6 · F16</span></td></tr>
+<tr><td class="k">Metric</td><td>P / R / F1 · TP / FP / FN · ảnh không box · box / ảnh · box ngoài cáp · theo lớp và cỡ vết khi đủ mẫu · giây · token · USD</td><td><span class="tag ok">directive §4</span></td></tr>
+<tr><td class="k">KTC</td><td>bootstrap 2.000 lần theo video (LineVue) / theo cụm (Hydro), seed cố định</td><td><span class="tag prop">PROPOSED</span> (như EXP-017)</td></tr>
+<tr><td class="k">Chi phí</td><td>~582 lượt ≈ 1,1–1,5 M token vào ≈ <b>3–5 USD</b> (giá chưa xác nhận)</td><td><span class="tag ok">D5: 10 USD — QĐ 91</span></td></tr>
+<tr><td class="k">Lưu</td><td><code>danh_sach.json</code> · <code>config.yaml</code> · <code>prompt.txt</code> (sha) · <code>goi.jsonl</code> thô · <code>ket_qua.json</code> · <code>RUN_INFO.json</code> qua <code>run_exp.py</code></td><td><span class="tag ok">khuôn có sẵn</span></td></tr>
+<tr><td class="k">Ngưỡng dừng</td><td>E1-LV ×2: recall &lt; 0,2 <b>và</b> precision &lt; 0,5 → không chạy E3, kết luận "không bật"</td><td><span class="tag ok">D6 QĐ 91</span> <span class="tag prop">PROPOSED</span></td></tr>
+<tr><td class="k">Không kết luận</td><td>toàn bộ zero-shot · cả chuỗi · chất lượng sản phẩm · gộp Hydro + LineVue</td><td>—</td></tr>
+</table></div>
+
+<h2>3. Checklist E2 — vẽ tay</h2>
+<div class="wrap"><table>
+<tr><th>Mục</th><th>Nội dung</th><th>Trạng thái</th></tr>
+<tr><td class="k">Kho ảnh</td><td>15 video · <b>1.782 ảnh</b> = 2.241 − <code>_09</code> 194 − <code>_14</code> 226 − old_defect_folder 39</td><td><span class="tag ok">CÓ (đếm V0)</span></td></tr>
+<tr><td class="k">Loại thêm</td><td>25 ảnh pilot · 50 ảnh Gold LineVue v1 của LVL (Andy đã vẽ) · khung cùng cụm ≤ 30 khung với các ảnh trên</td><td><span class="tag ok">D10 QĐ 91</span></td></tr>
+<tr><td class="k">Cỡ</td><td>~10 ảnh, cân bằng video / cụm / độ khó, gán ngẫu nhiên · rủi ro: ít video → dễ INCONCLUSIVE</td><td><span class="tag ok">F25</span></td></tr>
+<tr><td class="k">Nhãn</td><td>chỉ đo giờ — không vào train, không làm thước</td><td><span class="tag ok">QĐ 58</span></td></tr>
+<tr><td class="k">Ghi</td><td>bắt đầu / kết thúc mỗi ảnh · phút / ảnh · số box · số thao tác · độ khó (1–3) · video / cụm · gián đoạn</td><td><span class="tag ok">directive §5</span></td></tr>
+<tr><td class="k">Công cụ ghi giờ</td><td>cvat_t8 / cvat_t11 <b>không</b> ghi thời gian</td><td><span class="tag ok">D7 (a) QĐ 91</span> script bấm giờ JSON — chưa viết (ALN-135)</td></tr>
+<tr><td class="k">Thứ tự</td><td>phiên E2 / E3 xen kẽ, đảo thứ tự</td><td><span class="tag ok">F25</span></td></tr>
+<tr><td class="k">Backlog</td><td>ALN-031 ghi Blocked bởi ALN-043, nhưng ALN-043 đã Done → hồ sơ cũ</td><td><span class="tag ok">D12 QĐ 91 (ALN-136)</span></td></tr>
+</table></div>
+
+<h2>4. Pipeline v0 tối thiểu (chỉ để chạy E3)</h2>
+<div class="wrap"><table>
+<tr><th>Thành phần</th><th>Đã có</th><th>Phải làm</th></tr>
+<tr><td class="k">Nhận nháp</td><td>box từ E1 · <code>t11_m1.py</code> (GPT gọi lớp trên box)</td><td>nối box E1 → M1 → bản nháp</td></tr>
+<tr><td class="k">Đẩy vào CVAT</td><td><code>cvat_t11.py</code> tạo task + 7 lớp</td><td>đẩy annotation nháp, gắn <code>source=draft</code></td></tr>
+<tr><td class="k">Người sửa / xoá / thêm / đổi lớp</td><td>CVAT</td><td>—</td></tr>
+<tr><td class="k">Lấy kết quả</td><td><code>cvat_t11.py</code> (khoá / lấy)</td><td>dùng lại</td></tr>
+<tr><td class="k">Đếm thao tác</td><td>—</td><td>so nháp ↔ bản sửa: giữ / xoá / sửa hình / đổi lớp / human_added / uncertain</td></tr>
+<tr><td class="k">Ghi giờ + API + chi phí</td><td>token, giây có trong log GPT</td><td>công cụ ghi giờ người (D7)</td></tr>
+<tr><td class="k">Retrain · auto-accept · active learning</td><td colspan="2"><span class="tag na">KHÔNG LÀM</span> giai đoạn này</td></tr>
+</table></div>
+
+<h2>5. Checklist E3 — sửa nháp</h2>
+<div class="wrap"><table>
+<tr><th>Mục</th><th>Nội dung</th><th>Trạng thái</th></tr>
+<tr><td class="k">Ảnh</td><td>cùng kho E2, tách hẳn (không ảnh chung, không cùng cụm)</td><td><span class="tag ok">F25</span></td></tr>
+<tr><td class="k">Cỡ</td><td>F25 không ghi · đề xuất 20 ảnh, ≥ 8 video</td><td><span class="tag ok">D10 QĐ 91</span> <span class="tag prop">PROPOSED</span></td></tr>
+<tr><td class="k">Nháp</td><td>box E1 (cấu hình tốt hơn) + lớp gợi ý GPT M1</td><td><span class="tag ok">D8 QĐ 91 — có</span></td></tr>
+<tr><td class="k">Model nền Hydro</td><td>không có số hợp lệ trên LineVue → không vào E3</td><td><span class="tag ok">D1 (i) QĐ 91</span></td></tr>
+<tr><td class="k">Người sửa</td><td>Andy, được thêm vết sót tối thiểu, gắn <code>human_added</code></td><td><span class="tag ok">QĐ 58 D-A</span></td></tr>
+<tr><td class="k">T_assisted</td><td>gồm chạy đề xuất, chờ API, kiểm, thêm vết sót, sửa, xác nhận — không loại phần nào</td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">Ghi</td><td>phân bố phút / ảnh · giữ / xoá / sửa hình / đổi lớp · human_added / ảnh · uncertain / ảnh · box ngoài cáp · thao tác · USD · giây máy</td><td><span class="tag ok">F25 · directive §7</span></td></tr>
+<tr><td class="k">Recall</td><td>ảnh mới, không có nhãn tham chiếu độc lập → <b>không báo recall</b></td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">Backlog</td><td>ALN-071 bị chặn bởi ALN-031, <b>ALN-051 (model nền Hydro)</b>, ALN-121</td><td><span class="tag ok">D1 (i) QĐ 91</span></td></tr>
+</table></div>
+
+<h2>6. Cổng F26</h2>
+<div class="wrap"><table>
+<tr><th>Mục</th><th>Nội dung</th><th>Trạng thái</th></tr>
+<tr><td class="k">Công thức</td><td>R = (T_assisted − T_manual) / T_manual · phút / ảnh · 2 tập độc lập, không ghép cặp</td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">KTC</td><td>bootstrap theo video, 2.000 lần, 95 % · ít video → INCONCLUSIVE</td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">Giờ</td><td>PASS: cận trên &lt; −0,20 · FAIL: cận dưới ≥ 0 · còn lại INCONCLUSIVE</td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">Vận hành</td><td>human_added / ảnh, uncertain / ảnh ≤ ngưỡng — đặt từ số E2, trước E3</td><td><span class="tag ok">phương pháp</span> <span class="tag prop">số → D9</span></td></tr>
+<tr><td class="k">Không được nói</td><td>"không giảm recall" · "đạt chất lượng sản phẩm"</td><td><span class="tag ok">F26</span></td></tr>
+<tr><td class="k">Xác nhận</td><td>nghiệm thu <code>_09</code> một lần sau khoá pipeline v0 — ngoài phạm vi E1–E3</td><td><span class="tag ok">F21 / F22</span></td></tr>
+</table></div>
+
+<h2>7. Decision log</h2>
+<div class="wrap"><table>
+<tr><th>#</th><th>Quyết định</th><th>Trạng thái</th><th>Đề xuất / nguồn</th></tr>
+<tr><td class="k">D0</td><td>Zero-shot là baseline chính</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>QĐ 29</td></tr>
+<tr><td class="k">D0b</td><td>Cổng = F26 trên lô sửa đầu; vẽ tay ~10 ảnh chỉ đo giờ; người thêm vết sót tối thiểu</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>QĐ 57, 58, 59</td></tr>
+<tr><td class="k">D0c</td><td>Khâu A: IoU 0,5 ghép 1–1 bỏ lớp</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>FID-000 v0.6 · F16</td></tr>
+<tr><td class="k">D0d</td><td>GPT tìm vùng: prompt trung tính, ×2 là mốc</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>F05</td></tr>
+<tr><td class="k">D0e</td><td><code>_09</code> nghiệm thu 1 lần · <code>_14</code> niêm phong</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>F21 / F22</td></tr>
+<tr><td class="k">D0f</td><td>GPT / API dùng được mọi bộ dữ liệu</td><td><span class="tag ok">ĐÃ CÓ</span></td><td>QĐ 89</td></tr>
+<tr><td class="k">D1</td><td><b>QĐ 5 vs QĐ 59 / 88</b> — giữ model nền Hydro trong E3 / pipeline v0? gỡ chặn ALN-051 cho ALN-071?</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td><b>(i)</b> cho phạm vi E1–E3: E3 chỉ GPT draft; RF-DETR chưa vào E3 (không loại khỏi kiến trúc) → ALN-071 gỡ chặn ALN-051 / 121</td></tr>
+<tr><td class="k">D2</td><td>E1 có phạm QĐ 88 "tạm dừng cải thiện GPT"?</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>Không — E1 tìm vùng là phép đo riêng</td></tr>
+<tr><td class="k">D3</td><td>Văn bản prompt + README E1</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>Claude viết → <b>Andy duyệt README trước khi chạy</b> (chưa duyệt)</td></tr>
+<tr><td class="k">D4</td><td>Dải cáp cho 12 / 25 ảnh pilot thiếu</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td><b>(b)</b> Qwen + SAM 3 cùng phiên bản / cấu hình LVL, kiểm chất lượng dải</td></tr>
+<tr><td class="k">D5</td><td>Trần chi phí API</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>10 USD cho E1 + E3; tính cả lỗi gọi lại</td></tr>
+<tr><td class="k">D6</td><td>Ngưỡng dừng nhánh GPT sau E1</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>R &lt; 0,2 và P &lt; 0,5 (×2, LineVue) — cổng dừng pilot, không phải tiêu chuẩn sản phẩm</td></tr>
+<tr><td class="k">D7</td><td>Cách ghi giờ người</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td><b>(a)</b> script bấm giờ từng ảnh, JSON</td></tr>
+<tr><td class="k">D8</td><td>Nháp E3 có lớp gợi ý GPT M1?</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>Có (GPT M1)</td></tr>
+<tr><td class="k">D9</td><td>Ngưỡng human_added / ảnh, uncertain / ảnh</td><td><span class="tag prop">CẦN SỐ E2</span></td><td>đặt sau E2, trước E3</td></tr>
+<tr><td class="k">D10</td><td>Cỡ E3 + loại 50 ảnh Gold LVL khỏi kho</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>~20 ảnh, ≥ 8 video (thực dụng, không bảo đảm KTC hẹp); loại 50 ảnh Gold LVL</td></tr>
+<tr><td class="k">D11</td><td>Bật / không bật GPT draft</td><td><span class="tag prop">CẦN SỐ E1–E3</span></td><td>—</td></tr>
+<tr><td class="k">D12</td><td>Sửa hồ sơ: EXP-018 REJECTED · sổ tiếp xúc <code>_09</code> / <code>_14</code> · EXP-003 4B INVALID (crash) · audit cũ SUPERSEDED · gỡ Blocked ALN-031</td><td><span class="tag ok">ĐÃ DUYỆT · QĐ 91</span></td><td>giữ lịch sử + provenance; tách khỏi thí nghiệm (ALN-136)</td></tr>
+</table></div>
+
+<h2>8. Mâu thuẫn QĐ 5 vs QĐ 59 / 88 (nguyên văn — Claude không tự giải quyết)</h2>
+<div class="wrap"><table>
+<tr><th>Nguồn</th><th>Văn bản</th></tr>
+<tr><td class="k">QĐ 5</td><td>"giữ khung 3 slide James; <b>zero-shot chạy thật ở cold start</b>; <b>model nền (B2) làm nguồn nháp Stage 0 chỉ khi qua cổng LineVue</b>, có nhánh dự phòng"</td></tr>
+<tr><td class="k">QĐ 59 · F03</td><td>Model nền RF-DETR 7 lớp Hydro, <code>ZERO_SHOT_PRETRAINED</code> — "<b>Được làm nguồn nháp ngay; cổng F26 / F27</b>"</td></tr>
+<tr><td class="k">QĐ 57</td><td>"khách mới không vẽ lại — <b>model Hydro đề xuất</b>, người kiểm / sửa" · "Train model nền Hydro ngay sau bước 3"</td></tr>
+<tr><td class="k">QĐ 88</td><td>"Đi tiếp kế hoạch gốc <b>detector-first</b>: … FID-011 / EXP-004 (model nền RF-DETR 7 lớp Hydro)"</td></tr>
+</table></div>
+<blockquote><b>QĐ 91 (Andy #697): chọn (i) cho phạm vi E1–E3</b> — E3 chỉ GPT draft; RF-DETR chưa vào E3 khi chưa có bằng chứng LineVue hợp lệ; không loại RF-DETR khỏi kiến trúc tổng thể.</blockquote><blockquote>Chỗ vênh (trước QĐ 91): QĐ 5 đòi qua cổng LineVue <b>trước</b>; F03 / QĐ 57 / QĐ 88 cho làm nháp <b>ngay</b>. Bằng chứng duy nhất về model Hydro trên LineVue là âm (LVL-EXP-038: 125 / 137 box ngoài cáp); EXP-018 đã bị bác.</blockquote>
+
+<h2>9. Bảng kết quả (điền sau khi chạy)</h2>
+<div class="wrap"><table>
+<tr><th>Bằng chứng</th><th>Run ID</th><th>Số chính</th><th>KTC 95 %</th><th>n (ảnh / video·cụm / vết)</th><th>Trạng thái</th></tr>
+<tr><td class="k">E1-LV ×1</td><td>—</td><td>P / R / F1 @ IoU 0,5 bỏ lớp</td><td>—</td><td>25 / 15 / 82</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E1-LV ×2</td><td>—</td><td>như trên</td><td>—</td><td>25 / 15 / 82</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E1-HY ×1 (chưa xem / đã xem)</td><td>—</td><td>như trên</td><td>—</td><td>~226 + ảnh sạch / 114 cụm</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E1-HY ×2 (chưa xem / đã xem)</td><td>—</td><td>như trên</td><td>—</td><td>như trên</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E2 T_manual</td><td>—</td><td>phút / ảnh (trung vị, phân bố)</td><td>—</td><td>~10 / ?</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">E3 T_assisted + vận hành</td><td>—</td><td>phút / ảnh · human_added · uncertain · xoá / đổi lớp</td><td>—</td><td>~20 / ?</td><td><span class="tag na">CHƯA CHẠY</span></td></tr>
+<tr><td class="k">F26 R</td><td>—</td><td>R</td><td>—</td><td>—</td><td><span class="tag na">CHƯA TÍNH</span></td></tr>
+</table></div>
+
+<h2>10. Năm việc tiếp theo</h2>
+<div class="wrap"><table>
+<tr><th>#</th><th>Việc</th><th>Ai</th><th>Bắt đầu khi</th><th>Xong khi</th></tr>
+<tr><td class="k">1</td><td><s>Andy quyết D1, D2, D4, D5, D6, D7, D8, D10, D12</s> → <b>XONG: QĐ 91</b></td><td>Andy</td><td>—</td><td><span class="tag ok">XONG</span></td></tr>
+<tr><td class="k">2</td><td>Viết README E1 · tính mức khung Hydro đã xem / chưa xem · chọn + khoá danh sách E2 / E3 · công cụ ghi giờ → Andy duyệt</td><td>Claude → Andy</td><td>sau 1</td><td>README E1 APPROVED · danh sách khoá sha</td></tr>
+<tr><td class="k">3</td><td>Chạy E1 (LineVue trước, Hydro sau) · song song E2</td><td>Claude · Andy</td><td>sau 2</td><td>bảng mục 9 có số E1, E2 + báo cáo + sổ cái</td></tr>
+<tr><td class="k">4</td><td>Nếu E1 không chạm ngưỡng dừng: chốt D9 → pipeline v0 tối thiểu → E3</td><td>Claude → Andy</td><td>E1, E2 xong</td><td>bảng mục 9 có số E3</td></tr>
+<tr><td class="k">5</td><td>Tính F26 → kết luận bật tạm / không bật / chưa đủ</td><td>Claude</td><td>sau 4 (hoặc sau 3 nếu dừng)</td><td>báo cáo + sổ cái, nhãn FACT / INFERENCE</td></tr>
+</table></div>
+<p class="sub" style="margin-top:14px">Ngoài phạm vi: retrain · auto-accept · active learning · model nền Hydro (trừ khi D1 khác) · nghiệm thu <code>_09</code> · EXP mới ngoài E1–E3. Nguồn chi tiết: <code>docs/records/Andy_Note/ke_hoach_E1_E3.md</code>.</p>
+</main>
+</body>
+</html>

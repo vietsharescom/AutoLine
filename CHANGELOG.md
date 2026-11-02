@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-02 phiên 14
+- Kiểm toán theo đề bài gốc (audit → audit_v2 → audit_v3) · EXP-018 bị bác · **QĐ 91** kế hoạch E1–E3 (backlog ALN-132…137, pipeline.html) · ALN-RPT-012 kim chỉ nam DRAFT · bảng kết quả 3 dự án v1.0 · gộp khoá `ghi_chu` trùng (ALN-036, ALN-051).
+
 ## 2026-11-02 phiên 12
 - QĐ 85–90 · bước 2 XONG (FID-007 v2.0 DONE) · CONS-035→036 · CONS-037→038 · RPT-010 v1.0 · RPT-011 · EXP-018 v0.1 + s1_stage0.py (dataset v2) · gỡ ràng buộc (QĐ 89) · CLAUDE.md 2 ĐIỀU + 5 ĐIỀU.
 
