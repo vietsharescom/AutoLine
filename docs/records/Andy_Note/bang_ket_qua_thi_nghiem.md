@@ -19,14 +19,21 @@
 
 ## I.1 Dữ liệu đã dùng
 
+> ⚠️ **MỌI SỐ LINEVUE CỦA LVL (GT1 / GT2 / GT3 / VALID / train_fit) ĐO TRÊN NHÃN ANDY TỰ DỰNG, TỰ VẼ BOX THEO CHUẨN ANDY (ontology v1.5).**
+> - Bộ lớp gồm cả **mold, deposit (nghĩa Andy), discoloration, shadow, other** — không phải 7 lớp chuyên gia Hydro.
+> - QĐ 10 (Andy): "linevue làm bị sai do tính mold và shadow" → nhãn v1.5 **sai chuẩn**, không dùng làm bằng chứng chất lượng model.
+> - Mold + deposit chiếm 31 % vết train, 41 % VALID, 50 % GT3, nhưng chỉ 3,5 % ở bộ vẽ mù I-gold (LVL-RPT-035). Ngành không coi rêu / mốc / bóng là hư hại.
+> - Số LineVue ở bảng dưới chỉ là **tham chiếu thứ tự giữa các nguồn trên cùng thước**, không phải độ chính xác thật.
+> - Chỉ **pilot T11 (AutoLine, 25 ảnh)** được vẽ theo **luật 7 lớp Hydro**, nhưng người vẽ vẫn là Andy, không phải chuyên gia.
+
 | Bộ | Loại ảnh | Số lượng | Nhãn | Ai gán | Dùng ở |
 |---|---|---|---|---|---|
 | **Hydro CableInspect-AD** | Video trong phòng thí nghiệm, nền xanh, cáp ngang, 3 cáp, 1920 × 1080 | **4.798 khung · 3.864 box · 193 lỗi vật lý · 7 lớp + mức** | Box xoay + 644–~900 mask | **Chuyên gia Hydro-Québec** | CAL: train 2.514 khung / 2.418 box · val 579 / 441 / 29 lỗi · test 790 / 769 · LVL: TRAIN v3 3.296 khung · gold v1 289 khung / 494 nhãn · ALN: 5-fold 114 cụm |
 | **LineVue (Kinectrics)** | Video robot ngoài trời, cáp dọc, ≥ 3 loại dây, vết nhỏ (cạnh ngắn trung vị 22–44 px) | **2.241 ảnh / 18 nguồn video** (sạch 2.230) | Chỉ thư mục `good` / `anomaly` — **không khớp vết bề mặt** (90 % ảnh "good" có vết) | Khách | — |
-| LineVue — **GT1 / GT2** gold_dev | như trên | 50 ảnh · 188 / 247 vết | Box (lớp v1.5, có mold / other) | Andy, **dựng từ đề xuất máy** | LVL — **thước lạc quan** |
-| LineVue — **GT3** | như trên | 24 ảnh · 254 vết | Box v1.5 | **Andy vẽ mù** | LVL — **thước độc lập duy nhất** |
-| LineVue — VALID / train_fit | như trên | VALID 15 ảnh / 172 vết · train 45–85 ảnh / 266–566 vết | Box v1.5 (mold 22 %) | Andy | LVL-EXP-056 |
-| LineVue — **pilot T11** | như trên, 15 video, không `_09` / `_14` | **25 ảnh · 82 box + 8 bất định** | Box 7 lớp Hydro | Andy vẽ mù, khoá sha | ALN — thước E1 |
+| LineVue — **GT1 / GT2** gold_dev (LVL) | như trên | 50 ảnh · GT1 188 vết (crushed 73 · long scratch 56 · spaced 36 · deposit 12 · other 8 · welded 3) · GT2 = GT1 + 59 vết (44 là chấm rất nhỏ) | Box = khung bao mask SAM 3 | **Andy tự dựng, tự chấm, theo chuẩn Andy** (không phải chuẩn Hydro); **dựng từ đề xuất máy** (126 / 188 vết từ bản đồ bất thường, 60 có GPT, Andy tự vẽ 2) | LVL — **thước lạc quan, không phải gold chuyên gia** |
+| LineVue — **GT3** (LVL) | như trên | 24 ảnh · 262 box = 254 vết + 7 shadow + 1 unsure; **mold 82** · discoloration 4 · crushed / long scratch / deposit … | Box, ontology **v1.5 của Andy** | **Andy vẽ mù, theo chuẩn Andy**; có lớp **mold, deposit, discoloration, shadow** | LVL — thước độc lập duy nhất **về cách lấy mẫu**, nhưng **sai chuẩn lớp** (QĐ 10) |
+| LineVue — VALID / train_fit (LVL) | như trên | VALID 15 ảnh / 172 vết · train 45 → 85 ảnh / 266 → 566 vết (crushed 224 · long scratch 126 · **mold 123** · deposit 50 · welded 21 · **discoloration 13** · other 9) | Box, ontology **v1.5 của Andy** | **Andy tự vẽ theo chuẩn Andy** | LVL-EXP-051 / 056 — train + chấm RF-DETR LineVue |
+| LineVue — **pilot T11** (ALN) | như trên, 15 video, không `_09` / `_14` | **25 ảnh · 82 box + 8 bất định** (long scratch 39 · crushed 33 · deposit 9 · welded 1) | Box **7 lớp Hydro** (FID-007), **không mold** (chấm đen không vẽ, QĐ 83) | **Andy vẽ mù theo luật vẽ chuẩn Hydro**, khoá sha — **vẫn là người không chuyên** (QĐ 62) | ALN — thước E1 (nhãn vận hành) |
 | `_09` / `_14` | như trên | 194 / 226 ảnh | — | — | Niêm phong (độc lập một phần) |
 | Ngoài: transmission-line · Wire Rope · RF100 · ARAZ | ảnh cáp khác | 1.185 · 16.524 (46 % trùng) · … | Box | bên thứ ba | CAL pretrain (+1,54, không đạt) |
 
@@ -35,7 +42,7 @@
 | Model | Kiểu | Bộ dữ liệu · số lượng | Kết quả tốt nhất | Mức tin | Đánh giá · nhận xét |
 |---|---|---|---|---|---|
 | **GPT-6 Astra** (API) | zero-shot | Hydro val **579 khung / 441 box** | **F1 72,1 @ IoU 0,3** · 57,3 @ 0,5 · AUROC ảnh 0,922 | **Mạnh** (đủ val, 1 lượt) | Zero-shot tốt nhất từng đo trên Hydro; **= RF-DETR train 44 box / lớp** |
-| **GPT-6.1 Sol** (API, AutoLine đang dùng) | zero-shot | Hydro 234 khung · H20 20 khung · LineVue GT1 50 ảnh · **GT3 24 ảnh** · Hydro 236 đơn vị (gọi tên) · LineVue 82 box (gọi tên) | tìm: 77,7 (Astra 81,7 cùng khung) · H20 0,69 · GT1 **0,44** (lạc quan) · **GT3 ghép tâm R 0,16 · P 0,80** · gọi tên Hydro **0,579** · gọi tên LineVue trùng Andy 54 %, crushed 0 / 33 · polygon mask 0,346 | Vừa | **Precision cao, recall thấp** ("trần mềm" ~2 box / ảnh, 8–9 / 24 ảnh trả 0 box). Nguồn nháp zero-shot tốt nhất cả hai miền nhưng **thiếu vết**. Gọi tên chỉ là gợi ý |
+| **GPT-6.1 Sol** (API, AutoLine đang dùng) | zero-shot | Hydro 234 khung · H20 20 khung · LineVue GT1 50 ảnh / **GT3 24 ảnh (nhãn chuẩn Andy, có mold)** · Hydro 236 đơn vị (gọi tên) · LineVue 82 box T11 (gọi tên, luật Hydro) | tìm: 77,7 (Astra 81,7 cùng khung) · H20 0,69 · GT1 **0,44** (lạc quan) · **GT3 ghép tâm R 0,16 · P 0,80** · gọi tên Hydro **0,579** · gọi tên LineVue trùng Andy 54 %, crushed 0 / 33 · polygon mask 0,346 | Vừa | **Precision cao, recall thấp** ("trần mềm" ~2 box / ảnh, 8–9 / 24 ảnh trả 0 box). Nguồn nháp zero-shot tốt nhất cả hai miền nhưng **thiếu vết**. Gọi tên chỉ là gợi ý |
 | GPT-5.6 Sol · **GPT-4o** | zero-shot | Hydro 194 / 579 khung | 71,2 · **7,0** | Vừa | 4o không dùng được |
 | **Qwen3-VL 2B / 4B** (local) | zero-shot | Hydro gold 289 khung · LineVue 296 / 50 / 24 ảnh | Hydro không lớp F1 **0,49** (2B điểm), theo lớp 0,30–0,33 · LineVue **0,07–0,19** · cấp ảnh gần đoán mò · xếp hạng +0,041 AUROC · 2,0–2,6 s / ảnh | **Mạnh** (nhiều EXP cùng chiều) | **Loại khỏi vai trò tìm vết.** Có thể làm bước xác minh nhẹ, lợi nhỏ |
 | Qwen2.5-VL-3B · InternVL3-2B · LLaVA / Phi-4 / MiniCPM / Molmo | zero-shot | Hydro 579 | 22,4 · 3,1 · không chạy được (6 GB) | Vừa | **Loại** |
@@ -48,7 +55,7 @@
 | RF-DETR Small **7 lớp** | fine-tune | Hydro (CAL 579 val · LVL gold 289) | CAL tìm 78,5 / đúng lớp **69,0** · LVL **0,641–0,655 có lớp @ 0,3** · bent 0,00 · long scratch 0,18 | **Mạnh** | Lớp yếu: crushed, broken, bent, long scratch |
 | RF-DETR Small, **ít nhãn** | fine-tune | Hydro 44 box / lớp (~311 box) | **72,1** (= GPT-6 zero-shot), 3 seed | **Mạnh** | Với ~13 % số nhãn giữ ~89 % F1 |
 | RF-DETR học **Hydro → dùng thẳng LineVue** | fine-tune khác miền | LineVue 50 ảnh | **125 / 137 box ngoài cáp → 0 giữ** | Vừa | **Thất bại**; bản có chuẩn hoá chưa ai đo |
-| RF-DETR học **trên nhãn LineVue** | fine-tune | 41 ảnh / 130 box · 85 ảnh / 566 vết (v1.5) | 41 ảnh F1 0,03 · 85 ảnh: VALID R 0,52 (luật chạm) / **0,12–0,32 @ IoU 0,3** · GT3 R 0,45–0,52 (chạm) · ~4,5 s / ảnh, 1,3 GB | Vừa (nhãn v1.5, nhiễm `_09`) | Tăng theo số nhãn; **chưa đủ nhãn đúng chuẩn**; box mảnh khó khớp IoU |
+| RF-DETR học **trên nhãn LineVue** | fine-tune | 41 ảnh / 130 box · 85 ảnh / 566 vết — **nhãn Andy chuẩn Andy v1.5, có mold 123 / discoloration 13** | 41 ảnh F1 0,03 · 85 ảnh: VALID R 0,52 (luật chạm) / **0,12–0,32 @ IoU 0,3** · GT3 R 0,45–0,52 (chạm) · ~4,5 s / ảnh, 1,3 GB | Vừa (nhãn v1.5, nhiễm `_09`) | Tăng theo số nhãn; **chưa đủ nhãn đúng chuẩn**; box mảnh khó khớp IoU |
 | **YOLO11n** | fine-tune | Hydro 579 | 77,6 · 44 / lớp 64,4 | **Mạnh** | Thua RF-DETR ~5 điểm → không chọn |
 | **Mask2Former** Swin-T | fine-tune (COCO) | Hydro 433 khung mask → 101 mask val | mask-level F1 **84,7** · IoU đầu–cuối 0,54 · lỗi dài 0,50 · gọi lớp macro **72,5** (RF-DETR 62,8) · làm detector box 65,9 | Vừa–Mạnh | **Mask tốt nhất**; gọi lớp bù RF-DETR; licence checkpoint cần kiểm |
 | RF-DETR-Seg | fine-tune | Hydro | F1 74,2 · mask lỗi dài 0,29 | Vừa | Kém Mask2Former |
@@ -61,7 +68,7 @@
 
 | Khâu | Hydro (nhãn chuyên gia) | LineVue (nhãn Andy) | Khoảng trống |
 |---|---|---|---|
-| **A — tìm vùng, 0 nhãn** | **GPT-6 Astra 72,1** · Qwen 0,30–0,49 · PatchCore AP 0,23 | **GPT P 0,80 / R 0,16 trên GT3** · các nguồn GT3 R 21–28 % · Qwen 0,07 | **Recall thấp trên LineVue** — E1 đo lại GPT ×1 / ×2 trên 25 ảnh pilot |
+| **A — tìm vùng, 0 nhãn** | **GPT-6 Astra 72,1** · Qwen 0,30–0,49 · PatchCore AP 0,23 | *(thước = nhãn chuẩn Andy, có mold)* **GPT P 0,80 / R 0,16 trên GT3** · các nguồn GT3 R 21–28 % · Qwen 0,07 | **Recall thấp trên LineVue** — E1 đo lại GPT ×1 / ×2 trên 25 ảnh pilot |
 | **A — tìm vùng, có nhãn** | RF-DETR **83,05** (đủ) / 72,1 (44 / lớp) | RF-DETR 85 ảnh v1.5: R 0,12–0,32 @ 0,3 | Nhãn LineVue đúng chuẩn Hydro chưa có |
 | **B — gọi tên lớp** | DINOv2-kNN 0,70 (2.452 vùng) · RF-DETR 7 lớp 69,0 · Mask2Former macro 72,5 · GPT 0,579 | GPT trùng Andy 54 % · DINOv2 ảnh mẫu 0,427 | Cặp crushed / broken / welded / long scratch khó ở **mọi** model |
 | **G — mask / OBB** | Mask2Former 0,54 · SAM từ box ≤ 0,60 · GPT polygon 0,37 | **Chưa có thước độc lập** | Thước mask / OBB (FID-000 v0.7) |
@@ -95,7 +102,8 @@
 ## ⚠️ ĐỌC TRƯỚC: các số KHÔNG so trực tiếp được với nhau
 1. **Thước khác nhau:**
    - **Hydro:** nhãn chuyên gia (gold hydro_sim 289 khung, hoặc H-gold AutoLine).
-   - **LineVue:** nhãn Andy — tức nhãn vận hành, không phải chuyên gia. Có nhiều bản: GT2 / gold_dev 50 ảnh, GT3 24 ảnh, VALID 15 ảnh. Mỗi bản vẽ theo chuẩn khác nhau, có bản còn lẫn mold / other.
+   - **LineVue (LVL):** **Andy tự dựng gold, tự vẽ box, tự chấm theo chuẩn Andy (ontology v1.5)**, gồm mold, deposit, discoloration, shadow, other. Đây là nhãn sai chuẩn (QĐ 10), không phải chuyên gia. Có nhiều bản: GT1 / GT2 (50 ảnh, dựng từ đề xuất máy), GT3 (24 ảnh vẽ mù), VALID (15 ảnh).
+   - **LineVue (AutoLine T11):** Andy vẽ theo luật 7 lớp Hydro, không mold — vẫn là người không chuyên.
 2. **Luật ghép khác nhau:** IoU 0,5 · IoU 0,3 · ghép tâm 1–1 · ghép tâm "chạm" một–nhiều · cấp ảnh (AUROC). Cùng một bộ dự đoán, đổi luật ghép thì số đổi rất mạnh. Ví dụ LVL-EXP-048: Qwen 0,194 → 0,419 chỉ vì đổi cách đếm.
 3. **Có lớp hay không lớp:** "F1 có lớp" (phải đúng cả lớp) thấp hơn "F1 không lớp" (chỉ đúng vị trí).
 4. **Train hay zero-shot:** RF-DETR luôn là **model có train**. GPT / Qwen / AnomalyCLIP là **zero-shot**. DINOv2 + kNN / PatchCore cần **ảnh mẫu / ảnh tốt** làm bộ nhớ.

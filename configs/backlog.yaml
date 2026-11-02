@@ -174,6 +174,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-132
   - ALN-136
   - ALN-137
+  - ALN-138
   - ALN-050
   - ALN-057
   - ALN-058
@@ -1271,6 +1272,16 @@ items:
   dod: 'mỗi D có lời Andy ghi vào docs/records/source/ (QĐ mới) hoặc ghi rõ "chưa quyết"'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §2 · Andy_Note/gpt_audit.md dòng 1325–1465 (ALN-NEXT-EXECUTION-001) · Andy_Note/audit_v3_consolidated.md §8–§9'
   ghi_chu: 'PHIÊN 14 (Andy #695). D1 trích nguyên văn ở ke_hoach_E1_E3.md §2.1 — Claude KHÔNG tự giải quyết (directive §2 luật 2). D9 (ngưỡng human_added / uncertain) chờ số E2; D11 (bật / không bật GPT draft) chờ số E1–E3. Mọi ngưỡng Claude đề xuất ghi PROPOSED'
+- key: ALN-138
+  loai: Task
+  cha: ALN-001
+  ten: 'Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hydro) + 4 đề xuất #707 → hỏi AI tư vấn dùng lưu đồ nào, dữ liệu nào cho cold start / Stage 1 / Stage 2 / đánh giá'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude → Andy gửi
+  dod: 'docs/records/consultations/ALN-CONS-0nn_…_CONSULTATION_REQUEST_….md tự đủ (phụ lục bảng dữ liệu + bảng kết quả rút gọn + câu hỏi) — Andy duyệt gửi'
+  tai_lieu: 'Andy #709 (phiên 14) · Andy_Note/bang_ket_qua_thi_nghiem.md v1.0 · ALN-RPT-012 · QĐ 91'
+  ghi_chu: 'Andy: "phiên mới viết". Không đổi QĐ 91; kết quả tư vấn chỉ thành quyết định khi Andy duyệt'
 - key: ALN-137
   loai: Task
   cha: ALN-001
