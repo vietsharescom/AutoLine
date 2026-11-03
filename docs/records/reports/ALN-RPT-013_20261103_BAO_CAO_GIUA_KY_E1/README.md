@@ -1,8 +1,109 @@
 # ALN-RPT-013 — Báo cáo giữa kỳ E1 (bước 6): GPT tìm vùng lỗi trên dải cáp — kết quả LineVue, sai sót CA-024, nhận định, đề xuất
-ID: ALN-RPT-013 | Version: v0.4 | Status: DRAFT | Date: 2026-11-03
+ID: ALN-RPT-013 | Version: v1.4 | Status: DONE | Date: 2026-11-03
 Truy vết: SRS-CS-004, SRS-CS-006 · [ALN-EXP-019](../../../../experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md) v1.1 · QĐ 94 / 95 / 96 / 97 · [CONS-042](../../consultations/ALN-CONS-042_20261102_CONSULTATION_REPORT_TONG_HOP_E1_GPT_TIM_VUNG.md) · CA-024 · ALN-132 · bước 6 pipeline (slide 1 ô 3 "VLM finds items")
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
-Yêu cầu: Andy #779 "viết báo cáo đến thời điểm này có biểu đồ hình ảnh và nhận định đề xuất" · #787 "tổng hợp các tư vấn và nhận xét viết báo cáo có đính kèm kết quả và nhận định tiếp theo"
+Yêu cầu: Andy #779 "viết báo cáo đến thời điểm này có biểu đồ hình ảnh và nhận định đề xuất" · #787 "tổng hợp các tư vấn và nhận xét viết báo cáo có đính kèm kết quả và nhận định tiếp theo" · #794 rà soát GPT / Qwen / prompt · #799 "viết báo cáo cập nhật hình ảnh và bài học vào"
+
+## ★ 6 ĐIỂM NHẤN MẠNH (Andy #803 · #804 "có hình ảnh và link trace", v1.2)
+> 🔒 = số / hình LineVue của LVL đo trên nhãn Andy v1.5 — **KHOÁ QĐ 92**: trích **theo yêu cầu Andy #803 / #804 làm bối cảnh lịch sử**, không làm thước, không làm căn cứ chọn model. Còn lại = Hydro (nhãn chuyên gia) hoặc AutoLine pilot T11 (luật 7 lớp Hydro). Mọi hình chép nguyên từ thí nghiệm gốc (tên tệp `nguon_<mã>_…`); số chấm lại hôm nay (0 USD) ghi **[mới]**.
+
+### 1. GPT trên Hydro — khó khăn với spaced strand
+| Lần chạy | Prompt / đầu vào | spaced strand (R) | Lớp khác (R @ 0,5) | Trace |
+|---|---|---|---|---|
+| CAL-EXP-051 GPT-6 Astra · G-579 | P1 "defect" (**nêu tên 7 lớp**) · ảnh nguyên | **20 / 131 = 0,15** @ 0,5 · 0,33 @ 0,3 [mới] | welded 0,98 · deposit 0,80 · long scratch 0,76 · crushed 0,63 · broken 0,18 [mới] | [LVL-EXP-001 README](../../../../../LineVue_Label/experiments/LVL-EXP-001_20261011_QWEN_ZEROSHOT_HYDRO579/README.md) · [ra_soat/g579_theo_lop.py](ra_soat/g579_theo_lop.py) |
+| LVL-EXP-037 GPT-6.1 Sol · H20 | P2 mở · ảnh nguyên | **0 / 4** (IoU tốt nhất 0–0,03) [mới] | F1 0,69 (P 0,92 · R 0,55) @ 0,3 | [LVL-EXP-037 README §4.2](../../../../../LineVue_Label/experiments/LVL-EXP-037_20261019_GPT_LINEVUE_50_ANH/README.md) · [ra_soat/h20_theo_lop.py](ra_soat/h20_theo_lop.py) |
+| ALN-EXP-019 E1-HY · 226 khung | P3 v2.2 · dải ×1 | **7 / 122 = 0,06** | welded 28 / 33 · deposit 34 / 57 | [EXP-019 §4.2](../../../../experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md) |
+| Cùng 31 khung G-579 ∩ E1 | P1 vs P3 | **1 / 15 vs 0 / 15** [mới] | R tổng 0,43 vs 0,36 | [Phụ lục A §1.2](PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md) · [ra_soat/cung_khung.py](ra_soat/cung_khung.py) |
+| Đối chứng: Qwen 2B / 4B · gold v1 | 1 lớp / lượt | F1 0,02 | — | [LVL-RPT-011 v0.9 docx](../../../../../LineVue_Label/docs/records/reports/LVL-RPT-011_20261014_TONG_HOP_THU_NGHIEM_HYDRO/LVL-RPT-011_TONG_HOP_THU_NGHIEM_HYDRO_v0.9.docx) · [LVL-EXP-002](../../../../../LineVue_Label/experiments/LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/README.md) |
+| Đối chứng: SAM 3 từ **box chuyên gia** | — | mask IoU **0,28** (thấp nhất 7 lớp) | welded 0,70 | [LVL-EXP-003](../../../../../LineVue_Label/experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/README.md) |
+
+**Lý do (V1):** box chuyên gia spaced chỉ khoanh **đoạn nặng nhất** của khe (box phủ mask trung vị 73 % — LVL-EXP-037 §2b); khe giữa sợi giống "khe bình thường" → VLM không thấy dù có tên lớp, có định nghĩa. Model train thì học được (RF-DETR 0,63 @ 0,5 — mục 5).
+
+![H20 — 4 khung có spaced strand: xanh lá đậm = box chuyên gia spaced, đỏ = GPT (không khoanh)](figs/h20_spaced_4_khung.jpg)
+![LVL-EXP-037 Hình 5 — H20: hàng 2 = spaced strand bị sót ở cả 3 cách hỏi (A mở · J 1 lớp / lượt · Jd + định nghĩa)](figs/nguon_lvl037_h20_examples.jpg)
+![E1-HY — R theo lớp: spaced strand 7 / 122](figs/hy_chan_doan.png)
+![LVL-EXP-003 — SAM 3 từ box chuyên gia: spaced strand thấp nhất](figs/nguon_lvl003_sam3_tier_a.png)
+
+### 2. GPT trên LineVue — khó khăn với prompt và xước nhỏ, dài mảnh (elongated)
+| Prompt (nguyên văn: [Phụ lục B](PHU_LUC_B_NGUYEN_VAN_PROMPT.md)) | P | R | long scratch | vết < 20 px | R ghép tâm | box / ảnh |
+|---|---|---|---|---|---|---|
+| P3 v2.2 — cấm "small or thin scratches" | 0,42 | **0,10** | 3 / 39 | 0 / 18 | 0,18 | 0,8 |
+| P2 mở EXP-037 — không câu cấm | 0,32 | 0,15 | 6 / 39 | 0 / 18 | 0,26 | 1,6 |
+| P4 v2.3 — dặn "scratches along a strand, even when narrow" | 0,20 | **0,26** | 13 / 39 | 4 / 18 | 0,54 | 4,3 |
+Pilot T11, 25 ảnh / 82 vết b3, dải ×1, IoU 0,5. Trace: [EXP-019 §4.1 / §4.3 / §4.4](../../../../experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md) · `ket_qua_lv*.json` · từng box `runs/ALN-EXP-019/tung_box_lv.csv` (§4b).
+
+**Lý do (V1):** vết LineVue nhỏ (long scratch cạnh ngắn trung vị 23,5 px vs Hydro 55 px — §3b); câu cấm chặn đúng lớp chính; bỏ cấm chưa đủ, phải dặn rõ mới bắt vết nhỏ, đổi lại box sai tăng 3–4 lần; box thẳng trục không khít vết xiên mảnh (R tâm 0,54 ≫ R IoU 0,26).
+
+![3 prompt cùng 25 ảnh — tổng · theo lớp · theo cỡ vết](figs/lv_3_prompt.png)
+![E1-LV v2.2 — 25 ảnh ×1: đỏ = GPT, xanh / trắng = Andy](figs/lv_25_anh_x1.png)
+
+### 3. GPT trên ảnh cắt cáp — không vượt ~44 %
+| Lần chạy | Thước | Kết quả | Trace |
+|---|---|---|---|
+| 🔒 LVL-EXP-038 S2 GPT cắt cáp ×2 (prompt P2) | Gold LineVue v1 LVL, 50 ảnh / 188 vết, IoU ≥ 0,3 (KHOÁ QĐ 92) | **F1 0,44 · P 0,77 · R 0,31**; nguyên khung F1 0,26; Qwen 4B 0,07 | [LVL-EXP-038 README §0 / §4](../../../../../LineVue_Label/experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/README.md) |
+| Giới hạn của số trên | thước dựng **một phần từ chính đề xuất GPT** (60 / 188 vết có GPT) → lạc quan | — | LVL-RPT-024 / 026 (bảng kết quả L7) |
+| AutoLine pilot T11 (không khoá) | 82 vết Andy chuẩn Hydro, IoU 0,5 | R tối đa **0,26** (v2.3) ở mọi prompt | mục 2 |
+
+![🔒 LVL-EXP-038 — mức vết theo nguồn: GPT cắt cáp ×2 F1 0,44 (KHOÁ QĐ 92, thước nhãn v1.5)](figs/nguon_lvl038_defect_level_by_source_KHOA_QD92.png)
+
+### 4. GPT trích thuộc tính dùng cho annotation — FAIL
+| Cách | Mô tả | Top-1 macro 7 lớp (Hydro, 236 đơn vị) | Trace |
+|---|---|---|---|
+| **M2** | GPT trả 12 thuộc tính (không tên lớp) → luật G5 suy lớp | **0,252 → FAIL** | [ALN-EXP-017 README](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) |
+| **M1** | GPT chọn thẳng 1 trong 7 lớp + `uncertain` | **0,579** · Δ M2 − M1 = −0,327 [−0,394; −0,260] | như trên · `runs/ALN-EXP-017/chinh/ket_qua.json` |
+| M1 trên LineVue T11 | gọi tên trên 82 box Andy | trùng Andy 44 / 82 · **crushed 0 / 33** (→ long scratch) | [ALN-RPT-010](../ALN-RPT-010_20261102_BIEN_BAN_PILOT_T11_LINEVUE/README.md) |
+→ quy trình **thuộc tính → luật không dùng được**; M1 chỉ là **gợi ý**, người chốt. 1.416 lượt, 8,07 USD.
+
+![ALN-EXP-017 — M1 (xanh) vs M2 thuộc tính (cam) theo lớp](figs/nguon_aln017_n1_theo_lop.png)
+
+### 5. RF-DETR đã thử sau GPT để bù xước / vết dài mảnh
+| Lần chạy | Dữ liệu / thước | Kết quả | Trace |
+|---|---|---|---|
+| 🔒 LVL-EXP-056 RF-DETR Small R1-tile (ô dải cáp) | train 85 ảnh LineVue / 566 vết **nhãn v1.5** · VALID 15 ảnh / 172 vết, luật chạm K 10 (KHOÁ QĐ 92) | **R 0,52 · P 0,59** (nguồn cũ có GPT — N3: 0,29 / 0,48); bỏ mold → R 0,62; **IoU ≥ 0,3: R 0,31**; long scratch R1-tile 0,78 · crushed 0,53 | [LVL-RPT-033 §0 / §A](../../../../../LineVue_Label/docs/records/reports/LVL-RPT-033_20261027_BAO_CAO_CAI_TIEN_SAU_EXP056/README.md) · [LVL-EXP-056](../../../../../LineVue_Label/experiments/LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/README.md) |
+| Mục tiêu đặt ra | QĐ 143 (LVL) | **R 0,55 / F1 0,60** — chưa đạt | LVL-RPT-033 Q8 |
+| Hydro (không khoá) · G-579 IoU 0,5 | RF-DETR 7 lớp train đủ vs GPT-6 Astra | R **0,67 vs 0,54** · spaced **0,63 vs 0,15** · crushed 0,71 vs 0,63 · long scratch 0,56 vs 0,76 [mới] | [Phụ lục A §1.4](PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md) · [ra_soat/g579_theo_lop.py](ra_soat/g579_theo_lop.py) |
+| **Model nền Hydro đã train (không khoá — nhãn Hydro)** · LVL-EXP-010 (13–14/10) | RF-DETR Small 7 lớp, khởi tạo COCO · train Hydro TRAIN v3 3.296 khung (2.162 train + train-val) · 15 epoch · 3 seed (2,6–3,0 giờ / seed) → gold LVL 289 khung, F1 @ IoU 0,3 | **có lớp 0,641–0,655** (P 0,73–0,81 · R 0,54–0,57) · không lớp 0,70 · welded 0,89 · **spaced 0,83** · broken 0,75 · deposit 0,62 · crushed 0,55 · **long scratch 0,18** · bent 0,00 | [LVL-EXP-010 README](../../../../../LineVue_Label/experiments/LVL-EXP-010_20261013_STAGE2_TRAIN_AUTOLABEL_RECIPE/README.md) · [báo cáo v1.2](../../../../../LineVue_Label/experiments/LVL-EXP-010_20261013_STAGE2_TRAIN_AUTOLABEL_RECIPE/report_v1.2.docx) · [eval_full.json](../../../../../LineVue_Label/experiments/LVL-EXP-010_20261013_STAGE2_TRAIN_AUTOLABEL_RECIPE/results/eval_full.json) · checkpoint `D:\LineVue_Label\runs\LVL-EXP-010\full\box_s0–s2\checkpoint_best_total.pth` (127 MB / seed) · [bảng kết quả H11 / A16 / T3](../../BO_CHOT/bang_ket_qua_thi_nghiem.md) |
+| Model nền Hydro **dùng thẳng** trên LineVue · LVL-EXP-038 S6 (19/10) | 50 ảnh LineVue, **đếm hình học** box ngoài dải cáp (không dùng nhãn Andy) | **125 / 137 box ngoài cáp → 0 giữ** — thất bại khi chưa cắt dải / chuẩn hoá cỡ sợi | [bảng kết quả I.2 / L7](../../BO_CHOT/bang_ket_qua_thi_nghiem.md) |
+| **Có chuẩn hoá** · [ALN-EXP-020](../../../../experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/README.md) Gate 3 (QĐ 101, 03/11) | checkpoint `box_s0` trên 25 ảnh pilot, thước + hàm chấm E1: R0 khung nguyên · R1 dải xoay 90° · R2 xoay + ×0,5 | R0 20 / 20 box ngoài dải · R1 R tâm 0,09 · **R2 R tâm 0,07** (P 0,05) vs GPT v2.2 0,18 — **KHÔNG TÍN HIỆU**: model khoanh cả dải (deposit / spaced), chỉ welded P09 trúng | [EXP-020 §4–§5](../../../../experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/README.md) · [hình](../../../../experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/figs/g3_6_anh_r2.jpg) |
+Checkpoint LVL (baseline_a) train trên nhãn v1.5 **cấm dùng** (QĐ 92) → muốn có RF-DETR LineVue phải train lại trên nhãn chuẩn Hydro (Stage 1 → 2). **Checkpoint Hydro LVL-EXP-010 KHÔNG thuộc khoá** (chỉ nhãn Hydro chuyên gia; `configs/cam_dung.yaml` chỉ khoá baseline_a) → **ứng viên Gate 3** (ALN-139, CONS-040 X3): chạy `box_s0` trên 25 ảnh pilot **có cắt dải + chuẩn hoá cỡ sợi** (QĐ 14 — chưa ai đo bản này), so GPT cùng ảnh, chỉ mô tả. Giới hạn: train trên phép chia LVL → **không chấm được trên gold Hydro 5-fold của AutoLine**; long scratch (lớp chính LineVue) chỉ 0,18 trong miền Hydro. Không cần train lại 4,6 giờ (Andy #820–#821).
+
+![LVL-EXP-010 Hình 1 — RF-DETR Hydro 7 lớp theo lớp trên gold LVL 289 khung (xanh = train, xám = zero-shot Stage 1); spaced 0,83 · long scratch 0,18 — nhãn Hydro, không khoá](figs/nguon_lvl010_rfdetr_hydro_theo_lop.png)
+
+![🔒 LVL-EXP-056 Hình 2 — recall theo lớp RF-DETR (KHOÁ QĐ 92, nhãn v1.5 có mold)](figs/nguon_lvl056_fig2_recall_theo_lop_KHOA_QD92.png)
+![🔒 LVL-EXP-056 Hình 1c — luật chạm vs IoU: cùng nháp, số đổi rất mạnh theo luật ghép (KHOÁ QĐ 92)](figs/nguon_lvl056_fig1c_cham_vs_iou_KHOA_QD92.png)
+
+### 6. Khoảng cách chuẩn Hydro ↔ LineVue
+| Khác biệt | Hydro | LineVue | Trace |
+|---|---|---|---|
+| spaced strand | 31 % vết (122 / 389 E1) | pilot T11: **0 vết** | EXP-019 §3.2 / §4.2 |
+| xước nhỏ (long scratch, cạnh ngắn trung vị) | 55 px | **23,5 px** | §3b (kiểm log phiên 16) |
+| đường kính sợi | ~31–37 px | ~56–74 px (mẫu nhỏ, V3) | [ALN-EXP-000](../../../../experiments/ALN-EXP-000_20261029_EDA_0/README.md) · [ALN-EXP-016](../../../../experiments/ALN-EXP-016_20261101_HYDRO_DATA_CHUAN_LOP/README.md) |
+| đốm đen / chấm nhỏ | **không vẽ** (chuẩn Hydro; QĐ 83, CONS-040 X1) | rất nhiều | QĐ 83 · CONS-040 |
+| loại dây | 1 kiểu, phòng thí nghiệm nền xanh | 3–5 kiểu (sợi tròn nhỏ, cáp to nhiều sợi, sợi dẹt), ngoài trời | QĐ 96 bối cảnh |
+→ **hạn chế bằng train** trên nhãn LineVue đã duyệt (6a).
+
+![ALN-EXP-000 — cỡ sợi: Hydro ~31–37 px vs LineVue ~56–74 px](figs/nguon_aln000_co_soi.png)
+
+**6a — Đề xuất Andy: train spaced strand, xước nhỏ, đốm đen** trên nhãn LineVue đã duyệt (Stage 1 → 2, đúng bộ FINAL). ⚠️ **Cần QĐ trước khi làm:** "đốm đen" hiện **không vẽ** theo chuẩn Hydro (QĐ 83, CONS-040 X1) — muốn train phải quyết (i) thêm lớp / thuộc tính riêng cho đốm đen hay (ii) giữ chuẩn Hydro và để đốm đen là vùng âm. Spaced strand chưa có mẫu LineVue (pilot 0 vết) → cần lô có spaced trước khi train.
+**6b —** *(Andy chưa ghi — chờ bổ sung)*
+
+## KHÉP BƯỚC 6 — VLM tìm vết = E1 (v1.0, QĐ 99, Andy #800–#801)
+**Bước 6 đóng.** Các mục bên dưới (§0–§7d) giữ làm hồ sơ diễn biến; phần này là kết luận cuối.
+
+| Câu hỏi bước 6 (slide 1 ô 3 "VLM finds items") | Trả lời cuối | Căn cứ |
+|---|---|---|
+| GPT zero-shot có tự tìm vùng lỗi đủ làm nháp trên LineVue không? | **Chỉ một phần** — bắt vết **to, rõ** (welded, deposit, vết > 40 px); gần như không bắt vết < 20 px, crushed nhỏ. Lượt chính v2.2 ×1 **P 0,42 · R 0,10** (D6 INCONCLUSIVE) · ×2 DỪNG | §4, EXP-019 §4.1 |
+| Sửa prompt có cứu được không? | **Không đáng kể** — 3 prompt (v2.2 · mở EXP-037 · v2.3) = 3 điểm trên một đường đánh đổi P ↔ R (R 0,10 / 0,15 / 0,26; P 0,42 / 0,32 / 0,20); Hydro cùng 31 khung prompt cũ ≈ v2.2 | §4d, Phụ lục A §1.2 |
+| Hydro? | v2.2 P 0,42 · R 0,30 (chẩn đoán); **spaced strand 7 / 122** — mọi VLM ≤ 0,15 ở mọi prompt; RF-DETR train 0,63 | §4c, Phụ lục A §1.4 |
+| Vậy làm gì? | **Đã biết từ LVL** (EXP-038 / 056, LVL-RPT-033 — số LineVue KHOÁ QĐ 92): GPT có trần, RF-DETR học nhãn mới bù. Hydro (không khoá) cùng chiều: G-579 IoU 0,5 GPT-6 Astra **R 0,54** vs RF-DETR 7 lớp **R 0,67** (spaced 0,15 vs 0,63) → **dừng tối ưu GPT; vết mảnh / spaced để detector học nhãn đã duyệt** (Stage 1 → 2, đúng bộ FINAL) | Phụ lục A §1.1 G1b, §1.4 |
+| Chi phí | E1 tổng ≈ **4,74 USD** (trần 7): LV v2.2 + v2.3 + mở ≈ 1,1 · Hydro 3,65 (CA-025: phần lớn trùng số đã có) | §3.5 EXP-019 |
+
+![3 prompt cùng 25 ảnh — vết nhỏ chỉ v2.3 bắt được, kèm nhiều box sai](figs/lv_3_prompt.png)
+![Hydro — spaced strand: GPT không khoanh (4 khung H20)](figs/h20_spaced_4_khung.jpg)
+
+**Bài học (chi tiết §6c):** (1) prompt không phải đòn bẩy chính · (2) GPT zero-shot = nháp một phần · (3) chọn nháp bằng **giờ công** (E2 / E3), không bằng P / R · (4) **tra kết quả cũ trước khi làm / tiêu tiền** — kết luận bước 6 đã có ở LVL, E1 chỉ xác nhận trên thước chuẩn Hydro (CA-025 mở rộng) · (5) 25 ảnh pilot đã mòn → quyết định cần lô mới.
+
+**Chuyển sang (QĐ 99):** **Gate 2** bộ FINAL (CONS-040 §6 "E2 / E3 + khoá Stage 1"): **ALN-135** chuẩn bị E2 / E3 (khoá 2 tập ảnh LineVue mới chưa xem + script bấm giờ) → Andy duyệt → **E2** vẽ tay bấm giờ (ALN-031) → **E3** sửa nháp GPT v2.2 / v2.3 bấm giờ (ALN-133 / 071). Song song: ALN-143 (CA-024) · ALN-139 RF-DETR diagnostic (Gate 3) tuỳ Andy.
 
 ## 0. Tổng hợp tư vấn và nhận xét (v0.3)
 | Nguồn | Nội dung chính | Tệp |
@@ -35,7 +136,8 @@ Yêu cầu: Andy #779 "viết báo cáo đến thời điểm này có biểu đ
 3. **Nhận định chính:** R thấp phần lớn do **prompt** — câu loại trừ "small or thin scratches, thin dark lines" (viết để bỏ mốc / xước li ti theo chuẩn Hydro) đã chặn luôn **long scratch**, lớp chiếm 39 / 82 vết. Đây là lỗi soạn prompt của Claude.
 4. **Andy đã chọn (QĐ 97):** sửa prompt v2.3 (xước dọc sợi kể cả hẹp phải báo), chạy lại 60 lượt — **khoá là thí nghiệm khám phá trên 25 ảnh đã xem**, không phải phép đo độc lập.
 5. **Sai sót đã sửa (CA-024):** bước xuất nhãn CVAT bỏ mất góc xoay box → 24 / 90 box xiên của Andy bị lưu sai (thành dải ngang). Phát hiện **trước khi gọi GPT**, đã xuất lại (bản b3), không số nào bị nhiễm.
-6. **Việc chờ:** Andy nạp tiền API → chạy nốt v2.3 (54 lượt) + Hydro (324 lượt), ước thêm 2,5–3 USD (tổng E1 dưới trần 7 USD).
+6. ~~**Việc chờ:** Andy nạp tiền API → chạy nốt v2.3 + Hydro~~ — đã chạy xong (v0.2).
+7. **Cập nhật v0.6 (phiên 17) — đính chính ý 3:** rà soát các lần chạy cũ ([Phụ lục A](PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md)) + lượt prompt **mở** kiểu LVL-EXP-037 (QĐ 98, §4d) cho thấy prompt **không phải** nguyên nhân chính: bỏ hết câu cấm chỉ nâng R 0,10 → 0,15, vết < 20 px vẫn 0 / 18; trên Hydro cùng 31 khung prompt cũ và v2.2 cho R gần nhau (0,43 vs 0,36). Gốc là **GPT zero-shot không thấy vết mảnh / nhỏ** (xước < 20 px, crushed nhỏ, spaced strand). Bài học: **§6c**; kế hoạch: **§7d**.
 
 ## 2. Bước 6 làm gì
 | | E1-LV (LineVue) | E1-HY (Hydro) |
@@ -246,7 +348,22 @@ Chi tiết: [ALN-EXP-019 §4.1b](../../../../experiments/ALN-EXP-019_20261102_E1
 
 ![v2.2 vs v2.3](figs/lv_v22_vs_v23.png)
 
-Sửa câu loại trừ xước → GPT báo nhiều gấp 5 → R tăng 2,6 lần, P giảm một nửa. Giả thuyết "prompt v2.2 chặn long scratch" được ủng hộ (V1, khám phá).
+Sửa câu loại trừ xước → GPT báo nhiều gấp 5 → R tăng 2,6 lần, P giảm một nửa. Giả thuyết "prompt v2.2 chặn long scratch" được ủng hộ (V1, khám phá). *(v0.6: đọc lại cùng §4d — v2.3 tăng recall vì **dặn thêm** báo xước hẹp, không chỉ vì bỏ câu cấm.)*
+
+## 4d. Khám phá prompt MỞ kiểu LVL-EXP-037 (QĐ 98, phiên 17) — **25 ảnh đã xem, không phải phép đo độc lập** — V0
+**Câu hỏi:** recall thấp là do **các câu cấm** trong prompt E1, hay do **GPT không thấy** vết nhỏ? Prompt mở = nguyên văn LVL-EXP-037 `A_box` ("Find every defect on the cable that may need repair. For each defect give one tight bounding box.") — **không có** danh sách "Do not report". Cùng 25 ảnh, cùng dải ×1, cùng thước b3. 25 lượt, 0,12 USD ([EXP-019 §4.4](../../../../experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md)).
+
+| ×1, IoU 0,5 | v2.2 — cấm nhiều | **mở — không cấm** | v2.3 — dặn báo xước hẹp |
+|---|---|---|---|
+| P · R | 0,42 · 0,10 | **0,32 · 0,15** | 0,20 · 0,26 |
+| TP · FP | 8 · 11 | 12 · 26 | 21 · 83 |
+| R ghép tâm · box / ảnh | 0,18 · 0,8 | 0,26 · 1,6 | 0,54 · 4,3 |
+| long scratch · crushed | 3 / 39 · 2 / 33 | 6 / 39 · 4 / 33 | 13 / 39 · 5 / 33 |
+| vết cạnh ngắn < 20 px · 20–40 · > 40 | 0 / 18 · 2 / 42 · 6 / 22 | **0 / 18** · 6 / 42 · 6 / 22 | 4 / 18 · 12 / 42 · 5 / 22 |
+
+![3 prompt cùng 25 ảnh — tổng · theo lớp · theo cỡ vết](figs/lv_3_prompt.png)
+
+**Đọc (V1):** prompt mở nằm **giữa** hai prompt E1. Bỏ câu cấm không làm GPT thấy vết nhỏ (< 20 px vẫn 0 / 18); chỉ khi **dặn rõ** "xước dọc sợi kể cả hẹp phải báo" (v2.3) mới có vết nhỏ — kèm 3,3 box sai / ảnh. Vết > 40 px: cả 3 prompt như nhau (5–6 / 22). → Ba prompt là ba điểm trên **một đường đánh đổi P ↔ R**; KTC chồng nhau → không prompt nào "thắng".
 
 ## 4c. E1-HY — chẩn đoán (prompt v2.2) — V0
 | ×1 · 226 khung / 389 vết chuyên gia / 114 cụm | |
@@ -280,18 +397,36 @@ Sửa: `doc_task` đọc `rotation` → lưu `obb` + `bbox` bao (test đỏ trư
 
 ## 6. Nhận định (Claude)
 **Bổ sung v0.2 (sau khi có v2.3 + Hydro):**
-- **A. Prompt là đòn bẩy lớn nhất, nhưng mỗi câu loại trừ đều có giá.** Hai lần loại trừ chặn nhầm một lớp (long scratch ở LV, spaced strand ở Hydro). Muốn loại mốc / chấm / bóng theo chuẩn Hydro mà không mất lớp thật, câu loại trừ phải được **đối chiếu với định nghĩa từng lớp** trước khi khoá.
+- **A. ~~Prompt là đòn bẩy lớn nhất~~ (đính chính v0.6 — xem §6c bài học 1), nhưng mỗi câu loại trừ đều có giá.** Hai lần loại trừ chặn nhầm một lớp (long scratch ở LV, spaced strand ở Hydro). Muốn loại mốc / chấm / bóng theo chuẩn Hydro mà không mất lớp thật, câu loại trừ phải được **đối chiếu với định nghĩa từng lớp** trước khi khoá.
 - **B. GPT "thấy" nhiều hơn số IoU cho thấy:** R ghép tâm ≈ 0,51–0,54 trên cả Hydro (v2.2) và LV (v2.3) — khoảng một nửa vết có box GPT ở **đúng chỗ** nhưng không khít (box thẳng trục bao vết xiên). Với người sửa, đó là nháp có ích (chỉ cần chỉnh khung) — nhưng chỉ E2 / E3 (đo giờ) trả lời được có nhanh hơn vẽ tay hay không.
 - **C. Đánh đổi R ↔ P rất rõ:** v2.2 dè dặt (0,8 box / ảnh, P 0,42) · v2.3 hào phóng (4,3 box / ảnh, P 0,20). Chưa có prompt nào vừa R ≥ 0,2 vừa P ≥ 0,5 trên LV.
 - **D. Trên Hydro, cùng prompt, GPT khá hơn rõ** (R 0,30 vs 0,10 LV) — phù hợp với nhận xét của Andy: dây LineVue (trung thế, nhiều loại, sợi dẹt, mốc / xước nhỏ trên giá đỡ) khó hơn dây Hydro.
 
 **Nhận định v0.1 (trước khi có v2.3 + Hydro):**
 1. **GPT zero-shot với prompt v2.2 quá dè dặt trên LineVue** — tìm được vết lớn, rõ (deposit, welded: các box đỏ ở P03, P05, P09 trùng vết Andy) nhưng gần như bỏ hết vết mảnh. R 0,10 không đủ để làm nháp có ích: người sửa sẽ phải tự vẽ ~90 % vết. (V0 cho số, V1 cho cách đọc hình.)
-2. **Nguyên nhân nhiều khả năng nằm ở prompt, không hẳn ở năng lực GPT** (V3, chưa kiểm): câu loại trừ "small or thin scratches, thin dark lines" xung đột trực tiếp với lớp long scratch (vốn mảnh, Hydro: "narrower than 1/3 strand"). Lượt v2.3 (QĐ 97) sẽ cho biết — nhưng chỉ là **khám phá** vì sửa sau khi đã xem số trên cùng 25 ảnh.
+2. **Nguyên nhân nhiều khả năng nằm ở prompt, không hẳn ở năng lực GPT** (V3, chưa kiểm — *v0.6: đã kiểm, **không đúng phần lớn**: §4d, §6c*): câu loại trừ "small or thin scratches, thin dark lines" xung đột trực tiếp với lớp long scratch (vốn mảnh, Hydro: "narrower than 1/3 strand"). Lượt v2.3 (QĐ 97) sẽ cho biết — nhưng chỉ là **khám phá** vì sửa sau khi đã xem số trên cùng 25 ảnh.
 3. **P 0,42 ở ×1 không xấu**: khi GPT báo, gần nửa là vết thật; FP gồm **box to trên ảnh không lỗi** (P15, 18,9 % dải; *đính chính v0.2: P06 là TP, IoU 0,78 — bản v0.1 ghi nhầm*) và vết GPT thấy mà Andy không vẽ (theo chuẩn Hydro không phải lỗi). Không có FP nhỏ (< 10 px) — câu loại trừ đã có tác dụng.
 4. **×2 không giúp** trên LineVue (R thấp hơn, FP / ảnh cao hơn), dù API thật sự nhận ảnh chi tiết hơn (token ×2 ≈ 2,4 lần ×1). Ở bước này, giới hạn là **cách hỏi**, không phải độ phân giải.
 5. **25 ảnh pilot rất ít và lệch loại dây**: LineVue có 3–5 kiểu dây (sợi tròn nhỏ, cáp to nhiều sợi mảnh, sợi dẹt bản rộng không có broken strand); pilot không có broken / bent / spaced. Không suy ra kết luận chiến lược.
 6. **Bài học quy trình:** (a) xem ảnh kiểm trước khi chạy đã bắt được CA-024 — giữ bước "Andy xem ảnh ghép" bắt buộc; (b) mọi câu loại trừ trong prompt phải đối chiếu từng lớp trong thước trước khi khoá; (c) cần dự phòng tiền API trước lượt dài.
+
+## 6c. Bài học từ E1 + rà soát (v0.6 — thay §6 A / v0.1 ý 2 khi lệch)
+| # | Bài học | Căn cứ (số) | Hệ quả cho kế hoạch |
+|---|---|---|---|
+| 1 | **Prompt không còn là đòn bẩy chính.** Ba prompt rất khác nhau chỉ đưa GPT trượt trên cùng một đường đánh đổi P ↔ R | LV: v2.2 0,42 / 0,10 · mở 0,32 / 0,15 · v2.3 0,20 / 0,26 (§4d) · Hydro cùng 31 khung: prompt cũ R 0,43 vs v2.2 0,36 (Phụ lục A §1.2) | **Dừng vòng sửa prompt** (không làm v2.4) — chi phí thêm không đổi được bước nhảy |
+| 2 | **GPT zero-shot chỉ làm được phần việc "vết to, rõ".** Mạnh: welded, deposit, vết > 40 px. Yếu ở mọi prompt: xước < 20 px, crushed nhỏ, **spaced strand** | LV vết < 20 px: 0 / 18 ở v2.2 và mở · Hydro welded 28 / 33, spaced 7 / 122 · spaced mọi VLM ≤ 0,15, SAM 3 trần 0,29, RF-DETR train 0,63–0,83 (Phụ lục A §1.4) | Nháp GPT ở cold start = **nháp một phần**; lớp mảnh / nhỏ để **detector học từ nhãn đã duyệt** (Stage 1 / 2 slide James) |
+| 3 | **Chọn prompt bằng giờ công người sửa, không bằng P / R.** v2.2: ít box, sót nhiều → vẽ thêm nhiều. v2.3: một nửa vết có box đúng chỗ (R tâm 0,54) nhưng không khít + 3,3 box sai / ảnh → xoá / chỉnh nhiều | §4b, §4d | Câu "nháp nào nhanh hơn vẽ tay" chỉ **E2 / E3** (bấm giờ) trả lời — đúng thước "good enough" của đề bài |
+| 4 | **Tra kết quả cũ trước khi tiêu tiền.** Chấm lại dự đoán đã lưu (0 USD) đã trả lời câu Hydro mà E1-HY tốn 3,65 USD | CA-025 · Phụ lục A | Mọi lượt API ghi trước "số tương đương đã có? · chi phí · lợi ích mới" |
+| 5 | **25 ảnh pilot đã "mòn".** Đã xem nhiều lần, sửa prompt theo chính số trên đó → mọi số mới chỉ là khám phá | QĐ 97 · QĐ 98 | Quyết định cần **lô LineVue mới chưa xem** |
+
+## 7d. Kế hoạch đề xuất (v0.6 — chờ Andy, thay §7 bước 3 v2.4)
+| Bước | Việc | Ai | Gọi GPT? | Ghi chú |
+|---|---|---|---|---|
+| 1 | **Khoá E1**: kết luận "GPT zero-shot = nháp một phần (vết to, rõ); prompt không phải đòn bẩy chính"; EXP-019 → DONE | Claude · Andy duyệt | không | QĐ |
+| 2 | **Không làm prompt v2.4** (bỏ §7 bước 3, ALN-142 phần v2.4) | Andy | không | QĐ |
+| 3 | **E2 / E3 bấm giờ** trên **lô LineVue mới chưa xem**: vẽ tay vs sửa nháp v2.2 vs sửa nháp v2.3 → chọn prompt theo giờ công | Andy vẽ / sửa · Claude script | có (~0,5 USD cho 2 prompt × 20–30 ảnh, ước theo §4d — chưa kiểm) | ALN-135 / 031 |
+| 4 | **Spaced strand + vết mảnh → detector** (Stage 1 / 2): ghi vào bố trí lớp | Andy | không | đổi bố trí → QĐ + cập nhật bộ FINAL (RPT-012 luật 8) |
+| 5 | Giữ: Gate 3 RF-DETR Hydro diagnostic (ALN-139) · CA-024 hậu quả (ALN-143) | Claude | không | như §7 |
 
 ## 7. Nhận định tiếp theo + kế hoạch (v0.3 — thay §7 v0.2 khi lệch)
 **Kết luận hiện tại:**
@@ -322,9 +457,25 @@ Sửa: `doc_task` đọc `rotation` → lưu `obb` + `bbox` bao (test đỏ trư
 | 5 | Theo bộ FINAL: chuẩn bị **Gate 3 RF-DETR Hydro diagnostic** (ALN-139) trên cùng 25 ảnh pilot, thước E1 — so với GPT cùng ảnh (chỉ mô tả) | Claude README · Andy duyệt | E1 đã khoá cấu hình |
 | 6 | Ghi ảnh hưởng CA-024 lên RPT-010 (T11 M1 cắt từ box sai) + rà `cvat_t8.py` có cùng lỗi bỏ `rotation` | Claude | ngay |
 
+## 7c. Rà soát các lần chạy GPT / Qwen trước đây (Andy #794, v0.5)
+Chi tiết: **[Phụ lục A](PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md)** (3 bảng: GPT Hydro · GPT LineVue · GPT vs Qwen; chấm lại 0 USD bằng [ra_soat/](ra_soat/)). Ý chính (V1):
+- **Hydro — cùng 31 khung, cùng thước, IoU 0,5:** prompt cũ (GPT-6 Astra) R 0,43 / P 0,77 vs E1 v2.2 R 0,36 / P 0,53 → recall gần nhau; số "tốt hơn" trước đây chủ yếu do **bộ khung khác** (G-579 = 441 box / 29 lỗi vật lý).
+- **Spaced strand gần 0 ở mọi VLM, mọi prompt** (GPT 0–0,15 · Qwen ≤ 0,08; prompt cũ có nêu tên lớp vẫn 0,15); RF-DETR train 0,63–0,83; SAM 3 từ box chuyên gia chỉ 0,29 → **giới hạn VLM với chuẩn vẽ chuyên gia, không phải prompt**.
+- **LineVue:** prompt ảnh hưởng mạnh (v2.2 → v2.3 R 0,10 → 0,26); số vết LineVue trước đây đều trên nhãn v1.5 → KHOÁ QĐ 92.
+- **GPT > Qwen** ở mọi phép so cùng tập (Hydro 72–74 vs 22–33 F1; LineVue báo nhầm ảnh tốt 0,40 vs 1,00).
+
+![4 khung H20 có spaced strand — xanh lá đậm = box chuyên gia spaced · xanh nhạt = lỗi khác · đỏ = GPT A-box (LVL-EXP-037)](figs/h20_spaced_4_khung.jpg)
+
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.4 | 2026-11-03 | ★ điểm 5 thêm dòng **ALN-EXP-020** (Gate 3, QĐ 101): RF-DETR Hydro có chuẩn hoá vẫn KHÔNG TÍN HIỆU trên LineVue |
+| v1.3 | 2026-11-03 | (Andy #820–#821 "phần này trước kia đã train … cập nhật toàn bộ vào lưu đồ và báo cáo … cả đường link") ★ điểm 5 thêm 2 dòng: **model nền Hydro LVL-EXP-010** (số + link README / báo cáo / eval / checkpoint + hình theo lớp) và **dùng thẳng thất bại** (LVL-EXP-038 S6) · ghi checkpoint Hydro không khoá → ứng viên Gate 3 · QĐ 100 |
+| v1.2 | 2026-11-03 | (Andy #804 "rà lại toàn bộ báo cáo các kết quả trước đây khi viết trích vào có hình ảnh và link trace") phần ★ viết lại thành 6 mục, mỗi mục bảng số + **link trace** về README / báo cáo gốc + **hình gốc** (9 hình, tệp `nguon_*`; hình LVL v1.5 ghi KHOÁ QĐ 92) · sửa cỡ sợi LineVue theo hình EXP-000 (~56–74 px, V3) |
+| v1.1 | 2026-11-03 | (Andy #803) phần **★ 6 điểm nhấn mạnh** đầu báo cáo (spaced Hydro · prompt + xước nhỏ LineVue · trần ~44 % 🔒 · thuộc tính M2 FAIL · RF-DETR bù 🔒 RPT-033 · khoảng cách chuẩn + đề xuất train) · **Phụ lục B** nguyên văn 4 prompt · số LVL v1.5 trích có nhãn KHOÁ QĐ 92 theo yêu cầu Andy |
+| v1.0 | 2026-11-03 | **DONE — báo cáo khép bước 6 (QĐ 99**, Andy #801): phần "KHÉP BƯỚC 6" đầu báo cáo (kết luận cuối · Hydro GPT vs RF-DETR · chi phí · bài học · chuyển Gate 2) |
+| v0.6 | 2026-11-03 | (Andy #799 "viết báo cáo cập nhật hình ảnh và bài học vào", phiên 17) §4d prompt mở EXP-037 (QĐ 98) + hình `lv_3_prompt.png` · §6c bài học 5 điểm · §7d kế hoạch đề xuất (không làm v2.4, sang E2 / E3 bấm giờ, spaced → detector) · đính chính §1 ý 3, §6 A, §6 v0.1 ý 2 (prompt không phải nguyên nhân chính) |
+| v0.5 | 2026-11-03 | (Andy #794, phiên 17) §7c + Phụ lục A rà soát GPT / Qwen / prompt trên Hydro + LineVue (chấm lại dự đoán đã lưu, 0 USD) · hình 4 khung spaced H20 · số LVL-RPT-011 theo lớp |
 | v0.4 | 2026-11-03 | (Andy #791) §3b lịch sử prompt v1 → v2.4 dự thảo: sha, quyết định, nơi dùng (kiểm từ log), thay đổi, nguyên văn từng bản · xác nhận LV + Hydro lượt chính cùng prompt v2.2 · lưu GPT lượt 6 "nới có kiểm soát" (`ALN-CONS-041/gpt_20261103_thu_noi_prompt.md`) |
 | v0.3 | 2026-11-03 | (Andy #787–#788) §0 tổng hợp tư vấn + nhận xét (GPT lượt 1–5, **Copilot**, Andy) + so GPT ↔ Copilot · §5a xung đột prompt ↔ taxonomy · §7 kế hoạch 8 bước theo thứ tự GPT lượt 5 + 2 điểm Claude thêm · nguyên văn GPT lượt 5 lưu `ALN-CONS-041/gpt_20261103_ket_qua_e1.md` |
 | v0.2 | 2026-11-03 | + khám phá v2.3 (§4b) · E1-HY chẩn đoán (§4c) · tóm tắt 3 phần · nhận định A–D · đề xuất viết lại · đổi key API |

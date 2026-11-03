@@ -1,0 +1,27 @@
+# ALN-EXP-020 Gate 3 — khoá theo README v1.0 APPROVED (QĐ 101, Andy #832 "duyệt"). Đổi dòng nào = phiên bản README mới + lượt mới.
+exp: ALN-EXP-020
+model:
+  ckpt: models/rfdetr_hydro_lvl_exp010/box_s0/checkpoint_best_total.pth
+  ckpt_sha256: 1465e0c22717ffb9ff272dbfb98b47b5bb267811ee4c89e1d4dacd90848cdd06
+  rfdetr: 1.8.3
+  lop: [bent_strand, broken_strand, crushed, deposit, long_scratch, spaced_strand, welded_strand]
+nguong: 0.35                         # LVL-EXP-010 seed 0, chọn trên train-val Hydro (README LVL §4 dòng 47)
+nguong_ghi: 0.10                     # ghi mọi box ≥ 0,10 để vẽ đường R / P theo ngưỡng (mô tả)
+duong_nguong: [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6]
+nms_iou: 0.5                         # như LVL-EXP-010 (NMS theo lớp)
+khung: [1920, 1080]                  # khung Hydro model đã học
+nen_xam: 128
+cau_hinh:
+  R0: {cat_dai: false, xoay: false, ti_le: 1.0}
+  R1: {cat_dai: true, xoay: true, ti_le: 1.0}
+  R2: {cat_dai: true, xoay: true, ti_le: 0.5}
+chinh: R2
+dai_cap: runs/ALN-EXP-019/dai_cap/dai_cap.json   # crop_xyxy E1 (Andy đã duyệt khung dải)
+thu_kho: [P01, P09]
+gpt:                                  # đối chứng cùng ảnh — chỉ đọc
+  v22: goi_lv.jsonl
+  v23: goi_lv_v23.jsonl
+  mo: goi_lv_mo.jsonl
+muc:                                  # README §2 — 3 mức mô tả, ghi trước
+  co_tin_hieu: {r_tam_toi_thieu_gpt_v22: 0.18, ngoai_dai_toi_da: 0.20}
+  khong_tin_hieu: {r_tam_duoi: 0.10, ngoai_dai_tren: 0.50}

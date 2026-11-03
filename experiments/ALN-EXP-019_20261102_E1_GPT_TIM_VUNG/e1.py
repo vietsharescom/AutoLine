@@ -458,12 +458,18 @@ def buoc_lv(kp=None):
     crops = _crops_lv()
     k = CFG["kham_pha"][kp] if kp else None
     goi = Goi(RUNS / (k["jsonl"] if k else "goi_lv.jsonl"), k and k["prompt"], k and k["sha256"])
-    viec = _viec_lv(ds, crops, CFG["crop"]["zoom"], [0])
-    od = CFG["luot"]["on_dinh"]
-    co_loi = [a for a in ds if ref[a["ma"]]["box"]]
-    chon = sorted(random.Random(od["seed"]).sample(co_loi, od["so_anh"]), key=lambda a: a["ma"])
-    viec += _viec_lv(chon, crops, [od["zoom"]], list(range(1, od["them_luot"] + 1)))
+    viec = _viec_lv(ds, crops, _zoom(k), [0])
+    if not k or k.get("on_dinh", True):           # QĐ 98: nhánh khám phá có thể chỉ ×1, không lượt ổn định
+        od = CFG["luot"]["on_dinh"]
+        co_loi = [a for a in ds if ref[a["ma"]]["box"]]
+        chon = sorted(random.Random(od["seed"]).sample(co_loi, od["so_anh"]), key=lambda a: a["ma"])
+        viec += _viec_lv(chon, crops, [od["zoom"]], list(range(1, od["them_luot"] + 1)))
     chay_song_song(goi, viec)
+
+
+def _zoom(k):
+    """Zoom của lượt: nhánh khám phá khai `zoom` riêng (QĐ 98), không khai → như README (×1, ×2)."""
+    return (k or {}).get("zoom", CFG["crop"]["zoom"])
 
 
 def buoc_hy():
@@ -527,10 +533,10 @@ def buoc_cham_lv(kp=None):
     c = dict(CFG["cham"], fp_nho_px=10, phu_ti_le=0.5)
     bs = c["bootstrap"]
     out = {"prompt_sha256": k_["sha256"] if k_ else CFG["prompt"]["sha256"], "tham_chieu_sha256": CFG["lv"]["tham_chieu_sha256"],
-           "loai": "KHÁM PHÁ trên 25 ảnh đã xem (QĐ 97) — không phải phép đo độc lập / xác nhận" if kp else "lượt chính README v1.1",
+           "loai": k_.get("loai", "KHÁM PHÁ trên 25 ảnh đã xem (QĐ 97) — không phải phép đo độc lập / xác nhận") if kp else "lượt chính README v1.1",
            "cau_hinh": {}}
     theo_anh = {}
-    for z in CFG["crop"]["zoom"]:
+    for z in _zoom(k_):
         kq_a, kq_b = [], []
         for a in ds:
             preds, refs, bd, hong = _anh_lv(a, ref, rs.get(f"lv|{a['ma']}|x{z}|0"))
@@ -579,6 +585,9 @@ def buoc_cham_lv(kp=None):
             "r_theo_lop": {k: {"tp": v[0], "n": v[1]} for k, v in sorted(lop.items())},
             "r_theo_canh_ngan": {k: {"tp": v[0], "n": v[1]} for k, v in co.items()},
             "theo_anh": [{"ma": k["ma"], "video": k["cum"], "ref": k["so_ref"], "gpt": k["so_pred"], **k["iou"]} for k in kq_a]}
+    if len(theo_anh) < 2:                          # nhánh chỉ ×1 (QĐ 98): không có §2.6 / ổn định
+        _ghi_lv(out, rs, kp)
+        return
     # §2.6 chọn ×1 / ×2: hiệu theo cặp ảnh, bootstrap theo video
     import random
     vids = sorted({a["video"] for a in ds})
@@ -616,6 +625,13 @@ def buoc_cham_lv(kp=None):
             giu = sum(all(any(score.iou(b, b2) >= 0.5 for _, b2 in pl[j]) for j in range(1, len(pl))) for _, b in pl[0])
             on.append({"ma": a["ma"], "so_box_moi_luot": [len(p) for p in pl], "box_luot0_lap_lai": giu})
     out["on_dinh"] = on
+    _ghi_lv(out, rs, kp)
+    print("chọn E3:", out["chon_e3"])
+    print("ổn định:", out["on_dinh"])
+
+
+def _ghi_lv(out, rs, kp):
+    """Chi phí + ghi ket_qua_lv[_kp].json + in tóm tắt từng zoom đã chấm."""
     goi = [r for r in rs.values()]
     out["chi_phi_lv"] = {"luot": len(goi), "tok_vao": sum(r["tok_vao"] for r in goi), "tok_ra": sum(r["tok_ra"] for r in goi),
                          "giay_tb": float(np.mean([r["s"] for r in goi if "s" in r])), "model_tra": sorted({r.get("model_tra") for r in goi})}
@@ -624,15 +640,13 @@ def buoc_cham_lv(kp=None):
     ten = f"ket_qua_lv_{kp}.json" if kp else "ket_qua_lv.json"
     (RUNS / ten).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / ten).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    for z in (1, 2):
-        h = out["cau_hinh"][f"x{z}"]
+    for zk, h in out["cau_hinh"].items():
+        z = zk[1:]
         print(f"×{z}: P {h['iou']['p']:.3f} {tuple(round(x, 3) for x in h['iou_ktc']['p'])} · R {h['iou']['r']:.3f} "
               f"{tuple(round(x, 3) for x in h['iou_ktc']['r'])} · F1 {h['iou']['f1']} · TP {h['iou']['tp']} FP {h['iou']['fp']} "
               f"FN {h['iou']['fn']} ign {h['iou']['ignore']} · tâm R {h['tam']['r']:.3f} · D6 {h['d6']['trang_thai']} ({h['d6']['ly_do']})")
         print(f"     coverage tâm {h['defect_coverage_tam']:.3f} · phủ {h['phu_50']:.3f} · gộp {h['box_gop']} · FP/ảnh {h['iou']['fp_anh']:.2f} "
               f"(có lỗi {h['fp_anh_co_loi']:.2f} / không lỗi {h['fp_anh_khong_loi']}) · box/ảnh {h['box_gpt_moi_anh']:.2f} · FP nhỏ {h['fp_nho']}")
-    print("chọn E3:", out["chon_e3"])
-    print("ổn định:", out["on_dinh"])
     print("chi phí LV:", out["chi_phi_lv"])
 
 

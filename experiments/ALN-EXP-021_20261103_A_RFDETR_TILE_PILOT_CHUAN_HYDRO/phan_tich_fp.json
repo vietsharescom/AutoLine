@@ -1,0 +1,28 @@
+{
+ "rf_top10": {
+  "TP": 14,
+  "lech_vet": 4,
+  "nen": 48,
+  "trung_vet": 34,
+  "anh_sach": 40,
+  "bat_dinh": 10
+ },
+ "gpt_v23": {
+  "TP": 14,
+  "nen": 17,
+  "lech_vet": 2,
+  "trung_vet": 18,
+  "anh_sach": 11,
+  "bat_dinh": 3
+ },
+ "anh_kiem": 15,
+ "anh_sach": 4,
+ "auroc_diem_tp_vs_fp": 0.7347689075630253,
+ "diem_trung_vi": {
+  "TP": 0.2589709460735321,
+  "FP": 0.21903300285339355
+ },
+ "P_rf_top10": 0.09333333333333334,
+ "P_rf_neu_bo_anh_sach": 0.12727272727272726,
+ "P_rf_neu_bo_anh_sach_va_trung_vet": 0.18421052631578946
+}

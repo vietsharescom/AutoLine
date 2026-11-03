@@ -76,6 +76,21 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md | chat phiên ALN 2026-11-02 (phiên 15, #719 / #720 + Andy chọn "Chỉ nhãn v1.5 LVL", "Khoá, không xoá") — QĐ 92 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd93_duyet_bo_final.md | chat phiên ALN 2026-11-02 (phiên 15, #724 / #725 + 3 lựa chọn của Andy) — QĐ 93 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd97_kham_pha_prompt_v23.md | chat phiên ALN 2026-11-03 (phiên 16, #776–#777) — QĐ 97 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd98_kham_pha_prompt_mo.md | chat phiên ALN 2026-11-03 (phiên 17, #795–#797) — QĐ 98 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd99_khep_buoc6_e1.md | chat phiên ALN 2026-11-03 (phiên 17, #800–#801) — QĐ 99 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd104_ap_dung_rfdetr_o_dai.md | chat phiên ALN 2026-11-03 (phiên 17, #846) — QĐ 104 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd103_duyet_chay_exp021.md | chat phiên ALN 2026-11-03 (phiên 17, #845) — QĐ 103 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd106_lam_la.md | chat phiên ALN 2026-11-03 (phiên 18, #865–#866) — QĐ 106 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd107_chu_truong_linh_dong.md | chat phiên ALN 2026-11-03 (phiên 18, #869) — QĐ 107 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd108_thu_tung_phan_uu_tien.md | chat phiên ALN 2026-11-03 (phiên 18, #871–#873) — QĐ 108 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd109_duyet_exp022.md | chat phiên ALN 2026-11-03 (phiên 18, #881–#882) — QĐ 109 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_trao_doi_vai_tro_gpt_stage0.md | chat phiên ALN 2026-11-03 (phiên 18, #889–#892) — **ghi chép trao đổi, KHÔNG phải QĐ** (QĐ 110 ghi nhầm rồi gỡ; đổi tên — Andy #893) | — | — |
+| docs/records/source/20261103_andy_aln_qd111_duyet_exp024.md | chat phiên ALN 2026-11-03 (phiên 18, #897) — QĐ 111 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd112_trinh_tu_va_duyet_exp025.md | chat phiên ALN 2026-11-03 (phiên 18, #903–#904) — QĐ 112 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd113_duyet_exp026.md | chat phiên ALN 2026-11-03 (phiên 18, #905) — QĐ 113 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd102_exp021_xu_huong.md | chat phiên ALN 2026-11-03 (phiên 17, #841–#842) — QĐ 102 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd101_duyet_exp020_gate3.md | chat phiên ALN 2026-11-03 (phiên 17, #831–#832) — QĐ 101 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd100_khep_buoc_chot_bao_cao.md | chat phiên ALN 2026-11-03 (phiên 17, #813–#814) — QĐ 100 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd96_readme_e1_v11_prompt_v21.md | chat phiên ALN 2026-11-03 (phiên 16, #761–#772) — QĐ 96 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd95_duyet_readme_e1.md | chat phiên ALN 2026-11-02 (phiên 16, #752 "duyệt E1 …") — QĐ 95 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd94_d6_bon_trang_thai_e1.md | chat phiên ALN 2026-11-02 (phiên 16, #741 "ok" cho 5 câu #740) — QĐ 94 (viết tại dự án, không chép) | — | — |

@@ -1,0 +1,2563 @@
+{
+ "loai": "Gate 3 diagnostic — 25 ảnh đã xem, chỉ mô tả, không chọn model (CONS-040 X3)",
+ "ckpt_sha256": "1465e0c22717ffb9ff272dbfb98b47b5bb267811ee4c89e1d4dacd90848cdd06",
+ "tham_chieu_sha256": "91c6fae6f1954bc1f67f1dfe5821531cae9c2b3ac35d2956b4d63c5363aab9b1",
+ "nguong": 0.35,
+ "cau_hinh": {
+  "R0": {
+   "iou": {
+    "tp": 0,
+    "fp": 20,
+    "fn": 82,
+    "ignore": 0,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "fp_anh": 0.8,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.0,
+     0.0
+    ],
+    "r": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "fp_anh": [
+     0.44,
+     1.2002083333333322
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 0,
+    "fp": 20,
+    "fn": 82,
+    "ignore": 0,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "fp_anh": 0.8,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.0,
+     0.0
+    ],
+    "r": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "fp_anh": [
+     0.44,
+     1.2002083333333322
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.0,
+   "box": 20,
+   "box_moi_anh": 0.8,
+   "ngoai_dai": 20,
+   "ngoai_dai_ti_le": 1.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 22
+    }
+   },
+   "tp_ref": [],
+   "hit_ref": [],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 10,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 2,
+     "ngoai_dai": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 3,
+     "ngoai_dai": 3,
+     "tp": 0,
+     "fp": 3,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 2,
+     "ngoai_dai": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 2,
+     "ngoai_dai": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 2,
+     "ngoai_dai": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    }
+   ],
+   "nham_lop": {}
+  },
+  "R1": {
+   "iou": {
+    "tp": 2,
+    "fp": 20,
+    "fn": 80,
+    "ignore": 0,
+    "p": 0.09090909090909091,
+    "r": 0.024390243902439025,
+    "f1": 0.038461538461538464,
+    "fp_anh": 0.8,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.0,
+     0.25
+    ],
+    "r": [
+     0.0,
+     0.07844427244582036
+    ],
+    "f1": [
+     0.0,
+     0.11366901776384516
+    ],
+    "fp_anh": [
+     0.4814444444444444,
+     1.107242063492063
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 7,
+    "fp": 14,
+    "fn": 75,
+    "ignore": 1,
+    "p": 0.3333333333333333,
+    "r": 0.08536585365853659,
+    "f1": 0.1359223300970874,
+    "fp_anh": 0.56,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.14285714285714285,
+     0.5263157894736842
+    ],
+    "r": [
+     0.030303030303030304,
+     0.1690195016251354
+    ],
+    "f1": [
+     0.05216266866566716,
+     0.2439024390243902
+    ],
+    "fp_anh": [
+     0.32,
+     0.8148148148148148
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.08536585365853659,
+   "box": 22,
+   "box_moi_anh": 0.88,
+   "ngoai_dai": 0,
+   "ngoai_dai_ti_le": 0.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 0,
+     "hit_tam": 1,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 0,
+     "hit_tam": 1,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 1,
+     "hit_tam": 4,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 1,
+     "hit_tam": 1,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 0,
+     "hit_tam": 2,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 2,
+     "hit_tam": 5,
+     "n": 22
+    }
+   },
+   "tp_ref": [
+    "P06:b1",
+    "P09:b1"
+   ],
+   "hit_ref": [
+    "P03:b3",
+    "P06:b1",
+    "P09:b1",
+    "P11:b1",
+    "P13:b0",
+    "P19:b1",
+    "P24:b2"
+   ],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 10,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    }
+   ],
+   "nham_lop": {
+    "long scratch": {
+     "long_scratch": 1
+    },
+    "welded strand": {
+     "welded_strand": 1
+    }
+   }
+  },
+  "R2": {
+   "iou": {
+    "tp": 1,
+    "fp": 18,
+    "fn": 81,
+    "ignore": 0,
+    "p": 0.05263157894736842,
+    "r": 0.012195121951219513,
+    "f1": 0.019801980198019802,
+    "fp_anh": 0.72,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.0,
+     0.17647058823529413
+    ],
+    "r": [
+     0.0,
+     0.05084745762711865
+    ],
+    "f1": [
+     0.0,
+     0.07694805194805182
+    ],
+    "fp_anh": [
+     0.4583333333333333,
+     1.0
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 6,
+    "fp": 12,
+    "fn": 76,
+    "ignore": 1,
+    "p": 0.3333333333333333,
+    "r": 0.07317073170731707,
+    "f1": 0.12,
+    "fp_anh": 0.48,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.13333333333333333,
+     0.4782608695652174
+    ],
+    "r": [
+     0.02197802197802198,
+     0.1492723880597014
+    ],
+    "f1": [
+     0.038461538461538464,
+     0.21742527173913026
+    ],
+    "fp_anh": [
+     0.32,
+     0.6521739130434783
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.07317073170731707,
+   "box": 19,
+   "box_moi_anh": 0.76,
+   "ngoai_dai": 0,
+   "ngoai_dai_ti_le": 0.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 0,
+     "hit_tam": 1,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 0,
+     "hit_tam": 1,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 0,
+     "hit_tam": 3,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 1,
+     "hit_tam": 1,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 0,
+     "hit_tam": 2,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 1,
+     "hit_tam": 4,
+     "n": 22
+    }
+   },
+   "tp_ref": [
+    "P09:b1"
+   ],
+   "hit_ref": [
+    "P03:b3",
+    "P09:b1",
+    "P11:b1",
+    "P13:b0",
+    "P19:b1",
+    "P24:b2"
+   ],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 10,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    }
+   ],
+   "nham_lop": {
+    "welded strand": {
+     "welded_strand": 1
+    }
+   }
+  }
+ },
+ "gpt": {
+  "v22": {
+   "iou": {
+    "tp": 8,
+    "fp": 11,
+    "fn": 74,
+    "ignore": 1,
+    "p": 0.42105263157894735,
+    "r": 0.0975609756097561,
+    "f1": 0.15841584158415842,
+    "fp_anh": 0.44,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.14285714285714285,
+     0.6428571428571429
+    ],
+    "r": [
+     0.025285953942351686,
+     0.1956789023521025
+    ],
+    "f1": [
+     0.04299931365820179,
+     0.2921485338448889
+    ],
+    "fp_anh": [
+     0.2067241379310345,
+     0.7083333333333334
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 15,
+    "fp": 4,
+    "fn": 67,
+    "ignore": 1,
+    "p": 0.7894736842105263,
+    "r": 0.18292682926829268,
+    "f1": 0.297029702970297,
+    "fp_anh": 0.16,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.5997058823529412,
+     0.9411764705882353
+    ],
+    "r": [
+     0.09344108295596878,
+     0.3061306780776826
+    ],
+    "f1": [
+     0.1632377275234418,
+     0.450456794822992
+    ],
+    "fp_anh": [
+     0.04,
+     0.29035618279569875
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.1951219512195122,
+   "box": 20,
+   "box_moi_anh": 0.8,
+   "ngoai_dai": 0,
+   "ngoai_dai_ti_le": 0.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 2,
+     "hit_tam": 5,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 2,
+     "hit_tam": 4,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 3,
+     "hit_tam": 6,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 1,
+     "hit_tam": 1,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 2,
+     "hit_tam": 5,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 6,
+     "hit_tam": 11,
+     "n": 22
+    }
+   },
+   "tp_ref": [
+    "P03:b3",
+    "P03:b7",
+    "P04:b2",
+    "P05:b1",
+    "P06:b1",
+    "P09:b1",
+    "P13:b1",
+    "P24:b2"
+   ],
+   "hit_ref": [
+    "P03:b0",
+    "P03:b3",
+    "P03:b6",
+    "P03:b7",
+    "P04:b2",
+    "P05:b1",
+    "P06:b1",
+    "P09:b1",
+    "P10:b8",
+    "P11:b0",
+    "P12:b3",
+    "P13:b0",
+    "P13:b1",
+    "P14:b1",
+    "P16:b0",
+    "P24:b2"
+   ],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 1,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 4,
+     "ignore": 1
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 2,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    }
+   ]
+  },
+  "v23": {
+   "iou": {
+    "tp": 21,
+    "fp": 83,
+    "fn": 61,
+    "ignore": 3,
+    "p": 0.20192307692307693,
+    "r": 0.25609756097560976,
+    "f1": 0.22580645161290322,
+    "fp_anh": 3.32,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.12370497645411735,
+     0.26744186046511625
+    ],
+    "r": [
+     0.16278343023255815,
+     0.375084459459459
+    ],
+    "f1": [
+     0.14341206602162776,
+     0.3024410739905718
+    ],
+    "fp_anh": [
+     2.6153846153846154,
+     4.076923076923077
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 44,
+    "fp": 60,
+    "fn": 38,
+    "ignore": 3,
+    "p": 0.4230769230769231,
+    "r": 0.5365853658536586,
+    "f1": 0.4731182795698925,
+    "fp_anh": 2.4,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.31323418674698794,
+     0.5092681623931624
+    ],
+    "r": [
+     0.42306910569105693,
+     0.6595945403452427
+    ],
+    "f1": [
+     0.36971472799646177,
+     0.5418965517241378
+    ],
+    "fp_anh": [
+     1.908982683982684,
+     2.8182629870129867
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.5365853658536586,
+   "box": 107,
+   "box_moi_anh": 4.28,
+   "ngoai_dai": 0,
+   "ngoai_dai_ti_le": 0.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 5,
+     "hit_tam": 16,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 2,
+     "hit_tam": 5,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 13,
+     "hit_tam": 22,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 1,
+     "hit_tam": 1,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 4,
+     "hit_tam": 7,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 12,
+     "hit_tam": 20,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 5,
+     "hit_tam": 17,
+     "n": 22
+    }
+   },
+   "tp_ref": [
+    "P01:b0",
+    "P01:b1",
+    "P01:b2",
+    "P02:b1",
+    "P02:b4",
+    "P03:b7",
+    "P04:b0",
+    "P04:b2",
+    "P05:b1",
+    "P06:b0",
+    "P08:b0",
+    "P08:b2",
+    "P09:b0",
+    "P09:b1",
+    "P10:b6",
+    "P13:b1",
+    "P16:b1",
+    "P17:b0",
+    "P19:b2",
+    "P22:b1",
+    "P24:b2"
+   ],
+   "hit_ref": [
+    "P01:b0",
+    "P01:b1",
+    "P01:b2",
+    "P02:b1",
+    "P02:b2",
+    "P02:b4",
+    "P02:b5",
+    "P02:b6",
+    "P02:b8",
+    "P03:b0",
+    "P03:b3",
+    "P03:b4",
+    "P03:b5",
+    "P03:b6",
+    "P03:b7",
+    "P04:b0",
+    "P04:b2",
+    "P05:b1",
+    "P06:b0",
+    "P06:b1",
+    "P08:b0",
+    "P08:b1",
+    "P08:b2",
+    "P09:b0",
+    "P09:b1",
+    "P10:b5",
+    "P10:b6",
+    "P11:b0",
+    "P11:b1",
+    "P12:b3",
+    "P13:b0",
+    "P13:b1",
+    "P14:b0",
+    "P14:b1",
+    "P16:b0",
+    "P16:b1",
+    "P16:b2",
+    "P17:b0",
+    "P19:b1",
+    "P19:b2",
+    "P22:b1",
+    "P22:b2",
+    "P23:b0",
+    "P24:b2"
+   ],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 6,
+     "ngoai_dai": 0,
+     "tp": 3,
+     "fp": 3,
+     "fn": 5,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 8,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 6,
+     "fn": 7,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 7,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 6,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 5,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 4,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 6,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "ignore": 2
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 3,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 3,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 7,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 6,
+     "fn": 4,
+     "ignore": 1
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 8,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 7,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 4,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 5,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 4,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 2,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 5,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 4,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 3,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 7,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 7,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 3,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 4,
+     "fn": 0,
+     "ignore": 0
+    }
+   ]
+  },
+  "mo": {
+   "iou": {
+    "tp": 12,
+    "fp": 26,
+    "fn": 70,
+    "ignore": 1,
+    "p": 0.3157894736842105,
+    "r": 0.14634146341463414,
+    "f1": 0.19999999999999998,
+    "fp_anh": 1.04,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.19351736972704714,
+     0.4375
+    ],
+    "r": [
+     0.09090909090909091,
+     0.22034521435692916
+    ],
+    "f1": [
+     0.125,
+     0.27694444444444427
+    ],
+    "fp_anh": [
+     0.6923076923076923,
+     1.391304347826087
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 21,
+    "fp": 17,
+    "fn": 61,
+    "ignore": 1,
+    "p": 0.5526315789473685,
+    "r": 0.25609756097560976,
+    "f1": 0.35,
+    "fp_anh": 0.68,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.4062288851351351,
+     0.725
+    ],
+    "r": [
+     0.18309859154929578,
+     0.359375
+    ],
+    "f1": [
+     0.26153846153846155,
+     0.4533333333333333
+    ],
+    "fp_anh": [
+     0.36363636363636365,
+     1.0
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "defect_coverage_tam": 0.2804878048780488,
+   "box": 39,
+   "box_moi_anh": 1.56,
+   "ngoai_dai": 0,
+   "ngoai_dai_ti_le": 0.0,
+   "theo_lop": {
+    "crushed": {
+     "tp_iou": 4,
+     "hit_tam": 7,
+     "n": 33
+    },
+    "deposit": {
+     "tp_iou": 1,
+     "hit_tam": 4,
+     "n": 9
+    },
+    "long scratch": {
+     "tp_iou": 6,
+     "hit_tam": 11,
+     "n": 39
+    },
+    "welded strand": {
+     "tp_iou": 1,
+     "hit_tam": 1,
+     "n": 1
+    }
+   },
+   "theo_canh_ngan": {
+    "<20": {
+     "tp_iou": 0,
+     "hit_tam": 0,
+     "n": 18
+    },
+    "20-40": {
+     "tp_iou": 6,
+     "hit_tam": 11,
+     "n": 42
+    },
+    ">40": {
+     "tp_iou": 6,
+     "hit_tam": 12,
+     "n": 22
+    }
+   },
+   "tp_ref": [
+    "P03:b3",
+    "P04:b2",
+    "P05:b1",
+    "P06:b1",
+    "P08:b0",
+    "P09:b1",
+    "P10:b6",
+    "P10:b8",
+    "P13:b1",
+    "P19:b2",
+    "P24:b1",
+    "P24:b2"
+   ],
+   "hit_ref": [
+    "P02:b2",
+    "P03:b0",
+    "P03:b1",
+    "P03:b3",
+    "P03:b6",
+    "P04:b2",
+    "P05:b1",
+    "P06:b1",
+    "P08:b0",
+    "P09:b1",
+    "P10:b6",
+    "P10:b8",
+    "P11:b0",
+    "P12:b3",
+    "P13:b0",
+    "P13:b1",
+    "P14:b1",
+    "P16:b0",
+    "P19:b1",
+    "P19:b2",
+    "P21:b1",
+    "P24:b1",
+    "P24:b2"
+   ],
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "ref": 8,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "ref": 9,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "ref": 10,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 2,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "ref": 3,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 2,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "ref": 5,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P10",
+     "ref": 9,
+     "pred": 3,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 1,
+     "fn": 7,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "ref": 4,
+     "pred": 5,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 4,
+     "fn": 4,
+     "ignore": 1
+    },
+    {
+     "ma": "P13",
+     "ref": 2,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "ref": 2,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "ref": 4,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "ref": 2,
+     "pred": 4,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 4,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "ref": 0,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "ref": 4,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 1,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "ref": 3,
+     "pred": 1,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "ref": 1,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 2,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "ref": 4,
+     "pred": 2,
+     "ngoai_dai": 0,
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "ref": 0,
+     "pred": 0,
+     "ngoai_dai": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    }
+   ]
+  }
+ },
+ "duong_nguong": {
+  "R0": [
+   {
+    "t": 0.1,
+    "p": 0.002777777777777778,
+    "r": 0.012195121951219513,
+    "r_tam": 0.08536585365853659,
+    "box_moi_anh": 14.4,
+    "ngoai_dai_ti_le": 0.8694444444444445
+   },
+   {
+    "t": 0.2,
+    "p": 0.011235955056179775,
+    "r": 0.012195121951219513,
+    "r_tam": 0.036585365853658534,
+    "box_moi_anh": 3.56,
+    "ngoai_dai_ti_le": 0.9438202247191011
+   },
+   {
+    "t": 0.3,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 1.24,
+    "ngoai_dai_ti_le": 1.0
+   },
+   {
+    "t": 0.35,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 0.8,
+    "ngoai_dai_ti_le": 1.0
+   },
+   {
+    "t": 0.4,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 0.56,
+    "ngoai_dai_ti_le": 1.0
+   },
+   {
+    "t": 0.5,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 0.32,
+    "ngoai_dai_ti_le": 1.0
+   },
+   {
+    "t": 0.6,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 0.12,
+    "ngoai_dai_ti_le": 1.0
+   }
+  ],
+  "R1": [
+   {
+    "t": 0.1,
+    "p": 0.06451612903225806,
+    "r": 0.0975609756097561,
+    "r_tam": 0.15853658536585366,
+    "box_moi_anh": 4.96,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.2,
+    "p": 0.08163265306122448,
+    "r": 0.04878048780487805,
+    "r_tam": 0.0975609756097561,
+    "box_moi_anh": 1.96,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.3,
+    "p": 0.10714285714285714,
+    "r": 0.036585365853658534,
+    "r_tam": 0.0975609756097561,
+    "box_moi_anh": 1.12,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.35,
+    "p": 0.09090909090909091,
+    "r": 0.024390243902439025,
+    "r_tam": 0.08536585365853659,
+    "box_moi_anh": 0.88,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.4,
+    "p": 0.14285714285714285,
+    "r": 0.024390243902439025,
+    "r_tam": 0.06097560975609756,
+    "box_moi_anh": 0.56,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.5,
+    "p": 0.2857142857142857,
+    "r": 0.024390243902439025,
+    "r_tam": 0.04878048780487805,
+    "box_moi_anh": 0.28,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.6,
+    "p": 0.0,
+    "r": 0.0,
+    "r_tam": 0.0,
+    "box_moi_anh": 0.12,
+    "ngoai_dai_ti_le": 0.0
+   }
+  ],
+  "R2": [
+   {
+    "t": 0.1,
+    "p": 0.021739130434782608,
+    "r": 0.024390243902439025,
+    "r_tam": 0.12195121951219512,
+    "box_moi_anh": 3.68,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.2,
+    "p": 0.047619047619047616,
+    "r": 0.024390243902439025,
+    "r_tam": 0.0975609756097561,
+    "box_moi_anh": 1.68,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.3,
+    "p": 0.07692307692307693,
+    "r": 0.024390243902439025,
+    "r_tam": 0.08536585365853659,
+    "box_moi_anh": 1.04,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.35,
+    "p": 0.05263157894736842,
+    "r": 0.012195121951219513,
+    "r_tam": 0.07317073170731707,
+    "box_moi_anh": 0.76,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.4,
+    "p": 0.07142857142857142,
+    "r": 0.012195121951219513,
+    "r_tam": 0.04878048780487805,
+    "box_moi_anh": 0.56,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.5,
+    "p": 0.16666666666666666,
+    "r": 0.012195121951219513,
+    "r_tam": 0.024390243902439025,
+    "box_moi_anh": 0.24,
+    "ngoai_dai_ti_le": 0.0
+   },
+   {
+    "t": 0.6,
+    "p": 0.25,
+    "r": 0.012195121951219513,
+    "r_tam": 0.024390243902439025,
+    "box_moi_anh": 0.16,
+    "ngoai_dai_ti_le": 0.0
+   }
+  ]
+ },
+ "bo_sung_r2_vs_gpt_v22": {
+  "chi_r2": [
+   "P11:b1",
+   "P19:b1"
+  ],
+  "chi_gpt": [
+   "P03:b0",
+   "P03:b6",
+   "P03:b7",
+   "P04:b2",
+   "P05:b1",
+   "P06:b1",
+   "P10:b8",
+   "P11:b0",
+   "P12:b3",
+   "P13:b1",
+   "P14:b1",
+   "P16:b0"
+  ],
+  "ca_hai": [
+   "P03:b3",
+   "P09:b1",
+   "P13:b0",
+   "P24:b2"
+  ],
+  "hop": 18,
+  "n": 82
+ },
+ "muc": "KHÔNG TÍN HIỆU"
+}

@@ -90,6 +90,16 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 17 (2026-11-03)
+| Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
+|---|---|---|---|---|
+| ALN-132 / 142 | Khép bước 6 (E1), không làm prompt v2.4 | **QĐ 99** · Andy #800–#801 | [RPT-013](../ALN-RPT-013_20261103_BAO_CAO_GIUA_KY_E1/README.md) | Done |
+| ALN-135 | Danh sách E2 / E3 + script bấm giờ | Gate 2 · Andy #802 | `scripts/chon_e2_e3.py` · `scripts/bam_gio.py` | Waiting Andy |
+| ALN-139 | Gate 3 RF-DETR Hydro chạy thẳng LineVue — KHÔNG TÍN HIỆU | **QĐ 101** · Andy #831–#832 | [EXP-020](../../../../experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/README.md) | Done |
+| ALN-144–151 | Thước E2 / E3 · spaced → detector · đốm đen · luật đo · metadata sợi · AnomalyCLIP · Hydro ô dải | QĐ 100 · RPT-014 §9 · Andy #814 / #839 | `configs/backlog.yaml` | Waiting Andy |
+| ALN-147 | Thử nghiệm A — RF-DETR ô dải học nhãn chuẩn Hydro: CÓ TÍN HIỆU HỌC | **QĐ 102 / 103** · Andy #838–#849 | [EXP-021](../../../../experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/README.md) | Done |
+| ALN-152 | Áp dụng RF-DETR ô dải: đường học ~50 / 100 / 170 ảnh, nháp song song GPT từ ~50 ảnh | **QĐ 104** · Andy #846 | [RPT-015](../ALN-RPT-015_20261103_THU_NGHIEM_A_RFDETR_AP_DUNG/README.md) | To Do (chờ nhãn) |
+
 ### 6.0 Việc phát sinh — phiên 15 (2026-11-02)
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|

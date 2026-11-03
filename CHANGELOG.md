@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-03 phiên 17
+- QĐ 98–104 · ALN-EXP-019 / 020 / 021 DONE · ALN-RPT-013 v1.4 · RPT-014 v1.1 · RPT-015 v1.2 · kế hoạch thử nghiệm sau LVL v0.2
+- Mới: `scripts/chon_e2_e3.py`, `scripts/bam_gio.py`, `scripts/md2docx.py` (+ test) · AIMS §14.0 L9 (khép bước) · backlog ALN-144–152 · lưu đồ FINAL EN + bảng Sources & links
+- Biên bản: docs/records/sessions/2026-11/ALN-SES-20261103-17.md
+
 ## 2026-11-03 phiên 16
 - E1 = **ALN-EXP-019** v1.1 (README → CONS-041 / 042 → **QĐ 94** D6 4 trạng thái · **QĐ 95** · **QĐ 96** prompt v2.1 / v2.2 · **QĐ 97** khám phá v2.3) · chạy LV v2.2 (D6 ×1 INCONCLUSIVE) · Hydro 516 lượt · LV v2.3 · **ALN-RPT-013 v0.4** · CONS-040 v1.1 + bộ FINAL (dòng D6) · **CA-024** `scripts/cvat_t11.py` đọc `rotation` (khoá nhãn b3) · mới `src/autoline/dai_cap.py` (chép LVL), `src/autoline/tim_vung.py`, `tests/test_dai_cap.py`, `tests/test_tim_vung.py` · AIMS §6 đăng ký · backlog ALN-142, 143 · key API `D:\AutoLine\.env` (git-ignore)
 

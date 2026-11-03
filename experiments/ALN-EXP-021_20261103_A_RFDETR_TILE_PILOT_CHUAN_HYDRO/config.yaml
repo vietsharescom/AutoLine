@@ -1,0 +1,17 @@
+# ALN-EXP-021 thử nghiệm A — khoá theo README v1.0 APPROVED (QĐ 103, Andy #845 "approve chạy"; luật QĐ 102). Công thức chép LVL-EXP-056 config.yaml.
+exp: ALN-EXP-021
+seed_fold: 20261111
+so_fold: 5
+seed: 0
+model: {cls: RFDETRSmall, pretrain_weights: models/pretrain/rf-detr-small.pth}
+box: {epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, num_workers: 0}
+tile: {size: 512, overlap: 0.10, min_box_frac: 0.5}
+rare_repeat: {min_box: 30, times: 2}
+predict: {min_score: 0.01, nms_iou: 0.5}
+nguong_co_dinh: 0.35
+duong_nguong: [0.05, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6]
+top_k: [1, 3, 5, 10, 0]            # 0 = tất cả
+iou_do: [0.1, 0.3, 0.5]
+dai_cap: runs/ALN-EXP-019/dai_cap/dai_cap.json
+nhanh: {T1: nhieu_lop, T0: mot_lop}
+dung_som: {gap_gpt: 2.0, gan_khong: 0.05}   # README §2 bảng S2: R tâm ≥ 2 × GPT v2.2 cùng ảnh hoặc < 0,05 → dừng

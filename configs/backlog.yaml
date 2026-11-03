@@ -142,6 +142,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-036
   - ALN-038
   - ALN-124
+  - ALN-149
 - buoc: 4
   ten: "Thu gọn khung LineVue"
   slide: "thêm — SRS-DATA-005 (trước vẽ / chia gold LineVue)"
@@ -165,6 +166,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-042
   - ALN-047
   - ALN-122
+  - ALN-148
 - buoc: 6
   ten: "VLM finds items — Qwen local · GPT chỉ dữ liệu công khai"
   slide: "Slide 1 bước 3 · Slide 3 mục 1, 2"
@@ -174,6 +176,8 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-132
   - ALN-142
   - ALN-143
+  - ALN-145
+  - ALN-146
   - ALN-139
   - ALN-136
   - ALN-137
@@ -186,6 +190,8 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-082
   - ALN-120
   - ALN-121
+  - ALN-150
+  - ALN-151
 - buoc: 7
   ten: "SAM 3 makes masks: box → mask → OBB"
   slide: "Slide 1 bước 4"
@@ -214,6 +220,8 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-062
   - ALN-070
   - ALN-135
+  - ALN-144
+  - ALN-156
   - ALN-133
   - ALN-071
   - ALN-024
@@ -227,6 +235,16 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-081
   - ALN-083
   - ALN-084
+  - ALN-147
+  - ALN-152
+  - ALN-153
+  - ALN-154
+  - ALN-155
+  - ALN-157
+  - ALN-158
+  - ALN-159
+  - ALN-160
+  - ALN-162
 - buoc: 11
   ten: "Pipeline một người dùng + bàn giao"
   slide: "Slide 3 mục 3"
@@ -764,7 +782,7 @@ items:
   - ALN-036
   - ALN-042
   - ALN-082
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): làm sớm ở đợt 0 (không chờ Stage 1); LineVue chạy ở F21 / F25 · QĐ 88 (2026-11-02): NGUỒN CHÍNH — nhánh cải thiện GPT tạm dừng; báo theo lớp, đặc biệt crushed / bent / long scratch; so với GPT M1 trên cùng 236 đơn vị N1 làm số tham khảo; 4 trạng thái PASS / FAIL / INCONCLUSIVE / NOT_RUN · PHIÊN 14: gộp 2 khoá ghi_chu trùng (YAML chỉ giữ khoá sau → câu QĐ 88 bị mất khi đọc). Vai trò "nguồn chính" đang mâu thuẫn QĐ 5 — chờ Andy quyết D1 (ALN-134)'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): làm sớm ở đợt 0 (không chờ Stage 1); LineVue chạy ở F21 / F25 · QĐ 88 (2026-11-02): NGUỒN CHÍNH — nhánh cải thiện GPT tạm dừng; báo theo lớp, đặc biệt crushed / bent / long scratch; so với GPT M1 trên cùng 236 đơn vị N1 làm số tham khảo; 4 trạng thái PASS / FAIL / INCONCLUSIVE / NOT_RUN · PHIÊN 14: gộp 2 khoá ghi_chu trùng (YAML chỉ giữ khoá sau → câu QĐ 88 bị mất khi đọc). Vai trò "nguồn chính" đang mâu thuẫn QĐ 5 — chờ Andy quyết D1 (ALN-134) · RPT-014 §8 H1: đề xuất bỏ phụ thuộc cũ (detector-first CONS-028 đã bỏ) — chạy làm model nền Hydro trên phép chia AutoLine, ≥ 3 seed, checkpoint cuối.'
 - key: ALN-052
   loai: Task
   cha: ALN-006
@@ -791,6 +809,7 @@ items:
   ma_cu: A5
   kiem:
   - fid:FID-008
+  ghi_chu: 'RPT-014 D1: viết FID-008 — box only (không point) · SAM 3 M0 · lọc box phủ cả dải · cờ lớp dài / mảnh · đo bằng giờ sửa mask (E3, X8); đề xuất bỏ phụ thuộc ALN-051 (cũ), làm trước E3.'
 - key: ALN-054
   loai: Decision
   cha: ALN-006
@@ -1304,11 +1323,11 @@ items:
   cha: ALN-008
   ten: 'Chuẩn bị E2 / E3: chọn + khoá 2 tập ảnh LineVue tách nhau (E2 ~10 ảnh · E3 ~20 ảnh ≥ 8 video; cân bằng video / cụm / độ khó; seed; sha) + script bấm giờ từng ảnh ghi JSON (D7) + test'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Waiting Andy
   nguoi: Claude; Andy duyệt danh sách
   dod: '2 danh sách khoá sha (không ảnh chung, không cùng cụm ≤ 30 khung) + script bấm giờ có test + Andy duyệt'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md v0.2 §1.2, §1.4 · QĐ 91 (D7, D10) · CONS-028 F25'
-  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy · **QĐ 93 X8:** script bấm giờ tách thời gian duyệt box và duyệt mask (E3); E2 vẽ tay đo cả box + mask cho cùng đầu ra'
+  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy · **QĐ 93 X8:** script bấm giờ tách thời gian duyệt box và duyệt mask (E3); E2 vẽ tay đo cả box + mask cho cùng đầu ra · PHIÊN 17 (QĐ 99, Gate 2): XONG phần Claude — scripts/chon_e2_e3.py (seed 20261103; kho 1.782 → 1.544 sau loại pilot + 50 Gold LVL + ảnh cách ≤ 30 khung; E2 10 ảnh / 10 video · E3 20 ảnh / 14 video; leak_guard R20 / R18 + kiểm cụm / khoảng khung) → runs/ALN-135/e2_e3_danh_sach.json sha 8489faa9… · scripts/bam_gio.py (pha box / mask X8, tạm dừng, chạy tiếp, JSONL) · 11 test · ảnh xem runs/ALN-135/xem_e2_e3.jpg → CHỜ ANDY DUYỆT danh sách'
 - key: ALN-136
   loai: Task
   cha: ALN-001
@@ -1324,11 +1343,13 @@ items:
   cha: ALN-006
   ten: 'E1 — GPT tìm vùng (khâu A, bỏ lớp) cắt dải cáp ×1 / ×2: 25 ảnh pilot LineVue (nhãn Andy khoá, operational reference) + Hydro 226 khung EXP-017 (tách nhóm đã xem / chưa xem) + ~40 khung sạch — N2 (CONS-028 F05, F28 đợt 1)'
   uu_tien: 1
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude; Andy duyệt README
   dod: 'README EXP E1 APPROVED (XONG — v1.1, QĐ 96) → chạy (XONG 03/11: LV v2.2 D6 ×1 INCONCLUSIVE · Hydro chẩn đoán · v2.3 khám phá; RPT-013) → khoá E1 chờ Andy · chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt · README có đủ mục A1 / X1 / X2 của CONS-040 (Gate 1)'
   tai_lieu: 'EXP-019 · Andy_Note/ke_hoach_E1_E3.md §1.1 · CONS-028 F05 / F16 / F28 · FID-000 v0.6 §3.4–§3.5'
-  ghi_chu: 'PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 bat_dinh). THIẾU: khung dải cáp cho 12 / 25 ảnh (bản đồ LVL cable_map_full.csv chỉ phủ 13) → D4. Hydro: dải từ mask M_CORE FID-003 (có sẵn). Model gpt-6.1-sol; ghép IoU 0,5 1–1 bỏ lớp (chính) + tâm / IoU 0,3 (chẩn đoán); KTC bootstrap theo video / cụm. Ước 3–5 USD (PROPOSED, trần D5). Ngưỡng dừng (D6, PROPOSED): R ×2 LineVue < 0,2 và P < 0,5 → không chạy E3. Không kết luận zero-shot toàn bộ / cả chuỗi; không gộp Hydro + LineVue · QĐ 91 (Andy #697): kế hoạch duyệt để CHUẨN BỊ, chưa duyệt chạy. Việc kế: viết README E1 (prompt · cấu hình · quy tắc ignore bat_dinh khoá trước · danh sách ảnh + sha) + tính đã xem / chưa xem Hydro CẤP KHUNG (khung hỗn hợp báo riêng; Hydro chỉ chẩn đoán) + dải cáp 12 ảnh bằng Qwen + SAM 3 cùng cấu hình LVL (D4-b) → Andy duyệt README → chạy. Trần 10 USD E1 + E3 (D5); ngưỡng dừng D6 = cổng dừng pilot · **QĐ 93 (BO_CHOT, CONS-040 v1.0) — README PHẢI CÓ:** A1 khoá model ID thật + API version + ngày + prompt hash + tiền xử lý · X1 chấm chuẩn (không đánh dấu chấm đen; box GPT không ghép = FP; bat_dinh bỏ qua) · X2 IoU 0,5 chính + ghép tâm chẩn đoán (nới max(5 px, 25 % cạnh ngắn), Hungarian 1–1), D6 dừng khi cả hai thước chạm, trái nhau → INCONCLUSIVE · Gate 1'
+  ghi_chu: 'PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 bat_dinh). THIẾU: khung dải cáp cho 12 / 25 ảnh (bản đồ LVL cable_map_full.csv chỉ phủ 13) → D4. Hydro: dải từ mask M_CORE FID-003 (có sẵn). Model gpt-6.1-sol; ghép IoU 0,5 1–1 bỏ lớp (chính) + tâm / IoU 0,3 (chẩn đoán); KTC bootstrap theo video / cụm. Ước 3–5 USD (PROPOSED, trần D5). Ngưỡng dừng (D6, PROPOSED): R ×2 LineVue < 0,2 và P < 0,5 → không chạy E3. Không kết luận zero-shot toàn bộ / cả chuỗi; không gộp Hydro + LineVue · QĐ 91 (Andy #697): kế hoạch duyệt để CHUẨN BỊ, chưa duyệt chạy. Việc kế: viết README E1 (prompt · cấu hình · quy tắc ignore bat_dinh khoá trước · danh sách ảnh + sha) + tính đã xem / chưa xem Hydro CẤP KHUNG (khung hỗn hợp báo riêng; Hydro chỉ chẩn đoán) + dải cáp 12 ảnh bằng Qwen + SAM 3 cùng cấu hình LVL (D4-b) → Andy duyệt README → chạy. Trần 10 USD E1 + E3 (D5); ngưỡng dừng D6 = cổng dừng pilot · **QĐ 93 (BO_CHOT, CONS-040 v1.0) — README PHẢI CÓ:** A1 khoá model ID thật + API version + ngày + prompt hash + tiền xử lý · X1 chấm chuẩn (không đánh dấu chấm đen; box GPT không ghép = FP; bat_dinh bỏ qua) · X2 IoU 0,5 chính + ghép tâm chẩn đoán (nới max(5 px, 25 % cạnh ngắn), Hungarian 1–1), D6 dừng khi cả hai thước chạm, trái nhau → INCONCLUSIVE · Gate 1 · QĐ 99 (Andy #801): E1 DONE — EXP-019 v1.2 DONE, RPT-013 v1.0 DONE (khép bước 6)'
+  kiem:
+  - 'has:experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md|Status: DONE'
 - key: ALN-133
   loai: Task
   cha: ALN-008
@@ -1341,7 +1362,7 @@ items:
   - ALN-135
   dod: '1 lô giả chạy thông (đẩy → sửa → lấy → bảng 6 loại thao tác + giờ) + test'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §1.3 · ALN-NEXT-EXECUTION-001 §6 · CONS-028 F25'
-  ghi_chu: 'PHIÊN 14 (Andy #695). Dùng lại scripts/cvat_t11.py (tạo task, lấy kết quả) + t11_m1.py (GPT gọi lớp); phải thêm: đẩy annotation nháp, so nháp ↔ bản sửa, công cụ ghi giờ (D7 — hiện cvat_t8 / cvat_t11 không ghi giờ). KHÔNG làm retrain / auto-accept / active learning. Chỉ làm khi E1 không chạm ngưỡng dừng (D6) · QĐ 91: nháp có lớp gợi ý M1 (D8); đếm RIÊNG 6 loại: giữ box + lớp · sửa hình · xoá · đổi lớp · thêm (human_added) · đánh dấu bất định (uncertain); khoá pipeline v0 tối thiểu trước E3 · **QĐ 93 X8:** người duyệt CẢ box + mask / OBB; lưu `box_approved` / `mask_approved`; đếm giờ + thao tác riêng phần mask; mask chưa duyệt không làm nhãn train / eval'
+  ghi_chu: 'PHIÊN 14 (Andy #695). Dùng lại scripts/cvat_t11.py (tạo task, lấy kết quả) + t11_m1.py (GPT gọi lớp); phải thêm: đẩy annotation nháp, so nháp ↔ bản sửa, công cụ ghi giờ (D7 — hiện cvat_t8 / cvat_t11 không ghi giờ). KHÔNG làm retrain / auto-accept / active learning. Chỉ làm khi E1 không chạm ngưỡng dừng (D6) · QĐ 91: nháp có lớp gợi ý M1 (D8); đếm RIÊNG 6 loại: giữ box + lớp · sửa hình · xoá · đổi lớp · thêm (human_added) · đánh dấu bất định (uncertain); khoá pipeline v0 tối thiểu trước E3 · **QĐ 93 X8:** người duyệt CẢ box + mask / OBB; lưu `box_approved` / `mask_approved`; đếm giờ + thao tác riêng phần mask; mask chưa duyệt không làm nhãn train / eval · RPT-014 D2: danh sách 7 lớp Hydro thứ tự cố định cho người chọn (không module gọi tên — LVL-EXP-052) · gom nhãn theo lỗi vật lý (LVL-EXP-035) · thêm mask SAM 3 (X8).'
 - key: ALN-130
   loai: Task
   cha: ALN-001
@@ -1435,13 +1456,13 @@ items:
   cha: ALN-006
   ten: 'Gate 3 — RF-DETR Hydro 7 lớp diagnostic trên 25 ảnh pilot (CONS-040 X3): checkpoint train toàn Hydro · cắt dải + chuẩn hoá cỡ sợi (QĐ 14) · không lớp · thước E1 (IoU 0,5 + ghép tâm) · đối chứng GPT cùng ảnh · chỉ mô tả, không chọn model'
   uu_tien: 3
-  trang_thai: Blocked
+  trang_thai: Done
   nguoi: Claude
-  blocked_by:
-  - ALN-132
   dod: 'README / EXP riêng APPROVED (Andy) → chạy sau khi E1 khoá cấu hình → báo cáo mô tả + sổ cái; không vào E3 / workflow; không gọi accuracy / recall độc lập'
-  tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.2 X3, §6 Gate 3 · A4 · QĐ 93'
-  ghi_chu: 'QĐ 93. Không chạy trên tập niêm phong (A4); ghi source_domain / target_domain / checkpoint hash / tiền xử lý; licence chỉ thử nghiệm (X7); chi phí ghi ước tính'
+  tai_lieu: 'EXP-020 (experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/README.md, v0.1 DRAFT) · BO_CHOT/ALN-CONS-040 §4.2 X3, §6 Gate 3 · A4 · QĐ 93'
+  ghi_chu: 'QĐ 93. Không chạy trên tập niêm phong (A4); ghi source_domain / target_domain / checkpoint hash / tiền xử lý; licence chỉ thử nghiệm (X7); chi phí ghi ước tính. Phiên 17 (#820–#821): checkpoint ĐÃ CÓ — LVL-EXP-010 box_s0 (RF-DETR Small 7 lớp, COCO init, Hydro TRAIN v3 3.296 khung, F1 có lớp 0,641–0,655 @ 0,3 gold LVL; nhãn Hydro → không khoá QĐ 92) → không train lại; chờ Andy duyệt chép + SO_KE_THUA + README Gate 3. QĐ 101: EXP-020 DONE — KHÔNG TÍN HIỆU (R2 R tâm 0,073 vs GPT 0,183; model khoanh cả dải) → Gate 4 ưu tiên khởi tạo COCO. Dùng thẳng đã thất bại (LVL-EXP-038 S6) → đo bản có cắt dải + chuẩn hoá cỡ sợi (QĐ 14)'
+  kiem:
+  - 'has:experiments/ALN-EXP-020_20261103_G3_RFDETR_HYDRO_LV/README.md|Status: DONE'
 - key: ALN-140
   loai: Task
   cha: ALN-010
@@ -1461,19 +1482,21 @@ items:
   nguoi: Claude → Andy duyệt
   dod: 'FID-011 bản mới APPROVED trước khi mở Gate 4'
   tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.1 A6–A8 / A12, §4.2 X5 / X10, §6 Gate 4 · SRS v3.6 S2-001 / S2-004'
-  ghi_chu: 'QĐ 93. Chỉ viết đặc tả; không train trước Gate 4'
+  ghi_chu: 'QĐ 93. Chỉ viết đặc tả; không train trước Gate 4 · RPT-014 §8 H7 / D5: cấu hình gốc LVL-EXP-056 R1-tile · thí nghiệm N0 / N1 / N2 (LVL-RPT-036 §5) · tập kiểm không chung video · IoU 0,3 / 0,5 + diện tích · recall theo hạng + xếp hạng lại. · QĐ 104: cấu hình gốc = công thức ALN-EXP-021 (đã chạy thật trong AutoLine, code a.py dùng lại).'
 - key: ALN-142
   loai: Task
   cha: ALN-006
   ten: 'E1 tiếp: prompt v2.4 "nới có kiểm soát" (bảng lớp ↔ dấu hiệu vật lý) → khám phá LV 25 ×1 (tuỳ Andy; Hydro chỉ mẫu nhỏ ~30 khung spaced strand — CA-025) → lô LineVue mới chưa xem (20–30 ảnh, nhiều loại dây, Andy vẽ mù) → D6 trên lô mới'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: Claude soạn / chạy · Andy duyệt prompt + vẽ lô mới
   blocked_by:
   - ALN-132
   dod: 'prompt v2.4 khoá sha (QĐ mới) · kết quả lô mới + D6 · báo cáo + sổ cái cùng lượt'
   tai_lieu: 'EXP-019 · ALN-RPT-013 v0.4 §3b, §5a, §7 · ALN-CONS-041/gpt_20261103_thu_noi_prompt.md'
-  ghi_chu: 'Phiên 16 CHUYỂN từ hàng đợi #791. Dự thảo v2.4 ở RPT-013 §3b. Số trên 25 ảnh cũ chỉ là khám phá (QĐ 97).'
+  ghi_chu: 'Phiên 16 CHUYỂN từ hàng đợi #791. Dự thảo v2.4 ở RPT-013 §3b. Số trên 25 ảnh cũ chỉ là khám phá (QĐ 97). Phiên 17: rà soát GPT / Qwen / prompt (RPT-013 Phụ lục A, 0 USD) · QĐ 98 prompt mở EXP-037 ×1 25 ảnh: P 0,32 R 0,15 (giữa v2.2 / v2.3) — EXP-019 §4.4. · QĐ 99: KHÔNG làm v2.4 (dừng tối ưu prompt GPT); lô mới chuyển sang E2 / E3 (ALN-135)'
+  kiem:
+  - 'has:experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md|Status: DONE'
 - key: ALN-143
   loai: Task
   cha: ALN-006
@@ -1484,3 +1507,197 @@ items:
   dod: 'RPT-010 có mục đính chính · cvat_t8.py đọc rotation (test) hoặc ghi rõ không dùng box xoay · CA-024 ĐÓNG'
   tai_lieu: 'PROJECT_STATUS CA-024 · SO_CAI SC-20261103-01 · scripts/cvat_t11.py _hinh'
   ghi_chu: 'Phiên 16 CHUYỂN từ CA-024 khắc phục (4).'
+- key: ALN-144
+  loai: Task
+  cha: ALN-008
+  ten: 'Chốt thước E2 / E3 TRƯỚC khi đo lô mới: IoU 0,5 chính + ghép tâm (center_hit_v0) thành thước phụ chính thức "nháp đặt đúng chỗ" — giải quyết: IoU 0,5 phạt nặng vết mảnh xiên (LV v2.3 R tâm 0,54 vs R IoU 0,26)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Claude soạn QĐ · Andy duyệt
+  dod: 'QĐ mới + CONS-040 X2 / configs/bo_chot.yaml cập nhật cùng lượt (RPT-012 luật 8) trước khi mở E2'
+  tai_lieu: 'ALN-RPT-013 v1.2 §4b / §4d · EXP-019 §2.2 · QĐ 94'
+  ghi_chu: 'QĐ 100 (phiên 17, #808 / #814). Không đổi thước sau khi thấy số (QĐ 94) → chỉ áp cho E2 / E3 lô mới. Quyết định cuối "GPT có đáng làm nháp" = giờ công E3 (F26), không phải thước này'
+- key: ALN-145
+  loai: Task
+  cha: ALN-006
+  ten: 'QĐ bố trí lớp sau bước 6: spaced strand + vết mảnh / nhỏ (< 20 px) → người vẽ + detector học nhãn đã duyệt (Stage 1 → 2), không giao GPT — giải quyết: GPT ≤ 0,15 spaced ở mọi prompt, vết < 20 px 0 / 18'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết · Claude cập nhật bộ FINAL
+  dod: 'QĐ + bộ FINAL (lưu đồ · CONS-040 · bảng kết quả) + ISO cập nhật cùng lượt (RPT-012 luật 8)'
+  tai_lieu: 'ALN-RPT-013 v1.2 §7d bước 4 · ★ điểm 1 / 2 / 5 · Phụ lục A §1.4'
+  ghi_chu: 'QĐ 100 — hướng mới khi bước 6 KHÔNG ĐẠT nháp đủ. Spaced chưa có mẫu LineVue pilot'
+- key: ALN-146
+  loai: Task
+  cha: ALN-006
+  ten: 'QĐ đốm đen (điểm 6a RPT-013): thêm lớp / thuộc tính riêng hay giữ chuẩn Hydro coi là vùng âm — giải quyết: chuẩn Hydro ↔ LineVue lệch, cùng một vết lúc tính FP lúc tính sót'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết
+  dod: 'QĐ + hồ sơ lớp (QĐ 84) / luật vẽ cập nhật trước E2'
+  tai_lieu: 'ALN-RPT-013 v1.2 ★ điểm 6 · QĐ 83 · CONS-040 X1'
+  ghi_chu: 'QĐ 100. 6b Andy chưa điền'
+- key: ALN-147
+  loai: Task
+  cha: ALN-009
+  ten: 'Thử nghiệm A: công thức LVL-EXP-056 R1-tile (RF-DETR Small, ô dải cáp độ phân giải gốc, COCO, checkpoint cuối) trên nhãn LineVue chuẩn Hydro — pilot T11 25 ảnh, 5-fold theo video, so GPT E1 cùng ảnh'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Claude
+  dod: 'QĐ (pilot làm train thăm dò) → README EXP APPROVED → chạy → báo cáo + sổ cái (QĐ 100)'
+  tai_lieu: 'EXP-021 (README v0.1 DRAFT) · RPT-014 v1.1 §7 · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md · LVL-EXP-051 / 056'
+  ghi_chu: 'Đề xuất sau đọc LVL (Andy #838). 0 USD, ~1 giờ GPU. Cái giá: pilot hết vai thước sạch (X4). QĐ 102 / 103: chạy fold 1–3 → CÓ TÍN HIỆU HỌC (top 10 R tâm 0,58 ≈ GPT v2.3, P 0,10) → cần thêm nhãn.'
+  kiem:
+  - 'has:experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/README.md|Status: DONE'
+- key: ALN-148
+  loai: Task
+  cha: ALN-003
+  ten: 'Thêm 3 luật đo vào mẫu EXP (AIMS §13.1 E11): tỉ lệ diện tích box / vết cạnh mọi R ghép tâm · cấp ảnh kèm chỉ số trong video · Stage 2 dùng checkpoint cuối'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Claude → Andy duyệt AIMS
+  dod: 'AIMS + EXP_TEMPLATE cập nhật, check_docs xanh'
+  tai_lieu: 'RPT-014 v1.1 §3 bẫy B2 / B3 / B4 · LVL-RPT-033 · LVL-EXP-030 / 056'
+  ghi_chu: 'D3 — chỉ hồ sơ, 0 USD.'
+- key: ALN-149
+  loai: Task
+  cha: ALN-004
+  ten: 'Ghi metadata cỡ sợi `soi_px` + hệ số chuẩn hoá vào dải cáp mọi ảnh (Hydro + LineVue) — chuẩn bị chuẩn hoá chung S1–S5'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Claude
+  dod: 'metadata có cho dải cáp pilot / E2 / E3 + test'
+  tai_lieu: 'RPT-014 v1.1 §8 H3 · LVL-RPT-036 §0.5'
+  ghi_chu: 'D4.'
+- key: ALN-150
+  loai: Task
+  cha: ALN-006
+  ten: 'Nguồn phụ AnomalyCLIP (S5) cho lỗi cấu trúc (spaced) / khách chưa có nhãn — chỉ đo khi có ảnh spaced LineVue'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Claude
+  dod: 'QĐ + README EXP APPROVED'
+  tai_lieu: 'RPT-014 v1.1 §0 mục 9 · LVL-EXP-031 / 046 / 048'
+  ghi_chu: 'D6 — cần QĐ.'
+- key: ALN-151
+  loai: Task
+  cha: ALN-006
+  ten: 'Hydro: ô dải độ phân giải gốc vs cả khung cho lớp yếu (long scratch · bent · crushed) + chuẩn hoá chung (sợi 48 px) — trên phép chia 5-fold AutoLine'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Claude
+  dod: 'README EXP APPROVED → chạy → báo cáo'
+  tai_lieu: 'RPT-014 v1.1 §8 H2 / H3 · LVL-EXP-010 / 051 / 056 · LVL-RPT-036'
+  ghi_chu: 'Sau ALN-051 (H1).'
+- key: ALN-152
+  loai: Task
+  cha: ALN-009
+  ten: 'QĐ 104 áp dụng RF-DETR ô dải (công thức EXP-021): train lại ở mốc ~50 / ~100 / ~170 ảnh nhãn chuẩn Hydro → đường học trên tập LineVue mới không chung video · lấy nháp: cổng ảnh theo điểm + IoMin-NMS + top K, không nối box (EXP-021 §4c) · thêm ảnh sạch + đa dạng dây · từ ~50 ảnh thử nháp song song GPT (giờ công như E3)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude (train / đo) · Andy (nhãn, xác nhận đổi bộ FINAL)
+  dod: 'mỗi mốc: README EXP + báo cáo + sổ cái; mốc ~50 ảnh: Andy xác nhận dùng nháp song song (đổi FINAL)'
+  tai_lieu: 'RPT-015 §6 · EXP-021 · QĐ 104'
+  blocked_by:
+  - ALN-135
+  ghi_chu: 'Chờ nhãn: E2 / E3 / lô Stage 1. Hiện có 25 ảnh (pilot, đã dùng làm train ở EXP-021).'
+- key: ALN-153
+  loai: Task
+  cha: ALN-009
+  ten: 'H-a — RF-DETR ô dải khởi tạo từ checkpoint Hydro (LVL-EXP-010 box_s0, sha 1465e0c2…) thay COCO, công thức EXP-021 giữ nguyên, fold 1–3 pilot → so cùng 15 ảnh kiểm (Gate 4 N1 bản rẻ)'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude · Andy duyệt README
+  dod: 'README EXP (QĐ 102: chỉ cần xu hướng) → Andy duyệt → chạy → báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-022 · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.3 §1c · EXP-021 · RPT-015'
+  ghi_chu: 'Đề xuất #847 (phiên 17), ghi vào kế hoạch phiên 18 (#855 / #856). 0 USD · ~20 phút GPU. Ghi trước: Hydro giúp / hại khi R ghép tâm lệch ≥ 0,05 so COCO, còn lại ngang.'
+  kiem:
+  - 'has:experiments/ALN-EXP-022_20261103_HA_KHOI_TAO_HYDRO/README.md|Status: DONE'
+- key: ALN-154
+  loai: Task
+  cha: ALN-009
+  ten: 'L-a — gộp nháp GPT v2.3 (E1) + RF-DETR (EXP-021, cách lấy L-b) offline trên 15 ảnh kiểm: R hợp · vết chỉ GPT / chỉ RF-DETR / cả hai · P hợp — căn cứ mục 3 QĐ 104 (nháp song song)'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude · Andy duyệt README
+  dod: 'README EXP ngắn → Andy duyệt → chạy → báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-023 · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.3 §1c · LVL-RPT-033 §B3 (trần hợp 0,72)'
+  ghi_chu: 'Đề xuất #847. 0 USD · vài phút CPU · không gọi API mới (dùng box GPT E1 đã lưu). PHIÊN 18 (QĐ 106, Andy #866 "làm L-a"): ALN-EXP-023 v1.1 DONE — BỔ TRỢ: gộp R @ 0,3 0,34 → 0,51 · R tâm → 0,84 · P 0,15 · 10,3 box / ảnh; U2 (GPT ưu tiên) R 0,44 · 7,6 box. Bật nháp song song sớm = đổi FINAL (A6) → chờ Andy.'
+  kiem:
+  - 'has:experiments/ALN-EXP-023_20261103_LA_GOP_NHAP_GPT_RFDETR/README.md|Status: DONE'
+- key: ALN-157
+  loai: Task
+  cha: ALN-009
+  ten: 'H-a1 — RF-DETR ô dải khởi tạo từ checkpoint Hydro 1 lớp (CAL production rfdetr-small-hydro, chép + SO_KE_THUA), công thức EXP-021, fold 1–3 → so COCO / Hydro 7 lớp cùng 15 ảnh kiểm'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude
+  dod: 'nhánh trong EXP-022 → báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-022 · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00 P2 · QĐ 108'
+  ghi_chu: 'Andy phiên 18 #871–#873. 0 USD · ~20 phút GPU.'
+  kiem:
+  - 'has:experiments/ALN-EXP-022_20261103_HA_KHOI_TAO_HYDRO/README.md|Status: DONE'
+- key: ALN-158
+  loai: Task
+  cha: ALN-009
+  ten: 'U5 offline — gộp nháp U2 + cổng ảnh RF-DETR áp cho cả box GPT (ảnh RF-DETR coi là sạch → bỏ box GPT); dùng model khởi tạo tốt nhất P1 / P2'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude
+  dod: 'README EXP ngắn → chạy → báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-024 · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.5 §00 P3 / §00e · EXP-023 · QĐ 108'
+  ghi_chu: 'Andy phiên 18 #870 / #873. 0 USD · vài phút CPU. README EXP-024 DRAFT chờ Andy duyệt (QĐ 109). Andy #890 đang trao đổi ý "GPT chỉ khởi tạo Stage 0, không gộp" — chưa quyết.'
+  kiem:
+  - 'has:experiments/ALN-EXP-024_20261103_U5_CONG_ANH_CHO_GPT/README.md|Status: DONE'
+- key: ALN-159
+  loai: Task
+  cha: ALN-009
+  ten: 'H-c — RF-DETR ô dải khởi tạo từ RF-DETR LineVue baseline A (models/baseline_a_lvl_exp056/R1-tile, nhãn v1.5) — chỉ khởi tạo, số / nhãn v1.5 không dùng làm thước'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy (nới QĐ 92 cho khởi tạo) · Claude chạy
+  dod: 'QĐ nới QĐ 92 → nhánh EXP → báo cáo + sổ cái'
+  tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00 · QĐ 92 · configs/cam_dung.yaml'
+  ghi_chu: 'Andy phiên 18 #871. QĐ 92 hiện cấm dùng baseline A cả làm khởi tạo → cần Andy quyết.'
+- key: ALN-160
+  loai: Task
+  cha: ALN-009
+  ten: 'Tìm ảnh LineVue có lỗi cấu trúc (spaced / broken / bent): AnomalyCLIP chạy lại trên dải cáp 1.544 ảnh chưa xem → top 60 (≤ 4 / video) → Andy đánh dấu → ĐỦ (≥ 5 vết / lớp, ≥ 2 video) hay xác nhận vắng'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Claude chạy · Andy duyệt + xem 60 ảnh
+  dod: 'kết luận ĐỦ / THIẾU / VẮNG theo lớp + báo cáo + sổ cái'
+  tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00c / §00d · LVL-EXP-031 (354 ảnh) · ALN-150'
+  ghi_chu: 'Andy phiên 18 #875–#876. 0 USD · GPU < 1 giờ (V3). Chép checkpoint AnomalyCLIP từ LVL theo QĐ 170.'
+- key: ALN-162
+  loai: Task
+  cha: ALN-009
+  ten: 'Độ vững khởi tạo Hydro (EXP-026): thêm fold 4–5 + 2 seed cho RF-DETR COCO / Hydro 7 lớp / Hydro 1 lớp trên đủ 25 ảnh / 82 vết → mức tăng có giữ không, 1 lớp hay 7 lớp'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude · Andy duyệt README
+  dod: 'README EXP-026 APPROVED → chạy → báo cáo + sổ cái'
+  tai_lieu: 'EXP-026 (README v0.1 DRAFT) · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.6 §00e · QĐ 112'
+  ghi_chu: 'Phiên 18 #899–#904. 0 USD · ~3,5–4 giờ GPU (36 lượt).'
+- key: ALN-156
+  loai: Task
+  cha: ALN-006
+  ten: 'ALN-RPT-016 — Stage 0 chạy lại từ đầu: đối chiếu slide 1 · đánh giá dữ liệu / model / thuật toán tốt nhất · phương án A / B / C (đề xuất B: gold LineVue 20 ảnh E3 + ô 5 chấm nháp đúng slide → NO → Stage 1)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Claude viết · Andy chọn phương án
+  dod: 'RPT-016 v1.0 + Word · Andy chọn A / B / C → QĐ + cập nhật bộ FINAL cùng lượt'
+  tai_lieu: 'docs/records/reports/ALN-RPT-016_20261103_STAGE0_CHAY_LAI_PHUONG_AN/README.md'
+  ghi_chu: 'Andy phiên 18 #861. Thay đề xuất QĐ 105 (#853 / #860) nếu chọn B.'
+- key: ALN-155
+  loai: Task
+  cha: ALN-009
+  ten: 'L-c — RF-DETR ô dải phóng ô ×2 cho vết nhỏ (bài học LVL-EXP-038), fold 1–3 pilot: vết < 20 px có lên không'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Claude · Andy duyệt README
+  dod: 'README EXP → Andy duyệt → chạy → báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-025 (README v0.1 DRAFT) · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.3 §1c'
+  ghi_chu: 'Đề xuất #847. 0 USD · ~20 phút GPU. H-b = ALN-051 / 151 (§3) · L-d = Gate 4 N2 (ALN-141).'
+  kiem:
+  - 'has:experiments/ALN-EXP-025_20261103_LC_O_PHONG_X2/README.md|Status: DONE'

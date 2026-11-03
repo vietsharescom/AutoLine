@@ -4,6 +4,9 @@ prompt: {tep: prompt.txt, sha256: 3ae87cae9fc554a0bb57832770d28ac1d7b9fdd6990752
 
 kham_pha:                                 # QĐ 97 (Andy #777): KHÁM PHÁ trên 25 ảnh đã xem — không phải phép đo độc lập / xác nhận
   v23: {prompt: prompt_v23.txt, sha256: cd98bbdb6405ff6661aec30987ec583a9dc33423a8f26ea0289d578292b80c87, jsonl: goi_lv_v23.jsonl}
+  # QĐ 98 (Andy #795–#797): prompt MỞ kiểu LVL-EXP-037 A-box, chỉ dải ×1, 25 lượt, không lượt ổn định — cùng nhãn KHÁM PHÁ
+  mo: {prompt: prompt_mo.txt, sha256: a1f3be07755016333a1ec890015961979edbdfeaeb1409107b871af205418a0c, jsonl: goi_lv_mo.jsonl, zoom: [1], on_dinh: false,
+       loai: "KHÁM PHÁ trên 25 ảnh đã xem (QĐ 98, prompt mở EXP-037) — không phải phép đo độc lập / xác nhận"}
 
 lv:                                       # README §3.2 — E1-LV
   danh_sach: runs/ALN-044/pilot/danh_sach.json

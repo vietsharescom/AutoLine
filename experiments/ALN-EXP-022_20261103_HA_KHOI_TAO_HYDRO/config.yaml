@@ -1,0 +1,14 @@
+# ALN-EXP-022 H-a / H-a1 — khoá theo README v1.0 APPROVED (QĐ 108, Andy #873 "thử từng phần ưu tiên"; luật QĐ 102). 0 USD.
+# Chỉ đổi TRỌNG SỐ KHỞI TẠO so EXP-021; dữ liệu ô (runs/ALN-EXP-021/dataset_T1_f*), công thức, seed, fold, thước giữ nguyên.
+exp: ALN-EXP-022
+nen: ALN-EXP-021                     # dataset_T1_f{1,2,3} · tiles.json · du_lieu.json · preds T1_f*_last (mốc COCO)
+nhanh:
+  hydro7: {khoi_tao: models/rfdetr_hydro_lvl_exp010/box_s0/checkpoint_best_total.pth, sha256: 1465e0c22717ffb9ff272dbfb98b47b5bb267811ee4c89e1d4dacd90848cdd06, ghi_chu: "H-a — RF-DETR Small 7 lớp Hydro, LVL-EXP-010"}
+  hydro1: {khoi_tao: models/rfdetr_hydro_cal_production/checkpoint_best_total.pth, sha256: df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f736baa4e8dccc, ghi_chu: "H-a1 — RF-DETR Small 1 lớp Hydro, CAL production"}
+folds: [1, 2, 3]
+box: {epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, num_workers: 0}   # = EXP-021
+seed: 0
+checkpoint: last
+lay_nhap: {mac_dinh: {gate: 0.3, iomin: 0.5, top_k: 10}, cu: {top_k: 10}}          # = EXP-021 §4c / QĐ 104
+gop_gpt: {tep: runs/ALN-EXP-019/goi_lv_v23.jsonl, cach: U2}                        # = EXP-023 U2
+ghi_truoc: {giup: 0.05}    # R @ 0,3 (cách lấy mặc định) so COCO: +≥ 0,05 GIÚP · −≥ 0,05 HẠI · còn lại NGANG

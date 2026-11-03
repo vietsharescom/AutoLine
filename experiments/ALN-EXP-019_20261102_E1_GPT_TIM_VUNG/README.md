@@ -1,5 +1,5 @@
 # ALN-EXP-019 — E1: GPT tìm vùng (khâu A, không lớp) trên dải cáp ×1 / ×2 — LineVue pilot 25 ảnh + Hydro chẩn đoán
-ID: ALN-EXP-019 | Version: v1.1 | Status: APPROVED | Date: 2026-11-03
+ID: ALN-EXP-019 | Version: v1.2 | Status: DONE | Date: 2026-11-03
 Truy vết: SRS-CS-004, SRS-CS-006, SRS-S1-004 · [CONS-040](../../docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v1.1 A1 / X1 / X2 / §6 Gate 1 · **[QĐ 94](../../docs/records/source/20261102_andy_aln_qd94_d6_bon_trang_thai_e1.md)** (D6) · [CONS-042](../../docs/records/consultations/ALN-CONS-042_20261102_CONSULTATION_REPORT_TONG_HOP_E1_GPT_TIM_VUNG.md) · CONS-028 F05 / F16 / F28 · QĐ 91 D2–D5 · FID-000 v0.6 §3.4–§3.5 · [ke_hoach_E1_E3.md](../../docs/records/Andy_Note/ke_hoach_E1_E3.md) §1.1 | Bước pipeline: 6 · Gate 1
 Owner: Andy Phan | Author: Claude | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-019 -- python experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/e1.py --buoc <dai_cap|thu_kho|lv|hy|cham>` | Phần nặng: `runs/ALN-EXP-019/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) · Backlog **ALN-132** | Train gộp nguồn? **KHÔNG** (không train; GPT chỉ đọc ảnh — QĐ 89) | Chỉ số chính: TP / FP / FN · P / R / F1 @ IoU 0,5 ghép 1–1 bỏ lớp (D6) + `FP / ảnh`; `defect_id` chỉ cho báo cáo phụ **Defect Coverage** (Andy #743)
@@ -316,16 +316,40 @@ Số đọc từ [ket_qua_lv_v23.json](ket_qua_lv_v23.json) (run gọi `…03391
 
 **Đọc (Claude, V1):** sửa câu loại trừ xước làm GPT **báo nhiều hơn 5 lần** → R tăng 2,6 lần (long scratch 3 → 13 / 39) nhưng P giảm một nửa (3,3 box sai / ảnh). **R ghép tâm 0,54 ≫ R IoU 0,26**: một nửa vết được GPT đặt box đúng chỗ nhưng **không khít** (IoU < 0,5) — hợp với vết xiên mảnh (box thẳng trục của GPT vs box xoay của Andy quy về AABB). Giả thuyết "prompt v2.2 chặn long scratch" được ủng hộ (khám phá, cùng 25 ảnh đã xem).
 
+### 4.4 KHÁM PHÁ — prompt MỞ kiểu LVL-EXP-037 trên 25 ảnh đã xem, chỉ ×1 (QĐ 98) — **không phải phép đo độc lập, không thay D6 §4.1**
+Prompt [prompt_mo.txt](prompt_mo.txt) sha `a1f3be07…` = câu ngữ cảnh + "Find every defect on the cable that may need repair. For each defect give one tight bounding box." nguyên văn LVL-EXP-037 `A_box` (bỏ phần đặt tên, đổi câu toạ độ theo schema E1) — **không** có danh sách "Do not report". Số đọc từ [ket_qua_lv_mo.json](ket_qua_lv_mo.json) (gọi `…045217z-2790e3` · chấm `…045329z-6a477f`, V0). 25 / 25 lượt, 0 lỗi, `gpt-6.1-sol`, **0,12 USD** (tổng E1 ≈ 4,74 USD). Sửa `e1.py`: nhánh khám phá khai `zoom` / `on_dinh` riêng; chấm lại v2.3 bằng code mới ra **tệp trùng từng byte** (run `…045339z-34c2ae`).
+
+| ×1, IoU 0,5, cùng 25 ảnh / 82 vết b3 | v2.2 (chính) | **mở EXP-037** | v2.3 |
+|---|---|---|---|
+| P (KTC video) | 0,42 (0,14–0,64) | **0,32** (0,19–0,44) | 0,20 (0,12–0,27) |
+| R (KTC) | 0,10 (0,03–0,20) | **0,15** (0,09–0,22) | 0,26 (0,16–0,38) |
+| TP · FP | 8 · 11 | 12 · 26 | 21 · 83 |
+| R ghép tâm | 0,18 | 0,26 | 0,54 |
+| box GPT / ảnh · ảnh 0 box | 0,8 · 11 | 1,6 · 3 | 4,3 · 0 |
+| FP / ảnh không lỗi (5 ảnh) | 0,2 | 0,4 | 2,4 |
+| long scratch · crushed · deposit · welded | 3 / 39 · 2 / 33 · 2 / 9 · 1 / 1 | 6 / 39 · 4 / 33 · 1 / 9 · 1 / 1 | 13 / 39 · 5 / 33 · 2 / 9 · 1 / 1 |
+| cạnh ngắn < 20 · 20–40 · > 40 px | 0 / 18 · 2 / 42 · 6 / 22 | 0 / 18 · 6 / 42 · 6 / 22 | 4 / 18 · 12 / 42 · 5 / 22 |
+| D6 (chỉ tham khảo) | INCONCLUSIVE | INCONCLUSIVE | INCONCLUSIVE |
+
+![3 prompt cùng 25 ảnh](figs/lv_3_prompt.png) — vẽ bằng [figs/ve_3_prompt.py](figs/ve_3_prompt.py)
+
+**Đọc (Claude, V1):** bỏ hết câu cấm (prompt mở) **không** cho recall cao nhất — R 0,15 nằm giữa v2.2 (0,10) và v2.3 (0,26); vết < 20 px vẫn 0 / 18. Chỉ v2.3 (dặn **rõ** "xước dọc sợi kể cả hẹp phải báo") mới kéo được vết nhỏ, đổi lại 3,3 box sai / ảnh. → Mặc định GPT **không coi xước mảnh là "defect that may need repair"**; câu cấm của v2.2 làm tệ thêm, nhưng gốc là phải **dặn thêm** mới có recall, và recall đi kèm FP. Ba prompt là ba điểm trên cùng đường đánh đổi P ↔ R; KTC chồng nhau (25 ảnh) → không chọn được prompt "thắng".
+
 ## 5. Kết luận
+**KẾT LUẬN CUỐI — QĐ 99 (Andy #800–#801, khép bước 6):** câu 1 (GPT tìm được bao nhiêu vết) **KHÔNG ĐẠT mức làm nháp đủ** trên LineVue pilot: lượt chính v2.2 ×1 R 0,10 (D6 INCONCLUSIVE) · ×2 DỪNG; hai lượt khám phá (v2.3 R 0,26 · prompt mở R 0,15) chỉ đổi điểm trên đường đánh đổi P ↔ R. GPT zero-shot = **nháp một phần cho vết to, rõ** (welded, deposit, vết > 40 px); vết < 20 px, crushed nhỏ, spaced strand (Hydro 7 / 122) không bắt được ở mọi prompt → **để detector học từ nhãn đã duyệt** (đã biết từ LVL; Hydro G-579 IoU 0,5: GPT-6 Astra R 0,54 vs RF-DETR train 0,67, spaced 0,15 vs 0,63 — [RPT-013 Phụ lục A](../../docs/records/reports/ALN-RPT-013_20261103_BAO_CAO_GIUA_KY_E1/PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md)). Không làm prompt v2.4. Câu "nháp có nhanh hơn vẽ tay" chuyển sang **Gate 2 (E2 / E3 bấm giờ)**. Báo cáo khép: [ALN-RPT-013 v1.0](../../docs/records/reports/ALN-RPT-013_20261103_BAO_CAO_GIUA_KY_E1/README.md).
+
 **E1-HY (V0, chẩn đoán):** ×1 P 0,418 · R 0,303 · R tâm 0,512; khung sạch 0,28 box sai / khung; spaced strand gần như không tìm được (7 / 122).
 **E1-LV (V0):** D6 ×1 = **INCONCLUSIVE**, ×2 = **DỪNG**. Cấu hình duy nhất có thể sang E3 là ×1, và chỉ ở trạng thái INCONCLUSIVE → **Andy quyết** (QĐ 94). Không kết luận GPT zero-shot "không dùng được" nói chung: kết quả gắn với prompt v2.2 + 25 ảnh pilot.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
+**Bài học (phiên 17, sau §4.4 + rà soát [RPT-013 Phụ lục A](../../docs/records/reports/ALN-RPT-013_20261103_BAO_CAO_GIUA_KY_E1/PHU_LUC_A_RA_SOAT_GPT_QWEN_PROMPT.md); chi tiết [RPT-013 §6c](../../docs/records/reports/ALN-RPT-013_20261103_BAO_CAO_GIUA_KY_E1/README.md)):** (1) prompt không phải đòn bẩy chính — 3 prompt (v2.2 · mở · v2.3) là 3 điểm trên một đường đánh đổi P ↔ R; Hydro cùng 31 khung prompt cũ ≈ v2.2 · (2) GPT zero-shot chỉ bắt vết to, rõ; vết < 20 px / spaced strand không bắt được ở mọi prompt → để detector học · (3) chọn prompt bằng giờ công (E2 / E3), không bằng P / R · (4) tra số cũ trước khi gọi API (CA-025) · (5) 25 ảnh pilot đã mòn → quyết định cần lô mới.
 *(sau khi chạy)* Không làm trong E1: cửa sổ trượt + WBF · nhánh nguyên khung · ×3 · card lớp trong prompt · Grounding DINO / OWLv2 (A5) · toạ độ pixel · câu chống FP trong prompt (lý do: [CONS-042](../../docs/records/consultations/ALN-CONS-042_20261102_CONSULTATION_REPORT_TONG_HOP_E1_GPT_TIM_VUNG.md) §5). Mở rộng LineVue để kết luận chiến lược → lô mới sau E1 (GPT gợi ý ~60–100 ảnh / 20–30 video — V3, mục tiêu lập kế hoạch).
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-11-03 | **DONE — QĐ 99** (Andy #801 "Bước 6 · VLM tìm vết = E1 viết báo cáo khép lại và chuyển sang phần mới"): §5 kết luận cuối · không làm v2.4 · sang Gate 2 |
+| v1.1 | 2026-11-03 | (QĐ 98, phiên 17) §4.4 khám phá prompt mở EXP-037 ×1 25 lượt · `e1.py` nhánh khám phá có `zoom` / `on_dinh` riêng — không đổi kế hoạch / luật đã duyệt |
 | v1.1 | 2026-11-03 | **APPROVED — QĐ 96** (Andy #772): + prompt v2.1 (sha `a040fb35…`) · chẩn đoán FP theo cỡ / phủ / gộp · lề LV 16 · Hydro 32 · số lượt 582 |
 | v1.1 | 2026-11-03 | DRAFT sau CA-024: thước b3 (góc xoay) · AABB bao box xoay · khung LV sát mask SAM 3 (Andy #762–#765) · `defect_id` 10 / 10 riêng trên b3 · khung sạch 32 · bỏ cờ mask chạm biên · ghi chú luật bao trùm · câu lề Hydro |
 | v1.0 | 2026-11-02 | **APPROVED — QĐ 95** (Andy #752 "duyệt E1 … README E1 v0.2 (Gate 1)"): nội dung = v0.2; khoá prompt.txt sha `041a0aba…`. Gate 1 mở |
