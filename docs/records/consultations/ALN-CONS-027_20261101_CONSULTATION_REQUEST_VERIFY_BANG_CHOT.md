@@ -10,7 +10,7 @@ Dự án: AutoLine (project_id: autoline)
      Phiếu TRUNG TÍNH (ALN-CONS-026 D19): không ghi Claude nghiêng về đâu, không kèm ý AI khác, không đếm phiếu. Hai chỗ còn tranh luận (F08, F09) đưa dạng lựa chọn, không khuyến nghị.
      Ánh xạ F → D (bảng duyệt CONS-026 §4.23, chỉ để Claude gộp): F01–F02 D01 · F03–F04, F27 D02 · F07–F12, F14 D03 · F29 D04 · F28 D05 · F16, F18 D06 · F17 D07 · F05 D08 · F24 D09 · F19–F23 D11–D15 · F25–F26 D16 · F13, F15, F06, F30 = §4.20 (không mã D). -->
 
-> **[2026-11-01] DONE — bảng chốt APPROVED (QĐ 58) = [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md).**
+> **[2026-11-01] DONE — bảng chốt APPROVED (QĐ 58) = [ALN-CONS-028](../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md).**
 
 ## 1. Phiếu yêu cầu tư vấn (dán nguyên phần này cho AI — sau ALN-REF-013)
 Ai soạn: Claude AutoLine (trưởng kỹ thuật dự án), theo yêu cầu của Andy (chủ dự án). Bạn đã đọc tệp bối cảnh ALN-REF-013 ngay trước phiếu này.
@@ -137,9 +137,9 @@ Số dưới là của **dự án trước (LVL), cùng dữ liệu, chưa đo l
 ## 2. Đã gửi cho ai · trả lời ở đâu
 | Gửi cho | Ngày | Tệp trả lời (nguyên văn) | Tổng hợp |
 |---|---|---|---|
-| Grok (Andy gửi, tệp gộp REF-013 + §1) | 2026-11-01 | `ALN-CONS-027/grok_20261101.md` (9.848 B, sha `e6c47d27…`) — đủ F01–F30 + Q2–Q6; bảng mất dấu phân cách khi dán; hỏi lại 5 điểm (hàng đợi #339) → trả lời làm rõ: `ALN-CONS-027/grok_20261101_lam_ro.md` (cả tệp, dòng 249–264 là phần mới; 11570 B, sha `9d5dae6b5145bde1…`) | [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) v0.1 |
+| Grok (Andy gửi, tệp gộp REF-013 + §1) | 2026-11-01 | `ALN-CONS-027/grok_20261101.md` (9.848 B, sha `e6c47d27…`) — đủ F01–F30 + Q2–Q6; bảng mất dấu phân cách khi dán; hỏi lại 5 điểm (hàng đợi #339) → trả lời làm rõ: `ALN-CONS-027/grok_20261101_lam_ro.md` (cả tệp, dòng 249–264 là phần mới; 11570 B, sha `9d5dae6b5145bde1…`) | [ALN-CONS-028](../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) v0.1 |
 | Copilot | 2026-11-01 | chưa trả lời (thiếu REF-013 trong ngữ cảnh — #338) | — |
-| GPT (Andy gửi, **bản v0.1** — trước QĐ 57) | 2026-11-01 | `ALN-CONS-027/gpt_20261101.md` (27.584 B, sha `f2b4522e…`) — đủ F01–F30 + Q2–Q6; 26 / 30 SỬA hoặc KHÔNG | [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) v0.1 |
+| GPT (Andy gửi, **bản v0.1** — trước QĐ 57) | 2026-11-01 | `ALN-CONS-027/gpt_20261101.md` (27.584 B, sha `f2b4522e…`) — đủ F01–F30 + Q2–Q6; 26 / 30 SỬA hoặc KHÔNG | [ALN-CONS-028](../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) v0.1 |
 
 ## 3. Lịch sử
 | Version | Date | Thay đổi |

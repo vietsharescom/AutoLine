@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.18 (v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.19 (v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.19  2026-11-02  QĐ 93 (Andy #724 / #725 — source/20261102_andy_aln_qd93_duyet_bo_final.md): §8.1 thẻ nhắc + dòng nhắc trỏ BỘ FINAL ALN-RPT-012 (bỏ "detector-first"); §6 đăng ký configs/bo_chot.yaml + tests/test_bo_chot.py; QĐ 92: configs/cam_dung.yaml + tests/test_cam_dung.py.
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
 #                   · ngoại lệ dữ liệu LineVue QĐ 171 + kho dữ liệu luôn mới + manifest `usage` (§13.2); luật mới AutoLine: LVL + Auto_Label chỉ đọc,
@@ -167,6 +168,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/sent/` (+ `SENT_LOG.md`) | bản đã gửi ra ngoài, đóng băng | INDEX, RPT | Claude · cùng lượt Andy báo đã gửi; không sửa |
 | `docs/records/consultations/` (+ `CONS_TEMPLATE.md`, thư mục nguyên văn `ALN-CONS-NNN/`) | tư vấn kiểm chéo §12 | INDEX, ý được nhận ghi mã CONS ở SRS / FID / DEC | Claude · mỗi lượt tư vấn; nguyên văn không sửa |
 | `docs/records/source/` | **nguồn đầu vào duy nhất** (đề bài, slide, tài liệu khách, lời chủ dự án nguyên văn) — mọi yêu cầu / thiết kế chỉ dựa vào đây | [COPY_MANIFEST.md](../records/COPY_MANIFEST.md) (từng tệp + sha256) | không sửa; thêm nguồn → thêm dòng COPY_MANIFEST |
+| `docs/records/BO_CHOT/` | **🔒 BỘ CHỐT (QĐ 93, Andy #727 "tập trung lại 1 nơi cho 1 folder tôi theo dõi")** — `README.md` = ALN-RPT-012 mục lục · lưu đồ FINAL (html + png) · ALN-CONS-040 v1.0 · ALN-CONS-028 v1.3 · bảng kết quả thí nghiệm. Chỉ đổi bằng QĐ mới (RPT-012 luật 8); danh sách máy `configs/bo_chot.yaml` | §6 | Claude soạn · Andy duyệt |
 | `docs/records/Andy_Note/` | ghi chú tay của Andy | §6 | Andy |
 | `docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md` + `figs/SC-*/` · `figs/NK-*/` + `Daily Reports.docx` *(Word sinh từ sổ)* + `scripts/` | **sổ cái duy nhất toàn dự án** — sự kiện chính + biểu đồ theo từng mục (§11d) | `end` 4d · Andy đọc bản Word | Claude · trong cùng lượt khi có sự kiện chính + cuối phiên (L7) |
 | `docs/records/COPY_MANIFEST.md` | danh sách nguồn đầu vào chép từ nơi khác | SRS phần đầu, README | Claude · khi chép thêm |
@@ -178,6 +180,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `.gitattributes` | `-text` cho tệp có sha256 khoá trong hồ sơ (từ điển lớp, luật H, đáp án bài kiểm mù, `do.py` / `config.yaml` EXP khoá) — giữ nguyên byte khi checkout (`core.autocrlf=true`); thêm tệp khoá mới vào đây cùng lượt ghi sha | ALN-130 | Claude · khi có tệp khoá sha mới |
 | `tests/test_exp017_n1.py` | test ALN-EXP-017 N1 (`n1.py`, phần không gọi API): chọn đơn vị tái lập · 2 ảnh khung ngoài box · khoá không lộ · M1 đa số · macro (`uncertain` = sai) · bootstrap cụm ghép cặp · bảng F07 · chặn chi phí — viết trước code | ALN-EXP-017 v1.0 (QĐ 78–79), ALN-119 | Claude · khi đổi phiên bản EXP-017 |
 | `scripts/check_docs.py` · `tests/test_check_docs.py` · `tests/test_so_cai_du.py` | kiểm quy định bằng code + test của nó (`so_cai_thieu`: sổ cái đủ QĐ / CA / FID ngay khi phát sinh — Andy #414, CA-018) | §9 | Claude · khi quy định đổi |
+| `configs/bo_chot.yaml` · `tests/test_bo_chot.py` | **BỘ FINAL** (QĐ 93): danh sách 4 tệp + trạng thái bắt buộc + nơi phải trỏ (CLAUDE.md, §8.1) — test đỏ khi lệch | §9 | Claude · khi Andy đổi bộ FINAL (QĐ mới) |
 | `configs/cam_dung.yaml` · `tests/test_cam_dung.py` | **danh sách CẤM DÙNG** (QĐ 92: nhãn + số LineVue v1.5 của LVL) + test của nó — `check_docs.cam_dung_vi_pham()` chặn tài liệu quyết định trích số bị khoá | §9 | Claude · khi Andy đổi phạm vi khoá |
 | `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
@@ -209,12 +212,12 @@ Truy ngược: commit → CHANGELOG → FID / EXP → SRS → nguồn. Tên tệ
 ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
 1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; ghi V0–V3; không chắc → nói "chưa kiểm".
 2 KẾ HOẠCH: việc phải có trong SRS / FID APPROVED + pipeline.html (ke_hoach / backlog ALN), yêu cầu truy về docs/records/source/; Andy nói "làm" mới bắt đầu.
-3 KIẾN TRÚC: theo CONS-028 detector-first (model nền RF-DETR 7 lớp Hydro là nguồn chính; GPT / VLM phụ) + QĐ 84 / 88.
+3 KIẾN TRÚC: theo BỘ FINAL ALN-RPT-012 (QĐ 93): cold start = GPT zero-shot + người chốt; RF-DETR Hydro chỉ là ứng viên; Stage 2 = detector học nhãn khách đã duyệt; người duyệt cả box + mask; Gate 0–5 (CONS-040 v1.0).
 4 HỎI ANDY TRƯỚC: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định. Gold không bao giờ train. QĐ 89: Hydro / LineVue / Kinectrics + GPT / API dùng được, gộp train được (ghi nguồn).
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiền · ghi ngay PROJECT_STATUS · theo CONS-028 detector-first · QĐ 89 thử nghiệm · LineVue v1.5 KHOÁ (QĐ 92) · trả lời ngắn.
+[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiền · ghi ngay PROJECT_STATUS · theo bộ FINAL RPT-012 (QĐ 93) · QĐ 89 thử nghiệm · LineVue v1.5 KHOÁ (QĐ 92) · trả lời ngắn.
 <!-- REMIND-LINE-END -->
 
 ### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm)

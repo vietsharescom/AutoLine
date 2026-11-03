@@ -1,5 +1,5 @@
 # ALN-CONS-028 — FINAL — Tổng hợp toàn bộ tư vấn (vòng 1 + vòng 2 + vòng verify) → bảng F chốt để thực hiện
-ID: ALN-CONS-028 | Version: v1.2 | Status: APPROVED | Date: 2026-11-01
+ID: ALN-CONS-028 | Version: v1.3 | Status: APPROVED | Date: 2026-11-02
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: ALN-CONS-023 / 024 (vòng 1) · ALN-CONS-025 / 026 (vòng 2) · ALN-CONS-027 (phiếu verify) · QĐ 56, QĐ 57 · ALN-REF-013 (bối cảnh) · ALN-FID-002 v0.2 · ALN-FID-007 v1.2 · ALN-FID-014 · SRS v3.4
 Nguồn tư vấn: Copilot · Grok · GPT (3 vòng) · Claude AutoLine (nội bộ, không độc lập) — nguyên văn ở `ALN-CONS-023/`, `ALN-CONS-025/`, `ALN-CONS-027/`
@@ -12,12 +12,14 @@ Dự án: AutoLine (project_id: autoline)
 >
 > **TRẠNG THÁI (đọc trước, v0.6):** đã qua **kiểm lần 1** (Grok, GPT) và **kiểm lần 2** (Copilot, Grok, **GPT**). Mọi P0 của kiểm lần 2 đã áp: Copilot (F22 ↔ F28; điểm đánh dấu) · Grok (F03; F21 luật dừng) · GPT (F02, F03, F07 / F14, F16, F21, F25, F26, F27, F28). Điểm then chốt sau GPT: trên LineVue chỉ có **đánh giá vận hành** (không gold, không recall ground truth, không tuyên bố chuẩn chuyên gia); "tiết kiệm ≥ 20 %" chỉ tuyên bố khi cận trên KTC < −20 % so mốc vẽ tay ~10 ảnh (ngoại lệ trong QĐ 57). **→ TỆP NÀY LÀ TỆP ANDY DUYỆT (APPROVE).** Duyệt xong: ghi QĐ 58, Status APPROVED, Claude thực hiện đúng bảng F §4 theo thứ tự F28. **[v0.6] GPT gửi thêm đề xuất giải pháp (§2.8):** đã nhập B0–B4, metric theo việc, sổ thí nghiệm (§4 J). **Trước khi duyệt, Andy xác nhận 2 điểm GPT xếp P0:** **D-A** người duyệt được **thêm vết bị bỏ sót** bằng thao tác tối thiểu (điểm / box) — có / không · **D-B** cho làm **benchmark vẽ tay ~10 ảnh** (chỉ đo giờ, nhãn không vào train) — có / không (không → bỏ tuyên bố "tiết kiệm ≥ 20 %").
 
+> ⚠️ **ĐÃ SỬA BỞI [ALN-CONS-040](ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v1.0 — QĐ 93 (2026-11-02).** Dòng F01, F03, F06, F16, F20 / F32, F21 / F22, F25 / F26, F27, F28, F30 đọc theo **CONS-040 §4.3**; các dòng khác giữ nguyên. **Đã bỏ:** "detector-first" (model nền Hydro là nguồn nháp chính) — model nền Hydro nay chỉ là **ứng viên chuyển miền** (CONS-040 A3 / A4). Số LineVue nhãn v1.5 trong tệp này: KHOÁ QĐ 92 (hồ sơ lịch sử). Bộ FINAL: [ALN-RPT-012](README.md).
+
 ## 1. Nguồn tư vấn
 | Vòng | Phiếu | Nguồn (nguyên văn) | Tổng hợp cũ |
 |---|---|---|---|
-| **1** — khai báo lớp bằng prompt + anchor | [ALN-CONS-023](ALN-CONS-023_20261031_CONSULTATION_REQUEST_KHAI_BAO_LOP_ZEROSHOT.md) | Copilot `copilot_20261031.md` (sha `1b6fd6db…`) · Grok `grok_20261031.md` (`add363d8…`) · GPT `gpt_20261031.md` (`b0fc7e35…`) · GPT bản mở rộng `gpt_20261031_v2_mo_rong.md` (`d391d104…`) | [CONS-024 v0.4](ALN-CONS-024_20261031_CONSULTATION_REPORT_KHAI_BAO_LOP_ZEROSHOT.md) · bản mở rộng GPT rà ở CONS-026 §2.4 |
-| **2** — GPT tìm được, đặt tên được nhưng không nhất quán | [ALN-CONS-025 v0.7](ALN-CONS-025_20261031_CONSULTATION_REQUEST_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) | Copilot `copilot_20261031.md` (`a2ec0a46…`) · Grok `grok_20261031.md` (`fd199ec0…`) · GPT `gpt_20261101.md` (`d4475f2b…`) · Claude nội bộ `claude_20261031.md` (`e49c3db6…`) | [CONS-026 v0.26](ALN-CONS-026_20261031_CONSULTATION_REPORT_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) (gồm 19 lần Andy chất vấn §4.6–§4.24) |
-| **Verify A** — kiểm bảng F01–F30 | [ALN-CONS-027](ALN-CONS-027_20261101_CONSULTATION_REQUEST_VERIFY_BANG_CHOT.md) **v0.1** | Grok `grok_20261101.md` (`e6c47d27…`) + làm rõ 5 điểm `grok_20261101_lam_ro.md` (`9d5dae6b…`) · GPT `gpt_20261101.md` (`f2b4522e…`) · Copilot: chưa | **tệp này** |
+| **1** — khai báo lớp bằng prompt + anchor | [ALN-CONS-023](../consultations/ALN-CONS-023_20261031_CONSULTATION_REQUEST_KHAI_BAO_LOP_ZEROSHOT.md) | Copilot `copilot_20261031.md` (sha `1b6fd6db…`) · Grok `grok_20261031.md` (`add363d8…`) · GPT `gpt_20261031.md` (`b0fc7e35…`) · GPT bản mở rộng `gpt_20261031_v2_mo_rong.md` (`d391d104…`) | [CONS-024 v0.4](../consultations/ALN-CONS-024_20261031_CONSULTATION_REPORT_KHAI_BAO_LOP_ZEROSHOT.md) · bản mở rộng GPT rà ở CONS-026 §2.4 |
+| **2** — GPT tìm được, đặt tên được nhưng không nhất quán | [ALN-CONS-025 v0.7](../consultations/ALN-CONS-025_20261031_CONSULTATION_REQUEST_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) | Copilot `copilot_20261031.md` (`a2ec0a46…`) · Grok `grok_20261031.md` (`fd199ec0…`) · GPT `gpt_20261101.md` (`d4475f2b…`) · Claude nội bộ `claude_20261031.md` (`e49c3db6…`) | [CONS-026 v0.26](../consultations/ALN-CONS-026_20261031_CONSULTATION_REPORT_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) (gồm 19 lần Andy chất vấn §4.6–§4.24) |
+| **Verify A** — kiểm bảng F01–F30 | [ALN-CONS-027](../consultations/ALN-CONS-027_20261101_CONSULTATION_REQUEST_VERIFY_BANG_CHOT.md) **v0.1** | Grok `grok_20261101.md` (`e6c47d27…`) + làm rõ 5 điểm `grok_20261101_lam_ro.md` (`9d5dae6b…`) · GPT `gpt_20261101.md` (`f2b4522e…`) · Copilot: chưa | **tệp này** |
 | **Quyết định Andy** trong quá trình | — | QĐ 56 (gold LineVue, đo giờ người — phần G4 bị QĐ 57 thay) · **QĐ 57** (khách mới không vẽ lại; không có chuyên gia; người duyệt chỉ kiểm / sửa đề xuất model Hydro) · các khối "ANDY ĐỒNG Ý hướng" CONS-026 §4.7, §4.11, §4.13, §4.15, §4.16, §4.17 | — |
 
 ## 2. Phân tích từng báo cáo
@@ -225,6 +227,7 @@ FID = đặc tả một việc (viết → duyệt → code) · EXP = thí nghi�
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-11-02 | **QĐ 93:** ghi dấu "đã sửa bởi ALN-CONS-040 v1.0 §4.3" (F01 / F03 / F06 / F16 / F20 / F32 / F21 / F22 / F25 / F26 / F27 / F28 / F30); bỏ detector-first; nội dung cũ giữ làm lịch sử |
 | v1.2 | 2026-11-01 | Andy #376 "CẬP NHẬT F7 VÀO ĐÂY CHƯA" → **F07** thêm: G5 là giả thuyết + luật quyết định sau N1 (PASS / INCONCLUSIVE / FAIL, tách 3 thành phần, không suy cho LineVue) — từ §2.10 · lời Andy là duyệt (bổ sung QĐ 59) |
 | v1.1 | 2026-11-01 | (ghi thêm sau FINAL, Andy #375) **§2.10** luật quyết định G5 sau N1 của GPT — làm rõ F28 / F29, không đổi bảng F |
 | v1.1 | 2026-11-01 | **FINAL — APPROVED, QĐ 59** (Andy #369 "ghi cho tôi chữ final cuối file. VÀ ĐÂY LÀ FILE CLAUDE PHẢI DỰA THEO ĐỂ LÀM VIỆC") |

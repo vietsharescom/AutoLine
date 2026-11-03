@@ -4,7 +4,7 @@ Nguồn: [gpt_20261102.md](gpt_20261102.md) **dòng 393–649** (Andy dán thêm
 - **(R2a) "GPT cross-check cuối cùng"**
 - **(R2b) "đề xuất"** (phương án thực thi + Gate 0–5)
 
-Đối chiếu với: [ALN-CONS-040](../ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v0.1 · SRS · CONS-028 · CONS-034.
+Đối chiếu với: [ALN-CONS-040](../../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v0.1 · SRS · CONS-028 · CONS-034.
 
 > **Lưu ý đọc:**
 > - GPT gọi văn bản đang rà là "CONS-039", nhưng nội dung GPT rà (A1–A19, X1–X10, §4.1 / §4.2) là của **CONS-040**. Mọi chỗ "CONS-039" trong R2 hiểu là CONS-040.

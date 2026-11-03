@@ -168,10 +168,11 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
 - buoc: 6
   ten: "VLM finds items — Qwen local · GPT chỉ dữ liệu công khai"
   slide: "Slide 1 bước 3 · Slide 3 mục 1, 2"
-  dieu_kien: "EXP-004 model nền Hydro (5-fold + checkpoint toàn Hydro) + N2 GPT Hydro DONE · pipeline v0 khoá (CONS-028 F03, F05, F22, F28) · R16 / R17 nối"
+  dieu_kien: "QĐ 93 (BO_CHOT, CONS-040 v1.0): E1 GPT tìm vùng DONE qua Gate 1 (README Andy duyệt) · RF-DETR Hydro = diagnostic sau E1 (X3, Gate 3) — không còn điều kiện EXP-004 · pipeline v0 khoá"
   viec:
   - ALN-134
   - ALN-132
+  - ALN-139
   - ALN-136
   - ALN-137
   - ALN-138
@@ -219,6 +220,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   slide: "Slide 2 dưới"
   dieu_kien: "retrain chỉ khi đạt F32 (đủ nhóm vết độc lập + đa dạng video + đường học); giữ model khi tốt hơn trên bộ đánh giá đã khoá"
   viec:
+  - ALN-141
   - ALN-080
   - ALN-081
   - ALN-083
@@ -228,6 +230,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   slide: "Slide 3 mục 3"
   dieu_kien: "chạy thật đầu → cuối · holdout một lần"
   viec:
+  - ALN-140
   - ALN-090
   - ALN-091
   - ALN-092
@@ -1277,7 +1280,8 @@ items:
   cha: ALN-001
   ten: 'Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hydro) + 4 đề xuất #707 → hỏi AI tư vấn dùng lưu đồ nào, dữ liệu nào cho cold start / Stage 1 / Stage 2 / đánh giá'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 93 (Andy #724 / #725): ALN-CONS-039 phiếu → trả lời Claude / Copilot / GPT → ALN-CONS-040 v1.0 APPROVED'
   nguoi: Claude → Andy gửi
   dod: 'docs/records/consultations/ALN-CONS-0nn_…_CONSULTATION_REQUEST_….md tự đủ (phụ lục bảng dữ liệu + bảng kết quả rút gọn + câu hỏi) — Andy duyệt gửi'
   tai_lieu: 'Andy #709 (phiên 14) · Andy_Note/bang_ket_qua_thi_nghiem.md v1.0 · ALN-RPT-012 · QĐ 91'
@@ -1302,7 +1306,7 @@ items:
   nguoi: Claude; Andy duyệt danh sách
   dod: '2 danh sách khoá sha (không ảnh chung, không cùng cụm ≤ 30 khung) + script bấm giờ có test + Andy duyệt'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md v0.2 §1.2, §1.4 · QĐ 91 (D7, D10) · CONS-028 F25'
-  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy'
+  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy · **QĐ 93 X8:** script bấm giờ tách thời gian duyệt box và duyệt mask (E3); E2 vẽ tay đo cả box + mask cho cùng đầu ra'
 - key: ALN-136
   loai: Task
   cha: ALN-001
@@ -1312,7 +1316,7 @@ items:
   nguoi: Claude
   dod: 'các README / tệp đổi trạng thái có dòng lịch sử ghi lý do + nguồn QĐ 91; không xoá kết quả cũ'
   tai_lieu: 'QĐ 91 (D12) · Andy_Note/audit_v3_consolidated.md §8–§9.2 · ALN-NEXT-EXECUTION-001 §9'
-  ghi_chu: 'PHIÊN 14. Tách khỏi việc chạy thí nghiệm (GPT điểm 6). Không đổi lịch sử, không xoá kết quả; mỗi đổi trạng thái phải có căn cứ trong hồ sơ'
+  ghi_chu: 'PHIÊN 14. Tách khỏi việc chạy thí nghiệm (GPT điểm 6). Không đổi lịch sử, không xoá kết quả; mỗi đổi trạng thái phải có căn cứ trong hồ sơ · **QĐ 93:** thêm dòng SUPERSEDED theo BO_CHOT/README.md §7 (audit.md · audit_v2.md · audit_v3_consolidated.md · ke_hoach_E1_E3 = phụ lục)'
 - key: ALN-132
   loai: Task
   cha: ALN-006
@@ -1320,9 +1324,9 @@ items:
   uu_tien: 1
   trang_thai: To Do
   nguoi: Claude; Andy duyệt README
-  dod: 'README EXP E1 APPROVED → chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt'
+  dod: 'README EXP E1 APPROVED → chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt · README có đủ mục A1 / X1 / X2 của CONS-040 (Gate 1)'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §1.1 · CONS-028 F05 / F16 / F28 · FID-000 v0.6 §3.4–§3.5'
-  ghi_chu: 'PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 bat_dinh). THIẾU: khung dải cáp cho 12 / 25 ảnh (bản đồ LVL cable_map_full.csv chỉ phủ 13) → D4. Hydro: dải từ mask M_CORE FID-003 (có sẵn). Model gpt-6.1-sol; ghép IoU 0,5 1–1 bỏ lớp (chính) + tâm / IoU 0,3 (chẩn đoán); KTC bootstrap theo video / cụm. Ước 3–5 USD (PROPOSED, trần D5). Ngưỡng dừng (D6, PROPOSED): R ×2 LineVue < 0,2 và P < 0,5 → không chạy E3. Không kết luận zero-shot toàn bộ / cả chuỗi; không gộp Hydro + LineVue · QĐ 91 (Andy #697): kế hoạch duyệt để CHUẨN BỊ, chưa duyệt chạy. Việc kế: viết README E1 (prompt · cấu hình · quy tắc ignore bat_dinh khoá trước · danh sách ảnh + sha) + tính đã xem / chưa xem Hydro CẤP KHUNG (khung hỗn hợp báo riêng; Hydro chỉ chẩn đoán) + dải cáp 12 ảnh bằng Qwen + SAM 3 cùng cấu hình LVL (D4-b) → Andy duyệt README → chạy. Trần 10 USD E1 + E3 (D5); ngưỡng dừng D6 = cổng dừng pilot'
+  ghi_chu: 'PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 bat_dinh). THIẾU: khung dải cáp cho 12 / 25 ảnh (bản đồ LVL cable_map_full.csv chỉ phủ 13) → D4. Hydro: dải từ mask M_CORE FID-003 (có sẵn). Model gpt-6.1-sol; ghép IoU 0,5 1–1 bỏ lớp (chính) + tâm / IoU 0,3 (chẩn đoán); KTC bootstrap theo video / cụm. Ước 3–5 USD (PROPOSED, trần D5). Ngưỡng dừng (D6, PROPOSED): R ×2 LineVue < 0,2 và P < 0,5 → không chạy E3. Không kết luận zero-shot toàn bộ / cả chuỗi; không gộp Hydro + LineVue · QĐ 91 (Andy #697): kế hoạch duyệt để CHUẨN BỊ, chưa duyệt chạy. Việc kế: viết README E1 (prompt · cấu hình · quy tắc ignore bat_dinh khoá trước · danh sách ảnh + sha) + tính đã xem / chưa xem Hydro CẤP KHUNG (khung hỗn hợp báo riêng; Hydro chỉ chẩn đoán) + dải cáp 12 ảnh bằng Qwen + SAM 3 cùng cấu hình LVL (D4-b) → Andy duyệt README → chạy. Trần 10 USD E1 + E3 (D5); ngưỡng dừng D6 = cổng dừng pilot · **QĐ 93 (BO_CHOT, CONS-040 v1.0) — README PHẢI CÓ:** A1 khoá model ID thật + API version + ngày + prompt hash + tiền xử lý · X1 chấm chuẩn (không đánh dấu chấm đen; box GPT không ghép = FP; bat_dinh bỏ qua) · X2 IoU 0,5 chính + ghép tâm chẩn đoán (nới max(5 px, 25 % cạnh ngắn), Hungarian 1–1), D6 dừng khi cả hai thước chạm, trái nhau → INCONCLUSIVE · Gate 1'
 - key: ALN-133
   loai: Task
   cha: ALN-008
@@ -1335,7 +1339,7 @@ items:
   - ALN-135
   dod: '1 lô giả chạy thông (đẩy → sửa → lấy → bảng 6 loại thao tác + giờ) + test'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §1.3 · ALN-NEXT-EXECUTION-001 §6 · CONS-028 F25'
-  ghi_chu: 'PHIÊN 14 (Andy #695). Dùng lại scripts/cvat_t11.py (tạo task, lấy kết quả) + t11_m1.py (GPT gọi lớp); phải thêm: đẩy annotation nháp, so nháp ↔ bản sửa, công cụ ghi giờ (D7 — hiện cvat_t8 / cvat_t11 không ghi giờ). KHÔNG làm retrain / auto-accept / active learning. Chỉ làm khi E1 không chạm ngưỡng dừng (D6) · QĐ 91: nháp có lớp gợi ý M1 (D8); đếm RIÊNG 6 loại: giữ box + lớp · sửa hình · xoá · đổi lớp · thêm (human_added) · đánh dấu bất định (uncertain); khoá pipeline v0 tối thiểu trước E3'
+  ghi_chu: 'PHIÊN 14 (Andy #695). Dùng lại scripts/cvat_t11.py (tạo task, lấy kết quả) + t11_m1.py (GPT gọi lớp); phải thêm: đẩy annotation nháp, so nháp ↔ bản sửa, công cụ ghi giờ (D7 — hiện cvat_t8 / cvat_t11 không ghi giờ). KHÔNG làm retrain / auto-accept / active learning. Chỉ làm khi E1 không chạm ngưỡng dừng (D6) · QĐ 91: nháp có lớp gợi ý M1 (D8); đếm RIÊNG 6 loại: giữ box + lớp · sửa hình · xoá · đổi lớp · thêm (human_added) · đánh dấu bất định (uncertain); khoá pipeline v0 tối thiểu trước E3 · **QĐ 93 X8:** người duyệt CẢ box + mask / OBB; lưu `box_approved` / `mask_approved`; đếm giờ + thao tác riêng phần mask; mask chưa duyệt không làm nhãn train / eval'
 - key: ALN-130
   loai: Task
   cha: ALN-001
@@ -1351,10 +1355,10 @@ items:
   loai: Task
   cha: ALN-007
   ten: 'T02 — ca khó + bài kiểm mù cặp crushed ↔ broken (+ tuỳ chọn crushed ↔ long scratch): 17 crushed + 7 broken chưa xem, 0 vết có cả hai'
-  uu_tien: 3
+  uu_tien: 2
   trang_thai: Waiting Andy
   nguoi: Andy (luật, bài kiểm); Claude (dựng, chấm)
-  ghi_chu: 'Andy #669: chuyển sang Stage 1 (phục vụ người duyệt) · đề xuất phiên 10 (#487–#488); GPT.md crushed / broken đã chép · QĐ 88 (2026-11-02, CONS-036 FINAL câu 5–6): ƯU TIÊN — mở rộng crushed ↔ long scratch; "chưa xem" = nhóm vết Andy chưa xem (sổ tiếp xúc REF-014 / T01–T03), chia theo nhóm vết + video; thiếu mẫu → INCONCLUSIVE; phục vụ người duyệt, không phục vụ GPT'
+  ghi_chu: 'Andy #669: chuyển sang Stage 1 (phục vụ người duyệt) · đề xuất phiên 10 (#487–#488); GPT.md crushed / broken đã chép · QĐ 88 (2026-11-02, CONS-036 FINAL câu 5–6): ƯU TIÊN — mở rộng crushed ↔ long scratch; "chưa xem" = nhóm vết Andy chưa xem (sổ tiếp xúc REF-014 / T01–T03), chia theo nhóm vết + video; thiếu mẫu → INCONCLUSIVE; phục vụ người duyệt, không phục vụ GPT · **QĐ 93 A19:** nâng ưu tiên (crushed Hydro / pilot là tín hiệu cần kiểm định nghĩa; không so tỉ lệ trực tiếp)'
   dod: 'luật H-06 qua T02 → card; hoặc UNRESOLVED'
   tai_lieu: ALN-RPT-009 · ALN-REF-015
 - key: ALN-128
@@ -1424,3 +1428,35 @@ items:
   ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H'
   dod: '4 việc xong'
   tai_lieu: CONS-028 §4 H
+- key: ALN-139
+  loai: Task
+  cha: ALN-006
+  ten: 'Gate 3 — RF-DETR Hydro 7 lớp diagnostic trên 25 ảnh pilot (CONS-040 X3): checkpoint train toàn Hydro · cắt dải + chuẩn hoá cỡ sợi (QĐ 14) · không lớp · thước E1 (IoU 0,5 + ghép tâm) · đối chứng GPT cùng ảnh · chỉ mô tả, không chọn model'
+  uu_tien: 3
+  trang_thai: Blocked
+  nguoi: Claude
+  blocked_by:
+  - ALN-132
+  dod: 'README / EXP riêng APPROVED (Andy) → chạy sau khi E1 khoá cấu hình → báo cáo mô tả + sổ cái; không vào E3 / workflow; không gọi accuracy / recall độc lập'
+  tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.2 X3, §6 Gate 3 · A4 · QĐ 93'
+  ghi_chu: 'QĐ 93. Không chạy trên tập niêm phong (A4); ghi source_domain / target_domain / checkpoint hash / tiền xử lý; licence chỉ thử nghiệm (X7); chi phí ghi ước tính'
+- key: ALN-140
+  loai: Task
+  cha: ALN-010
+  ten: 'Rà licence Hydro CC BY-NC-SA cho dữ liệu + checkpoint dùng trong sản phẩm / bàn giao (CONS-040 X7) + cờ licence_scope cho mọi checkpoint'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Andy / người có thẩm quyền → Claude ghi cờ
+  dod: 'văn bản xác nhận phạm vi licence (thử nghiệm / sản phẩm) + mọi checkpoint có licence_scope trong provenance'
+  tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.2 X7 · RPT-012 cũ T3 · SRS bảng licence'
+  ghi_chu: 'QĐ 93. Claude không kết luận pháp lý; chặn bàn giao (bước 11), không chặn E1–E3'
+- key: ALN-141
+  loai: Task
+  cha: ALN-009
+  ten: 'Cập nhật FID-011 (Stage 2) theo CONS-040 v1.0: A6 benchmark chuyển giao mỗi ảnh một nguồn · A7 không gộp Hydro mặc định, COCO vs Hydro init · A8 cấu hình baseline, ≥ 3 seed, chọn checkpoint theo video · A12 J18 hai cổng · X5 hai cổng định vị / gọi tên · X10 khai báo model, model_unsupported_class'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude → Andy duyệt
+  dod: 'FID-011 bản mới APPROVED trước khi mở Gate 4'
+  tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.1 A6–A8 / A12, §4.2 X5 / X10, §6 Gate 4 · SRS v3.6 S2-001 / S2-004'
+  ghi_chu: 'QĐ 93. Chỉ viết đặc tả; không train trước Gate 4'

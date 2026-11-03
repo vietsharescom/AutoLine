@@ -1,0 +1,27 @@
+# BỘ FINAL — QĐ 93 (Andy #724 / #725, 2026-11-02). Nguồn: docs/records/source/20261102_andy_aln_qd93_duyet_bo_final.md
+# Mục lục người đọc: docs/records/BO_CHOT/README.md
+# Máy kiểm: tests/test_bo_chot.py — đỏ khi: tệp thiếu · trạng thái sai · RPT-012 không trỏ đủ · CLAUDE.md / dòng nhắc / thẻ nhắc
+# không trỏ về bộ FINAL · còn chữ "detector-first" làm luật hiện hành ở CLAUDE.md / thẻ nhắc.
+# Đổi bộ FINAL = QĐ mới + sửa tệp này cùng lượt (RPT-012 luật 8).
+
+qd: 93
+muc_luc: docs/records/BO_CHOT/README.md
+
+tep:
+  - {ten: "lưu đồ công nghệ + dữ liệu", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2.html, phai_co: "FINAL (QĐ 93)"}
+  - {ten: "lưu đồ (ảnh)", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2.png, phai_co: ""}
+  - {ten: "tư vấn tổng hợp FINAL", tep: docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md, phai_co: "Version: v1.0 | Status: APPROVED"}
+  - {ten: "thiết kế gốc (đã sửa)", tep: docs/records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md, phai_co: "ĐÃ SỬA BỞI"}
+  - {ten: "bảng kết quả thí nghiệm", tep: docs/records/BO_CHOT/bang_ket_qua_thi_nghiem.md, phai_co: "FINAL (QĐ 93)"}
+  - {ten: "mục lục bộ FINAL", tep: docs/records/BO_CHOT/README.md, phai_co: "Version: v1.0 | Status: APPROVED"}
+
+# Nơi phải trỏ về bộ FINAL (chữ bắt buộc có)
+phai_tro:
+  - {tep: CLAUDE.md, chu: "ALN-RPT-012"}
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-LINE, chu: "FINAL"}
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-CARD, chu: "ALN-RPT-012"}
+
+# Chữ cấm ở nơi nhắc (luật cũ đã thay)
+cam_chu:
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-LINE, chu: "detector-first"}
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-CARD, chu: "detector-first"}

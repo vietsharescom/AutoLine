@@ -6,9 +6,12 @@
 QĐ 173 dưới **hết hiệu lực** từ QĐ 174 (Andy: "ok. làm theo kế hạoch và bàn giao cho autoline tự làm."): phiên Claude ở `D:\AutoLine` **được sửa / làm như bình thường**; việc tiếp ở PROJECT_STATUS WORKING_ON. [Nguồn](docs/records/source/20261029_andy_qd174_ban_giao_autoline_tu_lam.md)
 ~~Tới khi Andy tuyên bố **bàn giao hoàn thiện**, **chỉ phiên Claude ở `D:\LineVue_Label` được sửa tệp trong `D:\AutoLine`** (Andy: "tôi yêu cầu claude linevue là người sửa duy nhất cho đến khi hoàn thiện bàn giao cho autoline"). Phiên Claude mở ở `D:\AutoLine`: **chỉ đọc** — không sửa, không tạo, không commit; việc Andy giao → trả lời Andy rằng việc sửa do phiên LVL làm. ~~ Nhật ký các lần phiên LVL sửa: `D:\LineVue_Label\docs\records\reports\LVL-RPT-041_20261028_BAN_GIAO_LVL_SANG_AUTOLINE\NHAT_KY_LVL_SUA_AUTOLINE_20261029.md`. [Nguồn QĐ 173](docs/records/source/20261029_andy_qd173_lvl_nguoi_sua_duy_nhat_autoline.md)
 
+## 🔒 BỘ FINAL — ĐỌC ĐẦU TIÊN SAU PROJECT_STATUS (QĐ 93, Andy #724 / #725)
+Mục lục: **[ALN-RPT-012 v1.0](docs/records/BO_CHOT/README.md)** → 1 [lưu đồ công nghệ + dữ liệu FINAL](docs/records/BO_CHOT/luu_do_stage_0_1_2.html) (số ô slide James A 1–6 · B 6–15 · C 1–3) · 2 [ALN-CONS-040 v1.0 APPROVED](docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) (A1–A19 · X1–X10 · §4.3 dòng CONS-028 đã sửa · Gate 0–5) · 3 [bảng kết quả thí nghiệm](docs/records/BO_CHOT/bang_ket_qua_thi_nghiem.md). Máy giữ: `configs/bo_chot.yaml` + `tests/test_bo_chot.py` (đỏ khi lệch). **Thay đổi lớn → QĐ mới + cập nhật cùng lượt bộ FINAL + ISO + CLAUDE.md + dòng nhắc** (RPT-012 luật 8). Việc kế: **Gate 1 — README E1 (ALN-132), Andy duyệt rồi mới chạy.**
+
 ## ⚠️ 2 ĐIỀU PHẢI NHỚ (Andy #650, 2026-11-02)
 1. **Làm theo `docs/records/Andy_Note/Main reports/pipeline.html`** — **bất cứ task nào, kể cả mới chỉ có ý định / đề xuất đưa vào kế hoạch, cũng phải list trong pipeline.html** (Andy #665); mọi việc phải nằm trong kế hoạch ở đó (bước · mã ALN · `ke_hoach`) **trước khi làm**; chưa có → viết kế hoạch vào `configs/pipeline_map.yaml` / `configs/backlog.yaml`, sinh lại html, chờ Andy nói "làm". Không làm việc ngoài kế hoạch.
-2. **Làm theo biên bản đã thống nhất thiết kế kiến trúc** — [ALN-CONS-028](docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) FINAL (QĐ 59): **detector-first** — model nền RF-DETR Small 7 lớp Hydro là nguồn chính (F03), GPT / VLM chỉ nguồn phụ, bỏ nếu không cải thiện (F28); bộ lớp linh động QĐ 84 (CONS-034); GPT M1 chỉ gợi ý (QĐ 88, CONS-036); ràng buộc tự đặt đã gỡ (QĐ 89). Không tự dựng ràng buộc / nhánh mới lệch biên bản — lệch thì hỏi Andy.
+2. **Làm theo BỘ FINAL (QĐ 93)** — [ALN-RPT-012](docs/records/BO_CHOT/README.md) mục lục: lưu đồ FINAL · [ALN-CONS-040](docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v1.0 (sửa CONS-028 ở §4.3) · bảng kết quả. **Cold start = GPT zero-shot + người chốt; model nền RF-DETR Hydro chỉ là ứng viên** (A3 / A4) — "detector-first" của CONS-028 **đã bỏ**. Không tự dựng ràng buộc / nhánh mới lệch bộ FINAL — lệch thì hỏi Andy.
 3. **Thử nghiệm / lượt chạy xong → báo cáo NGAY + ghi sổ cái cùng lượt** (Andy #659): kết quả vào README EXP / báo cáo nghiệm thu (có hình, §6 đánh giá) rồi mục `SC-…` trong sổ cái — không để "đã chạy nhưng chưa có báo cáo" (bài học ALN-036: chạy 01/11, báo cáo 02/11).
 4. **🔒 QĐ 92 — nhãn + số LineVue v1.5 của LVL KHOÁ, CẤM DÙNG** (Andy #720): GT1 / GT2 / GT3 / VALID / train_fit + checkpoint baseline A — không trích số, không làm thước / train / khởi tạo / căn cứ chọn model. Danh sách + máy kiểm: `configs/cam_dung.yaml`. LineVue dùng được: ảnh · mask dải cáp · **pilot T11 25 ảnh** (thước E1). [Nguồn](docs/records/source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md)
 
@@ -19,10 +22,12 @@ AutoLine = **pipeline tự gán nhãn lỗi dây cáp điện cao thế** theo �
 
 ## ĐỌC GÌ
 ```
-docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md   **FINAL (QĐ 59) — TỆP PHẢI DỰA THEO ĐỂ LÀM VIỆC: bảng F01–F32 §4, thứ tự F28; đổi dòng nào → QĐ mới**
+docs/records/BO_CHOT/README.md   **BỘ FINAL (QĐ 93) — ĐỌC ĐẦU TIÊN: mục lục lưu đồ · CONS-040 · bảng kết quả**
+docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md   **FINAL v1.0 (QĐ 93) — thiết kế hiện hành; sửa CONS-028 ở §4.3**
+docs/records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md   F01–F32 — chỉ dòng KHÔNG bị CONS-040 §4.3 sửa
 PROJECT_STATUS.md                 ĐẦU MỖI PHIÊN — WORKING_ON, hàng đợi, việc tiếp, việc mở, quyết định
 docs/records/Andy_Note/Main reports/pipeline.html   KẾ HOẠCH BẮT BUỘC BÁM (AIMS §14.0 L8): lưu đồ James J01–J21 → 12 bước → FID / EXP; ô ĐANG LÀM
-docs/records/consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md
+docs/records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md
                                   KẾ HOẠCH BẮT BUỘC BÁM cùng pipeline.html (Andy Tin #381, 2026-11-01): bảng F §4, thứ tự F28
                                   — mỗi việc phải chỉ ra bước pipeline + mục F; không có trong 2 tệp → hỏi Andy
 GỬI AI TƯ VẤN / VERIFY (Andy Tin #386, 2026-11-01): AI mới / phiên ngữ cảnh mới → gửi kèm

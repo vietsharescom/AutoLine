@@ -29,7 +29,7 @@ FOLDER_CODED = {  # ho so dang THU MUC (AIMS_MANUAL §13.1): thu muc -> (mau ten
     "experiments": (re.compile(r"^ALN-EXP-\d{3}_\d{8}_[A-Z0-9_]+$"), "EXP"),
     "docs/records/reports": (re.compile(r"^ALN-RPT-\d{3}_\d{8}_[A-Z0-9_]+$"), "RPT"),
 }
-RECORD_SUBDIRS = {"sessions", "daily", "reports", "decisions", "meetings", "consultations", "datasets", "references", "sent", "Andy_Note", *SOURCE_DIRS}
+RECORD_SUBDIRS = {"sessions", "daily", "reports", "decisions", "meetings", "consultations", "datasets", "references", "sent", "Andy_Note", "BO_CHOT", *SOURCE_DIRS}  # BO_CHOT: bo tai lieu chot QĐ 93 (Andy #727)
 RECORD_ROOT_FILES = {"COPY_MANIFEST.md", "NAME_MAP.md", "INDEX.md", "SO_KE_THUA.md", "SO_NHIN_FOLD.jsonl"}  # SO_KE_THUA: code / ket qua chep tu LVL (QD 170) · SO_NHIN_FOLD: so dem luot nhin fold (QD 67, scripts/so_nhin.py)
 EXP_THIEU_HINH_DA_BIET = {}                                       # CA-021: EXP-011 da ve bu (v1.1) — giu cho trong cho ngoai le co duyet
 SKIP_NAMES = {".gitkeep", "FID_TEMPLATE.md", "CONS_TEMPLATE.md", "CONS_TONG_HOP_TEMPLATE.md", "DS_TEMPLATE.md", "REF_TEMPLATE.md", "EXP_TEMPLATE.md"}

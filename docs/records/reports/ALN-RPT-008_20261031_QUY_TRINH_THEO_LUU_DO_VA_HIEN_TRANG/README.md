@@ -81,7 +81,7 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 **Bài học:** trước đây làm theo thứ tự đường găng (QĐ 24) + lệnh từng việc, nên bước 2 bị bỏ qua; ALN-043 (code FID-007) bị khoá vòng sau ALN-041 nên không hiện "sẵn sàng" — đã gỡ (#266).
 
 ## 6. Việc tiếp — theo thứ tự bước
-> **[v1.1 — 2026-11-01] KẾ HOẠCH HIỆN HÀNH = [ALN-CONS-028 v1.1 FINAL](../../consultations/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59), bảng F01–F32, thứ tự F28.** Phần 6.1–6.2 dưới là bản 31/10 (lịch sử). Thay đổi lớn: khách mới không vẽ lại / không vẽ gold (QĐ 57); model nền Hydro train sớm làm nguồn nháp; thu gọn khung không chặn.
+> **[v1.1 — 2026-11-01] KẾ HOẠCH HIỆN HÀNH = [ALN-CONS-028 v1.1 FINAL](../../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59), bảng F01–F32, thứ tự F28.** Phần 6.1–6.2 dưới là bản 31/10 (lịch sử). Thay đổi lớn: khách mới không vẽ lại / không vẽ gold (QĐ 57); model nền Hydro train sớm làm nguồn nháp; thu gọn khung không chặn.
 > | Đợt | Việc (mã backlog) | Ai |
 > |---|---|---|
 > | **0** | code FID-003 Hydro (ALN-036) → FID-011 + EXP-004 model nền 5-fold + checkpoint toàn Hydro (ALN-082, ALN-051) ∥ FID-014 v0.2 G5 + code + N1 M2 vs M1 (ALN-055, ALN-056, ALN-119) ∥ benchmark vẽ tay ~10 ảnh D-B (ALN-031) ∥ pilot T11 kiểm đề xuất (ALN-044) | Claude · Andy |

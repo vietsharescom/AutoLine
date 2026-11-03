@@ -1,5 +1,6 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.2 APPROVED
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.3 APPROVED
 # Version History:
+# v1.3  2026-11-02  QĐ 93 (ALN-CONS-040 v1.0): model nền = ứng viên chuyển miền (A3 / A4); nguồn nháp cold start = GPT, không union ở cold start (A6); kiến trúc model 4 tầng định hướng (X10); checkpoint A khoá (QĐ 92).
 # v1.2  2026-10-31  QĐ 55 (Andy "ok hết", ALN-118 phần kiến trúc): T1 theo QĐ 25 — bỏ holdout Hydro (thay QĐ 15).
 # v1.1  2026-10-29  QĐ 18 (Andy tin #52): luật 6 + §5 T2 bỏ lớp `other` — chỉ 7 lớp Hydro.
 # v1.0  2026-10-29  **APPROVED** — Andy duyệt PA-001 (phiên ALN tin #43–#46 — source/20261029_andy_aln_duyet_pa001.md, QĐ 16). Nội dung = v0.7 (+ T1 QĐ 15). Chi tiết theo tầng (§5) điền khi viết FID.
@@ -22,9 +23,9 @@ Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp m�
 **Pipeline "C có điều kiện" (QĐ 5)** — **2 mức model** (thiết kế mới theo SRS-DATA-013 / S1-003; **cần FID riêng trước khi code**, trước A6):
 | Mức | Train trên | Thuộc về | Dùng làm | Giữ khi |
 |---|---|---|---|---|
-| **(a) Model nền** | kho gộp có phiên bản (SRS-DATA-011) — chỉ nguồn có `usage` chứa `train_candidate` và không chứa `gold` | không thuộc riêng khách nào; có phiên bản + sổ nguồn dữ liệu + licence | nguồn nháp Stage 0 / 1 cho lớp đã có dữ liệu — **chỉ khi qua cổng LineVue** (SRS-S1-003); khởi điểm cho model dự án | tốt hơn phiên bản trước trên gold các dự án đã có |
+| **(a) Model nền** | kho gộp có phiên bản (SRS-DATA-011) — chỉ nguồn có `usage` chứa `train_candidate` và không chứa `gold` | không thuộc riêng khách nào; có phiên bản + sổ nguồn dữ liệu + licence | **[QĐ 93] ứng viên chuyển miền** — chỉ chạy kỹ thuật có phạm vi duyệt, không vào workflow trước cổng vận hành (SRS-S1-003, CONS-040 A3 / A4); không phải nguồn nháp chính mặc định; khởi điểm cho model dự án | tốt hơn phiên bản trước trên gold các dự án đã có |
 | **(b) Model dự án** | nhãn đã kiểm của `project_id` (+ khởi từ model nền) | một `project_id` | Stage 2 của dự án (SL2) | tốt hơn trên **gold của dự án đó** (ACC-01) |
-Nguồn nháp theo thứ tự: zero-shot Qwen / GPT luôn chạy ở cold start (cổng + lớp mới hoàn toàn, SRS-P1-006) · model nền nếu qua cổng · nhánh dự phòng = **người tự gán** (**QĐ 12:** checkpoint A — RF-DETR train trên nhãn LineVue v1.5 — chỉ thuộc dự án LineVue; ở AutoLine chỉ là số tham chiếu N3). Đổi nguồn nháp mặc định chỉ sau thí nghiệm phân xử vẽ tay / A / C (SRS-S1-004).
+Nguồn nháp theo thứ tự **[QĐ 93]**: cold start = **GPT zero-shot** (Qwen không tìm vết — chỉ dải cáp, F06) · **không union / cascade ở cold start** (CONS-040 A6) · model nền Hydro = ứng viên (A3 / A4) · Stage 2 = detector học nhãn khách đã duyệt, chuyển giao qua benchmark mỗi ảnh một nguồn (A6) · nhánh dự phòng = **người tự gán**. Checkpoint A (RF-DETR train trên nhãn LineVue v1.5): **KHOÁ QĐ 92 — cấm dùng**. Định hướng model 4 tầng: định vị (không lớp) · phân loại theo hồ sơ · hình học · kiểm soát; model gặp lớp không hỗ trợ → `model_unsupported_class` (X10). Đổi nguồn nháp mặc định chỉ sau thí nghiệm phân xử vẽ tay / A / C (SRS-S1-004).
 
 ## 2. CÁC TẦNG
 | Tầng | Làm gì | SRS | Module (chép LVL ở A3 → đổi tên `autoline`; V0 docstring LVL) |

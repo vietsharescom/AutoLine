@@ -25,9 +25,9 @@ khoa:
 
 # Tài liệu lập luận / quyết định phải sạch (tep: đường dẫn; den: chỉ kiểm tới dòng bắt đầu bằng chữ này, bỏ trống = cả tệp)
 tep_kiem:
-  - {tep: "docs/records/consultations/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md", den: ""}
-  - {tep: "docs/records/reports/ALN-RPT-012_20261102_KIM_CHI_NAM_AUTOLINE/README.md", den: ""}
-  - {tep: "docs/records/Andy_Note/bang_ket_qua_thi_nghiem.md", den: "# PHẦN II"}
+  - {tep: "docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md", den: ""}
+  - {tep: "docs/records/BO_CHOT/README.md", den: ""}
+  - {tep: "docs/records/BO_CHOT/bang_ket_qua_thi_nghiem.md", den: "# PHẦN II"}
 
 # Mẫu (regex) nhận ra việc trích bộ / số bị khoá
 mau_cam:

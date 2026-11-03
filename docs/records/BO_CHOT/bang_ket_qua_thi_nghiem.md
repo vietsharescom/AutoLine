@@ -7,7 +7,7 @@
 | Đợt 2 đã đọc thêm | **LVL:** RPT-002, 008, 009, 015, 017, 029, 031, 034, 035, 036, 039.<br>**Auto_Label:** quét CLAIM_REGISTER theo tên model (OWLv2, DINOv3, WinCLIP, EfficientAD, RT-DETR, SAM 2 / 3 làm mịn, CogVLM) |
 | Chưa đọc kỹ | **LVL:** ~20 / 41 báo cáo còn lại — kế hoạch, họp, quản trị, không có kết quả model mới theo tiêu đề; 341 tệp `results/` (chỉ mở khi số mơ hồ); 251 phiếu tư vấn.<br>**Auto_Label:** CLAIM_REGISTER toàn văn; CAL-RES-026; các CAL-EXP về kiểm dữ liệu (007–013, 022, 023, 078, 079); bản Word.<br>**Không có** lượt chấm chất lượng cho DINOv3 / OWLv2 / EfficientAD / RT-DETR trong cả 3 dự án |
 | Không làm | Không chạy lại gì. Số LVL là số LVL đã ghi, chưa đo lại ở AutoLine |
-| Trạng thái | **v1.1 — thêm §I.5 cấu hình + kết quả chi tiết 23 lượt train (epoch, batch, lr, độ phân giải, seed, thời gian, VRAM, nguồn — đọc README gốc CAL / LVL / ALN, Andy #713, phiên 15).** v1.0 — bảng chính thức đợt 2 (Andy #705). Tài liệu tham chiếu bằng chứng (bậc 7 trong ALN-RPT-012) — **không phải quyết định**. Khuyến nghị ở §I.4 chờ Andy |
+| Trạng thái | **v1.2 — FINAL (QĐ 93):** thuộc bộ FINAL (mục lục ALN-RPT-012 v1.0); §I.4 khớp ALN-CONS-040 v1.0. Tài liệu tham chiếu bằng chứng (bậc 7) — **không phải quyết định**; luật ở CONS-040. v1.1 — thêm §I.5 cấu hình + kết quả chi tiết 23 lượt train (Andy #713). v1.0 — bảng chính thức đợt 2 (Andy #705) |
 
 # PHẦN I — BẢNG CHÍNH THỨC (v1.0, 2026-11-02)
 
@@ -75,18 +75,18 @@
 | **C — cả chuỗi** | RF-DETR → Mask2Former 79,95 / 0,537 | Qwen + SAM 3: 65–96 % nháp là box cả ảnh (đếm hình học) | Chưa chạy với GPT |
 | **T — giờ người** | duyệt mask AI ~60 s / khung (20 khung) | sửa nháp Qwen 20 ảnh ~45 phút ("chậm hơn vẽ tay") | **Chưa có cặp vẽ tay vs sửa nháp** → E2 / E3 |
 
-## I.4 Khuyến nghị bố trí model (RECOMMENDATION — Claude đề xuất, chờ Andy; không thay QĐ 91 / kim chỉ nam)
+## I.4 Bố trí model — khớp ALN-CONS-040 v1.0 (QĐ 93); bảng này chỉ tóm tắt, luật ở CONS-040
 
 | Vị trí trong lưu đồ James | Đề xuất | Căn cứ | Điều kiện / việc cần đo |
 |---|---|---|---|
 | **Cold start — tìm vùng (ô 3), 0 nhãn khách** | **GPT-6.1 Sol, cắt dải cáp** (×1 / ×2); prompt trung tính | Zero-shot tốt nhất trên Hydro (72,1, model Astra); LineVue **chưa có số hợp lệ** | **E1** đo trên 25 ảnh pilot; nếu R < 0,2 và P < 0,5 → không dùng (D6) |
-| Tăng recall cold start (tuỳ chọn) | GPT **∪** bản đồ bất thường (DINOv2 / PatchCore) có lọc | GPT thiếu vết trên Hydro (R 0,55, H20); hợp nguồn tăng R (CAL: 0,28 + 0,37 → 0,50) nhưng P tụt | **Ngoài QĐ 91** — chỉ mở khi E1 cho thấy recall là nút thắt, cần QĐ |
+| Tăng recall cold start | **Không** union / cascade ở cold start (CONS-040 A6) | Union từng làm báo sai tăng mạnh (CAL / LVL) → tốn giờ người | Cascade chỉ khi có bằng chứng bỏ sót là nút thắt (sau E1 / Stage 2) |
 | **Mask / OBB (ô 4)** | **SAM 3 (hoặc SAM 2) với prompt là box**, không dùng điểm | box > điểm; từ box GPT gần trần | Thước mask LineVue chưa có; lỗi dài kém |
 | **Gọi tên (gợi ý cho người)** | GPT M1 (đã có, 0,58 Hydro) — **người chốt** | EXP-017 | Ứng viên rẻ: DINOv2-kNN ảnh mẫu (0,70 Hydro) — so cùng 236 đơn vị **ngoài QĐ 91** |
 | **Cổng Good enough (ô 5)** | **F26 giờ người** (E2 / E3) | QĐ 57 / 59 / 91 | — |
 | **Stage 1 — người sửa** | CVAT + đếm 6 loại thao tác + ghi giờ | CAL: nhãn duyệt kỹ ≈ chuyên gia | Người không chuyên hay giữ báo sai → cờ / bước kiểm |
-| **Stage 2 — detector** | **RF-DETR Small** 1 lớp (tìm) ± 7 lớp (gợi ý lớp), train trên **nhãn LineVue đã duyệt** chuẩn Hydro; thử **768 px** | CAL 83,05; đường học Hydro (LVL-EXP-012 / 013); 768 px +2,41 | Đủ nhãn theo F32; **chuẩn hoá cỡ sợi** (QĐ 14) |
-| **Stage 2 — mask + gọi lớp** | **Mask2Former** (G1) + SAM 2 dự phòng + cờ 3 model | Production CAL; macro lớp 72,5 | Cần mask LineVue đã duyệt; licence checkpoint |
+| **Stage 2 — detector** | **RF-DETR Small** train trên **nhãn LineVue đã duyệt**; nhánh so: khởi tạo COCO (mốc) · khởi tạo checkpoint Hydro · gộp Hydro (chỉ thử); ô dải cáp, 768 px chỉ là cấu hình thử; ≥ 3 seed (CONS-040 A7 / A8) | CAL 83,05; đường học Hydro (LVL-EXP-012 / 013) | Cổng X5 (hai cổng, F32 định hướng); **chuẩn hoá cỡ sợi** (QĐ 14); licence Hydro tách phạm vi (X7) |
+| **Stage 2 — mask + gọi lớp** | **SAM 3 = mask baseline**; Mask2Former chỉ khi có mask khách đã kiểm + benchmark riêng (CONS-040 A11) · gọi tên theo hồ sơ (X10 định hướng) | Mask2Former tốt trên Hydro (hướng nghiên cứu, chưa production) | Người duyệt cả box + mask (X8) |
 | Model nền Hydro (khởi tạo) | Khởi tạo RF-DETR từ checkpoint Hydro (LVL-EXP-010) **chỉ là ứng viên** | Dùng thẳng thất bại; pretrain ngoài +1,5 (không đạt) | Câu hỏi treo T1 (kim chỉ nam); licence CC BY-NC-SA |
 | **Không dùng** | Qwen (tìm vết) · Grounding DINO · GPT-4o · VLM nhỏ local · SAM 3 prompt chữ làm bộ tìm · YOLO11n (thua RF-DETR) · CLAHE · copy-paste synthetic · SAHI · xoay augment · ưu tiên lỗi dài kiểu 213-D | Đều âm tính / thua rõ (Phần II) | Không mở lại nếu không có lý do mới |
 

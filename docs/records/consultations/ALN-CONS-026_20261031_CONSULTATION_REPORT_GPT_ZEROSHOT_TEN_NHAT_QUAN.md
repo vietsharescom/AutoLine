@@ -9,7 +9,7 @@ Dự án: AutoLine (project_id: autoline)
      viết báo cáo ngay vào tổng hợp …\Andy_Note\COPILOT.md" → Claude hiểu: COPILOT.md = nguyên văn Copilot vòng 2 → lưu nguyên văn + viết tổng hợp (không sửa COPILOT.md).
      Khi đọc thấy GROK.md cũng là vòng 2 → gộp luôn. Ký hiệu kiểm: V0 = Claude đã đọc tệp gốc / số trong phiếu · V1 = suy từ tệp · SAI = trái tệp gốc · V3 = chưa có số. -->
 
-> **[2026-11-01] DONE — thay bởi bảng chốt APPROVED (QĐ 58). TỔNG HỢP CUỐI = [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)** (gộp vòng 1 + vòng 2 + verify + QĐ 56 / 57). Tệp này là hồ sơ quá trình; khi lệch, theo CONS-028.
+> **[2026-11-01] DONE — thay bởi bảng chốt APPROVED (QĐ 58). TỔNG HỢP CUỐI = [ALN-CONS-028](../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md)** (gộp vòng 1 + vòng 2 + verify + QĐ 56 / 57). Tệp này là hồ sơ quá trình; khi lệch, theo CONS-028.
 > **GHI CHÚ ANDY (2026-10-31, hàng đợi #293): "ghi note vào báo cáo làm tiếp. và sẽ kết luận khi đủ hết tư vấn".**
 > → Báo cáo **CHƯA KẾT LUẬN**. §4 (kể cả §4.6) là **phân tích tạm** trên 2 / 3 nguồn (Copilot, Grok) + Claude nội bộ — không dùng làm QĐ, chưa sửa FID-014 / SRS theo nó.
 > **[v0.20, 2026-11-01] ĐÃ ĐỦ 4 NGUỒN** (Copilot · Grok · GPT vòng 2 · Claude nội bộ; + GPT vòng 1 mở rộng). Claude viết **§4.20 PHƯƠNG ÁN TỐT NHẤT — ĐỀ XUẤT KẾT LUẬN** (thay §4.0 khi Andy chốt). Báo cáo vẫn DRAFT tới khi Andy chốt §4.5 → khi đó mới ghi QĐ + tệp nguồn + sửa SRS / FID.
