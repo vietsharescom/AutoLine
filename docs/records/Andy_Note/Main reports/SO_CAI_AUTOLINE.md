@@ -292,13 +292,13 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
   - Bằng chứng xong: QĐ 91 — Andy #697 "TRONG PHẦN NÀY DUYỆT KẾ HOẠCH VÀ GHI LƯU VÀO BÁO CÁO KẾ HOẠCH TỪ DÒNG 1466 gpt_audit.md" (2026-11-02): D1 (i) · D2 · D3 · D4 (b) · D5 10 USD · D6 · D7 (a) · D8 có · D10 · D12 chốt theo đề xuất GPT; D9 
 - **ALN-132 — E1 — GPT tìm vùng (khâu A, bỏ lớp) cắt dải cáp ×1 / ×2: 25 ảnh pilot LineVue (nhãn Andy khoá, operational reference) + Hydro 226 khung EXP-017 (tách n** · [To Do] · Claude; Andy duyệt README
   - Hồ sơ: [EXP-017](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) · CONS-028 · [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · CONS-040 · [FID-003](../../../../docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md)
-  - Sổ cái: [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11) · [SC-20261102-20](#sc-20261102-20) (02/11) · [SC-20261102-19](#sc-20261102-19) (02/11) · [SC-20261102-15](#sc-20261102-15) (02/11) · [SC-20261102-13](#sc-20261102-13) (02/11)
-  - Hình: [m2_ly_do_uncertain](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/figs/m2_ly_do_uncertain.png) · [ma_tran_nham_m1](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/figs/ma_tran_nham_m1.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
+  - Sổ cái: [SC-20261102-25](#sc-20261102-25) (02/11) · [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11) · [SC-20261102-20](#sc-20261102-20) (02/11) · [SC-20261102-19](#sc-20261102-19) (02/11) · [SC-20261102-15](#sc-20261102-15) (02/11)
+  - Hình: [m2_ly_do_uncertain](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/figs/m2_ly_do_uncertain.png) · [ma_tran_nham_m1](../../../../experiments/ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/figs/ma_tran_nham_m1.png) · [luu_do_en](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png)
   - Bằng chứng xong: DoD: README EXP E1 APPROVED → chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt · README có đủ mục A1 / X1 / X2 của CONS-040 (Gate 1)
 - **ALN-139 — Gate 3 — RF-DETR Hydro 7 lớp diagnostic trên 25 ảnh pilot (CONS-040 X3): checkpoint train toàn Hydro · cắt dải + chuẩn hoá cỡ sợi (QĐ 14) · không lớp ** · [Blocked] · Claude
   - Hồ sơ: CONS-040
-  - Sổ cái: [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11)
-  - Hình: [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png)
+  - Sổ cái: [SC-20261102-25](#sc-20261102-25) (02/11) · [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11)
+  - Hình: [luu_do_en](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png)
   - Bằng chứng xong: DoD: README / EXP riêng APPROVED (Andy) → chạy sau khi E1 khoá cấu hình → báo cáo mô tả + sổ cái; không vào E3 / workflow; không gọi accuracy / recall độc lập
 - **ALN-136 — Chuẩn hoá hồ sơ D12 (giữ lịch sử + provenance, không chặn thí nghiệm): EXP-018 → REJECTED cho mục tiêu Hydro → LineVue (giữ dataset_v2 + code dataset)** · [To Do] · Claude
   - Hồ sơ: [EXP-018](../../../../experiments/ALN-EXP-018_20261102_S1_STAGE0_RFDETR_HYDRO_RAW/README.md) · [EXP-003](../../../../experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/README.md)
@@ -312,8 +312,8 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
   - Bằng chứng xong: Phiên 14 (Andy #703–#705): bang_ket_qua_thi_nghiem.md v1.0 Phần I chính thức (dữ liệu · ~25 model · theo khâu · khuyến nghị bố trí) + Phần II chi tiết A0 CAL 22 · A1 18 · A2 17 · A3 ALN 13 dòng; phần chưa đọc kỹ ghi rõ t
 - **ALN-138 — Phiếu CONSULTATION REQUEST: bảng dữ liệu (Hydro chuyên gia · LineVue LVL nhãn chuẩn Andy v1.5 có mold / deposit / discoloration / shadow · T11 luật Hy** · [Done] · Claude → Andy gửi
   - Hồ sơ: RPT-012 · [CONS-039](../../../../docs/records/consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md) · CONS-040
-  - Sổ cái: [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
-  - Hình: [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
+  - Sổ cái: [SC-20261102-25](#sc-20261102-25) (02/11) · [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
+  - Hình: [luu_do_en](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
   - Bằng chứng xong: QĐ 93 (Andy #724 / #725): ALN-CONS-039 phiếu → trả lời Claude / Copilot / GPT → ALN-CONS-040 v1.0 APPROVED
 - **ALN-050 — Benchmark Qwen (giây / ảnh, VRAM)** · [To Do] · Claude
   - Hồ sơ: [EXP-003](../../../../experiments/ALN-EXP-003_20261030_BENCHMARK_QWEN/README.md)
@@ -473,8 +473,8 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 - **ALN-141 — Cập nhật FID-011 (Stage 2) theo CONS-040 v1.0: A6 benchmark chuyển giao mỗi ảnh một nguồn · A7 không gộp Hydro mặc định, COCO vs Hydro init · A8 cấu h** · [To Do] · Claude → Andy duyệt
   - Hồ sơ: FID-011 · CONS-040
-  - Sổ cái: [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-11](#sc-20261102-11) (02/11)
-  - Hình: [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_de_xuat](figs/SC-20261102-11_CA022_DETECTOR_FIRST/nguon_de_xuat.png)
+  - Sổ cái: [SC-20261102-25](#sc-20261102-25) (02/11) · [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-11](#sc-20261102-11) (02/11)
+  - Hình: [luu_do_en](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_de_xuat](figs/SC-20261102-11_CA022_DETECTOR_FIRST/nguon_de_xuat.png)
   - Bằng chứng xong: DoD: FID-011 bản mới APPROVED trước khi mở Gate 4
 - **ALN-080 — Kho gộp có phiên bản** · [Blocked] · Claude
   - Hồ sơ: FID-004
@@ -507,8 +507,8 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 - **ALN-140 — Rà licence Hydro CC BY-NC-SA cho dữ liệu + checkpoint dùng trong sản phẩm / bàn giao (CONS-040 X7) + cờ licence_scope cho mọi checkpoint** · [Waiting Andy] · Andy / người có thẩm quyền → Claude ghi cờ
   - Hồ sơ: CONS-040 · RPT-012
-  - Sổ cái: [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
-  - Hình: [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
+  - Sổ cái: [SC-20261102-25](#sc-20261102-25) (02/11) · [SC-20261102-24](#sc-20261102-24) (02/11) · [SC-20261102-23](#sc-20261102-23) (02/11) · [SC-20261102-22](#sc-20261102-22) (02/11) · [SC-20261102-21](#sc-20261102-21) (02/11)
+  - Hình: [luu_do_en](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png) · [luu_do_chot](figs/SC-20261102-24_QD93_BO_CHOT/luu_do_chot.png) · [khoa_va_dung_duoc](figs/SC-20261102-23_QD92_KHOA_V15/khoa_va_dung_duoc.png) · [do_phu_cau_hoi](figs/SC-20261102-22_CONS040/do_phu_cau_hoi.png) · [nguon_nhap_linevue](figs/SC-20261102-19_KE_HOACH_E1_E3/nguon_nhap_linevue.png)
   - Bằng chứng xong: DoD: văn bản xác nhận phạm vi licence (thử nghiệm / sản phẩm) + mọi checkpoint có licence_scope trong provenance
 - **ALN-090 — Pipeline một lệnh** · [Blocked] · Claude
   - Hồ sơ: FID-012
@@ -651,6 +651,20 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261102-25"></a>
+### SC-20261102-25 — Tổng kết phiên 15: 22 tin · QĐ 92, 93 · CONS-040 FINAL · bộ chốt BO_CHOT · bản tiếng Anh · test 859
+Hình: [figs/SC-20261102-25_TONG_KET_PHIEN_15/](figs/SC-20261102-25_TONG_KET_PHIEN_15/)
+**Kế hoạch:** bước 6 · Gate 0 xong → Gate 1 (ALN-132)
+**Làm gì**
+- Biên bản [ALN-SES-20261102-15](../../sessions/2026-11/ALN-SES-20261102-15.md) (tin #710–#731).
+- Tư vấn: CONS-039 → Claude / Copilot / GPT (2 vòng) → [CONS-040 v1.0](../../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) APPROVED.
+- QĐ 92 khoá nhãn LineVue v1.5 · QĐ 93 bộ chốt [BO_CHOT](../../BO_CHOT/README.md) + SRS v3.6 / kiến trúc v1.3 / AIMS v2.19 / CLAUDE.md.
+- Lưu đồ Stage 0 / 1 / 2 + bảng kết quả: bản tiếng Việt + bản tiếng Anh (gửi James / khách).
+- Commit `998fe66`, `473d3a0`; test 859 passed.
+**Kết quả:** phiên sau bắt đầu ở Gate 1 — README E1 (Andy duyệt rồi mới chạy).
+
+![Lưu đồ bản tiếng Anh](figs/SC-20261102-25_TONG_KET_PHIEN_15/luu_do_en.png)
 
 <a id="sc-20261102-24"></a>
 ### SC-20261102-24 — QĐ 93: BỘ FINAL (lưu đồ · CONS-040 v1.0 sửa CONS-028 · bảng kết quả · RPT-012 mục lục) + cập nhật ISO + máy nhắc bắt buộc (phiên 15)

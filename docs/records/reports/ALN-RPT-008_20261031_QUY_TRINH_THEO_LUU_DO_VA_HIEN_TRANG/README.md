@@ -90,6 +90,14 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 15 (2026-11-02)
+| Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
+|---|---|---|---|---|
+| ALN-138 | Phiếu tư vấn lưu đồ + dữ liệu → tổng hợp CONS-040 | Andy #709–#718 | [CONS-040](../../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) | **Done** — v1.0 APPROVED (QĐ 93) |
+| — | Khoá nhãn + số LineVue v1.5 của LVL | **QĐ 92** · Andy #719 / #720 | `configs/cam_dung.yaml` | Done |
+| — | Bộ chốt BO_CHOT + cập nhật ISO + máy nhắc | **QĐ 93** · Andy #724–#727 | [BO_CHOT/README.md](../../BO_CHOT/README.md) | Done |
+| ALN-139 / 140 / 141 | RF-DETR Hydro diagnostic (Gate 3) · licence Hydro (X7) · FID-011 Stage 2 | CONS-040 X3 / X7 / A6–A12 | `configs/backlog.yaml` | To Do / Waiting Andy |
+
 ### 6.0 Việc phát sinh — phiên 11 (2026-11-01)
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|

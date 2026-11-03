@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-02 phiên 15
+- ALN-CONS-039 phiếu (v0.3) → trả lời Claude / Copilot / GPT (2 vòng) → **ALN-CONS-040 v1.0 APPROVED** (sửa CONS-028, bỏ detector-first) · **QĐ 92** khoá nhãn LineVue v1.5 (`configs/cam_dung.yaml`) · **QĐ 93** bộ chốt `docs/records/BO_CHOT/` (RPT-012 v1.0 mục lục · lưu đồ Stage 0/1/2 VN + EN · bảng kết quả v1.2 + bản EN) · SRS v3.6 · SOFTWARE_ARCHITECTURE v1.3 · AIMS v2.19 · CLAUDE.md · `configs/bo_chot.yaml` + test · backlog ALN-139–141
+
 ## 2026-11-02 phiên 14
 - Kiểm toán theo đề bài gốc (audit → audit_v2 → audit_v3) · EXP-018 bị bác · **QĐ 91** kế hoạch E1–E3 (backlog ALN-132…137, pipeline.html) · ALN-RPT-012 kim chỉ nam DRAFT · bảng kết quả 3 dự án v1.0 · gộp khoá `ghi_chu` trùng (ALN-036, ALN-051).
 

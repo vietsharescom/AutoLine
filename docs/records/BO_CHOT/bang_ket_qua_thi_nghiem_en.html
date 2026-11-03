@@ -1,0 +1,1275 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoLine — Results of all training and test runs (v1.2, FINAL)</title><style>
+:root{--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3de;--surface:#fcfcfb;--head:#f0efec;--accent:#104281;--accent-l:#cde2fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:28px 32px 60px}
+h1{font-size:26px;margin:8px 0 6px;color:var(--ink)}
+main>h1:not(:first-child){margin-top:40px;padding-top:14px;border-top:3px solid var(--accent);color:var(--accent)}
+h2{font-size:19px;margin:30px 0 10px;color:var(--accent)}
+h3{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
+p,li{color:var(--ink)}
+blockquote{margin:12px 0;padding:10px 14px;background:#fff;border-left:4px solid #52514e;color:var(--ink)}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;background:#fff;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--head);font-weight:700;position:sticky;top:0}
+tr:nth-child(even) td{background:#fafaf8}
+td:first-child{white-space:nowrap}
+code{background:var(--head);padding:1px 4px;border-radius:3px;font-size:12px}
+strong{font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0 10px}
+em{color:var(--ink2)}
+@media print{th{position:static}main{padding:0}}
+</style></head><body><main><h1>AutoLine — Results of all training and test runs to date</h1>
+<p><strong>Three projects:</strong> Auto_Label (CAL, 21 Sep – 10 Oct) · LineVue_Label (LVL, 9 – 28 Oct) · AutoLine (ALN, 29 Oct – 2 Nov 2026).
+<strong>Models covered:</strong> GPT · Qwen · Grounding DINO · DINOv2 · PatchCore · RF-DETR · YOLO · Mask2Former · SAM 2 / 3.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>v1.2 — part of the AutoLine FINAL set (Decision 93, 2 Nov 2026). Reference evidence only; the binding design is ALN-CONS-040 v1.0</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>AutoLine: 10 experiment READMEs · LVL: 59 experiment summaries + ~30 detailed experiments + 10 summary reports · Auto_Label: model-comparison table (generated from result files), 4 result reports, ~35 experiments</td>
+</tr>
+<tr>
+<td>Re-run?</td>
+<td>No run was repeated for this table. LVL and CAL numbers are the numbers those projects recorded</td>
+</tr>
+<tr>
+<td>Not tested in any project</td>
+<td>DINOv3 (speed only), OWLv2, EfficientAD, RT-DETR</td>
+</tr>
+<tr>
+<td><strong>Scope of this English edition</strong></td>
+<td><strong>Included:</strong> official tables (Part I) + run-level detail for Hydro and AutoLine (Part II). <strong>Excluded:</strong> all LVL results measured on LineVue labels made with the old internal "v1.5" class set — those labels included mould, shadow and small black dots, which are not defects under the Hydro-Québec standard, so the numbers are <strong>locked (Decision 92)</strong> and must not be used to rank models. Internal file paths and internal working notes are also left out</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Confidence labels used below</strong></p>
+<ul>
+<li><strong>Strong</strong> — enough samples, expert labels, several seeds or a confidence interval.</li>
+<li><strong>Medium</strong> — one seed, or labels from a non-expert.</li>
+<li><strong>Weak</strong> — fewer than 30 images, a circular measure, or a number quoted from a paper.</li>
+</ul>
+<h1>Part I — Official tables</h1>
+<h2>I.1 Data used</h2>
+<blockquote>
+<p><strong>LineVue labels from LVL (class set v1.5) are locked — Decision 92.</strong> No numbers are quoted from them, they are not used as a benchmark, for training, for initialisation or to choose a model. What remains usable on LineVue: the images, the cable-strip masks (882 images) and the <strong>T11 pilot</strong> (25 images labelled with the Hydro 7-class rules — by a non-expert).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Images</th>
+<th>Size</th>
+<th>Labels</th>
+<th>Labelled by</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hydro CableInspect-AD</strong></td>
+<td>Lab videos, blue background, horizontal cable, 3 cables, 1920 × 1080</td>
+<td><strong>4,798 frames · 3,864 boxes · 193 physical defects · 7 classes + severity</strong></td>
+<td>Rotated boxes + 644 – ~900 masks</td>
+<td><strong>Hydro-Québec experts</strong></td>
+<td>CAL: train 2,514 frames / 2,418 boxes · val 579 / 441 / 29 defects · test 790 / 769 · LVL: TRAIN v3 3,296 frames · gold v1 289 frames / 494 labels · ALN: 5-fold over 114 clusters</td>
+</tr>
+<tr>
+<td><strong>LineVue (Kinectrics)</strong></td>
+<td>Outdoor robot videos, vertical cable, ≥ 3 conductor types, small defects (median short side 27.8 px — T11 pilot)</td>
+<td><strong>2,241 images / 18 videos</strong> (2,230 clean)</td>
+<td>Only <code>good</code> / <code>anomaly</code> folders — <strong>do not match surface defects</strong> (7 / 10 "good" images in the T11 pilot contain defects)</td>
+<td>Client</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LineVue — LVL labels v1.5 (5 old test sets)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Internal, non-Hydro class set</td>
+<td><strong>Locked (Decision 92)</strong></td>
+</tr>
+<tr>
+<td>LineVue — <strong>T11 pilot</strong> (ALN)</td>
+<td>as above, 15 videos, not <code>_09</code> / <code>_14</code></td>
+<td><strong>25 images · 82 boxes + 8 uncertain</strong> (long scratch 39 · crushed 33 · deposit 9 · welded 1)</td>
+<td>Boxes, <strong>Hydro 7 classes</strong>, no mould (black dots not drawn)</td>
+<td>Drawn <strong>blind</strong> with the Hydro rules, sha-locked — <strong>non-expert</strong></td>
+<td>ALN — operational reference for experiment E1</td>
+</tr>
+<tr>
+<td><code>_09</code> / <code>_14</code></td>
+<td>as above</td>
+<td>194 / 226 images</td>
+<td>—</td>
+<td>—</td>
+<td>Sealed (partly independent)</td>
+</tr>
+<tr>
+<td>External: transmission-line · Wire Rope · RF100 · ARAZ</td>
+<td>other cable images</td>
+<td>1,185 · 16,524 (46 % duplicates) · …</td>
+<td>Boxes</td>
+<td>third party</td>
+<td>CAL pre-training (+1.54, did not pass)</td>
+</tr>
+</tbody>
+</table>
+<h2>I.2 Official table by model</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th>Data · size</th>
+<th>Best result</th>
+<th>Confidence</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPT-6 Astra</strong> (API)</td>
+<td>zero-shot</td>
+<td>Hydro val <strong>579 frames / 441 boxes</strong></td>
+<td><strong>F1 72.1 @ IoU 0.3</strong> · 57.3 @ 0.5 · image AUROC 0.922</td>
+<td><strong>Strong</strong> (full val, 1 run)</td>
+<td>Best zero-shot ever measured on Hydro; <strong>equal to RF-DETR trained on 44 boxes / class</strong></td>
+</tr>
+<tr>
+<td><strong>GPT-6.1 Sol</strong> (API, used by AutoLine)</td>
+<td>zero-shot</td>
+<td>Hydro 234 frames · H20 20 frames · Hydro 236 units (naming) · LineVue 82 T11 boxes (naming, Hydro rules)</td>
+<td>detection: 77.7 (Astra 81.7 on the same frames) · H20 0.69 (P 0.92 · R 0.55) · Hydro naming <strong>0.579</strong> · LineVue naming agrees with the reviewer 54 %, crushed 0 / 33 · polygon mask 0.346</td>
+<td>Medium</td>
+<td>Hydro: high precision, moderate recall. <strong>LineVue detection: no valid number yet — E1 is the first measurement.</strong> Naming is a suggestion only</td>
+</tr>
+<tr>
+<td>GPT-5.6 Sol · <strong>GPT-4o</strong></td>
+<td>zero-shot</td>
+<td>Hydro 194 / 579 frames</td>
+<td>71.2 · <strong>7.0</strong></td>
+<td>Medium</td>
+<td>GPT-4o not usable</td>
+</tr>
+<tr>
+<td><strong>Qwen3-VL 2B / 4B</strong> (local)</td>
+<td>zero-shot</td>
+<td>Hydro gold 289 frames · LineVue 296 images (client folder labels)</td>
+<td>Hydro class-agnostic F1 <strong>0.49</strong> (2B, points), per class 0.30–0.33 · LineVue image level near chance · ranking +0.041 AUROC · 2.0–2.6 s / image</td>
+<td><strong>Strong</strong> (many experiments agree)</td>
+<td><strong>Removed from defect finding.</strong> Possible light verification step, small gain</td>
+</tr>
+<tr>
+<td>Qwen2.5-VL-3B · InternVL3-2B · LLaVA / Phi-4 / MiniCPM / Molmo</td>
+<td>zero-shot</td>
+<td>Hydro 579</td>
+<td>22.4 · 3.1 · would not run (6 GB)</td>
+<td>Medium</td>
+<td><strong>Removed</strong></td>
+</tr>
+<tr>
+<td><strong>Grounding DINO (+ SAM 2)</strong></td>
+<td>zero-shot</td>
+<td>Hydro 26 / 60 / 98 images</td>
+<td>F1 2.6; tiled R 0.37 but P 0.01</td>
+<td>Medium</td>
+<td><strong>Removed</strong> — whole-image boxes or flooded with false alarms</td>
+</tr>
+<tr>
+<td><strong>SAM 3 alone</strong> (text prompt)</td>
+<td>zero-shot</td>
+<td>Hydro 579</td>
+<td>F1 6.1 (1 prompt)</td>
+<td>Medium</td>
+<td><strong>Not a detector</strong> — masks only</td>
+</tr>
+<tr>
+<td><strong>SAM 3 / SAM 2</strong> from boxes</td>
+<td>box → mask</td>
+<td>Hydro 644 masks (SAM 3) · 101 val masks (SAM 2)</td>
+<td>ceiling from expert boxes: SAM 3 0.28 (spaced) … 0.70 (welded) · SAM 2 mean 0.597 · from GPT boxes 0.425 ≈ ceiling 0.483 · <strong>box &gt; point</strong> (0.42 vs 0.27) · Mask2Former mask refinement: <strong>worse</strong></td>
+<td><strong>Strong</strong> on Hydro · no LineVue benchmark yet</td>
+<td>Use <strong>boxes</strong> as prompts; <strong>long / thin defects are weak</strong> (long scratch 0.32–0.40)</td>
+</tr>
+<tr>
+<td><strong>DINOv2</strong> (features)</td>
+<td>memory bank / exemplars</td>
+<td>Hydro 26 images (detection) · <strong>2,452 regions / 164 defects</strong> (naming) · LineVue 296 images (image level, client folder labels)</td>
+<td>exemplar detection AP 0.084 · <strong>Hydro naming top-1 0.70 / top-3 0.90</strong> (out-of-fold) · LineVue image level (client folder labels — Weak)</td>
+<td>Medium</td>
+<td><strong>Strong at naming (Hydro) and at flagging suspect images</strong>; weak at box detection</td>
+</tr>
+<tr>
+<td><strong>PatchCore / A8 anomaly-first / AnomalyCLIP</strong></td>
+<td>good-image memory / zero-shot</td>
+<td>Hydro 98 / 579 · LineVue 296 images (client folder labels)</td>
+<td>Hydro PatchCore AP <strong>0.229</strong>, false alarms on clean images 0.007 / image · A8 F1 33.2 · LineVue image level 0.76–0.78 (client folder labels — Weak)</td>
+<td>Medium</td>
+<td>Needs no labels → <strong>suits clients without labels</strong>; cannot tell mould / dirt from clean cable; combining with GPT raises recall but there is no filter yet</td>
+</tr>
+<tr>
+<td><strong>RF-DETR Small</strong> 1 class</td>
+<td>fine-tune (COCO)</td>
+<td>Hydro train 2,418 boxes → val 579</td>
+<td><strong>83.05 @ 0.3</strong> (corrected answer key) · 3 seeds 82.28 ± 0.38 · <strong>test 68.2</strong> · 768 px +2.41 (44 / class)</td>
+<td><strong>Strong</strong></td>
+<td><strong>Best detector when enough in-domain labels exist</strong>; large val → test gap</td>
+</tr>
+<tr>
+<td>RF-DETR Small <strong>7 classes</strong></td>
+<td>fine-tune</td>
+<td>Hydro (CAL val 579 · LVL gold 289)</td>
+<td>CAL detection 78.5 / correct class <strong>69.0</strong> · LVL <strong>0.641–0.655 with class @ 0.3</strong> · bent 0.00 · long scratch 0.18</td>
+<td><strong>Strong</strong></td>
+<td>Weak classes: crushed, broken, bent, long scratch</td>
+</tr>
+<tr>
+<td>RF-DETR Small, <strong>few labels</strong></td>
+<td>fine-tune</td>
+<td>Hydro 44 boxes / class (~311 boxes)</td>
+<td><strong>72.1</strong> (= GPT-6 zero-shot), 3 seeds</td>
+<td><strong>Strong</strong></td>
+<td>~13 % of the labels keeps ~89 % of F1</td>
+</tr>
+<tr>
+<td>RF-DETR <strong>trained on Hydro → applied directly to LineVue</strong></td>
+<td>cross-domain</td>
+<td>LineVue 50 images (boxes counted outside the cable strip — geometry only)</td>
+<td><strong>125 / 137 boxes outside the cable → 0 kept</strong></td>
+<td>Medium</td>
+<td><strong>Failed</strong>; a normalised version has not been measured</td>
+</tr>
+<tr>
+<td>RF-DETR trained on LineVue labels v1.5</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Locked (Decision 92)</strong></td>
+<td>—</td>
+<td>No training run yet on LineVue labels that follow the Hydro standard</td>
+</tr>
+<tr>
+<td><strong>YOLO11n</strong></td>
+<td>fine-tune</td>
+<td>Hydro 579</td>
+<td>77.6 · 44 / class 64.4</td>
+<td><strong>Strong</strong></td>
+<td>~5 points below RF-DETR → not chosen</td>
+</tr>
+<tr>
+<td><strong>Mask2Former</strong> Swin-T</td>
+<td>fine-tune (COCO)</td>
+<td>Hydro 433 mask frames → 101 val masks</td>
+<td>mask-level F1 <strong>84.7</strong> · end-to-end IoU 0.54 · long defects 0.50 · class macro <strong>72.5</strong> (RF-DETR 62.8) · as a box detector 65.9</td>
+<td>Medium–Strong</td>
+<td><strong>Best masks</strong>; class naming complements RF-DETR; checkpoint licence to be checked</td>
+</tr>
+<tr>
+<td>RF-DETR-Seg</td>
+<td>fine-tune</td>
+<td>Hydro</td>
+<td>F1 74.2 · long-defect mask 0.29</td>
+<td>Medium</td>
+<td>Below Mask2Former</td>
+</tr>
+<tr>
+<td>Pipeline <strong>RF-DETR → Mask2Former (G1) + SAM 2 fallback</strong></td>
+<td>combined</td>
+<td>Hydro val 579</td>
+<td>box F1 79.95 · mask IoU 0.537 · long-defect median 0.614 · 3-model flags catch 14 / 14 bad masks</td>
+<td><strong>Strong</strong></td>
+<td><strong>CAL production pipeline</strong> — reference design for Stage 2</td>
+</tr>
+<tr>
+<td>AI labels + careful human review → train</td>
+<td>fine-tune</td>
+<td>Hydro</td>
+<td><strong>79.7 vs 79.8</strong> with expert labels</td>
+<td>Medium (1 seed)</td>
+<td><strong>Tool-assisted labels ≈ expert labels</strong> → the Stage 1 → 2 loop is grounded</td>
+</tr>
+<tr>
+<td>CogVLM-17B · WinCLIP · Enhanced-PatchCore</td>
+<td>CableInspect-AD paper</td>
+<td>Hydro (image level)</td>
+<td>CogVLM F1 0.77 · Enhanced-PatchCore 0.75</td>
+<td><strong>Weak</strong> (quoted, not re-run)</td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td>DINOv3 · OWLv2 · EfficientAD · RT-DETR</td>
+<td>—</td>
+<td>—</td>
+<td>DINOv3 speed only (0.49 s / image, 289 MB); no quality run for the others</td>
+<td>—</td>
+<td><strong>Not tested</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>I.3 By pipeline task — who is best where</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Hydro (expert labels)</th>
+<th>LineVue (valid measures only)</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A — find regions, no labels</strong></td>
+<td><strong>GPT-6 Astra 72.1</strong> · Qwen 0.30–0.49 · PatchCore AP 0.23</td>
+<td><strong>no valid number yet</strong></td>
+<td>E1 measures GPT ×1 / ×2 on the 25 T11 pilot images (first time)</td>
+</tr>
+<tr>
+<td><strong>A — find regions, with labels</strong></td>
+<td>RF-DETR <strong>83.05</strong> (full) / 72.1 (44 / class)</td>
+<td>none yet</td>
+<td>No LineVue labels following the Hydro standard yet</td>
+</tr>
+<tr>
+<td><strong>B — name the class</strong></td>
+<td>DINOv2-kNN 0.70 (2,452 regions) · RF-DETR 7-class 69.0 · Mask2Former macro 72.5 · GPT 0.579</td>
+<td>GPT agrees with the T11 reviewer 54 % (operational check, not accuracy)</td>
+<td>crushed / broken / welded / long scratch are hard for <strong>every</strong> model</td>
+</tr>
+<tr>
+<td><strong>G — mask / OBB</strong></td>
+<td>Mask2Former 0.54 · SAM from boxes ≤ 0.60 · GPT polygon 0.37</td>
+<td><strong>no independent benchmark</strong></td>
+<td>Mask / OBB metric still to be fixed</td>
+</tr>
+<tr>
+<td><strong>C — full chain</strong></td>
+<td>RF-DETR → Mask2Former 79.95 / 0.537</td>
+<td>Qwen + SAM 3: 65–96 % of drafts are whole-image boxes (geometry count)</td>
+<td>Not yet run with GPT</td>
+</tr>
+<tr>
+<td><strong>T — human time</strong></td>
+<td>AI mask review ~60 s / frame (20 frames)</td>
+<td>correcting Qwen drafts, 20 images ~45 min ("slower than drawing")</td>
+<td><strong>No paired measurement of drawing vs correcting</strong> → experiments E2 / E3</td>
+</tr>
+</tbody>
+</table>
+<h2>I.4 Model placement — matches ALN-CONS-040 v1.0 (Decision 93)</h2>
+<table>
+<thead>
+<tr>
+<th>Place in James's flowchart</th>
+<th>Choice</th>
+<th>Basis</th>
+<th>Condition / to be measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cold start — find regions (box 3), no client labels</strong></td>
+<td><strong>GPT-6.1 Sol on the cropped cable strip</strong> (×1 / ×2); neutral prompt</td>
+<td>Best zero-shot on Hydro (72.1, Astra model); LineVue: <strong>no valid number yet</strong></td>
+<td><strong>E1</strong> on the 25 pilot images; stop if R &lt; 0.2 and P &lt; 0.5 on both IoU 0.5 and centre matching</td>
+</tr>
+<tr>
+<td>Raising cold-start recall</td>
+<td><strong>No</strong> union / cascade at cold start</td>
+<td>Unions previously multiplied false alarms → more human time</td>
+<td>Cascade only with evidence that misses are the bottleneck</td>
+</tr>
+<tr>
+<td><strong>Mask / OBB (box 4)</strong></td>
+<td><strong>SAM 3 (or SAM 2) with box prompts</strong>, not points</td>
+<td>box &gt; point; from GPT boxes close to the ceiling</td>
+<td>No LineVue mask benchmark yet; long defects are weak</td>
+</tr>
+<tr>
+<td><strong>Class naming (suggestion)</strong></td>
+<td>GPT M1 (0.58 on Hydro) — <strong>a person decides</strong></td>
+<td>EXP-017</td>
+<td>Cheap candidate: DINOv2-kNN exemplars (0.70 on Hydro) — to be compared on the same 236 units</td>
+</tr>
+<tr>
+<td><strong>Good enough? gate (box 5)</strong></td>
+<td><strong>Human-time gate F26</strong> (E2 / E3)</td>
+<td>Decisions 57 / 59 / 91</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Stage 1 — people verify</strong></td>
+<td>CVAT + 6 edit types + time logging; reviewers approve <strong>box and mask</strong></td>
+<td>CAL: carefully reviewed labels ≈ expert</td>
+<td>Non-experts tend to keep false alarms → flags / checks</td>
+</tr>
+<tr>
+<td><strong>Stage 2 — detector</strong></td>
+<td><strong>RF-DETR Small</strong> trained on <strong>reviewed LineVue labels</strong>; arms: COCO init (baseline) · Hydro checkpoint init · Hydro pooled (trial only); cable-strip tiles, 768 px as a trial setting; ≥ 3 seeds</td>
+<td>CAL 83.05; Hydro learning curves</td>
+<td>Two gates (localisation by total defects, naming per class); same strand scale (Decision 14); Hydro licence scope (experiments vs product)</td>
+</tr>
+<tr>
+<td><strong>Stage 2 — mask + naming</strong></td>
+<td><strong>SAM 3 = mask baseline</strong>; Mask2Former only with checked client masks + its own benchmark · naming per client class profile</td>
+<td>Mask2Former strong on Hydro (research direction, not production)</td>
+<td>Reviewers approve box and mask</td>
+</tr>
+<tr>
+<td>Hydro base model (initialisation)</td>
+<td>Initialising RF-DETR from the Hydro checkpoint is <strong>a candidate only</strong></td>
+<td>Direct use failed; external pre-training +1.5 (did not pass)</td>
+<td>Licence CC BY-NC-SA</td>
+</tr>
+<tr>
+<td><strong>Not used</strong></td>
+<td>Qwen (defect finding) · Grounding DINO · GPT-4o · small local VLMs · SAM 3 text prompt as a detector · YOLO11n · CLAHE · copy-paste synthetic data · SAHI · rotation augmentation · long-defect prioritisation</td>
+<td>All negative or clearly worse (Part II)</td>
+<td>Not reopened without a new reason</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three things to keep in mind</strong></p>
+<ol>
+<li><strong>Do not compare numbers measured with different yardsticks</strong> — see the reading notes in Part II.</li>
+<li><strong>Zero-shot is only enough for cold start.</strong> All evidence shows that a detector trained on <strong>reviewed in-domain labels</strong> is what reaches main-draft quality (Hydro 83 vs 72 zero-shot).</li>
+<li><strong>Human time has not been measured yet</strong> → no model can yet be said to "save effort". E2 / E3 will decide.</li>
+</ol>
+<h2>I.5 Training configuration and results, run by run</h2>
+<p>Sources: the original experiment READMEs and reports. Numbers are those recorded by each project; nothing was re-run.</p>
+<ul>
+<li><strong>Metric:</strong> box F1, class-agnostic, Hungarian matching @ IoU 0.3, unless stated otherwise.</li>
+<li>At CAL the <strong>score threshold was chosen on the validation set itself</strong>, so those numbers are optimistic.</li>
+<li>On 9 Oct a rotated-box error was found in 31 CAL validation boxes. Re-scoring raised every number by +2 – 3.7 points; the model ranking did not change.</li>
+</ul>
+<h3>A-I. Hydro, expert labels (CAL) — train 2,514 frames / 2,418 boxes · val 579 frames / 441 boxes / 29 physical defects · test 790 frames / 769 boxes (read once)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Model · init</th>
+<th>Classes</th>
+<th>Training data</th>
+<th>Configuration</th>
+<th>Time · VRAM</th>
+<th>Result</th>
+<th>Confidence · limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>RF-DETR Small · COCO</td>
+<td>1</td>
+<td>full 2,418 boxes</td>
+<td>15 epochs · batch 2 × accum 8 · lr 1e-4 · default resolution · <code>best_total</code> · 1 seed</td>
+<td>1 h 43 min</td>
+<td>val <strong>80.0 → 80.6</strong> (P 86.1 · R 74.6 @ t 0.3); IoU 0.5: 71.9 · <strong>test 68.2</strong> (IoU 0.5: 56.1) · after corrected key: <strong>83.05</strong></td>
+<td>Strong; 1 seed; val → test gap unexplained</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>RF-DETR Small / Medium · COCO</td>
+<td>1</td>
+<td>full, corrected rotation</td>
+<td>as A1 · 3 seeds</td>
+<td>—</td>
+<td>Small <strong>82.28 ± 0.38</strong> · Medium 81.64 (no better) · seed + checkpoint spread ~2.9 points</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>RF-DETR Small · COCO</td>
+<td>1</td>
+<td><strong>44 boxes / class ≈ 311 boxes</strong></td>
+<td>as A1 · 3 seeds</td>
+<td>—</td>
+<td><strong>72.1</strong> (~74.3 with corrected key) · <strong>768 px: 74.0 (+2.0; re-scored +2.41, PASS)</strong> · transmission-line pre-training → Hydro: 73.4 (+1.4 / +1.54, did not pass) · copy-paste synthetic −1.4 / −0.4 · rotation ±10° / 180°: 69.4 / 71.5 (negative) · CLAHE, SAHI, long-defect priority: negative</td>
+<td>Strong; gains at few labels may not hold with full labels</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>RF-DETR Small · COCO</td>
+<td>1</td>
+<td>learning curve <strong>9 / 23 / 128 physical defects</strong></td>
+<td>as A1 · 1 seed</td>
+<td>—</td>
+<td>72.6 / 76.1 / 80.6</td>
+<td>Medium; F1 grows with <strong>the number of physical defects</strong>, not frames</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>RF-DETR Small · COCO</td>
+<td><strong>7</strong></td>
+<td>full</td>
+<td><strong>10 epochs</strong>, rest as A1</td>
+<td>—</td>
+<td>detection 78.5 · <strong>correct class 69.0</strong>; per class: bent 0.95 (1 defect) · welded 0.91 · spaced 0.77 · deposit 0.75 · long scratch 0.59 · crushed 0.51 · broken 0.35</td>
+<td>Strong; crushed ↔ broken / welded confused</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>RF-DETR Medium · COCO</td>
+<td>1</td>
+<td>full</td>
+<td><strong>576 px · 6 epochs</strong></td>
+<td>~15 min / epoch</td>
+<td>77.4 (Small 15 ep 80.0); per epoch slightly above Small in 5 / 6</td>
+<td>Inconclusive (too few epochs)</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>RF-DETR Small · continued training</td>
+<td>1</td>
+<td>full, <strong>960 × 540 tiles</strong></td>
+<td>2 epochs</td>
+<td>—</td>
+<td>77.7</td>
+<td>Negative</td>
+</tr>
+<tr>
+<td>A8</td>
+<td><strong>YOLO11n</strong> · <code>yolo11n.pt</code></td>
+<td>1</td>
+<td>full</td>
+<td><strong>50 epochs · imgsz 640 · batch 16</strong> · 1 seed</td>
+<td>—</td>
+<td>val 71.5 @ t 0.3 (re-scored → <strong>77.6</strong>) · test 58.0 · 44 boxes / class <strong>64.4</strong> · YOLO + RF-DETR ensemble 79.9 (no gain)</td>
+<td>Strong; ~5 below RF-DETR</td>
+</tr>
+<tr>
+<td>A9</td>
+<td><strong>Mask2Former Swin-T</strong> · COCO-instance</td>
+<td>7 (mask)</td>
+<td><strong>433 frames with expert masks</strong></td>
+<td>20 epochs · eval every 4 epochs · input <strong>1024 × 576</strong></td>
+<td>86 min</td>
+<td><strong>mask-level F1 84.7</strong> · end-to-end IoU 0.541 · long defects 0.50 · as a box detector 65.9 · class macro <strong>72.5</strong> (RF-DETR 7-class 62.8)</td>
+<td>Medium–Strong; 101 val masks; checkpoint licence to check</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>RF-DETR-Seg Small · COCO</td>
+<td>1</td>
+<td>as A9</td>
+<td>20 epochs</td>
+<td>63 min</td>
+<td>F1 74.2 · long-defect mask 0.29</td>
+<td>Medium; below Mask2Former</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>Chain <strong>RF-DETR → Mask2Former (G1 merge) + SAM 2 fallback + 3-model flags</strong></td>
+<td>—</td>
+<td>A1 + A9</td>
+<td>—</td>
+<td>—</td>
+<td>box 79.95 · mask IoU 0.537 · long-defect median 0.614 · flags catch <strong>14 / 14</strong> bad masks</td>
+<td>Strong; CAL production</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>RF-DETR Small trained on <strong>AI labels + human review (simulated)</strong></td>
+<td>1</td>
+<td>2,158 frames · 1 seed</td>
+<td>as A1</td>
+<td>—</td>
+<td><strong>careful</strong> review: <strong>79.7 vs 79.8</strong> expert (Δ −0.1, CI [−3.9; +3.5]) · <strong>careless</strong> review (530 false alarms kept, 669 misses not added): 74.3 (<strong>−5.5</strong>); broken strand 53 → 13 %</td>
+<td>Medium; simulated, 1 seed, non-inferiority not proven</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>Mask2Former + <strong>612 unreviewed pseudo-masks</strong> (weight 0.5)</td>
+<td>mask</td>
+<td>433 + 612</td>
+<td>3 seeds</td>
+<td>—</td>
+<td>long-defect clDice +0.044 / −0.012 / −0.039 · ≥ 90 % length coverage +0.075 … +0.100</td>
+<td>Did not pass (107 spaced masks off-standard)</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>Review time (non-expert)</td>
+<td>—</td>
+<td>20 val frames / round</td>
+<td>—</td>
+<td>~60 s / frame</td>
+<td>correct class 41 % – 85 %</td>
+<td>Small sample; confuses deposit ↔ welded, crushed ↔ broken</td>
+</tr>
+</tbody>
+</table>
+<h3>A-II. Hydro, expert labels (LVL) — TRAIN v3 3,296 frames (train 2,162 + train-val 538, split by unit) · scored on <strong>gold hydro_sim 289 frames</strong> · F1 @ IoU 0.3 <strong>with class</strong>, unless stated</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Model · init</th>
+<th>Classes</th>
+<th>Training data</th>
+<th>Configuration</th>
+<th>Time · VRAM</th>
+<th>Result</th>
+<th>Confidence · limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A15</td>
+<td>RF-DETR NANO + Seg NANO · COCO</td>
+<td>7</td>
+<td>48 frames (dry run)</td>
+<td>2 epochs</td>
+<td>15.7 s / epoch, 2,638 MB · Seg 22.3 s, 3,540 MB</td>
+<td>Technical check only</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A16</td>
+<td><strong>RF-DETR Small · COCO</strong> (not initialised from the CAL checkpoint, to avoid gold leakage)</td>
+<td><strong>7</strong></td>
+<td>TRAIN v3 (2,162 train frames)</td>
+<td>15 epochs · batch 2 × accum 8 · lr 1e-4 · <code>best_total</code> · threshold chosen on train-val · <strong>3 seeds</strong></td>
+<td>2.6–3.0 h / seed · VRAM ≤ 4.70 GB</td>
+<td><strong>with class 0.641 / 0.648 / 0.655</strong> (P 0.73–0.81 · R 0.54–0.57) · class-agnostic 0.70 · point 0.42–0.60 · per class (median): welded 0.89 · spaced 0.83 · broken 0.75 · deposit 0.62 · crushed 0.55 · <strong>long scratch 0.18 · bent 0.00</strong> · train-val 0.72 / 0.69 / 0.72</td>
+<td>Strong in-domain; <strong>licence: internal only</strong> (Hydro CC BY-NC-SA)</td>
+</tr>
+<tr>
+<td>A17</td>
+<td>Mask2Former Swin-T · COCO-instance</td>
+<td>mask</td>
+<td>454 frames with full masks + clean frames</td>
+<td>20 epochs · input 1024 × 576 · 3 seeds</td>
+<td>1.1–6.6 h / seed (VRAM spill on s0 / s1)</td>
+<td>best epoch 4 / 12 / 4 · end-to-end IoU on train-val 0.52 / 0.56 / 0.57</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>A18</td>
+<td>RF-DETR-Seg Small (flags)</td>
+<td>—</td>
+<td>as A17</td>
+<td>20 epochs · 1 seed</td>
+<td>1.1 h · 5.27 GB</td>
+<td><code>MASK_DISAGREE</code> / <code>MASK_SHARED</code> flags on ~½ of drafts — used for prioritisation only</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A19</td>
+<td>RF-DETR Small · COCO — <strong>learning curve by images / class</strong></td>
+<td>7</td>
+<td>k = 10 / 20 / 50 / 100 / 200 images / class, sampled by group, nested</td>
+<td>as A16, <code>num_workers</code> 2 · <strong>2 seeds</strong></td>
+<td>—</td>
+<td>k10 ~0.31 → <strong>k200 0.66–0.68</strong> (≈ 1,600 frames reach 0.9 × A16); spaced sufficient at ~100; crushed k200 0.37 / 0.62 (seed spread)</td>
+<td>Strong; not saturated</td>
+</tr>
+<tr>
+<td>A20</td>
+<td>RF-DETR Small · COCO — <strong>learning curve by defects / class</strong></td>
+<td>7</td>
+<td>u = 1 / 2 / 5 / 10 defects / class (all frames of each defect)</td>
+<td>as A16 · 2 seeds</td>
+<td>22–76 min / run · ≤ 4.6 GB</td>
+<td>u5 0.53 / 0.64 · <strong>u10 0.60–0.63</strong> (~1,200 frames, below 0.65) · welded / deposit / long scratch ≥ 0.7 from ~5 defects · crushed ~0.35 · <strong>bent 0</strong></td>
+<td>Medium; 2 seeds, wide spread at small u</td>
+</tr>
+</tbody>
+</table>
+<h3>A-III. LineVue, LVL labels v1.5 — locked (Decision 92)</h3>
+<p>The two RF-DETR training runs on the v1.5 labels are <strong>locked and not reported</strong>, including their configuration as evidence.</p>
+<h3>A-IV. AutoLine</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Model</th>
+<th>Data</th>
+<th>Configuration</th>
+<th>Time · VRAM</th>
+<th>Result</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A23</td>
+<td>RF-DETR Small</td>
+<td>512-px tiles cut from raw Hydro images, <strong>not scale-normalised</strong> (V0 dropped 394 / 3,560 boxes; v2 9,552 tiles, 1 dropped)</td>
+<td>1 epoch</td>
+<td><strong>1,108 s / epoch · 4,578 MB</strong></td>
+<td>speed only</td>
+<td><strong>Plan rejected by Andy</strong> (against Decision 14) — not a quality number</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No training run has yet used LineVue labels that follow the Hydro standard.</strong></p>
+<h1>Part II — Run-level detail (Hydro and AutoLine)</h1>
+<h2>Reading notes — these numbers are NOT directly comparable</h2>
+<ol>
+<li><strong>Different yardsticks:</strong>
+   - <strong>Hydro:</strong> expert labels (gold hydro_sim 289 frames, or the AutoLine Hydro gold).
+   - <strong>LineVue (AutoLine T11 pilot):</strong> drawn with the Hydro 7-class rules, no mould — still a non-expert reviewer.
+   - LVL LineVue v1.5 labels are locked (Decision 92) and not used here.</li>
+<li><strong>Different matching rules:</strong> IoU 0.5 · IoU 0.3 · 1-to-1 centre matching · "touch" centre matching (one-to-many) · image level (AUROC). The same predictions can score very differently under a different rule.</li>
+<li><strong>With class or without:</strong> "F1 with class" (class must be right too) is lower than class-agnostic F1.</li>
+<li><strong>Trained or zero-shot:</strong> RF-DETR is always <strong>trained</strong>. GPT / Qwen / AnomalyCLIP are <strong>zero-shot</strong>. DINOv2 + kNN / PatchCore need <strong>exemplars / good images</strong> as a memory bank.</li>
+</ol>
+<p><strong>Type codes:</strong> <strong>ZS</strong> = zero-shot, no training · <strong>FT</strong> = supervised fine-tuning · <strong>MEM</strong> = compared against a memory of good images / exemplars, no network training · <strong>ORA</strong> = expert boxes / points used as input (ceiling measurement).</p>
+<h3>A0. AUTO_LABEL (CAL, 21 Sep – 10 Oct) — Hydro CableInspect-AD, expert labels</h3>
+<p><strong>Common conditions:</strong>
+- <strong>Val set 579 frames / 441 boxes / 29 physical defects</strong>; test 790 frames (read once on 28 Sep).
+- Scored with <code>autolabel.evaluate</code>: Hungarian matching, <strong>class-agnostic</strong>, <strong>IoU 0.3</strong> (main) / 0.5; threshold chosen on val (optimistic).
+- On 9 Oct the val key was found to have wrong rotation on 31 boxes. Re-scoring raised every number by <strong>+2 – 3.7 points</strong>; the model ranking held.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Model</th>
+<th>Type</th>
+<th>Data</th>
+<th>Main result (box F1 @ IoU 0.3 unless stated)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td><strong>Grounding DINO + SAM 2</strong>, text prompt</td>
+<td>ZS</td>
+<td>26 images / 35 boxes</td>
+<td>P 9.4 % · R 8.6 % · AP 0.0095; median box covers <strong>99 % of the image</strong></td>
+<td>Text prompts cannot outline small defects</td>
+</tr>
+<tr>
+<td>C2</td>
+<td><strong>DINOv2-small</strong> exemplar search + SAM 2</td>
+<td>MEM</td>
+<td>26 images</td>
+<td>P 19.2 % · R 14.3 % · AP 0.084 (IoU 0.5: R 2.9 %)</td>
+<td>Fixed window</td>
+</tr>
+<tr>
+<td>C3</td>
+<td><strong>PatchCore</strong> (DINOv2 features)</td>
+<td>MEM</td>
+<td>26 → <strong>98 images</strong>, 5 banks</td>
+<td>AP <strong>0.229 ± 0.014</strong>; P 0.33 · R 0.28; false alarms on clean images <strong>0.007 boxes / image</strong></td>
+<td>Stable, few false alarms, misses ~72 %</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Grounding DINO tiled, prompt per class</td>
+<td>ZS</td>
+<td>98 images</td>
+<td>R <strong>0.374</strong> but P <strong>0.011</strong>, ~40 boxes / clean image; with PatchCore: R 0.50</td>
+<td>Flooded with false alarms</td>
+</tr>
+<tr>
+<td>C5</td>
+<td><strong>A8 anomaly-first</strong> (DINOv2, bank 100)</td>
+<td>MEM</td>
+<td><strong>579</strong></td>
+<td>F1 <strong>33.2</strong> (P 39.6 · R 28.6) · AP 0.190</td>
+<td>No labels needed; ~38 s / image</td>
+</tr>
+<tr>
+<td>C6</td>
+<td><strong>Grounding DINO + SAM 2</strong> (pipeline)</td>
+<td>ZS</td>
+<td>26 / 60 images</td>
+<td>F1 <strong>2.6</strong>; ~18 boxes / clean image</td>
+<td>Not usable</td>
+</tr>
+<tr>
+<td>C7</td>
+<td><strong>SAM 3 alone</strong>, prompt "broken strand"</td>
+<td>ZS</td>
+<td>579</td>
+<td>F1 <strong>6.1</strong></td>
+<td>1 prompt / 1 class</td>
+</tr>
+<tr>
+<td>C8</td>
+<td><strong>GPT-6 Astra</strong> (zero-shot, API)</td>
+<td>ZS</td>
+<td><strong>579</strong> (full val)</td>
+<td>F1 <strong>72.1</strong> · AP 64.9 · image AUROC 0.922; IoU 0.5: <strong>57.3</strong></td>
+<td>Not re-scored with the corrected key. 80.2 on 400 "easy" frames</td>
+</tr>
+<tr>
+<td>C9</td>
+<td><strong>GPT-6.1 Sol</strong> vs Astra</td>
+<td>ZS</td>
+<td>234 frames</td>
+<td>6.1 Sol <strong>77.7</strong> vs Astra 81.7 (−4); GPT-5.6 Sol 71.2 vs 82.2</td>
+<td><strong>6.1 Sol = model used by AutoLine</strong></td>
+</tr>
+<tr>
+<td>C10</td>
+<td><strong>GPT-4o</strong></td>
+<td>ZS</td>
+<td>579</td>
+<td>F1 <strong>7.0</strong> · R 4.5 %</td>
+<td>Not usable</td>
+</tr>
+<tr>
+<td>C11</td>
+<td><strong>Qwen2.5-VL-3B</strong> · <strong>InternVL3-2B</strong> (4-bit, local)</td>
+<td>ZS</td>
+<td>579</td>
+<td>Qwen2.5-3B <strong>22.4</strong> (false alarm on 52 % of clean frames) · InternVL3-2B <strong>3.1</strong>; LLaVA / Phi-4 / MiniCPM / Molmo would not run</td>
+<td>Very prompt-sensitive</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>GPT drawing <strong>polygon masks</strong></td>
+<td>ZS</td>
+<td>80 frames / 101 masks</td>
+<td>mask IoU: Astra 0.366 (compact 0.494 · <strong>long 0.170</strong>) · 6.1 Sol 0.346 vs RF-DETR → Mask2Former pipeline 0.472</td>
+<td>GPT weak on long defects</td>
+</tr>
+<tr>
+<td>C13</td>
+<td><strong>RF-DETR Small</strong> 1 class, full training (2,418 boxes, 15 epochs)</td>
+<td>FT</td>
+<td>579</td>
+<td><strong>80.6 → 83.05</strong> (corrected key); P 87.9 · R 74.4; <strong>test 68.2</strong> (old key)</td>
+<td>Production baseline; large val → test gap</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>RF-DETR Small, corrected rotation, <strong>3 seeds</strong></td>
+<td>FT</td>
+<td>579</td>
+<td><strong>82.28 ± 0.38</strong>; Medium 81.64 (no better)</td>
+<td>Seed + checkpoint spread ~2.9 points</td>
+</tr>
+<tr>
+<td>C15</td>
+<td>RF-DETR Small <strong>44 boxes / class</strong> (~311 boxes)</td>
+<td>FT</td>
+<td>579</td>
+<td><strong>72.1</strong> (~74.3 corrected key), 3 seeds</td>
+<td><strong>= GPT-6 zero-shot</strong> with ~13 % of the labels</td>
+</tr>
+<tr>
+<td>C16</td>
+<td>RF-DETR <strong>7 classes</strong></td>
+<td>FT</td>
+<td>579</td>
+<td>detection 78.5 · <strong>correct class F1 69.0</strong>; per class: bent 0.95 (1 defect) · welded 0.91 · spaced 0.77 · deposit 0.75 · long scratch 0.59 · <strong>crushed 0.51 · broken 0.35</strong></td>
+<td>crushed ↔ broken / welded confused</td>
+</tr>
+<tr>
+<td>C17</td>
+<td><strong>YOLO11n</strong></td>
+<td>FT</td>
+<td>579</td>
+<td>74.0 → <strong>77.6</strong>; 44 boxes / class 64.4</td>
+<td>~5 points below RF-DETR</td>
+</tr>
+<tr>
+<td>C18</td>
+<td><strong>Mask2Former</strong> Swin-T (433 mask frames)</td>
+<td>FT</td>
+<td>101 val masks</td>
+<td>mask-level F1 <strong>84.7</strong>, end-to-end IoU 0.541; long defects 0.50 (find + draw); as box detector <strong>65.9</strong>; class macro <strong>72.5</strong> vs RF-DETR 7-class 62.8</td>
+<td>Complements RF-DETR on classes</td>
+</tr>
+<tr>
+<td>C19</td>
+<td><strong>SAM 2</strong> from expert boxes (ceiling)</td>
+<td>ORA</td>
+<td>101 val masks</td>
+<td>mean IoU <strong>0.597</strong>; deposit 0.83 · welded 0.79 · broken 0.78 · crushed 0.61 · spaced 0.55 · bent 0.53 · <strong>long scratch 0.32</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>C20</td>
+<td>RF-DETR improvements</td>
+<td>FT</td>
+<td>44 boxes / class</td>
+<td><strong>768 px +2.41 (PASS)</strong> · transmission-line pre-training +1.54 (did not pass) · synthetic copy-paste −1.4 · CLAHE / rotation / SAHI / long-defect priority: negative</td>
+<td>Learning curve 9 / 23 / 128 physical defects → 72.6 / 76.1 / 80.6</td>
+</tr>
+<tr>
+<td>C21</td>
+<td><strong>AI labels + careful human review</strong> used for training</td>
+<td>FT</td>
+<td>full</td>
+<td><strong>79.7 vs 79.8</strong> expert labels (1 seed); careless review −5.5</td>
+<td>Tool-assisted labels ≈ expert labels</td>
+</tr>
+<tr>
+<td>C22</td>
+<td><strong>Review time</strong> (non-expert)</td>
+<td>—</td>
+<td>20 val frames</td>
+<td><strong>~60 s / frame</strong> to review AI masks; correct class 41 % – 85 %</td>
+<td>Small sample; non-expert confuses deposit ↔ welded, crushed ↔ broken</td>
+</tr>
+</tbody>
+</table>
+<h3>A1. HYDRO (expert labels) — LVL and AutoLine runs</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Experiment</th>
+<th>Model</th>
+<th>Type</th>
+<th>Task</th>
+<th>Data (size)</th>
+<th>Metric</th>
+<th>Main result</th>
+<th>Validity / limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>LVL-EXP-001 (11 Oct)</td>
+<td>Qwen3-VL-2B · Qwen2.5-VL-3B</td>
+<td>ZS</td>
+<td>boxes per class</td>
+<td>G-579 Hydro, 784 frames × 7 runs</td>
+<td>pooled F1</td>
+<td>2B <strong>30.6</strong> · 2.5-3B 23.1 · (the GPT-6 figure 74.4 is an <strong>old number from another project</strong>, threshold chosen on gold)</td>
+<td>Comparison with GPT <strong>not fair</strong></td>
+</tr>
+<tr>
+<td>H2</td>
+<td>LVL-EXP-002 (12 Oct)</td>
+<td>Qwen3-VL 2B / 4B</td>
+<td>ZS</td>
+<td>boxes per class</td>
+<td>hydro_sim gold v1 289 frames, 2,023 runs / model</td>
+<td>F1 per class</td>
+<td>pooled 2B <strong>33.3</strong> / 4B 30.5; broken / deposit 14–19; long / thin defects <strong>0–2</strong></td>
+<td>≤ 5 groups / class</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>LVL-EXP-004 (12 Oct)</td>
+<td>Qwen3-VL 2B / 4B</td>
+<td>ZS</td>
+<td><strong>points</strong> per class</td>
+<td>gold v1 289 frames</td>
+<td>R / F1</td>
+<td>point R <strong>61.5 / 69.4 %</strong> but F1 26.0 / 21.4 (many extras); 2B format failures 18 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>LVL-EXP-014 (16 Oct)</td>
+<td>Qwen3-VL 2B / 4B</td>
+<td>ZS</td>
+<td><strong>class-agnostic</strong></td>
+<td>gold v1 289 frames</td>
+<td>P / R / F1</td>
+<td>best <strong>2B points P 0.66 · R 0.38 · F1 0.49</strong>; asking once is more precise than asking 7 times</td>
+<td>No classes</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>LVL-EXP-037 (19 Oct)</td>
+<td><strong>GPT-6.1-sol</strong></td>
+<td>ZS</td>
+<td>open-question boxes</td>
+<td><strong>H20 = 20 frames / 20 defects</strong> (8 with masks)</td>
+<td>P / R / F1 · mask mIoU</td>
+<td>box <strong>P 0.92 · R 0.55 · F1 0.69</strong>; point F1 0.32; GPT box → SAM 3 mIoU <strong>0.425</strong> (expert-box ceiling 0.483); one class per query: GPT reports the class even when absent</td>
+<td><strong>Very small sample</strong>; 20 frames reused from earlier runs</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>LVL-EXP-003 / 006 (12–13 Oct)</td>
+<td><strong>SAM 3</strong></td>
+<td>ORA</td>
+<td>box → mask</td>
+<td>644 expert masks / 454 TRAIN v3 frames</td>
+<td>mask IoU</td>
+<td>welded <strong>0.70</strong> · broken 0.61–0.62 · deposit 0.60–0.62 · crushed 0.48–0.49 · long scratch 0.36–0.40 · bent 0.36 · spaced <strong>0.28–0.29</strong>; 32 % of expert masks offset from the box</td>
+<td>Input = expert boxes → ceiling</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>LVL-EXP-025 (18 Oct)</td>
+<td>SAM 3</td>
+<td>ORA</td>
+<td>point vs box</td>
+<td>TRAIN (selected) + gold 289 frames / 9 units</td>
+<td>mIoU</td>
+<td><strong>box 0.420 &gt; point 0.271</strong></td>
+<td>Wide CI (9 units)</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>LVL-EXP-005 (13 Oct)</td>
+<td>Qwen 2B / 4B → SAM 3</td>
+<td>ZS</td>
+<td>drafts + <strong>edit counting</strong></td>
+<td>20 DEV frames (15 defects + 5 clean)</td>
+<td>edits</td>
+<td>2B: 143 drafts → <strong>133 deleted</strong>, 5 edited, 10 added; 4B: 114 → 106 deleted; <strong>0 drafts kept as is</strong>; ~6–8 edits / frame vs ~1 when drawing new</td>
+<td>Counted automatically, no real timing</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>LVL-EXP-008 / 011 (13 Oct)</td>
+<td>Qwen points → SAM 3</td>
+<td>ZS</td>
+<td>full chain</td>
+<td>20 DEV frames · gold 289 frames</td>
+<td>F1 per class</td>
+<td>F1 ≤ 0.25 in 6 / 7 classes; only welded (4B points) 0.79 usable; SAM 3 from points paints the whole strand</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H10</td>
+<td>LVL-EXP-007 (13 Oct)</td>
+<td><strong>RF-DETR</strong> NANO</td>
+<td>FT</td>
+<td>dry run</td>
+<td>48 TRAIN frames</td>
+<td>technical</td>
+<td>15.7 s / epoch, VRAM 2.6 GB</td>
+<td>No quality measure</td>
+</tr>
+<tr>
+<td>H11</td>
+<td><strong>LVL-EXP-010</strong> (13 Oct)</td>
+<td><strong>RF-DETR Small</strong> (COCO init) + Mask2Former</td>
+<td>FT</td>
+<td>7-class boxes + masks</td>
+<td>trained on <strong>3,296 frames</strong> TRAIN v3 → scored on <strong>gold 289 frames</strong>, 3 seeds</td>
+<td><strong>F1 @ IoU 0.3</strong></td>
+<td><strong>with class 0.641 / 0.648 / 0.655</strong> (P 0.73–0.81 · R 0.54–0.57); class-agnostic 0.70; per class: welded 0.89 · spaced 0.83 · broken 0.75 · deposit 0.62 · crushed 0.55 · <strong>long scratch 0.18 · bent 0.00</strong></td>
+<td>In-domain Hydro; licence "internal only"</td>
+</tr>
+<tr>
+<td>H12</td>
+<td>LVL-EXP-012 (16 Oct)</td>
+<td>RF-DETR Small</td>
+<td>FT</td>
+<td>learning curve by images</td>
+<td>2,162 train frames, 10 → 200 images / class</td>
+<td>F1 with class</td>
+<td>10 images / class ~0.31 → <strong>200 images / class 0.66–0.68</strong> (0.9 × EXP-010 at ~1,600 frames); spaced sufficient at ~100 images</td>
+<td>Not saturated</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>LVL-EXP-013 (18 Oct)</td>
+<td>RF-DETR Small</td>
+<td>FT</td>
+<td>learning curve by defects</td>
+<td>as H12, 1 / 2 / 5 / 10 defects / class</td>
+<td>F1 with class</td>
+<td>10 defects / class → 0.60–0.63; welded / deposit / long scratch ≥ 0.7 from ~5 defects; crushed ~0.35; <strong>bent 0</strong></td>
+<td>Few bent defects</td>
+</tr>
+<tr>
+<td>H14</td>
+<td>LVL-EXP-009 (13 Oct)</td>
+<td>Auto_Label checkpoint (RF-DETR)</td>
+<td>FT (other project)</td>
+<td>baseline</td>
+<td>44 clean frames / 7 physical defects</td>
+<td>class-agnostic F1</td>
+<td>box <strong>0.64</strong> (P 0.72 · R 0.58); point 0.56; mask 0.35</td>
+<td>Only 7 physical defects → descriptive</td>
+</tr>
+<tr>
+<td>H15</td>
+<td>LVL-EXP-034 (18 Oct)</td>
+<td><strong>DINOv2-small</strong> + kNN</td>
+<td>MEM</td>
+<td><strong>naming</strong> on expert regions</td>
+<td>TRAIN v3 <strong>2,452 regions / 164 physical defects</strong>, 5-fold by defect</td>
+<td>top-1 / top-3</td>
+<td><strong>K = all: top-1 0.70 / top-3 0.90</strong>; K = 5: 0.53 / 0.82; chance 0.14; weak on deposit / bent / crushed (0.52–0.57)</td>
+<td>Out-of-fold; different set from H16</td>
+</tr>
+<tr>
+<td>H16</td>
+<td><strong>ALN-EXP-017</strong> (1 Nov)</td>
+<td><strong>GPT-6.1-sol</strong></td>
+<td>ZS (with class definitions)</td>
+<td><strong>naming</strong> on expert boxes</td>
+<td><strong>236 units / 193 groups / 226 frames</strong>, 3 runs, 1,416 calls, USD 8.07</td>
+<td>top-1 macro, 7 classes</td>
+<td><strong>M1 direct choice 0.579</strong> (unseen 0.577 · seen 0.598) · M2 attributes <strong>0.252 → FAIL</strong>; M1 per class: spaced 68 / 81 · long scratch 22 / 24 · welded 11 / 17 · deposit 23 / 39 · broken 18 / 31 · crushed 10 / 29 · <strong>bent 2 / 15</strong></td>
+<td>Pre-registered, cluster CI — <strong>most reliable naming result</strong></td>
+</tr>
+<tr>
+<td>H17</td>
+<td>ALN-EXP-016 (1 Nov)</td>
+<td>geometry measurement</td>
+<td>—</td>
+<td>class standard</td>
+<td>3,864 boxes / 193 groups</td>
+<td>—</td>
+<td>1 strand ≈ 35–37 px; box size does <strong>not</strong> predict severity S1 (light 1 / 91)</td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>ALN-EXP-018 B2 (2 Nov)</td>
+<td>RF-DETR Small</td>
+<td>FT</td>
+<td>speed test</td>
+<td>dataset V0, 1 epoch</td>
+<td>—</td>
+<td>1,108 s / epoch, VRAM 4.6 GB</td>
+<td><strong>Not a quality result</strong>; plan rejected</td>
+</tr>
+</tbody>
+</table>
+<h3>A3. AUTOLINE (29 Oct – 2 Nov) — all runs</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Experiment</th>
+<th>Model / method</th>
+<th>Type</th>
+<th>Data</th>
+<th>Actual result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>ALN-EXP-000 (29 Oct)</td>
+<td>EDA statistics</td>
+<td>—</td>
+<td>Hydro 4,798 frames · LineVue 2,241 images</td>
+<td>strand width Hydro 36–38 px, LineVue 72–78 px; defect clusters per video; <code>_09</code> 11 clusters, <code>_14</code> 8 clusters</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>ALN-EXP-003 (30 Oct)</td>
+<td><strong>Qwen3-VL 2B</strong> fp16 / <strong>4B</strong> nf4 — speed, VRAM</td>
+<td>ZS</td>
+<td>40 images (Hydro + LineVue)</td>
+<td>2B: 40 / 40 parsed at 589k / 1.016M pixels, <strong>2.0–2.6 s / image</strong>, minimum free VRAM 107–219 MiB (at the limit); 1.327M cut 2 images · <strong>4B: INVALID RUN</strong> (crash code 139 at load)</td>
+<td>APPROVED, B2 not reached</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>ALN-EXP-010 (29 Oct)</td>
+<td>defect grouping</td>
+<td>—</td>
+<td>Hydro 3,864 boxes</td>
+<td><strong>193 defect groups / 114 clusters</strong></td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>ALN-EXP-011 (31 Oct)</td>
+<td>frame reduction: static masking + phase correlation</td>
+<td>—</td>
+<td>LineVue + Hydro control</td>
+<td><strong>DID NOT PASS</strong> — T1 347 px outside 380–480; T3 18.6 %</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>ALN-EXP-012 (30 Oct)</td>
+<td>Hydro split, option B</td>
+<td>—</td>
+<td>193 groups</td>
+<td>5-fold by cluster, ±15-frame buffer, sha-locked</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>ALN-EXP-013 (30 Oct)</td>
+<td>cable region / near-duplicates / ruler</td>
+<td>—</td>
+<td>Hydro</td>
+<td><strong>DID NOT PASS</strong> (N1 1.83 % &gt; 1 %); ruler visible in 26.7 % of images</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>ALN-EXP-016 (1 Nov)</td>
+<td>class standard measured from expert boxes</td>
+<td>—</td>
+<td>3,864 boxes / 193 groups</td>
+<td>1 strand ≈ 12.1–12.6 % of cable width (≈ 35–37 px, CV ≤ 3.5 %); box size does <strong>not</strong> predict severity S1 (light 1 / 91); 2 class pairs co-occur in ≥ 10 groups</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N8</td>
+<td><strong>ALN-EXP-017 (1 Nov)</strong></td>
+<td><strong>GPT-6.1-sol naming</strong> on expert boxes: M1 direct choice vs M2 12 attributes + rules</td>
+<td>ZS (with class definitions)</td>
+<td>236 units / 193 groups / 226 frames · 1,416 calls · <strong>USD 8.07</strong></td>
+<td>M1 <strong>0.579</strong> (unseen 0.577 · seen 0.598) · M2 <strong>0.252 → FAIL</strong> (Δ −0.327 [−0.394; −0.260]); 3-run agreement 87 %</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>N9</td>
+<td>ALN-EXP-018 B1 (2 Nov)</td>
+<td>512-px tiles from raw Hydro images</td>
+<td>—</td>
+<td>3,864 boxes</td>
+<td>V0 dropped <strong>394 / 3,560 boxes</strong> (long scratch 36.4 %, spaced 13.8 %) → v2: <strong>1 dropped</strong>, 9,552 tiles</td>
+<td>Plan <strong>rejected by Andy</strong></td>
+</tr>
+<tr>
+<td>N10</td>
+<td>ALN-EXP-018 B2 (2 Nov)</td>
+<td><strong>RF-DETR Small</strong> 1 epoch (speed)</td>
+<td>FT</td>
+<td>dataset V0</td>
+<td><strong>1,108 s / epoch</strong>, peak VRAM 4,578 MB</td>
+<td>Not a quality number</td>
+</tr>
+<tr>
+<td>N11</td>
+<td><strong>T11 / ALN-RPT-010 (2 Nov)</strong></td>
+<td>blind drawing + <strong>GPT-6.1-sol naming</strong> on the reviewer's boxes</td>
+<td>ZS</td>
+<td><strong>25 LineVue images</strong> (15 videos, not <code>_09</code> / <code>_14</code>) · 82 boxes + 8 uncertain</td>
+<td>Reviewer: long scratch 39 · crushed 33 · deposit 9 · welded 1; <strong>no broken / bent / spaced</strong>; 0 / 25 flagged; median short side <strong>27.8 px</strong>; 7 / 10 client "good" images contain defects · GPT agrees with reviewer <strong>44 / 82</strong> (forced 7 classes) · 42 / 82 (with <code>not_defect</code>); <strong>crushed 0 / 33</strong>; USD 2.19</td>
+<td>APPROVED (sha-locked)</td>
+</tr>
+<tr>
+<td>N12</td>
+<td>ALN-RPT-011 (2 Nov)</td>
+<td>Hydro image normalisation (cable region kept, background grey)</td>
+<td>—</td>
+<td>4,798 images</td>
+<td><strong>4,798 / 4,798 PASS</strong> on automated checks; broken strand only 92.4 % of box centres inside the kept region; some deep checks pending</td>
+<td>DRAFT</td>
+</tr>
+<tr>
+<td>N13</td>
+<td>T8 (1 Nov)</td>
+<td>CVAT class-set round trip</td>
+<td>—</td>
+<td>project 9 / task 48</td>
+<td>label configuration read back matches the manifest, 7 / 7 classes</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AutoLine summary:</strong> the only model-quality numbers so far are GPT naming (N8 on Hydro, N11 on LineVue). No detection number (task A), no mask / OBB number and no human-time number yet. API spend: 8.07 + 2.19 ≈ <strong>USD 10.3</strong>.</p>
+<hr />
+<p><em>Prepared from the AutoLine results table v1.2 (FINAL set, Decision 93). LVL LineVue results on the v1.5 labels, internal asset paths and internal working notes are intentionally omitted.</em></p></main></body></html>

@@ -82,3 +82,4 @@ Kết quả thí nghiệm LVL chỉ được dùng ở AutoLine khi ghi một d�
 - Phiên 12 (2026-11-02): **1 tệp chép từ LVL** — `models/pretrain/rf-detr-small.pth` (từ `D:\LineVue_Label\projects\linevue\models\pretrain\`, sha256 d81979a9…, Apache-2.0; ngoài git) cho S1 / EXP-018.
 - Phiên 13 (2026-11-02): 0 tệp chép từ LVL.
 - Phiên 14 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc LVL + Auto_Label để tổng hợp kết quả).
+- Phiên 15 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc README LVL / CAL để lấy cấu hình train cho bảng kết quả §I.5).

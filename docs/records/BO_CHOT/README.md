@@ -10,9 +10,11 @@ Yêu cầu: Andy phiên 14 (#702) "kim chỉ nam phải bám theo" · phiên 15 
 | # | Tệp | Trả lời câu hỏi gì | Trạng thái |
 |---|---|---|---|
 | 1 | **Lưu đồ công nghệ + dữ liệu** [luu_do_stage_0_1_2.html](luu_do_stage_0_1_2.html) (ảnh: [.png](luu_do_stage_0_1_2.png)) | Stage 0 / 1 / 2 + bàn giao theo **số ô slide James** (A 1–6 · B 6–15 · C 1–3); model nào ở ô nào; Hydro vào đâu; LineVue vào lúc nào; ô nào đã có QĐ | FINAL (QĐ 93) |
+| 1en | **Flowchart — English version** [luu_do_stage_0_1_2_en.html](luu_do_stage_0_1_2_en.html) (image: [.png](luu_do_stage_0_1_2_en.png)) | Cùng nội dung bản 1, tiếng Anh — dùng gửi James / khách (CLAUDE.md: tài liệu gửi khách bằng tiếng Anh). Sinh cùng script với bản 1; sửa bản 1 thì phải sinh lại bản này | FINAL (QĐ 93) |
 | 2 | **Tư vấn tổng hợp FINAL** [ALN-CONS-040](ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v1.0 | A1–A19 · X1–X10 đã chốt · **§4.3 các dòng CONS-028 đã sửa** · Gate 0–5 | APPROVED (QĐ 93) |
 | 2b | Thiết kế gốc [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) v1.3 | Bảng F01–F32 — **chỉ các dòng không bị CONS-040 §4.3 sửa** | APPROVED (QĐ 59), đã sửa bởi QĐ 93 |
 | 3 | **Bảng kết quả thí nghiệm** [bang_ket_qua_thi_nghiem.md](bang_ket_qua_thi_nghiem.md) v1.2 | Số đã đo của 3 dự án (CAL / LVL / ALN), cấu hình train chi tiết §I.5; **số LineVue nhãn v1.5 KHOÁ QĐ 92** | Tham chiếu bằng chứng (bậc 7) |
+| 3en | **Results table — English presentation** [bang_ket_qua_thi_nghiem_en.html](bang_ket_qua_thi_nghiem_en.html) | Bản trình bày tiếng Anh của bảng 3 cho James / khách: Phần I đủ (I.1–I.5) + chi tiết Hydro (CAL, LVL) và AutoLine; **không đưa** số LineVue v1.5 (QĐ 92), đường dẫn nội bộ (mục C), suy luận nội bộ (mục D). Sửa bảng 3 thì phải xuất lại | Tham chiếu (bậc 7) |
 | 4 | **Tệp này** | Mục lục + thứ bậc + luật | APPROVED (QĐ 93) |
 
 Danh sách máy đọc của bộ FINAL: `configs/bo_chot.yaml` (test `tests/test_bo_chot.py` đỏ nếu tệp thiếu, sai trạng thái, hoặc CLAUDE.md / dòng nhắc không trỏ về đây).

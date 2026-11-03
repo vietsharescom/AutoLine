@@ -28,6 +28,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261102-12 — Phiên 12: biên bản T11 · tư vấn CONS-035→036 · QĐ 85–90 · bước 2 XONG · gỡ ràng buộc · bước 3 nghiệm thu · S1 Stage 0 chuẩn bị |  |  |  | 2026-11-02 | [ALN-SES-20261102-12.md](sessions/2026-11/ALN-SES-20261102-12.md) |
 | SES | ALN-SES-20261102-13 — Phiên 13: EXP-018 sửa lỗi train · đối chiếu lưu đồ James · Andy dừng |  |  |  | 2026-11-02 | [ALN-SES-20261102-13.md](sessions/2026-11/ALN-SES-20261102-13.md) |
 | SES | ALN-SES-20261102-14 — Phiên 14: kiểm toán theo đề bài gốc · QĐ 91 kế hoạch E1–E3 · kim chỉ nam · bảng kết quả 3 dự án |  |  |  | 2026-11-02 | [ALN-SES-20261102-14.md](sessions/2026-11/ALN-SES-20261102-14.md) |
+| SES | ALN-SES-20261102-15 — Phiên 15: tư vấn CONS-039 → CONS-040 FINAL · QĐ 92 khoá nhãn LineVue v1.5 · QĐ 93 bộ chốt BO_CHOT + ISO · lưu đồ Stage 0/1/2 (VN + EN) · bảng kết quả tiếng Anh |  |  |  | 2026-11-02 | [ALN-SES-20261102-15.md](sessions/2026-11/ALN-SES-20261102-15.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |
