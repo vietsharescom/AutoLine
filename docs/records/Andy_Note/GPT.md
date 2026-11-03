@@ -1,87 +1,28 @@
-Tôi khuyên không nới prompt hết cỡ, cũng không tiếp tục siết prompt theo kiểu v2.2. Nên chuyển sang chiến lược “nới có kiểm soát theo dấu hiệu vật lý và theo tỷ lệ kích thước của defect”.
+Tôi sẽ triển khai bằng Python, theo đúng ALN-FID-013 v1.2 (QĐ 115), với nguyên tắc fail-closed: vi phạm hoặc thiếu bằng chứng đều từ chối chạy.
 
-Điểm quan trọng nhất trong trường hợp này: long scratch trên LineVue nhỏ hơn Hydro rất nhiều. Vì vậy không thể lấy ngưỡng kích thước hoặc cách diễn đạt phù hợp với Hydro áp thẳng sang LineVue. Prompt phải cho phép GPT tìm cả vết nhỏ, mảnh; sau đó dùng bước đánh giá và người duyệt để kiểm soát false positive.
-1. Quyết định về triết lý prompt
-Tôi chọn phương án:
-Nới có kiểm soát
-Cách làm	Đánh giá
-Giữ v2.2, loại xước nhỏ/mảnh và khe giữa sợi	Không phù hợp: có thể loại nhầm defect thật
-Nới hết cỡ, báo mọi đường mảnh, khe hở, dấu tối	Không phù hợp: nguy cơ FP tăng mạnh
-Nới theo dấu hiệu hư hại, không đặt ngưỡng kích thước cứng, phân biệt bất thường với cấu trúc bình thường	Chọn
+Tôi đã đọc FID-013. Phạm vi code cần có không chỉ là một hàm kiểm tra đơn lẻ, mà gồm bộ chặn, bằng chứng, nối vào pipeline và test canary.
+1. Các tệp cần triển khai
+Tệp	Chức năng
+src/autoline/leak_guard.py	Bộ máy kiểm tra trung tâm, LeakGuardError, preflight(), các hàm LG-1…LG-7
+configs/gold_registry.yaml	Registry ảnh/video gold, SHA và cụm ảnh bị khóa
+configs/guard_points.yaml	Khai báo mọi điểm vào bắt buộc qua guard
+tests/test_leak_guard.py	Canary riêng cho từng luật R16–R40
+tests/test_guard_wiring.py	Kiểm tra guard được gọi trước train, VLM, score, import…
+scripts/check_docs.py	Chặn tài liệu Stage 0 thiếu giới hạn gold E3
+scripts/e3_khung_gan.py	Báo cáo khoảng cách khung giữa E3 và tập train
 
-Lý do: v2.3 đã cho thấy recall tăng từ 0,10 lên 0,26 và long scratch từ 3/39 lên 13/39, nhưng FP tăng từ 11 lên 83. Nếu nới thêm mọi thứ mà không phân biệt dấu hiệu, nhiều khả năng chỉ tăng gánh nặng review.
-2. Đề xuất nguyên tắc prompt v2.4
-Tôi đề nghị 5 nguyên tắc:
-1. Không dùng kích thước tuyệt đối để loại defect. Không viết kiểu “bỏ mọi vết dưới 20 px” hoặc “bỏ vết mảnh”.
-2. Long scratch: báo cả vết ngắn hay hẹp nếu có dấu hiệu trầy xước vật lý thực sự trên strand; không nhầm với đường tối do đổi màu, bóng hoặc phản chiếu.
-3. Spaced strand: không loại mọi khe giữa strand. Chỉ báo khi khoảng cách/tách strand có biểu hiện bất thường so với cấu trúc bình thường xung quanh.
-4. Crushed/dented: báo khi thấy biến dạng hình học như lõm, bẹp, dẹt; không chỉ dựa vào vùng tối.
-5. Negative cues: chỉ loại những trường hợp có căn cứ rõ là không có hư hại vật lý, thay vì dùng danh sách từ khóa quá rộng có thể chặn nhầm defect.
-Một đoạn prompt v2.4 để thảo luận
-Đây là dự thảo, chưa phải nội dung đã khóa:
-Report visible physical damage to the conductor regardless of its apparent
-size or width. Do not use small size, narrow appearance, dark appearance,
-or orientation alone as reasons to reject a candidate defect.
+2. Những điều kiện tôi sẽ code cứng
+- Không có --skip-guard hoặc --force trong luồng chính thức.
+- Không tìm thấy manifest, SHA, provenance hoặc lineage cần thiết → INCONCLUSIVE và dừng.
+- Không có guard_report.json PASS khớp SHA đầu vào → từ chối official_compare.
+- Model có provenance CONTAMINATED hoặc UNKNOWN_PROVENANCE → từ chối chấm gold.
+- Ảnh gold, crop, resize, augment hoặc ảnh thuộc cụm bị khóa lọt vào train → từ chối.
+- Mọi lời gọi .train() phải đi sau check_train_dir().
+- Mọi lời gọi VLM có anchor phải qua LG-6.
+- Canary phải kiểm tra đúng mã lỗi, không chỉ kiểm tra rằng chương trình có phát sinh exception.
+- Chỉ ghi ENFORCED khi đủ 6 điều kiện trong §3.10; có code nhưng chưa nối dây chỉ được ghi IMPLEMENTED_UNWIRED.
+Đặc biệt, tôi sẽ giữ nguyên quyết định QĐ 114: khóa toàn bộ cụm khung chứa ảnh E3, không chỉ khóa riêng 20 ảnh E3. Đồng thời kiểm tra cả 4 script train LineVue đã nêu trong FID-013.
+3. Cần source code thật để nối dây chính xác
+Hiện các tệp tôi đọc được là tài liệu FID/README và báo cáo; chưa có thư mục src/autoline/, configs/, tests/ và các script train thật. Nếu tự viết lại theo một schema manifest giả định, code có thể chạy nhưng không thực thi đúng FID-013.
 
-Include:
-- scratches or abrasion marks on or along a strand, including narrow and
-  small scratches when visible physical damage is present;
-- abnormal separation or spacing between strands, when the gap or strand
-  arrangement visibly differs from the normal strand structure nearby;
-- strands that are dented, flattened, crushed, broken, separated, bent,
-  or fused;
-- substantial foreign material attached to the conductor surface.
-
-Do not report normal strand gaps, normal strand texture, shadows,
-reflections, dirt, stains, discoloration, or dark lines that show no
-visible physical damage to the metal. Do not report tiny isolated dots
-or pits without a visible damage pattern.
-
-
-Tôi cố ý không đặt ngưỡng pixel trong đoạn này. Nếu vết LineVue nhỏ hơn Hydro, ngưỡng pixel chung có thể loại mất defect thật. Kích thước nên được phân tích ở kết quả, không dùng làm điều kiện loại trừ cứng trong prompt.
-
-Tuy nhiên, cần nhớ: mô tả “abnormal separation” và “visible physical damage” vẫn là diễn giải ngôn ngữ. Andy cần xác nhận chúng phù hợp định nghĩa taxonomy chính thức, đặc biệt với spaced strand.
-3. Đánh giá kế hoạch 8 bước của em
-Tôi đồng ý cấu trúc tổng thể, nhưng đề nghị sửa thứ tự và phạm vi như sau:
-Bước	Quyết định	Điều chỉnh
-1. Khóa E1, đóng EXP-019	Đồng ý	Khóa v2.2 LineVue là kết quả chính; v2.3 là khám phá; Hydro v2.2 là diagnostic.
-2. Kiểm 115 spaced strand và 83 FP	Đồng ý	Phân loại theo nguyên nhân hình ảnh, không chỉ đếm. Với 83 FP v2.3, cần xem nhóm nào gây gánh nặng nhiều nhất.
-3. Thiết kế v2.4	Đồng ý	Khóa prompt trước khi xem kết quả lô mới. Ghi rõ khác biệt với v2.2/v2.3.
-4. Lô LineVue mới 20–30 ảnh	Đồng ý có điều kiện	Andy vẽ mù trước khi chạy GPT; lấy nhiều loại dây và video, tránh chọn chỉ ảnh có defect dễ thấy.
-5. E2, Andy vẽ tay khoảng 10 ảnh	Đồng ý	Làm song song được, nhưng phải là benchmark thời gian độc lập, không dùng nhãn của tập E1 làm training.
-6. E3 thăm dò	Chưa chạy mặc định	Chỉ chạy nếu có câu hỏi vận hành cụ thể và có cách đo thời gian sửa. Không trộn với kết quả xác nhận v2.4.
-7. RF-DETR Hydro trên 25 ảnh pilot	Cần sửa phạm vi	Chỉ làm diagnostic riêng theo Gate 3 đã được phê duyệt; không gọi đây là so sánh công bằng với GPT nếu cấu hình, đầu ra hoặc điều kiện matching khác nhau.
-8. Rà cvat_t8.py và CA-024	Đồng ý	Rà code theo giả thuyết cụ thể: xử lý tọa độ, góc xoay, clipping, chuyển đổi box/OBB; không mặc định lỗi đó tồn tại.
-
-Điểm cần sửa lớn nhất ở bước 4: 20–30 ảnh chưa chắc đủ cho D6
-Nếu 20–30 ảnh chỉ có vài video hoặc ít defect độc lập thì KTC theo video vẫn có thể rất rộng. Vì vậy:
-- Lấy mẫu từ nhiều video và nhiều loại dây.
-- Ghi video_id, defect_id, class, kích thước và độ khó.
-- Có cả ảnh sạch và ảnh có defect.
-- Andy đánh dấu vùng trước khi xem proposal GPT.
-- Nếu số cụm độc lập quá ít, kết quả là INCONCLUSIVE, không được nới điều kiện để tạo PASS.
-Và phải lưu ý: lô mới này có thể dùng để đánh giá v2.4, nhưng nếu Andy hoặc nhóm đã xem ảnh và nhãn trong quá trình chọn mẫu thì phải ghi nhận mức độ độc lập thực tế. “Chưa chạy GPT” không tự động có nghĩa là “holdout độc lập”.
-4. Tôi đề xuất thêm một điểm vào kế hoạch
-Trước bước 3, lập một bảng ánh xạ taxonomy → dấu hiệu vật lý → điều kiện loại trừ.
-
-Ví dụ:
-Lớp	Dấu hiệu cần giữ	Điều không được loại nhầm
-Long scratch	Vết trầy chạy trên/dọc strand, kể cả hẹp	Đường mảnh không đồng nghĩa với discoloration
-Spaced strand	Khoảng cách/tách strand bất thường	Khe giữa strand bình thường
-Crushed	Strand lõm, dẹt, bẹp	Vùng tối không có biến dạng
-Deposit	Vật liệu lạ bám trên bề mặt	Bụi/bẩn hoặc bóng không phải deposit
-
-Bảng này giúp kiểm tra prompt có vô tình phủ định một lớp trong taxonomy hay không. Nó cũng làm cơ sở để review các câu loại trừ trong những phiên bản prompt tiếp theo.
-5. Kết luận và thứ tự tôi khuyên chốt
-Tôi khuyên giữ 8 bước, nhưng chèn bảng taxonomy–dấu hiệu trước khi khóa v2.4 và không dùng E3 như đường vòng để bỏ qua D6.
-
-Thứ tự cuối:
-1. Khóa EXP-019 và báo cáo E1.
-2. Phân loại 115 spaced strand bị bỏ sót và 83 FP.
-3. Lập bảng taxonomy–dấu hiệu vật lý–negative cues.
-4. Soạn và khóa v2.4.
-5. Chuẩn bị batch LineVue mới, Andy đánh dấu mù.
-6. Chạy v2.4 và tính D6; nếu INCONCLUSIVE thì báo đúng như vậy.
-7. Làm E2 benchmark thời gian song song.
-8. Chỉ chạy E3 thăm dò khi có câu hỏi vận hành rõ ràng; Gate 3 RF-DETR và rà cvat_t8.py giữ thành nhánh riêng.
-Khuyến nghị cuối cùng: nới prompt ở phần mô tả defect, nhưng không nới vô điều kiện ở phần negative cues. Với chênh lệch kích thước giữa LineVue và Hydro, nên để prompt nhận diện dấu hiệu vật lý thay vì tự đặt một ngưỡng kích thước chung. Đây là cách có cơ hội cải thiện recall mà không lặp lại mức FP rất cao của v2.3.
+Bạn tải lên ZIP source AutoLine hiện tại (gồm src/, configs/, tests/, scripts/, experiments/ và các file cấu hình liên quan). Tôi sẽ sửa trực tiếp theo cấu trúc hiện có, bổ sung test, chạy test và báo rõ từng LG là IMPLEMENTED_UNWIRED hay ENFORCED — không tuyên bố đã chặn rò chỉ vì code đã được viết.

@@ -62,11 +62,119 @@ def check_entry(root: Path, e: dict, deep: bool = False) -> dict:
     return out
 
 
+LV_MANIFEST = Path("data") / "raw" / "linevue" / "manifest_sha256.json"
+KHOA_GLOB = "runs/*/cvat/*_khoa_*.json"          # moi tep nhan khoa phai dang ky (bo_nhan / nhan_thay_the) — CA-028
+
+
+def _lv_rows(root: Path):
+    """Toan kho LineVue -> dong {stem, run, frame, label}; gom cum gap 30, GOP anomaly / good cua cung luot (QĐ 114, FID-013 v1.2 §3.3b)."""
+    sys.path.insert(0, str(ROOT / "src")) if str(ROOT / "src") not in sys.path else None
+    from autoline import leak_guard                 # cung ham gom cum voi bo chan (FID-013 v1.2 §3.3b) — mot luat, khong hai
+    return leak_guard.lv_clusters(root / LV_MANIFEST)
+
+
+def scan_bo_nhan(root: Path, cfg: dict) -> dict:
+    """Bo nhan (pilot / E2 / gold …): kiem sha danh sach + nhan, dem anh / box / lop / luot quay; tep khoa chua dang ky;
+    RO theo CUM khung: anh bo khac nam trong cum chua anh gold -> loi, tru khi da ghi `loai_khoi_train` (QĐ 114)."""
+    out = {"bo": [], "ro": [], "loi": [], "khong_dang_ky": []}
+    bos = cfg.get("bo_nhan") or []
+    if not bos:
+        return out
+    da_dk = {b.get("nhan") for b in bos} | {b.get("danh_sach") for b in bos} | {x["path"] for x in cfg.get("nhan_thay_the") or []}
+    for p in sorted(root.glob(KHOA_GLOB)):
+        rel = p.relative_to(root).as_posix()
+        if rel not in da_dk:
+            out["khong_dang_ky"].append(rel)
+            out["loi"].append(f"tệp nhãn khoá chưa đăng ký trong data_sources.yaml bo_nhan: {rel}")
+    lv = _lv_rows(root) if (root / LV_MANIFEST).exists() else None
+    anh_theo_bo = {}
+    for b in bos:
+        r = {"id": b["id"], "ten": b.get("ten", b["id"]), "vai_tro": b.get("vai_tro", ""), "danh_sach": b.get("danh_sach"), "nhan": b.get("nhan"),
+             "viec": b.get("viec", ""), "ghi_chu": b.get("ghi_chu", ""), "loai_khoi_train": b.get("loai_khoi_train") or [], "loi": []}
+        dsp = root / b["danh_sach"]
+        if not dsp.exists():
+            r["loi"].append(f"không có danh sách {b['danh_sach']}")
+            out["bo"].append(r)
+            continue
+        if b.get("danh_sach_sha256") and _sha(dsp) != b["danh_sach_sha256"]:
+            r["loi"].append(f"danh sách đổi sha256 ({b['danh_sach']})")
+        anh = json.loads(dsp.read_text(encoding="utf-8"))[b.get("khoa_ds", "anh")]
+        anh_theo_bo[b["id"]] = anh
+        lop, box = {}, 0
+        if b.get("nhan"):
+            np_ = root / b["nhan"]
+            if not np_.exists():
+                r["loi"].append(f"không có tệp nhãn {b['nhan']}")
+            else:
+                if b.get("nhan_sha256") and _sha(np_) != b["nhan_sha256"]:
+                    r["loi"].append(f"nhãn đổi sha256 ({b['nhan']})")
+                A = json.loads(np_.read_text(encoding="utf-8"))["anh"]
+                for v in (A.values() if isinstance(A, dict) else A):
+                    for bx in v.get("box") or []:
+                        lop[bx["lop"]] = lop.get(bx["lop"], 0) + 1
+                        box += 1
+        luot = {}
+        for a in anh:
+            luot[a["video"]] = luot.get(a["video"], 0) + 1
+        r.update(so_anh=len(anh), so_box=box if b.get("nhan") else None, lop=dict(sorted(lop.items())), luot=dict(sorted(luot.items())))
+        out["loi"] += [f"bộ nhãn {b['id']}: {e}" for e in r["loi"]]
+        out["bo"].append(r)
+    if lv is None:
+        return out
+    gold = [(b, a) for b in bos if b.get("vai_tro") == "gold" for a in anh_theo_bo.get(b["id"], [])]
+    for bg, g in gold:
+        gr = lv.get(Path(g["path"]).stem)
+        if gr is None:
+            out["loi"].append(f"ảnh gold {g['ma']} không có trong kho LineVue")
+            continue
+        for b in bos:
+            if b.get("vai_tro") == "gold":
+                continue
+            for a in anh_theo_bo.get(b["id"], []):
+                ar = lv.get(Path(a["path"]).stem)
+                if ar is None or ar["linevue_cluster_id"] != gr["linevue_cluster_id"]:
+                    continue
+                loai = a["ma"] in (b.get("loai_khoi_train") or [])
+                st = f"loại khỏi train ({b.get('ly_do_loai', '')})" if loai else "RỦI RO — chưa loại"
+                out["ro"].append({"gold": g["ma"], "bo": b["id"], "anh": a["ma"], "cum": gr["linevue_cluster_id"],
+                                  "delta_khung": abs(ar["frame"] - gr["frame"]), "trang_thai": st})
+                if not loai and b.get("vai_tro") in ("train", "do_gio", "lo_stage1"):
+                    out["loi"].append(f"RÒ: {b['id']}/{a['ma']} cùng cụm khung {gr['linevue_cluster_id']} với gold {g['ma']} "
+                                      f"(Δ {abs(ar['frame'] - gr['frame'])} khung) — ghi `loai_khoi_train` (QĐ 114) hoặc bỏ khỏi bộ")
+    cum_gold = {}
+    for _, g in gold:
+        gr = lv.get(Path(g["path"]).stem)
+        if gr:
+            cum_gold.setdefault(gr["linevue_cluster_id"], []).append(g["ma"])
+    cum_mem = {}
+    for r_ in lv.values():
+        cum_mem.setdefault(r_["linevue_cluster_id"], []).append(r_["frame"])
+    out["cum_gold"] = [{"cum": c, "gold": gs, "so_anh_kho": len(cum_mem[c]), "khung": [min(cum_mem[c]), max(cum_mem[c])]}
+                       for c, gs in sorted(cum_gold.items())]
+    gan = []
+    for _, g in gold:
+        gr = lv.get(Path(g["path"]).stem)
+        best = None
+        for b in bos:
+            if b.get("vai_tro") == "gold":
+                continue
+            for a in anh_theo_bo.get(b["id"], []):
+                ar = lv.get(Path(a["path"]).stem)
+                if gr and ar and ar["run"] == gr["run"]:
+                    d = abs(ar["frame"] - gr["frame"])
+                    if best is None or d < best[2]:
+                        best = (b["id"], a["ma"], d)
+        gan.append({"gold": g["ma"], "luot": g["video"], "gan_nhat": f"{best[0]}/{best[1]}" if best else "—", "delta_khung": best[2] if best else None})
+    out["gan_nhat"] = gan
+    out["ro"].sort(key=lambda x: (x["gold"], x["anh"]))
+    return out
+
+
 def scan(root: Path = ROOT, deep: bool = False) -> dict:
     cfg = yaml.safe_load((root / "configs" / "data_sources.yaml").read_text(encoding="utf-8"))
     return {"datasets": [check_entry(root, e, deep) for e in cfg.get("datasets", [])],
             "models": [check_entry(root, e, deep) for e in cfg.get("models", [])],
-            "chua_nhap": cfg.get("chua_nhap", []), "deep": deep}
+            "chua_nhap": cfg.get("chua_nhap", []), "deep": deep, "bo_nhan": scan_bo_nhan(root, cfg)}
 
 
 def _gb(b):
@@ -98,11 +206,36 @@ def render(res: dict) -> str:
         L.append(f"| {r['ten']} | `{r['path']}` | {r['so_tep']} | {_gb(r['bytes'])} | {r['nhap']} | {_state(r)} | {r['ghi_chu']} |")
     L += ["", "## Chưa nhập", "| Nguồn | Lý do |", "|---|---|"]
     L += [f"| {c['ten']} | {c['ly_do']} |" for c in res["chua_nhap"]]
+    bn = res.get("bo_nhan") or {}
+    if bn.get("bo"):
+        L += ["", "## Bộ nhãn (ảnh LineVue ALN-DS-003 do Andy vẽ theo chuẩn Hydro — CA-028)",
+              "| Bộ | Vai trò | Ảnh | Box | Box theo lớp | Lượt quay (ảnh) | Loại khỏi train | Việc | Danh sách · nhãn | Trạng thái |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for b in bn["bo"]:
+            lop = " · ".join(f"{k} {v}" for k, v in (b.get("lop") or {}).items()) or "—"
+            luot = len(b.get("luot") or {})
+            L.append(f"| {b['ten']} | {b['vai_tro']} | {b.get('so_anh', '—')} | {b['so_box'] if b.get('so_box') is not None else 'chưa vẽ'} | {lop} "
+                     f"| {luot} | {', '.join(b['loai_khoi_train']) or '—'} | {b['viec']} | `{b['danh_sach']}` · `{b['nhan'] or '—'}` "
+                     f"| {'✅ khớp sha' if not b['loi'] else '❌ ' + ' · '.join(b['loi'])} |")
+        luots = sorted({v for b in bn["bo"] for v in (b.get("luot") or {})})
+        L += ["", "### Bộ nhãn theo lượt quay (số ảnh)", "| Lượt quay | " + " | ".join(b["ten"] for b in bn["bo"]) + " |",
+              "|---|" + "---|" * len(bn["bo"])]
+        for v in luots:
+            L.append(f"| {v} | " + " | ".join(str((b.get("luot") or {}).get(v, "")) for b in bn["bo"]) + " |")
+        L += ["", "## Kiểm rò theo cụm khung (QĐ 114 · FID-013 v1.2 §3.3b · gom cụm toàn kho, gap 30, gộp anomaly / good)",
+              "| Gold | Bộ | Ảnh cùng cụm | Cụm | Δ khung | Trạng thái |", "|---|---|---|---|---|---|"]
+        L += [f"| {r['gold']} | {r['bo']} | {r['anh']} | {r['cum']} | {r['delta_khung']} | {r['trang_thai']} |" for r in bn["ro"]] or ["| — | | 0 ảnh cùng cụm gold | | | |"]
+        if bn.get("gan_nhat"):
+            L += ["", "### Ảnh gold → ảnh bộ khác gần nhất cùng lượt quay", "| Gold | Lượt quay | Gần nhất | Δ khung |", "|---|---|---|---|"]
+            L += [f"| {g['gold']} | {g['luot']} | {g['gan_nhat']} | {g['delta_khung'] if g['delta_khung'] is not None else '—'} |" for g in bn["gan_nhat"]]
+        if bn.get("khong_dang_ky"):
+            L += ["", "**Tệp nhãn khoá chưa đăng ký:** " + " · ".join(f"`{x}`" for x in bn["khong_dang_ky"])]
     return "\n".join(L) + "\n"
 
 
 def issues(res: dict) -> list:
-    return [f"{r['id']}: {e}" for r in res["datasets"] + res["models"] for e in r["loi"]]
+    return [f"{r['id']}: {e}" for r in res["datasets"] + res["models"] for e in r["loi"]] + \
+           [f"bộ nhãn: {e}" for e in (res.get("bo_nhan") or {}).get("loi", [])]
 
 
 def body_without_stamp(text: str) -> str:

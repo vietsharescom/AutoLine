@@ -110,11 +110,17 @@ def _lay(rs, nhan, da, rng, gap):
     return None
 
 
-def kiem(e2, e3, kho_ids, ref_stems, reg, gap=manifest.GAP_FRAMES):
-    """Kiểm bằng code mọi luật; vi phạm → SystemExit. → dict tóm tắt."""
+def kiem(e2, e3, kho_ids, ref_stems, reg, gap=manifest.GAP_FRAMES, cum_toan_kho=None):
+    """Kiểm bằng code mọi luật; vi phạm → SystemExit. → dict tóm tắt.
+    `cum_toan_kho` = {stem: mã cụm} gom trên TOÀN kho (leak_guard.lv_clusters) — CA-027: cụm gom trên kho đã bớt ảnh gần pilot bị đứt chuỗi,
+    báo 'không cùng cụm' sai (E3-02 ↔ P19, E3-07 ↔ P17). Ảnh E2 / E3 cùng cụm toàn kho với ảnh pilot / Gold LVL → dừng."""
     tat = e2 + e3
     ids = [r["stem"] for r in tat]
     loi = []
+    if cum_toan_kho is not None:
+        cum_ref = {cum_toan_kho.get(s) for s in ref_stems} - {None}
+        loi += [f"{r['stem']} cùng cụm (toàn kho) {cum_toan_kho[r['stem']]} với ảnh pilot / Gold LVL"
+                for r in tat if cum_toan_kho.get(r["stem"]) in cum_ref]
     if len(set(ids)) != len(ids):
         loi.append("ảnh trùng")
     if {r["linevue_cluster_id"] for r in e2} & {r["linevue_cluster_id"] for r in e3}:
@@ -132,7 +138,7 @@ def kiem(e2, e3, kho_ids, ref_stems, reg, gap=manifest.GAP_FRAMES):
     if len({r["run"] for r in e3}) < VIDEO_E3_TOI_THIEU:
         loi.append(f"E3 < {VIDEO_E3_TOI_THIEU} video")
     doc = {"records": [{"image_id": r["stem"], "source_video": r["video"]} for r in tat], "_parent": None}
-    leak_guard.check_no_gold(doc, reg, "eval")                       # R20: không ảnh / dẫn xuất video gold
+    leak_guard.check_no_gold(doc, {**reg, "gold_images": None}, "eval")   # R20: không ảnh video gold (E3 chính là gold ảnh → bỏ khoá ảnh ở đây)
     leak_guard.check_quarantine(doc, reg, "eval_only")               # R18: không ảnh cách ly
     if loi:
         raise SystemExit("DỪNG: " + " · ".join(loi[:10]))
@@ -153,7 +159,8 @@ def main():
     ref = set(pilot) | set(gold)
     con, bi_loai = loai_gan(kho, ref)
     e2, e3 = chon(con)
-    tom = kiem(e2, e3, {r["stem"] for r in kho}, ref, reg)
+    cum = {s: r["linevue_cluster_id"] for s, r in leak_guard.lv_clusters(KHO / "manifest_sha256.json").items()}   # CA-027
+    tom = kiem(e2, e3, {r["stem"] for r in kho}, ref, reg, cum_toan_kho=cum)
     for r in e2 + e3:                                                # ảnh có thật + đúng sha manifest
         if leak_guard.sha256_file(KHO / r["path"]) != r["sha256"]:
             raise SystemExit(f"DỪNG: sha lệch {r['path']}")

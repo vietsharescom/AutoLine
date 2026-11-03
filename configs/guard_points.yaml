@@ -3,7 +3,12 @@
 schema_version: 1
 entries:
   vlm_call: {guards: [LG-1, LG-6], dot: C, points: []}   # chỗ nối đầu: experiments/ALN-EXP-015…/dai_cap.py (QĐ 53 / 55) — khai khi tệp có
-  train: {guards: [LG-2, LG-3, LG-7], dot: D, points: []}
+  train: {guards: [LG-2, LG-3, LG-7], dot: D, points: [],
+          # FID-013 v1.2 §3.3b (QĐ 115, ALN-163): duong train thu nghiem RF-DETR tren LineVue — preflight('train', images= / dataset_dir=) TRUOC dung tap / .train(
+          # tests/test_guard_wiring.py T5i quet experiments/**/*.py + scripts/*.py: ham co .train(…) / coco_dataset( ma khong goi preflight truoc -> do
+          diem_thu_nghiem: [ALN-EXP-021/a.py:buoc_du_lieu, ALN-EXP-021/a.py:buoc_train, ALN-EXP-022/h.py:train, ALN-EXP-025/lc.py:du_lieu,
+                            ALN-EXP-025/lc.py:train, ALN-EXP-026/dv.py:train],
+          ngoai_linevue: [{diem: "scripts/s1_stage0.py:train", ly_do: "chi train tren Hydro CableInspect-AD (runs/S1/dataset_v2), khong co anh LineVue; gold Hydro theo phep chia khoa FID-001"}]}
   pseudo_label: {guards: [LG-2], dot: D, points: []}
   score_eval: {guards: [LG-4], dot: D, points: []}
   score_gold: {guards: [LG-2, LG-5], dot: B, points: []}

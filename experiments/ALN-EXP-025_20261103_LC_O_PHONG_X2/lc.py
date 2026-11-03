@@ -44,6 +44,7 @@ def phong_box(bs):
 def du_lieu():
     from PIL import Image
     ds, ref, crops = A.nap()
+    A.G.preflight("train", images=[a["ma"] for a in ds], out_dir=RUNS)     # FID-013 v1.2 §3.3b (QĐ 115)
     tom_cu = json.loads((NEN / "du_lieu.json").read_text(encoding="utf-8"))
     fold_video = tom_cu["fold_video"]
     tdir = RUNS / "tiles"
@@ -118,6 +119,7 @@ def train():
             continue
         out.mkdir(parents=True, exist_ok=True)
         so_lop = len(json.loads((RUNS / "du_lieu.json").read_text(encoding="utf-8"))["fold"][str(f)]["classes"])
+        A.G.preflight("train", dataset_dir=RUNS / f"dataset_f{f}", out_dir=out)       # FID-013 v1.2 §3.3b (QĐ 115)
         torch.cuda.reset_peak_memory_stats()
         t0 = time.time()
         m = rfdetr.RFDETRSmall(pretrain_weights=str(ROOT / KHOI_TAO["khoi_tao"]), num_classes=so_lop)

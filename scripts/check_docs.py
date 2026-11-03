@@ -345,6 +345,26 @@ def check(root: Path = ROOT) -> list:
     errs += so_cai_issues(root)
     errs += [f"so cai thieu su kien chinh: {x} — ghi muc SC-… NGAY (AIMS §11d L1, CA-018)" for x in so_cai_thieu(root)]
     errs += cam_dung_vi_pham(root)
+    errs += stage0_gioi_han(root)
+    return errs
+
+
+# FID-013 v1.2 §3.3b-5 (QĐ 114 / 115, T5j): moi README EXP / bao cao RPT thuoc Stage 0 (dong `Stage: 0`) hoac EXP cham tren gold E3
+# (config.yaml `cham_tren: gold_e3`) phai co muc "Gioi han gold E3" chua `CUNG_VIDEO_KHAC_KHUNG` — E3 cung luot quay voi pilot, khac cum khung.
+STAGE0_RE = re.compile(r"^\**Stage:\**\s*0\b", re.M | re.I)
+CHAM_E3_RE = re.compile(r"^\s*cham_tren:\s*gold_e3\b", re.M)
+
+
+def stage0_gioi_han(root: Path = ROOT) -> list:
+    errs = []
+    for rd in sorted(list(root.glob("experiments/*/README.md")) + list(root.glob("docs/records/reports/*/README.md"))):
+        body = _txt(rd)
+        cfg = rd.parent / "config.yaml"
+        if not (STAGE0_RE.search(body) or (cfg.exists() and CHAM_E3_RE.search(_txt(cfg)))):
+            continue
+        if "Giới hạn gold E3" not in body or "CUNG_VIDEO_KHAC_KHUNG" not in body:
+            errs.append(f"{rd.relative_to(root).as_posix()}: bao cao Stage 0 / cham gold E3 thieu muc 'Giới hạn gold E3' + CUNG_VIDEO_KHAC_KHUNG "
+                        "(FID-013 v1.2 §3.3b-5, QĐ 115)")
     return errs
 
 

@@ -51,6 +51,7 @@ def train():
             continue
         out.mkdir(parents=True, exist_ok=True)
         kw = {"num_classes": len(du["fold"][str(f)]["T1"]["classes"])} if nh == "hydro1" else {}
+        A.G.preflight("train", dataset_dir=NEN / f"dataset_T1_f{f}", out_dir=out)      # FID-013 v1.2 §3.3b (QĐ 115) — chỉ thêm guard (câu 9)
         torch.cuda.reset_peak_memory_stats()
         t0 = time.time()
         m = rfdetr.RFDETRSmall(pretrain_weights=str(ROOT / NHANH[nh]), **kw)
@@ -70,6 +71,8 @@ def du_doan(nh, s, f):
     p = RUNS / "preds" / f"{nh}_s{s}_f{f}_last.json"
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
+    if not (RUNS / "models" / f"{nh}_s{s}_f{f}" / "train_info.json").exists():
+        return None                        # QĐ 116: dừng ở 30 / 36 lượt (ổ D đầy) — lượt chưa train bỏ qua, ghi vào `thieu`
     from PIL import Image
     import rfdetr
     ds, _, _ = A.nap()
@@ -98,13 +101,17 @@ def cham():
     c3 = dict(E1.CFG["cham"], iou=0.3, fp_nho_px=10, phu_ti_le=0.5)
     c5 = dict(E1.CFG["cham"], iou=0.5, fp_nho_px=10, phu_ti_le=0.5)
     sach = {a["ma"] for a in ds if not ref[a["ma"]]["box"]}
-    kq = {}
+    kq, thieu = {}, []
     for nh in NHANH:
         kq[nh] = {}
         for s in SEEDS:
             raw = {}
             for f in FOLDS:
-                raw.update(du_doan(nh, s, f))
+                x = du_doan(nh, s, f)
+                if x is None:
+                    thieu.append(f"{nh}_s{s}_f{f}")
+                    continue
+                raw.update(x)
             ds_k = [a for a in ds if a["ma"] in raw]
             pr_box = {m: H.lay_nhap(raw[m], 0.3, 0.5, 10) for m in raw}
             pr = {m: [(f"p{n:03d}", b) for n, b in enumerate(v)] for m, v in pr_box.items()}
@@ -124,7 +131,8 @@ def cham():
     d = [kq["hydro1"][str(s)]["R03"] - kq["hydro7"][str(s)]["R03"] for s in SEEDS]
     q2 = ("Hydro 1 lớp HƠN" if sum(d) / 3 >= 0.05 and all(x > 0 for x in d) else
           "Hydro 7 lớp HƠN" if sum(d) / 3 <= -0.05 and all(x < 0 for x in d) else "NGANG")
-    out = {"loai": "khám phá (QĐ 102 / 113) — 25 ảnh / 82 vết / 5 ảnh sạch, 5 fold theo video, 3 seed", "ket_qua": kq,
+    out = {"loai": "khám phá (QĐ 102 / 113) — 25 ảnh / 82 vết / 5 ảnh sạch, 5 fold theo video, 3 seed; QĐ 116: dừng 30 / 36 lượt "
+                   "(seed 2 chỉ fold 1–3 → ảnh kiểm theo seed ở `anh`)", "thieu": thieu, "ket_qua": kq,
            "muc_ghi_truoc": {"Q1": "VỮNG" if vung else "KHÔNG VỮNG", "Q2": q2, "R03_tb": tb, "hydro1_tru_hydro7_theo_seed": d}}
     for pth in (RUNS / "ket_qua.json", HERE / "ket_qua.json"):
         H._w(pth, out)

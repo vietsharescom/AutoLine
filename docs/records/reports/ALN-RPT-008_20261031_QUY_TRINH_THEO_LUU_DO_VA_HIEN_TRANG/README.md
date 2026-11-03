@@ -90,6 +90,13 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 19 (2026-11-03)
+| Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
+|---|---|---|---|---|
+| ALN-163 | Khoá gold E3 theo toàn cụm khung ở mọi pipeline (guard trước mọi train, canary 20 ảnh E3 thật, giới hạn `CUNG_VIDEO_KHAC_KHUNG`, hồi tố EXP-021 … 026) | **QĐ 114 / 115** · Andy #916–#927 | [FID-013 v1.2](../../../features/ALN-FID-013_20261030_BO_CHAN_RO.md) §3.3b · [RPT-018](../ALN-RPT-018_20261103_NGHIEM_THU_KHOA_GOLD_E3/README.md) | Done |
+| CA-027 | E3-02 / E3-07 cùng cụm khung với pilot P19 / P17 (chọn E3 gom cụm trên kho đã bớt) → P17 / P19 loại khỏi train | Andy #920 "khoá theo cụm frame … kiểm luôn 20 ảnh E3 thật" | PROJECT_STATUS CA · sổ cái SC-37 | MỞ |
+| CA-028 | Bảng dataset không có bộ nhãn mới → thêm `bo_nhan` + mục "Kiểm rò theo cụm khung" + `--check` bắt biến động bộ nhãn | Andy #923 "hệ thống iso không work?" | [data/DATASET_TABLE.md](../../../../data/DATASET_TABLE.md) · sổ cái SC-38 / 39 | Đã sửa, chờ Andy đóng |
+
 ### 6.0 Việc phát sinh — phiên 17 (2026-11-03)
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|

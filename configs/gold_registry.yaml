@@ -13,3 +13,34 @@ banned_label_sources:
 # Model da kiem: nhiem bat ke artifact khai gi (RPT-007 §3e).
 contaminated_models:
 - {model_id: baseline_a_exp056, video: new_inspection_09, nguon: 'LVL-EXP-056, RPT-007 §3e R23'}
+# Gold LineVue E3 (ALN-FID-013 v1.2 §3.3b, QĐ 114 / 115): khoa TOAN CUM khung chua anh gold (gom toan kho, gap 30, gop anomaly / good).
+# Guard tu kiem sha danh sach + khop tung anh, tu gom cum tu kho — khong tin truong `cum` da ghi (CA-027). Nhan E3: runs/ALN-135/cvat/e3_khoa_20261103.json sha 86e6344f…
+gold_images:
+  danh_sach: runs/ALN-135/e2_e3_danh_sach.json
+  danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784
+  khoa_ds: e3
+  nhan: runs/ALN-135/cvat/e3_khoa_20261103.json
+  nhan_sha256: 86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d
+  kho: data/raw/linevue/manifest_sha256.json
+  gap_khung: 30
+  anh:
+  - {ma: E3-01, path: anomaly/val_anomaly_new_inspection_04_unspecified_f00064368_000675.jpg, sha256: 13372dea1592c881538ecdf1b0bbf22835571c673d99c33725f82cdb34bb4e5b, run: inspection_04, frame: 64368}
+  - {ma: E3-02, path: anomaly/val_anomaly_new_inspection_05_unspecified_f00096450_000972.jpg, sha256: f7a6451f4497a01762418b7aed58f61def2f9cbe31a18256c4b0ba8893893247, run: inspection_05, frame: 96450}
+  - {ma: E3-03, path: anomaly/val_anomaly_new_inspection_19_unspecified_f00006621_001198.jpg, sha256: b993e883e95b284446aef625f338a0ba22b39674b265dd05649415072153cb8b, run: inspection_19, frame: 6621}
+  - {ma: E3-04, path: anomaly/val_anomaly_new_inspection_20_unspecified_f00035997_001133.jpg, sha256: c06da3e4d90acbfda39343b3bb9864cb1c3fadcb0146289e002f91179d0fd51b, run: inspection_20, frame: 35997}
+  - {ma: E3-05, path: anomaly/val_anomaly_new_inspection_22_unspecified_f00010302_000351.jpg, sha256: d7bcc146b474c086ffdb70dbd70fe947ab8a188c7dfe562fb3ebb9da65d16027, run: inspection_22, frame: 10302}
+  - {ma: E3-06, path: anomaly/val_anomaly_new_inspection_40_unspecified_f00072494_000388.jpg, sha256: 6302836c0da8b82a7d411c850e629f0c264db851933fb2eadd9edd63e378326d, run: inspection_40, frame: 72494}
+  - {ma: E3-07, path: anomaly/val_anomaly_new_inspection_47_unspecified_f00030347_000658.jpg, sha256: 13d8b668969825057741402465d7eada70b10ce96c98092a54d10366097598df, run: inspection_47, frame: 30347}
+  - {ma: E3-08, path: anomaly/val_anomaly_new_inspection_49_unspecified_f00011014_000645.jpg, sha256: fe253bf627a47c904c5edc7c31e2222cecb41c90b4b1853b7807b3aa32cc2302, run: inspection_49, frame: 11014}
+  - {ma: E3-09, path: good/val_normal_new_inspection_04_unspecified_f00007236_000381.jpg, sha256: 3582f3e1c4391e123576cc7f23994933027e53ee9971b45c8bf7b1d499afbbcf, run: inspection_04, frame: 7236}
+  - {ma: E3-10, path: good/val_normal_new_inspection_05_unspecified_f00082912_000911.jpg, sha256: 52544129f640c5eb0b5d092cd6e84868ee3d04098736f746c4535f03d6072bf6, run: inspection_05, frame: 82912}
+  - {ma: E3-11, path: good/val_normal_new_inspection_15_unspecified_f00004564_000461.jpg, sha256: b34fcc0cac64b76035acad0bd48ea447193ae8bf86ad15b284308842b2b298db, run: inspection_15, frame: 4564}
+  - {ma: E3-12, path: good/val_normal_new_inspection_15_unspecified_f00004738_000154.jpg, sha256: 8e99e90fea640d39a3ef7c455506d1ba3bf88fb2cc786a8b019e12148c6536bb, run: inspection_15, frame: 4738}
+  - {ma: E3-13, path: good/val_normal_new_inspection_29_unspecified_f00001650_000503.jpg, sha256: 8f3534d3d83a648f5b86f9f1f0d9ace7080e9b8f5b71fbb976dcbcd9cd7c6276, run: inspection_29, frame: 1650}
+  - {ma: E3-14, path: good/val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00019800_000936.jpg, sha256: 00564475a60a77947b91485fadc56a61b5a64c399322812f0573073fe67df6e4, run: old_video_1_20240617, frame: 19800}
+  - {ma: E3-15, path: good/val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00040320_000088.jpg, sha256: 8c8ef777e751ccd34dc13e2f14f23b8b8d30b6dbae80929c8d5c94d454cd6a0a, run: old_video_1_20240617, frame: 40320}
+  - {ma: E3-16, path: good/val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00019920_000710.jpg, sha256: 4cae79167097d5f0a49af0f3a3a3cacfe3f25f49d9e0163b7bc4532ba491fe95, run: old_video_2_20240617, frame: 19920}
+  - {ma: E3-17, path: good/val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00013980_000145.jpg, sha256: 4f38a020d500a815fb798e8a07c8ed47921d0b51f9001843fc7b31ae6b089bb7, run: old_video_3_20240617, frame: 13980}
+  - {ma: E3-18, path: good/val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00022560_000282.jpg, sha256: 2817401dd6e7c6eb087e99785a55d8c3bacd140dc02f8ef98fcce2cc5137f444, run: old_video_3_20240617, frame: 22560}
+  - {ma: E3-19, path: good/val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00003660_000961.jpg, sha256: d820ecb2c719372599e3f38f7bb2b60182b0e7a980033b3724df898d9e2ea9d4, run: old_video_4_20240617, frame: 3660}
+  - {ma: E3-20, path: good/val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00011220_000872.jpg, sha256: a3e50909d99a035c2df212b3db3b7463383edcfab97c95e8eefe3ae91b83ff77, run: old_video_4_20240617, frame: 11220}

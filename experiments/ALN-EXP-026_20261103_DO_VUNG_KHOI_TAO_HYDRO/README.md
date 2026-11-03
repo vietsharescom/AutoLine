@@ -29,6 +29,7 @@ EXP-022: khởi tạo Hydro tăng R @ 0,3 từ 0,35 lên 0,54 (7 lớp) / 0,56 (
 ## 3. Cách chạy
 `dv.py` (viết sau khi duyệt; dùng lại `a.py` EXP-021 để dựng dataset fold 4–5 nếu chưa có, `h.py` EXP-022 để train / dự đoán / lấy nháp) → `--buoc train` (36 lượt, chạy tiếp được) → `--buoc cham` → `ket_qua.json` + hình `figs/dv_seed.png` (R theo seed × nhánh). 0 USD · ~3,5–4 giờ GPU.
 
+**Dừng ở 30 / 36 lượt — QĐ 116 (Andy #944 "a", 2026-11-03):** ổ D đầy (0 GB) → train dừng (`coco_s2_f4` dở); chạy tiếp bị guard R20 chặn (dataset EXP-021 có ô P17 / P19 — QĐ 114 / 115, [ALN-RPT-018](../../docs/records/reports/ALN-RPT-018_20261103_NGHIEM_THU_KHOA_GOLD_E3/README.md) §4). Có: 3 nhánh × seed 0 – 1 × fold 1–5 (25 ảnh / 82 vết) + seed 2 × fold 1–3 (15 ảnh / 43 vết). `dv.py --buoc cham` bỏ qua 6 lượt chưa train, ghi `thieu`; so giữa nhánh vẫn cùng ảnh / cùng seed. Kết luận sát ngưỡng 0,05 → **CHƯA RÕ**, không ép.
 ## 4. Kết quả
 (điền sau khi chạy)
 

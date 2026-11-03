@@ -47,6 +47,7 @@ def train(nh):
             print("đã có", out)
             continue
         out.mkdir(parents=True, exist_ok=True)
+        A.G.preflight("train", dataset_dir=NEN / f"dataset_T1_f{f}", out_dir=out)      # FID-013 v1.2 §3.3b (QĐ 115)
         torch.cuda.reset_peak_memory_stats()
         t0 = time.time()
         # checkpoint ít lớp hơn dữ liệu (hydro1: 1 lớp < 4 lớp pilot) → khai num_classes để RF-DETR tạo đầu lớp mới (backbone / decoder

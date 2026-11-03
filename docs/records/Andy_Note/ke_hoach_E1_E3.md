@@ -2,6 +2,8 @@
 
 > **PHỤ LỤC CHI TIẾT — KẾ HOẠCH CHÍNH Ở [pipeline.html](Main%20reports/pipeline.html)** (sinh từ `configs/pipeline_map.yaml` + `configs/backlog.yaml`, Andy #695).
 >
+> **⚠️ THỐNG NHẤT phiên 19 (2026-11-03, Andy #932, theo QĐ 112) — đọc trước bảng bên dưới:** "E3" ở tệp này (sửa nháp ~20 ảnh bấm giờ) **không còn là 20 ảnh E3 đã khoá**. 20 ảnh E3 (`runs/ALN-135/e2_e3_danh_sach.json` sha `8489faa9…`) = **GOLD E3** (Andy vẽ mù phiên 18, chấm độ đúng, không bao giờ train, không bấm giờ). Phần đo giờ = **bước 2b** của [kế hoạch thử nghiệm §00e](ke_hoach_thu_nghiem_sau_LVL.md): **E2** 10 ảnh vẽ tay bấm giờ → T_manual (ALN-031) + **lô sửa nháp ~20 ảnh MỚI** bấm giờ → T_assisted (ALN-071) → cổng F26; chỉ chạy khi bước 2a (ALN-156) cho các nguồn gần ngang; mỗi bước cần README Andy duyệt (QĐ 109). Thiết kế đo (bootstrap theo lượt quay, D9 sau E2, xen kẽ / đảo thứ tự) ở §1.2 / §1.4 vẫn dùng cho bước 2b.
+>
 > **Mã việc:**
 > - ALN-134 — Andy quyết D1–D12 (**xong — QĐ 91**)
 > - ALN-136 — chuẩn hoá hồ sơ (D12, không chặn thí nghiệm)

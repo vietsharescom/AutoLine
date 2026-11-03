@@ -1,5 +1,5 @@
 # ALN-DS-003 — LineVue: ảnh khách đích (chỉ ảnh, không nhãn v1.5)
-ID: ALN-DS-003 | Version: v0.1 | Status: DRAFT | Date: 2026-10-29
+ID: ALN-DS-003 | Version: v0.2 | Status: DRAFT | Date: 2026-11-03
 Đường dẫn: `data/raw/linevue/` (ngoài git) — `anomaly/` + `good/` giữ tên gốc + `manifest_sha256.json`
 Dự án: AutoLine (project_id: autoline) | Thẻ gốc LVL: `LVL-DS-002@lvl-v1.5-final` (bản chép: [ALN-REF-004/the_ds_lvl/LVL-DS-002_20261017_LINEVUE.md](../references/ALN-REF-004/the_ds_lvl/LVL-DS-002_20261017_LINEVUE.md))
 
@@ -15,7 +15,17 @@ Dự án: AutoLine (project_id: autoline) | Thẻ gốc LVL: `LVL-DS-002@lvl-v1.
 | Nguồn nhập (đường dẫn chỉ đọc + sha256 khớp?) | robocopy → so **sha256 từng tệp nguồn = đích: 2.241 / 2.241, 0 thiếu, 0 thừa** · so **manifest đóng băng LVL** (`manifest_dong_bang_lvl_20261028.json`): 2.241 / 2.241 khớp sha256 (V0) |
 | Ghi chú chất lượng | **tên thư mục `good` / `anomaly` không phải đáp án** (SRS-DATA-014; LVL: 90 % ảnh `good` đã vẽ có vết) · 75 % cặp khung liền kề gần trùng (RPT-037 §7.1) → N1 · 3 cỡ dây D1 / D2 / D3 (QĐ 162) · sợi 72–78 px (≈ 2 × Hydro) |
 
+## Bộ nhãn trên ảnh này (AutoLine, Andy vẽ theo chuẩn Hydro — v0.2, CA-028)
+Ảnh trong `data/raw/linevue/` vẫn **không có nhãn**; nhãn nằm riêng ở `runs/`, đăng ký `configs/data_sources.yaml` → `bo_nhan` (sha khoá), bảng tự sinh ở [data/DATASET_TABLE.md](../../../data/DATASET_TABLE.md) mục "Bộ nhãn" + `DATASET_TABLE.xlsx` sheet `9_LineVue_bo_nhan`. Không có lớp mold (chuẩn Hydro 7 lớp; mold chỉ có trong nhãn v1.5 LVL — khoá, QĐ 92).
+| Bộ | Vai trò | Ảnh / lượt quay | Box (V0 2026-11-03) |
+|---|---|---|---|
+| Pilot T11 (ALN-044) | train RF-DETR (EXP-021 … 026) — **loại P17 / P19** (cùng cụm gold, QĐ 114) | 25 / 15 | 82: crushed 33 · long scratch 39 · deposit 9 · welded 1 |
+| E2 (ALN-135 / 031) | đo giờ vẽ tay (giờ tự báo 20 phút / 10 ảnh, V3 — không có `bam_gio`) | 10 / 10 | 27: crushed 21 · long scratch 5 · deposit 1 · 21 bat_dinh · 2 ảnh không lỗi — khoá `e2_khoa_20261103.json` sha `ba058dad…` |
+| Gold E3 (ALN-135) | **gold — không bao giờ train**; cùng lượt quay với pilot (`CUNG_VIDEO_KHAC_KHUNG`) | 20 / 14 | 60: crushed 26 · long scratch 24 · deposit 7 · welded 3 |
+Kiểm rò theo cụm khung (gom toàn kho, gap 30, gộp anomaly / good): 20 cụm gold / 97 ảnh kho; ảnh bộ khác trong cụm gold = P19 (E3-02, Δ 45) · P17 (E3-07, Δ 84) → loại khỏi train. `python scripts/data_table.py --check` báo biến động khi có ảnh mới cùng cụm gold chưa loại, sha nhãn đổi, hoặc tệp nhãn khoá chưa đăng ký.
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
 | v0.1 | 2026-10-29 | Tạo — chép 2.241 ảnh vào `data/raw/linevue/` + manifest sha256 (Andy tin #14 / #15) |
+| v0.2 | 2026-11-03 | Mục bộ nhãn (pilot T11 · E2 · gold E3) + kiểm rò theo cụm (CA-028, QĐ 114) |

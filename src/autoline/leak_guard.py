@@ -59,7 +59,166 @@ def load_registry(path=REGISTRY):
             "released": {(x["video"], x["muc_dich"]) for x in reg.get("releases") or []},
             "banned_labels": set(reg["banned_label_sources"]),
             "contaminated": {x["model_id"] for x in reg["contaminated_models"]},
+            "gold_images": reg.get("gold_images"),
             "sha256": sha256_file(path)}
+
+
+# ---------------------------------------------------------------- LG-2b: khoa gold theo TOAN cum khung (FID-013 v1.2 §3.3b, QĐ 114 / 115)
+_LV_CACHE = {}
+_RUN_NEW = re.compile(r"new_inspection_(\d+)")
+_RUN_OLD = re.compile(r"old_old_video_(\d+)_.*?_win_(\d{8})")
+
+
+def _abs(p):
+    p = Path(p)
+    return p if p.is_absolute() else ROOT / p
+
+
+def lv_clusters(kho_manifest):
+    """Toan kho LineVue -> {stem: dong (run, frame, linevue_cluster_id, sha256)}; gom cum gap 30 khung, GOP anomaly / good cung luot quay.
+    Ham DUY NHAT gom cum cho khoa gold — scripts/data_table.py dung lai (mot luat, khong hai)."""
+    from . import manifest as M
+    p = Path(kho_manifest)
+    key = (str(p.resolve()), p.stat().st_mtime_ns)
+    if key not in _LV_CACHE:
+        rows = []
+        for t in json.loads(p.read_text(encoding="utf-8"))["tep"]:
+            stem = Path(t["path"]).stem
+            q = M.parse_name(stem)
+            if q["source"] in ("unparsed", "old_defect_folder") or q["frame"] is None:
+                continue
+            rows.append({"stem": stem, "image_id": stem, "run": q["run"], "frame": q["frame"], "label": "anomaly",
+                         "source": q["source"], "sha256": t["sha256"]})
+        M.assign_linevue_clusters(rows, M.GAP_FRAMES)
+        _LV_CACHE[key] = {r["stem"]: r for r in rows}
+    return _LV_CACHE[key]
+
+
+def _run_of(stem, video=None):
+    """Luot quay cua anh (cung ten voi manifest.parse_name: inspection_NN / old_video_N_YYYYMMDD) tu ten tep, roi tu truong video."""
+    for s in (stem or "", video or ""):
+        m = _RUN_NEW.search(s)
+        if m:
+            return f"inspection_{m.group(1)}"
+        m = _RUN_OLD.search(s)
+        if m:
+            return f"old_video_{m.group(1)}_{m.group(2)}"
+    return None
+
+
+def gold_lock(reg):
+    """Doc khoi `gold_images` cua so gold: kiem sha danh sach khoa + khop tung anh, gom cum toan kho -> vung khoa theo luot quay
+    [mep cum − gap, mep cum + gap]. Khong co khoi -> None (so cu khong doi hanh vi). Thieu / lech bang chung -> INCONCLUSIVE."""
+    gi = reg.get("gold_images")
+    if not gi:
+        return None
+    if "_lock" in reg:
+        return reg["_lock"]
+    dsp, kho = _abs(gi["danh_sach"]), _abs(gi["kho"])
+    if not dsp.is_file() or sha256_file(dsp) != gi["danh_sach_sha256"]:
+        raise LeakGuardInconclusive("EVID", f"danh sach gold thieu / sai sha: {gi['danh_sach']}")
+    ds = {x["ma"]: x for x in json.loads(dsp.read_text(encoding="utf-8"))[gi.get("khoa_ds", "anh")]}
+    anh = gi["anh"]
+    if {a["ma"] for a in anh} != set(ds) or any(ds[a["ma"]]["sha256"] != a["sha256"] or Path(ds[a["ma"]]["path"]).stem != Path(a["path"]).stem
+                                                for a in anh):
+        raise LeakGuardInconclusive("EVID", "gold_images trong so gold lech danh sach khoa")
+    if not kho.is_file():
+        raise LeakGuardInconclusive("EVID", f"khong co kho LineVue de gom cum: {gi['kho']}")
+    lv, gap = lv_clusters(kho), gi.get("gap_khung", 30)
+    cum = {}
+    for a in anh:
+        r = lv.get(Path(a["path"]).stem)
+        if r is None:
+            raise LeakGuardInconclusive("EVID", f"anh gold {a['ma']} khong co trong kho")
+        cum.setdefault(r["linevue_cluster_id"], []).append(a["ma"])
+    mem = {}
+    for r in lv.values():
+        if r["linevue_cluster_id"] in cum:
+            mem.setdefault(r["linevue_cluster_id"], []).append(r)
+    spans, info = {}, []
+    for c, rs in sorted(mem.items()):
+        lo, hi = min(r["frame"] for r in rs), max(r["frame"] for r in rs)
+        spans.setdefault(rs[0]["run"], []).append((lo - gap, hi + gap, c))
+        info.append({"cum": c, "gold": cum[c], "so_anh_kho": len(rs), "khung": [lo, hi], "run": rs[0]["run"]})
+    reg["_lock"] = {"anh": anh, "sha": {a["sha256"] for a in anh}, "stems": {Path(a["path"]).stem for a in anh}, "cum": cum,
+                    "cum_info": info, "spans": spans, "gap": gap, "danh_sach_sha256": gi["danh_sach_sha256"]}
+    return reg["_lock"]
+
+
+def gold_hit(lock, stem, sha=None, video=None, code="R20", sha2=None):
+    """-> ly do (anh / sha gold, thuoc cum khoa, sat mep cum) hoac None. Cung luot quay gold ma khong doc duoc so khung -> INCONCLUSIVE."""
+    if not lock:
+        return None
+    if (sha and sha in lock["sha"]) or (sha2 and sha2 in lock["sha"]):
+        return "trung sha anh gold"
+    if stem in lock["stems"]:
+        return "anh gold"
+    from . import manifest as M
+    q = M.parse_name(stem or "")
+    run = q["run"] or _run_of(stem, video)
+    if run not in lock["spans"]:
+        return None
+    if q["frame"] is None:
+        raise LeakGuardInconclusive(code, f"cung luot quay voi anh gold ({run}) ma khong co so khung: {stem}")
+    for lo, hi, c in lock["spans"][run]:
+        if lo <= q["frame"] <= hi:
+            return f"cum khoa {c}"
+    return None
+
+
+def lineage_bo_nhan(sources=None):
+    """Ma anh -> {path, sha256, video} tu danh sach cac bo nhan DA DANG KY (configs/data_sources.yaml `bo_nhan`, kiem sha) — guard tu doc."""
+    cfg = yaml.safe_load(_abs(sources or "configs/data_sources.yaml").read_text(encoding="utf-8"))
+    out = {}
+    for b in cfg.get("bo_nhan") or []:
+        p = _abs(b["danh_sach"])
+        if not p.is_file() or (b.get("danh_sach_sha256") and sha256_file(p) != b["danh_sach_sha256"]):
+            raise LeakGuardInconclusive("EVID", f"danh sach bo nhan thieu / sai sha: {b['danh_sach']}")
+        for a in json.loads(p.read_text(encoding="utf-8"))[b.get("khoa_ds", "anh")]:
+            if out.get(a["ma"], a)["sha256"] != a["sha256"]:
+                raise LeakGuardInconclusive("EVID", f"ma anh {a['ma']} trung o 2 bo nhan voi anh khac nhau")
+            out[a["ma"]] = a
+    return out
+
+
+def check_train_images(mas, reg, lineage=None):
+    """Truoc khi DUNG tap train: danh sach ma anh goc (bo nhan da dang ky) -> R20 neu co anh gold / cum khoa; ma khong ro -> INCONCLUSIVE."""
+    from . import manifest as M
+    lin, lock, bad = lineage if lineage is not None else lineage_bo_nhan(), gold_lock(reg), []
+    for ma in mas:
+        src = lin.get(ma)
+        if src is None:
+            raise LeakGuardInconclusive("R20", f"anh khong co trong bo nhan da dang ky: {ma}")
+        stem = Path(src["path"]).stem
+        if M.source_video(stem) in reg["gold"] or gold_hit(lock, stem, src.get("sha256"), src.get("video")):
+            bad.append(ma)
+    if bad:
+        raise LeakGuardError("R20", "anh gold / cum khung khoa trong danh sach train", bad)
+    return len(mas)
+
+
+def check_train_dir(dataset_dir, reg, lineage=None):
+    """Duong train that (RF-DETR): thu muc COCO o anh ten `MA__…`. Do tung o ve anh goc qua bang dong doi (mac dinh: bo nhan da dang ky);
+    o thuoc video gold / anh gold / cum khoa -> R20; o khong ro anh goc -> INCONCLUSIVE. Kiem ca valid (valid dung de chon checkpoint)."""
+    d, files = Path(dataset_dir), []
+    for sp in ("train", "valid", "test"):
+        f = d / sp / "_annotations.coco.json"
+        if f.is_file():
+            files += [(sp, i["file_name"]) for i in json.loads(f.read_text(encoding="utf-8"))["images"]]
+    if not files:
+        raise LeakGuardInconclusive("EVID", f"thu muc train khong co _annotations.coco.json: {d}")
+    from . import manifest as M
+    lin, lock, bad = lineage if lineage is not None else lineage_bo_nhan(), gold_lock(reg), []
+    for sp, fn in files:
+        src = lin.get(Path(fn).name.split("__")[0])
+        if src is None:
+            raise LeakGuardInconclusive("R20", f"o khong ro anh goc: {sp}/{fn}")
+        stem = Path(src["path"]).stem
+        if M.source_video(stem) in reg["gold"] or gold_hit(lock, stem, src.get("sha256"), src.get("video")):
+            bad.append(f"{sp}/{fn}")
+    if bad:
+        raise LeakGuardError("R20", f"o tu anh gold / cum khung khoa trong thu muc train {d.name}", bad)
+    return len(files)
 
 
 def write_manifest(path, kind, records, parent=None):
@@ -124,9 +283,12 @@ def source_videos(doc, code="R20"):
 
 # ---------------------------------------------------------------- LG-2 + LG-3: manifest
 def check_no_gold(doc, reg, entry):
-    idx, bad = _index(doc), []
+    idx, bad, lock = _index(doc), [], gold_lock(reg)
+    code = "R31" if entry == "pseudo_label" else "R20"
     for r in doc["records"]:
-        if _root(r, idx, "R20")["source_video"] in reg["gold"]:
+        root = _root(r, idx, "R20")
+        if root["source_video"] in reg["gold"] or gold_hit(lock, root.get("stem") or root["image_id"], root.get("source_file_sha256"),
+                                                           root["source_video"], code, root.get("canonical_pixel_sha256")):
             bad.append(r)
     if not bad:
         return len(doc["records"])
@@ -404,6 +566,9 @@ def check_anchors(anchors, inventory, reg, split=None, eval_fold=None):
             raise LeakGuardError("R40", f"anchor danh cho nguoi, khong dung cho VLM: {a['anchor_id']}")
         if root["source_video"] in reg["gold"]:
             raise LeakGuardError("R30", f"anchor tu video gold: {a['anchor_id']}")
+        if gold_hit(gold_lock(reg), root.get("stem") or root["image_id"], root.get("source_file_sha256"), root["source_video"], "R30",
+                    root.get("canonical_pixel_sha256")):
+            raise LeakGuardError("R30", f"anchor tu anh gold / cum khung khoa: {a['anchor_id']}")
         if root["source_video"] in reg["quarantined"] and (root["source_video"], "anchor") not in reg["released"]:
             raise LeakGuardError("R18", f"anchor tu anh cach ly: {a['anchor_id']}")
         if sp is not None and root["source_video"] in sp["videos"]:
@@ -435,8 +600,10 @@ def _report(out_dir, entry, status, checked, violations, code, manifest_sha, con
 
 
 def preflight(entry, *, manifest=None, model=None, inventory=None, request=None, snapshot=None, usage_log=None, action=None,
-              config_sha=None, selection=None, eval_fold=None, results=None, anchors=None, split=None, out_dir=None, registry=REGISTRY):
-    """Cua kiem duy nhat. Nhan DUONG DAN toi bang chung, khong nhan danh sach tu khai. Khong dat → nem loi + van ghi report."""
+              config_sha=None, selection=None, eval_fold=None, results=None, anchors=None, split=None, out_dir=None, registry=REGISTRY,
+              dataset_dir=None, lineage=None, images=None):
+    """Cua kiem duy nhat. Nhan DUONG DAN toi bang chung, khong nhan danh sach tu khai. Khong dat → nem loi + van ghi report.
+    `dataset_dir` (train): thu muc COCO o anh that cua RF-DETR — dong doi tra tu bo nhan da dang ky (`lineage` chi dung cho test)."""
     if entry not in ENTRIES:
         raise LeakGuardInconclusive("EVID", f"diem vao la: {entry}")
     reg = load_registry(registry)
@@ -445,9 +612,19 @@ def preflight(entry, *, manifest=None, model=None, inventory=None, request=None,
         if manifest is not None:
             doc = load_manifest(manifest)
             sha, checked = doc["_sha256"], len(doc["records"])
-        elif entry in ("train", "pseudo_label", "import_data", "gold_task"):
+        elif entry in ("train", "pseudo_label", "import_data", "gold_task") and not (entry == "train" and (dataset_dir is not None or images is not None)):
             raise LeakGuardInconclusive("EVID", f"{entry}: thieu manifest")
-        if entry in ("train", "pseudo_label"):
+        if entry == "train" and images is not None:
+            checked += check_train_images(images, reg, lineage)
+            extra["so_anh_goc"] = len(images)
+        if entry == "train" and dataset_dir is not None:
+            checked += check_train_dir(dataset_dir, reg, lineage)
+            extra["dataset_dir"] = str(dataset_dir)
+        if entry == "train" and (images is not None or dataset_dir is not None):
+            lock = gold_lock(reg)
+            if lock:
+                extra["gold_lock"] = {"danh_sach_sha256": lock["danh_sach_sha256"], "so_cum": len(lock["cum"]), "gap_khung": lock["gap"]}
+        if entry in ("train", "pseudo_label") and doc is not None:
             check_labels(doc, reg)
             check_no_gold(doc, reg, entry)
             check_quarantine(doc, reg, entry)

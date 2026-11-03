@@ -3,6 +3,7 @@
 
   python scripts/cvat_e3.py tao     # tạo project `ALN-E3 gold …` (7 lớp + `bat_dinh` + thẻ `ca_anh`, như T11) + task 20 ảnh E3, thứ tự E3-01…E3-20
   python scripts/cvat_e3.py kiem    # đọc annotation → runs/ALN-135/cvat/e3.json + báo ảnh / box còn thiếu
+  python scripts/cvat_e3.py tao --tap e2 / kiem --tap e2   # E2: 10 ảnh vẽ tay bấm giờ → T_manual (bước 2b, Andy phiên 19 #933) → runs/ALN-135/cvat/e2.json
 
 Ảnh: runs/ALN-135/e2_e3_danh_sach.json (khoá sha 8489faa9…, seed 20261103) — kiểm sha danh sách + sha từng ảnh trước khi tạo.
 Nhãn / cờ / đọc annotation dùng lại cvat_t11 (cvat_labels_t11, doc_task, _hinh). Không có đề xuất máy (vẽ mù). Ảnh không ra khỏi máy.
@@ -25,16 +26,20 @@ DS_SHA = ROOT / "runs" / "ALN-135" / "e2_e3_danh_sach.sha256"
 RAW = ROOT / "data" / "raw" / "linevue"
 OUT = ROOT / "runs" / "ALN-135" / "cvat"
 TIEN_TO = "ALN-E3 gold"
+TAP = {"e3": {"tien_to": "ALN-E3 gold", "ten_task": "20 ảnh E3 LineVue (vẽ mù, không đề xuất máy, không bao giờ train)",
+              "nguon": "Andy vẽ mù trên CVAT local — gold E3 (không bao giờ train)"},
+       "e2": {"tien_to": "ALN-E2 vẽ tay", "ten_task": "10 ảnh E2 LineVue (vẽ tay từ đầu, bấm giờ bam_gio.py --tap e2, không đề xuất máy)",
+              "nguon": "Andy vẽ tay trên CVAT local — E2 đo giờ vẽ tay T_manual (bước 2b; không phải gold)"}}
 
 
-def doc_e3(path=DS, sha_path=DS_SHA):
-    """20 ảnh E3 theo thứ tự khoá; dừng nếu sha danh sách lệch tệp khoá."""
+def doc_e3(path=DS, sha_path=DS_SHA, tap="e3"):
+    """Ảnh tập `tap` (e3: 20 · e2: 10) theo thứ tự khoá; dừng nếu sha danh sách lệch tệp khoá."""
     b = Path(path).read_bytes()
     khoa = Path(sha_path).read_text(encoding="utf-8").split()[0]
     if hashlib.sha256(b).hexdigest() != khoa:
         raise SystemExit("[cvat_e3] sha danh sách E2 / E3 lệch tệp khoá — dừng")
     d = json.loads(b)
-    return [{"ma": a["ma"], "path": a["path"], "ten": Path(a["path"]).name, "sha256": a["sha256"], "video": a["video"]} for a in d["e3"]]
+    return [{"ma": a["ma"], "path": a["path"], "ten": Path(a["path"]).name, "sha256": a["sha256"], "video": a["video"]} for a in d[tap]]
 
 
 def kiem_anh(anh, raw=RAW):
@@ -53,10 +58,11 @@ def kiem_anh(anh, raw=RAW):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("lenh", choices=["tao", "kiem"])
+    ap.add_argument("--tap", choices=sorted(TAP), default="e3")
     a = ap.parse_args(argv)
-    tax, anh = C.load(), doc_e3()
+    tax, anh, cf = C.load(), doc_e3(tap=a.tap), TAP[a.tap]
     OUT.mkdir(parents=True, exist_ok=True)
-    st = OUT / "tao_e3.json"
+    st = OUT / f"tao_{a.tap}.json"
     if a.lenh == "tao":
         if st.exists():
             raise SystemExit(f"[cvat_e3] đã có {st} — chạy `kiem`")
@@ -66,9 +72,9 @@ def main(argv=None):
     with T._client() as cl:
         if a.lenh == "tao":
             v = C.version_info(tax)
-            ten = f"{TIEN_TO} | {v['taxonomy_id']} | tax {v['taxonomy_version']} | pol {v['annotation_policy_version']} | sha {v['manifest_sha256'][:12]}"
+            ten = f"{cf['tien_to']} | {v['taxonomy_id']} | tax {v['taxonomy_version']} | pol {v['annotation_policy_version']} | sha {v['manifest_sha256'][:12]}"
             p = cl.projects.create({"name": ten, "labels": T.cvat_labels_t11(tax)})
-            t = cl.tasks.create_from_data(spec={"name": f"{TIEN_TO} — 20 ảnh E3 LineVue (vẽ mù, không đề xuất máy, không bao giờ train)",
+            t = cl.tasks.create_from_data(spec={"name": f"{cf['tien_to']} — {cf['ten_task']}",
                                                 "project_id": p.id},
                                           resources=[str(RAW / x["path"]) for x in anh],
                                           data_params={"sorting_method": "predefined", "image_quality": 100})
@@ -83,8 +89,8 @@ def main(argv=None):
         ann = t.get_annotations()
         frames = [f.name for f in t.get_frames_info()]
         r = T.doc_task([x.to_dict() for x in ann.shapes], [x.to_dict() for x in ann.tags], labels, frames, anh, tax)
-        r |= {"task_id": s["task_id"], "nguon": "Andy vẽ mù trên CVAT local — gold E3 (không bao giờ train)"}
-        (OUT / "e3.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        r |= {"task_id": s["task_id"], "nguon": cf["nguon"]}
+        (OUT / f"{a.tap}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         da = sum(1 for x in r["anh"].values() if x["box"] or x["bat_dinh"] or x["co"]["khong_loi"] or x["co"]["mo"])
         print(f"[cvat_e3] đã làm {da} / {len(anh)} ảnh · {r['so_box']} box lớp · {r['so_bat_dinh']} bat_dinh · còn thiếu {len(r['con_thieu'])}"
               + "".join(f"\n  - {x}" for x in r["con_thieu"]))

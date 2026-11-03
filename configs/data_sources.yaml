@@ -30,6 +30,26 @@ datasets:
   - {id: ALN-DS-009, ten: kinectrics_general_sector2, path: data/raw/kinectrics_general_sector2, nguon: 'D:\Auto_Label\data\raw\kinectrics_general_sector2',
      manifest: data/raw/kinectrics_general_sector2/manifest_sha256.json, sha256_tong: 317a8b6ad7ea, so_tep: 2527,
      usage: [eval_only], nhap: "2026-10-29", ghi_chu: "ống — KHÔNG train; đánh giá lớp mới EXP-009 (Y-15)"}
+# Bộ nhãn trên ảnh LineVue (ALN-DS-003) do Andy vẽ theo chuẩn Hydro (CA-028, QĐ 114). Thêm / đổi bộ nhãn → sửa ở đây + `python scripts/data_table.py`
+# cùng lượt (AIMS §13.2 D5). `--check` báo biến động khi: sha danh sách / nhãn đổi · tệp `runs/*/cvat/*_khoa_*.json` chưa đăng ký ·
+# ảnh bộ train / đo giờ cùng CỤM khung (gap 30, gộp anomaly / good, gom toàn kho) với ảnh gold mà chưa ghi `loai_khoi_train`.
+bo_nhan:
+  - {id: pilot_t11, ten: 'Pilot T11', vai_tro: train, viec: ALN-044, danh_sach: runs/ALN-044/pilot/danh_sach.json,
+     danh_sach_sha256: 87bec595b92a1d20e2cc8cf91ec48d89e81639b65b91fd24f68eac4e01f2368e,
+     nhan: runs/ALN-044/cvat/vong1_khoa_20261103_b3.json, nhan_sha256: 91c6fae6f1954bc1f67f1dfe5821531cae9c2b3ac35d2956b4d63c5363aab9b1,
+     loai_khoi_train: [P17, P19], ly_do_loai: 'QĐ 114 — cùng cụm gold E3-07 / E3-02',
+     ghi_chu: 'Andy vẽ mù CVAT task 49, khoá b3 (CA-024); train RF-DETR EXP-021…026'}
+  - {id: e2, ten: 'E2 (đo giờ vẽ tay)', vai_tro: do_gio, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e2,
+     danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784,
+     nhan: runs/ALN-135/cvat/e2_khoa_20261103.json, nhan_sha256: ba058dadadda7a24e748e63ed738d8d25215feed260e120d846a814a40244763,
+     ghi_chu: 'Andy vẽ tay CVAT task 51 (phiên 19); giờ tự báo 20 phút / 10 ảnh (V3, runs/ALN-135/gio_e2_tu_bao.json — không có bam_gio)'}
+  - {id: gold_e3, ten: 'Gold E3', vai_tro: gold, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e3,
+     danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784,
+     nhan: runs/ALN-135/cvat/e3_khoa_20261103.json, nhan_sha256: 86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d,
+     ghi_chu: 'Andy vẽ mù CVAT task 50 — không bao giờ train; cùng lượt quay với pilot (CUNG_VIDEO_KHAC_KHUNG)'}
+nhan_thay_the:   # tệp khoá cũ, không dùng — giữ để truy vết
+  - {path: runs/ALN-044/cvat/vong1_khoa_20261102.json, ly_do: 'bản đầu vòng 1, thay bằng b2 / b3'}
+  - {path: runs/ALN-044/cvat/vong1_khoa_20261102_b2.json, ly_do: 'CA-024 — bỏ mất góc xoay box, thay bằng b3'}
 chua_nhap:  # cần tải mạng hoặc chưa có trên máy (đã liệt kê toàn bộ thư mục raw của dự án chỉ đọc 2026-10-29 — CA-002)
   - {ten: "DS-003 RF100 cable damage / DS-004 cable-damage-algo", ly_do: "không còn trên máy — tải lại Roboflow (workspace van-an-phan), so ALN-REF-004/bang_chung"}
   - {ten: "DS-007 MPCD drone", ly_do: "không tìm thấy (OPN-05)"}

@@ -165,6 +165,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-032
   - ALN-042
   - ALN-047
+  - ALN-163
   - ALN-122
   - ALN-148
 - buoc: 6
@@ -524,18 +525,18 @@ items:
 - key: ALN-031
   loai: Task
   cha: ALN-003
-  trang_thai: Blocked
+  trang_thai: In Progress
   nguoi: Andy
   dod: moc_gio_ve_tay.json
   tai_lieu: SRS-S1-007
   ma_cu: cổng E2-9, N2
   kiem:
   - file:projects/autoline/reports/moc_gio_ve_tay.json
-  ten: 'E2 — Benchmark vẽ tay ~10 ảnh train LineVue (D-B, QĐ 58) → mốc giờ S1-007 — chỉ đo giờ, nhãn không vào train'
+  ten: 'E2 — vẽ tay 10 ảnh LineVue khoá (8489faa9…) bấm giờ → T_manual (bước 2b, QĐ 112) · mốc giờ S1-007 — chỉ đo giờ, nhãn không vào train'
   uu_tien: 1
   blocked_by:
-  - ALN-135
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) F25 Tập 1; ngoại lệ thí nghiệm D-B; không phải gold, không chờ thu gọn khung (QĐ 57) · PHIÊN 14 (Andy #695): = **E2** của kế hoạch E1–E3 (ALN-NEXT-EXECUTION-001, Andy_Note/ke_hoach_E1_E3.md §1.2). Chặn cũ ALN-043 đã Done → đổi sang ALN-134 (cần D7 cách ghi giờ + D10 loại 50 ảnh Gold LVL khỏi kho). Kho: 15 video, 1.782 ảnh (2.241 − `_09` 194 − `_14` 226 − old_defect_folder 39), trừ 25 ảnh pilot; tách hẳn tập E3 (F25); phiên E2 / E3 xen kẽ · QĐ 91: D7 = script bấm giờ JSON; D10 loại 50 ảnh Gold LVL; danh sách + script do ALN-135 chuẩn bị, Andy duyệt danh sách trước khi vẽ'
+  - ALN-156
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) F25 Tập 1; ngoại lệ thí nghiệm D-B; không phải gold, không chờ thu gọn khung (QĐ 57) · PHIÊN 14 (Andy #695): = **E2** của kế hoạch E1–E3 (ALN-NEXT-EXECUTION-001, Andy_Note/ke_hoach_E1_E3.md §1.2). Chặn cũ ALN-043 đã Done → đổi sang ALN-134 (cần D7 cách ghi giờ + D10 loại 50 ảnh Gold LVL khỏi kho). Kho: 15 video, 1.782 ảnh (2.241 − `_09` 194 − `_14` 226 − old_defect_folder 39), trừ 25 ảnh pilot; tách hẳn tập E3 (F25); phiên E2 / E3 xen kẽ · QĐ 91: D7 = script bấm giờ JSON; D10 loại 50 ảnh Gold LVL; danh sách + script do ALN-135 chuẩn bị, Andy duyệt danh sách trước khi vẽ · **THỐNG NHẤT phiên 19 (Andy #932, theo QĐ 112):** 20 ảnh E3 khoá (8489faa9…) = **GOLD E3** (Andy vẽ mù, chấm độ đúng, không bao giờ train, không bấm giờ — xong phiên 18) · đo giờ = **bước 2b**: E2 10 ảnh vẽ tay bấm giờ → T_manual (ALN-031) + **lô sửa nháp ~20 ảnh MỚI** (không phải 20 ảnh gold E3) bấm giờ → T_assisted (ALN-071) → R = (T_assisted − T_manual) / T_manual · 2b chỉ chạy khi bước 2a (ALN-156) cho các nguồn gần ngang · mỗi bước cần README Andy duyệt (QĐ 109) · nguồn thống nhất: Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00e · **Andy #933 (phiên 19): "vậy e3 đã làm xong. vậy xuất cvat e2"** → tạo CVAT local project 12 / task 51 / job 51 (10 ảnh E2-01…10, `scripts/cvat_e3.py tao --tap e2`, `runs/ALN-135/cvat/tao_e2.json`) — làm E2 ngay, không chờ 2a; Andy vẽ + `bam_gio.py --tap e2`; xong → `cvat_e3.py kiem --tap e2` → khoá + đăng ký bộ nhãn; README E2 (QĐ 109) trình Andy trước khi báo số T_manual'
 - key: ALN-032
   loai: Task
   cha: ALN-003
@@ -1007,12 +1008,12 @@ items:
   ma_cu: N3
   kiem:
   - exp:EXP-006
-  ten: 'E3 — EXP-006 lô sửa đầu LineVue vs benchmark vẽ tay: R = (T_assisted − T_manual) / T_manual, cận trên KTC 95 % < −0,20 (CONS-028 F25–F26)'
+  ten: 'Lô sửa nháp bước 2b (ảnh MỚI ~20, không phải gold E3; tên cũ E3 trước QĐ 112) — EXP-006 vs benchmark vẽ tay E2: R = (T_assisted − T_manual) / T_manual, cận trên KTC 95 % < −0,20 (CONS-028 F25–F26)'
   blocked_by:
   - ALN-031
   - ALN-132
   - ALN-133
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không tuyên bố ''không giảm recall''; `human_added`, `uncertain` ≤ ngưỡng tối đa · PHIÊN 14 (Andy #695): = **E3** của kế hoạch E1–E3 (Andy_Note/ke_hoach_E1_E3.md §1.4); nháp = GPT cấu hình tốt nhất từ E1 (ALN-132) + lớp gợi ý M1 (D8); ~20 ảnh ≥ 8 video (D10, PROPOSED); ngưỡng `human_added` / `uncertain` đặt từ số E2 trước E3 (D9). **Chặn ALN-051 (model nền Hydro) + ALN-121 GIỮ NGUYÊN tới khi Andy quyết D1 (QĐ 5 vs QĐ 59 / 88)** — Claude không tự gỡ · **QĐ 91 (Andy #697): D1 = (i) cho phạm vi E1–E3 → E3 chỉ GPT draft, GỠ chặn ALN-051 / ALN-121** (RF-DETR chưa vào E3, không bị loại khỏi kiến trúc). Cỡ ~20 ảnh ≥ 8 video (D10, quy mô thực dụng, không bảo đảm KTC hẹp) · ngưỡng human_added / uncertain đăng ký sau E2 trước E3 (D9) · F26: bootstrap theo CỤM VIDEO riêng trong E2 và E3, không theo từng ảnh; báo trung vị + phân bố + số video; KTC quá rộng → INCONCLUSIVE'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không tuyên bố ''không giảm recall''; `human_added`, `uncertain` ≤ ngưỡng tối đa · PHIÊN 14 (Andy #695): = **E3** của kế hoạch E1–E3 (Andy_Note/ke_hoach_E1_E3.md §1.4); nháp = GPT cấu hình tốt nhất từ E1 (ALN-132) + lớp gợi ý M1 (D8); ~20 ảnh ≥ 8 video (D10, PROPOSED); ngưỡng `human_added` / `uncertain` đặt từ số E2 trước E3 (D9). **Chặn ALN-051 (model nền Hydro) + ALN-121 GIỮ NGUYÊN tới khi Andy quyết D1 (QĐ 5 vs QĐ 59 / 88)** — Claude không tự gỡ · **QĐ 91 (Andy #697): D1 = (i) cho phạm vi E1–E3 → E3 chỉ GPT draft, GỠ chặn ALN-051 / ALN-121** (RF-DETR chưa vào E3, không bị loại khỏi kiến trúc). Cỡ ~20 ảnh ≥ 8 video (D10, quy mô thực dụng, không bảo đảm KTC hẹp) · ngưỡng human_added / uncertain đăng ký sau E2 trước E3 (D9) · F26: bootstrap theo CỤM VIDEO riêng trong E2 và E3, không theo từng ảnh; báo trung vị + phân bố + số video; KTC quá rộng → INCONCLUSIVE · **THỐNG NHẤT phiên 19 (Andy #932, theo QĐ 112):** 20 ảnh E3 khoá (8489faa9…) = **GOLD E3** (Andy vẽ mù, chấm độ đúng, không bao giờ train, không bấm giờ — xong phiên 18) · đo giờ = **bước 2b**: E2 10 ảnh vẽ tay bấm giờ → T_manual (ALN-031) + **lô sửa nháp ~20 ảnh MỚI** (không phải 20 ảnh gold E3) bấm giờ → T_assisted (ALN-071) → R = (T_assisted − T_manual) / T_manual · 2b chỉ chạy khi bước 2a (ALN-156) cho các nguồn gần ngang · mỗi bước cần README Andy duyệt (QĐ 109) · nguồn thống nhất: Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00e'
 - key: ALN-009
   loai: Epic
   dot: 4
@@ -1323,11 +1324,15 @@ items:
   cha: ALN-008
   ten: 'Chuẩn bị E2 / E3: chọn + khoá 2 tập ảnh LineVue tách nhau (E2 ~10 ảnh · E3 ~20 ảnh ≥ 8 video; cân bằng video / cụm / độ khó; seed; sha) + script bấm giờ từng ảnh ghi JSON (D7) + test'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: Claude; Andy duyệt danh sách
   dod: '2 danh sách khoá sha (không ảnh chung, không cùng cụm ≤ 30 khung) + script bấm giờ có test + Andy duyệt'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md v0.2 §1.2, §1.4 · QĐ 91 (D7, D10) · CONS-028 F25'
-  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy · **QĐ 93 X8:** script bấm giờ tách thời gian duyệt box và duyệt mask (E3); E2 vẽ tay đo cả box + mask cho cùng đầu ra · PHIÊN 17 (QĐ 99, Gate 2): XONG phần Claude — scripts/chon_e2_e3.py (seed 20261103; kho 1.782 → 1.544 sau loại pilot + 50 Gold LVL + ảnh cách ≤ 30 khung; E2 10 ảnh / 10 video · E3 20 ảnh / 14 video; leak_guard R20 / R18 + kiểm cụm / khoảng khung) → runs/ALN-135/e2_e3_danh_sach.json sha 8489faa9… · scripts/bam_gio.py (pha box / mask X8, tạm dừng, chạy tiếp, JSONL) · 11 test · ảnh xem runs/ALN-135/xem_e2_e3.jpg → CHỜ ANDY DUYỆT danh sách'
+  kiem:
+  - file:runs/ALN-135/e2_e3_danh_sach.json
+  - file:runs/ALN-135/cvat/e3_khoa_20261103.json
+  - file:scripts/bam_gio.py
+  ghi_chu: 'PHIÊN 14 (QĐ 91, Andy #697). Kho 15 video / 1.782 ảnh; loại 25 ảnh pilot + 50 ảnh Gold LineVue v1 LVL + khung cùng cụm ≤ 30 khung với chúng; không `_09` / `_14` / v1.5. Kiểm bằng code (leak_guard + gold_registry) trước khi giao Andy · **QĐ 93 X8:** script bấm giờ tách thời gian duyệt box và duyệt mask (E3); E2 vẽ tay đo cả box + mask cho cùng đầu ra · PHIÊN 17 (QĐ 99, Gate 2): XONG phần Claude — scripts/chon_e2_e3.py (seed 20261103; kho 1.782 → 1.544 sau loại pilot + 50 Gold LVL + ảnh cách ≤ 30 khung; E2 10 ảnh / 10 video · E3 20 ảnh / 14 video; leak_guard R20 / R18 + kiểm cụm / khoảng khung) → runs/ALN-135/e2_e3_danh_sach.json sha 8489faa9… · scripts/bam_gio.py (pha box / mask X8, tạm dừng, chạy tiếp, JSONL) · 11 test · ảnh xem runs/ALN-135/xem_e2_e3.jpg → CHỜ ANDY DUYỆT danh sách · **THỐNG NHẤT phiên 19 (Andy #932, theo QĐ 112):** 20 ảnh E3 khoá (8489faa9…) = **GOLD E3** (Andy vẽ mù, chấm độ đúng, không bao giờ train, không bấm giờ — xong phiên 18) · đo giờ = **bước 2b**: E2 10 ảnh vẽ tay bấm giờ → T_manual (ALN-031) + **lô sửa nháp ~20 ảnh MỚI** (không phải 20 ảnh gold E3) bấm giờ → T_assisted (ALN-071) → R = (T_assisted − T_manual) / T_manual · 2b chỉ chạy khi bước 2a (ALN-156) cho các nguồn gần ngang · mỗi bước cần README Andy duyệt (QĐ 109) · nguồn thống nhất: Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00e'
 - key: ALN-136
   loai: Task
   cha: ALN-001
@@ -1669,6 +1674,23 @@ items:
   dod: 'kết luận ĐỦ / THIẾU / VẮNG theo lớp + báo cáo + sổ cái'
   tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00c / §00d · LVL-EXP-031 (354 ảnh) · ALN-150'
   ghi_chu: 'Andy phiên 18 #875–#876. 0 USD · GPU < 1 giờ (V3). Chép checkpoint AnomalyCLIP từ LVL theo QĐ 170.'
+- key: ALN-163
+  loai: Task
+  cha: ALN-003
+  ten: 'Khoá gold E3 theo TOÀN cụm khung ở mọi pipeline (FID-013 v1.2 §3.3b, QĐ 114 / 115): gold_registry gold_images 20 ảnh + R20 theo sha / cụm toàn kho (gap 30, gộp anomaly / good) + guard trước mọi .train( (a.py / h.py / lc.py / dv.py) + quét T5i + canary 20 ảnh E3 thật + giới hạn CUNG_VIDEO_KHAC_KHUNG mọi báo cáo Stage 0 + hồi tố EXP-021…026 + sửa chon_e2_e3.py gom cụm toàn kho'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude
+  dod: 'test đỏ trước T5b–T5l → code → tiêu chí 8–17 FID-013 §4 đạt → ALN-RPT-018 nghiệm thu (bảng tiêu chí + output test + hồi tố + khung gần nhất) + sổ cái'
+  tai_lieu: 'docs/features/ALN-FID-013_20261030_BO_CHAN_RO.md v1.2 APPROVED §3.3b · QĐ 114 / 115 · CA-027 / CA-028 · data/DATASET_TABLE.md mục Kiểm rò theo cụm khung · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00b / §00e'
+  ghi_chu: 'Andy phiên 19 ("bất cứ thử nghiệm nào cũng phải có kế hoạch và báo cáo. viết kế hoạch" · 4 điểm bổ sung · "Thiếu 1–4" · QĐ 114 khoá toàn cụm · QĐ 115 approve). Kiểm chỉ-đọc V0: 20 cụm gold / 97 ảnh kho; ảnh bộ khác trong cụm gold = P19 (E3-02, Δ 45) · P17 (E3-07, Δ 84) → loại khỏi train; 0 ô E3 trong 26 tập train / valid đã dựng. Chặn bước 2a (ALN-156). 0 USD · 0 GPU. · DONE 2026-11-03: ALN-RPT-018 — tiêu chí 8–14, 16 ĐẠT; 15 / 17 phần còn lại (limitations tệp kết quả chấm E3 · điểm vào chọn lô / CVAT / fit / import) làm cùng ALN-156 / khi viết điểm vào; hồi tố 13 / 13 thư mục train cũ FAIL R20 (P17 / P19) → EXP-026 nếu dừng thì không chạy tiếp được.'
+  kiem:
+  - has:src/autoline/leak_guard.py|def gold_lock
+  - has:src/autoline/leak_guard.py|def check_train_dir
+  - "has:configs/gold_registry.yaml|gold_images:"
+  - 'has:experiments/ALN-EXP-026_20261103_DO_VUNG_KHOI_TAO_HYDRO/dv.py|A.G.preflight("train"'
+  - has:tests/test_leak_guard_e3.py|def test_T5g_20_anh_e3_that_bi_chan
+  - "has:docs/records/reports/ALN-RPT-018_20261103_NGHIEM_THU_KHOA_GOLD_E3/README.md|Status: DONE"
 - key: ALN-162
   loai: Task
   cha: ALN-009
@@ -1678,7 +1700,7 @@ items:
   nguoi: Claude · Andy duyệt README
   dod: 'README EXP-026 APPROVED → chạy → báo cáo + sổ cái'
   tai_lieu: 'EXP-026 (README v0.1 DRAFT) · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.6 §00e · QĐ 112'
-  ghi_chu: 'Phiên 18 #899–#904. 0 USD · ~3,5–4 giờ GPU (36 lượt).'
+  ghi_chu: 'Phiên 18 #899–#904. 0 USD · ~3,5–4 giờ GPU (36 lượt). · **QĐ 116 (Andy #944 "a"):** dừng ở 30 / 36 lượt (ổ D đầy; chạy tiếp bị guard R20 chặn) — chấm số đã có, seed 2 chỉ fold 1–3, `dv.py` ghi `thieu`; chấm cần ổ D trống vài GB + commit trước'
 - key: ALN-156
   loai: Task
   cha: ALN-006

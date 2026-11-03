@@ -60,6 +60,49 @@ def test_canary_khai_ham_khong_co(tmp_path):
     assert scan(tmp_path, cfg(["a.py:train_x"])) == ["a.py:train_x: khai nhung khong tim thay ham"]
 
 
+def scan_train(files, cho_phep=()):
+    """T5i (FID-013 v1.2 §3.3b-3): ham co `.train(…)` co doi so (RF-DETR) hoac `coco_dataset(` phai goi `preflight` TRUOC lenh do,
+    trong cung ham. `cho_phep` = "tep:ham" ngoai LineVue, khai trong guard_points.yaml (`train.ngoai_linevue`) kem ly do."""
+    out = []
+    for f, rel in files:
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        for fn in (n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))):
+            key = f"{rel}:{fn.name}"
+            calls = [c for c in ast.walk(fn) if isinstance(c, ast.Call)]
+            nhay = [c for c in calls if (isinstance(c.func, ast.Attribute) and c.func.attr == "train" and (c.args or c.keywords))
+                    or getattr(c.func, "attr", getattr(c.func, "id", "")) == "coco_dataset"]
+            if not nhay or key in cho_phep:
+                continue
+            pf = [c.lineno for c in calls if getattr(c.func, "attr", getattr(c.func, "id", "")) == "preflight"]
+            if not pf or min(pf) > min(c.lineno for c in nhay):
+                out.append(f"{key}: train / dựng tập COCO không qua preflight trước")
+    return out
+
+
+def _repo_py():
+    for pat in ("experiments/**/*.py", "scripts/*.py"):
+        for f in sorted(ROOT.glob(pat)):
+            yield f, f.relative_to(ROOT).as_posix()
+
+
+def test_T5i_moi_duong_train_qua_guard():
+    c = yaml.safe_load((ROOT / "configs" / "guard_points.yaml").read_text(encoding="utf-8"))
+    cho = {x["diem"] for x in c["entries"]["train"].get("ngoai_linevue", [])}
+    assert all(x.get("ly_do") for x in c["entries"]["train"].get("ngoai_linevue", []))
+    assert scan_train(_repo_py(), cho) == []
+
+
+def test_T5i_canary_script_moi_khong_guard(tmp_path):
+    (tmp_path / "x.py").write_text("def chay(m):\n    m.train(dataset_dir='d', epochs=1)\n", encoding="utf-8")
+    (tmp_path / "y.py").write_text("def dung(A):\n    A.coco_dataset('d', [], {}, {}, [])\n", encoding="utf-8")
+    (tmp_path / "z.py").write_text("def ok(m):\n    G.preflight('train', dataset_dir='d')\n    m.train(dataset_dir='d')\n"
+                                   "def sau(m):\n    m.train(dataset_dir='d')\n    G.preflight('train', dataset_dir='d')\n"
+                                   "def torch_mode(m):\n    m.train()\n", encoding="utf-8")
+    out = scan_train([(tmp_path / n, n) for n in ("x.py", "y.py", "z.py")])
+    assert out == ["x.py:chay: train / dựng tập COCO không qua preflight trước", "y.py:dung: train / dựng tập COCO không qua preflight trước",
+                   "z.py:sau: train / dựng tập COCO không qua preflight trước"]
+
+
 def test_khai_dung_thi_sach(tmp_path):
     (tmp_path / "a.py").write_text("def train_x(m):\n    preflight('train', manifest=m)\n", encoding="utf-8")
     assert scan(tmp_path, cfg(["a.py:train_x"])) == []

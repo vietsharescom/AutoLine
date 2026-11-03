@@ -63,6 +63,28 @@ def test_kiem_bat_cung_cum_va_gan():
         c.kiem(e2, e3 + [gan], {r["stem"] for r in kho} | {"gan"}, set(), REG)
 
 
+def test_kiem_bat_cung_cum_toan_kho():                           # CA-027: cum gom tren TOAN kho — anh cach pilot > 30 khung van cung cum qua chuoi
+    kho = _kho()
+    e2, e3 = c.chon([dict(r) for r in kho])
+    cum = {r["stem"]: f"rieng_{i}" for i, r in enumerate(e2 + e3)}
+    cum[e3[0]["stem"]] = cum["P_ref"] = "chung"
+    with pytest.raises(SystemExit, match="cùng cụm \\(toàn kho\\)"):
+        c.kiem(e2, e3, {r["stem"] for r in kho}, {"P_ref"}, REG, cum_toan_kho=cum)
+    del cum["P_ref"]
+    assert c.kiem(e2, e3, {r["stem"] for r in kho}, {"P_ref"}, REG, cum_toan_kho=cum)["e3_anh"] == 20
+
+
+@pytest.mark.skipif(not (ROOT / "data/raw/linevue/manifest_sha256.json").exists(), reason="khong co kho LineVue")
+def test_ca027_danh_sach_that_bi_bat():                          # danh sach E3 da khoa (8489faa9) vi pham luat moi dung 2 anh
+    import json
+    from autoline import leak_guard
+    cum = {s: r["linevue_cluster_id"] for s, r in leak_guard.lv_clusters(ROOT / "data/raw/linevue/manifest_sha256.json").items()}
+    pl = {Path(x["path"]).stem for x in json.loads((ROOT / "runs/ALN-044/pilot/danh_sach.json").read_text(encoding="utf-8"))["anh"]}
+    e3 = json.loads((ROOT / "runs/ALN-135/e2_e3_danh_sach.json").read_text(encoding="utf-8"))["e3"]
+    dinh = sorted(x["ma"] for x in e3 if cum.get(Path(x["path"]).stem) in {cum.get(s) for s in pl})
+    assert dinh == ["E3-02", "E3-07"]
+
+
 def test_thieu_anh_thi_dung():
     with pytest.raises(SystemExit):
         c.chon([dict(r) for r in _kho(so_run=3, moi_run=2)])

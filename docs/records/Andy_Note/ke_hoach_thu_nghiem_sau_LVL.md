@@ -29,21 +29,23 @@ Cột **"Đã thử trước đây?"** tra hồ sơ AutoLine · LVL · Auto_Labe
 ### 00e. TRÌNH TỰ — v0.6 (QĐ 112, Andy #903 "1. E3 (rất cao) 2. So Hydro1 vs Hydro7 trên giờ người 3. L-c ×2 4. Các tối ưu nhỏ khác" · #904 "sửa lại và approve")
 | Bước | Làn | Việc | Ra gì | README / trạng thái |
 |---|---|---|---|---|
-| **1** | **Andy** | **E3** — vẽ tay 20 ảnh chưa xem (danh sách khoá `8489faa9…`), bấm giờ; đánh dấu ảnh sạch | **gold** LineVue (không bao giờ train) + **giờ vẽ tay** | §00b P5 — chờ Andy bắt đầu |
+| **1** | **Andy** | **E3** — vẽ tay 20 ảnh chưa xem (danh sách khoá `8489faa9…`), bấm giờ; đánh dấu ảnh sạch | **gold** LineVue (không bao giờ train) + **giờ vẽ tay** | **XONG (phiên 18):** 20 ảnh / 60 box (crushed 26 · long scratch 24 · deposit 7 · welded 3), khoá `e3_khoa_20261103.json` sha `86e6344f…` · 1 ảnh sạch (E3-16) · **không bấm giờ → chưa có giờ vẽ tay** (để bước 2b) |
+| **1b** | Claude | **Khoá chống rò gold E3** (ALN-163, [FID-013](../../features/ALN-FID-013_20261030_BO_CHAN_RO.md) v1.2 APPROVED — QĐ 115): khoá **toàn cụm khung** chứa ảnh E3 (gom toàn kho, gap 30, gộp anomaly / good — QĐ 114) ở mọi pipeline · guard trước mọi `.train(` · canary 20 ảnh E3 thật · giới hạn `CUNG_VIDEO_KHAC_KHUNG` bắt buộc mọi báo cáo Stage 0 · hồi tố EXP-021 … 026 | bằng code: ảnh E3 / cùng cụm không vào train được | **XONG** — [ALN-RPT-018](../reports/ALN-RPT-018_20261103_NGHIEM_THU_KHOA_GOLD_E3/README.md): 20 cụm gold / 97 ảnh kho; **P17 / P19 cùng cụm E3-07 / E3-02 → guard chặn** (CA-027); guard nối 4 script; hồi tố 13 / 13 thư mục train cũ FAIL R20 → dữ liệu cũ không train lại được, EXP-026 nếu dừng thì không chạy tiếp; bảng dataset mục "Kiểm rò theo cụm khung" (CA-028) |
 | 1 ∥ | GPU | **L-c ×2** (EXP-025) | vết < 20 px có lên không | **XONG — KHÔNG RÕ** (EXP-025): vết nhỏ +1 / 9, P 0,28 → 0,20, ảnh sạch 0 → 10, train ×3 → giữ ô ×1 |
 | 1 ∥ | GPU | **Độ vững H-a / H-a1** — fold 4–5 + 2 seed (COCO / Hydro 7 / Hydro 1) | 1 lớp hay 7 lớp hơn thật | README [EXP-026](../../../experiments/ALN-EXP-026_20261103_DO_VUNG_KHOI_TAO_HYDRO/README.md) v1.0 **APPROVED (QĐ 113)** — **đang train** (~3,5–4 giờ GPU) |
-| **2a** | Claude (sau E3) | chấm Hydro 1 lớp · Hydro 7 lớp · GPT v2.3 trên **gold E3** (offline; GPT ~0,2 USD cần duyệt) | độ đúng trên ảnh độc lập | README sau E3 |
-| **2b** | Andy + Claude | **chỉ khi 2a gần ngang:** lô ảnh **mới** (E2 10 + ~20), chia theo video, sửa nháp Hydro 1 / Hydro 7 / GPT, bấm giờ | giờ người theo nguồn (kèm câu "GPT ở Stage 0 có tiết kiệm giờ không") | README riêng |
+| **2a** | Claude (sau 1b) | chấm Hydro 1 lớp · Hydro 7 lớp · GPT v2.3 trên **gold E3** (offline; GPT ~0,2 USD cần duyệt); RF-DETR train trên 25 ảnh pilot **trừ ảnh cụm khoá (P17 / P19 — QĐ 114)**; ghi giới hạn `CUNG_VIDEO_KHAC_KHUNG` (E3 cùng 14 lượt quay với pilot, khác cụm khung) | độ đúng trên ảnh **chưa train, cùng lượt quay khác cụm** (không phải "độc lập theo video") | README DRAFT sau 1b — Andy chốt ngưỡng YES / NO trước khi chấm |
+| **2b** | Andy + Claude | **chỉ khi 2a gần ngang:** **E2** (10 ảnh, chưa vẽ — chưa có task / nhãn / giờ) vẽ tay bấm giờ → **T_manual** + lô ảnh **mới** ~20 sửa nháp Hydro 1 / Hydro 7 / GPT bấm giờ → **T_assisted**; R = (T_assisted − T_manual) / T_manual, KTC bootstrap theo lượt quay; ảnh mới cũng đi qua khoá cụm gold | giờ người theo nguồn (kèm câu "GPT ở Stage 0 có tiết kiệm giờ không") | README riêng |
 | **3** | GPU | L-c ×2 — đã chạy ở bước 1 ∥ | — | — |
 | **4** | — | tối ưu nhỏ: ALN-161 ảnh sạch · ALN-160 lỗi cấu trúc · H-c (cần nới QĐ 92) · H-b | — | chờ |
 Lưu ý: ảnh E3 đã vẽ tay **không dùng lại** để đo giờ sửa nháp (Andy đã nhớ vết) → 2b cần ảnh mới.
+**Cập nhật phiên 19 (2026-11-03):** "video" ở kế hoạch này = **lượt quay** LineVue suy từ tên tệp (`new_inspection_NN` / `old_old_video_N`), chưa có tệp video gốc, fps chưa biết · 25 ảnh pilot ở 15 lượt quay, 20 ảnh E3 ở 14 lượt (đều có pilot), 0 trùng tên / sha · kiểm rò đối chiếu ở [data/DATASET_TABLE.md](../../../data/DATASET_TABLE.md) mục "Kiểm rò theo cụm khung" (tự sinh, `--check` đỏ khi ảnh train cùng cụm gold chưa loại) · QĐ 114 / 115 · CA-027 / CA-028.
 
 ### 00b. P5 chi tiết — Stage 0 chính thức trên gold độc lập (ALN-156 · RPT-016 phương án B; Andy #874 hỏi "đã bổ sung vào kế hoạch chưa")
 | Bước | Ai | Làm gì | Cần |
 |---|---|---|---|
 | 1 | **Andy** | vẽ **20 ảnh E3** (danh sách khoá `runs/ALN-135/e2_e3_danh_sach.json` sha `8489faa9…`, 14 video, chưa ai xem) theo luật chuẩn Hydro trên CVAT → **gold LineVue**: đăng ký `configs/gold_registry.yaml`, **không bao giờ train** (leak_guard chặn) · chạy `python scripts/bam_gio.py --tap e3` song song → có luôn **giờ vẽ tay** (T_manual) | Andy đồng ý dùng E3 làm gold (sửa QĐ 57 / 58 cho dự án này) |
 | 2 | Claude | GPT-6.1 Sol **v2.3** dải cáp ×1 trên 20 ảnh gold | **~0,2 USD — Andy duyệt chi** |
-| 3 | Claude | RF-DETR ô dải train trên **đủ 25 ảnh pilot** (khởi tạo tốt nhất từ P1 / P2), cách lấy nháp mặc định | 0 USD · ~5 phút GPU |
+| 3 | Claude | RF-DETR ô dải train trên **25 ảnh pilot trừ ảnh cùng cụm khung với gold E3 (P17 / P19 — QĐ 114; còn 23 ảnh)**, khởi tạo tốt nhất từ P1 / P2, cách lấy nháp mặc định; guard ALN-163 chạy trước `.train(` | 0 USD · ~5 phút GPU |
 | 4 | Claude | gộp **U2** (GPT ưu tiên, IoMin) → chấm trên gold: R @ 0,3 / 0,5 · R ghép tâm · P · box / ảnh · box ảnh sạch · theo lớp / cỡ | 0 USD |
 | 5 | Andy + Claude | **kết luận Stage 0 (ô 5 slide 1):** YES / NO theo **ngưỡng Andy chốt TRƯỚC khi chấm** | — |
 

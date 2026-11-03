@@ -24,6 +24,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from autoline import leak_guard as G  # noqa: E402  — FID-013 v1.2 §3.3b (QĐ 115): guard truoc moi lan dung tap / train
 C = yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8"))
 RUNS = ROOT / "runs" / C["exp"]
 
@@ -128,6 +129,7 @@ def chia_fold(ds):
 def buoc_du_lieu():
     from PIL import Image
     ds, ref, crops = nap()
+    G.preflight("train", images=[a["ma"] for a in ds], out_dir=RUNS)       # anh gold / cum khoa E3 -> dung, khong ghi tap nao
     fold = chia_fold(ds)
     tdir = RUNS / "tiles"
     tdir.mkdir(parents=True, exist_ok=True)
@@ -187,6 +189,7 @@ def buoc_train(fold, nh, epochs=None):
     import torch
     out = RUNS / "models" / f"{nh}_f{fold}" if epochs is None else RUNS / "models" / f"thu_kho_{nh}_f{fold}"
     out.mkdir(parents=True, exist_ok=True)
+    G.preflight("train", dataset_dir=RUNS / f"dataset_{nh}_f{fold}", out_dir=out)
     b = C["box"]
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
