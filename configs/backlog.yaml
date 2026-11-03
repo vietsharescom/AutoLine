@@ -172,6 +172,8 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   viec:
   - ALN-134
   - ALN-132
+  - ALN-142
+  - ALN-143
   - ALN-139
   - ALN-136
   - ALN-137
@@ -1322,10 +1324,10 @@ items:
   cha: ALN-006
   ten: 'E1 — GPT tìm vùng (khâu A, bỏ lớp) cắt dải cáp ×1 / ×2: 25 ảnh pilot LineVue (nhãn Andy khoá, operational reference) + Hydro 226 khung EXP-017 (tách nhóm đã xem / chưa xem) + ~40 khung sạch — N2 (CONS-028 F05, F28 đợt 1)'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: In Progress
   nguoi: Claude; Andy duyệt README
-  dod: 'README EXP E1 APPROVED → chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt · README có đủ mục A1 / X1 / X2 của CONS-040 (Gate 1)'
-  tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §1.1 · CONS-028 F05 / F16 / F28 · FID-000 v0.6 §3.4–§3.5'
+  dod: 'README EXP E1 APPROVED (XONG — v1.1, QĐ 96) → chạy (XONG 03/11: LV v2.2 D6 ×1 INCONCLUSIVE · Hydro chẩn đoán · v2.3 khám phá; RPT-013) → khoá E1 chờ Andy · chạy → ket_qua.json + báo cáo §6 + sổ cái cùng lượt · README có đủ mục A1 / X1 / X2 của CONS-040 (Gate 1)'
+  tai_lieu: 'EXP-019 · Andy_Note/ke_hoach_E1_E3.md §1.1 · CONS-028 F05 / F16 / F28 · FID-000 v0.6 §3.4–§3.5'
   ghi_chu: 'PHIÊN 14 (Andy #695), ALN-NEXT-EXECUTION-001 §4. Ảnh LineVue: runs/ALN-044/pilot/danh_sach.json (seed 20261031, 15 video, không _09 / _14); nhãn runs/ALN-044/cvat/vong1_khoa_20261102_b2.json (sha 1354d48b…, 82 box + 8 bat_dinh). THIẾU: khung dải cáp cho 12 / 25 ảnh (bản đồ LVL cable_map_full.csv chỉ phủ 13) → D4. Hydro: dải từ mask M_CORE FID-003 (có sẵn). Model gpt-6.1-sol; ghép IoU 0,5 1–1 bỏ lớp (chính) + tâm / IoU 0,3 (chẩn đoán); KTC bootstrap theo video / cụm. Ước 3–5 USD (PROPOSED, trần D5). Ngưỡng dừng (D6, PROPOSED): R ×2 LineVue < 0,2 và P < 0,5 → không chạy E3. Không kết luận zero-shot toàn bộ / cả chuỗi; không gộp Hydro + LineVue · QĐ 91 (Andy #697): kế hoạch duyệt để CHUẨN BỊ, chưa duyệt chạy. Việc kế: viết README E1 (prompt · cấu hình · quy tắc ignore bat_dinh khoá trước · danh sách ảnh + sha) + tính đã xem / chưa xem Hydro CẤP KHUNG (khung hỗn hợp báo riêng; Hydro chỉ chẩn đoán) + dải cáp 12 ảnh bằng Qwen + SAM 3 cùng cấu hình LVL (D4-b) → Andy duyệt README → chạy. Trần 10 USD E1 + E3 (D5); ngưỡng dừng D6 = cổng dừng pilot · **QĐ 93 (BO_CHOT, CONS-040 v1.0) — README PHẢI CÓ:** A1 khoá model ID thật + API version + ngày + prompt hash + tiền xử lý · X1 chấm chuẩn (không đánh dấu chấm đen; box GPT không ghép = FP; bat_dinh bỏ qua) · X2 IoU 0,5 chính + ghép tâm chẩn đoán (nới max(5 px, 25 % cạnh ngắn), Hungarian 1–1), D6 dừng khi cả hai thước chạm, trái nhau → INCONCLUSIVE · Gate 1'
 - key: ALN-133
   loai: Task
@@ -1460,3 +1462,25 @@ items:
   dod: 'FID-011 bản mới APPROVED trước khi mở Gate 4'
   tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.1 A6–A8 / A12, §4.2 X5 / X10, §6 Gate 4 · SRS v3.6 S2-001 / S2-004'
   ghi_chu: 'QĐ 93. Chỉ viết đặc tả; không train trước Gate 4'
+- key: ALN-142
+  loai: Task
+  cha: ALN-006
+  ten: 'E1 tiếp: prompt v2.4 "nới có kiểm soát" (bảng lớp ↔ dấu hiệu vật lý) → khám phá LV 25 ×1 (tuỳ Andy; Hydro chỉ mẫu nhỏ ~30 khung spaced strand — CA-025) → lô LineVue mới chưa xem (20–30 ảnh, nhiều loại dây, Andy vẽ mù) → D6 trên lô mới'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Claude soạn / chạy · Andy duyệt prompt + vẽ lô mới
+  blocked_by:
+  - ALN-132
+  dod: 'prompt v2.4 khoá sha (QĐ mới) · kết quả lô mới + D6 · báo cáo + sổ cái cùng lượt'
+  tai_lieu: 'EXP-019 · ALN-RPT-013 v0.4 §3b, §5a, §7 · ALN-CONS-041/gpt_20261103_thu_noi_prompt.md'
+  ghi_chu: 'Phiên 16 CHUYỂN từ hàng đợi #791. Dự thảo v2.4 ở RPT-013 §3b. Số trên 25 ảnh cũ chỉ là khám phá (QĐ 97).'
+- key: ALN-143
+  loai: Task
+  cha: ALN-006
+  ten: 'Hậu quả CA-024 (CVAT bỏ góc xoay): ghi ảnh hưởng lên RPT-010 (T11 M1 cắt từ box sai) · rà cvat_t8.py và mọi chỗ đọc `points` CVAT · đóng CA-024'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'RPT-010 có mục đính chính · cvat_t8.py đọc rotation (test) hoặc ghi rõ không dùng box xoay · CA-024 ĐÓNG'
+  tai_lieu: 'PROJECT_STATUS CA-024 · SO_CAI SC-20261103-01 · scripts/cvat_t11.py _hinh'
+  ghi_chu: 'Phiên 16 CHUYỂN từ CA-024 khắc phục (4).'

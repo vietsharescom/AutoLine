@@ -1,0 +1,967 @@
+{
+ "prompt_sha256": "cd98bbdb6405ff6661aec30987ec583a9dc33423a8f26ea0289d578292b80c87",
+ "tham_chieu_sha256": "91c6fae6f1954bc1f67f1dfe5821531cae9c2b3ac35d2956b4d63c5363aab9b1",
+ "loai": "KHÁM PHÁ trên 25 ảnh đã xem (QĐ 97) — không phải phép đo độc lập / xác nhận",
+ "cau_hinh": {
+  "x1": {
+   "iou": {
+    "tp": 21,
+    "fp": 83,
+    "fn": 61,
+    "ignore": 3,
+    "p": 0.20192307692307693,
+    "r": 0.25609756097560976,
+    "f1": 0.22580645161290322,
+    "fp_anh": 3.32,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.12370497645411735,
+     0.26744186046511625
+    ],
+    "r": [
+     0.16278343023255815,
+     0.375084459459459
+    ],
+    "f1": [
+     0.14341206602162776,
+     0.3024410739905718
+    ],
+    "fp_anh": [
+     2.6153846153846154,
+     4.076923076923077
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 44,
+    "fp": 60,
+    "fn": 38,
+    "ignore": 3,
+    "p": 0.4230769230769231,
+    "r": 0.5365853658536586,
+    "f1": 0.4731182795698925,
+    "fp_anh": 2.4,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.31323418674698794,
+     0.5092681623931624
+    ],
+    "r": [
+     0.42306910569105693,
+     0.6595945403452427
+    ],
+    "f1": [
+     0.36971472799646177,
+     0.5418965517241378
+    ],
+    "fp_anh": [
+     1.908982683982684,
+     2.8182629870129867
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "d6": {
+    "trang_thai": "INCONCLUSIVE",
+    "ly_do": "KTC cắt qua sàn"
+   },
+   "do_nhay_b": {
+    "tp": 21,
+    "fp": 86,
+    "fn": 61,
+    "ignore": 0,
+    "p": 0.19626168224299065,
+    "r": 0.25609756097560976,
+    "f1": 0.2222222222222222,
+    "fp_anh": 3.44,
+    "so_anh": 25
+   },
+   "loo_video": {
+    "new_inspection_04": {
+     "p": 0.1919191919191919,
+     "r": 0.25675675675675674
+    },
+    "new_inspection_05": {
+     "p": 0.21052631578947367,
+     "r": 0.2631578947368421
+    },
+    "new_inspection_15": {
+     "p": 0.18181818181818182,
+     "r": 0.22857142857142856
+    },
+    "new_inspection_19": {
+     "p": 0.1875,
+     "r": 0.23376623376623376
+    },
+    "new_inspection_20": {
+     "p": 0.20202020202020202,
+     "r": 0.2564102564102564
+    },
+    "new_inspection_22": {
+     "p": 0.1958762886597938,
+     "r": 0.2375
+    },
+    "new_inspection_29": {
+     "p": 0.21348314606741572,
+     "r": 0.2714285714285714
+    },
+    "new_inspection_40": {
+     "p": 0.1956521739130435,
+     "r": 0.28125
+    },
+    "new_inspection_46": {
+     "p": 0.21875,
+     "r": 0.28
+    },
+    "new_inspection_47": {
+     "p": 0.1958762886597938,
+     "r": 0.25
+    },
+    "new_inspection_49": {
+     "p": 0.20388349514563106,
+     "r": 0.25609756097560976
+    },
+    "old_old_video_1_k_655xxx_win_20240617_10_06_12_pro": {
+     "p": 0.2079207920792079,
+     "r": 0.2625
+    },
+    "old_old_video_2_k_655xxx_win_20240617_10_34_48_pro": {
+     "p": 0.20388349514563106,
+     "r": 0.25609756097560976
+    },
+    "old_old_video_3_k_655xxx_win_20240617_10_48_28_pro": {
+     "p": 0.2079207920792079,
+     "r": 0.25609756097560976
+    },
+    "old_old_video_4_k_655xxx_win_20240617_13_43_40_pro": {
+     "p": 0.21,
+     "r": 0.25609756097560976
+    }
+   },
+   "defect_coverage_tam": 0.5365853658536586,
+   "phu_50": 0.34146341463414637,
+   "box_gop": 2,
+   "vet_moi_box_gop": [
+    3,
+    2
+   ],
+   "image_hit_rate": 0.95,
+   "anh_khong_loi_khong_box": 0,
+   "so_anh_khong_loi": 5,
+   "fp_anh_co_loi": 3.55,
+   "fp_anh_khong_loi": 2.4,
+   "fp_nho": 2,
+   "fp_lon": 81,
+   "box_gpt": 107,
+   "box_gpt_moi_anh": 4.28,
+   "dien_tich_box_gpt_tb": 8662.640554766356,
+   "anh_khong_box_gpt": 0,
+   "box_hong": 0,
+   "bao_trum_bat_dinh": 0,
+   "r_theo_lop": {
+    "crushed": {
+     "tp": 5,
+     "n": 33
+    },
+    "deposit": {
+     "tp": 2,
+     "n": 9
+    },
+    "long scratch": {
+     "tp": 13,
+     "n": 39
+    },
+    "welded strand": {
+     "tp": 1,
+     "n": 1
+    }
+   },
+   "r_theo_canh_ngan": {
+    "<20": {
+     "tp": 4,
+     "n": 18
+    },
+    "20-40": {
+     "tp": 12,
+     "n": 42
+    },
+    ">40": {
+     "tp": 5,
+     "n": 22
+    }
+   },
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "video": "new_inspection_15",
+     "ref": 8,
+     "gpt": 6,
+     "tp": 3,
+     "fp": 3,
+     "fn": 5,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "video": "new_inspection_40",
+     "ref": 9,
+     "gpt": 8,
+     "tp": 2,
+     "fp": 6,
+     "fn": 7,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "video": "new_inspection_29",
+     "ref": 10,
+     "gpt": 7,
+     "tp": 1,
+     "fp": 6,
+     "fn": 9,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "video": "new_inspection_19",
+     "ref": 3,
+     "gpt": 3,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "video": "new_inspection_04",
+     "ref": 5,
+     "gpt": 1,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "video": "new_inspection_19",
+     "ref": 2,
+     "gpt": 5,
+     "tp": 1,
+     "fp": 4,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "video": "new_inspection_22",
+     "ref": 0,
+     "gpt": 3,
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "video": "new_inspection_15",
+     "ref": 3,
+     "gpt": 3,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "video": "new_inspection_22",
+     "ref": 2,
+     "gpt": 6,
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "ignore": 2
+    },
+    {
+     "ma": "P10",
+     "video": "new_inspection_40",
+     "ref": 9,
+     "gpt": 4,
+     "tp": 1,
+     "fp": 3,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "video": "old_old_video_1_k_655xxx_win_20240617_10_06_12_pro",
+     "ref": 2,
+     "gpt": 3,
+     "tp": 0,
+     "fp": 3,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P12",
+     "video": "new_inspection_46",
+     "ref": 4,
+     "gpt": 7,
+     "tp": 0,
+     "fp": 6,
+     "fn": 4,
+     "ignore": 1
+    },
+    {
+     "ma": "P13",
+     "video": "new_inspection_29",
+     "ref": 2,
+     "gpt": 8,
+     "tp": 1,
+     "fp": 7,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "video": "new_inspection_05",
+     "ref": 2,
+     "gpt": 4,
+     "tp": 0,
+     "fp": 4,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "video": "old_old_video_2_k_655xxx_win_20240617_10_34_48_pro",
+     "ref": 0,
+     "gpt": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "video": "new_inspection_20",
+     "ref": 4,
+     "gpt": 5,
+     "tp": 1,
+     "fp": 4,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "video": "new_inspection_47",
+     "ref": 2,
+     "gpt": 3,
+     "tp": 1,
+     "fp": 2,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "video": "old_old_video_3_k_655xxx_win_20240617_10_48_28_pro",
+     "ref": 0,
+     "gpt": 3,
+     "tp": 0,
+     "fp": 3,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "video": "new_inspection_05",
+     "ref": 4,
+     "gpt": 5,
+     "tp": 1,
+     "fp": 4,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "video": "new_inspection_49",
+     "ref": 0,
+     "gpt": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "video": "new_inspection_46",
+     "ref": 3,
+     "gpt": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "video": "new_inspection_04",
+     "ref": 3,
+     "gpt": 4,
+     "tp": 1,
+     "fp": 3,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "video": "new_inspection_15",
+     "ref": 1,
+     "gpt": 7,
+     "tp": 0,
+     "fp": 7,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "video": "new_inspection_47",
+     "ref": 4,
+     "gpt": 4,
+     "tp": 1,
+     "fp": 3,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "video": "old_old_video_4_k_655xxx_win_20240617_13_43_40_pro",
+     "ref": 0,
+     "gpt": 4,
+     "tp": 0,
+     "fp": 4,
+     "fn": 0,
+     "ignore": 0
+    }
+   ]
+  },
+  "x2": {
+   "iou": {
+    "tp": 19,
+    "fp": 124,
+    "fn": 63,
+    "ignore": 5,
+    "p": 0.13286713286713286,
+    "r": 0.23170731707317074,
+    "f1": 0.16888888888888887,
+    "fp_anh": 4.96,
+    "so_anh": 25
+   },
+   "iou_ktc": {
+    "p": [
+     0.0616294572832793,
+     0.19719364088723954
+    ],
+    "r": [
+     0.125,
+     0.3090955951265229
+    ],
+    "f1": [
+     0.0810771754413373,
+     0.23277004386499323
+    ],
+    "fp_anh": [
+     3.5833333333333335,
+     6.4446969696969685
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "tam": {
+    "tp": 51,
+    "fp": 92,
+    "fn": 31,
+    "ignore": 5,
+    "p": 0.35664335664335667,
+    "r": 0.6219512195121951,
+    "f1": 0.45333333333333337,
+    "fp_anh": 3.68,
+    "so_anh": 25
+   },
+   "tam_ktc": {
+    "p": [
+     0.2661271825984019,
+     0.43661971830985913
+    ],
+    "r": [
+     0.5,
+     0.72
+    ],
+    "f1": [
+     0.3597780257936508,
+     0.5140964720361001
+    ],
+    "fp_anh": [
+     2.6666666666666665,
+     4.807870370370369
+    ],
+    "bo_luot": 0.0,
+    "n": 2000,
+    "so_cum": 15
+   },
+   "d6": {
+    "trang_thai": "INCONCLUSIVE",
+    "ly_do": "KTC cắt qua sàn"
+   },
+   "do_nhay_b": {
+    "tp": 19,
+    "fp": 128,
+    "fn": 63,
+    "ignore": 1,
+    "p": 0.1292517006802721,
+    "r": 0.23170731707317074,
+    "f1": 0.16593886462882096,
+    "fp_anh": 5.12,
+    "so_anh": 25
+   },
+   "loo_video": {
+    "new_inspection_04": {
+     "p": 0.12121212121212122,
+     "r": 0.21621621621621623
+    },
+    "new_inspection_05": {
+     "p": 0.14615384615384616,
+     "r": 0.25
+    },
+    "new_inspection_15": {
+     "p": 0.11570247933884298,
+     "r": 0.2
+    },
+    "new_inspection_19": {
+     "p": 0.13636363636363635,
+     "r": 0.23376623376623376
+    },
+    "new_inspection_20": {
+     "p": 0.1386861313868613,
+     "r": 0.24358974358974358
+    },
+    "new_inspection_22": {
+     "p": 0.1276595744680851,
+     "r": 0.225
+    },
+    "new_inspection_29": {
+     "p": 0.13675213675213677,
+     "r": 0.22857142857142856
+    },
+    "new_inspection_40": {
+     "p": 0.11023622047244094,
+     "r": 0.21875
+    },
+    "new_inspection_46": {
+     "p": 0.1386861313868613,
+     "r": 0.25333333333333335
+    },
+    "new_inspection_47": {
+     "p": 0.13846153846153847,
+     "r": 0.23684210526315788
+    },
+    "new_inspection_49": {
+     "p": 0.13286713286713286,
+     "r": 0.23170731707317074
+    },
+    "old_old_video_1_k_655xxx_win_20240617_10_06_12_pro": {
+     "p": 0.13768115942028986,
+     "r": 0.2375
+    },
+    "old_old_video_2_k_655xxx_win_20240617_10_34_48_pro": {
+     "p": 0.1347517730496454,
+     "r": 0.23170731707317074
+    },
+    "old_old_video_3_k_655xxx_win_20240617_10_48_28_pro": {
+     "p": 0.13768115942028986,
+     "r": 0.23170731707317074
+    },
+    "old_old_video_4_k_655xxx_win_20240617_13_43_40_pro": {
+     "p": 0.13768115942028986,
+     "r": 0.23170731707317074
+    }
+   },
+   "defect_coverage_tam": 0.6463414634146342,
+   "phu_50": 0.2682926829268293,
+   "box_gop": 0,
+   "vet_moi_box_gop": [],
+   "image_hit_rate": 0.95,
+   "anh_khong_loi_khong_box": 2,
+   "so_anh_khong_loi": 5,
+   "fp_anh_co_loi": 5.6,
+   "fp_anh_khong_loi": 2.4,
+   "fp_nho": 8,
+   "fp_lon": 116,
+   "box_gpt": 148,
+   "box_gpt_moi_anh": 5.92,
+   "dien_tich_box_gpt_tb": 5282.1953221621625,
+   "anh_khong_box_gpt": 2,
+   "box_hong": 0,
+   "bao_trum_bat_dinh": 0,
+   "r_theo_lop": {
+    "crushed": {
+     "tp": 4,
+     "n": 33
+    },
+    "deposit": {
+     "tp": 1,
+     "n": 9
+    },
+    "long scratch": {
+     "tp": 13,
+     "n": 39
+    },
+    "welded strand": {
+     "tp": 1,
+     "n": 1
+    }
+   },
+   "r_theo_canh_ngan": {
+    "<20": {
+     "tp": 9,
+     "n": 18
+    },
+    "20-40": {
+     "tp": 8,
+     "n": 42
+    },
+    ">40": {
+     "tp": 2,
+     "n": 22
+    }
+   },
+   "theo_anh": [
+    {
+     "ma": "P01",
+     "video": "new_inspection_15",
+     "ref": 8,
+     "gpt": 9,
+     "tp": 2,
+     "fp": 7,
+     "fn": 6,
+     "ignore": 0
+    },
+    {
+     "ma": "P02",
+     "video": "new_inspection_40",
+     "ref": 9,
+     "gpt": 7,
+     "tp": 2,
+     "fp": 5,
+     "fn": 7,
+     "ignore": 0
+    },
+    {
+     "ma": "P03",
+     "video": "new_inspection_29",
+     "ref": 10,
+     "gpt": 11,
+     "tp": 2,
+     "fp": 9,
+     "fn": 8,
+     "ignore": 0
+    },
+    {
+     "ma": "P04",
+     "video": "new_inspection_19",
+     "ref": 3,
+     "gpt": 6,
+     "tp": 0,
+     "fp": 6,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P05",
+     "video": "new_inspection_04",
+     "ref": 5,
+     "gpt": 3,
+     "tp": 2,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P06",
+     "video": "new_inspection_19",
+     "ref": 2,
+     "gpt": 5,
+     "tp": 1,
+     "fp": 4,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P07",
+     "video": "new_inspection_22",
+     "ref": 0,
+     "gpt": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P08",
+     "video": "new_inspection_15",
+     "ref": 3,
+     "gpt": 3,
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P09",
+     "video": "new_inspection_22",
+     "ref": 2,
+     "gpt": 5,
+     "tp": 1,
+     "fp": 1,
+     "fn": 1,
+     "ignore": 3
+    },
+    {
+     "ma": "P10",
+     "video": "new_inspection_40",
+     "ref": 9,
+     "gpt": 9,
+     "tp": 3,
+     "fp": 6,
+     "fn": 6,
+     "ignore": 0
+    },
+    {
+     "ma": "P11",
+     "video": "old_old_video_1_k_655xxx_win_20240617_10_06_12_pro",
+     "ref": 2,
+     "gpt": 6,
+     "tp": 0,
+     "fp": 5,
+     "fn": 2,
+     "ignore": 1
+    },
+    {
+     "ma": "P12",
+     "video": "new_inspection_46",
+     "ref": 4,
+     "gpt": 6,
+     "tp": 0,
+     "fp": 5,
+     "fn": 4,
+     "ignore": 1
+    },
+    {
+     "ma": "P13",
+     "video": "new_inspection_29",
+     "ref": 2,
+     "gpt": 15,
+     "tp": 1,
+     "fp": 14,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P14",
+     "video": "new_inspection_05",
+     "ref": 2,
+     "gpt": 8,
+     "tp": 0,
+     "fp": 8,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P15",
+     "video": "old_old_video_2_k_655xxx_win_20240617_10_34_48_pro",
+     "ref": 0,
+     "gpt": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P16",
+     "video": "new_inspection_20",
+     "ref": 4,
+     "gpt": 6,
+     "tp": 0,
+     "fp": 6,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P17",
+     "video": "new_inspection_47",
+     "ref": 2,
+     "gpt": 7,
+     "tp": 1,
+     "fp": 6,
+     "fn": 1,
+     "ignore": 0
+    },
+    {
+     "ma": "P18",
+     "video": "old_old_video_3_k_655xxx_win_20240617_10_48_28_pro",
+     "ref": 0,
+     "gpt": 5,
+     "tp": 0,
+     "fp": 5,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P19",
+     "video": "new_inspection_05",
+     "ref": 4,
+     "gpt": 5,
+     "tp": 0,
+     "fp": 5,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P20",
+     "video": "new_inspection_49",
+     "ref": 0,
+     "gpt": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P21",
+     "video": "new_inspection_46",
+     "ref": 3,
+     "gpt": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 3,
+     "ignore": 0
+    },
+    {
+     "ma": "P22",
+     "video": "new_inspection_04",
+     "ref": 3,
+     "gpt": 8,
+     "tp": 1,
+     "fp": 7,
+     "fn": 2,
+     "ignore": 0
+    },
+    {
+     "ma": "P23",
+     "video": "new_inspection_15",
+     "ref": 1,
+     "gpt": 10,
+     "tp": 1,
+     "fp": 9,
+     "fn": 0,
+     "ignore": 0
+    },
+    {
+     "ma": "P24",
+     "video": "new_inspection_47",
+     "ref": 4,
+     "gpt": 6,
+     "tp": 0,
+     "fp": 6,
+     "fn": 4,
+     "ignore": 0
+    },
+    {
+     "ma": "P25",
+     "video": "old_old_video_4_k_655xxx_win_20240617_13_43_40_pro",
+     "ref": 0,
+     "gpt": 5,
+     "tp": 0,
+     "fp": 5,
+     "fn": 0,
+     "ignore": 0
+    }
+   ]
+  }
+ },
+ "chon_e3": {
+  "zoom": 1,
+  "ly_do": "FP / ảnh khác rõ",
+  "hieu_r_x1_tru_x2_ktc": [
+   -0.051951433982683974,
+   0.15280448717948705
+  ],
+  "hieu_fp_anh_x1_tru_x2_ktc": [
+   -2.541761363636364,
+   -0.6248511904761913
+  ]
+ },
+ "on_dinh": [
+  {
+   "ma": "P02",
+   "so_box_moi_luot": [
+    7,
+    9,
+    9
+   ],
+   "box_luot0_lap_lai": 6
+  },
+  {
+   "ma": "P05",
+   "so_box_moi_luot": [
+    3,
+    4,
+    2
+   ],
+   "box_luot0_lap_lai": 2
+  },
+  {
+   "ma": "P06",
+   "so_box_moi_luot": [
+    5,
+    5,
+    5
+   ],
+   "box_luot0_lap_lai": 5
+  },
+  {
+   "ma": "P11",
+   "so_box_moi_luot": [
+    6,
+    3,
+    2
+   ],
+   "box_luot0_lap_lai": 0
+  },
+  {
+   "ma": "P19",
+   "so_box_moi_luot": [
+    5,
+    6,
+    8
+   ],
+   "box_luot0_lap_lai": 4
+  }
+ ],
+ "chi_phi_lv": {
+  "luot": 60,
+  "tok_vao": 95126,
+  "tok_ra": 38866,
+  "giay_tb": 17.322,
+  "model_tra": [
+   "gpt-6.1-sol"
+  ],
+  "usd": 0.578912
+ }
+}

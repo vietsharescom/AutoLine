@@ -82,6 +82,24 @@ def test_doc_task(tax, anh):
     assert r["so_box"] == 2 and r["so_bat_dinh"] == 2
 
 
+def test_box_xoay_doc_goc_rotation(tax, anh):
+    """CA-024: CVAT lưu box xoay = points chưa xoay + `rotation` (độ, theo chiều kim đồng hồ quanh tâm). Phải giữ góc, bbox = AABB bao."""
+    labels = _labels(tax)
+    frames = [a["ten"] for a in anh]
+    cr = _lab(labels, "crushed")
+    muc = tax["_by_name"]["crushed"]["muc"][0]
+    at = [{"spec_id": _sid(cr, "muc"), "value": muc}]
+    shapes = [{"label_id": cr["id"], "frame": 0, "points": [100, 100, 300, 120], "rotation": 90, "attributes": at},
+              {"label_id": cr["id"], "frame": 1, "points": [100, 100, 300, 120], "rotation": 30, "attributes": at},
+              {"label_id": cr["id"], "frame": 2, "points": [100, 100, 300, 120], "rotation": 0.0, "attributes": at}]
+    a = T.doc_task(shapes, [], labels, frames, anh, tax)["anh"]
+    b = a["P01"]["box"][0]
+    assert b["bbox"] == [190.0, 10.0, 20.0, 200.0]                         # dải ngang xoay 90° → dải dọc
+    assert b["rotation"] == 90 and b["obb"][0] == [210.0, 10.0]           # đỉnh (−100, −10) quanh tâm (200, 110)
+    assert a["P02"]["box"][0]["bbox"] == [108.4, 51.3, 183.2, 117.3]      # (200 cos30 + 20 sin30) × (200 sin30 + 20 cos30)
+    assert a["P03"]["box"][0] == {"lop": "crushed", "muc": muc, "bbox": [100, 100, 200, 20]}   # không xoay → như cũ
+
+
 def test_khung_theo_ten_tep(tax, anh):
     """CVAT có thể trả tên kèm thư mục: ánh xạ theo tên tệp, không theo vị trí trong danh sách pilot."""
     labels = _labels(tax)

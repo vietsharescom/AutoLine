@@ -1,0 +1,42 @@
+{
+ "taxonomy": {
+  "taxonomy_id": "ALN-HYDRO-7",
+  "taxonomy_version": "1.0.0",
+  "annotation_policy_version": "1.1.0",
+  "manifest_sha256": "bead6ff39c9849810a562b5a73f8e60eec9873aa9c31d85a2a1be4c43512d277",
+  "tu_dien_version": "0.2.1",
+  "tu_dien_sha256": "02af6d485d2b531043a4a791f287cd60e579fee3e9dad9795c74acba36e16920"
+ },
+ "exp": "ALN-EXP-019",
+ "run_id": "20261103t032623z-3cb128",
+ "parent_run_id": "20261103t031951z-a9e4c7",
+ "official": false,
+ "status": "FAILED",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/e1.py",
+  "--buoc",
+  "lv",
+  "--kham-pha",
+  "v23"
+ ],
+ "git_commit": "cb011856c5be2f1717f9ebf507bfaadf74f866c8",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "packages": {
+  "python": "3.11.9",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pillow": "12.2.0",
+  "pycocotools": "2.0.11",
+  "opencv-python-headless": "4.10.0.84",
+  "cv2": "4.10.0"
+ },
+ "env_lock_mismatch": {},
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-11-03T03:26:23+00:00",
+ "log": "runs/ALN-EXP-019/run-20261103t032623z-3cb128/stdout.log",
+ "exit_code": 1,
+ "ended_utc": "2026-11-03T03:26:57+00:00"
+}

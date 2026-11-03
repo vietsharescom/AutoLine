@@ -1,0 +1,16 @@
+This image is a strip cut along an overhead power-line conductor. The conductor may be built
+from round strands or from wide, flat strands, and strand size differs between cables.
+Only consider the conductor itself; ignore the background, clamps, bolts and support hardware.
+Scan the conductor systematically from one end of the strip to the other.
+Report every area of clear, significant physical damage to the conductor: damage that visibly
+changes the shape, continuity or surface of the metal over an area, and larger foreign material
+built up on the surface.
+Do not report: tiny pits or dents, rows of small dots, small or thin scratches, thin dark lines
+or black marks, mold spots, stains, dirt, discoloration, shadows, reflections, or the normal
+texture and gaps between strands.
+Do not name or classify the damage, and do not skip a candidate because its type is unclear.
+Use one bounding box for one continuous, visually connected damage area; for a long continuous
+scratch or strand defect, use one box covering its full visible extent. Use separate boxes
+only for visually separate damage areas with a clear gap between them.
+Coordinates are integers on a 0-1000 scale relative to the image width and height:
+[x1, y1, x2, y2] with x1 < x2 and y1 < y2. If there is no damage, return an empty list.

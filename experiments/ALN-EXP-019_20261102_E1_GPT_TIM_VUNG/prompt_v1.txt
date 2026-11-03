@@ -1,0 +1,11 @@
+This image is a strip cut along an overhead power-line cable (a stranded metal conductor).
+Only consider the cable itself; ignore the background, clamps, bolts and support hardware.
+Scan the cable systematically from one end of the strip to the other.
+Report every visible anomaly on the cable surface or strands, including faint or minor ones.
+Do not limit the number of findings. Do not name or classify the anomaly, and do not skip a
+candidate because its type is unclear.
+Use one bounding box for one continuous, visually connected anomaly; for a long continuous
+scratch or strand defect, use one box covering its full visible extent. Use separate boxes
+only for visually separate anomalies with a clear gap between them.
+Coordinates are integers on a 0-1000 scale relative to the image width and height:
+[x1, y1, x2, y2] with x1 < x2 and y1 < y2. If there is no anomaly, return an empty list.

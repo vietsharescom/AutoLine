@@ -61,6 +61,21 @@ def _attr(obj, label):
     return {names[a["spec_id"]]: a["value"] for a in obj.get("attributes", []) if a["spec_id"] in names}
 
 
+def _hinh(s):
+    """CA-024: CVAT lưu box xoay = `points` CHƯA xoay + `rotation` (độ, chiều kim đồng hồ quanh tâm, trục y hướng xuống).
+    -> (bbox xywh = AABB bao box đã xoay, {} hoặc {rotation, obb: 4 đỉnh}). Không xoay → bbox như cũ, không thêm khoá."""
+    import math
+    x1, y1, x2, y2 = s["points"][:4]
+    goc = float(s.get("rotation") or 0.0)
+    if goc % 360 == 0:
+        return [round(x1, 1), round(y1, 1), round(x2 - x1, 1), round(y2 - y1, 1)], {}
+    cx, cy, hw, hh = (x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2
+    c, sn = math.cos(math.radians(goc)), math.sin(math.radians(goc))
+    obb = [[round(cx + dx * c - dy * sn, 1), round(cy + dx * sn + dy * c, 1)] for dx, dy in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))]
+    ex, ey = abs(hw * c) + abs(hh * sn), abs(hw * sn) + abs(hh * c)
+    return [round(cx - ex, 1), round(cy - ey, 1), round(2 * ex, 1), round(2 * ey, 1)], {"rotation": round(goc, 2), "obb": obb}
+
+
 def doc_task(shapes, tags, labels, frames, anh, tax):
     """Annotation CVAT → bản ghi theo ảnh P01–P25 + danh sách còn thiếu. Ánh xạ THEO TÊN nhãn, khung → tên tệp → mã P."""
     by_id = {l["id"]: l for l in labels}
@@ -77,13 +92,12 @@ def doc_task(shapes, tags, labels, frames, anh, tax):
         r["ghi_chu"] = " | ".join(x for x in (r["ghi_chu"], at.get("ghi_chu", "")) if x)
     for s in shapes:
         l, r = by_id[s["label_id"]], kq[fr[s["frame"]]]
-        x1, y1, x2, y2 = s["points"][:4]
-        bbox = [round(x1, 1), round(y1, 1), round(x2 - x1, 1), round(y2 - y1, 1)]
+        bbox, xoay = _hinh(s)
         at = _attr(s, l)
         if l["name"] == BAT_DINH:
-            r["bat_dinh"].append({"bbox": bbox, "ly_do": at.get("ly_do")})
+            r["bat_dinh"].append({"bbox": bbox, "ly_do": at.get("ly_do"), **xoay})
         else:
-            r["box"].append({"lop": l["name"], "muc": at.get("muc"), "bbox": bbox})
+            r["box"].append({"lop": l["name"], "muc": at.get("muc"), "bbox": bbox, **xoay})
     thieu = []
     loai = dict(LY_DO)
     for ma, r in kq.items():

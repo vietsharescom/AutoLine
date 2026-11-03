@@ -381,7 +381,7 @@ em{color:var(--ink2)}
 <td><strong>Cold start — find regions (box 3), no client labels</strong></td>
 <td><strong>GPT-6.1 Sol on the cropped cable strip</strong> (×1 / ×2); neutral prompt</td>
 <td>Best zero-shot on Hydro (72.1, Astra model); LineVue: <strong>no valid number yet</strong></td>
-<td><strong>E1</strong> on the 25 pilot images; stop if R &lt; 0.2 and P &lt; 0.5 on both IoU 0.5 and centre matching</td>
+<td><strong>E1</strong> on the 25 pilot images; D6 (Decision 94): stop if the upper 95% CI bound of P &lt; 0.5 and of R &lt; 0.2 (IoU 0.5); four states STOP / CONTINUE / CONTINUE-WITH-WARNING / INCONCLUSIVE</td>
 </tr>
 <tr>
 <td>Raising cold-start recall</td>

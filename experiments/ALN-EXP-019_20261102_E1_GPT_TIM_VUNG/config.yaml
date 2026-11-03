@@ -1,0 +1,72 @@
+# ALN-EXP-019 E1 — khoá theo README v1.0 APPROVED (QĐ 95). Đổi dòng nào = phiên bản README mới + lượt mới (ke_hoach §1.6).
+exp: ALN-EXP-019
+prompt: {tep: prompt.txt, sha256: 3ae87cae9fc554a0bb57832770d28ac1d7b9fdd69907520402d47ff731102576}   # v2.2 — QĐ 96 bổ sung (Andy #775); v2.1 = prompt_v21.txt · v1 = prompt_v1.txt
+
+kham_pha:                                 # QĐ 97 (Andy #777): KHÁM PHÁ trên 25 ảnh đã xem — không phải phép đo độc lập / xác nhận
+  v23: {prompt: prompt_v23.txt, sha256: cd98bbdb6405ff6661aec30987ec583a9dc33423a8f26ea0289d578292b80c87, jsonl: goi_lv_v23.jsonl}
+
+lv:                                       # README §3.2 — E1-LV
+  danh_sach: runs/ALN-044/pilot/danh_sach.json
+  danh_sach_sha256: 87bec595b92a1d20e2cc8cf91ec48d89e81639b65b91fd24f68eac4e01f2368e
+  anh: data/raw/linevue
+  tham_chieu: runs/ALN-044/cvat/vong1_khoa_20261103_b3.json       # b3 = task 49 có góc xoay (CA-024; Andy #761); b2 sai hình học
+  tham_chieu_sha256: 91c6fae6f1954bc1f67f1dfe5821531cae9c2b3ac35d2956b4d63c5363aab9b1
+  defect_id: runs/ALN-EXP-019/defect_id_b3/phieu_defect_id.json     # 10 / 10 cặp riêng trên b3 (Andy #764–#767)
+  defect_id_sha256: aa39012d698d3fee38bf4758e3fbb8e7ac5ab6d5abb89e8b4d4a4d43684a9281
+  so_anh: 25
+  so_box: 82
+  so_bat_dinh: 8
+
+dai_cap:                                  # README §3.2 — chạy lại cả 25 ảnh, cùng cách LVL-EXP-022 (Qwen box → SAM 3 → mask → crop)
+  qwen_dir: models/qwen3vl_2b             # Qwen/Qwen3-VL-2B-Instruct @ 89644892…, fp16
+  qwen_max_pixels: 1016064
+  qwen_max_new_tokens: 128
+  sam3_dir: models/sam3                   # facebook/sam3, tracker, fp16
+  gian_px: 0                              # Andy #765 "vậy thì làm sát mask": khung = mask SAM 3 gốc (LVL nới 12)
+  le_px: 16                               # Andy #768–#769: sát mask SAM 3 + lề an toàn 16 (sợi lòi / broken strand); LV pilot cắt 0 box
+  co_iou_min: 0.9                         # cờ sam3_iou < 0,9
+  co_mask_min: 0.01                       # cờ mask < 1 % ảnh
+  co_mask_max: 0.40                       # cờ mask > 40 % ảnh
+
+api:                                      # README §3.1 (A1)
+  env_file: D:/AutoLine/.env              # Andy #782: key mới trong tổ chức OpenAI còn tiền (key cũ ở LineVue_Label hết tiền, 429) — đọc lúc chạy, KHÔNG chép / in / ghi log; .gitignore dòng 10
+  key_label: OPEN API
+  model: gpt-6.1-sol
+  max_completion_tokens: 4000
+  image_detail: high
+  goi_lai_khi_loi_mang: 3
+  luong: 4
+  jpeg_q: 90
+
+crop: {zoom: [1, 2], resample: LANCZOS}   # ×1 · ×2 (LVL-EXP-038 exp038.py dòng 77–80)
+
+luot:                                     # README §3.4
+  thu_kho_so_khung: 3
+  thu_kho_seed: 20261110
+  on_dinh: {so_anh: 5, seed: 20261109, zoom: 2, them_luot: 2}
+
+hydro:                                    # README §3.2 — E1-HY bắt buộc
+  don_vi: runs/ALN-EXP-017/chinh/don_vi.jsonl
+  du_lieu: {raw: data/raw/cableinspect_ad, mask: data/derived/cableinspect_ad_nen_v1_xam128, split: projects/autoline/split}
+  so_khung: 226
+  so_box: 389
+  so_nhom: 193
+  so_cum: 114
+  so_video: 18
+  nhom_khung: {chua_xem: 110, da_xem: 73, hon_hop: 43}
+  khung_sach: {so: 32, seed: 20261108, toi_da_moi_video: 3, cach_khung_co_box: 30}   # 40 → 32: luật chỉ cho 32 (12 video); Andy #764 (a)
+  le_px: 32                               # Andy #769: lề 32 (M_CORE chỉ ôm lõi; lề 0 / 16 / 32 cắt 51 / 15 / 1 box chuyên gia)
+
+cham:                                     # README §2.2–§2.6
+  iou: 0.5
+  tam_no_px: 5
+  tam_no_ti_le: 0.25
+  bat_dinh_dien_tich: 0.5
+  bootstrap: {n: 2000, seed: 20261107}
+  d6: {p_san: 0.5, r_san: 0.2, bo_luot_toi_da: 0.10}
+  co_canh_ngan_px: [20, 40]
+
+chi_phi:                                  # README §3.5
+  usd_moi_trieu_token_vao: 2.0            # V2 bên thứ ba, chưa xác nhận (như EXP-017)
+  usd_moi_trieu_token_ra: 10.0
+  tran_usd: 7.0

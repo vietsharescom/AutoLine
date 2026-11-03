@@ -75,6 +75,10 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261102_andy_aln_qd91_duyet_ke_hoach_e1_e3.md | chat phiên ALN 2026-11-02 (phiên 14, #697), Andy "TRONG PHẦN NÀY DUYỆT KẾ HOẠCH … TỪ DÒNG 1466 gpt_audit.md" — QĐ 91 (viết tại dự án, không chép; đoạn GPT dòng 1466–1567 sha `d3b28680…`) | — | — |
 | docs/records/source/20261102_andy_aln_qd92_khoa_nhan_linevue_v15.md | chat phiên ALN 2026-11-02 (phiên 15, #719 / #720 + Andy chọn "Chỉ nhãn v1.5 LVL", "Khoá, không xoá") — QĐ 92 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_qd93_duyet_bo_final.md | chat phiên ALN 2026-11-02 (phiên 15, #724 / #725 + 3 lựa chọn của Andy) — QĐ 93 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd97_kham_pha_prompt_v23.md | chat phiên ALN 2026-11-03 (phiên 16, #776–#777) — QĐ 97 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261103_andy_aln_qd96_readme_e1_v11_prompt_v21.md | chat phiên ALN 2026-11-03 (phiên 16, #761–#772) — QĐ 96 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261102_andy_aln_qd95_duyet_readme_e1.md | chat phiên ALN 2026-11-02 (phiên 16, #752 "duyệt E1 …") — QĐ 95 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261102_andy_aln_qd94_d6_bon_trang_thai_e1.md | chat phiên ALN 2026-11-02 (phiên 16, #741 "ok" cho 5 câu #740) — QĐ 94 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261102_andy_aln_quan_sat_linevue_khac_hydro.md | chat phiên ALN 2026-11-02 (phiên 11, #538), Andy quan sát dây LineVue khác Hydro sau vẽ pilot T11 vòng 1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd81_t9_t10_ap_n1.md | chat phiên ALN 2026-11-01 (phiên 11, #524), Andy chọn T9 "Đã xem" + T10 / áp N1 "Đồng ý" — QĐ 81 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261101_andy_aln_qd80_n1_tran_11usd.md | chat phiên ALN 2026-11-01 (phiên 11, #508), Andy "ok 11usd" — trần lượt chính thức N1 — QĐ 80 (viết tại dự án, không chép) | — | — |

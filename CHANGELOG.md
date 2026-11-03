@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-03 phiên 16
+- E1 = **ALN-EXP-019** v1.1 (README → CONS-041 / 042 → **QĐ 94** D6 4 trạng thái · **QĐ 95** · **QĐ 96** prompt v2.1 / v2.2 · **QĐ 97** khám phá v2.3) · chạy LV v2.2 (D6 ×1 INCONCLUSIVE) · Hydro 516 lượt · LV v2.3 · **ALN-RPT-013 v0.4** · CONS-040 v1.1 + bộ FINAL (dòng D6) · **CA-024** `scripts/cvat_t11.py` đọc `rotation` (khoá nhãn b3) · mới `src/autoline/dai_cap.py` (chép LVL), `src/autoline/tim_vung.py`, `tests/test_dai_cap.py`, `tests/test_tim_vung.py` · AIMS §6 đăng ký · backlog ALN-142, 143 · key API `D:\AutoLine\.env` (git-ignore)
+
 ## 2026-11-02 phiên 15
 - ALN-CONS-039 phiếu (v0.3) → trả lời Claude / Copilot / GPT (2 vòng) → **ALN-CONS-040 v1.0 APPROVED** (sửa CONS-028, bỏ detector-first) · **QĐ 92** khoá nhãn LineVue v1.5 (`configs/cam_dung.yaml`) · **QĐ 93** bộ chốt `docs/records/BO_CHOT/` (RPT-012 v1.0 mục lục · lưu đồ Stage 0/1/2 VN + EN · bảng kết quả v1.2 + bản EN) · SRS v3.6 · SOFTWARE_ARCHITECTURE v1.3 · AIMS v2.19 · CLAUDE.md · `configs/bo_chot.yaml` + test · backlog ALN-139–141
 

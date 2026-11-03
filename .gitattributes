@@ -7,3 +7,4 @@ docs/records/reports/ALN-RPT-009_*/**/dap_an_T0*.json -text
 experiments/ALN-EXP-016_*/do.py -text
 experiments/ALN-EXP-016_*/config.yaml -text
 experiments/ALN-EXP-017_*/config.yaml -text
+experiments/ALN-EXP-019_*/prompt*.txt -text

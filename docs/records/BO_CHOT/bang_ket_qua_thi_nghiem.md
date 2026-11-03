@@ -79,7 +79,7 @@
 
 | Vị trí trong lưu đồ James | Đề xuất | Căn cứ | Điều kiện / việc cần đo |
 |---|---|---|---|
-| **Cold start — tìm vùng (ô 3), 0 nhãn khách** | **GPT-6.1 Sol, cắt dải cáp** (×1 / ×2); prompt trung tính | Zero-shot tốt nhất trên Hydro (72,1, model Astra); LineVue **chưa có số hợp lệ** | **E1** đo trên 25 ảnh pilot; nếu R < 0,2 và P < 0,5 → không dùng (D6) |
+| **Cold start — tìm vùng (ô 3), 0 nhãn khách** | **GPT-6.1 Sol, cắt dải cáp** (×1 / ×2); prompt trung tính | Zero-shot tốt nhất trên Hydro (72,1, model Astra); LineVue **chưa có số hợp lệ** | **E1** đo trên 25 ảnh pilot; D6 (QĐ 94): DỪNG khi cận trên KTC của P < 0,5 **và** R < 0,2 (IoU 0,5) · 4 trạng thái DỪNG / TIẾP / TIẾP — CẢNH BÁO / INCONCLUSIVE |
 | Tăng recall cold start | **Không** union / cascade ở cold start (CONS-040 A6) | Union từng làm báo sai tăng mạnh (CAL / LVL) → tốn giờ người | Cascade chỉ khi có bằng chứng bỏ sót là nút thắt (sau E1 / Stage 2) |
 | **Mask / OBB (ô 4)** | **SAM 3 (hoặc SAM 2) với prompt là box**, không dùng điểm | box > điểm; từ box GPT gần trần | Thước mask LineVue chưa có; lỗi dài kém |
 | **Gọi tên (gợi ý cho người)** | GPT M1 (đã có, 0,58 Hydro) — **người chốt** | EXP-017 | Ứng viên rẻ: DINOv2-kNN ảnh mẫu (0,70 Hydro) — so cùng 236 đơn vị **ngoài QĐ 91** |

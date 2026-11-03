@@ -24,7 +24,7 @@ Danh sách máy đọc của bộ FINAL: `configs/bo_chot.yaml` (test `tests/tes
 |---|---|---|
 | 1 | 3 slide James + lời Andy trong `docs/records/source/` | Đề bài |
 | 2 | Quyết định Andy (QĐ) — số lớn thắng số nhỏ khi cùng nội dung; mới nhất: **QĐ 93** | Luật |
-| 3 | **ALN-CONS-040 v1.0** (+ ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
+| 3 | **ALN-CONS-040 v1.1** (X2 sửa bởi QĐ 94; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
 | 4 | **Tệp này + lưu đồ FINAL** | Bản đọc hợp nhất; lệch bậc 1–3 thì bậc 1–3 đúng và phải sửa tệp này |
 | 5 | `pipeline.html` (sinh từ `configs/pipeline_map.yaml` + `configs/backlog.yaml`) | Thứ tự thi hành + trạng thái việc ALN |
 | 6 | FID / README EXP đã APPROVED | Đặc tả từng việc |
@@ -60,10 +60,12 @@ Bước AutoLine thêm, không có trên slide: kho dữ liệu, EDA, chuẩn ho
 | 91 | Kế hoạch E1 → E2 → E3 → F26 |
 | 92 | **Nhãn + số LineVue v1.5 của LVL KHOÁ** (`configs/cam_dung.yaml`) |
 | **93** | **Bộ FINAL** (tệp này) · CONS-040 v1.0 APPROVED, sửa CONS-028 · X1–X10 chốt · người duyệt cả box + mask |
+| **95** | **Duyệt README E1** (ALN-EXP-019 v1.0) — **Gate 1 mở** [Nguồn](../source/20261102_andy_aln_qd95_duyet_readme_e1.md) |
+| **94** | **D6 của E1 = 4 trạng thái** (IoU 0,5 + KTC theo video; DỪNG / TIẾP / TIẾP — CẢNH BÁO / INCONCLUSIVE); ghép tâm chỉ chẩn đoán → CONS-040 **v1.1** (X2) [Nguồn](../source/20261102_andy_aln_qd94_d6_bon_trang_thai_e1.md) |
 
 ## 4. Bây giờ được làm gì
 - **Gate 0 — XONG** (QĐ 93): bộ FINAL + ISO + máy kiểm.
-- **Gate 1 — việc kế:** Claude viết **README E1** (ALN-132) theo CONS-040 A1 / X1 / X2 + quy tắc `bat_dinh` → **Andy duyệt** → mới chạy E1.
+- **Gate 1 — MỞ (QĐ 95):** README E1 = [ALN-EXP-019](../../../experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/README.md) v1.0 APPROVED (D6 theo QĐ 94) → đang chạy E1 (ALN-132).
 - Song song: ALN-135 (chọn + khoá tập E2 / E3, script bấm giờ) · ALN-136 (chuẩn hoá hồ sơ) · ALN-129 (crushed, nâng ưu tiên).
 - **Không làm** ngoài Gate đang mở; Gate 3 (RF-DETR diagnostic), Gate 4 (Stage 2), Gate 5 (triển khai) chờ điều kiện ở CONS-040 §6.
 
