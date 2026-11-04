@@ -93,6 +93,8 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261103_andy_aln_qd116_exp026_dung_30_36.md | chat phiên ALN 2026-11-03 (phiên 19, #944) — QĐ 116 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd117_stage0_20_anh_truoc.md | chat phiên ALN 2026-11-03 (phiên 19, #959) — QĐ 117 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd118_duyet_exp027.md | chat phiên ALN 2026-11-03 (phiên 19, #960) — QĐ 118 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md | chat phiên ALN 2026-11-04 (phiên 19) — QĐ 119 "duyệt 0-B + 0-F" (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_tu_dong_hoa_cao_nhat.md | chat phiên ALN 2026-11-04 (phiên 19) — định hướng tự động hoá cao nhất (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd102_exp021_xu_huong.md | chat phiên ALN 2026-11-03 (phiên 17, #841–#842) — QĐ 102 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd101_duyet_exp020_gate3.md | chat phiên ALN 2026-11-03 (phiên 17, #831–#832) — QĐ 101 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd100_khep_buoc_chot_bao_cao.md | chat phiên ALN 2026-11-03 (phiên 17, #813–#814) — QĐ 100 (viết tại dự án, không chép) | — | — |

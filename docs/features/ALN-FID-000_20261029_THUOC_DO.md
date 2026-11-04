@@ -214,6 +214,25 @@ Căn cứ: CONS-018 §2.4 (kiểm `score`, `data` trên dữ liệu thật) · [
 - `report_block()` (9 phần §3.11)
 - JSON ghi phiên bản FID-000, phiên bản gold, ngưỡng confidence + tập hiệu chỉnh, phạm vi lớp.
 
+### 3.15 Đề xuất v0.7 — **DRAFT, chờ Andy duyệt** (QĐ 119 · CA-029 · ALN-CONS-044 D4 / D5 / D7 / D12.7 / D13.e / 0-F)
+v0.6 (§3.0–§3.14) **vẫn hiệu lực**; mục này **thêm** chỉ số cho Stage 0 / 1 tự động hoá, không đổi định nghĩa cũ. Nguồn: [QĐ 119](../records/source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md) · [ALN-CONS-044](../records/consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) v1.0.
+
+| Mã | Nội dung | Vì sao |
+|---|---|---|
+| **N1 — Số chính cổng nháp** | Mọi README cổng nháp (Stage 0 / 1) ghi rõ ở §2: **"số chính = R / P @ IoU 0,5 (FID-000 §3.5, QĐ 94)"**; R ghép tâm · IoU 0,3 · thước `obb` = **chẩn đoán**, báo cạnh, **không** làm điều kiện cổng. `check_docs` (đề xuất): README có `Stage: 0` / `1` mà ngưỡng cổng chỉ nêu R tâm → vi phạm | CA-029 (EXP-027 lấy R tâm làm số cổng) |
+| **N2 — Ba loại precision** | `box_precision` (box máy khớp vết, bỏ lớp) · `class_precision` (trong box **đúng vùng**, lớp đúng) · `end_to_end_precision` (box đúng vùng **và** đúng lớp / tổng box máy). Recall tương ứng: `box_recall` · `class_recall_on_found` · `end_to_end_recall` ("% vết tìm được **và** gọi đúng lớp") | GPT vòng 3 · Copilot vòng 2 (toàn chuỗi) |
+| **N3 — Hai loại box sai cho người duyệt** | `fp_xoa` = box máy **không** chạm vết (tâm ngoài mọi box gold + `bat_dinh`) → người phải **xoá** · `fp_keo` = tâm trong vết nhưng IoU < 0,5 → người chỉ **kéo sửa**. Báo `p_tam` = 1 − fp_xoa / box máy cạnh P @ 0,5 | D13 (công xoá ≠ công kéo) |
+| **N4 — Box trên ảnh / đoạn sạch** | `box_anh_sach` = **tổng** box máy trên ảnh không có vết lớp + **số ảnh** đó (không ghi "box / ảnh" mập mờ); LineVue lấy mẫu theo đoạn video (B2 v0.6) | CONS-043 dòng 17 (đọc nhầm) |
+| **N5 — Chỉ số gọi lớp** | trên box gold (khâu B riêng): **macro-F1** · **balanced accuracy** · **P / R theo lớp** · **ma trận nhầm** · **coverage** (tỉ lệ box model dám gợi ý) · **selective accuracy** (độ đúng trên phần không từ chối) · **uncertain rate** · **nhất quán 3 lượt** (VLM) · **ECE theo lớp** (hiệu chỉnh tin cậy). Không dùng **một** số macro top-1 để quyết; không để macro bù lớp trọng yếu | GPT vòng 1 §3 · vòng 2 |
+| **N6 — Mức tự động (QĐ 119)** | **L2 lớp** cho lớp c khi (trên thước khoá): `class_precision_c` cận dưới KTC ≥ ngưỡng L2_c **và** coverage_c ≥ ngưỡng · **L3** khi điều kiện L2 giữ qua **≥ 2 lô mới** (lượt quay chưa dùng) + `loi_lot_c` (N8) ≤ ngưỡng. Ngưỡng **đặt sau audit** phân bố lỗi + chi phí bỏ sót từng lớp, **khoá trước** lô đánh giá; `threshold_status: PROVISIONAL` tới khi Andy duyệt (A5 v0.6) | QĐ 119 · GPT vòng 3 dòng 159 |
+| **N7 — Công người kiểm (thước mục tiêu QĐ 119)** | đo ở vận hành (FID-009 log): **% ảnh chấp nhận nguyên** · **thao tác / ảnh** = xoá + thêm + sửa hình + đổi lớp + sửa mask (đếm riêng từng loại) · **phút active / ảnh** (tách active / idle / chờ API; `working_time` CVAT không phải giờ lao động) · **phút / vết đã xác minh** · theo lớp, theo nguồn nháp | QĐ 119 · GPT vòng 1 §6 |
+| **N8 — Lỗi lọt qua người** | cài **ảnh gold ẩn** (người không biết) vào mỗi lô vận hành: `loi_lot` = nhãn cuối người chấp nhận sai so gold / tổng vết gold ẩn — theo lớp; ảnh gold ẩn **không** vào train, đăng ký `gold_registry` | QĐ 119 0-F.4 (automation bias) |
+| **N9 — Bộ xác minh (verifier)** | AUROC · **false acceptance rate** (box sai được cho qua) · **false rejection** (box đúng bị loại = vết mất) · ở điểm vận hành: % box sai bỏ được / số vết mất | GPT vòng 3 · EXP-032 |
+| **N10 — Độ nhạy theo lượt quay** | kèm bootstrap: **leave-one-video-out** (bỏ lần lượt từng lượt quay, báo khoảng min–max của số chính) khi số lượt quay < 20 | GPT vòng 1 dòng 213 |
+| **N11 — Chi phí** | **USD API / ảnh** · **giây GPU / ảnh** cho mỗi nguồn nháp / kỹ thuật | GPT vòng 3 |
+
+**Đầu ra code (đề xuất, sau khi duyệt):** `score.py` thêm `precision_ba_loai()` · `fp_hai_loai()` · `class_metrics(conf_matrix, coverage, selective, ece)` · `lovo()`; `stats.py` giữ bootstrap; báo cáo JSON ghi `fid000_version: v0.7`. Test: canary mới C29–C36 (một case cho mỗi N2–N5, N9, N10) — test đỏ trước, code sau (AIMS §9).
+
 ## 4. Tiêu chí đạt (chốt TRƯỚC khi chạy; số + đơn vị đếm)
 - **Hợp đồng chỉ số (v0.4) APPROVED** khi Andy duyệt định nghĩa §3.0–§3.7, §3.9, §3.11–§3.12 (đại lượng, mẫu số, đơn vị, KTC). Ngưỡng §3.8 và δ để TẠM.
 - **FID-000 DONE** khi:
@@ -289,6 +308,7 @@ Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` ·
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.7 DRAFT (§3.15) | 2026-11-04 | **Đề xuất — chờ Andy duyệt** (QĐ 119 · CA-029 · CONS-044): N1 số chính cổng nháp = IoU 0,5 · N2 ba loại precision · N3 box sai xoá / kéo · N4 box ảnh sạch (tổng + số ảnh) · N5 chỉ số gọi lớp (macro-F1, balanced, coverage, selective, uncertain, ECE) · N6 mức tự động L2 / L3 theo lớp · N7 công người kiểm · N8 lỗi lọt (gold ẩn) · N9 bộ xác minh · N10 leave-one-video-out · N11 chi phí. v0.6 vẫn hiệu lực |
 | v0.4 APPROVED | 2026-10-29 | **Andy duyệt** (tin #145 "ok"; QĐ 23): hợp đồng chỉ số §3.0–§3.7, §3.9, §3.11–§3.12 + cổng tầng 1 + tầng 2, A nay / D sau, Hydro không vào cổng + câu 6 (IoU 0,5 chính). **Ngưỡng §3.8 + δ vẫn TẠM** — chốt ở phiên bản sau khi có S1-007 / EXP-004 / EXP-006. AIMS E11-3 sửa cho khớp (v2.5) |
 | v0.4 | 2026-10-29 | **Hợp đồng chỉ số** (GPT phản biện v0.3 → tổng hợp ALN-CONS-008 → Andy tin #144 "ok"). **Sửa lỗi v0.3:** precision 0,30 = **2,33** box sai / box đúng (v0.3 ghi "~2") · Coverage tách **Raw-frame / Workflow**, chốt mẫu số (lượt không có quan sát không tính sót) · bootstrap Hydro theo **114 cụm** (v0.3 theo nhóm) · **bỏ tự gộp** 85 box cùng lớp / nhóm / khung. **Thêm:** **2 tầng** (kỹ thuật + hiệu quả quy trình S1-004 / S1-007, nơi đo FID-010 / EXP-006) · đơn vị lấy mẫu lại theo từng chỉ số · **phạm vi lớp hỗ trợ** + "đủ bằng chứng cho X / 7 lớp" · tập hiệu chỉnh ngưỡng confidence (không dùng gold; ngưỡng theo miền cần tập hiệu chỉnh của miền) · R@10 khoá cách tính (10 / ảnh, NMS trước, số phụ) · canary C17 / C18 · phản chứng 8. **Thu hẹp:** chỉ đầu ra **box** (OBB / mask để sau). **Đổi tên:** Recall phát hiện (nhóm, lớp). **Ngưỡng 0,50 / 0,50 / 0,30 và δ 0,03 → TẠM**, chưa khoá; cổng thật = tầng 2 (giờ −20 %, SRS-S1-004) |
 | v0.6 APPROVED | 2026-10-30 | **QĐ 50** (Andy Tin #527 "duyệt FID-000", câu 8–15). Nội dung soạn ở bản đề xuất §3.14: Q1–Q3 (CONS-018 §2.4, chờ Andy từ Tin #473) + GPT kiểm chéo v0.5 (CONS-020, Andy Tin #525): 7 câu luật mới (Q1–Q3, B1–B4) + 9 làm rõ (A1–A9, sửa tại chỗ §3.1, §3.6, §3.10) · canary C19–C28 · câu 8–15 §6 |

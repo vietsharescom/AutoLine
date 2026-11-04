@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-04 — phiên 19
+- EXP-027 DONE v1.2 (CA-029) · QĐ 119 · CONS-043 / CONS-044 v1.1 APPROVED · bộ FINAL CONS-040 v1.3 / RPT-012 v1.1 / lưu đồ ô 5 · FID-009 v0.1 (mới) · FID-000 §3.15 · FID-014 §3.13 · EXP-029 v0.3 · EXP-030 v0.2 · EXP-032 v0.1 · EXP-028 v0.1 (hoãn) · nháp lưu đồ dữ liệu cho khách (ALN-165) · bảng Word luồng × code × dataset.
+
 ## 2026-11-03 phiên 17
 - QĐ 98–104 · ALN-EXP-019 / 020 / 021 DONE · ALN-RPT-013 v1.4 · RPT-014 v1.1 · RPT-015 v1.2 · kế hoạch thử nghiệm sau LVL v0.2
 - Mới: `scripts/chon_e2_e3.py`, `scripts/bam_gio.py`, `scripts/md2docx.py` (+ test) · AIMS §14.0 L9 (khép bước) · backlog ALN-144–152 · lưu đồ FINAL EN + bảng Sources & links

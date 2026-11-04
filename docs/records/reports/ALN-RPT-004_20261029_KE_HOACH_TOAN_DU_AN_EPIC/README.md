@@ -67,7 +67,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  |  | EXP-004 lát mỏng: zero-shot + model chỉ Hydro + cổng Good enough? trên gold LineVue DONE | ❌ | EXP-004 chưa có tệp |
 |  |  | EXP-009 lớp mới (giấu 1 lớp) DONE — slide 1 | ❌ | EXP-009 chưa có tệp |
 |  |  | ACC-04 (a) cổng đúng nhánh + (b) báo chất lượng nháp theo lớp — Andy đọc kết luận | ❌ | chờ người xác nhận |
-| **P2** Stage 1 — lô ảnh, nháp, người sửa CVAT, phân xử nguồn nháp — ⏳ chưa qua | **E6** Stage 1 — lô + CVAT + phân xử nguồn nháp (bước 9 · slide 2 trên) (0 / 5) | FID-009 Stage 1 DONE (CVAT riêng QĐ 13) | ❌ | FID-009 chưa có tệp |
+| **P2** Stage 1 — lô ảnh, nháp, người sửa CVAT, phân xử nguồn nháp — ⏳ chưa qua | **E6** Stage 1 — lô + CVAT + phân xử nguồn nháp (bước 9 · slide 2 trên) (0 / 5) | FID-009 Stage 1 DONE (CVAT riêng QĐ 13) | ❌ | FID-009 v0.1 DRAFT |
 |  |  | EXP-005 cả ảnh vs ô dải cáp DONE (S1-008) | ❌ | EXP-005 chưa có tệp |
 |  |  | ≥ 1 lô chạy thật, nhãn đã sửa lưu (S1-001) | ❌ | projects/autoline/state/stage1_lo_001.json |
 |  |  | FID-010 phân xử + mốc giờ DONE | ❌ | FID-010 chưa có tệp |
@@ -124,7 +124,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 8 | ALN-EXP-014 | thử Stage 0 sớm ~50 ảnh, Qwen + GPT, xem bằng mắt (slide 3 mục 1) | E5 | FID-014 | chưa có tệp |
 | 9 | ALN-EXP-009 | lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) | E5 | EXP-004 | chưa có tệp |
 | 9 | ALN-FID-008 | Stage 0 (VLM → SAM 3 → OBB) | E5 | EXP-004 | chưa có tệp |
-| 10 | ALN-FID-009 | Stage 1 (lô + CVAT riêng) | E6 | FID-008 | chưa có tệp |
+| 10 | ALN-FID-009 | Stage 1 (lô + CVAT riêng) | E6 | FID-008 | v0.1 DRAFT |
 | 10 | ALN-EXP-005 | cả ảnh vs ô dải cáp (S1-008) | E6 | FID-008 | chưa có tệp |
 | 11 | ALN-FID-010 | phân xử + mốc giờ (+ box xoá / thêm, % ảnh không nháp hữu ích, VRAM, chi phí API) | E6 | mốc giờ | chưa có tệp |
 | 11 | ALN-EXP-006 | vẽ tay / A / C (giờ −20 %, không giảm recall) | E6 | FID-010 | chưa có tệp |

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoLine data flow</title>
+<!-- ALN-165 DRAFT (Andy phiên 19 sau compact: "vẽ lại" — bám 15 ô slide James, mỗi ô ghi dữ liệu vào). Chưa thay bản FINAL luu_do_stage_0_1_2_en.html — chờ Andy duyệt. -->
+<style>
+:root{--ink:#1f2328;--muted:#5b616b;--line:#9aa1ab;--bg:#fcfcfb;
+--vlm:#fff4c2;--vlmb:#e0b400;--seg:#dce9fb;--segb:#5b8fd6;--ppl:#fde3d3;--pplb:#e0814a;--trn:#dcf1d6;--trnb:#5aa64a;--dec:#ffffff;--grey:#eef0f2;
+--tTRAIN:#2e7d32;--tGOLD:#b3261e;--tSEL:#6a3fb5;--tSEAL:#555;--tINIT:#00796b;--tPOOL:#1f5fae;--tNONE:#8a8f98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",Arial,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+h2{font-size:18px;margin:26px 0 8px}
+.stage{border:1px solid #e6e1d3;border-radius:10px;padding:12px;margin:10px 0}
+.s0{background:#fffdf6}.s1{background:#fff9ee}.s2{background:#f2f7fd}
+.stitle{font-weight:700;margin-bottom:8px}
+.row{display:grid;gap:12px;align-items:stretch}
+.r5{grid-template-columns:repeat(5,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r3{grid-template-columns:repeat(3,1fr)}
+.box{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;position:relative;background:#fff}
+.box .n{position:absolute;top:-11px;left:-8px;background:#c62828;color:#fff;border-radius:50%;width:24px;height:24px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.box .t{font-weight:700}
+.box .j{color:var(--muted);font-size:12px;font-style:italic;margin-bottom:6px}
+.vlm{background:var(--vlm);border-color:var(--vlmb)}.seg{background:var(--seg);border-color:var(--segb)}
+.ppl{background:var(--ppl);border-color:var(--pplb)}.trn{background:var(--trn);border-color:var(--trnb)}
+.dec{background:var(--dec);border-style:dashed}.gry{background:var(--grey)}
+.data{border-top:1px solid rgba(0,0,0,.12);margin-top:6px;padding-top:6px;font-size:12.5px}
+.data b{font-weight:600}
+.tag{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:11px;font-weight:700;margin:1px 3px 1px 0;vertical-align:1px}
+.TRAIN{background:var(--tTRAIN)}.GOLD{background:var(--tGOLD)}.SEL{background:var(--tSEL)}.SEAL{background:var(--tSEAL)}.INIT{background:var(--tINIT)}.POOL{background:var(--tPOOL)}.NONE{background:var(--tNONE)}
+.st{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:0 7px;margin-top:4px}
+.done{background:#e3f4e1;color:#2e7d32}.run{background:#fff1c9;color:#8a6200}.plan{background:#eceff3;color:#555}
+.arrow{text-align:center;color:var(--muted);font-size:13px;margin:6px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid #dfe3e8;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f3f5f7}
+td.num{text-align:right;white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted)}
+.never{background:#fdecea;border:1px solid #f3b8b3;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+@media (max-width:900px){.r5,.r4,.r3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>AutoLine — what data enters each box of the pipeline</h1>
+<p class="sub">Boxes and numbers follow James's original slides (A = cold start, boxes 1–6 · B = labelling loop, boxes 6–15). Under each box: <b>which data goes in, how many, and its role</b>. Customer data = <b>LineVue</b> (Kinectrics). Hydro-Québec data never goes through the labelling loop. DRAFT ALN-165 · 2026-11-03.</p>
+
+<p>
+<span class="tag GOLD">GOLD</span> scores drafts / models, never trained on ·
+<span class="tag SEL">SELECTION</span> cross-validation used to choose the recipe (the "validation" set) ·
+<span class="tag TRAIN">TRAIN</span> verified labels a model learns from ·
+<span class="tag POOL">POOL</span> unlabelled customer images waiting for a batch ·
+<span class="tag SEAL">SEALED</span> kept untouched for the final acceptance test ·
+<span class="tag INIT">INIT ONLY</span> used only to pre-train starting weights
+</p>
+
+<h2>Data inventory — where every image goes</h2>
+<table>
+<tr><th>Dataset</th><th>Images</th><th>Labels</th><th>Role</th><th>Used in box</th></tr>
+<tr><td><b>LineVue</b> — whole customer store</td><td class="num">2,241 · 18 runs</td><td>images only (old LineVue v1.5 labels are not used)</td><td>—</td><td>—</td></tr>
+<tr><td>&nbsp;↳ sealed runs <code>_09</code> + <code>_14</code></td><td class="num">194 + 226 = 420</td><td>none</td><td><span class="tag SEAL">SEALED</span></td><td>final acceptance (once)</td></tr>
+<tr><td>&nbsp;↳ quarantined folder (different size / PNG / unclear source)</td><td class="num">39</td><td>none</td><td><span class="tag NONE">NOT USED</span></td><td>—</td></tr>
+<tr><td>&nbsp;↳ <b>working store</b></td><td class="num">1,782</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;↳ <b>Pilot</b> (Andy drew to Hydro rules)</td><td class="num">25 · 15 runs</td><td>82 boxes + 8 uncertain</td><td><span class="tag SEL">SELECTION</span> 5-fold by run → then <span class="tag TRAIN">TRAIN</span> (23 images — 2 removed: same frame cluster as gold)</td><td>3, 5, 11</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;↳ excluded: old LVL gold + frames next to pilot / LVL gold</td><td class="num">213</td><td>—</td><td><span class="tag NONE">NOT USED</span></td><td>—</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;↳ <b>unseen pool</b></td><td class="num">1,544</td><td>none yet</td><td><span class="tag POOL">POOL</span></td><td>6 / 7 (Stage 1 batches)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ <b>E3</b> — drawn blind by Andy, no machine help</td><td class="num">20 · 14 runs</td><td>60 defects + 20 uncertain (ignored) · 1 clean image</td><td><span class="tag GOLD">GOLD</span> + whole frame cluster locked by code</td><td>2, 5, 15</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↳ <b>E2</b> — hand-drawn from scratch, timed</td><td class="num">10 · 10 runs</td><td>27 boxes · 20 min self-reported</td><td>manual-time baseline · <span class="tag TRAIN">TRAIN</span> (side branch)</td><td>5.2, 11</td></tr>
+<tr><td><b>Hydro-Québec CableInspect-AD</b> (expert labels, CC BY-NC-SA)</td><td class="num">4,798 frames · 114 clusters</td><td>3,864 boxes · 193 physical defects · 7 classes + severity</td><td><span class="tag INIT">INIT ONLY</span> + research gold (Hydro folds)</td><td>behind the model: class rules · starting weights for RF-DETR (3, 11) · 15 only if a model serves Hydro</td></tr>
+</table>
+<p class="note">Numbers: <code>runs/ALN-135/e2_e3_danh_sach.json</code> (store 2,241 → 1,782 → pool 1,544, of which E2 + E3 = 30), gold lock <code>e3_khoa_20261103.json</code> sha 86e6344f…, pilot lock sha 91c6fae6…, <code>configs/gold_registry.yaml</code>.</p>
+
+<h2>Slide A — Cold start: first labels for a new customer (zero labels from the customer)</h2>
+<div class="stage s0">
+<div class="row r4">
+  <div class="box ppl"><span class="n">1</span><div class="t">Define class</div><div class="j">Type, anchors, prompts</div>
+    <div class="data">Prompt + anchors for the <b>new client</b> (LineVue = the example new client).<br><b>In (today):</b> LineVue <b>ALN-DS-003</b> — <b>0 images as anchors</b>; GPT prompt v2.3 is text only (no example images, no class names). Its wording was tuned after viewing the 25 pilot images.<br><b>Behind the model (not shown to the client):</b> Hydro class rules, 7 classes + severity.<br><span class="st done">DONE — prompt v2.3</span></div></div>
+  <div class="box ppl"><span class="n">2</span><div class="t">Build gold set</div><div class="j">People label a small set; never trained on</div>
+    <div class="data"><b>In:</b> <b>LineVue E3 — 20 images</b> from the unseen pool, 14 runs.<br><b>Who:</b> Andy, blind, Hydro rules.<br><b>Out:</b> <span class="tag GOLD">GOLD</span> 60 defects (crushed 26 · long scratch 24 · deposit 7 · welded 3). Its frame clusters (97 images in the store) are blocked from training by code.<br><span class="st done">DONE</span></div></div>
+  <div class="box vlm"><span class="n">3</span><div class="t">VLM finds items</div><div class="j">Boxes or points</div>
+    <div class="data"><b>Pre-step:</b> Qwen3-VL 2B + SAM 3 cut the cable strip (geometry only, finds no defects).<br><b>Zero-shot (James):</b> <b>GPT-6.1 v2.3</b> boxes on the strip — 0 customer labels.<br><b>AutoLine addition (few-shot):</b> RF-DETR Small, starting weights <span class="tag INIT">Hydro</span>, trained on <span class="tag TRAIN">pilot 23 images</span>.<br>Recipe chosen on <span class="tag SEL">pilot 5-fold</span> (EXP-021…026).<br><span class="st done">GPT tested (E1)</span> <span class="st run">RF-DETR training</span></div></div>
+  <div class="box seg"><span class="n">4</span><div class="t">SAM 3 makes masks</div><div class="j">Box prompt → mask → OBB</div>
+    <div class="data"><b>In:</b> the draft boxes from box 3.<br><b>Out:</b> defect mask + rotated box for the reviewer.<br><span class="st plan">PLANNED</span> (design FID-008 not written; SAM 3 already runs for the cable strip)</div></div>
+</div>
+<div class="arrow">↓ drafts from box 3 / 4 are scored on the gold set</div>
+<div class="row r3">
+  <div class="box dec"><span class="n">5</span><div class="t">Good enough?</div><div class="j">Score the drafts on the gold set</div>
+    <div class="data"><b>In:</b> drafts of the 20 <span class="tag GOLD">E3</span> images, from GPT · RF-DETR (Hydro 1-class / Hydro 7-class / COCO start, 3 seeds) · GPT + RF-DETR merged.<br><b>Rule fixed before scoring:</b> YES if centre recall ≥ 0.70 and recall @ IoU 0.3 ≥ 0.40 (lower CI ≥ 0.55) · NO if centre recall &lt; 0.55 or recall @ 0.3 &lt; 0.30 · else UNCLEAR.<br><span class="st run">RUNNING — ALN-EXP-027</span></div></div>
+  <div class="box ppl"><span class="n">5.1</span><div class="t">YES · VLM + SAM 3 draft</div><div class="j">In Stage 1: people check and adjust</div>
+    <div class="data">Best draft source from box 5 feeds Stage 1 box 7.</div></div>
+  <div class="box ppl"><span class="n">5.2</span><div class="t">NO · People label</div><div class="j">Stage 1 starts from scratch in CVAT</div>
+    <div class="data"><b>Already measured:</b> <b>LineVue E2 — 10 images</b> drawn from scratch: 27 boxes, ~20 min (≈ 2 min / image, self-reported). This is the manual-time baseline the drafts must beat.<br><span class="st done">DONE</span></div></div>
+</div>
+<div class="arrow">↓</div>
+<div class="row r3">
+  <div class="box gry"><span class="n">6</span><div class="t">Go to labelling loop</div><div class="j">Stage 1, next slide</div></div>
+  <div class="box gry" style="grid-column:span 2"><div class="t">Runs once per class, per project · Gold set scores every model, now and later — never used for training</div>
+    <div class="data">AutoLine: gold = LineVue E3 (20 images now; batch 2 adds 30–40 → 50–60 in the improvement phase, ALN-164). Pilot 5-fold = the <span class="tag SEL">SELECTION</span> (validation) set; it is not gold because it has been trained on.</div></div>
+</div>
+</div>
+
+<h2>Slide B — Labelling loop in two stages</h2>
+<div class="stage s1">
+<div class="stitle">STAGE 1 — no pre-label model yet: VLM + SAM 3 draft (or people label from scratch if cold start failed)</div>
+<div class="row r5">
+  <div class="box gry"><span class="n">6</span><div class="t">Next batch</div><div class="j">Of client images</div>
+    <div class="data"><b>In:</b> <span class="tag POOL">POOL</span> LineVue unseen images (1,544 minus E2 / E3 and gold clusters).<br>Batch size: not fixed yet — first timed batch ≈ 20 new images.</div></div>
+  <div class="box vlm"><span class="n">7</span><div class="t">VLM finds items</div><div class="j">Qwen local; GPT if public</div>
+    <div class="data"><b>Model:</b> the source that won box 5 (GPT v2.3 and/or few-shot RF-DETR) on the cable strip.</div></div>
+  <div class="box seg"><span class="n">8</span><div class="t">SAM 3 masks</div><div class="j">Box → mask → OBB</div>
+    <div class="data">Same as box 4.</div></div>
+  <div class="box ppl"><span class="n">9</span><div class="t">People verify</div><div class="j">Fix drafts in CVAT; labels saved</div>
+    <div class="data">Andy fixes drafts in CVAT (local) with a timer → time per image vs E2 baseline.<br><b>Out:</b> verified labels → <span class="tag TRAIN">TRAIN</span> pile.</div></div>
+  <div class="box dec"><span class="n">10</span><div class="t">Enough labels to train?</div><div class="j">e.g. [__] images</div>
+    <div class="data">Estimate <b>~170 images / ~560 defects</b> (planning figure, not measured). Learning curve checked at ~50 / 100 / 170 images.<br>NO → next batch.</div></div>
+</div>
+</div>
+<div class="arrow">↓ YES</div>
+<div class="stage s2">
+<div class="stitle">STAGE 2 — the pre-label model drafts, and is retrained as verified labels grow</div>
+<div class="row r5">
+  <div class="box trn"><span class="n">11</span><div class="t">Train model v1</div><div class="j">On all verified labels</div>
+    <div class="data"><b>Model:</b> RF-DETR Small on 512 px cable-strip tiles; starting weights <span class="tag INIT">Hydro</span> (1-class proposed).<br><b>Data:</b> <span class="tag TRAIN">TRAIN</span> LineVue only — pilot 23 + E2 10 + all Stage 1 batches.</div></div>
+  <div class="box seg"><span class="n">12</span><div class="t">Model drafts</div><div class="j">Pre-label model: boxes and masks</div>
+    <div class="data">RF-DETR boxes on the next pool batch → SAM 3 masks.</div></div>
+  <div class="box ppl"><span class="n">13</span><div class="t">People verify</div><div class="j">Fix drafts in CVAT; labels saved</div>
+    <div class="data">Verified labels join the <span class="tag TRAIN">TRAIN</span> pile.</div></div>
+  <div class="box dec"><span class="n">14</span><div class="t">Retrain due?</div><div class="j">N new labels since last train</div>
+    <div class="data">N not fixed yet (set from the learning curve).</div></div>
+  <div class="box trn"><span class="n">15</span><div class="t">YES · Retrain</div><div class="j">Kept if better on the gold set</div>
+    <div class="data">Kept only if better on <span class="tag GOLD">LineVue gold</span> (E3, later 50–60 images) and labelling time is not higher. Hydro gold checked only if the model also serves Hydro.</div></div>
+</div>
+</div>
+
+<div class="never"><b>Never in training:</b> LineVue gold E3 and every image in the same frame cluster (blocked in code before each training run) · sealed runs <code>_09</code> / <code>_14</code> · old LineVue v1.5 labels and models. Hydro data goes into training only to make starting weights; it never goes through the labelling loop.</div>
+
+<p class="note">Status 2026-11-03: boxes 1, 2 done · box 3 GPT tested (E1), RF-DETR few-shot being trained · box 5 running (ALN-EXP-027) · box 4 / 8 masks planned · Stage 1 not started. Source slides: <code>docs/records/source/20261009_james_slides/</code>.</p>
+</div></body></html>

@@ -1,5 +1,5 @@
 # ALN-CONS-040 — FINAL — Tổng hợp rà soát CONS-039: pipeline theo đề bài — model ↔ dataset, zero-shot / few-shot, kết hợp model, gold, nhận dataset khách, bộ lớp 3 tầng (sửa ALN-CONS-028)
-ID: ALN-CONS-040 | Version: v1.2 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-CONS-040 | Version: v1.3 | Status: APPROVED | Date: 2026-11-02
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: phiếu [ALN-CONS-039](../consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md) v0.3 · **sửa [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) FINAL (bảng §4.3)** · ALN-138 · QĐ 5 / 14 / 29 / 56–58 / 62 / 83 / 84 / 88 / 89 / 91 / 92 / **93** · ALN-CONS-034 B01–B18 · [ALN-RPT-012](README.md) v1.0 (mục lục bộ FINAL) · [lưu đồ FINAL](luu_do_stage_0_1_2.html) · [bảng kết quả](bang_ket_qua_thi_nghiem.md)
 Nguồn tư vấn: Claude · Copilot · GPT (vòng 1 + cross-check vòng 2) — nguyên văn ở `ALN-CONS-039/` (không sửa). Grok: không gửi.
@@ -9,6 +9,8 @@ Dự án: AutoLine (project_id: autoline)
      #724 / #725 (QĐ 93): "Duyệt toàn bộ theo đề xuất" + X8 "Có — người duyệt cả mask" + RPT-012 thành mục lục bộ FINAL · "TRÌNH LẠI BẢN CUỐI VÀ GHI VÀO ĐÚNG ISO".
      Nguồn QĐ: docs/records/source/20261102_andy_aln_qd93_duyet_bo_final.md -->
 
+> **[QĐ 119 — 2026-11-04] SỬA (Andy "duyệt 0-B + 0-F" — [ALN-CONS-044](../consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) · [nguồn](../source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md)):** (1) **mục tiêu = tự động gán nhãn cao nhất**: máy điền sẵn box + lớp + mask, người xác nhận / sửa / kiểm mẫu; thước đo = công người / ảnh (+ ảnh gold cài ẩn); mức tự động L1 → L2 → L3 mở dần **theo lớp** — thay mọi câu "người chốt lớp" là thiết kế đích trong tệp này; (2) **cổng ô 5 = độ đúng nháp trên gold E3** (số chính **IoU 0,5** theo X2 / QĐ 94) — EXP-027: **YES có giới hạn**; **cổng giờ F26 (−20 %) không còn là điều kiện khép Stage 0 ở AutoLine — giờ người do Kinectrics đo** (EXP-031); (3) nguồn nháp Stage 0 / 1 = **gộp GPT v2.3 + RF-DETR Hydro 1** (không còn "chỉ GPT"), chưa khoá — so U2 / Hydro 1 / Hydro 7 / U5 ở vận hành; (4) tăng precision + gán lớp + mask theo CONS-044 D12 / D13 / D8.
+>
 > **APPROVED — QĐ 93 (Andy, 2026-11-02).** Tệp này là **bản tổng hợp tư vấn hiện hành** của AutoLine và **sửa ALN-CONS-028** ở các dòng ghi trong §4.3. Dòng F nào của CONS-028 không có trong §4.3 thì **giữ nguyên**. Bộ FINAL đọc từ [ALN-RPT-012](README.md).
 >
 > **Giới hạn độc lập:** các nguồn có nhiều điểm cùng hướng nhưng **không phải 3 nguồn độc lập** — Claude soạn phiếu; GPT chưa đọc bài riêng của Claude; Copilot thiếu câu và lượt 1 dùng số đã khoá; Grok không tham gia. Đồng thuận không tự chứng minh đúng.
@@ -236,6 +238,7 @@ Việc kèm: ALN-129 (A19) nâng ưu tiên · licence Hydro cho sản phẩm (X7
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-11-04 | **QĐ 119** (Andy "duyệt 0-B + 0-F", CONS-044): mục tiêu tự động gán nhãn cao nhất (L1 → L2 → L3 theo lớp) · cổng ô 5 = độ đúng trên gold (IoU 0,5) → EXP-027 YES có giới hạn · giờ người → Kinectrics · nguồn nháp = gộp GPT + RF-DETR Hydro 1 |
 | v1.2 | 2026-11-03 | **QĐ 107** (Andy #869 "lưu đồ … không phải vì thế mà fix. rất linh động"): A6 "không union / cascade ở cold start" **không còn chặn** — ghi rõ do Claude đặt, căn cứ đã bị EXP-023 phủ định; bộ FINAL = kế hoạch đang dùng, không phải luật cấm |
 | v1.1 | 2026-11-02 | **QĐ 94** (Andy #741): X2 — D6 thành 4 trạng thái trên IoU 0,5 + KTC theo video, ghép tâm chỉ chẩn đoán (quyền đổi DỪNG → INCONCLUSIVE). Các dòng khác không đổi |
 | v1.0 | 2026-11-02 | **APPROVED — QĐ 93** (Andy #724 / #725: "Duyệt toàn bộ theo đề xuất" · X8 duyệt cả mask · RPT-012 thành mục lục bộ FINAL): §0 / §1 viết lại (giới hạn độc lập, GPT vòng 2); §2.4 GPT vòng 2; §4.1 A1–A19 áp 18 chỗ sửa; §4.2 X1–X10 chốt (X1 bỏ · X4 a · X8 i); §4.3 dòng CONS-028 đã sửa; §6 Gate 0–5 |

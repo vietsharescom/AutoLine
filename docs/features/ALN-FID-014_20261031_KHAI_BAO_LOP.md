@@ -106,6 +106,42 @@ Thay hàng **"bent ↔ spaced luôn `uncertain`"** của §3.2 `luat_cap`. Luậ
 | 17 cặp còn lại | luật cũ Phụ lục A (T9, T10, T3…) | giữ, chỉ chạy `che_do: thi_nghiem` | `HYPOTHESIS` |
 Card lớp (`dinh_nghia_lop`, `dau_hieu`, `khong_phai_trong_lop`, `lien_quan`, `bat_dinh`, `muc_s1`) lấy **nguyên** RPT-009 §5.1 + ALN-REF-015 §3, giữ nhãn nguồn từng dòng; mọi mức đo bằng box `UNRESOLVED` (engine không đoán mức — FID-007 C5, giữ). Prompt M1 (§3.4) dùng `dinh_nghia_lop` này (tiếng Anh, ≤ 3 dòng / lớp).
 
+### 3.13 Đề xuất v1.5 — **DRAFT, chờ Andy duyệt** (QĐ 119 · CONS-044 D12.2 / D12.5d / D12.6 · gộp ALN-129): bảng định nghĩa lớp + cặp dễ nhầm · schema lớp điền sẵn
+v1.4 (§3.1–§3.12) **vẫn hiệu lực**; mục này thêm phần cần cho **máy điền sẵn lớp** (QĐ 119). G5 / M2 thuộc tính giữ vai khám phá (EXP-017 FAIL) — **không** dùng làm đường gán lớp chính.
+
+**(a) Bảng định nghĩa lớp — `configs/class_cards/hydro7_bang_lop.yaml` (mới, có phiên bản + sha)**
+Mỗi lớp 6 trường; **định nghĩa lấy từ FID-007 / thẻ lớp `hydro7_tu_dien` + luật vẽ** (nhãn nguồn §3.1b) — **không** dùng định nghĩa AI tự diễn giải (GPT vòng 1 dòng 129–130 không nhận):
+| Trường | Nội dung | Nguồn |
+|---|---|---|
+| `dinh_nghia` | câu định nghĩa hiện hành | FID-007 / `hydro7_tu_dien` (nhãn nguồn giữ nguyên) |
+| `dau_hieu_nhan` | dấu hiệu nhìn thấy để nhận lớp | thẻ lớp + luật vẽ FID-007 §3.2 |
+| `dau_hieu_loai_tru` | dấu hiệu **không** phải lớp này | danh sách loại trừ prompt v2.3 · luật vẽ |
+| `vi_du_duong` | 3–5 crop LineVue đã kiểm (pilot / lô Stage 1 — **không** gold) | `nhan_da_kiem.json` (FID-009) |
+| `vi_du_de_nham` | crop của lớp dễ nhầm kèm lý do | `mau_kho_lop.json` (FID-009) |
+| `cap_de_nham` | danh sách lớp hay nhầm với lớp này | bảng (b) |
+**Andy chốt nội dung** (không có chuyên gia); bản đầu chỉ có ví dụ 4 lớp có trong pilot (crushed · long scratch · deposit · welded); 3 lớp còn lại ví dụ Hydro (chỉ cho người, REF-011).
+
+**(b) Cặp dễ nhầm (ưu tiên)**
+| Cặp | Bằng chứng | Cách xử lý khi gợi ý |
+|---|---|---|
+| **crushed ↔ long scratch** | T11: crushed 0 / 33, 25 → long scratch · CIGRE xếp chung "hư bề mặt" (CONS-033) | 2 ứng viên + cảnh báo lớp cha "hư bề mặt" (nhóm hiển thị, **không** gộp taxonomy) |
+| **bent ↔ spaced** | EXP-017 Hydro: bent 2 / 15 | 2 ứng viên + cờ |
+| **crushed ↔ broken** | ALN-129 (bài kiểm mù crushed ↔ broken, 17 crushed + 7 broken chưa xem) | 2 ứng viên + cờ; ALN-129 làm bằng chứng |
+| deposit ↔ bẩn / vết đổi màu (không phải lớp) | danh sách loại trừ v2.3 · GPT vòng 3 | bộ xác minh (EXP-032) xử lý trước khi gán lớp |
+Nhóm hiển thị (chỉ giao diện / báo cáo, GPT vòng 2 — có điều kiện EXP-029 ma trận nhầm): **cấu trúc sợi** (broken · welded · bent · spaced) · **hư bề mặt** (long scratch · crushed) · **bám** (deposit).
+
+**(c) Schema lớp điền sẵn (dùng ở FID-009 / FID-010)**
+```
+lop: {ai_class, ai_alternative_classes: [..], ai_confidence, ky_thuat: "K1|K2|K3|K4|ket_hop",
+      muc: "L1|L2|L3|kiem_ky", nhom_hien_thi, ly_do_uncertain?}
+      → người: {final_class, class_approved: true|false}
+```
+`ai_confidence` **theo kỹ thuật, không so thẳng giữa kỹ thuật**: K1 = tỉ lệ phiếu 3 lượt GPT · K2 = tỉ lệ phiếu kNN × độ gần · K3 = điểm detector · K4 = xác suất CLIP; ngưỡng hiệu chỉnh **theo lớp** (FID-000 v0.7 N5 ECE / N6).
+
+**(d) Ngân hàng mẫu K2 (kNN)** — `runs/ngan_hang_lop/` có phiên bản: chỉ crop từ **nhãn đã người kiểm**; loại ảnh cùng cụm gold (FID-013); mỗi lô Stage 1 thêm mẫu mới → phiên bản mới (sha); ghi dòng dõi crop → ảnh → lượt quay.
+
+**Tiêu chí (thêm vào §4):** T-B1 bảng lớp đủ 6 trường cho 7 lớp (ví dụ LineVue cho lớp có) · T-B2 không trường nào lấy từ gold E3 · T-B3 schema (c) có validator + test · T-B4 ngân hàng mẫu bỏ ảnh cụm gold (canary) · T-B5 Andy duyệt nội dung bảng.
+
 ### 3.11 Đầu ra
 `declare.load_project()` → `{taxonomy, tu_dien, prompts{tim_vung, m1, m1b, m2}, schemas, anchor_set | None, versions}`. `g5.decide(outputs_3_luot, tu_dien, mode)` → bản ghi `goi_ten.jsonl` (trường: CONS-026 §4.18.6 (d) + `attributes` 12 trường + `size_source: vlm_coarse` + `variant` M1 / M1b / M2 / M3a / M3b).
 
@@ -217,6 +253,7 @@ Trả lời **theo bảng**: mỗi ý một dòng — `mục` · ĐỒNG Ý / S�
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.5 DRAFT (§3.13) | 2026-11-04 | **Đề xuất — chờ Andy duyệt** (QĐ 119 · CONS-044 D12 · gộp ALN-129): bảng định nghĩa lớp 6 trường (định nghĩa từ FID-007, không từ AI) · cặp dễ nhầm crushed ↔ long scratch · bent ↔ spaced · crushed ↔ broken · nhóm hiển thị · schema lớp điền sẵn + confidence theo kỹ thuật · ngân hàng mẫu K2. v1.4 vẫn hiệu lực |
 | v0.1 · tư vấn | 2026-10-31 | Andy: chủ đề phức tạp → gửi tư vấn [ALN-CONS-023](../records/consultations/ALN-CONS-023_20261031_CONSULTATION_REQUEST_KHAI_BAO_LOP_ZEROSHOT.md). Chưa duyệt FID-014 tới khi có tổng hợp tư vấn |
 | v0.1 | 2026-10-31 | Bản đầu (hàng đợi #272): class card từ nguồn có sẵn · prompt tìm vùng trung tính khoá sha · đầu vào khách chỉ lưu hồ sơ · anchor là biến thể theo fold · 3 chỗ vướng ALN-056 · T1–T9 · 5 câu hỏi |
 | v0.2 | 2026-11-01 | Viết lại theo ALN-CONS-028 v1.2 APPROVED (QĐ 59) F05, F07–F14, F29 + nháp CONS-026 §4.18.5–§4.18.6 (Andy #384 "quay lại bước 2 ngay", sau CA-017): một YAML từ điển + card thuộc tính 12 trường (T11a / T11b) + card lớp + 7 luật cặp · prompt lượt 1 theo F05 · lượt 2 M2 / M1 / M1b + JSON Schema · ảnh lượt 2 (F12) · engine 7 bước · bỏ phiếu 3 / 12 (F14) · từ điển M3a / M3b (F09) · anchor theo nhóm vết (F13) · T1–T12 · 5 câu hỏi. Chờ Andy duyệt |

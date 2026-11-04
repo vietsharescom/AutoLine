@@ -90,6 +90,10 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 19 (tiếp, 2026-11-04)
+- EXP-027 DONE (cổng ô 5 YES có giới hạn) · CONS-043 / 044 (GPT + Copilot 3 vòng) · **QĐ 119** tự động gán nhãn cao nhất · CA-029 · bộ FINAL CONS-040 v1.3 / RPT-012 v1.1.
+- Việc mới: ALN-165 (vẽ lại lưu đồ cho khách) · ALN-166 / EXP-028 tô nền (hoãn) · ALN-167 / EXP-029 v0.3 · ALN-168 / EXP-030 v0.2 · ALN-169 / EXP-032 · ALN-170 / EXP-031 (Kinectrics) · FID-009 v0.1 · FID-000 §3.15 · FID-014 §3.13 — DRAFT chờ duyệt.
+
 ### 6.0 Việc phát sinh — phiên 19 (2026-11-03)
 | Mã | Nội dung | Vì sao (lời Andy / QĐ) | Truy ở đâu | Trạng thái |
 |---|---|---|---|---|

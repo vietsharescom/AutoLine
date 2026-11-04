@@ -20,7 +20,7 @@ diem_lam_viec:                     # chọn trên dự đoán EXP-026 seed 0–1
   luoi: {gate: [null, 0.2, 0.3, 0.4], nguong: [null, 0.15, 0.2, 0.3], top_k: [3, 5, 10], iom: [0.5]}
   seeds: [0, 1]
 cong:                              # Q1 cổng ô 5 — QĐ 118 (Andy duyệt theo khuyến nghị)
-  yes: {r_tam: 0.70, r03: 0.40, r_tam_ktc_duoi: 0.55}
-  no: {r_tam_duoi: 0.55, r03_duoi: 0.30}
+  "yes": {r_tam: 0.70, r03: 0.40, r_tam_ktc_duoi: 0.55}
+  "no": {r_tam_duoi: 0.55, r03_duoi: 0.30}
 q2_chenh: 0.05
 bootstrap: {n: 2000, seed: 20261103}
