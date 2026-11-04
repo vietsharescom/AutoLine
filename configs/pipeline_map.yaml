@@ -69,10 +69,10 @@ quy_trinh:                      # QĐ 54 / ALN-REF-012: thứ tự = lưu đồ;
   - {so: 2, ten: "Define class: type · anchors · prompts", ngan: "Define class", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 1", epic: E2, j: [J01], fid: [FID-007, FID-014], exp: [EXP-016, EXP-017], cong: "FID-007 DONE (T11 = Andy kiểm đề xuất, QĐ 57) + FID-014 DONE (code ALN-056) + ALN-126 chuẩn lớp có bằng chứng (QĐ 63, REF-014) + N1 xong (CONS-028 F07–F14, F29)", viec: [ALN-041, ALN-044, ALN-043, ALN-055, ALN-056, ALN-126, ALN-127, ALN-119, ALN-123]}
   - {so: 3, ten: "Chuẩn hoá ảnh: tách vùng cáp, bỏ thước, tô nền (Hydro luật màu · LineVue Qwen → SAM 3)", ngan: "Chuẩn hoá ảnh", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "thêm — QĐ 32, 33, 36, 41, 53", epic: E3, j: [], fid: [FID-003], exp: [EXP-013, EXP-015], cong: "FID-003 DONE (code Hydro — CONS-028 đợt 0) · EXP-015 = nhánh phụ 3 tầng, KHÔNG chặn (F06, §4 J)", viec: [ALN-036, ALN-038, ALN-124, ALN-149]}
   - {so: 4, ten: "Thu gọn khung LineVue", ngan: "Thu gọn khung", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "thêm — SRS-DATA-005 (trước vẽ / chia gold LineVue)", epic: E3, j: [], fid: [FID-015], exp: [EXP-011, EXP-001], cong: "KHÔNG CHẶN bước sau (QĐ 57 — thu gọn khung chỉ tối ưu công); muốn DONE: FID thu gọn khung DONE + EXP-001 ĐẠT", viec: [ALN-035, ALN-117, ALN-037]}
-  - {so: 5, ten: "Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)", ngan: "Build gold set", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 2", epic: E4, j: [J02], fid: [FID-000, FID-001, FID-002, FID-006, FID-013], exp: [EXP-012], cong: "FID-000 / 001 / 006 / 013 DONE · gold Hydro khoá sha256 · bộ chặn nối điểm vào · FID-002 = nghiệm thu vận hành `_09` một lần (QĐ 57, CONS-028 F21) — KHÔNG chặn train model nền / Stage 0", viec: [ALN-022, ALN-023, ALN-025, ALN-028, ALN-030, ALN-031, ALN-032, ALN-042, ALN-047, ALN-163, ALN-122, ALN-148]}
+  - {so: 5, ten: "Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)", ngan: "Build gold set", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 2", epic: E4, j: [J02], fid: [FID-000, FID-001, FID-002, FID-006, FID-013], exp: [EXP-012], cong: "FID-000 / 001 / 006 / 013 DONE · gold Hydro khoá sha256 · bộ chặn nối điểm vào · FID-002 = nghiệm thu vận hành `_09` một lần (QĐ 57, CONS-028 F21) — KHÔNG chặn train model nền / Stage 0", viec: [ALN-022, ALN-023, ALN-025, ALN-028, ALN-030, ALN-031, ALN-032, ALN-042, ALN-047, ALN-163, ALN-164, ALN-122, ALN-148]}
   - {so: 6, ten: "VLM finds items — Qwen local · GPT chỉ dữ liệu công khai", ngan: "VLM finds items", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 3 · Slide 3 mục 1, 2", epic: E5, j: [J03, J19, J20], fid: [FID-014, FID-008, FID-013, FID-011], exp: [EXP-019, EXP-020, EXP-003, EXP-014, EXP-018, EXP-004], cong: "QĐ 93 (bộ FINAL ALN-RPT-012, CONS-040 v1.0): E1 GPT tìm vùng DONE (Gate 1: README E1 Andy duyệt) · RF-DETR Hydro = ứng viên diagnostic sau E1 (X3, Gate 3) — không còn điều kiện EXP-004 · pipeline v0 khoá", viec: [ALN-142, ALN-143, ALN-145, ALN-146, ALN-134, ALN-132, ALN-139, ALN-136, ALN-137, ALN-138, ALN-050, ALN-057, ALN-058, ALN-053, ALN-051, ALN-082, ALN-120, ALN-121, ALN-150, ALN-151]}
   - {so: 7, ten: "SAM 3 makes masks: box → mask → OBB", ngan: "SAM 3 → OBB", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 4", epic: E5, j: [J04], fid: [FID-008], exp: [], cong: "FID-008 DONE (box → mask → OBB chạy thật)", viec: [ALN-053, ALN-059]}
-  - {so: 8, ten: "Good enough? — chấm nháp trên gold → YES / NO", ngan: "Good enough?", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 5", epic: E5, j: [J05, J06, J07, J08], fid: [FID-000, FID-005], exp: [EXP-009], cong: "cổng tạm = F26 trên lô sửa đầu (giờ R, cận trên KTC 95 % < −0,20 + `human_added`, `uncertain` ≤ tối đa) → xác nhận nghiệm thu `_09` (F21) · ACC-04 Andy đọc kết luận", nhanh: "YES → nháp VLM + SAM 3 vào Stage 1 · NO → người vẽ từ đầu trong CVAT", viec: [ALN-040, ALN-052, ALN-054, ALN-115, ALN-116]}
+  - {so: 8, ten: "Good enough? — chấm nháp trên gold → YES / NO", ngan: "Good enough?", lan: "Cold start — slide 1 (bước 3, 4 là bước thêm trước gold LineVue)", james: "Slide 1 bước 5", epic: E5, j: [J05, J06, J07, J08], fid: [FID-000, FID-005], exp: [EXP-009, EXP-027], cong: "cổng tạm = F26 trên lô sửa đầu (giờ R, cận trên KTC 95 % < −0,20 + `human_added`, `uncertain` ≤ tối đa) → xác nhận nghiệm thu `_09` (F21) · ACC-04 Andy đọc kết luận", nhanh: "YES → nháp VLM + SAM 3 vào Stage 1 · NO → người vẽ từ đầu trong CVAT", viec: [ALN-040, ALN-052, ALN-054, ALN-115, ALN-116]}
   - {so: 9, ten: "Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn?", ngan: "Stage 1", lan: "Labeling loop — slide 2 Stage 1", james: "Slide 2 trên", epic: E6, j: [J09, J10, J11, J12, J13], fid: [FID-009, FID-010], exp: [EXP-005, EXP-006], cong: "lô sửa đầu chạy thật, nhãn lưu, log thao tác + đổi lớp · EXP-006 theo F25–F26 (benchmark vẽ tay D-B)", nhanh: "Đủ nhãn để train? NO → lô kế · YES → Stage 2", viec: [ALN-029, ALN-060, ALN-061, ALN-062, ALN-070, ALN-135, ALN-144, ALN-156, ALN-133, ALN-071, ALN-024]}
   - {so: 10, ten: "Stage 2: train v1 → model nháp → sửa → retrain, giữ khi tốt hơn trên gold", ngan: "Stage 2", lan: "Labeling loop — slide 2 Stage 2", james: "Slide 2 dưới", epic: E7, j: [J14, J15, J16, J17, J18], fid: [FID-004, FID-011], exp: [EXP-002, EXP-007, EXP-021, EXP-022, EXP-023, EXP-024, EXP-025, EXP-026], cong: "retrain chỉ khi đạt F32 (đủ nhóm vết độc lập + đa dạng video + đường học); giữ model khi tốt hơn trên bộ đánh giá đã khoá", nhanh: "Retrain due? NO → lô kế · YES → retrain, giữ khi tốt hơn", viec: [ALN-141, ALN-080, ALN-081, ALN-083, ALN-084, ALN-147, ALN-152, ALN-153, ALN-154, ALN-155, ALN-157, ALN-158, ALN-159, ALN-160, ALN-162]}
   - {so: 11, ten: "Pipeline một người dùng + bàn giao", ngan: "Pipeline + bàn giao", lan: "Bàn giao — slide 3 mục 3", james: "Slide 3 mục 3", epic: E8, j: [J21], fid: [FID-012], exp: [EXP-008], cong: "chạy thật đầu → cuối · holdout một lần", viec: [ALN-140, ALN-090, ALN-091, ALN-092]}
@@ -92,7 +92,7 @@ tang:
          thieu: "A5 — SRS-CS-004; đầu vào VLM chính thức = ảnh đã chuẩn hoá PASS (FID-003 §3.5, QĐ 41)"}
       - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
-      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000, FID-005], exp: [], trang_thai: chua,
+      - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000, FID-005], exp: [EXP-027], trang_thai: chua,
          thieu: "A3 chép score / decide — SRS-CS-006"}
       - {id: a_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [], exp: [], trang_thai: chua,
          thieu: "A5 — SRS-S1-001 / 002"}
@@ -229,3 +229,38 @@ ke_hoach:
   - {id: A6, viec: "P3 + P4: kho gộp (FID-004) + EXP-002 cỡ ảnh + Stage 2 / model nền (FID-011) → giữ nếu tốt hơn trên phần chấm k-fold → pipeline (FID-012) → holdout một lần", trang_thai: sau, ai: Claude,
      tiep_theo: "sau N3; CS-009 / ACC-05; QĐ 15 / 19", buoc: [a_stage2, a_pipeline]}
   - {id: A7, viec: "GitHub private vietsharescom/AutoLine (+ .gitattributes giữ nguyên byte source/ references/)", trang_thai: sau, ai: "Andy confirm", tiep_theo: "sau A6; Andy confirm từng lần push"}
+# Kế hoạch thử nghiệm — đã tới đâu (Andy phiên 19 #955 "vẽ cập nhật vào html kế hoạch đã tới đâu"). Trang pipeline.html tự sinh khối này
+# (scripts/progress.py build_thu_nghiem_html): ô có `exp` lấy trạng thái từ README (DONE = xanh); ô không có EXP dùng `trang_thai` (xong / dang / chua).
+# Chi tiết từng thử nghiệm: docs/records/Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00 / §00e. Sửa ở đây khi kế hoạch đổi (cùng lượt với tệp kế hoạch).
+thu_nghiem:
+  tieu_de: "Kế hoạch thử nghiệm — đã tới đâu (sau LVL · QĐ 102 / 112 · bước 6 → Gate 2)"
+  ghi_chu: "Mục đích QĐ 107: model / bố trí giúp người gán nhãn tiết kiệm công. Khám phá trên pilot T11 (25 ảnh / 82 vết) → gold E3 độc lập → chấm Stage 0 (ô 5 slide 1) → đo giờ người. Mỗi thử nghiệm: README Andy duyệt (QĐ 109) → chạy → báo cáo + sổ cái."
+  dang_lam: "2a"
+  lan:
+    - ten: "① Khám phá trên pilot LineVue chuẩn Hydro — RF-DETR ô dải + GPT (xong)"
+      buoc:
+        - {ma: "A", ten: "RF-DETR ô dải, khởi tạo COCO", exp: EXP-021, ket_qua: "CÓ TÍN HIỆU HỌC · R @ 0,3 0,33 ≈ GPT v2.3"}
+        - {ma: "L-b", ten: "cách lấy nháp (cổng ảnh + IoMin)", exp: EXP-021, ket_qua: "P 0,10 → 0,18"}
+        - {ma: "L-a", ten: "gộp nháp GPT + RF-DETR", exp: EXP-023, ket_qua: "BỔ TRỢ khi RF-DETR yếu"}
+        - {ma: "H-a / H-a1", ten: "khởi tạo Hydro 7 lớp / 1 lớp", exp: EXP-022, ket_qua: "GIÚP · R 0,35 → 0,54 / 0,56"}
+        - {ma: "U5", ten: "cổng ảnh cho GPT", exp: EXP-024, ket_qua: "ĐÁNH ĐỔI (QĐ 111)"}
+        - {ma: "L-c", ten: "ô phóng ×2 cho vết nhỏ", exp: EXP-025, ket_qua: "KHÔNG RÕ → giữ ×1"}
+        - {ma: "Độ vững", ten: "3 seed × 5 fold (COCO / Hydro 7 / Hydro 1)", exp: EXP-026, ket_qua: "Q1 VỮNG (0,44 → 0,53 / 0,56) · Q2 NGANG — dừng 30 / 36 (QĐ 116)"}
+    - ten: "② Dữ liệu chấm độc lập + chống rò (Andy vẽ · Claude khoá)"
+      buoc:
+        - {ma: "E3", ten: "gold E3 20 ảnh vẽ mù", aln: ALN-135, trang_thai: xong, ket_qua: "60 box · sha 86e6344f · không bao giờ train"}
+        - {ma: "1b", ten: "khoá chống rò E3 theo toàn cụm khung", aln: "ALN-163 · RPT-018", trang_thai: xong, ket_qua: "guard 4 script · P17 / P19 loại khỏi train (QĐ 114 / 115)"}
+        - {ma: "E2", ten: "vẽ tay 10 ảnh (T_manual)", aln: ALN-031, trang_thai: dang, ket_qua: "27 box khoá · giờ tự báo 20 phút / 10 ảnh (V3, không bam_gio)"}
+    - ten: "③ Chính thức — Stage 0 trên gold → đo giờ người → đường học (việc kế)"
+      buoc:
+        - {ma: "2a", ten: "chấm Stage 0 trên gold E3 (Hydro 1 / 7 / COCO + GPT v2.3 + gộp)", exp: EXP-027, ket_qua: "README DRAFT — chờ Andy: ngưỡng YES / NO · 0,2 USD · E2 vào train? · dọn ổ D ≥ 15 GB"}
+        - {ma: "2b", ten: "đo giờ: E2 vẽ tay vs lô ảnh mới sửa nháp (F26)", aln: "ALN-031 / ALN-071", trang_thai: chua, ket_qua: "chỉ khi 2a các nguồn gần ngang"}
+        - {ma: "Gold 2", ten: "gold đợt 2 (+30–40 ảnh, A kho chưa xem / B _09 · _14)", aln: ALN-164, trang_thai: chua, ket_qua: "QĐ 117: sau cổng Stage 0 — để chọn kiến trúc dài hạn"}
+        - {ma: "P6", ten: "đường học RF-DETR ~50 / 100 / 170 ảnh", aln: ALN-152, trang_thai: chua, ket_qua: "cần lô Stage 1"}
+    - ten: "④ Tuỳ chọn / chờ Andy quyết"
+      buoc:
+        - {ma: "ALN-161", ten: "thêm ảnh sạch (mẫu âm, đo FP)", aln: ALN-161, trang_thai: chua}
+        - {ma: "ALN-160", ten: "tìm lỗi cấu trúc (AnomalyCLIP)", aln: ALN-160, trang_thai: chua}
+        - {ma: "H-c", ten: "khởi tạo LineVue baseline A", aln: "ALN-159 · cần nới QĐ 92", trang_thai: chua}
+        - {ma: "P5b", ten: "mask SAM 3 trên vết LineVue", aln: "ALN-053 · FID-008", trang_thai: chua}
+        - {ma: "H-b / L-d", ten: "ô dải trên Hydro · học chung Hydro + LineVue", aln: "ALN-051 / ALN-141", trang_thai: chua}

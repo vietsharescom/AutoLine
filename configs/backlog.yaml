@@ -166,6 +166,7 @@ thu_tu_chuan:                  # QĐ 54: trùng bước + việc của pipeline_
   - ALN-042
   - ALN-047
   - ALN-163
+  - ALN-164
   - ALN-122
   - ALN-148
 - buoc: 6
@@ -1674,6 +1675,16 @@ items:
   dod: 'kết luận ĐỦ / THIẾU / VẮNG theo lớp + báo cáo + sổ cái'
   tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00c / §00d · LVL-EXP-031 (354 ảnh) · ALN-150'
   ghi_chu: 'Andy phiên 18 #875–#876. 0 USD · GPU < 1 giờ (V3). Chép checkpoint AnomalyCLIP từ LVL theo QĐ 170.'
+- key: ALN-164
+  loai: Task
+  cha: ALN-003
+  ten: 'Gold LineVue đợt 2 — mở rộng gold sau cổng Stage 0 (QĐ 117): A vẽ mù thêm ~30–40 ảnh từ 1.544 ảnh chưa xem · B dùng 2 lượt quay _09 / _14 (420 ảnh, độc lập theo video, vẽ lại chuẩn Hydro — không dùng nhãn v1.5) → gold 50–60 ảnh để chọn kiến trúc dài hạn + hiệu chỉnh kết luận EXP-027'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Andy vẽ · Claude chọn + khoá danh sách
+  dod: 'Andy chọn A / B → kế hoạch chọn ảnh (cân bằng cụm, khoá sha, guard cụm) → Andy vẽ mù + bam_gio → khoá + đăng ký bo_nhan + gold_registry → chấm lại nhánh EXP-027'
+  tai_lieu: 'docs/records/source/20261103_andy_aln_qd117_stage0_20_anh_truoc.md · experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md §1 · ke_hoach_thu_nghiem_sau_LVL.md §00e'
+  ghi_chu: 'Andy phiên 19 #958–#959. Sau EXP-027 (cổng Stage 0). B cần đổi vai trò _09 / _14 trong gold_registry (Andy duyệt) + trí nhớ người (Andy có thể đã xem ở LVL).'
 - key: ALN-163
   loai: Task
   cha: ALN-003
@@ -1696,11 +1707,14 @@ items:
   cha: ALN-009
   ten: 'Độ vững khởi tạo Hydro (EXP-026): thêm fold 4–5 + 2 seed cho RF-DETR COCO / Hydro 7 lớp / Hydro 1 lớp trên đủ 25 ảnh / 82 vết → mức tăng có giữ không, 1 lớp hay 7 lớp'
   uu_tien: 1
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude · Andy duyệt README
   dod: 'README EXP-026 APPROVED → chạy → báo cáo + sổ cái'
   tai_lieu: 'EXP-026 (README v0.1 DRAFT) · Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.6 §00e · QĐ 112'
-  ghi_chu: 'Phiên 18 #899–#904. 0 USD · ~3,5–4 giờ GPU (36 lượt). · **QĐ 116 (Andy #944 "a"):** dừng ở 30 / 36 lượt (ổ D đầy; chạy tiếp bị guard R20 chặn) — chấm số đã có, seed 2 chỉ fold 1–3, `dv.py` ghi `thieu`; chấm cần ổ D trống vài GB + commit trước'
+  ghi_chu: 'Phiên 18 #899–#904. 0 USD · ~3,5–4 giờ GPU (36 lượt). · **QĐ 116 (Andy #944 "a"):** dừng ở 30 / 36 lượt (ổ D đầy; chạy tiếp bị guard R20 chặn) — chấm số đã có, seed 2 chỉ fold 1–3, `dv.py` ghi `thieu`; chấm cần ổ D trống vài GB + commit trước · **DONE 2026-11-03 (phiên 19):** Q1 VỮNG (Hydro > COCO mọi seed; R @ 0,3 tb COCO 0,44 · Hydro 7 0,53 · Hydro 1 0,56) · Q2 NGANG (1 lớp − 7 lớp +0,01…+0,04) → đề xuất Hydro 1 lớp cho 2a'
+  kiem:
+  - "has:experiments/ALN-EXP-026_20261103_DO_VUNG_KHOI_TAO_HYDRO/README.md|Status: DONE"
+  - file:experiments/ALN-EXP-026_20261103_DO_VUNG_KHOI_TAO_HYDRO/ket_qua.json
 - key: ALN-156
   loai: Task
   cha: ALN-006
@@ -1710,7 +1724,9 @@ items:
   nguoi: Claude viết · Andy chọn phương án
   dod: 'RPT-016 v1.0 + Word · Andy chọn A / B / C → QĐ + cập nhật bộ FINAL cùng lượt'
   tai_lieu: 'docs/records/reports/ALN-RPT-016_20261103_STAGE0_CHAY_LAI_PHUONG_AN/README.md'
-  ghi_chu: 'Andy phiên 18 #861. Thay đề xuất QĐ 105 (#853 / #860) nếu chọn B.'
+  ghi_chu: 'Andy phiên 18 #861. Thay đề xuất QĐ 105 (#853 / #860) nếu chọn B. · **Phiên 19:** README bước 2a = experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md v0.1 DRAFT — chờ Andy duyệt (QĐ 109) + trả lời §7'
+  kiem:
+  - exp:EXP-027
 - key: ALN-155
   loai: Task
   cha: ALN-009

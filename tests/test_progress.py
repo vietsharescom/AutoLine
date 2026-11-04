@@ -209,3 +209,16 @@ def test_james_moi_o_phai_co_buoc():
     pm["quy_trinh"][2]["j"] = ["J99"]
     errs = P.qt_problems(docs, pm)
     assert any("J04" in e and "chưa gắn bước" in e for e in errs) and any("J99" in e for e in errs)
+
+
+def test_thu_nghiem_trang_thai_tinh_tu_readme():                # Andy phiên 19 #955: html kế hoạch thử nghiệm đã tới đâu — trạng thái từ README EXP, không gõ tay
+    docs = {"EXP-901": {"status": "DONE", "title": "x"}, "EXP-902": {"status": "APPROVED", "title": "y"}}
+    pm = {"thu_nghiem": {"tieu_de": "KH", "dang_lam": "B", "lan": [
+        {"ten": "L1", "buoc": [{"ma": "A", "ten": "a", "exp": "EXP-901", "ket_qua": "GIÚP"},
+                               {"ma": "B", "ten": "b", "exp": "EXP-902"},
+                               {"ma": "C", "ten": "c", "exp": "EXP-903"},
+                               {"ma": "D", "ten": "d", "trang_thai": "xong"}]}]}}
+    page = P.build_thu_nghiem_html(docs, pm)
+    assert page.count('"fbox flow-xong') == 2 and page.count('"fbox flow-dang') == 1 and page.count('"fbox flow-chua') == 1
+    assert "flow-dang flow-cur" in page and "GIÚP" in page and "KH" in page
+    assert P.build_thu_nghiem_html(docs, {}) == ""

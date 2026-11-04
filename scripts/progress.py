@@ -251,6 +251,38 @@ def build_flow_html(docs, pmap, root=None):
     return "".join(out)
 
 
+TN_CSS = ".flow-xong{background:var(--ok-bg)}.tn-kq{font-size:.72rem;margin-top:3px}"
+
+
+def build_thu_nghiem_html(docs, pmap):
+    """Kế hoạch thử nghiệm — đã tới đâu (Andy phiên 19): làn → ô; ô có `exp` lấy trạng thái từ README (DONE xong · có README dang · chưa có chua),
+    ô không có EXP dùng `trang_thai` khai trong pipeline_map.yaml `thu_nghiem` (xong / dang / chua). Ô `dang_lam` viền đậm."""
+    tn = pmap.get("thu_nghiem") or {}
+    if not tn.get("lan"):
+        return ""
+    e = html.escape
+    nhan = {"xong": "✅ XONG", "dang": "▶ đang / một phần", "chua": "… chưa"}
+    out = [f'<section><h2>▶ {e(str(tn.get("tieu_de", "Kế hoạch thử nghiệm")))}</h2>',
+           f'<div class="counts">{e(str(tn.get("ghi_chu", "")))}</div><style>{FLOW_CSS}{TN_CSS}</style><div class="flow">']
+    for lan in tn["lan"]:
+        boxes = []
+        for b in lan.get("buoc", []):
+            if b.get("exp"):
+                c = _exp_cell(b["exp"], docs)
+                tt = "xong" if c["chay"] else ("dang" if c["viet"] else "chua")
+                ma = f'{b["exp"]} {c.get("status", "")}'.strip()
+            else:
+                tt, ma = b.get("trang_thai", "chua"), b.get("aln", "")
+            cls = f"fbox flow-{tt}" + (" flow-cur" if b.get("ma") == tn.get("dang_lam") else "")
+            kq = f'<div class="tn-kq">{e(str(b["ket_qua"]))}</div>' if b.get("ket_qua") else ""
+            boxes.append(f'<div class="{cls}"><b>{e(str(b.get("ma", "")))} · {e(str(b.get("ten", "")))}</b>'
+                         f'<span class="code">{e(str(ma))}</span><br><span class="st">{nhan[tt]}</span>{kq}</div>')
+        out.append(f'<div class="lane"><h3>{e(str(lan.get("ten", "")))}</h3><div class="boxes">{"<span class=arr>→</span>".join(boxes)}</div></div>')
+    out.append('<div class="counts">Xanh = README DONE / xong · vàng = đang làm hoặc có README chưa DONE · đỏ = chưa · viền đậm = việc kế. '
+               'Nguồn: configs/pipeline_map.yaml `thu_nghiem` + README EXP; chi tiết: docs/records/Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md §00 / §00e.</div></div></section>')
+    return "".join(out)
+
+
 def _yn(ok, yes, no, part=False):
     cls = "ok" if ok else ("mot_phan" if part else "chua")
     return f'<span class="pill {cls}">{html.escape(yes if ok else no)}</span>'
@@ -522,6 +554,7 @@ def build_html(docs, pmap):
              f'<div class="tile"><b>{c["exp_appr"]}</b><span>đang chạy (APPROVED)</span></div>'
              f'<div class="tile"><b>{c["exp_draft"]}</b><span>DRAFT chưa chạy</span></div></div>']
     parts.append(build_quy_trinh_html(docs, pmap))
+    parts.append(build_thu_nghiem_html(docs, pmap))
     if BL.SRC.exists():                            # QĐ 55: bảng cũ (cổng epic, kế hoạch A / N / F0, bước cũ) bỏ khỏi trang — còn ở RPT-001 / RPT-004
         parts.append(BL.build_html(BL.load(), docs))
     if not BL.SRC.exists():

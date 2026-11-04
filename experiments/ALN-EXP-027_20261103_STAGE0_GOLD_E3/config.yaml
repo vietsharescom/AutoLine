@@ -1,0 +1,26 @@
+# ALN-EXP-027 bước 2a — khoá theo README v1.0 APPROVED (QĐ 118, Andy #960). Đổi dòng nào = phiên bản README mới + lượt mới.
+exp: ALN-EXP-027
+cham_tren: gold_e3                 # FID-013 v1.2 §3.3b-5: check_docs bắt README / RPT thiếu "Giới hạn gold E3"
+danh_sach: {tep: runs/ALN-135/e2_e3_danh_sach.json, sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784}
+gold: {tep: runs/ALN-135/cvat/e3_khoa_20261103.json, sha256: 86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d, so_anh: 20, so_box: 60, so_bat_dinh: 20}
+e2: {tep: runs/ALN-135/cvat/e2_khoa_20261103.json, sha256: ba058dadadda7a24e748e63ed738d8d25215feed260e120d846a814a40244763, so_anh: 10, so_box: 27}
+loai_khoi_train: [P17, P19]        # QĐ 114 — cùng cụm khung với gold E3-07 / E3-02
+tap_train:
+  p23: {mo_ta: "23 ảnh pilot (25 − P17 / P19)", them_e2: false}
+  p23e2: {mo_ta: "23 ảnh pilot + 10 ảnh E2 (nhánh phụ QĐ 118)", them_e2: true}
+nhanh:                             # khởi tạo; mọi nhánh khai num_classes = đầu phân lớp mới (QĐ 118 câu 4)
+  hydro1: {tap: [p23, p23e2]}
+  hydro7: {tap: [p23]}
+  coco: {tap: [p23]}
+seeds: [0, 1, 2]
+valid_so_o: 6                      # valid chỉ để RF-DETR chạy (dùng checkpoint CUỐI, không chọn trên valid): 6 ô đầu của tập train
+gpt: {kp: e3v23, prompt: prompt_v23.txt, sha256: cd98bbdb6405ff6661aec30987ec583a9dc33423a8f26ea0289d578292b80c87, jsonl: goi_e3_v23.jsonl, zoom: [1], tran_usd: 0.5}
+diem_lam_viec:                     # chọn trên dự đoán EXP-026 seed 0–1, 5 fold pilot (KHÔNG đọc E3) — README §2
+  mac_dinh: {gate: 0.3, nguong: null, top_k: 10, iom: 0.5}
+  luoi: {gate: [null, 0.2, 0.3, 0.4], nguong: [null, 0.15, 0.2, 0.3], top_k: [3, 5, 10], iom: [0.5]}
+  seeds: [0, 1]
+cong:                              # Q1 cổng ô 5 — QĐ 118 (Andy duyệt theo khuyến nghị)
+  yes: {r_tam: 0.70, r03: 0.40, r_tam_ktc_duoi: 0.55}
+  no: {r_tam_duoi: 0.55, r03_duoi: 0.30}
+q2_chenh: 0.05
+bootstrap: {n: 2000, seed: 20261103}
