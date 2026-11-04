@@ -6,16 +6,16 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 **Nguồn ảnh:** CableInspect-AD © Hydro-Québec (CC BY-NC-SA 4.0). Ảnh LineVue là dữ liệu khách — chỉ dùng nội bộ.
 ---
 
-## Phần A — Tổng dự án (cập nhật: 2026-11-02)
+## Phần A — Tổng dự án (cập nhật: 2026-11-04)
 | Mục | Trạng thái | Nguồn |
 |---|---|---|
 | Đề bài | 3 slide James 09/10: cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → vòng gán nhãn 2 stage với model pre-label riêng dự án → Phase 1 | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
 | Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec**; từ **QĐ 84** bộ lớp **linh động** (gói → danh mục → hồ sơ, luôn có "other"), 7 lớp Hydro = hồ sơ chuẩn đầu tiên `hydro7` | [CLAUDE.md](../../../../CLAUDE.md) |
-| Tài liệu hệ thống | SRS **v3.5** · AIMS · kiến trúc APPROVED · FID: 000 v0.6 · 003 v1.2 · 005 v1.3 · 006 v1.0 · **007 v1.7 APPROVED** · **014 v1.4 DONE** · 013 v1.1 APPROVED · 001 v1.2 DONE · tư vấn **CONS-034 v1.1 APPROVED** (bộ lớp linh động) | `docs/iso/` · `docs/features/` |
-| Kế hoạch | **ALN-CONS-028 FINAL** (QĐ 59) · quản lý theo lưu đồ James (QĐ 54) · đang ở **bước 2 J01 Define class** — còn biên bản T11 (ALN-044) → FID-007 DONE; QĐ 84 đợt 1 code xong | [ALN-RPT-004](../../reports/ALN-RPT-004_20261029_KE_HOACH_TOAN_DU_AN_EPIC/README.md) · `python scripts/progress.py --plan` |
+| Tài liệu hệ thống | SRS v3.5 · AIMS · kiến trúc APPROVED · **bộ FINAL QĐ 93** (RPT-012 **v1.1** · CONS-040 **v1.3** · lưu đồ · bảng kết quả) · FID: 000 v0.6 (+ §3.15 v0.7 DRAFT) · 003 v1.2 · 005 v1.3 · 006 v1.0 · 007 v1.7 · **013 v1.2 APPROVED** (khoá gold E3 theo cụm) · 014 v1.4 (+ §3.13 v1.5 DRAFT) · **009 v0.1 DRAFT** (Stage 1 CVAT) · tư vấn **CONS-044 v1.1 APPROVED** (GPT + Copilot 3 vòng) | [RPT-012](../../BO_CHOT/README.md) · [CONS-044](../../consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) |
+| Kế hoạch | **QĐ 119 (04/11): AutoLine = tự động gán nhãn cao nhất** — máy điền sẵn box + lớp + mask, người kiểm; L1 → L2 → L3 theo lớp; thước đo công người / ảnh; giờ người do Kinectrics đo · **bước 8 Gate 2**: cổng ô 5 (EXP-027) **YES có giới hạn** · việc kế: 6 tài liệu DRAFT chờ duyệt (FID-000 §3.15 · EXP-032 · EXP-029 · EXP-030 · FID-009 · FID-014 §3.13) | [pipeline.html](pipeline.html) · [kế hoạch](../ke_hoach_thu_nghiem_sau_LVL.md) |
 | Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
 | Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
-| LineVue | 2.241 ảnh · 18 nhóm video · 107 cụm anomaly · ≥ 3 dạng dây (quan sát) · **pilot T11 25 ảnh vẽ mù** (82 box: xước 39 · crushed 33 · deposit 9 · welded 1) · chưa có nhãn chuẩn toàn bộ | EXP-000 / EXP-010 · T11 (V0) |
+| LineVue | 2.241 ảnh · 18 lượt quay · niêm phong `_09` / `_14` 420 ảnh · **pilot T11** 25 ảnh / 82 box (train 23, bỏ P17 / P19) · **gold E3** 20 ảnh / 60 vết (Andy vẽ mù, khoá cả cụm khung) · **E2** 10 ảnh / 27 box · kho chưa xem 1.544 · nháp tốt nhất **gộp GPT v2.3 + RF-DETR Hydro 1**: R tâm 0,722 · IoU 0,5 0,378 · P 0,237 (EXP-027) | [DATASET_TABLE](../../../../data/DATASET_TABLE.md) · EXP-027 (V0) |
 | Đang chờ quyết | xem cột "Trạng thái" / "Ghi chú" (Waiting Andy, CHỜ ANDY) ở **khối Việc ALN tự sinh** ngay dưới bảng này | khối tự sinh (`progress.py`) |
 | Git | **không ghi tay** (ghi tay luôn cũ — CA-019): xem `git log --oneline -5` · `git log origin/master..master` | `git` |
 
@@ -696,7 +696,7 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 
 <!-- AUTO:END -->
 
-### Hành trình toàn dự án — hình Gantt tổng: các CHẶNG từ đề bài (09/10) tới nay (02/11)
+### Hành trình toàn dự án — hình Gantt tổng: các CHẶNG từ đề bài (09/10) tới nay (04/11)
 | Chặng | Ngày | Điểm chính |
 |---|---|---|
 | 0. Đề bài | 09/10 | 3 slide James (cold start lớp mới → Stage 1 / Stage 2 → pipeline Phase 1) |
@@ -708,9 +708,11 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 6. Chuẩn Hydro + đóng băng | 28/10 | 7 lớp Hydro + `other` (QĐ 164); nhãn LineVue v1.5 tự vẽ "sai chuẩn" → **đóng băng LVL**, chuyển sang AutoLine (QĐ 170) |
 | 7. AutoLine bước 0–1 (E1) + bước 5 chia gold | 29–30/10 | nhận bàn giao (QĐ 174) · kho 9 bộ sha256 (ALN-014–016) · EDA ĐẠT EXP-000 / 010 (ALN-020, 021) · thước đo FID-000 · chia gold Hydro 5-fold theo cụm, khoá hash (FID-001) |
 | 8. AutoLine bước 2 Define class (E2) + bước 3 Hydro | 31/10–02/11 | chuẩn hoá 4.798 ảnh Hydro (ALN-036) · chuẩn lớp có bằng chứng EXP-016 / T01 / T03 (ALN-126) · N1 EXP-017 FAIL → M1 gọi tên chính (ALN-119) · T8 CVAT ĐẠT (ALN-043) · T11 vẽ mù (ALN-044) · **bộ lớp linh động QĐ 84** |
+| 9. Khép E1 + thử nghiệm RF-DETR trên pilot LineVue | 02–03/11 | E1 khép (QĐ 99): GPT zero-shot = nháp một phần · RF-DETR ô dải học nhãn Andy (EXP-021…026): khởi tạo Hydro > COCO (R @ 0,3 0,44 → 0,53 / 0,56) · gộp GPT + RF-DETR bổ trợ |
+| 10. Gold E3 + cổng ô 5 + QĐ 119 | 03–04/11 | gold E3 20 ảnh / 60 vết khoá theo cụm (QĐ 114 / 115) · **EXP-027 cổng ô 5 YES có giới hạn** (U2 R tâm 0,722 · IoU 0,5 0,378 · P 0,237) · tư vấn 3 AI → **QĐ 119 tự động gán nhãn cao nhất** · 6 tài liệu DRAFT |
 
 
-> **Hình — Hành trình toàn dự án 09/10 → 02/11** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** trục ngang = ngày; mỗi thanh = một chặng (dài = số ngày), chữ bên phải = kết quả chính; vạch đứt = ngày chuyển LVL → AutoLine (28/10). Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
+> **Hình — Hành trình toàn dự án 09/10 → 04/11** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** trục ngang = ngày; mỗi thanh = một chặng (dài = số ngày), chữ bên phải = kết quả chính; vạch đứt = ngày chuyển LVL → AutoLine (28/10). Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
 
 ![hanh_trinh](figs/NK-TONG_QUAN_DU_AN/hanh_trinh_du_an.png)
 
@@ -767,6 +769,18 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 01/11 | [SC-20261101-21](#sc-20261101-21) | `[Bước 2 · J01 · ALN-056 · FID-014 v1.3]` **QĐ 77** FID-014 v1.3 DONE — khai báo lớp + engine G5 + prompt / schema có test (50 test) |
 | 01/11 | [SC-20261101-20](#sc-20261101-20) | `[Bước 2 · J01 · ALN-056 · FID-014 v1.3]` **QĐ 76** FID-014 v1.3 APPROVED — card có bằng chứng vào engine; ALN-REF-015 chuẩn 7 lớp có hình; bắt đầu code ALN-056 |
 | 01/11 | [SC-20261101-19](#sc-20261101-19) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 75** H-03 spaced↔welded vào card (`AUTOLINE_OPERATIONAL`) — card có 3 luật cặp đã kiểm |
+| 03/11 | [SC-20261103-38](#sc-20261103-38) | CA-028: bảng dataset không cập nhật khi có bộ nhãn mới (pilot · E2 · gold E3) — máy kiểm chỉ so ảnh thô |
+| 03/11 | [SC-20261103-30](#sc-20261103-30) | "QĐ 110" ghi nhầm rồi gỡ: ý Andy "GPT chỉ khởi tạo Stage 0, đủ tốt mới qua RF-DETR" là trao đổi, chưa quyết — cần thử nghiệm |
+| 03/11 | [SC-20261103-20](#sc-20261103-20) | QĐ 103 · ALN-EXP-021 DONE (thử nghiệm A): RF-DETR ô dải học ~20 ảnh nhãn LineVue chuẩn Hydro → CÓ TÍN HIỆU HỌC |
+| 03/11 | [SC-20261103-19](#sc-20261103-19) | QĐ 102: thử nghiệm A (ALN-EXP-021) chỉ cần xu hướng, không luật cắt chỉ số, pilot được làm train → README v0.2 |
+| 03/11 | [SC-20261103-08](#sc-20261103-08) | CA-025: chạy lại GPT trên Hydro (516 lượt, 3,65 USD) khi bộ FINAL đã có số GPT-6.1 Sol Hydro |
+| 03/11 | [SC-20261103-06](#sc-20261103-06) | E1-HY xong (chẩn đoán, prompt v2.2): P 0,42 · R 0,30 · R tâm 0,51 — spaced strand 7 / 122 (prompt chặn "gaps between strands") |
+| 03/11 | [SC-20261103-05](#sc-20261103-05) | E1 khám phá prompt v2.3 (25 ảnh đã xem): R 0,10 → 0,26, P 0,42 → 0,20; R tâm 0,54 · đổi key API |
+| 03/11 | [SC-20261103-04](#sc-20261103-04) | QĐ 97: lượt khám phá prompt v2.3 (25 ảnh đã xem) · API OpenAI hết tiền giữa chừng — Hydro 192 / 516, v2.3 6 / 60 |
+| 03/11 | [SC-20261103-03](#sc-20261103-03) | E1-LV xong: GPT tìm vùng P 0,42 · R 0,10 (×1) — D6 ×1 INCONCLUSIVE · ×2 DỪNG; nghi prompt chặn long scratch mảnh |
+| 03/11 | [SC-20261103-02](#sc-20261103-02) | QĐ 96: README E1 v1.1 + prompt GPT v2.1 theo chuẩn vết Hydro (sau CA-024) · LineVue 3–5 loại dây |
+| 02/11 | [SC-20261102-27](#sc-20261102-27) | QĐ 95: duyệt README E1 (ALN-EXP-019 v1.0) — Gate 1 mở · hoà ×1 / ×2 → ×1 · `defect_id` 7 / 7 riêng |
+| 02/11 | [SC-20261102-22](#sc-20261102-22) | Tư vấn CONS-039 có trả lời (Claude · Copilot · GPT) → tổng hợp CONS-040 trình Andy: 19 điểm thống nhất · 10 điểm chờ chọn |
 | 01/11 | [SC-20261101-18](#sc-20261101-18) | `[Bước 2 · J01 · ALN-126 · RPT-009 (T03)]` **T03 welded (Claude áp luật v2):** spaced↔welded PASS 24/27; deposit↔welded 21/27 INCONCLUSIVE — chấm đen deposit lẫn với rỗ welded |
 | 01/11 | [SC-20261101-17](#sc-20261101-17) | `[Bước 2 · J01 · ALN-126 · RPT-009]` **QĐ 74** card 7 lớp v0.1 duyệt — RPT-009 v1.0 APPROVED; engine dùng H-01, H-04 + S1, phần còn lại `uncertain` |
 | 01/11 | [SC-20261101-16](#sc-20261101-16) | `[Bước 2 · J01 · ALN-126 · RPT-009 (T01)]` **Bài kiểm mù T01**: 37 / 41 đúng · H-01 bent↔spaced PASS · H-04 spaced↔broken PASS · 2 cặp có welded INCONCLUSIVE (welded 3 vết) |
