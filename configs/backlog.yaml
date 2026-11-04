@@ -1277,11 +1277,14 @@ items:
   cha: ALN-003
   ten: 'FID-000 v0.7 — Metric A / B / G / C, mask (IoU / Dice) + OBB riêng, độ phủ, báo động giả tập sạch vận hành (CONS-028 F16)'
   uu_tien: 4
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: Claude; Andy duyệt
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; box giữ v0.6, mask / OBB khoá trước bước 7'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59) mục H; box giữ v0.6, mask / OBB khoá trước bước 7. DONE 2026-11-04: v0.7 APPROVED QĐ 120 (§3.15 N1–N12, mask N12); code score.py + canary C29–C38 là việc tiếp'
   dod: 'FID-000 v0.7 APPROVED'
   tai_lieu: CONS-028 F16
+  kiem:
+  - "has:docs/features/ALN-FID-000_20261029_THUOC_DO.md|Status: APPROVED"
+  - file:docs/records/source/20261104_andy_aln_qd120_duyet_fid000_v07.md
 - key: ALN-131
   loai: Decision
   cha: ALN-005

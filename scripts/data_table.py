@@ -115,7 +115,8 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
                         box += 1
         luot = {}
         for a in anh:
-            luot[a["video"]] = luot.get(a["video"], 0) + 1
+            v = a.get("video") or f"new_{a['run']}"        # lô Q4 (EXP-032) ghi `run` (inspection_04 …) thay cho `video`
+            luot[v] = luot.get(v, 0) + 1
         r.update(so_anh=len(anh), so_box=box if b.get("nhan") else None, lop=dict(sorted(lop.items())), luot=dict(sorted(luot.items())))
         out["loi"] += [f"bộ nhãn {b['id']}: {e}" for e in r["loi"]]
         out["bo"].append(r)

@@ -1,0 +1,321 @@
+{
+ "loai": "dHash 16×16 (256 bit), Hamming; ≤ 20 ≈ gần trùng (V3 ngưỡng tham khảo)",
+ "so_anh_lo": 39,
+ "so_anh_khac": 2202,
+ "so_anh_pilot_e2_e3_tim_thay": 55,
+ "hamming_min": {
+  "min": 62,
+  "trung_vi": 77.0,
+  "max": 94
+ },
+ "so_anh_gan_trung_kho_le20": 0,
+ "so_anh_gan_trung_kho_le40": 0,
+ "nguon_gan_nhat": {
+  "new_inspection_04": 4,
+  "new_inspection_14": 2,
+  "new_inspection_19": 12,
+  "new_inspection_20": 6,
+  "new_inspection_29": 1,
+  "new_inspection_40": 4,
+  "old_old_video_1": 7,
+  "old_old_video_2": 2,
+  "old_old_video_4": 1
+ },
+ "cap_gan_trung_trong_lo": [
+  [
+   "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000823_000823.jpg",
+   0
+  ],
+  [
+   "val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg",
+   0
+  ],
+  [
+   "val_anomaly_old_old_defect_folder_unspecified_idx000651_000651.jpg",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000837_000837.jpg",
+   0
+  ],
+  [
+   "val_anomaly_old_old_defect_folder_unspecified_idx000802_000802.jpg",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000814_000814.jpg",
+   18
+  ]
+ ],
+ "anh": [
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000112_000112.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00008145_001225.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 82,
+   "hamming_min_toi_pilot_e2_e3": 95
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000126_000126.jpg",
+   "gan_nhat": "val_normal_new_inspection_04_unspecified_f00013488_000214.jpg",
+   "nguon_gan_nhat": "new_inspection_04",
+   "hamming_min": 72,
+   "hamming_min_toi_pilot_e2_e3": 81
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000153_000153.jpg",
+   "gan_nhat": "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00009960_000570.jpg",
+   "nguon_gan_nhat": "old_old_video_2",
+   "hamming_min": 79,
+   "hamming_min_toi_pilot_e2_e3": 87
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00050669_000427.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 85,
+   "hamming_min_toi_pilot_e2_e3": 98
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000175_000175.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00014292_000931.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 63,
+   "hamming_min_toi_pilot_e2_e3": 89
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000181_000181.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00085519_000285.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 83,
+   "hamming_min_toi_pilot_e2_e3": 91
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000201_000201.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00025920_000469.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 73,
+   "hamming_min_toi_pilot_e2_e3": 92
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000213_000213.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00050669_000427.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 87,
+   "hamming_min_toi_pilot_e2_e3": 99
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00014289_000722.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 77,
+   "hamming_min_toi_pilot_e2_e3": 89
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000431_000431.jpg",
+   "gan_nhat": "val_normal_new_inspection_04_unspecified_f00013488_000214.jpg",
+   "nguon_gan_nhat": "new_inspection_04",
+   "hamming_min": 77,
+   "hamming_min_toi_pilot_e2_e3": 89
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00049983_000344.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 78,
+   "hamming_min_toi_pilot_e2_e3": 79
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000526_000526.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00006621_001198.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 64,
+   "hamming_min_toi_pilot_e2_e3": 64
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_14_unspecified_f00079331_000899.jpg",
+   "nguon_gan_nhat": "new_inspection_14",
+   "hamming_min": 80,
+   "hamming_min_toi_pilot_e2_e3": 92
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000597_000597.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00037868_000494.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 89,
+   "hamming_min_toi_pilot_e2_e3": 96
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00050675_000596.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 92,
+   "hamming_min_toi_pilot_e2_e3": 102
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000651_000651.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_40_unspecified_f00072494_000388.jpg",
+   "nguon_gan_nhat": "new_inspection_40",
+   "hamming_min": 89,
+   "hamming_min_toi_pilot_e2_e3": 89
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000652_000652.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00024360_000915.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 77,
+   "hamming_min_toi_pilot_e2_e3": 95
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000660_000660.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00024360_000915.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 75,
+   "hamming_min_toi_pilot_e2_e3": 85
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00085519_000285.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 68,
+   "hamming_min_toi_pilot_e2_e3": 83
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000680_000680.jpg",
+   "gan_nhat": "val_normal_new_inspection_19_unspecified_f00001720_000332.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 71,
+   "hamming_min_toi_pilot_e2_e3": 88
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00014292_000931.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 80,
+   "hamming_min_toi_pilot_e2_e3": 96
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000723_000723.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_04_unspecified_f00012343_000070.jpg",
+   "nguon_gan_nhat": "new_inspection_04",
+   "hamming_min": 69,
+   "hamming_min_toi_pilot_e2_e3": 82
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000791_000791.jpg",
+   "gan_nhat": "val_normal_new_inspection_04_unspecified_f00013488_000214.jpg",
+   "nguon_gan_nhat": "new_inspection_04",
+   "hamming_min": 73,
+   "hamming_min_toi_pilot_e2_e3": 80
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000802_000802.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00025920_000469.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 62,
+   "hamming_min_toi_pilot_e2_e3": 75
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000814_000814.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00025920_000469.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 66,
+   "hamming_min_toi_pilot_e2_e3": 80
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000823_000823.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_14_unspecified_f00079331_000899.jpg",
+   "nguon_gan_nhat": "new_inspection_14",
+   "hamming_min": 80,
+   "hamming_min_toi_pilot_e2_e3": 92
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000837_000837.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_40_unspecified_f00072494_000388.jpg",
+   "nguon_gan_nhat": "new_inspection_40",
+   "hamming_min": 89,
+   "hamming_min_toi_pilot_e2_e3": 89
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_20_unspecified_f00050675_000596.jpg",
+   "nguon_gan_nhat": "new_inspection_20",
+   "hamming_min": 92,
+   "hamming_min_toi_pilot_e2_e3": 102
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875.jpg",
+   "gan_nhat": "val_normal_new_inspection_29_unspecified_f00000534_000444.jpg",
+   "nguon_gan_nhat": "new_inspection_29",
+   "hamming_min": 76,
+   "hamming_min_toi_pilot_e2_e3": 90
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000887_000887.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00034150_000917.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 77,
+   "hamming_min_toi_pilot_e2_e3": 86
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000902_000902.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00035160_000541.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 71,
+   "hamming_min_toi_pilot_e2_e3": 87
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000933_000933.jpg",
+   "gan_nhat": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00024240_000136.jpg",
+   "nguon_gan_nhat": "old_old_video_1",
+   "hamming_min": 81,
+   "hamming_min_toi_pilot_e2_e3": 93
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942.jpg",
+   "gan_nhat": "val_normal_new_inspection_40_unspecified_f00002208_000562.jpg",
+   "nguon_gan_nhat": "new_inspection_40",
+   "hamming_min": 94,
+   "hamming_min_toi_pilot_e2_e3": 104
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965.jpg",
+   "gan_nhat": "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00002280_000958.jpg",
+   "nguon_gan_nhat": "old_old_video_2",
+   "hamming_min": 75,
+   "hamming_min_toi_pilot_e2_e3": 78
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx001020_001020.jpg",
+   "gan_nhat": "val_anomaly_new_inspection_19_unspecified_f00085516_000872.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 82,
+   "hamming_min_toi_pilot_e2_e3": 92
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108.jpg",
+   "gan_nhat": "val_normal_new_inspection_19_unspecified_f00004746_000456.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 74,
+   "hamming_min_toi_pilot_e2_e3": 79
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx001134_001134.jpg",
+   "gan_nhat": "val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00004200_000538.jpg",
+   "nguon_gan_nhat": "old_old_video_4",
+   "hamming_min": 78,
+   "hamming_min_toi_pilot_e2_e3": 90
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx001194_001194.jpg",
+   "gan_nhat": "val_normal_new_inspection_40_unspecified_f00002838_000243.jpg",
+   "nguon_gan_nhat": "new_inspection_40",
+   "hamming_min": 79,
+   "hamming_min_toi_pilot_e2_e3": 93
+  },
+  {
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx001228_001228.jpg",
+   "gan_nhat": "val_normal_new_inspection_19_unspecified_f00081672_000168.jpg",
+   "nguon_gan_nhat": "new_inspection_19",
+   "hamming_min": 75,
+   "hamming_min_toi_pilot_e2_e3": 86
+  }
+ ]
+}

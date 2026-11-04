@@ -12,7 +12,7 @@
 dang_lam:
   buoc: 8
   ma: 'Gate 2 → Stage 1 tự động hoá (QĐ 119): EXP-027 DONE — cổng ô 5 YES có giới hạn (U2 R tâm 0,722 · IoU 0,5 0,378 · P 0,237); CONS-044 v1.1 APPROVED'
-  viec: '6 tài liệu DRAFT chờ Andy duyệt theo thứ tự: FID-000 §3.15 v0.7 (ALN-122) · EXP-032 tăng precision (ALN-169) · EXP-029 v0.3 gán lớp (ALN-167) · EXP-030 v0.2 mask (ALN-168) · FID-009 Stage 1 CVAT (ALN-133) · FID-014 §3.13 v1.5'
+  viec: 'FID-000 v0.7 APPROVED (QĐ 120, ALN-122 Done) → code score.py §3.15. Còn 5 DRAFT chờ Andy duyệt: EXP-032 tăng precision (ALN-169) · EXP-029 v0.3 gán lớp (ALN-167) · EXP-030 v0.2 mask (ALN-168) · FID-009 Stage 1 CVAT (ALN-133) · FID-014 §3.13 v1.5'
   thieu: 'Andy duyệt 6 tài liệu · CA-029 mở (FID-000 v0.7 code + leave-one-video-out EXP-027) · còn mở: mask sau duyệt box · lỗi chính A / B · CLIP · gold đợt 2 A / B · commit phiên 19'
   se_lam: 'Andy duyệt → chạy EXP-032 audit · EXP-029 · EXP-030 (0–0,8 USD) → code FID-000 v0.7 + FID-009 → lô Stage 1 + EXP-031 Kinectrics'
 ten_chua_viet:

@@ -47,6 +47,10 @@ bo_nhan:
      danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784,
      nhan: runs/ALN-135/cvat/e3_khoa_20261103.json, nhan_sha256: 86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d,
      ghi_chu: 'Andy vẽ mù CVAT task 50 — không bao giờ train; cùng lượt quay với pilot (CUNG_VIDEO_KHAC_KHUNG)'}
+  - {id: q4_exp032, ten: 'Lô quyết định EXP-032 (Q4)', vai_tro: thuoc_quyet_dinh, viec: ALN-169, danh_sach: runs/ALN-EXP-032/lo_quyet_dinh.json, khoa_ds: anh,
+     danh_sach_sha256: 6c8739bcea7a291244346a435118d629dc67de5e4d16bc7a2dd372bdeffe0b44,
+     nhan: runs/ALN-135/cvat/q4_khoa_20261104.json, nhan_sha256: a5a13fa8b81c5793421baf7d7affa34a3ac917eeec8819f7d6b93aeee26cde1e,
+     ghi_chu: 'Andy vẽ mù CVAT task 52 (QĐ 126) — 30 ảnh kho chưa xem, cụm khung khác pilot / E2 / E3; KHÔNG train trước khi chấm bước 4 xong; cùng lượt quay với pilot (deployment-shift unverified)'}
 nhan_thay_the:   # tệp khoá cũ, không dùng — giữ để truy vết
   - {path: runs/ALN-044/cvat/vong1_khoa_20261102.json, ly_do: 'bản đầu vòng 1, thay bằng b2 / b3'}
   - {path: runs/ALN-044/cvat/vong1_khoa_20261102_b2.json, ly_do: 'CA-024 — bỏ mất góc xoay box, thay bằng b3'}
@@ -56,6 +60,7 @@ chua_nhap:  # cần tải mạng hoặc chưa có trên máy (đã liệt kê to
 models:
   - {ten: qwen3vl_2b, path: models/qwen3vl_2b, nguon: 'D:\LineVue_Label\models\hf (Qwen/Qwen3-VL-2B-Instruct)', manifest: models/qwen3vl_2b/manifest_sha256.json, licence: "Apache-2.0", nhap: "2026-10-30", ghi_chu: "QĐ 39"}
   - {ten: qwen3vl_4b, path: models/qwen3vl_4b, nguon: 'D:\LineVue_Label\models\hf (Qwen/Qwen3-VL-4B-Instruct)', manifest: models/qwen3vl_4b/manifest_sha256.json, licence: "Apache-2.0", nhap: "2026-10-30", ghi_chu: "QĐ 39, chạy nf4"}
+  - {ten: dinov2_small, path: models/dinov2_small, nguon: 'D:\LineVue_Label\models\hf (facebook/dinov2-small)', manifest: models/dinov2_small/manifest_sha256.json, licence: "Apache-2.0", nhap: "2026-11-04", ghi_chu: "QĐ 124 — bộ xác minh EXP-032"}
   - {ten: sam3, path: models/sam3, nguon: 'D:\Auto_Label\models\sam3', manifest: models/sam3/manifest_sha256.json,
      sha256_tong: 6aba9a30f447, so_tep: 23, licence: "SAM License (Meta)", nhap: "2026-10-29", ghi_chu: "OPN-04 — Andy chọn chép (tin #15 all)"}
   - {ten: baseline_a_R0-full, path: models/baseline_a_lvl_exp056/R0-full/last.ckpt, nguon: 'D:\LineVue_Label\runs\LVL-EXP-056\chinh_thuc\models\R0-full\last.ckpt',

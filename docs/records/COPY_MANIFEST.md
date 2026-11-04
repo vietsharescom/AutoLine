@@ -94,6 +94,15 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261103_andy_aln_qd117_stage0_20_anh_truoc.md | chat phiên ALN 2026-11-03 (phiên 19, #959) — QĐ 117 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd118_duyet_exp027.md | chat phiên ALN 2026-11-03 (phiên 19, #960) — QĐ 118 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md | chat phiên ALN 2026-11-04 (phiên 19) — QĐ 119 "duyệt 0-B + 0-F" (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd128_bao_cao_james_lay_du_lieu_lvl.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 128 "cho phép lấy dataset hay các ổ đĩa" (báo cáo James, ngoại lệ QĐ 92) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd127_tien_gpt_lo_q4.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 127 "ok a" ~0,78 USD GPT lô Q4 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd126_lo_quyet_dinh_kho_chua_xem.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 126 "c" lô quyết định EXP-032 = 30 ảnh kho chưa xem (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd125_khoa_cau_hinh_exp032.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 125 "ok" khoá cấu hình bước 4 EXP-032 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd124_dong_y_gpt_dinov2_lo_quyet_dinh.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 124 "đống ý" (0,3 USD GPT · chép DINOv2 · lô quyết định) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd123_chay_do_khong_cho_v04.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 123 "vì sao cứ giới hạn? tôi đã nói không bị illegal gì" (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd122_duyet_exp032_v03.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 122 "duyệt chính README v0.3" EXP-032 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd121_duyet_dong_thuan_exp032.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 121 "duyệt cập nhật vào đồng thuận" EXP-032 v0.3 + FID-000 v0.8 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd120_duyet_fid000_v07.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 120 "approve" FID-000 v0.7 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_tu_dong_hoa_cao_nhat.md | chat phiên ALN 2026-11-04 (phiên 19) — định hướng tự động hoá cao nhất (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd102_exp021_xu_huong.md | chat phiên ALN 2026-11-03 (phiên 17, #841–#842) — QĐ 102 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261103_andy_aln_qd101_duyet_exp020_gate3.md | chat phiên ALN 2026-11-03 (phiên 17, #831–#832) — QĐ 101 (viết tại dự án, không chép) | — | — |

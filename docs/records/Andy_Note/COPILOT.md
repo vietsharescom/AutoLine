@@ -1,297 +1,331 @@
-Nếu nhìn tất cả kết quả hiện nay, vấn đề lớn nhất của AutoLine không còn là Recall, mà là:
+Đánh giá ALN-167 / EXP-029 (Gán lớp tự động)
 
-Plain Text
-Recall đã lên được:
-0.56 (Hydro1)
-0.72 (U2)
- 
-nhưng
- 
-Precision chỉ:
-0.23–0.28
-
-Nghĩa là:
-
-Plain Text
-100 box đề xuất
- 
-22–28 box đúng
- 
-72–78 box sai
-
-Người gán nhãn sẽ phải xóa rất nhiều box.
-
-Precision thấp đến từ đâu?
-
-Từ các báo cáo của bạn, có 3 nguồn FP khác nhau.
-
-1. GPT báo quá rộng
-
-EXP-019 / EXP-027 cho thấy GPT:
-
-bắt được vùng lỗi,
-nhưng thêm nhiều vùng nghi ngờ không phải lỗi,
-đặc biệt trên ảnh sạch.
-
-Đây là nguồn FP số 1.
-
-2. RF-DETR phát hiện nhiều box quanh cùng một lỗi
-
-Từ các hình và mô tả:
-
-Plain Text
-1 defect
- 
-↓
- 
-3–5 box nhỏ
- 
-
-Điều này làm:
-
-Plain Text
-Recall tăng
- 
-Precision giảm
-3. U2 (GPT + RF)
-
-Đang bị:
-
-Plain Text
-Union
-
-nên:
-
-Plain Text
-TP cộng chậm
- 
-FP cộng rất nhanh
-
-Đó là lý do:
-
-Plain Text
-R tâm = 0.722
- 
-nhưng
- 
-P = 0.237
- 
-Giải pháp nào đáng thử nhất?
-P0 — Đưa vào E3 ngay
-
-Tôi không tối ưu model tiếp.
-
-Tôi đo:
-
-Plain Text
-KEEP
-DELETE
-ADD
-EDIT
-
-trong E3.
+Đây là thử nghiệm đúng lúc nhất trong toàn bộ roadmap hiện tại.
 
 Lý do:
 
-Có thể Precision 0.25 nhưng:
+Khâu A (tìm vùng) đã đi khá xa:
 
-Plain Text
-DELETE chỉ 10%
-
-thì vẫn dùng được.
-
-P1 — Giảm Top K
-
-Hiện:
-
-Plain Text
-Top10
-
-Tôi sẽ thử:
-
-Plain Text
-Top5
-Top7
-Top10
-
-offline.
-
-Kỳ vọng:
-
-Plain Text
-Recall giảm rất ít
- 
-Precision tăng nhiều
-
-Đây là thử nghiệm rẻ nhất.
-
-P2 — NMS / IoMin mạnh hơn
-
-Hiện:
-
-Plain Text
-IoMin = 0.5
- 
-
-Tôi sẽ thử:
-
-Plain Text
-0.6
-0.7
-
-để giảm:
-
-Plain Text
-1 lỗi → nhiều box
-P3 — Image-level Gate
-
-EXP-024 đã chứng minh:
-
-Plain Text
-RF gate
-
-xóa được box GPT trên ảnh sạch.
-
-Nhưng cách hiện tại hơi thô.
-
-Tôi sẽ dùng:
-
-Plain Text
-RF score thấp
-+
-GPT chỉ có 1–2 box yếu
-
-mới chặn ảnh.
-
-Không chặn cứng mọi box GPT.
-
-P4 — Chuyển từ Union sang Cascade
-
-Hiện:
-
-Plain Text
-GPT ∪ RF
-
-(Union)
-
-gây nhiều FP.
-
-Tôi sẽ thử:
-
-Plain Text
-RF phát hiện
- 
-↓
- 
-GPT xác minh
- 
-
-hoặc:
-
-Plain Text
-GPT phát hiện
- 
-↓
- 
-RF xác minh
-
-Chỉ giữ box được hai nguồn đồng ý.
-
-Precision thường tăng mạnh, Recall giảm.
-
-P5 — Class-aware Proposal
-
-Hiện:
-
-Plain Text
+GPT
+RF-DETR COCO
 Hydro1
-
-là model 1 lớp.
-
-Tôi sẽ giữ:
-
-Plain Text
-Hydro1
-
-để detect.
-
-Sau đó:
-
-Plain Text
 Hydro7
+U2
 
-chỉ hỗ trợ:
+đều đã được đo.
 
-Plain Text
-xếp hạng class
-
-Không để Hydro7 tham gia detect.
-
-Điều này thường tốt cho Precision.
-
-Có nên làm EXP mới không?
-
-Tôi sẽ ưu tiên:
+Khâu B (gán lớp) hiện là điểm yếu nhất:
 
 Plain Text
-1. E3
-2. TopK experiment
-3. IoMin experiment
+GPT M1 = 0.579
+M2 = 0.252 (FAIL)
+ 
+LineVue:
+crushed = 0 / 33
 
-trước:
+Nói cách khác:
 
-Plain Text
-L-d
-H-b
-Các thử nghiệm lớn
-Điều tôi nghĩ các anh đang bỏ sót
+AutoLine hiện biết tìm vết tốt hơn trước nhiều, nhưng vẫn chưa biết gán lớp đáng tin cậy.
 
-Hiện mọi người đang nói:
+Điểm mạnh của EXP-029
+1. Đo đúng bài toán
 
-Plain Text
-P thấp
-
-nhưng chưa biết:
+Claude đã tách:
 
 Plain Text
-P thấp đó có thật sự làm tăng giờ người không.
+Detect
 
-Có những hệ thống:
-
-Plain Text
-P = 0.20
-
-vẫn giúp rất nhiều nếu:
+ra khỏi:
 
 Plain Text
-Recall đủ cao
+Classify
 
-và:
+Điều này rất đúng.
 
-Plain Text
-DELETE rất nhanh.
-Khuyến nghị cuối
-
-Nếu mục tiêu là:
+Hiện:
 
 Plain Text
-đưa AutoLine sang Stage 1 nhanh nhất
+EXP-027
 
-thì tôi sẽ:
-
-✅ Chấp nhận kết quả J05 = YES.
-
-✅ Đi E3 ngay.
-
-✅ Chưa tối ưu detector lớn.
-
-✅ Chỉ chạy thêm một thử nghiệm nhỏ:
+đã trả lời:
 
 Plain Text
-Top5 / Top7 / Top10
+Good enough cho Detect?
 
-để xem có thể nâng Precision mà không làm mất Recall hay không.
+Bây giờ mới tới:
 
-Hiện tại, E3 quan trọng hơn mọi tối ưu model tiếp theo, vì E3 mới trả lời được câu hỏi duy nhất mà Kinectrics quan tâm:
+Plain Text
+Good enough cho Class?
 
-"Nguồn nháp này có làm người gán nhãn nhanh hơn không?"
+2. Có nhiều nguồn để so
+
+K1
+
+Plain Text
+GPT M1
+
+K2
+
+Plain Text
+DINOv2-kNN
+
+K3
+
+Plain Text
+RF-DETR class head
+
+R7k
+
+Plain Text
+Hydro7 fine-tune
+
+Đây là thiết kế hợp lý.
+
+3. Đã bỏ M2
+
+Tôi hoàn toàn đồng ý.
+
+EXP-017 đã chứng minh:
+
+Plain Text
+M2 = 0.252
+
+FAIL rõ ràng.
+
+Không nên tiếp tục đầu tư.
+
+Chỗ tôi phản biện
+P0-1: Gold E3 không đủ để quyết theo lớp
+
+Đây là vấn đề lớn nhất.
+
+Gold E3:
+
+Plain Text
+crushed 26
+long scratch 24
+deposit 7
+welded 3
+
+Mà EXP-029 định dùng:
+
+Plain Text
+P lớp
+R lớp
+F1 lớp
+
+để đưa ra:
+
+Plain Text
+L2
+
+Tôi không đồng ý.
+
+Ví dụ:
+
+Plain Text
+welded = 3 vết
+
+thì:
+
+Plain Text
+1 vết sai
+
+đổi kết quả rất mạnh.
+
+Khuyến nghị
+
+Giữ:
+
+Plain Text
+Gold E3
+
+để:
+
+Plain Text
+đánh giá tổng thể
+
+Nhưng:
+
+Plain Text
+L2 theo lớp
+
+chỉ nên dùng:
+
+Plain Text
+Hydro + Gold E3
+ 
+
+không dùng Gold E3 một mình.
+
+Ưu tiên: P0
+
+P0-2: DINOv2-kNN đáng giá hơn RF 4 lớp
+
+Hiện roadmap đang có:
+
+Plain Text
+K3
+RF head
+ 
+K2
+DINOv2-kNN
+
+Tôi nghĩ thực tế nên ngược lại.
+
+Lý do:
+
+RF 4 lớp đang học từ 23 ảnh pilot.
+DINOv2 đã từng đạt:
+Plain Text
+top-1 ≈ 0.70
+
+trên Hydro.
+
+Tôi sẽ xem K2 là ứng viên mạnh nhất sau GPT.
+
+Ưu tiên: P1
+
+P0-3: Ngưỡng L2 = 0.60 còn yếu
+
+Hiện đề xuất:
+
+Plain Text
+P selective lower CI ≥ 0.60
+coverage ≥ 0.50
+
+Tôi thấy:
+
+Plain Text
+0.60
+
+còn thấp nếu mục tiêu là:
+
+Plain Text
+máy tự điền sẵn lớp.
+
+Tôi sẽ tạm thời:
+
+Plain Text
+0.70
+
+cho lớp đông.
+
+Chỗ tôi thích nhất
+Đánh giá theo lớp
+
+Rất đúng.
+
+Hiện dữ liệu đã chỉ ra:
+
+Plain Text
+long scratch
+
+và
+
+Plain Text
+crushed
+
+khó hơn nhiều:
+
+Plain Text
+deposit
+
+hay
+
+Plain Text
+welded
+
+Nếu dùng:
+
+Plain Text
+macro duy nhất
+
+sẽ che mất chuyện này.
+
+Coverage
+
+Cực kỳ nên giữ.
+
+Ví dụ:
+
+Plain Text
+P = 0.90
+Coverage = 0.10
+
+vô dụng.
+
+Điều tôi sẽ thêm
+Baseline đơn giản
+
+Thêm:
+
+Plain Text
+Most Frequent Class
+
+và
+
+Plain Text
+Top-2 class prior
+
+để biết:
+
+Plain Text
+0.60
+
+thực sự tốt tới đâu.
+
+Kỳ vọng thực tế
+
+Tôi dự đoán:
+
+GPT M1
+
+vẫn thắng chung.
+
+DINOv2-kNN
+
+có thể bất ngờ tốt ở:
+
+Plain Text
+crushed
+long scratch
+RF 4 lớp
+
+khả năng thấp nhất.
+
+23 ảnh quá ít.
+
+Kết luận
+
+Nếu hỏi:
+
+Có nên chạy ALN-167 / EXP-029 không?
+
+✅ Có.
+
+Đây là thử nghiệm quan trọng nhất còn lại sau EXP-027.
+
+Nhưng tôi sẽ sửa trước khi chạy:
+
+P0
+Không dùng Gold E3 một mình để quyết L2 theo lớp.
+welded/deposit phải ghi rõ "insufficient evidence".
+P1
+Nâng vai trò DINOv2-kNN.
+Tăng chuẩn L2 từ 0.60 lên khoảng 0.70 cho lớp có đủ mẫu.
+P2
+Thêm baseline đơn giản (most frequent class).
+
+Nếu phải dự đoán hiện nay:
+
+Plain Text
+GPT M1
+≥ DINOv2-kNN
+> Hydro7 head
+> RF 4 lớp
+ 
+
+nhưng chính EXP-029 mới là thứ trả lời câu hỏi còn thiếu lớn nhất của AutoLine:
+
+"Box đã có rồi, ai gán lớp tốt nhất để người chỉ cần xác nhận?"

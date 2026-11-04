@@ -52,7 +52,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  | **E3** Chuẩn bị ảnh — chuẩn hoá + thu gọn khung (bước 3–4, thêm) (0 / 3) | FID-003 chuẩn hoá ảnh DONE (tách vùng cáp + bỏ thước, dải xanh, không mất lỗi) | ❌ | FID-003 v1.2 APPROVED |
 |  |  | EXP-015 dải cáp LineVue DONE (mask Qwen → SAM 3, QĐ 53) | ❌ | EXP-015 v0.1 DRAFT |
 |  |  | EXP-001 thu gọn khung LineVue DONE (phủ 100 % clip anomaly, giảm khung ≥ 50 % — QĐ 22 B1) | ❌ | EXP-001 chưa có tệp |
-|  | **E4** Gold + thước đo (bước 5 · slide 1 bước 2) (1 / 9) | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE) | ❌ | FID-000 v0.6 APPROVED |
+|  | **E4** Gold + thước đo (bước 5 · slide 1 bước 2) (1 / 9) | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE) | ❌ | FID-000 v0.8 APPROVED |
 |  |  | FID-001 chia gold Hydro DONE (5-fold theo cụm, không holdout Hydro — QĐ 25) | ❌ | FID-001 v1.3 DRAFT |
 |  |  | phép chia 5-fold Hydro khoá (tệp khoá sha256) | ✅ | projects/autoline/split/split_hydro_lock.json |
 |  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 v0.4 DRAFT |
@@ -106,7 +106,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 0 | ALN-EXP-000 | EDA-0 (CPU): video / khung / cụm anomaly / good, trùng, định dạng, cỡ sợi — Hydro + LineVue | E1 | — (cổng đầu E2, CT-013) | v1.0 DONE |
 | 1 | ALN-EXP-010 | EDA theo nhóm vết Hydro S1–S7 (lớp / nhóm, box / nhóm, khung / lượt, trong lượt vs giữa lượt, độ nhạy split) + cụm / đoạn good LineVue | E1 | EXP-000 · Andy duyệt README + vùng đệm / holdout / k | v1.3 DONE |
 | 1 | ALN-EXP-011 | LineVue: đo dịch chuyển dọc cáp (che phần đứng yên + tương quan pha, đối chứng Hydro) → khung trùng nội dung — tiền xử lý cho khách mới | E3 | Andy duyệt README; song song EXP-010 | v1.1 DONE |
-| 1 | ALN-FID-000 | thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC | E4 | EXP-000 · Andy duyệt ngưỡng | v0.6 APPROVED |
+| 1 | ALN-FID-000 | thước đo: ghép, IoU, R@K, đơn vị đếm, Good enough, INCONCLUSIVE, KTC | E4 | EXP-000 · Andy duyệt ngưỡng | v0.8 APPROVED |
 | 2 | ALN-FID-001 | chia gold Hydro (5-fold theo cụm trên cả 193 nhóm, không holdout — QĐ 25) | E4 | FID-000 · EXP-010 | v1.3 DRAFT |
 | 2 | ALN-EXP-012 | bộ kiểm rò + mô phỏng chia phương án B (CPU) → đặc tả 8 phần cho FID-001 v0.2 / ALN-028 | E4 | ALN-RPT-007 · QĐ 25–28 | v1.1 DONE |
 | 2 | ALN-EXP-013 | vùng cáp theo thân nghiêng · gần trùng khác vai · thước lộ (thay T7–T9 EXP-012) | E3 | EXP-012 | v1.1 DONE |

@@ -1,0 +1,427 @@
+{
+ "loai": "ALN-EXP-032 bước 1 audit — pilot 23 ảnh, U2 = GPT v2.3 + RF-DETR Hydro 1 (kiểm chéo seed 0), IoU 0,5 (CV-pilot)",
+ "diem_lam_viec": {
+  "gate": 0.3,
+  "iom": 0.5,
+  "top_k": 10
+ },
+ "loai_khoi": [
+  "P17",
+  "P19"
+ ],
+ "anh": 23,
+ "vet": 76,
+ "thuoc_exp027": {
+  "P03": 0.23563218390804597,
+  "R03": 0.5394736842105263,
+  "P05": 0.1839080459770115,
+  "R05": 0.42105263157894735,
+  "R_tam": 0.8289473684210527,
+  "box_anh": 7.782608695652174
+ },
+ "tong": {
+  "box": 179,
+  "theo_nhom": {
+   "TP": 32,
+   "lech_hinh": 29,
+   "ket_cau_soi": 20,
+   "bong_phan_xa": 10,
+   "trung": 25,
+   "nen": 17,
+   "khac": 18,
+   "ngoai_cap": 5,
+   "anh_sach": 12,
+   "duong_toi_manh": 6,
+   "trong_bat_dinh": 5
+  },
+  "theo_nguon": {
+   "gpt": {
+    "TP": 19,
+    "ket_cau_soi": 9,
+    "bong_phan_xa": 4,
+    "lech_hinh": 19,
+    "trung": 19,
+    "khac": 6,
+    "nen": 5,
+    "anh_sach": 12,
+    "trong_bat_dinh": 3,
+    "duong_toi_manh": 3
+   },
+   "rf": {
+    "TP": 13,
+    "lech_hinh": 10,
+    "ket_cau_soi": 11,
+    "nen": 12,
+    "khac": 12,
+    "trung": 6,
+    "ngoai_cap": 5,
+    "bong_phan_xa": 6,
+    "duong_toi_manh": 3,
+    "trong_bat_dinh": 2
+   }
+  },
+  "P05": 0.1839080459770115,
+  "R05": 0.42105263157894735,
+  "fp_xoa": 88,
+  "fp_trung": 25,
+  "fp_keo": 29,
+  "dong_thuan": {
+   "chac_box": 57,
+   "chac_TP": 12
+  },
+  "loc_mask_mat_vet": {
+   "0": 0,
+   "8": 0,
+   "16": 0
+  },
+  "loc_mask_bo_box": {
+   "0": {
+    "TP": 1,
+    "sai": 5
+   },
+   "8": {
+    "TP": 0,
+    "sai": 5
+   },
+   "16": {
+    "TP": 0,
+    "sai": 5
+   }
+  }
+ },
+ "mau_andy_20pct": [
+  {
+   "ma": "P25",
+   "id": "u3",
+   "box": [
+    959.7,
+    682.6,
+    77.6,
+    313.2
+   ],
+   "nhom_claude": "anh_sach"
+  },
+  {
+   "ma": "P25",
+   "id": "u2",
+   "box": [
+    912.7,
+    400.7,
+    15.3,
+    59.4
+   ],
+   "nhom_claude": "anh_sach"
+  },
+  {
+   "ma": "P08",
+   "id": "u8",
+   "box": [
+    1058.3,
+    0.0,
+    49.0,
+    110.8
+   ],
+   "nhom_claude": "bong_phan_xa",
+   "ma_xem": "X025"
+  },
+  {
+   "ma": "P14",
+   "id": "u2",
+   "box": [
+    857.9,
+    664.2,
+    92.1,
+    348.8
+   ],
+   "nhom_claude": "bong_phan_xa",
+   "ma_xem": "X038"
+  },
+  {
+   "ma": "P13",
+   "id": "u7",
+   "box": [
+    863.9,
+    811.1,
+    18.1,
+    103.7
+   ],
+   "nhom_claude": "duong_toi_manh",
+   "ma_xem": "X066"
+  },
+  {
+   "ma": "P22",
+   "id": "u5",
+   "box": [
+    850.5,
+    575.3,
+    42.8,
+    112.9
+   ],
+   "nhom_claude": "ket_cau_soi",
+   "ma_xem": "X059"
+  },
+  {
+   "ma": "P23",
+   "id": "u6",
+   "box": [
+    1172.9,
+    932.0,
+    19.1,
+    138.2
+   ],
+   "nhom_claude": "ket_cau_soi",
+   "ma_xem": "X026"
+  },
+  {
+   "ma": "P01",
+   "id": "u5",
+   "box": [
+    1099.9,
+    797.0,
+    50.0,
+    178.2
+   ],
+   "nhom_claude": "ket_cau_soi",
+   "ma_xem": "X064"
+  },
+  {
+   "ma": "P16",
+   "id": "u11",
+   "box": [
+    1024.5,
+    841.9,
+    29.9,
+    142.0
+   ],
+   "nhom_claude": "ket_cau_soi",
+   "ma_xem": "X024"
+  },
+  {
+   "ma": "P21",
+   "id": "u2",
+   "box": [
+    1032.2,
+    250.5,
+    17.0,
+    24.9
+   ],
+   "nhom_claude": "khac",
+   "ma_xem": "X057"
+  },
+  {
+   "ma": "P02",
+   "id": "u12",
+   "box": [
+    1041.8,
+    284.0,
+    15.6,
+    49.3
+   ],
+   "nhom_claude": "khac",
+   "ma_xem": "X045"
+  },
+  {
+   "ma": "P06",
+   "id": "u5",
+   "box": [
+    938.2,
+    674.5,
+    16.0,
+    36.8
+   ],
+   "nhom_claude": "khac",
+   "ma_xem": "X050"
+  },
+  {
+   "ma": "P13",
+   "id": "u10",
+   "box": [
+    932.8,
+    580.7,
+    28.0,
+    65.2
+   ],
+   "nhom_claude": "khac",
+   "ma_xem": "X048"
+  },
+  {
+   "ma": "P10",
+   "id": "u4",
+   "box": [
+    875.4,
+    0.0,
+    23.0,
+    64.2
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P01",
+   "id": "u6",
+   "box": [
+    1002.7,
+    944.0,
+    16.0,
+    130.6
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P11",
+   "id": "u1",
+   "box": [
+    1022.0,
+    658.8,
+    31.0,
+    259.2
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P16",
+   "id": "u1",
+   "box": [
+    971.1,
+    641.5,
+    22.9,
+    49.7
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P03",
+   "id": "u5",
+   "box": [
+    1040.1,
+    847.8,
+    18.8,
+    137.2
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P12",
+   "id": "u6",
+   "box": [
+    1049.9,
+    982.8,
+    37.2,
+    68.0
+   ],
+   "nhom_claude": "lech_hinh"
+  },
+  {
+   "ma": "P24",
+   "id": "u9",
+   "box": [
+    1091.4,
+    284.0,
+    45.8,
+    512.0
+   ],
+   "nhom_claude": "nen",
+   "ma_xem": "X002"
+  },
+  {
+   "ma": "P10",
+   "id": "u0",
+   "box": [
+    1012.0,
+    195.5,
+    8.0,
+    71.3
+   ],
+   "nhom_claude": "nen",
+   "ma_xem": "X030"
+  },
+  {
+   "ma": "P23",
+   "id": "u11",
+   "box": [
+    1169.9,
+    0.7,
+    25.6,
+    508.5
+   ],
+   "nhom_claude": "nen",
+   "ma_xem": "X004"
+  },
+  {
+   "ma": "P06",
+   "id": "u9",
+   "box": [
+    1224.0,
+    765.9,
+    23.6,
+    26.2
+   ],
+   "nhom_claude": "ngoai_cap"
+  },
+  {
+   "ma": "P09",
+   "id": "u6",
+   "box": [
+    924.4,
+    294.9,
+    16.3,
+    31.1
+   ],
+   "nhom_claude": "trong_bat_dinh"
+  },
+  {
+   "ma": "P24",
+   "id": "u0",
+   "box": [
+    859.9,
+    224.6,
+    64.2,
+    434.2
+   ],
+   "nhom_claude": "trung"
+  },
+  {
+   "ma": "P11",
+   "id": "u2",
+   "box": [
+    1050.9,
+    932.0,
+    26.1,
+    98.3
+   ],
+   "nhom_claude": "trung"
+  },
+  {
+   "ma": "P06",
+   "id": "u3",
+   "box": [
+    1087.1,
+    422.3,
+    29.0,
+    344.5
+   ],
+   "nhom_claude": "trung"
+  },
+  {
+   "ma": "P02",
+   "id": "u5",
+   "box": [
+    991.0,
+    474.1,
+    19.0,
+    103.7
+   ],
+   "nhom_claude": "trung"
+  },
+  {
+   "ma": "P24",
+   "id": "u8",
+   "box": [
+    934.0,
+    232.9,
+    18.4,
+    59.7
+   ],
+   "nhom_claude": "trung"
+  }
+ ]
+}

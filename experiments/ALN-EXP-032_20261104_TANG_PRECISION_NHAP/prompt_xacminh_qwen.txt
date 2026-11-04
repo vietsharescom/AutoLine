@@ -1,0 +1,4 @@
+This image is a close-up crop of an overhead power-line conductor made of twisted metal strands. The red rectangle marks one candidate region.
+Is there clear physical damage to the conductor inside the red rectangle, such as a scratch or abrasion along a strand, a dented, flattened or crushed strand, a broken, separated, bent or fused strand, or foreign material built up on the surface?
+Normal strand texture, the gaps between strands, shadows, reflections, dirt, stains and the background are not damage.
+Answer with one word: Yes or No.
