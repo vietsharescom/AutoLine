@@ -33,6 +33,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261103-16 — Phiên 16: E1 (bước 6) từ README → tư vấn → QĐ 94–97 → CA-024 → chạy GPT 3 phần → báo cáo RPT-013 |  |  |  | 2026-11-03 | [ALN-SES-20261103-16.md](sessions/2026-11/ALN-SES-20261103-16.md) |
 | SES | ALN-SES-20261103-17 — Phiên 17: khép bước 6 (QĐ 99) → Gate 2 chuẩn bị → đọc toàn bộ LVL → Gate 3 RF-DETR Hydro (KHÔNG TÍN HIỆU) → thử nghiệm A RF-DETR ô dải (CÓ TÍN HIỆU) → QĐ 104 áp dụng |  |  |  | 2026-11-03 | [ALN-SES-20261103-17.md](sessions/2026-11/ALN-SES-20261103-17.md) |
 | SES | ALN-SES-20261104-19 — Phiên 19 (2026-11-03 → 04): khoá gold E3 theo cụm · EXP-026 / 027 DONE · tư vấn 3 AI · QĐ 119 tự động gán nhãn cao nhất · 6 tài liệu DRAFT |  |  |  | 2026-11-04 | [ALN-SES-20261104-19.md](sessions/2026-11/ALN-SES-20261104-19.md) |
+| SES | ALN-SES-20261104-20 — Phiên 20: FID-000 v0.7 / v0.8 · ALN-EXP-032 DONE · báo cáo họp James ALN-RPT-019 |  |  |  | 2026-11-04 | [ALN-SES-20261104-20.md](sessions/2026-11/ALN-SES-20261104-20.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |

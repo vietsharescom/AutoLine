@@ -1699,11 +1699,24 @@ items:
   cha: ALN-008
   ten: 'EXP-032 — tăng precision không mất recall: (1) audit toàn bộ box sai U2 trên pilot → ngưỡng đặt sau audit · (2) lọc vùng cáp · IoMin 0,3 / 0,4 (Andy: 0,4 ổn) · top 7 · cổng ảnh mềm (đồng ý 3 lượt GPT) · phân tầng đồng thuận chắc / nghi · (3) bộ xác minh song song DINOv2 dương / âm (6 nhóm có kiểm soát) · Qwen 2B local; chọn trên pilot, chấm một lượt'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: Claude soạn README + chạy · Andy duyệt (QĐ 109)
   dod: 'README DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái'
   tai_lieu: 'ALN-CONS-044 v1.0 D13 / D13.a–i · ALN-RPT-015 §3b–3c'
-  ghi_chu: 'QĐ 119. 0 USD (Qwen local) · < 1 giờ GPU.'
+  ghi_chu: 'QĐ 119. DONE 2026-11-04 (phiên 20, QĐ 121–127): v1.0 — lô Q4 −29 % box phải xoá, P +0,011 (KHÔNG ĐẠT theo P); GPT 1,128 USD.'
+  kiem:
+  - "has:experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/README.md|Status: DONE"
+  - file:experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/q4_ket_qua.json
+- key: ALN-171
+  loai: Task
+  cha: ALN-008
+  ten: 'ALN-RPT-019 — báo cáo họp James (EN): hoàn thiện v0.15 → bản gửi (đổi tên GT3 / VALID · chú thích precision GPT 1,00 · bảng 4 nguyên nhân chênh lệch · ghi chú H-03 do Claude áp)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Claude soạn · Andy duyệt
+  dod: 'Andy duyệt bản gửi → Word cuối → sổ cái'
+  tai_lieu: 'docs/records/reports/ALN-RPT-019_20261104_MEETING_JAMES/README.md'
+  ghi_chu: 'Phiên 20, QĐ 128 (lấy số LVL ở phần lịch sử). CHUYỂN từ hàng đợi phiên 20.'
 - key: ALN-168
   loai: Task
   cha: ALN-053
