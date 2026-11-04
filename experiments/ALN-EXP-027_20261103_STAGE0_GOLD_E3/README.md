@@ -128,6 +128,9 @@ Dữ liệu: ALN-DS-003 · nhãn train `runs/ALN-044/cvat/vong1_khoa_20261103_b3
 4. **R7 dùng đầu phân lớp mới** (khác EXP-022 / 026)? **Đề xuất có** — so 1 lớp vs 7 lớp công bằng.
 5. **Dọn ổ D ≥ 15 GB** trước khi train: xoá `checkpoint_N.ckpt` giữa chừng EXP-021 / 022 / 025 / 026 (~21 GB, không script nào đọc; giữ `last.ckpt`)? **Đề xuất có.**
 
+## 7b. Bổ sung CA-029 — số chính theo thước đúng (ALN-EXP-033, 2026-11-04)
+Số trong README này **không sửa** (CA-029). Số cổng ô 5 theo QĐ 94 (**R box @ IoU 0,5**) đã được chấm lại trên **chính dự đoán đã lưu** bằng `score.py` FID-000 v0.9 ở [ALN-EXP-033](../ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md) v1.0 §5: **U2 R box @ 0,5 = 0,378** (bỏ 1 lượt quay: 0,327–0,411) · P @ 0,5 = 0,174 · Hydro 1 0,283 / 0,153 · GPT v2.3 0,283 / 0,254. R @ 0,5 khớp tuyệt đối số `r05` ở §4. R ghép tâm (0,722) chỉ là **chẩn đoán**, không phải số cổng.
+
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|

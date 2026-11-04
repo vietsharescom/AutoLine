@@ -77,7 +77,45 @@ Bài học áp dụng: **CA-024** (rotation) · **CA-027 / QĐ 114** (cụm gold
 3. Lý do xoá: **khuyến nghị bắt người chọn 1 trong 6 lý do khi xoá** (thêm ~1–2 giây / box, nhưng cho mẫu âm có nhãn nguyên nhân).
 4. Lô đầu Stage 1: **khuyến nghị ~20–30 ảnh, ngẫu nhiên phân tầng theo lượt quay chưa dùng**.
 
-## 7. Lịch sử
+## 7. Tờ trình duyệt — tổng hợp (đọc phần này là đủ để quyết)
+
+### 7.1. Việc gì, vì sao
+Đây là **công cụ vận hành Stage 1**, không phải thí nghiệm: đưa nháp máy (box + lớp + mask) vào CVAT, người chỉ xác nhận / sửa, máy **đếm từng thao tác + phút người** (thước mục tiêu QĐ 119: công người / ảnh) và cài **ảnh gold ẩn** để đo lỗi lọt qua người (automation bias). Không có công cụ này thì không đo được "tự động hoá tiết kiệm bao nhiêu công" — mục đích dự án (QĐ 107) — và EXP-031 (Kinectrics đo giờ) không có gì để chạy.
+
+### 7.2. Phụ thuộc — cái gì đã có, cái gì chưa
+| Thành phần | Nguồn quyết | Trạng thái |
+|---|---|---|
+| Nguồn tìm vùng + bộ lọc box | EXP-027 / 032 | **Có đề xuất, chờ Andy:** nháp Stage 1 = U2 + top 7 + mask k = 8, GPT 1 lượt (EXP-032 v1.0 DONE: −29 % box phải xoá; "GPT lặp" không lặp lại) |
+| Lớp điền sẵn theo lớp (L2 / kiểm kỹ / để trống) | **EXP-029** | chưa chạy (tờ trình §9) |
+| Mask theo lớp | **EXP-030** | chưa chạy (tờ trình §9) |
+| Thước công người N7 / lỗi lọt N8 | FID-000 (v0.9 APPROVED; N7 / N8 không đổi từ v0.7) | đặc tả có; code báo cáo lô làm trong FID này |
+| Ảnh gold ẩn | gold đợt 2 | **chưa có** — gold E3 đã lộ (sổ đọc 6 lần, Andy vẽ); Q4 do Andy vẽ → không "ẩn" được với Andy, chỉ ẩn được với người kiểm khác (Kinectrics) |
+| CVAT local · `cvat_t11.py doc_task` (giữ `rotation`, CA-024) | đã có | dùng lại |
+
+→ **Đề xuất chia 2 phần** để không chờ nhau:
+- **Phần A (làm ngay sau duyệt, không phụ thuộc EXP):** chọn lô + guard FID-013 · đẩy / kéo CVAT · **round-trip** · đếm thao tác theo `box_id` · nhật ký active / idle · báo cáo lô · xuất mẫu âm / mẫu khó. Nghiệm thu T1–T7 trên **lô dựng sẵn** (script tự sửa) + 1 lô thử ~10 ảnh trên CVAT local. Cấu hình nháp = tệp khoá **tạm** (U2 + top 7, lớp để trống, không mask).
+- **Phần B (sau EXP-029 / 030 + Andy chọn nháp):** thay tệp cấu hình khoá → lớp L2 / kiểm kỹ + mask theo lớp; bật gold ẩn khi có gold đợt 2.
+
+### 7.3. Chi phí · rủi ro
+- **0 USD** (không gọi API ở phần A; nháp GPT ở lô thật tính theo lô, xin duyệt riêng) · Andy **~10 phút** lô thử (T1 / T5).
+- **Rủi ro:** người tin nháp (automation bias) → cần gold ẩn — chưa có nguồn gold chưa lộ cho Andy; lô active learning làm lệch số đo → tách **lô đo** (ngẫu nhiên phân tầng, EXP-031) và **lô học** (active learning); CVAT đổi API sự kiện → kiểm ở round-trip.
+- **Không thay đổi:** không train (Stage 2 / FID-011); không tự chấp nhận L3.
+
+### 7.4. Andy cần quyết
+| # | Câu | Khuyến nghị |
+|---|---|---|
+| 1 | Duyệt FID-009 — **phần A làm ngay**, phần B cắm cấu hình sau EXP-029 / 030 | **Duyệt, chia A / B** |
+| 2 | Cấu hình nháp Stage 1 (từ EXP-032): U2 + top 7 + mask k = 8, GPT 1 lượt | **Đồng ý** (chờ từ phiên 20) |
+| 3 | Mask điền sẵn ngay (lớp đạt EXP-030) hay sau khi người duyệt box (D13.g; = câu 5 EXP-030) | **Điền sẵn ngay cho lớp đạt**, lớp chưa đạt không mask |
+| 4 | Gold ẩn 5–10 % lô, lấy từ **gold đợt 2** (chưa có) — lô đầu chạy **không gold ẩn** và ghi rõ | **Đồng ý**; gold đợt 2 → việc riêng |
+| 5 | Bắt chọn 1 / 6 lý do khi xoá box (~1–2 giây / box) | **Có** |
+| 6 | Lô đầu ~20–30 ảnh, ngẫu nhiên phân tầng theo lượt quay chưa dùng | **Có** |
+
+### 7.5. Sau khi duyệt (phần A)
+`tests/test_stage1.py` viết trước (T2 / T3 / T4 / T6 + phá thử bỏ `rotation`) → `src/autoline/stage1.py` + `scripts/stage1_lo.py` → lô dựng sẵn → lô thử CVAT ~10 ảnh (Andy ~10 phút) → báo cáo nghiệm thu ALN-RPT + sổ cái.
+
+## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.1 + tờ trình | 2026-11-04 | Andy phiên 21 "viết trình kế hoạch các phần này" → thêm **§8 tờ trình duyệt**: bảng phụ thuộc (EXP-029 / 030 / 032 · gold ẩn chưa có nguồn) · đề xuất chia phần A (hạ tầng CVAT + đếm thao tác + round-trip, làm ngay) / phần B (cắm cấu hình lớp + mask sau EXP) · 6 câu quyết. FID-000 tham chiếu: v0.9 (N7 / N8 không đổi). §1–§6 chưa sửa |
 | v0.1 | 2026-11-04 | DRAFT (QĐ 119 · CONS-044 D6 / 0-F; Andy "viết từng fid thử nghiệm theo trình tự ưu tiên") |

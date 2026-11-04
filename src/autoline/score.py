@@ -663,3 +663,218 @@ def report_block(**v):
         thieu.append("by_class.ket_luan: khong duoc ghi 'ho tro du'")
     return {"status": "INCOMPLETE" if thieu else "COMPLETE", "missing": thieu, "ghi_chu_a7": GHI_CHU_A7,
             **{k: x for k, x in v.items() if k != "metrics"}, "metrics": {k: asdict(x) for k, x in m.items()}}
+
+
+# ================================================================ FID-000 v0.8 §3.15 (QD 120 / 121): Stage 0 / 1 tu dong hoa
+# Bo sung, khong doi §3.0–§3.14 (cac ham tren van mang FID000_VERSION v0.6). Box: khong theo lop tru khi ghi ro.
+FID000_V08 = "v0.8"
+FID000_V09 = "v0.9"                 # QD 129: so_chinh_nhap — box loai bat_dinh ra khoi mau so P @ 0,5
+N_VET_DU = 30                      # QD 11: lop < 30 vet -> INCONCLUSIVE theo lop
+LOVO_BAT_BUOC_DUOI = 20            # N10: so luot quay < 20 -> bat buoc bao leave-one-video-out
+SO_CHINH_NHAP = "R / P @ IoU 0.5 (FID-000 §3.5, QD 94)"
+
+
+def _frac(num, den):
+    return {"num": num, "den": den, "value": num / den if den else None, "value_status": "DEFINED" if den else "UNDEFINED"}
+
+
+def _tam(b):
+    return b[0] + b[2] / 2, b[1] + b[3] / 2
+
+
+def _tam_trong(b, g):
+    """Tam box b nam trong box g (bien tinh la trong)."""
+    x, y = _tam(b)
+    return g[0] <= x <= g[0] + g[2] and g[1] <= y <= g[1] + g[3]
+
+
+def _theo_khung(items):
+    out = defaultdict(list)
+    for x in items:
+        out[x.frame_id].append(x)
+    return out
+
+
+def precision_ba_loai(preds, golds, frames, iou=IOU_MAIN):
+    """N2: ghep box KHONG theo lop (1–1, IoU >= iou) roi xet lop tren cap da ghep.
+    box_precision = TP box / box may · class_precision = cap dung lop / TP box · end_to_end_precision = cap dung lop / box may.
+    Recall tuong ung: box_recall · class_recall_on_found (= class_precision voi ghep 1–1) · end_to_end_recall = cap dung lop / gold."""
+    preds, golds = list(preds), list(golds)
+    lp, lg = {p.pred_id: p.label for p in preds}, {g.gt_id: g.label for g in golds}
+    pairs = [x for r in match_frames(preds, golds, frames, iou, by_class=False).values() for x in r.pairs]
+    tp, dung = len(pairs), sum(lp[p] == lg[g] for p, g, _ in pairs)
+    return {"box_precision": _frac(tp, len(preds)), "box_recall": _frac(tp, len(golds)),
+            "class_precision": _frac(dung, tp), "class_recall_on_found": _frac(dung, tp),
+            "end_to_end_precision": _frac(dung, len(preds)), "end_to_end_recall": _frac(dung, len(golds)),
+            "iou": iou, "fid000_version": FID000_V08}
+
+
+def fp_ba_loai(preds, golds, frames, bat_dinh=None, iou=IOU_MAIN):
+    """N3 (v0.8): moi box may khong khop (ghep 1–1 khong theo lop @ iou) xep 1 loai, xet theo thu tu:
+    fp_keo = tam trong vet CHUA khop -> nguoi keo sua · fp_trung = tam trong vet DA khop boi box khac -> xoa (duplicate_of) ·
+    bat_dinh = tam trong vung bat_dinh -> bao rieng, khong vao loai FP nao · fp_xoa = con lai -> xoa.
+    bat_dinh: {frame_id: [box xywh]}. p_tam = 1 - (fp_xoa + fp_trung) / box may."""
+    bat_dinh = bat_dinh or {}
+    pf, gf = _theo_khung(preds), _theo_khung(golds)
+    loai, dup = {}, {}
+    for f, r in match_frames(preds, golds, frames, iou, by_class=False).items():
+        khop = {g for _, g, _ in r.pairs}
+        for p, _, _ in r.pairs:
+            loai[p] = "tp"
+        gs = sorted(gf.get(f, []), key=lambda g: g.gt_id)
+        for p in (x for x in pf.get(f, []) if x.pred_id in set(r.fp)):
+            chua = [g for g in gs if g.gt_id not in khop and _tam_trong(p.box, g.box)]
+            roi = [g for g in gs if g.gt_id in khop and _tam_trong(p.box, g.box)]
+            if chua:
+                loai[p.pred_id] = "fp_keo"
+            elif roi:
+                loai[p.pred_id], dup[p.pred_id] = "fp_trung", roi[0].gt_id
+            elif any(_tam_trong(p.box, b) for b in bat_dinh.get(f, [])):
+                loai[p.pred_id] = "bat_dinh"
+            else:
+                loai[p.pred_id] = "fp_xoa"
+    dem = {k: sum(v == k for v in loai.values()) for k in ("tp", "fp_xoa", "fp_trung", "fp_keo", "bat_dinh")}
+    n = len(loai)
+    return {**dem, "n_pred": n, "loai": loai, "duplicate_of": dup, "p_tam": _frac(n - dem["fp_xoa"] - dem["fp_trung"], n),
+            "iou": iou, "fid000_version": FID000_V08}
+
+
+def box_anh_sach(preds, golds, frames):
+    """N4: TONG box may tren anh khong co vet + SO anh do (khong ghi 'box / anh' mo ho)."""
+    co_vet = {g.frame_id for g in golds}
+    sach = set(frames) - co_vet
+    return {"box_tong": sum(p.frame_id in sach for p in preds), "so_anh_sach": len(sach), "fid000_version": FID000_V08}
+
+
+def class_metrics(y_true, y_pred, classes, uncertain="uncertain", conf=None, runs=None, n_bins=10):
+    """N5: goi lop tren box gold (khau B). y_pred = uncertain -> tu choi (khong vao selective, tinh la truot o recall).
+    conf: diem tin cay tung du doan (None cho uncertain) -> ECE (bin deu n_bins, tren phan khong tu choi).
+    runs: [[nhan luot 1, 2, 3], ...] -> nhat quan 3 luot = ti le muc cung nhan moi luot."""
+    if len(y_true) != len(y_pred) or (conf is not None and len(conf) != len(y_true)):
+        raise ScoreError("class_metrics: do dai y_true / y_pred / conf lech")
+    n = len(y_true)
+    phu = [i for i in range(n) if y_pred[i] != uncertain]
+    conf_m = {t: defaultdict(int) for t in classes}
+    for t, p in zip(y_true, y_pred):
+        if t not in conf_m:
+            raise ScoreError(f"class_metrics: lop gold ngoai danh sach: {t!r}")
+        conf_m[t][p] += 1
+    theo_lop, f1s, recs = {}, [], []
+    for c in classes:
+        dung = conf_m[c][c]
+        n_true, n_goi = sum(conf_m[c].values()), sum(conf_m[t][c] for t in classes)
+        p_, r_ = (dung / n_goi if n_goi else None), (dung / n_true if n_true else None)
+        f1 = 2 * p_ * r_ / (p_ + r_) if p_ and r_ else (0.0 if n_true else None)
+        theo_lop[c] = {"n": n_true, "precision": p_, "recall": r_, "f1": f1}
+        if n_true:
+            f1s.append(f1)
+            recs.append(r_)
+    ece = None
+    if conf is not None and phu:
+        bins = defaultdict(list)
+        for i in phu:
+            bins[min(int(conf[i] * n_bins), n_bins - 1)].append(i)
+        ece = sum(len(ix) / len(phu) * abs(np.mean([conf[i] for i in ix]) - np.mean([y_true[i] == y_pred[i] for i in ix]))
+                  for ix in bins.values())
+    return {"n": n, "coverage": len(phu) / n if n else None, "uncertain_rate": 1 - len(phu) / n if n else None,
+            "selective_accuracy": sum(y_true[i] == y_pred[i] for i in phu) / len(phu) if phu else None,
+            "macro_f1": float(np.mean(f1s)) if f1s else None, "balanced_accuracy": float(np.mean(recs)) if recs else None,
+            "theo_lop": theo_lop, "confusion": {t: dict(v) for t, v in conf_m.items()}, "ece": ece,
+            "nhat_quan_3_luot": sum(len(set(r)) == 1 for r in runs) / len(runs) if runs else None, "fid000_version": FID000_V08}
+
+
+def verifier_metrics(hang, nguong):
+    """N9: hang = [(diem, box_dung, gt_id | None)]; nhan khi diem >= nguong. AUROC (hoa tinh 0,5) · false acceptance =
+    box sai duoc nhan / box sai · false rejection = box dung bi loai / box dung · vet_mat = vet co box dung nhung moi box dung bi loai."""
+    pos, neg = [d for d, ok, _ in hang if ok], [d for d, ok, _ in hang if not ok]
+    auroc = (sum(1.0 if a > b else 0.5 if a == b else 0.0 for a in pos for b in neg) / (len(pos) * len(neg))) if pos and neg else None
+    con = defaultdict(bool)
+    for d, ok, g in hang:
+        if ok and g is not None:
+            con[g] |= d >= nguong
+    far = sum(d >= nguong for d in neg) / len(neg) if neg else None
+    return {"auroc": auroc, "false_acceptance_rate": far, "ti_le_box_sai_bo_duoc": None if far is None else 1 - far,
+            "false_rejection_rate": sum(d < nguong for d in pos) / len(pos) if pos else None,
+            "vet_mat": sum(not v for v in con.values()), "nguong": nguong, "fid000_version": FID000_V08}
+
+
+def lovo(video_of, fn):
+    """N10: leave-one-video-out. video_of = {frame_id: luot quay}; fn(list frame_id) -> so. Bo lan luot tung luot quay,
+    bao so con lai + min / max. bat_buoc = so luot quay < 20."""
+    vids = sorted(set(video_of.values()))
+    if len(vids) < 2:
+        raise ScoreError("lovo: can >= 2 luot quay")
+    theo = {v: fn(sorted(f for f, x in video_of.items() if x != v)) for v in vids}
+    vals = [x for x in theo.values() if x is not None]
+    return {"theo_video_bo": theo, "min": min(vals) if vals else None, "max": max(vals) if vals else None, "n_video": len(vids),
+            "bat_buoc": len(vids) < LOVO_BAT_BUOC_DUOI, "fid000_version": FID000_V08}
+
+
+def _o_box(box, shape):
+    x0, y0 = max(0, int(math.floor(box[0]))), max(0, int(math.floor(box[1])))
+    return y0, min(shape[0], int(math.ceil(box[1] + box[3]))), x0, min(shape[1], int(math.ceil(box[0] + box[2])))
+
+
+def mask_metrics(mask, box):
+    """N12 (chua co mask gold): mask_fill = px mask trong box / px box · mask_tran = px mask ngoai box / px mask · so_manh (lien thong 8)."""
+    from scipy import ndimage
+    m = np.asarray(mask, bool)
+    y0, y1, x0, x1 = _o_box(box, m.shape)
+    trong, tong, dt = int(m[y0:y1, x0:x1].sum()), int(m.sum()), max(0, y1 - y0) * max(0, x1 - x0)
+    return {"mask_fill": trong / dt if dt else None, "mask_tran": (tong - trong) / tong if tong else None,
+            "so_manh": int(ndimage.label(m, structure=np.ones((3, 3)))[1]), "fid000_version": FID000_V08}
+
+
+def mask_iou(a, b):
+    """N12: IoU hai mask cung co. Ca hai rong -> None."""
+    a, b = np.asarray(a, bool), np.asarray(b, bool)
+    u = int((a | b).sum())
+    return int((a & b).sum()) / u if u else None
+
+
+def boundary_iou(a, b, d=2):
+    """N12 (chan doan vet manh / xien): IoU cua dai bien rong d px (mask tru phan an mon d lan)."""
+    from scipy import ndimage
+
+    def bien(m):
+        m = np.asarray(m, bool)
+        return m & ~ndimage.binary_erosion(m, iterations=d, border_value=0)
+    return mask_iou(bien(a), bien(b))
+
+
+def muc_tu_dong(n_vet, ci_low, coverage, nguong_l2, nguong_cov, n_lo_moi_dat=0, loi_lot=None, nguong_loi_lot=None,
+                threshold_status="PROVISIONAL"):
+    """N6 (QD 119) cho MOT lop: < 30 vet -> INCONCLUSIVE, giu L1 (QD 11) · L2 khi can duoi KTC class_precision >= nguong_l2
+    va coverage >= nguong_cov · L3 khi dieu kien L2 giu qua >= 2 lo moi va loi_lot <= nguong. Nguong PROVISIONAL toi khi Andy duyet."""
+    if n_vet < N_VET_DU:
+        return {"muc": "L1", "status": "INCONCLUSIVE", "ly_do": f"{n_vet} vet < {N_VET_DU} (QD 11)", "threshold_status": threshold_status}
+    if ci_low is None or coverage is None or ci_low < nguong_l2 or coverage < nguong_cov:
+        return {"muc": "L1", "status": "DEFINED", "threshold_status": threshold_status}
+    l3 = n_lo_moi_dat >= 2 and loi_lot is not None and nguong_loi_lot is not None and loi_lot <= nguong_loi_lot
+    return {"muc": "L3" if l3 else "L2", "status": "DEFINED", "threshold_status": threshold_status}
+
+
+def so_chinh_nhap(preds, golds, frames, co_ma_vet, by_class=False, bat_dinh=None):
+    """N1: so chinh cong nhap = R / P @ IoU 0,5. R ghep tam + IoU 0,3 = chan doan, bao canh, khong lam dieu kien cong.
+    LineVue chua co ma vet (co_ma_vet=False) -> goi 'R box' (don vi box gold), Recall (nhom, lop) INCONCLUSIVE (B4).
+    v0.9 (QD 129): box loai `bat_dinh` cua N3 (khong khop, tam trong vung bat_dinh) ra khoi mau so P; P moi box = chan doan."""
+    preds, golds = list(preds), list(golds)
+
+    def tp(t):
+        return sum(len(r.pairs) for r in match_frames(preds, golds, frames, t, by_class).values())
+    t5, gf = tp(IOU_MAIN), _theo_khung(preds)
+    n_bd = fp_ba_loai(preds, golds, frames, bat_dinh)["bat_dinh"] if bat_dinh else 0
+    r_tam = sum(any(_tam_trong(p.box, g.box) for p in gf.get(g.frame_id, [])) for g in golds)
+    rdp = ({"status": "CAN_TINH", "ghi_chu": "dung recall_detect_pair()"} if co_ma_vet else
+           {"status": "INCONCLUSIVE", "ly_do": "chua co ma vet xuyen khung (FID-000 B4)"})
+    return {"so_chinh": SO_CHINH_NHAP, "R_box_05": _frac(t5, len(golds)), "P_05": _frac(t5, len(preds) - n_bd), "n_bat_dinh": n_bd,
+            "recall_detect_pair": rdp, "chan_doan": {"R_box_03": _frac(tp(0.3), len(golds)), "R_tam": _frac(r_tam, len(golds)),
+                                                     "P_05_moi_box": _frac(t5, len(preds))},
+            "fid000_version": FID000_V09}
+
+
+def chi_phi(usd, gpu_giay, so_anh):
+    """N11: USD API / anh · giay GPU / anh."""
+    if so_anh <= 0:
+        raise ScoreError("chi_phi: so_anh phai > 0")
+    return {"usd_anh": usd / so_anh, "gpu_giay_anh": gpu_giay / so_anh, "so_anh": so_anh, "fid000_version": FID000_V08}

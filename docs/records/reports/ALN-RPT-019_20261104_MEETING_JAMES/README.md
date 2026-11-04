@@ -1,5 +1,5 @@
 # ALN-RPT-019 — Meeting with James: LineVue × AutoLine integration — what we learned and what comes next
-ID: ALN-RPT-019 | Version: v0.15 | Status: DRAFT | Date: 2026-11-04
+ID: ALN-RPT-019 | Version: v0.19 | Status: DRAFT | Date: 2026-11-04
 Truy vết: SRS-CS-002, SRS-S1-004 · QĐ 107 (purpose) · QĐ 119 (automated labelling, human checks) · QĐ 128 (old LVL numbers allowed in §1, labelled) · EXP-000 / 010 / 016 / 017 / 019 / 020–027 / 032 · LVL-RPT-030 / LVL-EXP-048 (read-only)
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`) | Audience: James (Kinectrics) + project team — English
 Stage: 0
@@ -12,11 +12,11 @@ Yêu cầu: Andy phiên 20 — "viết báo cáo meeting với James, giai đo�
 1. **The first LineVue phase taught us to fix the answer key before the model.** Labels followed an ad-hoc standard (mold, shadow, small dark dots counted as defects) and the answer key was partly built from machine proposals, so scores moved with the key. We restarted on the **Hydro-Québec expert standard** (7 classes).
 2. **Hydro and LineVue are hard in different places.** Hydro: short, blocky defects; *spaced strand* is hard because it is defined as a "wide gap". LineVue: thin, long, tilted *long scratch* and *crushed*, which look alike; no broken / bent / spaced seen so far; strands are about 2× wider in pixels.
 3. **Count defects, not boxes.** 3,864 Hydro boxes are only 193 physical defects. Every split and every score is done by defect cluster.
-4. **GPT zero-shot is a partial draft; a small detector plus GPT is the working draft.** GPT finds the large, clear defects and cannot name LineVue *crushed*. RF-DETR started from Hydro learns from ~20 LineVue images; merged with GPT it finds 38 % of defects under the strict box rule (72 % if only the box centre must hit) on a blind gold set — while drawing ~7 boxes per image. **Precision is the bottleneck**: simple filtering removes ~30 % of the boxes a person must delete.
+4. **GPT zero-shot is a partial draft; a small detector plus GPT is the working draft.** GPT finds the large, clear defects and cannot name LineVue *crushed*. RF-DETR started from Hydro learns from ~20 LineVue images; merged with GPT it finds 38 % of defects under the strict box rule (IoU 0.5; 52 % at IoU 0.3) on a blind gold set — while drawing ~7 boxes per image. **Precision is the bottleneck**: simple filtering removes ~30 % of the boxes a person must delete.
 5. **The score depends on how long defects are boxed.** One batch drawn with longer boxes halves the IoU 0.5 recall while the centre-hit recall stays 0.82. A drawing rule must be fixed before comparing batches.
 ![Before vs today](figs/f00_before_today.png)
 
-*Share of defects found by each model, scored three ways: **lenient** — the draft's centre falls inside the defect; **medium** — box overlap IoU ≥ 0.3; **strict** (our main metric) — IoU ≥ 0.5. 28 Oct: own labels incl. mold, a dense key (10.6 defects / image). Today: Hydro standard, no mold (3 defects / image). Both models improve under every rule — GPT 0.10 → 0.37 (IoU 0.3) and 0.07 → 0.28 (IoU 0.5); RF-DETR 0.17–0.29 → 0.42 and 0.08–0.20 → 0.28. Different answer keys → a trend, not an exact comparison. Merging GPT + RF-DETR finds more (strict 0.38) but draws ~7 boxes per image, 3 of 4 of them wrong.*
+*Share of defects found by each model, scored by box overlap only: **IoU ≥ 0.3** (left) and **IoU ≥ 0.5** (right, our main metric). Shaded bar = range over the prompts / models of that time. 28 Oct: own labels incl. mold, a dense key (10.6 defects / image). Today: Hydro standard, no mold (3 defects / image). Both models improve under every rule — GPT 0.10 → 0.37 (IoU 0.3) and 0.07 → 0.28 (IoU 0.5); RF-DETR 0.17–0.29 → 0.42 and 0.08–0.20 → 0.28. Different answer keys → a trend, not an exact comparison. Merging GPT + RF-DETR finds more (strict 0.38) but draws ~7 boxes per image, 3 of 4 of them wrong.*
 
 ![Lenient vs strict rule](figs/f00b_rules.png)
 
@@ -157,19 +157,45 @@ Yêu cầu: Andy phiên 20 — "viết báo cáo meeting với James, giai đo�
 ![GPT naming](figs/f6_gpt_naming.png)
 
 - **Naming classes:** on Hydro expert boxes GPT reaches macro 0.58; on LineVue *crushed* it is **0 / 33** (25 called long scratch).
-- **Why answers change between runs:** GPT gives no confidence score; the same label in 3 / 3 runs only 87 % of the time; boxes repeat poorly across runs; free-text names do not map onto the 7 classes; asking "is this class X?" invites false agreement.
+- **Same question, three runs:** we asked GPT to name every defect **3 times** with the same prompt and the same crop.
+
+![GPT naming repeated](figs/f6b_gpt_repeat.png)
+
+![GPT naming examples](figs/f6c_gpt_repeat_examples.png)
+
+*Each defect named 3 times by GPT zero-shot (Hydro: 236 expert defects, EXP-017 · LineVue: 82 pilot boxes, T11). Green = same name every run and right · red = same name every run but wrong · orange = the name changes between runs. Below: crops with the reference box (yellow) and the 3 answers.*
+
+| | Hydro (236) | LineVue pilot (82) | LineVue crushed (33) |
+|---|---|---|---|
+| same name 3 / 3, right | 143 (61 %) | 42 (51 %) | 0 |
+| same name 3 / 3, **wrong** | 63 (27 %) | 29 (35 %) | **25 (76 %)** |
+| name changes between runs | 30 (13 %) | 11 (13 %) | 8 (24 %) |
+
+- **Why we do not use GPT zero-shot to name the class (yet):** (1) about **1 defect in 8 gets a different name on each run**, so one call is not reproducible; (2) more serious, **about 1 in 3 gets the same wrong name every time** — repeating the call and voting does not fix it (LineVue *crushed*: 25 / 33 always wrong, mostly "long scratch"); (3) GPT gives **no confidence score**, so a reviewer cannot tell a stable-right answer from a stable-wrong one. Free-text names also do not always map onto the 7 classes, and asking "is this class X?" invites false agreement. → In Stage 1 the class comes from the trained detector (or the reviewer); GPT naming stays a suggestion until a class-by-class test (EXP-029) shows a class can be trusted.
 - **Class cards** (definition, positive / negative signs, confusable pairs, source of each line — Appendix B) are useful **for the human labeller**; 3 pair rules passed a blind test. They do not rescue *crushed* for GPT; a rule-based variant (12 attributes → class) scored 0.25 and was dropped.
 
 ## 6. Detector + GPT: the working draft
 
 ![Detector and gate](figs/f7_detector_gate.png)
 
+![GPT alone vs RF-DETR alone vs merged, batch Q4](figs/i4_combine_q4.png)
+
+*Latest run, as images: the new batch Q4 (30 unseen images, labelled blind; the 3 images with the most defects, not chosen by result). Each row = one image; columns = GPT v2.3 alone · RF-DETR alone (trained on the 23 pilot images only) · merged draft (U2). Green = labeller's box; draft colour by box overlap: red IoU ≥ 0.5 · orange 0.3–0.5 · grey < 0.3 (reviewer deletes).*
+
+| Batch Q4, all 30 images (55 defects) | found at IoU 0.5 | found at IoU 0.3 | boxes | boxes to delete (IoU < 0.3) |
+|---|---|---|---|---|
+| GPT alone | 5 | 9 | 104 | 95 |
+| RF-DETR alone | **14** | **22** | 170 | 147 |
+| GPT + RF-DETR merged (U2) | 9 | 20 | 193 | 172 |
+
+- **What the images show:** GPT draws few boxes and misses most thin defects; RF-DETR finds more of them; merging adds GPT's large-defect boxes. **But on Q4 the merged draft fits fewer defects at IoU 0.5 than RF-DETR alone (9 vs 14):** the merge rule keeps the GPT box when a GPT and an RF-DETR box overlap, and here the RF-DETR box was often the tighter one (e.g. Q10: 3 / 7 → 1 / 7). On gold E3 the same rule gave the best result (chart above: 0.38 vs 0.28). → Which box to keep in an overlap is a setting to test on new data (hypothesis found after looking at Q4; not changed in this report). The labeller's long boxes in Q4 (§7) also lower every IoU 0.5 number here.
+
 - **RF-DETR** on strip tiles, started from Hydro weights, learns from ~20 LineVue images per fold; Hydro start beats COCO in every seed; 1-class ≈ 7-class.
 ![Detection results](figs/i3_detection_results.png)
 
 *Merged draft on three pilot images the detector did not train on (cross-validation): red = matches the labeller's box, orange = on the defect but a different shape (reviewer adjusts), grey = no defect (reviewer deletes).*
 
-- **GPT and RF-DETR find different defects** → merged draft (U2). On the blind gold E3 (20 images, 60 defects, never trained): centre-hit recall **0.72**, IoU 0.5 recall **0.38**, precision 0.24 → Stage-0 gate **"yes, with limits"**.
+- **GPT and RF-DETR find different defects** → merged draft (U2). On the blind gold E3 (20 images, 60 defects, never trained): recall IoU 0.3 **0.52**, IoU 0.5 **0.38**, precision 0.24 → Stage-0 gate **"yes, with limits"**.
 
 ![Precision](figs/f8_precision.png)
 
@@ -227,6 +253,17 @@ Yêu cầu: Andy phiên 20 — "viết báo cáo meeting với James, giai đo�
 | **v2.3** (`prompt_v23.txt`, in use) | explicitly **asks** for scratches along a strand *"even when they are narrow"*, dented / crushed, broken / bent / fused strands, built-up material; still excludes tiny dots, stains, mold, shadows | 0.20 | **0.26** | finds 2.6× more, at half the precision |
 | **open** (`prompt_mo.txt`) | short, generic: *"find every defect that may need repair"* | 0.32 | 0.15 | in between |
 *Scoring: IoU 0.5, one box per defect (EXP-019). The three prompts are three points on one precision–recall trade-off; wording moves the point, it does not lift both.*
+
+![Prompts at a glance](figs/fA_prompts.png)
+
+*(a) The three region prompts on the LineVue pilot: the short open prompt and the long v2.2 / v2.3 land on the same trade-off — what changes the result is the **include / exclude list**, not the length. (b) For naming, the direct question (M1, pick one of 7) beats a long chain of 12 attribute questions + rules (M2): every "unclear" answer in the chain drops the defect. (c) The prompt in use, v2.3, is built from fixed blocks.*
+
+**What we conclude about prompts**
+1. **Length is not the lever.** 78, 259 and 287 words gave three points on one precision–recall line; none lifted both. The wide intervals (25 images, already seen) make this a trend.
+2. **Structured, with fixed blocks** — what the image is · scope (only the conductor, what to ignore) · what to report · what not to report · box rule · output format — so one block can be changed at a time and the effect measured.
+3. **The include / exclude list sets the operating point.** Choose it from what the reviewer needs: for Stage 1 drafts we keep v2.3 (recall first), and remove wrong boxes with filters (§6) rather than with stricter wording.
+4. **Ask one direct question; avoid long reasoning chains.** A multi-step prompt (M2) lost 0.33 macro against the direct choice (pre-registered, CI below 0).
+5. **Lock and test every prompt.** Each version is locked by sha256 and scored on images not used to write it; we change one block per test. Further gains are expected from the image input (crop, resolution), the detector and filtering, not from rewording.
 
 **v2.3 — full text** (sent with the cable strip image; sha `cd98bbdb…`):
 ```
@@ -299,6 +336,10 @@ Small sets (23 pilot images · 20 gold · 30 new); one non-expert labeller; new 
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.19 | 2026-11-04 | Andy phiên 21 "bổ sung hình ảnh kết quả box và detect mới nhất thể hiện kết quả combine thế nào nếu 1 mình gpt thế nào ngay dưới biểu đồ kết quả recall f1 precision iou": §6 dưới f7 thêm hình **i4_combine_q4** (`make_combine.py`, nạp như `tp.py q4_cham`: GPT v2.3 lượt 0 · RF-DETR p23_hydro1 s0 · U2; 3 ảnh nhiều vết nhất Q10 / Q09 / Q08, chọn trung tính) + bảng 30 ảnh (IoU 0,5 / 0,3: GPT 5 / 9 · RF-DETR 14 / 22 · gộp 9 / 20; gộp khớp `q4_ket_qua.json` TP 9 · 193 box) · **phát hiện:** ở Q4 luật gộp ưu tiên GPT làm mất box RF-DETR khít hơn → gộp < RF-DETR riêng tại IoU 0,5 (giả thuyết hậu nghiệm, cần thử trên dữ liệu mới) |
+| v0.18 | 2026-11-04 | Andy phiên 21 "Appendix A — Prompts cũng trình bày dạng hình ảnh … prompt dài, phức tạp, đơn giản hay theo cấu trúc tốt nhất là gì? kết luận về prompt nên thế nào": Appendix A thêm hình **fA_prompts** (`make_prompts.py`: (a) 3 prompt tìm vùng P / R + KTC theo video, số từ đo trên tệp 78 / 259 / 287 · (b) M1 0,58 vs M2 0,25 · (c) 8 khối của v2.3) + mục **5 kết luận về prompt** |
+| v0.17 | 2026-11-04 | Andy phiên 21 "bổ sung kết quả detect chữ của gpt ra nhiều lần nhưng mỗi lần không cùng 1 tên? chỉ số bao nhiêu? hình ảnh minh hoạ. và đó là lý do zero shot chưa thực hiện name trên gpt": §5 thêm hình **f6b** (3 lượt / vết: đúng ổn định · sai ổn định · đổi tên) + **f6c** (4 ảnh mẫu) + bảng — tính lại từ `runs/ALN-EXP-017/chinh/goi_ten.jsonl` (M1) và `runs/ALN-044/m1/goi_ten.jsonl` bằng `make_naming.py` (→ `naming_repeat_stats.json`): Hydro 143 / 63 / 30 · LineVue 42 / 29 / 11 · crushed 0 / 25 / 8; lý do ghi đủ 3 ý (đổi tên 13 % · **sai ổn định 27–35 %** · không có điểm tin cậy) |
+| v0.16 | 2026-11-04 | Andy phiên 21 "trong biểu đồ đều quy về iou 0.3 và 0.5. đổi lại biểu đồ … line": hình Before vs today thành **biểu đồ đường 2 ô** (IoU 0,3 · IoU 0,5), bỏ ô tâm; f7 ô phải thay "recall centre-hit" bằng **recall IoU 0,3** (EXP-027 `ket_qua.json` r03: RF-DETR 0,422 · GPT 0,367 · gộp 0,517); Summary điểm 4 và §6 bỏ 0,72 → IoU 0,3 0,52 |
 | v0.15 | 2026-11-04 | Andy "tính 0,3 IoU thì bao nhiêu, thêm bên cạnh": hình Before vs today thành **3 ô** (tâm · IoU 0,3 · IoU 0,5); bổ sung số RF-DETR cũ trên GT3 từ `LVL-EXP-056 analysis.json` (R0-full_last / R1-tile_last: IoU 0,3 0,165–0,287 · IoU 0,5 0,079–0,197 — trước ghi nhầm "not measured") · GPT cũ IoU 0,3 0,098–0,110 (EXP-053 score.json) · hôm nay GPT 0,367 / RF-DETR 0,422 (EXP-027) |
 | v0.14 | 2026-11-04 | Andy "hình minh hoạ bên phải strict rule là gì": thêm hình sơ đồ **luật dễ vs luật chặt** (f00b): 3 ca — A box một đoạn của vết dài (tâm HIT, IoU 0,21 miss) · B box quá to (tâm HIT, IoU 0,18 miss) · C box khớp (cả hai HIT, IoU 0,87); định nghĩa IoU = phần chồng ÷ phần hai box phủ |
 | v0.13 | 2026-11-04 | Andy "bổ sung prompt và class card": **Appendix A** — 3 phiên bản prompt GPT tìm vùng (v2.2 · v2.3 · mở: khác ở câu nào + P / R, EXP-019) + nguyên văn v2.3 (sha `cd98bbdb…`) + prompt gọi tên M1 (2 ảnh, 7 lớp + uncertain, sha `69009931…`; M2 thuộc tính 0,25 bỏ) · **Appendix B** — class card: nhãn nguồn từng dòng · bảng 7 lớp (mức S1 nguyên văn Hydro · định nghĩa làm việc · không phải lớp · nguồn) · luật cặp (3 đã kiểm mù H-01 / H-03 / H-04 · crushed ↔ long scratch giả thuyết · deposit ↔ welded chưa giải) · cách dùng; §5 trỏ tới phụ lục |

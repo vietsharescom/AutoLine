@@ -1,0 +1,4062 @@
+{
+ "loai": "ALN-EXP-033 — chấm lại dự đoán đã lưu EXP-027 bằng score.py FID-000 v0.9 + độ nhạy theo lượt quay (không phải CV)",
+ "fid000_version": "v0.9",
+ "so_chinh": "R / P @ IoU 0.5 (FID-000 §3.5, QD 94)",
+ "nhan": "CUNG_VIDEO_KHAC_KHUNG",
+ "don_vi": {
+  "box_gold": 60,
+  "anh": 20,
+  "luot_quay": 14,
+  "bat_dinh": 20
+ },
+ "diem_lam_viec": {
+  "gate": 0.3,
+  "nguong": null,
+  "top_k": 10,
+  "iom": 0.5
+ },
+ "gpt": {
+  "dong_jsonl": 20,
+  "anh_loi_api": []
+ },
+ "theo_seed": {
+  "p23_hydro1": [
+   {
+    "seed": 0,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 17,
+     "den": 60,
+     "value": 0.2833333333333333,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 17,
+     "den": 103,
+     "value": 0.1650485436893204,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 7,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 26,
+      "den": 60,
+      "value": 0.43333333333333335,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 33,
+      "den": 60,
+      "value": 0.55,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 17,
+      "den": 110,
+      "value": 0.15454545454545454,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 17,
+    "fn": 43,
+    "n_pred": 110,
+    "fp": {
+     "fp_xoa": 39,
+     "fp_trung": 2,
+     "fp_keo": 45,
+     "bat_dinh": 7
+    },
+    "p_tam": 0.6272727272727273,
+    "box_anh_sach": {
+     "box_tong": 20,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.21428571428571427,
+      "max": 0.3148148148148148,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_05"
+      ]
+     },
+     "P": {
+      "min": 0.10843373493975904,
+      "max": 0.19318181818181818,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 90,
+       "R_box_05": 0.21428571428571427,
+       "P_05": 0.10843373493975904,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.06904761904761905,
+       "dP": -0.05661480874956136
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 110,
+       "R_box_05": 0.3148148148148148,
+       "P_05": 0.1650485436893204,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0314814814814815,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 90,
+       "R_box_05": 0.2833333333333333,
+       "P_05": 0.19318181818181818,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.02813327449249778
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 100,
+       "R_box_05": 0.2982456140350877,
+       "P_05": 0.1827956989247312,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014912280701754377,
+       "dP": 0.01774715523541079
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 100,
+       "R_box_05": 0.27586206896551724,
+       "P_05": 0.16842105263157894,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.007471264367816088,
+       "dP": 0.0033725089422585453
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 100,
+       "R_box_05": 0.2711864406779661,
+       "P_05": 0.17204301075268819,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.012146892655367225,
+       "dP": 0.0069944670633677875
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 100,
+       "R_box_05": 0.30357142857142855,
+       "P_05": 0.1827956989247312,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02023809523809522,
+       "dP": 0.01774715523541079
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 100,
+       "R_box_05": 0.2727272727272727,
+       "P_05": 0.16129032258064516,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010606060606060619,
+       "dP": -0.0037582211086752415
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 100,
+       "R_box_05": 0.2545454545454545,
+       "P_05": 0.15053763440860216,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.028787878787878807,
+       "dP": -0.014510909280718243
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 110,
+       "R_box_05": 0.2982456140350877,
+       "P_05": 0.1650485436893204,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014912280701754377,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 110,
+       "R_box_05": 0.288135593220339,
+       "P_05": 0.1650485436893204,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0048022598870056665,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 110,
+       "R_box_05": 0.2833333333333333,
+       "P_05": 0.1650485436893204,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 100,
+       "R_box_05": 0.2830188679245283,
+       "P_05": 0.16129032258064516,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0003144654088050314,
+       "dP": -0.0037582211086752415
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.3090909090909091,
+       "P_05": 0.1650485436893204,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.025757575757575757,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.2833333333333333,
+     "r03": 0.43333333333333335,
+     "r_tam": 0.55
+    }
+   },
+   {
+    "seed": 1,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 16,
+     "den": 60,
+     "value": 0.26666666666666666,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 16,
+     "den": 112,
+     "value": 0.14285714285714285,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 8,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 21,
+      "den": 60,
+      "value": 0.35,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 29,
+      "den": 60,
+      "value": 0.48333333333333334,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 16,
+      "den": 120,
+      "value": 0.13333333333333333,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 16,
+    "fn": 44,
+    "n_pred": 120,
+    "fp": {
+     "fp_xoa": 60,
+     "fp_trung": 0,
+     "fp_keo": 36,
+     "bat_dinh": 8
+    },
+    "p_tam": 0.5,
+    "box_anh_sach": {
+     "box_tong": 30,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.21428571428571427,
+      "max": 0.3018867924528302,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "old_video_3_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.09782608695652174,
+      "max": 0.16494845360824742,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 100,
+       "R_box_05": 0.21428571428571427,
+       "P_05": 0.09782608695652174,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.05238095238095239,
+       "dP": -0.045031055900621106
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 110,
+       "R_box_05": 0.25925925925925924,
+       "P_05": 0.13725490196078433,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.007407407407407418,
+       "dP": -0.0056022408963585235
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 100,
+       "R_box_05": 0.26666666666666666,
+       "P_05": 0.16494845360824742,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.02209131075110457
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 110,
+       "R_box_05": 0.2807017543859649,
+       "P_05": 0.1568627450980392,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014035087719298234,
+       "dP": 0.014005602240896364
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 110,
+       "R_box_05": 0.25862068965517243,
+       "P_05": 0.14423076923076922,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.008045977011494232,
+       "dP": 0.0013736263736263687
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 110,
+       "R_box_05": 0.2711864406779661,
+       "P_05": 0.1568627450980392,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004519774011299438,
+       "dP": 0.014005602240896364
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 110,
+       "R_box_05": 0.2857142857142857,
+       "P_05": 0.1553398058252427,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.019047619047619035,
+       "dP": 0.012482662968099856
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.23636363636363636,
+       "P_05": 0.12745098039215685,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.030303030303030304,
+       "dP": -0.015406162464985995
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.23636363636363636,
+       "P_05": 0.12745098039215685,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.030303030303030304,
+       "dP": -0.015406162464985995
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.2807017543859649,
+       "P_05": 0.14285714285714285,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014035087719298234,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 120,
+       "R_box_05": 0.2711864406779661,
+       "P_05": 0.14285714285714285,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004519774011299438,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 110,
+       "R_box_05": 0.26666666666666666,
+       "P_05": 0.1568627450980392,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.014005602240896364
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 120,
+       "R_box_05": 0.3018867924528302,
+       "P_05": 0.14285714285714285,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.035220125786163514,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.2909090909090909,
+       "P_05": 0.14285714285714285,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.024242424242424232,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.26666666666666666,
+     "r03": 0.35,
+     "r_tam": 0.5166666666666667
+    }
+   },
+   {
+    "seed": 2,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 18,
+     "den": 60,
+     "value": 0.3,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 18,
+     "den": 119,
+     "value": 0.15126050420168066,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 11,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 29,
+      "den": 60,
+      "value": 0.48333333333333334,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 37,
+      "den": 60,
+      "value": 0.6166666666666667,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 18,
+      "den": 130,
+      "value": 0.13846153846153847,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 18,
+    "fn": 42,
+    "n_pred": 130,
+    "fp": {
+     "fp_xoa": 44,
+     "fp_trung": 2,
+     "fp_keo": 55,
+     "bat_dinh": 11
+    },
+    "p_tam": 0.6461538461538462,
+    "box_anh_sach": {
+     "box_tong": 20,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.2545454545454545,
+      "max": 0.32727272727272727,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "old_video_4_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.12844036697247707,
+      "max": 0.17142857142857143,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 110,
+       "R_box_05": 0.30952380952380953,
+       "P_05": 0.13131313131313133,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.009523809523809545,
+       "dP": -0.019947372888549336
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 120,
+       "R_box_05": 0.3148148148148148,
+       "P_05": 0.15315315315315314,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014814814814814836,
+       "dP": 0.001892648951472481
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 110,
+       "R_box_05": 0.3,
+       "P_05": 0.17142857142857143,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.020168067226890768
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.3157894736842105,
+       "P_05": 0.1651376146788991,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01578947368421052,
+       "dP": 0.01387711047721843
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 120,
+       "R_box_05": 0.3103448275862069,
+       "P_05": 0.16216216216216217,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.010344827586206917,
+       "dP": 0.010901657960481509
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 120,
+       "R_box_05": 0.288135593220339,
+       "P_05": 0.1559633027522936,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.011864406779660996,
+       "dP": 0.004702798550612924
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 120,
+       "R_box_05": 0.30357142857142855,
+       "P_05": 0.15454545454545454,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0035714285714285587,
+       "dP": 0.003284950343773879
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.2909090909090909,
+       "P_05": 0.14678899082568808,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.009090909090909094,
+       "dP": -0.004471513375992581
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.2545454545454545,
+       "P_05": 0.12844036697247707,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.04545454545454547,
+       "dP": -0.02282013722920359
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.2982456140350877,
+       "P_05": 0.1559633027522936,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0017543859649122862,
+       "dP": 0.004702798550612924
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 130,
+       "R_box_05": 0.3050847457627119,
+       "P_05": 0.15126050420168066,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.005084745762711895,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 130,
+       "R_box_05": 0.3,
+       "P_05": 0.15126050420168066,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 120,
+       "R_box_05": 0.2830188679245283,
+       "P_05": 0.13761467889908258,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.016981132075471694,
+       "dP": -0.013645825302598086
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 130,
+       "R_box_05": 0.32727272727272727,
+       "P_05": 0.15126050420168066,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.027272727272727282,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.3,
+     "r03": 0.48333333333333334,
+     "r_tam": 0.6333333333333333
+    }
+   }
+  ],
+  "p23_hydro7": [
+   {
+    "seed": 0,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 11,
+     "den": 60,
+     "value": 0.18333333333333332,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 11,
+     "den": 124,
+     "value": 0.08870967741935484,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 6,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 20,
+      "den": 60,
+      "value": 0.3333333333333333,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 29,
+      "den": 60,
+      "value": 0.48333333333333334,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 11,
+      "den": 130,
+      "value": 0.08461538461538462,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 11,
+    "fn": 49,
+    "n_pred": 130,
+    "fp": {
+     "fp_xoa": 58,
+     "fp_trung": 0,
+     "fp_keo": 55,
+     "bat_dinh": 6
+    },
+    "p_tam": 0.5538461538461539,
+    "box_anh_sach": {
+     "box_tong": 20,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.16363636363636364,
+      "max": 0.2037037037037037,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "inspection_05"
+      ]
+     },
+     "P": {
+      "min": 0.0673076923076923,
+      "max": 0.102803738317757,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 110,
+       "R_box_05": 0.16666666666666666,
+       "P_05": 0.0673076923076923,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.016666666666666663,
+       "dP": -0.02140198511166254
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 120,
+       "R_box_05": 0.2037037037037037,
+       "P_05": 0.09565217391304348,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.020370370370370372,
+       "dP": 0.006942496493688638
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 110,
+       "R_box_05": 0.18333333333333332,
+       "P_05": 0.102803738317757,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.014094060898402164
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.19298245614035087,
+       "P_05": 0.09649122807017543,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.009649122807017546,
+       "dP": 0.00778155065082059
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 120,
+       "R_box_05": 0.1724137931034483,
+       "P_05": 0.08695652173913043,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010919540229885033,
+       "dP": -0.0017531556802244108
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 120,
+       "R_box_05": 0.1864406779661017,
+       "P_05": 0.09649122807017543,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0031073446327683774,
+       "dP": 0.00778155065082059
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 120,
+       "R_box_05": 0.17857142857142858,
+       "P_05": 0.08771929824561403,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.004761904761904745,
+       "dP": -0.000990379173740813
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.18181818181818182,
+       "P_05": 0.08695652173913043,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0015151515151514972,
+       "dP": -0.0017531556802244108
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.16363636363636364,
+       "P_05": 0.07894736842105263,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.019696969696969685,
+       "dP": -0.009762308998302216
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.19298245614035087,
+       "P_05": 0.09649122807017543,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.009649122807017546,
+       "dP": 0.00778155065082059
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 130,
+       "R_box_05": 0.1864406779661017,
+       "P_05": 0.08870967741935484,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0031073446327683774,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 130,
+       "R_box_05": 0.18333333333333332,
+       "P_05": 0.08870967741935484,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 120,
+       "R_box_05": 0.16981132075471697,
+       "P_05": 0.07894736842105263,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.01352201257861635,
+       "dP": -0.009762308998302216
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 130,
+       "R_box_05": 0.2,
+       "P_05": 0.08870967741935484,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01666666666666669,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.18333333333333332,
+     "r03": 0.3333333333333333,
+     "r_tam": 0.55
+    }
+   },
+   {
+    "seed": 1,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 19,
+     "den": 60,
+     "value": 0.31666666666666665,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 19,
+     "den": 145,
+     "value": 0.1310344827586207,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 15,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 31,
+      "den": 60,
+      "value": 0.5166666666666667,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 39,
+      "den": 60,
+      "value": 0.65,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 19,
+      "den": 160,
+      "value": 0.11875,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 19,
+    "fn": 41,
+    "n_pred": 160,
+    "fp": {
+     "fp_xoa": 69,
+     "fp_trung": 2,
+     "fp_keo": 55,
+     "bat_dinh": 15
+    },
+    "p_tam": 0.55625,
+    "box_anh_sach": {
+     "box_tong": 30,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.2777777777777778,
+      "max": 0.34545454545454546,
+      "luot_min": [
+       "inspection_05"
+      ],
+      "luot_max": [
+       "old_video_4_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.112,
+      "max": 0.14728682170542637,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 140,
+       "R_box_05": 0.3333333333333333,
+       "P_05": 0.112,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.016666666666666663,
+       "dP": -0.0190344827586207
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 140,
+       "R_box_05": 0.2777777777777778,
+       "P_05": 0.11811023622047244,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.03888888888888886,
+       "dP": -0.012924246538148262
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 140,
+       "R_box_05": 0.31666666666666665,
+       "P_05": 0.14728682170542637,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.016252338946805667
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 150,
+       "R_box_05": 0.3333333333333333,
+       "P_05": 0.14074074074074075,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.016666666666666663,
+       "dP": 0.009706257982120048
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 150,
+       "R_box_05": 0.3103448275862069,
+       "P_05": 0.1323529411764706,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.006321839080459746,
+       "dP": 0.0013184584178498882
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 150,
+       "R_box_05": 0.3220338983050847,
+       "P_05": 0.14074074074074075,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0053672316384180685,
+       "dP": 0.009706257982120048
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 150,
+       "R_box_05": 0.30357142857142855,
+       "P_05": 0.125,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.013095238095238104,
+       "dP": -0.006034482758620702
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 150,
+       "R_box_05": 0.3090909090909091,
+       "P_05": 0.125,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.007575757575757569,
+       "dP": -0.006034482758620702
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 150,
+       "R_box_05": 0.3090909090909091,
+       "P_05": 0.1259259259259259,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.007575757575757569,
+       "dP": -0.005108556832694788
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 150,
+       "R_box_05": 0.3157894736842105,
+       "P_05": 0.13333333333333333,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0008771929824561431,
+       "dP": 0.0022988505747126298
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 140,
+       "R_box_05": 0.3220338983050847,
+       "P_05": 0.1450381679389313,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0053672316384180685,
+       "dP": 0.014003685180310588
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 160,
+       "R_box_05": 0.31666666666666665,
+       "P_05": 0.1310344827586207,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 150,
+       "R_box_05": 0.32075471698113206,
+       "P_05": 0.1259259259259259,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004088050314465408,
+       "dP": -0.005108556832694788
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 160,
+       "R_box_05": 0.34545454545454546,
+       "P_05": 0.1310344827586207,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.028787878787878807,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.31666666666666665,
+     "r03": 0.5166666666666667,
+     "r_tam": 0.65
+    }
+   },
+   {
+    "seed": 2,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 15,
+     "den": 60,
+     "value": 0.25,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 15,
+     "den": 106,
+     "value": 0.14150943396226415,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 14,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 21,
+      "den": 60,
+      "value": 0.35,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 29,
+      "den": 60,
+      "value": 0.48333333333333334,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 15,
+      "den": 120,
+      "value": 0.125,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 15,
+    "fn": 45,
+    "n_pred": 120,
+    "fp": {
+     "fp_xoa": 49,
+     "fp_trung": 0,
+     "fp_keo": 42,
+     "bat_dinh": 14
+    },
+    "p_tam": 0.5916666666666667,
+    "box_anh_sach": {
+     "box_tong": 30,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.14285714285714285,
+      "max": 0.2830188679245283,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "old_video_3_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.06976744186046512,
+      "max": 0.16483516483516483,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 100,
+       "R_box_05": 0.14285714285714285,
+       "P_05": 0.06976744186046512,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.10714285714285715,
+       "dP": -0.07174199210179903
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 120,
+       "R_box_05": 0.2777777777777778,
+       "P_05": 0.14150943396226415,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02777777777777779,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 100,
+       "R_box_05": 0.25,
+       "P_05": 0.16483516483516483,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.023325730872900685
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 110,
+       "R_box_05": 0.2631578947368421,
+       "P_05": 0.15625,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01315789473684209,
+       "dP": 0.014740566037735853
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 110,
+       "R_box_05": 0.25862068965517243,
+       "P_05": 0.15306122448979592,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.008620689655172431,
+       "dP": 0.011551790527531774
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 110,
+       "R_box_05": 0.2542372881355932,
+       "P_05": 0.15625,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004237288135593209,
+       "dP": 0.014740566037735853
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 110,
+       "R_box_05": 0.25,
+       "P_05": 0.14583333333333334,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.004323899371069195
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.23636363636363636,
+       "P_05": 0.13402061855670103,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.013636363636363641,
+       "dP": -0.007488815405563121
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.21818181818181817,
+       "P_05": 0.125,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.03181818181818183,
+       "dP": -0.016509433962264147
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 120,
+       "R_box_05": 0.2631578947368421,
+       "P_05": 0.14150943396226415,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01315789473684209,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 100,
+       "R_box_05": 0.2542372881355932,
+       "P_05": 0.16304347826086957,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004237288135593209,
+       "dP": 0.02153404429860542
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 120,
+       "R_box_05": 0.25,
+       "P_05": 0.14150943396226415,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 120,
+       "R_box_05": 0.2830188679245283,
+       "P_05": 0.14150943396226415,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.033018867924528295,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 120,
+       "R_box_05": 0.2727272727272727,
+       "P_05": 0.14150943396226415,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.022727272727272707,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": [
+      "inspection_04"
+     ]
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.25,
+     "r03": 0.35,
+     "r_tam": 0.5
+    }
+   }
+  ],
+  "p23_coco": [
+   {
+    "seed": 0,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 10,
+     "den": 60,
+     "value": 0.16666666666666666,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 10,
+     "den": 111,
+     "value": 0.09009009009009009,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 8,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 20,
+      "den": 60,
+      "value": 0.3333333333333333,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 27,
+      "den": 60,
+      "value": 0.45,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 10,
+      "den": 119,
+      "value": 0.08403361344537816,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 10,
+    "fn": 50,
+    "n_pred": 119,
+    "fp": {
+     "fp_xoa": 49,
+     "fp_trung": 0,
+     "fp_keo": 52,
+     "bat_dinh": 8
+    },
+    "p_tam": 0.5882352941176471,
+    "box_anh_sach": {
+     "box_tong": 19,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.14545454545454545,
+      "max": 0.18867924528301888,
+      "luot_min": [
+       "inspection_40",
+       "inspection_47"
+      ],
+      "luot_max": [
+       "old_video_3_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.07692307692307693,
+      "max": 0.09900990099009901,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_19",
+       "inspection_22",
+       "inspection_29"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 99,
+       "R_box_05": 0.16666666666666666,
+       "P_05": 0.07692307692307693,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": -0.013167013167013158
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 109,
+       "R_box_05": 0.14814814814814814,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.018518518518518517,
+       "dP": -0.012420187177468733
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 109,
+       "R_box_05": 0.16666666666666666,
+       "P_05": 0.09615384615384616,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.006063756063756073
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 109,
+       "R_box_05": 0.17543859649122806,
+       "P_05": 0.09900990099009901,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.008771929824561403,
+       "dP": 0.008919810900008929
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 109,
+       "R_box_05": 0.1724137931034483,
+       "P_05": 0.09803921568627451,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.00574712643678163,
+       "dP": 0.007949125596184423
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 109,
+       "R_box_05": 0.1694915254237288,
+       "P_05": 0.09900990099009901,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0028248587570621486,
+       "dP": 0.008919810900008929
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 109,
+       "R_box_05": 0.17857142857142858,
+       "P_05": 0.09900990099009901,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.011904761904761918,
+       "dP": 0.008919810900008929
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 109,
+       "R_box_05": 0.14545454545454545,
+       "P_05": 0.07920792079207921,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.02121212121212121,
+       "dP": -0.010882169298010877
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 109,
+       "R_box_05": 0.14545454545454545,
+       "P_05": 0.07920792079207921,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.02121212121212121,
+       "dP": -0.010882169298010877
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 109,
+       "R_box_05": 0.15789473684210525,
+       "P_05": 0.0891089108910891,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.008771929824561403,
+       "dP": -0.000981179199000981
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 110,
+       "R_box_05": 0.1694915254237288,
+       "P_05": 0.09615384615384616,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0028248587570621486,
+       "dP": 0.006063756063756073
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 119,
+       "R_box_05": 0.16666666666666666,
+       "P_05": 0.09009009009009009,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 119,
+       "R_box_05": 0.18867924528301888,
+       "P_05": 0.09009009009009009,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.022012578616352224,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 119,
+       "R_box_05": 0.18181818181818182,
+       "P_05": 0.09009009009009009,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.015151515151515166,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.16666666666666666,
+     "r03": 0.3333333333333333,
+     "r_tam": 0.48333333333333334
+    }
+   },
+   {
+    "seed": 1,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 8,
+     "den": 60,
+     "value": 0.13333333333333333,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 8,
+     "den": 103,
+     "value": 0.07766990291262135,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 7,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 13,
+      "den": 60,
+      "value": 0.21666666666666667,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 21,
+      "den": 60,
+      "value": 0.35,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 8,
+      "den": 110,
+      "value": 0.07272727272727272,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 8,
+    "fn": 52,
+    "n_pred": 110,
+    "fp": {
+     "fp_xoa": 53,
+     "fp_trung": 0,
+     "fp_keo": 42,
+     "bat_dinh": 7
+    },
+    "p_tam": 0.5181818181818182,
+    "box_anh_sach": {
+     "box_tong": 20,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.09523809523809523,
+      "max": 0.1509433962264151,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "old_video_3_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.04819277108433735,
+      "max": 0.09090909090909091,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 90,
+       "R_box_05": 0.09523809523809523,
+       "P_05": 0.04819277108433735,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0380952380952381,
+       "dP": -0.029477131828284
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 100,
+       "R_box_05": 0.12962962962962962,
+       "P_05": 0.07446808510638298,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.003703703703703709,
+       "dP": -0.0032018178062383773
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 90,
+       "R_box_05": 0.13333333333333333,
+       "P_05": 0.09090909090909091,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.013239187996469559
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 100,
+       "R_box_05": 0.14035087719298245,
+       "P_05": 0.08602150537634409,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.007017543859649117,
+       "dP": 0.00835160246372274
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 110,
+       "R_box_05": 0.13793103448275862,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004597701149425287,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 100,
+       "R_box_05": 0.13559322033898305,
+       "P_05": 0.08602150537634409,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.002259887005649719,
+       "dP": 0.00835160246372274
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 100,
+       "R_box_05": 0.14285714285714285,
+       "P_05": 0.0851063829787234,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.009523809523809518,
+       "dP": 0.00743648006610205
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 100,
+       "R_box_05": 0.12727272727272726,
+       "P_05": 0.07526881720430108,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.006060606060606072,
+       "dP": -0.0024010857083202747
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.14545454545454545,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.012121212121212116,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 100,
+       "R_box_05": 0.10526315789473684,
+       "P_05": 0.06451612903225806,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.028070175438596495,
+       "dP": -0.01315377388036329
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 110,
+       "R_box_05": 0.13559322033898305,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.002259887005649719,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 110,
+       "R_box_05": 0.13333333333333333,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 100,
+       "R_box_05": 0.1509433962264151,
+       "P_05": 0.08602150537634409,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.017610062893081757,
+       "dP": 0.00835160246372274
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 110,
+       "R_box_05": 0.14545454545454545,
+       "P_05": 0.07766990291262135,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.012121212121212116,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.13333333333333333,
+     "r03": 0.21666666666666667,
+     "r_tam": 0.4
+    }
+   },
+   {
+    "seed": 2,
+    "vai_tro": "chan_doan",
+    "R_box_05": {
+     "num": 8,
+     "den": 60,
+     "value": 0.13333333333333333,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 8,
+     "den": 77,
+     "value": 0.1038961038961039,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 3,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 14,
+      "den": 60,
+      "value": 0.23333333333333334,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 24,
+      "den": 60,
+      "value": 0.4,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 8,
+      "den": 80,
+      "value": 0.1,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 8,
+    "fn": 52,
+    "n_pred": 80,
+    "fp": {
+     "fp_xoa": 25,
+     "fp_trung": 0,
+     "fp_keo": 44,
+     "bat_dinh": 3
+    },
+    "p_tam": 0.6875,
+    "box_anh_sach": {
+     "box_tong": 0,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.10909090909090909,
+      "max": 0.1509433962264151,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "old_video_3_20240617"
+      ]
+     },
+     "P": {
+      "min": 0.08771929824561403,
+      "max": 0.11940298507462686,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_19"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 60,
+       "R_box_05": 0.11904761904761904,
+       "P_05": 0.08771929824561403,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.01428571428571429,
+       "dP": -0.016176805650489873
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 80,
+       "R_box_05": 0.14814814814814814,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014814814814814808,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 80,
+       "R_box_05": 0.13333333333333333,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 70,
+       "R_box_05": 0.14035087719298245,
+       "P_05": 0.11940298507462686,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.007017543859649117,
+       "dP": 0.01550688117852296
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 70,
+       "R_box_05": 0.13793103448275862,
+       "P_05": 0.11764705882352941,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.004597701149425287,
+       "dP": 0.013750954927425507
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 80,
+       "R_box_05": 0.13559322033898305,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.002259887005649719,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 70,
+       "R_box_05": 0.125,
+       "P_05": 0.10294117647058823,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.008333333333333331,
+       "dP": -0.0009549274255156726
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 70,
+       "R_box_05": 0.12727272727272726,
+       "P_05": 0.10294117647058823,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.006060606060606072,
+       "dP": -0.0009549274255156726
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 70,
+       "R_box_05": 0.10909090909090909,
+       "P_05": 0.08955223880597014,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.024242424242424246,
+       "dP": -0.014343865090133759
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 70,
+       "R_box_05": 0.12280701754385964,
+       "P_05": 0.1044776119402985,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.01052631578947369,
+       "dP": 0.0005815080441946008
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 80,
+       "R_box_05": 0.13559322033898305,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.002259887005649719,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 80,
+       "R_box_05": 0.13333333333333333,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 80,
+       "R_box_05": 0.1509433962264151,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.017610062893081757,
+       "dP": 0.0
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 80,
+       "R_box_05": 0.14545454545454545,
+       "P_05": 0.1038961038961039,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.012121212121212116,
+       "dP": 0.0
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.13333333333333333,
+     "r03": 0.23333333333333334,
+     "r_tam": 0.4166666666666667
+    }
+   }
+  ],
+  "gpt_v23": [
+   {
+    "seed": 0,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 17,
+     "den": 60,
+     "value": 0.2833333333333333,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 17,
+     "den": 67,
+     "value": 0.2537313432835821,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 7,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 22,
+      "den": 60,
+      "value": 0.36666666666666664,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 32,
+      "den": 60,
+      "value": 0.5333333333333333,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 17,
+      "den": 74,
+      "value": 0.22972972972972974,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 17,
+    "fn": 43,
+    "n_pred": 74,
+    "fp": {
+     "fp_xoa": 21,
+     "fp_trung": 1,
+     "fp_keo": 28,
+     "bat_dinh": 7
+    },
+    "p_tam": 0.7027027027027027,
+    "box_anh_sach": {
+     "box_tong": 14,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.2619047619047619,
+      "max": 0.30357142857142855,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_29"
+      ]
+     },
+     "P": {
+      "min": 0.2,
+      "max": 0.2786885245901639,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_29"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 62,
+       "R_box_05": 0.2619047619047619,
+       "P_05": 0.2,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.021428571428571408,
+       "dP": -0.05373134328358209
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 69,
+       "R_box_05": 0.2962962962962963,
+       "P_05": 0.25396825396825395,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.012962962962962954,
+       "dP": 0.00023691068467185383
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 67,
+       "R_box_05": 0.2833333333333333,
+       "P_05": 0.265625,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.0118936567164179
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 71,
+       "R_box_05": 0.2982456140350877,
+       "P_05": 0.265625,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.014912280701754377,
+       "dP": 0.0118936567164179
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 69,
+       "R_box_05": 0.29310344827586204,
+       "P_05": 0.27419354838709675,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.009770114942528718,
+       "dP": 0.020462205103514652
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 73,
+       "R_box_05": 0.2711864406779661,
+       "P_05": 0.24242424242424243,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.012146892655367225,
+       "dP": -0.01130710085933967
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 68,
+       "R_box_05": 0.30357142857142855,
+       "P_05": 0.2786885245901639,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02023809523809522,
+       "dP": 0.02495718130658181
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 68,
+       "R_box_05": 0.2909090909090909,
+       "P_05": 0.26229508196721313,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.007575757575757569,
+       "dP": 0.008563738683631028
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 70,
+       "R_box_05": 0.2727272727272727,
+       "P_05": 0.23809523809523808,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010606060606060619,
+       "dP": -0.01563610518834402
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 71,
+       "R_box_05": 0.2807017543859649,
+       "P_05": 0.25,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0026315789473684292,
+       "dP": -0.0037313432835821003
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 70,
+       "R_box_05": 0.288135593220339,
+       "P_05": 0.26153846153846155,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0048022598870056665,
+       "dP": 0.007807118254879453
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 69,
+       "R_box_05": 0.2833333333333333,
+       "P_05": 0.27419354838709675,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.020462205103514652
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 68,
+       "R_box_05": 0.2641509433962264,
+       "P_05": 0.22950819672131148,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.019182389937106914,
+       "dP": -0.02422314656227062
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 67,
+       "R_box_05": 0.2727272727272727,
+       "P_05": 0.25,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010606060606060619,
+       "dP": -0.0037313432835821003
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.2833333333333333,
+     "r03": 0.36666666666666664,
+     "r_tam": 0.55
+    }
+   }
+  ],
+  "u2_gpt_hydro1": [
+   {
+    "seed": 0,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 23,
+     "den": 60,
+     "value": 0.38333333333333336,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 23,
+     "den": 127,
+     "value": 0.18110236220472442,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 10,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 32,
+      "den": 60,
+      "value": 0.5333333333333333,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 43,
+      "den": 60,
+      "value": 0.7166666666666667,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 23,
+      "den": 137,
+      "value": 0.1678832116788321,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 23,
+    "fn": 37,
+    "n_pred": 137,
+    "fp": {
+     "fp_xoa": 55,
+     "fp_trung": 1,
+     "fp_keo": 48,
+     "bat_dinh": 10
+    },
+    "p_tam": 0.5912408759124088,
+    "box_anh_sach": {
+     "box_tong": 28,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.3333333333333333,
+      "max": 0.4107142857142857,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_29"
+      ]
+     },
+     "P": {
+      "min": 0.13333333333333333,
+      "max": 0.2072072072072072,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 115,
+       "R_box_05": 0.3333333333333333,
+       "P_05": 0.13333333333333333,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.050000000000000044,
+       "dP": -0.04776902887139109
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 132,
+       "R_box_05": 0.4074074074074074,
+       "P_05": 0.17886178861788618,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.024074074074074026,
+       "dP": -0.0022405735868382404
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 116,
+       "R_box_05": 0.38333333333333336,
+       "P_05": 0.2072072072072072,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.02610484500248278
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 129,
+       "R_box_05": 0.40350877192982454,
+       "P_05": 0.19327731092436976,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02017543859649118,
+       "dP": 0.012174948719645334
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 127,
+       "R_box_05": 0.39655172413793105,
+       "P_05": 0.19327731092436976,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01321839080459769,
+       "dP": 0.012174948719645334
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 128,
+       "R_box_05": 0.3728813559322034,
+       "P_05": 0.1864406779661017,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010451977401129964,
+       "dP": 0.005338315761377277
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 126,
+       "R_box_05": 0.4107142857142857,
+       "P_05": 0.19827586206896552,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02738095238095234,
+       "dP": 0.017173499864241104
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 125,
+       "R_box_05": 0.36363636363636365,
+       "P_05": 0.17391304347826086,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.019696969696969713,
+       "dP": -0.007189318726463556
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 126,
+       "R_box_05": 0.34545454545454546,
+       "P_05": 0.16379310344827586,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0378787878787879,
+       "dP": -0.017309258756448564
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 134,
+       "R_box_05": 0.38596491228070173,
+       "P_05": 0.1774193548387097,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0026315789473683737,
+       "dP": -0.0036830073660147344
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 133,
+       "R_box_05": 0.3898305084745763,
+       "P_05": 0.184,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.006497175141242928,
+       "dP": 0.002897637795275576
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 132,
+       "R_box_05": 0.38333333333333336,
+       "P_05": 0.1885245901639344,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.007422227959209993
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 126,
+       "R_box_05": 0.37735849056603776,
+       "P_05": 0.1724137931034483,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.005974842767295596,
+       "dP": -0.008688569101276133
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 132,
+       "R_box_05": 0.4,
+       "P_05": 0.18032786885245902,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.016666666666666663,
+       "dP": -0.0007744933522653985
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.38333333333333336,
+     "r03": 0.5333333333333333,
+     "r_tam": 0.7166666666666667
+    }
+   },
+   {
+    "seed": 1,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 22,
+     "den": 60,
+     "value": 0.36666666666666664,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 22,
+     "den": 132,
+     "value": 0.16666666666666666,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 11,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 29,
+      "den": 60,
+      "value": 0.48333333333333334,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 42,
+      "den": 60,
+      "value": 0.7,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 22,
+      "den": 143,
+      "value": 0.15384615384615385,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 22,
+    "fn": 38,
+    "n_pred": 143,
+    "fp": {
+     "fp_xoa": 66,
+     "fp_trung": 1,
+     "fp_keo": 43,
+     "bat_dinh": 11
+    },
+    "p_tam": 0.5314685314685315,
+    "box_anh_sach": {
+     "box_tong": 34,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.32727272727272727,
+      "max": 0.39285714285714285,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "inspection_29"
+      ]
+     },
+     "P": {
+      "min": 0.13636363636363635,
+      "max": 0.1896551724137931,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 121,
+       "R_box_05": 0.35714285714285715,
+       "P_05": 0.13636363636363635,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.00952380952380949,
+       "dP": -0.030303030303030304
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 132,
+       "R_box_05": 0.37037037037037035,
+       "P_05": 0.16393442622950818,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.003703703703703709,
+       "dP": -0.002732240437158473
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 122,
+       "R_box_05": 0.36666666666666664,
+       "P_05": 0.1896551724137931,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.022988505747126436
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 135,
+       "R_box_05": 0.38596491228070173,
+       "P_05": 0.1774193548387097,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.019298245614035092,
+       "dP": 0.010752688172043029
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 130,
+       "R_box_05": 0.3793103448275862,
+       "P_05": 0.18181818181818182,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.012643678160919547,
+       "dP": 0.015151515151515166
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 135,
+       "R_box_05": 0.3559322033898305,
+       "P_05": 0.1693548387096774,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010734463276836137,
+       "dP": 0.0026881720430107503
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 133,
+       "R_box_05": 0.39285714285714285,
+       "P_05": 0.17886178861788618,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02619047619047621,
+       "dP": 0.012195121951219523
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 132,
+       "R_box_05": 0.34545454545454546,
+       "P_05": 0.15702479338842976,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.021212121212121182,
+       "dP": -0.009641873278236901
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 133,
+       "R_box_05": 0.32727272727272727,
+       "P_05": 0.14754098360655737,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.03939393939393937,
+       "dP": -0.019125683060109283
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 140,
+       "R_box_05": 0.3684210526315789,
+       "P_05": 0.16279069767441862,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0017543859649122862,
+       "dP": -0.003875968992248041
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 139,
+       "R_box_05": 0.3728813559322034,
+       "P_05": 0.16923076923076924,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.006214689265536755,
+       "dP": 0.0025641025641025827
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 132,
+       "R_box_05": 0.36666666666666664,
+       "P_05": 0.18181818181818182,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.015151515151515166
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 137,
+       "R_box_05": 0.3584905660377358,
+       "P_05": 0.15079365079365079,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.008176100628930816,
+       "dP": -0.015873015873015872
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 138,
+       "R_box_05": 0.38181818181818183,
+       "P_05": 0.16535433070866143,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.015151515151515194,
+       "dP": -0.0013123359580052285
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.36666666666666664,
+     "r03": 0.48333333333333334,
+     "r_tam": 0.7166666666666667
+    }
+   },
+   {
+    "seed": 2,
+    "vai_tro": "cong",
+    "R_box_05": {
+     "num": 23,
+     "den": 60,
+     "value": 0.38333333333333336,
+     "value_status": "DEFINED"
+    },
+    "P_05": {
+     "num": 23,
+     "den": 132,
+     "value": 0.17424242424242425,
+     "value_status": "DEFINED"
+    },
+    "n_bat_dinh": 13,
+    "chan_doan": {
+     "R_box_03": {
+      "num": 32,
+      "den": 60,
+      "value": 0.5333333333333333,
+      "value_status": "DEFINED"
+     },
+     "R_tam": {
+      "num": 44,
+      "den": 60,
+      "value": 0.7333333333333333,
+      "value_status": "DEFINED"
+     },
+     "P_05_moi_box": {
+      "num": 23,
+      "den": 145,
+      "value": 0.15862068965517243,
+      "value_status": "DEFINED"
+     }
+    },
+    "tp": 23,
+    "fn": 37,
+    "n_pred": 145,
+    "fp": {
+     "fp_xoa": 57,
+     "fp_trung": 1,
+     "fp_keo": 51,
+     "bat_dinh": 13
+    },
+    "p_tam": 0.6,
+    "box_anh_sach": {
+     "box_tong": 27,
+     "so_anh_sach": 4,
+     "fid000_version": "v0.8"
+    },
+    "do_nhay": {
+     "R": {
+      "min": 0.34545454545454546,
+      "max": 0.4074074074074074,
+      "luot_min": [
+       "inspection_47"
+      ],
+      "luot_max": [
+       "inspection_05"
+      ]
+     },
+     "P": {
+      "min": 0.13636363636363635,
+      "max": 0.19491525423728814,
+      "luot_min": [
+       "inspection_04"
+      ],
+      "luot_max": [
+       "inspection_15"
+      ]
+     },
+     "bang_14_luot": [
+      {
+       "luot_bo": "inspection_04",
+       "anh_bo": [
+        "E3-01",
+        "E3-09"
+       ],
+       "anh_con": 18,
+       "gold_con": 42,
+       "box_may_con": 123,
+       "R_box_05": 0.35714285714285715,
+       "P_05": 0.13636363636363635,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.02619047619047621,
+       "dP": -0.0378787878787879
+      },
+      {
+       "luot_bo": "inspection_05",
+       "anh_bo": [
+        "E3-02",
+        "E3-10"
+       ],
+       "anh_con": 18,
+       "gold_con": 54,
+       "box_may_con": 133,
+       "R_box_05": 0.4074074074074074,
+       "P_05": 0.18032786885245902,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.024074074074074026,
+       "dP": 0.006085444610034768
+      },
+      {
+       "luot_bo": "inspection_15",
+       "anh_bo": [
+        "E3-11",
+        "E3-12"
+       ],
+       "anh_con": 18,
+       "gold_con": 60,
+       "box_may_con": 125,
+       "R_box_05": 0.38333333333333336,
+       "P_05": 0.19491525423728814,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.02067282999486389
+      },
+      {
+       "luot_bo": "inspection_19",
+       "anh_bo": [
+        "E3-03"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 136,
+       "R_box_05": 0.40350877192982454,
+       "P_05": 0.18699186991869918,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.02017543859649118,
+       "dP": 0.012749445676274923
+      },
+      {
+       "luot_bo": "inspection_20",
+       "anh_bo": [
+        "E3-04"
+       ],
+       "anh_con": 19,
+       "gold_con": 58,
+       "box_may_con": 135,
+       "R_box_05": 0.39655172413793105,
+       "P_05": 0.18548387096774194,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.01321839080459769,
+       "dP": 0.011241446725317683
+      },
+      {
+       "luot_bo": "inspection_22",
+       "anh_bo": [
+        "E3-05"
+       ],
+       "anh_con": 19,
+       "gold_con": 59,
+       "box_may_con": 136,
+       "R_box_05": 0.3728813559322034,
+       "P_05": 0.17886178861788618,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.010451977401129964,
+       "dP": 0.004619364375461926
+      },
+      {
+       "luot_bo": "inspection_29",
+       "anh_bo": [
+        "E3-13"
+       ],
+       "anh_con": 19,
+       "gold_con": 56,
+       "box_may_con": 135,
+       "R_box_05": 0.39285714285714285,
+       "P_05": 0.17886178861788618,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.00952380952380949,
+       "dP": 0.004619364375461926
+      },
+      {
+       "luot_bo": "inspection_40",
+       "anh_bo": [
+        "E3-06"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 135,
+       "R_box_05": 0.38181818181818183,
+       "P_05": 0.1721311475409836,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.001515151515151525,
+       "dP": -0.002111276701440651
+      },
+      {
+       "luot_bo": "inspection_47",
+       "anh_bo": [
+        "E3-07"
+       ],
+       "anh_con": 19,
+       "gold_con": 55,
+       "box_may_con": 134,
+       "R_box_05": 0.34545454545454546,
+       "P_05": 0.15702479338842976,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.0378787878787879,
+       "dP": -0.017217630853994498
+      },
+      {
+       "luot_bo": "inspection_49",
+       "anh_bo": [
+        "E3-08"
+       ],
+       "anh_con": 19,
+       "gold_con": 57,
+       "box_may_con": 139,
+       "R_box_05": 0.3684210526315789,
+       "P_05": 0.16666666666666666,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.014912280701754432,
+       "dP": -0.007575757575757597
+      },
+      {
+       "luot_bo": "old_video_1_20240617",
+       "anh_bo": [
+        "E3-14",
+        "E3-15"
+       ],
+       "anh_con": 18,
+       "gold_con": 59,
+       "box_may_con": 141,
+       "R_box_05": 0.3898305084745763,
+       "P_05": 0.17692307692307693,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.006497175141242928,
+       "dP": 0.0026806526806526787
+      },
+      {
+       "luot_bo": "old_video_2_20240617",
+       "anh_bo": [
+        "E3-16"
+       ],
+       "anh_con": 19,
+       "gold_con": 60,
+       "box_may_con": 140,
+       "R_box_05": 0.38333333333333336,
+       "P_05": 0.18110236220472442,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.0,
+       "dP": 0.006859937962300167
+      },
+      {
+       "luot_bo": "old_video_3_20240617",
+       "anh_bo": [
+        "E3-17",
+        "E3-18"
+       ],
+       "anh_con": 18,
+       "gold_con": 53,
+       "box_may_con": 133,
+       "R_box_05": 0.37735849056603776,
+       "P_05": 0.16666666666666666,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": -0.005974842767295596,
+       "dP": -0.007575757575757597
+      },
+      {
+       "luot_bo": "old_video_4_20240617",
+       "anh_bo": [
+        "E3-19",
+        "E3-20"
+       ],
+       "anh_con": 18,
+       "gold_con": 55,
+       "box_may_con": 140,
+       "R_box_05": 0.4,
+       "P_05": 0.1732283464566929,
+       "R_status": "DEFINED",
+       "P_status": "DEFINED",
+       "dR": 0.016666666666666663,
+       "dP": -0.0010140777857313432
+      }
+     ],
+     "co_lech_gt_0_10": []
+    },
+    "doi_chieu_ket_qua_json": {
+     "r05": 0.38333333333333336,
+     "r03": 0.5333333333333333,
+     "r_tam": 0.7333333333333333
+    }
+   }
+  ]
+ },
+ "tom_tat": {
+  "p23_hydro1": {
+   "vai_tro": "cong",
+   "so_seed": 3,
+   "R_box_05": 0.2833333333333334,
+   "P_05": 0.15305539691604797,
+   "P_05_moi_box": 0.1421134421134421,
+   "R_box_03": 0.4222222222222222,
+   "R_tam": 0.55,
+   "do_nhay_R": [
+    0.21428571428571427,
+    0.32727272727272727
+   ],
+   "do_nhay_P": [
+    0.09782608695652174,
+    0.19318181818181818
+   ],
+   "co_lech": [],
+   "tp": 17.0,
+   "n_pred": 120.0,
+   "n_bat_dinh": 8.666666666666666,
+   "fp_xoa": 47.666666666666664,
+   "fp_trung": 1.3333333333333333,
+   "fp_keo": 45.333333333333336,
+   "p_tam": 0.5911421911421911,
+   "box_anh_sach": 23.333333333333332,
+   "so_anh_sach": 4,
+   "cu_r05": 0.2833333333333334,
+   "cu_r_tam": 0.5666666666666668
+  },
+  "p23_hydro7": {
+   "vai_tro": "chan_doan",
+   "so_seed": 3,
+   "R_box_05": 0.25,
+   "P_05": 0.12041786471341324,
+   "P_05_moi_box": 0.1094551282051282,
+   "R_box_03": 0.4000000000000001,
+   "R_tam": 0.5388888888888889,
+   "do_nhay_R": [
+    0.14285714285714285,
+    0.34545454545454546
+   ],
+   "do_nhay_P": [
+    0.0673076923076923,
+    0.16483516483516483
+   ],
+   "co_lech": [
+    "inspection_04"
+   ],
+   "tp": 15.0,
+   "n_pred": 136.66666666666666,
+   "n_bat_dinh": 11.666666666666666,
+   "fp_xoa": 58.666666666666664,
+   "fp_trung": 0.6666666666666666,
+   "fp_keo": 50.666666666666664,
+   "p_tam": 0.5672542735042736,
+   "box_anh_sach": 26.666666666666668,
+   "so_anh_sach": 4,
+   "cu_r05": 0.25,
+   "cu_r_tam": 0.5666666666666668
+  },
+  "p23_coco": {
+   "vai_tro": "chan_doan",
+   "so_seed": 3,
+   "R_box_05": 0.14444444444444446,
+   "P_05": 0.09055203229960511,
+   "P_05_moi_box": 0.0855869620575503,
+   "R_box_03": 0.2611111111111111,
+   "R_tam": 0.4000000000000001,
+   "do_nhay_R": [
+    0.09523809523809523,
+    0.18867924528301888
+   ],
+   "do_nhay_P": [
+    0.04819277108433735,
+    0.11940298507462686
+   ],
+   "co_lech": [],
+   "tp": 8.666666666666666,
+   "n_pred": 103.0,
+   "n_bat_dinh": 6.0,
+   "fp_xoa": 42.333333333333336,
+   "fp_trung": 0.0,
+   "fp_keo": 46.0,
+   "p_tam": 0.5979723707664885,
+   "box_anh_sach": 13.0,
+   "so_anh_sach": 4,
+   "cu_r05": 0.14444444444444446,
+   "cu_r_tam": 0.43333333333333335
+  },
+  "gpt_v23": {
+   "vai_tro": "cong",
+   "so_seed": 1,
+   "R_box_05": 0.2833333333333333,
+   "P_05": 0.2537313432835821,
+   "P_05_moi_box": 0.22972972972972974,
+   "R_box_03": 0.36666666666666664,
+   "R_tam": 0.5333333333333333,
+   "do_nhay_R": [
+    0.2619047619047619,
+    0.30357142857142855
+   ],
+   "do_nhay_P": [
+    0.2,
+    0.2786885245901639
+   ],
+   "co_lech": [],
+   "tp": 17.0,
+   "n_pred": 74.0,
+   "n_bat_dinh": 7.0,
+   "fp_xoa": 21.0,
+   "fp_trung": 1.0,
+   "fp_keo": 28.0,
+   "p_tam": 0.7027027027027027,
+   "box_anh_sach": 14.0,
+   "so_anh_sach": 4,
+   "cu_r05": 0.2833333333333333,
+   "cu_r_tam": 0.55
+  },
+  "u2_gpt_hydro1": {
+   "vai_tro": "cong",
+   "so_seed": 3,
+   "R_box_05": 0.37777777777777777,
+   "P_05": 0.17400381770460513,
+   "P_05_moi_box": 0.1601166850600528,
+   "R_box_03": 0.5166666666666666,
+   "R_tam": 0.7166666666666667,
+   "do_nhay_R": [
+    0.32727272727272727,
+    0.4107142857142857
+   ],
+   "do_nhay_P": [
+    0.13333333333333333,
+    0.2072072072072072
+   ],
+   "co_lech": [],
+   "tp": 22.666666666666668,
+   "n_pred": 141.66666666666666,
+   "n_bat_dinh": 11.333333333333334,
+   "fp_xoa": 59.333333333333336,
+   "fp_trung": 1.0,
+   "fp_keo": 47.333333333333336,
+   "p_tam": 0.57423646912698,
+   "box_anh_sach": 29.666666666666668,
+   "so_anh_sach": 4,
+   "cu_r05": 0.37777777777777777,
+   "cu_r_tam": 0.7222222222222222
+  }
+ }
+}

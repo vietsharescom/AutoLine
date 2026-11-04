@@ -1684,6 +1684,39 @@ items:
   dod: 'kết luận ĐỦ / THIẾU / VẮNG theo lớp + báo cáo + sổ cái'
   tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00c / §00d · LVL-EXP-031 (354 ảnh) · ALN-150'
   ghi_chu: 'Andy phiên 18 #875–#876. 0 USD · GPU < 1 giờ (V3). Chép checkpoint AnomalyCLIP từ LVL theo QĐ 170.'
+- key: ALN-172
+  loai: Task
+  cha: ALN-008
+  ten: 'FID-000 v0.8 §3.15 vào code (score.py: so_chinh_nhap · precision_ba_loai · fp_ba_loai · box_anh_sach · class_metrics · verifier_metrics · lovo · mask_metrics · muc_tu_dong · chi_phi; canary C29–C39) + EXP-033 chấm lại dự đoán EXP-027 theo IoU 0,5 + leave-one-video-out — đóng CA-029'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude code + chạy (XONG) · Andy xác nhận đóng CA-029 (QĐ 130)
+  dod: 'canary C29–C39 xanh (XONG phiên 21) → README EXP-033 APPROVED → chạy → README §4 + báo cáo + sổ cái → EXP-027 trỏ kết quả → CA-029 đóng'
+  tai_lieu: 'docs/features/ALN-FID-000_20261029_THUOC_DO.md §3.15 · experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md · tests/test_score_v08.py'
+  ghi_chu: 'Andy phiên 21 (04/11): "Code score.py §3.15 theo FID-000 v0.8 + đánh giá leave-one-video-out (để đóng CA-029)". run_exp chặn chạy lại trong EXP-027 (DONE → E4) → mã EXP-033. QĐ 129 (Andy "aprrove."): README v0.3 APPROVED + FID-000 v0.9 (bat_dinh khỏi mẫu số P, canary C40) → EXP-033 v1.0 DONE: U2 R box @ 0,5 = 0,378 (0,327–0,411), khớp số cũ; đủ 5 điều kiện đóng CA-029. v1.1: hình minh hoạ + đề xuất Đ1–Đ7. QĐ 130 (Andy "ok"): CA-029 ĐÓNG.'
+  kiem:
+  - "has:experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md|Status: DONE"
+  - file:experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/lovo.json
+- key: ALN-173
+  loai: Task
+  cha: ALN-008
+  ten: 'Đ2 (EXP-033 §5.8) — chốt quy ước vẽ vết dài (FID-014 P0) + đo trên Q4: % box "kéo sửa" rơi vào vết gold dài (cạnh dài / ngắn > 4) — trước EXP-029 / 030 và trước khi dùng R @ 0,5 làm cổng tiếp'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude soạn README / đo · Andy chốt quy ước + duyệt (QĐ 109)
+  dod: 'README DRAFT → Andy APPROVE → đo trên Q4 → quy ước vào FID-014 → báo cáo + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 3 · §5.8 Đ2 · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md · ALN-EXP-032 (Q4 R tâm 0,82 vs R @ 0,5 0,17)'
+  ghi_chu: 'QĐ 130 (Andy "ok", phiên 21). Chỉ kế hoạch — chưa chạy. Đo trên Q4, không đọc thêm gold E3. 0 USD, CPU.'
+- key: ALN-174
+  loai: Task
+  cha: ALN-008
+  ten: 'Đ3 (EXP-033 §5.8) — thử luật gộp theo kiểu lỗi thay "nhận mọi box GPT": (a) box GPT trên vùng Hydro 1 không thấy phải qua GPT lặp ≥ 2/3 · (b) gộp box vụn Hydro 1 trong / chồng box GPT · (c) lọc box ngoài mask dải cáp — trên Q4, E3 chỉ chấm cuối'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude soạn README + chạy · Andy duyệt (QĐ 109)
+  dod: 'README DRAFT → Andy APPROVE → chạy trên Q4 (dự đoán / lượt GPT đã lưu) → báo cáo + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 1, 2, 5 · §5.8 Đ3 · ALN-RPT-019 §6 · ALN-EXP-032 cấu hình khoá'
+  ghi_chu: 'QĐ 130 (Andy "ok", phiên 21). Chỉ kế hoạch — chưa chạy. ~0 USD. Làm sau ALN-173.'
 - key: ALN-170
   loai: Task
   cha: ALN-008

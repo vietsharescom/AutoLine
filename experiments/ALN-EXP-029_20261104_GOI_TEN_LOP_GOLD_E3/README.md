@@ -86,9 +86,48 @@ Dữ liệu: ALN-DS-003 (gold E3 · pilot b3) · ALN-DS-002 (236 đơn vị EXP-
 3. **Chép DINOv2-small 85 MB** (dùng chung EXP-032)? **Đề xuất có.** · **K4 CLIP** (chép ~0,9 GB)? **Đề xuất để sau** (chạy khi K1–K3 không lớp nào đạt L2).
 4. **Đọc gold E3 lần 2** cho gán lớp (một lượt)? **Đề xuất có.**
 
+## 9. Tờ trình duyệt — tổng hợp (đọc phần này là đủ để quyết)
+
+### 9.1. Việc gì, vì sao
+QĐ 119: máy phải **điền sẵn lớp**, người chỉ xác nhận / sửa. Hiện chưa biết **kỹ thuật nào gán lớp đúng nhất cho từng lớp** trên vết LineVue, và lớp nào đã đủ tin để điền sẵn (L2). EXP-029 so 4 kỹ thuật (+ 1 tuỳ chọn) trên **cùng crop box thước** (box gold — tách khâu tìm vết khỏi khâu gán lớp), theo từng lớp, có từ chối (`uncertain`) và độ phủ.
+
+### 9.2. So sánh kỹ thuật (đã có gì, kỳ vọng gì)
+| Mã | Kỹ thuật | Bằng chứng đã có (V0 — số trong hồ sơ) | Kỳ vọng / rủi ro |
+|---|---|---|---|
+| K1 | GPT M1 zero-shot, 3 lượt đa số | Hydro EXP-017: **0,579** (crushed 10 / 29 · bent 2 / 15) · LineVue T11: 44 / 82, **crushed 0 / 33** · gọi 3 lượt (RPT-019 §5): đổi tên 13 %, sai ổn định 27–35 %, không có điểm tin cậy | 3 lượt chỉ sửa phần "đổi tên", **không** sửa phần sai ổn định → crushed nhiều khả năng vẫn yếu |
+| K2 | DINOv2-small k-NN (k = 5) trên 80 vết pilot | dự án trước ~0,70 trên tập khác (chỉ hướng) · model **đã có** `models/dinov2_small` | học từ chính ảnh LineVue → kỳ vọng hơn K1 ở crushed / long scratch; ít mẫu deposit / welded |
+| K3 | RF-DETR đầu 4 lớp (13 thư mục model EXP-027 có sẵn) chạy trên crop | chưa đo lớp riêng | 0 USD, ~5 phút GPU |
+| R7k | Hydro 7 lớp giữ đầu 7 lớp, train tiếp pilot | chưa thử | ~18 phút GPU |
+| K4 | CLIP (tuỳ chọn) | — | để sau, chỉ khi K1–K3 không lớp nào đạt |
+
+### 9.3. Thay đổi từ khi viết v0.3 — cần Andy quyết (quan trọng)
+1. **Mâu thuẫn với FID-000 N6 (đã APPROVED, QĐ 120):** lớp có **< 30 vết** trên thước dùng để xét → L2 **INCONCLUSIVE, giữ L1**. Gold E3 chỉ có crushed 26 · long scratch 24 · deposit 7 · welded 3 → **cả 4 lớp dưới 30**. Chạy trên gold E3 một mình thì **không lớp nào được kết luận L2**, chỉ ra "ứng viên L2" — bảng mức §2 phải đọc theo N6.
+2. **Cách gỡ (đề xuất):** thêm **lô Q4** (Andy vẽ mù, khoá `a5a13fa8…`: crushed 26 · long scratch 22 · deposit 7) làm **thước thứ 2** → gộp E3 + Q4: **crushed 52 · long scratch 46** (≥ 30 → xét L2 được) · deposit 14 · welded 3 (vẫn INCONCLUSIVE). Điều kiện: Q4 dùng làm **thước** (không vào train / mẫu K2) — đây chính là câu "Q4: thước hay train" Andy đang để mở. Q4 cùng lượt quay với pilot (`CUNG_VIDEO_KHAC_KHUNG` như E3).
+3. **Số lần đọc gold E3:** sổ `so_doc_gold.jsonl` đã có **6** lần (2 lượt chấm EXP-027 + EXP-033 lovo + 3 lần vẽ hình minh hoạ EXP-033 `make_anh.py`) → EXP-029 là lần **thứ 7**, không phải "lần 2" như §2 / §7 ghi.
+4. **Thước đã có code:** `class_metrics` (N5) · `muc_tu_dong` (N6) · `precision_ba_loai` (N2) trong `score.py` FID-000 v0.9, canary C29 / C32 / C37 xanh → EXP-029 chỉ cần code chạy kỹ thuật, không cần viết thước mới.
+5. **DINOv2-small đã chép** (dùng cho EXP-032) → câu 3 §7 về chép DINOv2 không còn cần.
+
+### 9.4. Chi phí · thời gian · rủi ro
+- **Chi phí ước tính (V3):** GPT K1 trên E3 ~0,6–0,8 USD; nếu thêm Q4 (55 vết × 3 lượt) thêm khoảng tương đương → **tổng ~1,2–1,6 USD**. Hydro: dùng lại EXP-017 (0 USD). GPU ~30–50 phút. Andy: 0 phút (không phải chấm tay).
+- **Rủi ro chính:** ít vết / lớp → KTC rộng; người vẽ thước = Andy (một người); Q4 + E3 cùng lượt quay với pilot (mẫu K2 / train R7k) → lạc quan hơn video mới. Ghi giới hạn, không chặn.
+- **Không thay đổi:** QĐ 119 · L3 không quyết ở đây.
+
+### 9.5. Andy cần quyết
+| # | Câu | Khuyến nghị |
+|---|---|---|
+| 1 | Duyệt README để chạy (bản v0.4 sửa §2 theo 9.3: mức đọc theo N6, số lần đọc gold) | **Duyệt** |
+| 2 | Thêm **Q4 làm thước thứ 2** cho gán lớp (Q4 → thước, không train) | **Có** — để xét L2 được cho crushed / long scratch ngay |
+| 3 | Ngưỡng L2: P selective cận dưới KTC ≥ **0,60** và coverage ≥ **0,50** | **Giữ, `PROVISIONAL`** (N6) — chỉnh sau khi thấy phân bố lỗi |
+| 4 | Chi GPT ~1,2–1,6 USD (K1 trên E3 + Q4, 3 lượt) — hoặc ~0,6–0,8 USD nếu chỉ E3 | **Có** |
+| 5 | K4 CLIP (chép ~0,9 GB) | **Để sau** |
+
+### 9.6. Sau khi duyệt
+Code `gt.py` (k1 / k2 / k3 / r7k / cham) → thử khô 2 vết / kỹ thuật trên pilot → chạy → bảng lớp × kỹ thuật × thước + ma trận nhầm + đường độ đúng ↔ độ phủ + toàn chuỗi (U2 / Hydro 1) → README §4–6 + hình + Word → sổ cái → **cấu hình lớp cho FID-009** (lớp nào L2 / kiểm kỹ / để trống).
+
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.3 + tờ trình | 2026-11-04 | Andy phiên 21 "viết trình kế hoạch các phần này" → thêm **§9 tờ trình duyệt**: so sánh kỹ thuật + bằng chứng · **mâu thuẫn FID-000 N6** (4 lớp gold E3 đều < 30 vết → L2 INCONCLUSIVE) + đề xuất thêm Q4 làm thước (crushed 52 · long scratch 46) · số lần đọc gold = lần 4 · thước đã có code v0.9 · DINOv2 đã chép · 5 câu quyết. §1–§7 chưa sửa — sửa thành v0.4 sau khi Andy trả lời |
 | v0.3 | 2026-11-04 | Viết lại theo QĐ 119 / CONS-044 v1.1: mục tiêu máy điền sẵn lớp · thước 2 cột (gold E3 + Hydro 236 đơn vị) · mọi nhánh chấm trên crop box thước · R7k · K4 CLIP tuỳ chọn · toàn chuỗi · chỉ số FID-000 v0.7 N5 · **mức theo từng lớp** (L2 / Research / Chưa dùng) thay luật macro · bỏ G2 / Grounding DINO |
 | v0.2 | 2026-11-04 | + G2 tên tự do · R7k · câu DINO |
 | v0.1 | 2026-11-04 | DRAFT đầu |

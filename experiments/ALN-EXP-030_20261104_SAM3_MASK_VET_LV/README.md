@@ -98,8 +98,45 @@ Chọn **kiểu prompt** cho lớp: Đ cao nhất; hoà → ít `tran` hơn; P2 
 4. Mask chuẩn người vẽ ~20 vết — **đề xuất không làm lần này**.
 5. **Mask chạy sau khi người duyệt box** (D13.g, GPT vòng 3) — Andy chốt (ảnh hưởng FID-009, không ảnh hưởng thí nghiệm này).
 
+## 9. Tờ trình duyệt — tổng hợp (đọc phần này là đủ để quyết)
+
+### 9.1. Việc gì, vì sao
+QĐ 119: máy **điền sẵn mask** khi đủ tốt. AutoLine **chưa đo mask trên vết LineVue lần nào**. Mọi số mask cũ là của dự án trước trên Hydro (trần SAM 3 từ box chuyên gia mIoU **0,483**; long scratch 0,32–0,40; spaced 0,28 — chỉ hướng). EXP-030 đưa **box tốt nhất** (box gold) vào SAM 3 với 3 cách nhắc (prompt), Andy xem từng mask Đ / S / H, rồi quyết **theo lớp**: giao mask · giao + cờ · chỉ box.
+
+### 9.2. Ba kiểu prompt
+| Kiểu | Cách | Lý do thử | Rủi ro |
+|---|---|---|---|
+| P1 | hộp thẳng (cách đang dùng) | baseline; dự án trước: box 0,420 > điểm 0,271 | vết xiên (19 / 60 box gold có `obb`) → hộp thẳng ôm nhiều sợi bên cạnh |
+| P2 | hộp + 3 điểm dương dọc trục dài | chưa từng thử; nhắm vết mảnh / xiên | điểm đơn trên cáp từng "tô cả sợi" (dự án trước) |
+| P3 | P2 + 2 điểm âm ngoài cạnh dài | chặn tràn sang sợi bên | điểm âm có thể làm mask đứt (GPT vòng 1) |
+Quy tắc đặt điểm **cố định trước**, không chọn sau khi xem mask; lưới xáo thứ tự, ẩn kiểu → Andy chấm mù kiểu.
+
+### 9.3. Thay đổi từ khi viết v0.2 — cần Andy quyết
+1. **FID-000 N12 + N6 (đã APPROVED):** "mask bật tự động cho lớp c theo N6" → lớp **< 30 vết** = INCONCLUSIVE, giữ mức thấp. Gold E3: crushed 26 · long scratch 24 · deposit 7 · welded 3 → **cả 4 lớp dưới 30**. Chỉ E3 → kết quả là "ứng viên giao mask", chưa đủ để bật L2 mask.
+2. **Cách gỡ (đề xuất, cùng câu với EXP-029):** thêm box **Q4** (crushed 26 · long scratch 22 · deposit 7) → crushed 52 · long scratch 46 ≥ 30. Tăng công Andy: để giữ thời gian, chạy **P1 + P2** trên E3 + Q4 (115 vết × 2 = **230 ô**, ~25–30 phút) thay vì 3 kiểu trên E3 (180 ô); P3 thử riêng trên E3 (60 ô) nếu P2 cho thấy tràn sợi là lỗi chính. Lưu ý: box Q4 Andy vẽ **dài hơn** (cạnh dài trung vị 292 px vs E3 145 px — EXP-032) → mask từ box dài có thể khác; báo riêng theo thước.
+3. **Số lần đọc gold E3** = lần **7** (sổ đã có 6: 2 chấm EXP-027 + EXP-033 lovo + 3 lần vẽ hình EXP-033), không phải "lần 2" như §3 / §7. Chỉ đọc hình học box.
+4. **Thước đã có code:** `mask_metrics` (fill · tràn · số mảnh) · `mask_iou` · `boundary_iou` trong `score.py` v0.9 (canary C35 / C36) → dùng cho `tran` / Q3, không viết lại.
+5. Câu 5 §7 (mask trước hay sau duyệt box) **trùng** câu 1 FID-009 → trả lời một lần ở FID-009.
+
+### 9.4. Chi phí · thời gian · rủi ro
+- **0 USD** · GPU ~10 phút (SAM 3 có sẵn `models/sam3`, ~4 GB VRAM) · **Andy ~20–30 phút** xem lưới (là chi phí chính).
+- **Rủi ro:** Đ / S / H do một người (cũng là người vẽ box) chấm → đủ để quyết "giao mask hay chỉ box", **không** đủ làm số chất lượng mask; không có mask gold. Code `m3.py` mới có P1 → cần thêm P2 / P3 + xáo / ẩn kiểu (Claude, không tốn tiền).
+- **Không thay đổi:** không train; QĐ 119.
+
+### 9.5. Andy cần quyết
+| # | Câu | Khuyến nghị |
+|---|---|---|
+| 1 | Duyệt README để chạy (v0.3 sửa §3 theo 9.3) | **Duyệt** |
+| 2 | Thước: chỉ E3 (180 ô, kết quả chỉ là ứng viên) hay **E3 + Q4, P1 + P2** (230 ô, xét được crushed / long scratch) | **E3 + Q4, P1 + P2**; P3 thêm 60 ô E3 nếu cần |
+| 3 | Luật Đ ≥ 70 % → giao mask · 40–70 % → + cờ · < 40 % → chỉ box; `tran` ≤ 15 % | **Giữ, `PROVISIONAL`** |
+| 4 | Mask chuẩn người vẽ ~20 vết | **Không làm lần này** |
+
+### 9.6. Sau khi duyệt
+`m3.py` thêm P2 / P3 + xáo / ẩn → thử khô 4 box pilot → chạy mask + số đo máy → lưới → **Andy gõ S / H** → bảng lớp × kiểu + Q3 (box nháp U2 vs box gold) → README §5–7 + hình + Word → sổ cái → **cấu hình mask theo lớp cho FID-009**.
+
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.2 + tờ trình | 2026-11-04 | Andy phiên 21 "viết trình kế hoạch các phần này" → thêm **§9 tờ trình duyệt**: 3 kiểu prompt + lý do / rủi ro · **N6 / N12**: 4 lớp gold E3 < 30 vết → đề xuất E3 + Q4, P1 + P2 (230 ô) · số lần đọc gold = lần 4 · thước mask đã có code v0.9 · câu mask trước / sau duyệt box chuyển về FID-009. §1–§7 chưa sửa — sửa thành v0.3 sau khi Andy trả lời |
 | v0.2 | 2026-11-04 | QĐ 119 / CONS-044 v1.1: 3 kiểu prompt (hộp thẳng · OBB + điểm dương · OBB + điểm ±, quy tắc cố định) · lưới xáo / ẩn kiểu · số đo máy (`trong_obb`, chia theo lớp / cỡ / xoay) · luật theo lớp + `tran` · mask chuẩn người vẽ tuỳ chọn |
 | v0.1 | 2026-11-04 | DRAFT — bảng kết quả trước §2 + `m3.py` (P1); `run_exp` từ chối khi DRAFT |

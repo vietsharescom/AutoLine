@@ -55,23 +55,27 @@ save(fig, "f1_lvl_ruler.png")
 # before (GT3 v1.3, 254 defects): GPT IoU 0.3 0.098–0.110 · IoU 0.5 0.07 (LVL-EXP-053 score.json / e10) ·
 #   RF-DETR IoU 0.3 0.165–0.287 · IoU 0.5 0.079–0.197 (LVL-EXP-056 analysis.json, GT3 R0-full_last / R1-tile_last)
 # today (gold E3, 60 defects, EXP-027 mean of 3 seeds): GPT r03 0.367 · r05 0.283 · RF-DETR Hydro 1 r03 0.422 · r05 0.283
-fig, axs = plt.subplots(1, 3, figsize=(13, 4.3), sharey=True)
-for ax, (rule, bef, tod, bt, tt_) in zip(axs, (
-        ("lenient: draft centre inside the defect", [0.18, 0.52], [0.55, 0.567], ["0.15–0.18", "0.45–0.52"], ["0.55", "0.57"]),
-        ("medium: box overlap IoU ≥ 0.3", [0.11, 0.29], [0.367, 0.422], ["0.10–0.11", "0.17–0.29"], ["0.37", "0.42"]),
-        ("strict: box overlap IoU ≥ 0.5 (main metric)", [0.07, 0.20], [0.283, 0.283], ["0.07", "0.08–0.20"], ["0.28", "0.28"]))):
-    x = np.arange(2)
-    ax.bar(x - 0.19, bef, 0.36, color=GREY, label="28 Oct — own labels incl. mold\n(24 images · 254 defects · 10.6 / image)")
-    ax.bar(x + 0.19, tod, 0.36, color=B3, label="today — Hydro standard, no mold\n(blind gold E3 · 60 defects · 3 / image)")
-    for i in range(2):
-        ax.text(i - 0.19, bef[i] + 0.015, bt[i], ha="center", fontsize=9)
-        ax.text(i + 0.19, tod[i] + 0.015, tt_[i], ha="center", fontsize=9, fontweight="bold")
-    ax.set_xticks(x, ["GPT (zero-shot)", "RF-DETR (trained)"])
-    ax.set_title(rule, fontsize=10, loc="left")
-axs[0].set_ylim(0, 0.8)
+# Andy (phiên 21): both panels on box overlap only (IoU 0.3 / 0.5), line chart before → today; range = band, line = upper end
+fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.3), sharey=True)
+for ax, (rule, rows) in zip(axs, (
+        ("box overlap IoU ≥ 0.3", (("GPT (zero-shot)", (0.098, 0.110), 0.367, B1), ("RF-DETR (trained)", (0.165, 0.287), 0.422, B2))),
+        ("box overlap IoU ≥ 0.5 (main metric)", (("GPT (zero-shot)", (0.07, 0.07), 0.283, B1), ("RF-DETR (trained)", (0.079, 0.197), 0.283, B2))))):
+    for k, (name, (lo, hi), tod, c) in enumerate(rows):
+        ax.plot([0, 1], [hi, tod], "-o", color=c, lw=2, label=name)
+        if hi > lo:
+            ax.vlines(0, lo, hi, color=c, lw=6, alpha=0.35)
+        bt = f"{lo:.2f}" if hi == lo else f"{lo:.2f}–{hi:.2f}"
+        ax.text(-0.06, (lo + hi) / 2, bt, ha="right", va="center", fontsize=9, color=c)
+        dy = 0.015 * (1 if k == 0 else -1) if rows[0][2] == rows[1][2] else 0  # equal end points: GPT above, RF-DETR below
+        ax.text(1.06, tod + dy, f"{tod:.2f}", ha="left", va="center", fontsize=9.5, fontweight="bold", color=c)
+    ax.set_xticks([0, 1], ["28 Oct\nown labels incl. mold\n24 images · 254 defects", "today\nHydro standard, no mold\nblind gold E3 · 60 defects"],
+                  fontsize=8.5)
+    ax.set_xlim(-0.45, 1.35)
+    ax.set_title(rule, fontsize=10.5, loc="left")
+axs[0].set_ylim(0, 0.5)
 axs[0].set_ylabel("share of defects found (recall)")
-axs[0].legend(frameon=False, fontsize=8, loc="upper left")
-fig.suptitle("Defects found by GPT and RF-DETR: before vs today, under three scoring rules", x=0.01, ha="left", fontsize=12, fontweight="bold")
+axs[0].legend(frameon=False, fontsize=8.5, loc="upper left")
+fig.suptitle("Defects found by GPT and RF-DETR: before vs today, box-overlap rules only", x=0.01, ha="left", fontsize=12, fontweight="bold")
 fig.text(0.01, 0.005, "different answer keys → read as a trend · ranges = several prompts / models of that time · drafts per image: GPT ≈ 2 → 3.7 · "
          "RF-DETR 10 → 6.0", fontsize=8.5, color=INK2)
 save(fig, "f00_before_today.png")
@@ -204,12 +208,13 @@ axs[0].set_ylim(0, 0.7)
 axs[0].set_ylabel("recall (IoU 0.3), mean of 3 seeds")
 axs[0].set_title("RF-DETR learns from ~20 LineVue images per fold;\nHydro start beats COCO in every seed (pilot, 5-fold)", fontsize=10, loc="left")
 srcs = ["RF-DETR\nHydro 1", "GPT v2.3", "GPT + RF-DETR\n(merged)"]
-rc, r5, p3 = [0.567, 0.550, 0.722], [0.283, 0.283, 0.378], [0.226, 0.328, 0.237]
+# EXP-027 ket_qua.json nhanh.*: r03 · r05 · p (mean of 3 seeds) — Andy (phiên 21): box-overlap rules only, no centre-hit
+r3, r5, p3 = [0.422, 0.367, 0.517], [0.283, 0.283, 0.378], [0.226, 0.328, 0.237]
 x = np.arange(3)
-axs[1].bar(x - 0.27, rc, 0.26, color=B3, label="recall, centre-hit")
+axs[1].bar(x - 0.27, r3, 0.26, color=B3, label="recall, IoU 0.3")
 axs[1].bar(x, r5, 0.26, color=B1, label="recall, IoU 0.5 (main)")
 axs[1].bar(x + 0.27, p3, 0.26, color=B2, label="precision, IoU 0.3")
-for xs, vs in ((x - 0.27, rc), (x, r5), (x + 0.27, p3)):
+for xs, vs in ((x - 0.27, r3), (x, r5), (x + 0.27, p3)):
     for a, b in zip(xs, vs):
         axs[1].text(a, b + 0.01, f"{b:.2f}", ha="center", fontsize=8)
 axs[1].set_xticks(x, srcs)

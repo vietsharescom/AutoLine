@@ -1,331 +1,200 @@
-Đánh giá ALN-167 / EXP-029 (Gán lớp tự động)
+ALN-EXP-033 theo mô tả:
 
-Đây là thử nghiệm đúng lúc nhất trong toàn bộ roadmap hiện tại.
+"Chấm lại dự đoán đã lưu của EXP-027 (gold E3) bằng thước FID-000 v0.8 + leave-one-video-out (đóng CA-029)"
 
-Lý do:
+thực chất không phải là một EXP mới về model. Nó là một re-evaluation experiment.
 
-Khâu A (tìm vùng) đã đi khá xa:
+Vì sao phải chấm lại?
 
-GPT
-RF-DETR COCO
-Hydro1
-Hydro7
-U2
+Có 4 lý do rất mạnh.
 
-đều đã được đo.
+1. Thước đo đã đổi
 
-Khâu B (gán lớp) hiện là điểm yếu nhất:
+Đây là lý do quan trọng nhất.
+
+Các kết quả EXP-027 được tạo ra khi:
 
 Plain Text
-GPT M1 = 0.579
-M2 = 0.252 (FAIL)
+FID-000
+chưa ở v0.8
+
+Trong AutoLine, từ đó tới nay đã thay đổi:
+
+split unit
+group recall
+bootstrap
+lớp < 30 groups → inconclusive
+coverage
+leak rules
+
+Nếu giữ nguyên số cũ:
+
+Plain Text
+EXP-027 = 0.72
+EXP-032 = 0.68
+
+thì:
+
+đang so hai kết quả đo bằng hai cây thước khác nhau.
+
+Về mặt khoa học điều này không hợp lệ.
+
+2. Leave-One-Video-Out (LOVO) mạnh hơn split cũ
+
+Kết quả cũ thường bị ảnh hưởng bởi:
+
+Plain Text
+video overlap
+frame overlap
+same-event overlap
+
+Hiện AutoLine đã chứng minh:
+
+Plain Text
+Random split
+→ leak cực lớn
  
-LineVue:
-crushed = 0 / 33
+Shared-frame cluster
+→ khác hoàn toàn
 
-Nói cách khác:
-
-AutoLine hiện biết tìm vết tốt hơn trước nhiều, nhưng vẫn chưa biết gán lớp đáng tin cậy.
-
-Điểm mạnh của EXP-029
-1. Đo đúng bài toán
-
-Claude đã tách:
+Do đó:
 
 Plain Text
-Detect
+LOVO
 
-ra khỏi:
+đang trả lời câu hỏi mới:
 
-Plain Text
-Classify
+Nếu gặp một video chưa từng thấy thì model còn đúng không?
 
-Điều này rất đúng.
+Đây gần với thực tế vận hành hơn.
 
-Hiện:
+3. Đóng CA-029
 
-Plain Text
-EXP-027
-
-đã trả lời:
+Tôi đoán CA-029 là một corrective action kiểu:
 
 Plain Text
-Good enough cho Detect?
+"Kết quả EXP-027 được đo bằng giao thức cũ."
 
-Bây giờ mới tới:
-
-Plain Text
-Good enough cho Class?
-
-2. Có nhiều nguồn để so
-
-K1
+Nếu không chấm lại:
 
 Plain Text
-GPT M1
+CA-029
 
-K2
+không bao giờ đóng được.
 
-Plain Text
-DINOv2-kNN
+4. Tái sử dụng prediction cũ rẻ hơn train lại
 
-K3
-
-Plain Text
-RF-DETR class head
-
-R7k
+Điểm hay của EXP-033 là:
 
 Plain Text
-Hydro7 fine-tune
+Không train lại.
 
-Đây là thiết kế hợp lý.
-
-3. Đã bỏ M2
-
-Tôi hoàn toàn đồng ý.
-
-EXP-017 đã chứng minh:
+Chỉ:
 
 Plain Text
-M2 = 0.252
+Prediction cũ
+↓
+Chấm bằng luật mới
 
-FAIL rõ ràng.
-
-Không nên tiếp tục đầu tư.
-
-Chỗ tôi phản biện
-P0-1: Gold E3 không đủ để quyết theo lớp
-
-Đây là vấn đề lớn nhất.
-
-Gold E3:
+Nên chi phí:
 
 Plain Text
-crushed 26
-long scratch 24
-deposit 7
-welded 3
+CPU
 
-Mà EXP-029 định dùng:
+thay vì:
 
 Plain Text
-P lớp
-R lớp
-F1 lớp
+GPU
+ 
+EXP-033 thực sự đang trả lời câu gì?
 
-để đưa ra:
+Không phải:
 
 Plain Text
-L2
+Model tốt hơn chưa?
 
-Tôi không đồng ý.
+mà là:
+
+Plain Text
+Nếu dùng thước AutoLine hiện nay
+thì EXP-027 thật sự tốt đến đâu?
+
+Đó là audit.
+
+Điều EXP-033 có thể làm thay đổi
 
 Ví dụ:
 
+Kết quả cũ
 Plain Text
-welded = 3 vết
+Recall = 0.72
+Chấm lại theo:
+Plain Text
+FID-000 v0.8
+LOVO
+
+có thể thành:
+
+Plain Text
+Recall = 0.58
+
+Lúc đó kết luận thay đổi:
+
+Plain Text
+Model không mạnh như tưởng.
+
+Ngược lại:
+
+Plain Text
+0.72
+↓
+0.70
 
 thì:
 
 Plain Text
-1 vết sai
+EXP-027 rất vững.
+Bổ sung tôi sẽ ghi vào README EXP-033
 
-đổi kết quả rất mạnh.
-
-Khuyến nghị
-
-Giữ:
+Tôi sẽ ghi rõ:
 
 Plain Text
-Gold E3
-
-để:
-
-Plain Text
-đánh giá tổng thể
-
-Nhưng:
-
-Plain Text
-L2 theo lớp
-
-chỉ nên dùng:
-
-Plain Text
-Hydro + Gold E3
+Purpose:
+Re-evaluate historical predictions.
+ 
+No retraining.
+No new inference.
+ 
+Only:
+new metric
++
+new split policy
++
+new uncertainty calculation.
  
 
-không dùng Gold E3 một mình.
-
-Ưu tiên: P0
-
-P0-2: DINOv2-kNN đáng giá hơn RF 4 lớp
-
-Hiện roadmap đang có:
+vì rất nhiều người đọc sẽ nhầm:
 
 Plain Text
-K3
-RF head
- 
-K2
-DINOv2-kNN
+EXP-033 = train lại model
 
-Tôi nghĩ thực tế nên ngược lại.
-
-Lý do:
-
-RF 4 lớp đang học từ 23 ảnh pilot.
-DINOv2 đã từng đạt:
-Plain Text
-top-1 ≈ 0.70
-
-trên Hydro.
-
-Tôi sẽ xem K2 là ứng viên mạnh nhất sau GPT.
-
-Ưu tiên: P1
-
-P0-3: Ngưỡng L2 = 0.60 còn yếu
-
-Hiện đề xuất:
+trong khi thực ra:
 
 Plain Text
-P selective lower CI ≥ 0.60
-coverage ≥ 0.50
-
-Tôi thấy:
-
-Plain Text
-0.60
-
-còn thấp nếu mục tiêu là:
-
-Plain Text
-máy tự điền sẵn lớp.
-
-Tôi sẽ tạm thời:
-
-Plain Text
-0.70
-
-cho lớp đông.
-
-Chỗ tôi thích nhất
-Đánh giá theo lớp
-
-Rất đúng.
-
-Hiện dữ liệu đã chỉ ra:
-
-Plain Text
-long scratch
-
-và
-
-Plain Text
-crushed
-
-khó hơn nhiều:
-
-Plain Text
-deposit
-
-hay
-
-Plain Text
-welded
-
-Nếu dùng:
-
-Plain Text
-macro duy nhất
-
-sẽ che mất chuyện này.
-
-Coverage
-
-Cực kỳ nên giữ.
-
-Ví dụ:
-
-Plain Text
-P = 0.90
-Coverage = 0.10
-
-vô dụng.
-
-Điều tôi sẽ thêm
-Baseline đơn giản
-
-Thêm:
-
-Plain Text
-Most Frequent Class
-
-và
-
-Plain Text
-Top-2 class prior
-
-để biết:
-
-Plain Text
-0.60
-
-thực sự tốt tới đâu.
-
-Kỳ vọng thực tế
-
-Tôi dự đoán:
-
-GPT M1
-
-vẫn thắng chung.
-
-DINOv2-kNN
-
-có thể bất ngờ tốt ở:
-
-Plain Text
-crushed
-long scratch
-RF 4 lớp
-
-khả năng thấp nhất.
-
-23 ảnh quá ít.
-
+EXP-033 = audit kết quả cũ.
 Kết luận
 
-Nếu hỏi:
+EXP-033 cần thực hiện vì AutoLine đã thay đổi hệ đo lường (FID-000 v0.8) và cách đánh giá độc lập (leave-one-video-out).
 
-Có nên chạy ALN-167 / EXP-029 không?
-
-✅ Có.
-
-Đây là thử nghiệm quan trọng nhất còn lại sau EXP-027.
-
-Nhưng tôi sẽ sửa trước khi chạy:
-
-P0
-Không dùng Gold E3 một mình để quyết L2 theo lớp.
-welded/deposit phải ghi rõ "insufficient evidence".
-P1
-Nâng vai trò DINOv2-kNN.
-Tăng chuẩn L2 từ 0.60 lên khoảng 0.70 cho lớp có đủ mẫu.
-P2
-Thêm baseline đơn giản (most frequent class).
-
-Nếu phải dự đoán hiện nay:
+Không làm EXP-033 sẽ dẫn tới:
 
 Plain Text
-GPT M1
-≥ DINOv2-kNN
-> Hydro7 head
-> RF 4 lớp
+Kết quả cũ
+↓
+đo bằng thước cũ
  
+Kết quả mới
+↓
+đo bằng thước mới
 
-nhưng chính EXP-029 mới là thứ trả lời câu hỏi còn thiếu lớn nhất của AutoLine:
-
-"Box đã có rồi, ai gán lớp tốt nhất để người chỉ cần xác nhận?"
+và mọi so sánh sau đó đều thiếu giá trị khoa học. Vì vậy tôi xem EXP-033 là một measurement reconciliation / benchmark audit, không phải một thí nghiệm model mới.

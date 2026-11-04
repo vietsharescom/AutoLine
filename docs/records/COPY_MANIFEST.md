@@ -95,6 +95,8 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261103_andy_aln_qd118_duyet_exp027.md | chat phiên ALN 2026-11-03 (phiên 19, #960) — QĐ 118 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md | chat phiên ALN 2026-11-04 (phiên 19) — QĐ 119 "duyệt 0-B + 0-F" (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd128_bao_cao_james_lay_du_lieu_lvl.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 128 "cho phép lấy dataset hay các ổ đĩa" (báo cáo James, ngoại lệ QĐ 92) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd129_duyet_exp033_v03.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 129 "aprrove." (README ALN-EXP-033 v0.3 + FID-000 v0.9 bat_dinh) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd130_dong_ca029_ke_hoach_d2_d3.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 130 "ok" (đóng CA-029 · ALN-173 / ALN-174) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd127_tien_gpt_lo_q4.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 127 "ok a" ~0,78 USD GPT lô Q4 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd126_lo_quyet_dinh_kho_chua_xem.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 126 "c" lô quyết định EXP-032 = 30 ảnh kho chưa xem (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd125_khoa_cau_hinh_exp032.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 125 "ok" khoá cấu hình bước 4 EXP-032 (viết tại dự án, không chép) | — | — |

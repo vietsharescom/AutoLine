@@ -1,0 +1,19 @@
+{
+ "Hydro, expert boxes (236 defects)": {
+  "same_right": 143,
+  "changes": 30,
+  "same_wrong": 63,
+  "n": 236
+ },
+ "LineVue pilot, all (82 boxes)": {
+  "same_right": 42,
+  "same_wrong": 29,
+  "changes": 11,
+  "n": 82
+ },
+ "LineVue pilot, crushed (33 boxes)": {
+  "same_wrong": 25,
+  "changes": 8,
+  "n": 33
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "exp": "ALN-EXP-033",
+ "readme": "v0.3 APPROVED (QĐ 129)",
+ "at": "2026-11-04T18:44:28Z",
+ "lenh": "python.exe experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/lovo.py",
+ "commit_head": "235c7b96b0fbb5168e58f08e1dd9553426c908a3",
+ "score_py_chua_commit": true,
+ "fid000_version": "v0.9",
+ "python": "3.11.9",
+ "os": "Windows-10-10.0.26200-SP0",
+ "sha256": {
+  "gold": "86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d",
+  "danh_sach": "8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784",
+  "diem_lam_viec": "4d2b95cde637a68ef53f890d94b3b89201005b40e459d6582a0d2ef875a2c98c",
+  "gpt_jsonl": "ef3368322e57e4c0e14daee785ac288f224693625855dde88a4d154279c620a5",
+  "score_py": "9fccd3b5b60202898370819955468783f1b9e3daf64fae426131b1a84bfba61d",
+  "s0_py": "46eb96377f8462800523b031ab04785c83c2f1101e4a44cf166c5c5ef60eabb2",
+  "lovo_py": "a141327c212639dc8e9996e9c9c04d369f8faedaeca2fd6e15dae2b3c3790879",
+  "preds/p23_hydro1_s0.json": "27f1ded5befcb910148cb86b418504838b0b5e824a0c6a523babf1ff8cd1e475",
+  "preds/p23_hydro1_s1.json": "d7378cbacc5a9d2c696c3e16464accd5e4f8abdc5f992eb34bf8248ac155a199",
+  "preds/p23_hydro1_s2.json": "da89240e35094a4adaaeb8ac28b1b7ec2ce94ecdcd8d2b3d4d7e3ef7abf44e93",
+  "preds/p23_hydro7_s0.json": "625ea195a85f7bea9e83c1042900e7b36fcad8af55abcbf5ded27b608cdcf0c0",
+  "preds/p23_hydro7_s1.json": "63a08f4fd547dd4b5e39e3f66992eed716e6838ac95d08c6fdea30a1e3d6a4c8",
+  "preds/p23_hydro7_s2.json": "701e743ae6649787ccca82dcfc263a6bbb775c1830a2814389246fbe5034d92a",
+  "preds/p23_coco_s0.json": "3f8a8058e6361d4998a73c0756a9d37f5ec1c1710c9aebe42d3e7fc8b92cc9f7",
+  "preds/p23_coco_s1.json": "a88500171e788c441a3bfd2d0373076674680dad87c51c14b8db1e9f482f834e",
+  "preds/p23_coco_s2.json": "5f479ab3b7a44d4a2390ad62d37aa92ed3246b83190fb829cd03e11e5ea86214"
+ },
+ "so_ban_ghi": {
+  "anh": 20,
+  "box_gold": 60,
+  "bat_dinh": 20,
+  "dong_gpt_jsonl": 20,
+  "tep_preds_rf": 9,
+  "nguon_x_seed": 13
+ },
+ "dau_ra": [
+  "runs/ALN-EXP-033/lovo.json",
+  "experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/lovo.json"
+ ]
+}
