@@ -1369,12 +1369,11 @@ items:
   loai: Task
   cha: ALN-008
   ten: 'Pipeline v0 tối thiểu cho E3: nháp (box E1 + lớp gợi ý M1) → đẩy CVAT (source=draft) → người sửa / xoá / thêm / đổi lớp → lấy kết quả → đếm thao tác (giữ / xoá / sửa hình / đổi lớp / human_added / uncertain) + ghi giờ người, chờ API, USD'
-  uu_tien: 2
-  trang_thai: Waiting Andy
-  nguoi: Claude
-  blocked_by:
-  - ALN-132
-  - ALN-135
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: 'Claude code (phần A, QĐ 131) · Andy lô thử ~10 ảnh'
+  tai_lieu: 'docs/features/ALN-FID-009_20261104_STAGE1_CVAT_NHAP_TU_DONG.md v0.2 (phần A APPROVED) · src/autoline/stage1.py · tests/test_stage1.py'
+  ghi_chu: 'QĐ 131 (phiên 21): FID-009 v0.2 APPROVED phần A + bắt chọn lý do xoá. Xong phần A: stage1.py + 20 test · scripts/stage1_lo.py · lô thử L01 (task 54) → nghiệm thu ALN-RPT-020 v1.0: 6 / 7 ĐẠT, T1 một phần (không box xoay / mask). Còn: test đọc CSV sự kiện · lý do duplicate (Andy) · phần B chờ EXP-029 / 030 + gold đợt 2.'
   dod: '1 lô giả chạy thông (đẩy → sửa → lấy → bảng 6 loại thao tác + giờ) + test'
   tai_lieu: 'Andy_Note/ke_hoach_E1_E3.md §1.3 · ALN-NEXT-EXECUTION-001 §6 · CONS-028 F25'
   ghi_chu: 'PHIÊN 14 (Andy #695). Dùng lại scripts/cvat_t11.py (tạo task, lấy kết quả) + t11_m1.py (GPT gọi lớp); phải thêm: đẩy annotation nháp, so nháp ↔ bản sửa, công cụ ghi giờ (D7 — hiện cvat_t8 / cvat_t11 không ghi giờ). KHÔNG làm retrain / auto-accept / active learning. Chỉ làm khi E1 không chạm ngưỡng dừng (D6) · QĐ 91: nháp có lớp gợi ý M1 (D8); đếm RIÊNG 6 loại: giữ box + lớp · sửa hình · xoá · đổi lớp · thêm (human_added) · đánh dấu bất định (uncertain); khoá pipeline v0 tối thiểu trước E3 · **QĐ 93 X8:** người duyệt CẢ box + mask / OBB; lưu `box_approved` / `mask_approved`; đếm giờ + thao tác riêng phần mask; mask chưa duyệt không làm nhãn train / eval · RPT-014 D2: danh sách 7 lớp Hydro thứ tự cố định cho người chọn (không module gọi tên — LVL-EXP-052) · gom nhãn theo lỗi vật lý (LVL-EXP-035) · thêm mask SAM 3 (X8).'
@@ -1700,23 +1699,58 @@ items:
 - key: ALN-173
   loai: Task
   cha: ALN-008
-  ten: 'Đ2 (EXP-033 §5.8) — chốt quy ước vẽ vết dài (FID-014 P0) + đo trên Q4: % box "kéo sửa" rơi vào vết gold dài (cạnh dài / ngắn > 4) — trước EXP-029 / 030 và trước khi dùng R @ 0,5 làm cổng tiếp'
+  ten: 'Đ2 (EXP-033 §5.8) · EXP-034 — chốt quy ước vẽ vết dài (FID-014 P0) + đo trên Q4: % box "kéo sửa" rơi vào vết gold dài (cạnh dài / ngắn > 4) — trước EXP-029 / 030 và trước khi dùng R @ 0,5 làm cổng tiếp'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude soạn README / đo · Andy chốt quy ước + duyệt (QĐ 109)
   dod: 'README DRAFT → Andy APPROVE → đo trên Q4 → quy ước vào FID-014 → báo cáo + sổ cái'
-  tai_lieu: 'experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 3 · §5.8 Đ2 · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md · ALN-EXP-032 (Q4 R tâm 0,82 vs R @ 0,5 0,17)'
-  ghi_chu: 'QĐ 130 (Andy "ok", phiên 21). Chỉ kế hoạch — chưa chạy. Đo trên Q4, không đọc thêm gold E3. 0 USD, CPU.'
+  tai_lieu: 'experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md (v1.0 DONE) · experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 3 · §5.8 Đ2 · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md · ALN-EXP-032 (Q4 R tâm 0,82 vs R @ 0,5 0,17)'
+  ghi_chu: 'QĐ 130 → QĐ 132 README APPROVED → EXP-034 DONE v1.0: 82 % box kéo sửa (U2) nằm trên vết dài, nhưng R @ 0,5 vết ngắn cũng thấp (0,27) → quy ước vết dài không phải nguyên nhân chính duy nhất; C3 cắt đoạn loại; C2 độ phủ U2 R 0,17 → 0,50. QĐ 133: quy ước vẽ Q1–Q4 (theo nhãn Hydro, EXP-034 v1.1 §4.4) vào FID-014 v1.6 §3.14 APPROVED.'
+  kiem:
+  - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
+  - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-177
+  loai: Task
+  cha: ALN-003
+  ten: 'CA-032 — đổi tên tệp / thư mục ghi ngày UTC 20261105 → 20261104 (nguồn QĐ 134–138 · CONS-046 / 047 · RPT-021 · EXP-035 · SC-20261105-01…04 + figs) + sửa mọi đường dẫn + trường Date'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: Andy cho phép đổi tên · Claude git mv + sửa link
+  dod: 'git mv + check_docs 0 vi phạm + CA-032 đóng'
+  ghi_chu: 'Phiên 21. Đổi tên tệp phải hỏi Andy (CLAUDE.md).'
+- key: ALN-176
+  loai: Task
+  cha: ALN-007
+  ten: 'Xem lại 139 box crushed LineVue theo FID-014 §3.14 Q5 (QĐ 138): pilot 33 · E2 21 · Q4 26 · L01 33 · gold E3 26 — đổi long scratch / giữ crushed nếu dập thật; nhãn mới sha mới, gold E3 bản mới'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Andy xem trên CVAT (~15–20 phút) · Claude dựng task + khoá nhãn mới
+  dod: 'task CVAT chỉ box crushed → Andy xem → khoá nhãn mới (giữ bản cũ) → data_sources + bảng dữ liệu → báo cáo + sổ cái'
+  tai_lieu: 'docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md §3.14 Q5'
+  ghi_chu: 'QĐ 138 + Andy: cải tiến sau, dự án tiếp tục. Không đổi hàng loạt (vài mẫu có thể là crushed thật — RPT-021).'
+- key: ALN-175
+  loai: Task
+  cha: ALN-008
+  ten: 'Đo tác động quy ước vẽ QĐ 133 lên P / R: Andy vẽ lại ~10 ảnh Q4 theo Q1–Q4 (CVAT, ~10–15 phút) → chấm CÙNG dự đoán đã lưu EXP-032 trên nhãn cũ vs mới → P @ 0,5 · R @ 0,5 · C2 (giả thuyết Andy: ảnh hưởng nhiều lên precision)'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude soạn README + chấm · Andy vẽ lại + duyệt (QĐ 109)
+  dod: 'README DRAFT → Andy APPROVE → Andy vẽ → chấm → báo cáo + sổ cái'
+  tai_lieu: 'docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md §3.14 · experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md §4.4'
+  ghi_chu: 'QĐ 133 (phiên 21). Chỉ kế hoạch — Andy: kế hoạch phát sinh để sau, tiếp tục theo plan. 0 USD (dự đoán đã lưu). Nhãn Q4 cũ giữ nguyên; bộ mới ghi quy_uoc_ve QD133.'
 - key: ALN-174
   loai: Task
   cha: ALN-008
-  ten: 'Đ3 (EXP-033 §5.8) — thử luật gộp theo kiểu lỗi thay "nhận mọi box GPT": (a) box GPT trên vùng Hydro 1 không thấy phải qua GPT lặp ≥ 2/3 · (b) gộp box vụn Hydro 1 trong / chồng box GPT · (c) lọc box ngoài mask dải cáp — trên Q4, E3 chỉ chấm cuối'
+  ten: 'Đ3 (EXP-033 §5.8) · EXP-035 — thử luật gộp theo kiểu lỗi thay "nhận mọi box GPT": (a) box GPT trên vùng Hydro 1 không thấy phải qua GPT lặp ≥ 2/3 · (b) gộp box vụn Hydro 1 trong / chồng box GPT · (c) lọc box ngoài mask dải cáp — trên Q4, E3 chỉ chấm cuối'
   uu_tien: 2
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude soạn README + chạy · Andy duyệt (QĐ 109)
   dod: 'README DRAFT → Andy APPROVE → chạy trên Q4 (dự đoán / lượt GPT đã lưu) → báo cáo + sổ cái'
-  tai_lieu: 'experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 1, 2, 5 · §5.8 Đ3 · ALN-RPT-019 §6 · ALN-EXP-032 cấu hình khoá'
-  ghi_chu: 'QĐ 130 (Andy "ok", phiên 21). Chỉ kế hoạch — chưa chạy. ~0 USD. Làm sau ALN-173.'
+  tai_lieu: 'experiments/ALN-EXP-035_20261105_LUAT_GOP_THEO_KIEU_LOI/README.md (v1.0 DONE) · experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md §5.7 ý 1, 2, 5 · §5.8 Đ3 · ALN-RPT-019 §6 · ALN-EXP-032 cấu hình khoá'
+  ghi_chu: 'QĐ 130 (Andy "ok", phiên 21) → QĐ 134 README APPROVED → EXP-035 DONE v1.0: chọn pilot Khoá + (d) −15 % cần xoá, xác nhận Q4 −9 % → KHÔNG ĐẠT → giữ cấu hình khoá QĐ 125.'
+  kiem:
+  - "has:experiments/ALN-EXP-035_20261105_LUAT_GOP_THEO_KIEU_LOI/README.md|Status: DONE"
+  - file:experiments/ALN-EXP-035_20261105_LUAT_GOP_THEO_KIEU_LOI/xac_nhan.json
 - key: ALN-170
   loai: Task
   cha: ALN-008
@@ -1765,7 +1799,7 @@ items:
   cha: ALN-003
   ten: 'EXP-029 — gọi tên lớp (khâu B) trên gold E3: RF-DETR 4 lớp (model EXP-027) · GPT M1 (prompt T11) · DINOv2-kNN (82 vết pilot trừ P17 / P19) → độ đúng theo lớp + macro'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: In Progress
   nguoi: Claude soạn + chạy · Andy duyệt (QĐ 109)
   dod: 'README DRAFT → Andy APPROVE + §7 → chạy → báo cáo + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/README.md · ALN-EXP-017 · runs/ALN-044/m1/ket_qua.json'

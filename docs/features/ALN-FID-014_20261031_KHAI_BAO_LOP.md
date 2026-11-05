@@ -1,5 +1,5 @@
 # ALN-FID-014 — Khai báo lớp: class card + prompt + anchor + gọi tên theo thuộc tính (ô James J01 "Define class — Type, anchors, prompts")
-ID: ALN-FID-014 | Version: v1.4 | Status: DONE | Date: 2026-11-01
+ID: ALN-FID-014 | Version: v1.6 | Status: DONE | Date: 2026-11-04
 Truy vết: SRS-CS-001, SRS-CS-004, SRS-S1-005, SRS-DATA-001 | Bước pipeline: 2 · J01
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `configs/class_cards/hydro7_tu_dien.yaml` · `configs/prompts/vlm_tim_vung.yaml` · `configs/prompts/vlm_thuoc_tinh.yaml` · `configs/prompts/vlm_chon_lop.yaml` · `configs/prompts/vlm_thuoc_tinh.schema.json` · `configs/prompts/vlm_chon_lop.schema.json` · `src/autoline/declare.py` · `src/autoline/g5.py` · `tests/test_declare.py` · `tests/test_g5.py`
 Dự án: AutoLine (project_id: autoline) · Backlog: **ALN-055** (FID) · **ALN-056** (code + 3 chỗ vướng) · **ALN-119** (README N1 — dùng FID này) · Căn cứ: slide 1 ô J01 · **[ALN-CONS-028 v1.2 APPROVED](../records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59) F05, F07–F14, F29** · nháp nội dung [ALN-CONS-026](../records/consultations/ALN-CONS-026_20261031_CONSULTATION_REPORT_GPT_ZEROSHOT_TEN_NHAT_QUAN.md) §4.18.5–§4.18.6 · QĐ 19 · QĐ 8 · QĐ 27 (4) · QĐ 29 · QĐ 57 · FID-007 v1.2 · FID-013 v1.1 LG-1, LG-6
@@ -142,6 +142,16 @@ lop: {ai_class, ai_alternative_classes: [..], ai_confidence, ky_thuat: "K1|K2|K3
 
 **Tiêu chí (thêm vào §4):** T-B1 bảng lớp đủ 6 trường cho 7 lớp (ví dụ LineVue cho lớp có) · T-B2 không trường nào lấy từ gold E3 · T-B3 schema (c) có validator + test · T-B4 ngân hàng mẫu bỏ ảnh cụm gold (canary) · T-B5 Andy duyệt nội dung bảng.
 
+### 3.14 Quy ước vẽ box LineVue — **APPROVED, QĐ 133** (v1.6)
+Nguồn: [QĐ 133](../records/source/20261104_andy_aln_qd133_quy_uoc_ve_box.md). Căn cứ: nhãn chuyên gia Hydro 3.864 box (bài báo không có luật chữ) đo ở [ALN-EXP-034](../../experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md) v1.1 §4.4. Áp từ **lô nhãn mới** (Stage 1 lô sau L01); không vẽ lại E3 · Q4 · pilot · E2 · L01.
+| # | Luật | Vì sao (số đo) |
+|---|---|---|
+| Q1 | Long scratch / crushed kéo dài: **1 box cho 1 vùng vết liền mạch**; đoạn cách nhau **≤ 1 bề rộng sợi** → gộp 1 box; xa hơn → box riêng | Hydro long scratch chỉ 2 % (khung, vết) có > 1 box; ảnh: 1 box trùm nhiều đoạn xước rời |
+| Q2 | **Chỉ xoay box khi vết xiên rõ** so với sợi (box thẳng sẽ chứa > ~2 lần diện tích vết); còn lại box thẳng | Hydro: 94 % long scratch lệch ≤ 5° (trung vị 1,4°); Andy cũ xoay 22–48 % box |
+| Q3 | **Không 2 box cho 1 vết cùng lớp** (không lồng, không box xiên dưới box vuông); 2 lớp trên 1 vết → 2 box, mỗi box 1 lớp | Hydro: 62 / 71 cặp lồng nhau là cùng vết **khác lớp** |
+| Q4 | Broken / welded nhiều phần rời → mỗi phần 1 box | Hydro broken 6 % · nhiều box / vết theo phần |
+| Q5 | **crushed trên LineVue (QĐ 138):** chỉ gán crushed khi sợi **bị dập, ép dẹp / lõm** rõ (định nghĩa Hydro S1); **lỗ nhỏ / vết xước** → **long scratch**. Cáp LineVue sợi bản rộng → crushed thật rất hiếm | GPT M1 gọi 25 / 33 crushed pilot là long scratch; 1 ngưỡng tỉ lệ cạnh chỉ tách 65–71 % (CONS-046) |
+Bộ nhãn mới ghi `quy_uoc_ve: QD133` (data_sources.yaml). Số chẩn đoán C2 (độ phủ vết dài) báo cạnh R @ 0,5 để so được cũ – mới. Tác động lên precision (Andy: "sẽ ảnh hưởng nhiều") = giả thuyết, đo riêng.
 ### 3.11 Đầu ra
 `declare.load_project()` → `{taxonomy, tu_dien, prompts{tim_vung, m1, m1b, m2}, schemas, anchor_set | None, versions}`. `g5.decide(outputs_3_luot, tu_dien, mode)` → bản ghi `goi_ten.jsonl` (trường: CONS-026 §4.18.6 (d) + `attributes` 12 trường + `size_source: vlm_coarse` + `variant` M1 / M1b / M2 / M3a / M3b).
 
@@ -253,6 +263,7 @@ Trả lời **theo bảng**: mỗi ý một dòng — `mục` · ĐỒNG Ý / S�
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.6 **DONE (§3.14)** | 2026-11-04 | **QĐ 133** (luật vẽ, không có code → DONE khi duyệt) (Andy "đồng ý đây sẽ ảnh hưởng nhiều lên precision"): §3.14 quy ước vẽ box Q1–Q4 theo nhãn chuyên gia Hydro (EXP-034 v1.1 §4.4). §3.13 (v1.5) vẫn DRAFT. Nội dung v1.4 DONE không đổi |
 | v1.5 DRAFT (§3.13) | 2026-11-04 | **Đề xuất — chờ Andy duyệt** (QĐ 119 · CONS-044 D12 · gộp ALN-129): bảng định nghĩa lớp 6 trường (định nghĩa từ FID-007, không từ AI) · cặp dễ nhầm crushed ↔ long scratch · bent ↔ spaced · crushed ↔ broken · nhóm hiển thị · schema lớp điền sẵn + confidence theo kỹ thuật · ngân hàng mẫu K2. v1.4 vẫn hiệu lực |
 | v0.1 · tư vấn | 2026-10-31 | Andy: chủ đề phức tạp → gửi tư vấn [ALN-CONS-023](../records/consultations/ALN-CONS-023_20261031_CONSULTATION_REQUEST_KHAI_BAO_LOP_ZEROSHOT.md). Chưa duyệt FID-014 tới khi có tổng hợp tư vấn |
 | v0.1 | 2026-10-31 | Bản đầu (hàng đợi #272): class card từ nguồn có sẵn · prompt tìm vùng trung tính khoá sha · đầu vào khách chỉ lưu hồ sơ · anchor là biến thể theo fold · 3 chỗ vướng ALN-056 · T1–T9 · 5 câu hỏi |

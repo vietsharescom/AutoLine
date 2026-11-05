@@ -96,6 +96,15 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md | chat phiên ALN 2026-11-04 (phiên 19) — QĐ 119 "duyệt 0-B + 0-F" (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd128_bao_cao_james_lay_du_lieu_lvl.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 128 "cho phép lấy dataset hay các ổ đĩa" (báo cáo James, ngoại lệ QĐ 92) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd129_duyet_exp033_v03.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 129 "aprrove." (README ALN-EXP-033 v0.3 + FID-000 v0.9 bat_dinh) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd139_duyet_exp029_v07.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 139 duyệt EXP-029 v0.7 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd138_crushed_linevue_thanh_long_scratch.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 138 crushed LineVue → long scratch (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd137_exp029_train_lai_5_nhom.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 137 EXP-029 train lại K3 / R7k theo 5 nhóm lượt quay (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd136_luon_dien_san_lop.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 136 Stage 1 luôn điền sẵn lớp top-1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd135_exp029_bo_goi_lai_gpt.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 135 EXP-029 không gọi lại GPT M1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd134_exp035_q4_thuoc_exp029_030.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 134 (EXP-035 APPROVED · Q4 làm thước · nội dung EXP-029 / 030) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd133_quy_uoc_ve_box.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 133 quy ước vẽ box Q1–Q4 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd132_exp034_duplicate_l01_train.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 132 (EXP-034 APPROVED · duplicate · nhãn L01 train · xoá project 14) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd131_duyet_fid009_phan_a.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 131 duyệt FID-009 phần A + bắt chọn lý do xoá (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd130_dong_ca029_ke_hoach_d2_d3.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 130 "ok" (đóng CA-029 · ALN-173 / ALN-174) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd127_tien_gpt_lo_q4.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 127 "ok a" ~0,78 USD GPT lô Q4 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd126_lo_quyet_dinh_kho_chua_xem.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 126 "c" lô quyết định EXP-032 = 30 ảnh kho chưa xem (viết tại dự án, không chép) | — | — |

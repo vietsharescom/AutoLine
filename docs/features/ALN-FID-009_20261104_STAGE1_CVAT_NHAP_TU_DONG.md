@@ -1,10 +1,12 @@
 # ALN-FID-009 — Stage 1: đưa nháp tự động (box + lớp + mask) vào CVAT cho người kiểm · nhật ký công người · ảnh gold ẩn · chọn lô active learning · round-trip
-ID: ALN-FID-009 | Version: v0.1 | Status: DRAFT | Date: 2026-11-04
+ID: ALN-FID-009 | Version: v0.2 | Status: APPROVED | Date: 2026-11-04
 Truy vết: QĐ 119 (tự động gán nhãn cao nhất, người kiểm; thước đo công người / ảnh) · SRS-S1-004 · SRS-S1-005 · CONS-040 X8 · [ALN-CONS-044](../records/consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) v1.1 D6 / 0-F / D13.d · FID-000 v0.7 §3.15 N7 / N8 · FID-013 (gold) · CA-024 (CVAT mất góc xoay) | Bước pipeline: 9 (Stage 1)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/autoline/stage1.py` (mới) · `scripts/stage1_lo.py` (mới) · dùng lại `scripts/cvat_t11.py` (`doc_task`) · `autoline.classes` · `autoline.leak_guard`
 Dự án: AutoLine (project_id: autoline) · Backlog **ALN-133**
 
 <!-- Andy phiên 19: QĐ 119 "duyệt 0-B + 0-F" → "viết từng fid thử nghiệm theo trình tự ưu tiên" (thứ 5). DRAFT — code chỉ sau APPROVED. -->
+
+> **v0.2 — QĐ 131 ([nguồn](../records/source/20261104_andy_aln_qd131_duyet_fid009_phan_a.md)): APPROVED chỉ cho PHẦN A** (§7.2: §3.1 chọn lô ngẫu nhiên phân tầng · §3.2 cấu hình khoá **tạm** U2 + top 7 + lọc dải cáp, lớp để trống `nhap`, không mask · §3.3 đẩy CVAT không gold ẩn · §3.4–§3.8 · T1–T7). **Phần B vẫn DRAFT** (lớp / mask theo lớp · gold ẩn · active learning) — chờ EXP-029 / 030 + gold đợt 2. Câu 5 = **bắt chọn lý do xoá**: CVAT không ghi được thuộc tính của box đã xoá → người **không xoá box**, mà chọn `loai_bo` (1 / 6 lý do) trên box; script tính là xoá. Box bị xoá thẳng vẫn tính xoá, lý do `khong_ghi`, ghi vi phạm. Câu 2 · 3 · 4 · 6 chưa quyết. Code: `src/autoline/stage1.py` · `tests/test_stage1.py`. **CVAT tiếng Anh** (Andy phiên 21 "cvat tiếng anh"): nhãn `draft` (box máy chưa lớp) · 7 lớp · `uncertain`; thuộc tính `box_id` · `source` · `tier` · `reject_reason` = `none` | `shadow` · `texture` · `dirt` · `gap` · `dark_line` · `background` (bóng · kết cấu · bẩn · khe · đường tối · nền) · **`duplicate`** (trùng / thừa trên vết đã có box — QĐ 132, từ lô sau L01). Nghiệm thu phần A: [ALN-RPT-020](../records/reports/ALN-RPT-020_20261104_NGHIEM_THU_FID009_PHAN_A/README.md) (Andy "đạt đi tiếp"). Nhãn lô L01 → bộ `stage1_L01` (train, QĐ 132). **QĐ 136 (phần B):** máy **luôn điền sẵn lớp top-1** (không để `draft`), kèm tin cậy; tin cậy thấp → cờ "kiểm kỹ"; engine lớp chọn ở EXP-029.
 
 ## 1. Mục tiêu (1–2 câu)
 Một công cụ đưa **nháp máy đầy đủ** (box + lớp điền sẵn + mask + độ tin cậy + nguồn) vào CVAT để người **chỉ xác nhận / sửa**, và **ghi lại mọi thao tác + thời gian** để đo công người kiểm (thước mục tiêu QĐ 119) — đồng thời biến mỗi lần sửa thành dữ liệu học cho lô sau.
@@ -117,5 +119,6 @@ Bài học áp dụng: **CA-024** (rotation) · **CA-027 / QĐ 114** (cụm gold
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.2 **APPROVED (phần A)** | 2026-11-04 | **QĐ 131** — Andy chọn "Duyệt câu 1" + câu 5 "Có, bắt chọn": phần A làm ngay, phần B DRAFT; lý do xoá = thuộc tính `loai_bo` (không xoá box). Test viết trước `tests/test_stage1.py` (20 test: T1 khứ hồi + phá thử rotation · T2 · T3 · T4 · T6 · nhật ký · báo cáo N7 / N8) → `src/autoline/stage1.py` |
 | v0.1 + tờ trình | 2026-11-04 | Andy phiên 21 "viết trình kế hoạch các phần này" → thêm **§8 tờ trình duyệt**: bảng phụ thuộc (EXP-029 / 030 / 032 · gold ẩn chưa có nguồn) · đề xuất chia phần A (hạ tầng CVAT + đếm thao tác + round-trip, làm ngay) / phần B (cắm cấu hình lớp + mask sau EXP) · 6 câu quyết. FID-000 tham chiếu: v0.9 (N7 / N8 không đổi). §1–§6 chưa sửa |
 | v0.1 | 2026-11-04 | DRAFT (QĐ 119 · CONS-044 D6 / 0-F; Andy "viết từng fid thử nghiệm theo trình tự ưu tiên") |

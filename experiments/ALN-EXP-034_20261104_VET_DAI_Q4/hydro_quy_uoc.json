@@ -1,0 +1,46 @@
+{
+ "hydro": {
+  "bent strand": {
+   "box": 163,
+   "xoay_gt_5do": 0.0,
+   "ti_le_canh_trung_vi": 3.902960102960103,
+   "nhieu_box_1_vet_1_khung": 0.0
+  },
+  "broken strand": {
+   "box": 580,
+   "xoay_gt_5do": 0.0,
+   "ti_le_canh_trung_vi": 4.625405958493683,
+   "nhieu_box_1_vet_1_khung": 0.06284658040665435
+  },
+  "crushed": {
+   "box": 399,
+   "xoay_gt_5do": 0.0,
+   "ti_le_canh_trung_vi": 1.9345159151193634,
+   "nhieu_box_1_vet_1_khung": 0.0
+  },
+  "deposit": {
+   "box": 610,
+   "xoay_gt_5do": 0.01639344262295082,
+   "ti_le_canh_trung_vi": 1.9619797065253368,
+   "nhieu_box_1_vet_1_khung": 0.018363939899833055
+  },
+  "long scratch": {
+   "box": 515,
+   "xoay_gt_5do": 0.062135922330097085,
+   "ti_le_canh_trung_vi": 9.102374730144302,
+   "nhieu_box_1_vet_1_khung": 0.015779092702169626
+  },
+  "spaced strand": {
+   "box": 1309,
+   "xoay_gt_5do": 0.03361344537815126,
+   "ti_le_canh_trung_vi": 3.4572056705329395,
+   "nhieu_box_1_vet_1_khung": 0.02106084243369735
+  },
+  "welded strand": {
+   "box": 288,
+   "xoay_gt_5do": 0.0,
+   "ti_le_canh_trung_vi": 1.431156142572824,
+   "nhieu_box_1_vet_1_khung": 0.0
+  }
+ }
+}

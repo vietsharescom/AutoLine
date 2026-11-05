@@ -50,7 +50,11 @@ bo_nhan:
   - {id: q4_exp032, ten: 'Lô quyết định EXP-032 (Q4)', vai_tro: thuoc_quyet_dinh, viec: ALN-169, danh_sach: runs/ALN-EXP-032/lo_quyet_dinh.json, khoa_ds: anh,
      danh_sach_sha256: 6c8739bcea7a291244346a435118d629dc67de5e4d16bc7a2dd372bdeffe0b44,
      nhan: runs/ALN-135/cvat/q4_khoa_20261104.json, nhan_sha256: a5a13fa8b81c5793421baf7d7affa34a3ac917eeec8819f7d6b93aeee26cde1e,
-     ghi_chu: 'Andy vẽ mù CVAT task 52 (QĐ 126) — 30 ảnh kho chưa xem, cụm khung khác pilot / E2 / E3; KHÔNG train trước khi chấm bước 4 xong; cùng lượt quay với pilot (deployment-shift unverified)'}
+     ghi_chu: 'Andy vẽ mù CVAT task 52 (QĐ 126) — 30 ảnh kho chưa xem, cụm khung khác pilot / E2 / E3; QĐ 134: THƯỚC thứ 2 (gán lớp / mask / luật gộp) — KHÔNG BAO GIỜ train; cùng lượt quay với pilot (deployment-shift unverified)'}
+  - {id: stage1_L01, ten: 'Stage 1 lô L01 (lô thử FID-009 phần A)', vai_tro: train, viec: ALN-133, danh_sach: runs/STAGE1/lo_L01/danh_sach.json, khoa_ds: anh,
+     danh_sach_sha256: 89222bc9dae70eec9a2a9d267ee4e12dc5c6a0be7e6902c7d1358cb3d7f2c0a7,
+     nhan: runs/STAGE1/lo_L01/nhan_khoa_L01.json, nhan_sha256: d989c136b4ba1abf9983ebdcf93b5b1ffb7ea6c729718489eb2c235275c75a02,
+     ghi_chu: 'QĐ 132 — Andy kiểm / sửa nháp máy (U2) trên CVAT task 54; 10 ảnh kho chưa dùng, 10 lượt quay; nhãn vẽ trên nền nháp máy (không phải vẽ mù) → không làm thước'}
 nhan_thay_the:   # tệp khoá cũ, không dùng — giữ để truy vết
   - {path: runs/ALN-044/cvat/vong1_khoa_20261102.json, ly_do: 'bản đầu vòng 1, thay bằng b2 / b3'}
   - {path: runs/ALN-044/cvat/vong1_khoa_20261102_b2.json, ly_do: 'CA-024 — bỏ mất góc xoay box, thay bằng b3'}

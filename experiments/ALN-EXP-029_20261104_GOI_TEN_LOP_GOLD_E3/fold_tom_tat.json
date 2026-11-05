@@ -1,0 +1,80 @@
+{
+ "loai": "ALN-EXP-029 029A — 5 nhóm lượt quay (grouped CV nội bộ, không phải video mới)",
+ "seed": 20261104,
+ "nhom": [
+  {
+   "k": 0,
+   "luot": [
+    "inspection_04"
+   ],
+   "vet_thuoc": 25,
+   "vet_E3": 18,
+   "vet_Q4": 7,
+   "anh_hoc_bi_loai": 3
+  },
+  {
+   "k": 1,
+   "luot": [
+    "inspection_05",
+    "inspection_15",
+    "old_video_1_20240617",
+    "old_video_2_20240617"
+   ],
+   "vet_thuoc": 22,
+   "vet_E3": 7,
+   "vet_Q4": 15,
+   "anh_hoc_bi_loai": 10
+  },
+  {
+   "k": 2,
+   "luot": [
+    "inspection_40",
+    "inspection_20",
+    "old_video_4_20240617"
+   ],
+   "vet_thuoc": 24,
+   "vet_E3": 12,
+   "vet_Q4": 12,
+   "anh_hoc_bi_loai": 6
+  },
+  {
+   "k": 3,
+   "luot": [
+    "inspection_19",
+    "inspection_29",
+    "inspection_22"
+   ],
+   "vet_thuoc": 22,
+   "vet_E3": 8,
+   "vet_Q4": 14,
+   "anh_hoc_bi_loai": 8
+  },
+  {
+   "k": 4,
+   "luot": [
+    "inspection_47",
+    "old_video_3_20240617",
+    "inspection_49"
+   ],
+   "vet_thuoc": 22,
+   "vet_E3": 15,
+   "vet_Q4": 7,
+   "anh_hoc_bi_loai": 4
+  }
+ ],
+ "luot_chi_hoc": [
+  "inspection_46"
+ ],
+ "kiem": {
+  "trung_sha": 0,
+  "anh_hoc_cung_cum_thuoc": 0,
+  "moi_luot_1_nhom": true
+ },
+ "so_anh": {
+  "pilot": 23,
+  "L01": 10,
+  "E3": 20,
+  "Q4": 30
+ },
+ "sha256": "6af2279868f28c14055906f3de881c91d14c0dff02dad7f25442476893b65c49"
+}

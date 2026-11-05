@@ -1,0 +1,19 @@
+# ALN-FID-009 v0.2 phần A (QĐ 131) — cấu hình nháp Stage 1 KHOÁ TẠM. sha tệp này ghi vào mọi box (T6).
+# Câu 2 tờ trình FID-009 §7.4 (cấu hình nháp chính thức) CHƯA quyết → đây là bản tạm theo đề xuất EXP-032 (U2 + top 7 + mask k = 8, GPT 1 lượt).
+# Đổi bất kỳ dòng nào = cấu hình mới (sha mới) → lô mới; không đổi giữa lô.
+loai: tam_phan_a_qd131
+gpt:
+  prompt: v23            # E1 kham_pha v23 (prompt + sha khoá trong config E1)
+  zoom: 1
+  luot: [0]              # 1 lượt
+  tran_usd_lo: 0.10      # trần chi GPT mỗi lô (Andy duyệt ~0,03 USD cho lô thử 10 ảnh, phiên 21)
+rf:
+  model: runs/ALN-EXP-027/models/p23_hydro1_s0   # RF-DETR Hydro 1 lớp, train pilot p23 seed 0 (EXP-027)
+  gate: 0.3
+  iom: 0.5
+  top_k: 7
+gop:
+  luat: u2               # G ∪ R, bỏ box lồng IoMin ≥ 0,5, GPT ưu tiên (EXP-027 s0.gop_u2)
+loc_dai_cap_k_px: 8      # giữ box có tâm trong mask dải cáp giãn 8 px
+lop: nhap                # phần A: lớp để trống — người gán lớp
+mask: false              # phần A: không mask (phần B theo EXP-030)
