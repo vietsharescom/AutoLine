@@ -1,0 +1,8002 @@
+{
+ "loai": "ALN-EXP-029 — chỉ số ngoài fold (README §2.4) + 029D; crushed / long scratch: 'crushed chưa chỉnh theo QĐ 138'",
+ "du_doan_sha256": "58f44c8e49ca43ba85260d9e9bd6db8c457c062ab08a8462e6e3014f190d1ed7",
+ "khoa_tang_A_sha256": "2d49d84d521f918f4e996d000e0582365dfdbc8d5669900fb741ae015fd65706",
+ "lop_thuoc": {
+  "E3": {
+   "crushed": {
+    "n": 26,
+    "so_luot": 8,
+    "so_nhom": 5
+   },
+   "deposit": {
+    "n": 7,
+    "so_luot": 4,
+    "so_nhom": 4
+   },
+   "long scratch": {
+    "n": 24,
+    "so_luot": 7,
+    "so_nhom": 5
+   },
+   "welded strand": {
+    "n": 3,
+    "so_luot": 3,
+    "so_nhom": 3
+   }
+  },
+  "Q4": {
+   "crushed": {
+    "n": 26,
+    "so_luot": 8,
+    "so_nhom": 5
+   },
+   "deposit": {
+    "n": 7,
+    "so_luot": 5,
+    "so_nhom": 3
+   },
+   "long scratch": {
+    "n": 22,
+    "so_luot": 6,
+    "so_nhom": 5
+   },
+   "welded strand": {
+    "n": 0,
+    "so_luot": 0,
+    "so_nhom": 0
+   }
+  }
+ },
+ "chi_so": {
+  "pilot|A1|E3": {
+   "n": 60,
+   "dung": 0.55,
+   "macro_f1": 0.3046738751307987,
+   "balanced_accuracy": 0.328525641025641,
+   "macro_f1_2lop": 0.6093477502615974,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5428571428571428,
+     "recall": 0.7307692307692307,
+     "f1": 0.6229508196721311
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.6086956521739131,
+     "recall": 0.5833333333333334,
+     "f1": 0.5957446808510638
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 6,
+     "crushed": 19,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 14,
+     "crushed": 9,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2671624333590623,
+    0.39200543072826466
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.5,
+     "macro_f1": 0.3241106719367589
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.4166666666666667
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.36666666666666664
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.31372549019607837
+    }
+   },
+   "macro_nhom_min_max": [
+    0.29166666666666663,
+    0.4166666666666667
+   ],
+   "co": {
+    "ti_le_co": 0.9333333333333333,
+    "n_khong_co": 4,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.75,
+    "ktc_khong_co": null,
+    "dung_co": 0.5357142857142857,
+    "accepted_recall": {
+     "crushed": "2 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "1 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.16000000000000014
+  },
+  "pilot|A1|Q4": {
+   "n": 55,
+   "dung": 0.5454545454545454,
+   "macro_f1": 0.5068160597572362,
+   "balanced_accuracy": 0.48684648684648685,
+   "macro_f1_2lop": 0.5602240896358543,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.56,
+     "recall": 0.5384615384615384,
+     "f1": 0.5490196078431373
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.6666666666666666,
+     "recall": 0.2857142857142857,
+     "f1": 0.4
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.5185185185185185,
+     "recall": 0.6363636363636364,
+     "f1": 0.5714285714285714
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 12,
+     "crushed": 14,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 4,
+     "deposit": 2,
+     "long scratch": 1,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 14,
+     "deposit": 1,
+     "crushed": 7,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.341267660910518,
+    0.642683559770424
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.4166666666666667
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.375
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.4966329966329966
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6256684491978609
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5793650793650794
+    }
+   },
+   "macro_nhom_min_max": [
+    0.375,
+    0.6256684491978609
+   ],
+   "co": {
+    "ti_le_co": 0.8181818181818182,
+    "n_khong_co": 10,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.7,
+    "ktc_khong_co": null,
+    "dung_co": 0.5111111111111111,
+    "accepted_recall": {
+     "crushed": "3 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "4 / 22"
+    }
+   },
+   "ece_mo_ta": 0.19272727272727275
+  },
+  "pilot|A1|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5478260869565217,
+   "macro_f1": 0.34578634085213034,
+   "balanced_accuracy": 0.3465420449116101,
+   "macro_f1_2lop": 0.5863095238095238,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.55,
+     "recall": 0.6346153846153846,
+     "f1": 0.5892857142857143
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.4,
+     "recall": 0.14285714285714285,
+     "f1": 0.21052631578947364
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.56,
+     "recall": 0.6086956521739131,
+     "f1": 0.5833333333333334
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 18,
+     "crushed": 33,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 4,
+     "crushed": 8,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 28,
+     "crushed": 16,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.27895419587904413,
+    0.4368598713804995
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.48,
+     "macro_f1": 0.3111954459203036
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.5909090909090909,
+     "macro_f1": 0.38095238095238093
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5,
+     "macro_f1": 0.34124954329557916
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.33181818181818185
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.3839285714285714
+    }
+   },
+   "macro_nhom_min_max": [
+    0.3111954459203036,
+    0.3839285714285714
+   ],
+   "co": {
+    "ti_le_co": 0.8782608695652174,
+    "n_khong_co": 14,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.7142857142857143,
+    "ktc_khong_co": null,
+    "dung_co": 0.5247524752475248,
+    "accepted_recall": {
+     "crushed": "5 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "5 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.1582608695652173
+  },
+  "pilot|A1_cls|E3": {
+   "n": 60,
+   "dung": 0.5666666666666667,
+   "macro_f1": 0.31385281385281383,
+   "balanced_accuracy": 0.3373397435897436,
+   "macro_f1_2lop": 0.6277056277056277,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.525,
+     "recall": 0.8076923076923077,
+     "f1": 0.6363636363636364
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.7222222222222222,
+     "recall": 0.5416666666666666,
+     "f1": 0.619047619047619
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 3,
+     "crushed": 21,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "long scratch": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 11,
+     "long scratch": 13,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2645438295056775,
+    0.417729315522419
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.5,
+     "macro_f1": 0.31468531468531463
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.4166666666666667
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.3484848484848485
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.6,
+     "macro_f1": 0.38095238095238093
+    }
+   },
+   "macro_nhom_min_max": [
+    0.29166666666666663,
+    0.4166666666666667
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5666666666666667,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A1_cls|Q4": {
+   "n": 55,
+   "dung": 0.5454545454545454,
+   "macro_f1": 0.4547504025764895,
+   "balanced_accuracy": 0.45204795204795206,
+   "macro_f1_2lop": 0.5821256038647342,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5357142857142857,
+     "recall": 0.5769230769230769,
+     "f1": 0.5555555555555555
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.3333333333333333,
+     "recall": 0.14285714285714285,
+     "f1": 0.2
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.5833333333333334,
+     "recall": 0.6363636363636364,
+     "f1": 0.6086956521739131
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 9,
+     "deposit": 2,
+     "crushed": 15,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "deposit": 1,
+     "long scratch": 1,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 14,
+     "crushed": 8,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.35893472356319533,
+    0.5178839308603027
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.45238095238095244
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6,
+     "macro_f1": 0.4222222222222222
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.4966329966329966
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6256684491978609
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.38888888888888884,
+    0.6256684491978609
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5454545454545454,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot|A1_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5565217391304348,
+   "macro_f1": 0.32972488038277514,
+   "balanced_accuracy": 0.3376731963688485,
+   "macro_f1_2lop": 0.6068181818181818,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5294117647058824,
+     "recall": 0.6923076923076923,
+     "f1": 0.5999999999999999
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.2,
+     "recall": 0.07142857142857142,
+     "f1": 0.10526315789473682
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6428571428571429,
+     "recall": 0.5869565217391305,
+     "f1": 0.6136363636363638
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 12,
+     "crushed": 36,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 10,
+     "long scratch": 3,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 19,
+     "long scratch": 27,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.28345065945836834,
+    0.40596419704832826
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.48,
+     "macro_f1": 0.3121597096188748
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.41111111111111115
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5,
+     "macro_f1": 0.34124954329557916
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.3340909090909091
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.3538461538461538
+    }
+   },
+   "macro_nhom_min_max": [
+    0.3121597096188748,
+    0.41111111111111115
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5565217391304348,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A2|E3": {
+   "n": 60,
+   "dung": 0.48333333333333334,
+   "macro_f1": 0.2698412698412698,
+   "balanced_accuracy": 0.28685897435897434,
+   "macro_f1_2lop": 0.5396825396825397,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5135135135135135,
+     "recall": 0.7307692307692307,
+     "f1": 0.6031746031746031
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.5555555555555556,
+     "recall": 0.4166666666666667,
+     "f1": 0.4761904761904762
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 5,
+     "crushed": 19,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 10,
+     "crushed": 11,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2201948741617859,
+    0.35707912457912455
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.24444444444444446
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.3636363636363636
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.36666666666666664
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.32456140350877194
+    }
+   },
+   "macro_nhom_min_max": [
+    0.24444444444444446,
+    0.36666666666666664
+   ],
+   "co": {
+    "ti_le_co": 0.5833333333333334,
+    "n_khong_co": 25,
+    "dung_khong_co": 0.52,
+    "dung_khong_co_mo_ta": 0.52,
+    "ktc_khong_co": [
+     0.35294117647058826,
+     0.65
+    ],
+    "dung_co": 0.45714285714285713,
+    "accepted_recall": {
+     "crushed": "6 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "7 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.0741644627192054
+  },
+  "pilot|A2|Q4": {
+   "n": 55,
+   "dung": 0.6181818181818182,
+   "macro_f1": 0.4444444444444445,
+   "balanced_accuracy": 0.46853146853146854,
+   "macro_f1_2lop": 0.6666666666666667,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5882352941176471,
+     "recall": 0.7692307692307693,
+     "f1": 0.6666666666666667
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.7,
+     "recall": 0.6363636363636364,
+     "f1": 0.6666666666666666
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 6,
+     "crushed": 20,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 7,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 14,
+     "deposit": 1,
+     "crushed": 7,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.33444914258867753,
+    0.5006092308659607
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.7083333333333333
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6666666666666666,
+     "macro_f1": 0.45925925925925926
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.4444444444444445
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6256684491978609
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.38888888888888884,
+    0.7083333333333333
+   ],
+   "co": {
+    "ti_le_co": 0.6181818181818182,
+    "n_khong_co": 21,
+    "dung_khong_co": 0.6666666666666666,
+    "dung_khong_co_mo_ta": 0.6666666666666666,
+    "ktc_khong_co": [
+     0.35294117647058826,
+     0.9047619047619048
+    ],
+    "dung_co": 0.5882352941176471,
+    "accepted_recall": {
+     "crushed": "6 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "8 / 22"
+    }
+   },
+   "ece_mo_ta": 0.18287777075823372
+  },
+  "pilot|A2|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5478260869565217,
+   "macro_f1": 0.3013937282229965,
+   "balanced_accuracy": 0.3179347826086957,
+   "macro_f1_2lop": 0.602787456445993,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5492957746478874,
+     "recall": 0.75,
+     "f1": 0.6341463414634145
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.631578947368421,
+     "recall": 0.5217391304347826,
+     "f1": 0.5714285714285715
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 11,
+     "crushed": 39,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 11,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 24,
+     "crushed": 18,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2531862298664089,
+    0.37258140825136504
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.44,
+     "macro_f1": 0.3205128205128205
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.40671971706454463
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5416666666666666,
+     "macro_f1": 0.30952380952380953
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.33181818181818185
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5,
+     "macro_f1": 0.31481481481481477
+    }
+   },
+   "macro_nhom_min_max": [
+    0.30952380952380953,
+    0.40671971706454463
+   ],
+   "co": {
+    "ti_le_co": 0.6,
+    "n_khong_co": 46,
+    "dung_khong_co": 0.5869565217391305,
+    "dung_khong_co_mo_ta": 0.5869565217391305,
+    "ktc_khong_co": [
+     0.46153846153846156,
+     0.675685192234488
+    ],
+    "dung_co": 0.5217391304347826,
+    "accepted_recall": {
+     "crushed": "12 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "15 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.1188290785067862
+  },
+  "pilot|A2_cls|E3": {
+   "n": 60,
+   "dung": 0.4666666666666667,
+   "macro_f1": 0.2620967741935484,
+   "balanced_accuracy": 0.2780448717948718,
+   "macro_f1_2lop": 0.5241935483870968,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4722222222222222,
+     "recall": 0.6538461538461539,
+     "f1": 0.5483870967741936
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.55,
+     "recall": 0.4583333333333333,
+     "f1": 0.5
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 6,
+     "crushed": 17,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 11,
+     "crushed": 12,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.21540820029027577,
+    0.3434621848739496
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3888888888888889,
+     "macro_f1": 0.2612942612942613
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.3636363636363636
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.41666666666666663
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.2426470588235294
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2426470588235294,
+    0.41666666666666663
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.4666666666666667,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A2_cls|Q4": {
+   "n": 55,
+   "dung": 0.5636363636363636,
+   "macro_f1": 0.4212121212121212,
+   "balanced_accuracy": 0.43240093240093236,
+   "macro_f1_2lop": 0.6318181818181818,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5517241379310345,
+     "recall": 0.6153846153846154,
+     "f1": 0.5818181818181819
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.6818181818181818,
+     "recall": 0.6818181818181818,
+     "f1": 0.6818181818181818
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 7,
+     "deposit": 3,
+     "crushed": 16,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 7,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 15,
+     "deposit": 1,
+     "crushed": 6,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.3028829666965001,
+    0.4825222488162963
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.6190476190476191
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6,
+     "macro_f1": 0.4352941176470588
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.380952380952381
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.6888888888888889
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.31746031746031744
+    }
+   },
+   "macro_nhom_min_max": [
+    0.31746031746031744,
+    0.6888888888888889
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5636363636363636,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot|A2_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5130434782608696,
+   "macro_f1": 0.2887529137529138,
+   "balanced_accuracy": 0.29995819397993306,
+   "macro_f1_2lop": 0.5775058275058276,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5076923076923077,
+     "recall": 0.6346153846153846,
+     "f1": 0.5641025641025641
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6190476190476191,
+     "recall": 0.5652173913043478,
+     "f1": 0.5909090909090909
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 13,
+     "crushed": 33,
+     "deposit": 6,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 11,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 26,
+     "crushed": 18,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2461639447275379,
+    0.36024098742803595
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.44,
+     "macro_f1": 0.30617283950617286
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.5909090909090909,
+     "macro_f1": 0.39194139194139194
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5,
+     "macro_f1": 0.28717948717948716
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6818181818181818,
+     "macro_f1": 0.3624401913875598
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.36363636363636365,
+     "macro_f1": 0.24053030303030304
+    }
+   },
+   "macro_nhom_min_max": [
+    0.24053030303030304,
+    0.39194139194139194
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5130434782608696,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A3|E3": {
+   "n": 60,
+   "dung": 0.4666666666666667,
+   "macro_f1": 0.2671125098347758,
+   "balanced_accuracy": 0.27724358974358976,
+   "macro_f1_2lop": 0.5342250196695516,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5,
+     "recall": 0.6923076923076923,
+     "f1": 0.5806451612903226
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.5882352941176471,
+     "recall": 0.4166666666666667,
+     "f1": 0.48780487804878053
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 4,
+     "deposit": 4,
+     "crushed": 18,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 10,
+     "crushed": 11,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.20812667400476978,
+    0.35919909197085087
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.2777777777777778,
+     "macro_f1": 0.19393939393939394
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.4166666666666667
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.325
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.32456140350877194
+    }
+   },
+   "macro_nhom_min_max": [
+    0.19393939393939394,
+    0.4166666666666667
+   ],
+   "co": {
+    "ti_le_co": 0.7833333333333333,
+    "n_khong_co": 13,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.38461538461538464,
+    "ktc_khong_co": null,
+    "dung_co": 0.48936170212765956,
+    "accepted_recall": {
+     "crushed": "4 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "1 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A3|Q4": {
+   "n": 55,
+   "dung": 0.6,
+   "macro_f1": 0.43274853801169594,
+   "balanced_accuracy": 0.45104895104895104,
+   "macro_f1_2lop": 0.6491228070175439,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5675675675675675,
+     "recall": 0.8076923076923077,
+     "f1": 0.6666666666666666
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.75,
+     "recall": 0.5454545454545454,
+     "f1": 0.631578947368421
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 4,
+     "deposit": 1,
+     "crushed": 21,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 7,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 9,
+     "long scratch": 12,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.286984962406015,
+    0.511959679822304
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5833333333333333
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.5029239766081871
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.4444444444444445
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5625
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.38888888888888884,
+    0.5833333333333333
+   ],
+   "co": {
+    "ti_le_co": 0.7454545454545455,
+    "n_khong_co": 14,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.5,
+    "ktc_khong_co": null,
+    "dung_co": 0.6341463414634146,
+    "accepted_recall": {
+     "crushed": "3 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "4 / 22"
+    }
+   }
+  },
+  "pilot|A3|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5304347826086957,
+   "macro_f1": 0.2952405063291139,
+   "balanced_accuracy": 0.3070652173913043,
+   "macro_f1_2lop": 0.5904810126582278,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5342465753424658,
+     "recall": 0.75,
+     "f1": 0.6240000000000001
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6666666666666666,
+     "recall": 0.4782608695652174,
+     "f1": 0.5569620253164557
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 8,
+     "deposit": 5,
+     "crushed": 39,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 11,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 22,
+     "crushed": 20,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.229162905231905,
+    0.3681778405532513
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.36,
+     "macro_f1": 0.2722222222222222
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.7272727272727273,
+     "macro_f1": 0.46138807429130013
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5416666666666666,
+     "macro_f1": 0.30952380952380953
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.2916666666666667
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5,
+     "macro_f1": 0.31481481481481477
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2722222222222222,
+    0.46138807429130013
+   ],
+   "co": {
+    "ti_le_co": 0.7652173913043478,
+    "n_khong_co": 27,
+    "dung_khong_co": 0.4444444444444444,
+    "dung_khong_co_mo_ta": 0.4444444444444444,
+    "ktc_khong_co": [
+     0.29411764705882354,
+     0.5250328947368419
+    ],
+    "dung_co": 0.5568181818181818,
+    "accepted_recall": {
+     "crushed": "7 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "5 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A3_cls|E3": {
+   "n": 60,
+   "dung": 0.43333333333333335,
+   "macro_f1": 0.24467673248161056,
+   "balanced_accuracy": 0.25721153846153844,
+   "macro_f1_2lop": 0.48935346496322113,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4594594594594595,
+     "recall": 0.6538461538461539,
+     "f1": 0.5396825396825398
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.5294117647058824,
+     "recall": 0.375,
+     "f1": 0.4390243902439025
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 5,
+     "crushed": 17,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 9,
+     "crushed": 13,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.1864904057017544,
+    0.34137310606060595
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.22857142857142856
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.3636363636363636
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.41666666666666663
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.18907563025210083
+    }
+   },
+   "macro_nhom_min_max": [
+    0.18907563025210083,
+    0.41666666666666663
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.43333333333333335,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|A3_cls|Q4": {
+   "n": 55,
+   "dung": 0.5818181818181818,
+   "macro_f1": 0.48015873015873006,
+   "balanced_accuracy": 0.4776889776889777,
+   "macro_f1_2lop": 0.6369047619047619,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5666666666666667,
+     "recall": 0.6538461538461539,
+     "f1": 0.6071428571428571
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.2,
+     "recall": 0.14285714285714285,
+     "f1": 0.16666666666666666
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.7,
+     "recall": 0.6363636363636364,
+     "f1": 0.6666666666666666
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 6,
+     "deposit": 3,
+     "crushed": 17,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 6,
+     "deposit": 1,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 14,
+     "deposit": 1,
+     "crushed": 7,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.29551892231671933,
+    0.6635054423053354
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.6190476190476191
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6666666666666666,
+     "macro_f1": 0.45925925925925926
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.5606837606837606
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6256684491978609
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.31746031746031744
+    }
+   },
+   "macro_nhom_min_max": [
+    0.31746031746031744,
+    0.6256684491978609
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5818181818181818,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot|A3_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5043478260869565,
+   "macro_f1": 0.30141135972461275,
+   "balanced_accuracy": 0.30631868131868134,
+   "macro_f1_2lop": 0.5628227194492255,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5074626865671642,
+     "recall": 0.6538461538461539,
+     "f1": 0.5714285714285714
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.09090909090909091,
+     "recall": 0.07142857142857142,
+     "f1": 0.08
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6216216216216216,
+     "recall": 0.5,
+     "f1": 0.5542168674698795
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 11,
+     "crushed": 34,
+     "deposit": 7,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 10,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 23,
+     "crushed": 20,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.23220274576083827,
+    0.3991332835886648
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.4,
+     "macro_f1": 0.28083028083028083
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.41954022988505746
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5416666666666666,
+     "macro_f1": 0.3653571428571429
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.3404761904761905
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.3181818181818182,
+     "macro_f1": 0.20416666666666666
+    }
+   },
+   "macro_nhom_min_max": [
+    0.20416666666666666,
+    0.41954022988505746
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5043478260869565,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|K3|E3": {
+   "n": 60,
+   "dung": 0.35,
+   "macro_f1": 0.13815789473684212,
+   "balanced_accuracy": 0.20192307692307693,
+   "macro_f1_2lop": 0.27631578947368424,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.42,
+     "recall": 0.8076923076923077,
+     "f1": 0.5526315789473685
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 21,
+     "khong_box": 2,
+     "long scratch": 2,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "khong_box": 2,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 23,
+     "deposit": 1,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "long scratch": 1,
+     "crushed": 1,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.08218440009447331,
+    0.21089143809279648
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.1111111111111111,
+     "macro_f1": 0.06666666666666667
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.4
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.15384615384615383
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.18181818181818182
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4666666666666667,
+     "macro_f1": 0.1590909090909091
+    }
+   },
+   "macro_nhom_min_max": [
+    0.06666666666666667,
+    0.4
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.9333333333333333,
+    "khong_box": 0.06666666666666667,
+    "nhieu_box": 0.55
+   },
+   "lop_tren_box_khop": {
+    "n": 56,
+    "dung": 0.375,
+    "macro_f1": 0.14189189189189189
+   }
+  },
+  "pilot|K3|Q4": {
+   "n": 55,
+   "dung": 0.45454545454545453,
+   "macro_f1": 0.3453312467396974,
+   "balanced_accuracy": 0.3623043623043623,
+   "macro_f1_2lop": 0.40688575899843504,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4666666666666667,
+     "recall": 0.8076923076923077,
+     "f1": 0.5915492957746479
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.5,
+     "recall": 0.14285714285714285,
+     "f1": 0.22222222222222224
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.6,
+     "recall": 0.13636363636363635,
+     "f1": 0.22222222222222218
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 21,
+     "long scratch": 2,
+     "deposit": 1,
+     "khong_box": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 6,
+     "deposit": 1,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 18,
+     "long scratch": 3,
+     "khong_box": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.16428485162180814,
+    0.5187327657441019
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.41666666666666663
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6666666666666666,
+     "macro_f1": 0.46783625730994144
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.40196078431372545
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.07142857142857142,
+     "macro_f1": 0.06666666666666667
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.16666666666666666
+    }
+   },
+   "macro_nhom_min_max": [
+    0.06666666666666667,
+    0.46783625730994144
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.9454545454545454,
+    "khong_box": 0.05454545454545454,
+    "nhieu_box": 0.8363636363636363
+   },
+   "lop_tren_box_khop": {
+    "n": 52,
+    "dung": 0.4807692307692308,
+    "macro_f1": 0.3538957017217886
+   }
+  },
+  "pilot|K3|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.4,
+   "macro_f1": 0.19695071010860482,
+   "balanced_accuracy": 0.23608456760630672,
+   "macro_f1_2lop": 0.3412698412698412,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.4421052631578947,
+     "recall": 0.8076923076923077,
+     "f1": 0.5714285714285714
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.2,
+     "recall": 0.07142857142857142,
+     "f1": 0.10526315789473682
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.375,
+     "recall": 0.06521739130434782,
+     "f1": 0.11111111111111109
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 42,
+     "khong_box": 4,
+     "long scratch": 4,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 11,
+     "khong_box": 2,
+     "deposit": 1,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 41,
+     "deposit": 1,
+     "long scratch": 3,
+     "khong_box": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "long scratch": 1,
+     "crushed": 1,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.12867593309253525,
+    0.2976715718162822
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.28,
+     "macro_f1": 0.14583333333333334
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.4346917450365726
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.4583333333333333,
+     "macro_f1": 0.23809523809523814
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.22727272727272727,
+     "macro_f1": 0.09615384615384615
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.15
+    }
+   },
+   "macro_nhom_min_max": [
+    0.09615384615384615,
+    0.4346917450365726
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.9391304347826087,
+    "khong_box": 0.06086956521739131,
+    "nhieu_box": 0.6869565217391305
+   },
+   "lop_tren_box_khop": {
+    "n": 108,
+    "dung": 0.42592592592592593,
+    "macro_f1": 0.20456679835148203
+   }
+  },
+  "pilot|K5|E3": {
+   "n": 60,
+   "dung": 0.26666666666666666,
+   "macro_f1": 0.27199477351916374,
+   "balanced_accuracy": 0.23076923076923078,
+   "macro_f1_2lop": 0.29398954703832747,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.36666666666666664,
+     "recall": 0.4230769230769231,
+     "f1": 0.3928571428571428
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.23529411764705882,
+     "recall": 0.16666666666666666,
+     "f1": 0.19512195121951217
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 7,
+     "crushed": 11,
+     "deposit": 8,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 5,
+     "crushed": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 16,
+     "deposit": 4,
+     "long scratch": 4,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 1,
+     "long scratch": 1,
+     "welded strand": 1,
+     "deposit": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.0997394702343612,
+    0.42630365061767495
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.1111111111111111,
+     "macro_f1": 0.0784313725490196
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.3333333333333333
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.23636363636363636
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.25,
+     "macro_f1": 0.19642857142857145
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.26666666666666666,
+     "macro_f1": 0.3958333333333333
+    }
+   },
+   "macro_nhom_min_max": [
+    0.0784313725490196,
+    0.3958333333333333
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.26666666666666666,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.27121314717095935
+  },
+  "pilot|K5|Q4": {
+   "n": 55,
+   "dung": 0.32727272727272727,
+   "macro_f1": 0.30795733121314517,
+   "balanced_accuracy": 0.28887778887778887,
+   "macro_f1_2lop": 0.3850129198966408,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4117647058823529,
+     "recall": 0.2692307692307692,
+     "f1": 0.3255813953488372
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.16666666666666666,
+     "recall": 0.14285714285714285,
+     "f1": 0.15384615384615383
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.43478260869565216,
+     "recall": 0.45454545454545453,
+     "f1": 0.4444444444444445
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": 0.0,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 11,
+     "crushed": 7,
+     "welded strand": 5,
+     "deposit": 3
+    },
+    "deposit": {
+     "long scratch": 2,
+     "deposit": 1,
+     "welded strand": 3,
+     "crushed": 1
+    },
+    "long scratch": {
+     "long scratch": 10,
+     "crushed": 9,
+     "deposit": 2,
+     "welded strand": 1
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2230086008762479,
+    0.39814701999101326
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.4166666666666667
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.2,
+     "macro_f1": 0.1619047619047619
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.37671957671957673
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5,
+     "macro_f1": 0.49743589743589745
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.14285714285714285,
+     "macro_f1": 0.2222222222222222
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1619047619047619,
+    0.49743589743589745
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.32727272727272727,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   },
+   "ece_mo_ta": 0.2575288065440323
+  },
+  "pilot|K5|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.2956521739130435,
+   "macro_f1": 0.22639097820783868,
+   "balanced_accuracy": 0.26381589425067686,
+   "macro_f1_2lop": 0.34460887949260044,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.3829787234042553,
+     "recall": 0.34615384615384615,
+     "f1": 0.36363636363636365
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.05555555555555555,
+     "recall": 0.07142857142857142,
+     "f1": 0.0625
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.35,
+     "recall": 0.30434782608695654,
+     "f1": 0.3255813953488372
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": 0.1,
+     "recall": 0.3333333333333333,
+     "f1": 0.15384615384615383
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 18,
+     "crushed": 18,
+     "deposit": 11,
+     "welded strand": 5
+    },
+    "deposit": {
+     "long scratch": 7,
+     "deposit": 1,
+     "welded strand": 3,
+     "crushed": 3
+    },
+    "long scratch": {
+     "crushed": 25,
+     "deposit": 6,
+     "long scratch": 14,
+     "welded strand": 1
+    },
+    "welded strand": {
+     "crushed": 1,
+     "long scratch": 1,
+     "welded strand": 1,
+     "deposit": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.15585412067304588,
+    0.33124072512536284
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.2,
+     "macro_f1": 0.14251207729468598
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.2727272727272727,
+     "macro_f1": 0.19620958751393536
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.375,
+     "macro_f1": 0.2878028404344194
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.23157894736842105
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.22727272727272727,
+     "macro_f1": 0.2409090909090909
+    }
+   },
+   "macro_nhom_min_max": [
+    0.14251207729468598,
+    0.2878028404344194
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.2956521739130435,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.2646684625232985
+  },
+  "pilot|R7k|E3": {
+   "n": 60,
+   "dung": 0.38333333333333336,
+   "macro_f1": 0.3045296717171717,
+   "balanced_accuracy": 0.2765567765567766,
+   "macro_f1_2lop": 0.3868371212121212,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4473684210526316,
+     "recall": 0.6538461538461539,
+     "f1": 0.53125
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 1.0,
+     "recall": 0.2857142857142857,
+     "f1": 0.4444444444444445
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.4444444444444444,
+     "recall": 0.16666666666666666,
+     "f1": 0.24242424242424243
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 5,
+     "crushed": 17,
+     "khong_box": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "khong_box": 3,
+     "crushed": 2,
+     "deposit": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 16,
+     "long scratch": 4,
+     "bent strand": 1,
+     "khong_box": 3,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.11779948053910658,
+    0.49036673280423276
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.1111111111111111,
+     "macro_f1": 0.08088235294117647
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.4
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.16666666666666666,
+     "macro_f1": 0.14583333333333331
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.18181818181818182
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.5611111111111111
+    }
+   },
+   "macro_nhom_min_max": [
+    0.08088235294117647,
+    0.5611111111111111
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.8333333333333334,
+    "khong_box": 0.16666666666666666,
+    "nhieu_box": 0.48333333333333334
+   },
+   "lop_tren_box_khop": {
+    "n": 50,
+    "dung": 0.46,
+    "macro_f1": 0.375
+   }
+  },
+  "pilot|R7k|Q4": {
+   "n": 55,
+   "dung": 0.6181818181818182,
+   "macro_f1": 0.5396103896103895,
+   "balanced_accuracy": 0.5056610056610057,
+   "macro_f1_2lop": 0.6844155844155844,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.6206896551724138,
+     "recall": 0.6923076923076923,
+     "f1": 0.6545454545454545
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 1.0,
+     "recall": 0.14285714285714285,
+     "f1": 0.25
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.75,
+     "recall": 0.6818181818181818,
+     "f1": 0.7142857142857143
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 5,
+     "khong_box": 3,
+     "crushed": 18,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "khong_box": 1,
+     "deposit": 1,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 6,
+     "long scratch": 15,
+     "khong_box": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.3961738734457907,
+    0.625536432484373
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.45
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.48888888888888893
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.5079365079365079
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6388888888888888
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5793650793650794
+    }
+   },
+   "macro_nhom_min_max": [
+    0.45,
+    0.6388888888888888
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.9090909090909091,
+    "khong_box": 0.09090909090909091,
+    "nhieu_box": 0.7454545454545455
+   },
+   "lop_tren_box_khop": {
+    "n": 50,
+    "dung": 0.68,
+    "macro_f1": 0.5699097650317162
+   }
+  },
+  "pilot|R7k|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.4956521739130435,
+   "macro_f1": 0.36196078431372547,
+   "balanced_accuracy": 0.32510152890587674,
+   "macro_f1_2lop": 0.5474509803921568,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5223880597014925,
+     "recall": 0.6730769230769231,
+     "f1": 0.588235294117647
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 1.0,
+     "recall": 0.21428571428571427,
+     "f1": 0.35294117647058826
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6551724137931034,
+     "recall": 0.41304347826086957,
+     "f1": 0.5066666666666666
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 10,
+     "crushed": 35,
+     "khong_box": 7,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "khong_box": 4,
+     "crushed": 7,
+     "deposit": 3,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 22,
+     "long scratch": 19,
+     "bent strand": 1,
+     "khong_box": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.20485583689771147,
+    0.49225394737878375
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.2,
+     "macro_f1": 0.14349206349206348
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6818181818181818,
+     "macro_f1": 0.4333333333333333
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.375,
+     "macro_f1": 0.27884615384615385
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.5909090909090909,
+     "macro_f1": 0.33289473684210524
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.6818181818181818,
+     "macro_f1": 0.5133333333333333
+    }
+   },
+   "macro_nhom_min_max": [
+    0.14349206349206348,
+    0.5133333333333333
+   ],
+   "phat_hien": {
+    "co_box_khop": 0.8695652173913043,
+    "khong_box": 0.13043478260869565,
+    "nhieu_box": 0.6086956521739131
+   },
+   "lop_tren_box_khop": {
+    "n": 100,
+    "dung": 0.57,
+    "macro_f1": 0.4054374322860238
+   }
+  },
+  "pilot|moc|E3": {
+   "n": 60,
+   "dung": 0.43333333333333335,
+   "macro_f1": 0.20356037151702788,
+   "balanced_accuracy": 0.2676282051282051,
+   "macro_f1_2lop": 0.40712074303405577,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5,
+     "recall": 0.15384615384615385,
+     "f1": 0.23529411764705882
+    },
+    "deposit": {
+     "n": 7,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.4230769230769231,
+     "recall": 0.9166666666666666,
+     "f1": 0.5789473684210527
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 22,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 6,
+     "crushed": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 22,
+     "crushed": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "long scratch": 2,
+     "crushed": 1,
+     "deposit": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.07243788819875775,
+    0.31602477477477464
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.7777777777777778,
+     "macro_f1": 0.2916666666666667
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.14285714285714285,
+     "macro_f1": 0.125
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.25,
+     "macro_f1": 0.1
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.16666666666666666
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.26666666666666666,
+     "macro_f1": 0.10526315789473685
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1,
+    0.2916666666666667
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.43333333333333335,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot|moc|Q4": {
+   "n": 55,
+   "dung": 0.2545454545454545,
+   "macro_f1": 0.1664021164021164,
+   "balanced_accuracy": 0.20512820512820515,
+   "macro_f1_2lop": 0.2496031746031746,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.21428571428571427,
+     "recall": 0.11538461538461539,
+     "f1": 0.15
+    },
+    "deposit": {
+     "n": 7,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.2682926829268293,
+     "recall": 0.5,
+     "f1": 0.34920634920634924
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 23,
+     "crushed": 3,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 7,
+     "crushed": 0,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 11,
+     "crushed": 11,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.07794478444172445,
+    0.24288452414183412
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.22222222222222224
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.26666666666666666,
+     "macro_f1": 0.14035087719298248
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.25,
+     "macro_f1": 0.13333333333333333
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.21428571428571427,
+     "macro_f1": 0.17647058823529413
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.14814814814814817
+    }
+   },
+   "macro_nhom_min_max": [
+    0.13333333333333333,
+    0.22222222222222224
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.2545454545454545,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot|moc|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.34782608695652173,
+   "macro_f1": 0.16600233326852032,
+   "balanced_accuracy": 0.21300167224080266,
+   "macro_f1_2lop": 0.33200466653704064,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.3181818181818182,
+     "recall": 0.1346153846153846,
+     "f1": 0.18918918918918917
+    },
+    "deposit": {
+     "n": 14,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.3548387096774194,
+     "recall": 0.717391304347826,
+     "f1": 0.4748201438848921
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 45,
+     "crushed": 7,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 13,
+     "crushed": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 33,
+     "crushed": 13,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "long scratch": 2,
+     "crushed": 1,
+     "deposit": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.09170616356723059,
+    0.2291835669974771
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.64,
+     "macro_f1": 0.26016260162601623
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.22727272727272727,
+     "macro_f1": 0.12345679012345678
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.25,
+     "macro_f1": 0.1
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.3181818181818182,
+     "macro_f1": 0.1206896551724138
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.2727272727272727,
+     "macro_f1": 0.10714285714285714
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1,
+    0.26016260162601623
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.34782608695652173,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A1|E3": {
+   "n": 60,
+   "dung": 0.48333333333333334,
+   "macro_f1": 0.2568149210903874,
+   "balanced_accuracy": 0.2860576923076923,
+   "macro_f1_2lop": 0.5136298421807748,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.47619047619047616,
+     "recall": 0.7692307692307693,
+     "f1": 0.588235294117647
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.5294117647058824,
+     "recall": 0.375,
+     "f1": 0.4390243902439025
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 5,
+     "crushed": 20,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 15,
+     "long scratch": 9,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.20869139451011823,
+    0.34128373300539727
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.22222222222222224
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.4166666666666667
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.2619047619047619
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.29166666666666663
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.3007518796992481
+    }
+   },
+   "macro_nhom_min_max": [
+    0.22222222222222224,
+    0.4166666666666667
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.48333333333333334,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.2700000000000001
+  },
+  "pilot_L01|A1|Q4": {
+   "n": 55,
+   "dung": 0.4727272727272727,
+   "macro_f1": 0.3390804597701149,
+   "balanced_accuracy": 0.358974358974359,
+   "macro_f1_2lop": 0.5086206896551724,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.46875,
+     "recall": 0.5769230769230769,
+     "f1": 0.5172413793103449
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 11,
+     "crushed": 15,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 7,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 11,
+     "crushed": 10,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.21205143168378468,
+    0.4116332350414643
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.41666666666666663
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.5333333333333333,
+     "macro_f1": 0.375
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.3205128205128205
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5,
+     "macro_f1": 0.49743589743589745
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.3205128205128205,
+    0.49743589743589745
+   ],
+   "co": {
+    "ti_le_co": 0.9636363636363636,
+    "n_khong_co": 2,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 1.0,
+    "ktc_khong_co": null,
+    "dung_co": 0.4528301886792453,
+    "accepted_recall": {
+     "crushed": "1 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "1 / 22"
+    }
+   },
+   "ece_mo_ta": 0.23636363636363636
+  },
+  "pilot_L01|A1|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.4782608695652174,
+   "macro_f1": 0.2565359477124183,
+   "balanced_accuracy": 0.2769648829431438,
+   "macro_f1_2lop": 0.5130718954248366,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.47297297297297297,
+     "recall": 0.6730769230769231,
+     "f1": 0.5555555555555555
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.5128205128205128,
+     "recall": 0.43478260869565216,
+     "f1": 0.47058823529411764
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 16,
+     "crushed": 35,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 11,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 25,
+     "long scratch": 20,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.20018307932116874,
+    0.32650998022785044
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.36,
+     "macro_f1": 0.24414715719063548
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.5909090909090909,
+     "macro_f1": 0.38095238095238093
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.4583333333333333,
+     "macro_f1": 0.2552910052910053
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.5,
+     "macro_f1": 0.2619047619047619
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5,
+     "macro_f1": 0.29814814814814816
+    }
+   },
+   "macro_nhom_min_max": [
+    0.24414715719063548,
+    0.38095238095238093
+   ],
+   "co": {
+    "ti_le_co": 0.9826086956521739,
+    "n_khong_co": 2,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 1.0,
+    "ktc_khong_co": null,
+    "dung_co": 0.4690265486725664,
+    "accepted_recall": {
+     "crushed": "1 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "1 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.2539130434782609
+  },
+  "pilot_L01|A1_cls|E3": {
+   "n": 60,
+   "dung": 0.5166666666666667,
+   "macro_f1": 0.26294117647058823,
+   "balanced_accuracy": 0.30368589743589747,
+   "macro_f1_2lop": 0.5258823529411765,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4897959183673469,
+     "recall": 0.9230769230769231,
+     "f1": 0.64
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.7,
+     "recall": 0.2916666666666667,
+     "f1": 0.4117647058823529
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 24,
+     "deposit": 1,
+     "long scratch": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "long scratch": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 17,
+     "long scratch": 7,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2122200792715834,
+    0.3538797121770576
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.22875816993464052
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.8571428571428571,
+     "macro_f1": 0.4615384615384615
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.2619047619047619
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.275
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.6,
+     "macro_f1": 0.3416666666666667
+    }
+   },
+   "macro_nhom_min_max": [
+    0.22875816993464052,
+    0.4615384615384615
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5166666666666667,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A1_cls|Q4": {
+   "n": 55,
+   "dung": 0.45454545454545453,
+   "macro_f1": 0.43333333333333335,
+   "balanced_accuracy": 0.40875790875790874,
+   "macro_f1_2lop": 0.44999999999999996,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4411764705882353,
+     "recall": 0.5769230769230769,
+     "f1": 0.5
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.6666666666666666,
+     "recall": 0.2857142857142857,
+     "f1": 0.4
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.4444444444444444,
+     "recall": 0.36363636363636365,
+     "f1": 0.39999999999999997
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 10,
+     "crushed": 15,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "deposit": {
+     "deposit": 2,
+     "crushed": 5,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 8,
+     "crushed": 14,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.25062741312741316,
+    0.5472010865494097
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.28571428571428575
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6,
+     "macro_f1": 0.5925925925925924
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.4157509157509158
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.42857142857142855
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.28571428571428575,
+    0.5925925925925924
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.45454545454545453,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot_L01|A1_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.48695652173913045,
+   "macro_f1": 0.3013513513513513,
+   "balanced_accuracy": 0.3047360248447205,
+   "macro_f1_2lop": 0.4915915915915916,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.46987951807228917,
+     "recall": 0.75,
+     "f1": 0.5777777777777777
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.5,
+     "recall": 0.14285714285714285,
+     "f1": 0.22222222222222224
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.5357142857142857,
+     "recall": 0.32608695652173914,
+     "f1": 0.40540540540540543
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 39,
+     "long scratch": 11,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 10,
+     "deposit": 2,
+     "long scratch": 2,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 31,
+     "long scratch": 15,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.22620420110192835,
+    0.390924967657161
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.32,
+     "macro_f1": 0.21777777777777776
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.6818181818181818,
+     "macro_f1": 0.6136200716845879
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.4583333333333333,
+     "macro_f1": 0.2964997964997965
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.45454545454545453,
+     "macro_f1": 0.2361111111111111
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.3273809523809524
+    }
+   },
+   "macro_nhom_min_max": [
+    0.21777777777777776,
+    0.6136200716845879
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.48695652173913045,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A2|E3": {
+   "n": 60,
+   "dung": 0.48333333333333334,
+   "macro_f1": 0.2671990171990172,
+   "balanced_accuracy": 0.28525641025641024,
+   "macro_f1_2lop": 0.5343980343980343,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.525,
+     "recall": 0.8076923076923077,
+     "f1": 0.6363636363636364
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.6153846153846154,
+     "recall": 0.3333333333333333,
+     "f1": 0.43243243243243246
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 21,
+     "long scratch": 2,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 8,
+     "crushed": 13,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.21042295460439117,
+    0.34960075174184085
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3888888888888889,
+     "macro_f1": 0.29419703103913625
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.8571428571428571,
+     "macro_f1": 0.4615384615384615
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.23809523809523808
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.41666666666666663
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.2149122807017544
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2149122807017544,
+    0.4615384615384615
+   ],
+   "co": {
+    "ti_le_co": 0.8333333333333334,
+    "n_khong_co": 10,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.8,
+    "ktc_khong_co": null,
+    "dung_co": 0.42,
+    "accepted_recall": {
+     "crushed": "6 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "2 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.08242597073919827
+  },
+  "pilot_L01|A2|Q4": {
+   "n": 55,
+   "dung": 0.6,
+   "macro_f1": 0.49035100674444926,
+   "balanced_accuracy": 0.4858474858474859,
+   "macro_f1_2lop": 0.6521931767833407,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5714285714285714,
+     "recall": 0.7692307692307693,
+     "f1": 0.6557377049180327
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.2,
+     "recall": 0.14285714285714285,
+     "f1": 0.16666666666666666
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.8,
+     "recall": 0.5454545454545454,
+     "f1": 0.6486486486486486
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "deposit": 3,
+     "crushed": 20,
+     "long scratch": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "deposit": 1,
+     "crushed": 6,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 9,
+     "long scratch": 12,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.3307178093224605,
+    0.6262715062715062
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.6666666666666665
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.6633986928104575
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.3416666666666666
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.6428571428571429,
+     "macro_f1": 0.6256684491978609
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.38888888888888884
+    }
+   },
+   "macro_nhom_min_max": [
+    0.3416666666666666,
+    0.6666666666666665
+   ],
+   "co": {
+    "ti_le_co": 0.6909090909090909,
+    "n_khong_co": 17,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": 0.5882352941176471,
+    "ktc_khong_co": null,
+    "dung_co": 0.6052631578947368,
+    "accepted_recall": {
+     "crushed": "6 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "4 / 22"
+    }
+   },
+   "ece_mo_ta": 0.13091693606419574
+  },
+  "pilot_L01|A2|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5391304347826087,
+   "macro_f1": 0.31578322720054997,
+   "balanced_accuracy": 0.3236681796464405,
+   "macro_f1_2lop": 0.5931049159395616,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5466666666666666,
+     "recall": 0.7884615384615384,
+     "f1": 0.6456692913385826
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.08333333333333333,
+     "recall": 0.07142857142857142,
+     "f1": 0.07692307692307691
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.7142857142857143,
+     "recall": 0.43478260869565216,
+     "f1": 0.5405405405405405
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 41,
+     "deposit": 6,
+     "long scratch": 5,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "deposit": 1,
+     "crushed": 10,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 20,
+     "crushed": 22,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.24786460665771007,
+    0.41186671853124873
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.44,
+     "macro_f1": 0.3333333333333333
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.7727272727272727,
+     "macro_f1": 0.6555555555555556
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.4583333333333333,
+     "macro_f1": 0.24404761904761907
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.3404761904761905
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.24074074074074073
+    }
+   },
+   "macro_nhom_min_max": [
+    0.24074074074074073,
+    0.6555555555555556
+   ],
+   "co": {
+    "ti_le_co": 0.7652173913043478,
+    "n_khong_co": 27,
+    "dung_khong_co": 0.6666666666666666,
+    "dung_khong_co_mo_ta": 0.6666666666666666,
+    "ktc_khong_co": [
+     0.4782608695652174,
+     0.8571428571428571
+    ],
+    "dung_co": 0.5,
+    "accepted_recall": {
+     "crushed": "12 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "6 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.0637414249769808
+  },
+  "pilot_L01|A2_cls|E3": {
+   "n": 60,
+   "dung": 0.45,
+   "macro_f1": 0.2400793650793651,
+   "balanced_accuracy": 0.265224358974359,
+   "macro_f1_2lop": 0.4801587301587302,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.45454545454545453,
+     "recall": 0.7692307692307693,
+     "f1": 0.5714285714285714
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.5833333333333334,
+     "recall": 0.2916666666666667,
+     "f1": 0.38888888888888895
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 20,
+     "long scratch": 3,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "long scratch": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 17,
+     "long scratch": 7,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.1876786873724617,
+    0.32626521298174443
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.22875816993464052
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.8571428571428571,
+     "macro_f1": 0.4615384615384615
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.23809523809523808
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.325
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.2149122807017544
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2149122807017544,
+    0.4615384615384615
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.45,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A2_cls|Q4": {
+   "n": 55,
+   "dung": 0.5818181818181818,
+   "macro_f1": 0.5337245139876718,
+   "balanced_accuracy": 0.5402930402930403,
+   "macro_f1_2lop": 0.6130867709815078,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5806451612903226,
+     "recall": 0.6923076923076923,
+     "f1": 0.631578947368421
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.3333333333333333,
+     "recall": 0.42857142857142855,
+     "f1": 0.375
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.7333333333333333,
+     "recall": 0.5,
+     "f1": 0.5945945945945945
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 4,
+     "deposit": 4,
+     "crushed": 18,
+     "welded strand": 0
+    },
+    "deposit": {
+     "deposit": 3,
+     "crushed": 4,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 9,
+     "long scratch": 11,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.34837227886719097,
+    0.6519241863412032
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5833333333333333
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.6633986928104575
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.4495726495726496
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5625
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.4666666666666666
+    }
+   },
+   "macro_nhom_min_max": [
+    0.4495726495726496,
+    0.6633986928104575
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5818181818181818,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot_L01|A2_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5130434782608696,
+   "macro_f1": 0.3284495260010307,
+   "balanced_accuracy": 0.334089823220258,
+   "macro_f1_2lop": 0.5457879408909503,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5066666666666667,
+     "recall": 0.7307692307692307,
+     "f1": 0.5984251968503937
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.23076923076923078,
+     "recall": 0.21428571428571427,
+     "f1": 0.22222222222222224
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6666666666666666,
+     "recall": 0.391304347826087,
+     "f1": 0.4931506849315068
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 38,
+     "long scratch": 7,
+     "deposit": 7,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 9,
+     "deposit": 3,
+     "long scratch": 2,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 26,
+     "long scratch": 18,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2452341061716062,
+    0.4290693722450423
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.4,
+     "macro_f1": 0.2751322751322751
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.7727272727272727,
+     "macro_f1": 0.6555555555555556
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.4583333333333333,
+     "macro_f1": 0.29333333333333333
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.2916666666666667
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.2866666666666667
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2751322751322751,
+    0.6555555555555556
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5130434782608696,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A3|E3": {
+   "n": 60,
+   "dung": 0.5,
+   "macro_f1": 0.2837301587301587,
+   "balanced_accuracy": 0.296474358974359,
+   "macro_f1_2lop": 0.5674603174603174,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5405405405405406,
+     "recall": 0.7692307692307693,
+     "f1": 0.6349206349206349
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.625,
+     "recall": 0.4166666666666667,
+     "f1": 0.5
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 20,
+     "deposit": 3,
+     "long scratch": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "crushed": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 10,
+     "crushed": 11,
+     "deposit": 3,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.2233922355715248,
+    0.3833411949685534
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.25146198830409355
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.4166666666666667
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.3666666666666667
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.75,
+     "macro_f1": 0.45
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.2149122807017544
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2149122807017544,
+    0.45
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A3|Q4": {
+   "n": 55,
+   "dung": 0.5818181818181818,
+   "macro_f1": 0.4786093786093786,
+   "balanced_accuracy": 0.473026973026973,
+   "macro_f1_2lop": 0.640990990990991,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5588235294117647,
+     "recall": 0.7307692307692307,
+     "f1": 0.6333333333333334
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.16666666666666666,
+     "recall": 0.14285714285714285,
+     "f1": 0.15384615384615383
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.8,
+     "recall": 0.5454545454545454,
+     "f1": 0.6486486486486486
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "deposit": 4,
+     "crushed": 19,
+     "long scratch": 3,
+     "welded strand": 0
+    },
+    "deposit": {
+     "deposit": 1,
+     "crushed": 6,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 9,
+     "long scratch": 12,
+     "deposit": 1,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.3187343275828811,
+    0.6118371578737433
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.6666666666666665
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.7333333333333333,
+     "macro_f1": 0.6633986928104575
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.4444444444444445
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5625
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.31746031746031744
+    }
+   },
+   "macro_nhom_min_max": [
+    0.31746031746031744,
+    0.6666666666666665
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5818181818181818,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot_L01|A3|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5391304347826087,
+   "macro_f1": 0.31991224674151497,
+   "balanced_accuracy": 0.32492236024844723,
+   "macro_f1_2lop": 0.602787456445993,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5492957746478874,
+     "recall": 0.75,
+     "f1": 0.6341463414634145
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.07692307692307693,
+     "recall": 0.07142857142857142,
+     "f1": 0.07407407407407408
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.7096774193548387,
+     "recall": 0.4782608695652174,
+     "f1": 0.5714285714285714
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 39,
+     "deposit": 7,
+     "long scratch": 6,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 3,
+     "deposit": 1,
+     "crushed": 10,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "long scratch": 22,
+     "crushed": 20,
+     "deposit": 4,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.25701147739003993,
+    0.41453502247166807
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.4,
+     "macro_f1": 0.31024531024531027
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.7272727272727273,
+     "macro_f1": 0.6243469174503656
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.3466666666666667
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.6363636363636364,
+     "macro_f1": 0.3340909090909091
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.36363636363636365,
+     "macro_f1": 0.2264957264957265
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2264957264957265,
+    0.6243469174503656
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5391304347826087,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A3_cls|E3": {
+   "n": 60,
+   "dung": 0.48333333333333334,
+   "macro_f1": 0.2624434389140271,
+   "balanced_accuracy": 0.2860576923076923,
+   "macro_f1_2lop": 0.5248868778280542,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.47619047619047616,
+     "recall": 0.7692307692307693,
+     "f1": 0.588235294117647
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.6,
+     "recall": 0.375,
+     "f1": 0.4615384615384615
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 4,
+     "crushed": 20,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "long scratch": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 15,
+     "long scratch": 9,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.1930201915040589,
+    0.3746130952380951
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.2777777777777778,
+     "macro_f1": 0.1895424836601307
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.8571428571428571,
+     "macro_f1": 0.4615384615384615
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.3666666666666667
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.625,
+     "macro_f1": 0.36666666666666664
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.2149122807017544
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1895424836601307,
+    0.4615384615384615
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.48333333333333334,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|A3_cls|Q4": {
+   "n": 55,
+   "dung": 0.5636363636363636,
+   "macro_f1": 0.49398363881122503,
+   "balanced_accuracy": 0.4926739926739927,
+   "macro_f1_2lop": 0.6076421248835042,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.5625,
+     "recall": 0.6923076923076923,
+     "f1": 0.6206896551724138
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.25,
+     "recall": 0.2857142857142857,
+     "f1": 0.26666666666666666
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.7333333333333333,
+     "recall": 0.5,
+     "f1": 0.5945945945945945
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 4,
+     "deposit": 4,
+     "crushed": 18,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 5,
+     "deposit": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 9,
+     "long scratch": 11,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.3175686274509804,
+    0.6384909728398773
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.5714285714285714,
+     "macro_f1": 0.5833333333333333
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.6666666666666666,
+     "macro_f1": 0.4814814814814814
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.5555555555555555
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5,
+     "macro_f1": 0.49743589743589745
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.4666666666666666
+    }
+   },
+   "macro_nhom_min_max": [
+    0.4666666666666666,
+    0.5833333333333333
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5636363636363636,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot_L01|A3_cls|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.5217391304347826,
+   "macro_f1": 0.3223725981620718,
+   "balanced_accuracy": 0.32710224558050643,
+   "macro_f1_2lop": 0.5647451963241437,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.5135135135135135,
+     "recall": 0.7307692307692307,
+     "f1": 0.6031746031746031
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.18181818181818182,
+     "recall": 0.14285714285714285,
+     "f1": 0.16
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.6666666666666666,
+     "recall": 0.43478260869565216,
+     "f1": 0.5263157894736841
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 8,
+     "crushed": 38,
+     "deposit": 6,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 10,
+     "long scratch": 2,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 24,
+     "long scratch": 20,
+     "deposit": 2,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "deposit": 1,
+     "crushed": 2,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.24586322306318945,
+    0.426021681962229
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.36,
+     "macro_f1": 0.2494172494172494
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.7272727272727273,
+     "macro_f1": 0.47956989247311826
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5833333333333334,
+     "macro_f1": 0.3984848484848485
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.5454545454545454,
+     "macro_f1": 0.2863636363636364
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.2866666666666667
+    }
+   },
+   "macro_nhom_min_max": [
+    0.2494172494172494,
+    0.47956989247311826
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.5217391304347826,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|K5|E3": {
+   "n": 60,
+   "dung": 0.31666666666666665,
+   "macro_f1": 0.2933090264091447,
+   "balanced_accuracy": 0.2604166666666667,
+   "macro_f1_2lop": 0.3366180528182893,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.3939393939393939,
+     "recall": 0.5,
+     "f1": 0.4406779661016949
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.2631578947368421,
+     "recall": 0.20833333333333334,
+     "f1": 0.23255813953488372
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 8,
+     "crushed": 13,
+     "deposit": 5,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 5,
+     "crushed": 2,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 17,
+     "deposit": 2,
+     "long scratch": 5,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 1,
+     "long scratch": 1,
+     "welded strand": 1,
+     "deposit": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.13015231092436974,
+    0.4387907151566467
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.16666666666666666,
+     "macro_f1": 0.1176470588235294
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.42857142857142855,
+     "macro_f1": 0.3333333333333333
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.4166666666666667,
+     "macro_f1": 0.23636363636363636
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.25,
+     "macro_f1": 0.19642857142857145
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4,
+     "macro_f1": 0.4388888888888889
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1176470588235294,
+    0.4388888888888889
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.31666666666666665,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.3366119621573287
+  },
+  "pilot_L01|K5|Q4": {
+   "n": 55,
+   "dung": 0.2909090909090909,
+   "macro_f1": 0.2767646065518406,
+   "balanced_accuracy": 0.2632367632367632,
+   "macro_f1_2lop": 0.3318135764944276,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.3125,
+     "recall": 0.19230769230769232,
+     "f1": 0.2380952380952381
+    },
+    "deposit": {
+     "n": 7,
+     "precision": 0.2,
+     "recall": 0.14285714285714285,
+     "f1": 0.16666666666666666
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.4,
+     "recall": 0.45454545454545453,
+     "f1": 0.4255319148936171
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": 0.0,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 13,
+     "welded strand": 5,
+     "crushed": 5,
+     "deposit": 3
+    },
+    "deposit": {
+     "long scratch": 2,
+     "deposit": 1,
+     "welded strand": 3,
+     "crushed": 1
+    },
+    "long scratch": {
+     "long scratch": 10,
+     "crushed": 10,
+     "welded strand": 1,
+     "deposit": 1
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.18091025641025638,
+    0.39012221562221555
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.22222222222222224
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.2,
+     "macro_f1": 0.15555555555555556
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.25,
+     "macro_f1": 0.26666666666666666
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.5,
+     "macro_f1": 0.49743589743589745
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.14285714285714285,
+     "macro_f1": 0.2222222222222222
+    }
+   },
+   "macro_nhom_min_max": [
+    0.15555555555555556,
+    0.49743589743589745
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.2909090909090909,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   },
+   "ece_mo_ta": 0.3295755616482398
+  },
+  "pilot_L01|K5|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.30434782608695654,
+   "macro_f1": 0.23013455191673013,
+   "balanced_accuracy": 0.2692506768593725,
+   "macro_f1_2lop": 0.3448844884488449,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.3673469387755102,
+     "recall": 0.34615384615384615,
+     "f1": 0.3564356435643564
+    },
+    "deposit": {
+     "n": 14,
+     "precision": 0.08333333333333333,
+     "recall": 0.07142857142857142,
+     "f1": 0.07692307692307691
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.3409090909090909,
+     "recall": 0.32608695652173914,
+     "f1": 0.3333333333333333
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": 0.1,
+     "recall": 0.3333333333333333,
+     "f1": 0.15384615384615383
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "long scratch": 21,
+     "crushed": 18,
+     "deposit": 8,
+     "welded strand": 5
+    },
+    "deposit": {
+     "long scratch": 7,
+     "deposit": 1,
+     "welded strand": 3,
+     "crushed": 3
+    },
+    "long scratch": {
+     "crushed": 27,
+     "deposit": 3,
+     "long scratch": 15,
+     "welded strand": 1
+    },
+    "welded strand": {
+     "crushed": 1,
+     "long scratch": 1,
+     "welded strand": 1,
+     "deposit": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.15925111266115208,
+    0.33357666357704635
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.2,
+     "macro_f1": 0.13752913752913754
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.2727272727272727,
+     "macro_f1": 0.19017094017094016
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.3333333333333333,
+     "macro_f1": 0.2596638655462185
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.23157894736842105
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.3181818181818182,
+     "macro_f1": 0.2777777777777778
+    }
+   },
+   "macro_nhom_min_max": [
+    0.13752913752913754,
+    0.2777777777777778
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.30434782608695654,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   },
+   "ece_mo_ta": 0.28954381346024083
+  },
+  "pilot_L01|moc|E3": {
+   "n": 60,
+   "dung": 0.35,
+   "macro_f1": 0.14271131073907717,
+   "balanced_accuracy": 0.20272435897435898,
+   "macro_f1_2lop": 0.28542262147815434,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.37735849056603776,
+     "recall": 0.7692307692307693,
+     "f1": 0.5063291139240507
+    },
+    "deposit": {
+     "n": 7,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 24,
+     "precision": 0.14285714285714285,
+     "recall": 0.041666666666666664,
+     "f1": 0.06451612903225806
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 20,
+     "long scratch": 6,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 7,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 23,
+     "long scratch": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.09036047415468325,
+    0.21701210719221287
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 18,
+     "dung": 0.16666666666666666,
+     "macro_f1": 0.09523809523809523
+    },
+    "1": {
+     "n": 7,
+     "dung": 0.14285714285714285,
+     "macro_f1": 0.125
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.16666666666666666
+    },
+    "3": {
+     "n": 8,
+     "dung": 0.5,
+     "macro_f1": 0.16666666666666666
+    },
+    "4": {
+     "n": 15,
+     "dung": 0.4666666666666667,
+     "macro_f1": 0.1590909090909091
+    }
+   },
+   "macro_nhom_min_max": [
+    0.09523809523809523,
+    0.16666666666666666
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.35,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 24",
+     "welded strand": "0 / 3"
+    }
+   }
+  },
+  "pilot_L01|moc|Q4": {
+   "n": 55,
+   "dung": 0.36363636363636365,
+   "macro_f1": 0.2336882336882337,
+   "balanced_accuracy": 0.2657342657342658,
+   "macro_f1_2lop": 0.35053235053235055,
+   "theo_lop": {
+    "crushed": {
+     "n": 26,
+     "precision": 0.4,
+     "recall": 0.6153846153846154,
+     "f1": 0.4848484848484849
+    },
+    "deposit": {
+     "n": 7,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 22,
+     "precision": 0.26666666666666666,
+     "recall": 0.18181818181818182,
+     "f1": 0.21621621621621623
+    },
+    "welded strand": {
+     "n": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 16,
+     "long scratch": 10,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "long scratch": 1,
+     "crushed": 6,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 18,
+     "long scratch": 4,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 0,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.1123477645949556,
+    0.3640260808270676
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 7,
+     "dung": 0.7142857142857143,
+     "macro_f1": 0.41666666666666663
+    },
+    "1": {
+     "n": 15,
+     "dung": 0.26666666666666666,
+     "macro_f1": 0.14035087719298248
+    },
+    "2": {
+     "n": 12,
+     "dung": 0.5,
+     "macro_f1": 0.2222222222222222
+    },
+    "3": {
+     "n": 14,
+     "dung": 0.21428571428571427,
+     "macro_f1": 0.17647058823529413
+    },
+    "4": {
+     "n": 7,
+     "dung": 0.2857142857142857,
+     "macro_f1": 0.14814814814814817
+    }
+   },
+   "macro_nhom_min_max": [
+    0.14035087719298248,
+    0.41666666666666663
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.36363636363636365,
+    "accepted_recall": {
+     "crushed": "0 / 26",
+     "deposit": "0 / 7",
+     "long scratch": "0 / 22"
+    }
+   }
+  },
+  "pilot_L01|moc|gop_mo_ta": {
+   "n": 115,
+   "dung": 0.3565217391304348,
+   "macro_f1": 0.1609026369168357,
+   "balanced_accuracy": 0.20025083612040134,
+   "macro_f1_2lop": 0.3218052738336714,
+   "theo_lop": {
+    "crushed": {
+     "n": 52,
+     "precision": 0.3870967741935484,
+     "recall": 0.6923076923076923,
+     "f1": 0.496551724137931
+    },
+    "deposit": {
+     "n": 14,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "long scratch": {
+     "n": 46,
+     "precision": 0.22727272727272727,
+     "recall": 0.10869565217391304,
+     "f1": 0.14705882352941177
+    },
+    "welded strand": {
+     "n": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "confusion": {
+    "crushed": {
+     "crushed": 36,
+     "long scratch": 16,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "deposit": {
+     "crushed": 13,
+     "long scratch": 1,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "long scratch": {
+     "crushed": 41,
+     "long scratch": 5,
+     "deposit": 0,
+     "welded strand": 0
+    },
+    "welded strand": {
+     "crushed": 3,
+     "deposit": 0,
+     "long scratch": 0,
+     "welded strand": 0
+    }
+   },
+   "macro_ktc_luot_mo_ta": [
+    0.11428559915262043,
+    0.24108885554924842
+   ],
+   "theo_nhom": {
+    "0": {
+     "n": 25,
+     "dung": 0.32,
+     "macro_f1": 0.16161616161616163
+    },
+    "1": {
+     "n": 22,
+     "dung": 0.22727272727272727,
+     "macro_f1": 0.12345679012345678
+    },
+    "2": {
+     "n": 24,
+     "dung": 0.5,
+     "macro_f1": 0.16666666666666666
+    },
+    "3": {
+     "n": 22,
+     "dung": 0.3181818181818182,
+     "macro_f1": 0.1206896551724138
+    },
+    "4": {
+     "n": 22,
+     "dung": 0.4090909090909091,
+     "macro_f1": 0.14516129032258066
+    }
+   },
+   "macro_nhom_min_max": [
+    0.1206896551724138,
+    0.16666666666666666
+   ],
+   "co": {
+    "ti_le_co": 1.0,
+    "n_khong_co": 0,
+    "dung_khong_co": null,
+    "dung_khong_co_mo_ta": null,
+    "ktc_khong_co": null,
+    "dung_co": 0.3565217391304348,
+    "accepted_recall": {
+     "crushed": "0 / 52",
+     "deposit": "0 / 14",
+     "long scratch": "0 / 46",
+     "welded strand": "0 / 3"
+    }
+   }
+  }
+ },
+ "d": {
+  "pilot|A1|E3": {
+   "tong": {
+    "crushed→long scratch": "6 / 26",
+    "long scratch→crushed": "9 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "2 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 14",
+     "long scratch→crushed": "4 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 8",
+     "long scratch→crushed": "3 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "6 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A1|Q4": {
+   "tong": {
+    "crushed→long scratch": "12 / 26",
+    "long scratch→crushed": "7 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "8 / 22",
+     "long scratch→crushed": "7 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "4 / 5",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "1 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A1|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "18 / 52",
+    "long scratch→crushed": "16 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "3 / 5",
+     "long scratch→crushed": "2 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "5 / 17",
+     "long scratch→crushed": "4 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "10 / 30",
+     "long scratch→crushed": "10 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "5 / 8",
+     "long scratch→crushed": "6 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "4 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "2 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A2|E3": {
+   "tong": {
+    "crushed→long scratch": "5 / 26",
+    "long scratch→crushed": "11 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "4 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 14",
+     "long scratch→crushed": "3 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 8",
+     "long scratch→crushed": "4 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "7 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A2|Q4": {
+   "tong": {
+    "crushed→long scratch": "6 / 26",
+    "long scratch→crushed": "7 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 22",
+     "long scratch→crushed": "7 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "1 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A2|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "11 / 52",
+    "long scratch→crushed": "18 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "4 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "6 / 17",
+     "long scratch→crushed": "3 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "4 / 30",
+     "long scratch→crushed": "11 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "7 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "1 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A3|E3": {
+   "tong": {
+    "crushed→long scratch": "4 / 26",
+    "long scratch→crushed": "11 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "4 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 14",
+     "long scratch→crushed": "3 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 8",
+     "long scratch→crushed": "4 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "7 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A3|Q4": {
+   "tong": {
+    "crushed→long scratch": "4 / 26",
+    "long scratch→crushed": "9 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 22",
+     "long scratch→crushed": "9 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "1 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|A3|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "8 / 52",
+    "long scratch→crushed": "20 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "4 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "6 / 17",
+     "long scratch→crushed": "3 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 30",
+     "long scratch→crushed": "13 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "2 / 8",
+     "long scratch→crushed": "8 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "1 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K3|E3": {
+   "tong": {
+    "crushed→long scratch": "2 / 26",
+    "long scratch→crushed": "23 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "6 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "1 / 14",
+     "long scratch→crushed": "10 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 8",
+     "long scratch→crushed": "7 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "14 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "2 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K3|Q4": {
+   "tong": {
+    "crushed→long scratch": "2 / 26",
+    "long scratch→crushed": "18 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "1 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "3 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 22",
+     "long scratch→crushed": "14 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "2 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "7 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "3 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K3|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "4 / 52",
+    "long scratch→crushed": "41 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "7 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "1 / 17",
+     "long scratch→crushed": "13 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "3 / 30",
+     "long scratch→crushed": "21 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "16 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 13",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "9 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 7",
+     "long scratch→crushed": "5 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "2 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K5|E3": {
+   "tong": {
+    "crushed→long scratch": "7 / 26",
+    "long scratch→crushed": "16 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "6 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "4 / 14",
+     "long scratch→crushed": "7 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "3 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "12 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K5|Q4": {
+   "tong": {
+    "crushed→long scratch": "11 / 26",
+    "long scratch→crushed": "9 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "1 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "2 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "8 / 22",
+     "long scratch→crushed": "6 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "4 / 5",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "5 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "0 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|K5|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "18 / 52",
+    "long scratch→crushed": "25 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "7 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "6 / 17",
+     "long scratch→crushed": "9 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "11 / 30",
+     "long scratch→crushed": "9 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "5 / 8",
+     "long scratch→crushed": "12 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "5 / 13",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "6 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "2 / 7",
+     "long scratch→crushed": "1 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|R7k|E3": {
+   "tong": {
+    "crushed→long scratch": "5 / 26",
+    "long scratch→crushed": "16 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "6 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 14",
+     "long scratch→crushed": "7 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "3 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "13 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|R7k|Q4": {
+   "tong": {
+    "crushed→long scratch": "5 / 26",
+    "long scratch→crushed": "6 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "1 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 22",
+     "long scratch→crushed": "5 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "0 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot|R7k|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "10 / 52",
+    "long scratch→crushed": "22 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "7 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "5 / 17",
+     "long scratch→crushed": "7 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "5 / 30",
+     "long scratch→crushed": "8 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "14 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 13",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "3 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "1 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "2 / 7",
+     "long scratch→crushed": "0 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A1|E3": {
+   "tong": {
+    "crushed→long scratch": "5 / 26",
+    "long scratch→crushed": "15 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "6 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 14",
+     "long scratch→crushed": "5 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 8",
+     "long scratch→crushed": "4 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "10 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A1|Q4": {
+   "tong": {
+    "crushed→long scratch": "11 / 26",
+    "long scratch→crushed": "10 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "7 / 22",
+     "long scratch→crushed": "10 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "3 / 5",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "3 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 4",
+     "long scratch→crushed": "1 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A1|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "16 / 52",
+    "long scratch→crushed": "25 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "6 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "5 / 17",
+     "long scratch→crushed": "5 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "9 / 30",
+     "long scratch→crushed": "14 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "4 / 8",
+     "long scratch→crushed": "11 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "4 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "3 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "4 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "2 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A2|E3": {
+   "tong": {
+    "crushed→long scratch": "2 / 26",
+    "long scratch→crushed": "13 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "4 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "1 / 14",
+     "long scratch→crushed": "4 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 8",
+     "long scratch→crushed": "5 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "7 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A2|Q4": {
+   "tong": {
+    "crushed→long scratch": "3 / 26",
+    "long scratch→crushed": "9 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 22",
+     "long scratch→crushed": "9 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "2 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A2|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "5 / 52",
+    "long scratch→crushed": "22 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "4 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "3 / 17",
+     "long scratch→crushed": "4 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 30",
+     "long scratch→crushed": "14 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "8 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "2 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "3 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A3|E3": {
+   "tong": {
+    "crushed→long scratch": "3 / 26",
+    "long scratch→crushed": "11 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "4 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 14",
+     "long scratch→crushed": "4 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 8",
+     "long scratch→crushed": "3 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "7 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A3|Q4": {
+   "tong": {
+    "crushed→long scratch": "3 / 26",
+    "long scratch→crushed": "9 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "1 / 22",
+     "long scratch→crushed": "9 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "3 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "1 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|A3|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "6 / 52",
+    "long scratch→crushed": "20 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "4 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "4 / 17",
+     "long scratch→crushed": "4 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "2 / 30",
+     "long scratch→crushed": "12 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "0 / 8",
+     "long scratch→crushed": "8 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "1 / 13",
+     "long scratch→crushed": "1 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "3 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 7",
+     "long scratch→crushed": "1 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|K5|E3": {
+   "tong": {
+    "crushed→long scratch": "8 / 26",
+    "long scratch→crushed": "17 / 24"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "6 / 6"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "4 / 14",
+     "long scratch→crushed": "9 / 10"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "4 / 8",
+     "long scratch→crushed": "2 / 8"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "12 / 14"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "2 / 5",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "1 / 3",
+     "long scratch→crushed": "1 / 2"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 3",
+     "long scratch→crushed": "2 / 2"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|K5|Q4": {
+   "tong": {
+    "crushed→long scratch": "13 / 26",
+    "long scratch→crushed": "10 / 22"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 1",
+     "long scratch→crushed": "1 / 1"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "3 / 5"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "10 / 22",
+     "long scratch→crushed": "6 / 16"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "5 / 5",
+     "long scratch→crushed": "0 / 2"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "3 / 8",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "4 / 7"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "0 / 3"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "0 / 2"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  },
+  "pilot_L01|K5|gop_mo_ta": {
+   "tong": {
+    "crushed→long scratch": "21 / 52",
+    "long scratch→crushed": "27 / 46"
+   },
+   "theo_canh_ngan": {
+    "<15 px": {
+     "crushed→long scratch": "1 / 5",
+     "long scratch→crushed": "7 / 7"
+    },
+    "15–30 px": {
+     "crushed→long scratch": "6 / 17",
+     "long scratch→crushed": "12 / 15"
+    },
+    "≥30 px": {
+     "crushed→long scratch": "14 / 30",
+     "long scratch→crushed": "8 / 24"
+    }
+   },
+   "theo_luot": {
+    "inspection_04": {
+     "crushed→long scratch": "6 / 8",
+     "long scratch→crushed": "12 / 16"
+    },
+    "inspection_05": {
+     "crushed→long scratch": "5 / 13",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_15": {
+     "crushed→long scratch": "1 / 2",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_19": {
+     "crushed→long scratch": "0 / 2",
+     "long scratch→crushed": "5 / 9"
+    },
+    "inspection_20": {
+     "crushed→long scratch": "2 / 2",
+     "long scratch→crushed": "0 / 1"
+    },
+    "inspection_22": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "inspection_29": {
+     "crushed→long scratch": "0 / 4",
+     "long scratch→crushed": "3 / 4"
+    },
+    "inspection_40": {
+     "crushed→long scratch": "3 / 7",
+     "long scratch→crushed": "1 / 5"
+    },
+    "inspection_47": {
+     "crushed→long scratch": "0 / 5",
+     "long scratch→crushed": "2 / 4"
+    },
+    "inspection_49": {
+     "crushed→long scratch": "0 / 0",
+     "long scratch→crushed": "1 / 2"
+    },
+    "old_video_1_20240617": {
+     "crushed→long scratch": "0 / 1",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_3_20240617": {
+     "crushed→long scratch": "2 / 4",
+     "long scratch→crushed": "0 / 0"
+    },
+    "old_video_4_20240617": {
+     "crushed→long scratch": "2 / 3",
+     "long scratch→crushed": "0 / 0"
+    }
+   }
+  }
+ },
+ "quyet": {
+  "macro": {
+   "E3": {
+    "A1": 0.3046738751307987,
+    "A2": 0.2698412698412698,
+    "A3": 0.2671125098347758,
+    "K5": 0.27199477351916374,
+    "moc": 0.20356037151702788,
+    "K3": 0.13815789473684212,
+    "R7k": 0.3045296717171717
+   },
+   "Q4": {
+    "A1": 0.5068160597572362,
+    "A2": 0.4444444444444445,
+    "A3": 0.43274853801169594,
+    "K5": 0.30795733121314517,
+    "moc": 0.1664021164021164,
+    "K3": 0.3453312467396974,
+    "R7k": 0.5396103896103895
+   }
+  },
+  "thang": {
+   "E3": "A1",
+   "Q4": "A1"
+  },
+  "hon_moc_K5": {
+   "E3": {
+    "A1": 0.03267910161163495,
+    "A2": -0.0021535036778939087,
+    "A3": -0.004882263684387933
+   },
+   "Q4": {
+    "A1": 0.19885872854409103,
+    "A2": 0.1364871132312993,
+    "A3": 0.12479120679855077
+   }
+  },
+  "ket_luan_tang_A": "INCONCLUSIVE",
+  "tang_B_thay_A": {
+   "K3": false,
+   "R7k": false
+  },
+  "luat": "README v0.7 §2.5 — ngưỡng 0,10 = quy ước vận hành (không phải ngưỡng khoa học)"
+ }
+}

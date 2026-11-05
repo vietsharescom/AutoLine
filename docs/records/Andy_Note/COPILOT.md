@@ -1,482 +1,394 @@
-Q1. Thiết kế so sánh hiện tại có công bằng không?
-Quan điểm
+Đánh giá tổng thể FID-008 trước khi code
 
-Công bằng cho mục tiêu "gán lớp", nhưng chưa công bằng cho mục tiêu "pipeline thật".
+Đây là một FID P0 thực sự, không phải vì SAM3 quan trọng, mà vì:
 
-Tôi đồng ý với:
+FID-008 quyết định liệu AutoLine có nên dùng SAM3 để cải thiện hình học box hay không.
+
+Nếu FID-008 sai:
 
 Plain Text
-Crop từ box thước
+EXP-030
 ↓
-Classification
-
-làm bước đầu của ALN-EXP-029.
-
-Vì hiện tại câu hỏi của EXP-029 là:
-
-Plain Text
-Localization đã đúng
+Kết luận sai về SAM3
 ↓
-Ai gọi tên tốt hơn?
+FID-009B sai
+↓
+Stage 1 tốn công người hơn
 
-không phải:
-
-Plain Text
-End-to-end system tốt hơn?
-
-Các kỹ thuật K2, K3, R7k đang cùng nhìn một crop quanh vùng lỗi nên so sánh semantic/classification tương đối công bằng. turn0upload
-
-Điều các bạn có thể đang sai
-
-K3 đang được lợi hơn K2.
-
-Vì:
+Tôi đánh giá:
 
 Plain Text
-RF-DETR
+Mục tiêu: 9.5/10
+Kiến trúc: 9/10
+Test-first: 10/10
+Rủi ro kỹ thuật: 2 điểm lớn
+Khả năng triển khai: Cao
 
-được huấn luyện trên box.
+Tôi sẽ APPROVE có điều kiện, không APPROVE nguyên trạng.
 
-Trong khi:
+Điều đúng nhất trong FID-008
+1. So B với D, không phải A với D
+
+Đây là quyết định rất đúng.
+
+Hiện FID-008 có:
 
 Plain Text
-DINOv2-kNN
-
-được ép phân loại trên crop.
-
-K3 vẫn nhìn thấy:
-
-Plain Text
-spatial structure
-context
-
-nhiều hơn.
-
-Khuyến nghị
-
-Tách thành:
-
-Level A
-Plain Text
-Classification-only
+A = box nháp
  
-GT box
-↓
-crop
-↓
-classify
-
-(K2, GPT classifier)
-
-Level B
-Plain Text
-Detector-assisted classification
+B = gộp + co hình học
  
-GT box + detector logits
+C = SAM ảnh đầy đủ
+ 
+D = SAM crop/phóng
 
-(K3, R7k)
+và chốt:
 
-Không gộp kết quả hai level thành một bảng.
+Plain Text
+D vs B
 
-Độ tin cậy: Cao.
+là cấu hình chính.
 
-Q2. Dữ liệu ít + cùng người vẽ
-Quan điểm
+Tôi đồng ý hoàn toàn.
 
-Đây là rủi ro lớn nhất của EXP-029.
+Lý do:
+
+Nếu so:
+
+Plain Text
+A vs D
+
+thì không biết lợi ích đến từ:
+
+Plain Text
+gộp hình học
+
+hay:
+
+Plain Text
+SAM
+ 
+2. OBB robust thay vì minAreaRect
+
+Đây là nâng cấp đúng.
+
+Long scratch LineVue:
+
+Plain Text
+mảnh
+đứt đoạn
+nhiều đoạn
+
+MinAreaRect rất dễ bị:
+
+Plain Text
+1 điểm nhiễu
+
+kéo lệch.
+
+Percentile:
+
+Plain Text
+2 / 98
+
+hợp lý hơn.
+
+3. 3 trạng thái
+Plain Text
+obb_generated
+obb_uncertain
+fallback_original_box
+ 
+
+Tôi rất thích.
+
+Đây chính là:
+
+Plain Text
+Fail safe
+
+Thiết kế đúng.
+
+Không có:
+
+Plain Text
+Mask tốt
+↓
+OBB xấu
+↓
+vẫn dùng
+ 
+Hai điểm lớn cần sửa
+Vấn đề 1: 2% box area
 
 Hiện:
 
 Plain Text
-Pilot 80 defects
-+
-L01 60 defects
+mask < 2% box area
+↓
+fallback
 
-do cùng một người sinh ra. turn0upload
+Tôi nghĩ đây là điểm nguy hiểm nhất.
 
-Điều đáng lo
+Lý do:
 
-Không phải:
-
-Plain Text
-Overfitting ảnh
-
-mà là:
-
-Plain Text
-Overfittng annotation style.
-
-Ví dụ:
-
-Plain Text
-Andy
-
-có xu hướng:
-
-Plain Text
-crushed
-
-vẽ ngắn hơn.
-
-Hoặc:
+Theo RPT-022:
 
 Plain Text
 long scratch
+median width ≈ 2.5 px
 
-vẽ theo một pattern cố định.
-
-Model học luôn style đó.
-
-Có nên bỏ L01?
-Không
-
-Tôi không bỏ.
-
-Nhưng tôi sẽ báo riêng:
+và:
 
 Plain Text
-Pilot only
+box width ≈ 26 px
+
+Một long scratch hoàn toàn hợp lệ có thể chỉ chiếm:
+
+Plain Text
+1–3%
+
+box.
+
+###Hệ quả
+
+FID-008 có thể:
+
+Plain Text
+tự loại những vết mảnh nhất
+
+ngay từ đầu.
+
+Khuyến nghị
+
+Đổi:
+
+Plain Text
+2% area
+
+thành:
+
+Plain Text
+2 điều kiện
  
-Pilot + L01
-
-Nếu chênh lệch lớn:
-
-Plain Text
-L01 đang gây bias.
-Thêm một báo cáo nên có
-Plain Text
-Train on Pilot
-↓
-Evaluate on Q4
- 
-Train on Pilot+L01
-↓
-Evaluate on Q4
-
-Điều này sẽ lộ ngay annotation-style bias.
-
-Độ tin cậy: Cao.
-
-Q3. Crushed ↔ Long Scratch
-Quan điểm
-
-Đây là bài toán trung tâm.
-
-Các số hiện có:
-
-Plain Text
-GPT:
-crushed 0/33
- 
-25 bị đổi sang scratch
-
-đã chứng minh điều đó. turn0upload
-
-Vì sao DINOv2 gặp khó?
-
-DINOv2 embedding gần như:
-
-Plain Text
-global appearance
-
-nhưng:
-
-Plain Text
-crushed
-vs
-long scratch
-
-khác nhau ở:
-
-Plain Text
-local geometry
-width
-surface deformation
-Tôi khuyên
-
-Không dùng:
-
-Plain Text
-full crop
-
-làm đặc trưng duy nhất.
-
-Thêm 3 feature rẻ
-F1
-Plain Text
-width / strand width
-F2
-Plain Text
-aspect ratio
-F3
-Plain Text
-edge roughness
-
-Sau đó:
-
-Plain Text
-DINO embedding
+mask_area_pct
 +
-3 handcrafted features
-↓
-Logistic
+skeleton_length_pct
 
-Thường tốt hơn kNN thuần.
-
-Thêm ứng viên
-Không phải GPT
-Linear probe DINOv2
-
-Rất nên thử.
-
-GPU gần như không đáng kể.
-
-Độ tin cậy: Cao.
-
-Q4. Ngưỡng L2
-Quan điểm
-
-Hiện tại:
+Chỉ fallback khi:
 
 Plain Text
-Lower CI Precision >= 0.60
+area nhỏ
 AND
- 
-Coverage >= 0.50
+length nhỏ
+Vấn đề 2: Điều kiện "trục lệch 15°"
 
-là hơi thấp.
-
-Vì sao?
-
-L2 nghĩa là:
+Tôi không đồng ý dùng:
 
 Plain Text
-Máy tự điền lớp
+box trục gốc
 
-Người chỉ xác nhận.
+làm chuẩn tuyệt đối.
 
 Ví dụ:
 
+Người vẽ:
+
 Plain Text
-Coverage=50%
+box thẳng
+
+theo QĐ 133.
+
+Nhưng SAM phát hiện:
+
+Plain Text
+vết hơi xiên
+
+thật.
+
+Lúc đó:
+
+Plain Text
+Δθ > 15°
  
-Precision=60%
 
-thực chất:
+chưa chắc là lỗi.
+
+Khuyến nghị
+
+Thay vì:
 
 Plain Text
-40% lỗi
+angle only
 
-trên phần máy dám đoán.
+dùng:
 
-Tôi không muốn population đó được auto-filled.
-
-Đề xuất
-L2
 Plain Text
-Lower CI selective precision >= 0.75
+angle
++
+eccentricity
++
+overlap gain
+
+rồi mới quyết định.
+
+Điều tôi muốn bổ sung
+T8
+
+Hiện T1–T7 rất tốt.
+
+Nhưng thiếu:
+
+Consistency
+
+Chạy:
+
+Plain Text
+P1
+P2
+
+trên cùng input.
+
+Nếu:
+
+Plain Text
+OBB khác nhau hoàn toàn
+
+thì:
+
+Plain Text
+mask unstable
+Tôi muốn thêm
+Plain Text
+T8
  
-Coverage >= 0.40
-Candidate
-Plain Text
-0.60–0.75
+OBB overlap giữa các prompt >= X
 
-↓
+cho các trường hợp đơn giản.
 
-Top-2 suggestion only.
+Gộp cùng trục
 
-Below
-Plain Text
-<0.60
-
-↓
-
-Do not pre-fill.
-
-Độ tin cậy: Vừa-cao.
-
-Q5. Thước E3 + Q4
-Quan điểm
-
-Điểm yếu lớn nhất hiện nay.
-
-Các bạn đã tự chỉ ra:
+Tôi thích ý tưởng:
 
 Plain Text
-Q4
-E3
+≤ 1 strand width
 
-khác cluster nhưng:
+được hiện thực bằng:
 
 Plain Text
-cùng video
-
-turn0upload
-
-Tôi sẽ làm gì?
-
-Không thay.
+g × width
 
 Nhưng:
 
-Báo 2 tầng
-Plain Text
-In-video generalizaion
-
-và
+Hiện:
 
 Plain Text
-Cross-domain Hydro
-
-tách riêng.
-
-Không kết luận
-Plain Text
-production performance
-
-từ E3/Q4.
-
-Độ tin cậy: Cao.
-
-Q6. Kết hợp kỹ thuật
-Quan điểm
-
-Không dùng:
-
-Plain Text
->=2 đồng ý
-
-làm luật cuối.
-
-Vì sao?
-
-Hiện dữ liệu quá nhỏ.
-
-Plain Text
-Voting
-
-che mất lỗi hệ thống.
-
-Đề xuất
-Hạng 1
-Plain Text
-Calibration
-
-theo xác suất.
-
-Hạng 2
-Plain Text
-Top-2 candidate
-Hạng 3
-Plain Text
-Voting
-
-chỉ làm baseline.
-
-Độ tin cậy: Vừa.
-
-Q7. Kế hoạch còn thiếu gì?
-Thiếu lớn nhất
-Consistency metric
-
-Các bạn đã phát hiện:
-
-Plain Text
-42 đúng ổn định
-29 sai ổn định
-11 đổi tên
-
-turn0upload
-
-Đây là metric cực hay.
-
-Nên đưa lên KPI chính thức.
-
-Ví dụ:
-
-Plain Text
-Class Consistecy
-
-qua:
-
-Plain Text
-3 runs
-3 neighboring frames
-Q8. Phương án tôi chọn (xếp hạng)
-🥇 K3 + R7k
-
-RF-DETR Hydro 7-class prior.
-
-Vì sao?
-
-Đây là thứ duy nhất hiện có bằng chứng:
-
-Plain Text
-Hydro performance
-
-thực.
-
-🥈 K2
-
-DINOv2 + linear probe
-
-🥉 GPT classifier
-
-Không localization.
-
-Chỉ classification on crop.
-
-Không ưu tiên
-Plain Text
-Prompt engineering
-
-làm trung tâm.
-
-Kết luận cuối
-Điều các số liệu đang nói
-
-Không phải:
-
-Plain Text
-GPT kém.
-
-Mà là:
-
-Plain Text
-GPT có semantic understanding
-nhưng không có ontology commitment.
-
-Nó:
-
-✅ biết "gouge", "abrasion", "scratch" gần nhau.
-
-❌ không biết AutoLine chỉ được phép dùng:
-
-Plain Text
-7 labels
-Chiến lược tôi khuyến nghị
-AutoLine tiếp tục pipeline hiện tại.
-
-Không đổi S1–S8.
-
-Nhưng đổi triết lý
-
-Từ:
-
-Plain Text
-Prompt + Anchor
-=
-final solution
-
-sang:
-
-Plain Text
-Prompt + Anchor
-=
-cold-start assistant
+g = 1
  
-Hydro-trained foundation model
-=
-production path
 
-Đây là điều gần như toàn bộ dữ liệu A–F, H-a…H-f và I1–I7 đang cùng chỉ tới.
+là giả định mạnh.
+
+Tôi sẽ:
+
+Plain Text
+g = 0.5
+g = 1.0
+g = 1.5
+
+ghi trong metadata.
+
+Không khóa cứng vào code.
+
+Co bề ngang
+
+Đây là phần sáng tạo nhất của FID-008.
+
+Tôi thích nó hơn SAM.
+
+Thật sự.
+
+Lý do:
+
+Theo số liệu hiện có:
+
+Plain Text
+Long scratch
+↓
+rất mảnh
+
+Nếu:
+
+Plain Text
+FWHM
+
+làm việc được thì khả năng:
+
+Plain Text
+B (hình học)
+
+đã thắng phần lớn giá trị của:
+
+Plain Text
+SAM
+
+Tôi sẽ đặc biệt theo dõi:
+
+Plain Text
+B vs D
+
+Nếu:
+
+Plain Text
+D - B < 0.05
+
+thì gần như kết luận:
+
+Plain Text
+SAM không đáng tiền.
+Quan hệ với EXP-030
+
+Tôi nghĩ FID-008 đang làm đúng:
+
+Biến EXP-030 từ "đánh giá SAM đẹp không" thành "đánh giá SAM có tạo giá trị vượt hình học hay không".
+
+Đây là khác biệt rất lớn.
+
+Quyết định cuối
+Tôi duyệt
+
+✅ Kiến trúc tổng thể.
+ ✅ Bốn nhánh A/B/C/D.
+ ✅ OBB robust.
+ ✅ Test-first.
+ ✅ 3 trạng thái output.
+
+Tôi yêu cầu sửa trước khi khóa
+S1
+
+Điều kiện:
+
+Plain Text
+mask < 2%
+ 
+
+không được dùng một mình.
+
+S2
+
+Điều kiện:
+
+Plain Text
+angle > 15°
+
+không được dùng một mình.
+
+S3
+
+Thêm:
+
+Plain Text
+T8 consistency
+ 
+Kết luận một câu
+
+FID-008 hiện đã đủ tốt để bắt đầu code, nhưng trước khi khóa tôi sẽ sửa 2 tiêu chí fallback (area-only và angle-only), vì chính long scratch của LineVue là loại đối tượng có xác suất cao bị loại nhầm bởi hai luật này. Nếu sửa ba điểm trên, FID-008 sẽ là nền tảng rất vững cho EXP-030 và cho phép trả lời một câu hỏi cực kỳ quan trọng: SAM3 có thực sự mang lại giá trị vượt quá các phép xử lý hình học đơn giản hay không.

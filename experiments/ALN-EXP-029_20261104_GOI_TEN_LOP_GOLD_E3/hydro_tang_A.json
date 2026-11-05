@@ -1,0 +1,120 @@
+{
+ "loai": "ALN-EXP-029 — đối chiếu miền Hydro (tầng A, 236 đơn vị EXP-017, fold split_hydro_lock); không dùng để quyết LineVue",
+ "so_don_vi": 236,
+ "lop": {
+  "spaced strand": 81,
+  "welded strand": 17,
+  "broken strand": 31,
+  "crushed": 29,
+  "deposit": 39,
+  "long scratch": 24,
+  "bent strand": 15
+ },
+ "ket_qua": {
+  "A1|s10": {
+   "macro_f1": 0.6383635141352465,
+   "dung": 0.7161016949152542,
+   "recall_lop": {
+    "bent strand": "3 / 15",
+    "broken strand": "20 / 31",
+    "crushed": "14 / 29",
+    "deposit": "21 / 39",
+    "long scratch": "17 / 24",
+    "spaced strand": "79 / 81",
+    "welded strand": "15 / 17"
+   }
+  },
+  "A1|s50": {
+   "macro_f1": 0.6482624254781831,
+   "dung": 0.7076271186440678,
+   "recall_lop": {
+    "bent strand": "5 / 15",
+    "broken strand": "18 / 31",
+    "crushed": "14 / 29",
+    "deposit": "22 / 39",
+    "long scratch": "15 / 24",
+    "spaced strand": "78 / 81",
+    "welded strand": "15 / 17"
+   }
+  },
+  "A2|s10": {
+   "macro_f1": 0.6872438794117312,
+   "dung": 0.7542372881355932,
+   "recall_lop": {
+    "bent strand": "5 / 15",
+    "broken strand": "22 / 31",
+    "crushed": "20 / 29",
+    "deposit": "22 / 39",
+    "long scratch": "18 / 24",
+    "spaced strand": "76 / 81",
+    "welded strand": "15 / 17"
+   }
+  },
+  "A2|s50": {
+   "macro_f1": 0.6851220956683236,
+   "dung": 0.7330508474576272,
+   "recall_lop": {
+    "bent strand": "7 / 15",
+    "broken strand": "20 / 31",
+    "crushed": "22 / 29",
+    "deposit": "18 / 39",
+    "long scratch": "20 / 24",
+    "spaced strand": "72 / 81",
+    "welded strand": "14 / 17"
+   }
+  },
+  "A3|s10": {
+   "macro_f1": 0.6403403338968496,
+   "dung": 0.7033898305084746,
+   "recall_lop": {
+    "bent strand": "5 / 15",
+    "broken strand": "20 / 31",
+    "crushed": "19 / 29",
+    "deposit": "20 / 39",
+    "long scratch": "17 / 24",
+    "spaced strand": "71 / 81",
+    "welded strand": "14 / 17"
+   }
+  },
+  "A3|s50": {
+   "macro_f1": 0.6597076580978053,
+   "dung": 0.6991525423728814,
+   "recall_lop": {
+    "bent strand": "8 / 15",
+    "broken strand": "18 / 31",
+    "crushed": "21 / 29",
+    "deposit": "16 / 39",
+    "long scratch": "18 / 24",
+    "spaced strand": "70 / 81",
+    "welded strand": "14 / 17"
+   }
+  },
+  "K5|-": {
+   "macro_f1": 0.2934346291416295,
+   "dung": 0.3220338983050847,
+   "recall_lop": {
+    "bent strand": "2 / 15",
+    "broken strand": "11 / 31",
+    "crushed": "9 / 29",
+    "deposit": "1 / 39",
+    "long scratch": "12 / 24",
+    "spaced strand": "29 / 81",
+    "welded strand": "12 / 17"
+   }
+  },
+  "moc|-": {
+   "macro_f1": 0.07300585849481747,
+   "dung": 0.3432203389830508,
+   "recall_lop": {
+    "bent strand": "0 / 15",
+    "broken strand": "0 / 31",
+    "crushed": "0 / 29",
+    "deposit": "0 / 39",
+    "long scratch": "0 / 24",
+    "spaced strand": "81 / 81",
+    "welded strand": "0 / 17"
+   }
+  }
+ },
+ "so_cu_EXP017_M1_macro": 0.579
+}

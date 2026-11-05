@@ -11,10 +11,10 @@
 #   Mọi FID / EXP có tệp PHẢI nằm trong ít nhất 1 bước (check đỏ). Mã chưa có tệp = "chưa viết" (tên ở ten_chua_viet).
 dang_lam:
   buoc: 8
-  ma: 'Gate 2 → Stage 1 tự động hoá (QĐ 119): EXP-027 DONE — cổng ô 5 YES có giới hạn (U2 R tâm 0,722 · IoU 0,5 0,378 · P 0,237); CONS-044 v1.1 APPROVED'
-  viec: 'FID-000 v0.7 APPROVED (QĐ 120, ALN-122 Done) → code score.py §3.15. Còn 5 DRAFT chờ Andy duyệt: EXP-032 tăng precision (ALN-169) · EXP-029 v0.3 gán lớp (ALN-167) · EXP-030 v0.2 mask (ALN-168) · FID-009 Stage 1 CVAT (ALN-133) · FID-014 §3.13 v1.5'
-  thieu: 'Andy duyệt 6 tài liệu · CA-029 mở (FID-000 v0.7 code + leave-one-video-out EXP-027) · còn mở: mask sau duyệt box · lỗi chính A / B · CLIP · gold đợt 2 A / B · commit phiên 19'
-  se_lam: 'Andy duyệt → chạy EXP-032 audit · EXP-029 · EXP-030 (0–0,8 USD) → code FID-000 v0.7 + FID-009 → lô Stage 1 + EXP-031 Kinectrics'
+  ma: 'Gate 2 → Stage 1 tự động hoá (QĐ 119): EXP-029 DONE (gán lớp INCONCLUSIVE — lỗi trong cặp crushed ↔ long scratch) · QĐ 140 mask / OBB (RPT-022)'
+  viec: 'Chờ Andy: ALN-181 Stage 1 điền lớp tạm (gộp cặp + A1 + cờ) · ALN-180 duyệt FID-008 v0.2 (box → mask → OBB) · ALN-176 sửa nhãn crushed · ALN-183 James câu A / B'
+  thieu: 'FID-008 code mask_obb.py · EXP-030 v0.4 README · FID-009 phần B (engine lớp) · nhãn crushed chỉnh theo QĐ 138 · commit phiên 22'
+  se_lam: 'ALN-180 test → mask_obb.py → EXP-030 v0.4 thăm dò (pilot + Q4) · ALN-182 chạy lại tầng A sau ALN-176 · lô Stage 1 L02 đo thao tác sửa lớp'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản
   FID-008: Stage 0 — VLM → SAM 3 → OBB
@@ -89,7 +89,7 @@ tang:
          thieu: "N2 vẽ mới bộ kiểm LineVue theo Hydro + chia lại gold Hydro (QĐ 10); split theo vết sau thu gọn khung — SRS-CS-002 / 003 / 009, DATA-004 / 005 / 012"}
       - {id: a_vlm, ten: "3. VLM tìm vật (Qwen local / GPT khi được phép)", fid: [FID-003], exp: [EXP-019, EXP-020, EXP-003, EXP-018], trang_thai: chua,
          thieu: "A5 — SRS-CS-004; đầu vào VLM chính thức = ảnh đã chuẩn hoá PASS (FID-003 §3.5, QĐ 41)"}
-      - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [], exp: [EXP-030], trang_thai: chua,
+      - {id: a_sam3, ten: "4. SAM 3 mask → OBB", fid: [FID-008], exp: [EXP-030], trang_thai: chua,
          thieu: "A5 — SRS-CS-005; SAM 3 = models/sam3 (OPN-04 đóng)"}
       - {id: a_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-000, FID-005], exp: [EXP-027, EXP-028, EXP-029, EXP-032, EXP-033, EXP-034, EXP-035], trang_thai: chua,
          thieu: "A3 chép score / decide — SRS-CS-006"}

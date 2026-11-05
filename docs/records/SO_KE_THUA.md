@@ -89,6 +89,7 @@ fdetr-small-hydro\`, sha256 `df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f
 - Phiên 13 (2026-11-02): 0 tệp chép từ LVL.
 - Phiên 14 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc LVL + Auto_Label để tổng hợp kết quả).
 - Phiên 15 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc README LVL / CAL để lấy cấu hình train cho bảng kết quả §I.5).
+- Phiên 22 (2026-11-04 → 05): 0 tệp chép từ LVL (chỉ ĐỌC `categories` của LVL-EXP-010 `_annotations.coco.json` để xác nhận thứ tự lớp Hydro 7 cho R7k — không chép).
 - Phiên 21 (2026-11-04): 0 tệp chép từ LVL (dùng lại code / số AutoLine; Hydro ảnh mẫu REF-015 đã có).
 - Phiên 20 (2026-11-03 → 04): 2 tệp model chép từ LVL (`models/dinov2_small` config + safetensors, QĐ 124) + 5 hình EN chép chỉ đọc từ LVL-RPT-030 vào ALN-RPT-019/figs (QĐ 128).
 - Phiên 19 (2026-11-03 → 04): 0 tệp chép từ LVL (chỉ đọc cache DINOv2 / CLIP để kiểm có sẵn; chưa chép — chờ Andy duyệt EXP-029 / 032).

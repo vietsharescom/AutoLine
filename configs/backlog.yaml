@@ -1709,6 +1709,70 @@ items:
   kiem:
   - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
   - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-183
+  loai: Decision
+  cha: ALN-053
+  ten: 'Andy gửi James / Kinectrics câu A / B: Stage 1 cần (A) box / OBB + lớp, hay (B) thêm mask pixel mỗi vết (RPT-022 §4, QĐ 140) — quyết U2'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy gửi (gửi ra ngoài — Claude không gửi)
+  dod: 'trả lời của khách chép vào docs/records/source/ → QĐ → FID-014 §3.15 / FID-009 phần B nếu B'
+  tai_lieu: 'docs/records/reports/ALN-RPT-022_20261104_MASK_OBB_KE_HOACH_CUOI/README.md §4'
+  ghi_chu: 'Phiên 22 (QĐ 140 câu 4). CHUYỂN từ hàng đợi phiên 22.'
+- key: ALN-182
+  loai: Task
+  cha: ALN-003
+  ten: 'EXP-029 Đ2 — chạy lại tầng A (A1 / A2 / A3 · K5 · đường cơ sở) trên nhãn crushed đã sửa (ALN-176): giữ 5 nhóm lượt quay, chọn crop / ngưỡng lại trên pilot mới; đọc gold E3 bản mới'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-176
+  nguoi: Claude (vài phút, không train) · Andy duyệt README phiên bản mới (QĐ 109)
+  dod: 'nhãn mới khoá → README EXP-029 v1.1 / EXP mới DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/BAO_CAO_THU_NGHIEM.md §6 Đ2'
+  ghi_chu: 'Phiên 22: EXP-029 INCONCLUSIVE — lỗi trong cặp crushed ↔ long scratch (gộp đúng 96–98 %). CHUYỂN từ hàng đợi phiên 22.'
+- key: ALN-181
+  loai: Decision
+  cha: ALN-008
+  ten: 'EXP-029 Đ3 + Đ4 — Stage 1 điền lớp tạm: gộp crushed + long scratch thành 1 lớp tạm, A1 DINOv2 kNN điền + cờ mọi box (hoặc luật §2.5: đường cơ sở + cờ) → đo thật ở lô Stage 1 kế (thao tác sửa lớp / box, giờ, ảnh gold cài ẩn)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy chọn phương án (QĐ) · Claude cấu hình FID-009 phần B + đo lô
+  dod: 'QĐ → configs/stage1_nhap.yaml (engine lớp) → lô L02 → báo cáo + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/BAO_CAO_THU_NGHIEM.md §5–§6'
+  ghi_chu: 'Phiên 22: ước % box phải sửa lớp (mô tả, sau khi xem thước) — đường cơ sở E3 57 % / Q4 75 % · A1 45 / 45 % · A1 + gộp cặp 20 / 11 %. CHUYỂN từ hàng đợi phiên 22.'
+- key: ALN-180
+  loai: Task
+  cha: ALN-053
+  ten: 'FID-008 box → mask → OBB (QĐ 140, RPT-022 §5): crop / phóng có ánh xạ toạ độ · SAM 3 P1 / P2 · OBB robust 3 trạng thái · gộp box cùng trục (nhánh B) · metadata; + FID-000 N12 (IoU đa giác · centerline δ 1 / 2 / 3 px · bootstrap theo lượt quay) → test trước → src/autoline/mask_obb.py'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude viết FID + code · Andy duyệt FID (QĐ 109)
+  dod: 'FID-008 DRAFT → Andy APPROVE → tests/test_mask_obb.py đỏ → mask_obb.py → xanh → thử khô 4 box pilot → EXP-030 v0.4 README'
+  tai_lieu: 'docs/records/reports/ALN-RPT-022_20261104_MASK_OBB_KE_HOACH_CUOI/README.md · docs/features/ALN-FID-008_20261104_MASK_OBB.md'
+  ghi_chu: 'Phiên 22 QĐ 140. ALN-053 (Story) blocked_by ALN-051 cũ — việc này làm trước theo QĐ 140.'
+  kiem:
+  - fid:FID-008
+- key: ALN-179
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất — EXP riêng "đổ nước" (anomaly localization): học bề mặt cáp LineVue lành → bản đồ bất thường → gom vùng (ngưỡng + morphology; watershed để sau) → vùng ứng viên cho vết li ti / mờ mà detector không tách được từng vết; nhãn anomaly_region tách khỏi defect_instance'
+  uu_tien: 6
+  trang_thai: Backlog
+  nguoi: Claude soạn README · Andy duyệt (QĐ 109) + khoanh vùng tham chiếu ~20 ảnh nếu chạy
+  dod: 'kiểm nguồn ảnh "lành" (không dùng nhãn LineVue v1.5 khoá — QĐ 92 / cam_dung.yaml) → README DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-049_20261104_CONSULTATION_REPORT_TONG_HOP_EXP030_MASK_SAM3.md · ALN-CONS-048 Q17 / Q18 · ALN-CONS-048/gpt_20261104.md Q17'
+  ghi_chu: 'Andy phiên 22: "thử tưởng tượng nhiều con rạch nhỏ suối nhỏ không thể detect được. thì dùng nước đổ, nơi nào trũng thì sẽ có vùng màu trũng" → GPT Q17: khả thi, là anomaly localization (PatchCore / MVTec AD), không phải SAM 3 → Andy: "ý tưởng này được ủng hộ nhưng cần phải có thử nghiệm riêng". CHỈ kế hoạch — chưa làm.'
+- key: ALN-178
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất — EXP-030B (U3): mask làm đích học detect vết mảnh — 3 nhánh cùng fold lượt quay: box · mask SAM 3 (crop phóng) · dải tolerance từ trục box người vẽ; chấm E3 / Q4 riêng bằng box suy ra'
+  uu_tien: 6
+  trang_thai: Backlog
+  nguoi: Claude soạn README + chạy · Andy duyệt (QĐ 109)
+  dod: 'sau EXP-030 v0.4 (U1) → README DRAFT → Andy APPROVE → train → báo cáo + sổ cái'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-049_20261104_CONSULTATION_REPORT_TONG_HOP_EXP030_MASK_SAM3.md · ALN-CONS-048 Q14–Q16'
+  ghi_chu: 'Andy phiên 22: "với dạng sợi mảnh dài như linevue thì mask cho loang màu thì sẽ giúp chính xác detect". Copilot + GPT: tách khỏi EXP-030, không dùng thẳng mask SAM 3 làm đích. CHỈ kế hoạch — chưa làm.'
 - key: ALN-177
   loai: Task
   cha: ALN-003
@@ -1793,17 +1857,19 @@ items:
   nguoi: Claude soạn + chạy · Andy duyệt + xem lưới (~10 phút)
   dod: 'README DRAFT → Andy APPROVE → thu → mask → lưới → Andy xem → cham → báo cáo + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-030_20261104_SAM3_MASK_VET_LV/README.md · kế hoạch §00 P5b · CONS-040 X8'
-  ghi_chu: 'Andy phiên 19 (04/11): "sam 3 chỉ dựa vào box, box tốt thì mask tốt, không cần thử?" → "đồng ý và cho kế hoạch trong kế hoạch có nêu những kết quả trước kia như trên và báo cáo. làm ngay". Xếp sau / song song EXP-029 (0 USD).'
+  ghi_chu: 'Andy phiên 19 (04/11): "sam 3 chỉ dựa vào box, box tốt thì mask tốt, không cần thử?" → "đồng ý và cho kế hoạch trong kế hoạch có nêu những kết quả trước kia như trên và báo cáo. làm ngay". Xếp sau / song song EXP-029 (0 USD). Phiên 22 **QĐ 140** (RPT-022): v0.3 (Đ / S / H 230 ô) KHÔNG chạy → v0.4 thăm dò pilot + Q4, 4 nhánh A / B / C / D, không đọc E3; cần FID-008 (ALN-180) trước.'
 - key: ALN-167
   loai: Task
   cha: ALN-003
   ten: 'EXP-029 — gọi tên lớp (khâu B) trên gold E3: RF-DETR 4 lớp (model EXP-027) · GPT M1 (prompt T11) · DINOv2-kNN (82 vết pilot trừ P17 / P19) → độ đúng theo lớp + macro'
   uu_tien: 1
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude soạn + chạy · Andy duyệt (QĐ 109)
   dod: 'README DRAFT → Andy APPROVE + §7 → chạy → báo cáo + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/README.md · ALN-EXP-017 · runs/ALN-044/m1/ket_qua.json'
-  ghi_chu: 'Andy phiên 19 (04/11): "chưa thấy đề cập detect [lớp] trong pipeline? gpt đã từng thử detect attribute thất bại vậy model nào" · "phải qua stage 2 mới thử? vậy tối nay thử luôn chưa".'
+  ghi_chu: 'Andy phiên 19 (04/11): "chưa thấy đề cập detect [lớp] trong pipeline? gpt đã từng thử detect attribute thất bại vậy model nào" · "phải qua stage 2 mới thử? vậy tối nay thử luôn chưa". Phiên 22 (05/11): **DONE v1.0** — §2.5 INCONCLUSIVE (A1 E3 0,31 / Q4 0,51; E3 chỉ +0,03 so K5); sổ cái SC-20261105-05; chờ Andy: ALN-176 trước khi chạy lại · luật Stage 1 tạm.'
+  kiem:
+  - exp:EXP-029
 - key: ALN-166
   loai: Task
   cha: ALN-003

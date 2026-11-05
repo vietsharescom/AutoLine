@@ -1,5 +1,5 @@
 # ALN-EXP-029 — Chọn engine điền sẵn lớp cho Stage 1 (khâu B): phân loại crop (DINOv2 kNN · linear probe · prototype · hình học) và RF-DETR (đầu 4 lớp · Hydro 7) — chia theo lượt quay, thước E3 + Q4
-ID: ALN-EXP-029 | Version: v0.7 | Status: APPROVED | Date: 2026-11-04
+ID: ALN-EXP-029 | Version: v1.0 | Status: DONE | Date: 2026-11-04
 Truy vết: SRS-S1-005 · **QĐ 136** (luôn điền sẵn lớp top-1) · **QĐ 137** (train lại K3 / R7k theo 5 nhóm lượt quay) · **QĐ 138** (crushed LineVue — giới hạn, chỉnh sau ALN-176) · QĐ 135 (không gọi lại GPT M1) · QĐ 134 (Q4 làm thước) · QĐ 119 · [ALN-CONS-047](../../docs/records/consultations/ALN-CONS-047_20261105_CONSULTATION_REPORT_TONG_HOP_EXP029_GAN_LOP.md) v0.4 (tư vấn Claude · Copilot · GPT) · [ALN-RPT-021](../../docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md) · FID-000 §3.15 N5 · FID-009 phần B · [ALN-EXP-017](../ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) · T11 `runs/ALN-044/m1/ket_qua.json` · [ALN-EXP-027](../ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md) | Bước pipeline: 8 · Gate 2
 Owner: Andy Phan | Author: Claude | Chạy (sau APPROVED): `python scripts/run_exp.py ALN-EXP-029 -- python experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/gt.py --buoc <a|b|c|d|e>` | Phần nặng: `runs/ALN-EXP-029/` (ngoài git)
 Dự án: AutoLine (project_id: autoline) · Backlog **ALN-167** | Train gộp nguồn? **KHÔNG** (K3 / R7k train trên pilot LineVue; Hydro chỉ qua trọng số khởi tạo) | Chỉ số chính: **độ đúng top-1 theo từng lớp khi máy điền mọi box** (recall + precision lớp, macro-F1) **trên fold lượt quay giữ lại**, báo E3 · Q4 riêng
@@ -102,16 +102,101 @@ E3 · Q4 · pilot cùng các lượt quay (khác cụm khung) → `CUNG_VIDEO_KH
 Đọc gold E3 **một lần** ở bước chấm (b + c cùng một lượt đọc, ghi sổ); Q4 ghi sổ.
 
 ## 4. Kết quả
-(điền sau khi chạy)
+
+### 4.0 Chi tiết thực thi — chốt TRƯỚC khi mở E3 / Q4 (phiên 22, 04/11; README §2 không đổi)
+Code: [gt.py](gt.py) (chuỗi) · [ta.py](ta.py) (tầng A, hàm thuần) · [tb.py](tb.py) (tầng B, hàm thuần) · test `tests/test_exp029.py` (17 test).
+| Chỗ README chưa ghi rõ | Chốt (Claude, V3 — chọn trước khi đọc thước) |
+|---|---|
+| Crop tầng A | hệ số phóng **mỗi cạnh quanh tâm box**: s10 = × 1,10 · s50 = × 1,50; cạnh tối thiểu 32 px (như EXP-017); kẹp trong ảnh; co về 224 × 224 (như EXP-032, không giữ tỉ lệ) |
+| Gộp patch | trung bình patch-token (lưới 16 × 16) có **tâm nằm trong box**; không patch nào → patch gần tâm box. CLS = báo phụ (`A*_cls`), luôn cờ |
+| Tin cậy dùng cho ngưỡng cờ | A1 tỉ lệ phiếu k = 5 · A2 xác suất lớp · A3 margin cos top-1 − top-2 · K5 xác suất lớp · mốc: không có → luôn cờ |
+| Chọn cỡ crop / ngưỡng | **riêng từng engine**, trong từng nhóm, trên OOF để-một-lượt-quay-ra của phần học; hoà crop → s10 |
+| Đối chiếu miền Hydro | 236 đơn vị = `chon_don_vi` EXP-017 + fold `split_hydro_lock.json`; học fold khác, đoán fold giữ; cả 2 crop |
+| Tầng B — crop quanh box thước | vuông cạnh max(512, 1,1 × cạnh dài box) quanh tâm box, dời vào trong ảnh; dự đoán ngưỡng 0,01 → NMS 0,5 (= EXP-021); box khớp = IoU ≥ 0,3 với box thước, lấy **điểm cao nhất**; không khớp → (iii) sai |
+| Tầng B — checkpoint | `last.ckpt` (checkpoint cuối, như EXP-027); `checkpoint_*.ckpt` trung gian xoá, `.pth` giữ |
+| Sổ đọc gold | ghi vào sổ chung `runs/ALN-EXP-027/so_doc_gold.jsonl` (lần 1–6 ở đó) → EXP-029 = lần 7. Đọc **một lượt** ở `--buoc cham` cho cả tầng A + B (README §3 dòng 102) — vì vậy **chấm E3 / Q4 dời sang sau 029C**; bước d / e chỉ đọc `du_doan_thuoc.json` (khoá sha) |
+
+**Đính chính phát hiện khi code (V0):**
+1. **Pilot học = 76 vết, không phải 80** (§2.1): nhãn khoá b3 có 82 vết, P17 / P19 chứa **6** vết → còn long scratch 35 · crushed 32 · deposit 8 · welded 1. Số 80 ở §2.1 sai từ lúc soạn (không đổi kế hoạch, chỉ đổi mẫu số).
+2. **RF-DETR 1.8.3 trả `class_id` 0-based** theo `class_names` (category id COCO 1..N dồn về 0..N−1 — `rfdetr/detr.py` dòng 1944), và **id = số lớp là ô no-object** (dòng 2017). Kiểm tự động bắt được ở thử khô 029C (class_id 0, rồi 4 với K3 4 lớp). `last.ckpt` không lưu `class_names` → RF-DETR gắn tên COCO khi nạp; thứ tự lớp đối chiếu với `args.class_names` của `.pth` cùng lượt train (K3 = crushed · deposit · long scratch · welded strand; R7k = thứ tự Hydro 7, id crushed 2 · deposit 3 · long scratch 4 · welded 6). Box mang ô no-object bị bỏ. Có test.
+
+### 4.1 029B — tầng A trên phần học (khoá `runs/ALN-EXP-029/khoa_tang_A.json` sha `2d49d84d…`, lượt `20261105t034917z-aabdf3`)
+Macro-F1 OOF trên **phần học** (để-một-lượt-quay-ra, cỡ crop đã chọn) — dùng để chọn cấu hình, **không phải kết quả thước**:
+| Bộ học | Nhóm | n học | A1 kNN | A2 linear probe | A3 prototype | K5 hình học |
+|---|---|---|---|---|---|---|
+| pilot | 0 | 68 | 0,366 s50 | 0,439 s50 · ngưỡng 0,393 | 0,465 s50 | 0,223 |
+| pilot | 1 | 60 | 0,358 s50 | 0,429 s50 | 0,424 s50 | 0,204 |
+| pilot | 2 | 54 | 0,328 s50 | 0,305 s50 | 0,314 s50 | 0,225 |
+| pilot | 3 | 57 | 0,460 s50 · ngưỡng 0,8 | 0,524 s50 · ngưỡng 0,424 | 0,499 s50 · ngưỡng 0,064 | 0,291 |
+| pilot | 4 | 72 | 0,376 s50 | 0,433 s50 · ngưỡng 0,399 | 0,456 s50 · ngưỡng 0,034 | 0,225 |
+**Cấu hình triển khai (pilot):** A1 / A2 / A3 crop **s50** (5 / 5 nhóm) · ngưỡng cờ: **A2 0,424** (trung vị) · A1, A3, K5: trung vị = không đạt → **cờ mọi box**. Nhánh phụ pilot + L01: crop s50 (đa số) cả 3 engine; A2 ngưỡng 0,543; A1 / A3 / K5 cờ mọi box. Macro OOF thấp một phần vì welded có 1 vết (F1 = 0 kéo trung bình 4 lớp).
+
+**Đối chiếu miền Hydro** ([hydro_tang_A.json](hydro_tang_A.json), 236 đơn vị, 7 lớp, chỉ mô tả): macro-F1 A1 0,638 / 0,648 · **A2 0,687 / 0,685** · A3 0,640 / 0,660 (s10 / s50) · K5 0,293 · mốc 0,073 — so GPT M1 zero-shot 0,579 (EXP-017).
+
+### 4.2 029C — tầng B (lượt `20261105t035425z-b6391a`, COMPLETED)
+10 model (K3 / R7k × 5 nhóm, seed 0, 15 epoch, `last.ckpt`): 334–440 s / model (~67 phút tổng), VRAM đỉnh 4,5–4,7 GB. Guard FID-013 qua mọi lần train.
+
+**Kiểm ánh xạ class_id — đổi cách kiểm TRƯỚC khi mở thước (ghi 05/11 00:xx giờ Andy):** bản v1 (`train_info.kiem_class_id`) đếm **mọi** box dự đoán ngưỡng 0,01 khớp IoU ≥ 0,5 với nhãn ô train → bị pha loãng bởi box điểm thấp (DETR trả hàng trăm truy vấn) → 39–49 % "đúng lớp", dưới mức 50 % tự đặt trong `_kiem_truoc_cham` → chặn chấm. Bản v2 (`kiem_class_id_top1`, `runs/ALN-EXP-029/kiem_class_id_top1.json`): mỗi nhãn lấy box khớp **điểm cao nhất**, so ánh xạ đúng với ánh xạ **lệch ±1**:
+| Model | Nhãn có box khớp (12 ô train) | Đúng — ánh xạ đúng | Đúng — lệch −1 / +1 |
+|---|---|---|---|
+| K3 k0–k4 | 50–54 | **23 · 40 · 12 · 16 · 21** (23–74 %) | 0 / 0 mọi model |
+| R7k k0–k4 | 49–52 | **49 · 50 · 52 · 50 · 52** (96–100 %) | 0 / 0 mọi model |
+→ **Ánh xạ đúng** cho cả 10 model (lệch ±1 luôn 0). Điều kiện chấm đổi thành "ánh xạ đúng > lệch ±1"; bỏ mức 50 % vì nó đo **độ khớp**, không đo ánh xạ. **Ghi nhận:** K3 (đầu 4 lớp mới, khởi tạo Hydro 1 lớp) chỉ khớp lớp 23–74 % **ngay trên ô train của chính nó** sau 15 epoch — đầu lớp học chưa tới; R7k (giữ đầu 7 lớp Hydro) khớp gần hết. Không đổi công thức train (README §2.3 chốt) — báo như kết quả.
+
+**Thử khô bước chấm** (`--buoc cham --thu-kho`, 12 vết pilot giả làm thước, **không đọc gold E3 / Q4**): chạy trọn A1–A3 (+ CLS) · K5 · mốc · K3 · R7k · nhánh L01 · tổng hợp · luật quyết §2.5 — chỉ kiểm kỹ thuật, số không dùng. Lỗi bắt được: nhóm không có vết thước (chỉ ở thử khô) → bỏ qua nhóm rỗng.
+
+### 4.3 Chấm E3 + Q4 (lượt `20261105t050318z-3212d2`; gold E3 đọc **lần 7**, một lượt cho tầng A + B — sổ `runs/ALN-EXP-027/so_doc_gold.jsonl`; Q4 ghi sổ) · bước e `20261105t050409z-513ce0`
+Số vết thước: E3 60 (crushed 26 / 8 lượt / 5 nhóm · long scratch 24 / 7 / 5 · deposit 7 / 4 / 4 · welded 3 / 3 / 3) · Q4 55 (crushed 26 / 8 / 5 · long scratch 22 / 6 / 5 · deposit 7 / 5 / 3). Mọi số ngoài fold lượt quay; [ket_qua.json](ket_qua.json).
+
+![macro-F1](figs/f1_macro_engine.png)
+*Hình 1 — macro-F1 (4 lớp) theo engine, bộ học pilot; vạch = min–max 5 nhóm lượt quay. K3 / R7k = tầng B chỉ số (iii) "toàn bộ" (crop không có box khớp = sai).*
+
+| Engine (bộ học pilot) | macro-F1 E3 | macro-F1 Q4 | độ đúng E3 / Q4 | macro 2 lớp (crushed + long scratch) E3 / Q4 | KTC lượt quay (mô tả) E3 / Q4 |
+|---|---|---|---|---|---|
+| **A1** DINOv2 kNN (s50) | **0,305** | 0,507 | 0,55 / 0,55 | 0,61 / 0,56 | 0,27–0,39 / 0,34–0,64 |
+| A2 linear probe (s50) | 0,270 | 0,444 | 0,48 / 0,62 | 0,54 / 0,67 | 0,22–0,36 / 0,33–0,50 |
+| A3 prototype (s50) | 0,267 | 0,433 | 0,47 / 0,60 | 0,53 / 0,65 | — |
+| K3 RF-DETR 4 lớp (iii) | 0,138 | 0,345 | 0,35 / 0,45 | 0,28 / 0,41 | — |
+| **R7k** RF-DETR Hydro 7 (iii) | 0,305 | **0,540** | 0,38 / 0,62 | 0,39 / 0,68 | 0,12–0,49 / 0,40–0,63 |
+| K5 chỉ hình học box (đối chứng) | 0,272 | 0,308 | 0,27 / 0,33 | 0,29 / 0,39 | — |
+| Đường cơ sở — luôn đoán lớp đông nhất (baseline, không phải "mold") | 0,204 | 0,166 | 0,43 / 0,25 | 0,41 / 0,25 | — |
+CLS phụ ≈ patch-pool (± 0,05). Nhánh phụ **+ L01**: A1 0,26 / 0,34 · A2 0,27 / 0,49 — **không hơn** pilot riêng.
+
+**Theo lớp (E3 / Q4, recall · precision):** A1 — crushed 0,73 · 0,54 / 0,54 · 0,56 · long scratch 0,58 · 0,61 / 0,64 · 0,52 · deposit 0 / 0,29 · welded 0 / — . R7k Q4 — crushed 0,69 · 0,62 · long scratch 0,68 · 0,75. **deposit và welded gần như không bao giờ đúng** (ít mẫu học: deposit 8, welded 1).
+
+![nhầm](figs/f2_nham_engine_thang.png)
+*Hình 2 — ma trận nhầm engine thắng (A1) trên E3 / Q4: nhầm chủ yếu giữa **crushed ↔ long scratch**; deposit / welded bị đổ về crushed.*
+
+**029D — crushed ↔ long scratch** (nhãn crushed **chưa chỉnh theo QĐ 138**): A2 E3 crushed→long scratch 5 / 26 · **long scratch→crushed 11 / 24**; Q4 6 / 26 · 7 / 22. R7k E3 long scratch→crushed **16 / 24**. Trên E3, vết hẹp (< 15 px) long scratch bị gọi crushed 4 / 6.
+
+**Cờ "kiểm kỹ"** (ngưỡng khoá từ phần học, chỉ A2 có ngưỡng đạt): A2 E3 cờ 58 % · 25 box không cờ đúng **0,52** (KTC 0,35–0,65) · có cờ 0,46; Q4 cờ 62 % · 21 không cờ đúng **0,67** (0,35–0,90) · có cờ 0,59 → cờ **tách kém** phần đúng / sai. Accepted recall A2: E3 crushed 6 / 26 · long scratch 7 / 24; Q4 6 / 26 · 8 / 22.
+
+**Tầng B (i)–(ii):** K3 có box khớp 93 % / 95 % nhưng **nhiều box** 55 % / 84 %; lớp trên box khớp đúng 0,38 / 0,48. R7k khớp 83 % / 91 %, lớp đúng 0,46 / 0,68.
+
+**Đối chiếu miền Hydro** (§4.1): A2 0,687 — cùng engine trên LineVue E3 chỉ 0,270 → khó ở **nhãn / miền LineVue**, không ở DINOv2.
 
 ### Giới hạn gold E3
 `CUNG_VIDEO_KHAC_KHUNG`: gold E3 và Q4 cùng các lượt quay với pilot (khác cụm khung). Chia 5 nhóm lượt quay giảm rò theo video **trong** bộ dữ liệu này, nhưng không tạo bộ kiểm độc lập mới. Andy vẽ cả dữ liệu học lẫn thước. Nhãn crushed chưa chỉnh theo QĐ 138.
 
+Hình phân tích thêm (mô tả, sau khi xem thước; [make_bao_cao.py](make_bao_cao.py)): [f3 cặp crushed ↔ long scratch](figs/f3_cap_crushed_long_scratch.png) · [f4 % box phải sửa lớp](figs/f4_thao_tac_sua_lop.png) · [f5 Hydro vs LineVue](figs/f5_mien_hydro_linevue.png) · [f6 ảnh Q4 bị đảo cặp](figs/f6_vi_du_q4.jpg).
+
+**Báo cáo thử nghiệm (phân tích + hình + đề xuất Đ1–Đ8):** [BAO_CAO_THU_NGHIEM.md](BAO_CAO_THU_NGHIEM.md) · Word `ALN-EXP-029_BAO_CAO_THU_NGHIEM_v1.0.docx` · hình f3–f6: [make_bao_cao.py](make_bao_cao.py).
+
 ## 5. Kết luận
-(điền sau khi chạy)
+**Theo luật ghi trước §2.5: INCONCLUSIVE.** Cùng engine **A1** thắng cả E3 và Q4, nhưng chỉ hơn max(mốc, K5) **+0,033 trên E3** (cần ≥ 0,10) — trên Q4 thì +0,199. Tầng B không thay tầng A (R7k Q4 hơn A1 +0,033 < 0,10; E3 bằng nhau). → Theo §2.5, Stage 1 **không chọn engine theo số gộp**: dòng kế tiếp = **điền mốc lớp đông nhất + cờ "kiểm kỹ" mọi box**, ghi "chưa học được vết đủ tin".
+
+Trả lời Q1–Q4:
+- **Q1** (engine nào điền lớp đúng nhất): trên Q4 A1 / R7k (0,51 / 0,54); trên E3 không engine nào tách khỏi đối chứng hình học (K5 0,27). Không ổn định giữa 2 thước.
+- **Q2** (ngưỡng cờ): chỉ A2 có ngưỡng đạt trong phần học; trên thước, phần không cờ đúng 0,52 / 0,67 — **không đạt mức 0,80** ghi trước.
+- **Q3** (lượt quay chưa thấy): dao động giữa nhóm lớn (A1 E3 0,29–0,42; R7k E3 0,08–0,56) — kết quả **không giữ được** ổn định.
+- **Q4** (học vết hay hình box): trên Q4 có học vết (A1 − K5 = +0,20); trên E3 **chưa** (+0,03).
+- Lỗi chính = **crushed ↔ long scratch** (đúng chỗ QĐ 138 đã chỉ ra nhãn crushed LineVue phần lớn là vệt xước) + deposit / welded quá ít mẫu học.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
-(điền sau khi chạy) — Không (theo CONS-047): gọi lại GPT M1 (QĐ 135) · few-shot GPT (để đề xuất riêng) · stacking · CLIP (để sau) · đặc trưng bề rộng / sợi và nhám mép (chưa có `soi_px` / mask) · ngưỡng L2 0,75 (Copilot đọc nhầm cận dưới KTC).
+- **Vì sao E3 khó hơn Q4 (V3, chưa tách được):** E3 có 3 welded + 7 deposit (lớp gần như luôn sai, kéo macro 4 lớp); E3 long scratch bị gọi crushed nhiều (11–16 / 24). Box Q4 vẽ dài hơn (EXP-032) → crop s50 chứa nhiều vết hơn. Nhãn crushed chưa chỉnh (QĐ 138) đụng cả học lẫn thước.
+- **Đề xuất (chờ Andy, chưa vào kế hoạch):** (1) làm **ALN-176** (xem lại 139 box crushed) **trước** khi chạy lại gán lớp — tầng A chạy lại chỉ vài phút, không train (029B khoá + crop / ngưỡng chọn lại trên pilot mới), nhưng phải đọc gold E3 bản mới (lần 8+) → cần QĐ; (2) trong lúc chờ, Stage 1 theo luật: điền mốc + cờ mọi box, **hoặc** QĐ mới cho dùng **A1 / R7k tạm có cờ** dựa trên Q4 — Andy quyết, không tự đổi luật.
+- Bài học: (a) kiểm ánh xạ class_id phải là **top-1 / nhãn so lệch ±1** (đếm mọi box ngưỡng 0,01 bị pha loãng — §4.2); (b) K3 (đầu 4 lớp mới) học lớp kém ngay trên ô train sau 15 epoch → khởi tạo giữ đầu Hydro 7 (R7k) tốt hơn hẳn; (c) DINOv2 rất tốt trên Hydro (0,69) nhưng kém trên LineVue → giới hạn là nhãn / miền, không phải đặc trưng; (d) thêm L01 (box sửa từ nháp) không giúp.
+- Không (theo CONS-047): gọi lại GPT M1 (QĐ 135) · few-shot GPT (để đề xuất riêng) · stacking · CLIP (để sau) · đặc trưng bề rộng / sợi và nhám mép (chưa có `soi_px` / mask) · ngưỡng L2 0,75 (Copilot đọc nhầm cận dưới KTC).
 
 ## 7. Tờ trình duyệt v0.7 — đối chiếu 10 điểm GPT (kiểm v0.6: "REVISE — APPROVE AFTER FIXES")
 | # | GPT nêu | Sửa ở v0.7 | Mục |
@@ -171,6 +256,7 @@ Code `gt.py` (k1 / k2 / k3 / r7k / cham) → thử khô 2 vết / kỹ thuật t
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 **DONE** | 2026-11-05 | Chạy 029A → E (QĐ 139): 029B khoá tầng A `2d49d84d…` · 029C 10 model · kiểm class_id v2 (top-1, lệch ±1) · chấm E3 (gold lần 7) + Q4 · **§2.5 = INCONCLUSIVE** (A1 thắng cả 2 thước nhưng E3 chỉ +0,033 so đối chứng) · đính chính pilot 76 vết · §4–§6 |
 | v0.7 **APPROVED** | 2026-11-04 | **QĐ 139** (Andy "duyệt") — [nguồn](../../docs/records/source/20261104_andy_aln_qd139_duyet_exp029_v07.md) |
 | v0.7 DRAFT | 2026-11-04 | Sửa 10 điểm GPT kiểm v0.6 (Andy "vì sao vẫn còn lỗi. chỉnh lại từng dòng trình file duyệt cuối cùng" + GPT.md): lineage + phạm vi grouped CV · K5 không thứ nguyên · luật INCONCLUSIVE · ngưỡng cờ ngoài fold lồng · tầng B 3 tầng, không xếp ngang · mốc theo fold · mẫu số theo lớp · cấu hình chọn trong fold · kiểm tự động · ngày 04/11 (CA-032). Chờ Andy duyệt chính README này |
 | v0.6 DRAFT | 2026-11-04 (ghi nhầm 2026-11-05 — CA-032) | Viết lại §1–§7 theo **CONS-047** (tư vấn Claude · Copilot · GPT) + **QĐ 136** (luôn điền sẵn lớp → chọn engine + ngưỡng cờ) · **QĐ 137** (5 nhóm lượt quay, train lại K3 / R7k, 1 seed) · **QĐ 138** (giới hạn crushed): tầng A (DINOv2 kNN · linear probe · prototype · K5 hình học đối chứng) / tầng B (K3 · R7k) bảng riêng · cùng bộ học pilot, L01 ablation · accepted recall · E3 / Q4 riêng · chuỗi 029A → E. §9 cũ giữ để truy vết. Andy "ok". Chờ Andy duyệt chính README này |

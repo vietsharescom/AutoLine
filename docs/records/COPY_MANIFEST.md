@@ -97,6 +97,7 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261104_andy_aln_qd128_bao_cao_james_lay_du_lieu_lvl.md | chat phiên ALN 2026-11-04 (phiên 20) — QĐ 128 "cho phép lấy dataset hay các ổ đĩa" (báo cáo James, ngoại lệ QĐ 92) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd129_duyet_exp033_v03.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 129 "aprrove." (README ALN-EXP-033 v0.3 + FID-000 v0.9 bat_dinh) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd139_duyet_exp029_v07.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 139 duyệt EXP-029 v0.7 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261104_andy_aln_qd140_duyet_rpt022_mask_obb.md | chat phiên ALN 2026-11-04 (phiên 22) — QĐ 140 duyệt ALN-RPT-022 mask / OBB (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd138_crushed_linevue_thanh_long_scratch.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 138 crushed LineVue → long scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd137_exp029_train_lai_5_nhom.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 137 EXP-029 train lại K3 / R7k theo 5 nhóm lượt quay (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd136_luon_dien_san_lop.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 136 Stage 1 luôn điền sẵn lớp top-1 (viết tại dự án, không chép) | — | — |

@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-04 → 05 — phiên 22
+- ALN-EXP-029 v1.0 DONE (INCONCLUSIVE) + BAO_CAO_THU_NGHIEM + Word · mới `experiments/ALN-EXP-029_*/ta.py`, `tb.py`, `make_bao_cao.py`, `tests/test_exp029.py` · `gt.py` bước b–e · QĐ 140 · ALN-RPT-022 (+ `make_fig.py`) · ALN-CONS-048 / 049 · FID-008 v0.2 (mới) · backlog ALN-178–183.
+
 ## 2026-11-04 — phiên 19
 - EXP-027 DONE v1.2 (CA-029) · QĐ 119 · CONS-043 / CONS-044 v1.1 APPROVED · bộ FINAL CONS-040 v1.3 / RPT-012 v1.1 / lưu đồ ô 5 · FID-009 v0.1 (mới) · FID-000 §3.15 · FID-014 §3.13 · EXP-029 v0.3 · EXP-030 v0.2 · EXP-032 v0.1 · EXP-028 v0.1 (hoãn) · nháp lưu đồ dữ liệu cho khách (ALN-165) · bảng Word luồng × code × dataset.
 
