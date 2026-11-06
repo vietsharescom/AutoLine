@@ -1,0 +1,214 @@
+{
+ "fid": "ALN-FID-002 v0.6 §3.3",
+ "qd": "QĐ 154 / 155",
+ "chon_09_sha256": "8ade79f9778216a7604be7e3edc2c1c668701bcad9f429a570e9e020dad36af6",
+ "nguoi": "Andy (chấm điểm mù, không đề xuất máy)",
+ "task_id": 57,
+ "so_diem_loi": 23,
+ "so_bat_dinh": 4,
+ "anh": {
+  "N09-01": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00005350_000566.jpg",
+   "sha256": "34803e4da8a5dc3ce1342a0edaa3fa96a19479ce415909ba5570f508f59610a6",
+   "diem": [
+    {
+     "x": 881.3,
+     "y": 170.5,
+     "loai": "loi"
+    },
+    {
+     "x": 834.7,
+     "y": 689.5,
+     "loai": "loi"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-02": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00011418_000503.jpg",
+   "sha256": "80417c47c72f97ea9b46cebf728d6f7383c8691adf090d5418d3b2636e8cc79c",
+   "diem": [
+    {
+     "x": 1110.0,
+     "y": 365.3,
+     "loai": "loi"
+    },
+    {
+     "x": 1069.6,
+     "y": 478.9,
+     "loai": "loi"
+    },
+    {
+     "x": 958.6,
+     "y": 148.2,
+     "loai": "loi"
+    },
+    {
+     "x": 935.3,
+     "y": 929.7,
+     "loai": "loi"
+    },
+    {
+     "x": 938.8,
+     "y": 651.4,
+     "loai": "loi"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-03": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00073198_000313.jpg",
+   "sha256": "d9d080a59f6af91c41f94034f867333f580d006ba26237dd63307dcda0233291",
+   "diem": [
+    {
+     "x": 1031.3,
+     "y": 747.7,
+     "loai": "loi"
+    },
+    {
+     "x": 937.8,
+     "y": 533.6,
+     "loai": "loi"
+    },
+    {
+     "x": 1011.8,
+     "y": 642.2,
+     "loai": "loi"
+    },
+    {
+     "x": 1007.1,
+     "y": 319.7,
+     "loai": "loi"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-04": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00073477_000360.jpg",
+   "sha256": "82019e08526ba7d69bee693692020bdd35d062098a5ba7fae6571ef80f7b2626",
+   "diem": [
+    {
+     "x": 1071.1,
+     "y": 1048.7,
+     "loai": "loi"
+    },
+    {
+     "x": 1116.2,
+     "y": 89.6,
+     "loai": "loi"
+    },
+    {
+     "x": 1031.0,
+     "y": 269.3,
+     "loai": "loi"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-05": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00078839_001211.jpg",
+   "sha256": "0d66046bac318ae044758e90b1c1e0df06d700d56a7ebc0f4861687867ff7be1",
+   "diem": [
+    {
+     "x": 903.2,
+     "y": 744.4,
+     "loai": "bat_dinh"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-06": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00078968_000303.jpg",
+   "sha256": "940f58c0739b05e3267f88116d6aba08a16cfbfbc2621f5784b32d52b62cbf0b",
+   "diem": [
+    {
+     "x": 1066.1,
+     "y": 382.8,
+     "loai": "loi"
+    },
+    {
+     "x": 1050.9,
+     "y": 227.9,
+     "loai": "loi"
+    },
+    {
+     "x": 916.7,
+     "y": 704.4,
+     "loai": "bat_dinh"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-07": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00080200_000947.jpg",
+   "sha256": "248afa5ff86641ea1e1f8267c7b13652d45f365f67c89b4898ca7fa7afae24f6",
+   "diem": [
+    {
+     "x": 1021.1,
+     "y": 948.9,
+     "loai": "loi"
+    },
+    {
+     "x": 1053.6,
+     "y": 693.1,
+     "loai": "loi"
+    },
+    {
+     "x": 907.6,
+     "y": 615.2,
+     "loai": "bat_dinh"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-08": {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00081630_000520.jpg",
+   "sha256": "617fba0dc82170f4125207c74982346c0d53ecbf81d1ff03d3893bcb4c63f0e0",
+   "diem": [
+    {
+     "x": 973.4,
+     "y": 156.3,
+     "loai": "loi"
+    },
+    {
+     "x": 986.0,
+     "y": 1033.1,
+     "loai": "loi"
+    },
+    {
+     "x": 1053.1,
+     "y": 736.8,
+     "loai": "loi"
+    },
+    {
+     "x": 874.3,
+     "y": 64.6,
+     "loai": "loi"
+    },
+    {
+     "x": 826.6,
+     "y": 586.8,
+     "loai": "bat_dinh"
+    },
+    {
+     "x": 824.3,
+     "y": 828.7,
+     "loai": "loi"
+    }
+   ],
+   "khong_loi": false
+  },
+  "N09-09": {
+   "path": "good/val_normal_new_inspection_09_unspecified_f00009484_000167.jpg",
+   "sha256": "f282273bcfd1f4f853283711a160fdd24e17b18a59e3f9389ad8e82636445865",
+   "diem": [],
+   "khong_loi": true
+  },
+  "N09-10": {
+   "path": "good/val_normal_new_inspection_09_unspecified_f00010222_000163.jpg",
+   "sha256": "1b412564443f34cbdb39305c026344c75b42c9c386e94b67d0a0e4230989f42d",
+   "diem": [],
+   "khong_loi": true
+  }
+ }
+}

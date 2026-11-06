@@ -90,6 +90,9 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 24 (2026-11-06)
+- Bước 5 (ô 5, `_09` nghiệm thu một lần): **QĐ 154 / 155** FID-002 v0.6 APPROVED — LineVue chia theo trọn video (khoá) · thước nghiệm thu E3 + Q4 + Andy chấm điểm 10 ảnh `_09` (23 điểm, khoá) · CA-034 (QĐ 153 mục 3 Claude tự thêm) đóng · **ALN-030** Waiting Andy: "chạy" / "bỏ" lượt máy trên `_09`.
+
 ### 6.0 Việc phát sinh — phiên 22 (2026-11-04 → 05)
 - Bước 8: **ALN-EXP-029 DONE** — gán lớp INCONCLUSIVE (lỗi trong cặp crushed ↔ long scratch) → ALN-181 (Stage 1 điền lớp tạm) · ALN-182 (chạy lại sau ALN-176).
 - Bước 7 (ô James SAM 3 → OBB): **QĐ 140** ALN-RPT-022 APPROVED → **FID-008** v0.2 DRAFT (ALN-180) · EXP-030 v0.3 không chạy → v0.4 thăm dò · ALN-178 (U3) / ALN-179 (vùng bất thường) / ALN-183 (James câu A / B).

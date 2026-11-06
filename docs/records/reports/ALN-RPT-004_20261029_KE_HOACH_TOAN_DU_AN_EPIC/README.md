@@ -55,7 +55,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  | **E4** Gold + thước đo (bước 5 · slide 1 bước 2) (1 / 9) | FID-000 thước đo DONE (ghép · IoU · đơn vị đếm · Good enough · INCONCLUSIVE) | ❌ | FID-000 v0.9 APPROVED |
 |  |  | FID-001 chia gold Hydro DONE (5-fold theo cụm, không holdout Hydro — QĐ 25) | ❌ | FID-001 v1.3 DRAFT |
 |  |  | phép chia 5-fold Hydro khoá (tệp khoá sha256) | ✅ | projects/autoline/split/split_hydro_lock.json |
-|  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 v0.5 DRAFT |
+|  |  | FID-002 bộ kiểm LineVue DONE (cỡ mẫu theo KTC + vẽ 2 lượt) | ❌ | FID-002 v0.6 APPROVED |
 |  |  | holdout + bộ kiểm LineVue khoá (tệp khoá sha256) | ❌ | projects/autoline/gold/holdout_linevue_lock.json |
 |  |  | mốc giờ vẽ tay có số (S1-007, lượt 1 vẽ mù) | ❌ | projects/autoline/reports/moc_gio_ve_tay.json |
 |  |  | FID-005 code chấm + manifest DONE (đã nối) | ❌ | FID-005 v1.3 APPROVED |
@@ -114,7 +114,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 4 | ALN-FID-007 | bộ lớp — đặc tả 7 lớp Hydro (QĐ 18), chốt trước khi Andy vẽ | E2 | — | v2.0 DONE |
 | 5 | ALN-EXP-015 | LineVue: dải cáp Qwen box → SAM 3 → mask + cờ (FID-003 v1.2 §3.2) trên ảnh không gold; nối bộ chặn R16 / R17 lần đầu — đầu vào thu gọn khung (QĐ 53) | E3 | Andy duyệt README · EXP-011 | v0.1 DRAFT |
 | 5 | ALN-EXP-001 | thu gọn khung LineVue (CPU) — giảm công vẽ, 100 % clip anomaly; Hydro không thu gọn (QĐ 22 B1) | E3 | FID-003 · EXP-011 | chưa có tệp |
-| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E4 | FID-000 · CV | v0.5 DRAFT |
+| 5 | ALN-FID-002 | bộ kiểm LineVue (video holdout, cỡ mẫu KTC, vẽ 2 lượt, mã vết xuyên khung, 3 trạng thái nhãn, tập sạch đã xác nhận CT-019) — song song, không chờ EXP-011 (QĐ 22 B3) | E4 | FID-000 · CV | v0.6 APPROVED |
 | 7 | ALN-FID-005 | chép code đợt 3a theo nhu cầu + run_exp không ghi đè (N7) | E4 | song song | v1.3 APPROVED |
 | 7 | ALN-FID-006 | chép code đợt 3b (store / gold / split / split_audit) | E4 | FID-001 · FID-005 | v1.0 APPROVED |
 | 7 | ALN-FID-013 | bộ chặn rò (ALN-047): đợt A hàm + test; nối dây theo 3b / 3c / train | E4 | ALN-RPT-007 | v1.2 APPROVED |

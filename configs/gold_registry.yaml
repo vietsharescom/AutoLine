@@ -14,14 +14,16 @@ banned_label_sources:
 # Model da kiem: nhiem bat ke artifact khai gi (RPT-007 §3e).
 contaminated_models:
 - {model_id: baseline_a_exp056, video: new_inspection_09, nguon: 'LVL-EXP-056, RPT-007 §3e R23'}
+# Chan train theo vai tro bo nhan (configs/data_sources.yaml bo_nhan.vai_tro) — FID-002 v0.6 §3.5, QD 154 / 155: E3 gold + Q4 thuoc nghiem thu.
+chan_train_vai_tro: [gold, thuoc_quyet_dinh]
 # Gold LineVue E3 (ALN-FID-013 v1.2 §3.3b, QĐ 114 / 115): khoa TOAN CUM khung chua anh gold (gom toan kho, gap 30, gop anomaly / good).
-# Guard tu kiem sha danh sach + khop tung anh, tu gom cum tu kho — khong tin truong `cum` da ghi (CA-027). Nhan E3: runs/ALN-135/cvat/e3_khoa_20261103.json sha 86e6344f…
+# Guard tu kiem sha danh sach + khop tung anh, tu gom cum tu kho — khong tin truong `cum` da ghi (CA-027). Nhan E3 hien hanh: runs/ALN-176/cvat/gold_e3_khoa_20261105_qd138.json sha 7c8fbdf6… (QD 138; ban cu e3_khoa_20261103 sha 86e6344f… o nhan_thay_the)
 gold_images:
   danh_sach: runs/ALN-135/e2_e3_danh_sach.json
   danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784
   khoa_ds: e3
-  nhan: runs/ALN-135/cvat/e3_khoa_20261103.json
-  nhan_sha256: 86e6344f75019ddac7d8a84ced788ad15347dff90468d13829b1c3f8d578e31d
+  nhan: runs/ALN-176/cvat/gold_e3_khoa_20261105_qd138.json
+  nhan_sha256: 7c8fbdf640b8bc77862686aee4b81f990e8e8fe5e435d6e3eaacea2017fdc115
   kho: data/raw/linevue/manifest_sha256.json
   gap_khung: 30
   anh:

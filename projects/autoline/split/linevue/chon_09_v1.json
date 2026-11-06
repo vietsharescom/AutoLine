@@ -1,0 +1,90 @@
+{
+ "fid": "ALN-FID-002 v0.6",
+ "qd": "QĐ 153 / 154 / 155",
+ "kho": "data/raw/linevue/manifest_sha256.json",
+ "kho_sha256_tong": "3aeea5bf7086402fe4bbfabdda939acc2f492e839373b68a35e84bfbdec09bba",
+ "seed": 20261106,
+ "luat": "khung giữa mỗi cụm; 8 cụm anomaly + 2 cụm good, rút có seed",
+ "anh": [
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00005350_000566.jpg",
+   "sha256": "34803e4da8a5dc3ce1342a0edaa3fa96a19479ce415909ba5570f508f59610a6",
+   "frame": 5350,
+   "label": "anomaly",
+   "cum": "inspection_09:a000",
+   "so_khung_cum": 17
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00011418_000503.jpg",
+   "sha256": "80417c47c72f97ea9b46cebf728d6f7383c8691adf090d5418d3b2636e8cc79c",
+   "frame": 11418,
+   "label": "anomaly",
+   "cum": "inspection_09:a001",
+   "so_khung_cum": 7
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00073198_000313.jpg",
+   "sha256": "d9d080a59f6af91c41f94034f867333f580d006ba26237dd63307dcda0233291",
+   "frame": 73198,
+   "label": "anomaly",
+   "cum": "inspection_09:a002",
+   "so_khung_cum": 3
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00073477_000360.jpg",
+   "sha256": "82019e08526ba7d69bee693692020bdd35d062098a5ba7fae6571ef80f7b2626",
+   "frame": 73477,
+   "label": "anomaly",
+   "cum": "inspection_09:a004",
+   "so_khung_cum": 7
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00078839_001211.jpg",
+   "sha256": "0d66046bac318ae044758e90b1c1e0df06d700d56a7ebc0f4861687867ff7be1",
+   "frame": 78839,
+   "label": "anomaly",
+   "cum": "inspection_09:a007",
+   "so_khung_cum": 9
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00078968_000303.jpg",
+   "sha256": "940f58c0739b05e3267f88116d6aba08a16cfbfbc2621f5784b32d52b62cbf0b",
+   "frame": 78968,
+   "label": "anomaly",
+   "cum": "inspection_09:a008",
+   "so_khung_cum": 12
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00080200_000947.jpg",
+   "sha256": "248afa5ff86641ea1e1f8267c7b13652d45f365f67c89b4898ca7fa7afae24f6",
+   "frame": 80200,
+   "label": "anomaly",
+   "cum": "inspection_09:a009",
+   "so_khung_cum": 4
+  },
+  {
+   "path": "anomaly/val_anomaly_new_inspection_09_unspecified_f00081630_000520.jpg",
+   "sha256": "617fba0dc82170f4125207c74982346c0d53ecbf81d1ff03d3893bcb4c63f0e0",
+   "frame": 81630,
+   "label": "anomaly",
+   "cum": "inspection_09:a010",
+   "so_khung_cum": 12
+  },
+  {
+   "path": "good/val_normal_new_inspection_09_unspecified_f00009484_000167.jpg",
+   "sha256": "f282273bcfd1f4f853283711a160fdd24e17b18a59e3f9389ad8e82636445865",
+   "frame": 9484,
+   "label": "good",
+   "cum": "inspection_09:g017",
+   "so_khung_cum": 2
+  },
+  {
+   "path": "good/val_normal_new_inspection_09_unspecified_f00010222_000163.jpg",
+   "sha256": "1b412564443f34cbdb39305c026344c75b42c9c386e94b67d0a0e4230989f42d",
+   "frame": 10222,
+   "label": "good",
+   "cum": "inspection_09:g025",
+   "so_khung_cum": 2
+  }
+ ]
+}

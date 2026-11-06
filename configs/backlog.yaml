@@ -517,10 +517,10 @@ items:
 - key: ALN-030
   loai: Story
   cha: ALN-003
-  trang_thai: To Do
+  trang_thai: Waiting Andy
   nguoi: Claude → Andy
   dod: FID-002 DONE
-  tai_lieu: FID-002 (chưa viết)
+  tai_lieu: docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md (v0.6 APPROVED QĐ 155)
   ma_cu: cổng E2-7, QĐ 22 B3, CT-019
   kiem:
   - fid:FID-002
@@ -528,7 +528,7 @@ items:
   uu_tien: 3
   blocked_by:
   - ALN-121
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không vẽ gold (QĐ 57); FID-002 v0.3 DRAFT chờ Andy duyệt; chạy sau khi khoá pipeline v0 (F22, F28 đợt 3)'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không vẽ gold (QĐ 57). Phiên 24 (06/11): QĐ 154 / 155 FID-002 v0.6 APPROVED · split/linevue.py + khoá chia theo video (309b8c31…) · 10 khung _09 (8ade79f9…) · Andy chấm điểm CVAT task 57 → khoá cham_diem_09_v1.json (377a930d…, 23 điểm lỗi). CÒN: Andy chọn “chạy” (stage1_nhap.yaml trên 10 ảnh _09, ~0,09 USD V2 — chốt làm pipeline v0) hoặc “bỏ” → so trúng / sót / thừa → báo cáo nghiệm thu → FID-002 DONE. Lưu đồ ô 5.1 ghi “GPT + SAM 3 drafts” lệch thực tế (GPT + RF-DETR, mask false — QĐ 148) → sửa khi chốt.'
 - key: ALN-031
   loai: Task
   cha: ALN-003

@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-06 — phiên 24
+- QĐ 154 (nghiệm thu E3 + Q4 + chấm điểm `_09`, không vẽ gold; QĐ 153 mục 3 gạch — CA-034) · QĐ 155 ALN-FID-002 v0.6 APPROVED.
+- Mới: `src/autoline/split/linevue.py` · `scripts/cvat_09.py` · `tests/test_split_linevue.py` (14). Sửa: `src/autoline/leak_guard.py` (chặn train theo vai trò bộ nhãn) · `configs/gold_registry.yaml` (`chan_train_vai_tro`, nhãn E3 bản QĐ 138).
+- Khoá (ngoài git): `projects/autoline/split/linevue/` chia theo video · 10 khung `_09` · điểm Andy (CVAT task 57).
+
 ## 2026-11-05 → 06 — phiên 23
 - QĐ 141–153 · ALN-EXP-030 v1.0 DONE · ALN-EXP-036 DONE · ALN-FID-008 v1.0 DONE (`src/autoline/mask_obb.py`, 55 test, ALN-RPT-023) · ALN-EXP-038 v0.1 DRAFT · ALN-RPT-024 v0.1 DRAFT.
 - QĐ 152: `configs/gold_registry.yaml` releases (old_old_defect_folder → train) · `scripts/xem_anh_cach_ly.py` · `scripts/cvat_e3.py` tập c39.

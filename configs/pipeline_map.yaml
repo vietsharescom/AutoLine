@@ -12,8 +12,8 @@
 dang_lam:
   buoc: 8
   ma: 'Gate 2 → Stage 1 tự động hoá (QĐ 119): bước 7 KHÉP (QĐ 148 — EXP-030 DONE: giữ box nháp thô A) · EXP-029 gán lớp INCONCLUSIVE (crushed ↔ long scratch)'
-  viec: 'Chờ Andy: duyệt FID-002 v0.5 (LineVue chia theo video, QĐ 153) · vẽ CVAT task 56 (ALN-189) · EXP-038 v0.1 (điền lớp, QĐ 151)'
-  thieu: 'FID-002 APPROVED (CA-033: thí nghiệm LineVue mới chờ) · FID-009 phần B (box thô A + lớp — QĐ 148 / 149) · README lô Stage 1 đầu tiên (ô 6–9)'
+  viec: 'Chờ Andy: “chạy” / “bỏ” nghiệm thu _09 (ALN-030 — FID-002 v0.6 APPROVED QĐ 155, 23 điểm Andy đã khoá; chạy = chốt stage1_nhap.yaml làm pipeline v0, ~0,09 USD) · vẽ CVAT task 56 (ALN-189) · EXP-038 v0.1 (điền lớp, QĐ 151)'
+  thieu: 'nghiệm thu _09 (ALN-030) · pipeline v0 chưa chốt chính thức (FID-009 §7.4 câu 2) · FID-009 phần B (box thô A + lớp — QĐ 148 / 149) · README lô Stage 1 đầu tiên (ô 6–9)'
   se_lam: 'ALN-182 chạy lại tầng A sau ALN-176 · FID-009 phần B DRAFT · lô Stage 1 L02 đo thao tác sửa lớp'
 ten_chua_viet:
   FID-004: kho gộp có phiên bản

@@ -60,6 +60,7 @@ def load_registry(path=REGISTRY):
             "banned_labels": set(reg["banned_label_sources"]),
             "contaminated": {x["model_id"] for x in reg["contaminated_models"]},
             "gold_images": reg.get("gold_images"),
+            "chan_vai_tro": set(reg.get("chan_train_vai_tro") or []),
             "sha256": sha256_file(path)}
 
 
@@ -177,7 +178,7 @@ def lineage_bo_nhan(sources=None):
         for a in json.loads(p.read_text(encoding="utf-8"))[b.get("khoa_ds", "anh")]:
             if out.get(a["ma"], a)["sha256"] != a["sha256"]:
                 raise LeakGuardInconclusive("EVID", f"ma anh {a['ma']} trung o 2 bo nhan voi anh khac nhau")
-            out[a["ma"]] = a
+            out[a["ma"]] = {**a, "bo": b["id"], "vai_tro": b.get("vai_tro")}
     return out
 
 
@@ -190,7 +191,8 @@ def check_train_images(mas, reg, lineage=None):
         if src is None:
             raise LeakGuardInconclusive("R20", f"anh khong co trong bo nhan da dang ky: {ma}")
         stem = Path(src["path"]).stem
-        if M.source_video(stem) in reg["gold"] or gold_hit(lock, stem, src.get("sha256"), src.get("video")):
+        if (M.source_video(stem) in reg["gold"] or src.get("vai_tro") in reg.get("chan_vai_tro", ())
+                or gold_hit(lock, stem, src.get("sha256"), src.get("video"))):
             bad.append(ma)
     if bad:
         raise LeakGuardError("R20", "anh gold / cum khung khoa trong danh sach train", bad)
@@ -214,7 +216,8 @@ def check_train_dir(dataset_dir, reg, lineage=None):
         if src is None:
             raise LeakGuardInconclusive("R20", f"o khong ro anh goc: {sp}/{fn}")
         stem = Path(src["path"]).stem
-        if M.source_video(stem) in reg["gold"] or gold_hit(lock, stem, src.get("sha256"), src.get("video")):
+        if (M.source_video(stem) in reg["gold"] or src.get("vai_tro") in reg.get("chan_vai_tro", ())
+                or gold_hit(lock, stem, src.get("sha256"), src.get("video"))):
             bad.append(f"{sp}/{fn}")
     if bad:
         raise LeakGuardError("R20", f"o tu anh gold / cum khung khoa trong thu muc train {d.name}", bad)
