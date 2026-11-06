@@ -7,7 +7,8 @@ gold_videos:
 # Cach ly mac dinh; chi ra khoi cach ly qua `releases` (co muc dich + bang chung) — normalized khong phai giay phep (QD 30 cau 5).
 quarantined_videos:
 - {video: old_old_defect_folder, so_anh: 39, ly_do: 'R18: khac co + PNG + toan anomaly, nguon chua ro'}
-releases: []
+releases:
+- {video: old_old_defect_folder, muc_dich: train, bang_chung: 'QD 152 (Andy "dua dataset nay vao", 2026-11-05) — chi hoc; khong gold / thuoc / nhan gia; cat dai cap + chuan hoa soi (QD 14)'}
 banned_label_sources:
 - linevue_v15
 # Model da kiem: nhiem bat ke artifact khai gi (RPT-007 §3e).

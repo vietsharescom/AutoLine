@@ -1709,6 +1709,26 @@ items:
   kiem:
   - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
   - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-189
+  loai: Task
+  cha: ALN-053
+  ten: 'Xem 39 ảnh cách ly old_old_defect_folder (RPT-007 R18, gold_registry quarantined) → Andy quyết: chuẩn hoá cỡ + vẽ → chỉ học (ghi nguồn) hay giữ cách ly'
+  uu_tien: 3
+  trang_thai: In Progress
+  nguoi: Claude dựng trang xem (runs/, ngoài git) · Andy xem ~10 phút + quyết
+  dod: 'trang xem → Andy chọn từng ảnh (có vết lớp hiếm / có vết thường / không dùng) → QĐ → nếu dùng: FID / kế hoạch chuẩn hoá + vẽ; nếu không: ghi lý do vào gold_registry'
+  tai_lieu: 'docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md (R18) · configs/gold_registry.yaml (quarantined_videos)'
+  ghi_chu: 'Andy phiên 23: "39 ảnh cách ly lấy từ đâu làm gì vì sao chưa dùng" → Claude đề xuất xem → Andy "ok". Chỉ xem, chưa đưa vào học. Andy 05/11: C38 (idx001194) = bent strand — sợi bản giãn bung ("cực quan trọng … ảnh hiếm"); LineVue chưa có bent nào. QĐ 152 (Andy "đưa dataset này vào"): thả cách ly mục đích train · 36 ảnh (3 cặp trùng byte) · CVAT task 56 — chờ Andy vẽ.'
+- key: ALN-188
+  loai: Task
+  cha: ALN-053
+  ten: 'FID-000 N12 — IoU đa giác (OBB ↔ box xoay người vẽ) vào score.py làm số phụ tuỳ chọn (tách từ ALN-180, QĐ 150)'
+  uu_tien: 6
+  trang_thai: Backlog
+  nguoi: Claude viết FID-000 v0.10 + test · Andy duyệt (QĐ 109)
+  dod: 'chỉ khi cần số phụ OBB: FID-000 v0.10 DRAFT → Andy APPROVE → test trước → score.py'
+  tai_lieu: 'docs/features/ALN-FID-000_20261029_THUOC_DO.md · docs/records/source/20261105_andy_aln_qd142_so_chinh_box_thang.md · experiments/ALN-EXP-030_20261104_SAM3_MASK_VET_LV/m3.py (_poly_iou)'
+  ghi_chu: 'QĐ 142: số chính box thẳng, IoU đa giác chỉ là số phụ — để sau. QĐ 149: Stage 1 giao box / OBB + lớp (OBB tuỳ chọn). Chưa làm.'
 - key: ALN-187
   loai: Task
   cha: ALN-053
@@ -1755,7 +1775,8 @@ items:
   cha: ALN-053
   ten: 'Andy gửi James / Kinectrics câu A / B: Stage 1 cần (A) box / OBB + lớp, hay (B) thêm mask pixel mỗi vết (RPT-022 §4, QĐ 140) — quyết U2'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 149 (2026-11-05) — Andy "2.(A) box / OBB + lớp," · SC-20261105-16'
   nguoi: Andy gửi (gửi ra ngoài — Claude không gửi)
   dod: 'trả lời của khách chép vào docs/records/source/ → QĐ → FID-014 §3.15 / FID-009 phần B nếu B'
   tai_lieu: 'docs/records/reports/ALN-RPT-022_20261104_MASK_OBB_KE_HOACH_CUOI/README.md §4'
@@ -1765,33 +1786,34 @@ items:
   cha: ALN-003
   ten: 'EXP-029 Đ2 — chạy lại tầng A (A1 / A2 / A3 · K5 · đường cơ sở) trên nhãn crushed đã sửa (ALN-176): giữ 5 nhóm lượt quay, chọn crop / ngưỡng lại trên pilot mới; đọc gold E3 bản mới'
   uu_tien: 2
-  trang_thai: Blocked
+  trang_thai: Waiting Andy
   blocked_by:
   - ALN-176
   nguoi: Claude (vài phút, không train) · Andy duyệt README phiên bản mới (QĐ 109)
   dod: 'nhãn mới khoá → README EXP-029 v1.1 / EXP mới DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái'
-  tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/BAO_CAO_THU_NGHIEM.md §6 Đ2'
+  tai_lieu: 'experiments/ALN-EXP-038_20261105_DIEN_LOP_DAU_CUOI_NHAN_MOI/README.md · experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/README.md'
   ghi_chu: 'Phiên 22: EXP-029 INCONCLUSIVE — lỗi trong cặp crushed ↔ long scratch (gộp đúng 96–98 %). CHUYỂN từ hàng đợi phiên 22.'
 - key: ALN-181
   loai: Decision
   cha: ALN-008
   ten: 'EXP-029 Đ3 + Đ4 — Stage 1 điền lớp tạm: gộp crushed + long scratch thành 1 lớp tạm, A1 DINOv2 kNN điền + cờ mọi box (hoặc luật §2.5: đường cơ sở + cờ) → đo thật ở lô Stage 1 kế (thao tác sửa lớp / box, giờ, ảnh gold cài ẩn)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 151 (2026-11-05) — Andy chỉ ra crushed / long scratch đã tách (ALN-176); việc thay bằng ALN-182 / EXP-038'
   nguoi: Andy chọn phương án (QĐ) · Claude cấu hình FID-009 phần B + đo lô
   dod: 'QĐ → configs/stage1_nhap.yaml (engine lớp) → lô L02 → báo cáo + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/BAO_CAO_THU_NGHIEM.md §5–§6'
-  ghi_chu: 'Phiên 22: ước % box phải sửa lớp (mô tả, sau khi xem thước) — đường cơ sở E3 57 % / Q4 75 % · A1 45 / 45 % · A1 + gộp cặp 20 / 11 %. CHUYỂN từ hàng đợi phiên 22.'
+  ghi_chu: 'Phiên 22: ước % box phải sửa lớp (mô tả, sau khi xem thước) — đường cơ sở E3 57 % / Q4 75 % · A1 45 / 45 % · A1 + gộp cặp 20 / 11 %. CHUYỂN từ hàng đợi phiên 22. Phiên 23 (Andy: "crushed + long scratch tôi đã tách vẽ ra rồi sao còn ở đây?"): đề xuất gộp cặp LỖI THỜI — dựa EXP-029 trên nhãn cũ; ALN-176 đã đổi 119 / 139 crushed → long scratch (giữ 20). Phải chạy lại ALN-182 trên nhãn mới trước khi chọn.'
 - key: ALN-180
   loai: Task
   cha: ALN-053
   ten: 'FID-008 box → mask → OBB (QĐ 140, RPT-022 §5): crop / phóng có ánh xạ toạ độ · SAM 3 P1 / P2 · OBB robust 3 trạng thái · gộp box cùng trục (nhánh B) · metadata; + FID-000 N12 (IoU đa giác · centerline δ 1 / 2 / 3 px · bootstrap theo lượt quay) → test trước → src/autoline/mask_obb.py'
   uu_tien: 1
-  trang_thai: In Progress
+  trang_thai: Done
   nguoi: Claude viết FID + code · Andy duyệt FID (QĐ 109)
   dod: 'FID-008 DRAFT → Andy APPROVE → tests/test_mask_obb.py đỏ → mask_obb.py → xanh → thử khô 4 box pilot → EXP-030 v0.4 README'
   tai_lieu: 'docs/records/reports/ALN-RPT-022_20261104_MASK_OBB_KE_HOACH_CUOI/README.md · docs/features/ALN-FID-008_20261104_MASK_OBB.md'
-  ghi_chu: 'Phiên 22 QĐ 140. ALN-053 (Story) blocked_by ALN-051 cũ — việc này làm trước theo QĐ 140. Phiên 23: QĐ 141 FID-008 v0.2 APPROVED → test_mask_obb.py (43 xanh, phá thử percentile đạt) + mask_obb.py xong (SC-20261105-08). Còn: thử khô 4 box pilot (T7, SAM 3 thật) → README EXP-030 v0.4 DRAFT → Andy duyệt. QĐ 148: FID-008 v0.4 code xong (mask_obb.py, 55 test) · EXP-030 DONE → bước 7 khép; còn nghiệm thu FID-008 → DONE (chờ Andy).'
+  ghi_chu: 'Phiên 22 QĐ 140. ALN-053 (Story) blocked_by ALN-051 cũ — việc này làm trước theo QĐ 140. Phiên 23: QĐ 141 FID-008 v0.2 APPROVED → test_mask_obb.py (43 xanh, phá thử percentile đạt) + mask_obb.py xong (SC-20261105-08). Còn: thử khô 4 box pilot (T7, SAM 3 thật) → README EXP-030 v0.4 DRAFT → Andy duyệt. QĐ 148: FID-008 v0.4 code xong (mask_obb.py, 55 test) · EXP-030 DONE → bước 7 khép; QĐ 150: nghiệm thu FID-008 v1.0 DONE (§8) → Done; N12 tách ALN-188.'
   kiem:
   - fid:FID-008
 - key: ALN-179

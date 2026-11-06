@@ -4,7 +4,7 @@ Chep tu docs/records/reports/ALN-RPT-003_.../build_chia_du_lieu_xlsx.py (Andy ti
 Sheet 2 lay so tep / GB / trang thai kho TRUC TIEP tu manifest (data_table.scan) -> du lieu doi thi bang doi theo.
 O 0_Tong_quan!B3 = sha256 noi dung DATASET_TABLE.md -> `data_table.py --check` bao "bang cu" khi lech.
   python scripts/dataset_xlsx.py [out.xlsx]      # mac dinh data/DATASET_TABLE.xlsx"""
-import csv, importlib.util, json, sys
+import csv, importlib.util, json, re, sys
 from datetime import datetime
 from pathlib import Path
 from openpyxl import Workbook
@@ -25,13 +25,25 @@ BN_TOM = ("Bộ nhãn: " + " · ".join(f"{b['ten']} {b.get('so_anh', '?')} ảnh
                                     for b in BN.get("bo", [])) + " — sheet 9." if BN.get("bo") else "Chưa có box nào.")
 
 
-def _luot_ten(v):                                   # ten luot quay trong danh sach (old_old_video_1_k_…) -> ten EXP-010 (old_video_1)
-    return "old_video_" + v.split("old_old_video_")[1].split("_")[0] if v.startswith("old_old_video_") else v
+def _luot_ten(v):                                   # ten luot quay (old_old_video_1_k_… · new_old_video_1_2024…) -> ten EXP-010 (old_video_1)
+    m = re.search(r"old_video_(\d+)", v)
+    return f"old_video_{m.group(1)}" if m else v
 
 
-BN_LUOT = {b["id"]: {_luot_ten(k): n for k, n in (b.get("luot") or {}).items()} for b in BN.get("bo", [])}
+BN_LUOT = {}
+for _b in BN.get("bo", []):
+    _d = BN_LUOT.setdefault(_b["id"], {})
+    for _k, _n in (_b.get("luot") or {}).items():
+        _d[_luot_ten(_k)] = _d.get(_luot_ten(_k), 0) + _n
 E10 = ROOT / "experiments/ALN-EXP-010_20261029_GROUP_EDA/results"
 sens = json.load(open(E10 / "split_sensitivity.json", encoding="utf-8"))
+HYLOCK = json.load(open(ROOT / "projects/autoline/split/split_hydro_lock.json", encoding="utf-8"))   # FID-001 tệp chia KHOÁ (thay mô phỏng EXP-010)
+FOLD_KHOA = {g: x["fold"] for x in HYLOCK["fold_cum"] for g in x["nhom"]}
+# QĐ 153 (Andy "A", 2026-11-06): LineVue chia theo TRỌN video — FID-002 v0.5
+CHIA_LV = {"new_inspection_09": ("GOLD (val) — Andy vẽ mù 40–60 khung theo cụm; không bao giờ train", "gold"),
+           "new_inspection_14": ("TEST — mở MỘT lần lúc bàn giao", "test")}
+C39 = ROOT / "runs/ALN-189/danh_sach_khoa.json"
+C39_INFO = json.load(open(C39, encoding="utf-8")) if C39.exists() else None
 CLASSES = ["spaced strand", "deposit", "broken strand", "crushed", "long scratch", "welded strand", "bent strand"]
 
 F = "Arial"
@@ -80,7 +92,8 @@ ws = wb.active; ws.title = "0_Tong_quan"
 ws["A1"] = "AutoLine — Chia dữ liệu theo mục đích sử dụng"; ws["A1"].font = TITLE
 ws["A2"] = (f"TỰ SINH {datetime.now().isoformat(timespec='seconds')} bằng `python scripts/data_table.py` (→ scripts/dataset_xlsx.py) — KHÔNG sửa tay; "
             "dữ liệu đổi → sinh lại cùng lượt (AIMS_MANUAL §13.2 D5). Chỉ đọc kết quả đã có; KHÔNG chạy chia mới. "
-            "Tệp chia Hydro CHƯA KHOÁ (FID-001 v0.1 DRAFT; CONS-009 đang tư vấn)."); ws["A2"].font = NOTE
+            f"Hydro: chia KHOÁ theo vết / cụm (FID-001, split_hydro_lock.json sha {HYLOCK['sha256'][:8]}…, 5 fold, QĐ 25). "
+            "LineVue: chia theo TRỌN VIDEO (QĐ 153, 2026-11-06 — FID-002 v0.5 DRAFT): train 15 video · gold _09 · test _14."); ws["A2"].font = NOTE
 ws["A3"] = "sha256 kho (DATASET_TABLE.md)"; ws["A3"].font = NOTE
 ws["B3"] = KHO_SHA; ws["B3"].font = NOTE
 rows = [
@@ -90,9 +103,10 @@ rows = [
     ("4_Hydro_theo_fold", "Hydro: từng fold 5-fold — nhóm chấm, box chấm, box / khung sạch train bị bỏ vì vùng đệm ±15 (không holdout — QĐ 25)"),
     ("5_Hydro_phuong_an", "Hydro: so phương án A / B / C / D + ý kiến Copilot · Grok · GPT (CONS-009) + trạng thái"),
     ("6_Hydro_tung_nhom", "Hydro: 193 nhóm vết, mỗi nhóm 1 dòng — cáp, lớp, box, khung, video, cụm, vai trò mô phỏng"),
-    ("7_LineVue_theo_video", "LineVue (khách): 18 nhóm video — ảnh, anomaly / good, cụm, vai trò đề xuất"),
+    ("7_LineVue_theo_video", "LineVue (khách): 18 nhóm video — ảnh, anomaly / good, phần chia theo trọn video (QĐ 153)"),
     ("8_Cho_Andy_quyet", "Các quyết định còn mở về chia dữ liệu"),
-    ("9_LineVue_bo_nhan", "LineVue: bộ nhãn Andy vẽ (pilot T11 · E2 · gold E3) — ảnh / box / lớp / lượt quay + KIỂM RÒ theo cụm khung (QĐ 114, CA-027 / CA-028)"),
+    ("9_LineVue_bo_nhan", "LineVue: bộ nhãn Andy vẽ (pilot T11 · E2 · gold E3 · Q4 · L01) — ảnh / box / lớp / lượt quay / phần chia QĐ 153 + KIỂM RÒ theo cụm khung (QĐ 114)"),
+    ("10_Bien_dong", "Biến động dữ liệu + cách chia gần nhất (ALN-176 · QĐ 152 · QĐ 153 · CA-033 · số đo gần trùng 05/11)"),
 ]
 table(ws, 4, ["Sheet", "Nội dung"], rows, [26, 110])
 r = 4 + len(rows) + 2
@@ -114,10 +128,10 @@ ws = sheet("1_Muc_dich", "Mục đích sử dụng dữ liệu — định nghĩ
 rows = [
     ("Định nghĩa lớp", "Chuẩn 7 lớp + mức (bảng S1 Hydro, ảnh mẫu lớp)", "—", "Hydro", "ĐÃ CHỐT", "QĐ 2 / 18 · RPT-003 §1"),
     ("Train", "Nhãn đã kiểm đưa vào học", "CÓ", "Hydro (phần train mỗi fold) · LineVue nhãn Stage 1 · bộ phụ sau vẽ lại", "ĐÃ CHỐT", "SRS-DATA-013 · kiến trúc luật 2"),
-    ("Hiệu chỉnh (calibration / validation)", "Chọn cấu hình, checkpoint, ngưỡng confidence. KHÔNG chọn trên phần chấm hay gold", "KHÔNG (ở lượt đó)", "Hydro: cách tạo CHƯA CHỐT (FID-001 v0.1 = fold kế tiếp; GPT / Copilot = tách bên trong 4 fold train) · LineVue: chưa có → dùng ngưỡng Hydro", "CHỜ ANDY", "FID-000 §3.4 · CONS-009 Q5"),
+    ("Hiệu chỉnh (calibration / validation)", "Chọn cấu hình, checkpoint, ngưỡng confidence. KHÔNG chọn trên phần chấm hay gold", "KHÔNG (ở lượt đó)", "Hydro: tách 1 fold trong 4 fold train khi cần (đề xuất 3 / 1 / 1) · LineVue: E3 20 + Q4 30 = kiểm nội bộ (dev, cùng video train — QĐ 153)", "CHỜ ANDY", "FID-000 §3.4 · CONS-009 Q5"),
     ("Phần chấm k-fold (phát triển)", "Giữ / bỏ model, so 2 ứng viên, kết luận theo lớp; mỗi nhóm chấm đúng 1 lần", "KHÔNG (ở lượt chấm nó)", "Hydro 5-fold theo cụm chung khung", "ĐÃ CHỐT", "QĐ 15 / 22 · EXP-010 R3"),
     ("Holdout Hydro", "BỎ (QĐ 25, phương án B): không tách holdout Hydro; mọi nhóm Hydro vào 5-fold, mỗi nhóm chấm đúng 1 lần. Số cuối 'sạch' = gold khách (cổng)", "—", "không có — dataset ít, holdout không có ý nghĩa (Andy Tin #183): 20 % làm 6 / 7 lớp còn 3–7 nhóm", "KHÔNG DÙNG", "QĐ 25 (thay QĐ 22 B2) · CONS-009 Q1"),
-    ("Gold khách = holdout khách (CỔNG nghiệm thu)", "Cổng 'Good enough?' — đo đúng nơi giao hàng. Video riêng, không bao giờ train", "KHÔNG BAO GIỜ", "LineVue: ứng viên video new_inspection_09 + new_inspection_14 (FID-002 chưa viết)", "ĐỀ XUẤT", "FID-000 §3.1 / §3.12(c) · CONS-007"),
+    ("Gold LineVue (val) + Test LineVue", "Gold = thước chấm mọi model trên video chưa học; Test = mở 1 lần lúc bàn giao. Trọn video, không bao giờ train", "KHÔNG BAO GIỜ", "Gold: trọn video new_inspection_09 (Andy vẽ mù 40–60 khung) · Test: trọn video new_inspection_14", "ĐÃ CHỐT", "QĐ 153 (2026-11-06) · FID-002 v0.5 DRAFT"),
     ("Đánh giá lớp mới (cold start)", "Chỉ đánh giá khả năng nhận lớp mới, không train", "KHÔNG", "kinectrics_general_sector2 (ALN-DS-009)", "ĐÃ CHỐT", "RPT-003 §3 · Y-15"),
     ("Kho gộp model nền vN", "Tập train có phiên bản cho model nền (Stage 2)", "CÓ", "v1 Hydro train · v2 + LineVue · v3 + bộ phụ vẽ lại · v4 + Wire Rope", "ĐỀ XUẤT", "SRS-DATA-011 · RPT-003 §6"),
     ("Kiểm tụt (regression)", "Phát hiện model mới kém hơn trên miền nguồn", "KHÔNG", "Hydro phần chấm 5-fold (không holdout — QĐ 25)", "ĐỀ XUẤT", "FID-000 §3.1 · QĐ 25"),
@@ -130,8 +144,8 @@ ws = sheet("2_Dataset_x_Muc_dich", "Bộ dữ liệu × mục đích sử dụng
            "Tệp / GB / usage / Kho = đọc trực tiếp configs/data_sources.yaml + manifest_sha256.json, so với đĩa lúc sinh (data_table.scan). ✓ = dùng · ✗ = không · ? = chưa quyết.")
 hdr = ["Thẻ", "Bộ", "Tệp", "GB", "usage hôm nay", "Định nghĩa lớp", "Train", "Hiệu chỉnh", "Phần chấm k-fold", "Holdout (Hydro: bỏ — QĐ 25)", "Gold khách (cổng)", "Đánh giá lớp mới", "Kho gộp", "Trạng thái", "Ghi chú", "Kho (so đĩa)"]
 rows = [
-    ("ALN-DS-002", "Hydro CableInspect-AD", 4806, 12.98, "define_class, reference", "✓", "✓ phần train", "? cách tạo", "✓ 5-fold (mọi nhóm)", "✗ bỏ (QĐ 25)", "✗ (miền nguồn)", "✗", "✓ v1", "CHỜ ANDY", "4.798 khung · 193 nhóm · 236 cặp · 3.864 box. Chia theo cụm chung khung (114)"),
-    ("ALN-DS-003", "LineVue (khách)", 2241, 1.05, "reference", "✗", "✓ nhãn Stage 1 vẽ mới", "chưa có", "? (khi có nhãn train)", "giống gold", "✓ ứng viên ni_09 + ni_14", "✗", "✓ v2", "ĐỀ XUẤT", BN_TOM + " Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)"),
+    ("ALN-DS-002", "Hydro CableInspect-AD", 4806, 12.98, "define_class, reference", "✓", "✓ phần train", "? cách tạo", "✓ 5-fold (mọi nhóm)", "✗ bỏ (QĐ 25)", "✗ (miền nguồn)", "✗", "✓ v1", "ĐÃ CHỐT", "4.798 khung · 193 vết · 236 cặp (vết, lớp) · 3.864 box · 18 video = 3 cáp × mặt A / B × 3 lượt. Chia KHOÁ theo 114 cụm vết (FID-001). Hở: khung trơn khác lượt (R08, đo 05/11: A01 ↔ A02 90 % gần trùng)"),
+    ("ALN-DS-003", "LineVue (khách)", 2241, 1.05, "reference", "✗", "✓ 15 video (1.782 ảnh) + 36 ảnh old_defect (QĐ 152)", "E3 · Q4 (kiểm nội bộ)", "—", "✓ test _14 (226, 1 lần)", "✓ gold _09 (194)", "✗", "✓ v2", "ĐÃ CHỐT", BN_TOM + " Chia theo trọn video (QĐ 153). Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)."),
     ("ALN-DS-004", "DS-005 transmission-line", 1190, 0.03, "reference", "✗", "✓ sau vẽ lại", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "1 lớp Defect, vẽ lại theo chuẩn Hydro (SRS-DATA-007)"),
     ("ALN-DS-005", "DS-006 high-voltage lines", 1283, 0.07, "reference", "✗", "✓ nếu thấy vết", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "nhãn cấp ảnh Stains / Cracks"),
     ("ALN-DS-006", "OVERHEAT_CERT", 35, 0.02, "reference", "tham khảo", "✗", "✗", "✗", "✗", "✗", "✗", "✗", "ĐÃ CHỐT", "chỉ 56 dòng H = sổ bất đồng với nhãn Hydro"),
@@ -171,8 +185,8 @@ for rr in range(5, last + 1):
     ws.cell(rr, 3).number_format = "#,##0"; ws.cell(rr, 4).number_format = "0.00"
 
 # ---------- 3. Hydro theo lớp ----------
-ws = sheet("3_Hydro_theo_lop", "Hydro — số NHÓM vết theo lớp: 5-fold theo cụm, KHÔNG holdout (QĐ 25) — mô phỏng EXP-010",
-           "Đơn vị = nhóm (cáp, anomaly_id); 1 nhóm nhiều lớp đếm ở mỗi lớp. Cả 193 nhóm vào 5-fold theo 114 cụm chung khung, mỗi nhóm chấm đúng 1 lần (phương án B — QĐ 25). Tệp chia khoá: chưa có (ALN-028).")
+ws = sheet("3_Hydro_theo_lop", "Hydro — số NHÓM vết theo lớp: 5-fold theo cụm, KHÔNG holdout (QĐ 25) — min / max fold theo TỆP KHOÁ",
+           "Đơn vị = nhóm (cáp, anomaly_id); 1 nhóm nhiều lớp đếm ở mỗi lớp. Cả 193 nhóm vào 5-fold theo 114 cụm chung khung, mỗi nhóm chấm đúng 1 lần (QĐ 25). Fold min / max = split_hydro_lock.json (FID-001); KTC + bỏ cáp = mô phỏng EXP-010.")
 folds = sens["kfold"]["fold"]
 loco = sens["giu_1_cap"]
 ci_pool = sens["kfold"]["ktc_gop_theo_lop"]
@@ -182,7 +196,7 @@ tot = sens["kfold"]["nhom_cham_gop_theo_lop"]
 rows = []
 for i, c in enumerate(CLASSES):
     r = 5 + i
-    fv = [f["nhom_cham_theo_lop"][c] for f in folds]
+    fv = HYLOCK["bang_lop"][c]                                  # tệp khoá thật (không dùng mô phỏng)
     rows.append((c, tot[c], min(fv), max(fv), tot[c], ci_pool[c],
                  loco[0]["nhom_cham_theo_lop"][c], loco[1]["nhom_cham_theo_lop"][c], loco[2]["nhom_cham_theo_lop"][c],
                  f'=IF(B{r}>=30,"đủ","CHƯA ĐỦ")'))
@@ -238,15 +252,15 @@ table(ws, 4, ["Phương án / chủ đề", "Mô tả", "Hệ quả số liệu"
 ws.cell(14, 1, "Đã chọn B (QĐ 25). Còn: mô phỏng EXP-012 (CPU) vùng đệm × tập hiệu chỉnh × khung sạch × seed trên phương án B, rồi FID-001 v0.2 (ALN-027 → ALN-025).").font = NOTE
 
 # ---------- 6. Hydro từng nhóm ----------
-ws = sheet("6_Hydro_tung_nhom", "Hydro — 193 nhóm vết (fold = MÔ PHỎNG EXP-010, chưa khoá; không holdout — QĐ 25)", "Nguồn: EXP-010 results/group_summary.csv. Lọc / sắp được (AutoFilter).")
+ws = sheet("6_Hydro_tung_nhom", "Hydro — 193 nhóm vết · fold = TỆP KHOÁ split_hydro_lock.json (FID-001); không holdout — QĐ 25", "Nguồn: EXP-010 results/group_summary.csv (box / khung / video / mã cụm) + fold từ tệp khoá. Lọc / sắp được (AutoFilter). Cột fold cũ (mô phỏng EXP-010) giữ ở cột M để đối chiếu.")
 gs = list(csv.DictReader(open(E10 / "group_summary.csv", encoding="utf-8")))
-hdr = ["Nhóm", "Cáp", "Lớp", "Số lớp", "Mức", "Box", "Khung", "Số video", "Video", "Mặt", "Mã cụm chung khung", "Fold chấm (mô phỏng 5-fold)"]
+hdr = ["Nhóm", "Cáp", "Lớp", "Số lớp", "Mức", "Box", "Khung", "Số video", "Video", "Mặt", "Mã cụm chung khung (EXP-010)", "Fold KHOÁ (0–4)", "Fold mô phỏng cũ (EXP-010)"]
 rows = []
 for g in gs:
     rows.append((g["nhom"], int(g["cap"]), g["lop"], int(g["so_lop"]), g["muc"], int(g["box"]), int(g["khung"]), int(g["so_video"]), g["video"], g["mat"],
-                 int(g["cum_chung_khung"]), int(g["fold"]) if g["fold"].isdigit() else g["fold"]))
-last = table(ws, 4, hdr, rows, [12, 6, 34, 7, 14, 7, 7, 8, 30, 6, 12, 14])
-ws.auto_filter.ref = f"A4:L{last}"
+                 int(g["cum_chung_khung"]), FOLD_KHOA.get(g["nhom"], "?"), int(g["fold"]) if g["fold"].isdigit() else g["fold"]))
+last = table(ws, 4, hdr, rows, [12, 6, 34, 7, 14, 7, 7, 8, 30, 6, 12, 12, 14])
+ws.auto_filter.ref = f"A4:M{last}"
 ws.cell(last + 1, 1, "Cộng").font = BB
 ws.cell(last + 1, 6, f"=SUM(F5:F{last})").font = BB
 ws.cell(last + 1, 7, f"=SUM(G5:G{last})").font = BB
@@ -255,50 +269,54 @@ ws.cell(last + 2, 2, f"=COUNTA(A5:A{last})").font = BB
 ws.cell(last + 3, 1, "Kiểm: Box cộng phải = 3.864; số nhóm = 193. Cột Khung cộng = 3.290 cặp (nhóm, khung), không phải số khung riêng (2.639). 'Mã cụm' là mã số của cụm, không phải số vết trong cụm (ALN-REF-010 đề nghị e).").font = NOTE
 
 # ---------- 7. LineVue ----------
-ws = sheet("7_LineVue_theo_video", "LineVue (khách) — theo nhóm video + vai trò ĐỀ XUẤT",
-           "Số = V0 EXP-010 linevue_cluster_gap.csv (cụm: khoảng hở > 30 khung). Cột cuối = số ảnh từng bộ nhãn Andy đã vẽ (pilot T11 · E2 · gold E3) theo lượt quay — chi tiết box / lớp / kiểm rò ở sheet 9. Holdout khách (gold) GIỮ — QĐ 25 chỉ bỏ holdout Hydro. Cách chia LineVue chốt ở FID-002 (ALN-030). Dữ liệu khách riêng — không gửi ra ngoài.")
+ws = sheet("7_LineVue_theo_video", "LineVue (khách) — theo video + PHẦN CHIA (QĐ 153: train 15 video · gold _09 · test _14)",
+           "Số = V0 EXP-010 linevue_cluster_gap.csv. Cột cuối = số ảnh từng bộ nhãn Andy đã vẽ (pilot T11 · E2 · gold E3) theo lượt quay — chi tiết box / lớp / kiểm rò ở sheet 9. Chia theo TRỌN video (QĐ 153, Andy \"A\", 2026-11-06; FID-002 v0.5): không cần vùng đệm, không cần đếm cụm vì cả video đi một phần. 5 bộ đã vẽ đều rút từ 1.782 ảnh phía train. Dữ liệu khách riêng — không gửi ra ngoài.")
 lv = list(csv.DictReader(open(E10 / "linevue_cluster_gap.csv", encoding="utf-8")))
 role = {"new_inspection_09": ("Gold khách = HOLDOUT khách (cổng, giữ — QĐ 25) — ứng viên", "ĐỀ XUẤT"), "new_inspection_14": ("Gold khách = HOLDOUT khách (cổng, giữ — QĐ 25) — ứng viên", "ĐỀ XUẤT")}
-hdr = ["Video", "Ảnh", "anomaly (cờ khách)", "good (cờ khách)", "Cụm anomaly", "Vai trò đề xuất", "Trạng thái", "Ghi chú"] + \
+hdr = ["Video", "Ảnh", "anomaly (cờ khách)", "good (cờ khách)", "Vai trò (QĐ 153)", "Trạng thái", "Ghi chú", "Phần chia"] + \
       [f"{b['ten']} (ảnh)" for b in BN.get("bo", [])]
 rows = []
 for x in sorted(lv, key=lambda x: -int(x["anh"])):
     v = x["video"]
-    if v in role:
-        ro, st = role[v]
-    elif v.startswith("old_video"):
-        ro, st = "Nguồn train Stage 1 / mẫu âm (chỉ có good)", "CHỜ ANDY"
+    if v in CHIA_LV:
+        ro, phan = CHIA_LV[v]
     elif v == "old_defect_folder":
-        ro, st = "Chưa quyết (không phải video, không có số khung)", "CHỜ ANDY"
+        n36 = len(C39_INFO["anh"]) if C39_INFO else "?"
+        ro, phan = f"TRAIN — chỉ học: {n36} ảnh (bỏ 3 trùng byte), thả cách ly mục đích train (QĐ 152); CVAT task 56 chờ Andy vẽ", "train"
     else:
-        ro, st = "Nguồn lô vẽ Stage 1 (train) + hiệu chỉnh LineVue sau này · được chọn ảnh pilot luật vẽ (ALN-044)", "ĐỀ XUẤT"
+        ro, phan = "TRAIN — học (pilot · E2 · L01 · lô Stage 1) + kiểm nội bộ (E3 · Q4)", "train"
+    st = "ĐÃ CHỐT"
     co_gold = any(BN_LUOT[b["id"]].get(v) for b in BN.get("bo", []) if b["vai_tro"] == "gold")
     if co_gold:
-        ro += " · CÓ gold E3: ảnh cùng cụm gold không train (QĐ 114, sheet 9)"
-    rows.append((v, int(x["anh"]), int(x["anomaly"]), int(x["good"]), int(x["cum"]), ro, st, x["ghi_chu"]) +
+        ro += " · có ảnh E3 (kiểm nội bộ): ảnh E3 + ảnh sát nó (cách ≤ 30 khung) không train (QĐ 114)"
+    rows.append((v, int(x["anh"]), int(x["anomaly"]), int(x["good"]), ro, st, x["ghi_chu"], phan) +
                 tuple(BN_LUOT[b["id"]].get(v) or "" for b in BN.get("bo", [])))
-last = table(ws, 4, hdr, rows, [22, 8, 12, 12, 11, 48, 12, 30] + [11] * len(BN.get("bo", [])), status_col=7,
-             blue_cols=(2, 3, 4, 5) + tuple(range(9, 9 + len(BN.get("bo", [])))))
+last = table(ws, 4, hdr, rows, [22, 8, 12, 12, 52, 12, 30, 9] + [11] * len(BN.get("bo", [])), status_col=6,
+             blue_cols=(2, 3, 4) + tuple(range(9, 9 + len(BN.get("bo", [])))))
 ws.cell(last + 1, 1, "Tổng").font = BB
-for j in (2, 3, 4, 5):
+for j in (2, 3, 4) + tuple(range(9, 9 + len(BN.get("bo", [])))):
     col = get_column_letter(j); ws.cell(last + 1, j, f"=SUM({col}5:{col}{last})").font = BB
-ws.cell(last + 2, 1, "Gold ứng viên (2 video)").font = BB
-for j in (2, 3, 4, 5):
-    col = get_column_letter(j); ws.cell(last + 2, j, f'=SUMIF($F$5:$F${last},"Gold*",{col}5:{col}{last})').font = BB
-ws.cell(last + 3, 1, "% gold / tổng").font = BB
-for j in (2, 3, 4, 5):
-    col = get_column_letter(j); c = ws.cell(last + 3, j, f"={col}{last+2}/{col}{last+1}"); c.number_format = "0%"; c.font = BB
-ws.cell(last + 4, 1, "Kiểm: ảnh = 2.241; cụm = 120 khi tính cả old_defect_folder (13), 107 khi bỏ (EXP-000). FID-002 chưa viết — vai trò chưa khoá.").font = NOTE
+for k, (ten, khoa) in enumerate((("Train (15 video + old_defect)", "train"), ("Gold _09", "gold"), ("Test _14", "test"))):
+    rr = last + 2 + k
+    ws.cell(rr, 1, ten).font = BB
+    for j in (2, 3, 4):
+        col = get_column_letter(j); ws.cell(rr, j, f'=SUMIF($H$5:$H${last},"{khoa}",{col}5:{col}{last})').font = BB
+    c = ws.cell(rr, 5, f"=B{rr}/B{last + 1}"); c.number_format = "0.0%"; c.font = BB
+ws.cell(last + 5, 1, "Kiểm: ảnh = 2.241 (17 video 2.202 + old_defect_folder 39, trong đó 3 trùng byte → 36 dùng). Train 1.821 = 1.782 (15 video) + 39; gold 194; test 226. Cột E = % trên 2.241.").font = NOTE
 
 # ---------- 8. Chờ Andy ----------
 ws = sheet("8_Cho_Andy_quyet", "Quyết định còn mở về chia dữ liệu")
 rows = [
     (1, "Holdout Hydro: giữ 20 % (QĐ 22 B2) · bỏ (B) · holdout nhỏ (C)?", "ĐÃ CHỐT: bỏ — phương án B (QĐ 25, Andy Tin #183); gold khách vẫn là holdout / cổng", "ĐÃ CHỐT"),
-    (2, "Vùng đệm: ±15 khung gốc · ±5 ảnh · bỏ?", "Mô phỏng ở EXP-012, xác nhận bằng model ở lát mỏng EXP-004 (chỉ chẩn đoán)", "CHỜ ANDY"),
+    (2, "Vùng đệm Hydro ±15 khung có đủ?", "Đo 05/11 (dHash): Hydro gần như không giảm theo khoảng khung (10–18 % gần trùng tới 300 khung) → đệm ±15 gần như vô tác dụng; đề xuất thêm kiểm để-một-cáp-ra (FID-001 v1.4)", "CHỜ ANDY"),
     (3, "Tập hiệu chỉnh Hydro: fold kế tiếp hay tách bên trong 4 fold train?", "Tách bên trong (GPT / Copilot) — tốn GPU ~2×", "CHỜ ANDY"),
     (4, "Khung sạch: nhóm gần nhất hay khối liền?", "Đo số khối lẫn vai trò ở EXP-012", "CHƯA ĐO"),
-    (5, "Gold LineVue = new_inspection_09 + new_inspection_14?", "Có (FID-002) — 420 ảnh, 19 cụm", "ĐỀ XUẤT"),
-    (6, "old_video_1…4 (chỉ good) dùng làm gì?", "Mẫu âm cho train / đo báo nhầm — quyết ở FID-002", "CHỜ ANDY"),
+    (5, "Chia LineVue thế nào?", "QĐ 153: theo trọn video — train 15 video · gold _09 (vẽ mù 40–60 khung) · test _14 (1 lần)", "ĐÃ CHỐT"),
+    (6, "old_video_1…4 (chỉ good) dùng làm gì?", "Phía train (QĐ 153)", "ĐÃ CHỐT"),
+    (8, "R08 Hydro: khung trơn cùng chỗ khác lượt 1 / 2 / 3 rơi khác fold?", "Đo số cặp gần trùng khác fold toàn Hydro (0 USD) — thay QĐ 35 cho phần này", "CHỜ ANDY"),
+    (9, "Đo gần trùng GIỮA 17 video LineVue trước khi khoá FID-002?", "Có (FID-002 §6 câu 3)", "CHỜ ANDY"),
+    (10, "E3 / Q4 sau QĐ 153: kiểm nội bộ hay cho học?", "Kiểm nội bộ, chưa học (FID-002 §6 câu 2)", "ĐỀ XUẤT"),
+    (11, "Duyệt FID-002 v0.5 (gold _09 40–60 khung)?", "Duyệt", "CHỜ ANDY"),
     (7, "Cho viết README EXP-012 mô phỏng chia (CPU, 0 USD)?", "Có", "CHỜ ANDY"),
 ]
 table(ws, 3, ["#", "Câu hỏi", "Đề xuất của Claude", "Trạng thái"], rows, [5, 62, 62, 12], status_col=4)
@@ -308,13 +326,17 @@ if BN.get("bo"):
     ws = sheet("9_LineVue_bo_nhan", "LineVue — bộ nhãn Andy vẽ theo chuẩn Hydro + KIỂM RÒ theo cụm khung (TỰ SINH từ configs/data_sources.yaml `bo_nhan`)",
                "Đọc danh sách + tệp nhãn khoá, kiểm sha. Cụm = gom TOÀN kho LineVue, khoảng hở > 30 khung → cụm mới, gộp anomaly / good cùng lượt quay (QĐ 114). "
                "Ảnh bộ train / đo giờ cùng cụm với ảnh gold → phải 'loại khỏi train', nếu không `data_table.py --check` báo biến động (CA-028). Dữ liệu khách riêng.")
-    rows = [(b["ten"], b["vai_tro"], b.get("so_anh"), b.get("so_box") if b.get("so_box") is not None else "chưa vẽ",
+    PHAN9 = {"gold_e3": "train-side · kiểm nội bộ (không học)", "q4_exp032": "train-side · kiểm nội bộ (không học)", "e2": "train-side · đo giờ (chưa cho học — RPT-024 §6 câu 5)"}
+    rows = [(b["ten"], b["vai_tro"], PHAN9.get(b["id"], "train-side · học"), b.get("so_anh"), b.get("so_box") if b.get("so_box") is not None else "chưa vẽ",
              " · ".join(f"{k} {v}" for k, v in (b.get("lop") or {}).items()) or "—", len(b.get("luot") or {}),
              ", ".join(b["loai_khoi_train"]) or "—", b["viec"], b["danh_sach"], b["nhan"] or "—",
              "ĐÃ CHỐT" if not b["loi"] else "CHỜ ANDY", " · ".join(b["loi"]) or b.get("ghi_chu", ""))
             for b in BN["bo"]]
-    last = table(ws, 4, ["Bộ", "Vai trò", "Ảnh", "Box", "Box theo lớp", "Lượt quay", "Loại khỏi train", "Việc", "Danh sách", "Nhãn khoá", "Trạng thái", "Ghi chú"],
-                 rows, [16, 9, 7, 8, 40, 9, 14, 9, 34, 40, 11, 44], status_col=11, blue_cols=(3, 4, 6))
+    if C39_INFO:
+        rows.append(("old_defect (ALN-189, QĐ 152)", "train", "train-side · học", len(C39_INFO["anh"]), "chưa vẽ", "Andy: phần lớn welded · C38 bent", 0, "—", "ALN-189",
+                     "runs/ALN-189/danh_sach_khoa.json", "—", "CHỜ ANDY", "CVAT task 56 — chờ vẽ; 3 ảnh trùng byte đã bỏ (C26 · C27 · C28)"))
+    last = table(ws, 4, ["Bộ", "Vai trò", "Phần chia (QĐ 153)", "Ảnh", "Box", "Box theo lớp", "Lượt quay", "Loại khỏi train", "Việc", "Danh sách", "Nhãn khoá", "Trạng thái", "Ghi chú"],
+                 rows, [16, 9, 20, 7, 8, 40, 9, 14, 9, 34, 40, 11, 44], status_col=12, blue_cols=(4, 5, 7))
     r = last + 2
     ws.cell(r, 1, "Kiểm rò theo cụm khung — ảnh bộ khác nằm trong cụm của ảnh gold").font = BB
     rows = [(x["gold"], x["bo"], x["anh"], x["cum"], x["delta_khung"], x["trang_thai"]) for x in BN["ro"]] or [("—", "", "0 ảnh cùng cụm gold", "", "", "")]
@@ -330,6 +352,21 @@ if BN.get("bo"):
     rows = [(g["gold"], g["luot"], g["gan_nhat"], g["delta_khung"]) for g in BN.get("gan_nhat", [])]
     table(ws, r + 1, ["Gold", "Lượt quay", "Gần nhất", "Δ khung"], rows, blue_cols=(4,))
     ws.freeze_panes = "A5"
+
+# ---------- 10. Biến động + cách chia gần nhất ----------
+ws = sheet("10_Bien_dong", "Biến động dữ liệu + cách chia (cập nhật tay theo QĐ — nguồn ở cột cuối)",
+           "Số V0 = đếm / đo thật; V2 = suy. Đo gần trùng: dHash 256 bit, ≤ 20 bit = gần trùng (scratchpad phiên 23, ghi ở SC-20261105-20).")
+rows = [
+    ("2026-11-05", "Nhãn crushed LineVue sửa (ALN-176)", "139 box crushed xem lại: đổi 119 sang long scratch · giữ 20 (pilot 12 · L01 6 · E3 2 · E2 0 · Q4 0)", "Mọi bộ nhãn có bản *_qd138.json; bản cũ → nhan_thay_the", "ĐÃ CHỐT", "QĐ 138 · RPT-021 v1.1 · SC-20261105-07"),
+    ("2026-11-05", "39 ảnh old_old_defect_folder thả cách ly (chỉ học)", "3 cặp trùng byte (C13 = C26 · C15 = C28 · C16 = C27) → 36 ảnh; Andy: C38 bent strand, phần lớn welded", "gold_registry releases (muc_dich: train) · CVAT task 56 chờ vẽ", "ĐÃ CHỐT", "QĐ 152 · ALN-189 · SC-20261105-19"),
+    ("2026-11-06", "Chia LineVue theo trọn video", "train 15 video 1.782 ảnh (+ 39 old_defect) · gold _09 194 · test _14 226", "E3 / Q4 → kiểm nội bộ; FID-002 v0.5 DRAFT chờ duyệt", "ĐÃ CHỐT", "QĐ 153 · SC-20261106-01"),
+    ("2026-11-05", "CA-033: thử nghiệm LineVue chạy trước khi có phép chia chính thức", "Thước E3 20 / Q4 30 so ảnh học (pilot 23 + L01): 0 ảnh gần trùng (gần nhất 32 / 27 bit)", "Số EXP-021 … 038 giữ, gọi là số dev cùng video", "ĐÃ CHỐT", "CA-033 · SC-20261105-20"),
+    ("2026-11-05", "Đo gần trùng LineVue theo khoảng khung (cùng video)", "96 % @1–3 khung · 29 % @21–30 · 12 % @61–120 · 5 % @121–300 · 1 % @301–1.000 · 0 % > 1.000", "Đệm 30 khung (E3) hở; chia trọn video không cần đệm", "ĐÃ CHỐT", "SC-20261105-20"),
+    ("2026-11-05", "Đo gần trùng Hydro", "Theo khoảng khung: 18 % @13–20 · 10 % @121–300 (gần như không giảm) · khác lượt A01 → A02: 90 % ≤ 20 bit", "Đệm ±15 khung gần như vô tác dụng; R08 có thật → đề xuất kiểm để-một-cáp-ra", "CHỜ ANDY", "SC-20261105-20 · FID-001 R08"),
+    ("2026-11-05", "Số lần đọc thước", "Gold E3: 12 lần (so_doc_gold.jsonl) · Q4: ≥ 4 lần", "E3 / Q4 mòn → gold _09 (QĐ 153)", "ĐÃ CHỐT", "RPT-024 §4"),
+    ("2026-11-06", "Sheet 6 cột fold", "Trước: fold MÔ PHỎNG EXP-010 (lệch tệp khoá, vd C3:109_00 ghi 5 / khoá 3) → nay lấy fold từ split_hydro_lock.json", "Cột mô phỏng cũ giữ để đối chiếu", "ĐÃ CHỐT", "phiên 23"),
+]
+table(ws, 4, ["Ngày", "Biến động", "Số", "Hệ quả", "Trạng thái", "Nguồn"], rows, [11, 40, 70, 46, 12, 30], status_col=5)
 
 for w in wb.worksheets:
     w.sheet_properties.pageSetUpPr = None

@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-05 → 06 — phiên 23
+- QĐ 141–153 · ALN-EXP-030 v1.0 DONE · ALN-EXP-036 DONE · ALN-FID-008 v1.0 DONE (`src/autoline/mask_obb.py`, 55 test, ALN-RPT-023) · ALN-EXP-038 v0.1 DRAFT · ALN-RPT-024 v0.1 DRAFT.
+- QĐ 152: `configs/gold_registry.yaml` releases (old_old_defect_folder → train) · `scripts/xem_anh_cach_ly.py` · `scripts/cvat_e3.py` tập c39.
+- QĐ 153 + CA-033: ALN-FID-002 v0.5 DRAFT (LineVue chia theo video) · `scripts/dataset_xlsx.py` (sheet 10_Bien_dong, fold khoá, bỏ cột cụm LineVue, sửa đếm bộ nhãn theo video).
+- Lưu đồ FINAL EN + PNG: bước 7 / 8, Stage 1, mục "New data", tên + mã từng bộ dữ liệu; lưu đồ VI: ô kho chưa xem.
+
 ## 2026-11-04 → 05 — phiên 22
 - ALN-EXP-029 v1.0 DONE (INCONCLUSIVE) + BAO_CAO_THU_NGHIEM + Word · mới `experiments/ALN-EXP-029_*/ta.py`, `tb.py`, `make_bao_cao.py`, `tests/test_exp029.py` · `gt.py` bước b–e · QĐ 140 · ALN-RPT-022 (+ `make_fig.py`) · ALN-CONS-048 / 049 · FID-008 v0.2 (mới) · backlog ALN-178–183.
 

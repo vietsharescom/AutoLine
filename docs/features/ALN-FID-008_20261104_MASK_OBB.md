@@ -1,5 +1,5 @@
 # ALN-FID-008 — Box → mask → OBB: crop / phóng cho SAM 3, OBB robust 3 trạng thái, gộp box cùng trục (U1)
-ID: ALN-FID-008 | Version: v0.4 | Status: APPROVED | Date: 2026-11-05
+ID: ALN-FID-008 | Version: v1.0 | Status: DONE | Date: 2026-11-05
 Truy vết: SRS-S1-004, SRS-CS-006 | Bước pipeline: 7 (ô James slide 1 bước 4 "SAM 3 makes masks: box → mask → OBB")
 Owner: Andy Phan | Author: Claude | Làm ở: `src/autoline/mask_obb.py` (mới) · `tests/test_mask_obb.py` (mới) · `src/autoline/score.py` (FID-000 N12 bổ sung — tài liệu riêng)
 Dự án: AutoLine (project_id: autoline)
@@ -85,9 +85,30 @@ Ngưỡng (σ, `m_mo`, `k_gieo`, `k_loang`, 80 %) = **V3 ghi trước, PROVISION
 - **Câu 2:** chấp nhận bộ ngưỡng ghi trước §3.3 / §3.4 (V3) — **Chấp nhận, ghi PROVISIONAL**.
 Bài học áp dụng: `BH-ALN` kiểm tự động bắt lỗi ánh xạ (EXP-029 class_id 0-based — kiểm `class_names` / toạ độ bằng test, không giả định) · ALN-REF-008 BH (test viết trước, phá thử).
 
+## 8. Nghiệm thu (QĐ 150, 2026-11-05) — báo cáo đầy đủ: [ALN-RPT-023](../records/reports/ALN-RPT-023_20261105_NGHIEM_THU_FID008_MASK_OBB/README.md)
+Andy: *"ALN-180 l code xong rồi chạy nghiệm thu"*. Chạy lại toàn bộ tiêu chí §4 trên code hiện hành (`src/autoline/mask_obb.py`, commit `7ddb04a` + phiên 23 chưa commit không đổi tệp này) — số V0 (đã chạy):
+
+| # | Tiêu chí | Bằng chứng | Kết quả |
+|---|---|---|---|
+| T1 | Khứ hồi crop ↔ ảnh gốc | `test_T1_crop_khu_hoi` (3 `S` × 4 box, có sát mép) · `test_T1_cat_anh_pad_khong_meo` · `test_v03_crop_khung_khong_phong_va_zoom` | **ĐẠT** |
+| T2 | 7 mask tổng hợp đúng trạng thái + trục / dài | `test_T2_thang` · `cong` · `dut_doan_tren_truc` · `hai_vet_song_song_sat_nhau` · `cham_xa_truc` · `be_rong_khong_deu` · `rong` | **ĐẠT** |
+| T3 | Chấm xa trục không kéo dài OBB > 5 % | `test_T3_cham_dau_truc_khong_keo_dai` · `test_T3_cham_2_den_5_pt_khong_loc_duoc_theo_luat_fid` (giới hạn ghi rõ) | **ĐẠT** |
+| T4 | Gộp cùng trục (gộp / không gộp / bất biến thứ tự) | 5 test `test_T4_*` | **ĐẠT** |
+| T5 | Co bề ngang vào vạch · nền phẳng không co | 3 test `test_T5_*` | **ĐẠT** |
+| T6 | Số box vào = ra · toạ độ trong ảnh · không NaN | `test_T6_xu_ly` (P1 / P2 × full / crop / crop_zoom) · `test_box_vuot_mep_anh_duoc_kep` (3 chế độ) | **ĐẠT** |
+| T7 | Thử khô SAM 3 thật 4 box × 3 chế độ, đủ metadata | EXP-030 `thu` run `run-20261105t134818z-467ae5`: tensor 1.008² · mask thô 288² · `mask_hw` = ảnh gốc · ~0,4 s / box · VRAM 1,1 GB (README EXP-030 §5) | **ĐẠT** |
+| T8 | Nhất quán P1 ↔ P2 (số đo, không cổng) | EXP-030 b2 run `run-20261105t185508z-78cea8`: IoU đa giác OBB tv pilot 0,80 (p10 0,58) · Q4 0,81 (p10 0,64) | **ĐÃ ĐO** |
+| T9 | Ca biên v0.2 | 4 test `test_T9_*` + `test_uncertain_qua_ngan` · `test_uncertain_nhieu_manh` | **ĐẠT** |
+| T10 | Loang (v0.4): vạch tối / sáng · nền phẳng · khe mép · trong box mở rộng | 5 test `test_T10_*` (vạch ±12) · `test_xu_ly_che_do_loang_khong_can_sam` · `test_loang_meta_d_max` | **ĐẠT** |
+| Phá thử §5 | `NGUONG["pct"]` 2 / 98 → 0 / 100 (vá trong bộ nhớ, không sửa tệp) | `test_T2_cham_xa_truc` + `test_T3_cham_dau_truc_khong_keo_dai` **đỏ** (2 failed / 9) → test bắt được kiểu `minAreaRect` cũ | **ĐẠT** |
+
+Tổng: `tests/test_mask_obb.py` **55 passed** (5,6 s, không GPU) · cả bộ `pytest tests` 1044 passed.
+**Phạm vi nghiệm thu:** nghiệm thu **code đúng đặc tả**, không phải "SAM / loang có ích" — EXP-030 (QĐ 148) đã kết luận không nhánh nào hơn box nháp thô A; Stage 1 không dùng module này trong luồng mặc định (QĐ 148 / 149), giữ làm công cụ hình học tuỳ chọn. Ngưỡng §3.3 / §3.4 / §3.6 vẫn **V3 PROVISIONAL**. Ngoài phạm vi FID này (§2 "Không làm"): FID-000 N12 (IoU đa giác vào `score.py`) — QĐ 142 hạ thành số phụ tuỳ chọn → backlog ALN-188.
+
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 DONE | 2026-11-05 | **QĐ 150** ([nguồn](../records/source/20261105_andy_aln_qd150_nghiem_thu_fid008.md)) — nghiệm thu §8: T1–T7 · T9 · T10 ĐẠT, T8 đã đo, phá thử đạt; 55 test. Nội dung §1–§6 không đổi so với v0.4 |
 | v0.4 APPROVED | 2026-11-05 | **QĐ 144** ([nguồn](../records/source/20261105_andy_aln_qd144_duyet_exp030_v05_fid008_v04.md)) — Andy "…README.md …FID-008…md duyêt" |
 | v0.4 DRAFT | 2026-11-05 | §3.6 **nhánh E loang cục bộ** (hysteresis từ điểm gieo dọc trục, nền = trung vị box, σₙ = MAD; k_gieo 3 · k_loang 1,5 · phần giữa 80 %) + T10 — Andy "phương án tô màu theo vết nước hay dầu loang" → "ok" thêm nhánh E (sau EXP-030 b1: SAM mask 17–21 px vs vết 2,5 px). Thêm (phiên 23): `xu_ly` kẹp box lố mép ảnh. **Chờ Andy duyệt** |
 | v0.3 APPROVED | 2026-11-05 | **QĐ 143** ([nguồn](../records/source/20261105_andy_aln_qd143_duyet_exp030_v04_fid008_v03.md)): §3.1 tách `crop` (B — khung max(S, 1.008), không phóng) khỏi `crop_zoom` (C — phóng lên 1.008), theo ALN-RPT-022 §3.2; v0.2 viết cả hai "processor phóng lên 1.008" nên B ≡ C |

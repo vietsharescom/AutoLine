@@ -1,60 +1,65 @@
-# ALN-FID-002 — Thước LineVue: nghiệm thu một lần (~10 ảnh chấm điểm mù) + cổng trên lô sửa đầu — khách mới không vẽ lại
-ID: ALN-FID-002 | Version: v0.4 | Status: DRAFT | Date: 2026-11-01
-Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-CS-011, SRS-S1-003, SRS-S1-004, SRS-DATA-004, SRS-DATA-005, SRS-DATA-012 | Bước pipeline: 5 · J02
-Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/linevue.py` (mới) · `configs/gold_registry.yaml` (thêm mục LineVue) · `tests/test_split_linevue.py` · đầu ra `projects/autoline/split/linevue/`
+# ALN-FID-002 — Chia LineVue theo video: train 15 video · gold `_09` (vẽ mù theo cụm) · test `_14` (mở một lần)
+ID: ALN-FID-002 | Version: v0.5 | Status: DRAFT | Date: 2026-11-06
+Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-CS-010, SRS-DATA-004, SRS-DATA-005, SRS-DATA-012 · **QĐ 153** (chia theo video) · QĐ 30 (cách ly `_09` / `_14`) · QĐ 112–115 (gold E3, khoá cụm) · QĐ 152 (36 ảnh cách ly vào học) · CA-033 | Bước pipeline: 5 · J02
+Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/split/linevue.py` (mới) · `configs/gold_registry.yaml` · `tests/test_split_linevue.py` · đầu ra `projects/autoline/split/linevue/`
 Dự án: AutoLine (project_id: autoline)
 
-<!-- v0.2 viết lại theo QĐ 57 (Andy 2026-11-01 "tôi đồng ý", ALN-CONS-026 §4.24; source/20261101_andy_aln_qd57_khach_moi_khong_ve_lai.md): không có chuyên gia; Andy không vẽ từ đầu,
-     chỉ kiểm / sửa đề xuất của model Hydro (+ GPT); khách mới không vẽ gold. Giữ từ QĐ 56: chọn khung theo cụm thời gian, `_09` / `_14` cách ly, lớp trọng yếu ≥ ~30 vết, luật thắng.
-     Bản v0.1 (vẽ mù gold đầy đủ) bị thay — lịch sử §7. Hợp đồng FID-007 D1 (bất định) là ràng buộc. -->
+<!-- v0.5 viết lại theo QĐ 153 (Andy "A", 2026-11-06) sau CA-033: LineVue đã chạy thử nghiệm khi chưa có phép chia chính thức (v0.4 DRAFT chưa duyệt, lỗi thời từ QĐ 112).
+     v0.4 (nghiệm thu `_09` một lần bằng chấm điểm mù ~10 ảnh, không vẽ gold — QĐ 57) giữ ở §8 lịch sử; §3.1 chọn khung theo cụm giữ lại. -->
 
 ## 1. Mục tiêu
-Có **đánh giá vận hành LineVue trung thực** (không phải gold / recall ground truth — CONS-028 F21) **mà không bắt ai vẽ lại theo chuẩn Hydro**: (a) **nghiệm thu một lần** cho AutoLine — ~10 ảnh Andy **chấm điểm mù** chỗ có lỗi trước khi xem đề xuất, rồi kiểm / sửa đề xuất model → biết model bỏ sót bao nhiêu · (b) **cổng "Good enough?" cho mọi khách** = số đo trên **lô sửa đầu** (người kiểm đề xuất thì số đo tự sinh ra). Gold vẽ riêng cho khách = tuỳ chọn.
+Một phép chia LineVue **duy nhất, theo trọn video**, khoá bằng sha, để mọi thí nghiệm LineVue sau này biết ảnh nào được học, ảnh nào chỉ để chấm — và có **thước trên video model chưa từng thấy** (`_09`), thay cho E3 / Q4 cùng video với tập học.
 
 ## 2. Phạm vi — làm / không làm
-**Làm:** chọn khung 2 video cách ly (`new_inspection_09`, `new_inspection_14`) theo cụm thời gian · quy trình chấm điểm mù ~10 ảnh · quy trình kiểm đề xuất (≥ 2 nguồn, ẩn nguồn) · trường dữ liệu `human_added`, `proposal_source`, 3 trạng thái ảnh · chỉ số lô sửa đầu · khoá + chặn rò · cờ lạc quan.
-**Không làm:** vẽ gold từ đầu (bỏ — QĐ 57) · thu gọn khung cho train (FID-015, không chặn) · train model nền (FID-011) · luật chấm vùng bất định lên FP / FN (FID-000) · thiết kế thí nghiệm giờ người (EXP-006) · dùng nhãn v1.5 (QĐ 10, 12).
+**Làm:** gán vai mọi ảnh LineVue theo video · chọn khung gold `_09` theo cụm · quy trình Andy vẽ mù gold · khoá + chặn rò + sổ đọc · chuyển E3 / Q4 sang vai kiểm nội bộ.
+**Không làm:** chia Hydro (FID-001) · chọn lô Stage 1 (FID-009 §3.1 — chỉ rút trong phần train) · dùng nhãn v1.5 (QĐ 92) · mở `_14` trước bàn giao.
 
 ## 3. Cách làm
-### 3.1 Chọn khung (giữ từ QĐ 56)
-Gom **mọi** khung (cả `anomaly` lẫn `good` — 82–88 % ảnh "good" có vết thật) của mỗi video theo số khung, cách ≤ 30 khung = cùng cụm; mỗi cụm lấy **khung giữa** (mờ / che → khung kề gần nhất đạt); cụm > 90 khung lấy 2 khung cách ≥ 30. Script tính lại số cụm (EXP-000 mới gom cụm ảnh `anomaly`: `_09` 11 · `_14` 8). Luật cố định, chạy lại ra cùng danh sách.
-### 3.2 Nghiệm thu một lần — `_09` (bước N-1 → N-3)
-- **N-1 Chấm điểm mù (~10 ảnh, bốc có seed từ khung đã chọn):** trước khi thấy bất kỳ đề xuất nào, Andy **chỉ đặt một điểm** vào mỗi chỗ thấy lỗi trên cáp. Không vẽ box theo chuẩn, không chọn lớp, không mức → không đụng chuẩn Hydro. Lưu `diem_mu.json`.
-- **N-2 Kiểm đề xuất:** đề xuất từ **≥ 2 nguồn** — model nền Hydro (FID-011, khi có) + GPT cắt dải ×2 — gộp, **ẩn tên nguồn**. Andy: giữ / xoá / sửa hình box; lớp chọn trong lớp model đề xuất hoặc `uncertain` (đổi lớp chỉ khi thuộc tính khớp luật G5 — FID-014); **quét cáp từng đoạn** thêm vết sót → box thêm gắn `human_added = true`.
-- **N-3 Đo:** (i) **độ bỏ sót mà thước không thấy** = số điểm mù (N-1) không trùng box nào sau N-2 · (ii) tỉ lệ `human_added` · (iii) **độ phủ** của từng nguồn so điểm đánh dấu trước đề xuất (không gọi là recall — CONS-028 F21) · (iv) cờ **"lạc quan — thước dựng từ đề xuất của chính nguồn này"** gắn vào số của mọi nguồn đã góp đề xuất (số (i) cho biết lạc quan bao nhiêu).
-### 3.3 Holdout bàn giao — `_14`
-Không mở tới khi pipeline khoá. Khi bàn giao: chạy **một lần** cùng N-1 → N-3 trên ~10 ảnh `_14` (SRS-CS-009 mới). Sổ lượt đọc từ chối lần hai.
-### 3.4 Cổng "Good enough?" cho mọi khách — lô sửa đầu (SRS-S1-003 / S1-004 mới)
-Trên **lô đầu** (ảnh train của khách, không phải ảnh nghiệm thu), người kiểm đề xuất như N-2; code tự ghi: % box giữ nguyên · % xoá · % sửa hình · % đổi lớp · số box `human_added` / ảnh · phút / ảnh. So **mốc vẽ tay** (~10 ảnh, SRS-S1-007 mới; nhãn vẽ tay không vào train). Luật (QĐ 56): giờ ≤ −20 % **và** box `human_added` không vượt mức chốt trước (thay "recall giảm ≤ 0,05" khi không có thước độc lập) → YES: sửa nháp · NO: người tự gán. Chi tiết thiết kế đo: EXP-006.
-### 3.5 Dữ liệu ghi
-`proposal_source` (rfdetr_hydro / gpt / human) · `human_added` · `vet_id` (`<video>#cumN#vK`, cùng vết ở 2 khung cùng cụm → cùng mã) · trạng thái ảnh `confirmed_clean / labeled / unknown` (thư mục `good` không là nhãn âm; ảnh `confirmed_clean` dùng đo báo nhầm trên cáp sạch — CT-019) · bất định theo FID-007 D1 (cấp vùng, có lý do; `khong_chac_lop` ghi 2 lớp ứng viên) · cờ vùng `ngoai_pham_vi` (không lớp, không train) · nhật ký đổi lớp (lớp model, lớp cuối, lý do, version model).
-### 3.6 Khoá + chặn rò
-Tệp khoá `projects/autoline/split/linevue/nghiem_thu_v1.json` (ảnh + sha256, cụm, phần, điểm mù, sha nhãn, version FID / model / prompt). `configs/gold_registry.yaml`: **toàn bộ khung 2 video** cấm vào train / ảnh mẫu / prompt (đã cách ly theo video — QĐ 30). Sửa sau khoá → v2, không sửa đè.
+### 3.1 Vai theo video (QĐ 153)
+| Vai | Video | Ảnh | % (2.202) | Dùng |
+|---|---|---|---|---|
+| **Train** (+ kiểm nội bộ) | 15 video: new_inspection_04 · 05 · 15 · 19 · 20 · 22 · 29 · 40 · 46 · 47 · 49 · old_old_video_1–4 | 1.782 | 81 % | học (pilot 23 · E2 10 · L01 10 · lô Stage 1 · 36 ảnh QĐ 152) · **kiểm nội bộ** (E3 20 · Q4 30 — số dev, cùng video) |
+| **Gold (val)** | `new_inspection_09` | 194 | 8,7 % | Andy vẽ mù §3.2 → chấm mọi model; **không bao giờ train / anchor / prompt** |
+| **Test** | `new_inspection_14` | 226 | 10,1 % | mở **một lần** lúc bàn giao (SRS-CS-009); sổ đọc từ chối lần hai |
+`old_old_defect_folder` (36 ảnh, QĐ 152): phía train, chỉ học. Ảnh bị loại khỏi kho chưa xem lúc chọn E2 / E3 (238 — pilot · gold LVL v1 50 · khung sát, ALN-135): ảnh nào thuộc 15 video train → **trả về kho train** (lý do loại cũ là che gold LVL v1, không còn dùng — QĐ 92); chưa kiểm video của 50 ảnh gold LVL v1 — kiểm ở bước code.
+Không cần vùng đệm giữa vai: cả video đi một vai (đo 05/11: gần trùng chỉ còn ≤ 5 % khi cách > 120 khung **trong** video; khác video chưa đo — §6 R2).
+
+### 3.2 Gold `_09` — chọn khung + vẽ mù (giữ luật chọn khung v0.4)
+- **Chọn khung:** gom mọi khung `_09` (cả `anomaly` lẫn `good`) theo số khung, cách ≤ 30 khung = cùng cụm; mỗi cụm lấy **khung giữa** (mờ / che → khung kề đạt); cụm > 90 khung lấy 2 khung cách ≥ 300 khung (đo 05/11). Mục tiêu **40–60 khung**; mọi cụm `anomaly` (11 theo EXP-000) có mặt; phần còn lại rút có seed trong cụm `good`. Luật cố định, chạy lại ra cùng danh sách.
+- **Vẽ mù:** Andy vẽ box + lớp theo FID-014 v1.6 (Q1–Q5) trên CVAT, **không nháp máy**, không mở nhãn LVL cũ; vùng không chắc → `bat_dinh` (FID-007 D1); ảnh không vết → thẻ `khong_loi`.
+- **Khoá:** `projects/autoline/split/linevue/gold_09_v1.json` (ảnh + sha256 + cụm + sha nhãn + version FID-014). Sửa sau khoá → v2, không sửa đè. Mỗi lần đọc nhãn ghi sổ `so_doc_gold_09.jsonl`.
+
+### 3.3 Chặn rò
+`configs/gold_registry.yaml`: `_09` + `_14` giữ `gold_videos` (QĐ 30) — chặn train / anchor / prompt / nhãn giả theo video; thêm `gold_images` cho `gold_09_v1`. Gold E3 cũ: giữ chặn train (QĐ 114 / 115) tới khi Andy quyết lại vai.
 
 ## 4. Tiêu chí đạt (chốt trước)
-1. Danh sách khung 2 video: 100 % cụm có khung hoặc lý do loại; chạy lại ra cùng kết quả.
-2. N-1 xong **trước** N-2 trên cùng ảnh (thời điểm ghi trong tệp).
-3. Mọi box có lớp ∈ 7 lớp manifest + mức hợp lệ, hoặc là bất định có lý do; 0 nhãn v1.5; `proposal_source` + `human_added` đủ 100 %.
-4. Có 4 số N-3 (i)–(iv); số mọi nguồn đã góp đề xuất mang cờ lạc quan.
-5. Khoá sha256 xong; test chặn rò xanh; `_14` chưa đọc lần nào.
-→ Đạt 1–5 = FID-002 DONE (phần nghiệm thu). Phần 3.4 DONE khi EXP-006 dùng được bộ chỉ số.
+1. Mọi ảnh LineVue có đúng một vai; 0 ảnh `_09` / `_14` trong mọi manifest học (test `leak_guard`).
+2. Danh sách khung gold: 100 % cụm `anomaly` `_09` có khung; chạy lại ra cùng danh sách (sha).
+3. Gold: mọi box có lớp ∈ 7 lớp + mức hợp lệ, hoặc `bat_dinh` có lý do; 0 nhãn v1.5; khoá sha xong trước lần chấm đầu.
+4. Sổ đọc gold `_09` ghi mọi lần; `_14` chưa đọc lần nào.
+→ Đạt 1–4 = FID-002 DONE.
 
 ## 5. Test / phép đo (đỏ trước)
-`test_split_linevue.py`: gom cụm cả `anomaly` + `good` · chọn khung giữa, cụm > 90 khung ra 2 khung · lặp ra cùng kết quả · 0 khung 2 video lọt train (`leak_guard`) · chấm `_14` lần 2 bị từ chối · N-2 không mở được khi chưa có `diem_mu.json` của ảnh đó · tính (i) đúng trên fixture (điểm mù trùng / không trùng box) · ẩn nguồn: bản xem không có trường `proposal_source`. Canary FID-007 D1: box chắc + bất định + `ngoai_pham_vi` → đọc / train / chấm giữ đúng loại.
+`test_split_linevue.py`: gán vai theo video (15 / 1 / 1) · 0 ảnh gold / test lọt train · chọn khung theo cụm lặp ra cùng kết quả · cụm > 90 khung ra 2 khung cách ≥ 300 · đọc `_14` lần 2 bị từ chối · sổ đọc gold ghi đủ.
 
 ## 6. Rủi ro + câu hỏi cho Andy (khuyến nghị in đậm)
-**Rủi ro:** (R1) ~10 ảnh nghiệm thu → số rất thô, KTC rộng; chỉ để biết mức lạc quan, không để xếp hạng model · (R2) Andy từng xem ảnh 2 video ở LVL → nhớ nhãn cũ; giảm bằng chấm điểm (không lớp) + không mở v1.5 · (R3) lớp trên LineVue = "model Hydro đề xuất + Andy kiểm", **không phải chuẩn chuyên gia đã xác nhận** → báo khách là *"operational reference labels"* · (R4) N-2 cần model nền Hydro → nghiệm thu đầy đủ chờ FID-003 code + FID-011 train; có thể làm trước N-1 + đề xuất GPT.
+- **R1** gold 40–60 khung / 11 cụm lỗi → số thô, KTC rộng; báo kèm số vết + số cụm.
+- **R2** chưa đo gần trùng **giữa** các video LineVue (Andy: mỗi inspection quay một lần) → đo trước khi khoá (dHash, 0 USD).
+- **R3** Andy từng xem `_09` / `_14` ở LVL; 3 ảnh `_09` có trong train baseline A LVL (RPT-007 R23) → model LVL không dùng (QĐ 92); vẽ mù không mở nhãn cũ.
+- **R4** lớp LineVue = Andy vẽ theo chuẩn Hydro, không phải chuyên gia → "operational reference labels".
 **Câu hỏi:**
-1. Cỡ nghiệm thu: **khuyến nghị 10 ảnh `_09`** (thêm 10 nếu (i) > 20 % số điểm mù — chốt trước).
-2. Mức `human_added` tối đa cho cổng lô sửa đầu: **khuyến nghị chốt sau khi có N-3 (dùng (ii) làm mốc)**, trước khi chạy khách thật.
-3. Có kiểm hình box (so phân bố box chuyên gia Hydro theo lớp, chỉ cờ) cho box `human_added` không? **Khuyến nghị: có.**
-**Yêu cầu thêm (QĐ 87 — CONS-036 §4.3 câu 3, chờ viết vào §3 khi duyệt bản sau):** dựng **bộ vùng `not_defect` đã xác nhận** ở bước này — 50–80 vùng hard negative + thường (phản xạ, bóng, chấm đen, kẹp / phụ kiện, nền) từ **nhiều video không gold**, xác nhận ở **cấp vùng** (không suy cả ảnh âm), lưu người xác nhận; đo GPT / model: FP trên vùng `not_defect` · cảnh báo sai / ảnh · tỉ lệ lỗi thật bị gọi `not_defect` · coverage · selective accuracy. 8 vùng pilot T11 không dùng để kết luận (0 lỗi trên 8 → cận trên 95 % vẫn ~31 %). [Nguồn](../records/source/20261102_andy_aln_qd87_duyet_cons036.md)
-Bài học áp dụng: ALN-REF-008 (LVL: gold dựng từ ứng viên máy → có lợi cho nguồn đó — CONS-025 F5; rò video VALID CA-075) · CA-016 (không áp luật nghiệm thu như quy trình cho mọi khách).
+1. Cỡ gold `_09`: **khuyến nghị 40–60 khung** (mọi cụm lỗi + mẫu `good`).
+2. E3 / Q4 sau QĐ 153: **khuyến nghị giữ làm kiểm nội bộ (dev), không train** — đổi sang train cần QĐ riêng.
+3. Đo gần trùng giữa 17 video (R2) trước khi khoá: **khuyến nghị có**.
 
-## 7. Lịch sử
+## 7. Bài học áp dụng
+ALN-REF-008 (LVL: gold dựng từ ứng viên máy có lợi cho nguồn đó — vì vậy vẽ mù) · CA-033 (chia trước khi train / chấm) · CA-016.
+
+## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v0.4 | 2026-11-02 | QĐ 87 (CONS-036 câu 3): §6 ghi yêu cầu bộ vùng `not_defect` đã xác nhận làm ở bước gold LineVue. Vẫn DRAFT |
-| v0.3 | 2026-11-01 | Theo CONS-028 v0.5 (GPT kiểm lần 2): độ phủ thay recall; đánh giá vận hành, không gold. Chi tiết còn lại (tự nhất quán ~5 ảnh, GPT chạy trên `_09`, luật dừng +10 ảnh) theo CONS-028 F21 — đồng bộ khi duyệt |
-| v0.2 | 2026-11-01 | **Viết lại theo QĐ 57**: bỏ vẽ gold từ đầu (G2 đếm, G3 hiệu chỉnh, G4 vẽ mù, G5 vẽ lại của v0.1) → nghiệm thu một lần N-1 chấm điểm mù ~10 ảnh + N-2 kiểm đề xuất ≥ 2 nguồn ẩn nguồn + N-3 đo độ bỏ sót / `human_added` / cờ lạc quan · `_14` holdout chạy một lần cùng cách · cổng mọi khách = lô sửa đầu (§3.4) · giữ chọn khung theo cụm, dữ liệu ghi, chặn rò từ v0.1 |
-| v0.1 | 2026-11-01 | Bản đầu theo QĐ 56 (vẽ mù gold G1–G6, P-a, lớp trọng yếu) + §3.5b mã vết xuyên khung, 3 trạng thái nhãn, tập sạch CT-019 — **bị thay bởi v0.2** |
+| v0.5 DRAFT | 2026-11-06 | **Viết lại theo QĐ 153** (Andy "A"): chia theo video — train 15 video · gold `_09` vẽ mù 40–60 khung theo cụm · test `_14` một lần; E3 / Q4 → kiểm nội bộ; 238 ảnh loại cũ trả về train; bỏ nghiệm thu chấm điểm ~10 ảnh (QĐ 57 phần `_09`). **Chờ Andy duyệt** (QĐ 109) |
+| v0.4 | 2026-11-02 | QĐ 87: §6 ghi yêu cầu bộ vùng `not_defect`. DRAFT, chưa duyệt — lỗi thời từ QĐ 112 (gold E3 vẽ mù) |
+| v0.3 | 2026-11-01 | Theo CONS-028 v0.5: độ phủ thay recall; đánh giá vận hành, không gold |
+| v0.2 | 2026-11-01 | Theo QĐ 57: nghiệm thu một lần chấm điểm mù ~10 ảnh `_09` + kiểm đề xuất; `_14` một lần; cổng lô sửa đầu |
+| v0.1 | 2026-11-01 | Bản đầu theo QĐ 56 (vẽ mù gold G1–G6) |

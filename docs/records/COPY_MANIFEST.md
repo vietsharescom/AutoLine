@@ -106,6 +106,12 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261105_andy_aln_qd146_duyet_exp030_v06.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 146 duyệt README EXP-030 v0.6 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd147_duyet_exp036.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 147 duyệt README EXP-036 v0.1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd148_khep_buoc7_dong_exp030.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 148 khép bước 7: đóng EXP-030 · Stage 1 giữ box thô A · ALN-186 Done (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd149_stage1_box_obb_lop.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 149 Stage 1 giao box / OBB + lớp, không mask pixel (ALN-183) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd150_nghiem_thu_fid008.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 150 nghiệm thu FID-008 v1.0 DONE · đóng ALN-180 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd151_dien_lop_dau_cuoi_nhan_moi.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 151 ALN-182 → EXP-038: điền lớp đầu-cuối từ nháp Stage 0 + chẩn đoán box GT, bỏ ALN-181 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln189_c38_bent_strand.md | chat phiên ALN 2026-11-05 (phiên 23) — Andy: ảnh cách ly C38 có bent strand (quan sát ALN-189; viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd152_dua_39_anh_cach_ly_vao_hoc.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 152 đưa 39 ảnh old_defect_folder vào học (thả cách ly mục đích train) (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261106_andy_aln_qd153_chia_linevue_theo_video.md | chat phiên ALN 2026-11-06 (phiên 23) — QĐ 153 chia LineVue theo video: train 15 · gold _09 · test _14 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd138_crushed_linevue_thanh_long_scratch.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 138 crushed LineVue → long scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd137_exp029_train_lai_5_nhom.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 137 EXP-029 train lại K3 / R7k theo 5 nhóm lượt quay (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd136_luon_dien_san_lop.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 136 Stage 1 luôn điền sẵn lớp top-1 (viết tại dự án, không chép) | — | — |

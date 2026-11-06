@@ -33,7 +33,10 @@ TAP = {"e3": {"tien_to": "ALN-E3 gold", "ten_task": "20 ảnh E3 LineVue (vẽ m
               "nguon": "Andy vẽ tay trên CVAT local — E2 đo giờ vẽ tay T_manual (bước 2b; không phải gold)"},
        "q4": {"tien_to": "ALN-EXP032 lô quyết định", "ten_task": "30 ảnh kho chưa xem (vẽ mù, không đề xuất máy; thước bước 4 EXP-032, QĐ 126)",
               "nguon": "Andy vẽ mù trên CVAT local — lô quyết định EXP-032 bước 4 (không train trước khi chấm xong)",
-              "ds": ROOT / "runs" / "ALN-EXP-032" / "lo_quyet_dinh.json", "sha": ROOT / "runs" / "ALN-EXP-032" / "lo_quyet_dinh.sha256", "khoa": "anh"}}
+              "ds": ROOT / "runs" / "ALN-EXP-032" / "lo_quyet_dinh.json", "sha": ROOT / "runs" / "ALN-EXP-032" / "lo_quyet_dinh.sha256", "khoa": "anh"},
+       "c39": {"tien_to": "ALN-189 ảnh cách ly (học)", "ten_task": "36 ảnh old_defect_folder — welded / bent (vẽ mù, không đề xuất máy; chỉ học — QĐ 152)",
+               "nguon": "Andy vẽ mù trên CVAT local — 36 ảnh old_defect_folder thả cách ly mục đích train (QĐ 152; không gold / thước)",
+               "ds": ROOT / "runs" / "ALN-189" / "danh_sach_khoa.json", "sha": ROOT / "runs" / "ALN-189" / "danh_sach_khoa.sha256", "khoa": "anh"}}
 
 
 def doc_e3(path=DS, sha_path=DS_SHA, tap="e3"):
