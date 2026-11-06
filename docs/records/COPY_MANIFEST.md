@@ -98,6 +98,14 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261104_andy_aln_qd129_duyet_exp033_v03.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 129 "aprrove." (README ALN-EXP-033 v0.3 + FID-000 v0.9 bat_dinh) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd139_duyet_exp029_v07.md | chat phiên ALN 2026-11-04 (phiên 21) — QĐ 139 duyệt EXP-029 v0.7 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261104_andy_aln_qd140_duyet_rpt022_mask_obb.md | chat phiên ALN 2026-11-04 (phiên 22) — QĐ 140 duyệt ALN-RPT-022 mask / OBB (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd141_duyet_fid008_v02.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 141 duyệt ALN-FID-008 v0.2 box → mask → OBB (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd142_so_chinh_box_thang.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 142 số chính so box thẳng (AABB) theo chuẩn Hydro + quy ước chung (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd143_duyet_exp030_v04_fid008_v03.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 143 duyệt README EXP-030 v0.4 + FID-008 v0.3 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd144_duyet_exp030_v05_fid008_v04.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 144 duyệt README EXP-030 v0.5 + FID-008 v0.4 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd145_giu_e_them_so_phu_b2.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 145 giữ nhánh E + số phụ README EXP-030 v0.6 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd146_duyet_exp030_v06.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 146 duyệt README EXP-030 v0.6 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd147_duyet_exp036.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 147 duyệt README EXP-036 v0.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261105_andy_aln_qd148_khep_buoc7_dong_exp030.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 148 khép bước 7: đóng EXP-030 · Stage 1 giữ box thô A · ALN-186 Done (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd138_crushed_linevue_thanh_long_scratch.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 138 crushed LineVue → long scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd137_exp029_train_lai_5_nhom.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 137 EXP-029 train lại K3 / R7k theo 5 nhóm lượt quay (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261105_andy_aln_qd136_luon_dien_san_lop.md | chat phiên ALN 2026-11-05 (phiên 21) — QĐ 136 Stage 1 luôn điền sẵn lớp top-1 (viết tại dự án, không chép) | — | — |

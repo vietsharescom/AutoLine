@@ -1,5 +1,5 @@
 # ALN-RPT-021 — Kiểm định nghĩa "crushed" của Hydro so với cách gán trên LineVue (QĐ 138)
-ID: ALN-RPT-021 | Version: v1.0 | Status: DONE | Date: 2026-11-05
+ID: ALN-RPT-021 | Version: v1.1 | Status: DONE | Date: 2026-11-05
 Truy vết: SRS-DATA-001 · QĐ 138 · [ALN-CONS-047](../../consultations/ALN-CONS-047_20261105_CONSULTATION_REPORT_TONG_HOP_EXP029_GAN_LOP.md) Đ3 · [ALN-REF-007](../../references/ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md) · [ALN-REF-015](../../references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md) · LVL-REF-007 §3.3 · FID-014 §3.14 Q5 · ALN-129 / ALN-176
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Stage: 0
@@ -50,7 +50,29 @@ Báo cáo **không đọc gold E3** (số 26 crushed E3 lấy từ hồ sơ). �
 | Mọi kết quả theo lớp (EXP-029 …) ghi giới hạn: "crushed LineVue chưa chỉnh theo QĐ 138" | ngay |
 | (tuỳ chọn) nhờ chuyên gia Kinectrics / Hydro xem ~20 crop | khi có kênh |
 
+## 5. Kết quả ALN-176 — Andy xem lại 139 box crushed (phiên 23, 05/11)
+Andy: *"ALN-176 sửa 139 box crushed"* → *"xong"*. Script [cvat_crushed.py](../../../../scripts/cvat_crushed.py) (9 test): CVAT project 16 · task 55 — 53 ảnh, chỉ box crushed, giữ hình + góc + mức; khứ hồi ĐẠT; kéo về khớp **139 / 139** box theo hình, 0 lỗi (V0).
+
+| Bộ | Đổi → long scratch | Giữ crushed | Nhãn bản mới (`runs/ALN-176/cvat/`) · sha |
+|---|---|---|---|
+| Pilot T11 (train) | 21 | 12 | `pilot_t11_khoa_20261105_qd138.json` · `8477c301…` |
+| E2 | 21 | 0 | `e2_khoa_20261105_qd138.json` · `8ac3a4da…` |
+| Q4 (thước 2) | 26 | 0 | `q4_exp032_khoa_20261105_qd138.json` · `79338b8b…` |
+| L01 (train) | 27 | 6 | `stage1_L01_khoa_20261105_qd138.json` · `a4c4fc9f…` |
+| Gold E3 | 24 | 2 | `gold_e3_khoa_20261105_qd138.json` · `7c8fbdf6…` |
+| **Tổng** | **119 (86 %)** | **20** | |
+
+![ALN-176](figs/aln176_giu_vs_doi.jpg)
+*Hàng 1–2: 20 box Andy giữ crushed — phần lớn vết ngắn, mặt lõm / sần (P08, L01-03); hàng 3–4: 20 box đổi (ngẫu nhiên) — vệt mảnh dài dọc sợi. Script [make_fig_aln176.py](make_fig_aln176.py).*
+
+**Đọc kết quả (V0 số đếm · V1 nhận xét hình):** khớp §0 — "crushed" LineVue chủ yếu là vệt xước; 20 box còn lại tập trung ở 9 ảnh (P02 · P04 · P05 · P08 · P12 · P13 · P16 · P21 · L01-03 · E3-13).
+**Giới hạn:**
+1. Mức (`muc`) của 92 box đổi vẫn là `light` như cũ — CVAT giữ giá trị thuộc tính khi đổi nhãn, nên **không phân biệt được** Andy đã chọn lại theo thang long scratch (< 1/3 sợi) hay giữ mặc định. L01 không có mức (Stage 1 phần A). → **Andy xác nhận (phiên 23):** *"gần như defect trên linevue là light thin tiny"* — mức `light` đúng; không cần sửa.
+2. Đọc gold E3 để dựng task / kéo / khoá / vẽ hình — ghi sổ chung `runs/ALN-EXP-027/so_doc_gold.jsonl`, **không chấm**. Gold E3 lên bản mới → số theo lớp trước 05/11 (EXP-027 / 029 / 033 …) không so thẳng với số trên bản mới; các script cũ giữ sha cũ nên vẫn tái lập được.
+3. Bản cũ giữ nguyên, chuyển `nhan_thay_the` trong `configs/data_sources.yaml`.
+
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-11-05 | §5 kết quả ALN-176: 119 / 139 đổi long scratch · 5 bộ nhãn bản mới · hình giữ vs đổi |
 | v1.0 | 2026-11-05 | Kiểm nguồn chữ (PDF + trang mở) + ảnh mẫu Hydro + 16 mẫu LineVue; kết luận + hoãn chỉnh nhãn (Andy "cải tiến sau") |

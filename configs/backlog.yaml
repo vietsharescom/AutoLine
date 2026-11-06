@@ -1709,6 +1709,47 @@ items:
   kiem:
   - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
   - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-187
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất cải tiến (để sau) — RF-DETR bắt vết dài: EXP 2 × 2 dữ liệu (pilot 23 ảnh vs pilot + E2 + L01 ≈ 43 ảnh) × cỡ ô (512 vs 1024 px) · 3 seed · chấm Q4 R @ 0,5 tách vết dài / ngắn'
+  uu_tien: 5
+  trang_thai: Backlog
+  nguoi: Claude viết README DRAFT · Andy chọn (L01 có vào train · thước Q4) + duyệt README (QĐ 109)
+  dod: 'Andy mở lại → README DRAFT → Andy APPROVE → train ~12 lượt (~70 phút GPU, 0 USD) → đọc Q4 một lượt có ghi sổ → README §5–7 + hình → sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-036_20261105_BOX_NHAP_LECH_KIEU_NAO/README.md §5–6 · experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md (p23_hydro1) · experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/README.md (ô 512, chồng 0,10)'
+  ghi_chu: 'Andy phiên 23: "RF-DETR học từ box Andy vẽ trên LineVue" → Claude kiểm: ĐÃ CÓ (EXP-022 / 027: khởi tạo Hydro 1 lớp, train 23 ảnh pilot) — đề xuất cũ của Claude không mới. Nghi vấn (V2, pilot mô tả): (1) ít vết dài — khớp < 200 px 23 / 46 · 200–400 px 4 / 17 · ≥ 400 px 4 / 13; (2) ô 512 cắt 7 vết > 640 px. Lưu ý: L01 Andy sửa trên nền nháp máy (không mù) → thêm nhánh không L01; Q4 đã đọc 4 lần; không dùng gold E3. Andy: "ghi note các đề xuât này lại cho cải tiến autoline sau. quay lại kế hoạch chính." CHỈ ghi — chưa làm.'
+- key: ALN-186
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-EXP-036 — box nháp lệch box Andy vẽ kiểu nào: phân loại nguyên nhân từng vết pilot (chia nhỏ · hẹp · ngắn · to · lệch · sót) + "nếu thì" nới bề ngang / gộp lý tưởng'
+  uu_tien: 2
+  trang_thai: Done
+  xac_nhan: 'QĐ 148 (2026-11-05) — Andy khép bước 7; EXP-030 v1.0 DONE / EXP-036 v1.0 DONE · SC-20261105-15'
+  nguoi: Claude viết README + lk.py · Andy duyệt README (QĐ 109) + xem hình ví dụ
+  dod: 'README DRAFT → Andy APPROVE → chạy (pilot, 0 USD, CPU) → README §5–7 + hình → sổ cái → đề xuất hướng (FID-014 / ALN-174 / Stage 2)'
+  tai_lieu: 'experiments/ALN-EXP-036_20261105_BOX_NHAP_LECH_KIEU_NAO/README.md · experiments/ALN-EXP-030_20261104_SAM3_MASK_VET_LV/README.md §5–6 · experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md §4'
+  ghi_chu: 'Andy phiên 23: Claude đề xuất (a) sau EXP-030 b2 (A nháp thô cao nhất; R tâm 0,76 vs R @ 0,5 0,41 pilot) → Andy "làm (a)". Không đọc Q4 / gold E3. QĐ 148: Andy xác nhận Done.'
+- key: ALN-185
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất — ước góc xoắn sợi mỗi ảnh (hướng gradient / FFT vân sợi trong dải cáp) làm tiền nghiệm: (1) gộp cùng trục theo góc sợi · (2) cờ OBB lệch góc sợi · (3) điền sẵn box xoay theo góc sợi cho người duyệt'
+  uu_tien: 5
+  trang_thai: Backlog
+  nguoi: Claude viết FID (bổ sung FID-008 hoặc FID mới) + test · Andy duyệt (QĐ 109)
+  dod: 'sau EXP-030 (OBB có đáng dùng không) → FID DRAFT → Andy APPROVE → test → code → đo trên pilot (góc ước vs góc box xoay Andy vẽ) → báo cáo + sổ cái'
+  tai_lieu: 'docs/features/ALN-FID-008_20261104_MASK_OBB.md §3.3 / §3.4 · docs/records/source/20261105_andy_aln_qd142_so_chinh_box_thang.md'
+  ghi_chu: 'Andy phiên 23: "các vết trên dây cáp xoắn theo hướng nghiêng sợi cáp và khe giữa sợi cáp có xu hướng bị space, bent, deposit, welde … defect … dọc theo đường xiên này. box andy vẽ xiên là vậy" → Claude đề xuất → Andy "ý hay". Số đo (V0): box xoay Andy góc trung vị 12,3°, p90 17,4° (dồn khoảng hẹp ≈ góc xoắn). Không train, không GPU. CHỈ kế hoạch — chưa làm; không đổi QĐ 142 (số chính box thẳng).'
+- key: ALN-184
+  loai: Task
+  cha: ALN-008
+  ten: 'Đề xuất — Stage 1 máy điền sẵn mức `light` cho mọi box (FID-009 phần B): người chỉ đổi box `important` / `deep`, bỏ thao tác chọn mức'
+  uu_tien: 4
+  trang_thai: Backlog
+  nguoi: Claude đưa vào FID-009 phần B (cùng engine lớp ALN-181) · Andy duyệt FID (QĐ 109)
+  dod: 'FID-009 phần B ghi luật mức mặc định + cờ → test → stage1.py → đo ở lô Stage 1 kế (số box phải đổi mức)'
+  tai_lieu: 'docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md §5 · configs/taxonomy/hydro7_manifest.yaml (mức theo lớp)'
+  ghi_chu: 'Andy phiên 23: "gần như defect trên linevue là light thin tiny" → "đúng vậy". Đếm (V0, nhãn bản mới ALN-176, chỉ pilot + E2 — không đọc Q4 / gold E3): pilot 72 / 82 light (88 %; important 9 = long scratch 5 · deposit 4; welded deep 1) · E2 27 / 27 light → gộp 99 / 109 (91 %). Điền sẵn light → ~9 % box phải đổi mức. Lưu ý: mức chỉ lớp chuẩn Hydro (welded dùng thang superficial / partial / deep — mặc định là mức thấp nhất của lớp). CHỈ kế hoạch — chưa làm.'
 - key: ALN-183
   loai: Decision
   cha: ALN-053
@@ -1750,7 +1791,7 @@ items:
   nguoi: Claude viết FID + code · Andy duyệt FID (QĐ 109)
   dod: 'FID-008 DRAFT → Andy APPROVE → tests/test_mask_obb.py đỏ → mask_obb.py → xanh → thử khô 4 box pilot → EXP-030 v0.4 README'
   tai_lieu: 'docs/records/reports/ALN-RPT-022_20261104_MASK_OBB_KE_HOACH_CUOI/README.md · docs/features/ALN-FID-008_20261104_MASK_OBB.md'
-  ghi_chu: 'Phiên 22 QĐ 140. ALN-053 (Story) blocked_by ALN-051 cũ — việc này làm trước theo QĐ 140.'
+  ghi_chu: 'Phiên 22 QĐ 140. ALN-053 (Story) blocked_by ALN-051 cũ — việc này làm trước theo QĐ 140. Phiên 23: QĐ 141 FID-008 v0.2 APPROVED → test_mask_obb.py (43 xanh, phá thử percentile đạt) + mask_obb.py xong (SC-20261105-08). Còn: thử khô 4 box pilot (T7, SAM 3 thật) → README EXP-030 v0.4 DRAFT → Andy duyệt. QĐ 148: FID-008 v0.4 code xong (mask_obb.py, 55 test) · EXP-030 DONE → bước 7 khép; còn nghiệm thu FID-008 → DONE (chờ Andy).'
   kiem:
   - fid:FID-008
 - key: ALN-179
@@ -1787,11 +1828,12 @@ items:
   cha: ALN-007
   ten: 'Xem lại 139 box crushed LineVue theo FID-014 §3.14 Q5 (QĐ 138): pilot 33 · E2 21 · Q4 26 · L01 33 · gold E3 26 — đổi long scratch / giữ crushed nếu dập thật; nhãn mới sha mới, gold E3 bản mới'
   uu_tien: 2
-  trang_thai: To Do
+  trang_thai: Done
+  xac_nhan: 'Andy "xong" (05/11, phiên 23) · runs/ALN-176/ket_qua.json 139 / 139 khớp, 0 lỗi · data_sources.yaml trỏ 5 tệp *_qd138.json (data_table --check 0 biến động) · RPT-021 v1.1 §5 · SC-20261105-07'
   nguoi: Andy xem trên CVAT (~15–20 phút) · Claude dựng task + khoá nhãn mới
   dod: 'task CVAT chỉ box crushed → Andy xem → khoá nhãn mới (giữ bản cũ) → data_sources + bảng dữ liệu → báo cáo + sổ cái'
   tai_lieu: 'docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md §3.14 Q5'
-  ghi_chu: 'QĐ 138 + Andy: cải tiến sau, dự án tiếp tục. Không đổi hàng loạt (vài mẫu có thể là crushed thật — RPT-021).'
+  ghi_chu: 'QĐ 138 + Andy: cải tiến sau, dự án tiếp tục. Không đổi hàng loạt (vài mẫu có thể là crushed thật — RPT-021). Phiên 23 (05/11, Andy "ALN-176 sửa 139 box crushed"): scripts/cvat_crushed.py + 9 test · đếm 139 box / 53 ảnh (P 33 · E2 21 · Q4 26 · L01 33 · E3 26; đọc gold E3 ghi sổ, không chấm) · CVAT project 16 · task 55 · job 55, khứ hồi ĐẠT → Andy "xong" → kiem 139 / 139 khớp: đổi 119 · giữ 20 → khoa 5 tệp runs/ALN-176/cvat/*_qd138.json, đăng ký data_sources (cũ → nhan_thay_the) · RPT-021 v1.1 §5 · SC-20261105-07. DONE.'
 - key: ALN-175
   loai: Task
   cha: ALN-008
@@ -1853,11 +1895,12 @@ items:
   cha: ALN-053
   ten: 'EXP-030 — kiểm nhanh mask SAM 3 trên vết LineVue: 60 box gold E3 + box nháp gộp U2 → mask + OBB → Andy xem lưới (Đ / S / H) → theo lớp GIAO MASK / + CỜ / CHỈ BOX; có bảng kết quả LVL trước (trần 0,483 · long scratch 0,32–0,40)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 148 (2026-11-05) — Andy khép bước 7; EXP-030 v1.0 DONE / EXP-036 v1.0 DONE · SC-20261105-15'
   nguoi: Claude soạn + chạy · Andy duyệt + xem lưới (~10 phút)
   dod: 'README DRAFT → Andy APPROVE → thu → mask → lưới → Andy xem → cham → báo cáo + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-030_20261104_SAM3_MASK_VET_LV/README.md · kế hoạch §00 P5b · CONS-040 X8'
-  ghi_chu: 'Andy phiên 19 (04/11): "sam 3 chỉ dựa vào box, box tốt thì mask tốt, không cần thử?" → "đồng ý và cho kế hoạch trong kế hoạch có nêu những kết quả trước kia như trên và báo cáo. làm ngay". Xếp sau / song song EXP-029 (0 USD). Phiên 22 **QĐ 140** (RPT-022): v0.3 (Đ / S / H 230 ô) KHÔNG chạy → v0.4 thăm dò pilot + Q4, 4 nhánh A / B / C / D, không đọc E3; cần FID-008 (ALN-180) trước.'
+  ghi_chu: 'Andy phiên 19 (04/11): "sam 3 chỉ dựa vào box, box tốt thì mask tốt, không cần thử?" → "đồng ý và cho kế hoạch trong kế hoạch có nêu những kết quả trước kia như trên và báo cáo. làm ngay". Xếp sau / song song EXP-029 (0 USD). Phiên 22 **QĐ 140** (RPT-022): v0.3 (Đ / S / H 230 ô) KHÔNG chạy → v0.4 thăm dò pilot + Q4, 4 nhánh A / B / C / D, không đọc E3; cần FID-008 (ALN-180) trước. QĐ 148: EXP-030 v1.0 DONE (kiểm lỗi mask bỏ).'
 - key: ALN-167
   loai: Task
   cha: ALN-003

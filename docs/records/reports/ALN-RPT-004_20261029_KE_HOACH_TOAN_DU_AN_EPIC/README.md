@@ -63,7 +63,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 |  |  | FID-013 bộ chặn rò DONE (nối điểm vào) | ❌ | FID-013 v1.2 APPROVED |
 |  | **E5** Stage 0 — VLM → SAM 3 → Good enough? (bước 6–8 · slide 1 bước 3–5 · slide 3 mục 1–2) (0 / 6) | EXP-003 benchmark Qwen DONE (slide 3 mục 2) | ❌ | EXP-003 v1.0 APPROVED |
 |  |  | EXP-014 thử Stage 0 sớm ~50 ảnh, xem bằng mắt DONE (slide 3 mục 1) | ❌ | EXP-014 chưa có tệp |
-|  |  | FID-008 Stage 0 DONE (VLM → SAM 3 → OBB chạy thật V0) | ❌ | FID-008 v0.2 DRAFT |
+|  |  | FID-008 Stage 0 DONE (VLM → SAM 3 → OBB chạy thật V0) | ❌ | FID-008 v0.4 APPROVED |
 |  |  | EXP-004 lát mỏng: zero-shot + model chỉ Hydro + cổng Good enough? trên gold LineVue DONE | ❌ | EXP-004 chưa có tệp |
 |  |  | EXP-009 lớp mới (giấu 1 lớp) DONE — slide 1 | ❌ | EXP-009 chưa có tệp |
 |  |  | ACC-04 (a) cổng đúng nhánh + (b) báo chất lượng nháp theo lớp — Andy đọc kết luận | ❌ | chờ người xác nhận |
@@ -123,7 +123,7 @@ Tự sinh từ `configs/pipeline_map.yaml` (`phases` / `epics` / `ke_hoach` / `t
 | 8 | ALN-FID-014 | khai báo lớp: class card + anchor + prompt (slide 1 bước 1) | E2 | Andy cho viết | v1.6 DONE |
 | 8 | ALN-EXP-014 | thử Stage 0 sớm ~50 ảnh, Qwen + GPT, xem bằng mắt (slide 3 mục 1) | E5 | FID-014 | chưa có tệp |
 | 9 | ALN-EXP-009 | lớp mới (giấu 1 lớp, mô phỏng người gán bằng nhãn Hydro) | E5 | EXP-004 | chưa có tệp |
-| 9 | ALN-FID-008 | Stage 0 (VLM → SAM 3 → OBB) | E5 | EXP-004 | v0.2 DRAFT |
+| 9 | ALN-FID-008 | Stage 0 (VLM → SAM 3 → OBB) | E5 | EXP-004 | v0.4 APPROVED |
 | 10 | ALN-FID-009 | Stage 1 (lô + CVAT riêng) | E6 | FID-008 | v0.2 APPROVED |
 | 10 | ALN-EXP-005 | cả ảnh vs ô dải cáp (S1-008) | E6 | FID-008 | chưa có tệp |
 | 11 | ALN-FID-010 | phân xử + mốc giờ (+ box xoá / thêm, % ảnh không nháp hữu ích, VRAM, chi phí API) | E6 | mốc giờ | chưa có tệp |

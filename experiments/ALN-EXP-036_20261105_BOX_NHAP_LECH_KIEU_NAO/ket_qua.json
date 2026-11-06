@@ -1,0 +1,110 @@
+{
+ "loai": "ALN-EXP-036 v0.1 — mô tả trên pilot (đã xem), không Q4 / E3",
+ "nhan_pilot_sha256": "8477c3018fbf1f0082ba872fed212814b896bf6e267eaa42b523321c1f527d03",
+ "nhap": {
+  "gpt": 99,
+  "rf": 98,
+  "u2": 147,
+  "nhap": 147,
+  "anh": 23
+ },
+ "nhom": {
+  "khop": 31,
+  "sot": 13,
+  "chia_nho": 5,
+  "hep": 4,
+  "ngan": 13,
+  "to": 8,
+  "lech": 2
+ },
+ "tach": {
+  "dai": {
+   "khop": 18,
+   "ngan": 12,
+   "sot": 10,
+   "chia_nho": 5,
+   "hep": 3,
+   "to": 5,
+   "lech": 1
+  },
+  "ngan_vet": {
+   "sot": 3,
+   "khop": 13,
+   "lech": 1,
+   "ngan": 1,
+   "hep": 1,
+   "to": 3
+  },
+  "thang": {
+   "khop": 27,
+   "ngan": 8,
+   "sot": 9,
+   "chia_nho": 4,
+   "hep": 1,
+   "to": 6,
+   "lech": 2
+  },
+  "xoay": {
+   "to": 2,
+   "sot": 4,
+   "ngan": 5,
+   "khop": 4,
+   "hep": 3,
+   "chia_nho": 1
+  }
+ },
+ "phu": {
+  "L_p25_50_75": [
+   0.628,
+   0.978,
+   1.117
+  ],
+  "W_p25_50_75": [
+   0.608,
+   0.794,
+   1.052
+  ],
+  "L_p_khong_khop": [
+   0.382,
+   0.646,
+   1.518
+  ],
+  "W_p_khong_khop": [
+   0.503,
+   0.619,
+   1.04
+  ],
+  "be_ngang_andy_px": [
+   21.2,
+   32.7,
+   60.0
+  ],
+  "be_ngang_may_px": [
+   18.51,
+   25.043,
+   46.502
+  ],
+  "n_lien_quan": {
+   "1": 52,
+   "0": 13,
+   "3": 2,
+   "2": 6,
+   "4": 3
+  }
+ },
+ "neu_thi_R05": {
+  "A": 0.40789473684210525,
+  "no_ngang_x1.5": 0.39473684210526316,
+  "no_ngang_x2.0": 0.21052631578947367,
+  "gop_ly_tuong_tran": 0.47368421052631576
+ },
+ "doc": {
+  "n_lech": 32,
+  "nhom_lon_nhat": [
+   "ngan",
+   13
+  ],
+  "ty_le": 0.40625,
+  "luat": "nhóm lớn nhất ≥ 40 % vết lệch → hướng §3.4; không thì 'nhiều nguyên nhân'"
+ }
+}
