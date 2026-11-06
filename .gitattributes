@@ -8,3 +8,4 @@ experiments/ALN-EXP-016_*/do.py -text
 experiments/ALN-EXP-016_*/config.yaml -text
 experiments/ALN-EXP-017_*/config.yaml -text
 experiments/ALN-EXP-019_*/prompt*.txt -text
+projects/autoline/split/linevue/*.json -text
