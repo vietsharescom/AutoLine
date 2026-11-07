@@ -1,394 +1,468 @@
-Đánh giá tổng thể FID-008 trước khi code
+Đây là tư vấn ở góc nhìn pilot kỹ thuật + product owner, tập trung vào câu hỏi:
 
-Đây là một FID P0 thực sự, không phải vì SAM3 quan trọng, mà vì:
+Nếu mục tiêu là nâng Precision từ ~0.15 lên mức dùng được và giữ/gia tăng Recall, thì nên đầu tư ở đâu trước?
 
-FID-008 quyết định liệu AutoLine có nên dùng SAM3 để cải thiện hình học box hay không.
-
-Nếu FID-008 sai:
+Tôi đọc các số hiện có như sau:
 
 Plain Text
-EXP-030
-↓
-Kết luận sai về SAM3
-↓
-FID-009B sai
-↓
-Stage 1 tốn công người hơn
-
-Tôi đánh giá:
-
-Plain Text
-Mục tiêu: 9.5/10
-Kiến trúc: 9/10
-Test-first: 10/10
-Rủi ro kỹ thuật: 2 điểm lớn
-Khả năng triển khai: Cao
-
-Tôi sẽ APPROVE có điều kiện, không APPROVE nguyên trạng.
-
-Điều đúng nhất trong FID-008
-1. So B với D, không phải A với D
-
-Đây là quyết định rất đúng.
-
-Hiện FID-008 có:
-
-Plain Text
-A = box nháp
+Hiện trạng sau EXP-044
  
-B = gộp + co hình học
+Precision @0.3 = 0.148
+Recall @0.3 = 0.424
  
-C = SAM ảnh đầy đủ
- 
-D = SAM crop/phóng
+R tâm = 0.776–0.818
+Xoá box = 3.84 / ảnh
+Vẽ thêm = 0.41 / ảnh
 
-và chốt:
+Điều đó nói rằng:
 
-Plain Text
-D vs B
+Detector đang tìm được khá nhiều vị trí có vấn đề (R tâm cao), nhưng đang sinh quá nhiều box không đáng giữ (FP rất cao).
 
-là cấu hình chính.
+Q1. Thứ tự ưu tiên F / T / D / M
+P0
+F — Giảm box sai
 
-Tôi đồng ý hoàn toàn.
+Làm trước tất cả.
 
 Lý do:
 
-Nếu so:
-
 Plain Text
-A vs D
-
-thì không biết lợi ích đến từ:
-
-Plain Text
-gộp hình học
-
-hay:
-
-Plain Text
-SAM
+4.90 thao tác / ảnh
  
-2. OBB robust thay vì minAreaRect
-
-Đây là nâng cấp đúng.
-
-Long scratch LineVue:
-
-Plain Text
-mảnh
-đứt đoạn
-nhiều đoạn
-
-MinAreaRect rất dễ bị:
-
-Plain Text
-1 điểm nhiễu
-
-kéo lệch.
-
-Percentile:
-
-Plain Text
-2 / 98
-
-hợp lý hơn.
-
-3. 3 trạng thái
-Plain Text
-obb_generated
-obb_uncertain
-fallback_original_box
+Trong đó
  
+3.84 = xoá box
 
-Tôi rất thích.
-
-Đây chính là:
-
-Plain Text
-Fail safe
-
-Thiết kế đúng.
-
-Không có:
+Tức:
 
 Plain Text
-Mask tốt
-↓
-OBB xấu
-↓
-vẫn dùng
- 
-Hai điểm lớn cần sửa
-Vấn đề 1: 2% box area
+78% công người
+
+đang đến từ box rác.
+
+Không phải từ thiếu recall.
+
+P1
+D — Thêm dữ liệu + train lại
+
+Ngay sau F.
 
 Hiện:
 
 Plain Text
-mask < 2% box area
+RF-DETR Hydro1
+ 
+20 ảnh
 ↓
-fallback
+79 ảnh
+ 
 
-Tôi nghĩ đây là điểm nguy hiểm nhất.
+có khả năng tạo thay đổi thực sự.
 
-Lý do:
+P2
+M — Sửa thước
 
-Theo RPT-022:
+Quan trọng nhưng không phải nút thắt chính của precision.
+
+P3
+T — Box geometry
+
+EXP-044 đã giải quyết phần lớn.
+
+Hiện:
 
 Plain Text
-long scratch
-median width ≈ 2.5 px
+0.5 strand
+ 
+
+đã là cải tiến tốt nhất.
+
+Không nên tiếp tục đầu tư lớn vào geometry.
+
+Q2. Thiếu gì?
+
+Có.
+
+Tôi sẽ thêm:
+
+F4: Hard-negative verifier
+
+Sau detector:
+
+Plain Text
+RF-DETR
+↓
+Crop box
+↓
+Verifier
+↓
+Defect / Non-defect
+
+Đây là thứ đang thiếu nhất.
+
+Vì theo dữ liệu L01:
+
+Plain Text
+Dirt = 8/10 box bị xoá
+
+Hiện pipeline chưa có tầng:
+
+Plain Text
+Không phải defect.
+Q3. F1 thiết kế ổn không?
+
+Có.
+
+Nhưng tôi sẽ thêm nhãn:
+
+Plain Text
+dirt
+shadow
+groove
+strand texture
+hardware
+duplicate
+oversplit
+too_large
+Cỡ mẫu
+
+Tôi muốn ít nhất:
+
+Plain Text
+200–300 box bị xoá
+ 
+
+không phải:
+
+Plain Text
+50
+
+Mục tiêu:
+
+Plain Text
+Pareto
+
+ổn định.
+
+Q4. Mẫu âm cho RF-DETR
+Không thêm lớp "not_defect"
+
+Tôi không khuyến nghị.
+
+Nên làm
+1
+
+Ảnh sạch
+
+Plain Text
+0 box
+2
+
+Crop âm khó
+
+Ví dụ:
+
+Plain Text
+dirt
+groove
+texture
+bolt
+clamp
+3
+
+Tỷ lệ
+
+Plain Text
+1 positive
+:
+1–2 hard negatives
+
+Đặc biệt:
+
+Plain Text
+box bị Andy xoá
+
+là âm giá trị nhất.
+
+Q5. Bộ lọc thứ hai (Verifier)
+Tôi đánh giá rất cao
+
+P0.
+
+Pipeline:
+
+Plain Text
+RF-DETR
+↓
+25 proposal
+ 
+↓
+ 
+DINOv2 / CNN verifier
+ 
+↓
+ 
+8 proposal
+Dữ liệu
+
+Dùng:
+
+Plain Text
+TP box
 
 và:
 
 Plain Text
-box width ≈ 26 px
+Box Andy xoá
 
-Một long scratch hoàn toàn hợp lệ có thể chỉ chiếm:
+từ Stage 1.
+
+Cỡ mẫu tối thiểu
+Plain Text
+300 positives
+300 negatives
+Ngưỡng
+
+Ưu tiên:
 
 Plain Text
-1–3%
+Recall ≥ 95%
 
-box.
+rồi tối đa hóa Precision.
 
-###Hệ quả
-
-FID-008 có thể:
-
-Plain Text
-tự loại những vết mảnh nhất
-
-ngay từ đầu.
-
-Khuyến nghị
-
-Đổi:
-
-Plain Text
-2% area
-
-thành:
-
-Plain Text
-2 điều kiện
- 
-mask_area_pct
-+
-skeleton_length_pct
-
-Chỉ fallback khi:
-
-Plain Text
-area nhỏ
-AND
-length nhỏ
-Vấn đề 2: Điều kiện "trục lệch 15°"
-
-Tôi không đồng ý dùng:
-
-Plain Text
-box trục gốc
-
-làm chuẩn tuyệt đối.
-
-Ví dụ:
-
-Người vẽ:
-
-Plain Text
-box thẳng
-
-theo QĐ 133.
-
-Nhưng SAM phát hiện:
-
-Plain Text
-vết hơi xiên
-
-thật.
-
-Lúc đó:
-
-Plain Text
-Δθ > 15°
- 
-
-chưa chắc là lỗi.
-
-Khuyến nghị
-
-Thay vì:
-
-Plain Text
-angle only
-
-dùng:
-
-Plain Text
-angle
-+
-eccentricity
-+
-overlap gain
-
-rồi mới quyết định.
-
-Điều tôi muốn bổ sung
-T8
-
-Hiện T1–T7 rất tốt.
-
-Nhưng thiếu:
-
-Consistency
-
-Chạy:
-
-Plain Text
-P1
-P2
-
-trên cùng input.
-
-Nếu:
-
-Plain Text
-OBB khác nhau hoàn toàn
-
-thì:
-
-Plain Text
-mask unstable
-Tôi muốn thêm
-Plain Text
-T8
- 
-OBB overlap giữa các prompt >= X
-
-cho các trường hợp đơn giản.
-
-Gộp cùng trục
-
-Tôi thích ý tưởng:
-
-Plain Text
-≤ 1 strand width
-
-được hiện thực bằng:
-
-Plain Text
-g × width
-
-Nhưng:
+Q6. Recall vết nhỏ
 
 Hiện:
 
 Plain Text
-g = 1
+25 px wide
+144 px long
+
+Tôi sẽ thử:
+
+Baseline
+Plain Text
+512 native tile
+Variant
+Plain Text
+768 native tile
+Variant
+Plain Text
+SAHI
+overlap 20–30%
+
+GPU 6GB vẫn khả thi với RF-DETR Small.
+
+Q7. 79 ảnh có đủ không?
+Cho vòng tiếp theo
+
+Có.
+
+Cho production
+
+Không.
+
+Kỳ vọng thực tế:
+
+Plain Text
+Recall
+ 
+0.42
+→
+0.55–0.65
+
+Nếu:
+
+Plain Text
+79 ảnh
++
+hard negatives
++
+Hydro init
+D5 self-supervised
+
+Không ưu tiên.
+
+Sau:
+
+Plain Text
+Verifier
+Q8. Vẽ lại thước
+Có
+
+Nhưng chỉ:
+
+Plain Text
+10–15 ảnh
+
+Đo:
+
+Plain Text
+Self agreement
+
+Ví dụ:
+
+Plain Text
+Image A
+ 
+Day 1
+Day 7
+
+Nếu:
+
+Plain Text
+κ < 0.7
+
+thì ontology chưa ổn.
+
+Q9. Precision ≥ 0.60 có thực tế không?
+Với detector đơn
+
+Hiện tại:
+
+Plain Text
+0.148
  
 
-là giả định mạnh.
-
-Tôi sẽ:
-
-Plain Text
-g = 0.5
-g = 1.0
-g = 1.5
-
-ghi trong metadata.
-
-Không khóa cứng vào code.
-
-Co bề ngang
-
-Đây là phần sáng tạo nhất của FID-008.
-
-Tôi thích nó hơn SAM.
-
-Thật sự.
-
-Lý do:
-
-Theo số liệu hiện có:
-
-Plain Text
-Long scratch
 ↓
-rất mảnh
+
+Plain Text
+0.60
+
+rất khó.
+
+Với verifier tầng hai
+
+Tôi nghĩ:
+
+Plain Text
+0.40–0.60
+
+là có cơ hội.
+
+KPI tôi thích hơn
+Plain Text
+Active minutes / image
+
+và:
+
+Plain Text
+Delete actions / image
+
+Ví dụ:
+
+Plain Text
+4.90
+↓
+2.50
+
+quan trọng hơn:
+
+Plain Text
+0.148
+↓
+0.25
+Q10. Điều nguy hiểm nhất chưa hỏi
+Không phải detector
+
+Không phải SAM.
+
+Ontology drift
+
+Hiện:
+
+Plain Text
+crushed
+↔
+long scratch
+
+chưa ổn.
+
+Nếu ontology không ổn:
+
+Plain Text
+mọi số Precision
+Recall
+
+đều nhiễu.
+
+Kế hoạch tôi khuyến nghị
+Bước 1 (P0)
+
+F1
+
+Plain Text
+Thu 200–300 box bị xoá
+
+↓
+
+Pareto nguyên nhân.
+
+Bước 2 (P0)
+
+D1
+
+Plain Text
+79 ảnh
+
+↓
+
+chuẩn 0.5 strand.
+
+Bước 3 (P0)
+
+D2
+
+Plain Text
+RF-DETR retrain
+Bước 4 (P0)
+
+F4 mới
+
+Plain Text
+Verifier
+
+DINOv2 hoặc CNN nhẹ.
+
+Bước 5
+
+Đánh giá lại:
+
+Plain Text
+Precision
+Recall
+Delete actions
+Bước 6
 
 Nếu:
 
 Plain Text
-FWHM
+Precision > 0.35–0.40
 
-làm việc được thì khả năng:
-
-Plain Text
-B (hình học)
-
-đã thắng phần lớn giá trị của:
+mới cân nhắc:
 
 Plain Text
-SAM
+Pseudo labels
+D5
+3 rủi ro lớn nhất
+R1
 
-Tôi sẽ đặc biệt theo dõi:
-
-Plain Text
-B vs D
-
-Nếu:
+Ontology:
 
 Plain Text
-D - B < 0.05
+crushed ↔ long scratch
+R2
 
-thì gần như kết luận:
+Verifier cắt FP nhưng giết Recall.
 
-Plain Text
-SAM không đáng tiền.
-Quan hệ với EXP-030
+R3
 
-Tôi nghĩ FID-008 đang làm đúng:
+79 ảnh vẫn không đại diện cho tất cả video.
 
-Biến EXP-030 từ "đánh giá SAM đẹp không" thành "đánh giá SAM có tạo giá trị vượt hình học hay không".
+Kết luận cuối
 
-Đây là khác biệt rất lớn.
+Nếu chỉ được đầu tư vào một việc duy nhất để tăng precision:
 
-Quyết định cuối
-Tôi duyệt
+Đừng tối ưu detector trước. Hãy xây một tầng verifier "defect / not-defect" học từ các box bị Andy xoá.
 
-✅ Kiến trúc tổng thể.
- ✅ Bốn nhánh A/B/C/D.
- ✅ OBB robust.
- ✅ Test-first.
- ✅ 3 trạng thái output.
-
-Tôi yêu cầu sửa trước khi khóa
-S1
-
-Điều kiện:
-
-Plain Text
-mask < 2%
- 
-
-không được dùng một mình.
-
-S2
-
-Điều kiện:
-
-Plain Text
-angle > 15°
-
-không được dùng một mình.
-
-S3
-
-Thêm:
-
-Plain Text
-T8 consistency
- 
-Kết luận một câu
-
-FID-008 hiện đã đủ tốt để bắt đầu code, nhưng trước khi khóa tôi sẽ sửa 2 tiêu chí fallback (area-only và angle-only), vì chính long scratch của LineVue là loại đối tượng có xác suất cao bị loại nhầm bởi hai luật này. Nếu sửa ba điểm trên, FID-008 sẽ là nền tảng rất vững cho EXP-030 và cho phép trả lời một câu hỏi cực kỳ quan trọng: SAM3 có thực sự mang lại giá trị vượt quá các phép xử lý hình học đơn giản hay không.
+Từ các số liệu hiện tại, đó là nơi có xác suất cải thiện precision cao nhất và chi phí thấp nhất.

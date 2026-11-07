@@ -15,5 +15,13 @@ rf:
 gop:
   luat: u2               # G ∪ R, bỏ box lồng IoMin ≥ 0,5, GPT ưu tiên (EXP-027 s0.gop_u2)
 loc_dai_cap_k_px: 8      # giữ box có tâm trong mask dải cáp giãn 8 px
+gop_vet_dai:              # QĐ 164 (ALN-EXP-044 v1.0 DONE): gộp box cùng trục, khe dọc trục cáp ≤ khe_soi × bề rộng sợi (QĐ 133 Q1)
+  khe_soi: 0.5
+  bang_soi: experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/soi_px.json
+  bang_soi_sha256: 1f26bfb62d89676be27ed3524e313b88a8f14f356b8bfa08a5059d86f8faf41b
+  loai_cap:              # video chưa có trong bảng + máy không đo được → loại cáp theo bề rộng dải (px)
+    - {loai: C, dai_min: 0, dai_max: 170, soi_px: 43.6}
+    - {loai: A, dai_min: 170, dai_max: 380, soi_px: 69.3}
+    - {loai: B, dai_min: 380, dai_max: 10000, soi_px: 56.0}
 lop: nhap                # phần A: lớp để trống — người gán lớp
 mask: false              # phần A: không mask (phần B theo EXP-030)

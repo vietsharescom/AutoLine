@@ -1709,15 +1709,114 @@ items:
   kiem:
   - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
   - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-202
+  loai: Task
+  cha: ALN-053
+  ten: 'M0 (QĐ 165, RPT-032 giai đoạn 0) — protocol vẽ box LineVue v1: gộp 0,5 sợi (QĐ 164) · khi nào tách · định nghĩa TP / FP / FN / bất định ở IoU 0,3 (QĐ 161) · luật ảnh âm · chia theo video · khoá đường cơ sở U2 + gộp'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Claude soạn REF DRAFT · Andy duyệt (1–2 giờ)
+  dod: 'REF DRAFT → Andy duyệt → khoá (sha) → dùng cho F1 / D1 / M1a'
+  tai_lieu: 'docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md · docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md · docs/records/consultations/ALN-CONS-054_20261107_CONSULTATION_REPORT_TONG_HOP_KE_HOACH_PRECISION_RECALL.md'
+  ghi_chu: 'Ý GPT (CONS-054 §2.4). Song song F1.'
+- key: ALN-203
+  loai: Task
+  cha: ALN-053
+  ten: 'F1 + FN audit (QĐ 165, giai đoạn 1) — trang 2 tầng: trạng thái box (vết thật đúng / vết thật chưa vẽ / không vết / bất định) → nguyên nhân N01–N10 (bu-lông · kẹp · bóng · khe sợi · bụi …) · mù nguồn · trộn ảnh sạch · thêm vết máy bỏ sót; E3 / Q4 chỉ phân tích'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  kiem:
+  - exp:EXP-045
+  nguoi: Claude README + trang (0 USD) · Andy duyệt README (QĐ 109) + gán 30–60 phút
+  dod: 'README DRAFT → Andy APPROVE → trang → Andy gán → Pareto + tỉ lệ vết thật chưa vẽ → cổng: ≥ 25 % → ALN-197 (M1a) trước'
+  tai_lieu: 'docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md'
+  ghi_chu: 'Căn cứ: L01 người thật loại 10 / 69 (14 %) vs Q4 thước ~72 % "xoá". README: experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md v0.1 DRAFT.'
+- key: ALN-204
+  loai: Task
+  cha: ALN-053
+  ten: 'F4 verifier có điều kiện (QĐ 165, giai đoạn 6) — DINOv2 đóng băng + logistic trên crop, học box out-of-fold, chỉ loại xác suất rất thấp; đạt khi loại ≥ 20–30 % FP, mất ≤ 3–5 % TP'
+  uu_tien: 3
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-199
+  nguoi: Claude (README → Andy duyệt)
+  dod: 'chỉ mở nếu sau giai đoạn 5 còn nhiều FP phân biệt được bằng crop → README → APPROVE → chạy → báo cáo'
+  tai_lieu: 'docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md'
+  ghi_chu: 'Không học từ box xoá trên thước (CONS-054 §5).'
+- key: ALN-205
+  loai: Task
+  cha: ALN-053
+  ten: 'Tập video mới 20–30 ảnh LineVue (QĐ 165, giai đoạn 7) — video chưa dùng ở pilot / E3 / Q4 / L01 / train, Andy vẽ trước theo protocol v1, khoá sha, chỉ dùng nghiệm thu'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-202
+  nguoi: Claude chọn khung + CVAT · Andy vẽ 1–2 giờ
+  dod: 'chọn video theo khoá chia (split/linevue) → CVAT không nháp → Andy vẽ → khoá → đăng ký vai trò thước'
+  tai_lieu: 'docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md'
+  ghi_chu: 'Ý Copilot / Grok / GPT (CONS-054).'
+- key: ALN-206
+  loai: Task
+  cha: ALN-053
+  ten: 'M1b đo lặp người (QĐ 165, song song) — Andy vẽ lại mù 20 ảnh thước, cách ≥ 48 giờ → độ khớp giữa 2 lần (IoU 0,3 / ghép tâm)'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-197
+  nguoi: Andy (~30 phút) · Claude chấm
+  dod: 'chọn 20 ảnh → CVAT mù → chấm khớp → báo cáo độ tin thước'
+  tai_lieu: 'docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md'
+  ghi_chu: 'Dự kiến trùng lịch 14/11 với đo lặp lớp (CONS-052).'
+- key: ALN-207
+  loai: Task
+  cha: ALN-053
+  ten: 'B2-lớp (QĐ 165 tách từ B2) — gán lớp chuẩn v1 lên box đã duyệt ở ALN-196 → train nhiều lớp + gợi ý top-2'
+  uu_tien: 3
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-195
+  - ALN-196
+  nguoi: Andy gán lớp · Claude dựng
+  dod: 'sau B1 QĐ → CVAT gán lớp → khoá'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160 / 165.'
+- key: ALN-208
+  loai: Task
+  cha: ALN-053
+  ten: 'Nghiệm thu mù vòng 1 (QĐ 165, giai đoạn 7) — cấu hình khoá chạy 1 lần trên E3 + Q4 (đã rà vết thiếu) + tập video mới; P / R @ 0,3 / 0,5 / tâm · FP / FN / ảnh · thao tác / ảnh · theo cáp A / B / C; đích P @ 0,3 ≥ 0,30 · R @ 0,3 ≥ 0,50 · R tâm ≥ 0,85 · công −25 %'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-199
+  - ALN-197
+  - ALN-205
+  nguoi: Claude (README → Andy duyệt)
+  dod: 'README → APPROVE → chạy 1 lần → báo cáo + sổ cái → QĐ cấu hình nháp v1'
+  tai_lieu: 'docs/records/reports/ALN-RPT-032_20261107_KE_HOACH_TANG_PRECISION_RECALL/README.md'
+  ghi_chu: 'Không chọn ngưỡng trên các tập này.'
+- key: ALN-201
+  loai: Task
+  cha: ALN-008
+  ten: 'ALN-EXP-044 — đo bề rộng sợi (px) theo video (tự động + Andy xác nhận) + code luật gộp vết dài QĐ 133 Q1 (khe ≤ 1 sợi → 1 box) làm hậu xử lý nháp → đo Q4 trước / sau bằng dự đoán đã lưu (IoU 0,3 chính, QĐ 161) + soát nhãn người vi phạm Q1'
+  uu_tien: 1
+  trang_thai: Done
+  kiem:
+  - exp:EXP-044
+  nguoi: Claude README + code + đo (0 USD) · Andy duyệt README (QĐ 109) + xác nhận thước sợi ~10 phút
+  dod: 'README DRAFT → Andy APPROVE → soi_px.json (Andy xác nhận) → gop_vet_dai.py + test → đo Q4 → báo cáo + sổ cái → (nếu đạt) QĐ đưa vào pipeline v0'
+  tai_lieu: 'experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/README.md · docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md §3.14 · experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md'
+  ghi_chu: 'Phiên 27 (07/11): Andy "khoảng cách 2 vết theo quy ước là 1 sợi thì tách box. nhưng chưa làm được" → "ok". Chỉ gộp (tách cần mask vết — ngoài phạm vi v0.1).'
 - key: ALN-200
   loai: Task
   cha: ALN-053
   ten: 'Andy đánh dấu lớp đúng trong RPT-030 bang_quan_sat.xlsx (ưu tiên LineVue gouge 68 · scrape 78 · abrasion 68) → Claude README EXP bước 2: DINOv2 trích đặc trưng trên nhóm ĐÃ SẠCH (lọc dải cáp · crop sát · mốc = nhãn người — CA-035) → bản đồ đặc trưng từng lớp cho B1'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Waiting Andy
+  kiem:
+  - exp:EXP-043
   nguoi: Andy đánh dấu (~214 ảnh hoặc mẫu ~60) · Claude README → Andy duyệt (QĐ 109) → chạy (0 USD)
   dod: 'Andy đánh dấu Excel → README DRAFT → APPROVE → chạy → bản đồ đặc trưng → đưa vào ALN-195 (B1)'
-  tai_lieu: 'docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md · experiments/ALN-EXP-042_20261106_LOC_NHAN_GPT_NGHI_LAN/README.md'
+  tai_lieu: 'experiments/ALN-EXP-043_20261107_DINOV2_TREN_NHAN_ANDY/README.md · docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md · experiments/ALN-EXP-042_20261106_LOC_NHAN_GPT_NGHI_LAN/README.md'
   ghi_chu: 'CHUYỂN từ hàng đợi phiên 25 (#66–74). Andy: "tại sao không căn cứ trên đây và dùng dino làm bước 2 tìm đặc trưng". Kèm: RPT-026 Phụ lục A kiem_tra_ten_gpt.xlsx (chưa kiểm). PHIÊN 26 (07/11): phần Andy XONG — trang danh_dau.html, nhãn đủ 702 / 702 (danh_dau_andy_v3_20261107.csv): long scratch 284 · deposit 108 · gouge-nick 78 · welded 55 · broken 47 · crushed 39 · spaced 33 · abrasion (mòn bề mặt, lớp mới) 31 · bent 17 · không lỗi 5 · khác (corrosion) 5. Việc kế: Claude README bước 2 DINOv2 trên nhãn Andy → Andy duyệt.'
 - key: ALN-195
   loai: Task
@@ -1732,15 +1831,15 @@ items:
 - key: ALN-196
   loai: Task
   cha: ALN-053
-  ten: 'B2 (RPT-029) — EXP bộ train chuẩn v1: nháp hợp nhãn Andy cũ + GPT đã lưu + RF-DETR out-of-fold → CVAT 3 màu → Andy duyệt từng box + rà cả ảnh + gán lớp v1 → khoá sha (79 ảnh: pilot · E2 · L01 · QĐ 152)'
+  ten: 'B2-box (QĐ 165 tách; RPT-032 giai đoạn 2 D1) — 1 lớp, KHÔNG chờ B1, theo protocol vẽ v1 (ALN-202). Gốc B2 (RPT-029): EXP bộ train chuẩn v1: nháp hợp nhãn Andy cũ + GPT đã lưu + RF-DETR out-of-fold → CVAT 3 màu → Andy duyệt từng box + rà cả ảnh + gán lớp v1 → khoá sha (79 ảnh: pilot · E2 · L01 · QĐ 152)'
   uu_tien: 1
   trang_thai: Blocked
   blocked_by:
-  - ALN-195
+  - ALN-202
   nguoi: Claude README + dựng · Andy 1–2 giờ
   dod: 'README DRAFT → Andy APPROVE → CVAT → Andy duyệt → khoá + data_sources + DATASET_TABLE'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
-  ghi_chu: 'QĐ 160.'
+  ghi_chu: 'QĐ 160. QĐ 165 (07/11): tách — phần box làm trước (1 lớp, vùng không chắc = bất định, không coi ảnh âm); phần gán lớp → ALN-207 sau B1.'
 - key: ALN-197
   loai: Task
   cha: ALN-053
@@ -1748,11 +1847,12 @@ items:
   uu_tien: 2
   trang_thai: Blocked
   blocked_by:
-  - ALN-195
+  - ALN-202
+  - ALN-203
   nguoi: Andy
   dod: 'task CVAT riêng không nháp → khoá → đăng ký vai trò gold / thuoc_quyet_dinh'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
-  ghi_chu: 'QĐ 160.'
+  ghi_chu: 'QĐ 160. QĐ 165: = M1a — sửa / vẽ lại thước theo protocol v1 + kết quả F1 (ALN-203); không chờ chuẩn lớp (detector 1 lớp).'
 - key: ALN-198
   loai: Task
   cha: ALN-053
@@ -1771,11 +1871,11 @@ items:
   trang_thai: Blocked
   blocked_by:
   - ALN-196
-  - ALN-197
+  - ALN-203
   nguoi: Claude (README → Andy duyệt)
   dod: 'README DRAFT → Andy APPROVE → train 3 seed → chấm thước v1 → báo cáo theo tiêu chí bàn giao'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
-  ghi_chu: 'QĐ 160.'
+  ghi_chu: 'QĐ 160. QĐ 165 (RPT-032 §3A giai đoạn 3–5): kiểm trainer nhận ảnh rỗng → ablation âm khó A / B / C (tỉ lệ 1 : 2 và 1 : 1) 1 seed → 3 seed nhánh thắng · D3 ô 512 gốc / chồng 25 % / 640–768 · F3 ngưỡng trên validation theo video (không chọn trên E3 / Q4).'
 - key: ALN-194
   loai: Task
   cha: ALN-053

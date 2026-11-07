@@ -113,6 +113,11 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261105_andy_aln_qd152_dua_39_anh_cach_ly_vao_hoc.md | chat phiên ALN 2026-11-05 (phiên 23) — QĐ 152 đưa 39 ảnh old_defect_folder vào học (thả cách ly mục đích train) (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261106_andy_aln_qd155_duyet_fid002_v06.md | chat phiên ALN 2026-11-06 (phiên 24) — QĐ 155 duyệt FID-002 v0.6 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261106_andy_aln_qd160_duyet_exp041_rpt029.md | chat phiên ALN 2026-11-06 (phiên 25) — QĐ 160 duyệt EXP-041 + RPT-029 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd164_gop_05_soi.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 164 gộp vết dài 0,5 sợi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd165_duyet_ke_hoach_precision_recall.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 165 duyệt kế hoạch tăng P / R 8 giai đoạn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd163_duyet_exp044_v02.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 163 duyệt EXP-044 v0.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd162_duyet_exp044.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 162 duyệt EXP-044 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd161_iou_03_linevue.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 161 LineVue IoU 0,3 chính · Hydro 0,5 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261106_andy_aln_qd159_duyet_exp042_loc_nhan_gpt.md | chat phiên ALN 2026-11-06 (phiên 25) — QĐ 159 duyệt ALN-EXP-042 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261106_andy_aln_qd158_duyet_exp040_ban_do_dinh_nghia.md | chat phiên ALN 2026-11-06 (phiên 25) — QĐ 158 duyệt ALN-EXP-040 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261106_andy_aln_qd157_duyet_exp039_gpt_goi_ten_hydro.md | chat phiên ALN 2026-11-06 (phiên 25) — QĐ 157 duyệt ALN-EXP-039 (viết tại dự án, không chép) | — | — |

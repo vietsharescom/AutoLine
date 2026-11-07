@@ -1,0 +1,218 @@
+{
+ "inspection_04": {
+  "soi_px_may": null,
+  "so_anh": 6,
+  "do_duoc": 0,
+  "p25_p75": null,
+  "dai_cap_px": 286.0,
+  "so_soi_thay": null,
+  "ngoai_khoang_cu": true,
+  "goc_do": null,
+  "kc_ngang_px": null,
+  "soi_px_andy": null
+ },
+ "inspection_05": {
+  "soi_px_may": null,
+  "so_anh": 6,
+  "do_duoc": 0,
+  "p25_p75": null,
+  "dai_cap_px": 288.0,
+  "so_soi_thay": null,
+  "ngoai_khoang_cu": true,
+  "goc_do": null,
+  "kc_ngang_px": null,
+  "soi_px_andy": null
+ },
+ "inspection_15": {
+  "soi_px_may": 63.8,
+  "so_anh": 4,
+  "do_duoc": 4,
+  "p25_p75": [
+   62.6,
+   64.3
+  ],
+  "dai_cap_px": 253.0,
+  "so_soi_thay": 4.0,
+  "ngoai_khoang_cu": false,
+  "goc_do": -13.3,
+  "kc_ngang_px": 65.5,
+  "soi_px_andy": null
+ },
+ "inspection_19": {
+  "soi_px_may": 65.7,
+  "so_anh": 6,
+  "do_duoc": 2,
+  "p25_p75": [
+   65.2,
+   66.1
+  ],
+  "dai_cap_px": 280.0,
+  "so_soi_thay": 4.3,
+  "ngoai_khoang_cu": false,
+  "goc_do": -15.1,
+  "kc_ngang_px": 68.0,
+  "soi_px_andy": null
+ },
+ "inspection_20": {
+  "soi_px_may": 70.4,
+  "so_anh": 2,
+  "do_duoc": 1,
+  "p25_p75": [
+   70.4,
+   70.4
+  ],
+  "dai_cap_px": 280.0,
+  "so_soi_thay": 4.0,
+  "ngoai_khoang_cu": false,
+  "goc_do": -15.5,
+  "kc_ngang_px": 73.0,
+  "soi_px_andy": null
+ },
+ "inspection_22": {
+  "soi_px_may": 67.5,
+  "so_anh": 4,
+  "do_duoc": 2,
+  "p25_p75": [
+   66.8,
+   68.1
+  ],
+  "dai_cap_px": 280.0,
+  "so_soi_thay": 4.1,
+  "ngoai_khoang_cu": false,
+  "goc_do": -13.8,
+  "kc_ngang_px": 69.5,
+  "soi_px_andy": null
+ },
+ "inspection_29": {
+  "soi_px_may": 68.3,
+  "so_anh": 5,
+  "do_duoc": 2,
+  "p25_p75": [
+   67.2,
+   69.5
+  ],
+  "dai_cap_px": 274.0,
+  "so_soi_thay": 4.0,
+  "ngoai_khoang_cu": false,
+  "goc_do": -14.2,
+  "kc_ngang_px": 70.5,
+  "soi_px_andy": null
+ },
+ "inspection_40": {
+  "soi_px_may": null,
+  "so_anh": 5,
+  "do_duoc": 0,
+  "p25_p75": null,
+  "dai_cap_px": 275.0,
+  "so_soi_thay": null,
+  "ngoai_khoang_cu": true,
+  "goc_do": null,
+  "kc_ngang_px": null,
+  "soi_px_andy": null
+ },
+ "inspection_46": {
+  "soi_px_may": 72.3,
+  "so_anh": 2,
+  "do_duoc": 2,
+  "p25_p75": [
+   71.8,
+   72.9
+  ],
+  "dai_cap_px": 274.0,
+  "so_soi_thay": 3.8,
+  "ngoai_khoang_cu": false,
+  "goc_do": -15.2,
+  "kc_ngang_px": 75.0,
+  "soi_px_andy": null
+ },
+ "inspection_47": {
+  "soi_px_may": 71.1,
+  "so_anh": 3,
+  "do_duoc": 1,
+  "p25_p75": [
+   71.1,
+   71.1
+  ],
+  "dai_cap_px": 279.0,
+  "so_soi_thay": 3.9,
+  "ngoai_khoang_cu": false,
+  "goc_do": -13.2,
+  "kc_ngang_px": 73.0,
+  "soi_px_andy": null
+ },
+ "inspection_49": {
+  "soi_px_may": 73.7,
+  "so_anh": 1,
+  "do_duoc": 1,
+  "p25_p75": [
+   73.7,
+   73.7
+  ],
+  "dai_cap_px": 269.0,
+  "so_soi_thay": 3.6,
+  "ngoai_khoang_cu": false,
+  "goc_do": -14.1,
+  "kc_ngang_px": 76.0,
+  "soi_px_andy": null
+ },
+ "old_old_video_1": {
+  "soi_px_may": 43.6,
+  "so_anh": 3,
+  "do_duoc": 2,
+  "p25_p75": [
+   43.6,
+   43.6
+  ],
+  "dai_cap_px": 124.0,
+  "so_soi_thay": 2.8,
+  "ngoai_khoang_cu": true,
+  "goc_do": 7.3,
+  "kc_ngang_px": 44.0,
+  "soi_px_andy": null
+ },
+ "old_old_video_2": {
+  "soi_px_may": 55.6,
+  "so_anh": 2,
+  "do_duoc": 2,
+  "p25_p75": [
+   55.5,
+   55.7
+  ],
+  "dai_cap_px": 452.0,
+  "so_soi_thay": 8.1,
+  "ngoai_khoang_cu": true,
+  "goc_do": -12.7,
+  "kc_ngang_px": 57.0,
+  "soi_px_andy": null
+ },
+ "old_old_video_3": {
+  "soi_px_may": 55.5,
+  "so_anh": 3,
+  "do_duoc": 3,
+  "p25_p75": [
+   55.1,
+   56.0
+  ],
+  "dai_cap_px": 457.0,
+  "so_soi_thay": 8.2,
+  "ngoai_khoang_cu": true,
+  "goc_do": -13.0,
+  "kc_ngang_px": 57.0,
+  "soi_px_andy": null
+ },
+ "old_old_video_4": {
+  "soi_px_may": 56.6,
+  "so_anh": 3,
+  "do_duoc": 3,
+  "p25_p75": [
+   56.2,
+   56.7
+  ],
+  "dai_cap_px": 452.0,
+  "so_soi_thay": 8.0,
+  "ngoai_khoang_cu": true,
+  "goc_do": -11.7,
+  "kc_ngang_px": 58.0,
+  "soi_px_andy": null
+ }
+}

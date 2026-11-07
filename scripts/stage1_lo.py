@@ -150,6 +150,39 @@ def _va_e1(S0, d, ds, ref):
     S0.E1.kiem_khoa = lambda: None                                   # sha danh sách lô đã kiểm ở _danh_sach()
 
 
+def _bang_soi(cf):
+    """QĐ 164: bảng bề rộng sợi theo video (EXP-044, khoá sha). Cấu hình cũ không có `gop_vet_dai` → None (không gộp)."""
+    g = cf.get("gop_vet_dai")
+    if not g:
+        return None
+    f = ROOT / g["bang_soi"]
+    if hashlib.sha256(f.read_bytes()).hexdigest() != g["bang_soi_sha256"]:
+        raise SystemExit("DỪNG: bảng sợi lệch sha khoá (QĐ 164)")
+    return {k: v["soi_px"] for k, v in _r(f)["video"].items()}
+
+
+def _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky):
+    """QĐ 164 — gộp box nháp cùng trục, khe dọc trục cáp ≤ khe_soi × sợi (sợi: bảng video → đo ảnh → loại cáp)."""
+    from PIL import Image
+    from autoline import be_rong_soi as BR
+    if bang_soi is None or len(giu) < 2:
+        return giu
+    g = cf["gop_vet_dai"]
+    xam = np.asarray(Image.open(KHO / a["path"]).convert("L"), dtype=np.float32)
+    mk = np.asarray(Image.open(d / "dai_cap" / "mask" / f"{a['ma']}.png")) > 0
+    soi, nguon = BR.soi_cho_anh(xam, mk, BR.khoa_video(a["path"]), bang_soi, g["loai_cap"])
+    nhat_ky[a["ma"]] = {"soi_px": soi, "nguon": nguon}
+    if soi is None:
+        return giu
+    gop = BR.gop_vet_dai([b["points"] for b in giu], g["khe_soi"] * soi)
+    out = []
+    for p in gop:
+        con = [b for b in giu if b["points"][0] >= p[0] - 1e-6 and b["points"][1] >= p[1] - 1e-6 and b["points"][2] <= p[2] + 1e-6 and b["points"][3] <= p[3] + 1e-6]
+        nguon_b = "gpt_v23" if any(b["nguon"] == "gpt_v23" for b in con) else "hydro1"
+        out.append({"points": list(p), "nguon": nguon_b, "tang": ""})
+    return out
+
+
 def nhap(lo):
     from PIL import Image
     cf, cf_sha = S.doc_cau_hinh(CAU_HINH)
@@ -202,6 +235,7 @@ def nhap(lo):
     Rx = {m: S0.lay_nhap(v, gate=cf["rf"]["gate"], iom=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()}
     U = S0.gop_u2(Gx, Rx)
     preds, k_px = {}, cf["loc_dai_cap_k_px"]
+    bang_soi, nhat_ky_soi = _bang_soi(cf), {}
     import cv2
     for a in ds:
         mma = a["ma"]
@@ -216,9 +250,9 @@ def nhap(lo):
             if 0 <= y < mk.shape[0] and 0 <= x < mk.shape[1] and mk[y, x]:
                 giu.append({"points": [b[0], b[1], b[0] + b[2], b[1] + b[3]], "nguon": "gpt_v23" if b in Gx[mma] else "hydro1",
                             "tang": ""})
-        preds[mma] = giu
+        preds[mma] = _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky_soi)
     bx = S.gan_nhap(preds, cf_sha, lo)
-    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131)", "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
+    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)", "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
            "cau_hinh_sha": cf_sha, "usd_gpt_lo": round(usd - truoc, 4), "gpu_giay_rf": rf["gpu_giay"], "anh_khong_crop": sorted(set(a["ma"] for a in ds) - set(crops)),
            "anh_loi_gpt": loi_gpt, "so_box": len(bx), "theo_nguon": {n: sum(b["nguon"] == n for b in bx) for n in ("gpt_v23", "hydro1")}, "box": bx}
     _w(d / "nhap.json", out)

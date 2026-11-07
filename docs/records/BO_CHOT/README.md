@@ -1,5 +1,5 @@
 # ALN-RPT-012 — KIM CHỈ NAM AUTOLINE = MỤC LỤC BỘ FINAL: đề bài · bộ tài liệu FINAL · quyết định hiệu lực · việc được làm · luật làm việc
-ID: ALN-RPT-012 | Version: v1.1 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-RPT-012 | Version: v1.2 | Status: APPROVED | Date: 2026-11-02
 Truy vết: SRS-S1-003, SRS-S1-004, SRS-S2-004 · 3 slide James (`docs/records/source/20261009_james_slides/`, ảnh Andy đánh số: `Pipeline Original Jame.jpg`) · QĐ 2, 4, 5, 10, 14, 18, 25, 29, 56–59, 62, 83, 84, 88–93 · ALN-CONS-040 v1.0 FINAL · ALN-CONS-028 v1.3
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Yêu cầu: Andy phiên 14 (#702) "kim chỉ nam phải bám theo" · phiên 15 (#724 / #725, **QĐ 93**): "cập nhật bộ file và link final … claude.md phải lưu và bắt buộc hệ thống phải duy trì nhắc nhở không đi sai" · "TRÌNH LẠI BẢN CUỐI VÀ GHI VÀO ĐÚNG ISO" · chọn "RPT-012 thành trang mục lục bộ FINAL"
@@ -24,7 +24,7 @@ Danh sách máy đọc của bộ FINAL: `configs/bo_chot.yaml` (test `tests/tes
 |---|---|---|
 | 1 | 3 slide James + lời Andy trong `docs/records/source/` | Đề bài |
 | 2 | Quyết định Andy (QĐ) — số lớn thắng số nhỏ khi cùng nội dung; mới nhất: **QĐ 93** | Luật |
-| 3 | **ALN-CONS-040 v1.1** (X2 sửa bởi QĐ 94; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
+| 3 | **ALN-CONS-040 v1.4** (X2 sửa bởi QĐ 94 + QĐ 161; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
 | 4 | **Tệp này + lưu đồ FINAL** | Bản đọc hợp nhất; lệch bậc 1–3 thì bậc 1–3 đúng và phải sửa tệp này |
 | 5 | `pipeline.html` (sinh từ `configs/pipeline_map.yaml` + `configs/backlog.yaml`) | Thứ tự thi hành + trạng thái việc ALN |
 | 6 | FID / README EXP đã APPROVED | Đặc tả từng việc |
@@ -59,6 +59,7 @@ Bước AutoLine thêm, không có trên slide: kho dữ liệu, EDA, chuẩn ho
 | 88 | Tạm dừng cải thiện GPT gọi tên; gợi ý lớp chỉ là gợi ý |
 | 91 | Kế hoạch E1 → E2 → E3 → F26 |
 | 92 | **Nhãn + số LineVue v1.5 của LVL KHOÁ** (`configs/cam_dung.yaml`) |
+| **161** | **Thước theo bộ:** LineVue ngưỡng IoU chính **0,3** (kèm 0,5 + ghép tâm) · Hydro **0,5** (kèm 0,3) — sửa X2 / QĐ 94 cho LineVue → CONS-040 **v1.4** [nguồn](../source/20261107_andy_aln_qd161_iou_03_linevue.md) |
 | **119** | **Tự động gán nhãn cao nhất** (máy điền sẵn box + lớp + mask, người kiểm; L1 → L2 → L3 theo lớp) · cổng ô 5 = độ đúng trên gold (IoU 0,5) → EXP-027 **YES có giới hạn** · giờ người **Kinectrics đo** · CONS-040 **v1.3** [Nguồn](../source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md) |
 | **93** | **Bộ FINAL** (tệp này) · CONS-040 v1.0 APPROVED, sửa CONS-028 · X1–X10 chốt · người duyệt cả box + mask |
 | **95** | **Duyệt README E1** (ALN-EXP-019 v1.0) — **Gate 1 mở** [Nguồn](../source/20261102_andy_aln_qd95_duyet_readme_e1.md) |
@@ -101,6 +102,7 @@ Bước AutoLine thêm, không có trên slide: kho dữ liệu, EDA, chuẩn ho
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-11-07 | **QĐ 161**: dòng QĐ 161 (§3) — LineVue IoU 0,3 chính · Hydro 0,5; CONS-040 v1.4 |
 | v1.1 | 2026-11-04 | **QĐ 119**: thêm dòng QĐ 119 (§3) + hiện tại (§4); CONS-040 v1.3 |
 | v1.0 | 2026-11-02 | **APPROVED — QĐ 93** (Andy #724 / #725): viết lại thành **mục lục bộ FINAL** (lưu đồ · CONS-040 v1.0 + CONS-028 v1.3 · bảng kết quả · tệp này); số ô James; QĐ hiệu lực tới 93; Gate hiện tại; luật 8 (thay đổi lớn phải cập nhật cùng lượt); máy giữ bộ FINAL. Nội dung v0.2 (kiểm toán chi tiết) còn trong git |
 | v0.2 | 2026-11-02 | KHOÁ QĐ 92 (Andy #720): bỏ mọi số LineVue nhãn v1.5 khỏi §0, §2.3, §4.2, §4.4, §8 |

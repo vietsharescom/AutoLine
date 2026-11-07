@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.19 (v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.20 (v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.20  2026-11-07  QĐ 161 (Andy "ok" — source/20261107_andy_aln_qd161_iou_03_linevue.md): §13.1 E10 — dữ liệu LineVue: ngưỡng IoU chính 0,3 (P / R / F1 @ 0,3; AP30 khi có điểm), kèm IoU 0,5 + ghép tâm; Hydro giữ 0,5.
 # v2.19  2026-11-02  QĐ 93 (Andy #724 / #725 — source/20261102_andy_aln_qd93_duyet_bo_final.md): §8.1 thẻ nhắc + dòng nhắc trỏ BỘ FINAL ALN-RPT-012 (bỏ "detector-first"); §6 đăng ký configs/bo_chot.yaml + tests/test_bo_chot.py; QĐ 92: configs/cam_dung.yaml + tests/test_cam_dung.py.
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
 # v1.1  2026-10-28  A1 (LVL-RPT-041 §7.1): bổ sung chọn lọc luật LVL sau 11/10 — Q4b số tin (§11b) · hai máy (§11c) · E10 chỉ tiêu theo loại đầu ra (§13.1)
@@ -192,6 +193,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `configs/bo_chot.yaml` · `tests/test_bo_chot.py` | **BỘ FINAL** (QĐ 93): danh sách 4 tệp + trạng thái bắt buộc + nơi phải trỏ (CLAUDE.md, §8.1) — test đỏ khi lệch | §9 | Claude · khi Andy đổi bộ FINAL (QĐ mới) |
 | `src/autoline/dai_cap.py` · `src/autoline/tim_vung.py` · `tests/test_dai_cap.py` · `tests/test_tim_vung.py` | **E1 (ALN-EXP-019, QĐ 95):** dải cáp Qwen + SAM 3 (chép LVL, SO_KE_THUA) · chấm GPT tìm vùng (IoU 0,5 1–1 · ghép tâm · `bat_dinh` · Defect Coverage · bootstrap cụm · D6 QĐ 94) + test đáp án tính tay | §9 | Claude · khi đổi README E1 (phiên bản mới) |
 | `src/autoline/mask_obb.py` · `tests/test_mask_obb.py` | **ALN-FID-008 v0.2 (QĐ 141) box → mask → OBB:** crop vuông / pad / dán mask · điểm trục P2 · OBB robust 3 trạng thái · gộp cùng trục + co bề ngang (nhánh B) · `xu_ly` điều phối · `Sam3Seg` (SAM 3 thật — T7 ở EXP-030) |
+| `src/autoline/be_rong_soi.py` · `tests/test_be_rong_soi.py` | **ALN-EXP-044 v0.2 (QĐ 163):** `do_soi` đo bề rộng sợi (px) bằng khoảng cách khe tối giữa sợi trong mask dải cáp (60 % giữa dải, kiểm nhất quán) · `gop_vet_dai` luật QĐ 133 Q1 (chồng ngang ≥ 50 %, khe dọc trục cáp ≤ ngưỡng → box bao) · **QĐ 164:** `goc_soi` · `khoa_video` · `soi_cho_anh` (bảng video → đo ảnh → loại cáp); dùng trong `scripts/stage1_lo.py` bước gộp nháp (khe 0,5 sợi) |
 | `configs/cam_dung.yaml` · `tests/test_cam_dung.py` | **danh sách CẤM DÙNG** (QĐ 92: nhãn + số LineVue v1.5 của LVL) + test của nó — `check_docs.cam_dung_vi_pham()` chặn tài liệu quyết định trích số bị khoá | §9 | Claude · khi Andy đổi phạm vi khoá |
 | `tests/test_no_runtime_lvl.py` | cổng G7: 0 đường dẫn chạy sang dự án chỉ đọc trong `src/` + `configs/` (trừ trường `nguon:` ghi nguồn gốc) — kiến trúc luật 4 | pipeline_map E1 | Claude · khi thêm thư mục code / cấu hình |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
@@ -397,6 +399,8 @@ runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ; mỗi lư�
 | E13 | **Kết quả kém → xem bảng "giá ràng buộc"** (ALN-REF-008 §11b(4)) **trước khi thêm luật mới**; ghi trong README §6 ràng buộc nào đã xét |
 | E14 | **Trích số thí nghiệm** (LVL hoặc ALN) ghi **mã EXP + lượt (thử / chính thức) + dòng**; luôn lấy lượt chính thức / mới nhất; đọc hết §4 kết quả trước khi đánh V0 (BH-R8; CA-001 ALN, CA-075 LVL) |
 | E10 | **Chỉ tiêu theo chuẩn, chọn theo loại đầu ra** (chép từ LVL AIMS §13.1, Andy #612): mọi EXP / RPT có số đo ghi **chỉ số chính chuẩn** ở bảng E10 dưới đây cho đúng loại đầu ra; chỉ số riêng (vd F1 @ IoU 0,3) chỉ là **số phụ**, ghi rõ "phụ". Không tính được chỉ số chuẩn → ghi vì sao (vd "VLM không có điểm tin cậy") |
+
+> **[QĐ 161 — 2026-11-07] Ngoại lệ LineVue:** với box trên dữ liệu **LineVue**, ngưỡng IoU chính = **0,3** (P / R / F1 @ IoU 0,3; AP30 khi có điểm tin cậy) — **bắt buộc kèm** IoU 0,5 + ghép tâm. Hydro và dữ liệu khác giữ bảng dưới (IoU 0,5). Lý do: vết LineVue mảnh (rộng TV 25 px). [Nguồn](../records/source/20261107_andy_aln_qd161_iou_03_linevue.md)
 
 **Bảng E10 — chỉ tiêu chuẩn theo loại đầu ra** (mức V2: chuẩn công khai COCO / PASCAL VOC / DOTA / MVTec AD; công cụ: `pycocotools`, `anomalib` — cài khi cần, chưa có trong requirements)
 | Loại đầu ra (ví dụ model) | Chỉ số chính (chuẩn) | Bắt buộc kèm | Cách tính |

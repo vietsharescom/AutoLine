@@ -2,6 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
+| **Thước (QĐ 161, 07/11)** | Từ 07/11: **LineVue số chính = IoU 0,3** (kèm 0,5 + ghép tâm) · **Hydro = IoU 0,5** (kèm 0,3). Số cũ trong bảng giữ nguyên thước đã ghi ở từng dòng — đọc cột chỉ số trước khi so. [nguồn](../source/20261107_andy_aln_qd161_iou_03_linevue.md) |
 | Ngày | 2026-11-02 (phiên 14) — yêu cầu Andy: "bảng kết quả từ các lần train hay chạy thử … chi tiết để nhìn thấy có thể tận dụng kết quả gì" |
 | Nguồn số | **AutoLine:** 10 README ALN-EXP.<br>**LVL:** dòng tóm tắt 59 / 59 thí nghiệm + §4 / §5 ~30 thí nghiệm + 10 báo cáo tổng hợp (RPT-011, 019, 021, 024, 026, 027, 028, 032, 033, 034).<br>**Auto_Label:** CAL-RES-016 (bảng so model, sinh tự động từ tệp kết quả), CAL-RES-030, CAL-RES-031, CAL-RES-022, CAL-RPT-010, ~35 CAL-EXP.<br>Thư mục checkpoint / tệp kết quả **đã kiểm tồn tại trên đĩa** ở §C |
 | Đợt 2 đã đọc thêm | **LVL:** RPT-002, 008, 009, 015, 017, 029, 031, 034, 035, 036, 039.<br>**Auto_Label:** quét CLAIM_REGISTER theo tên model (OWLv2, DINOv3, WinCLIP, EfficientAD, RT-DETR, SAM 2 / 3 làm mịn, CogVLM) |

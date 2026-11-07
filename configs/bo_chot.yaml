@@ -12,11 +12,11 @@ tep:
   - {ten: "lưu đồ (ảnh)", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2.png, phai_co: ""}
   - {ten: "lưu đồ tiếng Anh", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2_en.html, phai_co: "FINAL (Decision 93)"}
   - {ten: "lưu đồ tiếng Anh (ảnh)", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2_en.png, phai_co: ""}
-  - {ten: "tư vấn tổng hợp FINAL", tep: docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md, phai_co: "Version: v1.3 | Status: APPROVED"}   # v1.1 = QĐ 94 (X2 / D6) · v1.2 = QĐ 107 (A6 không còn chặn) · v1.3 = QĐ 119
+  - {ten: "tư vấn tổng hợp FINAL", tep: docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md, phai_co: "Version: v1.4 | Status: APPROVED"}   # v1.1 = QĐ 94 (X2 / D6) · v1.2 = QĐ 107 (A6 không còn chặn) · v1.3 = QĐ 119 · v1.4 = QĐ 161 (LineVue IoU 0,3)
   - {ten: "thiết kế gốc (đã sửa)", tep: docs/records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md, phai_co: "ĐÃ SỬA BỞI"}
   - {ten: "bảng kết quả thí nghiệm", tep: docs/records/BO_CHOT/bang_ket_qua_thi_nghiem.md, phai_co: "FINAL (QĐ 93)"}
   - {ten: "bảng kết quả — bản trình bày tiếng Anh", tep: docs/records/BO_CHOT/bang_ket_qua_thi_nghiem_en.html, phai_co: "Decision 92"}
-  - {ten: "mục lục bộ FINAL", tep: docs/records/BO_CHOT/README.md, phai_co: "Version: v1.1 | Status: APPROVED"}
+  - {ten: "mục lục bộ FINAL", tep: docs/records/BO_CHOT/README.md, phai_co: "Version: v1.2 | Status: APPROVED"}
 
 # Nơi phải trỏ về bộ FINAL (chữ bắt buộc có)
 phai_tro:

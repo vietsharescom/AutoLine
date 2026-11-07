@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-07 — phiên 27
+- QĐ 161–165: LineVue IoU 0,3 · EXP-044 DONE (bề rộng sợi theo video, gộp vết dài 0,5 sợi) · kế hoạch tăng P / R 8 giai đoạn (ALN-RPT-032 v1.0).
+- Mới: `src/autoline/be_rong_soi.py` + `tests/test_be_rong_soi.py` (23) · `scripts/stage1_lo.py` bước gộp · `configs/stage1_nhap.yaml` `gop_vet_dai` · ALN-CONS-050…054 · ALN-REF-013 v2.0 · ALN-REF-016 / ALN-EXP-043 / ALN-EXP-045 DRAFT · backlog ALN-201…208. 0 USD.
+
 ## 2026-11-07 — phiên 26
 - ALN-200: trang đánh dấu nhanh `docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/danh_dau.py` → `danh_dau.html`; nhãn Andy 702 / 702 (`danh_dau_andy_v3_20261107.csv`), thêm lớp abrasion (mòn bề mặt) + khác (corrosion). 0 QĐ, 0 USD.
 

@@ -1,5 +1,6 @@
-# SRS.md — System Requirements Specification, AutoLine (ALN): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v3.6 APPROVED
+# SRS.md — System Requirements Specification, AutoLine (ALN): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v3.7 APPROVED
 # Version History:
+# v3.7  2026-11-07  QĐ 161 (Andy "ok" — source/20261107_andy_aln_qd161_iou_03_linevue.md): BO-04 — LineVue ngưỡng IoU chính 0,3 (kèm 0,5), Hydro 0,5 (AIMS v2.20 E10).
 # v3.6  2026-11-02  QĐ 93 (Andy #724 / #725 — source/20261102_andy_aln_qd93_duyet_bo_final.md; thiết kế ALN-CONS-040 v1.0): S1-001 người duyệt box + mask (X8) · S1-002 F32 định hướng + hai cổng (X5) · S1-003 model nền = ứng viên (A3 / A4) · S2-001 không gộp Hydro mặc định (A7) · S2-004 J18 hai cổng (A12) · P1-006 cold start zero-shot = GPT, Qwen không tìm vết (F06). Bộ FINAL: ALN-RPT-012 v1.0.
 # v3.5  2026-11-02  QĐ 84 (Andy #589 "Andy duyệt B01–B18 · commit" — source/20261102_andy_aln_qd84_duyet_bo_lop_linh_dong.md): DATA-001 ghi "[QĐ 84] ĐỔI" — bộ lớp linh động (gói → danh mục → hồ sơ), 7 lớp Hydro = bộ chuẩn đầu tiên, luôn có "other" (không train), sửa phần lớp của QĐ 18.
 # v3.4  2026-11-01  QĐ 57 (Andy #345 "tôi đồng ý" — source/20261101_andy_aln_qd57_khach_moi_khong_ve_lai.md): khách mới không vẽ lại — CS-002 (ii), CS-009, S1-003, S1-004, S1-007, P1-006, DATA-004, DATA-005, DATA-012 ghi "[QĐ 57] ĐỔI" ở đầu ô (bản trước giữ phía sau). Lời Andy là duyệt.
@@ -61,7 +62,7 @@ AutoLine là dự án làm mới thay LineVue_Label (LVL, đóng băng 2026-10-2
 | BO-01 | Vòng tự gán nhãn cold start → Stage 1 → Stage 2 chạy được cho một lớp mới của một dự án, giảm công người sửa | Must | thước đo chốt trong FID / EXP trước khi chạy (bảng E10 AIMS_MANUAL §13.1); chấm trên gold | K (SL1, SL2) |
 | BO-02 | Phát hiện lỗi dây cao thế theo **bộ lớp Hydro** trên mọi loại / đường kính dây (3 cỡ dây LineVue + 3 cáp Hydro) | Must | chỉ số chính theo lớp trên gold (E10) | A (QĐ 162, 164, 166, 167) |
 | BO-03 | **Pipeline một người dùng** chạy thông suốt đầu → cuối cho thử nghiệm Phase 1 | Must | chạy thật end-to-end trên ảnh LineVue (model gọi thật, không đọc kết quả lưu) | K (SL3 mục 3) |
-| BO-04 | So VLM nguồn mở (Qwen) với VLM thương mại (GPT) về độ chính xác box | Should | P / R / F1 @ IoU 0,5 — chỉ số chính chuẩn **AIMS §13.1 E10** cho "box không có điểm — VLM zero-shot" (Andy duyệt LVL #612 / #613); IoU 0,3 = số phụ | K (SL3 mục 1–2) |
+| BO-04 | So VLM nguồn mở (Qwen) với VLM thương mại (GPT) về độ chính xác box | Should | **[QĐ 161] LineVue: P / R / F1 @ IoU 0,3 chính, kèm 0,5; Hydro @ 0,5.** P / R / F1 @ IoU 0,5 — chỉ số chính chuẩn **AIMS §13.1 E10** cho "box không có điểm — VLM zero-shot" (Andy duyệt LVL #612 / #613); IoU 0,3 = số phụ | K (SL3 mục 1–2) |
 
 **Tiêu chí nghiệm thu:**
 | ID | Tiêu chí | Nguồn |

@@ -1,0 +1,111 @@
+{
+ "loai": "ALN-EXP-044 bang soi KHOA (QD 163) — be rong vuong goc soi (px) theo video",
+ "trung_vi_loai_A": 69.3,
+ "video": {
+  "inspection_04": {
+   "soi_px": 69.3,
+   "nguon": "suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)",
+   "goc_do": null,
+   "so_anh_do": 0,
+   "andy": "xac_nhan_thuoc_theo_loai_cap"
+  },
+  "inspection_05": {
+   "soi_px": 69.3,
+   "nguon": "suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)",
+   "goc_do": null,
+   "so_anh_do": 0,
+   "andy": "xac_nhan_thuoc_theo_loai_cap"
+  },
+  "inspection_15": {
+   "soi_px": 63.8,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -13.3,
+   "so_anh_do": 4,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_19": {
+   "soi_px": 65.7,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -15.1,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_20": {
+   "soi_px": 70.4,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -15.5,
+   "so_anh_do": 1,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_22": {
+   "soi_px": 67.5,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -13.8,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_29": {
+   "soi_px": 68.3,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -14.2,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_40": {
+   "soi_px": 69.3,
+   "nguon": "suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)",
+   "goc_do": null,
+   "so_anh_do": 0,
+   "andy": "xac_nhan_thuoc_theo_loai_cap"
+  },
+  "inspection_46": {
+   "soi_px": 72.3,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -15.2,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_47": {
+   "soi_px": 71.1,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -13.2,
+   "so_anh_do": 1,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "inspection_49": {
+   "soi_px": 73.7,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -14.1,
+   "so_anh_do": 1,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "old_old_video_1": {
+   "soi_px": 43.6,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": 7.3,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "old_old_video_2": {
+   "soi_px": 55.6,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -12.7,
+   "so_anh_do": 2,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "old_old_video_3": {
+   "soi_px": 55.5,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -13.0,
+   "so_anh_do": 3,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  },
+  "old_old_video_4": {
+   "soi_px": 56.6,
+   "nguon": "may_do_vuong_goc",
+   "goc_do": -11.7,
+   "so_anh_do": 3,
+   "andy": "xac_nhan_thuoc_theo_loai_cap (phien 27: 'da dung khoang cach 1 soi tuong ung tung loai lon nho')"
+  }
+ }
+}
