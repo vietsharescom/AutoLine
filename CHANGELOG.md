@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-07 — phiên 26
+- ALN-200: trang đánh dấu nhanh `docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/danh_dau.py` → `danh_dau.html`; nhãn Andy 702 / 702 (`danh_dau_andy_v3_20261107.csv`), thêm lớp abrasion (mòn bề mặt) + khác (corrosion). 0 QĐ, 0 USD.
+
 ## 2026-11-06 — phiên 25
 - QĐ 156 (nghiệm thu chỉ `_09`: trúng 17 / 23) · QĐ 157–160 (duyệt EXP-039 / 040 / 042 / 041 + **ALN-RPT-029 kế hoạch bộ train chuẩn v1**) · CA-035.
 - Mới: `scripts/nghiem_thu_09.py` · báo cáo ALN-RPT-025 … 031 (script trong thư mục báo cáo) · ALN-EXP-039 … 042 DONE (`ten_hy.py` · `hinh_ten.py` · `bd.py` · `rf.py` · `loc.py`).

@@ -11,6 +11,7 @@ Yêu cầu Andy (phiên 25, nguyên văn): *"tổng hợp lại cho andy bảng 
 | **[bang_quan_sat.html](bang_quan_sat.html)** (mở bằng trình duyệt) | bảng: **Nhóm lỗi** · **Tên con** (tên GPT chuẩn hoá) · **Nguồn** (LineVue / Hydro) · **Số box** · **tất cả ảnh** — mỗi ảnh ghi ID · **mã ảnh gốc** · *tên GPT nguyên văn* · rộng × dài px · hình · (Hydro) lớp chuyên gia tại box; trong ô xếp **nét → mờ** (phương sai Laplacian trong box) |
 | [bang_quan_sat.xlsx](bang_quan_sat.xlsx) | cùng dữ liệu dạng bảng lọc được (702 dòng) + cột Andy ghi chú / đúng loại |
 | `crop/<ID>.jpg` | 702 ảnh cắt (khung cam = LineVue · khung xanh = Hydro) |
+| **[danh_dau.html](danh_dau.html)** · [danh_dau.py](danh_dau.py) | trang **đánh dấu nhanh** (ALN-200, phiên 26): chọn lớp ở hàng nút / phím 1–9, 0 → bấm ảnh để gán; lọc theo bộ / nhóm / trạng thái; tự lưu trong trình duyệt; "Tải kết quả" → `danh_dau_andy.csv`. Không sửa cột tên GPT |
 | [bang.py](bang.py) · [ket_qua.json](ket_qua.json) | script (0 USD, chỉ đọc box đã lưu) · số đếm |
 
 ## 2. Nguồn (không gom nguồn mới)
@@ -36,6 +37,12 @@ Yêu cầu Andy (phiên 25, nguyên văn): *"tổng hợp lại cho andy bảng 
 
 ## 4. Cách dùng
 Andy cuộn theo nhóm → so cùng tên con giữa LineVue (cam) và Hydro (xanh) → ghi ý kiến vào cột cuối Excel theo ID. Ý kiến Andy + bảng này là đầu vào **B1 chuẩn lớp v1** và EXP-040 (bản đồ định nghĩa).
+
+**Nghĩa các lớp đặc biệt trong `danh_dau` (Andy, phiên 26, 07/11):**
+- **không lỗi** = GPT báo sai: không thấy vết, hoặc box lệch khỏi vết / ra nền (vd A1-119, A1-123, A2-013, A2-040) → không vào bộ train; đếm là box sai của GPT.
+- **abrasion (mòn bề mặt)** = vết mòn / cào bề mặt, không thuộc 7 lớp Hydro + gouge.
+- **khác (corrosion / bóc lớp)** = dây bị bóc lớp, có thể là ăn mòn; ít mẫu (5) → chỉ ghi nhận.
+- Bản nhãn: `danh_dau_andy.csv` (v1, 8:31) · `danh_dau_andy_v2_20261107.csv` (v2, + abrasion / khác) — trang nạp bản vN mới nhất.
 
 ## Lịch sử phiên bản
 | Phiên bản | Ngày | Nội dung |

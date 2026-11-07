@@ -1714,11 +1714,11 @@ items:
   cha: ALN-053
   ten: 'Andy đánh dấu lớp đúng trong RPT-030 bang_quan_sat.xlsx (ưu tiên LineVue gouge 68 · scrape 78 · abrasion 68) → Claude README EXP bước 2: DINOv2 trích đặc trưng trên nhóm ĐÃ SẠCH (lọc dải cáp · crop sát · mốc = nhãn người — CA-035) → bản đồ đặc trưng từng lớp cho B1'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: To Do
   nguoi: Andy đánh dấu (~214 ảnh hoặc mẫu ~60) · Claude README → Andy duyệt (QĐ 109) → chạy (0 USD)
   dod: 'Andy đánh dấu Excel → README DRAFT → APPROVE → chạy → bản đồ đặc trưng → đưa vào ALN-195 (B1)'
   tai_lieu: 'docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md · experiments/ALN-EXP-042_20261106_LOC_NHAN_GPT_NGHI_LAN/README.md'
-  ghi_chu: 'CHUYỂN từ hàng đợi phiên 25 (#66–74). Andy: "tại sao không căn cứ trên đây và dùng dino làm bước 2 tìm đặc trưng". Kèm: RPT-026 Phụ lục A kiem_tra_ten_gpt.xlsx (chưa kiểm).'
+  ghi_chu: 'CHUYỂN từ hàng đợi phiên 25 (#66–74). Andy: "tại sao không căn cứ trên đây và dùng dino làm bước 2 tìm đặc trưng". Kèm: RPT-026 Phụ lục A kiem_tra_ten_gpt.xlsx (chưa kiểm). PHIÊN 26 (07/11): phần Andy XONG — trang danh_dau.html, nhãn đủ 702 / 702 (danh_dau_andy_v3_20261107.csv): long scratch 284 · deposit 108 · gouge-nick 78 · welded 55 · broken 47 · crushed 39 · spaced 33 · abrasion (mòn bề mặt, lớp mới) 31 · bent 17 · không lỗi 5 · khác (corrosion) 5. Việc kế: Claude README bước 2 DINOv2 trên nhãn Andy → Andy duyệt.'
 - key: ALN-195
   loai: Task
   cha: ALN-053

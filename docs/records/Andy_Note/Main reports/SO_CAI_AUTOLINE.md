@@ -49,7 +49,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | Slide 3 | J20 | **2 · Open Source Models** — Qwen family · benchmark local execution · compare box accuracy vs proprietary | 6 | ▶ một phần |
 | Slide 3 | J21 | **3 · Pipeline Build** — Single-user pipeline · auto-labeling loop integration · base infrastructure for Phase 1 | 11 | … chưa |
 
-**(1b) Đang làm:** Bước 8 · `Gate 2 → Stage 1 tự động hoá (QĐ 119): bước 7 KHÉP (QĐ 148 — EXP-030 DONE: giữ box nháp thô A) · EXP-029 gán lớp INCONCLUSIVE (crushed ↔ long scratch)` · Phiên 25: RPT-029 APPROVED (QĐ 160) — kế hoạch bộ train chuẩn AutoLine v1 → ALN-195 B1 REF chuẩn lớp v1 (việc kế) · ALN-200 Andy đánh dấu RPT-030 → DINOv2 bước 2 (CA-035) · ALN-030 chốt pipeline v0 (_09 trúng 17 / 23, QĐ 156)
+**(1b) Đang làm:** Bước 8 · `Gate 2 → Stage 1 tự động hoá (QĐ 119): bước 7 KHÉP (QĐ 148 — EXP-030 DONE: giữ box nháp thô A) · EXP-029 gán lớp INCONCLUSIVE (crushed ↔ long scratch)` · Phiên 26 (07/11): Andy đánh dấu xong 702 ảnh RPT-030 (danh_dau.html, thêm lớp abrasion mòn bề mặt + khác corrosion) → việc kế ALN-200 README bước 2 DINOv2 trên nhãn Andy. Phiên 25: RPT-029 APPROVED (QĐ 160) — kế hoạch bộ train chuẩn AutoLine v1 → ALN-195 B1 REF chuẩn lớp v1 (việc kế) · ALN-200 Andy đánh dấu RPT-030 → DINOv2 bước 2 (CA-035) · ALN-030 chốt pipeline v0 (_09 trúng 17 / 23, QĐ 156)
 
 **Còn thiếu:** nghiệm thu _09 (ALN-030) · pipeline v0 chưa chốt chính thức (FID-009 §7.4 câu 2) · FID-009 phần B (box thô A + lớp — QĐ 148 / 149) · README lô Stage 1 đầu tiên (ô 6–9)
 
@@ -670,7 +670,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 ### Việc ALN của bước đang làm — chi tiết (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)
 **Bước 8 · Good enough? — chấm nháp trên gold → YES / NO** · ô James J05, J06, J07, J08 · cổng: cổng tạm = F26 trên lô sửa đầu (giờ R, cận trên KTC 95 % < −0,20 + `human_added`, `uncertain` ≤ tối đa) → xác nhận nghiệm thu `_09` (F21) · ACC-04 Andy đọc kết luận
 
-**Đang làm:** Phiên 25: RPT-029 APPROVED (QĐ 160) — kế hoạch bộ train chuẩn AutoLine v1 → ALN-195 B1 REF chuẩn lớp v1 (việc kế) · ALN-200 Andy đánh dấu RPT-030 → DINOv2 bước 2 (CA-035) · ALN-030 chốt pipeline v0 (_09 trúng 17 / 23, QĐ 156)
+**Đang làm:** Phiên 26 (07/11): Andy đánh dấu xong 702 ảnh RPT-030 (danh_dau.html, thêm lớp abrasion mòn bề mặt + khác corrosion) → việc kế ALN-200 README bước 2 DINOv2 trên nhãn Andy. Phiên 25: RPT-029 APPROVED (QĐ 160) — kế hoạch bộ train chuẩn AutoLine v1 → ALN-195 B1 REF chuẩn lớp v1 (việc kế) · ALN-200 Andy đánh dấu RPT-030 → DINOv2 bước 2 (CA-035) · ALN-030 chốt pipeline v0 (_09 trúng 17 / 23, QĐ 156)
 
 **Còn thiếu:** nghiệm thu _09 (ALN-030) · pipeline v0 chưa chốt chính thức (FID-009 §7.4 câu 2) · FID-009 phần B (box thô A + lớp — QĐ 148 / 149) · README lô Stage 1 đầu tiên (ô 6–9)
 
@@ -801,6 +801,19 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261107-01"></a>
+### SC-20261107-01 — Tổng kết phiên 26 (07/11): Andy đánh dấu lớp đúng 702 ảnh GPT (ALN-200)
+Hình: [figs/SC-20261107-01_SES26/](figs/SC-20261107-01_SES26/)
+**Kế hoạch:** ALN-200 (RPT-029 APPROVED, QĐ 160) · [ALN-SES-20261107-26](../../sessions/2026-11/ALN-SES-20261107-26.md) · [RPT-030](../../reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md)
+**Nội dung:**
+- 10 tin · 0 QĐ · 0 USD · test 1058 passed · chưa commit.
+- Trang đánh dấu nhanh `danh_dau.html` thay sửa Excel; Andy gán lớp đủ 702 / 702 ảnh (`danh_dau_andy_v3_20261107.csv`). Thêm 2 lớp Andy đặt: **abrasion (mòn bề mặt)** 31 · **khác (corrosion / bóc lớp)** 5; "không lỗi" = GPT báo sai 5.
+- Tên GPT trên LineVue: "scratch" khớp mắt Andy 155 / 169; "gouge" / "scrape" / "abrasion" lẫn lộn (gouge 85 → Andy gouge 33 · long scratch 43). Hydro: Andy = chuyên gia 189 / 206.
+- Việc kế: ALN-200 README bước 2 DINOv2 trên nhãn Andy → Andy duyệt · ALN-195 B1.
+Cách đọc: mỗi thanh = số ảnh Andy xếp vào lớp đó; cam = LineVue, xanh = Hydro.
+
+![Phiên 26](figs/SC-20261107-01_SES26/ses26_lop_andy.png)
 
 <a id="sc-20261106-14"></a>
 ### SC-20261106-14 — Tổng kết phiên 25 (06/11): nghiệm thu `_09` · GPT thấy gì trên LineVue / Hydro · bản đồ định nghĩa · kế hoạch bộ train chuẩn v1
