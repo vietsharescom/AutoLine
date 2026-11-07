@@ -1,0 +1,361 @@
+{
+ "M2": {
+  "chu_x_lop_that_x_lop_chon": null,
+  "luot": 708,
+  "theo_lop": {
+   "long scratch": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 0,
+    "groove": 0,
+    "scrape": 5,
+    "dent / crush / flatten": 42,
+    "n": 72
+   },
+   "crushed": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 0,
+    "groove": 0,
+    "scrape": 3,
+    "dent / crush / flatten": 63,
+    "n": 87
+   },
+   "broken strand": {
+    "scratch": 0,
+    "abrasion": 0,
+    "gouge": 0,
+    "groove": 1,
+    "scrape": 0,
+    "dent / crush / flatten": 17,
+    "n": 93
+   },
+   "deposit": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 1,
+    "groove": 6,
+    "scrape": 0,
+    "dent / crush / flatten": 33,
+    "n": 117
+   },
+   "welded strand": {
+    "scratch": 0,
+    "abrasion": 0,
+    "gouge": 0,
+    "groove": 0,
+    "scrape": 1,
+    "dent / crush / flatten": 29,
+    "n": 51
+   },
+   "spaced strand": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 0,
+    "groove": 0,
+    "scrape": 1,
+    "dent / crush / flatten": 23,
+    "n": 243
+   },
+   "bent strand": {
+    "scratch": 0,
+    "abrasion": 0,
+    "gouge": 1,
+    "groove": 0,
+    "scrape": 1,
+    "dent / crush / flatten": 17,
+    "n": 45
+   }
+  },
+  "theo_chu": {
+   "scratch": {
+    "luot": 0,
+    "theo_lop": {}
+   },
+   "abrasion": {
+    "luot": 4,
+    "theo_lop": {
+     "long scratch": 1,
+     "crushed": 1,
+     "deposit": 1,
+     "spaced strand": 1
+    }
+   },
+   "gouge": {
+    "luot": 2,
+    "theo_lop": {
+     "deposit": 1,
+     "bent strand": 1
+    }
+   },
+   "groove": {
+    "luot": 7,
+    "theo_lop": {
+     "broken strand": 1,
+     "deposit": 6
+    }
+   },
+   "scrape": {
+    "luot": 11,
+    "theo_lop": {
+     "long scratch": 5,
+     "crushed": 3,
+     "welded strand": 1,
+     "spaced strand": 1,
+     "bent strand": 1
+    }
+   },
+   "dent / crush / flatten": {
+    "luot": 224,
+    "theo_lop": {
+     "long scratch": 42,
+     "crushed": 63,
+     "broken strand": 17,
+     "deposit": 33,
+     "welded strand": 29,
+     "spaced strand": 23,
+     "bent strand": 17
+    }
+   }
+  },
+  "thuoc_tinh": {
+   "long scratch": {
+    "T7_flattened=yes": 48,
+    "T8_groove_along=yes": 15,
+    "T7_flattened=unclear": 20,
+    "T8_groove_along=no": 56,
+    "T8_groove_along=unclear": 1,
+    "T7_flattened=no": 4
+   },
+   "crushed": {
+    "T7_flattened=yes": 78,
+    "T8_groove_along=no": 77,
+    "T7_flattened=no": 1,
+    "T8_groove_along=yes": 3,
+    "T8_groove_along=unclear": 7,
+    "T7_flattened=unclear": 8
+   },
+   "broken strand": {
+    "T7_flattened=yes": 32,
+    "T8_groove_along=no": 89,
+    "T7_flattened=unclear": 31,
+    "T7_flattened=no": 30,
+    "T8_groove_along=yes": 3,
+    "T8_groove_along=unclear": 1
+   },
+   "deposit": {
+    "T7_flattened=yes": 51,
+    "T8_groove_along=no": 93,
+    "T7_flattened=unclear": 47,
+    "T7_flattened=no": 19,
+    "T8_groove_along=yes": 21,
+    "T8_groove_along=unclear": 3
+   },
+   "welded strand": {
+    "T7_flattened=yes": 41,
+    "T8_groove_along=no": 51,
+    "T7_flattened=unclear": 10
+   },
+   "spaced strand": {
+    "T7_flattened=no": 183,
+    "T8_groove_along=no": 215,
+    "T7_flattened=unclear": 34,
+    "T7_flattened=yes": 26,
+    "T8_groove_along=yes": 26,
+    "T8_groove_along=unclear": 2
+   },
+   "bent strand": {
+    "T7_flattened=yes": 21,
+    "T8_groove_along=unclear": 3,
+    "T8_groove_along=no": 31,
+    "T8_groove_along=yes": 11,
+    "T7_flattened=unclear": 16,
+    "T7_flattened=no": 8
+   }
+  }
+ },
+ "M1": {
+  "chu_x_lop_that_x_lop_chon": {
+   "scratch": {
+    "crushed → GPT chọn long scratch": 2,
+    "long scratch → GPT chọn long scratch": 1
+   },
+   "abrasion": {
+    "long scratch → GPT chọn long scratch": 12,
+    "bent strand → GPT chọn long scratch": 4,
+    "crushed → GPT chọn crushed": 3,
+    "spaced strand → GPT chọn long scratch": 1,
+    "crushed → GPT chọn long scratch": 1,
+    "deposit → GPT chọn long scratch": 1,
+    "long scratch → GPT chọn crushed": 1
+   },
+   "gouge": {
+    "long scratch → GPT chọn long scratch": 20,
+    "crushed → GPT chọn long scratch": 18,
+    "deposit → GPT chọn long scratch": 10,
+    "crushed → GPT chọn crushed": 3,
+    "spaced strand → GPT chọn long scratch": 3,
+    "broken strand → GPT chọn long scratch": 2,
+    "deposit → GPT chọn crushed": 2,
+    "broken strand → GPT chọn crushed": 1
+   },
+   "groove": {
+    "deposit → GPT chọn deposit": 5,
+    "spaced strand → GPT chọn long scratch": 5,
+    "long scratch → GPT chọn long scratch": 5,
+    "deposit → GPT chọn long scratch": 3,
+    "crushed → GPT chọn long scratch": 3,
+    "deposit → GPT chọn crushed": 2,
+    "broken strand → GPT chọn long scratch": 1,
+    "welded strand → GPT chọn welded strand": 1
+   },
+   "scrape": {
+    "long scratch → GPT chọn long scratch": 23,
+    "spaced strand → GPT chọn long scratch": 8,
+    "crushed → GPT chọn long scratch": 5,
+    "deposit → GPT chọn long scratch": 3,
+    "broken strand → GPT chọn long scratch": 1
+   },
+   "dent / crush / flatten": {
+    "crushed → GPT chọn crushed": 29,
+    "deposit → GPT chọn crushed": 15,
+    "broken strand → GPT chọn crushed": 6,
+    "welded strand → GPT chọn crushed": 6,
+    "long scratch → GPT chọn crushed": 3,
+    "bent strand → GPT chọn crushed": 3,
+    "spaced strand → GPT chọn crushed": 2,
+    "welded strand → GPT chọn welded strand": 1
+   }
+  },
+  "luot": 708,
+  "theo_lop": {
+   "long scratch": {
+    "scratch": 1,
+    "abrasion": 13,
+    "gouge": 20,
+    "groove": 5,
+    "scrape": 23,
+    "dent / crush / flatten": 3,
+    "n": 72
+   },
+   "crushed": {
+    "scratch": 2,
+    "abrasion": 4,
+    "gouge": 21,
+    "groove": 4,
+    "scrape": 5,
+    "dent / crush / flatten": 29,
+    "n": 87
+   },
+   "broken strand": {
+    "scratch": 0,
+    "abrasion": 0,
+    "gouge": 3,
+    "groove": 1,
+    "scrape": 1,
+    "dent / crush / flatten": 6,
+    "n": 93
+   },
+   "deposit": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 12,
+    "groove": 10,
+    "scrape": 3,
+    "dent / crush / flatten": 15,
+    "n": 117
+   },
+   "welded strand": {
+    "scratch": 0,
+    "abrasion": 0,
+    "gouge": 0,
+    "groove": 1,
+    "scrape": 0,
+    "dent / crush / flatten": 7,
+    "n": 51
+   },
+   "spaced strand": {
+    "scratch": 0,
+    "abrasion": 1,
+    "gouge": 3,
+    "groove": 5,
+    "scrape": 8,
+    "dent / crush / flatten": 3,
+    "n": 243
+   },
+   "bent strand": {
+    "scratch": 0,
+    "abrasion": 4,
+    "gouge": 1,
+    "groove": 0,
+    "scrape": 0,
+    "dent / crush / flatten": 3,
+    "n": 45
+   }
+  },
+  "theo_chu": {
+   "scratch": {
+    "luot": 3,
+    "theo_lop": {
+     "long scratch": 1,
+     "crushed": 2
+    }
+   },
+   "abrasion": {
+    "luot": 23,
+    "theo_lop": {
+     "long scratch": 13,
+     "crushed": 4,
+     "deposit": 1,
+     "spaced strand": 1,
+     "bent strand": 4
+    }
+   },
+   "gouge": {
+    "luot": 60,
+    "theo_lop": {
+     "long scratch": 20,
+     "crushed": 21,
+     "broken strand": 3,
+     "deposit": 12,
+     "spaced strand": 3,
+     "bent strand": 1
+    }
+   },
+   "groove": {
+    "luot": 26,
+    "theo_lop": {
+     "long scratch": 5,
+     "crushed": 4,
+     "broken strand": 1,
+     "deposit": 10,
+     "welded strand": 1,
+     "spaced strand": 5
+    }
+   },
+   "scrape": {
+    "luot": 40,
+    "theo_lop": {
+     "long scratch": 23,
+     "crushed": 5,
+     "broken strand": 1,
+     "deposit": 3,
+     "spaced strand": 8
+    }
+   },
+   "dent / crush / flatten": {
+    "luot": 66,
+    "theo_lop": {
+     "long scratch": 3,
+     "crushed": 29,
+     "broken strand": 6,
+     "deposit": 15,
+     "welded strand": 7,
+     "spaced strand": 3,
+     "bent strand": 3
+    }
+   }
+  },
+  "thuoc_tinh": null
+ }
+}

@@ -1,0 +1,1621 @@
+{
+ "theo_nguon": [
+  {
+   "nguon": "ALN-030 _09",
+   "prompt": "v2.3 ×1",
+   "luot": 10,
+   "anh": 10,
+   "box": 38,
+   "box_moi_luot": 3.8,
+   "anomaly_luot": 8,
+   "anomaly_co_box": 8,
+   "good_luot": 2,
+   "good_co_box": 2,
+   "box_moi_luot_anomaly": 4.25,
+   "box_moi_luot_good": 2.0
+  },
+  {
+   "nguon": "ALN-EXP-019 E1",
+   "prompt": "mở (QĐ 98) ×1",
+   "luot": 25,
+   "anh": 25,
+   "box": 39,
+   "box_moi_luot": 1.56,
+   "anomaly_luot": 15,
+   "anomaly_co_box": 13,
+   "good_luot": 10,
+   "good_co_box": 9,
+   "box_moi_luot_anomaly": 1.8,
+   "box_moi_luot_good": 1.2
+  },
+  {
+   "nguon": "ALN-EXP-019 E1",
+   "prompt": "v2.2 ×1",
+   "luot": 25,
+   "anh": 25,
+   "box": 20,
+   "box_moi_luot": 0.8,
+   "anomaly_luot": 15,
+   "anomaly_co_box": 8,
+   "good_luot": 10,
+   "good_co_box": 6,
+   "box_moi_luot_anomaly": 0.8,
+   "box_moi_luot_good": 0.8
+  },
+  {
+   "nguon": "ALN-EXP-019 E1",
+   "prompt": "v2.2 ×2",
+   "luot": 35,
+   "anh": 25,
+   "box": 33,
+   "box_moi_luot": 0.94,
+   "anomaly_luot": 21,
+   "anomaly_co_box": 15,
+   "good_luot": 14,
+   "good_co_box": 6,
+   "box_moi_luot_anomaly": 1.19,
+   "box_moi_luot_good": 0.57
+  },
+  {
+   "nguon": "ALN-EXP-019 E1",
+   "prompt": "v2.3 ×1",
+   "luot": 25,
+   "anh": 25,
+   "box": 107,
+   "box_moi_luot": 4.28,
+   "anomaly_luot": 15,
+   "anomaly_co_box": 15,
+   "good_luot": 10,
+   "good_co_box": 10,
+   "box_moi_luot_anomaly": 4.53,
+   "box_moi_luot_good": 3.9
+  },
+  {
+   "nguon": "ALN-EXP-019 E1",
+   "prompt": "v2.3 ×2",
+   "luot": 35,
+   "anh": 25,
+   "box": 201,
+   "box_moi_luot": 5.74,
+   "anomaly_luot": 21,
+   "anomaly_co_box": 19,
+   "good_luot": 14,
+   "good_co_box": 14,
+   "box_moi_luot_anomaly": 5.71,
+   "box_moi_luot_good": 5.79
+  },
+  {
+   "nguon": "ALN-EXP-027 E3",
+   "prompt": "v2.3 ×1",
+   "luot": 20,
+   "anh": 20,
+   "box": 74,
+   "box_moi_luot": 3.7,
+   "anomaly_luot": 8,
+   "anomaly_co_box": 8,
+   "good_luot": 12,
+   "good_co_box": 12,
+   "box_moi_luot_anomaly": 3.75,
+   "box_moi_luot_good": 3.67
+  },
+  {
+   "nguon": "ALN-EXP-032 Q4",
+   "prompt": "v2.3 ×1",
+   "luot": 90,
+   "anh": 30,
+   "box": 327,
+   "box_moi_luot": 3.63,
+   "anomaly_luot": 36,
+   "anomaly_co_box": 36,
+   "good_luot": 54,
+   "good_co_box": 53,
+   "box_moi_luot_anomaly": 4.83,
+   "box_moi_luot_good": 2.83
+  },
+  {
+   "nguon": "ALN-EXP-032 pilot",
+   "prompt": "v2.3 ×1",
+   "luot": 46,
+   "anh": 23,
+   "box": 185,
+   "box_moi_luot": 4.02,
+   "anomaly_luot": 26,
+   "anomaly_co_box": 24,
+   "good_luot": 20,
+   "good_co_box": 20,
+   "box_moi_luot_anomaly": 4.27,
+   "box_moi_luot_good": 3.7
+  },
+  {
+   "nguon": "LVL-EXP-037",
+   "prompt": "mở + tên (A-box, cả ảnh)",
+   "luot": 50,
+   "anh": 50,
+   "box": 39,
+   "box_moi_luot": 0.78,
+   "anomaly_luot": 25,
+   "anomaly_co_box": 16,
+   "good_luot": 25,
+   "good_co_box": 7,
+   "box_moi_luot_anomaly": 0.96,
+   "box_moi_luot_good": 0.6
+  },
+  {
+   "nguon": "LVL-EXP-037",
+   "prompt": "mở + tên (R, cả ảnh)",
+   "luot": 50,
+   "anh": 50,
+   "box": 41,
+   "box_moi_luot": 0.82,
+   "anomaly_luot": 25,
+   "anomaly_co_box": 17,
+   "good_luot": 25,
+   "good_co_box": 8,
+   "box_moi_luot_anomaly": 1.08,
+   "box_moi_luot_good": 0.56
+  },
+  {
+   "nguon": "LVL-EXP-038",
+   "prompt": "mở + tên (dải cáp ×2)",
+   "luot": 50,
+   "anh": 50,
+   "box": 75,
+   "box_moi_luot": 1.5,
+   "anomaly_luot": 25,
+   "anomaly_co_box": 22,
+   "good_luot": 25,
+   "good_co_box": 9,
+   "box_moi_luot_anomaly": 1.64,
+   "box_moi_luot_good": 1.36
+  },
+  {
+   "nguon": "LVL-EXP-053 N1-P0",
+   "prompt": "mở trơn + tên",
+   "luot": 24,
+   "anh": 24,
+   "box": 43,
+   "box_moi_luot": 1.79,
+   "anomaly_luot": 14,
+   "anomaly_co_box": 9,
+   "good_luot": 10,
+   "good_co_box": 5,
+   "box_moi_luot_anomaly": 1.71,
+   "box_moi_luot_good": 1.9
+  },
+  {
+   "nguon": "LVL-EXP-053 N1-P1",
+   "prompt": "thẻ lớp + tên",
+   "luot": 24,
+   "anh": 24,
+   "box": 51,
+   "box_moi_luot": 2.12,
+   "anomaly_luot": 14,
+   "anomaly_co_box": 10,
+   "good_luot": 10,
+   "good_co_box": 6,
+   "box_moi_luot_anomaly": 2.43,
+   "box_moi_luot_good": 1.7
+  },
+  {
+   "nguon": "LVL-EXP-054",
+   "prompt": "biến thể prompt 1 + tên (4 đoạn)",
+   "luot": 15,
+   "anh": 15,
+   "box": 136,
+   "box_moi_luot": 9.07,
+   "anomaly_luot": 3,
+   "anomaly_co_box": 3,
+   "good_luot": 12,
+   "good_co_box": 12,
+   "box_moi_luot_anomaly": 9.0,
+   "box_moi_luot_good": 9.08
+  },
+  {
+   "nguon": "LVL-EXP-054",
+   "prompt": "biến thể prompt 2 + tên (4 đoạn)",
+   "luot": 15,
+   "anh": 15,
+   "box": 53,
+   "box_moi_luot": 3.53,
+   "anomaly_luot": 3,
+   "anomaly_co_box": 3,
+   "good_luot": 12,
+   "good_co_box": 10,
+   "box_moi_luot_anomaly": 3.33,
+   "box_moi_luot_good": 3.58
+  },
+  {
+   "nguon": "Stage 1 L01",
+   "prompt": "v2.3 ×1",
+   "luot": 10,
+   "anh": 10,
+   "box": 47,
+   "box_moi_luot": 4.7,
+   "anomaly_luot": 3,
+   "anomaly_co_box": 3,
+   "good_luot": 7,
+   "good_co_box": 7,
+   "box_moi_luot_anomaly": 6.67,
+   "box_moi_luot_good": 3.86
+  }
+ ],
+ "tong": {
+  "luot": 549,
+  "anh": 178,
+  "box": 1509,
+  "box_co_ten": 438
+ },
+ "hinh_tat_ca": {
+  "n": 1509,
+  "rong_tv": 24.2,
+  "dai_tv": 128.4,
+  "ti_le_tv": 4.4,
+  "theo_hinh": {
+   "dài mảnh": 644,
+   "ngắn nhỏ": 269,
+   "gọn / vừa": 342,
+   "to dày": 254
+  }
+ },
+ "hinh_theo_prompt": {
+  "biến thể prompt 1 + tên (4 đoạn)": {
+   "n": 136,
+   "rong_tv": 19.7,
+   "dai_tv": 90.2,
+   "ti_le_tv": 4.1,
+   "theo_hinh": {
+    "dài mảnh": 65,
+    "ngắn nhỏ": 31,
+    "gọn / vừa": 32,
+    "to dày": 8
+   }
+  },
+  "biến thể prompt 2 + tên (4 đoạn)": {
+   "n": 53,
+   "rong_tv": 27.5,
+   "dai_tv": 142.6,
+   "ti_le_tv": 4.2,
+   "theo_hinh": {
+    "dài mảnh": 19,
+    "ngắn nhỏ": 10,
+    "gọn / vừa": 14,
+    "to dày": 10
+   }
+  },
+  "mở (QĐ 98) ×1": {
+   "n": 39,
+   "rong_tv": 24.1,
+   "dai_tv": 130.7,
+   "ti_le_tv": 4.0,
+   "theo_hinh": {
+    "dài mảnh": 14,
+    "ngắn nhỏ": 8,
+    "gọn / vừa": 7,
+    "to dày": 10
+   }
+  },
+  "mở + tên (A-box, cả ảnh)": {
+   "n": 39,
+   "rong_tv": 55.7,
+   "dai_tv": 265.7,
+   "ti_le_tv": 3.5,
+   "theo_hinh": {
+    "dài mảnh": 5,
+    "ngắn nhỏ": 8,
+    "gọn / vừa": 9,
+    "to dày": 17
+   }
+  },
+  "mở + tên (R, cả ảnh)": {
+   "n": 41,
+   "rong_tv": 42.2,
+   "dai_tv": 212.8,
+   "ti_le_tv": 3.4,
+   "theo_hinh": {
+    "dài mảnh": 8,
+    "ngắn nhỏ": 7,
+    "gọn / vừa": 10,
+    "to dày": 16
+   }
+  },
+  "mở + tên (dải cáp ×2)": {
+   "n": 75,
+   "rong_tv": 22.6,
+   "dai_tv": 162.0,
+   "ti_le_tv": 3.8,
+   "theo_hinh": {
+    "dài mảnh": 25,
+    "ngắn nhỏ": 18,
+    "gọn / vừa": 16,
+    "to dày": 16
+   }
+  },
+  "mở trơn + tên": {
+   "n": 43,
+   "rong_tv": 34.0,
+   "dai_tv": 185.3,
+   "ti_le_tv": 4.2,
+   "theo_hinh": {
+    "dài mảnh": 13,
+    "ngắn nhỏ": 2,
+    "gọn / vừa": 17,
+    "to dày": 11
+   }
+  },
+  "thẻ lớp + tên": {
+   "n": 51,
+   "rong_tv": 31.1,
+   "dai_tv": 129.6,
+   "ti_le_tv": 4.2,
+   "theo_hinh": {
+    "dài mảnh": 21,
+    "ngắn nhỏ": 4,
+    "gọn / vừa": 15,
+    "to dày": 11
+   }
+  },
+  "v2.2 ×1": {
+   "n": 20,
+   "rong_tv": 36.1,
+   "dai_tv": 136.6,
+   "ti_le_tv": 3.7,
+   "theo_hinh": {
+    "dài mảnh": 4,
+    "ngắn nhỏ": 2,
+    "gọn / vừa": 8,
+    "to dày": 6
+   }
+  },
+  "v2.2 ×2": {
+   "n": 33,
+   "rong_tv": 35.6,
+   "dai_tv": 243.0,
+   "ti_le_tv": 4.0,
+   "theo_hinh": {
+    "dài mảnh": 9,
+    "ngắn nhỏ": 7,
+    "gọn / vừa": 9,
+    "to dày": 8
+   }
+  },
+  "v2.3 ×1": {
+   "n": 778,
+   "rong_tv": 25.0,
+   "dai_tv": 128.5,
+   "ti_le_tv": 4.5,
+   "theo_hinh": {
+    "dài mảnh": 335,
+    "ngắn nhỏ": 133,
+    "gọn / vừa": 185,
+    "to dày": 125
+   }
+  },
+  "v2.3 ×2": {
+   "n": 201,
+   "rong_tv": 15.8,
+   "dai_tv": 105.8,
+   "ti_le_tv": 5.2,
+   "theo_hinh": {
+    "dài mảnh": 126,
+    "ngắn nhỏ": 39,
+    "gọn / vừa": 20,
+    "to dày": 16
+   }
+  }
+ },
+ "hinh_anomaly_good": {
+  "anomaly": {
+   "n": 808,
+   "rong_tv": 26.3,
+   "dai_tv": 129.1,
+   "ti_le_tv": 3.9,
+   "theo_hinh": {
+    "dài mảnh": 325,
+    "ngắn nhỏ": 150,
+    "gọn / vừa": 171,
+    "to dày": 162
+   }
+  },
+  "good": {
+   "n": 701,
+   "rong_tv": 22.8,
+   "dai_tv": 126.4,
+   "ti_le_tv": 4.8,
+   "theo_hinh": {
+    "dài mảnh": 319,
+    "ngắn nhỏ": 119,
+    "gọn / vừa": 171,
+    "to dày": 92
+   }
+  }
+ },
+ "ten": {
+  "tu_do": {
+   "box": 198,
+   "ten_khac_nhau": 25,
+   "theo_ho": {
+    "xước / mài / khoét": 175,
+    "hư sợi / đứt / tưa": 14,
+    "bẩn / ố / ăn mòn / bám": 6,
+    "chung chung": 2,
+    "khác": 1
+   },
+   "theo_hinh": {
+    "dài mảnh": [
+     [
+      "surface scratch",
+      17
+     ],
+     [
+      "surface abrasion",
+      11
+     ],
+     [
+      "surface gouge",
+      8
+     ],
+     [
+      "strand gouging",
+      2
+     ],
+     [
+      "strand gouge",
+      2
+     ],
+     [
+      "longitudinal scratch",
+      2
+     ],
+     [
+      "surface gouging",
+      2
+     ],
+     [
+      "strand abrasion",
+      2
+     ],
+     [
+      "cracked strand",
+      1
+     ],
+     [
+      "strand damage",
+      1
+     ]
+    ],
+    "ngắn nhỏ": [
+     [
+      "surface gouge",
+      13
+     ],
+     [
+      "gouge",
+      11
+     ],
+     [
+      "strand damage",
+      3
+     ],
+     [
+      "strand gouge",
+      3
+     ],
+     [
+      "surface abrasion",
+      2
+     ],
+     [
+      "surface nick",
+      1
+     ],
+     [
+      "scratch",
+      1
+     ],
+     [
+      "scraped strand",
+      1
+     ]
+    ],
+    "gọn / vừa": [
+     [
+      "surface gouge",
+      12
+     ],
+     [
+      "surface gouging",
+      12
+     ],
+     [
+      "surface abrasion",
+      10
+     ],
+     [
+      "strand damage",
+      4
+     ],
+     [
+      "strand gouging",
+      3
+     ],
+     [
+      "strand abrasion",
+      3
+     ],
+     [
+      "surface scratch",
+      2
+     ],
+     [
+      "deep scratch",
+      1
+     ],
+     [
+      "abrasion",
+      1
+     ],
+     [
+      "surface scoring",
+      1
+     ]
+    ],
+    "to dày": [
+     [
+      "surface abrasion",
+      32
+     ],
+     [
+      "strand abrasion",
+      6
+     ],
+     [
+      "surface gouge",
+      5
+     ],
+     [
+      "corrosion",
+      4
+     ],
+     [
+      "strand damage",
+      3
+     ],
+     [
+      "longitudinal scratch",
+      2
+     ],
+     [
+      "surface gouging",
+      2
+     ],
+     [
+      "surface damage",
+      2
+     ],
+     [
+      "foreign material",
+      1
+     ],
+     [
+      "tape wrapping",
+      1
+     ]
+    ]
+   },
+   "ho_theo_hinh": {
+    "dài mảnh": {
+     "xước / mài / khoét": 49,
+     "hư sợi / đứt / tưa": 2
+    },
+    "ngắn nhỏ": {
+     "xước / mài / khoét": 31,
+     "hư sợi / đứt / tưa": 4
+    },
+    "gọn / vừa": {
+     "xước / mài / khoét": 47,
+     "hư sợi / đứt / tưa": 5
+    },
+    "to dày": {
+     "xước / mài / khoét": 48,
+     "bẩn / ố / ăn mòn / bám": 6,
+     "hư sợi / đứt / tưa": 3,
+     "chung chung": 2,
+     "khác": 1
+    }
+   },
+   "anomaly_good": {
+    "anomaly": [
+     [
+      "surface abrasion",
+      43
+     ],
+     [
+      "surface gouge",
+      27
+     ],
+     [
+      "surface scratch",
+      17
+     ],
+     [
+      "strand abrasion",
+      6
+     ],
+     [
+      "surface gouging",
+      6
+     ],
+     [
+      "strand damage",
+      5
+     ],
+     [
+      "longitudinal scratch",
+      3
+     ],
+     [
+      "surface damage",
+      2
+     ]
+    ],
+    "good": [
+     [
+      "surface abrasion",
+      12
+     ],
+     [
+      "surface gouge",
+      11
+     ],
+     [
+      "gouge",
+      11
+     ],
+     [
+      "surface gouging",
+      10
+     ],
+     [
+      "strand damage",
+      6
+     ],
+     [
+      "strand gouging",
+      6
+     ],
+     [
+      "strand gouge",
+      6
+     ],
+     [
+      "strand abrasion",
+      5
+     ]
+    ]
+   },
+   "danh_sach": [
+    [
+     "surface abrasion",
+     55
+    ],
+    [
+     "surface gouge",
+     38
+    ],
+    [
+     "surface scratch",
+     19
+    ],
+    [
+     "surface gouging",
+     16
+    ],
+    [
+     "strand abrasion",
+     11
+    ],
+    [
+     "strand damage",
+     11
+    ],
+    [
+     "gouge",
+     11
+    ],
+    [
+     "strand gouging",
+     6
+    ],
+    [
+     "strand gouge",
+     6
+    ],
+    [
+     "longitudinal scratch",
+     4
+    ],
+    [
+     "corrosion",
+     4
+    ],
+    [
+     "deep scratch",
+     2
+    ],
+    [
+     "scratch",
+     2
+    ],
+    [
+     "surface damage",
+     2
+    ],
+    [
+     "foreign material",
+     1
+    ],
+    [
+     "abrasion",
+     1
+    ],
+    [
+     "tape wrapping",
+     1
+    ],
+    [
+     "surface scoring",
+     1
+    ],
+    [
+     "cracked strand",
+     1
+    ],
+    [
+     "surface pitting",
+     1
+    ],
+    [
+     "broken strand",
+     1
+    ],
+    [
+     "surface nick",
+     1
+    ],
+    [
+     "scraped strand",
+     1
+    ],
+    [
+     "long scratch",
+     1
+    ],
+    [
+     "longitudinal abrasion",
+     1
+    ]
+   ]
+  },
+  "goi_y": {
+   "box": 240,
+   "ten_khac_nhau": 19,
+   "theo_ho": {
+    "xước / mài / khoét": 227,
+    "dập / lõm / biến dạng": 5,
+    "bẩn / ố / ăn mòn / bám": 5,
+    "khác": 2,
+    "hư sợi / đứt / tưa": 1
+   },
+   "theo_hinh": {
+    "dài mảnh": [
+     [
+      "long scratch",
+      84
+     ],
+     [
+      "scraping",
+      13
+     ],
+     [
+      "scratch",
+      2
+     ],
+     [
+      "long scrape",
+      2
+     ],
+     [
+      "peeling coating",
+      1
+     ],
+     [
+      "separated strand",
+      1
+     ],
+     [
+      "surface scraping",
+      1
+     ],
+     [
+      "deep scratch",
+      1
+     ]
+    ],
+    "ngắn nhỏ": [
+     [
+      "scraping",
+      15
+     ],
+     [
+      "scratch",
+      8
+     ],
+     [
+      "long scratch",
+      7
+     ],
+     [
+      "gouge",
+      5
+     ],
+     [
+      "strand dent",
+      3
+     ],
+     [
+      "strand gouge",
+      2
+     ],
+     [
+      "scraped strand",
+      2
+     ],
+     [
+      "scrape",
+      1
+     ],
+     [
+      "strand scraping",
+      1
+     ],
+     [
+      "strand scrape",
+      1
+     ]
+    ],
+    "gọn / vừa": [
+     [
+      "scraping",
+      23
+     ],
+     [
+      "long scratch",
+      23
+     ],
+     [
+      "scrape",
+      3
+     ],
+     [
+      "scratch",
+      3
+     ],
+     [
+      "scraped strand",
+      2
+     ],
+     [
+      "strand gouge",
+      1
+     ],
+     [
+      "peeling coating",
+      1
+     ],
+     [
+      "weathering dirt",
+      1
+     ],
+     [
+      "strand scraping",
+      1
+     ],
+     [
+      "strand dent",
+      1
+     ]
+    ],
+    "to dày": [
+     [
+      "long scratch",
+      13
+     ],
+     [
+      "scraping",
+      9
+     ],
+     [
+      "oxidation",
+      3
+     ],
+     [
+      "crushed strand",
+      1
+     ],
+     [
+      "scrape",
+      1
+     ],
+     [
+      "black stain",
+      1
+     ],
+     [
+      "scraped strand",
+      1
+     ]
+    ]
+   },
+   "ho_theo_hinh": {
+    "dài mảnh": {
+     "xước / mài / khoét": 103,
+     "khác": 1,
+     "hư sợi / đứt / tưa": 1
+    },
+    "ngắn nhỏ": {
+     "xước / mài / khoét": 42,
+     "dập / lõm / biến dạng": 3
+    },
+    "gọn / vừa": {
+     "xước / mài / khoét": 58,
+     "khác": 1,
+     "bẩn / ố / ăn mòn / bám": 1,
+     "dập / lõm / biến dạng": 1
+    },
+    "to dày": {
+     "xước / mài / khoét": 24,
+     "bẩn / ố / ăn mòn / bám": 4,
+     "dập / lõm / biến dạng": 1
+    }
+   },
+   "anomaly_good": {
+    "anomaly": [
+     [
+      "long scratch",
+      33
+     ],
+     [
+      "scraping",
+      17
+     ],
+     [
+      "scratch",
+      5
+     ],
+     [
+      "scrape",
+      2
+     ],
+     [
+      "oxidation",
+      2
+     ],
+     [
+      "scraped strand",
+      2
+     ],
+     [
+      "peeling coating",
+      2
+     ],
+     [
+      "strand scraping",
+      2
+     ]
+    ],
+    "good": [
+     [
+      "long scratch",
+      94
+     ],
+     [
+      "scraping",
+      43
+     ],
+     [
+      "scratch",
+      8
+     ],
+     [
+      "gouge",
+      5
+     ],
+     [
+      "scrape",
+      3
+     ],
+     [
+      "scraped strand",
+      3
+     ],
+     [
+      "strand dent",
+      3
+     ],
+     [
+      "surface scraping",
+      2
+     ]
+    ]
+   },
+   "danh_sach": [
+    [
+     "long scratch",
+     127
+    ],
+    [
+     "scraping",
+     60
+    ],
+    [
+     "scratch",
+     13
+    ],
+    [
+     "scrape",
+     5
+    ],
+    [
+     "scraped strand",
+     5
+    ],
+    [
+     "gouge",
+     5
+    ],
+    [
+     "strand dent",
+     4
+    ],
+    [
+     "oxidation",
+     3
+    ],
+    [
+     "strand gouge",
+     3
+    ],
+    [
+     "long scrape",
+     3
+    ],
+    [
+     "peeling coating",
+     2
+    ],
+    [
+     "strand scraping",
+     2
+    ],
+    [
+     "surface scraping",
+     2
+    ],
+    [
+     "crushed strand",
+     1
+    ],
+    [
+     "black stain",
+     1
+    ],
+    [
+     "weathering dirt",
+     1
+    ],
+    [
+     "separated strand",
+     1
+    ],
+    [
+     "deep scratch",
+     1
+    ],
+    [
+     "strand scrape",
+     1
+    ]
+   ]
+  },
+  "tat_ca": {
+   "box": 438,
+   "ten_khac_nhau": 38,
+   "theo_ho": {
+    "xước / mài / khoét": 402,
+    "hư sợi / đứt / tưa": 15,
+    "bẩn / ố / ăn mòn / bám": 11,
+    "dập / lõm / biến dạng": 5,
+    "khác": 3,
+    "chung chung": 2
+   },
+   "theo_hinh": {
+    "dài mảnh": [
+     [
+      "long scratch",
+      85
+     ],
+     [
+      "surface scratch",
+      17
+     ],
+     [
+      "scraping",
+      13
+     ],
+     [
+      "surface abrasion",
+      11
+     ],
+     [
+      "surface gouge",
+      8
+     ],
+     [
+      "strand gouging",
+      2
+     ],
+     [
+      "strand gouge",
+      2
+     ],
+     [
+      "longitudinal scratch",
+      2
+     ],
+     [
+      "deep scratch",
+      2
+     ],
+     [
+      "surface gouging",
+      2
+     ]
+    ],
+    "ngắn nhỏ": [
+     [
+      "gouge",
+      16
+     ],
+     [
+      "scraping",
+      15
+     ],
+     [
+      "surface gouge",
+      13
+     ],
+     [
+      "scratch",
+      9
+     ],
+     [
+      "long scratch",
+      7
+     ],
+     [
+      "strand gouge",
+      5
+     ],
+     [
+      "strand damage",
+      3
+     ],
+     [
+      "scraped strand",
+      3
+     ],
+     [
+      "strand dent",
+      3
+     ],
+     [
+      "surface abrasion",
+      2
+     ]
+    ],
+    "gọn / vừa": [
+     [
+      "scraping",
+      23
+     ],
+     [
+      "long scratch",
+      23
+     ],
+     [
+      "surface gouge",
+      12
+     ],
+     [
+      "surface gouging",
+      12
+     ],
+     [
+      "surface abrasion",
+      10
+     ],
+     [
+      "strand damage",
+      4
+     ],
+     [
+      "scratch",
+      4
+     ],
+     [
+      "strand gouging",
+      3
+     ],
+     [
+      "strand abrasion",
+      3
+     ],
+     [
+      "scrape",
+      3
+     ]
+    ],
+    "to dày": [
+     [
+      "surface abrasion",
+      32
+     ],
+     [
+      "long scratch",
+      13
+     ],
+     [
+      "scraping",
+      9
+     ],
+     [
+      "strand abrasion",
+      6
+     ],
+     [
+      "surface gouge",
+      5
+     ],
+     [
+      "corrosion",
+      4
+     ],
+     [
+      "strand damage",
+      3
+     ],
+     [
+      "oxidation",
+      3
+     ],
+     [
+      "longitudinal scratch",
+      2
+     ],
+     [
+      "surface gouging",
+      2
+     ]
+    ]
+   },
+   "ho_theo_hinh": {
+    "dài mảnh": {
+     "xước / mài / khoét": 152,
+     "hư sợi / đứt / tưa": 3,
+     "khác": 1
+    },
+    "ngắn nhỏ": {
+     "xước / mài / khoét": 73,
+     "hư sợi / đứt / tưa": 4,
+     "dập / lõm / biến dạng": 3
+    },
+    "gọn / vừa": {
+     "xước / mài / khoét": 105,
+     "hư sợi / đứt / tưa": 5,
+     "khác": 1,
+     "bẩn / ố / ăn mòn / bám": 1,
+     "dập / lõm / biến dạng": 1
+    },
+    "to dày": {
+     "xước / mài / khoét": 72,
+     "bẩn / ố / ăn mòn / bám": 10,
+     "hư sợi / đứt / tưa": 3,
+     "chung chung": 2,
+     "khác": 1,
+     "dập / lõm / biến dạng": 1
+    }
+   },
+   "anomaly_good": {
+    "anomaly": [
+     [
+      "surface abrasion",
+      43
+     ],
+     [
+      "long scratch",
+      33
+     ],
+     [
+      "surface gouge",
+      27
+     ],
+     [
+      "surface scratch",
+      17
+     ],
+     [
+      "scraping",
+      17
+     ],
+     [
+      "strand abrasion",
+      6
+     ],
+     [
+      "surface gouging",
+      6
+     ],
+     [
+      "strand damage",
+      5
+     ]
+    ],
+    "good": [
+     [
+      "long scratch",
+      95
+     ],
+     [
+      "scraping",
+      43
+     ],
+     [
+      "gouge",
+      16
+     ],
+     [
+      "surface abrasion",
+      12
+     ],
+     [
+      "surface gouge",
+      11
+     ],
+     [
+      "scratch",
+      10
+     ],
+     [
+      "surface gouging",
+      10
+     ],
+     [
+      "strand gouge",
+      8
+     ]
+    ]
+   },
+   "danh_sach": [
+    [
+     "long scratch",
+     128
+    ],
+    [
+     "scraping",
+     60
+    ],
+    [
+     "surface abrasion",
+     55
+    ],
+    [
+     "surface gouge",
+     38
+    ],
+    [
+     "surface scratch",
+     19
+    ],
+    [
+     "surface gouging",
+     16
+    ],
+    [
+     "gouge",
+     16
+    ],
+    [
+     "scratch",
+     15
+    ],
+    [
+     "strand abrasion",
+     11
+    ],
+    [
+     "strand damage",
+     11
+    ],
+    [
+     "strand gouge",
+     9
+    ],
+    [
+     "strand gouging",
+     6
+    ],
+    [
+     "scraped strand",
+     6
+    ],
+    [
+     "scrape",
+     5
+    ],
+    [
+     "longitudinal scratch",
+     4
+    ],
+    [
+     "corrosion",
+     4
+    ],
+    [
+     "strand dent",
+     4
+    ],
+    [
+     "deep scratch",
+     3
+    ],
+    [
+     "oxidation",
+     3
+    ],
+    [
+     "long scrape",
+     3
+    ],
+    [
+     "surface damage",
+     2
+    ],
+    [
+     "peeling coating",
+     2
+    ],
+    [
+     "strand scraping",
+     2
+    ],
+    [
+     "surface scraping",
+     2
+    ],
+    [
+     "foreign material",
+     1
+    ],
+    [
+     "abrasion",
+     1
+    ],
+    [
+     "tape wrapping",
+     1
+    ],
+    [
+     "surface scoring",
+     1
+    ],
+    [
+     "cracked strand",
+     1
+    ],
+    [
+     "surface pitting",
+     1
+    ],
+    [
+     "broken strand",
+     1
+    ],
+    [
+     "surface nick",
+     1
+    ],
+    [
+     "longitudinal abrasion",
+     1
+    ],
+    [
+     "crushed strand",
+     1
+    ],
+    [
+     "black stain",
+     1
+    ],
+    [
+     "weathering dirt",
+     1
+    ],
+    [
+     "separated strand",
+     1
+    ],
+    [
+     "strand scrape",
+     1
+    ]
+   ]
+  }
+ },
+ "lap_lai": {
+  "Q4 30 ảnh": {
+   "box_luot0": 104,
+   "lap_0": 12,
+   "lap_1": 24,
+   "lap_2": 68,
+   "theo_hinh": {
+    "gọn / vừa": {
+     "2": 15,
+     "1": 7,
+     "0": 2
+    },
+    "dài mảnh": {
+     "2": 24,
+     "0": 7,
+     "1": 9
+    },
+    "to dày": {
+     "2": 14,
+     "0": 1,
+     "1": 3
+    },
+    "ngắn nhỏ": {
+     "2": 15,
+     "0": 2,
+     "1": 5
+    }
+   }
+  },
+  "pilot 23 ảnh": {
+   "box_luot0": 96,
+   "lap_0": 17,
+   "lap_1": 25,
+   "lap_2": 54,
+   "theo_hinh": {
+    "dài mảnh": {
+     "2": 26,
+     "1": 12,
+     "0": 5
+    },
+    "ngắn nhỏ": {
+     "2": 9,
+     "0": 3,
+     "1": 1
+    },
+    "to dày": {
+     "2": 9,
+     "1": 7
+    },
+    "gọn / vừa": {
+     "1": 5,
+     "2": 10,
+     "0": 9
+    }
+   }
+  }
+ }
+}

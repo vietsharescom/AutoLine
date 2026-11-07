@@ -1,0 +1,39 @@
+{
+ "lv_box": 438,
+ "hy_box": 264,
+ "so_ten": 49,
+ "nhom": {
+  "scratch (xước)": {
+   "lv": 169,
+   "hy": 2
+  },
+  "abrasion (mài mòn)": {
+   "lv": 68,
+   "hy": 52
+  },
+  "gouge (khoét / rãnh)": {
+   "lv": 85,
+   "hy": 42
+  },
+  "scrape (cạo)": {
+   "lv": 79,
+   "hy": 0
+  },
+  "dent / crush (dập / lõm)": {
+   "lv": 5,
+   "hy": 1
+  },
+  "hư sợi (đứt / nứt / tách / sứt)": {
+   "lv": 15,
+   "hy": 122
+  },
+  "ăn mòn / bẩn / vật lạ": {
+   "lv": 11,
+   "hy": 7
+  },
+  "khác": {
+   "lv": 6,
+   "hy": 38
+  }
+ }
+}

@@ -89,6 +89,7 @@ fdetr-small-hydro\`, sha256 `df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f
 - Phiên 13 (2026-11-02): 0 tệp chép từ LVL.
 - Phiên 14 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc LVL + Auto_Label để tổng hợp kết quả).
 - Phiên 15 (2026-11-02): 0 tệp chép từ LVL (chỉ đọc README LVL / CAL để lấy cấu hình train cho bảng kết quả §I.5).
+- Phiên 25 (2026-11-06): 0 tệp chép từ LVL (chỉ đọc log LVL-EXP-037 / 038 / 053 / 054 cho RPT-026 / 028).
 - Phiên 24 (2026-11-06): 0 tệp chép từ LVL.
 - Phiên 23 (2026-11-05 → 06): 0 tệp chép từ LVL.
 - Phiên 22 (2026-11-04 → 05): 0 tệp chép từ LVL (chỉ ĐỌC `categories` của LVL-EXP-010 `_annotations.coco.json` để xác nhận thứ tự lớp Hydro 7 cho R7k — không chép).

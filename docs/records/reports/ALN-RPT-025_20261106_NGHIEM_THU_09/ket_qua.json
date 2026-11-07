@@ -1,0 +1,149 @@
+{
+ "loai": "ALN-030 kết quả nghiệm thu `_09` (QĐ 156) — chấm điểm: trúng = điểm lỗi trong ≥ 1 box máy",
+ "usd_gpt": 0.0841,
+ "anh_loi_gpt": [],
+ "anh_khong_crop": [],
+ "tong": {
+  "diem_loi": 23,
+  "trung": 17,
+  "sot": 6,
+  "box": 65,
+  "thua": 46,
+  "ty_le_trung": 0.739,
+  "box_moi_anh": 6.5,
+  "box_anh_khong_loi": 4
+ },
+ "theo_anh": {
+  "N09-01": {
+   "diem_loi": 2,
+   "trung": 1,
+   "sot": 1,
+   "box": 1,
+   "thua": 0,
+   "khong_loi": false,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 1,
+    "hydro1": 0
+   }
+  },
+  "N09-02": {
+   "diem_loi": 5,
+   "trung": 5,
+   "sot": 0,
+   "box": 7,
+   "thua": 3,
+   "khong_loi": false,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 1,
+    "hydro1": 6
+   }
+  },
+  "N09-03": {
+   "diem_loi": 4,
+   "trung": 4,
+   "sot": 0,
+   "box": 11,
+   "thua": 7,
+   "khong_loi": false,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 7,
+    "hydro1": 4
+   }
+  },
+  "N09-04": {
+   "diem_loi": 3,
+   "trung": 1,
+   "sot": 2,
+   "box": 10,
+   "thua": 9,
+   "khong_loi": false,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 3,
+    "hydro1": 7
+   }
+  },
+  "N09-05": {
+   "diem_loi": 0,
+   "trung": 0,
+   "sot": 0,
+   "box": 8,
+   "thua": 7,
+   "khong_loi": false,
+   "bat_dinh": 1,
+   "theo_nguon": {
+    "gpt_v23": 3,
+    "hydro1": 5
+   }
+  },
+  "N09-06": {
+   "diem_loi": 2,
+   "trung": 2,
+   "sot": 0,
+   "box": 4,
+   "thua": 2,
+   "khong_loi": false,
+   "bat_dinh": 1,
+   "theo_nguon": {
+    "gpt_v23": 2,
+    "hydro1": 2
+   }
+  },
+  "N09-07": {
+   "diem_loi": 2,
+   "trung": 1,
+   "sot": 1,
+   "box": 11,
+   "thua": 9,
+   "khong_loi": false,
+   "bat_dinh": 1,
+   "theo_nguon": {
+    "gpt_v23": 10,
+    "hydro1": 1
+   }
+  },
+  "N09-08": {
+   "diem_loi": 5,
+   "trung": 3,
+   "sot": 2,
+   "box": 9,
+   "thua": 5,
+   "khong_loi": false,
+   "bat_dinh": 1,
+   "theo_nguon": {
+    "gpt_v23": 5,
+    "hydro1": 4
+   }
+  },
+  "N09-09": {
+   "diem_loi": 0,
+   "trung": 0,
+   "sot": 0,
+   "box": 2,
+   "thua": 2,
+   "khong_loi": true,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 2,
+    "hydro1": 0
+   }
+  },
+  "N09-10": {
+   "diem_loi": 0,
+   "trung": 0,
+   "sot": 0,
+   "box": 2,
+   "thua": 2,
+   "khong_loi": true,
+   "bat_dinh": 0,
+   "theo_nguon": {
+    "gpt_v23": 2,
+    "hydro1": 0
+   }
+  }
+ },
+ "khoa_sha": "0dc7af2667568059d1668fec074da607a1add651040751605b428679fa383856"
+}

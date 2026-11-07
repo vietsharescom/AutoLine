@@ -528,7 +528,7 @@ items:
   uu_tien: 3
   blocked_by:
   - ALN-121
-  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không vẽ gold (QĐ 57). Phiên 24 (06/11): QĐ 154 / 155 FID-002 v0.6 APPROVED · split/linevue.py + khoá chia theo video (309b8c31…) · 10 khung _09 (8ade79f9…) · Andy chấm điểm CVAT task 57 → khoá cham_diem_09_v1.json (377a930d…, 23 điểm lỗi). CÒN: Andy chọn “chạy” (stage1_nhap.yaml trên 10 ảnh _09, ~0,09 USD V2 — chốt làm pipeline v0) hoặc “bỏ” → so trúng / sót / thừa → báo cáo nghiệm thu → FID-002 DONE. Lưu đồ ô 5.1 ghi “GPT + SAM 3 drafts” lệch thực tế (GPT + RF-DETR, mask false — QĐ 148) → sửa khi chốt.'
+  ghi_chu: 'ALN-CONS-028 v1.1 FINAL (QĐ 59): không vẽ gold (QĐ 57). Phiên 24 (06/11): QĐ 154 / 155 FID-002 v0.6 APPROVED · split/linevue.py + khoá chia theo video (309b8c31…) · 10 khung _09 (8ade79f9…) · Andy chấm điểm CVAT task 57 → khoá cham_diem_09_v1.json (377a930d…, 23 điểm lỗi). CÒN: Andy chọn “chạy” (stage1_nhap.yaml trên 10 ảnh _09, ~0,09 USD V2 — chốt làm pipeline v0) hoặc “bỏ” → so trúng / sót / thừa → báo cáo nghiệm thu → FID-002 DONE. Phiên 25 (06/11): QĐ 156 chỉ `_09` (bỏ chạy lại E3 + Q4) → CHẠY XONG `scripts/nghiem_thu_09.py`: trúng 17 / 23 điểm lỗi (0,74) · 65 box · 46 thừa · 0,084 USD → ALN-RPT-025 v1.0 · SC-20261106-06. CÒN: Andy đọc RPT-025 → chốt stage1_nhap.yaml = pipeline v0 → FID-002 DONE. Lưu đồ ô 5.1 ghi “GPT + SAM 3 drafts” lệch thực tế (GPT + RF-DETR, mask false — QĐ 148) → sửa khi chốt.'
 - key: ALN-031
   loai: Task
   cha: ALN-003
@@ -1709,6 +1709,132 @@ items:
   kiem:
   - "has:experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md|Status: DONE"
   - "has:docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md|### 3.14"
+- key: ALN-200
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy đánh dấu lớp đúng trong RPT-030 bang_quan_sat.xlsx (ưu tiên LineVue gouge 68 · scrape 78 · abrasion 68) → Claude README EXP bước 2: DINOv2 trích đặc trưng trên nhóm ĐÃ SẠCH (lọc dải cáp · crop sát · mốc = nhãn người — CA-035) → bản đồ đặc trưng từng lớp cho B1'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy đánh dấu (~214 ảnh hoặc mẫu ~60) · Claude README → Andy duyệt (QĐ 109) → chạy (0 USD)
+  dod: 'Andy đánh dấu Excel → README DRAFT → APPROVE → chạy → bản đồ đặc trưng → đưa vào ALN-195 (B1)'
+  tai_lieu: 'docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md · experiments/ALN-EXP-042_20261106_LOC_NHAN_GPT_NGHI_LAN/README.md'
+  ghi_chu: 'CHUYỂN từ hàng đợi phiên 25 (#66–74). Andy: "tại sao không căn cứ trên đây và dùng dino làm bước 2 tìm đặc trưng". Kèm: RPT-026 Phụ lục A kiem_tra_ten_gpt.xlsx (chưa kiểm).'
+- key: ALN-195
+  loai: Task
+  cha: ALN-053
+  ten: 'B1 (RPT-029) — REF chuẩn lớp AutoLine v1: hai tầng G1–G3 · lớp chi tiết + gouge / nick ứng viên · định nghĩa người + khoảng số đo (EXP-040 / 042, RPT-031) · quy ước chia đoạn vết dài · ảnh mẫu Hydro + LineVue · ánh xạ 7 lớp Hydro'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude viết DRAFT · Andy duyệt → QĐ (thay REF-015, cập nhật bộ FINAL + ISO cùng lượt)
+  dod: 'REF DRAFT → Andy chốt mẫu ~60 box gouge / scratch (EXP-042 Excel) → fit luật → REF v1.0 → QĐ'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160.'
+- key: ALN-196
+  loai: Task
+  cha: ALN-053
+  ten: 'B2 (RPT-029) — EXP bộ train chuẩn v1: nháp hợp nhãn Andy cũ + GPT đã lưu + RF-DETR out-of-fold → CVAT 3 màu → Andy duyệt từng box + rà cả ảnh + gán lớp v1 → khoá sha (79 ảnh: pilot · E2 · L01 · QĐ 152)'
+  uu_tien: 1
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-195
+  nguoi: Claude README + dựng · Andy 1–2 giờ
+  dod: 'README DRAFT → Andy APPROVE → CVAT → Andy duyệt → khoá + data_sources + DATASET_TABLE'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160.'
+- key: ALN-197
+  loai: Task
+  cha: ALN-053
+  ten: 'B2d (RPT-029) — gold E3 + Q4 vẽ lại MÙ theo chuẩn v1 (không nháp máy) · _09 chấm điểm lại'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-195
+  nguoi: Andy
+  dod: 'task CVAT riêng không nháp → khoá → đăng ký vai trò gold / thuoc_quyet_dinh'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160.'
+- key: ALN-198
+  loai: Task
+  cha: ALN-053
+  ten: 'B3b (RPT-029) — pretrain tự học backbone RF-DETR trên ảnh LineVue chưa nhãn (video train, trừ cụm gold): thử khả thi trước'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude (README → Andy duyệt)
+  dod: 'README DRAFT → Andy APPROVE → thử khả thi → pretrain → báo cáo'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160.'
+- key: ALN-199
+  loai: Task
+  cha: ALN-053
+  ten: 'B4 + B5 (RPT-029) — train lại RF-DETR (khởi tạo Hydro 1 lớp ± backbone B3b) trên bộ train v1 + Hydro quy đổi, so p23_hydro1_s0 trên thước v1 · luật gộp nháp mới (ưu tiên RF-DETR / hợp có lọc) + GPT'
+  uu_tien: 2
+  trang_thai: Blocked
+  blocked_by:
+  - ALN-196
+  - ALN-197
+  nguoi: Claude (README → Andy duyệt)
+  dod: 'README DRAFT → Andy APPROVE → train 3 seed → chấm thước v1 → báo cáo theo tiêu chí bàn giao'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'QĐ 160.'
+- key: ALN-194
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-EXP-042 — lọc nhãn GPT nghi lẫn (LineVue scratch · gouge · scrape · abrasion · dent · hư sợi) bằng DINOv2 (tâm bỏ-một + láng giềng) + gợi ý số đo → Excel cho Andy chốt → tâm đặc trưng sạch cho B1'
+  uu_tien: 1
+  trang_thai: Done
+  kiem:
+  - exp:EXP-042
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (0 USD) · Andy chốt Excel ~20–30 phút
+  dod: 'README DRAFT → Andy APPROVE → chạy → README §5–7 + hình → Andy chốt kiem_tra_nhan.xlsx → fit luật → B1'
+  tai_lieu: 'experiments/ALN-EXP-042_20261106_LOC_NHAN_GPT_NGHI_LAN/README.md'
+  ghi_chu: 'Andy phiên 25: gouge GPT lẫn scratch / crushed (gạch ✗ 11 ảnh) → "dino sẽ trích xuất được ra đặc trưng chung của từng class" → "ok duyệt" (cho viết kế hoạch).'
+- key: ALN-193
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-EXP-041 — bản đồ đặc trưng từng lớp RF-DETR (7 lớp Hydro trên Hydro E1 + LineVue bộ train · 1 lớp trên E2 + L01), so tên GPT và lớp người tại cùng vị trí (phần RF-DETR của RPT-031)'
+  uu_tien: 2
+  trang_thai: Done
+  kiem:
+  - exp:EXP-041
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (0 USD)
+  dod: 'README DRAFT → Andy APPROVE → du_doan · ban_do → README §5–7 + hình → sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-041_20261106_BAN_DO_DAC_TRUNG_RFDETR/README.md · docs/records/reports/ALN-RPT-031_20261106_BAN_DO_DAC_TRUNG_TEN_GPT/README.md'
+  ghi_chu: 'Andy phiên 25: "… bản đồ đặc trưng cho từng defect do chính thuật toán gpt làm. tương tự làm vậy với rf detr". Phần GPT xong ở RPT-031 (0 USD).'
+- key: ALN-192
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-EXP-040 — bản đồ định nghĩa lỗi: GPT (hộp đen: cây thay thế + bản đồ DINOv2) · người (chuyên gia Hydro · Andy LineVue) · RF-DETR (che ô / Grad-CAM) theo dạng lỗi × Hydro / LineVue → đầu vào B1 chuẩn v1'
+  uu_tien: 1
+  trang_thai: Done
+  kiem:
+  - exp:EXP-040
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (0 USD)
+  dod: 'README DRAFT → Andy APPROVE → do · cay · ban_do · rf · bao_cao → README §5–7 + hình → sổ cái → đưa vào B1 (RPT-029)'
+  tai_lieu: 'experiments/ALN-EXP-040_20261106_BAN_DO_DINH_NGHIA_LOI/README.md'
+  ghi_chu: 'Andy phiên 25: "tìm hiểu thuật toán bên trong gpt … bản đồ định nghĩa … tương tự làm cho rf detr" → "ok" (viết kế hoạch). Phần C (che ảnh hỏi lại GPT ~1–3 USD) để sau.'
+- key: ALN-191
+  loai: Decision
+  cha: ALN-053
+  ten: 'Kế hoạch bộ train "chuẩn AutoLine v1" (ALN-RPT-029 DRAFT): chuẩn lớp 2 tầng + chia đoạn vết dài · bộ train 79 ảnh LineVue (pilot · E2 · L01 · QĐ 152) + Hydro quy đổi · nháp hợp GPT + RF-DETR out-of-fold · gold vẽ mù · B1 → B2 → B3b → B4 → B5'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 160 (Andy "duyệt all", 2026-11-06): RPT-029 v0.1 APPROVED → tách ALN-195…199'
+  nguoi: Andy duyệt kế hoạch + chốt 4 câu §8 → QĐ
+  dod: 'Andy duyệt RPT-029 → QĐ → tách thành việc B1 (REF chuẩn v1) · B2 (EXP bộ train) · B3b · B4 · B5 trong backlog + pipeline'
+  tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
+  ghi_chu: 'Andy phiên 25: hướng pretrain + train lại RF-DETR theo chuẩn có định nghĩa rõ (Hydro không phủ vết LineVue); "báo cáo kế hoạch làm bộ mới này …". Trao đổi, chưa QĐ.'
+- key: ALN-190
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-EXP-039 — GPT zero-shot tự gọi tên vết trên 258 khung Hydro E1 (prompt mở LVL-EXP-037 A-box, ×1): tên · số · cỡ · lớp chuyên gia trúng → bảng so sánh Hydro ↔ LineVue (RPT-028 Phụ lục H)'
+  uu_tien: 6
+  trang_thai: Done
+  kiem:
+  - exp:EXP-039
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (~1,7 USD, trần 2 USD)
+  dod: 'README DRAFT → Andy APPROVE → thử 3 khung → gọi 255 → chấm (0 USD) → README §5–7 + hình → cập nhật RPT-028 Phụ lục H → sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-039_20261106_GPT_GOI_TEN_HYDRO/README.md · docs/records/reports/ALN-RPT-028_20261106_GPT_THAY_GI_SO_DINH_NGHIA/PHU_LUC_H_HYDRO.md'
+  ghi_chu: 'Andy phiên 25: "thử Tập E1 đã dùng 258 (226 có vết + 32 sạch) ~1,7 USD" · "gọi tên". Lý do: log GPT Hydro cũ chỉ có box, tên chỉ 29 box (LVL-EXP-037).'
 - key: ALN-189
   loai: Task
   cha: ALN-053

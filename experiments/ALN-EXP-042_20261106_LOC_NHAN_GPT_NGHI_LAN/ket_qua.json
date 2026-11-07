@@ -1,0 +1,208 @@
+{
+ "box": 398,
+ "theo_nhom": {
+  "scratch": {
+   "box": 165,
+   "nghi": 120,
+   "goi_y_dino": {
+    "scrape": 49,
+    "dent / crush": 8,
+    "gouge": 33,
+    "hư sợi": 7,
+    "abrasion": 23
+   },
+   "goi_y_so": {
+    "giống scratch": 107,
+    "": 36,
+    "giống vết ngắn (gouge / nick / crushed)": 20,
+    "giống vùng rộng (abrasion)": 2
+   }
+  },
+  "gouge": {
+   "box": 68,
+   "nghi": 59,
+   "goi_y_dino": {
+    "scrape": 19,
+    "dent / crush": 10,
+    "scratch": 12,
+    "abrasion": 17,
+    "hư sợi": 1
+   },
+   "goi_y_so": {
+    "giống vết ngắn (gouge / nick / crushed)": 26,
+    "": 15,
+    "giống scratch": 25,
+    "giống vùng rộng (abrasion)": 2
+   }
+  },
+  "scrape": {
+   "box": 78,
+   "nghi": 53,
+   "goi_y_dino": {
+    "scratch": 24,
+    "gouge": 11,
+    "dent / crush": 7,
+    "abrasion": 11
+   },
+   "goi_y_so": {
+    "giống scratch": 25,
+    "": 15,
+    "giống vết ngắn (gouge / nick / crushed)": 35,
+    "giống vùng rộng (abrasion)": 3
+   }
+  },
+  "abrasion": {
+   "box": 68,
+   "nghi": 37,
+   "goi_y_dino": {
+    "hư sợi": 2,
+    "scrape": 10,
+    "gouge": 17,
+    "scratch": 7,
+    "dent / crush": 1
+   },
+   "goi_y_so": {
+    "giống vết ngắn (gouge / nick / crushed)": 8,
+    "giống scratch": 52,
+    "": 6,
+    "giống vùng rộng (abrasion)": 2
+   }
+  },
+  "dent / crush": {
+   "box": 5,
+   "nghi": 5,
+   "goi_y_dino": {
+    "abrasion": 1,
+    "scrape": 3,
+    "gouge": 1
+   },
+   "goi_y_so": {
+    "giống scratch": 1,
+    "": 1,
+    "giống vết ngắn (gouge / nick / crushed)": 3
+   }
+  },
+  "hư sợi": {
+   "box": 14,
+   "nghi": 14,
+   "goi_y_dino": {
+    "scratch": 4,
+    "gouge": 2,
+    "dent / crush": 1,
+    "scrape": 4,
+    "abrasion": 3
+   },
+   "goi_y_so": {
+    "": 2,
+    "giống scratch": 6,
+    "giống vết ngắn (gouge / nick / crushed)": 5,
+    "giống vùng rộng (abrasion)": 1
+   }
+  }
+ },
+ "andy_gach": {
+  "A3-033": {
+   "nghi": false,
+   "goi_y_dino": "",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    14,
+    266
+   ]
+  },
+  "A3-039": {
+   "nghi": true,
+   "goi_y_dino": "scratch",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    19,
+    162
+   ]
+  },
+  "A3-045": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    23,
+    279
+   ]
+  },
+  "A3-061": {
+   "nghi": true,
+   "goi_y_dino": "dent / crush",
+   "goi_y_so": "giống vết ngắn (gouge / nick / crushed)",
+   "rong_dai": [
+    44,
+    85
+   ]
+  },
+  "A3-066": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    63,
+    300
+   ]
+  },
+  "A3-072": {
+   "nghi": true,
+   "goi_y_dino": "scrape",
+   "goi_y_so": "giống vết ngắn (gouge / nick / crushed)",
+   "rong_dai": [
+    30,
+    95
+   ]
+  },
+  "A3-074": {
+   "nghi": true,
+   "goi_y_dino": "scratch",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    34,
+    200
+   ]
+  },
+  "A3-075": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    41,
+    355
+   ]
+  },
+  "A3-076": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    43,
+    299
+   ]
+  },
+  "A3-080": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    45,
+    256
+   ]
+  },
+  "A3-084": {
+   "nghi": true,
+   "goi_y_dino": "abrasion",
+   "goi_y_so": "giống scratch",
+   "rong_dai": [
+    66,
+    273
+   ]
+  }
+ },
+ "andy_gach_khop": {
+  "co_trong_du_lieu": 11,
+  "nghi_hoac_giong_scratch": 11
+ }
+}

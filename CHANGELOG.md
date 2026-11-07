@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-06 — phiên 25
+- QĐ 156 (nghiệm thu chỉ `_09`: trúng 17 / 23) · QĐ 157–160 (duyệt EXP-039 / 040 / 042 / 041 + **ALN-RPT-029 kế hoạch bộ train chuẩn v1**) · CA-035.
+- Mới: `scripts/nghiem_thu_09.py` · báo cáo ALN-RPT-025 … 031 (script trong thư mục báo cáo) · ALN-EXP-039 … 042 DONE (`ten_hy.py` · `hinh_ten.py` · `bd.py` · `rf.py` · `loc.py`).
+- Chi GPT ~1,79 USD (`_09` 0,084 + EXP-039 1,70). Backlog ALN-190 … 200.
+
 ## 2026-11-06 — phiên 24
 - QĐ 154 (nghiệm thu E3 + Q4 + chấm điểm `_09`, không vẽ gold; QĐ 153 mục 3 gạch — CA-034) · QĐ 155 ALN-FID-002 v0.6 APPROVED.
 - Mới: `src/autoline/split/linevue.py` · `scripts/cvat_09.py` · `tests/test_split_linevue.py` (14). Sửa: `src/autoline/leak_guard.py` (chặn train theo vai trò bộ nhãn) · `configs/gold_registry.yaml` (`chan_train_vai_tro`, nhãn E3 bản QĐ 138).

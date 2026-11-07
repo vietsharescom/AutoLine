@@ -1,0 +1,816 @@
+{
+ "exp": "ALN-EXP-039",
+ "khung": 258,
+ "luot_loi": 0,
+ "box": 264,
+ "so_ten": 29,
+ "khung_co_box": 192,
+ "khung_sach": 32,
+ "khung_sach_co_box": 4,
+ "tok_vao": 665640,
+ "tok_ra": 36942,
+ "co": {
+  "20–40 px": 49,
+  "> 40 px": 209,
+  "< 20 px": 6
+ },
+ "hinh": {
+  "gọn / vừa": 45,
+  "to dày": 175,
+  "dài mảnh": 11,
+  "ngắn nhỏ": 33
+ },
+ "trung": {
+  "không trúng vết nào": 58,
+  "deposit": 50,
+  "broken strand": 39,
+  "spaced strand": 33,
+  "crushed": 29,
+  "welded strand": 27,
+  "bent strand": 16,
+  "long scratch": 12
+ },
+ "bang": [
+  {
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 68,
+   "pt": 25.8,
+   "cong_don": 25.8,
+   "co": {
+    "> 40 px": 56,
+    "20–40 px": 12
+   },
+   "hinh": {
+    "ngắn nhỏ": 8,
+    "to dày": 41,
+    "gọn / vừa": 15,
+    "dài mảnh": 4
+   },
+   "rong_tv": 75,
+   "trung": {
+    "broken strand": 27,
+    "welded strand": 10,
+    "spaced strand": 9,
+    "bent strand": 8,
+    "không trúng vết nào": 7,
+    "crushed": 6,
+    "deposit": 1
+   }
+  },
+  {
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 37,
+   "pt": 14.0,
+   "cong_don": 39.8,
+   "co": {
+    "> 40 px": 29,
+    "20–40 px": 8
+   },
+   "hinh": {
+    "to dày": 24,
+    "dài mảnh": 1,
+    "gọn / vừa": 8,
+    "ngắn nhỏ": 4
+   },
+   "rong_tv": 75,
+   "trung": {
+    "welded strand": 12,
+    "crushed": 9,
+    "deposit": 5,
+    "không trúng vết nào": 5,
+    "broken strand": 4,
+    "bent strand": 2
+   }
+  },
+  {
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "so": 32,
+   "pt": 12.1,
+   "cong_don": 51.9,
+   "co": {
+    "> 40 px": 32
+   },
+   "hinh": {
+    "to dày": 32
+   },
+   "rong_tv": 189,
+   "trung": {
+    "deposit": 14,
+    "không trúng vết nào": 9,
+    "long scratch": 7,
+    "spaced strand": 2
+   }
+  },
+  {
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "so": 17,
+   "pt": 6.4,
+   "cong_don": 58.3,
+   "co": {
+    "> 40 px": 17
+   },
+   "hinh": {
+    "to dày": 16,
+    "gọn / vừa": 1
+   },
+   "rong_tv": 95,
+   "trung": {
+    "crushed": 4,
+    "deposit": 3,
+    "long scratch": 3,
+    "welded strand": 2,
+    "spaced strand": 2,
+    "không trúng vết nào": 2,
+    "bent strand": 1
+   }
+  },
+  {
+   "ten": "loose strand",
+   "nhom": "khác",
+   "so": 16,
+   "pt": 6.1,
+   "cong_don": 64.4,
+   "co": {
+    "> 40 px": 16
+   },
+   "hinh": {
+    "to dày": 15,
+    "gọn / vừa": 1
+   },
+   "rong_tv": 185,
+   "trung": {
+    "spaced strand": 7,
+    "broken strand": 5,
+    "không trúng vết nào": 3,
+    "bent strand": 1
+   }
+  },
+  {
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "so": 14,
+   "pt": 5.3,
+   "cong_don": 69.7,
+   "co": {
+    "20–40 px": 9,
+    "> 40 px": 5
+   },
+   "hinh": {
+    "ngắn nhỏ": 6,
+    "gọn / vừa": 4,
+    "to dày": 3,
+    "dài mảnh": 1
+   },
+   "rong_tv": 30,
+   "trung": {
+    "không trúng vết nào": 8,
+    "deposit": 3,
+    "spaced strand": 2,
+    "welded strand": 1
+   }
+  },
+  {
+   "ten": "surface damage",
+   "nhom": "khác",
+   "so": 11,
+   "pt": 4.2,
+   "cong_don": 73.9,
+   "co": {
+    "> 40 px": 11
+   },
+   "hinh": {
+    "to dày": 9,
+    "gọn / vừa": 2
+   },
+   "rong_tv": 110,
+   "trung": {
+    "deposit": 9,
+    "broken strand": 1,
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "so": 10,
+   "pt": 3.8,
+   "cong_don": 77.7,
+   "co": {
+    "20–40 px": 5,
+    "> 40 px": 5
+   },
+   "hinh": {
+    "gọn / vừa": 5,
+    "to dày": 3,
+    "dài mảnh": 1,
+    "ngắn nhỏ": 1
+   },
+   "rong_tv": 44,
+   "trung": {
+    "crushed": 3,
+    "không trúng vết nào": 2,
+    "deposit": 2,
+    "bent strand": 2,
+    "broken strand": 1
+   }
+  },
+  {
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "so": 10,
+   "pt": 3.8,
+   "cong_don": 81.4,
+   "co": {
+    "20–40 px": 5,
+    "> 40 px": 5
+   },
+   "hinh": {
+    "dài mảnh": 2,
+    "ngắn nhỏ": 2,
+    "gọn / vừa": 3,
+    "to dày": 3
+   },
+   "rong_tv": 42,
+   "trung": {
+    "không trúng vết nào": 4,
+    "crushed": 4,
+    "deposit": 1,
+    "spaced strand": 1
+   }
+  },
+  {
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 6,
+   "pt": 2.3,
+   "cong_don": 83.7,
+   "co": {
+    "< 20 px": 2,
+    "20–40 px": 4
+   },
+   "hinh": {
+    "ngắn nhỏ": 6
+   },
+   "rong_tv": 26,
+   "trung": {
+    "không trúng vết nào": 5,
+    "spaced strand": 1
+   }
+  },
+  {
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 6,
+   "pt": 2.3,
+   "cong_don": 86.0,
+   "co": {
+    "> 40 px": 6
+   },
+   "hinh": {
+    "to dày": 6
+   },
+   "rong_tv": 206,
+   "trung": {
+    "spaced strand": 6
+   }
+  },
+  {
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "so": 5,
+   "pt": 1.9,
+   "cong_don": 87.9,
+   "co": {
+    "20–40 px": 1,
+    "> 40 px": 4
+   },
+   "hinh": {
+    "gọn / vừa": 1,
+    "to dày": 4
+   },
+   "rong_tv": 150,
+   "trung": {
+    "deposit": 5
+   }
+  },
+  {
+   "ten": "gouged strand",
+   "nhom": "gouge (khoét / rãnh)",
+   "so": 4,
+   "pt": 1.5,
+   "cong_don": 89.4,
+   "co": {
+    "> 40 px": 4
+   },
+   "hinh": {
+    "to dày": 4
+   },
+   "rong_tv": 89,
+   "trung": {
+    "crushed": 2,
+    "không trúng vết nào": 2
+   }
+  },
+  {
+   "ten": "surface gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "so": 4,
+   "pt": 1.5,
+   "cong_don": 90.9,
+   "co": {
+    "> 40 px": 4
+   },
+   "hinh": {
+    "to dày": 3,
+    "gọn / vừa": 1
+   },
+   "rong_tv": 69,
+   "trung": {
+    "không trúng vết nào": 2,
+    "bent strand": 1,
+    "long scratch": 1
+   }
+  },
+  {
+   "ten": "burn damage",
+   "nhom": "khác",
+   "so": 3,
+   "pt": 1.1,
+   "cong_don": 92.0,
+   "co": {
+    "> 40 px": 3
+   },
+   "hinh": {
+    "to dày": 2,
+    "gọn / vừa": 1
+   },
+   "rong_tv": 99,
+   "trung": {
+    "deposit": 2,
+    "welded strand": 1
+   }
+  },
+  {
+   "ten": "abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "so": 3,
+   "pt": 1.1,
+   "cong_don": 93.2,
+   "co": {
+    "> 40 px": 3
+   },
+   "hinh": {
+    "to dày": 3
+   },
+   "rong_tv": 108,
+   "trung": {
+    "deposit": 3
+   }
+  },
+  {
+   "ten": "raised burr",
+   "nhom": "khác",
+   "so": 2,
+   "pt": 0.8,
+   "cong_don": 93.9,
+   "co": {
+    "20–40 px": 1,
+    "< 20 px": 1
+   },
+   "hinh": {
+    "ngắn nhỏ": 2
+   },
+   "rong_tv": 21,
+   "trung": {
+    "không trúng vết nào": 2
+   }
+  },
+  {
+   "ten": "birdcaging",
+   "nhom": "khác",
+   "so": 2,
+   "pt": 0.8,
+   "cong_don": 94.7,
+   "co": {
+    "> 40 px": 2
+   },
+   "hinh": {
+    "to dày": 2
+   },
+   "rong_tv": 433,
+   "trung": {
+    "spaced strand": 2
+   }
+  },
+  {
+   "ten": "separated strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 2,
+   "pt": 0.8,
+   "cong_don": 95.5,
+   "co": {
+    "> 40 px": 2
+   },
+   "hinh": {
+    "to dày": 2
+   },
+   "rong_tv": 178,
+   "trung": {
+    "spaced strand": 1,
+    "bent strand": 1
+   }
+  },
+  {
+   "ten": "damaged strand",
+   "nhom": "khác",
+   "so": 2,
+   "pt": 0.8,
+   "cong_don": 96.2,
+   "co": {
+    "> 40 px": 1,
+    "20–40 px": 1
+   },
+   "hinh": {
+    "to dày": 1,
+    "dài mảnh": 1
+   },
+   "rong_tv": 108,
+   "trung": {
+    "welded strand": 1,
+    "broken strand": 1
+   }
+  },
+  {
+   "ten": "surface nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 2,
+   "pt": 0.8,
+   "cong_don": 97.0,
+   "co": {
+    "< 20 px": 2
+   },
+   "hinh": {
+    "ngắn nhỏ": 2
+   },
+   "rong_tv": 19,
+   "trung": {
+    "không trúng vết nào": 2
+   }
+  },
+  {
+   "ten": "surface corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 97.3,
+   "co": {
+    "> 40 px": 1
+   },
+   "hinh": {
+    "to dày": 1
+   },
+   "rong_tv": 123,
+   "trung": {
+    "deposit": 1
+   }
+  },
+  {
+   "ten": "surface pit",
+   "nhom": "khác",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 97.7,
+   "co": {
+    "< 20 px": 1
+   },
+   "hinh": {
+    "ngắn nhỏ": 1
+   },
+   "rong_tv": 17,
+   "trung": {
+    "deposit": 1
+   }
+  },
+  {
+   "ten": "deep scratch",
+   "nhom": "scratch (xước)",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 98.1,
+   "co": {
+    "> 40 px": 1
+   },
+   "hinh": {
+    "to dày": 1
+   },
+   "rong_tv": 312,
+   "trung": {
+    "long scratch": 1
+   }
+  },
+  {
+   "ten": "cracked strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 98.5,
+   "co": {
+    "20–40 px": 1
+   },
+   "hinh": {
+    "ngắn nhỏ": 1
+   },
+   "rong_tv": 21,
+   "trung": {
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "ten": "strand dent",
+   "nhom": "dent / crush (dập / lõm)",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 98.9,
+   "co": {
+    "> 40 px": 1
+   },
+   "hinh": {
+    "gọn / vừa": 1
+   },
+   "rong_tv": 54,
+   "trung": {
+    "crushed": 1
+   }
+  },
+  {
+   "ten": "surface scratch",
+   "nhom": "scratch (xước)",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 99.2,
+   "co": {
+    "20–40 px": 1
+   },
+   "hinh": {
+    "dài mảnh": 1
+   },
+   "rong_tv": 35,
+   "trung": {
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "ten": "protruding strand",
+   "nhom": "khác",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 99.6,
+   "co": {
+    "> 40 px": 1
+   },
+   "hinh": {
+    "gọn / vừa": 1
+   },
+   "rong_tv": 58,
+   "trung": {
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "ten": "surface pitting",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "so": 1,
+   "pt": 0.4,
+   "cong_don": 100.0,
+   "co": {
+    "20–40 px": 1
+   },
+   "hinh": {
+    "gọn / vừa": 1
+   },
+   "rong_tv": 30,
+   "trung": {
+    "không trúng vết nào": 1
+   }
+  }
+ ],
+ "nhom": [
+  {
+   "nhom": "scratch (xước)",
+   "hy": 2,
+   "hy_pt": 0.8,
+   "lv": 169,
+   "lv_pt": 38.6,
+   "so_ten_hy": 2,
+   "trung": {
+    "long scratch": 1,
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "nhom": "abrasion (mài mòn)",
+   "hy": 52,
+   "hy_pt": 19.7,
+   "lv": 68,
+   "lv_pt": 15.5,
+   "so_ten_hy": 3,
+   "trung": {
+    "deposit": 20,
+    "không trúng vết nào": 11,
+    "long scratch": 10,
+    "crushed": 4,
+    "spaced strand": 4,
+    "welded strand": 2,
+    "bent strand": 1
+   }
+  },
+  {
+   "nhom": "gouge (khoét / rãnh)",
+   "hy": 42,
+   "hy_pt": 15.9,
+   "lv": 85,
+   "lv_pt": 19.4,
+   "so_ten_hy": 5,
+   "trung": {
+    "không trúng vết nào": 18,
+    "crushed": 9,
+    "deposit": 6,
+    "spaced strand": 3,
+    "bent strand": 3,
+    "broken strand": 1,
+    "welded strand": 1,
+    "long scratch": 1
+   }
+  },
+  {
+   "nhom": "scrape (cạo)",
+   "hy": 0,
+   "hy_pt": 0.0,
+   "lv": 79,
+   "lv_pt": 18.0,
+   "so_ten_hy": 0,
+   "trung": {}
+  },
+  {
+   "nhom": "dent / crush (dập / lõm)",
+   "hy": 1,
+   "hy_pt": 0.4,
+   "lv": 5,
+   "lv_pt": 1.1,
+   "so_ten_hy": 1,
+   "trung": {
+    "crushed": 1
+   }
+  },
+  {
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "hy": 122,
+   "hy_pt": 46.2,
+   "lv": 15,
+   "lv_pt": 3.4,
+   "so_ten_hy": 7,
+   "trung": {
+    "broken strand": 31,
+    "welded strand": 22,
+    "không trúng vết nào": 20,
+    "spaced strand": 17,
+    "crushed": 15,
+    "bent strand": 11,
+    "deposit": 6
+   }
+  },
+  {
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "hy": 7,
+   "hy_pt": 2.7,
+   "lv": 11,
+   "lv_pt": 2.5,
+   "so_ten_hy": 3,
+   "trung": {
+    "deposit": 6,
+    "không trúng vết nào": 1
+   }
+  },
+  {
+   "nhom": "khác",
+   "hy": 38,
+   "hy_pt": 14.4,
+   "lv": 6,
+   "lv_pt": 1.4,
+   "so_ten_hy": 8,
+   "trung": {
+    "deposit": 12,
+    "spaced strand": 9,
+    "không trúng vết nào": 7,
+    "broken strand": 7,
+    "welded strand": 2,
+    "bent strand": 1
+   }
+  }
+ ],
+ "lv_box": 438,
+ "nguoc": {
+  "spaced strand": {
+   "vet": 122,
+   "gpt_ve": 40,
+   "ten": {
+    "broken strand": 16,
+    "loose strand": 7,
+    "strand separation": 6,
+    "surface abrasion": 3,
+    "birdcaging": 2,
+    "strand abrasion": 2,
+    "separated strand": 2,
+    "surface gouge": 2,
+    "strand nick": 1,
+    "strand gouging": 1,
+    "surface damage": 1
+   }
+  },
+  "broken strand": {
+   "vet": 71,
+   "gpt_ve": 39,
+   "ten": {
+    "broken strand": 27,
+    "loose strand": 5,
+    "strand damage": 4,
+    "damaged strand": 1,
+    "strand gouge": 1,
+    "surface damage": 1
+   }
+  },
+  "deposit": {
+   "vet": 57,
+   "gpt_ve": 50,
+   "ten": {
+    "surface abrasion": 14,
+    "surface damage": 9,
+    "strand damage": 5,
+    "corrosion": 5,
+    "strand abrasion": 3,
+    "surface gouge": 3,
+    "abrasion": 3,
+    "burn damage": 2,
+    "strand gouge": 2,
+    "surface corrosion": 1,
+    "surface pit": 1,
+    "strand gouging": 1,
+    "broken strand": 1
+   }
+  },
+  "crushed": {
+   "vet": 44,
+   "gpt_ve": 29,
+   "ten": {
+    "strand damage": 9,
+    "broken strand": 6,
+    "strand abrasion": 4,
+    "strand gouging": 4,
+    "strand gouge": 3,
+    "gouged strand": 2,
+    "strand dent": 1
+   }
+  },
+  "long scratch": {
+   "vet": 38,
+   "gpt_ve": 13,
+   "ten": {
+    "surface abrasion": 7,
+    "strand abrasion": 3,
+    "surface gouging": 2,
+    "deep scratch": 1
+   }
+  },
+  "welded strand": {
+   "vet": 33,
+   "gpt_ve": 28,
+   "ten": {
+    "strand damage": 12,
+    "broken strand": 11,
+    "strand abrasion": 2,
+    "damaged strand": 1,
+    "burn damage": 1,
+    "surface gouge": 1
+   }
+  },
+  "bent strand": {
+   "vet": 24,
+   "gpt_ve": 16,
+   "ten": {
+    "broken strand": 8,
+    "strand damage": 2,
+    "strand gouge": 2,
+    "strand abrasion": 1,
+    "loose strand": 1,
+    "surface gouging": 1,
+    "separated strand": 1,
+    "strand separation": 1
+   }
+  }
+ },
+ "usd": 1.7007
+}

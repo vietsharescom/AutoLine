@@ -1,0 +1,900 @@
+[
+ {
+  "nhom": "scratch (xước)",
+  "ma": "A1",
+  "box": 169,
+  "rong_tv": 19,
+  "rong_min": 6,
+  "rong_max": 117,
+  "dai_tv": 128,
+  "dai_min": 23,
+  "dai_max": 524,
+  "hinh": {
+   "dài mảnh": 108,
+   "ngắn nhỏ": 16,
+   "gọn / vừa": 30,
+   "to dày": 15
+  },
+  "good": 111,
+  "tu_do": 28,
+  "ten": [
+   {
+    "ten": "long scratch",
+    "box": 128,
+    "rong_tv": 21,
+    "rong_min": 7,
+    "rong_max": 117,
+    "dai_tv": 128,
+    "dai_min": 30,
+    "dai_max": 458,
+    "hinh": {
+     "dài mảnh": 85,
+     "ngắn nhỏ": 7,
+     "gọn / vừa": 23,
+     "to dày": 13
+    },
+    "good": 95,
+    "tu_do": 1
+   },
+   {
+    "ten": "surface scratch",
+    "box": 19,
+    "rong_tv": 18,
+    "rong_min": 12,
+    "rong_max": 54,
+    "dai_tv": 226,
+    "dai_min": 93,
+    "dai_max": 322,
+    "hinh": {
+     "dài mảnh": 17,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 2,
+     "to dày": 0
+    },
+    "good": 2,
+    "tu_do": 19
+   },
+   {
+    "ten": "scratch",
+    "box": 15,
+    "rong_tv": 14,
+    "rong_min": 6,
+    "rong_max": 45,
+    "dai_tv": 46,
+    "dai_min": 23,
+    "dai_max": 99,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 9,
+     "gọn / vừa": 4,
+     "to dày": 0
+    },
+    "good": 10,
+    "tu_do": 2
+   },
+   {
+    "ten": "longitudinal scratch",
+    "box": 4,
+    "rong_tv": 52,
+    "rong_min": 11,
+    "rong_max": 90,
+    "dai_tv": 289,
+    "dai_min": 158,
+    "dai_max": 524,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 2
+    },
+    "good": 1,
+    "tu_do": 4
+   },
+   {
+    "ten": "deep scratch",
+    "box": 3,
+    "rong_tv": 13,
+    "rong_min": 12,
+    "rong_max": 25,
+    "dai_tv": 79,
+    "dai_min": 58,
+    "dai_max": 126,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 3,
+    "tu_do": 2
+   }
+  ],
+  "id_dau": "A1-001",
+  "id_cuoi": "A1-169",
+  "trang": [
+   "A1_01.png",
+   "A1_02.png",
+   "A1_03.png",
+   "A1_04.png"
+  ]
+ },
+ {
+  "nhom": "abrasion (mài mòn)",
+  "ma": "A2",
+  "box": 68,
+  "rong_tv": 84,
+  "rong_min": 18,
+  "rong_max": 294,
+  "dai_tv": 357,
+  "dai_min": 43,
+  "dai_max": 1080,
+  "hinh": {
+   "dài mảnh": 14,
+   "ngắn nhỏ": 2,
+   "gọn / vừa": 14,
+   "to dày": 38
+  },
+  "good": 18,
+  "tu_do": 68,
+  "ten": [
+   {
+    "ten": "surface abrasion",
+    "box": 55,
+    "rong_tv": 98,
+    "rong_min": 19,
+    "rong_max": 294,
+    "dai_tv": 359,
+    "dai_min": 43,
+    "dai_max": 1080,
+    "hinh": {
+     "dài mảnh": 11,
+     "ngắn nhỏ": 2,
+     "gọn / vừa": 10,
+     "to dày": 32
+    },
+    "good": 12,
+    "tu_do": 55
+   },
+   {
+    "ten": "strand abrasion",
+    "box": 11,
+    "rong_tv": 86,
+    "rong_min": 18,
+    "rong_max": 211,
+    "dai_tv": 213,
+    "dai_min": 63,
+    "dai_max": 1079,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 3,
+     "to dày": 6
+    },
+    "good": 5,
+    "tu_do": 11
+   },
+   {
+    "ten": "abrasion",
+    "box": 1,
+    "rong_tv": 56,
+    "rong_min": 56,
+    "rong_max": 56,
+    "dai_tv": 117,
+    "dai_min": 117,
+    "dai_max": 117,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 1
+   },
+   {
+    "ten": "longitudinal abrasion",
+    "box": 1,
+    "rong_tv": 39,
+    "rong_min": 39,
+    "rong_max": 39,
+    "dai_tv": 1080,
+    "dai_min": 1080,
+    "dai_max": 1080,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 1,
+    "tu_do": 1
+   }
+  ],
+  "id_dau": "A2-001",
+  "id_cuoi": "A2-068",
+  "trang": [
+   "A2_01.png",
+   "A2_02.png"
+  ]
+ },
+ {
+  "nhom": "gouge (khoét / rãnh)",
+  "ma": "A3",
+  "box": 85,
+  "rong_tv": 28,
+  "rong_min": 8,
+  "rong_max": 127,
+  "dai_tv": 90,
+  "dai_min": 19,
+  "dai_max": 403,
+  "hinh": {
+   "dài mảnh": 14,
+   "ngắn nhỏ": 34,
+   "gọn / vừa": 29,
+   "to dày": 8
+  },
+  "good": 51,
+  "tu_do": 77,
+  "ten": [
+   {
+    "ten": "surface gouge",
+    "box": 38,
+    "rong_tv": 27,
+    "rong_min": 14,
+    "rong_max": 127,
+    "dai_tv": 86,
+    "dai_min": 31,
+    "dai_max": 403,
+    "hinh": {
+     "dài mảnh": 8,
+     "ngắn nhỏ": 13,
+     "gọn / vừa": 12,
+     "to dày": 5
+    },
+    "good": 11,
+    "tu_do": 38
+   },
+   {
+    "ten": "gouge",
+    "box": 16,
+    "rong_tv": 15,
+    "rong_min": 11,
+    "rong_max": 19,
+    "dai_tv": 29,
+    "dai_min": 19,
+    "dai_max": 42,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 16,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 16,
+    "tu_do": 11
+   },
+   {
+    "ten": "surface gouging",
+    "box": 16,
+    "rong_tv": 44,
+    "rong_min": 21,
+    "rong_max": 103,
+    "dai_tv": 210,
+    "dai_min": 81,
+    "dai_max": 355,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 12,
+     "to dày": 2
+    },
+    "good": 10,
+    "tu_do": 16
+   },
+   {
+    "ten": "strand gouge",
+    "box": 9,
+    "rong_tv": 19,
+    "rong_min": 8,
+    "rong_max": 44,
+    "dai_tv": 45,
+    "dai_min": 25,
+    "dai_max": 320,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 5,
+     "gọn / vừa": 2,
+     "to dày": 0
+    },
+    "good": 8,
+    "tu_do": 6
+   },
+   {
+    "ten": "strand gouging",
+    "box": 6,
+    "rong_tv": 45,
+    "rong_min": 28,
+    "rong_max": 61,
+    "dai_tv": 226,
+    "dai_min": 157,
+    "dai_max": 321,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 3,
+     "to dày": 1
+    },
+    "good": 6,
+    "tu_do": 6
+   }
+  ],
+  "id_dau": "A3-001",
+  "id_cuoi": "A3-085",
+  "trang": [
+   "A3_01.png",
+   "A3_02.png"
+  ]
+ },
+ {
+  "nhom": "scrape (cạo)",
+  "ma": "A4",
+  "box": 79,
+  "rong_tv": 28,
+  "rong_min": 9,
+  "rong_max": 153,
+  "dai_tv": 91,
+  "dai_min": 20,
+  "dai_max": 522,
+  "hinh": {
+   "dài mảnh": 16,
+   "ngắn nhỏ": 21,
+   "gọn / vừa": 31,
+   "to dày": 11
+  },
+  "good": 55,
+  "tu_do": 1,
+  "ten": [
+   {
+    "ten": "scraping",
+    "box": 60,
+    "rong_tv": 29,
+    "rong_min": 9,
+    "rong_max": 153,
+    "dai_tv": 97,
+    "dai_min": 20,
+    "dai_max": 505,
+    "hinh": {
+     "dài mảnh": 13,
+     "ngắn nhỏ": 15,
+     "gọn / vừa": 23,
+     "to dày": 9
+    },
+    "good": 43,
+    "tu_do": 0
+   },
+   {
+    "ten": "scraped strand",
+    "box": 6,
+    "rong_tv": 30,
+    "rong_min": 14,
+    "rong_max": 83,
+    "dai_tv": 90,
+    "dai_min": 36,
+    "dai_max": 522,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 3,
+     "gọn / vừa": 2,
+     "to dày": 1
+    },
+    "good": 4,
+    "tu_do": 1
+   },
+   {
+    "ten": "scrape",
+    "box": 5,
+    "rong_tv": 27,
+    "rong_min": 18,
+    "rong_max": 83,
+    "dai_tv": 84,
+    "dai_min": 42,
+    "dai_max": 91,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 1,
+     "gọn / vừa": 3,
+     "to dày": 1
+    },
+    "good": 3,
+    "tu_do": 0
+   },
+   {
+    "ten": "long scrape",
+    "box": 3,
+    "rong_tv": 28,
+    "rong_min": 18,
+    "rong_max": 34,
+    "dai_tv": 201,
+    "dai_min": 103,
+    "dai_max": 229,
+    "hinh": {
+     "dài mảnh": 2,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 2,
+    "tu_do": 0
+   },
+   {
+    "ten": "strand scraping",
+    "box": 2,
+    "rong_tv": 32,
+    "rong_min": 23,
+    "rong_max": 41,
+    "dai_tv": 64,
+    "dai_min": 54,
+    "dai_max": 74,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 1,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 0
+   },
+   {
+    "ten": "surface scraping",
+    "box": 2,
+    "rong_tv": 32,
+    "rong_min": 26,
+    "rong_max": 39,
+    "dai_tv": 144,
+    "dai_min": 116,
+    "dai_max": 173,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 2,
+    "tu_do": 0
+   },
+   {
+    "ten": "strand scrape",
+    "box": 1,
+    "rong_tv": 11,
+    "rong_min": 11,
+    "rong_max": 11,
+    "dai_tv": 36,
+    "dai_min": 36,
+    "dai_max": 36,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 1,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 1,
+    "tu_do": 0
+   }
+  ],
+  "id_dau": "A4-001",
+  "id_cuoi": "A4-079",
+  "trang": [
+   "A4_01.png",
+   "A4_02.png"
+  ]
+ },
+ {
+  "nhom": "dent / crush (dập / lõm)",
+  "ma": "A5",
+  "box": 5,
+  "rong_tv": 25,
+  "rong_min": 13,
+  "rong_max": 105,
+  "dai_tv": 48,
+  "dai_min": 31,
+  "dai_max": 264,
+  "hinh": {
+   "dài mảnh": 0,
+   "ngắn nhỏ": 3,
+   "gọn / vừa": 1,
+   "to dày": 1
+  },
+  "good": 3,
+  "tu_do": 0,
+  "ten": [
+   {
+    "ten": "strand dent",
+    "box": 4,
+    "rong_tv": 19,
+    "rong_min": 13,
+    "rong_max": 28,
+    "dai_tv": 44,
+    "dai_min": 31,
+    "dai_max": 72,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 3,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 3,
+    "tu_do": 0
+   },
+   {
+    "ten": "crushed strand",
+    "box": 1,
+    "rong_tv": 105,
+    "rong_min": 105,
+    "rong_max": 105,
+    "dai_tv": 264,
+    "dai_min": 264,
+    "dai_max": 264,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 1
+    },
+    "good": 0,
+    "tu_do": 0
+   }
+  ],
+  "id_dau": "A5-001",
+  "id_cuoi": "A5-005",
+  "trang": [
+   "A5_01.png"
+  ]
+ },
+ {
+  "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+  "ma": "A6",
+  "box": 15,
+  "rong_tv": 38,
+  "rong_min": 13,
+  "rong_max": 104,
+  "dai_tv": 131,
+  "dai_min": 27,
+  "dai_max": 1080,
+  "hinh": {
+   "dài mảnh": 3,
+   "ngắn nhỏ": 4,
+   "gọn / vừa": 5,
+   "to dày": 3
+  },
+  "good": 7,
+  "tu_do": 14,
+  "ten": [
+   {
+    "ten": "strand damage",
+    "box": 11,
+    "rong_tv": 40,
+    "rong_min": 13,
+    "rong_max": 104,
+    "dai_tv": 130,
+    "dai_min": 31,
+    "dai_max": 1080,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 3,
+     "gọn / vừa": 4,
+     "to dày": 3
+    },
+    "good": 6,
+    "tu_do": 11
+   },
+   {
+    "ten": "broken strand",
+    "box": 1,
+    "rong_tv": 50,
+    "rong_min": 50,
+    "rong_max": 50,
+    "dai_tv": 131,
+    "dai_min": 131,
+    "dai_max": 131,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 1
+   },
+   {
+    "ten": "cracked strand",
+    "box": 1,
+    "rong_tv": 20,
+    "rong_min": 20,
+    "rong_max": 20,
+    "dai_tv": 194,
+    "dai_min": 194,
+    "dai_max": 194,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 1
+   },
+   {
+    "ten": "separated strand",
+    "box": 1,
+    "rong_tv": 20,
+    "rong_min": 20,
+    "rong_max": 20,
+    "dai_tv": 269,
+    "dai_min": 269,
+    "dai_max": 269,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 1,
+    "tu_do": 0
+   },
+   {
+    "ten": "surface nick",
+    "box": 1,
+    "rong_tv": 13,
+    "rong_min": 13,
+    "rong_max": 13,
+    "dai_tv": 27,
+    "dai_min": 27,
+    "dai_max": 27,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 1,
+     "gọn / vừa": 0,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 1
+   }
+  ],
+  "id_dau": "A6-001",
+  "id_cuoi": "A6-015",
+  "trang": [
+   "A6_01.png"
+  ]
+ },
+ {
+  "nhom": "ăn mòn / bẩn / vật lạ",
+  "ma": "A7",
+  "box": 11,
+  "rong_tv": 96,
+  "rong_min": 40,
+  "rong_max": 292,
+  "dai_tv": 445,
+  "dai_min": 63,
+  "dai_max": 877,
+  "hinh": {
+   "dài mảnh": 0,
+   "ngắn nhỏ": 0,
+   "gọn / vừa": 1,
+   "to dày": 10
+  },
+  "good": 5,
+  "tu_do": 6,
+  "ten": [
+   {
+    "ten": "corrosion",
+    "box": 4,
+    "rong_tv": 97,
+    "rong_min": 75,
+    "rong_max": 102,
+    "dai_tv": 480,
+    "dai_min": 445,
+    "dai_max": 578,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 4
+    },
+    "good": 4,
+    "tu_do": 4
+   },
+   {
+    "ten": "oxidation",
+    "box": 3,
+    "rong_tv": 80,
+    "rong_min": 71,
+    "rong_max": 274,
+    "dai_tv": 341,
+    "dai_min": 276,
+    "dai_max": 564,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 3
+    },
+    "good": 1,
+    "tu_do": 0
+   },
+   {
+    "ten": "black stain",
+    "box": 1,
+    "rong_tv": 80,
+    "rong_min": 80,
+    "rong_max": 80,
+    "dai_tv": 131,
+    "dai_min": 131,
+    "dai_max": 131,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 1
+    },
+    "good": 0,
+    "tu_do": 0
+   },
+   {
+    "ten": "foreign material",
+    "box": 1,
+    "rong_tv": 292,
+    "rong_min": 292,
+    "rong_max": 292,
+    "dai_tv": 405,
+    "dai_min": 405,
+    "dai_max": 405,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 1
+    },
+    "good": 0,
+    "tu_do": 1
+   },
+   {
+    "ten": "surface pitting",
+    "box": 1,
+    "rong_tv": 248,
+    "rong_min": 248,
+    "rong_max": 248,
+    "dai_tv": 877,
+    "dai_min": 877,
+    "dai_max": 877,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 1
+    },
+    "good": 0,
+    "tu_do": 1
+   },
+   {
+    "ten": "weathering dirt",
+    "box": 1,
+    "rong_tv": 40,
+    "rong_min": 40,
+    "rong_max": 40,
+    "dai_tv": 63,
+    "dai_min": 63,
+    "dai_max": 63,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 0
+   }
+  ],
+  "id_dau": "A7-001",
+  "id_cuoi": "A7-011",
+  "trang": [
+   "A7_01.png"
+  ]
+ },
+ {
+  "nhom": "khác",
+  "ma": "A8",
+  "box": 6,
+  "rong_tv": 58,
+  "rong_min": 25,
+  "rong_max": 292,
+  "dai_tv": 150,
+  "dai_min": 68,
+  "dai_max": 408,
+  "hinh": {
+   "dài mảnh": 1,
+   "ngắn nhỏ": 0,
+   "gọn / vừa": 2,
+   "to dày": 3
+  },
+  "good": 1,
+  "tu_do": 4,
+  "ten": [
+   {
+    "ten": "peeling coating",
+    "box": 2,
+    "rong_tv": 32,
+    "rong_min": 31,
+    "rong_max": 33,
+    "dai_tv": 112,
+    "dai_min": 68,
+    "dai_max": 155,
+    "hinh": {
+     "dài mảnh": 1,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 0,
+    "tu_do": 0
+   },
+   {
+    "ten": "surface damage",
+    "box": 2,
+    "rong_tv": 179,
+    "rong_min": 83,
+    "rong_max": 275,
+    "dai_tv": 240,
+    "dai_min": 146,
+    "dai_max": 335,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 2
+    },
+    "good": 0,
+    "tu_do": 2
+   },
+   {
+    "ten": "surface scoring",
+    "box": 1,
+    "rong_tv": 25,
+    "rong_min": 25,
+    "rong_max": 25,
+    "dai_tv": 89,
+    "dai_min": 89,
+    "dai_max": 89,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 1,
+     "to dày": 0
+    },
+    "good": 1,
+    "tu_do": 1
+   },
+   {
+    "ten": "tape wrapping",
+    "box": 1,
+    "rong_tv": 292,
+    "rong_min": 292,
+    "rong_max": 292,
+    "dai_tv": 408,
+    "dai_min": 408,
+    "dai_max": 408,
+    "hinh": {
+     "dài mảnh": 0,
+     "ngắn nhỏ": 0,
+     "gọn / vừa": 0,
+     "to dày": 1
+    },
+    "good": 0,
+    "tu_do": 1
+   }
+  ],
+  "id_dau": "A8-001",
+  "id_cuoi": "A8-006",
+  "trang": [
+   "A8_01.png"
+  ]
+ }
+]

@@ -1,0 +1,1223 @@
+{
+ "n_box": 438,
+ "n_ten": 38,
+ "n_tu_do": 198,
+ "bang": [
+  {
+   "ten": "long scratch",
+   "so": 128,
+   "pt": 29.2,
+   "cong_don": 29.2,
+   "rong": {
+    "< 20 px": 60,
+    "20–40 px": 39,
+    "> 40 px": 29
+   },
+   "dai": {
+    "< 60 px": 13,
+    "60–200 px": 84,
+    "> 200 px": 31
+   },
+   "rong_tv": 21,
+   "dai_tv": 128,
+   "tu_do": 1,
+   "good": 95,
+   "hydro": "long scratch",
+   "khop": "khớp tên",
+   "luat": "Andy"
+  },
+  {
+   "ten": "scraping",
+   "so": 60,
+   "pt": 13.7,
+   "cong_don": 42.9,
+   "rong": {
+    "< 20 px": 19,
+    "20–40 px": 22,
+    "> 40 px": 19
+   },
+   "dai": {
+    "< 60 px": 15,
+    "60–200 px": 29,
+    "> 200 px": 16
+   },
+   "rong_tv": 29,
+   "dai_tv": 97,
+   "tu_do": 0,
+   "good": 43,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "surface abrasion",
+   "so": 55,
+   "pt": 12.6,
+   "cong_don": 55.5,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 14,
+    "> 40 px": 40
+   },
+   "dai": {
+    "< 60 px": 2,
+    "60–200 px": 11,
+    "> 200 px": 42
+   },
+   "rong_tv": 98,
+   "dai_tv": 359,
+   "tu_do": 55,
+   "good": 12,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "surface gouge",
+   "so": 38,
+   "pt": 8.7,
+   "cong_don": 64.2,
+   "rong": {
+    "< 20 px": 8,
+    "20–40 px": 21,
+    "> 40 px": 9
+   },
+   "dai": {
+    "< 60 px": 13,
+    "60–200 px": 18,
+    "> 200 px": 7
+   },
+   "rong_tv": 27,
+   "dai_tv": 86,
+   "tu_do": 38,
+   "good": 11,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "surface scratch",
+   "so": 19,
+   "pt": 4.3,
+   "cong_don": 68.5,
+   "rong": {
+    "< 20 px": 14,
+    "20–40 px": 4,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 8,
+    "> 200 px": 11
+   },
+   "rong_tv": 18,
+   "dai_tv": 226,
+   "tu_do": 19,
+   "good": 2,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "surface gouging",
+   "so": 16,
+   "pt": 3.7,
+   "cong_don": 72.1,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 5,
+    "> 40 px": 11
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 8,
+    "> 200 px": 8
+   },
+   "rong_tv": 44,
+   "dai_tv": 210,
+   "tu_do": 16,
+   "good": 10,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "gouge",
+   "so": 16,
+   "pt": 3.7,
+   "cong_don": 75.8,
+   "rong": {
+    "< 20 px": 16,
+    "20–40 px": 0,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 16,
+    "60–200 px": 0,
+    "> 200 px": 0
+   },
+   "rong_tv": 15,
+   "dai_tv": 29,
+   "tu_do": 11,
+   "good": 16,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "scratch",
+   "so": 15,
+   "pt": 3.4,
+   "cong_don": 79.2,
+   "rong": {
+    "< 20 px": 12,
+    "20–40 px": 2,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 10,
+    "60–200 px": 5,
+    "> 200 px": 0
+   },
+   "rong_tv": 14,
+   "dai_tv": 46,
+   "tu_do": 2,
+   "good": 10,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "strand abrasion",
+   "so": 11,
+   "pt": 2.5,
+   "cong_don": 81.7,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 3,
+    "> 40 px": 7
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 5,
+    "> 200 px": 6
+   },
+   "rong_tv": 86,
+   "dai_tv": 213,
+   "tu_do": 11,
+   "good": 5,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "strand damage",
+   "so": 11,
+   "pt": 2.5,
+   "cong_don": 84.2,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 4,
+    "> 40 px": 6
+   },
+   "dai": {
+    "< 60 px": 4,
+    "60–200 px": 3,
+    "> 200 px": 4
+   },
+   "rong_tv": 40,
+   "dai_tv": 130,
+   "tu_do": 11,
+   "good": 6,
+   "hydro": "broken strand ?",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "strand gouge",
+   "so": 9,
+   "pt": 2.1,
+   "cong_don": 86.3,
+   "rong": {
+    "< 20 px": 5,
+    "20–40 px": 2,
+    "> 40 px": 2
+   },
+   "dai": {
+    "< 60 px": 5,
+    "60–200 px": 3,
+    "> 200 px": 1
+   },
+   "rong_tv": 19,
+   "dai_tv": 45,
+   "tu_do": 6,
+   "good": 8,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "strand gouging",
+   "so": 6,
+   "pt": 1.4,
+   "cong_don": 87.7,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 2,
+    "> 40 px": 4
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 3,
+    "> 200 px": 3
+   },
+   "rong_tv": 45,
+   "dai_tv": 226,
+   "tu_do": 6,
+   "good": 6,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "scraped strand",
+   "so": 6,
+   "pt": 1.4,
+   "cong_don": 89.0,
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 2,
+    "> 40 px": 2
+   },
+   "dai": {
+    "< 60 px": 3,
+    "60–200 px": 2,
+    "> 200 px": 1
+   },
+   "rong_tv": 30,
+   "dai_tv": 90,
+   "tu_do": 1,
+   "good": 4,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "scrape",
+   "so": 5,
+   "pt": 1.1,
+   "cong_don": 90.2,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 3,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 1,
+    "60–200 px": 4,
+    "> 200 px": 0
+   },
+   "rong_tv": 27,
+   "dai_tv": 84,
+   "tu_do": 0,
+   "good": 3,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "longitudinal scratch",
+   "so": 4,
+   "pt": 0.9,
+   "cong_don": 91.1,
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 0,
+    "> 40 px": 2
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 3
+   },
+   "rong_tv": 52,
+   "dai_tv": 289,
+   "tu_do": 4,
+   "good": 1,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "corrosion",
+   "so": 4,
+   "pt": 0.9,
+   "cong_don": 92.0,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 4
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 4
+   },
+   "rong_tv": 97,
+   "dai_tv": 480,
+   "tu_do": 4,
+   "good": 4,
+   "hydro": "ngoài 7 lớp (deposit ?)",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "strand dent",
+   "so": 4,
+   "pt": 0.9,
+   "cong_don": 92.9,
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 2,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 3,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 19,
+   "dai_tv": 44,
+   "tu_do": 0,
+   "good": 3,
+   "hydro": "crushed",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "deep scratch",
+   "so": 3,
+   "pt": 0.7,
+   "cong_don": 93.6,
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 1,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 1,
+    "60–200 px": 2,
+    "> 200 px": 0
+   },
+   "rong_tv": 13,
+   "dai_tv": 79,
+   "tu_do": 2,
+   "good": 3,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "oxidation",
+   "so": 3,
+   "pt": 0.7,
+   "cong_don": 94.3,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 3
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 3
+   },
+   "rong_tv": 80,
+   "dai_tv": 341,
+   "tu_do": 0,
+   "good": 1,
+   "hydro": "ngoài 7 lớp (deposit ?)",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "long scrape",
+   "so": 3,
+   "pt": 0.7,
+   "cong_don": 95.0,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 2,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 2
+   },
+   "rong_tv": 28,
+   "dai_tv": 201,
+   "tu_do": 0,
+   "good": 2,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "surface damage",
+   "so": 2,
+   "pt": 0.5,
+   "cong_don": 95.4,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 2
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 1
+   },
+   "rong_tv": 179,
+   "dai_tv": 240,
+   "tu_do": 2,
+   "good": 0,
+   "hydro": "không rõ",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "peeling coating",
+   "so": 2,
+   "pt": 0.5,
+   "cong_don": 95.9,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 2,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 2,
+    "> 200 px": 0
+   },
+   "rong_tv": 32,
+   "dai_tv": 112,
+   "tu_do": 0,
+   "good": 0,
+   "hydro": "ngoài 7 lớp",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "strand scraping",
+   "so": 2,
+   "pt": 0.5,
+   "cong_don": 96.3,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 1,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 1,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 32,
+   "dai_tv": 64,
+   "tu_do": 0,
+   "good": 0,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "surface scraping",
+   "so": 2,
+   "pt": 0.5,
+   "cong_don": 96.8,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 2,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 2,
+    "> 200 px": 0
+   },
+   "rong_tv": 32,
+   "dai_tv": 144,
+   "tu_do": 0,
+   "good": 2,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "foreign material",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 97.0,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 292,
+   "dai_tv": 405,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "deposit",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "abrasion",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 97.3,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 56,
+   "dai_tv": 117,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "tape wrapping",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 97.5,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 292,
+   "dai_tv": 408,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "ngoài 7 lớp (vật lạ)",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "surface scoring",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 97.7,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 1,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 25,
+   "dai_tv": 89,
+   "tu_do": 1,
+   "good": 1,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "cracked strand",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 97.9,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 0,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 20,
+   "dai_tv": 194,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "broken strand",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "surface pitting",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 98.2,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 248,
+   "dai_tv": 877,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "ngoài 7 lớp",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "broken strand",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 98.4,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 50,
+   "dai_tv": 131,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "broken strand",
+   "khop": "khớp tên",
+   "luat": "Claude"
+  },
+  {
+   "ten": "surface nick",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 98.6,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 0,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 1,
+    "60–200 px": 0,
+    "> 200 px": 0
+   },
+   "rong_tv": 13,
+   "dai_tv": 27,
+   "tu_do": 1,
+   "good": 0,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  },
+  {
+   "ten": "longitudinal abrasion",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 98.9,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 1,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 39,
+   "dai_tv": 1080,
+   "tu_do": 1,
+   "good": 1,
+   "hydro": "long scratch",
+   "khop": "theo Andy",
+   "luat": "Andy"
+  },
+  {
+   "ten": "crushed strand",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 99.1,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 105,
+   "dai_tv": 264,
+   "tu_do": 0,
+   "good": 0,
+   "hydro": "crushed",
+   "khop": "khớp tên",
+   "luat": "Andy"
+  },
+  {
+   "ten": "black stain",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 99.3,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 80,
+   "dai_tv": 131,
+   "tu_do": 0,
+   "good": 0,
+   "hydro": "deposit ?",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "weathering dirt",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 99.5,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 1,
+    "> 200 px": 0
+   },
+   "rong_tv": 40,
+   "dai_tv": 63,
+   "tu_do": 0,
+   "good": 0,
+   "hydro": "deposit ?",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "separated strand",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 99.8,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 1,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 0,
+    "60–200 px": 0,
+    "> 200 px": 1
+   },
+   "rong_tv": 20,
+   "dai_tv": 269,
+   "tu_do": 0,
+   "good": 1,
+   "hydro": "spaced strand",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude"
+  },
+  {
+   "ten": "strand scrape",
+   "so": 1,
+   "pt": 0.2,
+   "cong_don": 100.0,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 0,
+    "> 40 px": 0
+   },
+   "dai": {
+    "< 60 px": 1,
+    "60–200 px": 0,
+    "> 200 px": 0
+   },
+   "rong_tv": 11,
+   "dai_tv": 36,
+   "tu_do": 0,
+   "good": 1,
+   "hydro": "long scratch",
+   "khop": "Claude đối chiếu",
+   "luat": "Claude thêm"
+  }
+ ],
+ "top80": [
+  "long scratch",
+  "scraping",
+  "surface abrasion",
+  "surface gouge",
+  "surface scratch",
+  "surface gouging",
+  "gouge",
+  "scratch",
+  "strand abrasion"
+ ],
+ "tong_rong": {
+  "< 20 px": 150,
+  "20–40 px": 136,
+  "> 40 px": 152
+ },
+ "tong_dai": {
+  "< 60 px": 89,
+  "60–200 px": 200,
+  "> 200 px": 149
+ },
+ "luoi_rong_dai": {
+  "< 20 px | < 60 px": 70,
+  "< 20 px | 60–200 px": 67,
+  "< 20 px | > 200 px": 13,
+  "20–40 px | < 60 px": 19,
+  "20–40 px | 60–200 px": 92,
+  "20–40 px | > 200 px": 25,
+  "> 40 px | < 60 px": 0,
+  "> 40 px | 60–200 px": 41,
+  "> 40 px | > 200 px": 111
+ },
+ "theo_lop_hydro": [
+  {
+   "lop": "long scratch",
+   "so": 403,
+   "pt": 92.0,
+   "rong": {
+    "< 20 px": 146,
+    "20–40 px": 127,
+    "> 40 px": 130
+   },
+   "ten": [
+    [
+     "long scratch",
+     128
+    ],
+    [
+     "scraping",
+     60
+    ],
+    [
+     "surface abrasion",
+     55
+    ],
+    [
+     "surface gouge",
+     38
+    ],
+    [
+     "surface scratch",
+     19
+    ],
+    [
+     "surface gouging",
+     16
+    ],
+    [
+     "gouge",
+     16
+    ],
+    [
+     "scratch",
+     15
+    ],
+    [
+     "strand abrasion",
+     11
+    ],
+    [
+     "strand gouge",
+     9
+    ],
+    [
+     "strand gouging",
+     6
+    ],
+    [
+     "scraped strand",
+     6
+    ],
+    [
+     "scrape",
+     5
+    ],
+    [
+     "longitudinal scratch",
+     4
+    ],
+    [
+     "deep scratch",
+     3
+    ],
+    [
+     "long scrape",
+     3
+    ],
+    [
+     "strand scraping",
+     2
+    ],
+    [
+     "surface scraping",
+     2
+    ],
+    [
+     "abrasion",
+     1
+    ],
+    [
+     "surface scoring",
+     1
+    ],
+    [
+     "surface nick",
+     1
+    ],
+    [
+     "longitudinal abrasion",
+     1
+    ],
+    [
+     "strand scrape",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "broken strand ?",
+   "so": 11,
+   "pt": 2.5,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 4,
+    "> 40 px": 6
+   },
+   "ten": [
+    [
+     "strand damage",
+     11
+    ]
+   ]
+  },
+  {
+   "lop": "ngoài 7 lớp (deposit ?)",
+   "so": 7,
+   "pt": 1.6,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 7
+   },
+   "ten": [
+    [
+     "corrosion",
+     4
+    ],
+    [
+     "oxidation",
+     3
+    ]
+   ]
+  },
+  {
+   "lop": "crushed",
+   "so": 5,
+   "pt": 1.1,
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 2,
+    "> 40 px": 1
+   },
+   "ten": [
+    [
+     "strand dent",
+     4
+    ],
+    [
+     "crushed strand",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "ngoài 7 lớp",
+   "so": 3,
+   "pt": 0.7,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 2,
+    "> 40 px": 1
+   },
+   "ten": [
+    [
+     "peeling coating",
+     2
+    ],
+    [
+     "surface pitting",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "broken strand",
+   "so": 2,
+   "pt": 0.5,
+   "rong": {
+    "< 20 px": 1,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "ten": [
+    [
+     "cracked strand",
+     1
+    ],
+    [
+     "broken strand",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "không rõ",
+   "so": 2,
+   "pt": 0.5,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 2
+   },
+   "ten": [
+    [
+     "surface damage",
+     2
+    ]
+   ]
+  },
+  {
+   "lop": "deposit ?",
+   "so": 2,
+   "pt": 0.5,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 2
+   },
+   "ten": [
+    [
+     "black stain",
+     1
+    ],
+    [
+     "weathering dirt",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "deposit",
+   "so": 1,
+   "pt": 0.2,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "ten": [
+    [
+     "foreign material",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "ngoài 7 lớp (vật lạ)",
+   "so": 1,
+   "pt": 0.2,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 1
+   },
+   "ten": [
+    [
+     "tape wrapping",
+     1
+    ]
+   ]
+  },
+  {
+   "lop": "spaced strand",
+   "so": 1,
+   "pt": 0.2,
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 1,
+    "> 40 px": 0
+   },
+   "ten": [
+    [
+     "separated strand",
+     1
+    ]
+   ]
+  }
+ ],
+ "khop_hydro": {
+  "khớp tên": {
+   "so": 130,
+   "pt": 29.7,
+   "tu_do": 2,
+   "goi_y": 128
+  },
+  "theo Andy": {
+   "so": 198,
+   "pt": 45.2,
+   "tu_do": 172,
+   "goi_y": 26
+  },
+  "Claude đối chiếu": {
+   "so": 110,
+   "pt": 25.1,
+   "tu_do": 24,
+   "goi_y": 86
+  }
+ },
+ "lop_hydro_khong_co": [
+  "bent strand",
+  "welded strand"
+ ]
+}

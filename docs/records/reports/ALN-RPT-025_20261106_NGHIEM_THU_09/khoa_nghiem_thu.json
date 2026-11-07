@@ -1,0 +1,19 @@
+{
+ "loai": "ALN-030 khoá nghiệm thu `_09` — QĐ 156 · FID-002 v0.6 §3.4",
+ "cau_hinh": "configs\\stage1_nhap.yaml",
+ "cau_hinh_sha": "5a82742168e8bbc39e5fff54dc2e6c0db362e4a223060526d0383d4e30d9ef02",
+ "rf_checkpoint": "runs\\ALN-EXP-027\\models\\p23_hydro1_s0\\last.ckpt",
+ "rf_checkpoint_sha": "bac8e5ecdc347c9936200d6a18119154bdae3cfabc169203cf9a51226d34c362",
+ "gpt_prompt": "v23",
+ "gpt_prompt_sha": "cd98bbdb6405ff6661aec30987ec583a9dc33423a8f26ea0289d578292b80c87",
+ "cham_diem_sha": "377a930d1f32b34adf8a3ebac7f9ab37db3bdddd73a55a0d81fe76042fda17a2",
+ "chon_09_sha": "8ade79f9778216a7604be7e3edc2c1c668701bcad9f429a570e9e020dad36af6",
+ "danh_sach_sha": "38aa47602b5455825908c9f90f8cd8cb748d357bad3d0cded88cfe5fd2ca8988",
+ "code": {
+  "scripts/stage1_lo.py": "fc13f264ff27d9fe9e10868172b4d6d284ccec957f917aa7fc45b39410e1e016",
+  "scripts/nghiem_thu_09.py": "f828e2fb3b5aec0e6988390399d7e62843c29cc3ecc94aa938486714cc619ff2",
+  "src/autoline/split/linevue.py": "547279c2d6b7f241b85c88e81bf37f300e0592b0f6b757178e5fec894400176d",
+  "src/autoline/stage1.py": "4ccd1bfa671f113c8ce6f436bb6719f343add3ab69818f1df9ff8ed6b82cf897",
+  "src/autoline/tim_vung.py": "17fe3e57eb86d35e3db55c0a107535a61e4e59e404e951029f2e33a7bdf3fcf6"
+ }
+}

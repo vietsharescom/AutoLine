@@ -1,0 +1,266 @@
+[
+ {
+  "cum": 0,
+  "n": 169,
+  "thanh_phan": [
+   [
+    "nguoi:hy:welded strand",
+    39
+   ],
+   [
+    "nguoi:hy:broken strand",
+    27
+   ],
+   [
+    "nguoi:hy:deposit",
+    26
+   ],
+   [
+    "nguoi:hy:crushed",
+    24
+   ]
+  ]
+ },
+ {
+  "cum": 1,
+  "n": 141,
+  "thanh_phan": [
+   [
+    "nguoi:hy:bent strand",
+    57
+   ],
+   [
+    "nguoi:hy:spaced strand",
+    30
+   ],
+   [
+    "nguoi:hy:broken strand",
+    26
+   ],
+   [
+    "nguoi:hy:long scratch",
+    9
+   ]
+  ]
+ },
+ {
+  "cum": 2,
+  "n": 129,
+  "thanh_phan": [
+   [
+    "nguoi:hy:welded strand",
+    56
+   ],
+   [
+    "nguoi:hy:crushed",
+    35
+   ],
+   [
+    "gpt:hy:hư sợi",
+    13
+   ],
+   [
+    "nguoi:hy:broken strand",
+    7
+   ]
+  ]
+ },
+ {
+  "cum": 3,
+  "n": 143,
+  "thanh_phan": [
+   [
+    "gpt:li:scratch",
+    40
+   ],
+   [
+    "nguoi:li:long scratch",
+    28
+   ],
+   [
+    "gpt:li:scrape",
+    23
+   ],
+   [
+    "gpt:li:gouge",
+    22
+   ]
+  ]
+ },
+ {
+  "cum": 4,
+  "n": 127,
+  "thanh_phan": [
+   [
+    "nguoi:hy:deposit",
+    35
+   ],
+   [
+    "nguoi:hy:crushed",
+    21
+   ],
+   [
+    "nguoi:hy:broken strand",
+    17
+   ],
+   [
+    "gpt:hy:hư sợi",
+    15
+   ]
+  ]
+ },
+ {
+  "cum": 5,
+  "n": 147,
+  "thanh_phan": [
+   [
+    "gpt:li:scratch",
+    50
+   ],
+   [
+    "nguoi:li:long scratch",
+    35
+   ],
+   [
+    "gpt:li:abrasion",
+    18
+   ],
+   [
+    "gpt:li:gouge",
+    18
+   ]
+  ]
+ },
+ {
+  "cum": 6,
+  "n": 251,
+  "thanh_phan": [
+   [
+    "nguoi:hy:long scratch",
+    99
+   ],
+   [
+    "nguoi:hy:spaced strand",
+    31
+   ],
+   [
+    "nguoi:hy:broken strand",
+    28
+   ],
+   [
+    "gpt:hy:abrasion",
+    20
+   ]
+  ]
+ },
+ {
+  "cum": 7,
+  "n": 205,
+  "thanh_phan": [
+   [
+    "nguoi:hy:spaced strand",
+    73
+   ],
+   [
+    "nguoi:hy:bent strand",
+    31
+   ],
+   [
+    "nguoi:hy:deposit",
+    29
+   ],
+   [
+    "nguoi:hy:long scratch",
+    22
+   ]
+  ]
+ },
+ {
+  "cum": 8,
+  "n": 87,
+  "thanh_phan": [
+   [
+    "gpt:li:abrasion",
+    33
+   ],
+   [
+    "nguoi:li:long scratch",
+    27
+   ],
+   [
+    "gpt:li:ăn mòn / bẩn / vật lạ",
+    7
+   ],
+   [
+    "gpt:li:scratch",
+    5
+   ]
+  ]
+ },
+ {
+  "cum": 9,
+  "n": 200,
+  "thanh_phan": [
+   [
+    "gpt:li:scratch",
+    70
+   ],
+   [
+    "nguoi:li:long scratch",
+    44
+   ],
+   [
+    "gpt:li:scrape",
+    36
+   ],
+   [
+    "gpt:li:gouge",
+    23
+   ]
+  ]
+ },
+ {
+  "cum": 10,
+  "n": 174,
+  "thanh_phan": [
+   [
+    "nguoi:hy:welded strand",
+    45
+   ],
+   [
+    "nguoi:hy:crushed",
+    29
+   ],
+   [
+    "nguoi:hy:deposit",
+    27
+   ],
+   [
+    "gpt:hy:hư sợi",
+    24
+   ]
+  ]
+ },
+ {
+  "cum": 11,
+  "n": 118,
+  "thanh_phan": [
+   [
+    "gpt:hy:hư sợi",
+    24
+   ],
+   [
+    "nguoi:hy:crushed",
+    24
+   ],
+   [
+    "nguoi:hy:broken strand",
+    20
+   ],
+   [
+    "nguoi:hy:deposit",
+    15
+   ]
+  ]
+ }
+]

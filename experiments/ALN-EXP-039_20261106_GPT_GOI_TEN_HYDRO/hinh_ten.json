@@ -1,0 +1,4291 @@
+{
+ "hy_box": 264,
+ "lv_box": 438,
+ "trang_hydro": {
+  "scratch (xước)": [
+   "H_A1_01.png"
+  ],
+  "abrasion (mài mòn)": [
+   "H_A2_01.png",
+   "H_A2_02.png"
+  ],
+  "gouge (khoét / rãnh)": [
+   "H_A3_01.png"
+  ],
+  "scrape (cạo)": [],
+  "dent / crush (dập / lõm)": [
+   "H_A5_01.png"
+  ],
+  "hư sợi (đứt / nứt / tách / sứt)": [
+   "H_A6_01.png",
+   "H_A6_02.png",
+   "H_A6_03.png"
+  ],
+  "ăn mòn / bẩn / vật lạ": [
+   "H_A7_01.png"
+  ],
+  "khác": [
+   "H_A8_01.png"
+  ]
+ },
+ "so_sanh": {
+  "scratch (xước)": {
+   "lv": "169 box · rộng TV 19 px · dài TV 128 px · hình nhiều nhất: dài mảnh 64 %",
+   "hy": "2 box · rộng TV 173 px · dài TV 443 px · hình nhiều nhất: to dày 50 %"
+  },
+  "abrasion (mài mòn)": {
+   "lv": "68 box · rộng TV 84 px · dài TV 357 px · hình nhiều nhất: to dày 56 %",
+   "hy": "52 box · rộng TV 121 px · dài TV 439 px · hình nhiều nhất: to dày 98 %"
+  },
+  "gouge (khoét / rãnh)": {
+   "lv": "85 box · rộng TV 28 px · dài TV 90 px · hình nhiều nhất: ngắn nhỏ 40 %",
+   "hy": "42 box · rộng TV 43 px · dài TV 147 px · hình nhiều nhất: to dày 38 %"
+  },
+  "scrape (cạo)": {
+   "lv": "79 box · rộng TV 28 px · dài TV 91 px · hình nhiều nhất: gọn / vừa 39 %",
+   "hy": "0 box"
+  },
+  "dent / crush (dập / lõm)": {
+   "lv": "5 box · rộng TV 25 px · dài TV 48 px · hình nhiều nhất: ngắn nhỏ 60 %",
+   "hy": "1 box · rộng TV 54 px · dài TV 105 px · hình nhiều nhất: gọn / vừa 100 %"
+  },
+  "hư sợi (đứt / nứt / tách / sứt)": {
+   "lv": "15 box · rộng TV 38 px · dài TV 131 px · hình nhiều nhất: gọn / vừa 33 %",
+   "hy": "122 box · rộng TV 74 px · dài TV 156 px · hình nhiều nhất: to dày 60 %"
+  },
+  "ăn mòn / bẩn / vật lạ": {
+   "lv": "11 box · rộng TV 96 px · dài TV 445 px · hình nhiều nhất: to dày 91 %",
+   "hy": "7 box · rộng TV 133 px · dài TV 419 px · hình nhiều nhất: to dày 71 %"
+  },
+  "khác": {
+   "lv": "6 box · rộng TV 58 px · dài TV 150 px · hình nhiều nhất: to dày 50 %",
+   "hy": "38 box · rộng TV 114 px · dài TV 430 px · hình nhiều nhất: to dày 76 %"
+  }
+ },
+ "id": [
+  {
+   "id": "HA1-001",
+   "ten": "deep scratch",
+   "nhom": "scratch (xước)",
+   "khung": "C01_B01_frame_000405",
+   "bbox": [
+    948.5,
+    393.1,
+    720.0,
+    312.1
+   ],
+   "rong": 312.12,
+   "dai": 720.0,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA1-002",
+   "ten": "surface scratch",
+   "nhom": "scratch (xước)",
+   "khung": "C02_A02_frame_000060",
+   "bbox": [
+    1038.7,
+    449.3,
+    165.1,
+    34.6
+   ],
+   "rong": 34.56,
+   "dai": 165.12,
+   "hinh": "dài mảnh",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-001",
+   "ten": "abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000336",
+   "bbox": [
+    1257.6,
+    574.6,
+    167.0,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 167.04,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-002",
+   "ten": "abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000336",
+   "bbox": [
+    631.7,
+    567.0,
+    368.6,
+    108.0
+   ],
+   "rong": 108.0,
+   "dai": 368.64,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-003",
+   "ten": "abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000336",
+   "bbox": [
+    0.0,
+    477.4,
+    259.2,
+    186.8
+   ],
+   "rong": 186.84,
+   "dai": 259.2,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-004",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000377",
+   "bbox": [
+    1248.0,
+    521.6,
+    170.9,
+    45.4
+   ],
+   "rong": 45.36,
+   "dai": 170.88,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA2-005",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B01_frame_000033",
+   "bbox": [
+    1009.9,
+    406.1,
+    372.5,
+    64.8
+   ],
+   "rong": 64.80000000000001,
+   "dai": 372.47999999999996,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-006",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000302",
+   "bbox": [
+    289.9,
+    502.2,
+    151.7,
+    65.9
+   ],
+   "rong": 65.88000000000001,
+   "dai": 151.68,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-007",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B02_frame_000405",
+   "bbox": [
+    1351.7,
+    452.5,
+    432.0,
+    65.9
+   ],
+   "rong": 65.88000000000001,
+   "dai": 432.0,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA2-008",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B01_frame_000183",
+   "bbox": [
+    55.7,
+    519.5,
+    320.6,
+    75.6
+   ],
+   "rong": 75.60000000000001,
+   "dai": 320.64,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-009",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000310",
+   "bbox": [
+    1605.1,
+    496.8,
+    145.9,
+    78.8
+   ],
+   "rong": 78.84,
+   "dai": 145.92,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-010",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B01_frame_000324",
+   "bbox": [
+    69.1,
+    487.1,
+    1645.4,
+    87.5
+   ],
+   "rong": 87.48,
+   "dai": 1645.4399999999998,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-011",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000021",
+   "bbox": [
+    0.0,
+    584.3,
+    161.3,
+    92.9
+   ],
+   "rong": 92.88000000000001,
+   "dai": 161.28,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA2-012",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000439",
+   "bbox": [
+    1282.6,
+    407.2,
+    345.6,
+    95.0
+   ],
+   "rong": 95.04,
+   "dai": 345.59999999999997,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA2-013",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000037",
+   "bbox": [
+    132.5,
+    493.6,
+    182.4,
+    97.2
+   ],
+   "rong": 97.2,
+   "dai": 182.4,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA2-014",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000014",
+   "bbox": [
+    858.2,
+    548.6,
+    169.0,
+    101.5
+   ],
+   "rong": 101.52000000000001,
+   "dai": 168.95999999999998,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA2-015",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B03_frame_000114",
+   "bbox": [
+    773.8,
+    437.4,
+    132.5,
+    114.5
+   ],
+   "rong": 114.48,
+   "dai": 132.48,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA2-016",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000124",
+   "bbox": [
+    950.4,
+    449.3,
+    539.5,
+    124.2
+   ],
+   "rong": 124.2,
+   "dai": 539.52,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA2-017",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B01_frame_000183",
+   "bbox": [
+    1328.6,
+    469.8,
+    510.7,
+    149.0
+   ],
+   "rong": 149.04000000000002,
+   "dai": 510.71999999999997,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-018",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000369",
+   "bbox": [
+    443.5,
+    385.6,
+    800.6,
+    169.6
+   ],
+   "rong": 169.56,
+   "dai": 800.64,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA2-019",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_A03_frame_000566",
+   "bbox": [
+    1094.4,
+    428.8,
+    750.7,
+    198.7
+   ],
+   "rong": 198.72000000000003,
+   "dai": 750.72,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-020",
+   "ten": "strand abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000249",
+   "bbox": [
+    63.4,
+    315.4,
+    1378.6,
+    244.1
+   ],
+   "rong": 244.08,
+   "dai": 1378.56,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-021",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B02_frame_000326",
+   "bbox": [
+    0.0,
+    531.4,
+    1920.0,
+    60.5
+   ],
+   "rong": 60.480000000000004,
+   "dai": 1920.0,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-022",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B02_frame_000077",
+   "bbox": [
+    368.6,
+    405.0,
+    378.2,
+    61.6
+   ],
+   "rong": 61.56,
+   "dai": 378.24,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-023",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B03_frame_000297",
+   "bbox": [
+    1662.7,
+    500.0,
+    220.8,
+    67.0
+   ],
+   "rong": 66.96000000000001,
+   "dai": 220.79999999999998,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-024",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000333",
+   "bbox": [
+    1695.4,
+    560.5,
+    153.6,
+    69.1
+   ],
+   "rong": 69.12,
+   "dai": 153.6,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-025",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B01_frame_000381",
+   "bbox": [
+    115.2,
+    569.2,
+    355.2,
+    76.7
+   ],
+   "rong": 76.68,
+   "dai": 355.2,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-026",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000070",
+   "bbox": [
+    263.0,
+    369.4,
+    812.2,
+    77.8
+   ],
+   "rong": 77.76,
+   "dai": 812.16,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-027",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B02_frame_000167",
+   "bbox": [
+    1034.9,
+    378.0,
+    263.0,
+    81.0
+   ],
+   "rong": 81.0,
+   "dai": 263.03999999999996,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-028",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B02_frame_000365",
+   "bbox": [
+    38.4,
+    509.8,
+    1303.7,
+    87.5
+   ],
+   "rong": 87.48,
+   "dai": 1303.68,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-029",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_A03_frame_000413",
+   "bbox": [
+    564.5,
+    382.3,
+    430.1,
+    88.6
+   ],
+   "rong": 88.56,
+   "dai": 430.08,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-030",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000066",
+   "bbox": [
+    1073.3,
+    349.9,
+    844.8,
+    102.6
+   ],
+   "rong": 102.60000000000001,
+   "dai": 844.8,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-031",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000333",
+   "bbox": [
+    1086.7,
+    547.6,
+    364.8,
+    106.9
+   ],
+   "rong": 106.92,
+   "dai": 364.8,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-032",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B03_frame_000324",
+   "bbox": [
+    1125.1,
+    439.6,
+    793.0,
+    117.7
+   ],
+   "rong": 117.72000000000001,
+   "dai": 792.9599999999999,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-033",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B03_frame_000297",
+   "bbox": [
+    0.0,
+    500.0,
+    823.7,
+    138.2
+   ],
+   "rong": 138.24,
+   "dai": 823.68,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-034",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_A03_frame_000212",
+   "bbox": [
+    700.8,
+    486.0,
+    593.3,
+    153.4
+   ],
+   "rong": 153.36,
+   "dai": 593.28,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA2-035",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B03_frame_000324",
+   "bbox": [
+    0.0,
+    476.3,
+    1054.1,
+    170.6
+   ],
+   "rong": 170.64000000000001,
+   "dai": 1054.08,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-036",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A01_frame_000375",
+   "bbox": [
+    1547.5,
+    445.0,
+    366.7,
+    186.8
+   ],
+   "rong": 186.84,
+   "dai": 366.71999999999997,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-037",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A03_frame_000333",
+   "bbox": [
+    336.0,
+    454.7,
+    372.5,
+    189.0
+   ],
+   "rong": 189.0,
+   "dai": 372.47999999999996,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-038",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A01_frame_000375",
+   "bbox": [
+    806.4,
+    382.3,
+    372.5,
+    191.2
+   ],
+   "rong": 191.16000000000003,
+   "dai": 372.47999999999996,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-039",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000512",
+   "bbox": [
+    282.2,
+    394.2,
+    311.0,
+    195.5
+   ],
+   "rong": 195.48000000000002,
+   "dai": 311.03999999999996,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-040",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000350",
+   "bbox": [
+    1724.2,
+    315.4,
+    195.8,
+    263.5
+   ],
+   "rong": 195.84,
+   "dai": 263.52000000000004,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-041",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B02_frame_000440",
+   "bbox": [
+    403.2,
+    414.7,
+    1505.3,
+    209.5
+   ],
+   "rong": 209.52,
+   "dai": 1505.28,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-042",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_A02_frame_000420",
+   "bbox": [
+    691.2,
+    370.4,
+    794.9,
+    223.6
+   ],
+   "rong": 223.56,
+   "dai": 794.88,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-043",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A02_frame_000481",
+   "bbox": [
+    90.2,
+    416.9,
+    445.4,
+    223.6
+   ],
+   "rong": 223.56,
+   "dai": 445.44,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-044",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A02_frame_000481",
+   "bbox": [
+    816.0,
+    402.8,
+    543.4,
+    224.6
+   ],
+   "rong": 224.64000000000001,
+   "dai": 543.36,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-045",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A01_frame_000462",
+   "bbox": [
+    0.0,
+    395.3,
+    1249.9,
+    250.6
+   ],
+   "rong": 250.56,
+   "dai": 1249.9199999999998,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-046",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B01_frame_000228",
+   "bbox": [
+    268.8,
+    410.4,
+    1649.3,
+    266.8
+   ],
+   "rong": 266.76,
+   "dai": 1649.28,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA2-047",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B03_frame_000352",
+   "bbox": [
+    1405.4,
+    318.6,
+    449.3,
+    270.0
+   ],
+   "rong": 270.0,
+   "dai": 449.28,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA2-048",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_B01_frame_000315",
+   "bbox": [
+    140.2,
+    432.0,
+    1130.9,
+    270.0
+   ],
+   "rong": 270.0,
+   "dai": 1130.8799999999999,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-049",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A02_frame_000640",
+   "bbox": [
+    0.0,
+    349.9,
+    1920.0,
+    288.4
+   ],
+   "rong": 288.36,
+   "dai": 1920.0,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-050",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C02_B01_frame_000463",
+   "bbox": [
+    547.2,
+    349.9,
+    787.2,
+    291.6
+   ],
+   "rong": 291.6,
+   "dai": 787.1999999999999,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA2-051",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C03_A02_frame_000637",
+   "bbox": [
+    1.9,
+    348.8,
+    1916.2,
+    292.7
+   ],
+   "rong": 292.68,
+   "dai": 1916.1599999999999,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA2-052",
+   "ten": "surface abrasion",
+   "nhom": "abrasion (mài mòn)",
+   "khung": "C01_B02_frame_000279",
+   "bbox": [
+    301.4,
+    424.4,
+    1616.6,
+    298.1
+   ],
+   "rong": 298.08000000000004,
+   "dai": 1616.6399999999999,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA3-001",
+   "ten": "gouged strand",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000408",
+   "bbox": [
+    1766.4,
+    429.8,
+    151.7,
+    70.2
+   ],
+   "rong": 70.2,
+   "dai": 151.68,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-002",
+   "ten": "gouged strand",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000408",
+   "bbox": [
+    182.4,
+    473.0,
+    633.6,
+    73.4
+   ],
+   "rong": 73.44,
+   "dai": 633.6,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-003",
+   "ten": "gouged strand",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000207",
+   "bbox": [
+    1184.6,
+    521.6,
+    157.4,
+    88.6
+   ],
+   "rong": 88.56,
+   "dai": 157.44,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-004",
+   "ten": "gouged strand",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000216",
+   "bbox": [
+    478.1,
+    582.1,
+    159.4,
+    103.7
+   ],
+   "rong": 103.68,
+   "dai": 159.35999999999999,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-005",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A01_frame_000057",
+   "bbox": [
+    1493.8,
+    435.2,
+    61.4,
+    23.8
+   ],
+   "rong": 23.76,
+   "dai": 61.44,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-006",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A01_frame_000057",
+   "bbox": [
+    1322.9,
+    438.5,
+    67.2,
+    25.9
+   ],
+   "rong": 25.92,
+   "dai": 67.2,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-007",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000513",
+   "bbox": [
+    892.8,
+    625.3,
+    88.3,
+    37.8
+   ],
+   "rong": 37.800000000000004,
+   "dai": 88.32,
+   "hinh": "gọn / vừa",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA3-008",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000378",
+   "bbox": [
+    514.6,
+    465.5,
+    53.8,
+    37.8
+   ],
+   "rong": 37.800000000000004,
+   "dai": 53.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-009",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C02_B02_frame_000077",
+   "bbox": [
+    741.1,
+    356.4,
+    217.0,
+    38.9
+   ],
+   "rong": 38.88,
+   "dai": 216.95999999999998,
+   "hinh": "dài mảnh",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-010",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A03_frame_000409",
+   "bbox": [
+    207.4,
+    479.5,
+    142.1,
+    44.3
+   ],
+   "rong": 44.28,
+   "dai": 142.07999999999998,
+   "hinh": "gọn / vừa",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-011",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000279",
+   "bbox": [
+    1683.8,
+    516.2,
+    69.1,
+    48.6
+   ],
+   "rong": 48.6,
+   "dai": 69.12,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-012",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000438",
+   "bbox": [
+    1090.6,
+    520.6,
+    97.9,
+    62.6
+   ],
+   "rong": 62.64,
+   "dai": 97.92,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA3-013",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A03_frame_000413",
+   "bbox": [
+    1635.8,
+    488.2,
+    147.8,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 147.84,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA3-014",
+   "ten": "strand gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C02_B02_frame_000167",
+   "bbox": [
+    1551.4,
+    448.2,
+    145.9,
+    78.8
+   ],
+   "rong": 78.84,
+   "dai": 145.92,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-015",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000291",
+   "bbox": [
+    1409.3,
+    293.8,
+    69.1,
+    20.5
+   ],
+   "rong": 20.520000000000003,
+   "dai": 69.12,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-016",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    1132.8,
+    553.0,
+    53.8,
+    24.8
+   ],
+   "rong": 24.840000000000003,
+   "dai": 53.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA3-017",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    1384.3,
+    448.2,
+    38.4,
+    25.9
+   ],
+   "rong": 25.92,
+   "dai": 38.4,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-018",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000291",
+   "bbox": [
+    299.5,
+    316.4,
+    209.3,
+    35.6
+   ],
+   "rong": 35.64,
+   "dai": 209.28,
+   "hinh": "dài mảnh",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-019",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    631.7,
+    461.2,
+    159.4,
+    38.9
+   ],
+   "rong": 38.88,
+   "dai": 159.35999999999999,
+   "hinh": "dài mảnh",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-020",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B03_frame_000397",
+   "bbox": [
+    816.0,
+    337.0,
+    193.9,
+    42.1
+   ],
+   "rong": 42.120000000000005,
+   "dai": 193.92,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-021",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000291",
+   "bbox": [
+    1036.8,
+    295.9,
+    130.6,
+    42.1
+   ],
+   "rong": 42.120000000000005,
+   "dai": 130.56,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-022",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000030",
+   "bbox": [
+    1284.5,
+    395.3,
+    347.5,
+    62.6
+   ],
+   "rong": 62.64,
+   "dai": 347.52,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-023",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C02_B02_frame_000176",
+   "bbox": [
+    412.8,
+    475.2,
+    128.6,
+    78.8
+   ],
+   "rong": 78.84,
+   "dai": 128.64,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-024",
+   "ten": "strand gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000039",
+   "bbox": [
+    1388.2,
+    473.0,
+    172.8,
+    121.0
+   ],
+   "rong": 120.96000000000001,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA3-025",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000438",
+   "bbox": [
+    163.2,
+    540.0,
+    51.8,
+    20.5
+   ],
+   "rong": 20.520000000000003,
+   "dai": 51.839999999999996,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-026",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_A02_frame_000181",
+   "bbox": [
+    1251.8,
+    398.5,
+    73.0,
+    21.6
+   ],
+   "rong": 21.6,
+   "dai": 72.96,
+   "hinh": "gọn / vừa",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-027",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B02_frame_000507",
+   "bbox": [
+    1102.1,
+    538.9,
+    55.7,
+    23.8
+   ],
+   "rong": 23.76,
+   "dai": 55.68,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-028",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B03_frame_000300",
+   "bbox": [
+    1276.8,
+    518.4,
+    55.7,
+    23.8
+   ],
+   "rong": 23.76,
+   "dai": 55.68,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-029",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A03_frame_000382",
+   "bbox": [
+    1353.6,
+    430.9,
+    32.6,
+    28.1
+   ],
+   "rong": 28.080000000000002,
+   "dai": 32.64,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-030",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_A03_frame_000409",
+   "bbox": [
+    1718.4,
+    392.0,
+    63.4,
+    29.2
+   ],
+   "rong": 29.160000000000004,
+   "dai": 63.36,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-031",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000438",
+   "bbox": [
+    67.2,
+    553.0,
+    48.0,
+    29.2
+   ],
+   "rong": 29.160000000000004,
+   "dai": 48.0,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-032",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B02_frame_000507",
+   "bbox": [
+    1273.0,
+    576.7,
+    49.9,
+    30.2
+   ],
+   "rong": 30.240000000000002,
+   "dai": 49.92,
+   "hinh": "ngắn nhỏ",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-033",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000408",
+   "bbox": [
+    1432.3,
+    455.8,
+    192.0,
+    36.7
+   ],
+   "rong": 36.72,
+   "dai": 192.0,
+   "hinh": "dài mảnh",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-034",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000282",
+   "bbox": [
+    1601.3,
+    342.4,
+    155.5,
+    46.4
+   ],
+   "rong": 46.440000000000005,
+   "dai": 155.51999999999998,
+   "hinh": "gọn / vừa",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA3-035",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_A03_frame_000600",
+   "bbox": [
+    1084.8,
+    543.2,
+    151.7,
+    57.2
+   ],
+   "rong": 57.24,
+   "dai": 151.68,
+   "hinh": "gọn / vừa",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA3-036",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000435",
+   "bbox": [
+    1059.8,
+    337.0,
+    88.3,
+    178.2
+   ],
+   "rong": 88.32,
+   "dai": 178.20000000000002,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA3-037",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C02_A03_frame_000167",
+   "bbox": [
+    464.6,
+    612.4,
+    176.6,
+    92.9
+   ],
+   "rong": 92.88000000000001,
+   "dai": 176.64,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA3-038",
+   "ten": "surface gouge",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_A03_frame_000600",
+   "bbox": [
+    624.0,
+    542.2,
+    174.7,
+    92.9
+   ],
+   "rong": 92.88000000000001,
+   "dai": 174.72,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-039",
+   "ten": "surface gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000036",
+   "bbox": [
+    1620.5,
+    439.6,
+    174.7,
+    56.2
+   ],
+   "rong": 56.160000000000004,
+   "dai": 174.72,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-040",
+   "ten": "surface gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C01_B01_frame_000036",
+   "bbox": [
+    708.5,
+    413.6,
+    430.1,
+    68.0
+   ],
+   "rong": 68.04,
+   "dai": 430.08,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA3-041",
+   "ten": "surface gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B01_frame_000513",
+   "bbox": [
+    697.0,
+    555.1,
+    305.3,
+    69.1
+   ],
+   "rong": 69.12,
+   "dai": 305.28,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA3-042",
+   "ten": "surface gouging",
+   "nhom": "gouge (khoét / rãnh)",
+   "khung": "C03_B02_frame_000084",
+   "bbox": [
+    775.7,
+    322.9,
+    979.2,
+    214.9
+   ],
+   "rong": 214.92000000000002,
+   "dai": 979.1999999999999,
+   "hinh": "to dày",
+   "trung": "long scratch"
+  },
+  {
+   "id": "HA5-001",
+   "ten": "strand dent",
+   "nhom": "dent / crush (dập / lõm)",
+   "khung": "C01_B03_frame_000066",
+   "bbox": [
+    410.9,
+    497.9,
+    53.8,
+    104.8
+   ],
+   "rong": 53.76,
+   "dai": 104.76,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-001",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000393",
+   "bbox": [
+    508.8,
+    356.4,
+    38.4,
+    28.1
+   ],
+   "rong": 28.080000000000002,
+   "dai": 38.4,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-002",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000393",
+   "bbox": [
+    378.2,
+    661.0,
+    48.0,
+    29.2
+   ],
+   "rong": 29.160000000000004,
+   "dai": 48.0,
+   "hinh": "ngắn nhỏ",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-003",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000782",
+   "bbox": [
+    230.4,
+    675.0,
+    90.2,
+    30.2
+   ],
+   "rong": 30.240000000000002,
+   "dai": 90.24,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-004",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000054",
+   "bbox": [
+    789.1,
+    626.4,
+    147.8,
+    32.4
+   ],
+   "rong": 32.400000000000006,
+   "dai": 147.84,
+   "hinh": "dài mảnh",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-005",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000397",
+   "bbox": [
+    750.7,
+    284.0,
+    92.2,
+    33.5
+   ],
+   "rong": 33.480000000000004,
+   "dai": 92.16,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-006",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000354",
+   "bbox": [
+    165.1,
+    534.6,
+    34.6,
+    33.5
+   ],
+   "rong": 33.480000000000004,
+   "dai": 34.56,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-007",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000398",
+   "bbox": [
+    522.2,
+    285.1,
+    147.8,
+    34.6
+   ],
+   "rong": 34.56,
+   "dai": 147.84,
+   "hinh": "dài mảnh",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-008",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000374",
+   "bbox": [
+    547.2,
+    294.8,
+    170.9,
+    35.6
+   ],
+   "rong": 35.64,
+   "dai": 170.88,
+   "hinh": "dài mảnh",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-009",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000548",
+   "bbox": [
+    288.0,
+    737.6,
+    380.2,
+    35.6
+   ],
+   "rong": 35.64,
+   "dai": 380.15999999999997,
+   "hinh": "dài mảnh",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-010",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000291",
+   "bbox": [
+    1132.8,
+    435.2,
+    53.8,
+    35.6
+   ],
+   "rong": 35.64,
+   "dai": 53.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-011",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000461",
+   "bbox": [
+    1601.3,
+    535.7,
+    36.5,
+    37.8
+   ],
+   "rong": 36.48,
+   "dai": 37.800000000000004,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-012",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A01_frame_000540",
+   "bbox": [
+    153.6,
+    683.6,
+    96.0,
+    38.9
+   ],
+   "rong": 38.88,
+   "dai": 96.0,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-013",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000039",
+   "bbox": [
+    1797.1,
+    454.7,
+    40.3,
+    54.0
+   ],
+   "rong": 40.32,
+   "dai": 54.0,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-014",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000466",
+   "bbox": [
+    768.0,
+    538.9,
+    55.7,
+    43.2
+   ],
+   "rong": 43.2,
+   "dai": 55.68,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-015",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000678",
+   "bbox": [
+    1155.8,
+    580.0,
+    88.3,
+    46.4
+   ],
+   "rong": 46.440000000000005,
+   "dai": 88.32,
+   "hinh": "gọn / vừa",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-016",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000665",
+   "bbox": [
+    1511.0,
+    558.4,
+    109.4,
+    46.4
+   ],
+   "rong": 46.440000000000005,
+   "dai": 109.44,
+   "hinh": "gọn / vừa",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-017",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000282",
+   "bbox": [
+    1165.4,
+    537.8,
+    78.7,
+    47.5
+   ],
+   "rong": 47.52,
+   "dai": 78.72,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-018",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000812",
+   "bbox": [
+    86.4,
+    374.8,
+    224.6,
+    47.5
+   ],
+   "rong": 47.52,
+   "dai": 224.64,
+   "hinh": "gọn / vừa",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-019",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000436",
+   "bbox": [
+    1259.5,
+    500.0,
+    48.0,
+    63.7
+   ],
+   "rong": 48.0,
+   "dai": 63.720000000000006,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-020",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000075",
+   "bbox": [
+    218.9,
+    594.0,
+    101.8,
+    49.7
+   ],
+   "rong": 49.68000000000001,
+   "dai": 101.75999999999999,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-021",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B01_frame_000553",
+   "bbox": [
+    320.6,
+    529.2,
+    53.8,
+    50.8
+   ],
+   "rong": 50.760000000000005,
+   "dai": 53.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-022",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000066",
+   "bbox": [
+    1528.3,
+    549.7,
+    130.6,
+    51.8
+   ],
+   "rong": 51.84,
+   "dai": 130.56,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-023",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000495",
+   "bbox": [
+    88.3,
+    537.8,
+    71.0,
+    54.0
+   ],
+   "rong": 54.0,
+   "dai": 71.03999999999999,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-024",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000162",
+   "bbox": [
+    1847.0,
+    519.5,
+    73.0,
+    54.0
+   ],
+   "rong": 54.0,
+   "dai": 72.96,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-025",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000518",
+   "bbox": [
+    1566.7,
+    479.5,
+    74.9,
+    55.1
+   ],
+   "rong": 55.080000000000005,
+   "dai": 74.88,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-026",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000380",
+   "bbox": [
+    1355.5,
+    625.3,
+    188.2,
+    59.4
+   ],
+   "rong": 59.400000000000006,
+   "dai": 188.16,
+   "hinh": "gọn / vừa",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-027",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000644",
+   "bbox": [
+    702.7,
+    580.0,
+    395.5,
+    59.4
+   ],
+   "rong": 59.400000000000006,
+   "dai": 395.52,
+   "hinh": "gọn / vừa",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-028",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A02_frame_000679",
+   "bbox": [
+    654.7,
+    464.4,
+    165.1,
+    60.5
+   ],
+   "rong": 60.480000000000004,
+   "dai": 165.12,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-029",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000815",
+   "bbox": [
+    1006.1,
+    337.0,
+    76.8,
+    62.6
+   ],
+   "rong": 62.64,
+   "dai": 76.8,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-030",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000398",
+   "bbox": [
+    422.4,
+    497.9,
+    147.8,
+    63.7
+   ],
+   "rong": 63.720000000000006,
+   "dai": 147.84,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-031",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A01_frame_000498",
+   "bbox": [
+    1036.8,
+    567.0,
+    176.6,
+    67.0
+   ],
+   "rong": 66.96000000000001,
+   "dai": 176.64,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-032",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000459",
+   "bbox": [
+    1349.8,
+    434.2,
+    161.3,
+    68.0
+   ],
+   "rong": 68.04,
+   "dai": 161.28,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-033",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A01_frame_000507",
+   "bbox": [
+    25.0,
+    589.7,
+    172.8,
+    71.3
+   ],
+   "rong": 71.28,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-034",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000465",
+   "bbox": [
+    1017.6,
+    427.7,
+    284.2,
+    72.4
+   ],
+   "rong": 72.36,
+   "dai": 284.15999999999997,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-035",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000369",
+   "bbox": [
+    1249.9,
+    513.0,
+    86.4,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 86.39999999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-036",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000397",
+   "bbox": [
+    589.4,
+    495.7,
+    163.2,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 163.2,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-037",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000170",
+   "bbox": [
+    1180.8,
+    460.1,
+    134.4,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 134.4,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-038",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000387",
+   "bbox": [
+    1572.5,
+    415.8,
+    226.6,
+    81.0
+   ],
+   "rong": 81.0,
+   "dai": 226.56,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-039",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000749",
+   "bbox": [
+    193.9,
+    453.6,
+    255.4,
+    84.2
+   ],
+   "rong": 84.24000000000001,
+   "dai": 255.35999999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-040",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A02_frame_000055",
+   "bbox": [
+    1833.6,
+    383.4,
+    86.4,
+    149.0
+   ],
+   "rong": 86.39999999999999,
+   "dai": 149.04000000000002,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-041",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000167",
+   "bbox": [
+    1217.3,
+    270.0,
+    501.1,
+    87.5
+   ],
+   "rong": 87.48,
+   "dai": 501.12,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-042",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B03_frame_000318",
+   "bbox": [
+    570.2,
+    675.0,
+    975.4,
+    90.7
+   ],
+   "rong": 90.72,
+   "dai": 975.36,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-043",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000126",
+   "bbox": [
+    794.9,
+    553.0,
+    182.4,
+    90.7
+   ],
+   "rong": 90.72,
+   "dai": 182.4,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-044",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000167",
+   "bbox": [
+    1776.0,
+    278.6,
+    144.0,
+    100.4
+   ],
+   "rong": 100.44000000000001,
+   "dai": 144.0,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-045",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000506",
+   "bbox": [
+    1407.4,
+    403.9,
+    361.0,
+    100.4
+   ],
+   "rong": 100.44000000000001,
+   "dai": 360.96,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-046",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000170",
+   "bbox": [
+    833.3,
+    278.6,
+    712.3,
+    103.7
+   ],
+   "rong": 103.68,
+   "dai": 712.3199999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-047",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B01_frame_000622",
+   "bbox": [
+    912.0,
+    588.6,
+    409.0,
+    108.0
+   ],
+   "rong": 108.0,
+   "dai": 408.96,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-048",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B01_frame_000763",
+   "bbox": [
+    618.2,
+    451.4,
+    115.2,
+    111.2
+   ],
+   "rong": 111.24000000000001,
+   "dai": 115.19999999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-049",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000260",
+   "bbox": [
+    432.0,
+    355.3,
+    186.2,
+    116.6
+   ],
+   "rong": 116.64000000000001,
+   "dai": 186.23999999999998,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-050",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A02_frame_000106",
+   "bbox": [
+    1328.6,
+    406.1,
+    159.4,
+    117.7
+   ],
+   "rong": 117.72000000000001,
+   "dai": 159.35999999999999,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-051",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B01_frame_000480",
+   "bbox": [
+    0.0,
+    717.1,
+    1088.6,
+    122.0
+   ],
+   "rong": 122.04,
+   "dai": 1088.6399999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-052",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000324",
+   "bbox": [
+    547.2,
+    535.7,
+    756.5,
+    127.4
+   ],
+   "rong": 127.44000000000001,
+   "dai": 756.48,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-053",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000159",
+   "bbox": [
+    1251.8,
+    497.9,
+    161.3,
+    130.7
+   ],
+   "rong": 130.68,
+   "dai": 161.28,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-054",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000126",
+   "bbox": [
+    1564.8,
+    533.5,
+    355.2,
+    131.8
+   ],
+   "rong": 131.76000000000002,
+   "dai": 355.2,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-055",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000124",
+   "bbox": [
+    1735.7,
+    519.5,
+    184.3,
+    137.2
+   ],
+   "rong": 137.16,
+   "dai": 184.32,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-056",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000159",
+   "bbox": [
+    0.0,
+    249.5,
+    1209.6,
+    143.6
+   ],
+   "rong": 143.64000000000001,
+   "dai": 1209.6,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-057",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A01_frame_000012",
+   "bbox": [
+    382.1,
+    481.7,
+    157.4,
+    152.3
+   ],
+   "rong": 152.28,
+   "dai": 157.44,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-058",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000731",
+   "bbox": [
+    1092.5,
+    634.0,
+    700.8,
+    155.5
+   ],
+   "rong": 155.52,
+   "dai": 700.8,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-059",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000249",
+   "bbox": [
+    1031.0,
+    499.0,
+    193.9,
+    156.6
+   ],
+   "rong": 156.60000000000002,
+   "dai": 193.92,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-060",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000165",
+   "bbox": [
+    1747.2,
+    406.1,
+    172.8,
+    160.9
+   ],
+   "rong": 160.92000000000002,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-061",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B02_frame_000063",
+   "bbox": [
+    706.6,
+    511.9,
+    1190.4,
+    193.3
+   ],
+   "rong": 193.32000000000002,
+   "dai": 1190.3999999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-062",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000135",
+   "bbox": [
+    1123.2,
+    499.0,
+    796.8,
+    205.2
+   ],
+   "rong": 205.20000000000002,
+   "dai": 796.8,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-063",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000171",
+   "bbox": [
+    833.3,
+    429.8,
+    207.4,
+    218.2
+   ],
+   "rong": 207.35999999999999,
+   "dai": 218.16000000000003,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-064",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000737",
+   "bbox": [
+    174.7,
+    582.1,
+    996.5,
+    213.8
+   ],
+   "rong": 213.84,
+   "dai": 996.48,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-065",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B02_frame_000348",
+   "bbox": [
+    0.0,
+    450.4,
+    1236.5,
+    223.6
+   ],
+   "rong": 223.56,
+   "dai": 1236.48,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-066",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B02_frame_000345",
+   "bbox": [
+    480.0,
+    432.0,
+    1280.6,
+    229.0
+   ],
+   "rong": 228.96,
+   "dai": 1280.6399999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-067",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000182",
+   "bbox": [
+    428.2,
+    420.1,
+    1489.9,
+    294.8
+   ],
+   "rong": 294.84000000000003,
+   "dai": 1489.9199999999998,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-068",
+   "ten": "broken strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000296",
+   "bbox": [
+    297.6,
+    391.0,
+    1526.4,
+    326.2
+   ],
+   "rong": 326.16,
+   "dai": 1526.3999999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-069",
+   "ten": "cracked strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000387",
+   "bbox": [
+    794.9,
+    635.0,
+    21.1,
+    23.8
+   ],
+   "rong": 21.119999999999997,
+   "dai": 23.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-070",
+   "ten": "separated strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000297",
+   "bbox": [
+    679.7,
+    467.6,
+    827.5,
+    163.1
+   ],
+   "rong": 163.08,
+   "dai": 827.52,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-071",
+   "ten": "separated strand",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000144",
+   "bbox": [
+    499.2,
+    345.6,
+    990.7,
+    178.2
+   ],
+   "rong": 178.20000000000002,
+   "dai": 990.7199999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-072",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B03_frame_000170",
+   "bbox": [
+    516.5,
+    425.5,
+    38.4,
+    20.5
+   ],
+   "rong": 20.520000000000003,
+   "dai": 38.4,
+   "hinh": "ngắn nhỏ",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-073",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A01_frame_000255",
+   "bbox": [
+    1647.4,
+    435.2,
+    134.4,
+    30.2
+   ],
+   "rong": 30.240000000000002,
+   "dai": 134.4,
+   "hinh": "dài mảnh",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-074",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000027",
+   "bbox": [
+    1852.8,
+    538.9,
+    32.6,
+    44.3
+   ],
+   "rong": 32.64,
+   "dai": 44.28,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-075",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B03_frame_000119",
+   "bbox": [
+    1885.4,
+    409.3,
+    34.6,
+    113.4
+   ],
+   "rong": 34.56,
+   "dai": 113.4,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-076",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000051",
+   "bbox": [
+    1839.4,
+    522.7,
+    36.5,
+    103.7
+   ],
+   "rong": 36.48,
+   "dai": 103.68,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-077",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000324",
+   "bbox": [
+    883.2,
+    360.7,
+    46.1,
+    37.8
+   ],
+   "rong": 37.800000000000004,
+   "dai": 46.08,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-078",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B01_frame_000304",
+   "bbox": [
+    124.8,
+    474.1,
+    38.4,
+    133.9
+   ],
+   "rong": 38.4,
+   "dai": 133.92000000000002,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-079",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000597",
+   "bbox": [
+    1837.4,
+    545.4,
+    40.3,
+    40.0
+   ],
+   "rong": 39.96,
+   "dai": 40.32,
+   "hinh": "ngắn nhỏ",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-080",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A01_frame_000540",
+   "bbox": [
+    1113.6,
+    557.3,
+    78.7,
+    41.0
+   ],
+   "rong": 41.040000000000006,
+   "dai": 78.72,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-081",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000015",
+   "bbox": [
+    1415.0,
+    560.5,
+    113.3,
+    41.0
+   ],
+   "rong": 41.040000000000006,
+   "dai": 113.28,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-082",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000782",
+   "bbox": [
+    199.7,
+    375.8,
+    382.1,
+    49.7
+   ],
+   "rong": 49.68000000000001,
+   "dai": 382.08,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-083",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000060",
+   "bbox": [
+    40.3,
+    568.1,
+    55.7,
+    105.8
+   ],
+   "rong": 55.68,
+   "dai": 105.84,
+   "hinh": "gọn / vừa",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-084",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000048",
+   "bbox": [
+    468.5,
+    506.5,
+    155.5,
+    57.2
+   ],
+   "rong": 57.24,
+   "dai": 155.51999999999998,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-085",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000084",
+   "bbox": [
+    485.8,
+    535.7,
+    145.9,
+    62.6
+   ],
+   "rong": 62.64,
+   "dai": 145.92,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-086",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000083",
+   "bbox": [
+    660.5,
+    528.1,
+    149.8,
+    69.1
+   ],
+   "rong": 69.12,
+   "dai": 149.76,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-087",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_B02_frame_000563",
+   "bbox": [
+    1595.5,
+    598.3,
+    322.6,
+    72.4
+   ],
+   "rong": 72.36,
+   "dai": 322.56,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-088",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000374",
+   "bbox": [
+    332.2,
+    518.4,
+    167.0,
+    73.4
+   ],
+   "rong": 73.44,
+   "dai": 167.04,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA6-089",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000128",
+   "bbox": [
+    1491.8,
+    561.6,
+    128.6,
+    73.4
+   ],
+   "rong": 73.44,
+   "dai": 128.64,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-090",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000131",
+   "bbox": [
+    1044.5,
+    581.0,
+    136.3,
+    74.5
+   ],
+   "rong": 74.52000000000001,
+   "dai": 136.32,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-091",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000053",
+   "bbox": [
+    627.8,
+    551.9,
+    144.0,
+    75.6
+   ],
+   "rong": 75.60000000000001,
+   "dai": 144.0,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-092",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000230",
+   "bbox": [
+    775.7,
+    397.4,
+    172.8,
+    76.7
+   ],
+   "rong": 76.68,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-093",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A01_frame_000108",
+   "bbox": [
+    746.9,
+    434.2,
+    172.8,
+    85.3
+   ],
+   "rong": 85.32000000000001,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-094",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000075",
+   "bbox": [
+    1109.8,
+    340.2,
+    169.0,
+    85.3
+   ],
+   "rong": 85.32000000000001,
+   "dai": 168.95999999999998,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-095",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000210",
+   "bbox": [
+    988.8,
+    544.3,
+    90.2,
+    85.3
+   ],
+   "rong": 85.32000000000001,
+   "dai": 90.24,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-096",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B03_frame_000154",
+   "bbox": [
+    1643.5,
+    434.2,
+    92.2,
+    109.1
+   ],
+   "rong": 92.16,
+   "dai": 109.08000000000001,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-097",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A03_frame_000233",
+   "bbox": [
+    1559.0,
+    629.6,
+    170.9,
+    94.0
+   ],
+   "rong": 93.96000000000001,
+   "dai": 170.88,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-098",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B01_frame_000408",
+   "bbox": [
+    1025.3,
+    467.6,
+    222.7,
+    96.1
+   ],
+   "rong": 96.12,
+   "dai": 222.72,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-099",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000189",
+   "bbox": [
+    1065.6,
+    505.4,
+    170.9,
+    104.8
+   ],
+   "rong": 104.76,
+   "dai": 170.88,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-100",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000195",
+   "bbox": [
+    0.0,
+    509.8,
+    149.8,
+    104.8
+   ],
+   "rong": 104.76,
+   "dai": 149.76,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-101",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000144",
+   "bbox": [
+    697.0,
+    549.7,
+    105.6,
+    130.7
+   ],
+   "rong": 105.6,
+   "dai": 130.68,
+   "hinh": "to dày",
+   "trung": "crushed"
+  },
+  {
+   "id": "HA6-102",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000190",
+   "bbox": [
+    889.0,
+    507.6,
+    169.0,
+    105.8
+   ],
+   "rong": 105.84,
+   "dai": 168.95999999999998,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-103",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000087",
+   "bbox": [
+    720.0,
+    543.2,
+    151.7,
+    105.8
+   ],
+   "rong": 105.84,
+   "dai": 151.68,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-104",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B02_frame_000144",
+   "bbox": [
+    1296.0,
+    480.6,
+    107.5,
+    144.7
+   ],
+   "rong": 107.52,
+   "dai": 144.72,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-105",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B01_frame_000480",
+   "bbox": [
+    794.9,
+    538.9,
+    211.2,
+    117.7
+   ],
+   "rong": 117.72000000000001,
+   "dai": 211.2,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA6-106",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_A03_frame_000045",
+   "bbox": [
+    816.0,
+    521.6,
+    170.9,
+    135.0
+   ],
+   "rong": 135.0,
+   "dai": 170.88,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA6-107",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000339",
+   "bbox": [
+    885.1,
+    445.0,
+    174.7,
+    140.4
+   ],
+   "rong": 140.4,
+   "dai": 174.72,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-108",
+   "ten": "strand damage",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000402",
+   "bbox": [
+    553.0,
+    428.8,
+    253.4,
+    175.0
+   ],
+   "rong": 174.96,
+   "dai": 253.44,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA6-109",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    1084.8,
+    425.5,
+    53.8,
+    18.4
+   ],
+   "rong": 18.36,
+   "dai": 53.76,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-110",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    1115.5,
+    467.6,
+    25.0,
+    19.4
+   ],
+   "rong": 19.44,
+   "dai": 24.96,
+   "hinh": "ngắn nhỏ",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-111",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B01_frame_000438",
+   "bbox": [
+    1731.8,
+    440.6,
+    51.8,
+    24.8
+   ],
+   "rong": 24.840000000000003,
+   "dai": 51.839999999999996,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-112",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000409",
+   "bbox": [
+    961.9,
+    494.6,
+    40.3,
+    25.9
+   ],
+   "rong": 25.92,
+   "dai": 40.32,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-113",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000413",
+   "bbox": [
+    1084.8,
+    548.6,
+    32.6,
+    25.9
+   ],
+   "rong": 25.92,
+   "dai": 32.64,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-114",
+   "ten": "strand nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000409",
+   "bbox": [
+    668.2,
+    428.8,
+    36.5,
+    29.2
+   ],
+   "rong": 29.160000000000004,
+   "dai": 36.48,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-115",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C03_B03_frame_000300",
+   "bbox": [
+    255.4,
+    492.5,
+    754.6,
+    158.8
+   ],
+   "rong": 158.76000000000002,
+   "dai": 754.56,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-116",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000027",
+   "bbox": [
+    220.8,
+    396.4,
+    937.0,
+    172.8
+   ],
+   "rong": 172.8,
+   "dai": 936.9599999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-117",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_A03_frame_000118",
+   "bbox": [
+    917.8,
+    326.2,
+    1000.3,
+    205.2
+   ],
+   "rong": 205.20000000000002,
+   "dai": 1000.3199999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-118",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000543",
+   "bbox": [
+    487.7,
+    474.1,
+    1100.2,
+    206.3
+   ],
+   "rong": 206.28,
+   "dai": 1100.1599999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-119",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A01_frame_000749",
+   "bbox": [
+    798.7,
+    443.9,
+    1119.4,
+    251.6
+   ],
+   "rong": 251.64000000000001,
+   "dai": 1119.36,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-120",
+   "ten": "strand separation",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C02_A02_frame_000756",
+   "bbox": [
+    218.9,
+    358.6,
+    1595.5,
+    457.9
+   ],
+   "rong": 457.92,
+   "dai": 1595.52,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA6-121",
+   "ten": "surface nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000279",
+   "bbox": [
+    122.9,
+    568.1,
+    21.1,
+    18.4
+   ],
+   "rong": 18.36,
+   "dai": 21.119999999999997,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA6-122",
+   "ten": "surface nick",
+   "nhom": "hư sợi (đứt / nứt / tách / sứt)",
+   "khung": "C01_B01_frame_000279",
+   "bbox": [
+    147.8,
+    540.0,
+    21.1,
+    19.4
+   ],
+   "rong": 19.44,
+   "dai": 21.119999999999997,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA7-001",
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C02_A02_frame_000060",
+   "bbox": [
+    741.1,
+    614.5,
+    101.8,
+    38.9
+   ],
+   "rong": 38.88,
+   "dai": 101.75999999999999,
+   "hinh": "gọn / vừa",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-002",
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C03_A03_frame_000186",
+   "bbox": [
+    1393.9,
+    519.5,
+    524.2,
+    132.8
+   ],
+   "rong": 132.84,
+   "dai": 524.16,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-003",
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C03_A02_frame_000241",
+   "bbox": [
+    161.3,
+    414.7,
+    418.6,
+    150.1
+   ],
+   "rong": 150.12,
+   "dai": 418.56,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-004",
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C03_A03_frame_000186",
+   "bbox": [
+    750.7,
+    496.8,
+    307.2,
+    155.5
+   ],
+   "rong": 155.52,
+   "dai": 307.2,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-005",
+   "ten": "corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C03_A02_frame_000241",
+   "bbox": [
+    787.2,
+    413.6,
+    697.0,
+    185.8
+   ],
+   "rong": 185.76000000000002,
+   "dai": 696.9599999999999,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-006",
+   "ten": "surface corrosion",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C01_A01_frame_000198",
+   "bbox": [
+    915.8,
+    435.2,
+    460.8,
+    123.1
+   ],
+   "rong": 123.12,
+   "dai": 460.79999999999995,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA7-007",
+   "ten": "surface pitting",
+   "nhom": "ăn mòn / bẩn / vật lạ",
+   "khung": "C03_B02_frame_000378",
+   "bbox": [
+    328.3,
+    394.2,
+    84.5,
+    30.2
+   ],
+   "rong": 30.240000000000002,
+   "dai": 84.47999999999999,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-001",
+   "ten": "birdcaging",
+   "nhom": "khác",
+   "khung": "C01_B03_frame_000486",
+   "bbox": [
+    0.0,
+    277.6,
+    1920.0,
+    425.5
+   ],
+   "rong": 425.52000000000004,
+   "dai": 1920.0,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-002",
+   "ten": "birdcaging",
+   "nhom": "khác",
+   "khung": "C01_A02_frame_000615",
+   "bbox": [
+    0.0,
+    385.6,
+    1920.0,
+    433.1
+   ],
+   "rong": 433.08000000000004,
+   "dai": 1920.0,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-003",
+   "ten": "burn damage",
+   "nhom": "khác",
+   "khung": "C02_A02_frame_000075",
+   "bbox": [
+    967.7,
+    662.0,
+    245.8,
+    59.4
+   ],
+   "rong": 59.400000000000006,
+   "dai": 245.76,
+   "hinh": "gọn / vừa",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA8-004",
+   "ten": "burn damage",
+   "nhom": "khác",
+   "khung": "C02_A02_frame_000384",
+   "bbox": [
+    305.3,
+    503.3,
+    211.2,
+    99.4
+   ],
+   "rong": 99.36000000000001,
+   "dai": 211.2,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-005",
+   "ten": "burn damage",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000263",
+   "bbox": [
+    1403.5,
+    461.2,
+    165.1,
+    121.0
+   ],
+   "rong": 120.96000000000001,
+   "dai": 165.12,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-006",
+   "ten": "damaged strand",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000369",
+   "bbox": [
+    1393.9,
+    293.8,
+    182.4,
+    34.6
+   ],
+   "rong": 34.56,
+   "dai": 182.4,
+   "hinh": "dài mảnh",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-007",
+   "ten": "damaged strand",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000192",
+   "bbox": [
+    526.1,
+    506.5,
+    172.8,
+    108.0
+   ],
+   "rong": 108.0,
+   "dai": 172.79999999999998,
+   "hinh": "to dày",
+   "trung": "welded strand"
+  },
+  {
+   "id": "HA8-008",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B01_frame_000622",
+   "bbox": [
+    1405.4,
+    337.0,
+    514.6,
+    45.4
+   ],
+   "rong": 45.36,
+   "dai": 514.56,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-009",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000144",
+   "bbox": [
+    0.0,
+    601.6,
+    343.7,
+    65.9
+   ],
+   "rong": 65.88000000000001,
+   "dai": 343.68,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-010",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_A03_frame_000737",
+   "bbox": [
+    347.5,
+    387.7,
+    457.0,
+    68.0
+   ],
+   "rong": 68.04,
+   "dai": 456.96,
+   "hinh": "to dày",
+   "trung": "bent strand"
+  },
+  {
+   "id": "HA8-011",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B01_frame_000607",
+   "bbox": [
+    1000.3,
+    628.6,
+    877.4,
+    88.6
+   ],
+   "rong": 88.56,
+   "dai": 877.4399999999999,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-012",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B01_frame_000622",
+   "bbox": [
+    0.0,
+    641.5,
+    789.1,
+    92.9
+   ],
+   "rong": 92.88000000000001,
+   "dai": 789.12,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-013",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C01_B02_frame_000333",
+   "bbox": [
+    0.0,
+    613.4,
+    666.2,
+    117.7
+   ],
+   "rong": 117.72000000000001,
+   "dai": 666.24,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-014",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B01_frame_000316",
+   "bbox": [
+    627.8,
+    530.3,
+    1161.6,
+    129.6
+   ],
+   "rong": 129.60000000000002,
+   "dai": 1161.6,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-015",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C01_B01_frame_000519",
+   "bbox": [
+    203.5,
+    534.6,
+    937.0,
+    140.4
+   ],
+   "rong": 140.4,
+   "dai": 936.9599999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-016",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000059",
+   "bbox": [
+    464.6,
+    332.6,
+    1061.8,
+    184.7
+   ],
+   "rong": 184.68,
+   "dai": 1061.76,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-017",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B02_frame_000275",
+   "bbox": [
+    0.0,
+    441.7,
+    1249.9,
+    208.4
+   ],
+   "rong": 208.44000000000003,
+   "dai": 1249.9199999999998,
+   "hinh": "to dày",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-018",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B02_frame_000587",
+   "bbox": [
+    0.0,
+    378.0,
+    1006.1,
+    268.9
+   ],
+   "rong": 268.92,
+   "dai": 1006.0799999999999,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-019",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C03_B01_frame_000135",
+   "bbox": [
+    420.5,
+    374.8,
+    1497.6,
+    291.6
+   ],
+   "rong": 291.6,
+   "dai": 1497.6,
+   "hinh": "to dày",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-020",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C03_B02_frame_000057",
+   "bbox": [
+    380.2,
+    304.6,
+    1537.9,
+    294.8
+   ],
+   "rong": 294.84000000000003,
+   "dai": 1537.9199999999998,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-021",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_A02_frame_000678",
+   "bbox": [
+    489.6,
+    344.5,
+    1428.5,
+    408.2
+   ],
+   "rong": 408.24,
+   "dai": 1428.48,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-022",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000559",
+   "bbox": [
+    0.0,
+    310.0,
+    1920.0,
+    409.3
+   ],
+   "rong": 409.32000000000005,
+   "dai": 1920.0,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-023",
+   "ten": "loose strand",
+   "nhom": "khác",
+   "khung": "C02_B02_frame_000782",
+   "bbox": [
+    119.0,
+    254.9,
+    1708.8,
+    423.4
+   ],
+   "rong": 423.36,
+   "dai": 1708.8,
+   "hinh": "to dày",
+   "trung": "spaced strand"
+  },
+  {
+   "id": "HA8-024",
+   "ten": "protruding strand",
+   "nhom": "khác",
+   "khung": "C02_A03_frame_000812",
+   "bbox": [
+    1453.4,
+    334.8,
+    74.9,
+    58.3
+   ],
+   "rong": 58.32000000000001,
+   "dai": 74.88,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-025",
+   "ten": "raised burr",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000037",
+   "bbox": [
+    545.3,
+    373.7,
+    19.2,
+    22.7
+   ],
+   "rong": 19.2,
+   "dai": 22.68,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-026",
+   "ten": "raised burr",
+   "nhom": "khác",
+   "khung": "C01_A02_frame_000477",
+   "bbox": [
+    1858.6,
+    463.3,
+    25.0,
+    20.5
+   ],
+   "rong": 20.520000000000003,
+   "dai": 24.96,
+   "hinh": "ngắn nhỏ",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-027",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C02_A01_frame_000548",
+   "bbox": [
+    919.7,
+    460.1,
+    80.6,
+    48.6
+   ],
+   "rong": 48.6,
+   "dai": 80.64,
+   "hinh": "gọn / vừa",
+   "trung": "broken strand"
+  },
+  {
+   "id": "HA8-028",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000653",
+   "bbox": [
+    410.9,
+    454.7,
+    305.3,
+    52.9
+   ],
+   "rong": 52.92,
+   "dai": 305.28,
+   "hinh": "gọn / vừa",
+   "trung": "không trúng vết nào"
+  },
+  {
+   "id": "HA8-029",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C03_A03_frame_000114",
+   "bbox": [
+    1307.5,
+    451.4,
+    157.4,
+    72.4
+   ],
+   "rong": 72.36,
+   "dai": 157.44,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-030",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C02_A03_frame_000593",
+   "bbox": [
+    497.3,
+    611.3,
+    163.2,
+    76.7
+   ],
+   "rong": 76.68,
+   "dai": 163.2,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-031",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C03_A02_frame_000121",
+   "bbox": [
+    1025.3,
+    500.0,
+    107.5,
+    114.5
+   ],
+   "rong": 107.52,
+   "dai": 114.48,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-032",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000255",
+   "bbox": [
+    71.0,
+    468.7,
+    144.0,
+    110.2
+   ],
+   "rong": 110.16000000000001,
+   "dai": 144.0,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-033",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C01_A03_frame_000288",
+   "bbox": [
+    0.0,
+    476.3,
+    203.5,
+    132.8
+   ],
+   "rong": 132.84,
+   "dai": 203.51999999999998,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-034",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C03_A02_frame_000301",
+   "bbox": [
+    1766.4,
+    384.5,
+    153.6,
+    185.8
+   ],
+   "rong": 153.6,
+   "dai": 185.76000000000002,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-035",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C03_A03_frame_000255",
+   "bbox": [
+    224.6,
+    507.6,
+    685.4,
+    178.2
+   ],
+   "rong": 178.20000000000002,
+   "dai": 685.4399999999999,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-036",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C01_B01_frame_000519",
+   "bbox": [
+    82.6,
+    447.1,
+    403.2,
+    183.6
+   ],
+   "rong": 183.60000000000002,
+   "dai": 403.2,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-037",
+   "ten": "surface damage",
+   "nhom": "khác",
+   "khung": "C03_A02_frame_000301",
+   "bbox": [
+    445.4,
+    422.3,
+    785.3,
+    183.6
+   ],
+   "rong": 183.60000000000002,
+   "dai": 785.28,
+   "hinh": "to dày",
+   "trung": "deposit"
+  },
+  {
+   "id": "HA8-038",
+   "ten": "surface pit",
+   "nhom": "khác",
+   "khung": "C01_A02_frame_000114",
+   "bbox": [
+    958.1,
+    682.6,
+    21.1,
+    17.3
+   ],
+   "rong": 17.28,
+   "dai": 21.119999999999997,
+   "hinh": "ngắn nhỏ",
+   "trung": "deposit"
+  }
+ ]
+}

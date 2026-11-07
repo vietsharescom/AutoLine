@@ -1,0 +1,133 @@
+[
+ {
+  "ten": "GPT · LineVue · nhóm tên",
+  "n": 414,
+  "lop": {
+   "scratch (xước)": 165,
+   "abrasion (mài mòn)": 68,
+   "gouge (khoét / rãnh)": 68,
+   "scrape (cạo)": 78,
+   "dent / crush (dập / lõm)": 5,
+   "hư sợi (đứt / nứt / tách / sứt)": 14,
+   "ăn mòn / bẩn / vật lạ": 11,
+   "khác": 5
+  },
+  "khop_cv": 0.36231884057971014,
+  "macro_f1_cv": 0.1749967714856448,
+  "duong_co_so_da_so": 0.39855072463768115,
+  "do_quan_trong": {
+   "rong": 0.046056590699285624,
+   "dai": 0.2541434286632904,
+   "ti_le": 0.27577363965636603,
+   "goc_soi": 0.248475265732117,
+   "toi": 0.04277119894856324,
+   "nham": 0.031912225570294314,
+   "canh": 0.1008676507300834,
+   "bao_hoa": 0.0
+  },
+  "luat": "|--- dai <= 338.0\n|   |--- ti_le <= 2.6\n|   |   |--- ti_le <= 2.5\n|   |   |   |--- dai <= 65.5\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |   |--- dai >  65.5\n|   |   |   |   |--- class: khác\n|   |   |--- ti_le >  2.5\n|   |   |   |--- toi <= -0.7\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |   |--- toi >  -0.7\n|   |   |   |   |--- class: dent / crush (dập / lõm)\n|   |--- ti_le >  2.6\n|   |   |--- rong <= 19.7\n|   |   |   |--- ti_le <= 4.4\n|   |   |   |   |--- class: dent / crush (dập / lõm)\n|   |   |   |--- ti_le >  4.4\n|   |   |   |   |--- class: scratch (xước)\n|   |   |--- rong >  19.7\n|   |   |   |--- goc_soi <= 5.0\n|   |   |   |   |--- class: khác\n|   |   |   |--- goc_soi >  5.0\n|   |   |   |   |--- class: gouge (khoét / rãnh)\n|--- dai >  338.0\n|   |--- goc_soi <= 6.0\n|   |   |--- canh <= 0.1\n|   |   |   |--- goc_soi <= 5.5\n|   |   |   |   |--- class: khác\n|   |   |   |--- goc_soi >  5.5\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |--- canh >  0.1\n|   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |--- goc_soi >  6.0\n|   |   |--- nham <= 44.4\n|   |   |   |--- canh <= 0.2\n|   |   |   |   |--- class: abrasion (mài mòn)\n|   |   |   |--- canh >  0.2\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |--- nham >  44.4\n|   |   |   |--- dai <= 526.8\n|   |   |   |   |--- class: abrasion (mài mòn)\n|   |   |   |--- dai >  526.8\n|   |   |   |   |--- class: abrasion (mài mòn)\n"
+ },
+ {
+  "ten": "GPT · Hydro · nhóm tên",
+  "n": 261,
+  "lop": {
+   "abrasion (mài mòn)": 52,
+   "gouge (khoét / rãnh)": 42,
+   "hư sợi (đứt / nứt / tách / sứt)": 122,
+   "ăn mòn / bẩn / vật lạ": 7,
+   "khác": 38
+  },
+  "khop_cv": 0.4329501915708812,
+  "macro_f1_cv": 0.3591393527107813,
+  "duong_co_so_da_so": 0.4674329501915709,
+  "do_quan_trong": {
+   "rong": 0.29955557047349984,
+   "dai": 0.0,
+   "ti_le": 0.052575460690455,
+   "goc_soi": 0.008638901897056354,
+   "toi": 0.12968025436353325,
+   "nham": 0.09870583656055372,
+   "canh": 0.0,
+   "bao_hoa": 0.41084397601490175
+  },
+  "luat": "|--- bao_hoa <= -52.9\n|   |--- rong <= 367.2\n|   |   |--- nham <= 38.3\n|   |   |   |--- bao_hoa <= -99.3\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |   |--- bao_hoa >  -99.3\n|   |   |   |   |--- class: khác\n|   |   |--- nham >  38.3\n|   |   |   |--- nham <= 50.0\n|   |   |   |   |--- class: abrasion (mài mòn)\n|   |   |   |--- nham >  50.0\n|   |   |   |   |--- class: khác\n|   |--- rong >  367.2\n|   |   |--- goc_soi <= 10.8\n|   |   |   |--- class: khác\n|   |   |--- goc_soi >  10.8\n|   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|--- bao_hoa >  -52.9\n|   |--- rong <= 122.5\n|   |   |--- bao_hoa <= 10.5\n|   |   |   |--- ti_le <= 1.4\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |   |--- ti_le >  1.4\n|   |   |   |   |--- class: gouge (khoét / rãnh)\n|   |   |--- bao_hoa >  10.5\n|   |   |   |--- bao_hoa <= 10.9\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |   |--- bao_hoa >  10.9\n|   |   |   |   |--- class: gouge (khoét / rãnh)\n|   |--- rong >  122.5\n|   |   |--- toi <= -0.4\n|   |   |   |--- nham <= 48.4\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |   |--- nham >  48.4\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |--- toi >  -0.4\n|   |   |   |--- toi <= 0.5\n|   |   |   |   |--- class: hư sợi (đứt / nứt / tách / sứt)\n|   |   |   |--- toi >  0.5\n|   |   |   |   |--- class: khác\n"
+ },
+ {
+  "ten": "GPT · chung · nhóm tên",
+  "n": 678,
+  "lop": {
+   "scratch (xước)": 167,
+   "abrasion (mài mòn)": 120,
+   "gouge (khoét / rãnh)": 110,
+   "dent / crush (dập / lõm)": 6,
+   "hư sợi (đứt / nứt / tách / sứt)": 136,
+   "ăn mòn / bẩn / vật lạ": 18,
+   "khác": 43,
+   "scrape (cạo)": 78
+  },
+  "khop_cv": 0.3421828908554572,
+  "macro_f1_cv": 0.26937415396220976,
+  "duong_co_so_da_so": 0.24631268436578171,
+  "do_quan_trong": {
+   "rong": 0.26423920765572856,
+   "dai": 0.0,
+   "ti_le": 0.19726147051740694,
+   "goc_soi": 0.20587460951511974,
+   "toi": 0.0,
+   "nham": 0.13190943287431944,
+   "canh": 0.08443091841880689,
+   "bao_hoa": 0.11628436101861839
+  },
+  "luat": "|--- rong <= 56.9\n|   |--- ti_le <= 3.9\n|   |   |--- nham <= 54.3\n|   |   |   |--- canh <= 0.2\n|   |   |   |   |--- class: gouge (khoét / rãnh)\n|   |   |   |--- canh >  0.2\n|   |   |   |   |--- class: dent / crush (dập / lõm)\n|   |   |--- nham >  54.3\n|   |   |   |--- ti_le <= 1.4\n|   |   |   |   |--- class: khác\n|   |   |   |--- ti_le >  1.4\n|   |   |   |   |--- class: scrape (cạo)\n|   |--- ti_le >  3.9\n|   |   |--- rong <= 25.4\n|   |   |   |--- ti_le <= 4.1\n|   |   |   |   |--- class: scrape (cạo)\n|   |   |   |--- ti_le >  4.1\n|   |   |   |   |--- class: scratch (xước)\n|   |   |--- rong >  25.4\n|   |   |   |--- nham <= 52.8\n|   |   |   |   |--- class: scratch (xước)\n|   |   |   |--- nham >  52.8\n|   |   |   |   |--- class: gouge (khoét / rãnh)\n|--- rong >  56.9\n|   |--- bao_hoa <= 5.9\n|   |   |--- goc_soi <= 3.6\n|   |   |   |--- ti_le <= 2.5\n|   |   |   |   |--- class: dent / crush (dập / lõm)\n|   |   |   |--- ti_le >  2.5\n|   |   |   |   |--- class: scrape (cạo)\n|   |   |--- goc_soi >  3.6\n|   |   |   |--- goc_soi <= 5.3\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |   |--- goc_soi >  5.3\n|   |   |   |   |--- class: abrasion (mài mòn)\n|   |--- bao_hoa >  5.9\n|   |   |--- goc_soi <= 10.7\n|   |   |   |--- nham <= 62.3\n|   |   |   |   |--- class: ăn mòn / bẩn / vật lạ\n|   |   |   |--- nham >  62.3\n|   |   |   |   |--- class: khác\n|   |   |--- goc_soi >  10.7\n|   |   |   |--- nham <= 23.1\n|   |   |   |   |--- class: abrasion (mài mòn)\n|   |   |   |--- nham >  23.1\n|   |   |   |   |--- class: khác\n"
+ },
+ {
+  "ten": "Người · Hydro · 7 lớp chuyên gia",
+  "n": 1050,
+  "lop": {
+   "bent strand": 150,
+   "broken strand": 150,
+   "crushed": 150,
+   "deposit": 150,
+   "long scratch": 150,
+   "spaced strand": 150,
+   "welded strand": 150
+  },
+  "khop_cv": 0.5485714285714286,
+  "macro_f1_cv": 0.5453395556349869,
+  "duong_co_so_da_so": 0.14285714285714285,
+  "do_quan_trong": {
+   "rong": 0.11369492980245764,
+   "dai": 0.24435809911445408,
+   "ti_le": 0.1888683836372213,
+   "goc_soi": 0.07669054935625397,
+   "toi": 0.21618057982182926,
+   "nham": 0.06730989378152323,
+   "canh": 0.0928975644862605,
+   "bao_hoa": 0.0
+  },
+  "luat": "|--- dai <= 257.8\n|   |--- rong <= 69.0\n|   |   |--- dai <= 95.5\n|   |   |   |--- rong <= 16.7\n|   |   |   |   |--- class: welded strand\n|   |   |   |--- rong >  16.7\n|   |   |   |   |--- class: broken strand\n|   |   |--- dai >  95.5\n|   |   |   |--- goc_soi <= 46.0\n|   |   |   |   |--- class: bent strand\n|   |   |   |--- goc_soi >  46.0\n|   |   |   |   |--- class: crushed\n|   |--- rong >  69.0\n|   |   |--- nham <= 53.0\n|   |   |   |--- dai <= 167.3\n|   |   |   |   |--- class: crushed\n|   |   |   |--- dai >  167.3\n|   |   |   |   |--- class: deposit\n|   |   |--- nham >  53.0\n|   |   |   |--- canh <= 0.2\n|   |   |   |   |--- class: deposit\n|   |   |   |--- canh >  0.2\n|   |   |   |   |--- class: welded strand\n|--- dai >  257.8\n|   |--- ti_le <= 6.8\n|   |   |--- toi <= 0.2\n|   |   |   |--- ti_le <= 4.6\n|   |   |   |   |--- class: spaced strand\n|   |   |   |--- ti_le >  4.6\n|   |   |   |   |--- class: long scratch\n|   |   |--- toi >  0.2\n|   |   |   |--- canh <= 0.1\n|   |   |   |   |--- class: broken strand\n|   |   |   |--- canh >  0.1\n|   |   |   |   |--- class: bent strand\n|   |--- ti_le >  6.8\n|   |   |--- toi <= -0.1\n|   |   |   |--- goc_soi <= 8.0\n|   |   |   |   |--- class: long scratch\n|   |   |   |--- goc_soi >  8.0\n|   |   |   |   |--- class: long scratch\n|   |   |--- toi >  -0.1\n|   |   |   |--- canh <= 0.3\n|   |   |   |   |--- class: broken strand\n|   |   |   |--- canh >  0.3\n|   |   |   |   |--- class: long scratch\n"
+ },
+ {
+  "ten": "Người · LineVue · lớp Andy",
+  "n": 162,
+  "lop": {
+   "long scratch": 134,
+   "crushed": 18,
+   "deposit": 10
+  },
+  "khop_cv": 0.691358024691358,
+  "macro_f1_cv": 0.35886242130903795,
+  "duong_co_so_da_so": 0.8271604938271605,
+  "do_quan_trong": {
+   "rong": 0.33616709884799795,
+   "dai": 0.16151717812739866,
+   "ti_le": 0.18545936886003267,
+   "goc_soi": 0.20069038024112834,
+   "toi": 0.0,
+   "nham": 0.09294317288534346,
+   "canh": 0.02322280103809888,
+   "bao_hoa": 0.0
+  },
+  "luat": "|--- ti_le <= 3.9\n|   |--- rong <= 29.1\n|   |   |--- goc_soi <= 4.3\n|   |   |   |--- nham <= 59.0\n|   |   |   |   |--- class: long scratch\n|   |   |   |--- nham >  59.0\n|   |   |   |   |--- class: deposit\n|   |   |--- goc_soi >  4.3\n|   |   |   |--- dai <= 39.5\n|   |   |   |   |--- class: long scratch\n|   |   |   |--- dai >  39.5\n|   |   |   |   |--- class: crushed\n|   |--- rong >  29.1\n|   |   |--- goc_soi <= 8.4\n|   |   |   |--- ti_le <= 3.2\n|   |   |   |   |--- class: deposit\n|   |   |   |--- ti_le >  3.2\n|   |   |   |   |--- class: long scratch\n|   |   |--- goc_soi >  8.4\n|   |   |   |--- nham <= 26.9\n|   |   |   |   |--- class: deposit\n|   |   |   |--- nham >  26.9\n|   |   |   |   |--- class: crushed\n|--- ti_le >  3.9\n|   |--- rong <= 13.6\n|   |   |--- canh <= 0.2\n|   |   |   |--- goc_soi <= 3.2\n|   |   |   |   |--- class: long scratch\n|   |   |   |--- goc_soi >  3.2\n|   |   |   |   |--- class: long scratch\n|   |   |--- canh >  0.2\n|   |   |   |--- class: deposit\n|   |--- rong >  13.6\n|   |   |--- dai <= 742.6\n|   |   |   |--- class: long scratch\n|   |   |--- dai >  742.6\n|   |   |   |--- dai <= 821.0\n|   |   |   |   |--- class: crushed\n|   |   |   |--- dai >  821.0\n|   |   |   |   |--- class: long scratch\n"
+ }
+]

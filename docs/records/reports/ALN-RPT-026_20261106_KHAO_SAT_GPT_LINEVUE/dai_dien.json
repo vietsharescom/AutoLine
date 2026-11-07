@@ -1,0 +1,172 @@
+[
+ {
+  "nguon": "LVL-EXP-038",
+  "prompt": "mở + tên (dải cáp ×2)",
+  "anh": "anomaly/val_anomaly_new_inspection_19_unspecified_f00014250_000433.jpg",
+  "luot": 0,
+  "box": [
+   {
+    "hinh": "gọn / vừa",
+    "ten": "Surface gouges",
+    "rong": 49.7,
+    "dai": 172.9
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Longitudinal scratches",
+    "rong": 18.5,
+    "dai": 200.9
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Surface scratch",
+    "rong": 12.6,
+    "dai": 128.5
+   },
+   {
+    "hinh": "to dày",
+    "ten": "Surface gouges",
+    "rong": 73.2,
+    "dai": 402.8
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Surface scratch",
+    "rong": 17.5,
+    "dai": 259.2
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Surface scratches",
+    "rong": 18.9,
+    "dai": 239.8
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Surface scratch",
+    "rong": 15.4,
+    "dai": 225.7
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Surface scratches",
+    "rong": 34.3,
+    "dai": 194.4
+   }
+  ]
+ },
+ {
+  "nguon": "LVL-EXP-038",
+  "prompt": "mở + tên (dải cáp ×2)",
+  "anh": "good/val_normal_new_inspection_29_unspecified_f00002748_000510.jpg",
+  "luot": 0,
+  "box": [
+   {
+    "hinh": "gọn / vừa",
+    "ten": "Strand gouging",
+    "rong": 51.6,
+    "dai": 264.6
+   },
+   {
+    "hinh": "to dày",
+    "ten": "Strand gouging",
+    "rong": 60.6,
+    "dai": 304.6
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Strand gouging",
+    "rong": 28.5,
+    "dai": 156.6
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": "Deep scratch",
+    "rong": 12.4,
+    "dai": 126.4
+   }
+  ]
+ },
+ {
+  "nguon": "ALN-EXP-019 E1",
+  "prompt": "v2.3 ×1",
+  "anh": "anomaly/val_anomaly_new_inspection_15_unspecified_f00006978_001217.jpg",
+  "luot": 0,
+  "box": [
+   {
+    "hinh": "ngắn nhỏ",
+    "ten": null,
+    "rong": 17.0,
+    "dai": 52.9
+   },
+   {
+    "hinh": "gọn / vừa",
+    "ten": null,
+    "rong": 28.8,
+    "dai": 98.3
+   },
+   {
+    "hinh": "gọn / vừa",
+    "ten": null,
+    "rong": 18.2,
+    "dai": 65.9
+   },
+   {
+    "hinh": "to dày",
+    "ten": null,
+    "rong": 88.2,
+    "dai": 295.9
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": null,
+    "rong": 27.0,
+    "dai": 115.6
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": null,
+    "rong": 24.8,
+    "dai": 136.1
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": null,
+    "rong": 19.1,
+    "dai": 138.2
+   }
+  ]
+ },
+ {
+  "nguon": "ALN-EXP-019 E1",
+  "prompt": "v2.3 ×1",
+  "anh": "good/val_normal_new_inspection_05_unspecified_f00082426_000403.jpg",
+  "luot": 0,
+  "box": [
+   {
+    "hinh": "dài mảnh",
+    "ten": null,
+    "rong": 33.0,
+    "dai": 245.2
+   },
+   {
+    "hinh": "dài mảnh",
+    "ten": null,
+    "rong": 30.0,
+    "dai": 164.2
+   },
+   {
+    "hinh": "to dày",
+    "ten": null,
+    "rong": 92.1,
+    "dai": 348.8
+   },
+   {
+    "hinh": "gọn / vừa",
+    "ten": null,
+    "rong": 26.1,
+    "dai": 88.6
+   }
+  ]
+ }
+]

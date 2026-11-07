@@ -1,0 +1,473 @@
+{
+ "A_hydro": {
+  "n_vet": 236,
+  "m1_luot": {
+   "spaced strand": 243,
+   "welded strand": 51,
+   "broken strand": 93,
+   "crushed": 87,
+   "deposit": 117,
+   "long scratch": 72,
+   "bent strand": 45
+  },
+  "m1_chon": {
+   "long scratch": {
+    "long scratch": 65,
+    "deposit": 3,
+    "crushed": 3,
+    "spaced strand": 1
+   },
+   "crushed": {
+    "crushed": 29,
+    "long scratch": 25,
+    "broken strand": 15,
+    "deposit": 8,
+    "bent strand": 6,
+    "welded strand": 4
+   },
+   "broken strand": {
+    "broken strand": 57,
+    "bent strand": 19,
+    "crushed": 6,
+    "deposit": 4,
+    "long scratch": 3,
+    "spaced strand": 3,
+    "welded strand": 1
+   },
+   "deposit": {
+    "deposit": 69,
+    "crushed": 15,
+    "long scratch": 14,
+    "broken strand": 9,
+    "welded strand": 8,
+    "spaced strand": 2
+   },
+   "welded strand": {
+    "welded strand": 32,
+    "broken strand": 7,
+    "deposit": 6,
+    "crushed": 6
+   },
+   "spaced strand": {
+    "spaced strand": 201,
+    "long scratch": 15,
+    "broken strand": 14,
+    "bent strand": 7,
+    "welded strand": 4,
+    "crushed": 2
+   },
+   "bent strand": {
+    "spaced strand": 19,
+    "broken strand": 13,
+    "long scratch": 5,
+    "bent strand": 5,
+    "crushed": 3
+   }
+  },
+  "m1_dung": {
+   "long scratch": 65,
+   "crushed": 29,
+   "broken strand": 57,
+   "deposit": 69,
+   "welded strand": 32,
+   "spaced strand": 201,
+   "bent strand": 5
+  },
+  "chu": {
+   "long scratch": {
+    "bright / shiny": 49,
+    "broken / cut / sever": 25,
+    "scrape": 23,
+    "gouge": 20,
+    "abrasion": 13,
+    "groove": 5,
+    "dent / flatten / crush": 3,
+    "gap / separate": 1,
+    "dark / black": 1,
+    "scratch": 1
+   },
+   "crushed": {
+    "broken / cut / sever": 49,
+    "dent / flatten / crush": 29,
+    "bright / shiny": 23,
+    "gouge": 21,
+    "scrape": 5,
+    "bent / kink": 5,
+    "abrasion": 4,
+    "fused / melt / weld": 4,
+    "gap / separate": 4,
+    "groove": 4,
+    "dark / black": 2,
+    "deposit / coating / residue": 2,
+    "scratch": 2
+   },
+   "broken strand": {
+    "broken / cut / sever": 30,
+    "gap / separate": 18,
+    "dark / black": 14,
+    "bright / shiny": 9,
+    "dent / flatten / crush": 6,
+    "deposit / coating / residue": 4,
+    "gouge": 3,
+    "scrape": 1,
+    "groove": 1,
+    "fused / melt / weld": 1
+   },
+   "deposit": {
+    "broken / cut / sever": 70,
+    "deposit / coating / residue": 55,
+    "dark / black": 45,
+    "dent / flatten / crush": 15,
+    "gouge": 12,
+    "groove": 10,
+    "fused / melt / weld": 8,
+    "scrape": 3,
+    "gap / separate": 3,
+    "abrasion": 1
+   },
+   "welded strand": {
+    "fused / melt / weld": 30,
+    "dark / black": 14,
+    "broken / cut / sever": 10,
+    "dent / flatten / crush": 7,
+    "deposit / coating / residue": 5,
+    "bright / shiny": 3,
+    "gap / separate": 3,
+    "groove": 1
+   },
+   "spaced strand": {
+    "gap / separate": 201,
+    "dark / black": 132,
+    "broken / cut / sever": 18,
+    "scrape": 8,
+    "bent / kink": 7,
+    "groove": 5,
+    "bright / shiny": 4,
+    "gouge": 3,
+    "dent / flatten / crush": 3,
+    "fused / melt / weld": 2,
+    "abrasion": 1
+   },
+   "bent strand": {
+    "gap / separate": 25,
+    "dark / black": 19,
+    "bright / shiny": 9,
+    "broken / cut / sever": 5,
+    "abrasion": 4,
+    "dent / flatten / crush": 3,
+    "gouge": 1
+   }
+  },
+  "m2_luot": {
+   "spaced strand": 243,
+   "welded strand": 51,
+   "broken strand": 93,
+   "crushed": 87,
+   "deposit": 117,
+   "long scratch": 72,
+   "bent strand": 45
+  },
+  "m2_yes": {
+   "long scratch": {
+    "T1_gap": 0,
+    "T2_lower_layer": 0,
+    "T3_cut_end": 3,
+    "T4_off_path": 0,
+    "T5_material_on_top": 3,
+    "T6_fused": 0,
+    "T7_flattened": 48,
+    "T8_groove_along": 15
+   },
+   "crushed": {
+    "T1_gap": 1,
+    "T2_lower_layer": 1,
+    "T3_cut_end": 19,
+    "T4_off_path": 3,
+    "T5_material_on_top": 0,
+    "T6_fused": 0,
+    "T7_flattened": 78,
+    "T8_groove_along": 3
+   },
+   "broken strand": {
+    "T1_gap": 7,
+    "T2_lower_layer": 0,
+    "T3_cut_end": 56,
+    "T4_off_path": 14,
+    "T5_material_on_top": 0,
+    "T6_fused": 0,
+    "T7_flattened": 32,
+    "T8_groove_along": 3
+   },
+   "deposit": {
+    "T1_gap": 0,
+    "T2_lower_layer": 0,
+    "T3_cut_end": 9,
+    "T4_off_path": 0,
+    "T5_material_on_top": 39,
+    "T6_fused": 4,
+    "T7_flattened": 51,
+    "T8_groove_along": 21
+   },
+   "welded strand": {
+    "T1_gap": 7,
+    "T2_lower_layer": 3,
+    "T3_cut_end": 29,
+    "T4_off_path": 0,
+    "T5_material_on_top": 3,
+    "T6_fused": 15,
+    "T7_flattened": 41,
+    "T8_groove_along": 0
+   },
+   "spaced strand": {
+    "T1_gap": 158,
+    "T2_lower_layer": 80,
+    "T3_cut_end": 13,
+    "T4_off_path": 6,
+    "T5_material_on_top": 0,
+    "T6_fused": 0,
+    "T7_flattened": 26,
+    "T8_groove_along": 26
+   },
+   "bent strand": {
+    "T1_gap": 22,
+    "T2_lower_layer": 4,
+    "T3_cut_end": 17,
+    "T4_off_path": 6,
+    "T5_material_on_top": 0,
+    "T6_fused": 0,
+    "T7_flattened": 21,
+    "T8_groove_along": 11
+   }
+  },
+  "tim_vet_e1_hydro_iou05": {
+   "long scratch": {
+    "tp": 8,
+    "n": 38
+   },
+   "crushed": {
+    "tp": 16,
+    "n": 44
+   },
+   "broken strand": {
+    "tp": 18,
+    "n": 71
+   },
+   "deposit": {
+    "tp": 34,
+    "n": 57
+   },
+   "welded strand": {
+    "tp": 28,
+    "n": 33
+   },
+   "spaced strand": {
+    "tp": 7,
+    "n": 122
+   },
+   "bent strand": {
+    "tp": 7,
+    "n": 24
+   }
+  }
+ },
+ "B_linevue": {
+  "m1": {
+   "luot": {
+    "long scratch": 117,
+    "crushed": 99,
+    "deposit": 27,
+    "welded strand": 3,
+    "bat_dinh:khong_phai_loi": 21,
+    "bat_dinh:ngoai_7_lop": 3
+   },
+   "chon": {
+    "long scratch": {
+     "long scratch": 114,
+     "bent strand": 3
+    },
+    "crushed": {
+     "long scratch": 74,
+     "spaced strand": 14,
+     "deposit": 5,
+     "broken strand": 5,
+     "bent strand": 1
+    },
+    "deposit": {
+     "deposit": 14,
+     "long scratch": 7,
+     "broken strand": 6
+    },
+    "welded strand": {
+     "welded strand": 2,
+     "deposit": 1
+    },
+    "bat_dinh:khong_phai_loi": {
+     "long scratch": 15,
+     "deposit": 3,
+     "uncertain": 1,
+     "crushed": 1,
+     "broken strand": 1
+    },
+    "bat_dinh:ngoai_7_lop": {
+     "spaced strand": 3
+    }
+   },
+   "chu": {
+    "long scratch": {
+     "groove": 73,
+     "bright / shiny": 21,
+     "gouge": 18,
+     "scrape": 12,
+     "dark / black": 12,
+     "broken / cut / sever": 4,
+     "scratch": 1,
+     "bent / kink": 1
+    },
+    "crushed": {
+     "gouge": 38,
+     "bright / shiny": 33,
+     "dark / black": 30,
+     "groove": 19,
+     "gap / separate": 15,
+     "abrasion": 9,
+     "scrape": 7,
+     "broken / cut / sever": 1,
+     "bent / kink": 1
+    },
+    "deposit": {
+     "dark / black": 22,
+     "deposit / coating / residue": 9,
+     "gouge": 7,
+     "broken / cut / sever": 5,
+     "scrape": 3,
+     "groove": 1
+    },
+    "welded strand": {
+     "fused / melt / weld": 2,
+     "deposit / coating / residue": 1
+    },
+    "bat_dinh:khong_phai_loi": {
+     "groove": 3,
+     "scrape": 3,
+     "deposit / coating / residue": 3,
+     "abrasion": 3,
+     "dark / black": 3,
+     "gouge": 1
+    },
+    "bat_dinh:ngoai_7_lop": {
+     "gap / separate": 3,
+     "dark / black": 1
+    }
+   }
+  },
+  "m1_ho_so": {
+   "luot": {
+    "long scratch": 117,
+    "crushed": 99,
+    "deposit": 27,
+    "welded strand": 3,
+    "bat_dinh:khong_phai_loi": 21,
+    "bat_dinh:ngoai_7_lop": 3
+   },
+   "chon": {
+    "long scratch": {
+     "long scratch": 114,
+     "broken strand": 2,
+     "deposit": 1
+    },
+    "crushed": {
+     "long scratch": 81,
+     "not_defect": 5,
+     "bent strand": 5,
+     "spaced strand": 4,
+     "deposit": 2,
+     "broken strand": 2
+    },
+    "deposit": {
+     "deposit": 10,
+     "long scratch": 5,
+     "broken strand": 4,
+     "spaced strand": 3,
+     "not_defect": 3,
+     "bent strand": 2
+    },
+    "welded strand": {
+     "welded strand": 3
+    },
+    "bat_dinh:khong_phai_loi": {
+     "not_defect": 11,
+     "long scratch": 4,
+     "deposit": 3,
+     "broken strand": 2,
+     "crushed": 1
+    },
+    "bat_dinh:ngoai_7_lop": {
+     "spaced strand": 2,
+     "not_defect": 1
+    }
+   },
+   "chu": {
+    "long scratch": {
+     "groove": 66,
+     "gouge": 29,
+     "bright / shiny": 23,
+     "scrape": 11,
+     "dark / black": 8,
+     "abrasion": 3,
+     "broken / cut / sever": 2
+    },
+    "crushed": {
+     "bright / shiny": 52,
+     "gouge": 43,
+     "dark / black": 25,
+     "scrape": 14,
+     "groove": 13,
+     "abrasion": 8,
+     "gap / separate": 4,
+     "bent / kink": 4,
+     "broken / cut / sever": 1
+    },
+    "deposit": {
+     "dark / black": 22,
+     "deposit / coating / residue": 10,
+     "gouge": 5,
+     "gap / separate": 4,
+     "scrape": 3,
+     "broken / cut / sever": 1
+    },
+    "welded strand": {
+     "fused / melt / weld": 3
+    },
+    "bat_dinh:khong_phai_loi": {
+     "dent / flatten / crush": 3,
+     "deposit / coating / residue": 3,
+     "groove": 1,
+     "broken / cut / sever": 1,
+     "abrasion": 1
+    },
+    "bat_dinh:ngoai_7_lop": {
+     "gap / separate": 2,
+     "dark / black": 1
+    }
+   }
+  },
+  "tim_vet_v23_tam": {
+   "long scratch": {
+    "tp": 55,
+    "n": 85
+   },
+   "crushed": {
+    "tp": 38,
+    "n": 85
+   },
+   "deposit": {
+    "tp": 10,
+    "n": 23
+   },
+   "welded strand": {
+    "tp": 4,
+    "n": 4
+   }
+  }
+ }
+}

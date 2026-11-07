@@ -1,0 +1,688 @@
+{
+ "danh_muc": [
+  {
+   "nguon": "ALN-EXP-019 E1 Hydro",
+   "prompt": "v2.2 ×1 (không hỏi tên)",
+   "luot": 258,
+   "khung": 258,
+   "box": 291,
+   "box_moi_luot": 1.13,
+   "luot_co_box": 184,
+   "khung_sach_luot": 32,
+   "khung_sach_co_box": 4
+  },
+  {
+   "nguon": "ALN-EXP-019 E1 Hydro",
+   "prompt": "v2.2 ×2 (không hỏi tên)",
+   "luot": 258,
+   "khung": 258,
+   "box": 308,
+   "box_moi_luot": 1.19,
+   "luot_co_box": 185,
+   "khung_sach_luot": 32,
+   "khung_sach_co_box": 6
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "hỏi từng lớp (box)",
+   "luot": 140,
+   "khung": 20,
+   "box": 88,
+   "box_moi_luot": 0.63,
+   "luot_co_box": 77,
+   "khung_sach_luot": 35,
+   "khung_sach_co_box": 14
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "hỏi từng lớp (điểm)",
+   "luot": 140,
+   "khung": 20,
+   "box": 112,
+   "box_moi_luot": 0.8,
+   "luot_co_box": 84,
+   "khung_sach_luot": 35,
+   "khung_sach_co_box": 15
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "hỏi từng lớp + định nghĩa (box)",
+   "luot": 140,
+   "khung": 20,
+   "box": 111,
+   "box_moi_luot": 0.79,
+   "luot_co_box": 86,
+   "khung_sach_luot": 35,
+   "khung_sach_co_box": 15
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "hỏi từng lớp + định nghĩa (điểm)",
+   "luot": 140,
+   "khung": 20,
+   "box": 137,
+   "box_moi_luot": 0.98,
+   "luot_co_box": 86,
+   "khung_sach_luot": 35,
+   "khung_sach_co_box": 19
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "mở + tên tự đặt (box)",
+   "luot": 20,
+   "khung": 20,
+   "box": 12,
+   "box_moi_luot": 0.6,
+   "luot_co_box": 11,
+   "khung_sach_luot": 5,
+   "khung_sach_co_box": 0
+  },
+  {
+   "nguon": "LVL-EXP-037 H20",
+   "prompt": "mở + tên tự đặt (điểm)",
+   "luot": 20,
+   "khung": 20,
+   "box": 17,
+   "box_moi_luot": 0.85,
+   "luot_co_box": 13,
+   "khung_sach_luot": 5,
+   "khung_sach_co_box": 2
+  }
+ ],
+ "hinh_tat_ca": {
+  "n": 810,
+  "rong_tv": 70,
+  "dai_tv": 177,
+  "hinh": {
+   "dài mảnh": 40,
+   "ngắn nhỏ": 103,
+   "gọn / vừa": 206,
+   "to dày": 461
+  },
+  "rong": {
+   "< 20 px": 33,
+   "20–40 px": 200,
+   "> 40 px": 577
+  }
+ },
+ "hinh_theo_prompt": {
+  "hỏi từng lớp (box)": {
+   "n": 88,
+   "rong_tv": 93,
+   "dai_tv": 238,
+   "hinh": {
+    "dài mảnh": 6,
+    "ngắn nhỏ": 12,
+    "gọn / vừa": 12,
+    "to dày": 58
+   },
+   "rong": {
+    "< 20 px": 2,
+    "20–40 px": 20,
+    "> 40 px": 66
+   }
+  },
+  "hỏi từng lớp + định nghĩa (box)": {
+   "n": 111,
+   "rong_tv": 61,
+   "dai_tv": 175,
+   "hinh": {
+    "dài mảnh": 5,
+    "ngắn nhỏ": 27,
+    "gọn / vừa": 23,
+    "to dày": 56
+   },
+   "rong": {
+    "< 20 px": 16,
+    "20–40 px": 21,
+    "> 40 px": 74
+   }
+  },
+  "mở + tên tự đặt (box)": {
+   "n": 12,
+   "rong_tv": 99,
+   "dai_tv": 420,
+   "hinh": {
+    "dài mảnh": 0,
+    "ngắn nhỏ": 0,
+    "gọn / vừa": 1,
+    "to dày": 11
+   },
+   "rong": {
+    "< 20 px": 0,
+    "20–40 px": 0,
+    "> 40 px": 12
+   }
+  },
+  "v2.2 ×1 (không hỏi tên)": {
+   "n": 291,
+   "rong_tv": 72,
+   "dai_tv": 171,
+   "hinh": {
+    "dài mảnh": 13,
+    "ngắn nhỏ": 28,
+    "gọn / vừa": 83,
+    "to dày": 167
+   },
+   "rong": {
+    "< 20 px": 3,
+    "20–40 px": 76,
+    "> 40 px": 212
+   }
+  },
+  "v2.2 ×2 (không hỏi tên)": {
+   "n": 308,
+   "rong_tv": 65,
+   "dai_tv": 177,
+   "hinh": {
+    "dài mảnh": 16,
+    "ngắn nhỏ": 36,
+    "gọn / vừa": 87,
+    "to dày": 169
+   },
+   "rong": {
+    "< 20 px": 12,
+    "20–40 px": 83,
+    "> 40 px": 213
+   }
+  }
+ },
+ "mo_trung_x_rong": {
+  "< 20 px": {
+   "không trúng vết nào": 14,
+   "crushed": 1
+  },
+  "20–40 px": {
+   "không trúng vết nào": 86,
+   "deposit": 22,
+   "broken strand": 13,
+   "long scratch": 12,
+   "spaced strand": 11,
+   "crushed": 11,
+   "bent strand": 4
+  },
+  "> 40 px": {
+   "deposit": 83,
+   "spaced strand": 70,
+   "không trúng vết nào": 67,
+   "welded strand": 56,
+   "broken strand": 54,
+   "crushed": 43,
+   "long scratch": 39,
+   "bent strand": 25
+  }
+ },
+ "mo_trung_x_hinh": {
+  "dài mảnh": {
+   "không trúng vết nào": 14,
+   "crushed": 6,
+   "deposit": 4,
+   "broken strand": 4,
+   "bent strand": 1
+  },
+  "ngắn nhỏ": {
+   "không trúng vết nào": 40,
+   "broken strand": 10,
+   "deposit": 5,
+   "spaced strand": 4,
+   "long scratch": 3,
+   "bent strand": 1,
+   "crushed": 1
+  },
+  "gọn / vừa": {
+   "không trúng vết nào": 75,
+   "crushed": 25,
+   "deposit": 21,
+   "broken strand": 20,
+   "spaced strand": 12,
+   "long scratch": 11,
+   "bent strand": 5,
+   "welded strand": 2
+  },
+  "to dày": {
+   "deposit": 75,
+   "spaced strand": 65,
+   "welded strand": 54,
+   "không trúng vết nào": 38,
+   "long scratch": 37,
+   "broken strand": 33,
+   "crushed": 23,
+   "bent strand": 22
+  }
+ },
+ "mo_trung": {
+  "không trúng vết nào": 167,
+  "deposit": 105,
+  "spaced strand": 81,
+  "broken strand": 67,
+  "welded strand": 56,
+  "crushed": 55,
+  "long scratch": 51,
+  "bent strand": 29
+ },
+ "ten": {
+  "n": 29,
+  "n_ten": 11,
+  "bang": [
+   {
+    "ten": "broken strand",
+    "so": 8,
+    "pt": 27.6,
+    "cong_don": 27.6,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 3
+    },
+    "diem": 5,
+    "trung": {
+     "crushed": 4,
+     "welded strand": 2,
+     "deposit": 2
+    }
+   },
+   {
+    "ten": "strand damage",
+    "so": 5,
+    "pt": 17.2,
+    "cong_don": 44.8,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 2
+    },
+    "diem": 3,
+    "trung": {
+     "deposit": 2,
+     "welded strand": 2,
+     "không trúng vết nào": 1
+    }
+   },
+   {
+    "ten": "strand abrasion",
+    "so": 3,
+    "pt": 10.3,
+    "cong_don": 55.2,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 1
+    },
+    "diem": 2,
+    "trung": {
+     "long scratch": 2,
+     "deposit": 1
+    }
+   },
+   {
+    "ten": "surface scratch",
+    "so": 2,
+    "pt": 6.9,
+    "cong_don": 62.1,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 1
+    },
+    "diem": 1,
+    "trung": {
+     "long scratch": 2
+    }
+   },
+   {
+    "ten": "surface gouge",
+    "so": 2,
+    "pt": 6.9,
+    "cong_don": 69.0,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 1
+    },
+    "diem": 1,
+    "trung": {
+     "long scratch": 1,
+     "không trúng vết nào": 1
+    }
+   },
+   {
+    "ten": "surface corrosion",
+    "so": 2,
+    "pt": 6.9,
+    "cong_don": 75.9,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 2
+    },
+    "diem": 0,
+    "trung": {
+     "deposit": 2
+    }
+   },
+   {
+    "ten": "surface abrasion",
+    "so": 2,
+    "pt": 6.9,
+    "cong_don": 82.8,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 1
+    },
+    "diem": 1,
+    "trung": {
+     "không trúng vết nào": 1,
+     "long scratch": 1
+    }
+   },
+   {
+    "ten": "corrosion",
+    "so": 2,
+    "pt": 6.9,
+    "cong_don": 89.7,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 0
+    },
+    "diem": 2,
+    "trung": {
+     "deposit": 2
+    }
+   },
+   {
+    "ten": "surface gouging",
+    "so": 1,
+    "pt": 3.4,
+    "cong_don": 93.1,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 1
+    },
+    "diem": 0,
+    "trung": {
+     "long scratch": 1
+    }
+   },
+   {
+    "ten": "abrasion",
+    "so": 1,
+    "pt": 3.4,
+    "cong_don": 96.6,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 0
+    },
+    "diem": 1,
+    "trung": {
+     "long scratch": 1
+    }
+   },
+   {
+    "ten": "strand nick",
+    "so": 1,
+    "pt": 3.4,
+    "cong_don": 100.0,
+    "rong": {
+     "< 20 px": 0,
+     "20–40 px": 0,
+     "> 40 px": 0
+    },
+    "diem": 1,
+    "trung": {
+     "không trúng vết nào": 1
+    }
+   }
+  ]
+ },
+ "hoi_tung_lop": {
+  "hỏi từng lớp (box)": {
+   "long scratch": {
+    "khung": 20,
+    "khung_co_lop": 5,
+    "bao_co_khi_co_lop": 5,
+    "bao_co_khi_khong_co_lop": 9,
+    "khung_khong_co_lop": 15,
+    "box": 16,
+    "box_trung_dung_lop": 4,
+    "box_trung_lop_khac": 3,
+    "box_khong_trung": 9
+   },
+   "crushed": {
+    "khung": 20,
+    "khung_co_lop": 2,
+    "bao_co_khi_co_lop": 2,
+    "bao_co_khi_khong_co_lop": 8,
+    "khung_khong_co_lop": 18,
+    "box": 10,
+    "box_trung_dung_lop": 1,
+    "box_trung_lop_khac": 6,
+    "box_khong_trung": 3
+   },
+   "broken strand": {
+    "khung": 20,
+    "khung_co_lop": 0,
+    "bao_co_khi_co_lop": 0,
+    "bao_co_khi_khong_co_lop": 7,
+    "khung_khong_co_lop": 20,
+    "box": 9,
+    "box_trung_dung_lop": 0,
+    "box_trung_lop_khac": 8,
+    "box_khong_trung": 1
+   },
+   "deposit": {
+    "khung": 20,
+    "khung_co_lop": 6,
+    "bao_co_khi_co_lop": 4,
+    "bao_co_khi_khong_co_lop": 6,
+    "khung_khong_co_lop": 14,
+    "box": 13,
+    "box_trung_dung_lop": 6,
+    "box_trung_lop_khac": 2,
+    "box_khong_trung": 5
+   },
+   "welded strand": {
+    "khung": 20,
+    "khung_co_lop": 2,
+    "bao_co_khi_co_lop": 2,
+    "bao_co_khi_khong_co_lop": 16,
+    "khung_khong_co_lop": 18,
+    "box": 19,
+    "box_trung_dung_lop": 2,
+    "box_trung_lop_khac": 11,
+    "box_khong_trung": 6
+   },
+   "spaced strand": {
+    "khung": 20,
+    "khung_co_lop": 4,
+    "bao_co_khi_co_lop": 3,
+    "bao_co_khi_khong_co_lop": 7,
+    "khung_khong_co_lop": 16,
+    "box": 11,
+    "box_trung_dung_lop": 3,
+    "box_trung_lop_khac": 3,
+    "box_khong_trung": 5
+   },
+   "bent strand": {
+    "khung": 20,
+    "khung_co_lop": 0,
+    "bao_co_khi_co_lop": 0,
+    "bao_co_khi_khong_co_lop": 8,
+    "khung_khong_co_lop": 20,
+    "box": 10,
+    "box_trung_dung_lop": 0,
+    "box_trung_lop_khac": 9,
+    "box_khong_trung": 1
+   }
+  },
+  "hỏi từng lớp + định nghĩa (box)": {
+   "long scratch": {
+    "khung": 20,
+    "khung_co_lop": 5,
+    "bao_co_khi_co_lop": 5,
+    "bao_co_khi_khong_co_lop": 9,
+    "khung_khong_co_lop": 15,
+    "box": 19,
+    "box_trung_dung_lop": 4,
+    "box_trung_lop_khac": 3,
+    "box_khong_trung": 12
+   },
+   "crushed": {
+    "khung": 20,
+    "khung_co_lop": 2,
+    "bao_co_khi_co_lop": 2,
+    "bao_co_khi_khong_co_lop": 17,
+    "khung_khong_co_lop": 18,
+    "box": 22,
+    "box_trung_dung_lop": 1,
+    "box_trung_lop_khac": 11,
+    "box_khong_trung": 10
+   },
+   "broken strand": {
+    "khung": 20,
+    "khung_co_lop": 0,
+    "bao_co_khi_co_lop": 0,
+    "bao_co_khi_khong_co_lop": 10,
+    "khung_khong_co_lop": 20,
+    "box": 13,
+    "box_trung_dung_lop": 0,
+    "box_trung_lop_khac": 11,
+    "box_khong_trung": 2
+   },
+   "deposit": {
+    "khung": 20,
+    "khung_co_lop": 6,
+    "bao_co_khi_co_lop": 5,
+    "bao_co_khi_khong_co_lop": 8,
+    "khung_khong_co_lop": 14,
+    "box": 23,
+    "box_trung_dung_lop": 7,
+    "box_trung_lop_khac": 4,
+    "box_khong_trung": 12
+   },
+   "welded strand": {
+    "khung": 20,
+    "khung_co_lop": 2,
+    "bao_co_khi_co_lop": 2,
+    "bao_co_khi_khong_co_lop": 9,
+    "khung_khong_co_lop": 18,
+    "box": 12,
+    "box_trung_dung_lop": 2,
+    "box_trung_lop_khac": 7,
+    "box_khong_trung": 3
+   },
+   "spaced strand": {
+    "khung": 20,
+    "khung_co_lop": 4,
+    "bao_co_khi_co_lop": 3,
+    "bao_co_khi_khong_co_lop": 9,
+    "khung_khong_co_lop": 16,
+    "box": 13,
+    "box_trung_dung_lop": 3,
+    "box_trung_lop_khac": 5,
+    "box_khong_trung": 5
+   },
+   "bent strand": {
+    "khung": 20,
+    "khung_co_lop": 0,
+    "bao_co_khi_co_lop": 0,
+    "bao_co_khi_khong_co_lop": 7,
+    "khung_khong_co_lop": 20,
+    "box": 9,
+    "box_trung_dung_lop": 0,
+    "box_trung_lop_khac": 9,
+    "box_khong_trung": 0
+   }
+  }
+ },
+ "goi_ten_theo_co": {
+  "bent strand | 20–40 px": {
+   "dung": 2,
+   "n": 3
+  },
+  "bent strand | > 40 px": {
+   "dung": 3,
+   "n": 42
+  },
+  "broken strand | 20–40 px": {
+   "dung": 13,
+   "n": 21
+  },
+  "broken strand | > 40 px": {
+   "dung": 44,
+   "n": 72
+  },
+  "crushed | 20–40 px": {
+   "dung": 4,
+   "n": 18
+  },
+  "crushed | > 40 px": {
+   "dung": 25,
+   "n": 69
+  },
+  "deposit | 20–40 px": {
+   "dung": 6,
+   "n": 12
+  },
+  "deposit | > 40 px": {
+   "dung": 63,
+   "n": 105
+  },
+  "long scratch | 20–40 px": {
+   "dung": 6,
+   "n": 6
+  },
+  "long scratch | > 40 px": {
+   "dung": 59,
+   "n": 66
+  },
+  "spaced strand | > 40 px": {
+   "dung": 201,
+   "n": 243
+  },
+  "welded strand | > 40 px": {
+   "dung": 32,
+   "n": 51
+  }
+ },
+ "co_vet_chuyen_gia": {
+  "long scratch": {
+   "< 20 px": 0,
+   "20–40 px": 7,
+   "> 40 px": 31
+  },
+  "crushed": {
+   "< 20 px": 0,
+   "20–40 px": 7,
+   "> 40 px": 37
+  },
+  "broken strand": {
+   "< 20 px": 0,
+   "20–40 px": 13,
+   "> 40 px": 58
+  },
+  "deposit": {
+   "< 20 px": 0,
+   "20–40 px": 4,
+   "> 40 px": 53
+  },
+  "welded strand": {
+   "< 20 px": 0,
+   "20–40 px": 0,
+   "> 40 px": 33
+  },
+  "spaced strand": {
+   "< 20 px": 0,
+   "20–40 px": 0,
+   "> 40 px": 122
+  },
+  "bent strand": {
+   "< 20 px": 0,
+   "20–40 px": 2,
+   "> 40 px": 22
+  }
+ }
+}
