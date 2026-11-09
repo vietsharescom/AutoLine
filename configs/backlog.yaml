@@ -1900,6 +1900,75 @@ items:
   dod: 'REF DRAFT → Andy chốt mẫu ~60 box gouge / scratch (EXP-042 Excel) → fit luật → REF v1.0 → QĐ'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
   ghi_chu: 'QĐ 175 (08/11, phiên 29): phần v0 XONG — ALN-REF-017 v0.2 APPROVED (Class Card LineVue v0, sửa theo GPT cross-check) → ALN-197 mở; phần v1 (REF chuẩn lớp đầy đủ, số ngưỡng từ EXP-047) còn lại. QĐ 174 (08/11): Class Card v0 = cổng vẽ lại pilot. QĐ 160. Thêm từ EXP-045 (08/11, QĐ 170): ngưỡng nhìn được 6 cặp (mốc / đen dơ · scratch nhỏ · crush nhỏ · abrasion nhẹ · bề mặt xù xì · khe bụi) — số đặt từ ô Andy gán (nho_duoi_nguong 16 · mold 12 · abrasion_nhe 9) · ranh giới abrasion ↔ scratch ↔ crushed (F147) · welded dọc LineVue ↔ deposit (F079) · kim loại nổi dọc biên (chua_co_lop) · discoloration = tình trạng bề mặt, không lỗi (F136) · nhóm cáp oxy hoá chấm riêng · ảnh mẫu figs EXP-045 §4.1. Khung ngưỡng đã đặt ở REF-016 v1.1 §3.2b.'
+- key: ALN-216
+  loai: Task
+  cha: ALN-053
+  ten: 'RESET đo lại nền (QĐ 209) — đóng băng rule hậu xử lý · detector thô C0 (đường đánh đổi) · sổ tổn thất từng bước · danh sách audit · MDE bootstrap video · kiểm kê video độc lập · đề xuất luật kết luận theo cỡ mẫu'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  kiem:
+  - exp:EXP-062
+  nguoi: Claude README + test + code (CPU, 0 USD) · Andy gửi GPT cross-check + duyệt README (QĐ 109)
+  dod: 'README v0.1 DRAFT → GPT cross-check → sửa → Andy APPROVE → test → chạy → báo cáo + sổ cái → QĐ luật kết luận mới'
+  tai_lieu: 'experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/README.md'
+  ghi_chu: 'Phiên 31 (09/11): Andy "đồng ý. viết ngay kế hoạch cho gpt cross check" sau phân tích vì sao EXP-048…061 không đạt (pipeline chặn · nhãn · luật kết luận vượt cỡ mẫu · train lại chấm qua B0). Trong thời gian này không mở nhánh rule mới.'
+- key: ALN-220
+  loai: Task
+  cha: ALN-053
+  ten: 'Chuẩn kỹ thuật chung Hydro + LineVue (REF-018 v0.3 + configs/tieu_chuan_ky_thuat.yaml → Excel): Andy duyệt → v1.0; ngưỡng TẠM từ khảo sát nhãn thật'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Claude soạn + đo (CPU, 0 USD) · Andy duyệt
+  dod: 'Andy duyệt REF-018 → v1.0 APPROVED; YAML là nguồn duy nhất; test_tieu_chuan xanh'
+  kiem: []
+  tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
+  ghi_chu: 'Phiên 31: 64 dòng 3 tầng + sheet hiện trạng (MIN–MAX 7 lớp) + đặc tính 16 × 7 lớp + cột Dùng cho. Phát hiện: Hydro vẽ box to hơn LineVue nhiều lần; vỏ bao cỡ box không tách rác; độ đồng hướng vân tách crushed (LV 0,72 · HY 0,84).'
+- key: ALN-221
+  loai: Task
+  cha: ALN-053
+  ten: 'Thử gộp có chọn lọc box Hydro (welded / broken / bent / spaced) vào tập học LineVue; chuẩn quy ước vẽ; chấm riêng LineVue'
+  uu_tien: 2
+  trang_thai: Backlog
+  nguoi: Claude README (GPU máy Andy, 0 USD) · Andy duyệt (QĐ 109)
+  dod: 'README → Andy APPROVE → train → chấm LineVue không kém → báo cáo'
+  kiem: []
+  tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
+  ghi_chu: 'Phiên 31: Andy hỏi "vì sao không lấy từ Hydro"; rủi ro: Hydro bỏ vết nhẹ + box to (T3-SS1).'
+- key: ALN-219
+  loai: Task
+  cha: ALN-053
+  ten: 'Gộp mảnh không dùng đáp án (sau EXP-064): nối box máy thẳng hàng dọc vết dài, khe > 0,5 sợi; ngưỡng chọn OOF pilot, Q4 một lần; theo dõi gộp nhầm'
+  uu_tien: 2
+  trang_thai: Backlog
+  nguoi: Claude README + test + code (CPU, 0 USD) · Andy QĐ luật kết luận (QĐ 209) + duyệt README (QĐ 109)
+  dod: 'QĐ luật kết luận → README DRAFT → Andy APPROVE → test → code → chạy CPU → báo cáo + Word + sổ cái'
+  kiem: []
+  tai_lieu: 'experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md'
+  ghi_chu: 'Phiên 31 (09/11): Andy "NOTE KẾ HOẠCH NÀY LẠI" — hoãn, Andy cân nhắc tạm dừng thử nghiệm để nghiệm thu pipeline. Trần EXP-064 Q4 −1,36 thao tác / ảnh. CT-027.'
+- key: ALN-218
+  loai: Task
+  cha: ALN-053
+  ten: 'Đ8 (RPT-035 §5) — EXP-064: phân loại vết lệch hình (máy đúng chỗ, trượt IoU 0,3) L1–L5 + trần lợi ích khi khớp cỡ box (T1 / T2 oracle · T3 phóng box × k chọn trên pilot); CPU, không đổi vận hành'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude README + test + code (CPU, 0 USD) · Andy duyệt README (QĐ 109)
+  dod: 'README DRAFT → Andy APPROVE → test → code → chạy CPU → báo cáo + sổ cái'
+  kiem:
+  - exp:EXP-064
+  tai_lieu: 'experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md'
+  ghi_chu: 'Phiên 31 (09/11): Andy "viết Đ8". Căn cứ EXP-062: Q4 R tâm 0,77 vs R@0,3 0,39; cỡ box người Q4 58 × 292 vs máy 27 × 137 (trung vị). EXP-063 KHÔNG ĐẠT → Đ8 lên trước Đ3.'
+- key: ALN-217
+  loai: Task
+  cha: ALN-053
+  ten: 'Đ2 (RPT-035 §5.1) — train lại RF-DETR p23 trên nhãn pilot lớp QĐ 138 + 12–13 vết chưa vẽ, chấm ở đầu ra detector (C0b) cạnh B0; OOF pilot 5 fold × 3 seed + Q4 3 seed'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Claude README + test + code (GPU máy Andy, 0 USD — QĐ 201) · Andy duyệt README (QĐ 109) + chọn cách chạy (a) sau EXP-062 / (b) song song
+  dod: 'README DRAFT → Andy APPROVE → test → code → train ~2–2,5 giờ → báo cáo + sổ cái'
+  kiem:
+  - exp:EXP-063
+  tai_lieu: 'experiments/ALN-EXP-063_20261109_TRAIN_LAI_NHAN_QD138/README.md'
+  ghi_chu: 'Phiên 31 (09/11): README EXP-063 v0.1 DRAFT. Andy "ghi vào note và kế hoạch thử nghiệm trong báo cáo. sẽ làm ngay sau khi tổng hợp báo cáo". EXP-049 / 050 / 051 đã có vết chưa vẽ nhưng vẫn lớp pilot bản cũ (9 ảnh crushed khác QĐ 138) và chỉ chấm qua B0. CT-026.'
 - key: ALN-215
   loai: Task
   cha: ALN-053

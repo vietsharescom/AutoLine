@@ -1,0 +1,161 @@
+{
+ "du": 0.2,
+ "vo_bao": {
+  "bent strand": {
+   "ngan": [
+    0.504,
+    5.76
+   ],
+   "dai": [
+    1.16,
+    27.252
+   ],
+   "ti_le": [
+    0.848,
+    12.192
+   ]
+  },
+  "broken strand": {
+   "ngan": [
+    0.384,
+    10.416
+   ],
+   "dai": [
+    0.8,
+    64.248
+   ],
+   "ti_le": [
+    0.8,
+    21.396
+   ]
+  },
+  "crushed": {
+   "ngan": [
+    0.176,
+    6.204
+   ],
+   "dai": [
+    0.504,
+    70.596
+   ],
+   "ti_le": [
+    0.8,
+    38.94
+   ]
+  },
+  "deposit": {
+   "ngan": [
+    0.112,
+    9.072
+   ],
+   "dai": [
+    0.448,
+    39.84
+   ],
+   "ti_le": [
+    0.8,
+    57.936
+   ]
+  },
+  "long scratch": {
+   "ngan": [
+    0.088,
+    11.94
+   ],
+   "dai": [
+    0.184,
+    69.912
+   ],
+   "ti_le": [
+    0.824,
+    87.972
+   ]
+  },
+  "spaced strand": {
+   "ngan": [
+    0.624,
+    17.58
+   ],
+   "dai": [
+    1.928,
+    69.816
+   ],
+   "ti_le": [
+    0.8,
+    23.22
+   ]
+  },
+  "welded strand": {
+   "ngan": [
+    0.392,
+    8.94
+   ],
+   "dai": [
+    0.6,
+    19.284
+   ],
+   "ti_le": [
+    0.8,
+    6.432
+   ]
+  },
+  "long scratch LV p10-p90": {
+   "ngan": [
+    0.22,
+    1.18
+   ],
+   "dai": [
+    0.69,
+    10.53
+   ],
+   "ti_le": [
+    2.18,
+    14.88
+   ]
+  }
+ },
+ "vo_bao_hop_moi_lop": {
+  "ngan": [
+   0.088,
+   17.58
+  ],
+  "dai": [
+   0.184,
+   70.596
+  ],
+  "ti_le": [
+   0.8,
+   87.972
+  ]
+ },
+ "tap": {
+  "pilot": {
+   "box": 124,
+   "ngoai_ls": 0,
+   "ngoai_ls_rac": 0,
+   "ngoai_ls_vet": 0,
+   "ngoai_hop": 0,
+   "ngoai_hop_rac": 0,
+   "ngoai_hop_vet": 0,
+   "ngoai_lv1090": 45,
+   "ngoai_lv1090_rac": 27,
+   "ngoai_lv1090_vet": 18,
+   "rac_tong": 58,
+   "vi_du_ngoai": []
+  },
+  "q4": {
+   "box": 142,
+   "ngoai_ls": 0,
+   "ngoai_ls_rac": 0,
+   "ngoai_ls_vet": 0,
+   "ngoai_hop": 0,
+   "ngoai_hop_rac": 0,
+   "ngoai_hop_vet": 0,
+   "ngoai_lv1090": 54,
+   "ngoai_lv1090_rac": 25,
+   "ngoai_lv1090_vet": 29,
+   "rac_tong": 59,
+   "vi_du_ngoai": []
+  }
+ }
+}

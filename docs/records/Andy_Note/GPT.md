@@ -1,207 +1,220 @@
-Hai kết quả này làm rõ hướng kỹ thuật tiếp theo của AutoLine:
+D:\AutoLine\docs\records\Andy_Note\GPT.mdTôi đã bổ sung kết quả ALN-EXP-064 v1.0 vào đánh giá ALN-RPT-035. Kết quả này làm thay đổi thứ tự ưu tiên của kế hoạch cải tiến: không nên tiếp tục ưu tiên phóng box hoặc chuẩn hóa kích thước box một cách tổng quát. Đòn bẩy lớn nhất được xác định hiện nay là nối lại các mảnh box mà RF-DETR đã phát hiện trên cùng một vết dài.
 
-EXP-059 cho thấy gộp hai sửa an toàn có tín hiệu giảm thao tác, nhưng chưa đủ bằng chứng để thay đổi pipeline. EXP-060 cho thấy phần lớn vết GPT cứu được không phải do RF hoàn toàn không phát hiện, mà do RF phát hiện đúng vị trí nhưng chấm điểm quá thấp.
+Đây là phát hiện quan trọng hơn một thử nghiệm giảm threshold thông thường, vì nó chỉ ra nguyên nhân cụ thể khiến máy đặt box đúng vùng nhưng vẫn bị tính sai IoU.
+1. Phát hiện mới từ EXP-064
+EXP-064 — DONE, đạt về chẩn đoán
+62%
+Các trường hợp Q4 đặt đúng vị trí nhưng trượt IoU 0.3 là do máy chia một vết dài thành nhiều box nhỏ.
 
-Vì vậy, tôi đồng ý với hướng ưu tiên chuyển từ “bỏ box GPT rác” sang cải thiện khả năng giữ và xếp hạng box RF điểm thấp, trước hết ở lớp crushed. Tuy nhiên, cần phân biệt hai việc: giữ box RF yếu khi GPT đồng thuận là một thay đổi hậu xử lý; ngưỡng riêng theo lớp là một thay đổi quyết định điểm. Chưa nên gộp cả hai vào một thử nghiệm mà không có ablation riêng.
-1. Đọc kết quả cùng nhau
-Phát hiện	Ý nghĩa	Mức độ tin cậy
-EXP-059 giảm khoảng 0,17 thao tác/ảnh ở pilot và 0,20 ở Q4	Hai sửa hậu xử lý có tín hiệu lợi ích nhất quán	Chưa đủ bằng chứng thống kê
-Q4 không mất vết theo cả IoU và tâm	Tín hiệu an toàn đáng chú ý	Tốt trong Q4 đã kiểm tra, chưa chứng minh trên video độc lập
-15/18 vết chỉ GPT bắt có box RF ôm đúng vết nhưng điểm dưới 0,30	RF có khả năng định vị, vấn đề chủ yếu nằm ở điểm số và thứ hạng	Bằng chứng chẩn đoán khá rõ
-11/18 vết là crushed	Có thể tồn tại vấn đề riêng của lớp này	Giả thuyết về nhãn cũ cần xác minh
-6–8 box gộp nhầm nhiều vết xuất hiện ở mọi nhánh	Rủi ro gộp nhầm chưa được giải quyết	Cần xây dựng thước đo và điều tra riêng
+- Trung bình 3.75 box máy cho một vết người vẽ trên Q4.
+- Có vết bị chia thành 6–9 mảnh.
+- Nguyên nhân box máy ngắn hơn một nửa chỉ chiếm 29%.
+- Lỗi do người vẽ box quá to chỉ chiếm 1.5%.
 
-EXP-060 chia 18 vết thành 12 vết RF thấy yếu, 3 vết RF thấy ở mức trung bình và 3 vết RF không thấy. Các box RF yếu có IoU với vết khoảng 0,3–0,8 nhưng điểm chỉ 0,01–0,09. Đây là căn cứ để ưu tiên nghiên cứu cách giữ box điểm thấp, thay vì lập tức đầu tư thêm dữ liệu hoặc tăng độ phân giải. README(20261109-124102).md
+Điều này điều chỉnh lại nhận định trước trong RPT-035:
+- Không phải vấn đề chính là người vẽ GT quá rộng.
+- Không phải giải pháp chính là phóng to tất cả box máy.
+- Vấn đề nổi bật là model phát hiện các đoạn của một defect dài nhưng chưa kết hợp chúng thành một box tương ứng với cách con người vẽ.
+EXP-064 còn cho thấy phóng box đồng loạt ×1.25 gần như không có tác dụng: Q4 chỉ giảm khoảng 0.07 thao tác/ảnh, khoảng tin cậy chứa 0. Vì vậy, không nên dành EXP tiếp theo để thử nhiều hệ số phóng box. ALN-EXP-064_BAO_CAO_v1.0.docx
 
-2. Tôi đề xuất ba hướng, theo thứ tự ưu tiên
-Hướng A — Giữ RF yếu khi GPT đồng thuận tại cùng vị trí.
+2. Mức cải thiện có thể đạt được
+Chỉ số	B0 hiện tại	T2 — gộp mảnh theo đáp án	Thay đổi
+Pilot thao tác/ảnh	4.63	4.07	−12%
+Pilot P@0.3	0.328	0.392	Tăng
+Pilot recall tâm	0.737	0.704	Giảm
+Q4 thao tác/ảnh	4.19	2.83	−32%
+Q4 P@0.3	0.159	0.318	Gấp đôi
+Q4 recall tâm	0.770	0.733	Giảm
 
-Đây là hướng nên thử đầu tiên vì có bằng chứng trực tiếp từ EXP-060 và không cần huấn luyện lại:
-- Giữ box RF điểm thấp, ví dụ từ 0,01 đến dưới 0,10, nếu có box GPT hỗ trợ cùng vị trí.
-- Dùng điều kiện giao nhau đã định nghĩa trước, chẳng hạn IoU ≥ 0,10.
-- Không giữ tất cả box RF điểm thấp trên toàn ảnh; chỉ giữ những box có bằng chứng đồng thuận.
-- Theo dõi riêng các trường hợp GPT và RF cùng định vị đúng một vết, nhưng hình học box khác nhau.
-G2a trong EXP-055 đã có tín hiệu giảm khoảng 0,20 thao tác/ảnh trên pilot, nhưng chưa được chấm Q4. Vì vậy, đây là ứng viên cần kiểm chứng, chưa phải giải pháp đã đạt.
+Cảnh báo quan trọng: T2 sử dụng đáp án để biết những box nào thuộc cùng một defect. Đây là mức trần chẩn đoán, không phải kết quả của một thuật toán có thể triển khai ngay. Thuật toán gộp thực tế chắc chắn có thể đạt thấp hơn.
 
-Hướng B — Kiểm tra ngưỡng riêng cho crushed.
+Nhưng kết quả đủ mạnh để xác định một hướng nghiên cứu mới: xây dựng thuật toán gộp mảnh dựa trên hình học và vị trí của box máy, không dựa vào GT.
+ALN-EXP-064_BAO_CAO_v1.0.docx
 
-Không nên đơn giản hạ ngưỡng RF cho tất cả các lớp. Thay vào đó:
-- Thống kê phân bố điểm RF của từng lớp trên các box đúng và box rác.
-- Tính riêng recall và false positive khi thay đổi ngưỡng crushed.
-- Kiểm tra các trường hợp crushed bị dự đoán thành long scratch hoặc lớp khác.
-- So sánh với các lớp deposit và long scratch để tránh lợi ích giả do chỉ tăng số box.
-Đặc biệt, giả thuyết p23 học nhãn crushed cũ trước khi QĐ138 chuyển 20 box sang long scratch là đáng kiểm tra, nhưng EXP-060 chưa chứng minh đây là nguyên nhân gây điểm thấp. Cần kiểm tra lịch sử nhãn và dự đoán từng box trước khi quyết định sửa nhãn hoặc huấn luyện lại.
+3. Báo cáo kế hoạch cải tiến tổng thể sau khi bổ sung EXP-064
+AUTOLINE — KẾ HOẠCH CẢI TIẾN LỚN TIẾP THEO
+Cập nhật sau ALN-RPT-035 v1.3 và ALN-EXP-064 v1.0
 
-Hướng C — Xác định phần RF thực sự không phát hiện.
+Ngày: 09/11/2026
+Trạng thái: Đề xuất kế hoạch — chờ Andy phê duyệt
+Mục tiêu: Nâng chất lượng bản nháp defect, giảm thao tác và chứng minh hiệu quả trên video chưa từng sử dụng.
 
-Chỉ 3/18 vết không có box RF nào có tâm trong vết. Nhóm này cần được tách riêng, vì giải pháp giữ box yếu không giúp được chúng. Cần xem chúng có chung đặc điểm về loại vết, chất lượng ảnh, vị trí trên cáp hay video không. Chưa có đủ bằng chứng để kết luận cần thêm dữ liệu.
-3. Thiết kế thử nghiệm tiếp theo
-Tôi đề xuất một thử nghiệm CPU offline mới, tạm gọi là EXP-061 — Khôi phục recall từ RF điểm thấp.
-Nhánh	Quy tắc	Câu hỏi cần trả lời
-B0	Pipeline hiện hành	Mốc so sánh
-B1	Cấu hình gộp EXP-059	Lợi ích nền của hai sửa an toàn
-B2	B1 + giữ RF yếu khi GPT đồng thuận	Có phục hồi được các vết G1 bỏ mất không?
-B3	B1 + ngưỡng riêng cho crushed	Có cải thiện recall lớp crushed không?
-B4	B1 + cả hai hướng A và B	Hai giải pháp có bổ trợ hay gây tăng box rác?
+I. KẾT LUẬN ĐIỀU HÀNH
+AutoLine đã đạt được cải thiện đáng kể từ U2 ban đầu đến B0:
+- Pilot: thao tác giảm từ 6.93 xuống 4.63/ảnh.
+- Q4: thao tác giảm từ 5.91 xuống 4.19/ảnh.
+- Precision @IoU 0.3 tăng trên cả Pilot và Q4.
+- S3 giảm thêm khoảng 4–5% thao tác so với B0 nhưng chưa đủ bằng chứng để thay thế baseline.
+ALN-EXP-064 phát hiện một nguyên nhân quan trọng chưa được giải quyết: RF-DETR chia một defect dài thành nhiều box nhỏ. Trên Q4, 62% trường hợp đặt đúng chỗ nhưng trượt IoU 0.3 thuộc nhóm bị chia mảnh; trung bình 3.75 box máy cho một defect người vẽ.
 
-Các nhánh phải giữ nguyên dữ liệu, checkpoint, cách tính điểm và quy tắc matching. Nếu chỉ có thể dùng lại dự đoán đã lưu thì phải ghi rõ phạm vi dự đoán nào đủ điều kiện cho từng nhánh.
-Tiêu chí cần khóa trước khi chạy
-1. Thao tác/ảnh, tách ảnh good và ảnh lỗi.
-2. P/R/F1 @IoU 0,3; P/R @IoU 0,5; recall tâm.
-3. Recall riêng cho crushed, long scratch, deposit.
-4. Số vết chỉ GPT bắt được nhưng được RF khôi phục.
-5. Số box rác được thêm vào.
-6. Số trường hợp một box phủ tâm của từ hai vết trở lên; phân biệt gộp nhầm hai vết khác nhau với box rộng nhưng vẫn hợp lý.
-7. Số vết mất và lý do mất qua từng stage: gate, top-7, U2, merge.
-Không chọn nhánh chỉ dựa vào thao tác/ảnh. Cần có giới hạn recall và false merge được khóa trước. Q4 đã được xem nhiều lần nên chỉ dùng làm tập chẩn đoán; xác nhận cuối cùng vẫn cần video độc lập có GT box.
-4. Quyết định tôi khuyến nghị
-- Giữ cấu hình EXP-059 làm ứng viên thử nghiệm, chưa đưa vào production.
-- Ưu tiên B2: giữ RF yếu khi GPT đồng thuận.
-- Chạy B3 như một ablation riêng để kiểm tra vấn đề crushed, không thay đổi nhãn trong thử nghiệm này.
-- Chưa huấn luyện lại, chưa đổi checkpoint, chưa thay đổi ngưỡng production.
-- Đưa false merge thành một chỉ số chính thức, vì hiện tại đây là rủi ro chưa được đo đủ tốt.
-Kết luận chiến lược: EXP-060 đã thay đổi cách nhìn về nút thắt của RF-DETR. Vấn đề lớn nhất hiện thấy không phải detector hoàn toàn không nhìn thấy vết, mà là một số vết đã được định vị nhưng điểm quá thấp để vượt qua hậu xử lý. Đây là cơ hội cải thiện recall bằng hậu xử lý trước khi phải đầu tư thêm dữ liệu hoặc GPU.
-hợp lý về chiến lược và nên dùng làm hướng thiết kế thử nghiệm tiếp theo, nhưng cần bổ sung một số điều kiện để tránh kết luận quá sớm rằng đã tìm được cách bỏ GPT độc quyền mà không mất recall.
+Nếu gộp đúng các mảnh, mức trần chẩn đoán cho thấy:
+- Q4 thao tác có thể giảm từ 4.19 xuống 2.83/ảnh.
+- Q4 precision @0.3 có thể tăng từ 0.159 lên 0.318.
+- Pilot thao tác có thể giảm từ 4.63 xuống 4.07/ảnh.
+Đây là mức trần sử dụng đáp án, chưa phải hiệu quả thực tế có thể đạt.
 
-Điểm quan trọng là phải kết hợp ba kết quả: EXP-055 cho biết bỏ GPT độc quyền giảm thao tác nhưng mất recall; EXP-059 cho thấy sửa an toàn có tín hiệu lợi ích nhưng chưa đủ bằng chứng; EXP-060 chỉ ra phần lớn vết bị mất thực ra RF đã định vị được nhưng điểm thấp.
-1. Phân tích đề xuất (a): Có dùng S3 làm cấu hình vận hành không?
-Tôi đồng ý: chưa đổi cấu hình vận hành.
+Kết luận chiến lược:
 
-S3 có tín hiệu tích cực:
-Chỉ số	Pilot	Q4
-Giảm thao tác/ảnh	0,17	0,20
-Recall @0,3	0,546 → 0,540	0,388 → 0,394
-Recall tâm	0,737 → 0,730	0,770 → 0,770
-Vết mất	1/2 seed	0
+Không tiếp tục mở rộng các rule lọc rác hoặc phóng box hàng loạt. Ưu tiên tiếp theo là phát triển thuật toán nối các mảnh box của cùng một defect dài, sau đó mới tiếp tục nhánh cải thiện scoring của detector và xác nhận trên video mới.
+II. BASELINE VÀ NGUYÊN TẮC KHÔNG THAY ĐỔI
+Giữ nguyên:
+- Checkpoint: p23_hydro1_s0.
+- Pipeline: B0 — stage1_nhap.yaml.
+- S3 là ứng viên, chưa thay B0.
+- Không sử dụng E3 để training.
+- Q4 chỉ dùng chẩn đoán, không dùng để liên tục tối ưu threshold.
+- Không gọi GPT API mới.
+- Không thuê GPU, chi phí 0 USD.
+- Chỉ chạy EXP khi README được Andy phê duyệt.
+- Mọi EXP phải báo cả kết quả so với B0 và kết quả cộng dồn so với U2 ban đầu.
+Không đổi checkpoint vận hành trong khi đang phát triển thuật toán gộp mảnh.
+III. KẾ HOẠCH LỚN GỒM 5 CHƯƠNG TRÌNH
+CHƯƠNG TRÌNH 1 — GỘP CÁC MẢNH BOX CÙNG MỘT DEFECT DÀI
+Ưu tiên P0 — Việc đầu tiên cần thực hiện
 
-Có ba lý do để chưa triển khai:
+Giả thuyết:
 
-Thứ nhất, lợi ích chưa đạt tiêu chí thống kê. Khoảng tin cậy của chênh lệch thao tác chạm 0. Vì vậy, không thể khẳng định mức giảm thao tác là lợi ích thực sự thay vì biến động theo video hoặc seed.
+RF-DETR đã phát hiện nhiều đoạn của một vết dài nhưng mỗi đoạn được xuất thành một box riêng. Có thể nối những box thẳng hàng, gần nhau, cùng nằm trên hướng của một defect dài thành một box duy nhất.
 
-Thứ hai, pilot vẫn mất một vết. Dù chỉ xảy ra ở một trong hai seed, đây là tín hiệu cần giải thích. Q4 không mất vết không đủ để xóa bỏ rủi ro này, nhất là Q4 không phải tập độc lập.
+Thiết kế:
+1. Đọc danh sách box RF sau B0.
+2. Xác định các box có khả năng thuộc cùng một vết dài.
+3. Tính khoảng cách khe giữa các box theo bề rộng sợi cáp.
+4. Đo độ thẳng hàng, độ lệch ngang, hướng và mức chồng lấn.
+5. Thử các mức khe nối khác nhau, chọn trên Pilot.
+6. Đánh giá Q4 một lần theo phương án đã khóa.
+7. Kiểm tra các trường hợp hai defect gần nhau bị nối nhầm.
+Không dùng đáp án GT trong thuật toán. GT chỉ dùng để đánh giá sau khi thuật toán tạo kết quả.
 
-Thứ ba, chỉ số gộp nhầm 6–8 box mỗi tập chưa có baseline đủ rõ. Không thể xem nó là an toàn chỉ vì số lượng giống nhau giữa các nhánh. Cần phân biệt:
-- Một box rộng nhưng vẫn mô tả đúng một vết.
-- Một box phủ tâm của hai vết khác nhau.
-- Hai vết riêng biệt bị hợp nhất thành một box, gây mất khả năng chỉnh sửa độc lập.
-Do đó, quyết định hợp lý là:
+Chỉ số bắt buộc:
+- Số box máy trước và sau gộp.
+- Số box gộp đúng.
+- Số defect riêng bị nối nhầm.
+- Precision @0.3.
+- Recall @0.3.
+- Recall theo tâm.
+- Số thao tác/ảnh.
+- Số thao tác xóa, kéo sửa và vẽ thêm.
+- Kết quả từng seed và theo video.
+Mục tiêu phát triển đề xuất:
+- Giảm rõ rệt số box thừa trên các vết dài.
+- Q4 tiến gần mức 2.83 thao tác/ảnh của T2 nhưng không lấy đó làm cam kết.
+- Không làm recall theo tâm suy giảm đáng kể so với B0.
+- Không nối nhầm hai defect độc lập.
+Điều kiện dừng: Nếu thuật toán giảm thao tác nhưng thường xuyên nối hai defect riêng hoặc làm mất defect, không đưa vào pipeline.
+CHƯƠNG TRÌNH 2 — NÂNG KHẢ NĂNG SCORING CỦA RF-DETR
+Ưu tiên P1 — Sau khi có kết quả chẩn đoán và gộp mảnh
 
-Chưa triển khai
- Giữ S3 làm cấu hình ứng viên và dùng nó làm baseline trong thử nghiệm tiếp theo.
-2. Phân tích đề xuất (b): Kết hợp giữ RF yếu và ngưỡng riêng crushed
-Tôi đồng ý với giả thuyết chính:
-Có thể bỏ phần lớn GPT độc quyền nếu RF được giữ lại khi đã định vị đúng nhưng điểm thấp, đặc biệt với lớp crushed.
+Giả thuyết từ RPT-035:
 
-Bằng chứng hỗ trợ:
-- EXP-055: G1 giảm 0,70 thao tác/ảnh trên pilot và 0,33 trên Q4, nhưng recall tâm pilot giảm 0,079.
-- EXP-060: 15/18 vết chỉ GPT bắt có box RF định vị đúng; 12/18 vết có RF score dưới 0,10.
-- 11/18 vết thuộc lớp crushed.
-- Chỉ 3/18 vết thực sự không có box RF nào.
-Điều này gợi ý rằng phần lớn recall có thể phục hồi bằng cách cải thiện việc giữ box RF yếu, thay vì yêu cầu detector phát hiện một vị trí hoàn toàn mới. README(20261109-121948).md
- README(20261109-124102).md
+RF-DETR có box trên một số defect thật nhưng score dưới 0.10; nhóm crushed chiếm tỷ lệ đáng kể. Nguyên nhân có thể liên quan nhãn cũ, định nghĩa crushed thay đổi và các defect chưa được vẽ.
+
+Thiết kế:
+- Dùng p23 làm model gốc.
+- Sửa nhãn theo QĐ 138.
+- Bổ sung các defect thiếu đã được Andy xác nhận.
+- Không đưa E2, E3, Q4 hoặc các tập bị cấm vào training.
+- Giữ công thức training như p23 để chỉ kiểm tra một giả thuyết.
+- Đánh giá raw detector trước hậu xử lý và kết quả qua B0.
+Chỉ số:
+- Score của RF trên 18 defect EXP-060.
+- Precision tại cùng recall.
+- Recall tại cùng số thao tác.
+- Recall theo lớp.
+- Precision theo lớp.
+- Số box rác được thêm.
+- Kết quả riêng từng seed.
+Không đánh giá model chỉ bằng việc score tăng. Model chỉ thực sự tốt hơn khi defect thật được xếp hạng cao hơn vùng không phải defect.
+CHƯƠNG TRÌNH 3 — TỐI ƯU PIPELINE CÓ KIỂM SOÁT
+Chỉ thực hiện sau khi đã có kết quả từ Chương trình 1 và 2.
+
+Các hướng:
+- Kiểm tra box threshold thay image gate.
+- Sửa điều kiện gộp vết dài để không nối hai defect riêng biệt.
+- Giữ top-7 và lọc dải cáp làm baseline đối chứng.
+- Không bổ sung các filter DINOv2 hoặc filter hình học đã không chứng minh được hiệu quả.
+Mỗi EXP chỉ thay đổi một thành phần.
+
+Không lựa chọn threshold trên Q4. Mọi mức threshold phải được xác định theo phương pháp đã duyệt trên dữ liệu phát triển.
+CHƯƠNG TRÌNH 4 — HARD NEGATIVES VÀ VÙNG DEFECT PHỨC TẠP
+Thu thập các ví dụ đã được người xác nhận:
+- Dirt / vết bẩn.
+- Shadow / bóng.
+- Hardware / bu-lông, kẹp và phụ kiện.
+- Reflection / phản xạ ánh sáng.
+- Background / nền.
+- Defect thật nhỏ, mờ và khó nhận diện.
+- Vùng nhiều defect gần nhau hoặc chồng lấn.
+Không tự động coi chấm đen là defect hoặc dirt chỉ theo màu sắc.
+
+Các mẫu không chắc chắn phải tách riêng, không dùng làm negative training cho đến khi được xác nhận.
+
+Với vùng dày đặc, cần thống nhất rõ cách vẽ:
+- Một box cho từng defect riêng.
+- Một box cho một vùng hỗn hợp nếu quy ước được phê duyệt.
+- Không gộp nhiều loại defect thành một box chỉ vì chúng nằm gần nhau.
+CHƯƠNG TRÌNH 5 — XÁC NHẬN VIDEO MỚI VÀ ĐO HIỆU QUẢ THỰC TẾ
+Đây là điều kiện để đưa cấu hình cải tiến vào vận hành.
+- Kiểm kê video mới và xác minh số lượng ảnh.
+- Chọn video chưa dùng trong training và phát triển.
+- Khóa danh sách ảnh trước khi tạo GT.
+- Người tạo GT không nhìn box máy.
+- Không dùng tập xác nhận để train hoặc chọn threshold.
+- Đo thời gian người vẽ từ đầu so với thời gian sửa bản nháp máy.
+- Báo cáo kết quả theo từng video và từng lớp.
+Mục tiêu cuối cùng là giảm thời gian làm việc của người kiểm tra, không phải chỉ giảm số box hoặc tăng precision trên một tập đã quen thuộc.
+IV. KPI VÀ MỤC TIÊU
+Các mục tiêu dưới đây là đề xuất phát triển, chưa phải kết quả đã đạt hoặc tiêu chí nghiệm thu được phê duyệt.
+Chỉ số	B0 hiện tại	Mục tiêu phát triển
+Pilot thao tác/ảnh	4.63	≤3.0
+Q4 thao tác/ảnh	4.19	≤2.5
+Pilot P@0.3	0.328	≥0.45
+Q4 P@0.3	0.159	≥0.35
+Pilot recall theo tâm	0.737	≥0.85
+Q4 recall theo tâm	0.770	≥0.85
+Tiết kiệm thời gian thực	Chưa đo	≥30% ở vòng pilot vận hànhMục tiêu bàn giao dài hạn:
+- Precision @0.3 ≥0.60.
+- Recall theo tâm ≥0.90.
+- Class group accuracy ≥0.85.
+- Thời gian xử lý giảm ít nhất 50% so với vẽ thủ công, nếu dữ liệu vận hành xác nhận khả thi.
+Không được coi việc đạt KPI trên Pilot/Q4 là bằng chứng tổng quát hóa. Phải có kết quả trên video mới.
+V. THỨ TỰ THỰC HIỆN CUỐI CÙNG
+1. Viết README cho EXP gộp mảnh không dùng đáp án.
+2. Andy duyệt giả thuyết, thuật toán, các mức khe nối và luật kết luận.
+3. Chạy EXP trên Pilot, khóa phương án.
+4. Chấm Q4 một lần theo phương án đã khóa.
+5. Nếu không gây gộp nhầm nghiêm trọng, đánh giá có đưa thuật toán vào pipeline thử nghiệm hay không.
+6. Tiếp tục nhánh cải thiện scoring với nhãn QĐ 138.
+7. Chỉ sau đó mới thử thay image gate, sửa các rule còn lại.
+8. Tạo tập xác nhận trên video mới.
+9. Đo thời gian thật.
+10. Andy quyết định checkpoint và pipeline đưa vào Stage 1.
+VI. CÁC QUYẾT ĐỊNH CẦN ANDY PHÊ DUYỆT
+Quyết định 1: Cho phép viết README EXP tiếp theo về gộp mảnh box không sử dụng đáp án.
+
+Quyết định 2: Chấp thuận các chỉ số và luật kết luận trước khi chạy, đặc biệt là số defect bị gộp nhầm và recall theo tâm.
+
+Quyết định 3: Giữ p23_hydro1_s0 + B0 làm baseline cho toàn bộ kế hoạch.
+
+Quyết định 4: Không mở rộng nhánh phóng box đồng loạt vì EXP-064 không cho thấy lợi ích đáng kể.
+
+Quyết định 5: Chỉ chuyển sang nhánh training cải thiện scoring sau khi kết quả gộp mảnh được phân tích và ghi nhận.
+VII. KẾT LUẬN
+AutoLine đã có một bước tiến quan trọng trong việc xác định nguyên nhân lỗi. EXP-064 cho thấy vấn đề box không đơn giản là kích thước nhỏ, mà chủ yếu là một defect dài bị chia thành nhiều box.
+
+Vì vậy, hướng cải tiến lớn tiếp theo là:
+
+NỐI ĐÚNG CÁC MẢNH → CẢI THIỆN SCORING → GIẢM BOX RÁC → XÁC NHẬN TRÊN VIDEO MỚI → ĐO THỜI GIAN THỰC.
+
+Không tiếp tục train lại model theo cách cũ khi chưa có giả thuyết mới. Không thêm rule nếu chưa xác định được lỗi gốc. Không thay baseline khi chưa có bằng chứng độc lập.
+
+Mục tiêu là xây dựng một hệ thống mà người kiểm tra chỉ cần xác nhận và sửa một số ít box, thay vì phải xóa nhiều mảnh, nối lại vết và vẽ lại defect.
 
 
-Tuy nhiên, cần phân biệt hai cơ chế:
-1. Đồng thuận GPT–RF: RF yếu được giữ vì GPT cũng chỉ vào cùng vị trí.
-2. Ngưỡng riêng crushed: RF được giữ theo điểm số và lớp dự đoán, kể cả khi không có GPT hỗ trợ.
-Hai cơ chế này có rủi ro khác nhau. Cơ chế thứ nhất phụ thuộc GPT và khả năng hai box giao nhau; cơ chế thứ hai có nguy cơ tăng false positive nếu ngưỡng thấp của crushed giữ lại nhiều box rác.
 
-Vì vậy, không nên chỉ chạy một nhánh kết hợp rồi kết luận không biết lợi ích đến từ đâu.
-3. Thiết kế thử nghiệm đề xuất — EXP-061
-Tôi đề nghị đặt tên:
 
-ALN-EXP-061 — Khôi phục recall khi loại GPT độc quyền bằng RF yếu và ngưỡng riêng crushed.
-
-Đề xuất thiết kế
- Offline, CPU, 0 USD, không gọi GPT, không train.
-Các nhánh thử nghiệm
-Nhánh	Quy tắc	Vai trò
-B0	Pipeline hiện hành	Đối chứng gốc
-B1	S3 — cấu hình gộp EXP-059	Baseline mới
-B2	B1 + giữ RF yếu khi GPT đồng thuận	Kiểm tra cơ chế đồng thuận
-B3	B1 + ngưỡng riêng crushed	Kiểm tra cơ chế theo lớp
-B4	B1 + cả hai cơ chế	Kiểm tra gói giải pháp hoàn chỉnh
-
-Trong đó:
-
-B2 — giữ RF yếu khi GPT đồng thuận
-- RF score từ 0,01 đến dưới 0,10.
-- Có box GPT cùng vị trí, với điều kiện IoU được khóa trước.
-- Box RF được đưa qua các bước hậu xử lý còn lại, không tự động miễn trừ khỏi kiểm tra gộp nhầm.
-- Ghi lại từng box được giữ và lý do.
-B3 — ngưỡng riêng crushed
-- Không tự ý chọn một ngưỡng tối ưu trên Q4.
-- Khảo sát đường cong precision–recall trên OOF pilot.
-- So sánh ngưỡng crushed với ngưỡng hiện hành.
-- Theo dõi cả box crushed đúng và box rác bị dự đoán crushed.
-- Kiểm tra ảnh hưởng của các box có lịch sử nhãn thay đổi theo QĐ138.
-B4 — kết hợp
-
-B4 là ứng viên chính để đánh giá mục tiêu cuối cùng: giảm thao tác nhờ bỏ GPT độc quyền nhưng vẫn bảo toàn các vết mà GPT từng cứu được.
-Quy trình đánh giá
-1. Khóa thiết kế
-   
-   Chốt quy tắc đồng thuận, ngưỡng crushed, matching, tiêu chí recall và false merge.
-2. Chọn trên OOF pilot
-   
-   Chạy B0–B4 trên cùng 23 ảnh, 2 seed. Chọn ứng viên theo luật đã khóa trước.
-3. Khóa ứng viên
-   
-   Lưu cấu hình, hash, danh sách box được giữ/bỏ, lý do và kết quả pilot. Không điều chỉnh tiếp theo Q4.
-4. Chấm Q4 một lần
-   
-   Chạy ứng viên đã khóa cùng B0 và B1 để đo mức cải thiện trên tập thứ hai.
-5. Kết luận
-   
-   Đạt, chưa đủ bằng chứng hoặc không đạt. Không tự động đưa vào production.
-
-4. Những tiêu chí cần bổ sung trước khi phê duyệt
-Tôi đề nghị khóa các tiêu chí sau.
-Tiêu chí	Điều kiện đề xuất
-Thao tác/ảnh	Phải giảm so với B1; báo CI theo video
-Recall tâm	Không giảm quá 0,02 so với B1
-Recall @0,3	Không giảm quá 0,02 so với B1
-Precision @0,3	Không giảm
-Recall crushed	Phải cải thiện hoặc giữ được các vết GPT độc quyền đã xác định
-False merge	Không tăng số trường hợp gộp hai vết khác nhau
-Vết mất	Truy vết từng vết, tách IoU và center match
-Ảnh good	Box rác/ảnh không được tăng đáng kể
-
-Các giới hạn 0,02 ở đây là ngưỡng quản trị đề xuất, không phải giới hạn đã được chứng minh bằng thống kê. Cần ghi rõ trong README để tránh hiểu nhầm.
-
-Đặc biệt, tôi đề nghị bổ sung một bảng audit riêng cho 18 vết EXP-060:
-- 15 vết RF thấy yếu.
-- 3 vết RF không thấy.
-- 11 vết crushed.
-- Box RF được giữ bởi B2, B3, B4 hay không.
-- Vết có được đại diện trong kết quả cuối hay không.
-- Có bị gộp nhầm với vết khác hay không.
-Như vậy, chúng ta không chỉ biết recall tổng thể tăng hay giảm, mà còn biết chính xác cơ chế nào phục hồi từng vết.
-5. Một rủi ro quan trọng: crushed và nhãn lịch sử
-Tôi muốn nhấn mạnh một điểm trước khi chạy B3.
-
-Nếu p23 được huấn luyện với nhãn crushed cũ, trong khi QĐ138 đã chuyển 20 box từ crushed sang long scratch, thì ngưỡng riêng crushed có thể không giải quyết đúng nguyên nhân.
-
-Có ba khả năng:
-1. Model vẫn nhận diện đúng hình dạng nhưng gán sai lớp.
-2. Model gán đúng crushed nhưng score thấp.
-3. Nhãn huấn luyện không nhất quán khiến cả score và phân lớp bị ảnh hưởng.
-EXP-060 hiện mới hỗ trợ nhận định rằng RF chấm điểm thấp ở những vết này. Nó chưa đủ để xác định trường hợp nào trong ba trường hợp trên là chủ yếu.
-
-Vì vậy, B3 phải ghi lại class dự đoán, score của từng class nếu có, class GT và lịch sử chuyển nhãn. Nếu chỉ lưu maximum score thì chưa đủ để chẩn đoán.
-
-6. Kết luận và quyết định khuyến nghị
-Quyết định	Khuyến nghị
-S3 làm cấu hình vận hành	Chưa
-Giữ S3 làm baseline tiếp theo	Có
-Thử giữ RF yếu khi GPT đồng thuận	Ưu tiên
-Thử ngưỡng riêng crushed	Có, tách ablation
-Kết hợp hai giải pháp	Nhánh mục tiêu B4
-Huấn luyện lại	Chưa
-Thay đổi production	Chưa
-
-Kết luận của tôi: đề xuất (a) và (b) có logic rất tốt khi đặt cạnh EXP-055, 059 và 060. Tôi ủng hộ thiết kế EXP-061 với B4 là nhánh mục tiêu, nhưng phải có B2 và B3 để chứng minh riêng đóng góp của từng cơ chế.
-
-Mục tiêu −0,3 đến −0,7 thao tác/ảnh nên được giữ như mục tiêu kỳ vọng để kiểm tra, không phải mức lợi ích đã được EXP-059 hoặc EXP-060 xác nhận. EXP-055 cho thấy mức giảm này có thể đạt khi bỏ GPT độc quyền, nhưng phải trả giá bằng recall; EXP-061 cần chứng minh có thể giữ được phần lợi ích đó mà không lặp lại sự đánh đổi này.
-
-Trạng thái: đề xuất thiết kế, chưa phải phê duyệt chạy EXP-061.
+4. Kết luận điều hành của tôi
+Có ba điều tôi muốn nhấn mạnh sau khi đọc thêm EXP-064:
+1. Đổi thứ tự ưu tiên: thử nghiệm gộp mảnh nên được làm trước nhánh phóng box hoặc chuẩn hóa box tổng quát. EXP-064 đã cho thấy đây là lỗi cụ thể và có tiềm năng lớn.
+2. Không nhầm mức trần với kết quả thực tế: Q4 2.83 thao tác/ảnh và P@0.3 0.318 là mức T2 sử dụng đáp án, không phải mục tiêu có thể tự động đạt ngay.
+3. Không bỏ nhánh detector scoring: gộp mảnh sửa cách biểu diễn defect dài, nhưng không giải quyết hết defect nhỏ/mờ, crushed bị chấm thấp hay box rác trên ảnh không có defect.

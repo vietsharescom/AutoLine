@@ -1,0 +1,54 @@
+{
+ "linevue": {
+  "so_box": {
+   "crushed": 20,
+   "long_scratch": 235
+  },
+  "auc_dai_soi": 0.292,
+  "trung_vi_dai_soi": {
+   "crushed": 0.93,
+   "long_scratch": 2.7
+  },
+  "auc_ngang_soi": 0.413,
+  "trung_vi_ngang_soi": {
+   "crushed": 0.33,
+   "long_scratch": 0.52
+  },
+  "auc_dai_tren_rong": 0.305,
+  "trung_vi_dai_tren_rong": {
+   "crushed": 2.81,
+   "long_scratch": 4.66
+  },
+  "luat_tam": {
+   "mo_ta": "dài ≤ 1,5 sợi và dài / rộng < 3,5 → crushed",
+   "crushed_bat_dung": "13 / 20",
+   "scratch_bi_goi_nham_crushed": "42 / 235"
+  }
+ },
+ "hydro": {
+  "so_box": {
+   "crushed": 399,
+   "long_scratch": 515
+  },
+  "auc_dai_soi": 0.115,
+  "trung_vi_dai_soi": {
+   "crushed": 4.2,
+   "long_scratch": 22.47
+  },
+  "auc_ngang_soi": 0.507,
+  "trung_vi_ngang_soi": {
+   "crushed": 1.93,
+   "long_scratch": 1.8
+  },
+  "auc_dai_tren_rong": 0.15,
+  "trung_vi_dai_tren_rong": {
+   "crushed": 1.93,
+   "long_scratch": 9.1
+  },
+  "luat_tam": {
+   "mo_ta": "dài ≤ 1,5 sợi và dài / rộng < 3,5 → crushed",
+   "crushed_bat_dung": "2 / 399",
+   "scratch_bi_goi_nham_crushed": "2 / 515"
+  }
+ }
+}

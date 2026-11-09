@@ -1,0 +1,2801 @@
+{
+ "dac_tinh": {
+  "rong_soi": {
+   "ten": "Bề rộng box",
+   "don_vi": "sợi",
+   "nhom": "Hình học"
+  },
+  "dai_soi": {
+   "ten": "Chiều dài box",
+   "don_vi": "sợi",
+   "nhom": "Hình học"
+  },
+  "rong_px": {
+   "ten": "Bề rộng box",
+   "don_vi": "px",
+   "nhom": "Hình học"
+  },
+  "dai_px": {
+   "ten": "Chiều dài box",
+   "don_vi": "px",
+   "nhom": "Hình học"
+  },
+  "dai_tren_rong": {
+   "ten": "Dài / rộng (độ thuôn)",
+   "don_vi": "lần",
+   "nhom": "Hình học"
+  },
+  "dien_tich_soi2": {
+   "ten": "Diện tích box",
+   "don_vi": "sợi²",
+   "nhom": "Hình học"
+  },
+  "sang_tb": {
+   "ten": "Độ sáng trung bình trong box",
+   "don_vi": "0–255",
+   "nhom": "Ánh sáng"
+  },
+  "chenh_sang": {
+   "ten": "Chênh sáng trong − vành",
+   "don_vi": "0–255",
+   "nhom": "Ánh sáng"
+  },
+  "do_toi_lom": {
+   "ten": "Độ tối lõm (thay cho độ sâu)",
+   "don_vi": "MAD",
+   "nhom": "Ánh sáng"
+  },
+  "do_sang_noi": {
+   "ten": "Độ sáng nổi (phản xạ)",
+   "don_vi": "MAD",
+   "nhom": "Ánh sáng"
+  },
+  "toi": {
+   "ten": "Tỉ lệ điểm tối",
+   "don_vi": "0–1",
+   "nhom": "Pixel"
+  },
+  "sang": {
+   "ten": "Tỉ lệ điểm sáng",
+   "don_vi": "0–1",
+   "nhom": "Pixel"
+  },
+  "coh": {
+   "ten": "Độ đồng hướng vân (sợi còn song song)",
+   "don_vi": "trong / vành",
+   "nhom": "Pixel"
+  },
+  "goc": {
+   "ten": "Lệch hướng vân",
+   "don_vi": "độ",
+   "nhom": "Pixel"
+  },
+  "tuong_phan": {
+   "ten": "Tương phản",
+   "don_vi": "trong / vành",
+   "nhom": "Pixel"
+  },
+  "canh": {
+   "ten": "Mật độ cạnh",
+   "don_vi": "trong / vành",
+   "nhom": "Pixel"
+  }
+ },
+ "ghi_chu": "độ tách 0,5 = không phân biệt lớp này với lớp khác · 1 = phân biệt hết; so cùng bộ. do_toi_lom là chỉ số thay thế độ sâu (ảnh 2D).",
+ "linevue": {
+  "long scratch": {
+   "so_box": 232,
+   "rong_soi": {
+    "n": 232,
+    "p10": 0.21,
+    "trung_vi": 0.51,
+    "p90": 1.17,
+    "min": 0.11,
+    "max": 4.61,
+    "do_tach_so_lop_khac": 0.589,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 232,
+    "p10": 0.69,
+    "trung_vi": 2.7,
+    "p90": 10.53,
+    "min": 0.23,
+    "max": 16.4,
+    "do_tach_so_lop_khac": 0.543,
+    "chieu": "cao hơn"
+   },
+   "rong_px": {
+    "n": 232,
+    "p10": 14.72,
+    "trung_vi": 34.55,
+    "p90": 80.29,
+    "min": 7.5,
+    "max": 324.3,
+    "do_tach_so_lop_khac": 0.582,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 232,
+    "p10": 47.51,
+    "trung_vi": 181.4,
+    "p90": 728.66,
+    "min": 16.1,
+    "max": 1080.0,
+    "do_tach_so_lop_khac": 0.547,
+    "chieu": "cao hơn"
+   },
+   "dai_tren_rong": {
+    "n": 232,
+    "p10": 2.17,
+    "trung_vi": 4.68,
+    "p90": 14.9,
+    "min": 1.08,
+    "max": 37.19,
+    "do_tach_so_lop_khac": 0.699,
+    "chieu": "cao hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 232,
+    "p10": 0.16,
+    "trung_vi": 1.47,
+    "p90": 9.0,
+    "min": 0.03,
+    "max": 48.66,
+    "do_tach_so_lop_khac": 0.525,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 232,
+    "p10": 72.47,
+    "trung_vi": 123.43,
+    "p90": 195.28,
+    "min": 19.44,
+    "max": 235.98,
+    "do_tach_so_lop_khac": 0.613,
+    "chieu": "cao hơn"
+   },
+   "chenh_sang": {
+    "n": 232,
+    "p10": -19.36,
+    "trung_vi": 1.04,
+    "p90": 21.97,
+    "min": -43.61,
+    "max": 53.81,
+    "do_tach_so_lop_khac": 0.639,
+    "chieu": "cao hơn"
+   },
+   "do_toi_lom": {
+    "n": 232,
+    "p10": 0.74,
+    "trung_vi": 2.09,
+    "p90": 4.61,
+    "min": -0.66,
+    "max": 47.0,
+    "do_tach_so_lop_khac": 0.574,
+    "chieu": "thấp hơn"
+   },
+   "do_sang_noi": {
+    "n": 232,
+    "p10": 0.77,
+    "trung_vi": 1.62,
+    "p90": 3.42,
+    "min": -0.47,
+    "max": 12.4,
+    "do_tach_so_lop_khac": 0.543,
+    "chieu": "thấp hơn"
+   },
+   "toi": {
+    "n": 232,
+    "p10": 0.0,
+    "trung_vi": 0.1,
+    "p90": 0.27,
+    "min": 0.0,
+    "max": 0.66,
+    "do_tach_so_lop_khac": 0.554,
+    "chieu": "thấp hơn"
+   },
+   "sang": {
+    "n": 232,
+    "p10": 0.0,
+    "trung_vi": 0.06,
+    "p90": 0.2,
+    "min": 0.0,
+    "max": 0.46,
+    "do_tach_so_lop_khac": 0.547,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 232,
+    "p10": 0.95,
+    "trung_vi": 1.01,
+    "p90": 1.07,
+    "min": 0.64,
+    "max": 1.91,
+    "do_tach_so_lop_khac": 0.577,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 232,
+    "p10": 0.57,
+    "trung_vi": 3.5,
+    "p90": 10.82,
+    "min": 0.04,
+    "max": 87.95,
+    "do_tach_so_lop_khac": 0.528,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 232,
+    "p10": 0.53,
+    "trung_vi": 0.9,
+    "p90": 1.29,
+    "min": 0.35,
+    "max": 2.47,
+    "do_tach_so_lop_khac": 0.593,
+    "chieu": "thấp hơn"
+   },
+   "canh": {
+    "n": 232,
+    "p10": 0.96,
+    "trung_vi": 1.45,
+    "p90": 2.77,
+    "min": 0.67,
+    "max": 7.71,
+    "do_tach_so_lop_khac": 0.542,
+    "chieu": "thấp hơn"
+   }
+  },
+  "crushed": {
+   "so_box": 20,
+   "rong_soi": {
+    "n": 20,
+    "p10": 0.25,
+    "trung_vi": 0.33,
+    "p90": 1.1,
+    "min": 0.22,
+    "max": 1.21,
+    "do_tach_so_lop_khac": 0.604,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 20,
+    "p10": 0.78,
+    "trung_vi": 0.93,
+    "p90": 10.95,
+    "min": 0.63,
+    "max": 14.48,
+    "do_tach_so_lop_khac": 0.713,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 20,
+    "p10": 16.8,
+    "trung_vi": 22.1,
+    "p90": 78.55,
+    "min": 14.1,
+    "max": 82.8,
+    "do_tach_so_lop_khac": 0.605,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 20,
+    "p10": 50.04,
+    "trung_vi": 59.55,
+    "p90": 763.65,
+    "min": 40.0,
+    "max": 988.9,
+    "do_tach_so_lop_khac": 0.714,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 20,
+    "p10": 2.3,
+    "trung_vi": 2.81,
+    "p90": 12.14,
+    "min": 1.48,
+    "max": 20.12,
+    "do_tach_so_lop_khac": 0.674,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 20,
+    "p10": 0.21,
+    "trung_vi": 0.29,
+    "p90": 6.25,
+    "min": 0.14,
+    "max": 17.55,
+    "do_tach_so_lop_khac": 0.675,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 20,
+    "p10": 65.12,
+    "trung_vi": 110.44,
+    "p90": 162.87,
+    "min": 54.07,
+    "max": 199.02,
+    "do_tach_so_lop_khac": 0.575,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 20,
+    "p10": -23.2,
+    "trung_vi": -6.79,
+    "p90": 18.17,
+    "min": -42.81,
+    "max": 20.78,
+    "do_tach_so_lop_khac": 0.581,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 20,
+    "p10": 0.93,
+    "trung_vi": 2.54,
+    "p90": 4.03,
+    "min": 0.73,
+    "max": 12.14,
+    "do_tach_so_lop_khac": 0.535,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 20,
+    "p10": 1.3,
+    "trung_vi": 2.1,
+    "p90": 4.56,
+    "min": 0.79,
+    "max": 7.25,
+    "do_tach_so_lop_khac": 0.649,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 20,
+    "p10": 0.01,
+    "trung_vi": 0.15,
+    "p90": 0.28,
+    "min": 0.0,
+    "max": 0.45,
+    "do_tach_so_lop_khac": 0.56,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 20,
+    "p10": 0.0,
+    "trung_vi": 0.11,
+    "p90": 0.27,
+    "min": 0.0,
+    "max": 0.38,
+    "do_tach_so_lop_khac": 0.63,
+    "chieu": "cao hơn"
+   },
+   "coh": {
+    "n": 20,
+    "p10": 0.76,
+    "trung_vi": 0.95,
+    "p90": 1.04,
+    "min": 0.54,
+    "max": 1.08,
+    "do_tach_so_lop_khac": 0.718,
+    "chieu": "thấp hơn"
+   },
+   "goc": {
+    "n": 20,
+    "p10": 0.44,
+    "trung_vi": 3.55,
+    "p90": 9.7,
+    "min": 0.06,
+    "max": 20.34,
+    "do_tach_so_lop_khac": 0.514,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 20,
+    "p10": 0.68,
+    "trung_vi": 0.94,
+    "p90": 1.34,
+    "min": 0.59,
+    "max": 1.64,
+    "do_tach_so_lop_khac": 0.543,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 20,
+    "p10": 1.05,
+    "trung_vi": 1.69,
+    "p90": 3.14,
+    "min": 0.98,
+    "max": 3.56,
+    "do_tach_so_lop_khac": 0.625,
+    "chieu": "cao hơn"
+   }
+  },
+  "deposit": {
+   "so_box": 23,
+   "rong_soi": {
+    "n": 23,
+    "p10": 0.24,
+    "trung_vi": 1.03,
+    "p90": 2.72,
+    "min": 0.14,
+    "max": 3.96,
+    "do_tach_so_lop_khac": 0.685,
+    "chieu": "cao hơn"
+   },
+   "dai_soi": {
+    "n": 23,
+    "p10": 0.93,
+    "trung_vi": 3.42,
+    "p90": 11.35,
+    "min": 0.56,
+    "max": 18.94,
+    "do_tach_so_lop_khac": 0.56,
+    "chieu": "cao hơn"
+   },
+   "rong_px": {
+    "n": 23,
+    "p10": 13.9,
+    "trung_vi": 72.5,
+    "p90": 167.96,
+    "min": 10.2,
+    "max": 274.5,
+    "do_tach_so_lop_khac": 0.67,
+    "chieu": "cao hơn"
+   },
+   "dai_px": {
+    "n": 23,
+    "p10": 50.08,
+    "trung_vi": 241.0,
+    "p90": 653.08,
+    "min": 38.1,
+    "max": 1071.8,
+    "do_tach_so_lop_khac": 0.554,
+    "chieu": "cao hơn"
+   },
+   "dai_tren_rong": {
+    "n": 23,
+    "p10": 1.53,
+    "trung_vi": 2.94,
+    "p90": 8.63,
+    "min": 1.02,
+    "max": 48.28,
+    "do_tach_so_lop_khac": 0.669,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 23,
+    "p10": 0.28,
+    "trung_vi": 3.98,
+    "p90": 16.98,
+    "min": 0.16,
+    "max": 37.25,
+    "do_tach_so_lop_khac": 0.639,
+    "chieu": "cao hơn"
+   },
+   "sang_tb": {
+    "n": 23,
+    "p10": 51.23,
+    "trung_vi": 96.21,
+    "p90": 173.08,
+    "min": 42.7,
+    "max": 191.23,
+    "do_tach_so_lop_khac": 0.64,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 23,
+    "p10": -39.05,
+    "trung_vi": -15.98,
+    "p90": 13.6,
+    "min": -41.19,
+    "max": 61.72,
+    "do_tach_so_lop_khac": 0.704,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 23,
+    "p10": 1.21,
+    "trung_vi": 2.84,
+    "p90": 6.1,
+    "min": 0.79,
+    "max": 75.0,
+    "do_tach_so_lop_khac": 0.601,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 23,
+    "p10": 0.77,
+    "trung_vi": 1.29,
+    "p90": 3.47,
+    "min": 0.0,
+    "max": 8.25,
+    "do_tach_so_lop_khac": 0.57,
+    "chieu": "thấp hơn"
+   },
+   "toi": {
+    "n": 23,
+    "p10": 0.0,
+    "trung_vi": 0.14,
+    "p90": 0.5,
+    "min": 0.0,
+    "max": 0.62,
+    "do_tach_so_lop_khac": 0.536,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 23,
+    "p10": 0.0,
+    "trung_vi": 0.03,
+    "p90": 0.3,
+    "min": 0.0,
+    "max": 0.55,
+    "do_tach_so_lop_khac": 0.556,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 23,
+    "p10": 0.91,
+    "trung_vi": 1.0,
+    "p90": 1.4,
+    "min": 0.89,
+    "max": 1.71,
+    "do_tach_so_lop_khac": 0.51,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 23,
+    "p10": 0.69,
+    "trung_vi": 2.95,
+    "p90": 5.43,
+    "min": 0.62,
+    "max": 9.29,
+    "do_tach_so_lop_khac": 0.584,
+    "chieu": "thấp hơn"
+   },
+   "tuong_phan": {
+    "n": 23,
+    "p10": 0.8,
+    "trung_vi": 0.97,
+    "p90": 1.25,
+    "min": 0.46,
+    "max": 1.56,
+    "do_tach_so_lop_khac": 0.6,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 23,
+    "p10": 0.95,
+    "trung_vi": 1.33,
+    "p90": 2.57,
+    "min": 0.3,
+    "max": 4.1,
+    "do_tach_so_lop_khac": 0.591,
+    "chieu": "thấp hơn"
+   }
+  },
+  "welded strand": {
+   "so_box": 4,
+   "rong_soi": {
+    "n": 4,
+    "p10": 0.84,
+    "trung_vi": 2.83,
+    "p90": 6.53,
+    "min": 0.64,
+    "max": 7.45,
+    "do_tach_so_lop_khac": 0.88,
+    "chieu": "cao hơn"
+   },
+   "dai_soi": {
+    "n": 4,
+    "p10": 2.86,
+    "trung_vi": 6.48,
+    "p90": 13.83,
+    "min": 2.23,
+    "max": 16.07,
+    "do_tach_so_lop_khac": 0.752,
+    "chieu": "cao hơn"
+   },
+   "rong_px": {
+    "n": 4,
+    "p10": 57.86,
+    "trung_vi": 204.8,
+    "p90": 439.45,
+    "min": 45.2,
+    "max": 489.7,
+    "do_tach_so_lop_khac": 0.895,
+    "chieu": "cao hơn"
+   },
+   "dai_px": {
+    "n": 4,
+    "p10": 197.82,
+    "trung_vi": 464.0,
+    "p90": 929.47,
+    "min": 156.9,
+    "max": 1055.8,
+    "do_tach_so_lop_khac": 0.755,
+    "chieu": "cao hơn"
+   },
+   "dai_tren_rong": {
+    "n": 4,
+    "p10": 2.03,
+    "trung_vi": 2.76,
+    "p90": 3.44,
+    "min": 1.97,
+    "max": 3.47,
+    "do_tach_so_lop_khac": 0.755,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 4,
+    "p10": 2.69,
+    "trung_vi": 21.64,
+    "p90": 95.14,
+    "min": 1.43,
+    "max": 119.78,
+    "do_tach_so_lop_khac": 0.825,
+    "chieu": "cao hơn"
+   },
+   "sang_tb": {
+    "n": 4,
+    "p10": 106.69,
+    "trung_vi": 116.49,
+    "p90": 126.45,
+    "min": 103.52,
+    "max": 129.69,
+    "do_tach_so_lop_khac": 0.513,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 4,
+    "p10": -15.17,
+    "trung_vi": 9.08,
+    "p90": 21.36,
+    "min": -20.86,
+    "max": 21.92,
+    "do_tach_so_lop_khac": 0.599,
+    "chieu": "cao hơn"
+   },
+   "do_toi_lom": {
+    "n": 4,
+    "p10": 1.16,
+    "trung_vi": 2.31,
+    "p90": 4.98,
+    "min": 1.12,
+    "max": 5.67,
+    "do_tach_so_lop_khac": 0.53,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 4,
+    "p10": 0.96,
+    "trung_vi": 5.77,
+    "p90": 13.81,
+    "min": 0.9,
+    "max": 15.25,
+    "do_tach_so_lop_khac": 0.594,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 4,
+    "p10": 0.03,
+    "trung_vi": 0.14,
+    "p90": 0.4,
+    "min": 0.03,
+    "max": 0.47,
+    "do_tach_so_lop_khac": 0.558,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 4,
+    "p10": 0.02,
+    "trung_vi": 0.22,
+    "p90": 0.54,
+    "min": 0.0,
+    "max": 0.61,
+    "do_tach_so_lop_khac": 0.654,
+    "chieu": "cao hơn"
+   },
+   "coh": {
+    "n": 4,
+    "p10": 0.58,
+    "trung_vi": 1.13,
+    "p90": 1.73,
+    "min": 0.36,
+    "max": 1.97,
+    "do_tach_so_lop_khac": 0.712,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 4,
+    "p10": 1.98,
+    "trung_vi": 4.99,
+    "p90": 9.11,
+    "min": 0.85,
+    "max": 10.71,
+    "do_tach_so_lop_khac": 0.6,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 4,
+    "p10": 0.83,
+    "trung_vi": 1.12,
+    "p90": 1.49,
+    "min": 0.76,
+    "max": 1.59,
+    "do_tach_so_lop_khac": 0.68,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 4,
+    "p10": 1.73,
+    "trung_vi": 2.79,
+    "p90": 3.59,
+    "min": 1.58,
+    "max": 3.63,
+    "do_tach_so_lop_khac": 0.815,
+    "chieu": "cao hơn"
+   }
+  }
+ },
+ "hydro": {
+  "deposit": {
+   "so_box": 610,
+   "rong_soi": {
+    "n": 610,
+    "p10": 1.26,
+    "trung_vi": 3.15,
+    "p90": 5.69,
+    "min": 0.52,
+    "max": 7.56,
+    "do_tach_so_lop_khac": 0.523,
+    "chieu": "cao hơn"
+   },
+   "dai_soi": {
+    "n": 610,
+    "p10": 2.38,
+    "trung_vi": 5.93,
+    "p90": 16.9,
+    "min": 0.78,
+    "max": 33.2,
+    "do_tach_so_lop_khac": 0.675,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 610,
+    "p10": 41.65,
+    "trung_vi": 104.01,
+    "p90": 187.79,
+    "min": 17.17,
+    "max": 249.4,
+    "do_tach_so_lop_khac": 0.523,
+    "chieu": "cao hơn"
+   },
+   "dai_px": {
+    "n": 610,
+    "p10": 78.47,
+    "trung_vi": 195.56,
+    "p90": 557.56,
+    "min": 25.75,
+    "max": 1095.46,
+    "do_tach_so_lop_khac": 0.675,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 610,
+    "p10": 1.19,
+    "trung_vi": 1.96,
+    "p90": 3.76,
+    "min": 1.0,
+    "max": 16.99,
+    "do_tach_so_lop_khac": 0.704,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 610,
+    "p10": 3.28,
+    "trung_vi": 18.15,
+    "p90": 83.89,
+    "min": 0.55,
+    "max": 138.07,
+    "do_tach_so_lop_khac": 0.609,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 610,
+    "p10": 97.99,
+    "trung_vi": 136.67,
+    "p90": 181.13,
+    "min": 64.48,
+    "max": 208.57,
+    "do_tach_so_lop_khac": 0.604,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 610,
+    "p10": -47.13,
+    "trung_vi": -10.01,
+    "p90": 22.7,
+    "min": -81.3,
+    "max": 62.91,
+    "do_tach_so_lop_khac": 0.668,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 610,
+    "p10": 0.96,
+    "trung_vi": 2.56,
+    "p90": 5.3,
+    "min": -0.07,
+    "max": 20.6,
+    "do_tach_so_lop_khac": 0.615,
+    "chieu": "thấp hơn"
+   },
+   "do_sang_noi": {
+    "n": 610,
+    "p10": 0.81,
+    "trung_vi": 1.47,
+    "p90": 3.81,
+    "min": -0.04,
+    "max": 20.4,
+    "do_tach_so_lop_khac": 0.676,
+    "chieu": "thấp hơn"
+   },
+   "toi": {
+    "n": 610,
+    "p10": 0.02,
+    "trung_vi": 0.16,
+    "p90": 0.56,
+    "min": 0.0,
+    "max": 0.8,
+    "do_tach_so_lop_khac": 0.528,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 610,
+    "p10": 0.01,
+    "trung_vi": 0.04,
+    "p90": 0.34,
+    "min": 0.0,
+    "max": 0.76,
+    "do_tach_so_lop_khac": 0.644,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 610,
+    "p10": 0.71,
+    "trung_vi": 0.92,
+    "p90": 1.05,
+    "min": 0.16,
+    "max": 1.44,
+    "do_tach_so_lop_khac": 0.666,
+    "chieu": "thấp hơn"
+   },
+   "goc": {
+    "n": 610,
+    "p10": 0.23,
+    "trung_vi": 1.3,
+    "p90": 3.92,
+    "min": 0.0,
+    "max": 21.67,
+    "do_tach_so_lop_khac": 0.551,
+    "chieu": "thấp hơn"
+   },
+   "tuong_phan": {
+    "n": 610,
+    "p10": 0.82,
+    "trung_vi": 1.03,
+    "p90": 1.52,
+    "min": 0.47,
+    "max": 2.89,
+    "do_tach_so_lop_khac": 0.624,
+    "chieu": "thấp hơn"
+   },
+   "canh": {
+    "n": 610,
+    "p10": 0.83,
+    "trung_vi": 1.09,
+    "p90": 1.48,
+    "min": 0.6,
+    "max": 3.06,
+    "do_tach_so_lop_khac": 0.643,
+    "chieu": "thấp hơn"
+   }
+  },
+  "spaced strand": {
+   "so_box": 1308,
+   "rong_soi": {
+    "n": 1308,
+    "p10": 2.46,
+    "trung_vi": 3.94,
+    "p90": 11.1,
+    "min": 0.78,
+    "max": 14.65,
+    "do_tach_so_lop_khac": 0.792,
+    "chieu": "cao hơn"
+   },
+   "dai_soi": {
+    "n": 1308,
+    "p10": 8.14,
+    "trung_vi": 14.04,
+    "p90": 34.9,
+    "min": 2.41,
+    "max": 58.18,
+    "do_tach_so_lop_khac": 0.729,
+    "chieu": "cao hơn"
+   },
+   "rong_px": {
+    "n": 1308,
+    "p10": 81.09,
+    "trung_vi": 129.97,
+    "p90": 366.37,
+    "min": 25.86,
+    "max": 483.48,
+    "do_tach_so_lop_khac": 0.792,
+    "chieu": "cao hơn"
+   },
+   "dai_px": {
+    "n": 1308,
+    "p10": 268.51,
+    "trung_vi": 463.43,
+    "p90": 1151.56,
+    "min": 79.44,
+    "max": 1920.0,
+    "do_tach_so_lop_khac": 0.729,
+    "chieu": "cao hơn"
+   },
+   "dai_tren_rong": {
+    "n": 1308,
+    "p10": 1.77,
+    "trung_vi": 3.46,
+    "p90": 4.85,
+    "min": 1.0,
+    "max": 19.35,
+    "do_tach_so_lop_khac": 0.559,
+    "chieu": "cao hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 1308,
+    "p10": 20.86,
+    "trung_vi": 57.9,
+    "p90": 368.23,
+    "min": 2.01,
+    "max": 819.86,
+    "do_tach_so_lop_khac": 0.802,
+    "chieu": "cao hơn"
+   },
+   "sang_tb": {
+    "n": 1308,
+    "p10": 131.47,
+    "trung_vi": 149.02,
+    "p90": 168.16,
+    "min": 83.84,
+    "max": 178.92,
+    "do_tach_so_lop_khac": 0.56,
+    "chieu": "cao hơn"
+   },
+   "chenh_sang": {
+    "n": 1308,
+    "p10": -11.73,
+    "trung_vi": -4.17,
+    "p90": 47.61,
+    "min": -55.29,
+    "max": 70.77,
+    "do_tach_so_lop_khac": 0.54,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 1308,
+    "p10": 2.07,
+    "trung_vi": 3.68,
+    "p90": 6.53,
+    "min": -4.86,
+    "max": 21.5,
+    "do_tach_so_lop_khac": 0.64,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 1308,
+    "p10": 1.32,
+    "trung_vi": 1.69,
+    "p90": 21.67,
+    "min": 0.53,
+    "max": 44.67,
+    "do_tach_so_lop_khac": 0.518,
+    "chieu": "thấp hơn"
+   },
+   "toi": {
+    "n": 1308,
+    "p10": 0.1,
+    "trung_vi": 0.18,
+    "p90": 0.28,
+    "min": 0.0,
+    "max": 0.51,
+    "do_tach_so_lop_khac": 0.571,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 1308,
+    "p10": 0.02,
+    "trung_vi": 0.06,
+    "p90": 0.75,
+    "min": 0.0,
+    "max": 0.95,
+    "do_tach_so_lop_khac": 0.547,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 1308,
+    "p10": 0.96,
+    "trung_vi": 1.02,
+    "p90": 1.11,
+    "min": 0.74,
+    "max": 2.09,
+    "do_tach_so_lop_khac": 0.731,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 1308,
+    "p10": 0.15,
+    "trung_vi": 0.83,
+    "p90": 2.83,
+    "min": 0.0,
+    "max": 9.91,
+    "do_tach_so_lop_khac": 0.719,
+    "chieu": "thấp hơn"
+   },
+   "tuong_phan": {
+    "n": 1308,
+    "p10": 1.07,
+    "trung_vi": 1.19,
+    "p90": 1.83,
+    "min": 0.71,
+    "max": 8.68,
+    "do_tach_so_lop_khac": 0.69,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 1308,
+    "p10": 0.96,
+    "trung_vi": 1.09,
+    "p90": 3.37,
+    "min": 0.71,
+    "max": 13.19,
+    "do_tach_so_lop_khac": 0.565,
+    "chieu": "thấp hơn"
+   }
+  },
+  "welded strand": {
+   "so_box": 288,
+   "rong_soi": {
+    "n": 288,
+    "p10": 2.07,
+    "trung_vi": 3.35,
+    "p90": 4.64,
+    "min": 0.49,
+    "max": 6.22,
+    "do_tach_so_lop_khac": 0.564,
+    "chieu": "cao hơn"
+   },
+   "dai_soi": {
+    "n": 288,
+    "p10": 3.52,
+    "trung_vi": 4.81,
+    "p90": 6.32,
+    "min": 0.75,
+    "max": 7.65,
+    "do_tach_so_lop_khac": 0.782,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 288,
+    "p10": 68.27,
+    "trung_vi": 110.44,
+    "p90": 153.12,
+    "min": 16.19,
+    "max": 205.34,
+    "do_tach_so_lop_khac": 0.564,
+    "chieu": "cao hơn"
+   },
+   "dai_px": {
+    "n": 288,
+    "p10": 116.3,
+    "trung_vi": 158.61,
+    "p90": 208.62,
+    "min": 24.77,
+    "max": 252.56,
+    "do_tach_so_lop_khac": 0.782,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 288,
+    "p10": 1.05,
+    "trung_vi": 1.43,
+    "p90": 2.59,
+    "min": 1.0,
+    "max": 5.36,
+    "do_tach_so_lop_khac": 0.834,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 288,
+    "p10": 8.99,
+    "trung_vi": 15.41,
+    "p90": 26.5,
+    "min": 0.37,
+    "max": 40.13,
+    "do_tach_so_lop_khac": 0.696,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 288,
+    "p10": 122.45,
+    "trung_vi": 138.66,
+    "p90": 155.41,
+    "min": 93.32,
+    "max": 176.86,
+    "do_tach_so_lop_khac": 0.629,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 288,
+    "p10": -18.99,
+    "trung_vi": 0.27,
+    "p90": 15.26,
+    "min": -45.09,
+    "max": 36.88,
+    "do_tach_so_lop_khac": 0.513,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 288,
+    "p10": 1.44,
+    "trung_vi": 3.46,
+    "p90": 5.46,
+    "min": -0.05,
+    "max": 19.5,
+    "do_tach_so_lop_khac": 0.509,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 288,
+    "p10": 1.24,
+    "trung_vi": 2.18,
+    "p90": 5.19,
+    "min": 0.74,
+    "max": 9.67,
+    "do_tach_so_lop_khac": 0.586,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 288,
+    "p10": 0.04,
+    "trung_vi": 0.2,
+    "p90": 0.32,
+    "min": 0.0,
+    "max": 0.5,
+    "do_tach_so_lop_khac": 0.537,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 288,
+    "p10": 0.03,
+    "trung_vi": 0.12,
+    "p90": 0.31,
+    "min": 0.0,
+    "max": 0.43,
+    "do_tach_so_lop_khac": 0.591,
+    "chieu": "cao hơn"
+   },
+   "coh": {
+    "n": 288,
+    "p10": 0.55,
+    "trung_vi": 0.7,
+    "p90": 0.86,
+    "min": 0.35,
+    "max": 1.97,
+    "do_tach_so_lop_khac": 0.897,
+    "chieu": "thấp hơn"
+   },
+   "goc": {
+    "n": 288,
+    "p10": 0.6,
+    "trung_vi": 2.3,
+    "p90": 7.35,
+    "min": 0.0,
+    "max": 17.65,
+    "do_tach_so_lop_khac": 0.623,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 288,
+    "p10": 0.98,
+    "trung_vi": 1.22,
+    "p90": 1.49,
+    "min": 0.71,
+    "max": 2.54,
+    "do_tach_so_lop_khac": 0.609,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 288,
+    "p10": 1.06,
+    "trung_vi": 1.46,
+    "p90": 1.89,
+    "min": 0.79,
+    "max": 2.54,
+    "do_tach_so_lop_khac": 0.697,
+    "chieu": "cao hơn"
+   }
+  },
+  "long scratch": {
+   "so_box": 502,
+   "rong_soi": {
+    "n": 502,
+    "p10": 1.08,
+    "trung_vi": 1.84,
+    "p90": 6.79,
+    "min": 0.36,
+    "max": 9.95,
+    "do_tach_so_lop_khac": 0.651,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 502,
+    "p10": 6.98,
+    "trung_vi": 22.22,
+    "p90": 56.11,
+    "min": 1.23,
+    "max": 58.26,
+    "do_tach_so_lop_khac": 0.776,
+    "chieu": "cao hơn"
+   },
+   "rong_px": {
+    "n": 502,
+    "p10": 35.55,
+    "trung_vi": 60.6,
+    "p90": 224.1,
+    "min": 11.87,
+    "max": 328.3,
+    "do_tach_so_lop_khac": 0.651,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 502,
+    "p10": 230.5,
+    "trung_vi": 733.2,
+    "p90": 1851.62,
+    "min": 40.47,
+    "max": 1922.52,
+    "do_tach_so_lop_khac": 0.776,
+    "chieu": "cao hơn"
+   },
+   "dai_tren_rong": {
+    "n": 502,
+    "p10": 2.38,
+    "trung_vi": 8.87,
+    "p90": 45.79,
+    "min": 1.03,
+    "max": 73.31,
+    "do_tach_so_lop_khac": 0.835,
+    "chieu": "cao hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 502,
+    "p10": 12.01,
+    "trung_vi": 48.47,
+    "p90": 191.56,
+    "min": 0.96,
+    "max": 426.7,
+    "do_tach_so_lop_khac": 0.627,
+    "chieu": "cao hơn"
+   },
+   "sang_tb": {
+    "n": 502,
+    "p10": 139.75,
+    "trung_vi": 162.75,
+    "p90": 176.34,
+    "min": 104.1,
+    "max": 190.06,
+    "do_tach_so_lop_khac": 0.727,
+    "chieu": "cao hơn"
+   },
+   "chenh_sang": {
+    "n": 502,
+    "p10": -0.69,
+    "trung_vi": 7.71,
+    "p90": 26.93,
+    "min": -34.45,
+    "max": 56.27,
+    "do_tach_so_lop_khac": 0.77,
+    "chieu": "cao hơn"
+   },
+   "do_toi_lom": {
+    "n": 502,
+    "p10": 0.63,
+    "trung_vi": 2.36,
+    "p90": 4.4,
+    "min": -2.6,
+    "max": 9.43,
+    "do_tach_so_lop_khac": 0.669,
+    "chieu": "thấp hơn"
+   },
+   "do_sang_noi": {
+    "n": 502,
+    "p10": 1.51,
+    "trung_vi": 2.09,
+    "p90": 4.43,
+    "min": 1.05,
+    "max": 27.2,
+    "do_tach_so_lop_khac": 0.601,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 502,
+    "p10": 0.0,
+    "trung_vi": 0.12,
+    "p90": 0.21,
+    "min": 0.0,
+    "max": 0.42,
+    "do_tach_so_lop_khac": 0.705,
+    "chieu": "thấp hơn"
+   },
+   "sang": {
+    "n": 502,
+    "p10": 0.04,
+    "trung_vi": 0.11,
+    "p90": 0.31,
+    "min": 0.0,
+    "max": 0.91,
+    "do_tach_so_lop_khac": 0.605,
+    "chieu": "cao hơn"
+   },
+   "coh": {
+    "n": 502,
+    "p10": 0.95,
+    "trung_vi": 1.02,
+    "p90": 1.16,
+    "min": 0.77,
+    "max": 1.61,
+    "do_tach_so_lop_khac": 0.679,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 502,
+    "p10": 0.46,
+    "trung_vi": 1.89,
+    "p90": 6.84,
+    "min": 0.0,
+    "max": 14.12,
+    "do_tach_so_lop_khac": 0.568,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 502,
+    "p10": 0.85,
+    "trung_vi": 1.03,
+    "p90": 1.34,
+    "min": 0.48,
+    "max": 2.29,
+    "do_tach_so_lop_khac": 0.682,
+    "chieu": "thấp hơn"
+   },
+   "canh": {
+    "n": 502,
+    "p10": 1.05,
+    "trung_vi": 1.2,
+    "p90": 1.65,
+    "min": 0.86,
+    "max": 4.19,
+    "do_tach_so_lop_khac": 0.577,
+    "chieu": "cao hơn"
+   }
+  },
+  "broken strand": {
+   "so_box": 580,
+   "rong_soi": {
+    "n": 580,
+    "p10": 1.06,
+    "trung_vi": 1.69,
+    "p90": 3.18,
+    "min": 0.48,
+    "max": 8.68,
+    "do_tach_so_lop_khac": 0.78,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 580,
+    "p10": 1.72,
+    "trung_vi": 8.7,
+    "p90": 22.49,
+    "min": 1.0,
+    "max": 53.54,
+    "do_tach_so_lop_khac": 0.591,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 580,
+    "p10": 35.08,
+    "trung_vi": 55.78,
+    "p90": 104.87,
+    "min": 15.91,
+    "max": 286.41,
+    "do_tach_so_lop_khac": 0.78,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 580,
+    "p10": 56.79,
+    "trung_vi": 287.08,
+    "p90": 742.29,
+    "min": 33.1,
+    "max": 1766.74,
+    "do_tach_so_lop_khac": 0.591,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 580,
+    "p10": 1.17,
+    "trung_vi": 4.63,
+    "p90": 11.45,
+    "min": 1.0,
+    "max": 17.83,
+    "do_tach_so_lop_khac": 0.577,
+    "chieu": "cao hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 580,
+    "p10": 2.25,
+    "trung_vi": 14.26,
+    "p90": 65.65,
+    "min": 0.78,
+    "max": 316.61,
+    "do_tach_so_lop_khac": 0.696,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 580,
+    "p10": 97.63,
+    "trung_vi": 132.63,
+    "p90": 157.65,
+    "min": 44.26,
+    "max": 175.75,
+    "do_tach_so_lop_khac": 0.742,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 580,
+    "p10": -18.31,
+    "trung_vi": -2.21,
+    "p90": 10.08,
+    "min": -39.18,
+    "max": 34.83,
+    "do_tach_so_lop_khac": 0.542,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 580,
+    "p10": 1.0,
+    "trung_vi": 3.41,
+    "p90": 8.35,
+    "min": 0.4,
+    "max": 15.43,
+    "do_tach_so_lop_khac": 0.542,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 580,
+    "p10": 1.12,
+    "trung_vi": 2.38,
+    "p90": 10.2,
+    "min": 0.0,
+    "max": 51.55,
+    "do_tach_so_lop_khac": 0.597,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 580,
+    "p10": 0.02,
+    "trung_vi": 0.19,
+    "p90": 0.35,
+    "min": 0.0,
+    "max": 0.7,
+    "do_tach_so_lop_khac": 0.541,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 580,
+    "p10": 0.03,
+    "trung_vi": 0.12,
+    "p90": 0.39,
+    "min": 0.0,
+    "max": 0.64,
+    "do_tach_so_lop_khac": 0.61,
+    "chieu": "cao hơn"
+   },
+   "coh": {
+    "n": 580,
+    "p10": 0.47,
+    "trung_vi": 0.94,
+    "p90": 1.28,
+    "min": 0.17,
+    "max": 5.69,
+    "do_tach_so_lop_khac": 0.557,
+    "chieu": "thấp hơn"
+   },
+   "goc": {
+    "n": 580,
+    "p10": 1.36,
+    "trung_vi": 4.62,
+    "p90": 12.36,
+    "min": 0.02,
+    "max": 68.71,
+    "do_tach_so_lop_khac": 0.833,
+    "chieu": "cao hơn"
+   },
+   "tuong_phan": {
+    "n": 580,
+    "p10": 0.84,
+    "trung_vi": 1.12,
+    "p90": 1.66,
+    "min": 0.45,
+    "max": 6.11,
+    "do_tach_so_lop_khac": 0.513,
+    "chieu": "thấp hơn"
+   },
+   "canh": {
+    "n": 580,
+    "p10": 0.95,
+    "trung_vi": 1.3,
+    "p90": 1.76,
+    "min": 0.39,
+    "max": 9.31,
+    "do_tach_so_lop_khac": 0.597,
+    "chieu": "cao hơn"
+   }
+  },
+  "crushed": {
+   "so_box": 378,
+   "rong_soi": {
+    "n": 378,
+    "p10": 1.09,
+    "trung_vi": 1.97,
+    "p90": 3.91,
+    "min": 0.52,
+    "max": 5.17,
+    "do_tach_so_lop_khac": 0.686,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 378,
+    "p10": 2.57,
+    "trung_vi": 4.1,
+    "p90": 8.26,
+    "min": 1.28,
+    "max": 58.83,
+    "do_tach_so_lop_khac": 0.798,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 378,
+    "p10": 36.13,
+    "trung_vi": 64.98,
+    "p90": 129.16,
+    "min": 17.27,
+    "max": 170.47,
+    "do_tach_so_lop_khac": 0.686,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 378,
+    "p10": 84.87,
+    "trung_vi": 135.21,
+    "p90": 272.61,
+    "min": 42.09,
+    "max": 1941.25,
+    "do_tach_so_lop_khac": 0.798,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 378,
+    "p10": 1.08,
+    "trung_vi": 1.85,
+    "p90": 4.84,
+    "min": 1.0,
+    "max": 32.45,
+    "do_tach_so_lop_khac": 0.668,
+    "chieu": "thấp hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 378,
+    "p10": 3.4,
+    "trung_vi": 8.02,
+    "p90": 28.55,
+    "min": 1.0,
+    "max": 141.08,
+    "do_tach_so_lop_khac": 0.795,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 378,
+    "p10": 139.89,
+    "trung_vi": 161.15,
+    "p90": 176.54,
+    "min": 106.03,
+    "max": 202.83,
+    "do_tach_so_lop_khac": 0.712,
+    "chieu": "cao hơn"
+   },
+   "chenh_sang": {
+    "n": 378,
+    "p10": -9.12,
+    "trung_vi": 4.39,
+    "p90": 16.01,
+    "min": -23.47,
+    "max": 54.59,
+    "do_tach_so_lop_khac": 0.629,
+    "chieu": "cao hơn"
+   },
+   "do_toi_lom": {
+    "n": 378,
+    "p10": 1.07,
+    "trung_vi": 2.83,
+    "p90": 4.68,
+    "min": 0.62,
+    "max": 8.03,
+    "do_tach_so_lop_khac": 0.588,
+    "chieu": "thấp hơn"
+   },
+   "do_sang_noi": {
+    "n": 378,
+    "p10": 1.29,
+    "trung_vi": 1.84,
+    "p90": 2.75,
+    "min": 0.62,
+    "max": 7.73,
+    "do_tach_so_lop_khac": 0.526,
+    "chieu": "thấp hơn"
+   },
+   "toi": {
+    "n": 378,
+    "p10": 0.01,
+    "trung_vi": 0.14,
+    "p90": 0.24,
+    "min": 0.0,
+    "max": 0.35,
+    "do_tach_so_lop_khac": 0.603,
+    "chieu": "thấp hơn"
+   },
+   "sang": {
+    "n": 378,
+    "p10": 0.02,
+    "trung_vi": 0.08,
+    "p90": 0.22,
+    "min": 0.0,
+    "max": 0.66,
+    "do_tach_so_lop_khac": 0.527,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 378,
+    "p10": 0.65,
+    "trung_vi": 0.91,
+    "p90": 1.02,
+    "min": 0.5,
+    "max": 1.58,
+    "do_tach_so_lop_khac": 0.678,
+    "chieu": "thấp hơn"
+   },
+   "goc": {
+    "n": 378,
+    "p10": 0.19,
+    "trung_vi": 1.5,
+    "p90": 5.09,
+    "min": 0.0,
+    "max": 11.04,
+    "do_tach_so_lop_khac": 0.52,
+    "chieu": "thấp hơn"
+   },
+   "tuong_phan": {
+    "n": 378,
+    "p10": 0.87,
+    "trung_vi": 1.04,
+    "p90": 1.24,
+    "min": 0.69,
+    "max": 2.07,
+    "do_tach_so_lop_khac": 0.671,
+    "chieu": "thấp hơn"
+   },
+   "canh": {
+    "n": 378,
+    "p10": 1.02,
+    "trung_vi": 1.16,
+    "p90": 1.44,
+    "min": 0.82,
+    "max": 2.44,
+    "do_tach_so_lop_khac": 0.506,
+    "chieu": "thấp hơn"
+   }
+  },
+  "bent strand": {
+   "so_box": 163,
+   "rong_soi": {
+    "n": 163,
+    "p10": 1.27,
+    "trung_vi": 2.51,
+    "p90": 4.11,
+    "min": 0.63,
+    "max": 4.8,
+    "do_tach_so_lop_khac": 0.587,
+    "chieu": "thấp hơn"
+   },
+   "dai_soi": {
+    "n": 163,
+    "p10": 4.0,
+    "trung_vi": 10.93,
+    "p90": 16.2,
+    "min": 1.45,
+    "max": 22.71,
+    "do_tach_so_lop_khac": 0.538,
+    "chieu": "thấp hơn"
+   },
+   "rong_px": {
+    "n": 163,
+    "p10": 41.81,
+    "trung_vi": 82.87,
+    "p90": 135.61,
+    "min": 20.84,
+    "max": 158.53,
+    "do_tach_so_lop_khac": 0.587,
+    "chieu": "thấp hơn"
+   },
+   "dai_px": {
+    "n": 163,
+    "p10": 132.1,
+    "trung_vi": 360.6,
+    "p90": 534.74,
+    "min": 47.83,
+    "max": 749.59,
+    "do_tach_so_lop_khac": 0.538,
+    "chieu": "thấp hơn"
+   },
+   "dai_tren_rong": {
+    "n": 163,
+    "p10": 1.8,
+    "trung_vi": 3.9,
+    "p90": 6.23,
+    "min": 1.06,
+    "max": 10.16,
+    "do_tach_so_lop_khac": 0.604,
+    "chieu": "cao hơn"
+   },
+   "dien_tich_soi2": {
+    "n": 163,
+    "p10": 6.02,
+    "trung_vi": 22.53,
+    "p90": 64.7,
+    "min": 0.92,
+    "max": 103.86,
+    "do_tach_so_lop_khac": 0.572,
+    "chieu": "thấp hơn"
+   },
+   "sang_tb": {
+    "n": 163,
+    "p10": 121.08,
+    "trung_vi": 136.65,
+    "p90": 165.62,
+    "min": 100.75,
+    "max": 183.55,
+    "do_tach_so_lop_khac": 0.601,
+    "chieu": "thấp hơn"
+   },
+   "chenh_sang": {
+    "n": 163,
+    "p10": -14.51,
+    "trung_vi": -6.85,
+    "p90": 11.81,
+    "min": -27.23,
+    "max": 71.66,
+    "do_tach_so_lop_khac": 0.612,
+    "chieu": "thấp hơn"
+   },
+   "do_toi_lom": {
+    "n": 163,
+    "p10": 1.68,
+    "trung_vi": 3.94,
+    "p90": 9.01,
+    "min": -0.82,
+    "max": 15.83,
+    "do_tach_so_lop_khac": 0.621,
+    "chieu": "cao hơn"
+   },
+   "do_sang_noi": {
+    "n": 163,
+    "p10": 1.36,
+    "trung_vi": 1.82,
+    "p90": 3.8,
+    "min": 0.84,
+    "max": 20.43,
+    "do_tach_so_lop_khac": 0.502,
+    "chieu": "cao hơn"
+   },
+   "toi": {
+    "n": 163,
+    "p10": 0.08,
+    "trung_vi": 0.22,
+    "p90": 0.38,
+    "min": 0.0,
+    "max": 0.54,
+    "do_tach_so_lop_khac": 0.624,
+    "chieu": "cao hơn"
+   },
+   "sang": {
+    "n": 163,
+    "p10": 0.02,
+    "trung_vi": 0.08,
+    "p90": 0.3,
+    "min": 0.0,
+    "max": 0.82,
+    "do_tach_so_lop_khac": 0.504,
+    "chieu": "thấp hơn"
+   },
+   "coh": {
+    "n": 163,
+    "p10": 0.87,
+    "trung_vi": 0.97,
+    "p90": 1.1,
+    "min": 0.68,
+    "max": 1.24,
+    "do_tach_so_lop_khac": 0.514,
+    "chieu": "cao hơn"
+   },
+   "goc": {
+    "n": 163,
+    "p10": 0.25,
+    "trung_vi": 1.43,
+    "p90": 4.01,
+    "min": 0.01,
+    "max": 10.69,
+    "do_tach_so_lop_khac": 0.53,
+    "chieu": "thấp hơn"
+   },
+   "tuong_phan": {
+    "n": 163,
+    "p10": 0.97,
+    "trung_vi": 1.22,
+    "p90": 1.45,
+    "min": 0.62,
+    "max": 1.88,
+    "do_tach_so_lop_khac": 0.596,
+    "chieu": "cao hơn"
+   },
+   "canh": {
+    "n": 163,
+    "p10": 0.97,
+    "trung_vi": 1.14,
+    "p90": 1.58,
+    "min": 0.82,
+    "max": 2.13,
+    "do_tach_so_lop_khac": 0.517,
+    "chieu": "thấp hơn"
+   }
+  }
+ },
+ "hai_bo": {
+  "long scratch": {
+   "rong_soi": {
+    "n": 734,
+    "p10": 0.34,
+    "trung_vi": 1.26,
+    "p90": 5.57,
+    "min": 0.11,
+    "max": 9.95
+   },
+   "dai_soi": {
+    "n": 734,
+    "p10": 1.61,
+    "trung_vi": 13.8,
+    "p90": 47.57,
+    "min": 0.23,
+    "max": 58.26
+   },
+   "rong_px": {
+    "n": 734,
+    "p10": 21.05,
+    "trung_vi": 46.59,
+    "p90": 184.78,
+    "min": 7.5,
+    "max": 328.3
+   },
+   "dai_px": {
+    "n": 734,
+    "p10": 103.48,
+    "trung_vi": 505.56,
+    "p90": 1569.73,
+    "min": 16.1,
+    "max": 1922.52
+   },
+   "dai_tren_rong": {
+    "n": 734,
+    "p10": 2.31,
+    "trung_vi": 7.1,
+    "p90": 38.57,
+    "min": 1.03,
+    "max": 73.31
+   },
+   "dien_tich_soi2": {
+    "n": 734,
+    "p10": 0.67,
+    "trung_vi": 23.71,
+    "p90": 147.63,
+    "min": 0.03,
+    "max": 426.7
+   },
+   "sang_tb": {
+    "n": 734,
+    "p10": 94.49,
+    "trung_vi": 156.95,
+    "p90": 179.28,
+    "min": 19.44,
+    "max": 235.98
+   },
+   "chenh_sang": {
+    "n": 734,
+    "p10": -7.66,
+    "trung_vi": 6.23,
+    "p90": 25.64,
+    "min": -43.61,
+    "max": 56.27
+   },
+   "do_toi_lom": {
+    "n": 734,
+    "p10": 0.66,
+    "trung_vi": 2.24,
+    "p90": 4.48,
+    "min": -2.6,
+    "max": 47.0
+   },
+   "do_sang_noi": {
+    "n": 734,
+    "p10": 1.19,
+    "trung_vi": 1.95,
+    "p90": 4.0,
+    "min": -0.47,
+    "max": 27.2
+   },
+   "toi": {
+    "n": 734,
+    "p10": 0.0,
+    "trung_vi": 0.11,
+    "p90": 0.24,
+    "min": 0.0,
+    "max": 0.66
+   },
+   "sang": {
+    "n": 734,
+    "p10": 0.01,
+    "trung_vi": 0.09,
+    "p90": 0.28,
+    "min": 0.0,
+    "max": 0.91
+   },
+   "coh": {
+    "n": 734,
+    "p10": 0.95,
+    "trung_vi": 1.01,
+    "p90": 1.14,
+    "min": 0.64,
+    "max": 1.91
+   },
+   "goc": {
+    "n": 734,
+    "p10": 0.48,
+    "trung_vi": 2.24,
+    "p90": 7.77,
+    "min": 0.0,
+    "max": 87.95
+   },
+   "tuong_phan": {
+    "n": 734,
+    "p10": 0.75,
+    "trung_vi": 1.01,
+    "p90": 1.33,
+    "min": 0.35,
+    "max": 2.47
+   },
+   "canh": {
+    "n": 734,
+    "p10": 1.04,
+    "trung_vi": 1.24,
+    "p90": 1.91,
+    "min": 0.67,
+    "max": 7.71
+   },
+   "so_box": 734
+  },
+  "crushed": {
+   "rong_soi": {
+    "n": 398,
+    "p10": 1.04,
+    "trung_vi": 1.94,
+    "p90": 3.91,
+    "min": 0.22,
+    "max": 5.17
+   },
+   "dai_soi": {
+    "n": 398,
+    "p10": 2.08,
+    "trung_vi": 4.02,
+    "p90": 8.64,
+    "min": 0.63,
+    "max": 58.83
+   },
+   "rong_px": {
+    "n": 398,
+    "p10": 35.48,
+    "trung_vi": 64.91,
+    "p90": 128.89,
+    "min": 14.1,
+    "max": 170.47
+   },
+   "dai_px": {
+    "n": 398,
+    "p10": 69.59,
+    "trung_vi": 132.8,
+    "p90": 285.12,
+    "min": 40.0,
+    "max": 1941.25
+   },
+   "dai_tren_rong": {
+    "n": 398,
+    "p10": 1.08,
+    "trung_vi": 1.93,
+    "p90": 4.89,
+    "min": 1.0,
+    "max": 32.45
+   },
+   "dien_tich_soi2": {
+    "n": 398,
+    "p10": 3.06,
+    "trung_vi": 7.62,
+    "p90": 28.05,
+    "min": 0.14,
+    "max": 141.08
+   },
+   "sang_tb": {
+    "n": 398,
+    "p10": 138.37,
+    "trung_vi": 160.55,
+    "p90": 176.47,
+    "min": 54.07,
+    "max": 202.83
+   },
+   "chenh_sang": {
+    "n": 398,
+    "p10": -10.06,
+    "trung_vi": 4.24,
+    "p90": 16.27,
+    "min": -42.81,
+    "max": 54.59
+   },
+   "do_toi_lom": {
+    "n": 398,
+    "p10": 1.05,
+    "trung_vi": 2.82,
+    "p90": 4.65,
+    "min": 0.62,
+    "max": 12.14
+   },
+   "do_sang_noi": {
+    "n": 398,
+    "p10": 1.29,
+    "trung_vi": 1.84,
+    "p90": 2.83,
+    "min": 0.62,
+    "max": 7.73
+   },
+   "toi": {
+    "n": 398,
+    "p10": 0.01,
+    "trung_vi": 0.14,
+    "p90": 0.24,
+    "min": 0.0,
+    "max": 0.45
+   },
+   "sang": {
+    "n": 398,
+    "p10": 0.02,
+    "trung_vi": 0.08,
+    "p90": 0.22,
+    "min": 0.0,
+    "max": 0.66
+   },
+   "coh": {
+    "n": 398,
+    "p10": 0.66,
+    "trung_vi": 0.91,
+    "p90": 1.02,
+    "min": 0.5,
+    "max": 1.58
+   },
+   "goc": {
+    "n": 398,
+    "p10": 0.19,
+    "trung_vi": 1.53,
+    "p90": 5.57,
+    "min": 0.0,
+    "max": 20.34
+   },
+   "tuong_phan": {
+    "n": 398,
+    "p10": 0.87,
+    "trung_vi": 1.04,
+    "p90": 1.25,
+    "min": 0.59,
+    "max": 2.07
+   },
+   "canh": {
+    "n": 398,
+    "p10": 1.02,
+    "trung_vi": 1.16,
+    "p90": 1.51,
+    "min": 0.82,
+    "max": 3.56
+   },
+   "so_box": 398
+  },
+  "deposit": {
+   "rong_soi": {
+    "n": 633,
+    "p10": 1.11,
+    "trung_vi": 3.08,
+    "p90": 5.68,
+    "min": 0.14,
+    "max": 7.56
+   },
+   "dai_soi": {
+    "n": 633,
+    "p10": 2.34,
+    "trung_vi": 5.73,
+    "p90": 16.89,
+    "min": 0.56,
+    "max": 33.2
+   },
+   "rong_px": {
+    "n": 633,
+    "p10": 39.23,
+    "trung_vi": 103.44,
+    "p90": 187.79,
+    "min": 10.2,
+    "max": 274.5
+   },
+   "dai_px": {
+    "n": 633,
+    "p10": 78.47,
+    "trung_vi": 196.42,
+    "p90": 559.89,
+    "min": 25.75,
+    "max": 1095.46
+   },
+   "dai_tren_rong": {
+    "n": 633,
+    "p10": 1.19,
+    "trung_vi": 2.0,
+    "p90": 3.83,
+    "min": 1.0,
+    "max": 48.28
+   },
+   "dien_tich_soi2": {
+    "n": 633,
+    "p10": 2.82,
+    "trung_vi": 17.64,
+    "p90": 81.63,
+    "min": 0.16,
+    "max": 138.07
+   },
+   "sang_tb": {
+    "n": 633,
+    "p10": 95.88,
+    "trung_vi": 136.24,
+    "p90": 181.07,
+    "min": 42.7,
+    "max": 208.57
+   },
+   "chenh_sang": {
+    "n": 633,
+    "p10": -46.35,
+    "trung_vi": -10.28,
+    "p90": 22.6,
+    "min": -81.3,
+    "max": 62.91
+   },
+   "do_toi_lom": {
+    "n": 633,
+    "p10": 0.98,
+    "trung_vi": 2.57,
+    "p90": 5.33,
+    "min": -0.07,
+    "max": 75.0
+   },
+   "do_sang_noi": {
+    "n": 633,
+    "p10": 0.81,
+    "trung_vi": 1.46,
+    "p90": 3.78,
+    "min": -0.04,
+    "max": 20.4
+   },
+   "toi": {
+    "n": 633,
+    "p10": 0.02,
+    "trung_vi": 0.16,
+    "p90": 0.55,
+    "min": 0.0,
+    "max": 0.8
+   },
+   "sang": {
+    "n": 633,
+    "p10": 0.01,
+    "trung_vi": 0.04,
+    "p90": 0.34,
+    "min": 0.0,
+    "max": 0.76
+   },
+   "coh": {
+    "n": 633,
+    "p10": 0.71,
+    "trung_vi": 0.92,
+    "p90": 1.05,
+    "min": 0.16,
+    "max": 1.71
+   },
+   "goc": {
+    "n": 633,
+    "p10": 0.24,
+    "trung_vi": 1.34,
+    "p90": 4.09,
+    "min": 0.0,
+    "max": 21.67
+   },
+   "tuong_phan": {
+    "n": 633,
+    "p10": 0.82,
+    "trung_vi": 1.03,
+    "p90": 1.52,
+    "min": 0.46,
+    "max": 2.89
+   },
+   "canh": {
+    "n": 633,
+    "p10": 0.83,
+    "trung_vi": 1.09,
+    "p90": 1.5,
+    "min": 0.3,
+    "max": 4.1
+   },
+   "so_box": 633
+  },
+  "welded strand": {
+   "rong_soi": {
+    "n": 292,
+    "p10": 2.05,
+    "trung_vi": 3.35,
+    "p90": 4.64,
+    "min": 0.49,
+    "max": 7.45
+   },
+   "dai_soi": {
+    "n": 292,
+    "p10": 3.5,
+    "trung_vi": 4.81,
+    "p90": 6.37,
+    "min": 0.75,
+    "max": 16.07
+   },
+   "rong_px": {
+    "n": 292,
+    "p10": 68.04,
+    "trung_vi": 110.44,
+    "p90": 153.13,
+    "min": 16.19,
+    "max": 489.7
+   },
+   "dai_px": {
+    "n": 292,
+    "p10": 117.21,
+    "trung_vi": 158.71,
+    "p90": 210.85,
+    "min": 24.77,
+    "max": 1055.8
+   },
+   "dai_tren_rong": {
+    "n": 292,
+    "p10": 1.05,
+    "trung_vi": 1.43,
+    "p90": 2.79,
+    "min": 1.0,
+    "max": 5.36
+   },
+   "dien_tich_soi2": {
+    "n": 292,
+    "p10": 8.91,
+    "trung_vi": 15.41,
+    "p90": 26.5,
+    "min": 0.37,
+    "max": 119.78
+   },
+   "sang_tb": {
+    "n": 292,
+    "p10": 121.9,
+    "trung_vi": 138.31,
+    "p90": 155.18,
+    "min": 93.32,
+    "max": 176.86
+   },
+   "chenh_sang": {
+    "n": 292,
+    "p10": -19.01,
+    "trung_vi": 0.27,
+    "p90": 15.51,
+    "min": -45.09,
+    "max": 36.88
+   },
+   "do_toi_lom": {
+    "n": 292,
+    "p10": 1.42,
+    "trung_vi": 3.45,
+    "p90": 5.46,
+    "min": -0.05,
+    "max": 19.5
+   },
+   "do_sang_noi": {
+    "n": 292,
+    "p10": 1.2,
+    "trung_vi": 2.18,
+    "p90": 5.38,
+    "min": 0.74,
+    "max": 15.25
+   },
+   "toi": {
+    "n": 292,
+    "p10": 0.04,
+    "trung_vi": 0.2,
+    "p90": 0.32,
+    "min": 0.0,
+    "max": 0.5
+   },
+   "sang": {
+    "n": 292,
+    "p10": 0.03,
+    "trung_vi": 0.12,
+    "p90": 0.31,
+    "min": 0.0,
+    "max": 0.61
+   },
+   "coh": {
+    "n": 292,
+    "p10": 0.54,
+    "trung_vi": 0.7,
+    "p90": 0.87,
+    "min": 0.35,
+    "max": 1.97
+   },
+   "goc": {
+    "n": 292,
+    "p10": 0.6,
+    "trung_vi": 2.33,
+    "p90": 7.43,
+    "min": 0.0,
+    "max": 17.65
+   },
+   "tuong_phan": {
+    "n": 292,
+    "p10": 0.98,
+    "trung_vi": 1.22,
+    "p90": 1.5,
+    "min": 0.71,
+    "max": 2.54
+   },
+   "canh": {
+    "n": 292,
+    "p10": 1.06,
+    "trung_vi": 1.46,
+    "p90": 1.9,
+    "min": 0.79,
+    "max": 3.63
+   },
+   "so_box": 292
+  },
+  "spaced strand": {
+   "rong_soi": {
+    "n": 1308,
+    "p10": 2.46,
+    "trung_vi": 3.94,
+    "p90": 11.1,
+    "min": 0.78,
+    "max": 14.65
+   },
+   "dai_soi": {
+    "n": 1308,
+    "p10": 8.14,
+    "trung_vi": 14.04,
+    "p90": 34.9,
+    "min": 2.41,
+    "max": 58.18
+   },
+   "rong_px": {
+    "n": 1308,
+    "p10": 81.09,
+    "trung_vi": 129.97,
+    "p90": 366.37,
+    "min": 25.86,
+    "max": 483.48
+   },
+   "dai_px": {
+    "n": 1308,
+    "p10": 268.51,
+    "trung_vi": 463.43,
+    "p90": 1151.56,
+    "min": 79.44,
+    "max": 1920.0
+   },
+   "dai_tren_rong": {
+    "n": 1308,
+    "p10": 1.77,
+    "trung_vi": 3.46,
+    "p90": 4.85,
+    "min": 1.0,
+    "max": 19.35
+   },
+   "dien_tich_soi2": {
+    "n": 1308,
+    "p10": 20.86,
+    "trung_vi": 57.9,
+    "p90": 368.23,
+    "min": 2.01,
+    "max": 819.86
+   },
+   "sang_tb": {
+    "n": 1308,
+    "p10": 131.47,
+    "trung_vi": 149.02,
+    "p90": 168.16,
+    "min": 83.84,
+    "max": 178.92
+   },
+   "chenh_sang": {
+    "n": 1308,
+    "p10": -11.73,
+    "trung_vi": -4.17,
+    "p90": 47.61,
+    "min": -55.29,
+    "max": 70.77
+   },
+   "do_toi_lom": {
+    "n": 1308,
+    "p10": 2.07,
+    "trung_vi": 3.68,
+    "p90": 6.53,
+    "min": -4.86,
+    "max": 21.5
+   },
+   "do_sang_noi": {
+    "n": 1308,
+    "p10": 1.32,
+    "trung_vi": 1.69,
+    "p90": 21.67,
+    "min": 0.53,
+    "max": 44.67
+   },
+   "toi": {
+    "n": 1308,
+    "p10": 0.1,
+    "trung_vi": 0.18,
+    "p90": 0.28,
+    "min": 0.0,
+    "max": 0.51
+   },
+   "sang": {
+    "n": 1308,
+    "p10": 0.02,
+    "trung_vi": 0.06,
+    "p90": 0.75,
+    "min": 0.0,
+    "max": 0.95
+   },
+   "coh": {
+    "n": 1308,
+    "p10": 0.96,
+    "trung_vi": 1.02,
+    "p90": 1.11,
+    "min": 0.74,
+    "max": 2.09
+   },
+   "goc": {
+    "n": 1308,
+    "p10": 0.15,
+    "trung_vi": 0.83,
+    "p90": 2.83,
+    "min": 0.0,
+    "max": 9.91
+   },
+   "tuong_phan": {
+    "n": 1308,
+    "p10": 1.07,
+    "trung_vi": 1.19,
+    "p90": 1.83,
+    "min": 0.71,
+    "max": 8.68
+   },
+   "canh": {
+    "n": 1308,
+    "p10": 0.96,
+    "trung_vi": 1.09,
+    "p90": 3.37,
+    "min": 0.71,
+    "max": 13.19
+   },
+   "so_box": 1308
+  },
+  "broken strand": {
+   "rong_soi": {
+    "n": 580,
+    "p10": 1.06,
+    "trung_vi": 1.69,
+    "p90": 3.18,
+    "min": 0.48,
+    "max": 8.68
+   },
+   "dai_soi": {
+    "n": 580,
+    "p10": 1.72,
+    "trung_vi": 8.7,
+    "p90": 22.49,
+    "min": 1.0,
+    "max": 53.54
+   },
+   "rong_px": {
+    "n": 580,
+    "p10": 35.08,
+    "trung_vi": 55.78,
+    "p90": 104.87,
+    "min": 15.91,
+    "max": 286.41
+   },
+   "dai_px": {
+    "n": 580,
+    "p10": 56.79,
+    "trung_vi": 287.08,
+    "p90": 742.29,
+    "min": 33.1,
+    "max": 1766.74
+   },
+   "dai_tren_rong": {
+    "n": 580,
+    "p10": 1.17,
+    "trung_vi": 4.63,
+    "p90": 11.45,
+    "min": 1.0,
+    "max": 17.83
+   },
+   "dien_tich_soi2": {
+    "n": 580,
+    "p10": 2.25,
+    "trung_vi": 14.26,
+    "p90": 65.65,
+    "min": 0.78,
+    "max": 316.61
+   },
+   "sang_tb": {
+    "n": 580,
+    "p10": 97.63,
+    "trung_vi": 132.63,
+    "p90": 157.65,
+    "min": 44.26,
+    "max": 175.75
+   },
+   "chenh_sang": {
+    "n": 580,
+    "p10": -18.31,
+    "trung_vi": -2.21,
+    "p90": 10.08,
+    "min": -39.18,
+    "max": 34.83
+   },
+   "do_toi_lom": {
+    "n": 580,
+    "p10": 1.0,
+    "trung_vi": 3.41,
+    "p90": 8.35,
+    "min": 0.4,
+    "max": 15.43
+   },
+   "do_sang_noi": {
+    "n": 580,
+    "p10": 1.12,
+    "trung_vi": 2.38,
+    "p90": 10.2,
+    "min": 0.0,
+    "max": 51.55
+   },
+   "toi": {
+    "n": 580,
+    "p10": 0.02,
+    "trung_vi": 0.19,
+    "p90": 0.35,
+    "min": 0.0,
+    "max": 0.7
+   },
+   "sang": {
+    "n": 580,
+    "p10": 0.03,
+    "trung_vi": 0.12,
+    "p90": 0.39,
+    "min": 0.0,
+    "max": 0.64
+   },
+   "coh": {
+    "n": 580,
+    "p10": 0.47,
+    "trung_vi": 0.94,
+    "p90": 1.28,
+    "min": 0.17,
+    "max": 5.69
+   },
+   "goc": {
+    "n": 580,
+    "p10": 1.36,
+    "trung_vi": 4.62,
+    "p90": 12.36,
+    "min": 0.02,
+    "max": 68.71
+   },
+   "tuong_phan": {
+    "n": 580,
+    "p10": 0.84,
+    "trung_vi": 1.12,
+    "p90": 1.66,
+    "min": 0.45,
+    "max": 6.11
+   },
+   "canh": {
+    "n": 580,
+    "p10": 0.95,
+    "trung_vi": 1.3,
+    "p90": 1.76,
+    "min": 0.39,
+    "max": 9.31
+   },
+   "so_box": 580
+  },
+  "bent strand": {
+   "rong_soi": {
+    "n": 163,
+    "p10": 1.27,
+    "trung_vi": 2.51,
+    "p90": 4.11,
+    "min": 0.63,
+    "max": 4.8
+   },
+   "dai_soi": {
+    "n": 163,
+    "p10": 4.0,
+    "trung_vi": 10.93,
+    "p90": 16.2,
+    "min": 1.45,
+    "max": 22.71
+   },
+   "rong_px": {
+    "n": 163,
+    "p10": 41.81,
+    "trung_vi": 82.87,
+    "p90": 135.61,
+    "min": 20.84,
+    "max": 158.53
+   },
+   "dai_px": {
+    "n": 163,
+    "p10": 132.1,
+    "trung_vi": 360.6,
+    "p90": 534.74,
+    "min": 47.83,
+    "max": 749.59
+   },
+   "dai_tren_rong": {
+    "n": 163,
+    "p10": 1.8,
+    "trung_vi": 3.9,
+    "p90": 6.23,
+    "min": 1.06,
+    "max": 10.16
+   },
+   "dien_tich_soi2": {
+    "n": 163,
+    "p10": 6.02,
+    "trung_vi": 22.53,
+    "p90": 64.7,
+    "min": 0.92,
+    "max": 103.86
+   },
+   "sang_tb": {
+    "n": 163,
+    "p10": 121.08,
+    "trung_vi": 136.65,
+    "p90": 165.62,
+    "min": 100.75,
+    "max": 183.55
+   },
+   "chenh_sang": {
+    "n": 163,
+    "p10": -14.51,
+    "trung_vi": -6.85,
+    "p90": 11.81,
+    "min": -27.23,
+    "max": 71.66
+   },
+   "do_toi_lom": {
+    "n": 163,
+    "p10": 1.68,
+    "trung_vi": 3.94,
+    "p90": 9.01,
+    "min": -0.82,
+    "max": 15.83
+   },
+   "do_sang_noi": {
+    "n": 163,
+    "p10": 1.36,
+    "trung_vi": 1.82,
+    "p90": 3.8,
+    "min": 0.84,
+    "max": 20.43
+   },
+   "toi": {
+    "n": 163,
+    "p10": 0.08,
+    "trung_vi": 0.22,
+    "p90": 0.38,
+    "min": 0.0,
+    "max": 0.54
+   },
+   "sang": {
+    "n": 163,
+    "p10": 0.02,
+    "trung_vi": 0.08,
+    "p90": 0.3,
+    "min": 0.0,
+    "max": 0.82
+   },
+   "coh": {
+    "n": 163,
+    "p10": 0.87,
+    "trung_vi": 0.97,
+    "p90": 1.1,
+    "min": 0.68,
+    "max": 1.24
+   },
+   "goc": {
+    "n": 163,
+    "p10": 0.25,
+    "trung_vi": 1.43,
+    "p90": 4.01,
+    "min": 0.01,
+    "max": 10.69
+   },
+   "tuong_phan": {
+    "n": 163,
+    "p10": 0.97,
+    "trung_vi": 1.22,
+    "p90": 1.45,
+    "min": 0.62,
+    "max": 1.88
+   },
+   "canh": {
+    "n": 163,
+    "p10": 0.97,
+    "trung_vi": 1.14,
+    "p90": 1.58,
+    "min": 0.82,
+    "max": 2.13
+   },
+   "so_box": 163
+  }
+ }
+}

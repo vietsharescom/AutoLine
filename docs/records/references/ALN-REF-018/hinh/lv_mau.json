@@ -1,0 +1,54 @@
+{
+ "crushed": {
+  "so_box_hoc": {
+   "pilot": 12,
+   "L01": 6
+  },
+  "tong": 18,
+  "mau": [
+   "L01:L01-03",
+   "pilot:P21",
+   "pilot:P05",
+   "pilot:P13"
+  ],
+  "tep": "lv_crushed.png"
+ },
+ "deposit": {
+  "so_box_hoc": {
+   "pilot": 8,
+   "L01": 1
+  },
+  "tong": 9,
+  "mau": [
+   "pilot:P16",
+   "pilot:P03",
+   "L01:L01-03",
+   "pilot:P09"
+  ],
+  "tep": "lv_deposit.png"
+ },
+ "long scratch": {
+  "so_box_hoc": {
+   "pilot": 55,
+   "L01": 53
+  },
+  "tong": 108,
+  "mau": [
+   "L01:L01-06",
+   "L01:L01-02",
+   "L01:L01-05",
+   "pilot:P24"
+  ],
+  "tep": "lv_long_scratch.png"
+ },
+ "welded strand": {
+  "so_box_hoc": {
+   "pilot": 1
+  },
+  "tong": 1,
+  "mau": [
+   "pilot:P09"
+  ],
+  "tep": "lv_welded_strand.png"
+ }
+}

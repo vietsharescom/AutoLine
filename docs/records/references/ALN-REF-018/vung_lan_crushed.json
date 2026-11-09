@@ -1,0 +1,138 @@
+{
+ "linevue": {
+  "so_anh_co_vung_lan": 7,
+  "so_anh_so_duoc_cap": 7,
+  "ti_le_cap_xep_dung_trung_binh": 0.5,
+  "anh_tach_hoan_toan": 3,
+  "chi_tiet": [
+   {
+    "anh": "pilot/P02",
+    "crushed": 2,
+    "scratch": 2,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "pilot/P05",
+    "crushed": 1,
+    "scratch": 2,
+    "ti_le_cap_dung": 0.5
+   },
+   {
+    "anh": "pilot/P12",
+    "crushed": 1,
+    "scratch": 3,
+    "ti_le_cap_dung": 0.0
+   },
+   {
+    "anh": "pilot/P13",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "pilot/P21",
+    "crushed": 2,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "E3_gold/E3-13",
+    "crushed": 1,
+    "scratch": 2,
+    "ti_le_cap_dung": 0.0
+   },
+   {
+    "anh": "L01/L01-03",
+    "crushed": 2,
+    "scratch": 1,
+    "ti_le_cap_dung": 0.0
+   }
+  ]
+ },
+ "hydro": {
+  "so_anh_co_vung_lan": 13,
+  "so_anh_so_duoc_cap": 13,
+  "ti_le_cap_xep_dung_trung_binh": 1.0,
+  "anh_tach_hoan_toan": 13,
+  "chi_tiet": [
+   {
+    "anh": "C02_B01_frame_000295",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B01_frame_000298",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B01_frame_000301",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B02_frame_000257",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B02_frame_000260",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B02_frame_000263",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B03_frame_000285",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B03_frame_000288",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B03_frame_000291",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B03_frame_000294",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C02_B03_frame_000297",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C03_A03_frame_000354",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   },
+   {
+    "anh": "C03_A03_frame_000363",
+    "crushed": 1,
+    "scratch": 1,
+    "ti_le_cap_dung": 1.0
+   }
+  ]
+ }
+}

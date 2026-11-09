@@ -1,0 +1,636 @@
+{
+ "DS-004": {
+  "thu_muc": "ds005_transmission_line",
+  "licence": [
+   "CC BY 4.0"
+  ],
+  "so_anh": 1185,
+  "anh_khong_box": 0,
+  "co_anh_px": {
+   "rong": {
+    "n": 1185,
+    "p10": 640.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   },
+   "cao": {
+    "n": 1185,
+    "p10": 640.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   }
+  },
+  "box_moi_anh": {
+   "n": 1185,
+   "p10": 1.0,
+   "trung_vi": 2.0,
+   "p90": 4.0
+  },
+  "lop": {
+   "Defect": {
+    "so_box": 2798,
+    "canh_ngan_px": {
+     "n": 2798,
+     "p10": 23.0,
+     "trung_vi": 50.1,
+     "p90": 101.5
+    },
+    "canh_dai_px": {
+     "n": 2798,
+     "p10": 42.0,
+     "trung_vi": 90.0,
+     "p90": 171.2
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 2798,
+     "p10": 0.3,
+     "trung_vi": 1.1,
+     "p90": 3.8
+    },
+    "anh_mau": "ngoai_DS-004_Defect.png"
+   }
+  }
+ },
+ "DS-005": {
+  "thu_muc": "ds006_high_voltage_lines",
+  "licence": [
+   "CC BY 4.0"
+  ],
+  "so_anh": 1278,
+  "anh_khong_box": 399,
+  "co_anh_px": {
+   "rong": {
+    "n": 1278,
+    "p10": 540.0,
+    "trung_vi": 540.0,
+    "p90": 540.0
+   },
+   "cao": {
+    "n": 1278,
+    "p10": 960.0,
+    "trung_vi": 960.0,
+    "p90": 960.0
+   }
+  },
+  "box_moi_anh": {
+   "n": 879,
+   "p10": 1.0,
+   "trung_vi": 1.0,
+   "p90": 1.0
+  },
+  "lop": {
+   "Metal_Cable": {
+    "so_box": 404,
+    "canh_ngan_px": {
+     "n": 404,
+     "p10": 66.0,
+     "trung_vi": 96.0,
+     "p90": 172.4
+    },
+    "canh_dai_px": {
+     "n": 404,
+     "p10": 959.0,
+     "trung_vi": 959.0,
+     "p90": 959.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 404,
+     "p10": 12.2,
+     "trung_vi": 17.8,
+     "p90": 31.9
+    },
+    "anh_mau": "ngoai_DS-005_Metal_Cable.png"
+   },
+   "Moderate_condition_Stains": {
+    "so_box": 400,
+    "canh_ngan_px": {
+     "n": 400,
+     "p10": 54.0,
+     "trung_vi": 71.5,
+     "p90": 146.1
+    },
+    "canh_dai_px": {
+     "n": 400,
+     "p10": 388.5,
+     "trung_vi": 959.0,
+     "p90": 959.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 400,
+     "p10": 7.5,
+     "trung_vi": 11.8,
+     "p90": 27.0
+    },
+    "anh_mau": "ngoai_DS-005_Moderate_condition_Stains.png"
+   },
+   "Out_of_use_Cracks": {
+    "so_box": 86,
+    "canh_ngan_px": {
+     "n": 86,
+     "p10": 249.4,
+     "trung_vi": 413.7,
+     "p90": 543.5
+    },
+    "canh_dai_px": {
+     "n": 86,
+     "p10": 413.8,
+     "trung_vi": 963.8,
+     "p90": 1079.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 86,
+     "p10": 6.3,
+     "trung_vi": 24.2,
+     "p90": 40.9
+    },
+    "anh_mau": "ngoai_DS-005_Out_of_use_Cracks.png"
+   }
+  }
+ },
+ "DS-007": {
+  "thu_muc": "wire_rope",
+  "licence": [
+   "MIT"
+  ],
+  "so_anh": 16524,
+  "anh_khong_box": 0,
+  "co_anh_px": {
+   "rong": {
+    "n": 16524,
+    "p10": 640.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   },
+   "cao": {
+    "n": 16524,
+    "p10": 640.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   }
+  },
+  "box_moi_anh": {
+   "n": 16524,
+   "p10": 1.0,
+   "trung_vi": 1.0,
+   "p90": 2.0
+  },
+  "lop": {
+   "broken_wire": {
+    "so_box": 12815,
+    "canh_ngan_px": {
+     "n": 12815,
+     "p10": 27.0,
+     "trung_vi": 53.0,
+     "p90": 97.0
+    },
+    "canh_dai_px": {
+     "n": 12815,
+     "p10": 45.0,
+     "trung_vi": 80.0,
+     "p90": 125.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 12815,
+     "p10": 0.3,
+     "trung_vi": 1.0,
+     "p90": 2.8
+    },
+    "anh_mau": "ngoai_DS-007_broken_wire.png"
+   },
+   "wear": {
+    "so_box": 6525,
+    "canh_ngan_px": {
+     "n": 6525,
+     "p10": 38.0,
+     "trung_vi": 54.0,
+     "p90": 76.0
+    },
+    "canh_dai_px": {
+     "n": 6525,
+     "p10": 47.0,
+     "trung_vi": 65.0,
+     "p90": 172.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 6525,
+     "p10": 0.5,
+     "trung_vi": 0.9,
+     "p90": 2.7
+    },
+    "anh_mau": "ngoai_DS-007_wear.png"
+   },
+   "mechanical_damage": {
+    "so_box": 4182,
+    "canh_ngan_px": {
+     "n": 4182,
+     "p10": 40.0,
+     "trung_vi": 66.0,
+     "p90": 159.9
+    },
+    "canh_dai_px": {
+     "n": 4182,
+     "p10": 56.0,
+     "trung_vi": 101.0,
+     "p90": 187.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 4182,
+     "p10": 0.6,
+     "trung_vi": 1.6,
+     "p90": 7.2
+    },
+    "anh_mau": "ngoai_DS-007_mechanical_damage.png"
+   },
+   "unknown_defect": {
+    "so_box": 745,
+    "canh_ngan_px": {
+     "n": 745,
+     "p10": 18.0,
+     "trung_vi": 39.0,
+     "p90": 368.2
+    },
+    "canh_dai_px": {
+     "n": 745,
+     "p10": 34.0,
+     "trung_vi": 81.0,
+     "p90": 639.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 745,
+     "p10": 0.2,
+     "trung_vi": 0.9,
+     "p90": 41.0
+    },
+    "anh_mau": "ngoai_DS-007_unknown_defect.png"
+   },
+   "bird_caging": {
+    "so_box": 661,
+    "canh_ngan_px": {
+     "n": 661,
+     "p10": 55.0,
+     "trung_vi": 97.0,
+     "p90": 165.0
+    },
+    "canh_dai_px": {
+     "n": 661,
+     "p10": 126.0,
+     "trung_vi": 181.0,
+     "p90": 255.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 661,
+     "p10": 1.2,
+     "trung_vi": 3.4,
+     "p90": 7.8
+    },
+    "anh_mau": "ngoai_DS-007_bird_caging.png"
+   },
+   "kink": {
+    "so_box": 396,
+    "canh_ngan_px": {
+     "n": 396,
+     "p10": 118.0,
+     "trung_vi": 149.0,
+     "p90": 169.0
+    },
+    "canh_dai_px": {
+     "n": 396,
+     "p10": 162.0,
+     "trung_vi": 208.0,
+     "p90": 275.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 396,
+     "p10": 3.9,
+     "trung_vi": 6.0,
+     "p90": 8.4
+    },
+    "anh_mau": "ngoai_DS-007_kink.png"
+   }
+  }
+ },
+ "DS-008": {
+  "thu_muc": "araz",
+  "licence": [
+   "CC BY 4.0"
+  ],
+  "so_anh": 1980,
+  "anh_khong_box": 23,
+  "co_anh_px": {
+   "rong": {
+    "n": 1980,
+    "p10": 800.0,
+    "trung_vi": 800.0,
+    "p90": 800.0
+   },
+   "cao": {
+    "n": 1980,
+    "p10": 800.0,
+    "trung_vi": 800.0,
+    "p90": 800.0
+   }
+  },
+  "box_moi_anh": {
+   "n": 1957,
+   "p10": 1.0,
+   "trung_vi": 1.0,
+   "p90": 1.0
+  },
+  "lop": {
+   "broken_cable": {
+    "so_box": 2023,
+    "canh_ngan_px": {
+     "n": 2023,
+     "p10": 62.0,
+     "trung_vi": 154.0,
+     "p90": 354.0
+    },
+    "canh_dai_px": {
+     "n": 2023,
+     "p10": 191.0,
+     "trung_vi": 480.0,
+     "p90": 800.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 2023,
+     "p10": 2.2,
+     "trung_vi": 11.1,
+     "p90": 38.1
+    },
+    "anh_mau": "ngoai_DS-008_broken_cable.png"
+   }
+  }
+ },
+ "DS-009": {
+  "thu_muc": "kinectrics_general_sector2",
+  "licence": [
+   "CC BY 4.0"
+  ],
+  "so_anh": 2496,
+  "anh_khong_box": 1,
+  "co_anh_px": {
+   "rong": {
+    "n": 2496,
+    "p10": 416.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   },
+   "cao": {
+    "n": 2496,
+    "p10": 416.0,
+    "trung_vi": 640.0,
+    "p90": 640.0
+   }
+  },
+  "box_moi_anh": {
+   "n": 2495,
+   "p10": 1.0,
+   "trung_vi": 1.0,
+   "p90": 8.0
+  },
+  "lop": {
+   "Corrosion": {
+    "so_box": 3143,
+    "canh_ngan_px": {
+     "n": 3143,
+     "p10": 52.7,
+     "trung_vi": 112.0,
+     "p90": 306.5
+    },
+    "canh_dai_px": {
+     "n": 3143,
+     "p10": 99.8,
+     "trung_vi": 196.6,
+     "p90": 490.5
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 3143,
+     "p10": 1.5,
+     "trung_vi": 5.1,
+     "p90": 32.6
+    },
+    "anh_mau": "ngoai_DS-009_Corrosion.png"
+   },
+   "Pitting": {
+    "so_box": 1227,
+    "canh_ngan_px": {
+     "n": 1227,
+     "p10": 14.7,
+     "trung_vi": 28.2,
+     "p90": 60.4
+    },
+    "canh_dai_px": {
+     "n": 1227,
+     "p10": 26.0,
+     "trung_vi": 53.2,
+     "p90": 150.5
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 1227,
+     "p10": 0.3,
+     "trung_vi": 0.9,
+     "p90": 4.9
+    },
+    "anh_mau": "ngoai_DS-009_Pitting.png"
+   },
+   "crack": {
+    "so_box": 1114,
+    "canh_ngan_px": {
+     "n": 1114,
+     "p10": 39.0,
+     "trung_vi": 99.0,
+     "p90": 176.8
+    },
+    "canh_dai_px": {
+     "n": 1114,
+     "p10": 146.3,
+     "trung_vi": 277.5,
+     "p90": 456.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 1114,
+     "p10": 2.3,
+     "trung_vi": 6.9,
+     "p90": 16.3
+    },
+    "anh_mau": "ngoai_DS-009_crack.png"
+   },
+   "Non corroded": {
+    "so_box": 534,
+    "canh_ngan_px": {
+     "n": 534,
+     "p10": 16.2,
+     "trung_vi": 34.9,
+     "p90": 72.7
+    },
+    "canh_dai_px": {
+     "n": 534,
+     "p10": 23.6,
+     "trung_vi": 78.6,
+     "p90": 272.5
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 534,
+     "p10": 0.2,
+     "trung_vi": 1.7,
+     "p90": 7.3
+    },
+    "anh_mau": "ngoai_DS-009_Non_corroded.png"
+   },
+   "Galvanic": {
+    "so_box": 471,
+    "canh_ngan_px": {
+     "n": 471,
+     "p10": 14.5,
+     "trung_vi": 28.2,
+     "p90": 73.0
+    },
+    "canh_dai_px": {
+     "n": 471,
+     "p10": 21.8,
+     "trung_vi": 52.0,
+     "p90": 146.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 471,
+     "p10": 0.2,
+     "trung_vi": 0.9,
+     "p90": 4.9
+    },
+    "anh_mau": "ngoai_DS-009_Galvanic.png"
+   },
+   "Crevice": {
+    "so_box": 402,
+    "canh_ngan_px": {
+     "n": 402,
+     "p10": 10.5,
+     "trung_vi": 22.8,
+     "p90": 59.0
+    },
+    "canh_dai_px": {
+     "n": 402,
+     "p10": 32.0,
+     "trung_vi": 73.0,
+     "p90": 165.5
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 402,
+     "p10": 0.3,
+     "trung_vi": 1.0,
+     "p90": 5.1
+    },
+    "anh_mau": "ngoai_DS-009_Crevice.png"
+   },
+   "hole": {
+    "so_box": 335,
+    "canh_ngan_px": {
+     "n": 335,
+     "p10": 15.2,
+     "trung_vi": 46.0,
+     "p90": 154.5
+    },
+    "canh_dai_px": {
+     "n": 335,
+     "p10": 24.7,
+     "trung_vi": 63.0,
+     "p90": 216.4
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 335,
+     "p10": 0.1,
+     "trung_vi": 0.3,
+     "p90": 1.5
+    },
+    "anh_mau": "ngoai_DS-009_hole.png"
+   },
+   "rupture": {
+    "so_box": 115,
+    "canh_ngan_px": {
+     "n": 115,
+     "p10": 25.1,
+     "trung_vi": 63.9,
+     "p90": 190.0
+    },
+    "canh_dai_px": {
+     "n": 115,
+     "p10": 46.0,
+     "trung_vi": 138.3,
+     "p90": 391.5
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 115,
+     "p10": 0.2,
+     "trung_vi": 1.0,
+     "p90": 4.3
+    },
+    "anh_mau": "ngoai_DS-009_rupture.png"
+   },
+   "rust": {
+    "so_box": 115,
+    "canh_ngan_px": {
+     "n": 115,
+     "p10": 24.0,
+     "trung_vi": 36.0,
+     "p90": 47.8
+    },
+    "canh_dai_px": {
+     "n": 115,
+     "p10": 118.0,
+     "trung_vi": 239.0,
+     "p90": 303.4
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 115,
+     "p10": 1.8,
+     "trung_vi": 4.8,
+     "p90": 8.0
+    },
+    "anh_mau": "ngoai_DS-009_rust.png"
+   },
+   "void": {
+    "so_box": 115,
+    "canh_ngan_px": {
+     "n": 115,
+     "p10": 79.0,
+     "trung_vi": 92.0,
+     "p90": 112.0
+    },
+    "canh_dai_px": {
+     "n": 115,
+     "p10": 116.0,
+     "trung_vi": 152.0,
+     "p90": 174.4
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 115,
+     "p10": 6.0,
+     "trung_vi": 7.9,
+     "p90": 11.2
+    },
+    "anh_mau": "ngoai_DS-009_void.png"
+   },
+   "Stress Corrosion cracking": {
+    "so_box": 114,
+    "canh_ngan_px": {
+     "n": 114,
+     "p10": 6.6,
+     "trung_vi": 19.8,
+     "p90": 38.1
+    },
+    "canh_dai_px": {
+     "n": 114,
+     "p10": 34.5,
+     "trung_vi": 57.4,
+     "p90": 105.0
+    },
+    "ti_le_dien_tich_anh": {
+     "n": 114,
+     "p10": 0.3,
+     "trung_vi": 0.6,
+     "p90": 1.8
+    },
+    "anh_mau": "ngoai_DS-009_Stress_Corrosion_cracking.png"
+   }
+  }
+ }
+}

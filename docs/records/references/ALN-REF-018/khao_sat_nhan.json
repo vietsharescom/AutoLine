@@ -1,0 +1,150 @@
+{
+ "nguon": [
+  "pilot",
+  "L01",
+  "Q4"
+ ],
+ "box_bo_qua_khong_co_soi": 0,
+ "vet_moi_anh": {
+  "n": 63,
+  "p10": 0.0,
+  "trung_vi": 2.0,
+  "p90": 9.0
+ },
+ "anh_trong": 16,
+ "theo_lop": {
+  "long scratch": {
+   "so_box": 156,
+   "theo_bo": {
+    "Q4": 48,
+    "L01": 53,
+    "pilot": 55
+   },
+   "canh_ngan_soi": {
+    "n": 156,
+    "p10": 0.24,
+    "trung_vi": 0.53,
+    "p90": 1.16
+   },
+   "canh_dai_soi": {
+    "n": 156,
+    "p10": 1.06,
+    "trung_vi": 2.95,
+    "p90": 10.07
+   },
+   "dai_tren_rong": {
+    "n": 156,
+    "p10": 2.32,
+    "trung_vi": 5.64,
+    "p90": 14.88
+   },
+   "canh_ngan_px": {
+    "n": 156,
+    "p10": 15.9,
+    "trung_vi": 35.2,
+    "p90": 77.9
+   }
+  },
+  "crushed": {
+   "so_box": 18,
+   "theo_bo": {
+    "L01": 6,
+    "pilot": 12
+   },
+   "canh_ngan_soi": {
+    "n": 18,
+    "p10": 0.24,
+    "trung_vi": 0.32,
+    "p90": 0.88
+   },
+   "canh_dai_soi": {
+    "n": 18,
+    "p10": 0.76,
+    "trung_vi": 0.93,
+    "p90": 5.15
+   },
+   "dai_tren_rong": {
+    "n": 18,
+    "p10": 2.25,
+    "trung_vi": 2.81,
+    "p90": 6.93
+   },
+   "canh_ngan_px": {
+    "n": 18,
+    "p10": 16.4,
+    "trung_vi": 21.2,
+    "p90": 63.38
+   }
+  },
+  "deposit": {
+   "so_box": 16,
+   "theo_bo": {
+    "Q4": 7,
+    "L01": 1,
+    "pilot": 8
+   },
+   "canh_ngan_soi": {
+    "n": 16,
+    "p10": 0.34,
+    "trung_vi": 1.13,
+    "p90": 3.52
+   },
+   "canh_dai_soi": {
+    "n": 16,
+    "p10": 0.8,
+    "trung_vi": 2.94,
+    "p90": 10.23
+   },
+   "dai_tren_rong": {
+    "n": 16,
+    "p10": 1.45,
+    "trung_vi": 2.29,
+    "p90": 5.12
+   },
+   "canh_ngan_px": {
+    "n": 16,
+    "p10": 22.95,
+    "trung_vi": 77.65,
+    "p90": 216.95
+   }
+  },
+  "welded strand": {
+   "so_box": 1,
+   "theo_bo": {
+    "pilot": 1
+   },
+   "canh_ngan_soi": {
+    "n": 1,
+    "p10": 1.29,
+    "trung_vi": 1.29,
+    "p90": 1.29
+   },
+   "canh_dai_soi": {
+    "n": 1,
+    "p10": 4.35,
+    "trung_vi": 4.35,
+    "p90": 4.35
+   },
+   "dai_tren_rong": {
+    "n": 1,
+    "p10": 3.36,
+    "trung_vi": 3.36,
+    "p90": 3.36
+   },
+   "canh_ngan_px": {
+    "n": 1,
+    "p10": 87.4,
+    "trung_vi": 87.4,
+    "p90": 87.4
+   }
+  }
+ },
+ "khe_gan_nhat_cung_lop_soi": {
+  "n": 169,
+  "p10": 0.0,
+  "trung_vi": 0.48,
+  "p90": 2.31
+ },
+ "ti_le_khe_le_0_5_soi": 0.509,
+ "ti_le_khe_le_1_soi": 0.692
+}

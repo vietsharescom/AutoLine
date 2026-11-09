@@ -183,7 +183,8 @@ def _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky):
     return out
 
 
-def nhap(lo):
+def nhap(lo, khong_gpt=False):
+    """khong_gpt=True: bỏ bước GPT (0 USD, QĐ 201) — nháp chỉ RF-DETR + mask dải cáp + gộp vết dài (cấu hình C1-như EXP-062)."""
     from PIL import Image
     cf, cf_sha = S.doc_cau_hinh(CAU_HINH)
     d = _lo_dir(lo)
@@ -199,21 +200,26 @@ def nhap(lo):
     dc = {r["ma"]: r for r in _r(d / "dai_cap" / "dai_cap.json")["anh"]}
     co_crop = [a for a in ds if dc[a["ma"]].get("crop_xyxy")]
     crops = {a["ma"]: dc[a["ma"]]["crop_xyxy"] for a in co_crop}
-    # GPT v2.3 × 1, 1 lượt — trần theo cấu hình
-    k = S0.E1_CFG["kham_pha"][cf["gpt"]["prompt"]]
-    goi = E1.Goi(d / "goi_gpt_v23.jsonl", k["prompt"], k["sha256"])
-    truoc = goi.usd()
-    E1.CFG["chi_phi"]["tran_usd"] = truoc + cf["gpt"]["tran_usd_lo"]
-    E1.chay_song_song(goi, E1._viec_lv(co_crop, crops, [cf["gpt"]["zoom"]], cf["gpt"]["luot"]))
-    usd = goi.usd()
-    rs = {}
-    for x in (d / "goi_gpt_v23.jsonl").read_text(encoding="utf-8").splitlines():
-        if x.strip():
-            r = json.loads(x)
-            if r["key"] not in rs or not r.get("error"):
-                rs[r["key"]] = r
-    loi_gpt = sorted(a["ma"] for a in co_crop if rs.get(f"lv|{a['ma']}|x1|0", {}).get("error") or f"lv|{a['ma']}|x1|0" not in rs)
-    Gx = {a["ma"]: [tuple(b) for _, b in E1._anh_lv(a, ref, rs.get(f"lv|{a['ma']}|x1|0"))[0]] for a in co_crop}
+    if khong_gpt:
+        usd = truoc = 0.0
+        loi_gpt = []
+        Gx = {a["ma"]: [] for a in co_crop}
+    else:
+        # GPT v2.3 × 1, 1 lượt — trần theo cấu hình
+        k = S0.E1_CFG["kham_pha"][cf["gpt"]["prompt"]]
+        goi = E1.Goi(d / "goi_gpt_v23.jsonl", k["prompt"], k["sha256"])
+        truoc = goi.usd()
+        E1.CFG["chi_phi"]["tran_usd"] = truoc + cf["gpt"]["tran_usd_lo"]
+        E1.chay_song_song(goi, E1._viec_lv(co_crop, crops, [cf["gpt"]["zoom"]], cf["gpt"]["luot"]))
+        usd = goi.usd()
+        rs = {}
+        for x in (d / "goi_gpt_v23.jsonl").read_text(encoding="utf-8").splitlines():
+            if x.strip():
+                r = json.loads(x)
+                if r["key"] not in rs or not r.get("error"):
+                    rs[r["key"]] = r
+        loi_gpt = sorted(a["ma"] for a in co_crop if rs.get(f"lv|{a['ma']}|x1|0", {}).get("error") or f"lv|{a['ma']}|x1|0" not in rs)
+        Gx = {a["ma"]: [tuple(b) for _, b in E1._anh_lv(a, ref, rs.get(f"lv|{a['ma']}|x1|0"))[0]] for a in co_crop}
     # RF-DETR Hydro 1 (seed 0) theo ô trên crop dải cáp
     p_rf = d / "preds_rf.json"
     if not p_rf.exists():
@@ -252,7 +258,8 @@ def nhap(lo):
                             "tang": ""})
         preds[mma] = _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky_soi)
     bx = S.gan_nhap(preds, cf_sha, lo)
-    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)", "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
+    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)" + (" — CHỈ RF, không GPT" if khong_gpt else ""),
+           "khong_gpt": khong_gpt, "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
            "cau_hinh_sha": cf_sha, "usd_gpt_lo": round(usd - truoc, 4), "gpu_giay_rf": rf["gpu_giay"], "anh_khong_crop": sorted(set(a["ma"] for a in ds) - set(crops)),
            "anh_loi_gpt": loi_gpt, "so_box": len(bx), "theo_nguon": {n: sum(b["nguon"] == n for b in bx) for n in ("gpt_v23", "hydro1")}, "box": bx}
     _w(d / "nhap.json", out)

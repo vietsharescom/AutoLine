@@ -1,437 +1,471 @@
-Tôi đã đọc kỹ phần tổng hợp ALN-CONS-057. Nếu phải đưa ra nhận định ngắn gọn nhất thì là:
+Sau khi đọc toàn bộ ALN-RPT-035_TONG_KET_CAI_TIEN_v1.3, tôi nghĩ có một kết luận rất quan trọng:
 
-Báo cáo này không còn tranh luận "model nào tốt hơn".
+AutoLine đã đi qua giai đoạn "thử model".
 
-Nó đang tranh luận:
+Giai đoạn tiếp theo phải là:
 
-pipeline đang làm mất defect thật ở đâu, và có nên sửa luật gộp trước khi sửa lại ground truth hay không.
+Ontology → Ground Truth → Detector calibration → Workflow optimization. turn281search2
 
-Đó là một bước trưởng thành lớn của dự án.
-
-Nhận định tổng thể
-
-Tôi đồng ý khoảng:
+Nếu tiếp tục chạy nhiều EXP kiểu:
 
 Plain Text
-80–85%
-
-với kết luận cuối:
-
-Plain Text
-B′
-
-và đặc biệt đồng ý với:
-
-Plain Text
-046A trước
-ALN-197 trước
-046B/046C sau
-
-1. Điều quan trọng nhất báo cáo phát hiện
-Trước đây
-
-Suy nghĩ mặc định là:
-
-Plain Text
-Precision thấp
-↓
-Detector kém
-↓
-Train lại
-Sau EXP-045
-
-Số liệu audit:
-
-Plain Text
-Rác thật 35/85 = 41%
+train model A
+train model B
+thay backbone
+``
  
-Có vết thật 36/85 = 42%
+thì xác suất cải thiện rất thấp so với công sức bỏ ra.
  
-Bất định 14/85 = 16%
+---
+ 
+# I. Đọc lại toàn bộ RPT-035 dưới góc độ chiến lược
+ 
+## Điều thành công nhất
+ 
+Nhiều người sẽ nhìn:
+ 
+```text
+Precision
+ 
+0.22
+→
+0.33
 
-Nghĩa là:
-
-Trong các box bị xoá, số box thực sự là FP không chiếm đa số áp đảo.
-
-Đây là phát hiện rất lớn.
-
-2. 046A là phần giá trị nhất
-
-Tôi đồng ý mạnh với GPT:
-
-Plain Text
-L_s
-Loss by stage
-
-Hiện tất cả mọi người đang nói:
-
-Plain Text
-FN
-
-nhưng không biết:
+Nhưng tôi cho rằng thành tựu lớn hơn là:
 
 Plain Text
-FN sinh ở đâu.
+Thao tác / ảnh
+ 
+6.93
+→
+4.46
 
-Ví dụ:
-
-Plain Text
-RF phát hiện đúng
-↓
-U2 loại
-↓
-FN
-
-khác hoàn toàn với:
+Pilot
 
 Plain Text
-RF không phát hiện
-↓
-FN
-Vì vậy
+−36%
 
-Tôi xem:
+turn281search2
 
-Plain Text
-046A
+Điều đó có nghĩa:
 
-là thí nghiệm quan trọng nhất lúc này.
+Hệ thống đang giảm công thật cho người.
 
-Không phải:
+Đây là KPI đúng.
+
+hông phải:
 
 Plain Text
-046B
-3. F060 đáng giá nhưng chưa đủ
+mAP
+F1
+Điều thất bại nhất
 
-Báo cáo rất trung thực ở điểm này.
-
-Hiện:
-
-Plain Text
-F060
-
-mới chứng minh:
-
-Plain Text
-U2 có thể sai
-
-Chưa chứng minh:
-
-Plain Text
-U2 đáng sửa.
-
-Đó là lý do:
-
-Plain Text
-046A
-
-phải chạy trước.
-
-Tôi đồng ý.
-
-4. Pilot phải vẽ lại
-
-Đây là điểm tôi đánh giá Claude đúng nhất.
-
-Không phải:
-
-Plain Text
-Q4
+Không phải detector.
 
 Mà là:
 
 Plain Text
-Pilot
+RF score calibration
 
-Vì:
-
-Plain Text
-Pilot
-
-đồng thời là:
+Báo cáo chỉ ra:
 
 Plain Text
-Tập chọn luật
+15 / 18 vết chỉ GPT bắt
  
-+
-Tập train RF-DETR
-
-Nếu Pilot thiếu:
-
-Plain Text
-30% vết
-
-thì RF-DETR đang học:
-
-Plain Text
-đừng phát hiện các vết đó.
-
-5. Tranh luận D1
-Chạy trên model cũ hay model mới?
-
-Tôi chọn:
-
-B
-Plain Text
-Sau train lại
-Vì sao?
-
-Nếu:
-
-Plain Text
-RF mới
-
-thay đổi phân bố box,
-
-thì:
-
-Plain Text
-U2r
-U2x
-
-chọn trên model cũ sẽ thành vô nghĩa.
-
-Nhưng
-
-046A:
-
-Plain Text
-làm trên model cũ ngay.
-
-Tôi hoàn toàn đồng ý.
-
-6. Tranh luận D3
-
-Đây là phần kỹ thuật quan trọng nhất.
-
-Tôi chọn:
-
-B
-Plain Text
-cùng làn
+RF thực ra thấy
  
+nhưng score < 0.10
 
-Không chọn:
-
-Plain Text
-IoMin đơn thuần.
-
-Vì F060 chính là hậu quả của:
+đa số:
 
 Plain Text
-containment
-≠
-same defect
-7. Tranh luận D4
+crushed
 
-Tôi nghiêng mạnh về:
+turn281search2
 
-B
-Plain Text
-GPT score calibration
+Đây là phát hiện lớn nhất toàn bộ báo cáo.
 
-Hiện:
+Tôi sẽ quay toàn bộ roadmap quanh vấ đề này.
 
-Plain Text
-GPT = 2.0
+II. Kế hoạch lớn tiếp theo
 
-là hard-coded.
+Tôi sẽ chia thành 4 phase.
 
-Sau EXP-045:
+PHASE 1 — Làm sạch sự thật (Truth Layer)
+Mục tiêu
+
+Trả lời:
 
 Plain Text
-GPT
-≈
-RF
-
-về lượng rác:
-
-Plain Text
-10
-vs
-12
-
-Tức là:
-
-Plain Text
-2.0
-
-không còn cơ sở mạnh nữa.
-
-8. Tranh luận D6–D8
-
-Đây là phần GPT có chất lượng tư vấn tốt nhất.
-
-Tôi đồng ý:
-
-Plain Text
-Projection
- 
-
-phải dựa trên:
-
-Plain Text
-4 góc box
+Defect là gì?
 
 không phải:
 
 Plain Text
-tâm box.
+Model là gì?
+ 
+Công việc
+EXP-047
 
-Và:
+Ngưỡng nhìn.
+
+Các nhóm:
 
 Plain Text
-same_defect
-+
-different_defect
+Black spots
+Abrasion
+Tiny scratch
 
-collection là ý rất hay.
+turn281search2
 
-9. Tranh luận D11
+KPI
+
+Không dùng:
+
+Plain Text
+Precision
+Recall
+
+Dùng:
+
+Plain Text
+Balanced ccuracy
+ 
+κ (consistency)
+ 
+Inter-session agreement
+Output
+Plain Text
+Inspection Standard v1
+ 
+PHASE 2 — Ground Truth Repair
+Mục tiêu
+
+Sửa:
+
+Plain Text
+Pilot
+Q4
+
+theo:
+
+Plain Text
+Protocol v1.1
+
+turn281search2
+
+Tôi sẽ thêm
+
+Một KPI mới:
+
+Plain Text
+GT completeness
+
+Ví dụ:
+
+Plain Text
+Missig-defect rate
+
+Mục tiêu:
+
+Plain Text
+<10%
+
+Hiện audit cho:
+
+Plain Text
+22%
+
+PHASE 3 — Detector Calibration
+
+Đây là phase quan trọng nhất.
+
+Đừng train detector mới trước
+
+Tôi đồng ý với RPT-035:
+
+Plain Text
+049
+050
+051
+
+không thắng. turn281search2
+
+Tập trung vào Đ2
+Giả thuyết
+Plain Text
+Detector nhìn thấy
+ 
+nhưng score thấ.
+Chỉ số phải đo
+C0b
+
+Đầu ra detector.
+
+Không qua:
+
+Plain Text
+U2
+Top7
+Score Distribution
+
+Cho:
+
+Plain Text
+TP
+ 
+FP
+ 
+Missing labels
+ 
+Calibration Plot
+Plain Text
+score
+vs
+true positive rate
+
+Nếu Đ2 thành công:
+
+Plain Text
+Precision ↑
+Recall ↑
+ 
+
+cùng lúc.
+
+PHASE 4 — Workflow Optimization
+
+Sau khi:
+
+Plain Text
+Detector ổn
+
+mới tối ưu workflow.
+
+F1 audit trở thành dữ liệu
+
+Các nhóm:
+
+Plain Text
+dirt
+mold
+texture
+hardware
+
+↓
+
+train:
+
+Plain Text
+Verifier
+ 
+Kiến trúc mới
+Plain Text
+RF-DETR
+↓
+ 
+Verifier
+↓
+ 
+U2
+↓
+ 
+Stage 1
+III. Mục tiêu mới nên là gì?
 
 Tôi không thích:
 
-A
 Plain Text
-length >= X
-AND
-contrast >= Y
+P = 0.60
+R = 0.90
 
-Tôi nghiêng nhiều hơn về:
+ở thời điểm này.
 
-B
+Tôi sẽ đặt:
+
+Checkpoint 1
 Plain Text
-Logistic
+P@0.3
+ 
+0.33
+→
+0.45
 
-Tại sao?
-
-Vì:
+Pilot
 
 Plain Text
-abrasion
-scratch
-dark spot
+0.17
+→
+0.30
 
-rất khó có một ngưỡng hình chữ nhật ổn định.
+Q4
 
-10. Tranh luận D15
-
-Đây là P0.
-
-Tôi đồng ý với:
-
-C
+Checkpoint 2
 Plain Text
+R tâm ≥ 0.75
+ 
+
+không giảm.
+
+Checkpoint 3
+Plain Text
+Thao tác / ảnh
+ 
+4.46
+→
+3.0
+Checkpoint 4
+Plain Text
+Delete actions
+ 
+3.84
+→
+2.0
+
+Đây là mục tiêu thực tế.
+
+IV. Vùng defect đông đặc
+
+Đây là hướng rất đáng đầu tư.
+
+Hiện:
+
+Plain Text
+F142
+F146
+
+gợi ý:
+
+Plain Text
+Nhiều scratch nhỏ
+
+không nên xem là:
+
+Plain Text
+N box
+
+Tôi đề xuất:
+
+Layer 1
+Plain Text
+Damage Region
+Layer 2
+Plain Text
+Individual defects
+
+Rất giống:
+
+Plain Text
+COCO iscrowd
+
+turn281search2
+
+V. Vấn đề đen/mốc/bụi
+
+Kết quả EXP-047 rất quan trọng:
+
+Plain Text
+Không lỗi
+↓
+đe hơn
+ 
+
+so với:
+
+Plain Text
+có lỗi
+
+Điều đó chứng minh:
+
+Plain Text
+Contrast
+
+không phải feature chính.
+
+Tôi sẽ dùng:
+
+Feature set
+Plain Text
+Length / strand
+ 
+Area / strand²
+ 
+Edge sharpness
+ 
+Orientation
+ 
+Texture variance
+
+Không dùng:
+
+Plain Text
+darker = defect
+VI. Kế hoạch lớn tôi đề xuất
+P0 (2 tuần tới)
+EXP-047
+
+Ngưỡng nhìn.
+
+ALN-197
+
+Sửa:
+
+Plain Text
+Pilot
+Q4
+046A
+
+Pipeline attribution.
+
+P1
+Đ2
+
+RF score calibration.
+
+N01 Hard Negatives
+
+Dirt / mold.
+
 Verifier
 
-hơn là:
+Defect vs Non-defect.
 
-A
+P2
+Video-new holdout
 Plain Text
-negative tiles
+_14
 
-Một classifier:
+hoặc tương đương.
+
+Stage-1 timing study
+
+Thời gian thật.
+
+P3
+Dense-region ontology
+Plain Text
+iscrowd
+Damage Region
+Kết luận cuối
+
+Từ toàn bộ ALN-RPT-035_TONG_KET_CAI_TIEN_v1.3, tôi cho rằng:
+
+Đòn bẩy lớn nhất còn lại không phải là detector mới, backbone mới hay GPT mới.
+
+Nó là:
+
+chuẩn hóa định nghĩa defect (EXP-047),
+sửa ground truth (ALN-197),
+tăng điểm RF cho các vết thật yếu (Đ2),
+học phân biệt dirt/mold với defect (N01 + verifier).
+
+Nếu làm đúng 4 việc đó, tôi kỳ vọng AutoLine có thể nâng:
 
 Plain Text
-defect / not defect
-
-nhỏ phía sau detector có khả năng tăng precision nhiều hơn.
-
-11. Tranh luận D16
-
-Tôi rất thích ý tưởng:
-
-Plain Text
-canh_bao
-
-Không phải:
-
-Plain Text
-delete
-
-Mà:
-
-Plain Text
-warning bucket
-
-Ví dụ:
-
-Plain Text
-bụi
-mốc
-biên cáp
-
+P@0.3
+ 
+0.17–0.33
 ↓
+0.30–0.50
 
-Plain Text
-màu riêng
-
-↓
-
-Annotator xử lý theo nhóm.
-
-Đây là tư duy workflow tốt.
-
-Tôi chọn gì cho D13
-Vùng dày đặc nhiều loại
-
-Tôi chọn:
-
-A
-Plain Text
-mỗi loại
-1 day_dac
-
-Không chọn:
-
-Plain Text
-1 vùng hỗn hợp
-
-vì:
-
-Plain Text
-Stage 2
-
-sẽ học rất khó.
-
-Điều còn thiếu lớn nhất
-
-Tôi nghĩ báo cáo còn thiếu:
-
-Attribution Matrix
-
-Ví dụ:
-
-Source	Dust	Texture	True Defect
-GPT	?	?	?
-RF	?	?	?
-
-Hiện 046A sẽ sinh đúng dữ liệu này.
-
-Tôi muốn nó thành KPI chính.
-
-Đề xuất cuối
-Duyệt
-
-✅ B′ hoàn chỉnh.
- ✅ 046A ngay.
- ✅ ALN-197 pilot trước.
- ✅ GPT schema truy vết (drop_reason, merge_parent_ids, L_s).
- ✅ Baseline U2 chạy lại trên GT mới.
-
-Chưa duyệt
-
-❌ U2r chính thức.
- ❌ U2x chính thức.
- ❌ GPT score hiệu chỉnh.
- ❌ Gộp xiên.
-
-trước khi có:
-
-Plain Text
-046A
-+
-Pilot v1.1
-Kết luận một câu
-
-Điều giá trị nhất của CONS-057 là nó chuyển EXP-046 từ một bài toán "tối ưu luật gộp" thành một bài toán "truy vết nơi pipeline làm mất defect". Nếu 046A được làm đúng, khả năng rất cao dự án sẽ phát hiện rằng vấn đề lớn hơn nằm ở ground truth, nguồn proposal và N01 hơn là ở 3 dòng code gộp box.
+mà không làm mất nhiều recall, và quan trọng hơn là giảm số thao tác người về gần ngưỡng có giá trị vận hành thực sự.

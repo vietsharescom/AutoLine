@@ -1,0 +1,261 @@
+# AutoLine — BẢNG YÊU CẦU KỸ THUẬT (Technical Specification) cho model detect + gán nhãn dây cáp
+# NGUỒN DUY NHẤT (Andy phiên 31, 09/11): ai muốn đổi ngưỡng → sửa dòng ở đây (git ghi lịch sử) → chạy
+#   python scripts/tieu_chuan.py   → sinh bảng Excel + Markdown có link (docs/records/references/ALN-REF-018/)
+# Mỗi dòng: tang · nhom · ten · don_vi · thong_so (giá trị chuẩn / đo được) · nguong (ngưỡng detect / chấp nhận)
+#   · mo_ta (nhận dạng) · dac_trung (số đo đã trích từ dữ liệu thật) · anh (link) · tai_lieu (link) · nguon (V0 đo / V1 tài liệu / V3 ước)
+#   · trang_thai (CO = đã có · TAM = ngưỡng tạm theo khảo sát · CHUA = chưa có) · viec (việc kế nếu chưa đủ)
+# PHẠM VI (Andy 09/11): CHỈ Hydro + LineVue — bộ dữ liệu khác chưa có điểm chung, không đưa vào.
+# Đơn vị chính = BỀ RỘNG 1 SỢI (để không phụ thuộc camera). mm / inch: CHƯA CÓ — cần khách cung cấp thông số cáp.
+# Ngưỡng TAM = lấy từ khảo sát nhãn thật (ALN-REF-018/khao_sat_toan_bo.json, 190 box pilot + L01 + Q4, không E3) — chỉ gắn cờ, KHÔNG tự xoá box (QĐ 173).
+phien_ban: "0.1"
+ngay: "2026-11-09"
+tai_lieu_chinh: docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md
+
+dong:
+  # ================= TẦNG 1 — CHUẨN HÌNH ẢNH (áp cho mọi ảnh trước khi vào model) =================
+  - {id: T1-02, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Độ phân giải ảnh gốc", don_vi: "px",
+     thong_so: "LineVue 1920 × 1080 · Hydro 1920 × 1080", nguong: "≥ 1920 × 1080 cho chụp sát (đề xuất)",
+     mo_ta: "", dac_trung: "", anh: [], tai_lieu: [data/DATASET_TABLE.md], nguon: V0, trang_thai: TAM, viec: "khách mới ghi vào hồ sơ bộ (tầng 3)"}
+  - {id: T1-03, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Cắt dải cáp (vùng tìm lỗi)", don_vi: "mask",
+     thong_so: "Qwen3-VL 2B tìm dải → SAM 3 cắt mask; giữ box có tâm trong mask giãn 8 px", nguong: "k = 8 px",
+     mo_ta: "Loại vật ngoài cáp (kẹp, nền, trời)", dac_trung: "", anh: [],
+     tai_lieu: [configs/stage1_nhap.yaml, experiments/ALN-EXP-015_20261031_LV_DAI_CAP_SAM3/README.md], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-04, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Bề rộng 1 sợi đo trên ảnh", don_vi: "px / sợi",
+     thong_so: "LineVue cáp A 69 · B 56 · C 44 px (bảng theo video, khoá sha) ‖ Hydro ≈ 33 px (EXP-000, đo được 64 % ảnh — tạm)", nguong: "",
+     mo_ta: "Đơn vị gốc cho mọi kích thước lỗi", dac_trung: "đo bằng be_rong_soi.py trên mask dải",
+     anh: [], tai_lieu: [experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/README.md, experiments/ALN-EXP-000_20261029_EDA_0/README.md], nguon: V0, trang_thai: TAM, viec: "đo lại sợi Hydro bằng be_rong_soi (≥ 80 % ảnh)"}
+  - {id: T1-05, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Bề rộng sợi chuẩn hoá (đưa mọi ảnh về)", don_vi: "px / sợi",
+     thong_so: "≈ 75 px / sợi (QĐ 14)", nguong: "",
+     mo_ta: "Co / giãn ảnh để 1 sợi cùng số px ở mọi bộ", dac_trung: "",
+     anh: [], tai_lieu: [docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md], nguon: V1, trang_thai: TAM,
+     viec: "RF-DETR hiện chạy ảnh GỐC (chưa chuẩn hoá) → thử nghiệm chuẩn cỡ sợi (kiểm mất vết mảnh)"}
+  - {id: T1-06, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Kích thước vật lý sợi / cáp", don_vi: "mm · inch",
+     thong_so: "CHƯA CÓ", nguong: "",
+     mo_ta: "Cần để quy px → mm (vd sợi 3 mm, cáp 20 mm)", dac_trung: "", anh: [], tai_lieu: [], nguon: "-", trang_thai: CHUA,
+     viec: "hỏi khách thông số cáp từng video (loại A / B / C)"}
+  - {id: T1-07, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Ô cắt cho detector", don_vi: "px",
+     thong_so: "ô vuông 512 px, chồng 10 %, dọc dải cáp; NMS 0,5 giữa ô", nguong: "",
+     mo_ta: "", dac_trung: "", anh: [], tai_lieu: [experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/README.md], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-08, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Chuẩn sáng / tương phản", don_vi: "-",
+     thong_so: "Hydro: luật màu · LineVue: chưa", nguong: "",
+     mo_ta: "Giảm khác biệt ánh sáng giữa bộ / camera", dac_trung: "", anh: [], tai_lieu: [docs/records/reports/ALN-RPT-011_20261102_NGHIEM_THU_FID003_CHUAN_HOA_HYDRO/README.md],
+     nguon: V0, trang_thai: CHUA, viec: "đề xuất chuẩn sáng LineVue + thử"}
+  - {id: T1-09, tang: "1 Chuẩn ảnh", nhom: Ảnh, ten: "Vết nhỏ nhất phải thấy", don_vi: "sợi · px",
+     thong_so: "người vẽ: bề ngang long scratch p10 = 0,24 sợi ≈ 16 px", nguong: "TẠM ≥ 0,25 sợi (≈ 15 px cáp A)",
+     mo_ta: "Dưới mức này máy không bắt buộc thấy", dac_trung: "GPT bắt vết < 20 px: 0 / 18 (E1)",
+     anh: [docs/records/references/ALN-REF-018/hinh/scratch_rat_nho_nguong.png], tai_lieu: [docs/records/references/ALN-REF-018/khao_sat_toan_bo.json],
+     nguon: V0, trang_thai: TAM, viec: "đo recall RF theo cỡ vết"}
+
+  # ================= TẦNG 2 — ĐỊNH NGHĨA LỖI CHUNG (A = luôn báo) =================
+  - {id: T2-01, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "long scratch — vết xước dài", don_vi: "sợi",
+     thong_so: "ngang 0,53 (p10–p90 0,24–1,16) · dài 2,95 (1,1–10,1) · dài/rộng 5,6", nguong: "TẠM báo khi ngang ≥ 0,25 và dài ≥ 1 sợi · mức: light ngang < 1/3 sợi · important > 1/3",
+     mo_ta: "Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ; đứt quãng khe ≤ 0,5 sợi = 1 box",
+     dac_trung: "LineVue (95 ảnh, gồm E3): 235 box · ngang 0,52 (0,22–1,18) · dài 2,7 (0,69–10,53) · dài/rộng 4,66 · mức important 5 / light 177 ‖ Hydro (4.798 khung, 33 px/sợi): 515 box · ngang 1,8 (1,08–6,7) · dài 22,47 (6,99–56,14) · dài/rộng 9,1 · mức important 121 / light 394",
+     anh: [docs/records/references/ALN-REF-018/hinh/lv_long_scratch.png, docs/records/references/ALN-REF-018/hinh/hy_long_scratch.png],
+     tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md, docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md],
+     nguon: "V0 đo · V1 mức Hydro", trang_thai: TAM, viec: "chốt ngưỡng nhỏ nhất (EXP-047 v0.8)"}
+  - {id: T2-02, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "crushed — ép bẹp", don_vi: "sợi",
+     thong_so: "ngang 0,32 (0,24–0,88) · dài 0,93 (0,76–5,15) · dài/rộng 2,8", nguong: "PHẢI thấy biến dạng (QĐ 138) · TẠM cờ 'xem crushed / scratch' khi dài ≤ 1,5 sợi và dài/rộng < 3,5 · mức light < 1 sợi · important > 1",
+     mo_ta: "Sợi bị ép bẹp / lõm / biến dạng do lực nén; ngắn, gọn; không thấy biến dạng → long scratch",
+     dac_trung: "LineVue (95 ảnh, gồm E3): 20 box · ngang 0,33 (0,25–1,1) · dài 0,93 (0,78–10,95) · dài/rộng 2,81 · mức light 14 ‖ Hydro (4.798 khung, 33 px/sợi): 399 box · ngang 1,93 (1,11–3,91) · dài 4,2 (2,58–19,32) · dài/rộng 1,93 · mức important 83 / light 316",
+     anh: [docs/records/references/ALN-REF-018/hinh/lv_crushed.png, docs/records/references/ALN-REF-018/hinh/hy_crushed.png, docs/records/references/ALN-REF-018/hinh/mix_chong_crush_scratch.png],
+     tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md], nguon: "V0 · V1", trang_thai: TAM, viec: "≥ 30–50 box; kiểm luật dài / tỉ lệ (EXP-047 nhánh D)"}
+  - {id: T2-03, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "deposit — vật bám", don_vi: "sợi",
+     thong_so: "ngang 1,13 (0,34–3,52) · dài 2,94 (0,8–10,2) · dài/rộng 2,3", nguong: "TẠM ngang ≥ 0,35 sợi · mức light < 1 sợi · important > 1",
+     mo_ta: "Lớp vật liệu BÁM PHỦ lên sợi, ranh giới rõ, có độ dày / khối; sợi dưới còn nguyên; khác mốc (chấm rời chỉ tối)",
+     dac_trung: "LineVue (95 ảnh, gồm E3): 25 box · ngang 1,09 (0,28–3,52) · dài 3,71 (0,94–13,23) · dài/rộng 2,95 · mức important 6 / light 18 ‖ Hydro (4.798 khung, 33 px/sợi): 610 box · ngang 3,15 (1,26–5,69) · dài 5,93 (2,38–16,9) · dài/rộng 1,96 · mức important 208 / light 402",
+     anh: [docs/records/references/ALN-REF-018/hinh/lv_deposit.png, docs/records/references/ALN-REF-018/hinh/hy_deposit.png],
+     tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md], nguon: "V0 · V1", trang_thai: TAM, viec: "ảnh cặp deposit ↔ mốc; thêm box"}
+  - {id: T2-04, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "welded strand — chảy hàn", don_vi: "sợi",
+     thong_so: "1 mẫu LineVue: 1,29 × 4,35 sợi", nguong: "KHÔNG BAO GIỜ loại vì mờ / nhỏ (recall cao) · mức superficial / partial (sợi dính) / deep (sợi đứt do chảy)",
+     mo_ta: "Kim loại CHẢY do nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây",
+     dac_trung: "LineVue (95 ảnh, gồm E3): 4 box · ngang 2,83 (0,84–6,53) · dài 6,48 (2,86–13,83) · dài/rộng 2,76 · mức deep 1 / superficial 3 ‖ Hydro (4.798 khung, 33 px/sợi): 288 box · ngang 3,35 (2,07–4,64) · dài 4,81 (3,52–6,32) · dài/rộng 1,43 · mức deep 115 / partial 93 / superficial 80",
+     anh: [docs/records/references/ALN-REF-018/hinh/lv_welded_strand.png, docs/records/references/ALN-REF-018/hinh/F079_welded_doc_day.png, docs/records/references/ALN-REF-018/hinh/hy_hydro_figure1.png],
+     tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md], nguon: "V1", trang_thai: CHUA, viec: "gộp box Hydro welded (thử nghiệm Hydro gộp)"}
+  - {id: T2-05, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "broken strand — đứt sợi", don_vi: "sợi",
+     thong_so: "Hydro: partial / complete / extracted", nguong: "mức theo Hydro S1",
+     mo_ta: "Sợi đứt / bị cắt, kể cả đoạn sợi lòi ra ngoài cáp", dac_trung: "LineVue (95 ảnh, gồm E3): 0 box ‖ Hydro (4.798 khung, 33 px/sợi): 580 box · ngang 1,69 (1,06–3,18) · dài 8,7 (1,72–22,49) · dài/rộng 4,63 · mức complete 102 / extracted 359 / partial 119",
+     anh: [docs/records/references/ALN-REF-018/hinh/hy_broken_strand.png],
+     tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md], nguon: V1, trang_thai: CHUA, viec: "gộp box Hydro"}
+  - {id: T2-06, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "bent strand — cong sợi", don_vi: "sợi",
+     thong_so: "light lệch < 1 sợi · important > 1 sợi", nguong: "mức theo Hydro S1",
+     mo_ta: "Sợi cong / gập NGAY TẠI KHE (khe hình thang); khe song song → spaced", dac_trung: "LineVue (95 ảnh, gồm E3): 0 box ‖ Hydro (4.798 khung, 33 px/sợi): 163 box · ngang 2,51 (1,27–4,11) · dài 10,93 (4,0–16,2) · dài/rộng 3,9 · mức important 16 / light 147",
+     anh: [docs/records/references/ALN-REF-018/hinh/hy_bent_strand.png], tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md],
+     nguon: V1, trang_thai: CHUA, viec: "gộp Hydro"}
+  - {id: T2-07, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "spaced strand — hở sợi", don_vi: "sợi",
+     thong_so: "light: hở, KHÔNG thấy lớp sợi dưới · important: THẤY lớp sợi dưới", nguong: "độ rộng khe (sợi): CHƯA CÓ",
+     mo_ta: "Khe hở bất thường giữa 2 sợi liền kề, 2 sợi vẫn SONG SONG; khác khe đen do bụi", dac_trung: "LineVue (95 ảnh, gồm E3): 0 box ‖ Hydro (4.798 khung, 33 px/sợi): 1309 box · ngang 3,94 (2,46–11,1) · dài 14,04 (8,14–34,89) · dài/rộng 3,46 · mức important 366 / light 943",
+     anh: [docs/records/references/ALN-REF-018/hinh/hy_spaced_strand.png], tai_lieu: [docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md],
+     nguon: V1, trang_thai: CHUA, viec: "Andy chỉ 3–5 ảnh LineVue → đo khe / sợi"}
+  - {id: T2-08, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "abrasion — mài mòn (lớp Andy thêm)", don_vi: "sợi",
+     thong_so: "GPT 'abrasion' LineVue trung vị 84 × 357 px ≈ 1,2 × 5,2 sợi (cáp A)", nguong: "TẠM rộng ≥ 1 sợi; hơi sáng nhỏ hơn → nhóm B",
+     mo_ta: "Mảng SÁNG / mài phẳng một vùng, ít cạnh sắc, KHÔNG biến dạng sợi; hay gần kẹp", dac_trung: "0 box học · 31 ảnh Andy đánh dấu",
+     anh: [docs/records/references/ALN-REF-018/hinh/F147_dai_dien_abrasion_mai_mon.png],
+     tai_lieu: [docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md, docs/records/reports/ALN-RPT-031_20261106_BAN_DO_DAC_TRUNG_TEN_GPT/README.md],
+     nguon: "V0 · V3", trang_thai: TAM, viec: "vẽ box 31 ảnh → đưa vào bộ lớp v1 (ALN-195)"}
+  - {id: T2-11, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "corrosion — ăn mòn (mới)", don_vi: "sợi",
+     thong_so: "5 ảnh LineVue Andy đánh dấu 'khác'", nguong: "CHƯA CÓ", mo_ta: "Bề mặt bị ăn mòn / bóc lớp", dac_trung: "",
+     anh: [docs/records/references/ALN-REF-018/hinh/cap_oxy_hoa_ro_mat.png], tai_lieu: [docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md],
+     nguon: V0, trang_thai: CHUA, viec: "Andy chốt lớp A hay thẻ C"}
+  - {id: T2-12, tang: "2 Lỗi (A)", nhom: Quy ước, ten: "Vùng dày đặc (nhiều vết li ti)", don_vi: "sợi · số vết",
+     thong_so: "khe gần nhất 2 vết cùng lớp: trung vị 0,48 sợi · 51 % ≤ 0,5 · 69 % ≤ 1", nguong: "TẠM ≥ 3 vết cùng lớp, khe ≤ 0,5 sợi → 1 box vùng (chấm kiểu COCO iscrowd)",
+     mo_ta: "Cùng loại → 1 box vùng; lẫn loại → vết rõ tách + vùng theo loại", dac_trung: "chấm vùng Q4: bớt 0,44 lần xoá / ảnh (EXP-062)",
+     anh: [docs/records/references/ALN-REF-018/hinh/F142_dai_dien_day_dac_li_ti.png, docs/records/references/ALN-REF-018/hinh/F146_dai_dien_mix_day_dac_may_tach_tot.png],
+     tai_lieu: [docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md], nguon: V0, trang_thai: TAM, viec: "ALN-210 chấm theo vùng"}
+  - {id: T2-13, tang: "2 Lỗi (A)", nhom: Quy ước, ten: "Một vết dài = một box (gộp đoạn)", don_vi: "sợi",
+     thong_so: "luật hiện tại: gộp cùng trục khi khe ≤ 0,5 sợi (QĐ 164)", nguong: "0,5 sợi — XUNG ĐỘT: người vẽ tách 51 % cặp vết có khe ≤ 0,5",
+     mo_ta: "Máy hay vỡ 1 vết thành 3–4 box (Q4 62 % vết trượt IoU)", dac_trung: "EXP-064: trần gộp đúng Q4 −32 % thao tác",
+     anh: [], tai_lieu: [experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md], nguon: V0, trang_thai: TAM, viec: "thêm điều kiện THẲNG HÀNG (ALN-219)"}
+
+  # ----- Tầng 1 bổ sung: tham số ĐO SỢI / CẮT ẢNH đang có trong code -----
+  - {id: T1-10, tang: "1 Chuẩn ảnh", nhom: Đo sợi, ten: "Thuật toán đo bề rộng sợi", don_vi: "px",
+     thong_so: "khe tối cách ≥ 15 px · chỉ 60 % giữa dải · bỏ 10 % mỗi mép · trừ nền Gauss σ 20 px · 1 / 4 hàng · cần ≥ 20 khoảng cách và ≥ 50 % trong ± 20 % trung vị · nhân cos(góc xoắn)",
+     nguong: "không đạt → dùng bảng video / loại cáp (T1-11)", mo_ta: "Đo khoảng cách giữa các khe tối giữa sợi", dac_trung: "",
+     anh: [], tai_lieu: [src/autoline/be_rong_soi.py], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-11, tang: "1 Chuẩn ảnh", nhom: Đo sợi, ten: "Loại cáp theo bề rộng dải (dự phòng)", don_vi: "px",
+     thong_so: "dải < 170 px → cáp C 43,6 px / sợi · 170–380 → A 69,3 · ≥ 380 → B 56,0", nguong: "", mo_ta: "Khi video chưa có trong bảng và máy không đo được sợi",
+     dac_trung: "", anh: [], tai_lieu: [configs/stage1_nhap.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-12, tang: "1 Chuẩn ảnh", nhom: Cắt ô, ten: "Box bị cắt ở mép ô (khi train)", don_vi: "tỉ lệ",
+     thong_so: "giữ box nếu ≥ 50 % diện tích nằm trong ô · lớp < 30 box → lặp ô × 2", nguong: "0,5", mo_ta: "", dac_trung: "",
+     anh: [], tai_lieu: [experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/config.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-13, tang: "1 Chuẩn ảnh", nhom: Cắt ô, ten: "Ảnh vào SAM 3", don_vi: "px",
+     thong_so: "SAM 3 ép ảnh 1.008 × 1.008 · crop vuông ≥ 256 px, nới × 1,2", nguong: "", mo_ta: "", dac_trung: "",
+     anh: [], tai_lieu: [src/autoline/mask_obb.py], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T1-14, tang: "1 Chuẩn ảnh", nhom: Dữ liệu, ten: "Cụm khung video · ảnh gần trùng", don_vi: "khung · bit",
+     thong_so: "khung cách ≤ 30 = cùng cụm · gần trùng dHash 64 bit ≤ 4 (ghi) · chọn lô loại dHash 256 bit ≤ 20", nguong: "30 khung · 4 bit · 20 bit",
+     mo_ta: "Chống rò: ảnh cùng cụm không vừa học vừa chấm", dac_trung: "", anh: [],
+     tai_lieu: [src/autoline/manifest.py, scripts/stage1_lo.py], nguon: V0, trang_thai: CO, viec: ""}
+
+  # ----- Tầng 2 bổ sung: KHOẢNG CÁCH BOX / SỢI / VẾT · NHIỀU VẾT CÙNG VÙNG -----
+  - {id: T2-G1, tang: "2 Hình học", nhom: Khoảng cách, ten: "Khoảng cách giữa 2 vết cùng lớp (người vẽ thật)", don_vi: "sợi",
+     thong_so: "LineVue: trung vị 0,48 sợi · 51 % ≤ 0,5 · 70 % ≤ 1 ‖ Hydro: trung vị 5,57 sợi · 13 % ≤ 0,5", nguong: "",
+     mo_ta: "Vết thường nằm sát nhau → hay gặp vùng nhiều vết", dac_trung: "khảo sát toàn bộ (pilot · E2 · E3 · Q4 · L01 + Hydro 3 cáp)",
+     anh: [docs/records/references/ALN-REF-018/hinh/F142_dai_dien_day_dac_li_ti.png], tai_lieu: [docs/records/references/ALN-REF-018/khao_sat_toan_bo.json], nguon: V0, trang_thai: CO, viec: "chạy lại mỗi lô"}
+  - {id: T2-G2, tang: "2 Hình học", nhom: Khoảng cách, ten: "Gộp 2 box thành 1 vết dài (luật vận hành)", don_vi: "sợi · tỉ lệ",
+     thong_so: "cùng trục = chồng ngang ≥ 50 % bề ngang box hẹp · khe dọc trục ≤ 0,5 sợi (QĐ 164) · lặp tới ổn định", nguong: "0,5 sợi · 50 %",
+     mo_ta: "XUNG ĐỘT: người vẽ TÁCH 51 % cặp vết có khe ≤ 0,5 sợi → gộp nhầm làm mất vết", dac_trung: "", anh: [],
+     tai_lieu: [src/autoline/be_rong_soi.py, configs/stage1_nhap.yaml], nguon: V0, trang_thai: TAM, viec: "thêm điều kiện thẳng hàng / góc (ALN-219)"}
+  - {id: T2-G3, tang: "2 Hình học", nhom: Khoảng cách, ten: "Gộp cùng trục (mask / OBB — không dùng vận hành)", don_vi: "độ · tỉ lệ",
+     thong_so: "lệch góc ≤ 10° · chồng ngang ≥ 0,5", nguong: "10° · 0,5", mo_ta: "Có sẵn trong FID-008; ứng viên cho gộp mảnh", dac_trung: "",
+     anh: [], tai_lieu: [src/autoline/mask_obb.py], nguon: V3, trang_thai: TAM, viec: "dùng thử cho gộp mảnh"}
+  - {id: T2-G4, tang: "2 Hình học", nhom: Nhiều vết, ten: "Vùng dày đặc (đo / chấm)", don_vi: "vết · sợi · tỉ lệ",
+     thong_so: "≥ 3 vết CÙNG lớp liền nhau (khe ≤ 0,5 sợi theo cả 2 trục) = 1 vùng · box máy trong vùng (IoMin ≥ 0,7) không tính sai · vùng được phủ khi ≥ 30 / 50 / 70 %",
+     nguong: "3 vết · 0,5 sợi · IoMin 0,7", mo_ta: "Kiểu COCO iscrowd; Q4 có 3 vùng / 12 vết, pilot 5 vùng / 15 vết", dac_trung: "LineVue 20 vùng / 78 vết ‖ Hydro 0 vùng (Hydro vẽ 1 box / vết, box to) · chấm vùng Q4 bớt 0,44 xoá / ảnh",
+     anh: [docs/records/references/ALN-REF-018/hinh/F146_dai_dien_mix_day_dac_may_tach_tot.png],
+     tai_lieu: [experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/rs.py, docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md], nguon: V0, trang_thai: TAM, viec: "ALN-210"}
+  - {id: T2-G5, tang: "2 Hình học", nhom: Nhiều vết, ten: "1 box máy chứa tâm ≥ 2 vết (bị gộp)", don_vi: "số vết",
+     thong_so: "box chứa tâm ≥ 2 vết người → cờ 'bị gộp'", nguong: "≥ 2", mo_ta: "Dấu hiệu gộp quá tay", dac_trung: "",
+     anh: [], tai_lieu: [experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/rs.py], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T2-G6, tang: "2 Hình học", nhom: Nhiều vết, ten: "1 vết bị máy vỡ nhiều box (vỡ mảnh)", don_vi: "số box · tỉ lệ",
+     thong_so: "≥ 2 box máy có tâm trong 1 vết người và bao ngoài IoU ≥ 0,3 · Q4 trung bình 3,75 box / vết (tới 9)", nguong: "≥ 2 box",
+     mo_ta: "Nguyên nhân chính trượt IoU (Q4 62 %)", dac_trung: "trần gộp đúng: Q4 −32 % thao tác",
+     anh: [], tai_lieu: [experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/cb.py], nguon: V0, trang_thai: CO, viec: "gộp mảnh ALN-219"}
+  - {id: T2-G7, tang: "2 Hình học", nhom: Cỡ box, ten: "Box máy ngắn / mảnh hơn box người", don_vi: "tỉ lệ",
+     thong_so: "ngắn: cạnh dài máy < 0,5 × người · mảnh: cạnh ngắn < 0,5 × người · tỉ số trung vị dài 0,33 (Q4) / 0,40 (pilot)", nguong: "0,5",
+     mo_ta: "Box ngắn đứng thứ 2 (Q4 29 %)", dac_trung: "phóng đều × 1,25 KHÔNG lợi", anh: [], tai_lieu: [experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/cb.py], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T2-G8, tang: "2 Hình học", nhom: Cỡ box, ten: "Vùng bất định (người không chắc)", don_vi: "tỉ lệ diện tích",
+     thong_so: "box máy nằm ≥ 50 % trong vùng bat_dinh → bỏ qua, không tính đúng / sai", nguong: "0,5", mo_ta: "Chỉ người gán bat_dinh (QĐ 173)",
+     dac_trung: "", anh: [], tai_lieu: [experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/config.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T2-G9, tang: "2 Hình học", nhom: Mask, ten: "Ngưỡng mask → OBB (FID-008 — không dùng vận hành)", don_vi: "tỉ lệ · độ",
+     thong_so: "bỏ mảnh < 5 % mask và xa trục > 3 × bề rộng · thuôn ≥ 3 · thêm góc 5° · trong box ≥ 70 % · > 3 mảnh → uncertain", nguong: "PROVISIONAL (V3)",
+     mo_ta: "Stage 1 giữ box thô (EXP-030, QĐ 148–149)", dac_trung: "", anh: [], tai_lieu: [src/autoline/mask_obb.py], nguon: V3, trang_thai: TAM, viec: ""}
+  - {id: T2-G11, tang: "2 Hình học", nhom: Vỏ bao, ten: "Vỏ bao cỡ box theo lớp (MIN–MAX gộp 2 bộ ± 20 %)", don_vi: "sợi",
+     thong_so: "long scratch: ngang 0,09–11,9 · dài 0,18–69,9 · dài/rộng 0,8–88 sợi (đủ 7 lớp trong vo_bao.json)", nguong: "box NGOÀI vỏ bao → không phải lớp đó (chỉ cờ)",
+     mo_ta: "Luật một chiều: ngoài → không phải; trong → chưa chắc",
+     dac_trung: "ĐO trên box máy B0 (pilot 124 + Q4 142): 0 box ngoài vỏ bao — 117 box rác đều NẰM TRONG → cỡ box KHÔNG tách được rác. Vỏ hẹp p10–p90 LineVue: loại 52 rác nhưng mất 47 box chứa vết thật → có hại",
+     anh: [], tai_lieu: [docs/records/references/ALN-REF-018/vo_bao.py, docs/records/references/ALN-REF-018/vo_bao.json], nguon: V0, trang_thai: CO,
+     viec: "giữ làm kiểm cực đoan; tách rác cần đặc trưng hình ảnh (nội dung pixel), không phải cỡ box"}
+  - {id: T2-G12, tang: "2 Hình học", nhom: Tách lớp, ten: "Tách crushed ↔ long scratch bằng dáng box", don_vi: "sợi · lần",
+     thong_so: "LineVue: crushed dài 0,93 vs scratch 2,7 sợi · dài/rộng 2,8 vs 4,7 ‖ Hydro: dài 4,2 vs 22,5 · dài/rộng 1,9 vs 9,1",
+     nguong: "TẠM LineVue: dài ≤ 1,5 sợi và dài/rộng < 3,5 → cờ 'xem crushed'; Hydro cần ngưỡng RIÊNG (quy ước box to)",
+     mo_ta: "Crushed = ngắn, gọn, dập; scratch = dài, mảnh — dáng box GIÚP tách tên lớp (không tách rác)",
+     dac_trung: "độ tách (1 − AUC): LineVue chiều dài 0,71 · dài/rộng 0,70 (vừa) ‖ Hydro 0,89 · 0,85 (tốt). Luật tạm LineVue: bắt 13 / 20 crushed, gắn nhầm 42 / 235 scratch ‖ NỘI DUNG trong box (do_noi_dung_crushed.py): ĐỘ ĐỒNG HƯỚNG VÂN (sợi song song bị phá) tách tốt nhất — LineVue 0,72 · Hydro 0,84 (crushed 0,95 / 0,91 vs scratch 1,01 / 1,02); tối / sáng / cạnh / tương phản ≤ 0,64 và ngược chiều giữa 2 bộ",
+     anh: [docs/records/references/ALN-REF-018/hinh/noi_dung_crushed.png, docs/records/references/ALN-REF-018/hinh/lv_crushed.png, docs/records/references/ALN-REF-018/hinh/lv_long_scratch.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/tach_crushed_scratch.py, docs/records/references/ALN-REF-018/do_noi_dung_crushed.py, docs/records/references/ALN-REF-018/do_noi_dung_crushed.json, docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md], nguon: V0, trang_thai: TAM,
+     viec: "gộp dáng box + độ đồng hướng vân thành 1 điểm crushed; kiểm trên lô mới"}
+  - {id: T2-G13, tang: "2 Hình học", nhom: Tách lớp, ten: "Vùng LẪN crushed + scratch: tách từng vết bằng điểm nghi crushed", don_vi: "điểm 0–3",
+     thong_so: "điểm = ngắn (dài < 3 sợi) + gọn (dài/rộng < 6) + vân mất đồng hướng (coh < 1,05); so cặp TRONG CÙNG ẢNH (vết khác lớp cách ≤ 1 sợi)",
+     nguong: "chỉ cờ gợi ý lớp trong vùng — không tự đổi lớp",
+     mo_ta: "Vùng dày đặc lẫn loại: khía ngắn trắng / dập xen vạch xước dài (F146, mix crush + scratch)",
+     dac_trung: "Hydro: 13 / 13 ảnh vùng lẫn xếp đúng 100 % cặp · LineVue: 7 ảnh, đúng trung bình 50 % (3 / 7 ảnh đúng hết) — ảnh cho thấy NHÃN LineVue trong vùng lẫn còn lẫn lộn (box crushed là vạch dọc, box scratch là mảng khía)",
+     anh: [docs/records/references/ALN-REF-018/hinh/vung_lan_hydro_1.png, docs/records/references/ALN-REF-018/hinh/vung_lan_linevue_2.png, docs/records/references/ALN-REF-018/hinh/F146_dai_dien_mix_day_dac_may_tach_tot.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/vung_lan_crushed.py, docs/records/references/ALN-REF-018/vung_lan_crushed.json], nguon: V0, trang_thai: TAM,
+     viec: "dùng điểm này gắn cờ box LineVue nghi sai lớp để người xem lại (máy tìm, người xác nhận)"}
+  - {id: T2-G10, tang: "2 Hình học", nhom: Cỡ box, ten: "Tỉ lệ cạnh box xoay không ổn định", don_vi: "tỉ lệ", thong_so: "dài / rộng < 1,2 → góc xoay không tin", nguong: "1,2",
+     mo_ta: "Đề xuất từ LVL, chưa có bằng chứng", dac_trung: "", anh: [], tai_lieu: [src/autoline/geometry.py], nguon: V3, trang_thai: TAM, viec: ""}
+
+  # ================= TẦNG 2 — NHÓM B (báo khi vượt ngưỡng) =================
+  - {id: T2-B1, tang: "2 Lỗi (B)", nhom: Ngưỡng, ten: "Scratch rất nhỏ / đứt quãng", don_vi: "sợi",
+     thong_so: "chưa có số", nguong: "TẠM: dưới ngang 0,25 sợi hoặc dài < 1 sợi → cờ 'sát ngưỡng'", mo_ta: "Vạch rất mảnh ngắn do phản xạ; dưới ngưỡng không phải lỗi",
+     dac_trung: "đo đốm 2 lần không ổn định (EXP-047)", anh: [docs/records/references/ALN-REF-018/hinh/scratch_rat_nho_nguong.png],
+     tai_lieu: [experiments/ALN-EXP-047_20261108_NGUONG_NHIN_DEN_ABRASION_SCRATCH/README.md], nguon: V3, trang_thai: TAM, viec: "EXP-047 v0.8 (mask SAM 3)"}
+  - {id: T2-B2, tang: "2 Lỗi (B)", nhom: Ngưỡng, ten: "Vệt sáng / mòn nhẹ", don_vi: "sợi",
+     thong_so: "chưa có số", nguong: "TẠM: rộng < 1 sợi → không báo, cờ", mo_ta: "Hơi sáng hơn bình thường, chưa phải abrasion",
+     dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/F118_nguong_sang_cham_den_be_mat_tho.png],
+     tai_lieu: [docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md], nguon: V3, trang_thai: TAM, viec: "EXP-047 v0.8"}
+  - {id: T2-B3, tang: "2 Lỗi (B)", nhom: Ngưỡng, ten: "Crushed nhẹ", don_vi: "sợi", thong_so: "chưa có", nguong: "không thấy biến dạng → long scratch (QĐ 138)",
+     mo_ta: "", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/mix_chong_crush_scratch.png], tai_lieu: [], nguon: V1, trang_thai: TAM, viec: "EXP-047 nhánh D"}
+
+  # ================= TẦNG 2 — KHÔNG PHẢI LỖI (C = thẻ cả ảnh · D = không vẽ) =================
+  - {id: T2-D1, tang: "2 Không lỗi (D)", nhom: Bỏ qua, ten: "Mốc / bụi / chấm đen", don_vi: "-", thong_so: "", nguong: "KHÔNG box",
+     mo_ta: "Chấm tròn / méo, rời, CHỈ TỐI, không mép sáng, không độ dày; 'tối hơn' KHÔNG phải dấu hiệu lỗi (ô không lỗi còn tối hơn)",
+     dac_trung: "0 mẫu âm có xác nhận trong tập học → nguyên nhân box rác",
+     anh: [docs/records/references/ALN-REF-018/hinh/F120_scratch_vs_cham_den_bui.png, docs/records/references/ALN-REF-018/hinh/F126_not_den_hang_deu_sang_nhe.png],
+     tai_lieu: [docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md], nguon: V0, trang_thai: TAM, viec: "≥ 50 mẫu âm có xác nhận (58 ô EXP-047 sẵn)"}
+  - {id: T2-D2, tang: "2 Không lỗi (D)", nhom: Bỏ qua, ten: "Chấm đen dọc biên cáp", don_vi: "-", thong_so: "", nguong: "KHÔNG box", mo_ta: "Dãy chấm sát mép cáp như bụi",
+     dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/F141_dai_dien_linevue_cham_bien_scratch_dut.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: "mẫu âm"}
+  - {id: T2-D3, tang: "2 Không lỗi (D)", nhom: Bỏ qua, ten: "Khe đen bụi giữa 2 sợi", don_vi: "-", thong_so: "", nguong: "KHÔNG box (khác spaced: không thấy lớp dưới, khe đều)",
+     mo_ta: "Khe tối do bụi bám lâu ngày", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/khe_den_bui_linevue.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: "cặp ảnh khe bụi ↔ spaced"}
+  - {id: T2-D4, tang: "2 Không lỗi (D)", nhom: Bỏ qua, ten: "Phản sáng / bóng đèn", don_vi: "-", thong_so: "", nguong: "KHÔNG box",
+     mo_ta: "Vệt sáng theo ánh đèn, đổi vị trí giữa các khung liền kề", dac_trung: "", anh: [], tai_lieu: [], nguon: V3, trang_thai: CHUA, viec: "gom ảnh mẫu"}
+  - {id: T2-D5, tang: "2 Không lỗi (D)", nhom: Bỏ qua, ten: "Phụ kiện: kẹp · bu-lông · băng dính", don_vi: "-", thong_so: "", nguong: "KHÔNG box (lọc bằng mask dải cáp)",
+     mo_ta: "Vật thể ngoài sợi", dac_trung: "", anh: [], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: "gom ảnh mẫu"}
+  - {id: T2-C1, tang: "2 Không lỗi (C)", nhom: Thẻ ảnh, ten: "Bề mặt thô / gồ ghề", don_vi: "-", thong_so: "", nguong: "thẻ cả ảnh, không box",
+     mo_ta: "Nhiều chấm đen li ti phủ đều", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/F118_nguong_sang_cham_den_be_mat_tho.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: ""}
+  - {id: T2-C2, tang: "2 Không lỗi (C)", nhom: Thẻ ảnh, ten: "Biến màu hồng / gỉ nhẹ", don_vi: "-", thong_so: "", nguong: "thẻ cả ảnh, không box",
+     mo_ta: "Đổi màu một vùng, không hư bề mặt", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/F136_discoloration_hong_gi.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: ""}
+  - {id: T2-C3, tang: "2 Không lỗi (C)", nhom: Thẻ ảnh, ten: "Oxy hoá / rỗ mặt", don_vi: "-", thong_so: "", nguong: "thẻ cả ảnh (tạm)",
+     mo_ta: "Mờ, rỗ li ti", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/cap_oxy_hoa_ro_mat.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: "Andy chốt C hay corrosion (T2-11)"}
+
+  # ================= TẦNG 2 — ĐẶT TÊN =================
+  - {id: T2-N1, tang: "2 Đặt tên", nhom: Tên, ten: "Danh sách lớp đóng", don_vi: "-", thong_so: "7 Hydro + abrasion (+ corrosion chờ Andy chốt) + uncertain; không 'other'",
+     nguong: "mọi box phải thuộc 1 lớp hoặc uncertain", mo_ta: "", dac_trung: "", anh: [], tai_lieu: [docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md], nguon: V0, trang_thai: TAM, viec: "chốt bộ lớp v1 (ALN-195)"}
+  - {id: T2-N2, tang: "2 Đặt tên", nhom: Tên, ten: "Quy đổi chữ GPT → lớp", don_vi: "-", thong_so: "melt / fused → welded · gap → spaced · dent / crush → crushed · scratch / gouge / scrape → long scratch · coating / residue → deposit · worn → abrasion · dirt / mold → bỏ",
+     nguong: "kiểm dấu hiệu trước khi nhận; không qua → cờ 'kiểm'", mo_ta: "", dac_trung: "từ khoá thật GPT dùng (RPT-028 / 031)", anh: [], tai_lieu: [docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md], nguon: V0, trang_thai: TAM, viec: "code ten_lop.py + test"}
+  - {id: T2-N3, tang: "2 Đặt tên", nhom: Tên, ten: "Độ chính xác gọi tên tối thiểu", don_vi: "%", thong_so: "GPT LineVue: long scratch 97 · deposit 37 · crushed 0",
+     nguong: "đề xuất ≥ 85 % / lớp mới cho tự gán không cờ", mo_ta: "", dac_trung: "", anh: [], tai_lieu: [docs/records/reports/ALN-RPT-028_20261106_GPT_THAY_GI_SO_DINH_NGHIA/README.md], nguon: "V0 · V3", trang_thai: TAM, viec: "đo RF theo lớp trên E3 khi nghiệm thu"}
+
+  # ================= TẦNG 3 — HỒ SƠ LINEVUE / HYDRO + THÔNG SỐ VẬN HÀNH =================
+  - {id: T3-LV1, tang: "3 Hồ sơ LineVue", nhom: Hồ sơ, ten: "Đặc điểm bộ LineVue", don_vi: "-",
+     thong_so: "robot chụp sát · cáp nhôm A / B / C · 1920 × 1080 · 95 ảnh có nhãn · 22 ảnh trống · trung vị 2,0 vết / ảnh (max 11,0) · long scratch 235 / 284 box", nguong: "",
+     mo_ta: "Nhiều chấm mốc / bụi KHÔNG phải lỗi; người vẽ CẢ vết rất nhẹ", dac_trung: "", anh: [], tai_lieu: [docs/records/references/ALN-REF-018/khao_sat_toan_bo.json], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV2, tang: "3 Hồ sơ LineVue", nhom: Vận hành, ten: "Ngưỡng điểm RF (gate theo ảnh)", don_vi: "điểm 0–1", thong_so: "0,3", nguong: "0,3",
+     mo_ta: "Ảnh có box RF cao nhất < 0,3 → bỏ RF ảnh đó", dac_trung: "", anh: [], tai_lieu: [configs/stage1_nhap.yaml], nguon: V0, trang_thai: CO, viec: "Đ3: thử ngưỡng theo box"}
+  - {id: T3-LV3, tang: "3 Hồ sơ LineVue", nhom: Vận hành, ten: "NMS IoMin + top-k", don_vi: "-", thong_so: "IoMin 0,5 · giữ 7 box RF / ảnh", nguong: "top-7",
+     mo_ta: "", dac_trung: "top-7 = phần lớn lợi bước ③ (EXP-062)", anh: [], tai_lieu: [configs/stage1_nhap.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV4, tang: "3 Hồ sơ LineVue", nhom: Vận hành, ten: "Thước chấm", don_vi: "IoU", thong_so: "IoU 0,3 (số chính LineVue, QĐ 161) + R tâm", nguong: "",
+     mo_ta: "", dac_trung: "", anh: [], tai_lieu: [docs/features/ALN-FID-000_20261029_THUOC_DO.md], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-HY1, tang: "3 Hồ sơ Hydro", nhom: Hồ sơ, ten: "Đặc điểm bộ Hydro", don_vi: "-",
+     thong_so: "robot chụp sát · 4798 khung (2159 khung trống) · 3864 box · 7 lớp + mức · 1920 × 1080 · sợi ≈ 33 px", nguong: "",
+     mo_ta: "Chuyên gia vẽ BOX TO hơn LineVue nhiều lần theo sợi (long scratch Hydro 1,8 × 22,5 sợi vs LineVue 0,52 × 2,7) và bỏ vết rất nhẹ → khi gộp phải quy đổi quy ước vẽ, KHÔNG lấy vết nhẹ", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/hy_hydro_figure1.png],
+     tai_lieu: [docs/records/references/ALN-REF-007_20261029_CHUAN_GAN_NHAN_HYDRO_BANG_S1_NGUYEN_VAN.md], nguon: V1, trang_thai: CO, viec: "đo px / sợi Hydro"}
+  - {id: T3-HY2, tang: "3 Hồ sơ Hydro", nhom: Vận hành, ten: "Thước chấm Hydro", don_vi: "IoU", thong_so: "IoU 0,5", nguong: "", mo_ta: "", dac_trung: "", anh: [],
+     tai_lieu: [docs/features/ALN-FID-000_20261029_THUOC_DO.md], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-SS1, tang: "3 So sánh 2 bộ", nhom: Quy ước vẽ, ten: "Cỡ box cùng lớp: LineVue vs Hydro", don_vi: "sợi",
+     thong_so: "long scratch dài 2,7 vs 22,5 · crushed ngang 0,33 vs 1,93 · deposit ngang 1,09 vs 3,15 · welded ngang 2,83 vs 3,35", nguong: "",
+     mo_ta: "CÙNG định nghĩa lớp nhưng KHÁC quy ước vẽ: Hydro 1 box ôm cả vết (to, dài); LineVue vết nhỏ tách box. Gộp dữ liệu phải quy đổi hoặc chỉ lấy lớp LineVue thiếu",
+     dac_trung: "khảo sát toàn bộ 95 ảnh LineVue + 4.798 khung Hydro", anh: [docs/records/references/ALN-REF-018/hinh/lv_long_scratch.png, docs/records/references/ALN-REF-018/hinh/hy_long_scratch.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/khao_sat_toan_bo.json], nguon: V0, trang_thai: CO, viec: "quyết quy ước khi gộp Hydro"}
+  # ----- Tầng 3 bổ sung: THÔNG SỐ VẬN HÀNH + CHẤM ĐIỂM đang có trong code -----
+  - {id: T3-LV5, tang: "3 Hồ sơ LineVue", nhom: Vận hành, ten: "RF suy luận", don_vi: "điểm · IoU", thong_so: "điểm tối thiểu 0,01 · NMS IoU 0,5 giữa ô chồng", nguong: "0,01 · 0,5",
+     mo_ta: "NMS 0,5 không làm mất vết (EXP-062 C0a)", dac_trung: "", anh: [], tai_lieu: [experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/config.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV6, tang: "3 Hồ sơ LineVue", nhom: Vận hành, ten: "Ghép GPT ∪ RF (U2)", don_vi: "IoMin", thong_so: "bỏ box lồng IoMin ≥ 0,5, giữ GPT", nguong: "0,5",
+     mo_ta: "", dac_trung: "", anh: [], tai_lieu: [configs/stage1_nhap.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV7, tang: "3 Hồ sơ LineVue", nhom: Chấm, ten: "Ghép theo tâm (R tâm)", don_vi: "px · tỉ lệ", thong_so: "tâm box máy trong box người nới max(5 px, 0,25 × cạnh ngắn) · ghép 1–1 Hungarian", nguong: "5 px · 0,25",
+     mo_ta: "Máy đặt đúng chỗ (không xét cỡ)", dac_trung: "", anh: [], tai_lieu: [src/autoline/tim_vung.py, experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/config.yaml], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV8, tang: "3 Hồ sơ LineVue", nhom: Chấm, ten: "Thống kê kết luận", don_vi: "-", thong_so: "bootstrap 2.000 lần cụm theo video · lớp < 30 vết = INCONCLUSIVE · < 20 lượt quay → bắt buộc leave-one-video-out · MDE 15 video: pilot 0,28 · Q4 0,18 thao tác / ảnh",
+     nguong: "", mo_ta: "Chênh nhỏ hơn MDE không kết luận được", dac_trung: "", anh: [], tai_lieu: [src/autoline/stats.py, src/autoline/score.py, experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/README.md], nguon: V0, trang_thai: CO, viec: "QĐ luật A / B / C / D"}
+  - {id: T3-LV9, tang: "3 Hồ sơ LineVue", nhom: Đo công, ten: "Đo thao tác người (Stage 1 CVAT)", don_vi: "IoU · độ · giây", thong_so: "sửa hình khi IoU gốc ↔ cuối < 0,95 hoặc xoay > 1° · lặng > 120 s = idle · khứ hồi lệch ≤ 0,5 px",
+     nguong: "0,95 · 1° · 120 s", mo_ta: "Đếm giữ / xoá / sửa / thêm / đổi lớp", dac_trung: "", anh: [], tai_lieu: [src/autoline/stage1.py], nguon: V0, trang_thai: CO, viec: ""}
+  - {id: T3-LV10, tang: "3 Hồ sơ LineVue", nhom: Train, ten: "Công thức train RF-DETR", don_vi: "-", thong_so: "RF-DETR Small · khởi tạo Hydro 1 lớp · 15 epoch · batch 2 × 8 · lr 1e-4 · checkpoint cuối",
+     nguong: "", mo_ta: "4 lần đổi dữ liệu train không thắng p23", dac_trung: "", anh: [], tai_lieu: [experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/config.yaml], nguon: V0, trang_thai: CO, viec: ""}

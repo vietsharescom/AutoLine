@@ -1,11 +1,11 @@
 # ALN-REF-013 — Bối cảnh dự án AutoLine cho người / AI tư vấn
-ID: ALN-REF-013 | Version: v2.0 | Status: DONE | Date: 2026-11-07
-Nguồn: Claude soạn từ hồ sơ AutoLine (PROJECT_STATUS, bộ FINAL ALN-RPT-012, `configs/pipeline_map.yaml`, README EXP / RPT) — phiên 27 | Độ tin cậy: V0 cho số AutoLine · V2 cho số dự án trước (LVL) | Thẻ: tư vấn, bối cảnh
+ID: ALN-REF-013 | Version: v2.1 | Status: DONE | Date: 2026-11-09
+Nguồn: Claude soạn từ hồ sơ AutoLine (PROJECT_STATUS, bộ FINAL ALN-RPT-012, `configs/pipeline_map.yaml`, README EXP / RPT) — phiên 31 | Độ tin cậy: V0 cho số AutoLine · V2 cho số dự án trước (LVL) | Thẻ: tư vấn, bối cảnh
 Dự án: AutoLine (project_id: autoline)
 
 <!-- Cập nhật khi số liệu / quyết định lớn đổi: tăng version + ghi lịch sử. Tệp này CHỈ chứa dữ kiện — không ghi hướng nội bộ đang nghiêng (tránh dẫn dắt AI, ALN-CONS-026 §3a). -->
 
-> **Cách dùng (Andy):** mở phiên mới với một AI (hoặc phiên GPT mới) → dán **toàn bộ tệp này một lần** → rồi mới dán **phiếu hỏi** (mục 1 của `ALN-CONS-NNN_…_REQUEST.md`). Trong cùng phiên chỉ dán phần mới.
+> **Cách dùng (Andy):** mở phiên mới với một AI (hoặc phiên GPT mới) → dán **toàn bộ tệp này một lần** → rồi mới dán phiếu hỏi / tệp cần kiểm (vd README EXP-062). Trong cùng phiên chỉ dán phần mới.
 > **Gửi người tư vấn:** bạn không đọc được kho mã. Mọi thông tin cần thiết nằm dưới đây; mã EXP / QĐ / FID / RPT để chúng tôi truy lại, bạn không cần mở. Mức chắc chắn: **V0** = đã đo / đã kiểm trên tệp thật · **V1** = suy từ số đã đo · **V2** = số dự án trước, chưa đo lại · **V3** = ước lượng.
 
 ## 1. Dự án là gì
@@ -23,14 +23,15 @@ Slide **không** cho ngưỡng "good enough", số ảnh, N retrain → dự án
 
 ## 3. Ràng buộc
 - **Một người** (chủ dự án, không phải chuyên gia cáp) vừa vẽ vừa duyệt. **Không có chuyên gia Hydro / khách** trong dự án; chủ dự án + AI tư vấn tự quyết, không chờ khách.
-- Máy: Windows 11 + **GPU 6 GB** (RTX 2060). RF-DETR Small train được; SAM 3, Qwen3-VL-4B (NF4) chạy được.
-- GPT (API) dùng được trên mọi bộ trong giai đoạn thử nghiệm (LineVue cho phép); ngân sách nhỏ (vài USD / thí nghiệm).
+- **Máy hỗ trợ tối đa, người chỉ xem / xác minh / quyết định** (QĐ 173 / 188 / 192): ưu tiên đường chỉ máy; không giao chủ dự án vẽ CVAT nếu máy làm được; khi cần người thì máy điền sẵn trước.
+- Máy: Windows 11 + **GPU 6 GB** (RTX 2060). RF-DETR Small train được (~500 s / lượt, VRAM đỉnh ~4,6 GB); SAM 3, Qwen3-VL-4B (NF4) chạy được.
+- **Từ 09/11 (QĐ 201): chỉ CPU / GPU máy chủ dự án, không GPU thuê, không gọi GPT (0 USD).** Box GPT dùng lại từ tệp đã lưu.
 - Gold **không bao giờ train**; mọi thí nghiệm phải có README được chủ dự án duyệt trước khi chạy; cấu hình / ngưỡng khoá trước khi chấm, không chọn trên thước.
 
 ## 4. Dữ liệu
 | Bộ | Nội dung (V0) | Dùng làm |
 |---|---|---|
-| **Hydro CableInspect-AD** | 3 cáp · 4.798 khung · **3.864 box** chuyên gia (chỉ box + góc, **không mask**, không luật chữ về cách vẽ) · cáp **ngang**, nền xanh, chụp gần · 1 sợi ≈ **33 px** | chuẩn lớp tham chiếu + train (khởi tạo model) |
+| **Hydro CableInspect-AD** | 3 cáp · 4.798 khung · **3.864 box** chuyên gia (chỉ box + góc, **không mask**, không luật chữ về cách vẽ) · cáp **ngang**, nền xanh, chụp gần · 1 sợi ≈ **33 px** | chuẩn lớp tham chiếu + khởi tạo model |
 | **LineVue** (khách) | 2.241 ảnh 1920 × 1080 trích từ ~17 video · cáp **dọc**, nền đất / cỏ / giá kim loại, có bu-lông / kẹp · **3 loại cáp**: A 4 sợi dẹt (1 sợi ≈ 64–74 px, TV 69) · B ~8 sợi tròn (≈ 56 px) · C cáp nhỏ (≈ 44 px); sợi xoắn ~12–16° | khách thật; nhãn do chủ dự án vẽ / duyệt |
 - Vết LineVue **rất mảnh**: long scratch rộng trung vị **25 px** (≈ 0,3 sợi), dài 144 px (≈ 1,9 sợi); Hydro long scratch ≈ 3,3 × 24 sợi → cùng tên lớp nhưng quy mô khác ~10 lần.
 - Cờ "good / anomaly" của khách không đáng tin (nhiều ảnh "good" có vết).
@@ -38,70 +39,95 @@ Slide **không** cho ngưỡng "good enough", số ảnh, N retrain → dự án
 **Nhãn LineVue hiện có (chủ dự án vẽ / duyệt):**
 | Tập | Ảnh / vết | Vai trò |
 |---|---|---|
-| pilot T11 | 25 ảnh / 82 vết (vẽ mù) | **học** (đã dùng train RF-DETR) |
-| gold **E3** | 20 ảnh / 60 vết (crushed 26 · long scratch 24 · deposit 7 · welded 3) | **thước** — không train |
-| **Q4** | 30 ảnh / 55 vết (vẽ mù) | **thước thứ 2** — không train |
-| lô Stage 1 **L01** | 10 ảnh, nháp máy → người sửa | học |
-| `_09` | 10 khung, chủ dự án chấm điểm mù (17 / 23 vết nháp trúng) | nghiệm thu một lần |
-| 702 box GPT (438 LineVue + 264 Hydro) | chủ dự án gán **lớp** (không vẽ lại box) | khảo sát lớp |
-Chia LineVue **theo video** (khoá); E3 / Q4 cùng lượt quay với pilot nhưng khác cụm khung.
+| pilot T11 | 25 ảnh / 82 vết (vẽ mù); 23 ảnh dùng train / dự đoán out-of-fold | **học** + phát triển rule |
+| gold **E3** | 20 ảnh / 60 vết (crushed 26 · long scratch 24 · deposit 7 · welded 3) | **thước nghiệm thu cuối** — không train, chưa dùng ở chuỗi thí nghiệm 08–09/11 |
+| **Q4** | 30 ảnh / 55 vết (vẽ mù) | thước thứ 2 — không train; **đã xem nhiều lần** ở 08–09/11 → nay chỉ còn giá trị chẩn đoán |
+| lô Stage 1 **L01** | 10 ảnh, nháp máy → người sửa | học (dùng ở 1 lượt train) |
+| `_09` | 10 khung, chủ dự án chấm điểm mù | nghiệm thu một lần (chỉ chấm theo điểm, không P / R IoU — QĐ 205) |
+| `inspection_14` | 30 ảnh | dự kiến test độc lập (chưa có GT) |
+| 702 box GPT (438 LineVue + 264 Hydro) | chủ dự án gán **lớp** | khảo sát lớp |
+| 147 nhãn audit (EXP-045) | chủ dự án phân loại lại box nháp bị xoá: rác thật · vết chưa vẽ … | rác → âm khó / lọc rác; vết chưa vẽ (12–13 box pilot) → GT train + thước |
+- **Mọi tập nhãn LineVue (pilot · E3 · Q4 · L01) cùng ~15 video** — chia theo video ở mức khung, nhưng không có tập xác nhận ở **video mới**. E3 / Q4 cùng lượt quay với pilot, khác cụm khung.
+- **GT chưa hoàn chỉnh (V0, EXP-045):** trong mẫu box người đã xoá, 19 / 85 thực ra là vết chưa vẽ → precision đo được thấp hơn thật.
 
-## 5. Bộ lớp
+## 5. Bộ lớp + quy ước vẽ
 - **7 lớp chuyên gia Hydro:** broken · welded · bent strand · long scratch · crushed · spaced strand · deposit. Hydro **không công bố định nghĩa lớp** (chỉ bảng S1 định nghĩa **mức** theo bề rộng sợi).
-- Bộ lớp **linh động**; hai tầng (nhóm G1–G3 + lớp chi tiết) đã duyệt ở mức kế hoạch.
-- Từ khảo sát 702 box, chủ dự án thêm **ứng viên**: **gouge-nick** (vết khoét / khía ngắn, chỉ thấy ở LineVue) · **abrasion (mòn bề mặt)**. Chưa thành lớp chính thức.
-- Lớp **trùng với bộ**: gouge-nick chỉ có ở LineVue; broken / crushed / spaced / bent (trong 702 box) chỉ có ở Hydro.
+- Bộ lớp **linh động**. Ứng viên thêm từ khảo sát 702 box: **gouge-nick** · **abrasion (mòn bề mặt)**.
+- **Class Card LineVue v0.2** (REF-017, APPROVED 08/11): định nghĩa từng lớp cho người vẽ; ngưỡng ghi nhận = ngưỡng mắt người; vết nhỏ / mờ không chắc → `bat_dinh` (không tính khi chấm).
+- **Protocol vẽ box LineVue v1.4** (REF-016, APPROVED 08/11): vết đứt quãng có khe ≤ 0,5 sợi → 1 box (máy + người); khác loại → 2 box; vùng dày đặc nhiều loại → box vùng mỗi lớp + `bat_dinh` riêng; box ôm sát.
+- Định nghĩa **crushed** đã đổi (QĐ 138) sau khi checkpoint RF-DETR hiện hành đã học nhãn cũ.
 
 ## 6. Thước đo (hiện hành)
-- **LineVue: số chính = P / R / F1 @ IoU 0,3** (vết mảnh — lệch nửa sợi ~10 px là trượt IoU 0,5); **kèm** IoU 0,5 + ghép tâm. **Hydro: IoU 0,5**, kèm 0,3. (QĐ 161, 07/11; số cũ trước đó ghi theo IoU 0,5.)
+- **LineVue: số chính = P / R / F1 @ IoU 0,3**; kèm IoU 0,5 + **ghép tâm** (R tâm). **Hydro: IoU 0,5**. (QĐ 161.)
 - Ghép 1–1 (Hungarian); vùng `bat_dinh` không tính.
-- **Công người / ảnh** (ước theo thao tác): giữ · **kéo sửa** (đúng chỗ, sai hình) · **xoá** (box sai) · **vẽ thêm** (vết sót). Giờ thật do Kinectrics đo.
+- **Thao tác / ảnh** (ước công người) = box phải **xoá** (sai) + vết phải **vẽ thêm** (sót) (+ kéo sửa khi báo riêng). Giờ thật do Kinectrics đo.
+- KTC 95 % = bootstrap theo video (~15 video → khoảng rộng).
 - Tiêu chí bàn giao **đề xuất** (chưa chốt): R tâm ≥ 0,90 · precision thật ≥ 0,60 · công người ≤ 50 % vẽ tay · lớp nhóm đúng ≥ 0,85.
 
-## 7. Pipeline hiện tại (nháp Stage 1 — "pipeline v0")
+## 7. Pipeline nháp hiện hành ("B0", `stage1_nhap.yaml`)
 1. **Dải cáp:** Qwen3-VL tìm vùng cáp → SAM 3 tô mask.
-2. **GPT v2.3** (zero-shot, 1 lượt) tìm box vết trên dải cáp.
-3. **RF-DETR Small 1 lớp**, khởi tạo từ model Hydro, học thêm 23 ảnh pilot LineVue (ô 512 px độ phân giải gốc dọc dải cáp).
-4. **Gộp U2:** GPT ∪ RF-DETR (bỏ box lồng IoMin ≥ 0,5, GPT ưu tiên) · top 7 RF · giữ box có tâm trong dải cáp (giãn 8 px).
-5. **Gộp vết dài** (QĐ 164, 07/11): box cùng trục, khe dọc trục cáp ≤ **0,5 bề rộng sợi** → 1 box (sợi đo theo video / loại cáp).
-6. Người duyệt trên **CVAT** (giữ · kéo sửa · loại có lý do · thêm). Lớp do người gán.
-- **Mask SAM 3 cho vết:** thử (EXP-030) **không đạt** → Stage 1 chỉ box. Gán lớp tự động: thử (EXP-029) **chưa kết luận** (lẫn crushed ↔ long scratch).
-- Cổng "Good enough?" (ô J05): **YES có giới hạn** → đang chạy Stage 1.
+2. **GPT v2.3** (zero-shot, 1 lượt, box đã lưu) tìm box vết.
+3. **RF-DETR Small** (`p23_hydro1`): khởi tạo Hydro, học 23 ảnh pilot LineVue, ô 512 px độ phân giải gốc dọc dải cáp; box ≥ 0,01.
+4. **Gate theo ảnh:** nếu điểm RF cao nhất của ảnh < 0,3 → bỏ **mọi** box RF của ảnh.
+5. **IoMin NMS** → **top-7** box RF / ảnh.
+6. **Gộp U2:** GPT ∪ RF; RF bị GPT bao chứa (IoMin ≥ 0,5) thì bỏ (GPT ưu tiên).
+7. Giữ box có tâm trong dải cáp (giãn 8 px) → **gộp vết dài** (khe ≤ 0,5 bề rộng sợi, QĐ 164 / 166).
+8. Người duyệt (giữ · kéo sửa · xoá · thêm); lớp do người gán.
+- Mask SAM 3 cho vết: **không đạt** (EXP-030) → chỉ box. Gán lớp tự động: **chưa kết luận** (EXP-029; lớp RF-DETR không tách được crushed — EXP-061).
+- Cổng "Good enough?" (J05): **YES có giới hạn** → Stage 1.
 
-## 8. Kết quả chính đã đo ở AutoLine (V0)
+## 8. Kết quả chính đã đo (V0)
+### 8.1 Đến 07/11
 | Mảng | Kết quả |
 |---|---|
-| GPT tìm vùng (E1, prompt v2.2 / v2.3, IoU 0,5) | LineVue 25 ảnh: P 0,42 · R 0,10 (v2.2) / P 0,20 · R 0,26 (v2.3) · vết < 20 px gần như không thấy · Hydro: P 0,42 · R 0,30, spaced strand 7 / 122 → **dừng tối ưu prompt**; GPT = máy đề xuất, không phải detector chính |
-| RF-DETR Hydro chạy thẳng LineVue | **hỏng**: 125 / 137 box ngoài cáp; trên cả ảnh bắn bu-lông / kẹp (deposit 442 / 444 box không trúng vết) |
-| RF-DETR khởi tạo Hydro + học ~20 ảnh LineVue (out-of-fold, 1 lớp) | **R @ 0,3 0,56 · P 0,28** (COCO-init chỉ R 0,35) |
-| Nháp U2 trên Q4 (30 ảnh, IoU 0,3, 3 seed) | chưa gộp: **P 0,113 · R 0,388** · thao tác 5,91 / ảnh (kéo 0,79 · **xoá 4,79** · vẽ thêm 0,33) → **+ gộp 0,5 sợi: P 0,148 · R 0,424 · thao tác 4,90 / ảnh (−17 %)** |
-| Nháp U2 trên E3 (IoU 0,5) | 142 box: 23 khớp · 47 kéo sửa · 59 cần xoá · 11 bất định |
-| Lô Stage 1 L01 (10 ảnh) | người: gán lớp 58 · kéo sửa 16 · **loại 10 (dirt 8 · background 1 · texture 1)** · vẽ thêm 3 · 19,7 phút |
-| GPT gọi tên lớp | trên box chuyên gia Hydro: top-1 7 lớp **0,579** (prompt chọn thẳng; thuộc tính → luật 0,252). Trên LineVue tên GPT lẫn: "gouge" 68 box → chủ dự án gán long scratch 43 / gouge-nick 16; "scrape" → long scratch 40 / gouge-nick 24 |
-| DINOv2 gán lớp (đóng băng) | Hydro (linear probe) 0,687; LineVue E3 / Q4 0,27–0,51 (≈ đối chứng hình học) → khó ở **nhãn / miền**; lọc tên GPT bằng DINOv2 đánh dấu 72 % box (không dùng được) |
-| Mask SAM 3 trên Hydro (dự án trước, V2) | IoU từ box chuyên gia: welded 0,70 … long scratch 0,36–0,40 · spaced 0,28 |
+| GPT tìm vùng (E1, IoU 0,5) | LineVue 25 ảnh: P 0,42 · R 0,10 (v2.2) / P 0,20 · R 0,26 (v2.3) · vết < 20 px gần như không thấy → dừng tối ưu prompt; GPT = máy đề xuất, không phải detector chính |
+| RF-DETR Hydro chạy thẳng LineVue | **hỏng**: 125 / 137 box ngoài cáp |
+| RF-DETR khởi tạo Hydro + ~20 ảnh LineVue (OOF, 1 lớp) | **R @ 0,3 0,56 · P 0,28** (COCO-init R 0,35) |
+| Nháp U2 trên Q4 (IoU 0,3, 3 seed) | chưa gộp P 0,113 · R 0,388 · 5,91 thao tác / ảnh (xoá 4,79) → + gộp 0,5 sợi: P 0,148 · R 0,424 · **4,90** (−17 %) |
+| Lô Stage 1 L01 (10 ảnh) | người: kéo sửa 16 · loại 10 (dirt 8) · vẽ thêm 3 · 19,7 phút |
+| GPT gọi tên lớp | Hydro top-1 7 lớp 0,579; LineVue tên GPT lẫn (gouge / scrape / abrasion) |
+| DINOv2 gán lớp | Hydro 0,687; LineVue 0,27–0,51 ≈ đối chứng hình học |
+
+### 8.2 Chuỗi cải tiến 08–09/11 (EXP-045 → 061) — B0 = **4,19 thao tác / ảnh trên Q4** (thước cũ), 4,63 trên OOF pilot
+| EXP | Làm gì | Kết quả |
+|---|---|---|
+| 045 | Audit FP / FN | **GT AUDIT REQUIRED**: rác thật ~41 % · GT thiếu ~22 % |
+| 046A | Truy vết box đúng bị mất | NMS IoMin mất nhiều nhất, U2 thứ hai (ca RF đúng bị U2 bỏ) |
+| 047 | Ngưỡng nhìn 3 loại dễ lẫn (đen / mòn / scratch nhỏ) | phép đo phụ thuộc box → cổng ổn định trượt; v0.8 DRAFT |
+| 048 | Lọc rác: vòng 1 hình học + điểm · vòng 2 DINOv2 | cải thiện so biến thể không gộp nhưng **không thắng B0** · DINOv2 chưa đủ |
+| 049 / 050 / 051 | Train lại RF-DETR (thêm L01 · âm khó · bỏ L01), 3 seed | **không thắng `p23`** qua B0: Q4 4,71 – 4,89 |
+| 053 | Chẩn đoán gate | ở **ngưỡng theo box**, 4 checkpoint có đường đánh đổi gần trùng nhau; model mới "kém" vì nhiều **ảnh** qua gate hơn → mỗi ảnh nhận tới 7 box RF. Vết còn đại diện qua từng bước (p23, IoU 0,3 / 55): thô 54 → gate + IoMin + top-7 **27** → U2 **19** → cuối 21 |
+| 054 | Ngưỡng RF theo box | box ≥ 0,10 chưa đủ bằng chứng; tìm 2 nguồn rác lớn (GPT độc quyền · RF điểm thấp) |
+| 055 | Bỏ box GPT không có RF đỡ | giảm thao tác mạnh nhưng **mất recall**; biến thể chọn trên pilot không tác dụng trên Q4 |
+| 056 | Sửa U2 (giữ RF) | an toàn (không mất vết) nhưng lợi rất nhỏ |
+| 059 | **S3** = RF ≥ 0,10 + U2 giữ RF | pilot 4,63 → 4,46 · Q4 4,19 → **3,99**, Q4 0 vết mất; KTC Δ Q4 cận trên **= 0,00** → "chưa đủ bằng chứng" |
+| 060 | 18 vết chỉ GPT bắt | **15 / 18 RF có box ôm vết nhưng điểm < 0,10**; 11 / 18 là crushed |
+| 061 | Thay box GPT độc quyền bằng box RF yếu cùng chỗ | pilot 4,46 → 4,13, cứu 9 / 15 vết nhưng thêm gộp nhầm; Q4 không đổi; lớp RF không tách crushed |
+**Tóm tắt:** thí nghiệm chẩn đoán đều đạt; thí nghiệm cải tiến đều không đạt / chưa đủ. Phân tích 09/11 (QĐ 209) nêu 4 nguyên nhân: (1) pipeline B0 chặn box đúng; (2) nhãn chưa ổn (GT thiếu, crushed đổi định nghĩa); (3) luật kết luận (KTC < 0 mọi seed · R giảm ≤ 0,02 ≈ 1 vết / 55) gần như không đạt được với cỡ mẫu hiện có; (4) train lại bị chấm qua pipeline B0 đã chỉnh theo `p23`.
 
 ## 9. Quyết định lớn còn hiệu lực
-Chủ trương linh động — lưu đồ James là kế hoạch, không phải luật cấm (QĐ 107) · mục tiêu tự động hoá cao nhất, thước = công người (QĐ 119) · cold start = GPT zero-shot + người chốt; model Hydro chỉ là điểm khởi tạo (bộ FINAL QĐ 93) · nhãn LineVue v1.5 cũ khoá (QĐ 92) · gold không train; được gộp Hydro + LineVue để train, ghi nguồn (QĐ 89) · chia LineVue theo video (QĐ 153) · Stage 1 giữ box nháp, chưa mask (QĐ 148) · LineVue IoU 0,3 chính (QĐ 161) · gộp vết dài 0,5 sợi cho máy + người (QĐ 164) · ngưỡng hình học tính theo **bề rộng sợi**, không px cố định (QĐ 163).
+Chủ trương linh động — lưu đồ James là kế hoạch, không phải luật cấm; luật do AI đặt không phải "cấm" (QĐ 107) · mục tiêu tự động hoá cao nhất, thước = công người (QĐ 119) · cold start = GPT zero-shot + người chốt; model Hydro chỉ là điểm khởi tạo (QĐ 93) · nhãn LineVue v1.5 cũ khoá (QĐ 92) · gold không train; được gộp Hydro + LineVue để train, ghi nguồn (QĐ 89) · chia LineVue theo video (QĐ 153) · Stage 1 chỉ box (QĐ 148) · LineVue IoU 0,3 chính (QĐ 161) · ngưỡng hình học theo **bề rộng sợi** (QĐ 163) · gộp vết dài 0,5 sợi (QĐ 164 / 166) · protocol vẽ REF-016 v1.4 + Class Card REF-017 v0.2 (QĐ 175 / 180) · máy hỗ trợ hết, người xác minh; không giao CVAT nếu máy làm được (QĐ 188 / 191 / 192) · chỉ máy chủ dự án, 0 USD, không gọi GPT (QĐ 201) · `_09` chỉ chấm theo điểm (QĐ 205) · **RESET: tạm dừng mở rule hậu xử lý mới; đo lại nền trước (QĐ 209)**.
 
-## 10. Đang làm (2026-11-07)
-- **Tăng precision / recall nháp** — kế hoạch ALN-RPT-032 (4 luồng: giảm FP thật · box đúng hình · thêm dữ liệu LineVue + train lại · thước công bằng).
-- **Chuẩn lớp chung** (song song): thí nghiệm DINOv2 trên 702 box nhãn người (ALN-EXP-043) + đo lặp người gán (14/11) → chuẩn lớp v1.
-- Kế hoạch bộ train chuẩn v1 (B1 chuẩn lớp → B2 duyệt nhãn 79 ảnh → B4 train lại) đã duyệt ở mức kế hoạch.
+## 10. Đang làm (2026-11-09)
+- **ALN-EXP-062 v0.2 DRAFT (QĐ 209; đã qua GPT cross-check lần 1, chờ lần 2 + duyệt):** đóng băng rule · đường cong RF trước rule AutoLine (C0a không NMS / C0b đã lưu) cạnh B0 / S3 · sổ thay đổi đại diện từng bước (mất hẳn · lệch hình · đại diện IoU · bị gộp) · danh sách audit do máy lập · độ bất định ghép cặp cụm video + MDE dự kiến · kiểm kê video độc lập → đề xuất luật kết luận A / B / C / D cho các thí nghiệm sau.
+- Chờ chủ dự án: có dùng S3 làm cấu hình tạm không · có train lại trên nhãn crushed mới (QĐ 138) không.
+- Treo: EXP-052 (hoãn) · EXP-057 / 058 (điều tra) · EXP-047 v0.8 DRAFT.
 
 ## 11. Cách trả lời mong muốn
 - Trả lời theo **số câu** của phiếu; mỗi ý ghi **P0** (chặn) / **P1** (nên) / **P2** (tuỳ chọn) + **cách kiểm** (đo gì, trên tập nào).
 - Tách rõ **số đã có** và **suy đoán**; nêu độ tin cậy; có nguồn (bài / bộ dữ liệu) thì ghi tên.
 - Không lấy số của bộ này làm kỳ vọng cho bộ khác (Hydro ↔ LineVue) nếu không nêu lý do.
 - Không đề xuất đổi luật / thước sau khi đã xem kết quả mà không nêu cách chống thiên lệch.
-- Ưu tiên đề xuất **làm được với 1 người + GPU 6 GB**; cho giá trị cụ thể (số ảnh, ngưỡng, cỡ).
+- Ưu tiên đề xuất **làm được với 1 người + GPU 6 GB + 0 USD**; cho giá trị cụ thể (số ảnh, ngưỡng, cỡ).
+- **Tránh thêm rule chồng rule**: mỗi đề xuất một giả thuyết, chỉ ra lỗi gốc (bước nào, bao nhiêu vết, loại nào) trước khi đề xuất sửa.
 
 ## Thuật ngữ
-**Gold / thước** ảnh người vẽ chỉ để chấm, không train · **pilot** 25 ảnh LineVue đầu tiên (đã dùng học) · **E3 / Q4** hai thước LineVue · **nháp** box máy đưa người duyệt · **U2** gộp GPT ∪ RF-DETR · **kéo sửa** box đúng chỗ nhưng sai hình · **ghép tâm** box tính đúng khi tâm nằm trong vết · **dải cáp** vùng cáp trong ảnh (mask Qwen + SAM 3) · **sợi** dây con của cáp; "0,5 sợi" = nửa bề rộng một sợi · **out-of-fold** dự đoán trên ảnh không nằm trong phần train của lượt đó · **INCONCLUSIVE** chênh nhỏ hơn độ bất định.
+**Gold / thước** ảnh người vẽ chỉ để chấm, không train · **pilot** 25 ảnh LineVue đầu tiên (đã dùng học) · **E3 / Q4** hai thước LineVue · **nháp** box máy đưa người duyệt · **B0** pipeline nháp hiện hành (§7) · **S3** B0 + RF ≥ 0,10 + U2 giữ RF · **U2** gộp GPT ∪ RF-DETR · **GPT độc quyền** box GPT không có box RF chồng · **gate** cổng theo ảnh (điểm RF cao nhất < 0,3 → bỏ hết RF ảnh đó) · **kéo sửa** box đúng chỗ nhưng sai hình · **ghép tâm** box tính đúng khi tâm nằm trong vết · **dải cáp** vùng cáp trong ảnh · **sợi** dây con của cáp; "0,5 sợi" = nửa bề rộng một sợi · **OOF** (out-of-fold) dự đoán trên ảnh không nằm trong phần train của lượt đó · **`bat_dinh`** vùng không chắc, không tính khi chấm · **`vet_chua_ve`** vết thật GT chưa vẽ · **MDE** cỡ hiệu ứng nhỏ nhất đo được.
 
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v2.0 | 2026-11-07 | Andy phiên 27 ("mỗi lần cần tư vấn ngoài hoặc đổi phiên GPT thì dùng 1 link tổng quan … cập nhật đến hiện nay kết quả thế nào"): viết lại theo hiện trạng 07/11 — mục đích giảm công người (QĐ 119) · nhãn LineVue hiện có (pilot · E3 · Q4 · L01 · 702 box) · 3 loại cáp + bề rộng sợi · pipeline v0 · kết quả đo AutoLine (E1, RF-DETR, Q4, L01, gọi tên, DINOv2) · thước IoU 0,3 (QĐ 161) · QĐ hiệu lực tới 164. Bỏ số LVL không còn dùng |
+| v2.1 | 2026-11-09 | Andy phiên 31 ("tôi cần file tổng quan dự án và cập nhật đến hiện nay … gpt phiên mới cần hiểu context"): thêm QĐ 165–209 — máy hỗ trợ / người xác minh · chỉ máy, 0 USD, không gọi GPT (QĐ 201) · REF-016 v1.4 + REF-017 v0.2 · pipeline B0 đủ bước (gate theo ảnh, top-7) · §8.2 chuỗi EXP-045 → 061 + 4 nguyên nhân · RESET (QĐ 209, EXP-062 DRAFT) · cảnh báo cùng 15 video, Q4 đã xem nhiều lần, GT thiếu |
+| v2.0 | 2026-11-07 | Andy phiên 27: viết lại theo hiện trạng 07/11 — mục đích giảm công người (QĐ 119) · nhãn LineVue hiện có · 3 loại cáp + bề rộng sợi · pipeline v0 · kết quả đo AutoLine · thước IoU 0,3 (QĐ 161) · QĐ hiệu lực tới 164 |
 | v1.1 | 2026-11-01 | QĐ 57 (§5, §6, §7, §9, §10) |
 | v1.0 | 2026-11-01 | Bản đầu (Andy #324): thay `CONS_CONTEXT_LINEVUE.md` v1.2 của LVL |
