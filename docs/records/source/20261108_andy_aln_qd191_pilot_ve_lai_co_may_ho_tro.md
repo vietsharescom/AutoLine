@@ -1,0 +1,9 @@
+# Andy 2026-11-08 — QĐ 191: ALN-197 vẽ lại pilot CÓ MÁY ĐIỀN SẴN (thay "vẽ mù" của QĐ 172) · xoá task 58 / project 19
+
+Nguồn: chat phiên AutoLine 29 (giờ Andy UTC−5, 08/11), hàng đợi phiên 29 #22–#23.
+
+Bối cảnh: Claude tạo CVAT project 19 · task 58 (23 ảnh pilot **vẽ mù**, theo chữ QĐ 172) — sau khi QĐ 188 đã chốt "máy hỗ trợ, người chỉ xác minh / quyết định" (CA-038). Andy hỏi: **"tại sao andy vẽ mù bao nhiêu lần rồi. máy không hỗ trợ thì làm sao"**. Claude trả lời: Andy đã vẽ tay từ đầu ≥ 4 lần (~85 ảnh: task 49 pilot 25 · 50 gold E3 20 · 51 E2 10 · 52 Q4 30); vẽ mù chỉ cần cho **thước chấm máy** (đã có gold E3 / Q4 vẽ mù), pilot là **nhãn train** nên không cần mù; EXP-045 cho thấy người vẽ mù sót ~30 % vết máy đã thấy. Đề xuất: thay task 58 bằng task **máy điền sẵn** (box pilot cũ + nháp máy U2 + vết EXP-045 `vet_chua_ve`, bỏ trùng); Andy giữ / sửa / xoá / thêm / đổi lớp; máy đếm thao tác; đánh giá máy vẫn trên gold E3 mù; ghi nguồn từng box. "Andy nói làm thì tôi ghi QĐ mới, xoá task 58, rồi tạo task có máy điền sẵn."
+
+Lời Andy (nguyên văn): **"làm"**
+
+**Nội dung QĐ 191:** (1) ALN-197 = vẽ lại pilot **có máy điền sẵn** (thay chữ "vẽ lại MÙ … không nháp máy" của QĐ 172 cho riêng pilot); pilot = nhãn train · (2) điền sẵn: box nhãn pilot hiện hành (`pilot_t11_khoa_20261105_qd138.json`, có lớp / mức) + nháp máy U2 theo `configs/stage1_nhap.yaml` (RF-DETR out-of-fold seed 0 + GPT v2.3 lượt 0 + lọc dải cáp + gộp 0,5 sợi) + box EXP-045 Andy gán `vet_chua_ve` trên pilot; bỏ trùng (IoU ≥ 0,5 giữ box người cũ) · (3) box máy chưa lớp → nhãn `nhap_may`, Andy đổi lớp hoặc xoá · (4) đếm thao tác người (giữ · kéo sửa · đổi lớp · xoá · thêm) = thước công người QĐ 119 · (5) đánh giá máy vẫn chấm trên **gold E3 vẽ mù** (và Q4), không chấm trên pilot có máy điền · (6) ghi nguồn từng box · (7) xoá CVAT project 19 / task 58 (chưa ai vẽ). REF-016 v1.4 + Class Card REF-017 v0.2 giữ nguyên.

@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-08 — phiên 29
+- QĐ 175–193: REF-017 v0.2 · REF-016 v1.4 · EXP-046 v0.7 · EXP-047 v0.7 (v0.8 §2c DRAFT) · EXP-048 · máy hỗ trợ / người xác minh / không giao CVAT (QĐ 188 / 191 / 192) · CA-037 / 038 / 039.
+- Mới: `experiments/ALN-EXP-046_…/g.py` (046A truy vết · 046B NMS × U2) · `experiments/ALN-EXP-047_…/ng.py` (đo v0.6 / v0.7, kiểm kê, trang, ổn định) · `experiments/ALN-EXP-048_…/` (lọc rác) · `scripts/cvat_197.py` · test `test_truy_vet` · `test_nms_u2` · `test_nguong_nhin` · `test_cvat_197` · `test_loc_rac` (1098 → 1198) · CONS-060…062. CVAT task 59 (máy điền sẵn, không bắt buộc). 0 USD.
+
 ## 2026-11-08 — phiên 28
 - QĐ 166–174: REF-016 v1.0 → v1.1 APPROVED (v1.2 DRAFT) · EXP-045 v1.0 DONE (GT AUDIT REQUIRED) · phương án B′ luật gộp · ngưỡng theo mắt người + đo mức máy · Class Card v0 = cổng vẽ lại pilot · D13 = A vùng dày đặc nhiều loại.
 - Mới: `experiments/ALN-EXP-045_…/f1.py` (cập nhật) + `make_bao_cao.py` + `BAO_CAO_THU_NGHIEM.md` + Word v1.0 · `tests/test_f1_audit.py` (17) · ALN-EXP-046 / 047 README v0.5 DRAFT · ALN-REF-017 Class Card v0 DRAFT · ALN-CONS-055…059 · CA-036.

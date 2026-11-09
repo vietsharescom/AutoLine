@@ -1,0 +1,207 @@
+{
+ "loai": "ALN-EXP-047 v0.7 bước on_dinh — cổng N5 (§2.6b, viết trước): N5a cỡ ≥ 90 % · N5b dời neo ≥ 80 % · không đo được ≤ 10 %",
+ "so_o_W0": 27,
+ "N5a_dat": false,
+ "N5b_dat": false,
+ "ket_luan_N5": "FAIL",
+ "tom": {
+  "N5a|x0.5": {
+   "hop_le": 23,
+   "khong_do_duoc": 4,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.091,
+    "ti_le_doi_le_10pt": 0.522,
+    "so_doi_qua_10pt": 11,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.224,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.387,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   }
+  },
+  "N5a|x0.75": {
+   "hop_le": 23,
+   "khong_do_duoc": 4,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.091,
+    "ti_le_doi_le_10pt": 0.522,
+    "so_doi_qua_10pt": 11,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.224,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.387,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   }
+  },
+  "N5a|x1.25": {
+   "hop_le": 23,
+   "khong_do_duoc": 4,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.091,
+    "ti_le_doi_le_10pt": 0.522,
+    "so_doi_qua_10pt": 11,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.224,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.387,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   }
+  },
+  "N5a|x1.5": {
+   "hop_le": 23,
+   "khong_do_duoc": 4,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.091,
+    "ti_le_doi_le_10pt": 0.522,
+    "so_doi_qua_10pt": 11,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.224,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.387,
+    "ti_le_doi_le_10pt": 0.304,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   }
+  },
+  "N5b|phai": {
+   "hop_le": 24,
+   "khong_do_duoc": 3,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.22,
+    "ti_le_doi_le_10pt": 0.292,
+    "so_doi_qua_10pt": 17,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.668,
+    "ti_le_doi_le_10pt": 0.167,
+    "so_doi_qua_10pt": 20,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.895,
+    "ti_le_doi_le_10pt": 0.125,
+    "so_doi_qua_10pt": 21,
+    "dat": false
+   }
+  },
+  "N5b|trai": {
+   "hop_le": 24,
+   "khong_do_duoc": 3,
+   "kdd_dat": false,
+   "tuong_phan": {
+    "trung_vi_doi": 0.337,
+    "ti_le_doi_le_10pt": 0.292,
+    "so_doi_qua_10pt": 17,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.695,
+    "ti_le_doi_le_10pt": 0.208,
+    "so_doi_qua_10pt": 19,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.675,
+    "ti_le_doi_le_10pt": 0.125,
+    "so_doi_qua_10pt": 21,
+    "dat": false
+   }
+  },
+  "N5b|xuong": {
+   "hop_le": 25,
+   "khong_do_duoc": 2,
+   "kdd_dat": true,
+   "tuong_phan": {
+    "trung_vi_doi": 0.059,
+    "ti_le_doi_le_10pt": 0.6,
+    "so_doi_qua_10pt": 10,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.268,
+    "ti_le_doi_le_10pt": 0.4,
+    "so_doi_qua_10pt": 15,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.362,
+    "ti_le_doi_le_10pt": 0.24,
+    "so_doi_qua_10pt": 19,
+    "dat": false
+   }
+  },
+  "N5b|len": {
+   "hop_le": 27,
+   "khong_do_duoc": 0,
+   "kdd_dat": true,
+   "tuong_phan": {
+    "trung_vi_doi": 0.186,
+    "ti_le_doi_le_10pt": 0.407,
+    "so_doi_qua_10pt": 16,
+    "dat": false
+   },
+   "dai_soi": {
+    "trung_vi_doi": 0.545,
+    "ti_le_doi_le_10pt": 0.333,
+    "so_doi_qua_10pt": 18,
+    "dat": false
+   },
+   "dien_tich_soi2": {
+    "trung_vi_doi": 0.497,
+    "ti_le_doi_le_10pt": 0.259,
+    "so_doi_qua_10pt": 20,
+    "dat": false
+   }
+  }
+ },
+ "tuong_quan_canh_box": {
+  "dai_soi": {
+   "spearman_rho": 0.077,
+   "p": 0.7037,
+   "n": 27,
+   "ghi_chu": "chỉ báo, không làm cổng (§2.6b)"
+  },
+  "dien_tich_soi2": {
+   "spearman_rho": 0.004,
+   "p": 0.9855,
+   "n": 27,
+   "ghi_chu": "chỉ báo, không làm cổng (§2.6b)"
+  }
+ }
+}

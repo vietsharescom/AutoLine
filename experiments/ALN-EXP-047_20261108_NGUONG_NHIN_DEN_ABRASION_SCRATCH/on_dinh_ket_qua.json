@@ -1,0 +1,106 @@
+{
+ "loai": "ALN-EXP-047 bước on_dinh (QĐ 186) — box co / giãn quanh tâm đốm; so số đo với W0 (box gốc); chẩn đoán, không chọn gì",
+ "he_so": [
+  0.5,
+  0.75,
+  1.25,
+  1.5
+ ],
+ "tom": {
+  "tuong_phan|x0.5": {
+   "n": 27,
+   "trung_vi_doi": 0.048,
+   "so_doi_qua_10pt": 12,
+   "ti_le_doi_qua_10pt": 0.444
+  },
+  "dai_soi|x0.5": {
+   "n": 27,
+   "trung_vi_doi": 0.35,
+   "so_doi_qua_10pt": 23,
+   "ti_le_doi_qua_10pt": 0.852
+  },
+  "dien_tich_soi2|x0.5": {
+   "n": 27,
+   "trung_vi_doi": 0.431,
+   "so_doi_qua_10pt": 23,
+   "ti_le_doi_qua_10pt": 0.852
+  },
+  "khong_do_duoc|x0.5": {
+   "khong_dot": 3
+  },
+  "tuong_phan|x0.75": {
+   "n": 27,
+   "trung_vi_doi": 0.106,
+   "so_doi_qua_10pt": 14,
+   "ti_le_doi_qua_10pt": 0.519
+  },
+  "dai_soi|x0.75": {
+   "n": 27,
+   "trung_vi_doi": 0.158,
+   "so_doi_qua_10pt": 16,
+   "ti_le_doi_qua_10pt": 0.593
+  },
+  "dien_tich_soi2|x0.75": {
+   "n": 27,
+   "trung_vi_doi": 0.193,
+   "so_doi_qua_10pt": 18,
+   "ti_le_doi_qua_10pt": 0.667
+  },
+  "khong_do_duoc|x0.75": {
+   "khong_dot": 3
+  },
+  "tuong_phan|x1.25": {
+   "n": 29,
+   "trung_vi_doi": 0.119,
+   "so_doi_qua_10pt": 16,
+   "ti_le_doi_qua_10pt": 0.552
+  },
+  "dai_soi|x1.25": {
+   "n": 29,
+   "trung_vi_doi": 0.251,
+   "so_doi_qua_10pt": 23,
+   "ti_le_doi_qua_10pt": 0.793
+  },
+  "dien_tich_soi2|x1.25": {
+   "n": 29,
+   "trung_vi_doi": 0.39,
+   "so_doi_qua_10pt": 24,
+   "ti_le_doi_qua_10pt": 0.828
+  },
+  "khong_do_duoc|x1.25": {
+   "khong_dot": 1
+  },
+  "tuong_phan|x1.5": {
+   "n": 30,
+   "trung_vi_doi": 0.147,
+   "so_doi_qua_10pt": 21,
+   "ti_le_doi_qua_10pt": 0.7
+  },
+  "dai_soi|x1.5": {
+   "n": 30,
+   "trung_vi_doi": 0.524,
+   "so_doi_qua_10pt": 25,
+   "ti_le_doi_qua_10pt": 0.833
+  },
+  "dien_tich_soi2|x1.5": {
+   "n": 30,
+   "trung_vi_doi": 0.872,
+   "so_doi_qua_10pt": 26,
+   "ti_le_doi_qua_10pt": 0.867
+  },
+  "khong_do_duoc|x1.5": {}
+ },
+ "tuong_quan_voi_canh_box": {
+  "dai_soi": {
+   "spearman_rho": 0.598,
+   "p": 0.0005,
+   "n": 30
+  },
+  "dien_tich_soi2": {
+   "spearman_rho": 0.549,
+   "p": 0.0017,
+   "n": 30
+  }
+ },
+ "so_o": 30
+}

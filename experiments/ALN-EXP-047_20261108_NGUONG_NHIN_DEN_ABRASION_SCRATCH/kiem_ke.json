@@ -1,0 +1,165 @@
+{
+ "loai": "ALN-EXP-047 v0.6 bước kiem_ke (QĐ 182) — nhãn EXP-045 lượt 1 (CSV sửa theo ghi chú) + RPT-030; không chạy model",
+ "csv_sha256": "bd41385ef60319e5363d9219d42fa4c29cab758ce17bb3765bc7b030314c4ec4",
+ "o_sha256": "a5f96d1045e2dedc23a7fcbeb31e82140a16dac161c92ba02306481dd768c0da",
+ "o_da_gan": 147,
+ "dev": 75,
+ "ngoai_dev": {
+  "bo_q4_chi_kiem": 72
+ },
+ "bang": {
+  "a|dev": {
+   "loi": 6,
+   "khong_loi": 9,
+   "bat_dinh": 1,
+   "o": 16,
+   "video": 9,
+   "video_co_loi": 4,
+   "video_co_khong_loi": 8,
+   "theo_the": {
+    "vet_doc_bien": 4,
+    "mold": 8,
+    "den_chua_dinh_nghia": 2,
+    "N01": 9
+   },
+   "nguon_am_cu_nho_duoi_nguong": 1
+  },
+  "a|q4": {
+   "loi": 2,
+   "khong_loi": 14,
+   "bat_dinh": 1,
+   "o": 17,
+   "video": 9,
+   "video_co_loi": 2,
+   "video_co_khong_loi": 8,
+   "theo_the": {
+    "den_chua_dinh_nghia": 2,
+    "mold": 4,
+    "khe_bui": 3,
+    "vet_doc_bien": 2,
+    "N01": 11
+   },
+   "nguon_am_cu_nho_duoi_nguong": 2
+  },
+  "b|dev": {
+   "loi": 2,
+   "khong_loi": 5,
+   "bat_dinh": 0,
+   "o": 7,
+   "video": 6,
+   "video_co_loi": 2,
+   "video_co_khong_loi": 4,
+   "theo_the": {
+    "abrasion_nhe": 6,
+    "phan_sang": 1
+   },
+   "nguon_am_cu_nho_duoi_nguong": 4
+  },
+  "b|q4": {
+   "loi": 2,
+   "khong_loi": 2,
+   "bat_dinh": 0,
+   "o": 4,
+   "video": 4,
+   "video_co_loi": 2,
+   "video_co_khong_loi": 2,
+   "theo_the": {
+    "abrasion_nhe": 3,
+    "abrasion": 1
+   },
+   "nguon_am_cu_nho_duoi_nguong": 2
+  },
+  "c|dev": {
+   "loi": 0,
+   "khong_loi": 9,
+   "bat_dinh": 2,
+   "o": 11,
+   "video": 9,
+   "video_co_loi": 0,
+   "video_co_khong_loi": 7,
+   "theo_the": {
+    "nho_duoi_nguong": 11,
+    "N01": 1
+   },
+   "nguon_am_cu_nho_duoi_nguong": 9
+  },
+  "c|q4": {
+   "loi": 0,
+   "khong_loi": 5,
+   "bat_dinh": 0,
+   "o": 5,
+   "video": 5,
+   "video_co_loi": 0,
+   "video_co_khong_loi": 5,
+   "theo_the": {
+    "nho_duoi_nguong": 5
+   },
+   "nguon_am_cu_nho_duoi_nguong": 5
+  }
+ },
+ "kha_thi_N1": {
+  "a": {
+   "du_20_20": false,
+   "du_5_video": false,
+   "thieu_loi": 14,
+   "thieu_khong_loi": 11
+  },
+  "b": {
+   "du_20_20": false,
+   "du_5_video": false,
+   "thieu_loi": 18,
+   "thieu_khong_loi": 15
+  },
+  "c": {
+   "du_20_20": false,
+   "du_5_video": false,
+   "thieu_loi": 20,
+   "thieu_khong_loi": 11
+  }
+ },
+ "rpt030_linevue": {
+  "long scratch": {
+   "dev": 252,
+   "vai_nghiem_thu_09": 5,
+   "q4": 3,
+   "gold": 5
+  },
+  "gouge-nick": {
+   "dev": 51,
+   "vai_nghiem_thu_09": 19,
+   "gold": 8
+  },
+  "deposit": {
+   "dev": 25,
+   "q4": 1
+  },
+  "không lỗi": {
+   "dev": 5
+  },
+  "abrasion (mòn bề mặt)": {
+   "dev": 24,
+   "gold": 5
+  },
+  "welded strand": {
+   "dev": 30
+  },
+  "khác (corrosion / bóc lớp)": {
+   "dev": 5
+  }
+ },
+ "rpt030_video_dev": {
+  "long scratch": 10,
+  "gouge-nick": 6,
+  "deposit": 7,
+  "không lỗi": 3,
+  "abrasion (mòn bề mặt)": 6,
+  "welded strand": 11,
+  "khác (corrosion / bóc lớp)": 1
+ },
+ "provenance_do_may": {
+  "pilot": "RF-DETR Hydro 1 out-of-fold 5 fold (EXP-022 / 026 preds, seed 0 / 1) — ảnh chấm không nằm trong train của fold",
+  "q4": "RF-DETR p23_hydro1 s0–s2 (EXP-027) train cả 23 ảnh pilot — Q4 không trong train",
+  "l01": "RF-DETR p23_hydro1_s0 (stage1_nhap.yaml) train 23 ảnh pilot — L01 khác ảnh pilot; video chung với pilot: ['inspection_15', 'old_old_video_1', 'old_old_video_2', 'old_old_video_4'] → không gọi là độc lập theo video",
+  "l01_trong_do_may": false
+ }
+}

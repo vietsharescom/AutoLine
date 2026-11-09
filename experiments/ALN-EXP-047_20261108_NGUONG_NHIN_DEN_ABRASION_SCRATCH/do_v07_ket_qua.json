@@ -1,0 +1,50 @@
+{
+ "loai": "ALN-EXP-047 v0.7 bước do — phép đo độc lập box (§2.4b); mô tả, CHƯA chọn ngưỡng",
+ "tham_so_chon_tay": {
+  "K_MAD": 3.0,
+  "TIM_SOI": 2.0,
+  "MO_RONG_SOI": 6.0,
+  "CUA_SOI": 1.0,
+  "VANH_SOI": 0.5,
+  "NEO_XA_SOI": 0.5,
+  "CHAM_BIEN": 0.5,
+  "NEN_MIN": 50,
+  "DOM_KHAC_MIN": 10
+ },
+ "so_dong": 60,
+ "do_jsonl_sha256": "0ddc578bb6df5ae3778c5b7a8ebc58ef75b1a8d143e0cfbb565a62a14092c046",
+ "trang_thai": {
+  "a|dev": {
+   "do_duoc": 14,
+   "khong_dot": 2
+  },
+  "a|q4": {
+   "do_duoc": 15,
+   "khong_dot": 2
+  },
+  "b|dev": {
+   "do_duoc": 4,
+   "khong_dot": 3
+  },
+  "b|q4": {
+   "do_duoc": 3,
+   "khong_dot": 1
+  },
+  "c|dev": {
+   "do_duoc": 9,
+   "khong_dot": 2
+  },
+  "c|q4": {
+   "do_duoc": 4,
+   "khong_dot": 1
+  }
+ },
+ "co": {
+  "cham_gioi_han": 7,
+  "dot_lon_nhat_khac": 38,
+  "neo_xa": 20,
+  "cham_bien": 4
+ },
+ "so_do_duoc": 49,
+ "so_do_duoc_dev": 27
+}

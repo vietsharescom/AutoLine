@@ -1,0 +1,94 @@
+{
+ "loai": "ALN-EXP-047 bước trang (QĐ 185) — khung ứng viên phân tầng, chọn không nhìn nhãn, trang gán mù 3 trạng thái",
+ "tham_so_chon_tay": {
+  "QUOTA": {
+   "a|rpt030_deposit": 12,
+   "a|dot_toi": 13,
+   "b|rpt030_abrasion": 16,
+   "b|dot_sang": 17
+  },
+  "TRAN_VIDEO": 0.3,
+  "DOT_MOI_ANH": 3,
+  "VUNG_QUANH_SOI": 3.0
+ },
+ "dem": {
+  "a|rpt030_deposit": {
+   "ung_vien": 23,
+   "chon": 12,
+   "quota": 12
+  },
+  "a|dot_toi": {
+   "ung_vien": 91,
+   "chon": 13,
+   "quota": 13
+  },
+  "b|rpt030_abrasion": {
+   "ung_vien": 23,
+   "chon": 16,
+   "quota": 16
+  },
+  "b|dot_sang": {
+   "ung_vien": 153,
+   "chon": 17,
+   "quota": 17
+  }
+ },
+ "tong_chon": 58,
+ "video_theo_nhom": {
+  "a": {
+   "old_old_video_4": 1,
+   "inspection_20": 3,
+   "inspection_22": 3,
+   "old_old_video_1": 1,
+   "inspection_47": 1,
+   "inspection_15": 1,
+   "inspection_40": 3,
+   "inspection_05": 3,
+   "inspection_04": 1,
+   "old_old_video_2": 1,
+   "inspection_19": 3,
+   "old_old_video_3": 1,
+   "inspection_29": 3
+  },
+  "b": {
+   "inspection_47": 5,
+   "old_old_video_2": 2,
+   "inspection_22": 2,
+   "inspection_20": 2,
+   "old_old_video_3": 3,
+   "inspection_04": 5,
+   "old_old_video_1": 1,
+   "inspection_19": 5,
+   "inspection_40": 1,
+   "inspection_29": 1,
+   "old_old_video_4": 1,
+   "inspection_15": 1,
+   "inspection_05": 4
+  }
+ },
+ "bo_ra_cach_ly_khong_ro_video": [
+  "A2-009",
+  "A2-012",
+  "A2-013",
+  "A2-029",
+  "A2-040",
+  "A2-042",
+  "A2-049",
+  "A2-050",
+  "A2-053",
+  "A2-054",
+  "A2-055",
+  "A2-056",
+  "A2-057",
+  "A2-059",
+  "A2-060",
+  "A2-062",
+  "A2-063",
+  "A2-064",
+  "A2-065",
+  "A2-066",
+  "A3-061"
+ ],
+ "trang": "runs\\ALN-EXP-047\\trang\\trang_t.html",
+ "csv_ten": "exp047_trang_v1"
+}

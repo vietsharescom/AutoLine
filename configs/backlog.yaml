@@ -1800,10 +1800,11 @@ items:
   loai: Task
   cha: ALN-053
   ten: 'Lọc "cảnh báo" (không phải defect) — box máy trên bẩn / bụi bám dọc sợi · mold chấm đen · bụi đen dọc biên: không xoá, gắn cờ CẢNH BÁO (màu riêng, không tính defect, người lướt qua). Đề xuất: DINOv2 + kNN trên crop box (dùng hạ tầng EXP-043) học từ nhãn Andy EXP-045 (N01 / mold — chỉ A / B, không Q4 / E3) → đo P / R / công người trước – sau'
-  uu_tien: 2
-  trang_thai: Blocked
-  blocked_by:
-  - ALN-215
+  uu_tien: 1
+  trang_thai: In Progress
+  kiem:
+  - exp:EXP-048
+  ghi_chu_209: 'QĐ 192 / 193 (08/11): bỏ chặn ALN-215; EXP-048 vòng 1 DONE (lọc theo hình học + điểm): so B3 không gộp −0,53 thao tác / ảnh, mất ~1 % vết; chưa thắng B0 (5,28 vs 4,19). Tiếp: đặc trưng nội dung ảnh (DINOv2).'
   nguoi: Claude README EXP (Andy duyệt, QĐ 109) · 0 USD
   dod: 'EXP-045 tổng hợp (đếm N01 / mold) → README EXP DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái → QĐ'
   tai_lieu: 'experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md §4.1'
@@ -1825,11 +1826,12 @@ items:
   cha: ALN-053
   ten: 'Luật gộp xiên + kiểm gộp U2 — gop_vet_dai đòi chồng ngang ≥ 50 % nên vết xiên theo sợi không gộp (gop_xien 3 ô FN) · F060: box RF-DETR rank 1 (điểm 0,537, IoU 0,79 với thước) bị gộp U2 làm rơi (nghi ưu tiên GPT + IoMin) → chạy lại gop_u2 từng bước trên Q10'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: In Progress
   kiem:
   - exp:EXP-046
   nguoi: Claude README EXP (Andy duyệt, QĐ 109) · 0 USD
-  dod: 'README EXP DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái'
+  ghi_chu_046: 'QĐ 182: 046A DONE (run 020548z-5feac6) — NMS IoMin mất vết nhiều nhất, U2 thứ hai. QĐ 183: 046B = ma trận NMS × U2 (B0–B4, B3 "chứa ≠ trùng" chính), README v0.7 §2B DRAFT chờ Andy duyệt; 046B / C chạy SAU ALN-199 + ALN-197.'
+  dod: 'README v0.6 APPROVED (QĐ 178, gồm 046A / B / C) → 046A: test_truy_vet.py đỏ → code g.py --buoc truy_vet → chạy → báo cáo + sổ cái → (cổng §1) 046B: test_u2r.py → chạy → báo cáo → 046C: test_gop_xien.py + bộ cặp → chạy → báo cáo'
   tai_lieu: 'experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md §4.1 (F060) · §4.2'
   ghi_chu: 'Phiên 28 (08/11) — đưa vào kế hoạch thử kế tiếp theo lệnh Andy. Chưa kiểm từng bước (F060 mới là giả thuyết). 08/11: README ALN-EXP-046 v0.1 DRAFT (4 biến thể U2 / U2r / U2x / U2rx · chẩn đoán → chọn trên pilot → Q4 1 lượt) → chờ Andy duyệt (QĐ 109). Đọc code: GPT điểm 2,0 luôn trước → box RF lớn chứa mảnh GPT bị bỏ (V1). Tư vấn CONS-056 → CONS-057 v1.0 (4 nguồn) → QĐ 172 B′: README v0.3 DRAFT = 046A truy vết (L_s theo bước, không ngưỡng mới) chạy được; 046B U2r / 046C gộp xiên chỉ sau thước mới (ALN-197) → GPT vòng 2 duyệt có điều kiện 046A → README v0.4 DRAFT (ghép 1–1, F060 ca đã biết, luật đối chiếu audit) → chờ Andy duyệt README v0.4; tranh luận 046B / C ở phiếu CONS-058.'
 - key: ALN-213
@@ -1861,9 +1863,9 @@ items:
   blocked_by:
   - ALN-215
   nguoi: Claude README EXP (Andy duyệt, QĐ 109) · 0 USD
-  dod: 'EXP-045 tổng hợp (đếm vung_day_dac → K, X) → README EXP DRAFT → Andy APPROVE → chạy lại Q10 / E3 đo P / R trước – sau → báo cáo + sổ cái → QĐ (REF-016 v1.1 + Class Card ALN-195)'
+  dod: 'QĐ 176 / REF-016 v1.3: bộ ví dụ vùng dày đặc 7 tình huống (gồm bụi dày đặc không lỗi + vùng máy bỏ sót; ca đánh dấu khi vẽ lại pilot ALN-197) → README EXP DRAFT → Andy APPROVE → so ≥ 4 luật (chỉ instance · + region cùng loại · + region nhiều loại V8b · biến K / khe / X %) + độ nhạy IoMin → chọn CHỈ trên validation theo video (E3 / Q4 chỉ nghiệm thu, REF-016 §3.5) · tiêu chí: giảm thao tác người / ảnh, không giảm recall instance đã xác nhận (Q3-A) · đo tối thiểu (CONS-061 #12): thao tác / ảnh · recall defect đã xác nhận · region box / ảnh · instance bị mất / gom sai · gộp nhầm 2 defect khác nhau → báo cáo + sổ cái → QĐ'
   tai_lieu: 'experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md §4.1 (F142)'
-  ghi_chu: 'Phiên 28 (08/11) Andy F142: "nếu tính chỉ số precision thì rất thấp cho hình này. Claude có giải pháp gì? khi có ngưỡng thì có thể vẽ rõ ràng hơn và máy sẽ làm chuẩn" — "ok lưu vào". Đề xuất Claude 4 lớp (định nghĩa · chấm vùng · hậu xử lý · ngưỡng ALN-209). Chưa QĐ.'
+  ghi_chu: 'Phiên 29 (08/11): DoD cũ ghi "chạy lại Q10 / E3 đo P / R trước – sau" — dùng E3 để chọn K / X trái REF-016 §3.5 (CONS-060 M6) → sửa theo QĐ 176. EXP-045 chỉ có vung_day_dac 7 ô + mix_chong 4 ô (V0) — chưa đủ chọn K theo lớp (M7). Phiên 28 (08/11) Andy F142: "nếu tính chỉ số precision thì rất thấp cho hình này. Claude có giải pháp gì? khi có ngưỡng thì có thể vẽ rõ ràng hơn và máy sẽ làm chuẩn" — "ok lưu vào". Đề xuất Claude 4 lớp (định nghĩa · chấm vùng · hậu xử lý · ngưỡng ALN-209). Chưa QĐ.'
 - key: ALN-201
   loai: Task
   cha: ALN-008
@@ -1897,19 +1899,19 @@ items:
   nguoi: Claude viết DRAFT · Andy duyệt → QĐ (thay REF-015, cập nhật bộ FINAL + ISO cùng lượt)
   dod: 'REF DRAFT → Andy chốt mẫu ~60 box gouge / scratch (EXP-042 Excel) → fit luật → REF v1.0 → QĐ'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
-  ghi_chu: 'QĐ 174 (08/11): Class Card v0 = cổng vẽ lại pilot — bản DRAFT docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md chờ Andy duyệt. QĐ 160. Thêm từ EXP-045 (08/11, QĐ 170): ngưỡng nhìn được 6 cặp (mốc / đen dơ · scratch nhỏ · crush nhỏ · abrasion nhẹ · bề mặt xù xì · khe bụi) — số đặt từ ô Andy gán (nho_duoi_nguong 16 · mold 12 · abrasion_nhe 9) · ranh giới abrasion ↔ scratch ↔ crushed (F147) · welded dọc LineVue ↔ deposit (F079) · kim loại nổi dọc biên (chua_co_lop) · discoloration = tình trạng bề mặt, không lỗi (F136) · nhóm cáp oxy hoá chấm riêng · ảnh mẫu figs EXP-045 §4.1. Khung ngưỡng đã đặt ở REF-016 v1.1 §3.2b.'
+  ghi_chu: 'QĐ 175 (08/11, phiên 29): phần v0 XONG — ALN-REF-017 v0.2 APPROVED (Class Card LineVue v0, sửa theo GPT cross-check) → ALN-197 mở; phần v1 (REF chuẩn lớp đầy đủ, số ngưỡng từ EXP-047) còn lại. QĐ 174 (08/11): Class Card v0 = cổng vẽ lại pilot. QĐ 160. Thêm từ EXP-045 (08/11, QĐ 170): ngưỡng nhìn được 6 cặp (mốc / đen dơ · scratch nhỏ · crush nhỏ · abrasion nhẹ · bề mặt xù xì · khe bụi) — số đặt từ ô Andy gán (nho_duoi_nguong 16 · mold 12 · abrasion_nhe 9) · ranh giới abrasion ↔ scratch ↔ crushed (F147) · welded dọc LineVue ↔ deposit (F079) · kim loại nổi dọc biên (chua_co_lop) · discoloration = tình trạng bề mặt, không lỗi (F136) · nhóm cáp oxy hoá chấm riêng · ảnh mẫu figs EXP-045 §4.1. Khung ngưỡng đã đặt ở REF-016 v1.1 §3.2b.'
 - key: ALN-215
   loai: Task
   cha: ALN-053
   ten: 'Ngưỡng nhìn v0 cho 3 loại dễ lẫn — chấm đen / mốc · abrasion nhẹ (sáng mòn) · scratch nhỏ: số đo dài theo sợi + tương phản so nền, chọn trên dev theo video → Class Card v0 trước khi vẽ lại pilot (ALN-197)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: In Progress
   kiem:
   - exp:EXP-047
   nguoi: Claude README + test + code (0 USD) · Andy duyệt README (QĐ 109) + gán bổ sung ~20–30 phút
   dod: 'README DRAFT → Andy APPROVE → kiểm kê → đo → trang gán bổ sung → chọn X, Y (BA giữ-lại-1-video) → Class Card v0 → đề xuất REF-016 v1.2 §3.2b (QĐ)'
   tai_lieu: 'experiments/ALN-EXP-047_20261108_NGUONG_NHIN_DEN_ABRASION_SCRATCH/README.md'
-  ghi_chu: 'Phiên 28 (08/11): Andy "vì sao không chọn ngưỡng cho vết đen, abrasion, scratch" → Claude nhận sai thứ tự (REF-016 v1.1 ghi "số đặt sau, không chặn vẽ") → Andy "viết ngay vào". Kiểm kê nhãn EXP-045 (V0): đen 8 dương / 23 âm · sáng 4 / 7 · scratch nhỏ 0 / 14 → cần gán bổ sung. ALN-197 chờ việc này.'
+  ghi_chu: 'QĐ 181 (08/11, phiên 29): README v0.6 DRAFT = Visual Defect Ontology (dấu hiệu ↔ nghĩa nhãn · cửa sổ đo theo sợi · scratch nhỏ INCONCLUSIVE tới ALN-197 · bat_dinh chỉ người · nested + chọn mẫu không nhãn · nhánh D đủ bước) — chưa code tới khi cross-check v0.6, rồi Andy duyệt (QĐ 109). Phiên 28 (08/11): Andy "vì sao không chọn ngưỡng cho vết đen, abrasion, scratch" → Claude nhận sai thứ tự (REF-016 v1.1 ghi "số đặt sau, không chặn vẽ") → Andy "viết ngay vào". Kiểm kê nhãn EXP-045 (V0): đen 8 dương / 23 âm · sáng 4 / 7 · scratch nhỏ 0 / 14 → cần gán bổ sung. ALN-197 chờ việc này.'
 - key: ALN-196
   loai: Task
   cha: ALN-053
@@ -1927,13 +1929,12 @@ items:
   cha: ALN-053
   ten: 'B2d (RPT-029) — vẽ lại MÙ theo REF-016 v1.1 (không nháp máy) — QĐ 172: PILOT trước (tập chọn + nhãn train), rồi Q4 (Q4_ref016_v11), E3 sau · _09 chấm điểm lại'
   uu_tien: 1
-  trang_thai: Blocked
-  blocked_by:
-  - ALN-195
+  trang_thai: In Progress
   nguoi: Andy
   dod: 'task CVAT riêng không nháp → khoá → đăng ký vai trò gold / thuoc_quyet_dinh'
+  ghi_chu_197: 'Phiên 29 (08/11): QĐ 191 (CA-038) — bỏ vẽ mù; task 58 đã xoá. CVAT project 20 · task 59 · job 59: 23 ảnh máy điền sẵn (76 nhãn pilot cũ + 94 nháp U2 + 3 EXP-045 vet_chua_ve + 8 bất định; REF016_v1.4 · REF017_v0.2; 7 lớp + abrasion + nhap_may + bat_dinh + ca_anh). Andy giữ / sửa / xoá / thêm / đổi lớp → kiem (đếm thao tác) → khoá + đăng ký data_sources.'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
-  ghi_chu: 'QĐ 160. QĐ 165: = M1a — sửa / vẽ lại thước theo protocol v1 + kết quả F1 (ALN-203); không chờ chuẩn lớp (detector 1 lớp). QĐ 170: ALN-197 trước F2. QĐ 172 (CONS-057 B′): pilot trước — pilot thiếu vết 30 % (EXP-045 T3) và là nhãn train RF-DETR; không ghi đè nhãn cũ, ghi quy_uoc_ve REF016_v1.1; bước kế: Claude chuẩn bị task CVAT pilot (cvat_e3.py thêm tập) → Andy vẽ.'
+  ghi_chu: 'QĐ 180 (08/11): REF-016 v1.4 APPROVED → vẽ theo v1.4 (`quy_uoc_ve: REF016_v1.4`). QĐ 177 (08/11): REF-016 v1.3 APPROVED → vẽ lại theo v1.3 + Class Card REF-017 v0.2 (tên việc ghi v1.1 là lịch sử). QĐ 176 (08/11): khi vẽ lại pilot đánh dấu ca vùng hỗn hợp + vết lớn trong vùng cùng lớp (REF-016 v1.3 §3.7b) — dữ liệu cho ALN-210. QĐ 175: cổng Class Card mở. QĐ 160. QĐ 165: = M1a — sửa / vẽ lại thước theo protocol v1 + kết quả F1 (ALN-203); không chờ chuẩn lớp (detector 1 lớp). QĐ 170: ALN-197 trước F2. QĐ 172 (CONS-057 B′): pilot trước — pilot thiếu vết 30 % (EXP-045 T3) và là nhãn train RF-DETR; không ghi đè nhãn cũ, ghi quy_uoc_ve REF016_v1.1; bước kế: Claude chuẩn bị task CVAT pilot (cvat_e3.py thêm tập) → Andy vẽ.'
 - key: ALN-198
   loai: Task
   cha: ALN-053

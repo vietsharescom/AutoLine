@@ -1,0 +1,202 @@
+{
+ "loai": "ALN-EXP-047 bước do — số đo T1 (README §2.4) trên ô EXP-045 thuộc nhóm a / b / c; mô tả, CHƯA chọn ngưỡng",
+ "tham_so_chon_tay": {
+  "K_MAD": 3.0,
+  "CUA_SOI": 1.0,
+  "VANH_SOI": 0.5,
+  "NEN_MIN": 50,
+  "DOM_KHAC_MIN": 10
+ },
+ "do_jsonl_sha256": "92c2687dcd266d1e35ba19c19b28ef782e4097cea86362f72dbaa8965e29d192",
+ "so_dong": 60,
+ "trang_thai": {
+  "a|dev": {
+   "do_duoc": 15,
+   "khong_dot": 1
+  },
+  "a|q4": {
+   "do_duoc": 13,
+   "khong_dot": 4
+  },
+  "b|dev": {
+   "do_duoc": 5,
+   "khong_dot": 2
+  },
+  "b|q4": {
+   "do_duoc": 3,
+   "khong_dot": 1
+  },
+  "c|dev": {
+   "do_duoc": 10,
+   "khong_dot": 1
+  },
+  "c|q4": {
+   "do_duoc": 4,
+   "khong_dot": 1
+  }
+ },
+ "anh_khong_goc": [],
+ "mo_ta_dev_p25_50_75": {
+  "a|co_vet": {
+   "n": 6,
+   "tuong_phan": [
+    -7.603,
+    -6.043,
+    -5.0
+   ],
+   "dai_soi": [
+    1.063,
+    2.311,
+    4.332
+   ],
+   "dien_tich_soi2": [
+    0.037,
+    0.085,
+    0.26
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "a|khong_vet": {
+   "n": 8,
+   "tuong_phan": [
+    -43.792,
+    -10.857,
+    -4.779
+   ],
+   "dai_soi": [
+    0.518,
+    0.699,
+    0.898
+   ],
+   "dien_tich_soi2": [
+    0.024,
+    0.041,
+    0.06
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "a|bat_dinh": {
+   "n": 1,
+   "tuong_phan": [
+    -24.0,
+    -24.0,
+    -24.0
+   ],
+   "dai_soi": [
+    7.816,
+    7.816,
+    7.816
+   ],
+   "dien_tich_soi2": [
+    1.269,
+    1.269,
+    1.269
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "b|co_vet": {
+   "n": 2,
+   "tuong_phan": [
+    4.077,
+    5.995,
+    7.914
+   ],
+   "dai_soi": [
+    1.776,
+    2.406,
+    3.036
+   ],
+   "dien_tich_soi2": [
+    0.18,
+    0.305,
+    0.431
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "b|khong_vet": {
+   "n": 3,
+   "tuong_phan": [
+    4.875,
+    5.5,
+    5.812
+   ],
+   "dai_soi": [
+    0.185,
+    0.215,
+    0.385
+   ],
+   "dien_tich_soi2": [
+    0.009,
+    0.01,
+    0.015
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "c|khong_vet": {
+   "n": 8,
+   "tuong_phan": [
+    -19.286,
+    -5.358,
+    -1.856
+   ],
+   "dai_soi": [
+    0.148,
+    0.475,
+    0.883
+   ],
+   "dien_tich_soi2": [
+    0.008,
+    0.018,
+    0.038
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "c|bat_dinh": {
+   "n": 2,
+   "tuong_phan": [
+    -37.652,
+    -26.303,
+    -14.955
+   ],
+   "dai_soi": [
+    0.557,
+    0.775,
+    0.992
+   ],
+   "dien_tich_soi2": [
+    0.022,
+    0.03,
+    0.038
+   ],
+   "do_lien_tuc": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

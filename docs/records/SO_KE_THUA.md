@@ -99,3 +99,4 @@ fdetr-small-hydro\`, sha256 `df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f
 - Phiên 20 (2026-11-03 → 04): 2 tệp model chép từ LVL (`models/dinov2_small` config + safetensors, QĐ 124) + 5 hình EN chép chỉ đọc từ LVL-RPT-030 vào ALN-RPT-019/figs (QĐ 128).
 - Phiên 19 (2026-11-03 → 04): 0 tệp chép từ LVL (chỉ đọc cache DINOv2 / CLIP để kiểm có sẵn; chưa chép — chờ Andy duyệt EXP-029 / 032).
 - Phiên 28 (2026-11-07 → 08): 0 tệp chép từ LVL.
+- Phiên 29 (2026-11-08): 0 tệp chép từ LVL.
