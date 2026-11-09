@@ -1,0 +1,417 @@
+{
+ "cau_hinh_sha": "3527400dd4a210b25550fa291f072e4d82edb5571471c605c235035df9a94c38",
+ "pilot": {
+  "so_vet_chi_gpt_tong_seed": 15,
+  "so_seed": 2,
+  "theo_lop": {
+   "long scratch": 5,
+   "deposit": 2,
+   "crushed": 8
+  },
+  "theo_muc_rf": {
+   "yeu": 11,
+   "khong_thay": 3,
+   "trung_binh": 1
+  },
+  "theo_loai_anh": {
+   "anomaly": 10,
+   "good": 5
+  },
+  "theo_video": {
+   "inspection_15": 3,
+   "inspection_29": 1,
+   "inspection_19": 4,
+   "inspection_22": 1,
+   "old_old_video_1": 3,
+   "inspection_20": 1,
+   "inspection_40": 1,
+   "inspection_05": 1
+  },
+  "ngan_soi_trung_vi": 0.65,
+  "ngan_px_trung_vi": 43.7,
+  "vet": [
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P01",
+    "video": "inspection_15",
+    "loai_anh": "anomaly",
+    "lop": "long scratch",
+    "box": [
+     1184.9,
+     342.1,
+     41.5,
+     529.5
+    ],
+    "ngan_soi": 0.65,
+    "dai_soi": 8.3,
+    "ngan_px": 41.5,
+    "rf_diem_max_tam": 0.07,
+    "rf_iou_max": 0.571,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P03",
+    "video": "inspection_29",
+    "loai_anh": "anomaly",
+    "lop": "deposit",
+    "box": [
+     917.0,
+     216.9,
+     37.4,
+     38.1
+    ],
+    "ngan_soi": 0.55,
+    "dai_soi": 0.56,
+    "ngan_px": 37.4,
+    "rf_diem_max_tam": 0.064,
+    "rf_iou_max": 0.672,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P04",
+    "video": "inspection_19",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     1009.4,
+     916.1,
+     78.5,
+     116.5
+    ],
+    "ngan_soi": 1.19,
+    "dai_soi": 1.77,
+    "ngan_px": 78.5,
+    "rf_diem_max_tam": null,
+    "rf_iou_max": 0.023,
+    "muc_rf": "khong_thay"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P04",
+    "video": "inspection_19",
+    "loai_anh": "anomaly",
+    "lop": "long scratch",
+    "box": [
+     951.0,
+     1041.1,
+     37.8,
+     37.8
+    ],
+    "ngan_soi": 0.58,
+    "dai_soi": 0.58,
+    "ngan_px": 37.8,
+    "rf_diem_max_tam": null,
+    "rf_iou_max": 0.0,
+    "muc_rf": "khong_thay"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P09",
+    "video": "inspection_22",
+    "loai_anh": "anomaly",
+    "lop": "deposit",
+    "box": [
+     814.9,
+     709.5,
+     52.0,
+     165.1
+    ],
+    "ngan_soi": 0.77,
+    "dai_soi": 2.45,
+    "ngan_px": 52.0,
+    "rf_diem_max_tam": 0.068,
+    "rf_iou_max": 0.343,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P11",
+    "video": "old_old_video_1",
+    "loai_anh": "good",
+    "lop": "crushed",
+    "box": [
+     1023.3,
+     528.2,
+     70.1,
+     244.9
+    ],
+    "ngan_soi": 1.61,
+    "dai_soi": 5.62,
+    "ngan_px": 70.1,
+    "rf_diem_max_tam": 0.199,
+    "rf_iou_max": 0.444,
+    "muc_rf": "trung_binh"
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "ma": "P16",
+    "video": "inspection_20",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     1073.2,
+     10.4,
+     29.0,
+     69.6
+    ],
+    "ngan_soi": 0.41,
+    "dai_soi": 0.99,
+    "ngan_px": 29.0,
+    "rf_diem_max_tam": 0.014,
+    "rf_iou_max": 0.761,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P01",
+    "video": "inspection_15",
+    "loai_anh": "anomaly",
+    "lop": "long scratch",
+    "box": [
+     1184.9,
+     342.1,
+     41.5,
+     529.5
+    ],
+    "ngan_soi": 0.65,
+    "dai_soi": 8.3,
+    "ngan_px": 41.5,
+    "rf_diem_max_tam": 0.092,
+    "rf_iou_max": 0.77,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P04",
+    "video": "inspection_19",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     1009.4,
+     916.1,
+     78.5,
+     116.5
+    ],
+    "ngan_soi": 1.19,
+    "dai_soi": 1.77,
+    "ngan_px": 78.5,
+    "rf_diem_max_tam": 0.023,
+    "rf_iou_max": 0.797,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P04",
+    "video": "inspection_19",
+    "loai_anh": "anomaly",
+    "lop": "long scratch",
+    "box": [
+     951.0,
+     1041.1,
+     37.8,
+     37.8
+    ],
+    "ngan_soi": 0.58,
+    "dai_soi": 0.58,
+    "ngan_px": 37.8,
+    "rf_diem_max_tam": null,
+    "rf_iou_max": 0.0,
+    "muc_rf": "khong_thay"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P10",
+    "video": "inspection_40",
+    "loai_anh": "good",
+    "lop": "crushed",
+    "box": [
+     869.3,
+     824.4,
+     57.5,
+     179.9
+    ],
+    "ngan_soi": 0.83,
+    "dai_soi": 2.6,
+    "ngan_px": 57.5,
+    "rf_diem_max_tam": 0.014,
+    "rf_iou_max": 0.267,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P11",
+    "video": "old_old_video_1",
+    "loai_anh": "good",
+    "lop": "crushed",
+    "box": [
+     1022.3,
+     769.2,
+     60.8,
+     236.8
+    ],
+    "ngan_soi": 1.39,
+    "dai_soi": 5.43,
+    "ngan_px": 60.8,
+    "rf_diem_max_tam": 0.03,
+    "rf_iou_max": 0.595,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P11",
+    "video": "old_old_video_1",
+    "loai_anh": "good",
+    "lop": "crushed",
+    "box": [
+     1023.3,
+     528.2,
+     70.1,
+     244.9
+    ],
+    "ngan_soi": 1.61,
+    "dai_soi": 5.62,
+    "ngan_px": 70.1,
+    "rf_diem_max_tam": 0.079,
+    "rf_iou_max": 0.289,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P14",
+    "video": "inspection_05",
+    "loai_anh": "good",
+    "lop": "crushed",
+    "box": [
+     917.5,
+     403.1,
+     43.7,
+     504.9
+    ],
+    "ngan_soi": 0.63,
+    "dai_soi": 7.29,
+    "ngan_px": 43.7,
+    "rf_diem_max_tam": 0.065,
+    "rf_iou_max": 0.611,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "ma": "P23",
+    "video": "inspection_15",
+    "loai_anh": "anomaly",
+    "lop": "long scratch",
+    "box": [
+     1036.9,
+     185.8,
+     17.0,
+     52.9
+    ],
+    "ngan_soi": 0.27,
+    "dai_soi": 0.83,
+    "ngan_px": 17.0,
+    "rf_diem_max_tam": 0.024,
+    "rf_iou_max": 0.585,
+    "muc_rf": "yeu"
+   }
+  ]
+ },
+ "q4": {
+  "so_vet_chi_gpt_tong_seed": 3,
+  "so_seed": 3,
+  "theo_lop": {
+   "crushed": 3
+  },
+  "theo_muc_rf": {
+   "yeu": 1,
+   "trung_binh": 2
+  },
+  "theo_loai_anh": {
+   "anomaly": 3
+  },
+  "theo_video": {
+   "inspection_05": 2,
+   "inspection_19": 1
+  },
+  "ngan_soi_trung_vi": 0.61,
+  "ngan_px_trung_vi": 42.4,
+  "vet": [
+   {
+    "tap": "q4",
+    "seed": 0,
+    "ma": "Q06",
+    "video": "inspection_05",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     1115.1,
+     451.2,
+     42.4,
+     292.1
+    ],
+    "ngan_soi": 0.61,
+    "dai_soi": 4.22,
+    "ngan_px": 42.4,
+    "rf_diem_max_tam": 0.053,
+    "rf_iou_max": 0.353,
+    "muc_rf": "yeu"
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "ma": "Q06",
+    "video": "inspection_05",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     1115.1,
+     451.2,
+     42.4,
+     292.1
+    ],
+    "ngan_soi": 0.61,
+    "dai_soi": 4.22,
+    "ngan_px": 42.4,
+    "rf_diem_max_tam": 0.199,
+    "rf_iou_max": 0.415,
+    "muc_rf": "trung_binh"
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "ma": "Q12",
+    "video": "inspection_19",
+    "loai_anh": "anomaly",
+    "lop": "crushed",
+    "box": [
+     874.3,
+     0.1,
+     150.1,
+     342.5
+    ],
+    "ngan_soi": 2.28,
+    "dai_soi": 5.21,
+    "ngan_px": 150.1,
+    "rf_diem_max_tam": 0.293,
+    "rf_iou_max": 0.526,
+    "muc_rf": "trung_binh"
+   }
+  ]
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "loai": "ALN-EXP-053 (B) — audit hình học 12 box vet_chua_ve (máy, Andy xác nhận có vết) so 76 box Andy vẽ, chuẩn hoá theo bề rộng sợi",
+ "so_andy": 76,
+ "so_may": 12,
+ "so_sanh": {
+  "ngan_soi": {
+   "andy_trung_vi": 0.452,
+   "may_trung_vi": 0.288,
+   "andy_p5_p95": [
+    0.222,
+    1.675
+   ]
+  },
+  "dai_soi": {
+   "andy_trung_vi": 2.611,
+   "may_trung_vi": 0.892,
+   "andy_p5_p95": [
+    0.59,
+    10.694
+   ]
+  },
+  "dai_rong": {
+   "andy_trung_vi": 4.195,
+   "may_trung_vi": 2.52,
+   "andy_p5_p95": [
+    1.48,
+    20.348
+   ]
+  }
+ },
+ "box_may": [
+  {
+   "ma": "P21",
+   "box": [
+    1009.3,
+    980.1,
+    18.8,
+    32.2
+   ],
+   "ngan_soi": 0.26,
+   "dai_soi": 0.445,
+   "dai_rong": 1.71,
+   "ngan_px": 18.8,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "duoi",
+    "dai_rong": "trong"
+   },
+   "nhom": "can_xem"
+  },
+  {
+   "ma": "P21",
+   "box": [
+    1082.0,
+    413.8,
+    11.8,
+    28.3
+   ],
+   "ngan_soi": 0.163,
+   "dai_soi": 0.391,
+   "dai_rong": 2.4,
+   "ngan_px": 11.8,
+   "ngoai": {
+    "ngan_soi": "duoi",
+    "dai_soi": "duoi",
+    "dai_rong": "trong"
+   },
+   "nhom": "can_xem"
+  },
+  {
+   "ma": "P13",
+   "box": [
+    932.8,
+    580.7,
+    28.0,
+    65.2
+   ],
+   "ngan_soi": 0.41,
+   "dai_soi": 0.955,
+   "dai_rong": 2.33,
+   "ngan_px": 28.0,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P13",
+   "box": [
+    863.9,
+    573.5,
+    21.2,
+    95.0
+   ],
+   "ngan_soi": 0.31,
+   "dai_soi": 1.391,
+   "dai_rong": 4.48,
+   "ngan_px": 21.2,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P22",
+   "box": [
+    980.9,
+    0.0,
+    17.1,
+    189.0
+   ],
+   "ngan_soi": 0.247,
+   "dai_soi": 2.727,
+   "dai_rong": 11.05,
+   "ngan_px": 17.1,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P22",
+   "box": [
+    850.5,
+    575.3,
+    42.8,
+    112.9
+   ],
+   "ngan_soi": 0.618,
+   "dai_soi": 1.629,
+   "dai_rong": 2.64,
+   "ngan_px": 42.8,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P04",
+   "box": [
+    951.0,
+    1041.1,
+    37.8,
+    37.8
+   ],
+   "ngan_soi": 0.575,
+   "dai_soi": 0.575,
+   "dai_rong": 1.0,
+   "ngan_px": 37.8,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "duoi",
+    "dai_rong": "duoi"
+   },
+   "nhom": "can_xem"
+  },
+  {
+   "ma": "P14",
+   "box": [
+    845.0,
+    380.2,
+    33.0,
+    245.2
+   ],
+   "ngan_soi": 0.476,
+   "dai_soi": 3.538,
+   "dai_rong": 7.43,
+   "ngan_px": 33.0,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P16",
+   "box": [
+    1101.7,
+    802.5,
+    11.3,
+    23.3
+   ],
+   "ngan_soi": 0.161,
+   "dai_soi": 0.331,
+   "dai_rong": 2.06,
+   "ngan_px": 11.3,
+   "ngoai": {
+    "ngan_soi": "duoi",
+    "dai_soi": "duoi",
+    "dai_rong": "trong"
+   },
+   "nhom": "can_xem"
+  },
+  {
+   "ma": "P23",
+   "box": [
+    1036.9,
+    185.8,
+    17.0,
+    52.9
+   ],
+   "ngan_soi": 0.266,
+   "dai_soi": 0.829,
+   "dai_rong": 3.11,
+   "ngan_px": 17.0,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P02",
+   "box": [
+    851.5,
+    1.5,
+    24.7,
+    49.2
+   ],
+   "ngan_soi": 0.356,
+   "dai_soi": 0.71,
+   "dai_rong": 1.99,
+   "ngan_px": 24.7,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  },
+  {
+   "ma": "P24",
+   "box": [
+    1117.5,
+    1.5,
+    16.6,
+    122.6
+   ],
+   "ngan_soi": 0.233,
+   "dai_soi": 1.724,
+   "dai_rong": 7.39,
+   "ngan_px": 16.6,
+   "ngoai": {
+    "ngan_soi": "trong",
+    "dai_soi": "trong",
+    "dai_rong": "trong"
+   },
+   "nhom": "dung_quy_uoc"
+  }
+ ],
+ "dem_nhom": {
+  "dung_quy_uoc": 8,
+  "can_xem": 4
+ }
+}

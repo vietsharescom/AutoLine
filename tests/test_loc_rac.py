@@ -57,3 +57,44 @@ def test_5_giu_lai_1_video():
     y3[vid == "v1"] = 1 - y3[vid == "v1"]
     p3 = L.oof_theo_video(X, y3, vid)
     assert np.allclose(p[vid == "v1"], p3[vid == "v1"])
+
+
+# ---- vòng 2 (§2b v1.1, QĐ 197) — viết trước code
+def test_6_chia_giu_video_khong_de_video_v_o_phia_hoc():
+    vh = np.array(["a", "a", "b", "c", "c", "x"])          # x = video chỉ có ở pilot → luôn ở phía học
+    vc = np.array(["a", "b", "b", "c"])
+    folds = L.chia_giu_video(vh, vc)
+    assert [v for v, _, _ in folds] == ["a", "b", "c"]
+    for v, hoc, cham in folds:
+        assert not np.any(vh[hoc] == v) and np.all(vc[cham] == v)
+        assert hoc[vh == "x"].all()
+    assert np.array_equal(np.sort(np.concatenate([np.where(c)[0] for _, _, c in folds])), np.arange(len(vc)))
+
+
+def test_7_bo_nhan_yeu_rac_chong_vet():
+    vet = [(100, 100, 20, 100)]
+    assert L.bo_yeu_chong(0, "yeu", (105, 150, 20, 40), vet) is None      # rác yếu chồng vết → bỏ
+    assert L.bo_yeu_chong(0, "yeu", (400, 400, 20, 40), vet) == 0         # rác yếu xa vết → giữ
+    assert L.bo_yeu_chong(0, "andy", (105, 150, 20, 40), vet) == 0        # Andy gán rác → giữ dù chồng
+    assert L.bo_yeu_chong(1, "yeu", (105, 150, 20, 40), vet) == 1         # có vết → giữ
+    assert L.bo_yeu_chong(None, "andy", (0, 0, 1, 1), vet) is None
+
+
+def test_8_crop_mo_rong_nam_trong_anh():
+    x0, y0, x1, y1 = L.crop_mo_rong((10, 20, 40, 80), 1000, 800, 0.25)
+    assert (x0, y0, x1, y1) == (0, 0, 60, 120)
+    x0, y0, x1, y1 = L.crop_mo_rong((980, 790, 30, 30), 1000, 800, 0.25)
+    assert 0 <= x0 < x1 <= 1000 and 0 <= y0 < y1 <= 800
+    x0, y0, x1, y1 = L.crop_mo_rong((500, 400, 0.2, 0.2), 1000, 800, 0.25)
+    assert x1 - x0 >= 1 and y1 - y0 >= 1
+
+
+def test_9_nguong_chi_tu_phan_hoc():
+    rng = np.random.default_rng(1)
+    Xh = rng.normal(size=(80, 3)); yh = (Xh[:, 0] > 0).astype(int); vh = np.repeat(["v1", "v2", "v3", "v4"], 20)
+    Xc = rng.normal(size=(10, 3))
+    t1, p1 = L.hoc_mot_fold(Xh, yh, vh, Xc, "logistic")
+    t2, p2 = L.hoc_mot_fold(Xh, yh, vh, Xc * 50 + 7, "logistic")    # đổi phía chấm không đổi ngưỡng
+    assert t1 == t2 and p1.shape == (10,)
+    t3, p3 = L.hoc_mot_fold(Xh, yh, vh, Xc, "knn")
+    assert 0 <= t3 <= 1 and np.all((p3 >= 0) & (p3 <= 1))

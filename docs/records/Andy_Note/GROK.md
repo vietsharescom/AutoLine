@@ -1,214 +1,196 @@
-Tư vấn chuyên sâu tranh luận thiết kế 046B / 046C + các việc liên quanTôi trả lời từng điểm D1–D18 và các câu hỏi theo đúng khuôn. Mọi khuyến nghị đều ưu tiên: (1) không chọn cấu hình trên thước/model sẽ thay đổi, (2) bảo vệ recall vết thật, (3) giảm rủi ro quá khớp trên 23 ảnh.Trả lời từng điểm tranh luận D1–D18D1. Chạy 046B/C trên dự đoán model nào?
+báo cáo bổ sung ALN-RPT-033 v0.2 — Kiểm GO/NO-GO trước khi train lại RF-DETR (ALN-199). Báo cáo này làm rõ một điểm quan trọng trong phân tích trước: ALN-199 đã được Andy duyệt có điều kiện các quyết định Q1–Q5 theo QĐ196, nhưng vẫn chưa được phép GO train; Q6 còn chờ và còn các điều kiện bắt buộc trước khi chạy.
+
+Vì vậy, cần điều chỉnh kế hoạch đề xuất trước đó: không nên xem ba nhánh A/B/C là việc có thể tự triển khai ngay. Chúng phải được đối chiếu với quyết định QĐ194, QĐ195, QĐ196 và README ALN-199 cuối cùng trước khi thực hiện. README(8).md
+
+1. Báo cáo này bổ sung điều gì?
+RPT-033 không phải báo cáo đánh giá chất lượng detector. Nó là báo cáo kiểm tra điều kiện kỹ thuật, dữ liệu và quy trình trước khi train ALN-199. Giá trị lớn nhất của nó là chỉ ra chính xác những gì đã sẵn sàng, những gì còn thiếu và những quyết định Andy đã khóa.
+Trạng thái ALN-199
+READY PENDING QĐ
+
+- Máy và môi trường: PASS.
+- Smoke test: PASS.
+- Cấu hình train: đã đọc và xác định được.
+- score.py: PASS, nhưng còn bổ sung test.
+- Dữ liệu train: PASS có điều kiện.
+- GT đầy đủ: UNKNOWN.
+- Test độc lập: chưa có nhãn, chưa khóa.
+- Q6: đang chờ Andy.
+- GO train chính thức: chưa được phép.
+  
+  Theo ALN-RPT-033 v0.2, trạng thái ngày 08/11/2026.
+
+README(8).md
+Đây là một phân biệt rất quan trọng: máy chạy được và cấu hình tái lập được không có nghĩa là phép thử đã đủ điều kiện để đưa ra kết luận về chất lượng model.
+2. Những phát hiện mới làm thay đổi đánh giá trước đó
+2.1. Dữ liệu train thực tế nhỏ hơn nhiều so với số ảnh trong kho
+RPT-033 kiểm kê cụ thể:
+Nguồn	Ảnh	Box	Quyết định
+Pilot T11	23	76	Train
+L01	10	60	Train
+E2	10	27	Không train
+Task 56	36	0	Chưa gán nhãn
+13 box vet_chua_ve	9 ảnh pilot + 1 ảnh L01	13	Andy đã duyệt đưa vào GT
+
+Có một điểm cần làm rõ khi chuẩn bị manifest: 33 ảnh/136 box là số liệu trước khi cộng 13 box được Andy duyệt. Nếu 13 box đều là box bổ sung riêng biệt và không trùng box hiện có, số box sau cập nhật sẽ là 149. Không nên ghi cứng 149 cho đến khi kiểm tra việc bổ sung và chống trùng trong tệp nhãn.
+README(8).md
+Ý nghĩa đối với EXP-049 và EXP-050
+
+Tôi điều chỉnh nhận định trước đó ở một điểm: không thể chỉ nói EXP-049/050 thất bại vì thêm L01 hoặc âm khó. RPT-033 cho thấy còn một vấn đề nền tảng hơn:
+- 10/10 video của L01 đều đã có trong pilot.
+- 5 ảnh pilot không có box đang được dùng làm ô âm.
+- 8 ảnh pilot có bat_dinh.
+- Audit EXP-045 chỉ kiểm tra một mẫu, chưa đo được toàn bộ số vết chưa vẽ.
+- Task 56 có 36 ảnh nhưng chưa có box nào.
+Như vậy, số lượng ảnh có nhãn không đồng nghĩa với số lượng ảnh có GT đủ tin cậy. Đặc biệt, vùng chưa vẽ không thể mặc nhiên coi là nền.
+
+Đề xuất bổ sung: trước khi tạo dataset train mới, phải có một báo cáo kiểm tra từng ảnh không box và từng vùng bat_dinh, ghi rõ ảnh nào được phép tạo negative tile, ảnh nào phải bỏ khỏi negative training.
+2.2. Không có test độc lập là một thiếu sót nghiêm trọng hơn tôi đã nhấn mạnh trước đó
+RPT-033 xác nhận:
+- 15 video train có 1.821 ảnh.
+- Pilot, E2, E3, Q4 và L01 đều nằm trong 15 video này.
+- Q4 có 13 video nằm trong tập pilot.
+- E3 khác cụm khung với pilot nhưng vẫn cùng lượt quay/video.
+- _09 có 194 ảnh, nhưng chỉ có 10 điểm chấm mù, không có box GT.
+- _14 có 226 ảnh, chưa nhãn, đang ở trạng thái ung_vien.
+README(8).md
+Điều này xác nhận rằng các kết quả Q4 và E3 không thể được dùng để chứng minh khả năng tổng quát hóa sang video chưa thấy.
+Tôi đề xuất coi _14 là một cổng nghiệm thu bắt buộc
+Quy trình trong RPT-033 khá hợp lý:
+1. Andy đổi trạng thái inspection_14 từ ung_vien thành test_doc_lap.
+2. Chọn 30 ảnh phân tầng theo độ sáng, độ nét và sự hiện diện của dải cáp.
+3. Khóa seed chọn ảnh và SHA danh sách.
+4. Máy điền sẵn box bằng model hiện tại.
+5. Andy xem ảnh gốc, sửa, xóa, thêm box và đánh dấu bat_dinh.
+6. Khóa GT và SHA.
+7. Chỉ sử dụng một lần ở cuối để so sánh model cũ với model mới.
+Tôi đồng ý với cách này, nhưng có một giới hạn phải ghi rõ: 30 ảnh từ một video chỉ cho biết khả năng trên inspection_14, chưa đủ để khẳng định tổng quát hóa trên toàn bộ LineVue.
+2.3. Cấu hình thật của model đã được xác minh — cần sửa cách ghi trong tài liệu
+Đây là một phát hiện quan trọng.
+
+RPT-033 đọc trực tiếp training_config.json và xác nhận:
+Thành phần	Cấu hình thực tế
+Model	RF-DETR Small
+Backbone	dinov2_windowed_small
+Khởi tạo	Hydro checkpoint 1 lớp
+Đầu ra LineVue	4 lớp
+Batch	2
+Gradient accumulation	8
+Batch hiệu dụng	16
+Epoch	15
+LR	1e-4
+Encoder LR	1,5e-4
+Weight decay	1e-4
+EMA	0,993
+Checkpoint sử dụng	last.ckpt
+Seed	0, 1, 2
+
+README(8).md
+Điều này giải quyết mâu thuẫn trước đó giữa RPT-032 D2 ghi 1 lớp và công thức p23_hydro1 thực tế dùng 4 lớp.
+
+Khuyến nghị: giữ 4 lớp như baseline trong ALN-199. Không chuyển sang 1 lớp trong cùng phép thử, vì như vậy sẽ đồng thời thay đổi cả dữ liệu và cách học nhãn, làm mất khả năng so sánh công bằng.
+
+Cũng cần ghi rõ trong tài liệu: Hydro chỉ là checkpoint khởi tạo, không phải dữ liệu được train chung trong lượt đầu. Andy đã duyệt lựa chọn này ở Q1 và Q2.
+3. Phát hiện mới về chất lượng dữ liệu: nguy cơ bỏ sót vết mảnh
+RPT-033 ghi nhận:
+- Ô ảnh đưa vào model: 512 × 512.
+- Model resolution: 512.
+- Patch size: 16.
+- Box có cạnh ngắn nhỏ nhất: khoảng 10–11 px.
+- P10 cạnh ngắn: khoảng 14–17 px.
+Như vậy, một số vết nhỏ hơn một patch 16 px. Báo cáo đánh dấu đây là nguy cơ bỏ sót, nhưng chưa đo được mức độ ảnh hưởng. README(8).md
+
 
-Quan điểm: Chọn C (chọn trên model cũ + xác nhận 1 lần trên model mới).
-
-Lý do: Model sẽ được train lại (pilot vẽ lại + mẫu âm). Luật chọn trên model cũ có thể không còn tối ưu, nhưng chạy đầy đủ sau train lại sẽ chậm và dùng chính tập phát triển để train. Cách C cho phép tiến nhanh mà vẫn có kiểm chứng.
-
-Rủi ro chọn nhầm: Nếu khác biệt lớn giữa hai model → phải ưu tiên kết quả model mới và có thể phải chỉnh lại tham số.
-
-Độ tin cậy: Cao.D2. Điều kiện mở 046B khi 046A ra “U2 có lỗi nhưng nhỏ”
-
-Quan điểm: Chọn A (vẫn chạy 046B, vì rẻ).
-
-Lý do: Chi phí gần như 0. Dù quy mô nhỏ vẫn nên có số liệu định lượng trên thước mới để đóng vấn đề.
-
-Rủi ro: Lãng phí rất ít thời gian phân tích nếu thật sự không đáng.
-
-Độ tin cậy: Cao.D3. Định nghĩa “mảnh GPT cùng vết với box RF”
-
-Quan điểm: Chọn B (thêm điều kiện cùng làn: khoảng chiếm chỗ theo trục ngang sợi nằm trong box RF ± 0,5 sợi).
-
-Lý do: Chỉ IoMin ≥ 0,5 dễ giữ nhầm mảnh GPT nằm trên sợi kề hoặc vùng nền. Điều kiện làn là rẻ và phù hợp hình học cáp. Độ phủ (C) phức tạp hơn và dễ bị ảnh hưởng bởi box RF lỏng.
-
-Rủi ro: 0,5 sợi là số chọn tay; nên đo phân bố khoảng cách ngang trên cặp cùng vết (từ thước mới) để tinh chỉnh.
-
-Độ tin cậy: Vừa–cao.D4. Điểm GPT khi so với RF
-
-Quan điểm: Chọn B (điểm GPT hiệu chỉnh = precision box GPT đo trên pilot mới).
-
-Lý do: Điểm 2,0 cố định quá mạnh và không có cơ sở. Một số precision chung trên pilot mới là cách đơn giản nhất có dữ liệu. Điểm theo vị trí (C) dễ quá khớp.
-
-Rủi ro: Precision trên 23 ảnh có phương sai cao → nên dùng khoảng tin cậy hoặc làm mượt.
-
-Độ tin cậy: Vừa.D5. Ngưỡng RF τ trong U2r
-
-Quan điểm: Chọn B (chọn τ trên pilot mới theo tiêu chí khóa trước, khóa trước khi đụng holdout).
-
-Lý do: 0,5 cố định không có cơ sở. U2r-all (C) nguy hiểm vì giữ cả box RF điểm thấp (dễ là rác).
-
-Rủi ro chọn nhầm: Quá khớp trên 23 ảnh. Giảm rủi ro bằng cách chỉ cho phép chọn trong lưới thưa (0,35 / 0,45 / 0,55) và yêu cầu cải thiện rõ trên nhiều video.
-
-Độ tin cậy: Cao.D6. Gộp xiên — trục đo
-
-Quan điểm: Chọn A (trục sợi θ đo theo ảnh).
-
-Lý do: Protocol v1.1 và hình học cáp lấy sợi làm chuẩn. Trục vết (B) dễ bị nhiễu khi box ngắn hoặc lệch.
-
-Rủi ro: Góc sợi đo sai trên một số ảnh → cần fallback sang trục ảnh (gần với C).
-
-Độ tin cậy: Cao.D7. Gộp xiên — điều kiện “cùng làn”
-
-Quan điểm: Chọn C (cả hai: chồng ngang ≥ 50 % và gap ngang ≤ k × bề rộng sợi).
-
-Lý do: Chỉ một điều kiện dễ lọt ca lệch. k nên đo được từ phân bố cặp cùng vết trên thước mới (không chọn tay).
-
-Rủi ro: Nếu k quá lỏng sẽ gộp nhầm 2 sợi kề.
-
-Độ tin cậy: Cao về hướng; vừa về giá trị k.D8. Bộ cặp same_defect / different_defect
-
-Quan điểm: Chọn C (A cho số đông + B kiểm mẫu nhỏ ~30–50 cặp).
-
-Lý do: Suy từ thước mới nhanh và đủ cho phần lớn. Người gán trực tiếp tốn công nhưng cần để kiểm các ca biên (vùng dày đặc, scratch đứt quãng).
-
-Rủi ro: Thước mới vẫn có thể còn lỗi nhỏ → mẫu người gán giúp phát hiện.
-
-Độ tin cậy: Cao.D9. Tập chọn / holdout
-
-Quan điểm: Chọn A (chọn trên pilot mới 23 ảnh, Q4 đọc 1 lần).
-
-Lý do: L01 chỉ 10 ảnh và đã dùng để duyệt, dễ rò. Không chọn gì cả (C) quá bảo thủ khi đã có thước mới.
-
-Rủi ro quá khớp: Rất cao. Bắt buộc dùng bootstrap theo video + báo % video cải thiện / xấu đi, và chỉ chấp nhận khi cải thiện rõ ràng.
-
-Độ tin cậy: Cao.D10. Chỉ số chính để quyết
-
-Quan điểm: Chọn A (thao tác / ảnh là chính, với cổng an toàn L_s không tăng và R không giảm > 0,02).
-
-Lý do: Đúng mục tiêu dự án (giảm công người). L_s quan trọng nhưng là ràng buộc an toàn chứ không phải mục tiêu tối ưu.
-
-Rủi ro: Thao tác ước lượng từ luật đếm có thể lệch thời gian thật.
-
-Độ tin cậy: Cao.D11. Ngưỡng nhìn — dạng luật (EXP-047)
-
-Quan điểm: Chọn A (2 số đo, luật dài ≥ X và tương phản ≥ Y) + bổ sung thẻ ảnh mẫu (một phần C).
-
-Lý do: Mẫu cực nhỏ (hiện có rất ít “lỗi” scratch nhỏ). Hồi quy logistic (B) dễ quá khớp nghiêm trọng. Luật đơn giản + thẻ ảnh mẫu dễ kiểm soát và giải thích.
-
-Rủi ro: 2 số đo có thể không đủ tách mốc vs deposit.
-
-Độ tin cậy: Vừa–cao.D12. Ngưỡng nhìn — áp cho ai
-
-Quan điểm: Chọn C (người vẽ ngay; lọc máy chỉ sau khi kiểm riêng trên box máy).
-
-Lý do: Định nghĩa nhãn phải sạch trước. Áp ngay lên máy (B) rủi ro mất vết thật nếu ngưỡng chưa tốt.
-
-Rủi ro: Người và máy dùng ngưỡng khác nhau một thời gian → số liệu tạm thời khó so.
-
-Độ tin cậy: Cao.D13. Vùng dày đặc lẫn nhiều loại
-
-Quan điểm: Chọn A (vết nhìn rõ riêng thì tách; phần li ti còn lại mỗi loại 1 box vùng day_dac, cho phép chồng).
-
-Lý do: Giữ thông tin lớp cho Stage 2, nhất quán với luật “khác loại → tách”. Phương án B/C mất thông tin lớp hoặc tạo vùng bất định kéo dài.
-
-Rủi ro: Người vẽ khó nhất quán khi nhiều loại li ti. Cần thẻ ảnh mẫu rõ.
-
-Độ tin cậy: Cao.D14. Đặt K và X %
-
-Quan điểm: Chọn A (đo từ các ô vùng dày đặc người gán) + kiểm độ nhạy.
-
-Lý do: Có dữ liệu audit + thước mới thì nên đo. Chọn tay (B) hoặc bỏ X theo COCO thuần (C) đều kém hơn khi đã có quan sát.
-
-Rủi ro: Số ô dày đặc còn ít → K và X có phương sai cao.
-
-Độ tin cậy: Vừa.D15. Mẫu âm bụi / mốc cho RF-DETR
-
-Quan điểm: Chọn A + một phần B (thêm tile chứa bụi/mốc không box + dựa vào pilot vẽ lại đầy đủ).
-
-Lý do: DETR học nền từ vùng không annotation. Chỉ dựa vào pilot (B) có thể không đủ vì mật độ bụi cao. Bộ phân loại riêng (C) tốt nhưng là việc sau (verifier).
-
-Rủi ro: Quá nhiều ảnh rỗng → giảm recall vết mảnh. Tỉ lệ an toàn thường < 20–30% số ảnh train (cần theo dõi).
-
-Độ tin cậy: Vừa (thiếu số liệu thực nghiệm cụ thể trên RF-DETR + LineVue).D16. Lọc cảnh báo sau detect
-
-Quan điểm: Chọn B (giữ + gắn cờ canh_bao, đếm thao tác nhóm = 1).
-
-Lý do: Giữ được độ nhạy máy (đúng nhận xét của người gán) trong khi vẫn giảm công xoá từng cái. Bỏ hẳn (A) rủi ro mất vết.
-
-Rủi ro: Người duyệt bỏ cả nhóm và sót vết thật → cần đo tỉ lệ “cảnh báo chứa vết thật” trên tập kiểm.
-
-Độ tin cậy: Cao về hướng.D17. Tình trạng bề mặt
-
-Quan điểm: Chọn B (thẻ cấp ảnh tinh_trang_be_mat, không box).
-
-Lý do: Không phải lỗi (đã chốt), nhưng hữu ích cho thống kê và lọc sau này. Vẽ box (C) sẽ làm nhiễu lớp lỗi.
-
-Rủi ro: Thấp.
-
-Độ tin cậy: Cao.D18. Welded chạy dọc dây
-
-Quan điểm: Chọn A (gộp vào lớp welded sẵn có + mô tả rõ hình dạng LineVue trong Class Card).
-
-Lý do: Welded cần recall cao; tách lớp con sớm khi mẫu còn rất ít sẽ làm dữ liệu mỏng.
-
-Rủi ro: Nếu hình dạng khác quá nhiều, Stage 2 có thể bị lẫn → theo dõi nhầm lẫn welded ↔ deposit.
-
-Độ tin cậy: Vừa–cao.Các câu hỏi còn lạiQ11.
-
-Quan điểm: Số liệu rác chia gần đều không làm 046B mất ý nghĩa.
-
-Lý do: Mục tiêu chính của 046B là không mất vết thật (F060 và các ca tương tự), không phải giảm rác. Rác để xử lý bằng mẫu âm + lọc cảnh báo.
-
-Độ tin cậy: Cao.Q12.
-
-Quan điểm: Với 23+30 ảnh, hiệu ứng tối thiểu cần thấy được khoảng giảm ≥ 0,15–0,20 thao tác/ảnh hoặc giảm rõ số vết mất trên ≥ 30–40% số video mới có cơ hội ổn định.
-
-Lý do: Bootstrap theo video trên tập nhỏ sẽ cho khoảng tin cậy rộng. Có thể ước trước bằng cách bootstrap giả lập trên số liệu hiện có.
-
-Độ tin cậy: Vừa (ước lượng).Q13.
-
-Điểm còn thiếu / kế hoạch §1.5 còn sai:
-Thiếu kế hoạch đo phân bố góc/khe/khoảng cách ngang trên thước mới để đặt tham số (k, dung sai góc) thay vì chọn tay.
-Thiếu tiêu chí dừng rõ khi model mới và model cũ cho kết quả khác nhau.
-Thứ tự hơi tối ưu quá mức vào 046B/C trong khi mẫu âm + ngưỡng nhìn + dày đặc ảnh hưởng lớn hơn đến công người.
-Tôi sẽ làm khác: Đẩy EXP-047 + vẽ lại thước + mẫu âm lên trước; 046B/C chỉ chạy khi đã có model mới ổn định; thêm bước đo phân bố hình học trước khi khóa tham số gộp xiên.
-Q14.
-
-Quan điểm: 2 số đo có thể đủ tạm cho phiên bản đầu, nhưng nên thêm độ sắc mép (gradient) và hướng so với sợi.
-
-Lý do: Chấm đen/mốc thường tròn/đốm, ít hướng; scratch có hướng và mép; abrasion sáng thường lan hơn và ít cạnh sắc. 20/20 mẫu mỗi loại là mức tối thiểu chấp nhận được, nhưng với scratch nhỏ hiện 0 lỗi thì gần như không đủ → phải ưu tiên bổ sung mẫu lỗi.
-
-Độ tin cậy: Vừa.Q15.
-
-Quan điểm: Phương án A của D13 là tốt nhất cho nhất quán người vẽ và Stage 2.
-
-Lý do: Giữ được thông tin lớp. Không có chuẩn công khai phổ biến cho “vùng nhiều loại lỗi chồng” ngoài cách đánh dấu iscrowd theo từng lớp hoặc dùng panoptic-style.
-
-Độ tin cậy: Vừa.Q17.
-
-Quan điểm: Ảnh/ô cắt không box có dạy được nền, nhưng nên ưu tiên ô có cả vết thật + bụi (hard negative trong ngữ cảnh) hơn ô chỉ bụi. Tỉ lệ ảnh rỗng nên giữ thấp (quan sát thực nghiệm, thường < 25%).
-
-Lý do: DETR học từ toàn ảnh. Chỉ 23 ứng viên là rất ít → hiệu quả có thể thấp; cần đo rác N01 trước/sau trên Q4 mới.
-
-Độ tin cậy: Vừa.Q18.
-
-Quan điểm: Hiển thị nhóm canh_bao khác màu, cho phép bỏ cả nhóm 1 lần (thao tác = 1).
-
-Rủi ro sót vết thật: Đo bằng cách lấy mẫu ngẫu nhiên các nhóm cảnh báo trên Q4/E3 mới và tính tỉ lệ chứa vết thật (mục tiêu < 5–8%).
-
-Độ tin cậy: Cao về cách đo.Q19.
-
-Quan điểm:
-Tình trạng bề mặt: thẻ ảnh, không vào lớp lỗi.
-Welded dọc: gộp welded + mô tả.
-Phân biệt abrasion / scratch / crushed trên ảnh xám:
-Abrasion = mảng sáng, ít cạnh, không làm biến dạng hình sợi.
-Scratch = vạch mảnh có hướng, có cặp sáng-tối.
-Crushed = biến dạng hình học sợi (lõm, dẹt).
-Độ tin cậy: Vừa (dựa trên mô tả audit).
-
-Q16.
-
-Quan điểm: Thứ tự §1.5 gần đúng nhưng nên điều chỉnh.
-
-Thứ tự khuyến nghị:
-EXP-047 (ngưỡng nhìn)
-Vẽ lại thước pilot + Q4 (theo ngưỡng + luật dày đặc)
-046A tính lại trên thước mới
-Mẫu âm N01 + train lại RF-DETR
-046B → 046C
-Vùng dày đặc phía máy + lọc cảnh báo
-Việc có thể song song: Đo phân bố hình học (góc, khe, khoảng cách ngang) ngay sau khi có thước mới; soạn thẻ ảnh mẫu cho ngưỡng nhìn và dày đặc.Không song song: Train lại và chọn luật gộp (rò tập phát triển + model thay đổi).Tóm tắt khuyến nghị chiến lược
-Ưu tiên làm sạch định nghĩa (EXP-047 + thước mới + Class Card) và mẫu âm trước khi tinh chỉnh post-processing.
-046B/C vẫn nên làm nhưng chỉ trên thước + model đã cập nhật, với tham số hình học đo được càng nhiều càng tốt.
-Mọi ngưỡng chọn tay (0,5 sợi đã chốt, τ, K, X, 20/20 mẫu…) phải được ghi rõ là chọn tay và có kế hoạch kiểm độ nhạy.
-Rủi ro lớn nhất hiện nay không phải là luật gộp, mà là định nghĩa chưa đủ rõ + thước chưa sạch + model cũ. Xử lý đúng thứ tự sẽ giảm công người bền vững hơn.
+Đây là một vấn đề cần được bổ sung vào phân tích model:
+
+Model có thể không nhìn thấy đủ đặc trưng của vết nhỏ khi chúng bị biểu diễn trong vùng rất ít pixel.
+
+Tuy nhiên, chưa thể kết luận patch size 16 là nguyên nhân gây FN. Phải có phép thử riêng.
+
+Tôi đề xuất:
+- Không đổi resolution ngay trong ALN-199.
+- Giữ 512 làm baseline.
+- Sau khi có GT ổn định, tạo một nhánh riêng thử ô 384 được phóng lên 512.
+- Đo riêng recall của nhóm vết có cạnh ngắn dưới 16 px.
+- Đo thao tác/ảnh và precision để tránh cải thiện recall bằng cách tạo quá nhiều box rác.
+Đây là một thử nghiệm tiếp theo, không nên trộn vào ba nhánh A/B/C vì sẽ làm tăng số biến cần kiểm soát.
+4. Kiểm tra score.py: đạt nhưng còn một việc cần hoàn thiện
+RPT-033 xác nhận:
+- Ghép IoU bằng Hungarian.
+- Ghép tâm cũng bằng Hungarian.
+- Một GT chỉ được ghép với một prediction.
+- Prediction dư được tính FP.
+- unknown không được đưa vào precision.
+Đây là cách tính phù hợp để tránh một prediction ghép với nhiều GT hoặc ngược lại. README(8).md
+
+
+Nhưng báo cáo cũng ghi rõ còn thiếu kiểm tra riêng:
+1. Box đúng tâm nhưng IoU thấp.
+2. Box lệch tâm.
+Tôi đề nghị bổ sung hai test này trước ALN-199.
+
+Lý do: dự án đang có những trường hợp box đúng vị trí nhưng sai kích thước. Nếu chỉ nhìn IoU, có thể đánh đồng lỗi định vị với lỗi hình học. Hai lỗi này cần được tách ra vì cách sửa khác nhau:
+- Đúng tâm, IoU thấp: ưu tiên sửa kích thước box.
+- Lệch tâm: ưu tiên sửa vị trí hoặc cải thiện detector.
+- Không có đại diện: mới thực sự là FN.
+Đây là phần nhỏ về code nhưng có giá trị lớn đối với việc phân tích kết quả.
+5. Điều kiện máy tính: không phải nút thắt hiện tại
+RPT-033 xác nhận RTX 2060 6GB chạy được:
+- Smoke test 1 epoch: 23,9 giây.
+- VRAM cao nhất: 2.756 MB.
+- EXP-027 15 epoch: 354 giây.
+- VRAM cao nhất: 4.580 MB.
+- Mỗi lượt dự kiến khoảng 850 MB cho checkpoint và các file model.
+README(8).md
+Với LineVue-only, 3 seed dự kiến khoảng 25–30 phút theo ước tính của báo cáo. Đây là thời gian ước tính, không phải số đo thực tế của ALN-199.
+
+Do đó, không cần thay GPU hoặc tối ưu hạ tầng trước khi giải quyết GT và test độc lập.
+
+Một điểm chưa được kiểm tra là khả năng resume sau khi bị gián đoạn. Có thể bổ sung vào checklist vận hành, nhưng không phải điều kiện ưu tiên hơn việc khóa dữ liệu và GT.
+6. Điều chỉnh kế hoạch cải thiện trước đây
+Sau khi thêm RPT-033, tôi điều chỉnh kế hoạch như sau.
+Thứ tự	Công việc	Lý do
+1	Hoàn thành Class Card và chuẩn box	EXP-045 phát hiện GT thiếu và sai hình học
+2	Xác nhận 13 box vet_chua_ve trong dataset	QĐ196 đã duyệt đưa vào
+3	Kiểm tra negative tile và vùng bat_dinh	Tránh học nhầm vùng chưa vẽ thành nền
+4	Hoàn thành EXP-048 vòng 2 theo QĐ194	Điều kiện trước ALN-199
+5	Đổi _14 thành test độc lập, gán nhãn và khóa 30 ảnh	Tạo chuẩn nghiệm thu
+6	Hoàn thiện README ALN-199 và kiểm tra score.py	Chốt phép thử
+7	Andy duyệt README cuối	Cổng GO
+8	Chạy 3 seed ALN-199	Thực hiện phép thử chính
+9	So sánh trên _14 một lần	Nghiệm thu model mới
+
+Đây là thứ tự phù hợp với các điều kiện trong §13b của RPT-033 và QĐ196. README(8).md
+
+
+Điểm cần sửa so với đề xuất trước: ba nhánh A/B/C tôi đề xuất là một thiết kế chẩn đoán bổ sung, không phải thay thế ALN-199 đã được Andy duyệt có điều kiện. Chỉ nên đưa chúng vào kế hoạch nếu Andy chấp thuận phạm vi và nếu không làm thay đổi trình tự QĐ194.
+7. Những quyết định đã có và những gì còn chờ
+Đã được Andy duyệt theo QĐ196
+- Q1: Hydro chỉ dùng khởi tạo.
+- Q2: Giữ 4 lớp như p23_hydro1.
+- Q3: Đưa 13 box vet_chua_ve Andy xác nhận vào GT, ghi nguồn may_andy_xac_nhan.
+- Q4: Dùng _14 làm test độc lập, 30 ảnh được máy điền box rồi Andy xác minh.
+- Q5: Không đưa E2 vào train.
+
+Còn chờ
+Q6
+Andy duyệt nội dung EXP-048 §2b.
+
+Điều kiện trước khi GO train:
+- EXP-048 vòng 2 hoàn tất.
+- _14 được đổi trạng thái và khóa 30 ảnh đã xác minh.
+- Audit vùng chưa vẽ, không tự coi vùng không box là negative.
+- README ALN-199 ghi rõ 4 lớp, Hydro chỉ khởi tạo, 13 box và phương pháp đánh giá.
+- Andy duyệt README cuối trước khi chạy 3 seed.
+  
+  Nguồn: RPT-033 §13b.
+
+8. Kết luận cập nhật
+Báo cáo RPT-033 làm tôi tin tưởng hơn rằng hướng đi đúng không phải là thêm model phức tạp hơn, mà là làm cho phép thử ALN-199 có thể trả lời đúng câu hỏi: dữ liệu LineVue tốt hơn có giúp giảm công người duyệt trên video mới không?
+
+Ba điều quan trọng nhất:
+1. Không train ngay: vì chưa có test độc lập và chưa khóa hết các điều kiện.
+2. Không coi vùng chưa vẽ là negative: đây là nguy cơ làm model học sai nghiêm trọng.
+3. Không dùng Q4/E3 để tuyên bố tổng quát hóa: chúng đã nằm trong các video train.
+Về kỹ thuật, tôi giữ nguyên khuyến nghị dùng RF-DETR Small, 4 lớp, Hydro chỉ khởi tạo, ba seed. Về dữ liệu, tôi bổ sung việc xác minh 13 box và negative tiles thành cổng kiểm tra bắt buộc. Về nghiệm thu, _14 là phần quan trọng nhất còn thiếu.
+
+Tài liệu tiếp theo nên hoàn thiện: README ALN-199 bản cuối, có checklist GO/NO-GO và manifest dữ liệu sau QĐ196. Tôi có thể giúp rà soát các điều kiện này khi EXP-048 vòng 2 và nhãn _14 hoàn tất.

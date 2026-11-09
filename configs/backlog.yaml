@@ -1804,7 +1804,7 @@ items:
   trang_thai: In Progress
   kiem:
   - exp:EXP-048
-  ghi_chu_209: 'QĐ 192 / 193 (08/11): bỏ chặn ALN-215; EXP-048 vòng 1 DONE (lọc theo hình học + điểm): so B3 không gộp −0,53 thao tác / ảnh, mất ~1 % vết; chưa thắng B0 (5,28 vs 4,19). Tiếp: đặc trưng nội dung ảnh (DINOv2).'
+  ghi_chu_209: 'QĐ 192 / 193 (08/11): bỏ chặn ALN-215; EXP-048 vòng 1 DONE (lọc theo hình học + điểm): so B3 không gộp −0,53 thao tác / ảnh, mất ~1 % vết; chưa thắng B0 (5,28 vs 4,19). Tiếp: đặc trưng nội dung ảnh (DINOv2). QĐ 194: vòng 2 README §2b DRAFT (3 nhánh, giữ-lại-1-video trên 13 video chung — Q4 cùng video pilot) → chờ Andy duyệt. QĐ 197: vòng 2 DONE (run 044738z-2daade) CHƯA ĐỦ — N2 DINOv2 5,32 vs N1 5,42 thao tác / ảnh (KTC chứa 0) vs B0 4,19; lọc sau detector trần thấp → hướng: ALN-199 + nhãn đủ vết.'
   nguoi: Claude README EXP (Andy duyệt, QĐ 109) · 0 USD
   dod: 'EXP-045 tổng hợp (đếm N01 / mold) → README EXP DRAFT → Andy APPROVE → chạy → báo cáo + sổ cái → QĐ'
   tai_lieu: 'experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md §4.1'
@@ -1950,10 +1950,22 @@ items:
   cha: ALN-053
   ten: 'B4 + B5 (RPT-029) — train lại RF-DETR (khởi tạo Hydro 1 lớp ± backbone B3b) trên bộ train v1 + Hydro quy đổi, so p23_hydro1_s0 trên thước v1 · luật gộp nháp mới (ưu tiên RF-DETR / hợp có lọc) + GPT'
   uu_tien: 2
-  trang_thai: Blocked
-  blocked_by:
-  - ALN-196
-  - ALN-197
+  trang_thai: In Progress
+  kiem:
+  - exp:EXP-049
+  - exp:EXP-050
+  - exp:EXP-051
+  - exp:EXP-052
+  - exp:EXP-053
+  - exp:EXP-054
+  - exp:EXP-055
+  - exp:EXP-056
+  - exp:EXP-059
+  - exp:EXP-060
+  - exp:EXP-061
+  ghi_chu_194: 'QĐ 194 (08/11): bỏ chặn ALN-196 / 197 — train trên thước pilot hiện có (QĐ 192 không giao CVAT); chạy SAU EXP-048 vòng 2 lưu kết quả; README theo 6 chỉ thị (checkpoint hiện tại = đường cơ sở · pilot + L01 + Hydro · không E3 / Q4 / _09 · chia theo video · lưu checkpoint / seed / config / log · không đổi U2 / NMS / ngưỡng lọc); đánh giá detector-only rồi pipeline, tách riêng. QĐ 195: giữ thứ tự QĐ 194; kiểm GO / NO-GO = ALN-RPT-033 v0.1 READY PENDING QĐ (chờ Andy Q1–Q6 §13: Hydro chỉ khởi tạo · 4 lớp · 13 box vet_chua_ve · _14 test độc lập · E2 chưa · duyệt EXP-048 §2b).'
+  tai_lieu_195: 'docs/records/reports/ALN-RPT-033_20261108_KIEM_GO_NOGO_ALN199/README.md'
+  ghi_chu_196: 'QĐ 196: Q1–Q5 duyệt (Hydro chỉ khởi tạo · 4 lớp · 13 box vet_chua_ve nguồn may_andy_xac_nhan · _14 test độc lập 30 ảnh · E2 không train); Q6 chờ; chưa GO — 5 điều kiện RPT-033 §13b.'
   nguoi: Claude (README → Andy duyệt)
   dod: 'README DRAFT → Andy APPROVE → train 3 seed → chấm thước v1 → báo cáo theo tiêu chí bàn giao'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'

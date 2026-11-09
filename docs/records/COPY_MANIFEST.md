@@ -122,6 +122,20 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261108_andy_aln_qd170_chap_nhan_exp045_lam_tiep.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 170 chấp nhận EXP-045 = GT AUDIT REQUIRED, làm tiếp (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd171_duyet_ref016_v11.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 171 duyệt ALN-REF-016 v1.1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd193_aln209_truoc_aln199_sau.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 193 ưu tiên ALN-209 trên B3 không gộp, ALN-199 chỉ chuẩn bị (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd194_exp048_vong2_dinov2_va_aln199_sau.md | chat phiên ALN 2026-11-08 (phiên 30) — QĐ 194 EXP-048 vòng 2 DINOv2 trước, ALN-199 ngay sau, đánh giá tách riêng (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd195_giu_qd194_kiem_go_nogo_aln199.md | chat phiên ALN 2026-11-08 (phiên 30) — QĐ 195 giữ QĐ 194, kiểm GO / NO-GO ALN-199 chưa train (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd196_duyet_rpt033_q1_q5.md | chat phiên ALN 2026-11-08 (phiên 30) — QĐ 196 duyệt có điều kiện RPT-033 Q1–Q5, Q6 chờ (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd197_duyet_exp048_2b_v11.md | chat phiên ALN 2026-11-08 (phiên 30) — QĐ 197 duyệt EXP-048 §2b v1.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd198_train_luot1_khong_cvat.md | chat phiên ALN 2026-11-08 (phiên 30) — QĐ 198 train lượt 1 ngay, không giao CVAT (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd199_huong_train_a_roi_b.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 199 thứ tự train A → B (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd200_duyet_exp050_am_kho.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 200 duyệt EXP-050 âm khó (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd202_train_khong_l01.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 202 train lại không L01 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd203_nhanh_a_va_sua_may.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 203 nhánh A + sửa máy theo GPT / GROK (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd204_chan_doan_offline.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 204 chẩn đoán offline gate + 12 box (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd205_exp054_precision_theo_nguon.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 205 EXP-054 precision theo nguồn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd206_exp055_056.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 206 EXP-055 rồi 056 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd207_gop_an_toan_va_vet_gpt.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 207 EXP-059 + EXP-060 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd208_exp061.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 208 EXP-061 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd192_may_chay_lien_khong_cvat.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 192 máy chạy liền, dùng 147 nhãn Andy, không giao CVAT (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd191_pilot_ve_lai_co_may_ho_tro.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 191 ALN-197 vẽ lại pilot có máy điền sẵn, xoá task 58 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd190_exp047_v08_draft_abc.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 190 cho viết EXP-047 v0.8 DRAFT so sánh A SAM 3 / B ngưỡng / C box chỉnh sát (viết tại dự án, không chép) | — | — |
