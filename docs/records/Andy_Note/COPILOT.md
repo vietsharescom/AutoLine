@@ -1,468 +1,437 @@
-Đây là tư vấn ở góc nhìn pilot kỹ thuật + product owner, tập trung vào câu hỏi:
+Tôi đã đọc kỹ phần tổng hợp ALN-CONS-057. Nếu phải đưa ra nhận định ngắn gọn nhất thì là:
 
-Nếu mục tiêu là nâng Precision từ ~0.15 lên mức dùng được và giữ/gia tăng Recall, thì nên đầu tư ở đâu trước?
+Báo cáo này không còn tranh luận "model nào tốt hơn".
 
-Tôi đọc các số hiện có như sau:
+Nó đang tranh luận:
 
-Plain Text
-Hiện trạng sau EXP-044
- 
-Precision @0.3 = 0.148
-Recall @0.3 = 0.424
- 
-R tâm = 0.776–0.818
-Xoá box = 3.84 / ảnh
-Vẽ thêm = 0.41 / ảnh
+pipeline đang làm mất defect thật ở đâu, và có nên sửa luật gộp trước khi sửa lại ground truth hay không.
 
-Điều đó nói rằng:
+Đó là một bước trưởng thành lớn của dự án.
 
-Detector đang tìm được khá nhiều vị trí có vấn đề (R tâm cao), nhưng đang sinh quá nhiều box không đáng giữ (FP rất cao).
+Nhận định tổng thể
 
-Q1. Thứ tự ưu tiên F / T / D / M
-P0
-F — Giảm box sai
-
-Làm trước tất cả.
-
-Lý do:
+Tôi đồng ý khoảng:
 
 Plain Text
-4.90 thao tác / ảnh
- 
-Trong đó
- 
-3.84 = xoá box
+80–85%
 
-Tức:
+với kết luận cuối:
 
 Plain Text
-78% công người
+B′
 
-đang đến từ box rác.
+và đặc biệt đồng ý với:
 
-Không phải từ thiếu recall.
+Plain Text
+046A trước
+ALN-197 trước
+046B/046C sau
 
-P1
-D — Thêm dữ liệu + train lại
+1. Điều quan trọng nhất báo cáo phát hiện
+Trước đây
 
-Ngay sau F.
+Suy nghĩ mặc định là:
+
+Plain Text
+Precision thấp
+↓
+Detector kém
+↓
+Train lại
+Sau EXP-045
+
+Số liệu audit:
+
+Plain Text
+Rác thật 35/85 = 41%
+ 
+Có vết thật 36/85 = 42%
+ 
+Bất định 14/85 = 16%
+
+Nghĩa là:
+
+Trong các box bị xoá, số box thực sự là FP không chiếm đa số áp đảo.
+
+Đây là phát hiện rất lớn.
+
+2. 046A là phần giá trị nhất
+
+Tôi đồng ý mạnh với GPT:
+
+Plain Text
+L_s
+Loss by stage
+
+Hiện tất cả mọi người đang nói:
+
+Plain Text
+FN
+
+nhưng không biết:
+
+Plain Text
+FN sinh ở đâu.
+
+Ví dụ:
+
+Plain Text
+RF phát hiện đúng
+↓
+U2 loại
+↓
+FN
+
+khác hoàn toàn với:
+
+Plain Text
+RF không phát hiện
+↓
+FN
+Vì vậy
+
+Tôi xem:
+
+Plain Text
+046A
+
+là thí nghiệm quan trọng nhất lúc này.
+
+Không phải:
+
+Plain Text
+046B
+3. F060 đáng giá nhưng chưa đủ
+
+Báo cáo rất trung thực ở điểm này.
 
 Hiện:
 
 Plain Text
-RF-DETR Hydro1
+F060
+
+mới chứng minh:
+
+Plain Text
+U2 có thể sai
+
+Chưa chứng minh:
+
+Plain Text
+U2 đáng sửa.
+
+Đó là lý do:
+
+Plain Text
+046A
+
+phải chạy trước.
+
+Tôi đồng ý.
+
+4. Pilot phải vẽ lại
+
+Đây là điểm tôi đánh giá Claude đúng nhất.
+
+Không phải:
+
+Plain Text
+Q4
+
+Mà là:
+
+Plain Text
+Pilot
+
+Vì:
+
+Plain Text
+Pilot
+
+đồng thời là:
+
+Plain Text
+Tập chọn luật
  
-20 ảnh
-↓
-79 ảnh
++
+Tập train RF-DETR
+
+Nếu Pilot thiếu:
+
+Plain Text
+30% vết
+
+thì RF-DETR đang học:
+
+Plain Text
+đừng phát hiện các vết đó.
+
+5. Tranh luận D1
+Chạy trên model cũ hay model mới?
+
+Tôi chọn:
+
+B
+Plain Text
+Sau train lại
+Vì sao?
+
+Nếu:
+
+Plain Text
+RF mới
+
+thay đổi phân bố box,
+
+thì:
+
+Plain Text
+U2r
+U2x
+
+chọn trên model cũ sẽ thành vô nghĩa.
+
+Nhưng
+
+046A:
+
+Plain Text
+làm trên model cũ ngay.
+
+Tôi hoàn toàn đồng ý.
+
+6. Tranh luận D3
+
+Đây là phần kỹ thuật quan trọng nhất.
+
+Tôi chọn:
+
+B
+Plain Text
+cùng làn
  
 
-có khả năng tạo thay đổi thực sự.
+Không chọn:
 
-P2
-M — Sửa thước
+Plain Text
+IoMin đơn thuần.
 
-Quan trọng nhưng không phải nút thắt chính của precision.
+Vì F060 chính là hậu quả của:
 
-P3
-T — Box geometry
+Plain Text
+containment
+≠
+same defect
+7. Tranh luận D4
 
-EXP-044 đã giải quyết phần lớn.
+Tôi nghiêng mạnh về:
+
+B
+Plain Text
+GPT score calibration
 
 Hiện:
 
 Plain Text
-0.5 strand
+GPT = 2.0
+
+là hard-coded.
+
+Sau EXP-045:
+
+Plain Text
+GPT
+≈
+RF
+
+về lượng rác:
+
+Plain Text
+10
+vs
+12
+
+Tức là:
+
+Plain Text
+2.0
+
+không còn cơ sở mạnh nữa.
+
+8. Tranh luận D6–D8
+
+Đây là phần GPT có chất lượng tư vấn tốt nhất.
+
+Tôi đồng ý:
+
+Plain Text
+Projection
  
 
-đã là cải tiến tốt nhất.
-
-Không nên tiếp tục đầu tư lớn vào geometry.
-
-Q2. Thiếu gì?
-
-Có.
-
-Tôi sẽ thêm:
-
-F4: Hard-negative verifier
-
-Sau detector:
+phải dựa trên:
 
 Plain Text
-RF-DETR
-↓
-Crop box
-↓
-Verifier
-↓
-Defect / Non-defect
-
-Đây là thứ đang thiếu nhất.
-
-Vì theo dữ liệu L01:
-
-Plain Text
-Dirt = 8/10 box bị xoá
-
-Hiện pipeline chưa có tầng:
-
-Plain Text
-Không phải defect.
-Q3. F1 thiết kế ổn không?
-
-Có.
-
-Nhưng tôi sẽ thêm nhãn:
-
-Plain Text
-dirt
-shadow
-groove
-strand texture
-hardware
-duplicate
-oversplit
-too_large
-Cỡ mẫu
-
-Tôi muốn ít nhất:
-
-Plain Text
-200–300 box bị xoá
- 
+4 góc box
 
 không phải:
 
 Plain Text
-50
+tâm box.
 
-Mục tiêu:
-
-Plain Text
-Pareto
-
-ổn định.
-
-Q4. Mẫu âm cho RF-DETR
-Không thêm lớp "not_defect"
-
-Tôi không khuyến nghị.
-
-Nên làm
-1
-
-Ảnh sạch
+Và:
 
 Plain Text
-0 box
-2
-
-Crop âm khó
-
-Ví dụ:
-
-Plain Text
-dirt
-groove
-texture
-bolt
-clamp
-3
-
-Tỷ lệ
-
-Plain Text
-1 positive
-:
-1–2 hard negatives
-
-Đặc biệt:
-
-Plain Text
-box bị Andy xoá
-
-là âm giá trị nhất.
-
-Q5. Bộ lọc thứ hai (Verifier)
-Tôi đánh giá rất cao
-
-P0.
-
-Pipeline:
-
-Plain Text
-RF-DETR
-↓
-25 proposal
- 
-↓
- 
-DINOv2 / CNN verifier
- 
-↓
- 
-8 proposal
-Dữ liệu
-
-Dùng:
-
-Plain Text
-TP box
-
-và:
-
-Plain Text
-Box Andy xoá
-
-từ Stage 1.
-
-Cỡ mẫu tối thiểu
-Plain Text
-300 positives
-300 negatives
-Ngưỡng
-
-Ưu tiên:
-
-Plain Text
-Recall ≥ 95%
-
-rồi tối đa hóa Precision.
-
-Q6. Recall vết nhỏ
-
-Hiện:
-
-Plain Text
-25 px wide
-144 px long
-
-Tôi sẽ thử:
-
-Baseline
-Plain Text
-512 native tile
-Variant
-Plain Text
-768 native tile
-Variant
-Plain Text
-SAHI
-overlap 20–30%
-
-GPU 6GB vẫn khả thi với RF-DETR Small.
-
-Q7. 79 ảnh có đủ không?
-Cho vòng tiếp theo
-
-Có.
-
-Cho production
-
-Không.
-
-Kỳ vọng thực tế:
-
-Plain Text
-Recall
- 
-0.42
-→
-0.55–0.65
-
-Nếu:
-
-Plain Text
-79 ảnh
+same_defect
 +
-hard negatives
-+
-Hydro init
-D5 self-supervised
+different_defect
 
-Không ưu tiên.
+collection là ý rất hay.
 
-Sau:
+9. Tranh luận D11
+
+Tôi không thích:
+
+A
+Plain Text
+length >= X
+AND
+contrast >= Y
+
+Tôi nghiêng nhiều hơn về:
+
+B
+Plain Text
+Logistic
+
+Tại sao?
+
+Vì:
 
 Plain Text
-Verifier
-Q8. Vẽ lại thước
-Có
+abrasion
+scratch
+dark spot
 
-Nhưng chỉ:
+rất khó có một ngưỡng hình chữ nhật ổn định.
 
-Plain Text
-10–15 ảnh
+10. Tranh luận D15
 
-Đo:
+Đây là P0.
 
-Plain Text
-Self agreement
+Tôi đồng ý với:
 
-Ví dụ:
-
-Plain Text
-Image A
- 
-Day 1
-Day 7
-
-Nếu:
-
-Plain Text
-κ < 0.7
-
-thì ontology chưa ổn.
-
-Q9. Precision ≥ 0.60 có thực tế không?
-Với detector đơn
-
-Hiện tại:
-
-Plain Text
-0.148
- 
-
-↓
-
-Plain Text
-0.60
-
-rất khó.
-
-Với verifier tầng hai
-
-Tôi nghĩ:
-
-Plain Text
-0.40–0.60
-
-là có cơ hội.
-
-KPI tôi thích hơn
-Plain Text
-Active minutes / image
-
-và:
-
-Plain Text
-Delete actions / image
-
-Ví dụ:
-
-Plain Text
-4.90
-↓
-2.50
-
-quan trọng hơn:
-
-Plain Text
-0.148
-↓
-0.25
-Q10. Điều nguy hiểm nhất chưa hỏi
-Không phải detector
-
-Không phải SAM.
-
-Ontology drift
-
-Hiện:
-
-Plain Text
-crushed
-↔
-long scratch
-
-chưa ổn.
-
-Nếu ontology không ổn:
-
-Plain Text
-mọi số Precision
-Recall
-
-đều nhiễu.
-
-Kế hoạch tôi khuyến nghị
-Bước 1 (P0)
-
-F1
-
-Plain Text
-Thu 200–300 box bị xoá
-
-↓
-
-Pareto nguyên nhân.
-
-Bước 2 (P0)
-
-D1
-
-Plain Text
-79 ảnh
-
-↓
-
-chuẩn 0.5 strand.
-
-Bước 3 (P0)
-
-D2
-
-Plain Text
-RF-DETR retrain
-Bước 4 (P0)
-
-F4 mới
-
+C
 Plain Text
 Verifier
 
-DINOv2 hoặc CNN nhẹ.
+hơn là:
 
-Bước 5
+A
+Plain Text
+negative tiles
 
-Đánh giá lại:
+Một classifier:
 
 Plain Text
-Precision
-Recall
-Delete actions
-Bước 6
+defect / not defect
 
-Nếu:
+nhỏ phía sau detector có khả năng tăng precision nhiều hơn.
 
-Plain Text
-Precision > 0.35–0.40
+11. Tranh luận D16
 
-mới cân nhắc:
+Tôi rất thích ý tưởng:
 
 Plain Text
-Pseudo labels
-D5
-3 rủi ro lớn nhất
-R1
+canh_bao
 
-Ontology:
+Không phải:
 
 Plain Text
-crushed ↔ long scratch
-R2
+delete
 
-Verifier cắt FP nhưng giết Recall.
+Mà:
 
-R3
+Plain Text
+warning bucket
 
-79 ảnh vẫn không đại diện cho tất cả video.
+Ví dụ:
 
-Kết luận cuối
+Plain Text
+bụi
+mốc
+biên cáp
 
-Nếu chỉ được đầu tư vào một việc duy nhất để tăng precision:
+↓
 
-Đừng tối ưu detector trước. Hãy xây một tầng verifier "defect / not-defect" học từ các box bị Andy xoá.
+Plain Text
+màu riêng
 
-Từ các số liệu hiện tại, đó là nơi có xác suất cải thiện precision cao nhất và chi phí thấp nhất.
+↓
+
+Annotator xử lý theo nhóm.
+
+Đây là tư duy workflow tốt.
+
+Tôi chọn gì cho D13
+Vùng dày đặc nhiều loại
+
+Tôi chọn:
+
+A
+Plain Text
+mỗi loại
+1 day_dac
+
+Không chọn:
+
+Plain Text
+1 vùng hỗn hợp
+
+vì:
+
+Plain Text
+Stage 2
+
+sẽ học rất khó.
+
+Điều còn thiếu lớn nhất
+
+Tôi nghĩ báo cáo còn thiếu:
+
+Attribution Matrix
+
+Ví dụ:
+
+Source	Dust	Texture	True Defect
+GPT	?	?	?
+RF	?	?	?
+
+Hiện 046A sẽ sinh đúng dữ liệu này.
+
+Tôi muốn nó thành KPI chính.
+
+Đề xuất cuối
+Duyệt
+
+✅ B′ hoàn chỉnh.
+ ✅ 046A ngay.
+ ✅ ALN-197 pilot trước.
+ ✅ GPT schema truy vết (drop_reason, merge_parent_ids, L_s).
+ ✅ Baseline U2 chạy lại trên GT mới.
+
+Chưa duyệt
+
+❌ U2r chính thức.
+ ❌ U2x chính thức.
+ ❌ GPT score hiệu chỉnh.
+ ❌ Gộp xiên.
+
+trước khi có:
+
+Plain Text
+046A
++
+Pilot v1.1
+Kết luận một câu
+
+Điều giá trị nhất của CONS-057 là nó chuyển EXP-046 từ một bài toán "tối ưu luật gộp" thành một bài toán "truy vết nơi pipeline làm mất defect". Nếu 046A được làm đúng, khả năng rất cao dự án sẽ phát hiện rằng vấn đề lớn hơn nằm ở ground truth, nguồn proposal và N01 hơn là ở 3 dòng code gộp box.

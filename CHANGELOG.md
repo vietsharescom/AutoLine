@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-08 — phiên 28
+- QĐ 166–174: REF-016 v1.0 → v1.1 APPROVED (v1.2 DRAFT) · EXP-045 v1.0 DONE (GT AUDIT REQUIRED) · phương án B′ luật gộp · ngưỡng theo mắt người + đo mức máy · Class Card v0 = cổng vẽ lại pilot · D13 = A vùng dày đặc nhiều loại.
+- Mới: `experiments/ALN-EXP-045_…/f1.py` (cập nhật) + `make_bao_cao.py` + `BAO_CAO_THU_NGHIEM.md` + Word v1.0 · `tests/test_f1_audit.py` (17) · ALN-EXP-046 / 047 README v0.5 DRAFT · ALN-REF-017 Class Card v0 DRAFT · ALN-CONS-055…059 · CA-036.
+
 ## 2026-11-07 — phiên 27
 - QĐ 161–165: LineVue IoU 0,3 · EXP-044 DONE (bề rộng sợi theo video, gộp vết dài 0,5 sợi) · kế hoạch tăng P / R 8 giai đoạn (ALN-RPT-032 v1.0).
 - Mới: `src/autoline/be_rong_soi.py` + `tests/test_be_rong_soi.py` (23) · `scripts/stage1_lo.py` bước gộp · `configs/stage1_nhap.yaml` `gop_vet_dai` · ALN-CONS-050…054 · ALN-REF-013 v2.0 · ALN-REF-016 / ALN-EXP-043 / ALN-EXP-045 DRAFT · backlog ALN-201…208. 0 USD.

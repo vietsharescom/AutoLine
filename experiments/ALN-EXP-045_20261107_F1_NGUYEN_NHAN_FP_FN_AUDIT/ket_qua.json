@@ -1,0 +1,688 @@
+{
+ "ba_khoi": {
+  "rac_that": 35,
+  "hinh_hoc": 9,
+  "thuoc_thieu": 19,
+  "vet_dung": 8,
+  "bat_dinh": 14,
+  "n": 85
+ },
+ "theo_nhom": {
+  "A": {
+   "co_vet": 16,
+   "khong_vet": 17,
+   "bat_dinh": 7
+  },
+  "B": {
+   "bat_dinh": 3,
+   "khong_vet": 5,
+   "co_vet": 2
+  },
+  "C": {
+   "co_vet": 18,
+   "khong_vet": 13,
+   "bat_dinh": 4
+  },
+  "D": {},
+  "E": {
+   "co_vet": 21,
+   "bat_dinh": 1,
+   "khong_vet": 3
+  },
+  "F+": {
+   "co_vet": 15
+  },
+  "F-": {
+   "bat_dinh": 1,
+   "khong_vet": 8,
+   "co_vet": 1
+  },
+  "G": {
+   "bat_dinh": 2,
+   "khong_vet": 6,
+   "co_vet": 4
+  }
+ },
+ "T1": {
+  "n": 85,
+  "dat": true,
+  "theo_nhom": {
+   "A": {
+    "o": 40,
+    "anh": 15,
+    "video": 11
+   },
+   "B": {
+    "o": 10,
+    "anh": 4,
+    "video": 4
+   },
+   "C": {
+    "o": 35,
+    "anh": 21,
+    "video": 12
+   }
+  }
+ },
+ "T2a": {
+  "dem": 15,
+  "n": 15,
+  "dat": true
+ },
+ "T2b": {
+  "dem": 8,
+  "n": 10,
+  "dat": true
+ },
+ "T2c": {
+  "dem": 2,
+  "n": 10,
+  "co_thien_giu": false
+ },
+ "T3": {
+  "theo_nhom": {
+   "A": {
+    "dem": 12,
+    "n": 40
+   },
+   "B": {
+    "dem": 1,
+    "n": 10
+   },
+   "C": {
+    "dem": 6,
+    "n": 35
+   }
+  },
+  "gop": {
+   "dem": 19,
+   "n": 85
+  },
+  "ktc_gop": [
+   0.13,
+   0.329
+  ],
+  "kich_hoat": true,
+  "tap_trung_video_xem_tay": {
+   "inspection_04": {
+    "dem": 5,
+    "n": 9
+   }
+  }
+ },
+ "pareto": {
+  "box": {
+   "N01": 15,
+   "N03": 1,
+   "N04": 5,
+   "N02": 3,
+   "chua_ma": 4,
+   "N10": 7
+  },
+  "anh": {
+   "N03": 1,
+   "N02": 3,
+   "N10": 6,
+   "N04": 3,
+   "N01": 14,
+   "chua_ma": 3
+  },
+  "video": {
+   "N03": 1,
+   "N02": 2,
+   "N10": 4,
+   "N04": 3,
+   "N01": 11,
+   "chua_ma": 3
+  },
+  "cap": {
+   "A": {
+    "N03": 1,
+    "N04": 3,
+    "N01": 11,
+    "chua_ma": 3,
+    "N02": 1,
+    "N10": 7
+   },
+   "B": {
+    "N01": 4,
+    "N02": 2,
+    "chua_ma": 1,
+    "N04": 2
+   }
+  }
+ },
+ "T4": {
+  "lon_nhat": "N01",
+  "ti_le": 0.429,
+  "uu_tien": true
+ },
+ "FN": {
+  "nhan": {
+   "may_lech": 17,
+   "vet_mo": 4,
+   "bat_dinh": 1,
+   "khong_phai_vet": 3
+  },
+  "nhom": {
+   "kho_dinh_vi": 17,
+   "kho_nhan_dien": 4,
+   "bat_dinh": 1,
+   "loi_quy_uoc": 3
+  },
+  "n": 25
+ },
+ "G": {
+  "n": 12,
+  "quan_he": {
+   "co_gt_co_may": 2,
+   "khong_gt_co_may": 1,
+   "": 1
+  },
+  "ca_hai_bo_sot": 0
+ },
+ "T6": {
+  "dat": true
+ },
+ "T5": {
+  "dat": null
+ },
+ "gio": {
+  "l1": 27.7,
+  "l2": 735.1,
+  "giay_o": 311.3
+ },
+ "ket_luan": "GT AUDIT REQUIRED",
+ "truoc_sua_ghi_chu": {
+  "ket_luan": "INCONCLUSIVE",
+  "ba_khoi": {
+   "rac_that": 6,
+   "hinh_hoc": 9,
+   "thuoc_thieu": 20,
+   "vet_dung": 8,
+   "bat_dinh": 10,
+   "n": 85,
+   "thieu_tang2": 32
+  },
+  "T2a": {
+   "dem": 15,
+   "n": 15,
+   "dat": true
+  },
+  "T2b": {
+   "dem": 2,
+   "n": 10,
+   "dat": false
+  },
+  "T2c": {
+   "dem": 5,
+   "n": 10,
+   "co_thien_giu": true
+  },
+  "T3": {
+   "theo_nhom": {
+    "A": {
+     "dem": 12,
+     "n": 40
+    },
+    "B": {
+     "dem": 1,
+     "n": 10
+    },
+    "C": {
+     "dem": 7,
+     "n": 35
+    }
+   },
+   "gop": {
+    "dem": 20,
+    "n": 85
+   },
+   "ktc_gop": [
+    0.148,
+    0.337
+   ],
+   "kich_hoat": true,
+   "tap_trung_video_xem_tay": {
+    "inspection_04": {
+     "dem": 5,
+     "n": 9
+    }
+   }
+  },
+  "T4": {
+   "lon_nhat": "N04",
+   "ti_le": 0.5,
+   "uu_tien": true
+  },
+  "FN": {
+   "nhan": {
+    "may_lech": 17,
+    "vet_mo": 4,
+    "thieu_tang2": 4
+   },
+   "nhom": {
+    "kho_dinh_vi": 17,
+    "kho_nhan_dien": 4,
+    "thieu_tang2": 4
+   },
+   "n": 25
+  },
+  "G": {
+   "n": 12,
+   "quan_he": {
+    "": 3,
+    "co_gt_co_may": 3,
+    "co_gt_khong_may": 1,
+    "khong_gt_co_may": 2
+   },
+   "ca_hai_bo_sot": 0
+  }
+ },
+ "sua_ghi_chu": {
+  "n": 49,
+  "ds": [
+   [
+    "F004",
+    "co_vet",
+    "khong_vet",
+    "vet_chua_ve"
+   ],
+   [
+    "F008",
+    "co_vet",
+    "bat_dinh",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F013",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F035",
+    "co_vet",
+    "bat_dinh",
+    ""
+   ],
+   [
+    "F040",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F042",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F047",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F049",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F052",
+    "co_vet",
+    "khong_vet",
+    "co_gt_khong_may"
+   ],
+   [
+    "F053",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F056",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F058",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F061",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F063",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F065",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F067",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F068",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F073",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F077",
+    "co_vet",
+    "bat_dinh",
+    ""
+   ],
+   [
+    "F078",
+    "co_vet",
+    "bat_dinh",
+    ""
+   ],
+   [
+    "F080",
+    "co_vet",
+    "khong_vet",
+    "co_gt_co_may"
+   ],
+   [
+    "F081",
+    "co_vet",
+    "bat_dinh",
+    "khong_gt_co_may"
+   ],
+   [
+    "F083",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F085",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F086",
+    "co_vet",
+    "bat_dinh",
+    ""
+   ],
+   [
+    "F087",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F088",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F089",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F090",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F095",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F103",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F107",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F110",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F118",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F119",
+    "co_vet",
+    "bat_dinh",
+    ""
+   ],
+   [
+    "F120",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F121",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F123",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F126",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F128",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F132",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F133",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F135",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F136",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F137",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F138",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F143",
+    "co_vet",
+    "khong_vet",
+    "khong_gt_khong_may"
+   ],
+   [
+    "F144",
+    "co_vet",
+    "khong_vet",
+    ""
+   ],
+   [
+    "F145",
+    "co_vet",
+    "khong_vet",
+    ""
+   ]
+  ]
+ },
+ "the_ghi_chu": {
+  "tong": {
+   "gt_rong": 17,
+   "nho_duoi_nguong": 16,
+   "mold": 12,
+   "abrasion_nhe": 9,
+   "vung_day_dac": 7,
+   "vet_doc_bien": 6,
+   "cap_oxy_hoa": 5,
+   "den_chua_dinh_nghia": 4,
+   "mix_chong": 4,
+   "gop_xien": 3,
+   "khe_bui": 3,
+   "discoloration": 2,
+   "chua_co_lop": 2,
+   "cap_cu": 1,
+   "bong_ram": 1,
+   "gt_gop": 1,
+   "theo": 1,
+   "lop_crush_scratch": 1,
+   "welded_doc": 1,
+   "gt_hep": 1,
+   "bent_strand": 1,
+   "canh_bao": 1,
+   "phan_sang": 1,
+   "khac": 1,
+   "gt_thua": 1,
+   "abrasion": 1
+  },
+  "theo_loai": {
+   "may": {
+    "nho_duoi_nguong": 15,
+    "mold": 9,
+    "abrasion_nhe": 7,
+    "gt_rong": 6,
+    "den_chua_dinh_nghia": 4,
+    "vet_doc_bien": 3,
+    "cap_oxy_hoa": 3,
+    "vung_day_dac": 2,
+    "theo": 1,
+    "mix_chong": 1,
+    "lop_crush_scratch": 1,
+    "welded_doc": 1,
+    "canh_bao": 1,
+    "phan_sang": 1,
+    "khe_bui": 1
+   },
+   "nguoi": {
+    "gt_rong": 9,
+    "vung_day_dac": 4,
+    "gop_xien": 3,
+    "vet_doc_bien": 2,
+    "chua_co_lop": 2,
+    "khe_bui": 2,
+    "mix_chong": 2,
+    "gt_gop": 1,
+    "abrasion_nhe": 1,
+    "gt_hep": 1,
+    "bent_strand": 1,
+    "nho_duoi_nguong": 1,
+    "gt_thua": 1,
+    "abrasion": 1
+   },
+   "patch": {
+    "mold": 3,
+    "discoloration": 2,
+    "gt_rong": 2,
+    "cap_oxy_hoa": 2,
+    "cap_cu": 1,
+    "bong_ram": 1,
+    "vung_day_dac": 1,
+    "mix_chong": 1,
+    "abrasion_nhe": 1,
+    "vet_doc_bien": 1,
+    "khac": 1
+   }
+  }
+ },
+ "am_kho_F2": [
+  "A-pilot-P16-u11",
+  "B-l01-L01-09-L01-L01-09-000",
+  "B-l01-L01-08-L01-L01-08-002",
+  "A-pilot-P06-u5",
+  "A-pilot-P06-u10",
+  "A-pilot-P13-u2",
+  "A-pilot-P02-u12",
+  "B-l01-L01-10-L01-L01-10-000",
+  "A-pilot-P24-u3",
+  "A-pilot-P13-u11",
+  "A-pilot-P13-u7",
+  "A-pilot-P21-u8",
+  "A-pilot-P08-u6",
+  "A-pilot-P10-u0",
+  "A-pilot-P06-u8",
+  "B-l01-L01-08-L01-L01-08-004",
+  "B-l01-L01-08-L01-L01-08-000",
+  "A-pilot-P09-u4",
+  "A-pilot-P21-u3",
+  "A-pilot-P16-u9",
+  "A-pilot-P23-u1",
+  "A-pilot-P09-u5"
+ ],
+ "csv": {
+  "goc": "runs\\ALN-EXP-045\\f1_andy_v1_20261108_sua1.csv",
+  "goc_sha256": "bd41385ef60319e5363d9219d42fa4c29cab758ce17bb3765bc7b030314c4ec4",
+  "lap": null
+ }
+}

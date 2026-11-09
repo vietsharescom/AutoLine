@@ -115,6 +115,15 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261106_andy_aln_qd160_duyet_exp041_rpt029.md | chat phiên ALN 2026-11-06 (phiên 25) — QĐ 160 duyệt EXP-041 + RPT-029 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261107_andy_aln_qd164_gop_05_soi.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 164 gộp vết dài 0,5 sợi (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261107_andy_aln_qd165_duyet_ke_hoach_precision_recall.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 165 duyệt kế hoạch tăng P / R 8 giai đoạn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd166_chuoi_doan_gop_het.md | chat phiên ALN 2026-11-07 (phiên 28) — QĐ 166 chuỗi đoạn vết gộp hết theo 0,5 sợi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd167_duyet_ref016.md | chat phiên ALN 2026-11-07 (phiên 28) — QĐ 167 duyệt ALN-REF-016 v1.0 protocol vẽ box LineVue (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd168_duyet_cons055_exp045_v02.md | chat phiên ALN 2026-11-07 (phiên 28) — QĐ 168 duyệt phương án CONS-055 §4 → EXP-045 v0.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261107_andy_aln_qd169_duyet_exp045_v02.md | chat phiên ALN 2026-11-07 (phiên 28) — QĐ 169 duyệt ALN-EXP-045 v0.2 F1 + FN audit (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd170_chap_nhan_exp045_lam_tiep.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 170 chấp nhận EXP-045 = GT AUDIT REQUIRED, làm tiếp (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd171_duyet_ref016_v11.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 171 duyệt ALN-REF-016 v1.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd174_dong_y_het_cons059.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 174 đồng ý 4 việc CONS-059 §4 + viết bản cuối từng tài liệu trước khi code (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd173_nguong_theo_nguoi_do_muc_may.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 173 ngưỡng theo mắt người + đo mức máy phát hiện ổn định + máy hỗ trợ hết, người review / verify (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261108_andy_aln_qd172_duyet_b_phay_cons057.md | chat phiên ALN 2026-11-08 (phiên 28) — QĐ 172 chấp nhận B′ (CONS-057 v0.3) + ALN-197 pilot trước (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261107_andy_aln_qd163_duyet_exp044_v02.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 163 duyệt EXP-044 v0.2 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261107_andy_aln_qd162_duyet_exp044.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 162 duyệt EXP-044 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261107_andy_aln_qd161_iou_03_linevue.md | chat phiên ALN 2026-11-07 (phiên 27) — QĐ 161 LineVue IoU 0,3 chính · Hydro 0,5 (viết tại dự án, không chép) | — | — |

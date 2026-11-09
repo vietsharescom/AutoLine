@@ -1,173 +1,214 @@
-Phản biện ALN-REF-016 v0.1 — Protocol vẽ box và chấm LineVue
-Kết luận ngắn: Phương án hiện tại đúng hướng và có thể dùng làm bản M0 để khóa quy ước, nhưng tôi chưa khuyến nghị duyệt nguyên trạng. Có ba điểm cần sửa trước khi triển khai chính thức: cách xử lý bat_dinh trong phép chấm, quy tắc gộp vết đứt đoạn, và cách áp dụng box cho vết giao nhau. Ngoài ra, cần bổ sung một số quy tắc để hai người vẽ độc lập không diễn giải khác nhau.
+Tư vấn chuyên sâu tranh luận thiết kế 046B / 046C + các việc liên quanTôi trả lời từng điểm D1–D18 và các câu hỏi theo đúng khuôn. Mọi khuyến nghị đều ưu tiên: (1) không chọn cấu hình trên thước/model sẽ thay đổi, (2) bảo vệ recall vết thật, (3) giảm rủi ro quá khớp trên 23 ảnh.Trả lời từng điểm tranh luận D1–D18D1. Chạy 046B/C trên dự đoán model nào?
 
-Tài liệu đã làm tốt việc tách quy ước vẽ, ảnh âm, thước chấm, chia tập và FN audit. Việc giữ baseline V0 cùng thước đo cũng rất quan trọng: P@0,3 = 0,148; R@0,3 = 0,424; R tâm = 0,776; 4,90 thao tác/ảnh. Đây là mốc để đánh giá cải tiến, không nên thay đổi quy tắc chấm giữa các vòng rồi so trực tiếp kết quả. ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+Quan điểm: Chọn C (chọn trên model cũ + xác nhận 1 lần trên model mới).
 
-1. Đánh giá tổng thể
-Phần	Đánh giá	Nhận xét
-3.1 Quy tắc vẽ box	Khá tốt	Có quy tắc một vùng vết, gộp đoạn, broken/welded và phụ kiện
-3.2 Vết / không phải vết	Cần bổ sung	N01–N05 hữu ích nhưng chưa đủ cho các trường hợp ranh giới
-3.3 Ảnh âm	Đúng hướng	Điều kiện rà hết cáp và không có bat_dinh giúp tránh âm giả
-3.4 Chấm điểm	Cần sửa	Chưa định nghĩa đầy đủ cách loại box bất định khỏi phép ghép và mẫu số
-3.5 Chia tập	Tốt	Chia theo video và giữ E3/Q4 cho nghiệm thu là hợp lý
-3.6 Baseline	Tốt	Có số liệu và thước cố định
-3.7 FN audit	Cần làm rõ	Có ý tưởng đúng nhưng cần tránh sửa thước dựa trên kết quả máy một cách thiên lệch
-3.8 Andy quyết	Nên duyệt có điều kiện	Cả ba đề xuất đều hợp lý, nhưng câu 1 và 2 cần thêm điều kiện kỹ thuật
+Lý do: Model sẽ được train lại (pilot vẽ lại + mẫu âm). Luật chọn trên model cũ có thể không còn tối ưu, nhưng chạy đầy đủ sau train lại sẽ chậm và dùng chính tập phát triển để train. Cách C cho phép tiến nhanh mà vẫn có kiểm chứng.
 
-Tôi đánh giá tài liệu này là protocol vận hành được sau khi bổ sung, chưa phải protocol đủ chặt để nhiều người cùng gán nhãn và tạo ra dữ liệu có thể so sánh dài hạn.
-2. Những điểm cần sửa trước khi Andy duyệt
-P0 — Phải bổ sung trước khi tạo lô nhãn mới
-P0.1 — Định nghĩa phép chấm bat_dinh chính xác hơn
+Rủi ro chọn nhầm: Nếu khác biệt lớn giữa hai model → phải ưu tiên kết quả model mới và có thể phải chỉnh lại tham số.
 
-Hiện tài liệu nói box máy chồng bat_dinh với IoU ≥ 0,3 thì bỏ khỏi đếm; box bat_dinh không tính FN. Nhưng chưa rõ các trường hợp:
-- Một box máy chồng cả một box vết thật và một box bat_dinh.
-- Một box máy chỉ chạm một phần nhỏ vùng bat_dinh.
-- Hai box máy cùng chồng một vùng bat_dinh.
-- Box máy có phần lớn diện tích nằm ngoài vùng bất định nhưng vẫn đạt IoU 0,3 với vùng đó.
-Nếu chỉ dùng IoU ≥ 0,3 với bat_dinh, kết quả có thể phụ thuộc mạnh vào kích thước box. Một box máy lớn có thể chồng vùng bất định nhưng vẫn chứa một phần đáng kể nền hoặc vết khác.
+Độ tin cậy: Cao.D2. Điều kiện mở 046B khi 046A ra “U2 có lỗi nhưng nhỏ”
 
-Đề xuất sửa:
-1. Ghép box máy với box vết rõ ràng trước.
-2. Box máy đã ghép TP không được loại chỉ vì đồng thời chồng bat_dinh.
-3. Với box máy chưa ghép TP, chỉ loại khỏi FP nếu thỏa điều kiện overlap với bat_dinh đã khóa.
-4. Mọi box bị loại theo quy tắc này phải được thống kê riêng: ignored_uncertain.
-5. Báo cáo số lượng box bat_dinh, số box máy bị ignore và tỷ lệ ảnh có bất định.
-Tôi đề nghị thử quy tắc IoA — tỷ lệ diện tích box máy nằm trong vùng bất định — bên cạnh IoU. Ví dụ, chỉ ignore khi ít nhất 50% diện tích box máy nằm trong vùng bat_dinh. 50% là ngưỡng thử nghiệm đề xuất, chưa phải ngưỡng đã được xác nhận bằng dữ liệu.
+Quan điểm: Chọn A (vẫn chạy 046B, vì rẻ).
 
-Không nên để bat_dinh trở thành cách làm giảm FP một cách vô tình.
+Lý do: Chi phí gần như 0. Dù quy mô nhỏ vẫn nên có số liệu định lượng trên thước mới để đóng vấn đề.
 
-P0.2 — V2 cần định nghĩa cách đo khoảng cách
+Rủi ro: Lãng phí rất ít thời gian phân tích nếu thật sự không đáng.
 
-V2 hiện có điều kiện chồng ngang ít nhất 50% và khe dọc trục không quá 0,5 bề rộng sợi. Đây là quy tắc tốt, nhưng cần nói rõ:
-- Trục nào được dùng để xác định “dọc trục”?
-- Đo khoảng cách giữa hai đầu box hay giữa hai vùng vết thực tế?
-- Nếu cáp cong hoặc vết xiên thì đo theo trục cáp hay trục ảnh?
-- Nếu chuỗi vết có ba đoạn A–B–C, mỗi cặp liền kề đều cách nhau dưới ngưỡng nhưng A và C cách xa nhau thì gộp cả ba hay chỉ gộp từng cặp?
-Điểm cuối rất quan trọng. Quy tắc gộp theo cặp có thể tạo ra hiện tượng chaining: một chuỗi nhiều đoạn nhỏ được gộp thành một box rất dài dù hai đầu chuỗi không còn gần nhau.
+Độ tin cậy: Cao.D3. Định nghĩa “mảnh GPT cùng vết với box RF”
 
-Đề xuất: xác định trục cáp tại vùng vết; đo khe theo phương dọc trục cáp và độ chồng theo phương vuông góc. Với chuỗi từ ba đoạn trở lên, cho phép gộp liên tiếp nhưng phải kiểm tra chiều dài tổng thể và tính liên tục của vùng vết. Nếu không có bằng chứng hình ảnh đủ rõ, giữ hai box và ghi nhận để bàn quy ước.
+Quan điểm: Chọn B (thêm điều kiện cùng làn: khoảng chiếm chỗ theo trục ngang sợi nằm trong box RF ± 0,5 sợi).
 
-Đồng thời ghi rõ bề rộng sợi 69/56/44 px được đo trên ảnh gốc, không phải ảnh resize. Nếu ảnh có thay đổi tỷ lệ hoặc phối cảnh, phải xác định lại bề rộng cục bộ thay vì dùng một con số cố định.
+Lý do: Chỉ IoMin ≥ 0,5 dễ giữ nhầm mảnh GPT nằm trên sợi kề hoặc vùng nền. Điều kiện làn là rẻ và phù hợp hình học cáp. Độ phủ (C) phức tạp hơn và dễ bị ảnh hưởng bởi box RF lỏng.
 
-P0.3 — V5 vết giao nhau cần quy tắc ghép và chấm
+Rủi ro: 0,5 sợi là số chọn tay; nên đo phân bố khoảng cách ngang trên cặp cùng vết (từ thước mới) để tinh chỉnh.
 
-Tôi đồng ý về nguyên tắc: hai vết giao nhau thực sự thì mỗi vết là một box, cho phép hai box chồng nhau. Tuy nhiên, khi hai box chồng nhau, cần quy định:
-- Một box máy lớn bao cả hai vết chỉ được ghép với tối đa một box GT.
-- Không được tính một box máy thành hai TP.
-- Nếu máy chỉ phát hiện một trong hai vết, vết còn lại vẫn phải tính FN.
-- Nếu người gán nhãn không thể xác định hai vết riêng biệt, không tự ép thành hai box.
-Đây là hệ quả trực tiếp của quy tắc ghép 1–1 trong §3.4. Nên ghi rõ để tránh việc V5 làm thay đổi ngầm cách tính P/R.
-P1 — Nên bổ sung trong cùng phiên bản
-P1.1 — Thêm mã nguyên nhân cho các trường hợp không chắc
+Độ tin cậy: Vừa–cao.D4. Điểm GPT khi so với RF
 
-N01–N05 đang phân loại các loại không phải vết, nhưng chưa bao quát hết tình huống thực tế. Có thể thêm:
-Mã	Ý nghĩa đề xuất
-N06	Vết thật chưa được vẽ trong GT — dùng cho FN audit, không phải một loại ảnh âm
-N07	Không phân biệt được vết với hư hỏng bề mặt do chất lượng ảnh
-N08	Vùng vết bị che khuất, không đủ bằng chứng để vẽ
-N09	Vết nằm sát ranh giới dải cáp, không xác định được thuộc cáp hay phụ kiện
+Quan điểm: Chọn B (điểm GPT hiệu chỉnh = precision box GPT đo trên pilot mới).
 
-Không nhất thiết phải đưa tất cả thành nhãn huấn luyện. Mục đích là để người kiểm tra biết vì sao một trường hợp bị bỏ qua.
+Lý do: Điểm 2,0 cố định quá mạnh và không có cơ sở. Một số precision chung trên pilot mới là cách đơn giản nhất có dữ liệu. Điểm theo vị trí (C) dễ quá khớp.
 
-P1.2 — Quy định thao tác và thời gian của bat_dinh
+Rủi ro: Precision trên 23 ảnh có phương sai cao → nên dùng khoảng tin cậy hoặc làm mượt.
 
-Nếu một ảnh có nhiều box bat_dinh, thao tác của người duyệt có thể tăng nhưng P/R lại không tính chúng. Vì mục tiêu AutoLine cuối cùng là giảm công người, cần đo riêng:
-- Số box bat_dinh/ảnh.
-- Thời gian xử lý bất định.
-- Số trường hợp phải chuyển cho người thứ hai.
-- Tỷ lệ bat_dinh cuối cùng được xác nhận là vết thật hoặc không phải vết.
-Không nên chỉ đo số thao tác giữ/kéo/xóa/vẽ thêm mà bỏ qua phần công xử lý bất định.
+Độ tin cậy: Vừa.D5. Ngưỡng RF τ trong U2r
 
-P1.3 — Làm rõ V7: mask máy không phải chân lý nhãn
+Quan điểm: Chọn B (chọn τ trên pilot mới theo tiêu chí khóa trước, khóa trước khi đụng holdout).
 
-Tài liệu ghi chỉ vẽ vết trên dải cáp, đồng thời đề cập mask Qwen3-VL + SAM3 và lọc k=8. Cần phân biệt:
-- Người gán nhãn xác định vùng cáp theo ảnh.
-- Mask máy chỉ hỗ trợ lọc đề xuất, không được tự động quyết định một vết thật là ngoài cáp.
-- Nếu mask bỏ sót một vùng cáp hoặc vết ở biên, người duyệt vẫn có quyền giữ box và ghi nhận lỗi mask.
-Nếu không, một lỗi của bước xác định dải cáp sẽ biến thành FN mà không ai nhận ra.
+Lý do: 0,5 cố định không có cơ sở. U2r-all (C) nguy hiểm vì giữ cả box RF điểm thấp (dễ là rác).
 
-P1.4 — Khóa quy tắc vẽ và quy tắc chấm thành phiên bản
+Rủi ro chọn nhầm: Quá khớp trên 23 ảnh. Giảm rủi ro bằng cách chỉ cho phép chọn trong lưới thưa (0,35 / 0,45 / 0,55) và yêu cầu cải thiện rõ trên nhiều video.
 
-Tài liệu đang là v0.1 DRAFT, nhưng §2 đã quy định ghi REF016_v1 trong data_sources.yaml. Tôi đề nghị chỉ dùng REF016_v1 sau khi Andy duyệt và protocol được đóng băng. Nếu chưa duyệt, dữ liệu thử nghiệm phải mang nhãn phiên bản draft riêng.
+Độ tin cậy: Cao.D6. Gộp xiên — trục đo
 
-Khi thay đổi quy tắc sau này, không sửa đè nhãn cũ mà phải ghi rõ phiên bản quy tắc, đúng như tinh thần §3.7.
-3. Tối ưu thứ tự triển khai
-Tôi không đề xuất mở rộng protocol quá nhiều ngay từ đầu. Mục tiêu là đủ chặt để tạo dữ liệu D1, đo F1/FN audit và đánh giá công người mà không làm chậm tiến độ.
-Ưu tiên	Việc cần làm	Đầu ra
-P0	Khóa bat_dinh, V2, V5 và quy tắc ghép 1–1	Protocol được duyệt
-P0	Thử vẽ độc lập 10–15 ảnh có vết giao nhau, vết đứt đoạn, phụ kiện và vùng mờ	Danh sách tình huống chưa thống nhất
-P0	Hai người chấm cùng một tập nhỏ hoặc một người chấm lặp sau 7–14 ngày	Độ ổn định của quy tắc
-P1	Bổ sung mã nguyên nhân N06–N09 và thời gian xử lý bất định	Dữ liệu phục vụ F1/M1
-P1	Kiểm tra lại mask dải cáp ở vùng biên	Tránh FN do lọc vùng
-P1	Khóa version, checksum cấu hình và quy tắc split	Tái lập được kết quả
-P2	Mở rộng mã nguyên nhân hoặc quy tắc riêng cho từng loại vết	Chỉ làm khi audit cho thấy cần thiết
+Quan điểm: Chọn A (trục sợi θ đo theo ảnh).
 
-Một điều tôi muốn nhấn mạnh: đừng dùng cả lô 79 ảnh để thử nghiệm quy tắc vẽ. Hãy dùng 10–15 ảnh có tình huống khó để phát hiện điểm mơ hồ, sửa protocol, rồi mới tạo nhãn theo bản đã khóa. Nếu vừa gán nhãn vừa thay quy tắc, dữ liệu 79 ảnh sẽ không còn cùng một tiêu chuẩn.
-4. Ba điểm bổ sung đáng làm rõ
-Ngoài các mục P0/P1 ở trên, tôi thấy còn ba vấn đề có thể ảnh hưởng trực tiếp đến tính tin cậy của kết quả.
+Lý do: Protocol v1.1 và hình học cáp lấy sợi làm chuẩn. Trục vết (B) dễ bị nhiễu khi box ngắn hoặc lệch.
 
-4.1. Ngưỡng bat_dinh ≤ 10% chưa có mẫu số rõ ràng
+Rủi ro: Góc sợi đo sai trên một số ảnh → cần fallback sang trục ảnh (gần với C).
 
-Tài liệu ghi ≤10% số box mỗi lô, nhưng chưa rõ mẫu số là:
-- Tổng box vết rõ ràng cộng box bất định;
-- Tổng box do người vẽ;
-- Hay tổng số box do máy đề xuất và người duyệt.
-Tôi đề nghị định nghĩa:
-\[
-R_{uncertain} =
-\frac{N_{bat\_dinh}}{N_{vết\ rõ}+N_{bat\_dinh}}
-\]
+Độ tin cậy: Cao.D7. Gộp xiên — điều kiện “cùng làn”
 
-Tính trên toàn lô và báo thêm theo từng ảnh. Ngưỡng 10% là ngưỡng cảnh báo chất lượng gán nhãn, không phải tiêu chí để ép người vẽ phải phân loại một trường hợp chưa đủ bằng chứng. Nếu vượt 10%, cần rà soát quy tắc hoặc chất lượng ảnh.
+Quan điểm: Chọn C (cả hai: chồng ngang ≥ 50 % và gap ngang ≤ k × bề rộng sợi).
 
-4.2. §3.7 cần tách hai loại audit
+Lý do: Chỉ một điều kiện dễ lọt ca lệch. k nên đo được từ phân bố cặp cùng vết trên thước mới (không chọn tay).
 
-Hiện tài liệu có nguy cơ trộn lẫn hai vấn đề:
-- GT omission audit: Người gán nhãn đã bỏ sót một vết thật, tức ground truth thiếu box.
-- Detector FN audit: Có box GT nhưng máy không phát hiện được.
-Hai vấn đề này khác nhau. Tôi đề nghị báo cáo thành hai chỉ số riêng. Khi phát hiện GT omission, phải sửa ground truth theo phiên bản mới và chấm lại cả máy lẫn baseline trên cùng phiên bản GT. Không được chỉ sửa GT của mô hình mới.
+Rủi ro: Nếu k quá lỏng sẽ gộp nhầm 2 sợi kề.
 
-Ngoài ra, kiểm tra box máy bị xóa có điểm tin cao chỉ giúp tìm một phần GT omission. Nó không phát hiện được vết mà cả máy lẫn người đều chưa đánh dấu. Nên lấy mẫu ngẫu nhiên một số đoạn cáp để rà soát độc lập.
+Độ tin cậy: Cao về hướng; vừa về giá trị k.D8. Bộ cặp same_defect / different_defect
 
-4.3. Cần có kiểm tra độ nhất quán giữa người vẽ
+Quan điểm: Chọn C (A cho số đông + B kiểm mẫu nhỏ ~30–50 cặp).
 
-Đây là điểm quan trọng vì AutoLine đang dùng con người làm chuẩn. Nếu hai người không thống nhất về việc một vùng là một vết hay hai vết, hoặc box nên bao đến đâu, thì detector có thể bị đánh giá sai dù thực tế đã phát hiện đúng.
+Lý do: Suy từ thước mới nhanh và đủ cho phần lớn. Người gán trực tiếp tốn công nhưng cần để kiểm các ca biên (vùng dày đặc, scratch đứt quãng).
 
-Tối thiểu nên kiểm tra:
-- Số lượng vết trên cùng ảnh.
-- Tỷ lệ ghép 1–1 giữa hai lượt vẽ.
-- Sai khác kích thước box.
-- Tỷ lệ bất đồng về vết / không phải vết.
-- Thời gian hoàn thành mỗi ảnh.
-Không nên chỉ dùng IoU để đánh giá sự đồng thuận, vì chính quy tắc IoU 0,3 đang được chọn cho bài toán máy, chưa chắc là thước đo tốt nhất cho độ nhất quán giữa người.
+Rủi ro: Thước mới vẫn có thể còn lỗi nhỏ → mẫu người gán giúp phát hiện.
 
-5. Trả lời trực tiếp §3.8 — Andy cần quyết (3 câu)
-Đây là phương án tôi khuyến nghị đưa thẳng vào tài liệu:
-1. Dùng nhãn bat_dinh, loại khỏi đếm P/R?
-Khuyến nghị: CÓ, kèm điều kiện
-Chấp nhận bat_dinh để người vẽ không phải đoán. Box bất định không tính TP/FN; box máy chỉ được loại khỏi FP khi thỏa quy tắc overlap đã khóa. Ưu tiên ghép TP với vết rõ trước, sau đó mới xét ignore. Báo riêng số box bất định và số box máy bị ignore. Nếu vượt 10% số box người vẽ trong một lô, cảnh báo và rà soát chất lượng nhãn, không tự động loại lô.
+Độ tin cậy: Cao.D9. Tập chọn / holdout
 
-2. V5 — Hai vết giao nhau: mỗi vết một box, cho phép chồng?
-Khuyến nghị: CÓ, kèm điều kiện
-Nếu nhìn thấy rõ hai vết độc lập giao nhau, vẽ hai box riêng và cho phép chồng. Ghép máy–GT vẫn theo nguyên tắc 1–1; một box máy không thể nhận hai TP. Nếu không đủ bằng chứng để tách hai vết, dùng bat_dinh hoặc chuyển rà soát, không ép thành hai box.
+Quan điểm: Chọn A (chọn trên pilot mới 23 ảnh, Q4 đọc 1 lần).
 
-3. Đặt đích bat_dinh ≤ 10% mỗi lô?
-Khuyến nghị: CÓ, nhưng là ngưỡng cảnh báo
-Định nghĩa tỷ lệ bằng số box bat_dinh chia tổng số box vết rõ và bất định do người vẽ tạo ra. Vượt 10% thì dừng để xem lại quy tắc, chất lượng ảnh và mức độ thống nhất giữa người vẽ; không ép người vẽ giảm tỷ lệ bằng cách đoán nhãn.
+Lý do: L01 chỉ 10 ảnh và đã dùng để duyệt, dễ rò. Không chọn gì cả (C) quá bảo thủ khi đã có thước mới.
 
-6. Kết luận và đề xuất quyết định
-Tôi đề nghị Andy duyệt có điều kiện ALN-REF-016, không cần viết lại toàn bộ tài liệu.
-Quyết định	Nội dung
-Chấp nhận	Một vùng vết liền mạch một box; gộp theo ngưỡng 0,5 bề rộng sợi; ảnh âm phải được rà hết; chia theo video; giữ baseline
-Chấp nhận có điều kiện	bat_dinh, V5 vết giao nhau, ngưỡng 10%
-Phải sửa trước khi khóa v1	Quy tắc ignore bat_dinh; cách đo V2; quy tắc ghép 1–1 với V5; phân biệt GT omission và detector FN
-Nên bổ sung	Mã nguyên nhân; đo thời gian xử lý bất định; kiểm tra độ nhất quán giữa người vẽ; vai trò không tuyệt đối của mask
+Rủi ro quá khớp: Rất cao. Bắt buộc dùng bootstrap theo video + báo % video cải thiện / xấu đi, và chỉ chấp nhận khi cải thiện rõ ràng.
 
-Kế hoạch ngắn nhất tôi khuyến nghị:
-1. Sửa tài liệu theo các mục P0 và ba quyết định §3.8.
-2. Chọn 10–15 ảnh có đủ tình huống dễ và khó để hai lượt vẽ kiểm tra protocol.
-3. Nếu các trường hợp mơ hồ đã được giải quyết, Andy khóa REF016_v1.
-4. Sau đó mới dùng protocol để tạo lô nhãn D1 và chấm baseline/các thử nghiệm tiếp theo.
-Ba rủi ro lớn nhất nếu duyệt ngay bản hiện tại: bat_dinh làm sai mẫu số precision; quy tắc gộp và giao nhau khiến người vẽ không thống nhất; mask dải cáp vô tình che mất vết thật. Đây là các rủi ro cần xử lý trước khi mở rộng gán nhãn, không phải những việc nên để đến khi đánh giá mô hình mới phát hiện.
+Độ tin cậy: Cao.D10. Chỉ số chính để quyết
 
-Kết luận cuối: Tôi đồng ý với cả ba lựa chọn mà Claude đề xuất ở §3.8, nhưng không đồng ý triển khai chúng mà thiếu các điều kiện kỹ thuật nêu trên. Bản v0.1 đủ tốt làm nền, nhưng cần một vòng chỉnh sửa nhỏ và kiểm tra liên-người trước khi đóng băng thành v1.
+Quan điểm: Chọn A (thao tác / ảnh là chính, với cổng an toàn L_s không tăng và R không giảm > 0,02).
+
+Lý do: Đúng mục tiêu dự án (giảm công người). L_s quan trọng nhưng là ràng buộc an toàn chứ không phải mục tiêu tối ưu.
+
+Rủi ro: Thao tác ước lượng từ luật đếm có thể lệch thời gian thật.
+
+Độ tin cậy: Cao.D11. Ngưỡng nhìn — dạng luật (EXP-047)
+
+Quan điểm: Chọn A (2 số đo, luật dài ≥ X và tương phản ≥ Y) + bổ sung thẻ ảnh mẫu (một phần C).
+
+Lý do: Mẫu cực nhỏ (hiện có rất ít “lỗi” scratch nhỏ). Hồi quy logistic (B) dễ quá khớp nghiêm trọng. Luật đơn giản + thẻ ảnh mẫu dễ kiểm soát và giải thích.
+
+Rủi ro: 2 số đo có thể không đủ tách mốc vs deposit.
+
+Độ tin cậy: Vừa–cao.D12. Ngưỡng nhìn — áp cho ai
+
+Quan điểm: Chọn C (người vẽ ngay; lọc máy chỉ sau khi kiểm riêng trên box máy).
+
+Lý do: Định nghĩa nhãn phải sạch trước. Áp ngay lên máy (B) rủi ro mất vết thật nếu ngưỡng chưa tốt.
+
+Rủi ro: Người và máy dùng ngưỡng khác nhau một thời gian → số liệu tạm thời khó so.
+
+Độ tin cậy: Cao.D13. Vùng dày đặc lẫn nhiều loại
+
+Quan điểm: Chọn A (vết nhìn rõ riêng thì tách; phần li ti còn lại mỗi loại 1 box vùng day_dac, cho phép chồng).
+
+Lý do: Giữ thông tin lớp cho Stage 2, nhất quán với luật “khác loại → tách”. Phương án B/C mất thông tin lớp hoặc tạo vùng bất định kéo dài.
+
+Rủi ro: Người vẽ khó nhất quán khi nhiều loại li ti. Cần thẻ ảnh mẫu rõ.
+
+Độ tin cậy: Cao.D14. Đặt K và X %
+
+Quan điểm: Chọn A (đo từ các ô vùng dày đặc người gán) + kiểm độ nhạy.
+
+Lý do: Có dữ liệu audit + thước mới thì nên đo. Chọn tay (B) hoặc bỏ X theo COCO thuần (C) đều kém hơn khi đã có quan sát.
+
+Rủi ro: Số ô dày đặc còn ít → K và X có phương sai cao.
+
+Độ tin cậy: Vừa.D15. Mẫu âm bụi / mốc cho RF-DETR
+
+Quan điểm: Chọn A + một phần B (thêm tile chứa bụi/mốc không box + dựa vào pilot vẽ lại đầy đủ).
+
+Lý do: DETR học nền từ vùng không annotation. Chỉ dựa vào pilot (B) có thể không đủ vì mật độ bụi cao. Bộ phân loại riêng (C) tốt nhưng là việc sau (verifier).
+
+Rủi ro: Quá nhiều ảnh rỗng → giảm recall vết mảnh. Tỉ lệ an toàn thường < 20–30% số ảnh train (cần theo dõi).
+
+Độ tin cậy: Vừa (thiếu số liệu thực nghiệm cụ thể trên RF-DETR + LineVue).D16. Lọc cảnh báo sau detect
+
+Quan điểm: Chọn B (giữ + gắn cờ canh_bao, đếm thao tác nhóm = 1).
+
+Lý do: Giữ được độ nhạy máy (đúng nhận xét của người gán) trong khi vẫn giảm công xoá từng cái. Bỏ hẳn (A) rủi ro mất vết.
+
+Rủi ro: Người duyệt bỏ cả nhóm và sót vết thật → cần đo tỉ lệ “cảnh báo chứa vết thật” trên tập kiểm.
+
+Độ tin cậy: Cao về hướng.D17. Tình trạng bề mặt
+
+Quan điểm: Chọn B (thẻ cấp ảnh tinh_trang_be_mat, không box).
+
+Lý do: Không phải lỗi (đã chốt), nhưng hữu ích cho thống kê và lọc sau này. Vẽ box (C) sẽ làm nhiễu lớp lỗi.
+
+Rủi ro: Thấp.
+
+Độ tin cậy: Cao.D18. Welded chạy dọc dây
+
+Quan điểm: Chọn A (gộp vào lớp welded sẵn có + mô tả rõ hình dạng LineVue trong Class Card).
+
+Lý do: Welded cần recall cao; tách lớp con sớm khi mẫu còn rất ít sẽ làm dữ liệu mỏng.
+
+Rủi ro: Nếu hình dạng khác quá nhiều, Stage 2 có thể bị lẫn → theo dõi nhầm lẫn welded ↔ deposit.
+
+Độ tin cậy: Vừa–cao.Các câu hỏi còn lạiQ11.
+
+Quan điểm: Số liệu rác chia gần đều không làm 046B mất ý nghĩa.
+
+Lý do: Mục tiêu chính của 046B là không mất vết thật (F060 và các ca tương tự), không phải giảm rác. Rác để xử lý bằng mẫu âm + lọc cảnh báo.
+
+Độ tin cậy: Cao.Q12.
+
+Quan điểm: Với 23+30 ảnh, hiệu ứng tối thiểu cần thấy được khoảng giảm ≥ 0,15–0,20 thao tác/ảnh hoặc giảm rõ số vết mất trên ≥ 30–40% số video mới có cơ hội ổn định.
+
+Lý do: Bootstrap theo video trên tập nhỏ sẽ cho khoảng tin cậy rộng. Có thể ước trước bằng cách bootstrap giả lập trên số liệu hiện có.
+
+Độ tin cậy: Vừa (ước lượng).Q13.
+
+Điểm còn thiếu / kế hoạch §1.5 còn sai:
+Thiếu kế hoạch đo phân bố góc/khe/khoảng cách ngang trên thước mới để đặt tham số (k, dung sai góc) thay vì chọn tay.
+Thiếu tiêu chí dừng rõ khi model mới và model cũ cho kết quả khác nhau.
+Thứ tự hơi tối ưu quá mức vào 046B/C trong khi mẫu âm + ngưỡng nhìn + dày đặc ảnh hưởng lớn hơn đến công người.
+Tôi sẽ làm khác: Đẩy EXP-047 + vẽ lại thước + mẫu âm lên trước; 046B/C chỉ chạy khi đã có model mới ổn định; thêm bước đo phân bố hình học trước khi khóa tham số gộp xiên.
+Q14.
+
+Quan điểm: 2 số đo có thể đủ tạm cho phiên bản đầu, nhưng nên thêm độ sắc mép (gradient) và hướng so với sợi.
+
+Lý do: Chấm đen/mốc thường tròn/đốm, ít hướng; scratch có hướng và mép; abrasion sáng thường lan hơn và ít cạnh sắc. 20/20 mẫu mỗi loại là mức tối thiểu chấp nhận được, nhưng với scratch nhỏ hiện 0 lỗi thì gần như không đủ → phải ưu tiên bổ sung mẫu lỗi.
+
+Độ tin cậy: Vừa.Q15.
+
+Quan điểm: Phương án A của D13 là tốt nhất cho nhất quán người vẽ và Stage 2.
+
+Lý do: Giữ được thông tin lớp. Không có chuẩn công khai phổ biến cho “vùng nhiều loại lỗi chồng” ngoài cách đánh dấu iscrowd theo từng lớp hoặc dùng panoptic-style.
+
+Độ tin cậy: Vừa.Q17.
+
+Quan điểm: Ảnh/ô cắt không box có dạy được nền, nhưng nên ưu tiên ô có cả vết thật + bụi (hard negative trong ngữ cảnh) hơn ô chỉ bụi. Tỉ lệ ảnh rỗng nên giữ thấp (quan sát thực nghiệm, thường < 25%).
+
+Lý do: DETR học từ toàn ảnh. Chỉ 23 ứng viên là rất ít → hiệu quả có thể thấp; cần đo rác N01 trước/sau trên Q4 mới.
+
+Độ tin cậy: Vừa.Q18.
+
+Quan điểm: Hiển thị nhóm canh_bao khác màu, cho phép bỏ cả nhóm 1 lần (thao tác = 1).
+
+Rủi ro sót vết thật: Đo bằng cách lấy mẫu ngẫu nhiên các nhóm cảnh báo trên Q4/E3 mới và tính tỉ lệ chứa vết thật (mục tiêu < 5–8%).
+
+Độ tin cậy: Cao về cách đo.Q19.
+
+Quan điểm:
+Tình trạng bề mặt: thẻ ảnh, không vào lớp lỗi.
+Welded dọc: gộp welded + mô tả.
+Phân biệt abrasion / scratch / crushed trên ảnh xám:
+Abrasion = mảng sáng, ít cạnh, không làm biến dạng hình sợi.
+Scratch = vạch mảnh có hướng, có cặp sáng-tối.
+Crushed = biến dạng hình học sợi (lõm, dẹt).
+Độ tin cậy: Vừa (dựa trên mô tả audit).
+
+Q16.
+
+Quan điểm: Thứ tự §1.5 gần đúng nhưng nên điều chỉnh.
+
+Thứ tự khuyến nghị:
+EXP-047 (ngưỡng nhìn)
+Vẽ lại thước pilot + Q4 (theo ngưỡng + luật dày đặc)
+046A tính lại trên thước mới
+Mẫu âm N01 + train lại RF-DETR
+046B → 046C
+Vùng dày đặc phía máy + lọc cảnh báo
+Việc có thể song song: Đo phân bố hình học (góc, khe, khoảng cách ngang) ngay sau khi có thước mới; soạn thẻ ảnh mẫu cho ngưỡng nhìn và dày đặc.Không song song: Train lại và chọn luật gộp (rò tập phát triển + model thay đổi).Tóm tắt khuyến nghị chiến lược
+Ưu tiên làm sạch định nghĩa (EXP-047 + thước mới + Class Card) và mẫu âm trước khi tinh chỉnh post-processing.
+046B/C vẫn nên làm nhưng chỉ trên thước + model đã cập nhật, với tham số hình học đo được càng nhiều càng tốt.
+Mọi ngưỡng chọn tay (0,5 sợi đã chốt, τ, K, X, 20/20 mẫu…) phải được ghi rõ là chọn tay và có kế hoạch kiểm độ nhạy.
+Rủi ro lớn nhất hiện nay không phải là luật gộp, mà là định nghĩa chưa đủ rõ + thước chưa sạch + model cũ. Xử lý đúng thứ tự sẽ giảm công người bền vững hơn.
