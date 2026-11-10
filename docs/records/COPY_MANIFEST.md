@@ -139,6 +139,12 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261109_andy_aln_qd209_reset_do_lai_nen.md | chat phiên ALN 2026-11-09 (phiên 31) — QĐ 209 RESET đo lại nền (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd211_duyet_exp064.md | chat phiên ALN 2026-11-09 (phiên 31) — QĐ 211 duyệt EXP-064 v0.1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd215_abrasion_dinh_nghia_do_duoc.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 215 abrasion định nghĩa bằng số đo, loá không lỗi, không lớp crush LineVue (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd216_duyet_exp066.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 216 duyệt EXP-066 v0.1 thử nhỏ đo pixel chấm lại RF (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd217_nguong_thay_ro_0_30.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 217 chốt ngưỡng thấy rõ đo pixel 0,30, không tấm kiểm lượt 2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd218_crush_linevue_giu.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 218 LineVue có crushed (ít), giữ lớp, sửa điểm 2 QĐ 215 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd219_nguong_deposit_moc.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 219 ngưỡng deposit ↔ mốc / bụi đen vào tiêu chuẩn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd220_welded_chay_deposit_overheat.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 220 welded = kim loại chảy, overheat chưa chảy = deposit, nhóm LineVue v2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd221_chuan_hoa_bong.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 221 bước phát hiện + chuẩn hoá bóng vào tiêu chuẩn (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

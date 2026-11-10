@@ -36,7 +36,20 @@ def _kho() -> Path:
     return Path(HT.KS.KHO)
 
 
-def khoa():
+def khoa(ban="v3"):
+    """Đọc bản KHOÁ nhóm Andy (không đọc thư mục sống). CA-042 (phiên 33): bản cũ tự ghi đè v1 theo thư mục hiện tại →
+    lẫn thay đổi Andy làm sau. Nay: v1 / v2 đã có → chỉ đọc; v1 chưa có → tạo từ thư mục (lần đầu)."""
+    tep = {"v1": EXP / "nhom_andy_v1_20261109.csv", "v2": EXP / "nhom_andy_v2_20261110.csv", "v3": EXP / "nhom_andy_v3_20261110.csv"}[ban]
+    for lui in ("v3", "v2", "v1"):   # bản yêu cầu chưa có → lùi về bản cũ hơn
+        if tep.exists():
+            break
+        tep = EXP / {"v3": "nhom_andy_v3_20261110.csv", "v2": "nhom_andy_v2_20261110.csv", "v1": "nhom_andy_v1_20261109.csv"}[lui]
+    if tep.exists():
+        with open(tep, encoding="utf-8-sig") as f:
+            dong = list(csv.DictReader(f))
+        for r in dong:
+            r["doi"] = r["doi"] == "True"
+        return dong, hashlib.sha256(tep.read_bytes()).hexdigest()
     goc = {Path(r["tep"]).name: r for r in csv.DictReader(open(CC / "chi_muc.csv", encoding="utf-8-sig"))}
     dong = []
     for p in sorted(CC.rglob("*.png")):
@@ -44,7 +57,7 @@ def khoa():
         dong.append(r | {"nhom_cu": Path(r["tep"]).parent.name, "nhom_andy": p.parent.name,
                          "doi": Path(r["tep"]).parent.name != p.parent.name})
     ra = EXP / "nhom_andy_v1_20261109.csv"
-    with open(ra, "w", encoding="utf-8-sig", newline="") as f:
+    with open(ra, "x", encoding="utf-8-sig", newline="") as f:   # "x": không bao giờ ghi đè
         w = csv.DictWriter(f, fieldnames=list(dong[0]))
         w.writeheader()
         w.writerows(dong)

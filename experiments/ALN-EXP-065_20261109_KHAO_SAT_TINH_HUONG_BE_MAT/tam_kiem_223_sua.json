@@ -1,0 +1,10 @@
+{
+ "nguon": "Andy chat phiên 33 (10/11), sau khi xem 4 ô lệch: 'k20 vết đen thấy rõ nhưng không phải defect. k27 mo và không defect. k35 vết đen cạnh ngay vết sáng abrassion. rõ nếu tính vết sáng thì lỗi abrassion, nhưng nếu vết đen thì là bụi'",
+ "ghi_chu": "Phiếu csv do Andy điền đang mở (khoá) — sửa ghi ở đây, tam_kiem_223_ghep.py áp đè lên phiếu.",
+ "sua": {
+  "K07": {"thay": "ro", "loi": "co", "ghi": "Andy: 'k07 nhìn rất rõ vệt to và biết ngay là lỗi vết deposit giữa hai cáp' (thay phiếu: không thấy / không tính)"},
+  "K20": {"thay": "ro", "loi": "khong", "ghi": "vết đen thấy rõ nhưng không phải defect"},
+  "K27": {"thay": "ro", "loi": "khong", "ghi": "không defect; Andy: 'k27 là thấy rõ hơn k28 nhưng gần bằng k23' + 'k27 thấy rõ hơn k28. k28 nhìn kỹ mới thấy' → K27 = RÕ (gần K23), K28 = mờ (tl K28 0,13 < K27 0,39 < K23 0,56)"},
+  "K35": {"thay": "ro", "loi": "khong", "ghi": "Andy: 'k35 rất rõ và nếu đen thì không phải lỗi, nếu tính sáng chính là lỗi abrasion. rất rõ' (thay phiếu: mờ) — vết đen = bụi, không lỗi; vết sáng ngay cạnh (1095, 1047; z +12,1) = abrasion, lỗi — cặp tối–sáng nhưng vết tối KHÔNG phải lỗi"}
+ }
+}

@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-10 — phiên 33
+- QĐ 216–221: EXP-066 APPROVED (DONE CHƯA RÕ) · ngưỡng thấy rõ tỉ lệ tương phản 0,30 · crush LineVue giữ · deposit ↔ mốc / bụi vào tiêu chuẩn (T2-S16) · welded = kim loại chảy, overheat chưa chảy = deposit (nhóm Andy v2 / v3) · bước phát hiện + chuẩn hoá bóng (T1-15). CA-042.
+- Mới: EXP-066 (ep.py, ve.py, RUN_INFO) · EXP-065 §8.12b–g + báo cáo v0.3 + Word v0.2 / v0.3 · ~20 script đo (pixel v3, tấm kiểm 223, mép cáp C2, kho_ve, deposit ↔ mốc / màu, welded ↔ deposit, nhóm khác, quét nâu đỏ, Andy1011, bóng) · nhom_andy_v2 / v3 · tiêu chuẩn 83 dòng · backlog ALN-234 / 235 · nguồn QĐ 216–221.
+
 ## 2026-11-09 — phiên 32
 - QĐ 212–215: EXP-065 APPROVED + định nghĩa abrasion · gộp gouge vào scratch (số đo không chênh) · tên xuất `scratch` · abrasion định nghĩa bằng số đo, sáng loá = không lỗi, không lớp crush LineVue. CA-040 / CA-041.
 - Mới: EXP-065 v0.4 (§8.0–8.13) + `BAO_CAO_THU_NGHIEM.md` + 17 script đo (pixel v0 / v1 / v2 trừ nền theo sợi, nhóm Andy, gouge ↔ scratch, scratch ↔ Hydro, thước riêng từng lớp, tấm kiểm, deposit S1 vs H-05, z crush ↔ abrasion, vị trí biên, Qwen + SAM 3 dải cáp) · `nhom_andy_v1_20261109.csv` · REF-018 v0.7 (§7 đo lường · §8 tổng hợp + kế hoạch) · YAML / Excel 79 dòng · backlog ALN-223…233 · nguồn QĐ 212–215.

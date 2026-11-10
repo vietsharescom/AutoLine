@@ -1923,6 +1923,28 @@ items:
   kiem: []
   tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
   ghi_chu: 'Phiên 31: 64 dòng 3 tầng + sheet hiện trạng (MIN–MAX 7 lớp) + đặc tính 16 × 7 lớp + cột Dùng cho. Phát hiện: Hydro vẽ box to hơn LineVue nhiều lần; vỏ bao cỡ box không tách rác; độ đồng hướng vân tách crushed (LV 0,72 · HY 0,84).'
+- key: ALN-235
+  loai: Task
+  cha: ALN-053
+  ten: 'Bộ Andy1011 (Andy tự phân loại toàn LineVue: Deposit 354 · Discoloration 40 · Shadow 389 · spaced 2) → CHỐT đặc tính kỹ thuật DEPOSIT cuối (gộp T2-S13 mức H-05 · T2-S16 deposit ↔ mốc · T2-S17 welded ↔ overheat · T1-15 bóng) + báo cáo; xoá D:\AutoLine\Andy1011 sau khảo sát (hỏi Andy xác nhận)'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude đo + báo cáo (CPU / GPU máy, 0 USD) · Andy xác nhận xoá
+  dod: 'do_andy1011.py --chi "Deposit,space strand" đủ 356 ảnh → andy1011_phan_tich.py (chỉ Deposit, có chuẩn hoá bóng T1-15) → bảng đặc tính deposit + YAML + báo cáo EXP-065 → Andy xác nhận → xoá Andy1011'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+  ghi_chu: 'Phiên 33: sơ bộ shadow xong (QĐ 221 bước bóng); shadow / discoloration không đo hết (Andy); khách để shadow + discoloration trong good. Andy1011 làm check_docs báo 785 tệp mồ côi → chặn commit tới khi xoá.'
+- key: ALN-234
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-066 thử nhỏ: điểm đo pixel v3 trong box RF có tách box trúng vết / rác tốt hơn điểm RF (AUC gộp RF + pixel − AUC RF, KTC video) — pilot 25 ảnh OOF, không E3 / Q4'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Andy duyệt README (QĐ 216) · Claude chạy (CPU, 0 USD) — DONE 10/11 CHƯA RÕ
+  dod: 'README v0.1 DRAFT → Andy APPROVE → chạy → §6 kết quả + sổ cái; CÓ TÍN HIỆU → README thử nghiệm đầy đủ (thao tác / ảnh)'
+  kiem:
+  - exp:EXP-066
+  tai_lieu: 'experiments/ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/README.md'
+  ghi_chu: 'Phiên 33: Andy "thử test nhỏ chạy ngay có hiệu quả đúng dự đoán" sau đề xuất chấm lại điểm RF bằng đo pixel (nút thắt EXP-062).'
 - key: ALN-233
   loai: Task
   cha: ALN-053
@@ -1959,6 +1981,7 @@ items:
   nguoi: Andy quyết · Claude đo lại
   dod: 'QĐ Andy → YAML T2-S11 / T2-N1 → đo lại thước riêng + tấm kiểm'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+  ghi_chu: 'Phiên 33 (10/11) Andy: "hydro định nghĩa deposit gom cả overheat tạo vết đen mà chưa hình thành welded … cùng nguyên nhân gốc quá nhiệt nóng chảy. nếu chỉ overheat mà hư biến dạng bề mặt đen mà chưa chảy vẫn là deposit. khi nào chảy đứt đoạn thì gọi welded strand. nếu căn cứ đúng như vậy thì folder LineVue weld và deposit phải thay đổi" (= H-02 REF-015, nay Andy định hướng) · Andy tạo cat_chuan/welded_strand/real welded/ = welded strand thật: A3-084 · A4-014 · A6-013 · A6-014 (kim loại chảy sần / rỗ / lòi biên); 32 ảnh còn lại trong welded_strand chờ Andy xếp (deposit-overheat? abrasion?) · việc: đặc trưng "chảy" (khe / vân / bề rộng sợi biến đổi, đứt đoạn) vs "sém chưa chảy" — kiểm trên Hydro deposit ↔ welded → đề xuất nhom_andy_v2'
 - key: ALN-229
   loai: Task
   cha: ALN-053
@@ -2005,6 +2028,8 @@ items:
   dod: 'AUC bent ↔ crushed ↔ broken (KTC theo vết) + tấm kiểm → YAML → báo cáo'
   tai_lieu: 'docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md'
 - key: ALN-224
+  ghi_chu_ten: 'Andy phiên 33: deposit = lớp Hydro định nghĩa rõ, ngưỡng đo được cả LineVue (EXP-065 §8.6 / 8.8); nhóm đốm đen bụi / bẩn / mốc đang nghiên cứu CHƯA thống nhất tên, KHÔNG gọi là deposit (tên làm việc "mốc / bụi đen", cảnh báo ALN-209)'
+  ghi_chu_c2: 'Andy phiên 33 (10/11): "C2 … rất nhiều vết đen chạy dọc biên, andy đã cho là không có defect giống bụi đen, nhưng cần xác định ngưỡng và loại defect gì: đen deposit hay abrasion dộp. lấy lại các ảnh dọc hai biên này rất nhiều. biên là sát biên nhưng phải tính lên 1–1,5 sợi cáp sẽ thấy nhiều vùng mờ, bề mặt gồ ghề xù xì và bị bóng như vết dơ. khi vẽ thường không xác định thì vẽ nguyên box dài và lớn chạy dọc hai biên" → C2 = vùng 0,25–1,5 sợi từ mép mask (trong dải mép 0,25 bỏ — CT-028) · đặc trưng: vết đen (tl QĐ 217) + mờ / nhám / bóng · câu hỏi: không lỗi (bụi) / deposit / abrasion-dộp · quy ước vẽ box dài dọc biên khi không xác định (F141 gt_rong) → SỬA (Andy cùng phiên: "không nên lấy hết … box xanh bên trái vẽ dài hết các vết là sai, vẽ không đúng vết", F146): KHÔNG gom hết ảnh, KHÔNG box dài — phân tích TỪNG VẾT trên ô Andy đã gắn vet_doc_bien / gt_rong / khe_bui: F035 (L01) · F055 · F076 · F130 (pilot P24) · F138 (Q4: khe đen + vệt sáng nhẹ không defect, "định nghĩa chưa đúng") · F141 · F082 (Q4: box xanh lá dài biên trái + 1 box đỏ trùm 6 xước) · F146 (Q4) — Q4 chỉ chẩn đoán → MỞ RỘNG (Andy: "không những vết đen mà còn abrasion, dirt, scratch"): 51 / 147 ô EXP-045 Andy gắn vet_doc_bien / gt_rong / khe_bui / den_chua_dinh_nghia / abrasion_nhe / mold / mix_chong / vung_day_dac (Q4 33 · pilot 15 · L01 3) · đo vết tối + sáng · tấm kiểm loại: bụi-dirt / deposit / abrasion-dộp / scratch / không lỗi / không chắc · chờ Andy quyết dùng Q4 · ⚠️ bien_bui_den_moc_2 (Andy: chuỗi chấm bụi đen mốc NGAY mép giáp nền, không defect, cảnh báo ALN-209) → dải bỏ 0,25 sợi có thể bỏ mất: sửa luật mép = chỉ bỏ bóng LIỀN chạy dọc mép, giữ chấm rời; đo khoảng cách mép từng ví dụ'
   loai: Task
   cha: ALN-053
   ten: 'VỆT ĐEN / MỐC / BỤI / THÔ (EXP-065 phần chính B1–B4 chưa chạy): C1 thô nhám · C2 chấm đen 2 biên · C3a bụi-mốc · C3b khe đen · C3c deposit lâu ngày · C3d scratch — seed chỗ Andy đánh số → DINOv2 ≥ 30 mẫu / tình huống → đo v2 + vị trí biên → AUC cặp + ngưỡng → YAML T2-S2 / S3 / S4'
@@ -2020,9 +2045,11 @@ items:
   cha: ALN-053
   ten: 'ĐO PIXEL v2 hoàn thiện (trừ nền theo sợi, như DSA): vùng đo = mask SAM (không khung chữ nhật) · bỏ viền bóng mặt trụ sát mép cáp · che dải phản quang không lan · Andy duyệt mắt F082 / F023 / ảnh f00082426 → áp mọi lớp'
   uu_tien: 1
-  trang_thai: Waiting Andy
-  nguoi: Andy duyệt mắt · Claude sửa (CPU, 0 USD)
+  trang_thai: Done
+  nguoi: Andy duyệt mắt · Claude sửa (CPU, 0 USD) — DONE 10/11 (QĐ 217)
+  xac_nhan: 'QĐ 217 (Andy phiên 33, 10/11): ngưỡng thấy rõ 0,30 chốt sau tấm kiểm 35 ô — EXP-065 §8.12c · runs/ALN-EXP-065/tam_kiem_223/ghep.json · SC-20261110-03'
   dod: 'Andy duyệt hình v2 → sửa 3 điểm → tấm kiểm → áp ALN-224 / 228 / 229'
+  ghi_chu: 'Phiên 33 (10/11): Andy duyệt mắt F082 v2 "máy bắt đúng" (vết x 1074 thật, không phải bóng khe → KHÔNG bỏ viền bóng sát khe) · v3 xong (EXP-065 §8.12b: mask SAM · che khe không lan · tỉ lệ tương phản) · còn: tấm kiểm Andy chọn ngưỡng z / tỉ lệ tương phản → tấm kiểm 35 ô đã sinh (EXP-065 §8.12c, phiếu tam_kiem_223_phieu.csv) — Andy chấm xong: ngưỡng "thấy rõ" = tỉ lệ tương phản 0,30 (đúng 31 / 35, AUC 0,886); "lỗi" gợi ý cặp tối–sáng (V0) · sau Andy xác nhận 5 ô lệch: 35 / 35 → **QĐ 217 chốt ngưỡng thấy rõ 0,30 (vết tối), không lượt 2** · chuyển sang ALN-224: lỗi / không lỗi (cặp tối–sáng, vết nào trong cặp), K17 / K18 khe, K07 deposit trong khe · ALN-228: ngưỡng vết sáng · CT-028: nền chung dùng lại cho ALN-224…228'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
 - key: ALN-222
   loai: Task
@@ -2035,6 +2062,7 @@ items:
   kiem:
   - exp:EXP-065
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+  ghi_chu_33: 'Phiên 33: báo cáo EXP-065 v0.3 + Word v0.3 (tới §8.12d); §8.12e–g (kho_ve 51 ô, deposit ↔ mốc, welded ↔ overheat, nhóm khác nâu đỏ, Andy1011, bóng) CHƯA vào báo cáo → cập nhật báo cáo v0.4 sau ALN-235 · chờ Andy: K17 / K18 · nhóm cảnh báo ngoài 7 lớp (ALN-209) · quét nâu đỏ đủ 2.241 ảnh? · 4 ảnh inspection_04 / 14 đổi màu?'
   ghi_chu: 'Phiên 32 (09/11): Andy "phải khảo sát trên nhiều mẫu có cùng tình huống … phân tích thống kê các case này lấy số liệu mới đánh giá được kết quả nhận định". Thay số đo lần 1 REF-018 §1.6 (box GPT lỏng, 0 mẫu bụi / thô).'
 - key: ALN-221
   loai: Task

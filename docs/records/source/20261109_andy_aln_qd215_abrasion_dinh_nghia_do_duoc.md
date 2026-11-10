@@ -10,3 +10,5 @@ Claude trả lời bằng số EXP-065 §8.9 (abrasion tách scratch bóng mịn
 2. **Crush trên LineVue: không đặt lớp riêng**; crush lẫn trong vùng dày đặc → box vùng (QĐ 174). (Lớp crushed Hydro giữ nguyên trong chuẩn 7 lớp Hydro.)
 3. **Đo thêm**: vị trí ngang trong dải cáp (biên / giữa) + phá vân bằng đo pixel v2 (trừ nền theo sợi) để tách loá ↔ mòn thật, nhất là dọc 2 biên.
 - Ngưỡng cụ thể: TẠM, chỉ gắn cờ (QĐ 173 / 209) cho tới khi có số trên mẫu đủ.
+
+**Sửa sau (2026-11-10):** điểm 2 (không lớp crush LineVue) **hết hiệu lực** từ [QĐ 218](20261110_andy_aln_qd218_crush_linevue_giu.md) — Andy: *"crush là có nhưng ít, không bỏ"*.

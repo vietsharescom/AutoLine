@@ -1,23 +1,23 @@
-# Báo cáo thử nghiệm ALN-EXP-065 (giữa kỳ, phiên 32) — Đặc tính kỹ thuật bề mặt từng lớp: đo lường + lượng hoá
-Phiên bản: v0.1 · Ngày: 2026-11-09 · Người viết: Claude AutoLine · Người chia nhóm / duyệt: Andy Phan
-Hồ sơ gốc: [README EXP-065](README.md) v0.3 APPROVED (QĐ 212) §8.0–8.13 · bảng chuẩn `configs/tieu_chuan_ky_thuat.yaml` → [Excel REF-018](../../docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT.xlsx) (79 dòng) · tổng hợp + kế hoạch: [REF-018 v0.7 §8](../../docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md) · QĐ 212–215 · CA-040 / 041
-Mức bằng chứng: **V0** = đo thật trên ảnh gốc (1 bộ / ít mẫu, chưa mẫu độc lập) · **V3** = giả thuyết. Chi phí 0 USD (CPU + GPU máy Andy).
+# Báo cáo thử nghiệm ALN-EXP-065 (giữa kỳ, phiên 32–33) — Đặc tính kỹ thuật bề mặt từng lớp: đo lường + lượng hoá
+Phiên bản: v0.3 · Ngày: 2026-11-10 · Người viết: Claude AutoLine · Người chia nhóm / duyệt: Andy Phan
+Hồ sơ gốc: [README EXP-065](README.md) v0.4 APPROVED (QĐ 212) §8.0–8.13 (phiên 33: §8.12b đo pixel v3 · §8.12c tấm kiểm ngưỡng) · thử nhỏ [EXP-066](../ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/README.md) (QĐ 216) · bảng chuẩn `configs/tieu_chuan_ky_thuat.yaml` → [Excel REF-018](../../docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT.xlsx) (79 dòng) · tổng hợp + kế hoạch: [REF-018 v0.7 §8](../../docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md) · QĐ 212–217 · CA-040 / 041
+Mức bằng chứng: **V0** = đo thật trên ảnh gốc (1 bộ / ít mẫu, chưa mẫu độc lập) · **V1** = đo lại được từ `runs/`, có người xác nhận · **V3** = giả thuyết. Chi phí 0 USD (CPU + GPU máy Andy).
 
 ## 1. Tóm tắt — đọc phần này là đủ
 1. **Câu hỏi (Andy):** từng loại lỗi bề mặt LineVue (đối chiếu Hydro) có đặc tính gì **đo được bằng số**, phân biệt nhau đến đâu, ghi thành tiêu chuẩn kỹ thuật.
-2. **Dữ liệu:** bộ ảnh cắt sạch 461 ảnh do **Andy chia lại nhóm** (50 ảnh chuyển, khoá `nhom_andy_v1_20261109.csv`) · Hydro chuyên gia 3 cáp (deposit 610 box · long scratch ~510 · crushed 399 · 7 lớp) · dải cáp Qwen + SAM 3 72 ảnh.
-3. **Quyết định trong phiên:** QĐ 212 (định nghĩa abrasion: ma sát, càng to càng sáng càng nặng) · **QĐ 213** gộp gouge vào scratch (sâu / mất vật liệu / to không chênh, AUC 0,52–0,70) · **QĐ 214** tên xuất `scratch` · **QĐ 215** abrasion định nghĩa bằng số đo, sáng loá vân nguyên = không lỗi, không lớp crush LineVue.
-4. **Kết quả chính (V0):**
-   - **scratch:** vạch mảnh nhiều cạnh, không bóng — tách nền 0,88–0,90; LineVue ≈ Hydro trừ bóng mịn (0,92).
-   - **abrasion:** sáng nổi + phá vân + bóng mịn — tách scratch / deposit / nền một phần (0,72–0,82); **không tách crush bằng bề mặt**; gần welded LV (chỉ khác cỡ); là **thang mức độ liên tục**.
-   - **deposit:** tối, có màu, không bóng — tách nền 0,75–0,83; LV ≈ Hydro. **Mức deposit: chuẩn cỡ S1 Hydro không khớp nhãn (34,9 %), giả thuyết độ dày / che vân H-05 của Andy được ủng hộ (0,69–0,78).**
-   - **welded LineVue ≠ welded Hydro** (phá vân 0,88); 39 % sát biên.
-   - **GPT gọi "abrasion" đúng 15 %** (= "vùng rộng").
-5. **Đo lường:** chuẩn hoá theo độ nhám (MAD × 1,4826), z = lệch ÷ độ nhám; **trừ nền theo sợi (v2, như chụp mạch xoá nền DSA)** — bám khe theo từng hàng, so cùng vị trí ngang trên sợi lành; thước + cách đặt cửa sổ riêng từng lớp ("mỗi lớp có đặc tính riêng").
-6. **Sai sót tự phát hiện:** CA-040 (báo số pixel V0 trước khi xem hình) · **CA-041** (lặp: cửa sổ đo lòi ra ngoài box) → sửa, đo lại; **tấm kiểm từng ảnh thành bước bắt buộc**.
-7. **Chưa làm (kế hoạch ALN-223…233):** vệt đen / mốc / bụi / thô (phần chính EXP-065) · bent ↔ crushed · spaced · broken · thang abrasion + loá ↔ mòn · deposit H-05 che vân · welded LV ↔ abrasion · fusion nhiều khung · chuẩn Hydro riêng · sửa nhãn.
+2. **Dữ liệu:** bộ ảnh cắt sạch 461 ảnh do **Andy chia lại nhóm** (khoá `nhom_andy_v1_20261109.csv`) · Hydro chuyên gia 3 cáp · dải cáp Qwen + SAM 3 (72 ảnh + F082 / F023) · pilot T11 23 ảnh (EXP-066, tấm kiểm). **Không dùng E3 / Q4** cho chọn ngưỡng.
+3. **Quyết định:** QĐ 212 (định nghĩa abrasion) · QĐ 213 gộp gouge vào scratch · QĐ 214 tên xuất `scratch` · QĐ 215 abrasion định nghĩa bằng số đo, ~~không lớp crush LineVue~~ (sửa QĐ 218: LineVue có crush, ít, giữ lớp) · **QĐ 216** duyệt EXP-066 (thử nhỏ) · **QĐ 217 ngưỡng "thấy rõ" = tỉ lệ tương phản 0,30 (vết tối)**.
+4. **Kết quả theo lớp (phiên 32, V0):** scratch tách nền 0,88–0,90 · abrasion sáng nổi + phá vân, là thang mức độ, không tách crush bằng bề mặt · deposit tách nền 0,75–0,83, mức theo độ dày / che vân H-05 (0,69–0,78) chứ không theo cỡ S1 · welded LineVue ≠ welded Hydro.
+5. **Đo pixel (phiên 33, V1) — kết quả mới:**
+   - **Máy bắt đúng** các vết nhỏ trên F082 (Andy xem ảnh gốc). Vết Claude từng đoán "bóng khe" là **vết thật** — dấu + trên hình đã che mất vết.
+   - **Ngưỡng z ≤ −2,5 chỉ là ngưỡng BẤT THƯỜNG**, không khớp mắt: hai vết cùng z −2,8 nhưng một đậm, một nhạt.
+   - **Tỉ lệ tương phản (nền − vết) / nền khớp mắt người.** Tấm kiểm 35 vết: rõ ≥ 0,30 · mờ ≤ 0,27 → **QĐ 217 chốt 0,30**.
+   - **Thấy ≠ lỗi:** nhiều vết rõ không phải lỗi (bụi). Lỗi hay đi kèm **vết sáng sát bên** (cặp tối–sáng) — nhưng phải xét vết nào trong cặp là lỗi (K35: đen = bụi, sáng = abrasion).
+   - **Thử nhỏ EXP-066:** điểm pixel xếp hạng box RF trúng / rác **tốt hơn điểm tin cậy RF** (AUC 0,72 vs 0,60, cả 2 seed) — **CHƯA RÕ** theo tiêu chí khoá (KTC chạm 0, 23 ảnh).
+6. **Sai sót tự phát hiện:** CA-040 / 041 (phiên 32) · phiên 33: đặt dấu + đặc đè lên điểm cần nhìn (hình v2) → hình kiểm dùng khung rỗng, nhãn đặt ngoài; 19 % ứng viên tấm kiểm là bóng mép cáp → phát hiện khi tự xem trang 1, bỏ dải mép 0,25 sợi trước khi trình.
+7. **Việc tiếp:** ALN-224 (vệt đen / bụi / deposit / scratch — dùng ngưỡng 0,30 + cặp tối–sáng) · ALN-228 (ngưỡng vết sáng abrasion) · ALN-225–227 (bent / crushed / spaced / broken — đặc trưng hình học đường khe). Phần nền đo dùng chung (CT-028).
 
-## 2. Kết quả theo lớp (chi tiết README §8)
+## 2. Kết quả theo lớp (phiên 32 — chi tiết README §8)
 | Lớp | Thước (sợi) · đặt cửa sổ | Đặc trưng (trung vị) | Tách (AUC) | Không tách | Mục |
 |---|---|---|---|---|---|
 | scratch (+ gouge) | cả box | ngang 0,32 · cạnh 1,77 · bóng mịn 0,004 | nền 0,88–0,90 · deposit 0,88 · welded 0,96 | gouge | §8.2–8.4 |
@@ -27,22 +27,125 @@ Mức bằng chứng: **V0** = đo thật trên ảnh gốc (1 bộ / ít mẫu,
 | welded LV | 2,86 × 7,95 · chi tiết | cạnh 1,42 · nhám 1,23 · trắng xám | nền 0,88 · welded HY phá vân 0,88 | abrasion LV | §8.9 |
 | vị trí ngang | mask SAM 3 | d biên: abrasion 0,54 · scratch 0,77 · welded 0,57 (39 % sát biên) | abrasion vs scratch 0,64 | — | §8.13 |
 
-![scratch](figs/dac_trung_scratch.png)
-![gouge vs scratch](figs/gouge_vs_scratch.png)
-![deposit Hydro light / important](figs/tam_kiem_deposit_hydro.png)
+![Đặc tính nhận ra scratch — mỗi ô là AUC một đặc tính, xanh đậm = tách tốt](figs/dac_trung_scratch.png)
+![gouge so với scratch — gần như không tách (cơ sở QĐ 213)](figs/gouge_vs_scratch.png)
+![deposit Hydro mức light / important](figs/tam_kiem_deposit_hydro.png)
 ![abrasion — tấm kiểm sau sửa](figs/tam_kiem_abrasion.png)
 
-## 3. Đo pixel v2 (trừ nền theo sợi)
-v1 (một góc chung) thất bại — khe cong; **v2** bám khe từng hàng + nền theo vị trí ngang trên sợi: hết đường khe chéo trong bản đồ z; F082: đường mảnh Andy khoanh **giữ** ✅ · cụm xước trái **bắt** ✅ · "vết 1 = bóng khe" (giả thuyết Claude) **không chắc** — v2 đo nó tối hơn chính chỗ đó trên sợi lành (z −4,35) → **Andy nhìn quyết** (ALN-223).
+## 3. Đo pixel — cách làm (lời thường)
+Máy **không học từ nhãn**. Nó so từng điểm trên sợi cáp với **chính chỗ đó trên các sợi lành bên cạnh** (giống chụp mạch xoá nền DSA):
+1. **Tìm khe giữa các sợi** theo từng hàng ảnh (khe cong theo mặt trụ — v1 dùng một góc chung nên thất bại).
+2. **Đánh vị trí trên sợi:** 0 = sát khe trái · 0,5 = giữa sợi · 1 = sát khe phải.
+3. **Dựng "sợi lành":** độ sáng trung vị của các điểm cùng vị trí ngang, cùng sợi, trong ±2,5 sợi dọc cáp.
+4. **Trừ nền:** ảnh thật − sợi lành → chỗ lệch nhiều = **bất thường**.
 
-![pixel v2 F082](figs/pixel/F082/v2_so_sanh.png)
+| Bản | Thay đổi | Kết quả |
+|---|---|---|
+| v1 | khe theo một góc chung | khe cong lọt thành vết giả — không đạt |
+| v2 | khe theo từng hàng + nền theo vị trí trên sợi | hết vết giả theo khe; Andy duyệt: **máy bắt đúng** |
+| v3 | vùng đo theo mask SAM · che khe không lan · **thêm tỉ lệ tương phản** | 2 vết Andy duyệt vẫn giữ; vết sát ngưỡng z dễ rớt → cần ngưỡng khác z |
 
-## 4. Việc chờ Andy
-1. Duyệt mắt đo pixel v2 (vết 1 F082 thật / bóng khe) — ALN-223.
+![Đo pixel v2 trên F082: ảnh gốc · khe · vị trí trên sợi · bản đồ z · vết máy bắt](figs/pixel/F082/v2_so_sanh.png)
+
+## 4. Andy duyệt mắt F082 (phiên 33)
+- Hình v2 đặt **dấu + đặc** lên đúng chỗ cần nhìn → che mất vết; Claude phiên 32 đoán "vết 1 = bóng khe". Andy xem **ảnh gốc màu**: cả hai chỗ (đường mảnh dưới dấu tím · vết nhỏ dưới dấu xanh) là **vết thật** → **máy bắt đúng**.
+- Hình kiểm làm lại: phóng to, **khung rỗng, nhãn ngoài ảnh, không dấu +**.
+- Andy: vết nhỏ "mờ và nhỏ hơn", đoán 60 % là vết thật (xước nhỏ hoặc bụi) — **so với bề mặt vật liệu thì là bất thường**. Số đo khớp thứ tự mắt: đường mảnh z −4,2 đến −6,1 · 29–99 px; vết nhỏ z −2,8 đến −3,7 · 16–20 px.
+
+![Vết 7 (đường mảnh) và 8 (vết nhỏ) F082 — gốc màu, xám tăng tương phản, khung rỗng](figs/pixel/F082/vet_7_8_ro.png)
+
+**Phát hiện: z không khớp độ đậm mắt thấy.** Andy: vết 5 đậm gần vết 8, vết 6 rất nhạt — nhưng z gần bằng nhau. Lý do: z = chênh **tuyệt đối** ÷ độ nhám chung; mắt thấy chênh **tương đối** so với nền xung quanh.
+
+| Vết F082 | z | Lõi vết | Nền 2 bên | Tỉ lệ tương phản | Andy |
+|---|---|---|---|---|---|
+| 5 | −2,82 | 34 | 83 | **60 %** | đậm |
+| 6 | −2,83 | 131 | 168 | **22 %** | nhạt |
+| 7 | −4,20 | 37 | 146 | 74 % | rõ |
+| 8 | −3,65 | 17 | 112 | 85 % | rõ |
+
+![Đo pixel v3 F082 — vùng đo theo mask SAM, nhãn = số vết · tỉ lệ tương phản](figs/pixel/F082/v3_so_sanh.png)
+
+## 5. Thử nhỏ EXP-066 — đo pixel có giúp chấm lại box RF không (QĐ 216)
+- **Vì sao:** EXP-062 cho thấy RF **thấy vết nhưng xếp hạng kém**; 4 hướng trước (ngưỡng RF, luật gộp, lọc DINOv2, train lại) đều dựa điểm model và chưa đủ.
+- **Cách:** pilot 23 ảnh, RF p23 out-of-fold 2 seed, 526 / 511 box điểm ≥ 0,05; điểm pixel P1 = tỉ lệ tương phản lớn nhất trong box.
+
+| Seed | AUC điểm RF | AUC pixel P1 | AUC gộp | Δ gộp − RF | KTC 95 % video |
+|---|---|---|---|---|---|
+| 0 | 0,61 | **0,73** | 0,71 | +0,11 | [−0,03; +0,19] |
+| 1 | 0,59 | **0,72** | 0,71 | +0,12 | [−0,05; +0,20] |
+
+- **Kết luận: CHƯA RÕ** — đúng chiều cả 2 seed, chưa đủ chắc (23 ảnh). Không đổi vận hành.
+- Trên 76 vết pilot: box RF ≥ 0,3 chỉ chạm 28–38 vết; **31–42 vết chỉ có box dưới gate 0,3 chạm**; dưới gate trúng ≈ rác (243 / 242) → **vấn đề là xếp hạng, không phải thiếu ngưỡng**.
+
+![EXP-066 — trái: ROC (đỏ pixel, xám RF; càng lên góc trái trên càng tốt) · phải: box RF đang bị gate bỏ, xanh = trúng vết, xám = rác](../ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/figs/ket_qua.png)
+
+## 6. Tấm kiểm ngưỡng "thấy rõ" (ALN-223) → QĐ 217
+- **Soạn:** đo pixel v3 lấy ứng viên z ≥ 2,0 trên pilot 23 ảnh + F023 + ảnh Andy f00082426 (không E3 / Q4) → 4.629 vết tối. Tự xem trang 1 lượt đầu: **6 / 10 ô là bóng mép cáp ↔ nền** → bỏ vết cách mép mask < 0,25 sợi (878 vết, 19 %) → **35 ô** trải tương phản 0,10–0,80, chấm mù (hình không ghi số).
+- **Andy chấm 2 câu riêng:** (1) rõ / mờ / không thấy · (2) lỗi / không / không chắc — **thấy ≠ lỗi**.
+
+![Tấm kiểm trang 1 — mỗi ô: trên = ảnh gốc, dưới = khung rỗng vết máy chọn](figs/tam_kiem_223/trang_1.png)
+
+**Kết quả:**
+
+| | Phiếu chấm đầu | Sau Andy xem lại 5 ô lệch |
+|---|---|---|
+| Ngưỡng tương phản 0,30 khớp mắt | 31 / 35 | **35 / 35** |
+| AUC tương phản (rõ vs mờ + không) | 0,886 | **1,00** |
+| AUC \|z\| | 0,66 | 0,73 |
+
+5 ô Andy xem lại: **K07** rõ — "biết ngay là lỗi, deposit giữa hai cáp" · **K20** rõ, không lỗi · **K27** rõ hơn K28 (K28 "nhìn kỹ mới thấy"), không lỗi · **K35** rõ — vết đen là bụi (không lỗi), vết sáng ngay cạnh là abrasion (lỗi). Andy: *"không phải andy không thấy. nhưng vì andy không so sánh các vết với nhau. và không biết ngưỡng nào là min. sau khi có số đo andy đã xác nhận lại. không cần test nữa"* → **QĐ 217: ngưỡng thấy rõ = tỉ lệ tương phản 0,30 (vết tối); z chỉ để lấy ứng viên; không làm lượt 2.**
+
+**Lỗi hay không (trong nhóm rõ, V0 — 12 lỗi vs 7 không):** có vết sáng sát bên (≤ 0,3 sợi) AUC 0,77 — lỗi 9 / 12, không lỗi 4 / 7. Phản ví dụ **K35** → cặp tối–sáng chỉ nói "có gì đó ở đây", phải xét **vết nào trong cặp** là lỗi. Mẫu còn ít → làm tiếp ở ALN-224.
+
+![Ghép tấm kiểm với số đo — trái: đường chấm 0,30 tách rõ / mờ · phải: trong nhóm rõ, xanh = lỗi, xám = không lỗi, tím = không chắc; trục dọc thấp = có vết sáng sát bên](figs/tam_kiem_223/ket_qua.png)
+
+## 7. Dùng tiếp cho các lớp khác (CT-028)
+| Việc | Loại lỗi | Dùng từ ALN-223 | Cần thêm |
+|---|---|---|---|
+| ALN-224 | bụi / mốc / deposit / scratch / thô | **ngưỡng 0,30** + cặp tối–sáng | lỗi / không lỗi; K07 deposit trong khe; K17 / K18 |
+| ALN-228 | abrasion | tương phản **sáng** + phá vân | ngưỡng vết sáng (chưa kiểm) |
+| ALN-225 | bent ↔ crushed | đường khe: cong / gập, bề rộng sợi tại vết | đặc trưng hình học + tấm kiểm riêng |
+| ALN-226 | spaced | bề rộng khe + đáy khe tối | ngưỡng light / important |
+| ALN-227 | broken | khe đứt quãng + sợi lòi ngoài mask SAM | tách với crushed / bent / spaced |
+
+### 7.1 Dải mép cáp (bỏ) khác vùng sát khe (giữ)
+```
+   nền │◄ mép cáp ►│ sợi │khe│ sợi │khe│ sợi │◄ mép cáp ►│ nền
+       │   (BỎ)    │     │   │     │   │     │   (BỎ)    │
+                         ▲       ▲
+                    vùng sát khe (GIỮ)
+```
+- **Dải mép cáp** = biên **ngoài** cả dây cáp giáp nền (đường viền mask SAM). Mặt trụ cong ra sau → mép khuất sáng, luôn tối hơn mặt sợi, pixel lẫn nền → máy báo vết giả. Bằng chứng: bản đầu tấm kiểm 6 / 10 ô trang 1 nằm trên đường này; nhóm tương phản 0,8–0,9 toàn là bóng mép. **Bỏ dải 0,25 sợi (≈ 17 px) dọc mép ngoài.**
+- **Vùng sát khe** = **bên trong** cáp, cạnh rãnh giữa 2 sợi. Andy xác nhận vết ở đây là **thật** (vết nhỏ F082, K07 deposit giữa hai sợi) → **giữ**.
+
+![Dải mép cáp (tím, bỏ) và vùng sát khe (giữ) trên ảnh thật — trái: ảnh gốc có chú thích; phải: viền vàng = mép mask SAM, tím = dải bỏ 0,25 sợi, đỏ = vết tối rõ ≥ 0,30, cam = vết mờ, xám đứt = vết bị bỏ vì nằm trong dải mép, xanh lá chấm = ô F141](figs/mep_cap/so_do_mep_cap.png)
+
+### 7.2 Kiểm: dải mép có bỏ nhầm "chấm đen dọc hai biên" (C2) không?
+Tình huống C2 Andy chỉ: **F141 số 1 · 2 · 3** — *"chấm đen dọc theo biên cáp như bụi dơ không thấy defect"*. F141 là ảnh Q4 (cùng ảnh F082) → **chỉ chẩn đoán vì Andy chỉ đích danh, không đặt ngưỡng**. Script [`mep_cap_c2.py`](mep_cap_c2.py) (đo pixel v3, ứng viên z ≥ 2,0, CPU, 0 USD) → `runs/ALN-EXP-065/mep_cap_c2.json`.
+
+| | Số |
+|---|---|
+| Vết tối cả ảnh / bị bỏ vì dải mép | 174 / 27 |
+| Ô F141 cách mép cáp | **0,72–1,58 sợi** (dải bỏ chỉ 0,25) |
+| Vết tối trong ô F141 / bị bỏ vì dải mép | 47 / **0** |
+| Trong ô F141: vết rõ (≥ 0,30) | 4 (còn lại mờ — khớp "bụi dơ, không thấy defect") |
+
+**Kết luận (V0, 1 ảnh):** chấm đen 1–3 nằm cách mép ngoài **0,7–1,6 sợi**, tức trên **mép sợi ngoài cùng**, không phải trên đường mép cáp ↔ nền → dải 0,25 sợi **không bỏ nhầm**. "Biên cáp" Andy nói = sợi sát biên, khác "dải mép" máy bỏ. Cần kiểm thêm trên ảnh C2 khác khi làm ALN-224.
+
+## 8. Việc chờ Andy
+1. K17 / K18 "lỗi (đây là khe giữa hai cáp)": khe đó **có lỗi** (như K07) hay khe bình thường?
 2. Deposit: H-05 (độ dày / che vân) thay chuẩn cỡ S1? — ALN-229.
 3. Welded LineVue: gộp abrasion hay giữ? F079 theo bên nào? — ALN-230 / 233.
 4. Tên GPT "surface / strand abrasion" → abrasion hay scratch?
 5. Sửa nhãn: 2 box băng dính (A7-006 / A8-006), box trùm kẹp / nền — ALN-233.
+6. EXP-066 CHƯA RÕ: thêm ảnh không phải gold để thử lại, hay chờ xong ALN-224?
 
-## 5. Giới hạn
-Ít mẫu (deposit LV 29 · abrasion 47 · welded 36), 1 lượt chia nhóm của Andy, ngưỡng Youden chọn trên chính mẫu (lạc quan), box GPT lỏng cho đặc tính hình học, ảnh 2D không đo độ sâu / chiều cao thật (REF-018 §7.5), Hydro 33 px / sợi TẠM. Mọi ngưỡng TẠM — chỉ gắn cờ (QĐ 173 / 209).
+## 9. Giới hạn
+Ít mẫu (deposit LV 29 · abrasion 47 · welded 36; tấm kiểm 35 vết / 25 ảnh; lỗi / không lỗi 12 vs 7) · ngưỡng 0,30 chọn trên chính tấm kiểm, khớp 35 / 35 **sau** khi Andy xem lại 5 ô lệch · chỉ vết tối (vết sáng chưa kiểm) · ảnh 2D không đo độ sâu thật (tối ≠ sâu; bụi cũng tối) · Hydro 33 px / sợi TẠM · EXP-066 23 ảnh, pilot đã dùng nhiều lần. Ngưỡng chỉ dùng gắn cờ / đưa người xem — không đổi nháp B0 (QĐ 173 / 209).
+
+## 10. Lịch sử
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| v0.1 | 2026-11-09 | Báo cáo giữa kỳ phiên 32 (kết quả theo lớp, đo pixel v2) |
+| v0.2 | 2026-11-10 | Phiên 33: Andy duyệt mắt F082 · đo pixel v3 + tỉ lệ tương phản · EXP-066 (QĐ 216, CHƯA RÕ) · tấm kiểm ALN-223 → QĐ 217 ngưỡng 0,30 · kế hoạch dùng lại CT-028 |
+| v0.3 | 2026-11-10 | §7.1 sơ đồ + hình dải mép cáp vs vùng sát khe · §7.2 kiểm C2 F141: dải mép 0,25 sợi không bỏ nhầm chấm đen 1–3 (0 / 47 vết) |

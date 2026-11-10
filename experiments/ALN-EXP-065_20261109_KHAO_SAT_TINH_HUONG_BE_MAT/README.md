@@ -279,6 +279,192 @@ Còn lại: che dải phản quang lan vào mép sợi sáng (trái vùng đo); 
 ![pixel v2 F082](figs/pixel/F082/v2_so_sanh.png)
 ![pixel v2 F023](figs/pixel/F023/v2_so_sanh.png)
 
+### 8.12b Duyệt mắt v2 (Andy, phiên 33 — 10/11) + đo pixel v3 (ALN-223, Andy "ok")
+**Andy duyệt mắt F082 v2: "máy bắt đúng"** — vết x 1044 · y 124 (đường mảnh) và vết x 1074 · y 124 ("vết 1" mà Claude phiên 32 đoán là bóng khe) đều là **vết thật**; dấu + ở hình v2 đã che vết → hình kiểm không đặt dấu đè ([vet_7_8_ro.png](figs/pixel/F082/vet_7_8_ro.png)). Andy: vết nhỏ "mờ, nhỏ hơn", đoán 60 % là vết thật (xước nhỏ / bụi) — **ngưỡng z ≤ −2,5 = ngưỡng BẤT THƯỜNG, không phải ngưỡng lỗi**. Andy: vết 5 (z −2,82) đậm gần vết 8, vết 6 (z −2,83) rất nhạt → z (chênh ÷ độ nhám CHUNG) không theo mắt; tỉ lệ tương phản (nền − ảnh) / nền thô: 60 % / 22 % → khớp mắt.
+
+[`nen_theo_soi_v3.py`](nen_theo_soi_v3.py) → `runs/ALN-EXP-065/pixel_v3/` (CPU; mask F082 / F023 chạy thêm Qwen + SAM 3 GPU máy, 0 USD, `dai_cap_065.chay`). Đổi so v2: (1) vùng đo = box ∩ mask SAM · (2) che khe **không lan** (hở > 2 px thì dừng) · (3) mỗi vết thêm `ti_le_tuong_phan` (trên nền theo sợi). Không gộp cặp tối–sáng (chưa duyệt); không bỏ viền bóng sát khe (Andy: vết sát khe là thật).
+
+| | F082 v2 → v3 | F023 v3 | Ảnh Andy f00082426 v3 |
+|---|---|---|---|
+| mask SAM phủ box | — → 100 % (không đổi vùng) | 100 % | 96,6 % (vùng = cả mask) |
+| khe che / có nền trong vùng | 25,9 / 77,3 % → 25,3 / 78,1 % | 18,3 / 84,0 % | 20,7 / 73,9 % |
+| vết tối / sáng | 38 / 28 → 41 / 29 | 50 / 40 | 93 / 82 |
+| 2 vết Andy duyệt (thật) | giữ: đường mảnh z −6,38 · tl 63 % · vết nhỏ z −3,63 · tl 80 % | — | — |
+
+Nhận định (V1, 1–3 ảnh, chưa thống kê): (a) mask SAM không đổi gì trên ô EXP-045 (box nằm trọn trong cáp) — chỉ có tác dụng khi đo cả dải · (b) che không lan đổi rất ít (khe 25,9 → 25,3 %) · (c) **vết 5 F082 (z −2,82, Andy: đậm) MẤT ở v3** — độ nhám 16,93 → 17,05 đủ đẩy vết sát ngưỡng xuống dưới 2,5 / ngắn < 0,15 sợi → ngưỡng z quá nhạy với vết sát ngưỡng · (d) ảnh Andy: 93 vết tối, phần lớn tỉ lệ tương phản 15–35 % và dồn ở mép trái cáp → ngưỡng z bắt nhiều "bất thường nhạt". ⚠️ Số thứ tự vết đổi giữa v2 / v3 (đánh theo y): vết nhỏ x 1074 = v2 số 8 → v3 số 7; đường mảnh x 1044 = v2 số 7 → v3 số 8. Việc kế (chờ Andy): tấm kiểm Andy có / không / không chắc trên vết trải đều tỉ lệ tương phản → chọn ngưỡng theo mắt (z, tỉ lệ, hay cả hai).
+
+![pixel v3 F082](figs/pixel/F082/v3_so_sanh.png)
+![pixel v3 F023](figs/pixel/F023/v3_so_sanh.png)
+![pixel v3 ảnh Andy](figs/pixel/ANDY_f00082426/v3_so_sanh.png)
+
+### 8.12c Tấm kiểm ngưỡng đo pixel (ALN-223 / CT-028, Andy "triển khai ngay 223", phiên 33)
+[`tam_kiem_223.py`](tam_kiem_223.py) → [trang 1](figs/tam_kiem_223/trang_1.png) · [2](figs/tam_kiem_223/trang_2.png) · [3](figs/tam_kiem_223/trang_3.png) · [4](figs/tam_kiem_223/trang_4.png) + phiếu [`tam_kiem_223_phieu.csv`](tam_kiem_223_phieu.csv); khoá ô → số đo `runs/ALN-EXP-065/tam_kiem_223/khoa.json` (Andy chấm mù). Nguồn: đo pixel v3, ứng viên **z ≥ 2,0** (hạ từ 2,5 vì vết 5 F082 rớt ở v3), pilot T11 23 ảnh + F023 + ảnh Andy f00082426 — **không E3 / Q4** (F082 thuộc Q4 → không đưa vào). Chỉ vết tối; 8 ngăn tỉ lệ tương phản 0,10–0,90 × 5 vết, ≤ 3 vết / ảnh, seed 20261110, xáo thứ tự.
+**Lượt 1 xem hình trước khi trình (bài học CA-040 / 041):** 6 / 10 ô trang 1 là vết nằm **trên đường mép cáp ↔ nền** (bóng mép mặt trụ) → thêm luật bỏ vết cách mép mask < 0,25 sợi: bỏ **878 / 4.629** vết tối ứng viên (19 %); ngăn tương phản 0,8–0,9 còn **0** vết (toàn bộ vết tương phản rất cao là bóng mép) → tấm kiểm **35 ô** (7 ngăn × 5). Ghi nhận: đo pixel cần bỏ dải mép cáp khi dùng thật (≠ "viền bóng sát khe" — Andy: vết sát khe là thật).
+Andy chấm mỗi ô: (1) **rõ / mờ / không thấy** (mốc mắt: vết 5 F082 = rõ · vết 6 = mờ) · (2) **lỗi / không / không chắc** → Claude ghép khoá → ngưỡng tỉ lệ tương phản = mức Andy bắt đầu "rõ"; xem "lỗi" có tách bằng số đo (tương phản, cặp tối–sáng) không.
+
+**Kết quả (Andy chấm đủ 35 ô, phiên 33 — [`tam_kiem_223_ghep.py`](tam_kiem_223_ghep.py) → `runs/ALN-EXP-065/tam_kiem_223/ghep.json`; Andy sửa / xác nhận 5 ô sau khi xem ô lệch → [`tam_kiem_223_sua.json`](tam_kiem_223_sua.json): K07 → **rõ / lỗi — deposit giữa hai cáp** (Andy: "nhìn rất rõ vệt to và biết ngay là lỗi"; phiếu ghi không thấy / không tính) · K20 → rõ / không lỗi · K27 → **rõ** / không lỗi (Andy: "thấy rõ hơn K28, gần bằng K23 · K28 nhìn kỹ mới thấy") · K35 → **rõ**: **vết đen = bụi (không lỗi), vết sáng ngay cạnh = abrasion (lỗi)** (Andy: "k35 rất rõ … nếu đen thì không phải lỗi, nếu tính sáng chính là lỗi abrasion"; phiếu ghi mờ):** rõ 25 · mờ 8 · không thấy 2 · lỗi 14 · không 16 · không chắc 5.
+1. **"Thấy" ↔ tỉ lệ tương phản (V1, 35 ô / 25 ảnh):** AUC rõ vs (mờ + không) = **1,00** — tách hoàn toàn (|z| 0,73 · độ dài 0,68) · **ngưỡng tương phản ≥ 0,30 → đúng 35 / 35**; rõ: 0,30–0,77 (trung vị 0,55) · mờ: 0,12–0,27 (trung vị 0,20) · không thấy: 0,15–0,24 → ranh giới thấy rõ nằm giữa **0,27 và 0,30**. Diễn tiến: phiếu gốc 31 / 35 (AUC 0,886) → sau Andy xem lại 5 ô lệch: 35 / 35. 5 ô Andy sửa đều là ô máy "lệch" (35 / 35 là mức khớp sau đối chiếu). **QĐ 217 — Andy chốt ngưỡng 0,30, không làm lượt 2:** *"không phải andy không thấy. nhưng vì andy không so sánh các vết với nhau. và không biết ngưỡng nào là min. sau khi có số đo andy đã xác nhận lại. không cần test nữa"*. ⇒ **ngưỡng "thấy rõ" = tỉ lệ tương phản 0,30 cho vết tối (QĐ 217)** (thay z 2,5 làm ngưỡng thấy; z chỉ còn để lấy ứng viên).
+2. **"Lỗi" trong nhóm rõ (V0 — 12 lỗi vs 7 không, bỏ 5 không chắc + 2 ô khe K17 / K18):** **có vết sáng sát bên (≤ 0,3 sợi)** AUC 0,77 — lỗi 9 / 12 có cặp, không lỗi 4 / 7 · |z| 0,64 · tương phản 0,69. **Phản ví dụ K35:** cặp tối–sáng nhưng vết tối là bụi, vết sáng mới là lỗi (abrasion) → cặp tối–sáng chỉ nói "có gì đó ở đây", phải xét **vết nào trong cặp** là lỗi (vết sáng → abrasion ALN-228; vết tối → bụi / scratch ALN-224). ⇒ gợi ý (chưa đủ mẫu), cần thêm mẫu lỗi / không lỗi trước khi dùng.
+3. Andy ghi chú: K17 / K18 "lỗi (đây là khe giữa hai cáp)" · K07 rãnh giữa 2 sợi "không tính" · K21 / K26 "vết đen trên biên cáp" = không lỗi → khe sâu / bẩn vẫn lọt qua che khe và biên cáp vẫn sinh vết → việc tiếp: hỏi Andy nghĩa K17 / K18 (khe có lỗi hay khe = không lỗi) · đo khe riêng (dùng cho ALN-226 spaced).
+
+![tấm kiểm ALN-223 — kết quả](figs/tam_kiem_223/ket_qua.png)
+
+### 8.12d Dải mép cáp vs vùng sát khe + kiểm C2 F141 (Andy phiên 33: "bổ sung sơ đồ mép cáp vào báo cáo và thử nghiệm chấm đen dọc hai biên cáp")
+[`mep_cap_c2.py`](mep_cap_c2.py) → `runs/ALN-EXP-065/mep_cap_c2.json` + [hình](figs/mep_cap/so_do_mep_cap.png). F141 = ảnh Q4 (cùng F082) — chẩn đoán vì Andy chỉ đích danh. Đo pixel v3 (z ≥ 2,0, cả mask): 174 vết tối cả ảnh, 27 bị bỏ vì dải mép 0,25 sợi · ô F141 cách mép cáp 0,72–1,58 sợi → **47 vết trong ô, 0 bị bỏ**; 4 vết rõ ≥ 0,30 (còn lại mờ, khớp Andy "bụi dơ, không thấy defect"). Kết luận V0 (1 ảnh): "biên cáp" của C2 = sợi sát biên, không phải đường mép cáp ↔ nền → dải mép không bỏ nhầm; kiểm thêm ảnh C2 khác ở ALN-224. Báo cáo: [BAO_CAO_THU_NGHIEM v0.3](BAO_CAO_THU_NGHIEM.md) §7.1–7.2.
+
+![dải mép cáp vs vùng sát khe](figs/mep_cap/so_do_mep_cap.png)
+
+### 8.12e Bộ lỗi khó vẽ — gom 51 ô + đo từng vết (ALN-224, Andy phiên 33: "tập hợp tất cả hình tương tự có defect và khó vẽ … phân tích trên các hình đó thay vì làm hết" · "ok")
+Gom: [`gom_kho_ve.py`](gom_kho_ve.py) → `runs/ALN-EXP-065/kho_ve/` (51 ô EXP-045 Andy đã ghi chú khó vẽ: Q4 33 · pilot 15 · L01 3; cắt ảnh gốc giữ tỉ lệ, 48 px / sợi) + [tổng quan](figs/kho_ve/tong_quan.png). Q4 chỉ định nghĩa lớp / chẩn đoán (Andy tự đưa ví dụ Q4). Đo: [`do_kho_ve.py`](do_kho_ve.py) → `runs/ALN-EXP-065/kho_ve_do/` (pixel v3, ứng viên z ≥ 2,0, vết tối + sáng, rõ = tương phản ≥ 0,30 — QĐ 217; vết sáng dùng tạm cùng mức, chưa kiểm). **Luật mép mới:** chỉ bỏ BÓNG LIỀN dọc mép (cách mép < 0,25 sợi, dài ≥ 0,5 sợi, mảnh cao / rộng ≥ 4) — chấm rời sát mép giữ (Andy bien_bui_den_moc). Bỏ 41 bóng liền / 51 ô.
+
+| Nhóm | Ô | Box thước TB (sợi) | Vết rõ / ô | Rõ tối / sáng | Rõ sát mép (< 0,25) | Rõ có cặp tối–sáng ≤ 0,3 sợi |
+|---|---|---|---|---|---|---|
+| 1 vết dọc biên | 6 | 8,0 | 6,0 | 24 / 12 | 16 / 36 | 33 / 36 |
+| 2 khe bụi | 3 | 2,3 | 2,0 | 4 / 2 | 2 / 6 | 2 / 6 |
+| 3 đen deposit hay bụi | 4 | 2,3 | 8,0 | 19 / 13 | 13 / 32 | 22 / 32 |
+| 4 mốc bụi đen | 11 | 2,1 | **1,4** | 8 / 7 | 7 / 15 | 10 / 15 |
+| 5 abrasion nhẹ | 7 | 2,0 | 2,3 | 11 / 5 | 4 / 16 | 9 / 16 |
+| 6 mix dày đặc | 8 | 7,4 | **45,9** | 205 / 162 | 19 / 367 | 252 / 367 |
+| 7 box rộng nhiều vết | 12 | 5,9 | **23,0** | 153 / 123 | 14 / 276 | 181 / 276 |
+
+Nhận định (V0, chưa Andy xác nhận loại): (a) box thước dài ở nhóm 6 / 7 chứa trung bình 23–46 vết rõ → "1 box / vết" không khả thi cho người; khớp đề xuất box vùng (ALN-210) · (b) **mốc bụi đen** chỉ 1,4 vết rõ / ô — phần lớn **mờ** (< 0,30), khớp Andy "không defect" · (c) vết dọc biên + đen deposit / bụi: **40–44 % vết rõ nằm sát mép** (< 0,25 sợi) → luật mép cũ (bỏ cả dải 0,25) sẽ mất gần nửa; luật mới giữ · (d) cặp tối–sáng gặp ở hầu hết vết rõ nhóm dày đặc → không đủ để tách lỗi, cần loại từng vết. **Tấm kiểm loại từng vết** (40 vết rõ, ≤ 6 / nhóm, ≤ 2 / ô, xáo, chấm mù): [trang 1](figs/kho_ve/tam_kiem_1.png) · [2](figs/kho_ve/tam_kiem_2.png) · [3](figs/kho_ve/tam_kiem_3.png) · [4](figs/kho_ve/tam_kiem_4.png) + phiếu [`kho_ve_phieu_v2.csv`](kho_ve_phieu_v2.csv) (Andy phiên 33: thêm mức thấy như tấm kiểm 223 + tên defect → 3 cột: **thấy** rõ / mờ / không · **lỗi** có / không / không chắc · **tên defect** bụi / mốc / deposit / abrasion / scratch / khác; phiếu v1 `kho_ve_phieu.csv` bỏ, chưa điền) — **chờ Andy chấm**.
+
+**Kết quả Andy chấm 40 vết** ([`kho_ve_ghep.py`](kho_ve_ghep.py) → `runs/ALN-EXP-065/kho_ve_do/ghep.json`; tên Andy ghi tự do → chuẩn hoá nhóm, giữ nguyên văn cột `ten_andy`):
+- **Thấy:** 39 rõ · 1 mờ (V25, tương phản 0,32 — sát ngưỡng) → ngưỡng 0,30 (QĐ 217) giữ trên loại vết khó.
+- **Loại:** mốc đen 21 (không lỗi; 18 tối) · scratch 8 (gồm "scratch vết mốc đen" — xước cũ bám mốc = lỗi) · abrasion 6 (đều vết sáng) · **crush 2** (V08 "hõm mất kim loại, crush nhẹ" F140 · V38 "crush vừa" F038 — ⚠️ QĐ 215 ghi "~~không lớp crush LineVue~~ (sửa QĐ 218: LineVue có crush, ít, giữ lớp)") · khác 2 (V26 F035: *"vết này rất nhiều … cả hai bên biên cáp mà cả trên bề mặt, nhìn vết dơ và kéo dài như là scratch long nhưng không phải xước"* · V34 vết đen trong mảng đen lớn, có thể cáp bị cạ) · sáng nhẹ không lỗi 1.
+- **Lỗi vs không lỗi (15 vs 19, V0):** cỡ (số px) AUC 0,83 · độ dài 0,80 · tương phản 0,78 · |z| 0,51 · cặp tối–sáng 0,52 · nhám 0,41 → **trên vết khó, cặp tối–sáng KHÔNG tách lỗi** (khác tấm kiểm 223); cỡ + độ dài + tương phản mới tách.
+- **Scratch vs mốc đen (8 vs 21):** độ dài AUC **0,90** (trung vị 0,48 vs 0,24 sợi) · cỡ 0,87 (71 vs 30 px) · cách mép 0,77 (scratch 1,18 vs mốc 0,53 sợi — mốc gần biên hơn) · tương phản chỉ 0,64.
+- Nhóm Andy xếp ở `kho_ve` ≠ loại từng vết: ví dụ nhóm "khe bụi" có 2 abrasion + 4 mốc; nhóm "đen deposit hay bụi" có 3 scratch + 3 mốc → trong một ô khó vẽ có **nhiều loại vết lẫn** — khớp Andy "box dài trùm hết các vết là sai".
+
+![40 vết lỗi khó vẽ theo loại Andy chấm — trái: tương phản ↔ |z|; phải: độ dài ↔ độ nhám (● tối · ▲ sáng)](figs/kho_ve/ghep.png)
+
+**Andy làm rõ tên gọi (phiên 33):** *"Deposit: lưu ý trong hydro định nghĩa rõ và ngưỡng này làm được kể cả ở linevue. phần đang nghiên cứu nhiều vết đốm đen là bụi bẩn mốc,… chưa thống nhất tên gọi là deposit."* → (1) **deposit = lớp Hydro định nghĩa rõ**, đo được cả trên LineVue (§8.6 / §8.8: tách nền 0,75–0,83, LV ≈ Hydro; mức theo độ dày / che vân H-05 0,69–0,78) · (2) nhóm **đốm đen bụi / bẩn / mốc** đang nghiên cứu ở §8.12e **KHÔNG gọi là deposit** — tên chưa thống nhất (tên làm việc: "mốc / bụi đen", không lỗi, cảnh báo ALN-209).
+
+**Deposit ↔ mốc / bụi đen — khi nào deposit, khi nào cảnh báo** (Andy phiên 33; [`deposit_vs_moc.py`](deposit_vs_moc.py) → `runs/ALN-EXP-065/deposit_vs_moc.json`). Cùng đo pixel v3: 27 / 29 box deposit LineVue (nhóm Andy `nhom_andy_v1`, vết tối lớn nhất trong box) vs 18 vết tối Andy chấm mốc đen (tấm kiểm). Đơn vị theo sợi.
+
+| Đặc trưng | Deposit (trung vị) | Mốc / bụi (trung vị) | AUC | Ngưỡng Youden (deposit ≥) | Deposit qua / mốc qua |
+|---|---|---|---|---|---|
+| **Diện tích vết tối** | 0,074 sợi² | 0,007 sợi² | **0,92** | **0,014 sợi²** (≈ 65 px khi sợi 68 px) | 93 % / 17 % |
+| **Rộng** | 0,30 sợi | 0,05 sợi | **0,92** | 0,07 sợi | 85 % / 17 % |
+| **Dài** | 0,73 sợi | 0,24 sợi | **0,91** | 0,34 sợi | 93 % / 22 % |
+| Tỉ lệ tương phản | 0,51 | 0,43 | 0,65 | 0,47 | 74 % / 33 % |
+| Cách mép | 0,93 sợi | 0,55 sợi | 0,65 | — | — |
+| \|z\| | 3,6 | 4,5 | 0,38 (ngược) | — | — |
+
+Nhận định (V0): **độ đậm KHÔNG phân biệt** deposit với mốc (cả hai đều tối rõ, tương phản 0,43–0,51); **CỠ phân biệt** — mốc / bụi là chấm / vạch **mảnh** (rộng ~0,05 sợi ≈ 3 px, dài ~¼ sợi), deposit là **mảng** rộng ~⅓ sợi, dài ~¾ sợi, diện tích gấp ~10 lần. Quy tắc tạm đề xuất (chưa QĐ): vết tối **rõ (tương phản ≥ 0,30)** và **diện tích ≥ 0,014 sợi²** (hoặc rộng ≥ 0,07 sợi) → **deposit**; rõ nhưng nhỏ / mảnh → **cảnh báo mốc / bụi**; vùng chồng lấn 0,01–0,03 sợi² → người xem. Giới hạn: 2 nguồn khác nhau (RPT-030 v3 vs tấm kiểm phần lớn Q4), ít mẫu, ngưỡng chọn trên chính mẫu (lạc quan); 3 / 27 deposit có tương phản < 0,30 (deposit mờ); mức nặng / nhẹ deposit vẫn theo H-05 (độ dày / che vân). Cần kiểm trên mẫu mới trước khi khoá.
+
+![deposit vs mốc / bụi đen — trái: diện tích ↔ tương phản; phải: rộng ↔ dài](figs/kho_ve/deposit_vs_moc.png)
+
+**Đo lại MÀU + gợi ý cao độ** (Andy phiên 33: *"theo hydro deposit khá lớn rộng, thậm chí có cao độ … deposit Hydro có cả vết cháy đen nhưng độ đen này do overheat chứ không phải mold hay bụi bẩn. phân biệt màu thế nào đo lại"*; ví dụ Andy gửi: `cat_chuan/deposit/A8-003` · `A3-024`). [`deposit_mau.py`](deposit_mau.py) → `runs/ALN-EXP-065/deposit_mau.json`. Lab OpenCV, CHÊNH so vành nền 0,5 sợi quanh box; vùng vết = pixel tối trong box. HY = 111 box deposit Hydro (≤ 3 / vết) · LV = 27 deposit LineVue · MỐC = 17 vết mốc đen.
+
+| Trung vị | Deposit Hydro | Deposit LineVue | Mốc / bụi đen | AUC LV ↔ mốc | AUC HY ↔ mốc |
+|---|---|---|---|---|---|
+| ΔL* (độ tối so nền) | −31 | **−35** | −26 | 0,66 (deposit tối hơn) | 0,64 |
+| Độ màu C* của vết | 3,2 | **6,3** | **12,2** | 0,69 (mốc **có màu** hơn) | 0,80 |
+| Δa* (+ đỏ / nâu) | +2 | +2 | 0 | 0,76 | **0,83** |
+| Δb* (+ vàng) | −2 | −2 | +0,5 | 0,76 (mốc ngả vàng) | 0,71 |
+| Sáng nổi trong box (cao độ?) | 0,002 | 0,011 | 0 | 0,66 | 0,60 |
+| Diện tích box (sợi²) | 15,7 | 3,6 | 0,03 | **1,00** | **1,00** |
+
+Ví dụ Andy: **A8-003** mảng đen lớn — ΔL* −70, C* 2,8 (đen trung tính), tương phản 0,78, vết 0,37 sợi² → deposit rõ · **A3-024** vệt đen trong khe dưới sợi — ΔL* −49, C* 4,1, vết 0,021 sợi² (rơi vào vùng chồng lấn 0,01–0,03) → cỡ một mình chưa đủ, màu đen trung tính + rất tối nghiêng về deposit.
+Nhận định (V0): **màu phân biệt YẾU HƠN cỡ** — deposit (kể cả cháy đen overheat Hydro) là **đen trung tính, tối sâu** (C* thấp 3–6, hơi ngả đỏ / nâu Δa* +2); mốc / bụi **nhạt hơn và có màu** (C* ~12, ngả vàng / xám). Chênh màu chỉ vài đơn vị Lab trên ảnh JPEG → dùng làm **điểm cộng**, không làm ngưỡng chính. Cao độ (sáng nổi, dốc biên) **không đo được tin cậy** từ ảnh 2D (AUC 0,60–0,66). Đề xuất quy tắc (chưa QĐ): vết tối rõ + diện tích ≥ 0,014 sợi² → deposit; vùng chồng lấn 0,01–0,03 sợi² → thêm màu: ΔL* ≤ −35 và C* ≤ 6 → nghiêng deposit, C* ≥ 10 → nghiêng mốc / bụi; còn lại người xem.
+
+![deposit Hydro / LineVue vs mốc — trái: màu Δa*–Δb*; giữa: độ tối ↔ độ màu; phải: gợi ý cao độ](figs/kho_ve/deposit_mau.png)
+
+### 8.12f QĐ 220 — welded (kim loại CHẢY) ↔ deposit (kể cả overheat chưa chảy): nhóm v2 + đo lại đặc trưng
+Andy (phiên 33): Hydro gom vết đen do overheat chưa chảy vào deposit; chỉ khi kim loại chảy (dính / rỗ / chảy đứt đoạn) mới là welded. Andy tách 4 welded thật (A3-084 · A4-014 · A6-013 · A6-014); 32 ảnh còn lại của thư mục welded → deposit; *"chỉnh lại file đúng folder và sửa tên cho đúng. xem lại data có gì đặc trưng thì bổ sung vào đặc trưng cho đúng ngưỡng"*. Đã: chuyển thư mục `runs/ALN-EXP-065/cat_chuan/` (welded_strand 4 · deposit 61; bỏ thư mục `real welded`) · khoá [`nhom_andy_v2_20261110.csv`](nhom_andy_v2_20261110.csv) ([`nhom_andy_v2.py`](nhom_andy_v2.py), từ v1 ở git HEAD; v1 giữ) · CA-042 (hàm khoá cũ tự ghi đè v1 — đã sửa).
+Đo: [`welded_deposit_v2.py`](welded_deposit_v2.py) → `runs/ALN-EXP-065/welded_deposit_v2.json` (16 chỉ số REF-018 cả box + màu Lab). Hydro welded 51 · deposit 117 (≤ 3 box / vết) · LineVue welded 4 · deposit gốc 29 · deposit overheat 32.
+
+| Trung vị | Welded HY | Deposit HY | Welded LV (4) | Deposit LV gốc | Deposit LV overheat |
+|---|---|---|---|---|---|
+| **Độ đồng hướng vân `coh`** (thấp = phá vân) | **0,71** | 0,92 | **0,75** | 0,97 | **1,03** |
+| Cạnh | 1,50 | 1,12 | 2,14 | 1,21 | 1,32 |
+| Độ nhám | 1,34 | 1,08 | 1,61 | 1,06 | 1,20 |
+| Tối lõm | 3,7 | 2,6 | 2,0 | 2,2 | 1,4 |
+| ΔL* vùng tối | −34 | −31 | −25 | **−35** | **−22** |
+| Dài box (sợi) | 4,9 | 5,6 | 4,2 | 3,1 | **8,6** |
+
+- **Dấu hiệu "chảy" = PHÁ VÂN sợi:** Hydro welded ↔ deposit tách tốt nhất bằng `coh` (AUC 0,16 → đảo chiều = 0,84); ngưỡng Youden **coh ≤ 0,79 → welded** (welded HY 78 % · deposit HY 17 %). Phụ: cạnh ≥ 1,33 (AUC 0,76) · nhám ≥ 1,23 (0,71).
+- **LineVue overheat (32) — 0 / 32 rơi phía welded theo coh** (trung vị 1,03 = vân nguyên) → **ủng hộ QĐ 220**: vệt phồng / trắng đục dọc sợi là overheat **chưa chảy** → deposit. Deposit gốc LV: 3 / 29.
+- **Welded LineVue 4:** A4-014 (coh 0,59) · A6-013 (0,39) phá vân rõ — kim loại chảy lòi biên; A3-084 (0,97) · A6-014 (0,91) **vân còn** theo số đo (A3-084 hõm nhỏ, A6-014 mảng trắng sần) → 2 / 4 không qua ngưỡng phá vân — n = 4, chỉ mô tả; cạnh / nhám cao ở cả 4 (cạnh 1,29–3,47).
+- **Deposit LineVue có 2 dạng:** gốc = mảng **đen** (ΔL* −35) ngắn · overheat = vệt **sáng / xám** dài (ΔL* −22, dài 8,6 sợi, có màu C* 9). ⚠️ Quy tắc deposit ↔ mốc T2-S16 (QĐ 219) chỉ áp **vết tối** → dạng overheat sáng **không** được T2-S16 bắt — cần đặc trưng riêng (vân còn + phồng / trắng đục, dài) → việc tiếp.
+V0: Hydro sợi 33 px tạm; LV welded 4 box; ngưỡng chọn trên chính mẫu.
+
+![welded ↔ deposit v2 — trái: coh (phá vân) ↔ cạnh, đường chấm = ngưỡng Hydro; phải: màu vùng tối](figs/welded_deposit_v2.png)
+
+**Kiểm 5 ảnh Andy tách khỏi deposit (`cat_chuan/deposit/New folder`: A2-029 · A5-004 · F079 · F118 · F137 — "vết dơ giữa cáp hay vết mốc đen?")** — [`kiem_new_folder.py`](kiem_new_folder.py) → `runs/ALN-EXP-065/kiem_new_folder.json` (V0):
+
+| Ảnh | Vết tối / rõ | Vết rõ lớn nhất (sợi²) · rộng (sợi) | T2-S16 | Khe trong box − khe ngoài (mức xám) | Cách mép (sợi) |
+|---|---|---|---|---|---|
+| A2-029 | 2 / 1 | 0,005 · 0,03 | cảnh báo mốc / bụi | +22 (không tối hơn) | 0,0 |
+| A5-004 | 1 / 1 | 0,008 · 0,12 | cảnh báo mốc / bụi | không có khe trong box | 1,2 |
+| F079 | 6 / 1 | **0,015** · 0,09 | deposit (sát ngưỡng 0,014) | +12 | 0,2 |
+| F118 | 5 / 0 | — | không có vết tối rõ | **−14** (khe tối hơn) | 1,9 |
+| F137 | 0 / 0 | — | không có vết tối rõ | không có khe trong box | 0,9 |
+
+Nhận định: **không ảnh nào là deposit rõ** (khớp Andy tách ra) — A2-029 · A5-004 = chấm / vạch mốc–bụi nhỏ (cảnh báo) · F118 · F137 = không có vết tối rõ (mờ) · F079 sát ngưỡng → người xem (phiên 32 Andy gọi abrasion). **"Dơ giữa cáp" chưa đo được tin cậy:** chỉ F118 có khe trong box tối hơn khe xung quanh (−14); đo pixel v3 che khe nên vết trong khe không thành "vết" → cần cách đo riêng cho khe (độ tối / bề rộng khe theo hàng, nối ALN-226).
+
+Andy "ok": A2-029 · A5-004 → thư mục `cat_chuan/canh_bao_moc_bui/` · F118 · F137 → `cat_chuan/không_lỗi/` · F079 → `abrasion/` (khớp khoá `nhom_andy_v3_20261110.csv`); bỏ `deposit/New folder`. Thư mục hiện: long_scratch 248 · gouge_nick 87 · deposit 56 · abrasion 48 · o_F_EXP045 7 · khác 5 · welded_strand 4 · không_lỗi 3 · canh_bao_moc_bui 2 · Crushed 1.
+
+**Nhóm "khác" (corrosion / bóc lớp)** (Andy phiên 33: "phân tích cat_chuan/khác") — [`phan_tich_khac.py`](phan_tich_khac.py) → `runs/ALN-EXP-065/phan_tich_khac.json`. 5 box A7-002…007 nhưng chỉ **2 khung của 1 video** (old video 1) → thực chất 2 mẫu; hình: dải **nâu đỏ chạy dọc một sợi** cáp mảnh.
+
+| Trung vị vùng tối so nền | Khác (5) | Deposit LV (56) | Abrasion LV (48) | Mốc / bụi (17) |
+|---|---|---|---|---|
+| ΔL* | **−47** | −28 | −18 | −26 |
+| Δa* (+ đỏ) | **+3** (2…+7) | +1 | 0 | 0 |
+| Δb* (+ vàng / nâu) | **+3** (+1…+5) | **−2** | −0,5 | +0,5 |
+
+Nhận định (V0, 2 mẫu): vùng tối nhóm "khác" là **duy nhất nằm ở góc ĐỎ + NÂU** (Δa* > 0 **và** Δb* > 0, cả 5 box), rất tối; deposit LV ngả lạnh (Δb* < 0), mốc gần trung tính. Màu **cả box** không phân biệt (box ôm nhiều nền sợi bạc). Gợi ý đặc trưng corrosion / gỉ: vùng tối Δa* ≥ +2 và Δb* ≥ +1 (chưa phải ngưỡng — cần thêm video). Lớp corrosion vẫn **chờ Andy chốt** (T2-N1); dữ liệu hiện chỉ 1 video.
+
+![nhóm khác so deposit / abrasion / mốc — trái: màu cả box; phải: màu vùng tối](figs/phan_tich_khac.png)
+
+**Sàng lọc dải nâu đỏ trong dataset gốc** (Andy: "loại này trong dataset cũng nhiều, vào dataset gốc kiểm tra") — [`quet_nau_do.py`](quet_nau_do.py) → `runs/ALN-EXP-065/quet_nau_do.json`. Mẫu 375 ảnh: mọi ảnh 4 video cũ + 12 ảnh / video inspection + 20 old_defect; mask dải cáp Qwen + SAM 3 (tạo thêm 358, GPU máy, 0 USD; ước lượng dải bằng màu thất bại — lẫn kẹp). Ứng viên = vùng tối (ΔL ≤ −25) ngả đỏ + nâu so trung vị dải, dài dọc ≥ 60 px.
+- Ngưỡng lỏng (Δa*, Δb* ≥ +2): **229 / 375** — xem [top 24](figs/quet_nau_do/ung_vien_top24.png): phần lớn ở inspection là **mép tối của cáp giáp nền đất nâu** (giả) → ngưỡng lỏng vô dụng.
+- Ngưỡng chặt **Δb* ≥ 10 (Δa* ≥ 2):** **25 / 375** — **21 ở old_old_video_1** (21 / 73 khung), 3 inspection_04, 1 inspection_14 ([hình](figs/quet_nau_do/db10_ngoai_video1.png)): video 1 = dải nâu đỏ rõ dọc một sợi (đúng kiểu A7); inspection_04 / 14 = sợi tối phía bóng giáp nền đất — **chưa chắc** là đổi màu thật.
+- Nhận định (V0, mẫu): trong tập quét, dải nâu đỏ rõ **tập trung ở old_old_video_1**; ở video inspection chưa thấy rõ (mỗi video chỉ quét 12 ảnh). Ngưỡng sàng lọc tạm Δb* ≥ 10 — chờ Andy xem hình xác nhận trước khi quét đủ 2.241 ảnh (~2 giờ GPU).
+
+### 8.12g Bộ Andy1011 (Andy tự phân loại toàn LineVue) — SƠ BỘ SHADOW
+Andy (phiên 33) tạo `D:\AutoLine\Andy1011` (bản copy, xoá sau khảo sát): Deposit 354 · Discoloration 40 · Shadow (Big strand 256 · Small cable 73 · Small strand 60) · space strand 2 — 763 ảnh khác nhau, đều trong ALN-DS-003. Thư mục gốc của khách: **Discoloration 40 / 40 và Shadow Small cable / Small strand 100 % nằm trong `good`** (Big strand 105 good / 151 anomaly; Deposit 354 / 354 anomaly) → khách coi shadow + discoloration là **không lỗi**. Andy: shadow / discoloration không cần đo hết — báo sơ bộ. Đo: [`do_andy1011.py`](do_andy1011.py) (mask Qwen + SAM 3 cả 763 ảnh, đo pixel v3 cả dải cáp) · sơ bộ: [`shadow_so_bo.py`](shadow_so_bo.py) → `runs/ALN-EXP-065/shadow_so_bo.json`.
+
+Đã đo: **94 ảnh shadow (đều inspection_14 = tập để dành → CHỈ MÔ TẢ)** · 75 ảnh deposit (không để dành, đang đo tiếp).
+
+| Vết tối rõ (≥ 0,30) | Shadow (94) | Deposit (75) |
+|---|---|---|
+| Ảnh có vết tối rõ | 100 % | 100 % |
+| Vết rõ / ảnh (TB) | 32 | 58 |
+| **Quy tắc deposit T2-S16 báo "deposit"** | **100 %** | 100 % |
+| Vết lớn nhất — phủ ngang cáp | 0,19 | 0,13 |
+| — tương phản | 0,37 | 0,40 |
+| — ΔL* | −20 | −30 |
+| — **Δb*** | **−5 (ngả xanh)** | 0 |
+
+Nhận định (V0, sơ bộ):
+1. **Shadow** (hình): dải tối cắt ngang cả cáp, ranh giới mượt, vân sợi liên tục xuyên qua bóng, ngả xanh (bóng nắng), tối nhẹ hơn deposit.
+2. ⚠️ **T2-S16 (QĐ 219) KHÔNG dùng được làm bộ dò deposit ở cấp ẢNH:** đo pixel v3 trên cả dải cáp ảnh nào cũng có vết tối rõ ≥ 0,014 sợi² (khe, mép, bóng) → báo deposit 100 % ảnh shadow. T2-S16 được xây để tách deposit ↔ mốc **trong box đã khoanh** (box RF / người) — không phải để tìm deposit trên cả ảnh. Ghi giới hạn này vào T2-S16.
+3. **Ranh giới bóng sinh vết giả** ([hình](figs/andy1011/shadow_bao_nham.png)): nền theo sợi ±2,5 sợi trộn phần sáng + phần bóng → vết "tối rõ" nằm ngay mép bóng. Cần bước **phát hiện / chuẩn hoá bóng** trước khi đo vết: vùng tối phủ ≥ ~80 % bề rộng cáp, ranh giới mượt, vân liên tục, Δb* < 0 → gắn nhãn "bóng" (cảnh báo) và trừ nền theo vùng sáng / vùng bóng riêng.
+
+![shadow sơ bộ — trái: phủ ngang ↔ diện tích; phải: màu](figs/andy1011/shadow_so_bo.png)
+
+**Thử bước PHÁT HIỆN + CHUẨN HOÁ BÓNG** (Andy: "trong cùng image có shadow và defect thì có ngưỡng tách shadow ra … làm luôn") — [`bong.py`](bong.py) → `runs/ALN-EXP-065/bong/` + `figs/bong/`. Cách: bản đồ chiếu sáng = phân vị 80 % L* trong cửa sổ 2 sợi (trong mask) → vùng bóng = < 0,75 × chiếu sáng nắng, Δb* < 0, phủ ≥ 60 % bề rộng cáp theo hàng → chia ảnh cho bản đồ chiếu sáng (bóng giảm sáng theo tỉ lệ) → đo pixel v3 → bỏ vết chạm ranh giới bóng ±0,3 sợi. 10 ảnh inspection_14 (để dành → chẩn đoán): 5 ảnh Andy xếp CẢ deposit + shadow, 5 ảnh chỉ shadow.
+
+| Ảnh (_14) | Phát hiện bóng · phủ · Δb* | Vết rõ TRƯỚC (chạm ranh giới) | Vết rõ SAU | Vết rõ SAU nằm trong bóng |
+|---|---|---|---|---|
+| f80353 (deposit + bóng) | có · 40 % · −11 | 57 (7) | 44 | 8 |
+| f80356 | có · 40 % · −11 | 64 (9) | 52 | 4 |
+| f80359 | có · 40 % · −11 | 46 (12) | 42 | 10 |
+| f80362 | có · 40 % · −11 | 42 (14) | 32 | 11 |
+| f80365 | có · 39 % · −11 | 35 (14) | 14 | 8 |
+| f05084 (chỉ bóng) | có · 24 % · −13 | 34 (12) | **14** | 0 |
+| f68753 | có · 46 % · −12 | 69 (9) | 56 | 1 |
+| f84262 | **không** (Δb* +2) | 13 (0) | 12 | 0 |
+| f07649 | có · 28 % · −14 | 19 (13) | **5** | 0 |
+| f81606 | có · 40 % · −13 | 48 (19) | **21** | 3 |
+
+Nhận định (V0, 10 ảnh, xem hình): (1) **bóng phát hiện đúng 9 / 9 ảnh có bóng**, Δb* bóng −11 … −14 (ngả xanh ổn định) — 1 ảnh không bóng không bị gắn nhầm · (2) **vết giả ở ranh giới bóng bị loại** (7–19 vết / ảnh); ảnh chỉ bóng giảm vết rõ 19 → 5, 34 → 14, 48 → 21 · (3) **deposit nằm TRONG bóng vẫn được bắt** sau chuẩn hoá (f80353: khối đen trong vùng bóng có khung; deposit ngoài nắng giữ nguyên) · (4) vết còn lại ở ảnh chỉ bóng là khe / mép (không do bóng) — việc tách lỗi vẫn cần quy tắc lớp trong box. Tham số (0,75 · 60 % · ±0,3 sợi · cửa sổ 2 sợi) do Claude đặt, chưa kiểm trên video khác.
+
+![deposit + bóng f80353 — 1 gốc · 2 vùng bóng · 3 trước · 4 sau](figs/bong/val_anomaly_new_inspection_14_unspecified_f00080353_000815.png)
+![chỉ bóng f07649](figs/bong/val_normal_new_inspection_14_unspecified_f00007649_000131.png)
+
 ### 8.13 QĐ 215 — vị trí biên / giữa + ảnh Andy "vết dọc 2 biên"
 Ước lượng dải nhanh **không dùng** ([`vi_tri_bien.py`](vi_tri_bien.py): vân sợi IoU 0,73 lan ra cỏ · cạnh dọc 0,80 có ảnh 0 so SAM 3 pilot) → chạy **Qwen3-VL 2B + SAM 3** ([`dai_cap_065.py`](dai_cap_065.py), cấu hình EXP-019, GPU máy, 0 USD): 72 ảnh, 0 cờ. Tấm kiểm: mép SAM đúng mép cáp. d = 2·min(pos, 1 − pos) (0 biên · 1 giữa).
 

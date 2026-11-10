@@ -44,10 +44,14 @@ def danh_sach():
 
 
 def main():
+    chay(danh_sach())
+
+
+def chay(ds):
+    """ds = {đường dẫn tương đối: Path ảnh} → chạy Qwen + SAM 3 cho ảnh chưa có (phiên 33: pixel v3 gọi thêm F082 / F023)."""
     (OUT / "mask").mkdir(parents=True, exist_ok=True)
     fj = OUT / "dai_cap.json"
     kq = json.loads(fj.read_text(encoding="utf-8")) if fj.exists() else {}
-    ds = danh_sach()
     todo = [(r, p) for r, p in ds.items() if r not in kq]
     print(len(ds), "ảnh ·", len(todo), "cần chạy", flush=True)
     if not todo:
