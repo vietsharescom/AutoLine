@@ -1,0 +1,1378 @@
+{
+ "nguon": {
+  "vung_co_lop": "RPT-030 danh_dau_andy_v3_20261107.csv (box GPT, lớp Andy)",
+  "nen": "25 ảnh pilot, dải cáp EXP-019, ngoài box pilot QĐ 138",
+  "anh_khong_co_bang_soi": 8,
+  "soi_mac_dinh": 69.3
+ },
+ "dac_tinh_moi": {
+  "do_nham": {
+   "ten": "Độ nhám (năng lượng chi tiết nhỏ < 0,15 sợi) trong / vành",
+   "don_vi": "lần",
+   "phat_hien": "thô ráp / xù xì"
+  },
+  "mat_do_cham": {
+   "ten": "Mật độ chấm tối nhỏ (≤ 0,15 sợi)",
+   "don_vi": "chấm / sợi²",
+   "phat_hien": "bụi / chấm đen / mốc"
+  },
+  "khoi_toi": {
+   "ten": "Khối tối liền lớn nhất / diện tích box",
+   "don_vi": "0–1",
+   "phat_hien": "deposit (một khối) vs bụi (rời rạc)"
+  },
+  "bong_min": {
+   "ten": "Tỉ lệ điểm sáng MÀ mịn (sáng > p75 vành, gradient < trung vị vành)",
+   "don_vi": "0–1",
+   "phat_hien": "mài bóng / abrasion"
+  },
+  "sang_deu": {
+   "ten": "Độ lệch sáng trong / vành",
+   "don_vi": "lần",
+   "phat_hien": "mảng phẳng đều (abrasion) vs lốm đốm"
+  },
+  "bao_hoa": {
+   "ten": "Độ bão hoà màu trong − vành",
+   "don_vi": "0–255",
+   "phat_hien": "biến màu / gỉ / cặn có màu"
+  },
+  "do_do": {
+   "ten": "Độ đỏ (R − G) trong − vành",
+   "don_vi": "0–255",
+   "phat_hien": "gỉ hồng / discoloration"
+  }
+ },
+ "ghi_chu": "độ tách 0,5 = không phân biệt · 1 = tách hết (AUC một cặp). n < 10 chỉ tham khảo. Box GPT lỏng (ôm cả nền) → đặc tính bị pha loãng.",
+ "theo_lop": {
+  "long scratch": {
+   "so_vung": 265,
+   "rong_soi": {
+    "n": 265,
+    "p10": 0.19,
+    "trung_vi": 0.36,
+    "p90": 0.83,
+    "min": 0.1,
+    "max": 1.73
+   },
+   "dai_soi": {
+    "n": 265,
+    "p10": 0.88,
+    "trung_vi": 2.09,
+    "p90": 4.24,
+    "min": 0.35,
+    "max": 16.44
+   },
+   "dai_tren_rong": {
+    "n": 265,
+    "p10": 2.86,
+    "trung_vi": 5.1,
+    "p90": 12.0,
+    "min": 1.61,
+    "max": 28.03
+   },
+   "chenh_sang": {
+    "n": 265,
+    "p10": -13.02,
+    "trung_vi": 3.86,
+    "p90": 22.29,
+    "min": -47.96,
+    "max": 56.07
+   },
+   "do_toi_lom": {
+    "n": 265,
+    "p10": 0.55,
+    "trung_vi": 1.64,
+    "p90": 7.67,
+    "min": 0.0,
+    "max": 37.1
+   },
+   "do_sang_noi": {
+    "n": 265,
+    "p10": 0.87,
+    "trung_vi": 1.67,
+    "p90": 5.38,
+    "min": -0.07,
+    "max": 20.67
+   },
+   "coh": {
+    "n": 265,
+    "p10": 0.96,
+    "trung_vi": 1.0,
+    "p90": 1.04,
+    "min": 0.52,
+    "max": 1.16
+   },
+   "tuong_phan": {
+    "n": 265,
+    "p10": 0.47,
+    "trung_vi": 0.87,
+    "p90": 1.4,
+    "min": 0.12,
+    "max": 2.11
+   },
+   "canh": {
+    "n": 265,
+    "p10": 1.0,
+    "trung_vi": 1.73,
+    "p90": 3.3,
+    "min": 0.14,
+    "max": 5.35
+   },
+   "do_nham": {
+    "n": 265,
+    "p10": 0.6,
+    "trung_vi": 1.14,
+    "p90": 1.72,
+    "min": 0.17,
+    "max": 2.77
+   },
+   "mat_do_cham": {
+    "n": 265,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 11.43,
+    "min": 0.0,
+    "max": 41.71
+   },
+   "khoi_toi": {
+    "n": 265,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.12,
+    "min": 0.0,
+    "max": 0.56
+   },
+   "bong_min": {
+    "n": 265,
+    "p10": 0.0,
+    "trung_vi": 0.01,
+    "p90": 0.11,
+    "min": 0.0,
+    "max": 0.46
+   },
+   "sang_deu": {
+    "n": 265,
+    "p10": 0.47,
+    "trung_vi": 0.87,
+    "p90": 1.4,
+    "min": 0.12,
+    "max": 2.11
+   },
+   "bao_hoa": {
+    "n": 265,
+    "p10": -15.25,
+    "trung_vi": -3.6,
+    "p90": 5.7,
+    "min": -37.9,
+    "max": 22.86
+   },
+   "do_do": {
+    "n": 265,
+    "p10": -3.12,
+    "trung_vi": -0.58,
+    "p90": 0.99,
+    "min": -10.66,
+    "max": 3.78
+   }
+  },
+  "khong loi": {
+   "so_vung": 5,
+   "rong_soi": {
+    "n": 5,
+    "p10": 1.01,
+    "trung_vi": 1.19,
+    "p90": 2.5,
+    "min": 0.98,
+    "max": 3.05
+   },
+   "dai_soi": {
+    "n": 5,
+    "p10": 4.15,
+    "trung_vi": 6.7,
+    "p90": 12.58,
+    "min": 3.46,
+    "max": 15.1
+   },
+   "dai_tren_rong": {
+    "n": 5,
+    "p10": 3.15,
+    "trung_vi": 4.34,
+    "p90": 7.89,
+    "min": 2.89,
+    "max": 8.95
+   },
+   "chenh_sang": {
+    "n": 5,
+    "p10": -16.11,
+    "trung_vi": -7.16,
+    "p90": 0.22,
+    "min": -19.09,
+    "max": 0.46
+   },
+   "do_toi_lom": {
+    "n": 5,
+    "p10": 0.9,
+    "trung_vi": 1.05,
+    "p90": 1.28,
+    "min": 0.89,
+    "max": 1.4
+   },
+   "do_sang_noi": {
+    "n": 5,
+    "p10": 1.28,
+    "trung_vi": 1.89,
+    "p90": 2.67,
+    "min": 1.15,
+    "max": 3.02
+   },
+   "coh": {
+    "n": 5,
+    "p10": 0.99,
+    "trung_vi": 1.02,
+    "p90": 6.58,
+    "min": 0.99,
+    "max": 10.22
+   },
+   "tuong_phan": {
+    "n": 5,
+    "p10": 0.67,
+    "trung_vi": 0.79,
+    "p90": 0.92,
+    "min": 0.62,
+    "max": 0.96
+   },
+   "canh": {
+    "n": 5,
+    "p10": 0.74,
+    "trung_vi": 1.23,
+    "p90": 1.72,
+    "min": 0.51,
+    "max": 1.84
+   },
+   "do_nham": {
+    "n": 5,
+    "p10": 0.84,
+    "trung_vi": 1.03,
+    "p90": 1.55,
+    "min": 0.73,
+    "max": 1.56
+   },
+   "mat_do_cham": {
+    "n": 5,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "khoi_toi": {
+    "n": 5,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "bong_min": {
+    "n": 5,
+    "p10": 0.0,
+    "trung_vi": 0.01,
+    "p90": 0.11,
+    "min": 0.0,
+    "max": 0.12
+   },
+   "sang_deu": {
+    "n": 5,
+    "p10": 0.67,
+    "trung_vi": 0.79,
+    "p90": 0.92,
+    "min": 0.62,
+    "max": 0.96
+   },
+   "bao_hoa": {
+    "n": 5,
+    "p10": -5.14,
+    "trung_vi": 4.18,
+    "p90": 9.22,
+    "min": -8.31,
+    "max": 11.7
+   },
+   "do_do": {
+    "n": 5,
+    "p10": -2.09,
+    "trung_vi": -1.28,
+    "p90": 2.08,
+    "min": -2.35,
+    "max": 3.83
+   }
+  },
+  "gouge-nick": {
+   "so_vung": 78,
+   "rong_soi": {
+    "n": 78,
+    "p10": 0.16,
+    "trung_vi": 0.25,
+    "p90": 0.43,
+    "min": 0.13,
+    "max": 0.58
+   },
+   "dai_soi": {
+    "n": 78,
+    "p10": 0.33,
+    "trung_vi": 0.61,
+    "p90": 1.09,
+    "min": 0.28,
+    "max": 3.76
+   },
+   "dai_tren_rong": {
+    "n": 78,
+    "p10": 1.48,
+    "trung_vi": 2.54,
+    "p90": 3.74,
+    "min": 1.01,
+    "max": 7.14
+   },
+   "chenh_sang": {
+    "n": 78,
+    "p10": -17.66,
+    "trung_vi": 1.83,
+    "p90": 18.7,
+    "min": -40.82,
+    "max": 49.85
+   },
+   "do_toi_lom": {
+    "n": 78,
+    "p10": 1.11,
+    "trung_vi": 2.04,
+    "p90": 3.47,
+    "min": 0.54,
+    "max": 4.51
+   },
+   "do_sang_noi": {
+    "n": 78,
+    "p10": 0.96,
+    "trung_vi": 1.72,
+    "p90": 4.58,
+    "min": 0.36,
+    "max": 10.47
+   },
+   "coh": {
+    "n": 78,
+    "p10": 0.79,
+    "trung_vi": 0.96,
+    "p90": 1.02,
+    "min": 0.58,
+    "max": 1.1
+   },
+   "tuong_phan": {
+    "n": 78,
+    "p10": 0.59,
+    "trung_vi": 0.92,
+    "p90": 1.23,
+    "min": 0.39,
+    "max": 1.58
+   },
+   "canh": {
+    "n": 78,
+    "p10": 1.22,
+    "trung_vi": 1.83,
+    "p90": 3.25,
+    "min": 0.7,
+    "max": 4.1
+   },
+   "do_nham": {
+    "n": 78,
+    "p10": 0.74,
+    "trung_vi": 1.18,
+    "p90": 1.65,
+    "min": 0.49,
+    "max": 2.45
+   },
+   "mat_do_cham": {
+    "n": 78,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 22.92,
+    "min": 0.0,
+    "max": 42.41
+   },
+   "khoi_toi": {
+    "n": 78,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.06,
+    "min": 0.0,
+    "max": 0.11
+   },
+   "bong_min": {
+    "n": 78,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.05,
+    "min": 0.0,
+    "max": 0.26
+   },
+   "sang_deu": {
+    "n": 78,
+    "p10": 0.59,
+    "trung_vi": 0.92,
+    "p90": 1.23,
+    "min": 0.39,
+    "max": 1.58
+   },
+   "bao_hoa": {
+    "n": 78,
+    "p10": -13.95,
+    "trung_vi": -3.74,
+    "p90": 7.62,
+    "min": -40.59,
+    "max": 25.9
+   },
+   "do_do": {
+    "n": 78,
+    "p10": -3.52,
+    "trung_vi": -1.02,
+    "p90": 1.72,
+    "min": -7.76,
+    "max": 4.18
+   }
+  },
+  "abrasion": {
+   "so_vung": 29,
+   "rong_soi": {
+    "n": 29,
+    "p10": 0.29,
+    "trung_vi": 0.76,
+    "p90": 2.7,
+    "min": 0.26,
+    "max": 3.31
+   },
+   "dai_soi": {
+    "n": 29,
+    "p10": 0.93,
+    "trung_vi": 2.08,
+    "p90": 10.33,
+    "min": 0.49,
+    "max": 11.76
+   },
+   "dai_tren_rong": {
+    "n": 29,
+    "p10": 2.03,
+    "trung_vi": 3.21,
+    "p90": 6.24,
+    "min": 1.0,
+    "max": 10.77
+   },
+   "chenh_sang": {
+    "n": 29,
+    "p10": -0.66,
+    "trung_vi": 14.53,
+    "p90": 35.69,
+    "min": -5.52,
+    "max": 55.53
+   },
+   "do_toi_lom": {
+    "n": 29,
+    "p10": 0.53,
+    "trung_vi": 2.03,
+    "p90": 3.17,
+    "min": 0.17,
+    "max": 3.62
+   },
+   "do_sang_noi": {
+    "n": 29,
+    "p10": 1.88,
+    "trung_vi": 2.67,
+    "p90": 4.0,
+    "min": 1.5,
+    "max": 8.0
+   },
+   "coh": {
+    "n": 29,
+    "p10": 0.78,
+    "trung_vi": 0.96,
+    "p90": 0.98,
+    "min": 0.73,
+    "max": 1.0
+   },
+   "tuong_phan": {
+    "n": 29,
+    "p10": 0.84,
+    "trung_vi": 1.07,
+    "p90": 1.27,
+    "min": 0.77,
+    "max": 1.53
+   },
+   "canh": {
+    "n": 29,
+    "p10": 1.1,
+    "trung_vi": 1.33,
+    "p90": 1.67,
+    "min": 1.0,
+    "max": 1.99
+   },
+   "do_nham": {
+    "n": 29,
+    "p10": 0.95,
+    "trung_vi": 1.17,
+    "p90": 1.44,
+    "min": 0.85,
+    "max": 1.58
+   },
+   "mat_do_cham": {
+    "n": 29,
+    "p10": 0.0,
+    "trung_vi": 4.05,
+    "p90": 7.6,
+    "min": 0.0,
+    "max": 31.76
+   },
+   "khoi_toi": {
+    "n": 29,
+    "p10": 0.0,
+    "trung_vi": 0.02,
+    "p90": 0.06,
+    "min": 0.0,
+    "max": 0.08
+   },
+   "bong_min": {
+    "n": 29,
+    "p10": 0.05,
+    "trung_vi": 0.14,
+    "p90": 0.25,
+    "min": 0.01,
+    "max": 0.33
+   },
+   "sang_deu": {
+    "n": 29,
+    "p10": 0.84,
+    "trung_vi": 1.07,
+    "p90": 1.27,
+    "min": 0.77,
+    "max": 1.53
+   },
+   "bao_hoa": {
+    "n": 29,
+    "p10": -15.76,
+    "trung_vi": -4.84,
+    "p90": 3.21,
+    "min": -29.58,
+    "max": 11.19
+   },
+   "do_do": {
+    "n": 29,
+    "p10": -3.79,
+    "trung_vi": -0.62,
+    "p90": 1.59,
+    "min": -5.9,
+    "max": 5.28
+   }
+  },
+  "deposit": {
+   "so_vung": 26,
+   "rong_soi": {
+    "n": 26,
+    "p10": 0.47,
+    "trung_vi": 1.31,
+    "p90": 4.2,
+    "min": 0.16,
+    "max": 4.24
+   },
+   "dai_soi": {
+    "n": 26,
+    "p10": 1.43,
+    "trung_vi": 3.15,
+    "p90": 14.26,
+    "min": 0.6,
+    "max": 15.58
+   },
+   "dai_tren_rong": {
+    "n": 26,
+    "p10": 1.34,
+    "trung_vi": 3.03,
+    "p90": 4.39,
+    "min": 1.22,
+    "max": 13.97
+   },
+   "chenh_sang": {
+    "n": 26,
+    "p10": -70.36,
+    "trung_vi": -7.34,
+    "p90": 15.14,
+    "min": -77.89,
+    "max": 23.39
+   },
+   "do_toi_lom": {
+    "n": 26,
+    "p10": 0.95,
+    "trung_vi": 2.27,
+    "p90": 6.0,
+    "min": 0.75,
+    "max": 8.25
+   },
+   "do_sang_noi": {
+    "n": 26,
+    "p10": 0.08,
+    "trung_vi": 1.35,
+    "p90": 5.92,
+    "min": -0.25,
+    "max": 9.64
+   },
+   "coh": {
+    "n": 26,
+    "p10": 0.78,
+    "trung_vi": 0.98,
+    "p90": 1.07,
+    "min": 0.45,
+    "max": 10.97
+   },
+   "tuong_phan": {
+    "n": 26,
+    "p10": 0.75,
+    "trung_vi": 0.98,
+    "p90": 2.05,
+    "min": 0.47,
+    "max": 2.21
+   },
+   "canh": {
+    "n": 26,
+    "p10": 0.9,
+    "trung_vi": 1.26,
+    "p90": 2.55,
+    "min": 0.77,
+    "max": 4.42
+   },
+   "do_nham": {
+    "n": 26,
+    "p10": 0.76,
+    "trung_vi": 1.06,
+    "p90": 1.89,
+    "min": 0.63,
+    "max": 2.39
+   },
+   "mat_do_cham": {
+    "n": 26,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 10.86,
+    "min": 0.0,
+    "max": 17.48
+   },
+   "khoi_toi": {
+    "n": 26,
+    "p10": 0.0,
+    "trung_vi": 0.01,
+    "p90": 0.39,
+    "min": 0.0,
+    "max": 0.65
+   },
+   "bong_min": {
+    "n": 26,
+    "p10": 0.0,
+    "trung_vi": 0.03,
+    "p90": 0.16,
+    "min": 0.0,
+    "max": 0.18
+   },
+   "sang_deu": {
+    "n": 26,
+    "p10": 0.75,
+    "trung_vi": 0.98,
+    "p90": 2.05,
+    "min": 0.47,
+    "max": 2.21
+   },
+   "bao_hoa": {
+    "n": 26,
+    "p10": -22.6,
+    "trung_vi": -0.42,
+    "p90": 30.16,
+    "min": -33.24,
+    "max": 51.91
+   },
+   "do_do": {
+    "n": 26,
+    "p10": -9.45,
+    "trung_vi": -0.38,
+    "p90": 4.03,
+    "min": -13.58,
+    "max": 4.44
+   }
+  },
+  "welded strand": {
+   "so_vung": 30,
+   "rong_soi": {
+    "n": 30,
+    "p10": 0.91,
+    "trung_vi": 2.02,
+    "p90": 3.77,
+    "min": 0.41,
+    "max": 3.93
+   },
+   "dai_soi": {
+    "n": 30,
+    "p10": 2.36,
+    "trung_vi": 6.53,
+    "p90": 15.57,
+    "min": 1.06,
+    "max": 15.57
+   },
+   "dai_tren_rong": {
+    "n": 30,
+    "p10": 2.12,
+    "trung_vi": 3.15,
+    "p90": 4.13,
+    "min": 1.81,
+    "max": 6.28
+   },
+   "chenh_sang": {
+    "n": 30,
+    "p10": -22.61,
+    "trung_vi": -1.11,
+    "p90": 30.62,
+    "min": -58.01,
+    "max": 59.25
+   },
+   "do_toi_lom": {
+    "n": 30,
+    "p10": 0.65,
+    "trung_vi": 1.39,
+    "p90": 3.95,
+    "min": -0.17,
+    "max": 6.56
+   },
+   "do_sang_noi": {
+    "n": 30,
+    "p10": 1.1,
+    "trung_vi": 2.04,
+    "p90": 5.25,
+    "min": 0.0,
+    "max": 7.53
+   },
+   "coh": {
+    "n": 30,
+    "p10": 0.91,
+    "trung_vi": 1.01,
+    "p90": 1.43,
+    "min": 0.39,
+    "max": 8.33
+   },
+   "tuong_phan": {
+    "n": 30,
+    "p10": 0.75,
+    "trung_vi": 0.93,
+    "p90": 1.29,
+    "min": 0.37,
+    "max": 1.52
+   },
+   "canh": {
+    "n": 30,
+    "p10": 0.99,
+    "trung_vi": 1.38,
+    "p90": 1.98,
+    "min": 0.69,
+    "max": 3.47
+   },
+   "do_nham": {
+    "n": 30,
+    "p10": 0.92,
+    "trung_vi": 1.27,
+    "p90": 1.64,
+    "min": 0.49,
+    "max": 2.1
+   },
+   "mat_do_cham": {
+    "n": 30,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 7.79,
+    "min": 0.0,
+    "max": 30.44
+   },
+   "khoi_toi": {
+    "n": 30,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.05,
+    "min": 0.0,
+    "max": 0.23
+   },
+   "bong_min": {
+    "n": 30,
+    "p10": 0.01,
+    "trung_vi": 0.09,
+    "p90": 0.2,
+    "min": 0.0,
+    "max": 0.29
+   },
+   "sang_deu": {
+    "n": 30,
+    "p10": 0.75,
+    "trung_vi": 0.93,
+    "p90": 1.29,
+    "min": 0.37,
+    "max": 1.52
+   },
+   "bao_hoa": {
+    "n": 30,
+    "p10": -19.24,
+    "trung_vi": -4.85,
+    "p90": 9.78,
+    "min": -116.75,
+    "max": 27.52
+   },
+   "do_do": {
+    "n": 30,
+    "p10": -4.25,
+    "trung_vi": -0.84,
+    "p90": 1.14,
+    "min": -14.04,
+    "max": 3.81
+   }
+  },
+  "khac (corrosion / boc lop)": {
+   "so_vung": 5,
+   "rong_soi": {
+    "n": 5,
+    "p10": 1.67,
+    "trung_vi": 2.2,
+    "p90": 2.3,
+    "min": 1.63,
+    "max": 2.34
+   },
+   "dai_soi": {
+    "n": 5,
+    "p10": 10.45,
+    "trung_vi": 11.2,
+    "p90": 13.12,
+    "min": 10.21,
+    "max": 13.25
+   },
+   "dai_tren_rong": {
+    "n": 5,
+    "p10": 4.55,
+    "trung_vi": 5.08,
+    "p90": 7.84,
+    "min": 4.36,
+    "max": 7.93
+   },
+   "chenh_sang": {
+    "n": 5,
+    "p10": -4.51,
+    "trung_vi": 2.39,
+    "p90": 14.63,
+    "min": -4.78,
+    "max": 17.62
+   },
+   "do_toi_lom": {
+    "n": 5,
+    "p10": 1.83,
+    "trung_vi": 2.2,
+    "p90": 2.73,
+    "min": 1.78,
+    "max": 2.91
+   },
+   "do_sang_noi": {
+    "n": 5,
+    "p10": 1.41,
+    "trung_vi": 1.82,
+    "p90": 2.06,
+    "min": 1.4,
+    "max": 2.17
+   },
+   "coh": {
+    "n": 5,
+    "p10": 1.05,
+    "trung_vi": 1.09,
+    "p90": 1.12,
+    "min": 1.04,
+    "max": 1.12
+   },
+   "tuong_phan": {
+    "n": 5,
+    "p10": 1.04,
+    "trung_vi": 1.09,
+    "p90": 1.19,
+    "min": 1.04,
+    "max": 1.22
+   },
+   "canh": {
+    "n": 5,
+    "p10": 0.91,
+    "trung_vi": 0.96,
+    "p90": 1.85,
+    "min": 0.9,
+    "max": 1.86
+   },
+   "do_nham": {
+    "n": 5,
+    "p10": 0.88,
+    "trung_vi": 0.91,
+    "p90": 1.56,
+    "min": 0.88,
+    "max": 1.56
+   },
+   "mat_do_cham": {
+    "n": 5,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 1.31,
+    "min": 0.0,
+    "max": 2.18
+   },
+   "khoi_toi": {
+    "n": 5,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "bong_min": {
+    "n": 5,
+    "p10": 0.14,
+    "trung_vi": 0.2,
+    "p90": 0.23,
+    "min": 0.14,
+    "max": 0.25
+   },
+   "sang_deu": {
+    "n": 5,
+    "p10": 1.04,
+    "trung_vi": 1.09,
+    "p90": 1.19,
+    "min": 1.04,
+    "max": 1.22
+   },
+   "bao_hoa": {
+    "n": 5,
+    "p10": -37.07,
+    "trung_vi": 6.54,
+    "p90": 9.95,
+    "min": -38.04,
+    "max": 10.4
+   },
+   "do_do": {
+    "n": 5,
+    "p10": -0.92,
+    "trung_vi": 1.2,
+    "p90": 13.67,
+    "min": -1.92,
+    "max": 13.9
+   }
+  },
+  "nen": {
+   "so_vung": 139,
+   "rong_soi": {
+    "n": 139,
+    "p10": 1.2,
+    "trung_vi": 1.2,
+    "p90": 1.2,
+    "min": 1.2,
+    "max": 1.2
+   },
+   "dai_soi": {
+    "n": 139,
+    "p10": 5.0,
+    "trung_vi": 5.0,
+    "p90": 5.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "dai_tren_rong": {
+    "n": 139,
+    "p10": 4.17,
+    "trung_vi": 4.17,
+    "p90": 4.17,
+    "min": 4.17,
+    "max": 4.17
+   },
+   "chenh_sang": {
+    "n": 139,
+    "p10": -3.7,
+    "trung_vi": 5.4,
+    "p90": 21.78,
+    "min": -11.94,
+    "max": 34.24
+   },
+   "do_toi_lom": {
+    "n": 139,
+    "p10": 1.04,
+    "trung_vi": 2.0,
+    "p90": 2.94,
+    "min": 0.67,
+    "max": 6.18
+   },
+   "do_sang_noi": {
+    "n": 139,
+    "p10": 1.04,
+    "trung_vi": 1.39,
+    "p90": 2.73,
+    "min": 0.86,
+    "max": 5.67
+   },
+   "coh": {
+    "n": 139,
+    "p10": 0.99,
+    "trung_vi": 1.0,
+    "p90": 1.02,
+    "min": 0.98,
+    "max": 1.11
+   },
+   "tuong_phan": {
+    "n": 139,
+    "p10": 0.81,
+    "trung_vi": 0.97,
+    "p90": 1.1,
+    "min": 0.7,
+    "max": 1.26
+   },
+   "canh": {
+    "n": 139,
+    "p10": 0.79,
+    "trung_vi": 1.01,
+    "p90": 1.27,
+    "min": 0.63,
+    "max": 1.43
+   },
+   "do_nham": {
+    "n": 139,
+    "p10": 0.92,
+    "trung_vi": 1.06,
+    "p90": 1.2,
+    "min": 0.72,
+    "max": 1.38
+   },
+   "mat_do_cham": {
+    "n": 139,
+    "p10": 0.0,
+    "trung_vi": 0.17,
+    "p90": 2.05,
+    "min": 0.0,
+    "max": 3.86
+   },
+   "khoi_toi": {
+    "n": 139,
+    "p10": 0.0,
+    "trung_vi": 0.03,
+    "p90": 0.06,
+    "min": 0.0,
+    "max": 0.15
+   },
+   "bong_min": {
+    "n": 139,
+    "p10": 0.03,
+    "trung_vi": 0.12,
+    "p90": 0.41,
+    "min": 0.0,
+    "max": 0.65
+   },
+   "sang_deu": {
+    "n": 139,
+    "p10": 0.81,
+    "trung_vi": 0.97,
+    "p90": 1.1,
+    "min": 0.7,
+    "max": 1.26
+   },
+   "bao_hoa": {
+    "n": 139,
+    "p10": -3.29,
+    "trung_vi": -0.25,
+    "p90": 3.04,
+    "min": -15.39,
+    "max": 12.21
+   },
+   "do_do": {
+    "n": 139,
+    "p10": -1.45,
+    "trung_vi": -0.21,
+    "p90": 1.81,
+    "min": -8.53,
+    "max": 3.95
+   }
+  }
+ },
+ "cap": {
+  "abrasion | nen": {
+   "n": [
+    29,
+    139
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.981,
+     "chieu": "abrasion thấp hơn"
+    },
+    {
+     "dac_tinh": "canh",
+     "do_tach": 0.879,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "do_sang_noi",
+     "do_tach": 0.842,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "mat_do_cham",
+     "do_tach": 0.788,
+     "chieu": "abrasion cao hơn"
+    }
+   ]
+  },
+  "abrasion | long scratch": {
+   "n": [
+    29,
+    265
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.895,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.878,
+     "chieu": "abrasion thấp hơn"
+    },
+    {
+     "dac_tinh": "dai_tren_rong",
+     "do_tach": 0.741,
+     "chieu": "abrasion thấp hơn"
+    },
+    {
+     "dac_tinh": "rong_soi",
+     "do_tach": 0.734,
+     "chieu": "abrasion cao hơn"
+    }
+   ]
+  },
+  "abrasion | deposit": {
+   "n": [
+    29,
+    26
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "chenh_sang",
+     "do_tach": 0.82,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.809,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "do_sang_noi",
+     "do_tach": 0.683,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "rong_soi",
+     "do_tach": 0.682,
+     "chieu": "abrasion thấp hơn"
+    }
+   ]
+  },
+  "deposit | nen": {
+   "n": [
+    26,
+    139
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "canh",
+     "do_tach": 0.779,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.755,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "chenh_sang",
+     "do_tach": 0.696,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.637,
+     "chieu": "deposit thấp hơn"
+    }
+   ]
+  },
+  "deposit | welded strand": {
+   "n": [
+    26,
+    30
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "dai_soi",
+     "do_tach": 0.672,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "do_toi_lom",
+     "do_tach": 0.669,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.646,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "khoi_toi",
+     "do_tach": 0.636,
+     "chieu": "deposit cao hơn"
+    }
+   ]
+  },
+  "deposit | long scratch": {
+   "n": [
+    26,
+    265
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "rong_soi",
+     "do_tach": 0.862,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "dai_tren_rong",
+     "do_tach": 0.835,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.711,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "dai_soi",
+     "do_tach": 0.68,
+     "chieu": "deposit cao hơn"
+    }
+   ]
+  },
+  "long scratch | nen": {
+   "n": [
+    265,
+    139
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "canh",
+     "do_tach": 0.876,
+     "chieu": "long scratch cao hơn"
+    },
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.865,
+     "chieu": "long scratch thấp hơn"
+    },
+    {
+     "dac_tinh": "bao_hoa",
+     "do_tach": 0.699,
+     "chieu": "long scratch thấp hơn"
+    },
+    {
+     "dac_tinh": "do_do",
+     "do_tach": 0.623,
+     "chieu": "long scratch thấp hơn"
+    }
+   ]
+  },
+  "gouge-nick | long scratch": {
+   "n": [
+    78,
+    265
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "dai_soi",
+     "do_tach": 0.926,
+     "chieu": "gouge-nick thấp hơn"
+    },
+    {
+     "dac_tinh": "dai_tren_rong",
+     "do_tach": 0.899,
+     "chieu": "gouge-nick thấp hơn"
+    },
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.761,
+     "chieu": "gouge-nick thấp hơn"
+    },
+    {
+     "dac_tinh": "rong_soi",
+     "do_tach": 0.698,
+     "chieu": "gouge-nick thấp hơn"
+    }
+   ]
+  },
+  "abrasion | khong loi": {
+   "n": [
+    29,
+    5
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "coh",
+     "do_tach": 0.972,
+     "chieu": "abrasion thấp hơn"
+    },
+    {
+     "dac_tinh": "chenh_sang",
+     "do_tach": 0.945,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "bong_min",
+     "do_tach": 0.89,
+     "chieu": "abrasion cao hơn"
+    },
+    {
+     "dac_tinh": "mat_do_cham",
+     "do_tach": 0.879,
+     "chieu": "abrasion cao hơn"
+    }
+   ]
+  },
+  "deposit | khong loi": {
+   "n": [
+    26,
+    5
+   ],
+   "tach_tot_nhat": [
+    {
+     "dac_tinh": "do_toi_lom",
+     "do_tach": 0.831,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "dai_tren_rong",
+     "do_tach": 0.792,
+     "chieu": "deposit thấp hơn"
+    },
+    {
+     "dac_tinh": "tuong_phan",
+     "do_tach": 0.769,
+     "chieu": "deposit cao hơn"
+    },
+    {
+     "dac_tinh": "sang_deu",
+     "do_tach": 0.769,
+     "chieu": "deposit cao hơn"
+    }
+   ]
+  }
+ }
+}

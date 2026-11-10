@@ -1923,6 +1923,119 @@ items:
   kiem: []
   tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
   ghi_chu: 'Phiên 31: 64 dòng 3 tầng + sheet hiện trạng (MIN–MAX 7 lớp) + đặc tính 16 × 7 lớp + cột Dùng cho. Phát hiện: Hydro vẽ box to hơn LineVue nhiều lần; vỏ bao cỡ box không tách rác; độ đồng hướng vân tách crushed (LV 0,72 · HY 0,84).'
+- key: ALN-233
+  loai: Task
+  cha: ALN-053
+  ten: 'Sửa nhãn phát hiện khi khảo sát (phiên 32): A7-006 + A8-006 băng dính đen trên kẹp (≠ deposit) · box trùm kẹp / nền (welded A2-059 / A2-062 / A2-063…066 · abrasion A2-040 / A7-010) · F079 nằm folder welded nhưng Andy nói abrasion · 5 deposit không rõ (A1-109 · A2-029 · F118 · F137 · F146)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết từng mục · Claude áp + đo lại
+  dod: 'Andy quyết → cập nhật nhom_andy (bản v2, khoá sha) → đo lại lớp liên quan'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-232
+  loai: Task
+  cha: ALN-053
+  ten: 'Chuẩn HYDRO riêng + độ nhám nền theo VIDEO: ngưỡng bóng mịn scratch Hydro (T2-S9 chỉ LineVue, bắt 15 % Hydro) · độ nhám nền vùng sạch từng video LineVue + Hydro (T2-S8) · bề rộng sợi Hydro theo khung (đang 1 số 33 px, 64 % ảnh)'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude (CPU, 0 USD)
+  dod: 'bảng độ nhám theo video + ngưỡng Hydro → YAML T2-S8 / T2-S9 / T1-04 · tấm kiểm'
+  tai_lieu: 'configs/tieu_chuan_ky_thuat.yaml'
+- key: ALN-231
+  loai: Task
+  cha: ALN-053
+  ten: 'FUSION nhiều khung video cùng vết (như DSA thật) → ước lượng ĐỘ CAO deposit (H-05) / ĐỘ SÂU crush: robot di chuyển → góc / ánh sáng đổi; Hydro ~15 khung / vết (anomaly_id) — viết README EXP riêng'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude README (QĐ 109) → Andy duyệt → chạy
+  dod: 'README EXP DRAFT → Andy APPROVE → chạy → báo cáo'
+  tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
+- key: ALN-230
+  loai: Task
+  cha: ALN-053
+  ten: 'WELDED LineVue ↔ abrasion (bề mặt không tách, chỉ khác cỡ; 39 % sát biên) + welded LV ≠ welded Hydro (phá vân 0,88): Andy quyết gộp / giữ; cắt box theo mask dải (bỏ kẹp / nền) rồi đo lại'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết · Claude đo lại
+  dod: 'QĐ Andy → YAML T2-S11 / T2-N1 → đo lại thước riêng + tấm kiểm'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-229
+  loai: Task
+  cha: ALN-053
+  ten: 'DEPOSIT chuẩn MỨC theo H-05 (độ dày / che vân): đo chỉ số CHE VÂN bằng đo pixel v2 (thay "chênh tối" — lớp sơn trắng dày là ngoại lệ) trên 39 vết Hydro + 29 LineVue; Andy quyết H-05 thay S1 (> 1 sợi, đúng 34,9 %)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết · Claude đo (CPU, 0 USD)
+  dod: 'AUC che vân light ↔ important (KTC theo vết) → YAML T2-S13 → QĐ'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-228
+  loai: Task
+  cha: ALN-053
+  ten: 'ABRASION (QĐ 215): (a) thang mức nhẹ / rõ / nặng (sáng nổi + phá vân + bóng mịn) · (b) loá ↔ mòn thật: phá vân v2 + vị trí biên (đã có mask SAM 72 ảnh) · (c) abrasion ↔ crush: biến dạng HÌNH SỢI (bề rộng sợi tại vết vs trên / dưới, EXP-044) + z v2 (giả thuyết Andy "crush tối sâu hơn")'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude (CPU, 0 USD)
+  dod: 'số + tấm kiểm (xem trước) → YAML T2-S12 → báo cáo'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-227
+  loai: Task
+  cha: ALN-053
+  ten: 'BROKEN STRAND (Hydro partial / complete / extracted): đặc tính sợi đứt = mép / khe sợi GIÁN ĐOẠN theo hàng (đo khe EXP-044 / v2) + đoạn sợi lòi NGOÀI dải (mask SAM) → AUC vs crushed / bent / spaced'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude (CPU, 0 USD)
+  dod: 'số + tấm kiểm → YAML lớp broken → báo cáo'
+  tai_lieu: 'docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md'
+- key: ALN-226
+  loai: Task
+  cha: ALN-053
+  ten: 'SPACED STRAND (Hydro S1: light = không thấy lớp sợi dưới · important = thấy): đo BỀ RỘNG KHE giữa 2 sợi theo hàng (EXP-044 / v2, theo sợi) + độ tối đáy khe (thấy lớp dưới) → ngưỡng light ↔ important + so khe bình thường'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude (CPU, 0 USD)
+  dod: 'bề rộng khe (sợi) theo mức + AUC → YAML lớp spaced → báo cáo'
+  tai_lieu: 'docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md'
+- key: ALN-225
+  loai: Task
+  cha: ALN-053
+  ten: 'BENT STRAND ↔ CRUSHED (Hydro; LineVue không lớp crush — QĐ 215): bent = sợi cong / gập tại khe, khe hình thang (H-01) · crushed = dập / ép bẹp → đặc tính HÌNH DẠNG: độ cong đường khe (theo hàng) · bề rộng sợi tại vết vs trên / dưới · mặt dập phẳng sáng + viền tối'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: Claude (CPU, 0 USD)
+  dod: 'AUC bent ↔ crushed ↔ broken (KTC theo vết) + tấm kiểm → YAML → báo cáo'
+  tai_lieu: 'docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md'
+- key: ALN-224
+  loai: Task
+  cha: ALN-053
+  ten: 'VỆT ĐEN / MỐC / BỤI / THÔ (EXP-065 phần chính B1–B4 chưa chạy): C1 thô nhám · C2 chấm đen 2 biên · C3a bụi-mốc · C3b khe đen · C3c deposit lâu ngày · C3d scratch — seed chỗ Andy đánh số → DINOv2 ≥ 30 mẫu / tình huống → đo v2 + vị trí biên → AUC cặp + ngưỡng → YAML T2-S2 / S3 / S4'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude (GPU máy Andy + CPU, 0 USD)
+  dod: 'seed + tấm kiểm Andy liếc → chạy → AUC (KTC cụm video) → YAML T2-S2…S4 → báo cáo + Word'
+  kiem:
+  - exp:EXP-065
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-223
+  loai: Task
+  cha: ALN-053
+  ten: 'ĐO PIXEL v2 hoàn thiện (trừ nền theo sợi, như DSA): vùng đo = mask SAM (không khung chữ nhật) · bỏ viền bóng mặt trụ sát mép cáp · che dải phản quang không lan · Andy duyệt mắt F082 / F023 / ảnh f00082426 → áp mọi lớp'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt mắt · Claude sửa (CPU, 0 USD)
+  dod: 'Andy duyệt hình v2 → sửa 3 điểm → tấm kiểm → áp ALN-224 / 228 / 229'
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+- key: ALN-222
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-065 — khảo sát thống kê theo TÌNH HUỐNG bề mặt LineVue (C1 thô nhám · C2 chấm đen 2 biên · C3 vết đen bụi / khe / deposit / scratch · C4 vệt sáng nhẹ ↔ abrasion · C5 dày đặc + abrasion · C6 phồng do quá nhiệt): seed = chỗ Andy đánh số EXP-045 → DINOv2 tìm ≥ 30 mẫu / tình huống → đo → AUC cặp + ngưỡng tạm'
+  uu_tien: 2
+  trang_thai: In Progress
+  nguoi: Claude chạy (GPU máy Andy, 0 USD) · README APPROVED QĐ 212 · Andy quyết các mục chờ (ALN-223 / 229 / 230 / 233)
+  dod: 'README v0.1 DRAFT → Andy APPROVE → seed + tấm kiểm → chạy → báo cáo §8 + Word + REF-018 v0.6 + YAML T2-S + sổ cái'
+  kiem:
+  - exp:EXP-065
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+  ghi_chu: 'Phiên 32 (09/11): Andy "phải khảo sát trên nhiều mẫu có cùng tình huống … phân tích thống kê các case này lấy số liệu mới đánh giá được kết quả nhận định". Thay số đo lần 1 REF-018 §1.6 (box GPT lỏng, 0 mẫu bụi / thô).'
 - key: ALN-221
   loai: Task
   cha: ALN-053

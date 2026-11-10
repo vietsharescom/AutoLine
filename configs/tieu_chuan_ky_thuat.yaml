@@ -47,7 +47,7 @@ dong:
      nguon: V0, trang_thai: TAM, viec: "đo recall RF theo cỡ vết"}
 
   # ================= TẦNG 2 — ĐỊNH NGHĨA LỖI CHUNG (A = luôn báo) =================
-  - {id: T2-01, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "long scratch — vết xước dài", don_vi: "sợi",
+  - {id: T2-01, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "scratch — vết xước (Hydro: long scratch; gồm gouge, QĐ 213 / 214)", don_vi: "sợi",
      thong_so: "ngang 0,53 (p10–p90 0,24–1,16) · dài 2,95 (1,1–10,1) · dài/rộng 5,6", nguong: "TẠM báo khi ngang ≥ 0,25 và dài ≥ 1 sợi · mức: light ngang < 1/3 sợi · important > 1/3",
      mo_ta: "Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ; đứt quãng khe ≤ 0,5 sợi = 1 box",
      dac_trung: "LineVue (95 ảnh, gồm E3): 235 box · ngang 0,52 (0,22–1,18) · dài 2,7 (0,69–10,53) · dài/rộng 4,66 · mức important 5 / light 177 ‖ Hydro (4.798 khung, 33 px/sợi): 515 box · ngang 1,8 (1,08–6,7) · dài 22,47 (6,99–56,14) · dài/rộng 9,1 · mức important 121 / light 394",
@@ -89,7 +89,7 @@ dong:
      nguon: V1, trang_thai: CHUA, viec: "Andy chỉ 3–5 ảnh LineVue → đo khe / sợi"}
   - {id: T2-08, tang: "2 Lỗi (A)", nhom: Lớp lỗi, ten: "abrasion — mài mòn (lớp Andy thêm)", don_vi: "sợi",
      thong_so: "GPT 'abrasion' LineVue trung vị 84 × 357 px ≈ 1,2 × 5,2 sợi (cáp A)", nguong: "TẠM rộng ≥ 1 sợi; hơi sáng nhỏ hơn → nhóm B",
-     mo_ta: "Mảng SÁNG / mài phẳng một vùng, ít cạnh sắc, KHÔNG biến dạng sợi; hay gần kẹp", dac_trung: "0 box học · 31 ảnh Andy đánh dấu",
+     mo_ta: "QĐ 212 (Andy): do MA SÁT — cáp cạ vào vật khác; càng TO + càng SÁNG → càng NẶNG. LineVue: đốm sáng không đều thành cụm → 1 box lớn trùm cụm; sáng nhẹ đơn lẻ chưa phải lỗi. Mảng sáng / mài phẳng, ít cạnh sắc, KHÔNG biến dạng sợi; hay gần kẹp", dac_trung: "0 box học · 31 ảnh Andy đánh dấu (29 vùng LineVue đo được) · số đo bề mặt: xem T2-S1",
      anh: [docs/records/references/ALN-REF-018/hinh/F147_dai_dien_abrasion_mai_mon.png],
      tai_lieu: [docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md, docs/records/reports/ALN-RPT-031_20261106_BAN_DO_DAC_TRUNG_TEN_GPT/README.md],
      nguon: "V0 · V3", trang_thai: TAM, viec: "vẽ box 31 ảnh → đưa vào bộ lớp v1 (ALN-195)"}
@@ -217,12 +217,120 @@ dong:
   - {id: T2-C3, tang: "2 Không lỗi (C)", nhom: Thẻ ảnh, ten: "Oxy hoá / rỗ mặt", don_vi: "-", thong_so: "", nguong: "thẻ cả ảnh (tạm)",
      mo_ta: "Mờ, rỗ li ti", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/cap_oxy_hoa_ro_mat.png], tai_lieu: [], nguon: V0, trang_thai: TAM, viec: "Andy chốt C hay corrosion (T2-11)"}
 
+  # ================= TẦNG 2 — ĐẶC TÍNH BỀ MẶT ĐO ĐƯỢC (Andy phiên 32: abrasion · thô ráp · bóng mờ nhô lên · bụi ↔ deposit) =================
+  # Đo: ALN-REF-018/dac_tinh_be_mat.py — vùng = box GPT LineVue có lớp Andy (RPT-030 v3); nền = 139 cửa sổ trong dải cáp 25 ảnh pilot, ngoài box.
+  # Mọi số TƯƠNG ĐỐI vành 0,5 sợi quanh box. Số = trung vị (p10–p90). Độ tách = AUC một cặp (0,5 không tách · 1 tách hết). Chỉ gắn cờ, không xoá box (QĐ 173).
+  - {id: T2-S0, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Bề mặt BÌNH THƯỜNG (nền) — dải tham chiếu", don_vi: "tỉ lệ trong / vành",
+     thong_so: "vân đồng hướng 1,00 (0,99–1,02) · mật độ cạnh 1,01 (0,79–1,27) · chênh sáng +5,4 (−3,7–+21,8) · bóng mịn 0,12 (0,03–0,41) · chấm tối 0,17 (0–2,05) / sợi² · độ nhám 1,06 (0,92–1,20) · khối tối 0,03 (0–0,06)",
+     nguong: "ĐỀ XUẤT: vùng có mọi đặc tính trong p10–p90 nền → bề mặt bình thường (gồm bóng tự nhiên, bụi rải rác) → không box",
+     mo_ta: "Nền LineVue tự nhiên đã có bóng mịn (p90 0,41) và chấm tối → 'sáng / bóng' hoặc 'có chấm' một mình KHÔNG phải lỗi",
+     dac_trung: "139 cửa sổ 1,2 × 5 sợi · nền pilot có thể còn vết chưa vẽ (pilot thiếu 12–13 vết)",
+     anh: [docs/records/references/ALN-REF-018/hinh/be_mat_hop_so_sanh.png, docs/records/references/ALN-REF-018/hinh/be_mat_mau_theo_lop.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/dac_tinh_be_mat.json], nguon: V0, trang_thai: TAM, viec: "kiểm dải nền trên ảnh ngoài pilot (L01) trước khi dùng làm luật"}
+  - {id: T2-S1, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "abrasion — số đo bề mặt", don_vi: "tỉ lệ · 0–255",
+     thong_so: "vân đồng hướng 0,96 (0,78–0,98) · cạnh 1,33 (1,10–1,67) · chênh sáng +14,5 (−0,7–+35,7) · sáng nổi 2,67 MAD · bóng mịn 0,14 (0,05–0,25) · chấm tối 4,05 (0–7,6) / sợi² · nhám 1,17 (0,95–1,44)",
+     nguong: "TẠM (cờ): vân bị phá (đồng hướng ≤ 0,98) VÀ sáng hơn vành VÀ bóng mịn ≥ 0,05. Sáng / bóng mà vân còn nguyên (≥ 0,99) → bóng tự nhiên (T2-D4), không phải abrasion",
+     mo_ta: "Mảng mài: SÁNG hơn xung quanh + PHÁ vân sợi (mặt sợi bị mài phẳng / cào) + nhiều chấm rỗ nhỏ; không biến dạng hình sợi",
+     dac_trung: "29 vùng · tách với nền: đồng hướng 0,98 · cạnh 0,88 · sáng nổi 0,84 ‖ với long scratch: bóng mịn 0,90 · đồng hướng 0,88 ‖ với deposit: chênh sáng 0,82 · bóng mịn 0,81",
+     anh: [docs/records/references/ALN-REF-018/hinh/be_mat_mau_theo_lop.png, docs/records/references/ALN-REF-018/hinh/F147_dai_dien_abrasion_mai_mon.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/dac_tinh_be_mat.json], nguon: V0, trang_thai: TAM,
+     viec: "box GPT lỏng, vài box ôm cả kẹp (kẹp cũng phá vân) → đo lại trên box chặt + cấp CỤM + mức độ = diện tích × độ sáng (EXP-065, QĐ 212) rồi mới chốt"}
+  - {id: T2-S2, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Vùng bóng mờ NHÔ LÊN (vệt trắng đục nổi)", don_vi: "-",
+     thong_so: "chưa có nhãn riêng — trong nhãn Andy v3 các vệt này đang nằm trong abrasion", nguong: "CHƯA",
+     mo_ta: "Vệt trắng đục, nổi trên mặt sợi, cắt ngang vân. Khác bóng đèn: bóng đèn chạy theo độ cong sợi, vân còn nguyên (đồng hướng ≈ 1)",
+     dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/be_mat_mau_theo_lop.png], tai_lieu: [], nguon: V0, trang_thai: CHUA,
+     viec: "Andy xác nhận: vệt trắng nổi = abrasion hay lớp / thẻ riêng"}
+  - {id: T2-S3, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Bề mặt thô / xù xì — số đo", don_vi: "lần · chấm / sợi²",
+     thong_so: "đặc tính dùng: độ nhám (chi tiết < 0,15 sợi, trong / vành) + mật độ chấm tối nhỏ. Nền p90: nhám 1,20 · chấm 2,05 / sợi²",
+     nguong: "CHƯA — 0 vùng 'thô' có xác nhận",
+     mo_ta: "Nhiều chấm / gợn nhỏ phủ ĐỀU cả vùng rộng, vân sợi vẫn còn → thẻ cả ảnh (C), không box",
+     dac_trung: "abrasion cũng có chấm tối cao (trung vị 4,05) → thô và abrasion CHỒNG ở đặc tính chấm; phân biệt bằng: thô phủ đều cả ảnh + vân còn · abrasion là MẢNG + vân bị phá",
+     anh: [docs/records/references/ALN-REF-018/hinh/F118_nguong_sang_cham_den_be_mat_tho.png], tai_lieu: [docs/records/references/ALN-REF-018/dac_tinh_be_mat.json], nguon: V0, trang_thai: CHUA,
+     viec: "đo đặc tính cấp CẢ ẢNH (tỉ lệ diện tích dải cáp vượt nền p90) trên ảnh Andy đã gắn 'thô'"}
+  - {id: T2-S4, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Bụi / chấm đen ↔ deposit — số đo", don_vi: "0–1 · chấm / sợi² · MAD",
+     thong_so: "deposit: chênh sáng −7,3 (−70–+15) · tối lõm 2,27 (0,95–6,0) MAD · khối tối 0,01 (0–0,39) · cạnh 1,26 (0,90–2,55) ‖ nền: khối tối 0,03 (0–0,06) · chấm 0,17 (0–2,05)",
+     nguong: "ĐỀ XUẤT (chưa số): deposit = MỘT khối tối liền (khối tối lớn) + có mép; bụi = NHIỀU chấm nhỏ ≤ 0,15 sợi rời rạc (chấm cao, khối tối nhỏ)",
+     mo_ta: "Deposit có thân / độ dày, che vân sợi bên dưới; bụi / mốc chỉ là chấm tối mỏng trên mặt sợi",
+     dac_trung: "26 vùng deposit · tách với nền: cạnh 0,78 · bóng mịn 0,76 · chênh sáng 0,70 (yếu — box GPT lỏng, deposit nhỏ trong box to) · bụi: 0 vùng có xác nhận",
+     anh: [docs/records/references/ALN-REF-018/hinh/be_mat_mau_theo_lop.png, docs/records/references/ALN-REF-018/hinh/F120_scratch_vs_cham_den_bui.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/dac_tinh_be_mat.json], nguon: V0, trang_thai: CHUA,
+     viec: "lấy mẫu bụi bằng máy: chấm tối nhỏ trong nền pilot ngoài box (không cần người vẽ) → so khối tối / chấm với deposit"}
+  - {id: T2-S5, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Biến màu / corrosion — số đo màu", don_vi: "0–255",
+     thong_so: "'khác' (corrosion / bóc lớp): bão hoà +6,5 · đỏ (R − G) +1,2 ‖ nền: −0,25 · −0,21", nguong: "CHƯA (n = 5, thật ra 2 chỗ chụp lặp)",
+     mo_ta: "Đổi màu nâu / hồng trên sợi", dac_trung: "", anh: [docs/records/references/ALN-REF-018/hinh/F136_discoloration_hong_gi.png],
+     tai_lieu: [docs/records/references/ALN-REF-018/dac_tinh_be_mat.json], nguon: V0, trang_thai: CHUA, viec: "gom thêm vùng màu (Andy chốt T2-11 / T2-C2)"}
+  - {id: T2-S6, tang: "2 Bề mặt", nhom: Chất lượng nhãn, ten: "Nhãn vùng bề mặt RPT-030 v3 — điểm cần sửa", don_vi: "-",
+     thong_so: "1 box deposit = băng dính đen trên kẹp (phụ kiện, T2-D5) · 5 box 'khác' = 2 chỗ chụp lặp · 1 box 'không lỗi' nằm ngoài cáp · nhiều box abrasion ôm cả kẹp / cả đoạn cáp",
+     nguong: "", mo_ta: "Box GPT là box lỏng; lớp do Andy đặt cấp ô", dac_trung: "",
+     anh: [docs/records/references/ALN-REF-018/hinh/be_mat_mau_theo_lop.png], tai_lieu: [docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/README.md], nguon: V0, trang_thai: TAM,
+     viec: "loại box ngoài dải cáp / trên phụ kiện bằng mask dải (máy) trước khi đo lại"}
+  - {id: T2-S9, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "SCRATCH (gộp gouge, QĐ 213) — đặc trưng nhận dạng, PHỦ LineVue + Hydro (phần so Hydro đo lại sau CA-041: bóng mịn 0,92 TÁCH · vân 0,80 · cạnh 0,64 giống)", don_vi: "lần · 0–1 · sợi",
+     thong_so: "DỮ LIỆU — LineVue ALN-DS-003 data/raw/linevue · box RPT-030 v3 (docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/danh_dau_andy_v3_20261107.csv) · nhóm Andy 09/11 (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv, sha 19dbfda9) · ảnh cắt sạch runs/ALN-EXP-065/cat_chuan/long_scratch + gouge_nick: 335 box (248 + 87), 11 video, sợi theo video ‖ Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json lớp long scratch (nhãn chuyên gia): ~510 box, 414 khung, 17 cụm, sợi 33 px. KHOẢNG GỘP p10–p90 (đo TRÊN VẾT, cùng cỡ 33 px / sợi) — cạnh 1,05–2,27 · tối lõm 0,91–6,6 · tương phản 0,72–1,40 · nhám 0,93–1,83 · đồng hướng 0,94–1,15 · chênh sáng −15 … +19 ‖ bóng mịn LineVue 0–0,06 (tv 0) · Hydro 0,02–0,22 (tv 0,10) — KHÁC. Hình dạng (cả box): LineVue ngang 0,32 · dài 1,68 (0,52–4,12) · dài / rộng 4,4 ‖ Hydro ngang 1,84 · dài 22 (quy ước vẽ khác — chưa gộp được)",
+     nguong: "TẠM (chỉ cờ, QĐ 173 / 209) — CHỈ LineVue: vs NỀN cạnh ≥ 1,40 (77 % · 99 %) · bóng mịn ≤ 0,033 (77 % · 88 %) · cả hai (cạnh ≥ 1,3 + bóng mịn ≤ 0,05) 65 % · nền 4 % ‖ vs abrasion bóng mịn ≤ 0,046 (80 % · 79 %) ‖ vs deposit ngang ≤ 0,58 sợi ‖ vs welded ngang ≤ 0,93 sợi. Áp lên Hydro: bắt 20 % → Hydro cần ngưỡng riêng (bóng mịn)",
+     mo_ta: "Scratch = vạch MẢNH nhiều CẠNH (mép sắc), không mảng sáng mịn (LineVue); gouge gộp vào (QĐ 213); độ dài = THUỘC TÍNH (ngắn < 1 · vừa 1–3 · dài > 3 sợi: 103 / 148 / 84). Đặc tả chung = định nghĩa + khoảng gộp theo sợi, so nền của chính cáp; ngưỡng hiệu chỉnh theo bộ",
+     dac_trung: "AUC (KTC cụm video) LineVue: vs nền cạnh 0,90 · bóng mịn 0,88 TÁCH ‖ vs abrasion 0,70–0,80 MỘT PHẦN ‖ vs deposit ngang 0,88 · vs welded ngang 0,96 TÁCH. LineVue ↔ Hydro trên vết, cùng cỡ: cạnh 0,70 · tối / tương phản / nhám / chênh sáng 0,52–0,65 = GIỐNG; bóng mịn 0,90 = KHÁC; ở cỡ gốc cạnh 0,78 (lệch do Hydro 33 px / sợi ít chi tiết)",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/dac_trung_scratch.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/scratch_lv_vs_hydro_tren_vet_cung_co.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/gouge_vs_scratch.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv, docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/danh_dau_andy_v3_20261107.csv], nguon: V0, trang_thai: TAM,
+     viec: "(1) đo HÌNH DẠNG trên vết thật (mask / box chặt) cho cả 2 bộ — đo trên cửa sổ thì hình dạng Hydro = cỡ cửa sổ, không dùng được · (2) ngưỡng bóng mịn riêng Hydro + nền Hydro · (3) kiểm ngưỡng trên mẫu độc lập"}
+  - {id: T2-S10, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "DEPOSIT — đặc trưng nhận dạng (thước riêng, đo lại sau CA-041), PHỦ LineVue + Hydro", don_vi: "0–255 · lần",
+     thong_so: "DỮ LIỆU — LineVue ALN-DS-003 deposit nhóm Andy 29 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv) ‖ Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json deposit 610 box. Thước 1,17 × 3,07 sợi, cửa sổ trong box tại chỗ TỐI nhất, cùng cỡ 33 px / sợi. LV trung vị (p10–p90): tối hơn vành −25,4 (−38,8 … +9,2) · bão hoà màu +10,4 (−5,0 … +46,2) · sáng nổi 1,0 · bóng mịn 0,01 · nhám 0,93 · cạnh 1,02 ‖ Hydro deposit: tối −13,6 · bão hoà +3,8 · bóng mịn 0,04",
+     nguong: "CHƯA (29 box) — MỘT PHẦN: vs NỀN tối 0,81 · không bóng 0,83 · sáng nổi thấp 0,75 ‖ vs abrasion tối 0,81 · bão hoà 0,78 · sáng nổi 0,76 ‖ vs scratch bão hoà 0,82 · tối 0,80 · ít cạnh 0,72 ‖ vs crushed Hydro không bóng 0,88 · sáng nổi 0,78 · tương phản 0,75 · tối 0,74 · nhám 0,72 · bão hoà 0,71 ‖ vs deposit Hydro chỉ bóng mịn 0,71 (AUC TB 0,60 = cùng lớp)",
+     mo_ta: "Deposit = mảng TỐI hơn xung quanh, có MÀU, KHÔNG bóng, không sáng nổi, mịn, ít cạnh. LineVue ≈ Hydro (cùng lớp). Mức: xem T2-S13 (H-05 độ dày / che vân)",
+     dac_trung: "Lỗi nhãn LV (tấm kiểm): A7-006 + A8-006 = băng dính đen trên kẹp; không thấy deposit rõ A1-109 · A2-029 · F118 · F137 · F146 — chưa loại khỏi số",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/khao_sat_LV_deposit.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_deposit.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv], nguon: V0, trang_thai: CHUA,
+     viec: "loại 2 box băng dính + kiểm 5 box không rõ → đo lại; thêm mẫu; ngưỡng trên mẫu độc lập"}
+  - {id: T2-S14, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "VỊ TRÍ NGANG trong dải cáp (biên ↔ giữa) theo lớp — QĐ 215", don_vi: "0 = biên · 1 = giữa",
+     thong_so: "DỮ LIỆU — LineVue ALN-DS-003 72 ảnh (nhóm Andy, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv), mép dải = mask Qwen3-VL 2B + SAM 3 (cấu hình EXP-019, runs/ALN-EXP-065/dai_cap/, 0 cờ). d = 2·min(pos, 1 − pos) của tâm box. Trung vị (% sát biên d < 0,3): abrasion 0,54 (13 %) · scratch 0,77 (9 %) · deposit 0,55 (3 %) · WELDED LV 0,57 (39 %). Ảnh Andy f00082426 (đo pixel v2 cả dải): 50 / 75 vết tối · 34 / 72 vết sáng sát biên",
+     nguong: "CHƯA — abrasion vs scratch AUC 0,64 (abrasion lệch biên hơn) · vs deposit 0,57 · vs welded 0,50. Ước lượng dải nhanh KHÔNG dùng (vân sợi IoU 0,73 · cạnh dọc 0,80 so SAM 3 pilot)",
+     mo_ta: "Andy: defect thường dọc 2 BIÊN cáp. Biên = chỗ mặt trụ phản quang / viền bóng mạnh nhất VÀ chỗ cạ kẹp → cần tách loá / viền bóng ↔ mòn thật (phá vân v2). Welded LineVue nằm sát biên nhiều nhất",
+     dac_trung: "Hạn chế: ảnh Andy đo trên khung chữ nhật quanh dải → sát mép lẫn viền bóng mặt trụ (ALN-223 sửa vùng đo = mask)",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_dai_cap.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/pixel/ANDY_f00082426/v2_so_sanh.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md], nguon: V0, trang_thai: TAM, viec: "ALN-223 (vùng đo = mask, bỏ viền bóng) · ALN-228 (loá ↔ mòn theo vị trí + phá vân)"}
+  - {id: T2-S13, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "DEPOSIT — chuẩn MỨC: cỡ (S1 Hydro) vs độ cao / dày (H-05 Andy)", don_vi: "sợi · 0–255 · lần",
+     thong_so: "DỮ LIỆU — Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json deposit: 610 box · 39 vết (anomaly_id; đa số khung 27 light · 12 important) · 10 % khung lệch mức vết ‖ LineVue ALN-DS-003 deposit nhóm Andy 29 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv). Đo cả box. Cỡ: cạnh ngắn light 2,67 / important 3,48 sợi · cạnh dài 5,73 / 6,34 ‖ Chênh tối −4,1 / −30,4 · cạnh 1,14 / 0,95 ‖ LV: chênh tối −7,6 · cạnh 1,21 (≈ light Hydro)",
+     nguong: "CHƯA — S1 (> 1 sợi = important) đúng 34,9 %, AUC 0,55–0,60 → KHÔNG dùng được với box. H-05 (chỉ số thay): chênh tối AUC 0,78 [0,64–0,89] · che vân (cạnh thấp) 0,69 [0,58–0,78] → MỘT PHẦN, ủng hộ H-05",
+     mo_ta: "Mức deposit theo ĐỘ DÀY / ĐỤC (H-05 Andy): important = lớp dày, đục, che kín vân sợi; light = mỏng / loang, còn thấy sợi — kể cả vệt rất to. Chuẩn cỡ S1 của Hydro không khớp nhãn chính Hydro khi đo bằng box. Ảnh 2D chỉ đo được độ đục / che phủ, không đo chiều cao thật",
+     dac_trung: "Ngoại lệ: lớp sơn TRẮNG dày (C2:053_00 important) → chỉ số 'che vân' tốt hơn 'tối'. Lỗi nhãn LV: A7-006 + A8-006 = băng dính đen trên kẹp; không thấy deposit rõ: A1-109 · A2-029 · F118 · F137 · F146",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_deposit_hydro.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_deposit_lv.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md, docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md, docs/records/reports/ALN-RPT-009_20261101_CHUAN_LOP_CO_BANG_CHUNG/README.md], nguon: V0, trang_thai: CHUA,
+     viec: "đo chỉ số CHE VÂN (vân sợi còn thấy trong vết) thay chênh tối; Andy quyết: H-05 thành chuẩn mức deposit (bỏ S1 cỡ cho box)?"}
+  - {id: T2-S11, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "WELDED — đặc trưng (thước riêng, đo lại sau CA-041), LineVue vs Hydro", don_vi: "lần · 0–255",
+     thong_so: "DỮ LIỆU — LineVue ALN-DS-003 welded_strand nhóm Andy 36 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv) ‖ Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json welded strand 288 box. Thước 2,86 × 7,95 sợi, cửa sổ trong box tại chỗ chi tiết nhất, cùng cỡ 33 px / sợi. LV trung vị: cạnh 1,42 (1,12–1,81) · nhám 1,23 (1,02–1,61) · bão hoà −5,7 · vân 1,00 ‖ Hydro welded: vân 0,79 (phá vân) · tương phản 1,15 · tối lõm 2,9",
+     nguong: "CHƯA — vs NỀN cạnh 0,88 · nhám 0,79 · ít màu 0,74 · khối tối 0,71 ‖ vs welded HYDRO: phá vân 0,88 · tương phản 0,80 · tối lõm 0,76 (+ độ đỏ 0,89 = camera) → KHÁC lớp ‖ vs deposit LV vân 0,72 · nhám 0,71 ‖ vs abrasion LV khối tối 0,74 (còn lại = cỡ)",
+     mo_ta: "Welded LineVue = vệt phồng xám trắng, THÔ, NHIỀU CẠNH, vân sợi còn; welded Hydro = kim loại chảy PHÁ VÂN, tối lõm (khớp Andy C6). Welded LV gần abrasion LV về bề mặt, khác chủ yếu cỡ",
+     dac_trung: "Tấm kiểm: box A2-059 / A2-062 trùm kẹp + nền; A2-063…066 box rộng hơn cáp; A4-002 · A4-077 · A5-005 = chuỗi chấm trắng (giống abrasion A2-003…016); F079 nằm folder welded nhưng Andy từng nói là abrasion",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/khao_sat_LV_welded_strand.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_welded_strand.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md], nguon: V0, trang_thai: CHUA, viec: "Andy quyết welded LV ↔ abrasion; cắt box theo mask dải (bỏ kẹp / nền)"}
+  - {id: T2-S12, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "ABRASION — đặc trưng (thước riêng, đo lại sau CA-041), so crushed Hydro", don_vi: "lần · 0–1 · 0–255",
+     thong_so: "DỮ LIỆU — LineVue abrasion nhóm Andy 47 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv) ‖ Hydro (không có lớp abrasion) 7 lớp data/raw/cableinspect_ad/cable_1|2|3.json. Thước 0,76 × 2,81 sợi, cửa sổ trong box tại chỗ SÁNG nhất, cùng cỡ 33 px / sợi. LV trung vị (p10–p90): sáng hơn vành +16,9 (−1,5 … +28,2) · sáng nổi 2,41 (0,98–4,91) · bóng mịn 0,12 (0–0,32) · vân 0,96 (0,69–1,04) · chấm 1,42 · bão hoà −7,4",
+     nguong: "CHƯA — vs NỀN sáng nổi 0,75 · ít màu 0,73 · phá vân 0,73 · cạnh 0,72 ‖ vs scratch bóng mịn 0,82 · chênh sáng 0,71 ‖ vs welded LV phá vân 0,75 ‖ vs CRUSHED Hydro: KHÔNG đặc tính bề mặt nào ≥ 0,70 (AUC TB 0,61) ‖ vs deposit Hydro chấm 0,71",
+     mo_ta: "QĐ 215: abrasion = lớp LineVue định nghĩa bằng SỐ ĐO — SÁNG NỔI + PHÁ VÂN + BÓNG MỊN, mức nhẹ / rõ / nặng; sáng mà vân nguyên = LOÁ, không lỗi (cờ); không lớp crush LineVue (crush trong vùng dày đặc → box vùng QĐ 174). Abrasion = mảng SÁNG NỔI, BÓNG MỊN, PHÁ VÂN sợi, ít màu (QĐ 212: ma sát, càng to càng sáng càng nặng). Abrasion ↔ crushed KHÔNG tách bằng bề mặt 2D → cần đặc tính HÌNH DẠNG SỢI (crushed = dập)",
+     dac_trung: "Tấm kiểm (cửa sổ nằm trong box sau sửa): dạng riêng chuỗi CHẤM TRẮNG dọc sợi (A2-003…016); box A2-040 / A7-010 trùm phần lớn nền / kẹp",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/khao_sat_LV_abrasion.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_abrasion.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md], nguon: V0, trang_thai: CHUA, viec: "đo hình dạng sợi để tách crushed; thang mức độ abrasion; tách dạng chuỗi chấm trắng?"}
+  - {id: T2-S8, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Độ nhám nền = ĐƠN VỊ đo vết — theo từng video / cáp", don_vi: "mức sáng (0–255)",
+     thong_so: "CHƯA ĐO. LineVue: chỉ có mã video (chưa có mã cáp) → tạm 1 video = 1 cáp; loại cáp A / B / C theo bề rộng sợi (T1-11). Hydro: chưa có gì về bề mặt; bề rộng sợi chỉ 1 số TB ≈ 33 px (T1-04). Thử 2 box: F023 9,4 · F082 13,8 (đo TRONG box có vết — không dùng)",
+     nguong: "CHƯA — tầng 1: độ nhám đo trên vùng SẠCH theo từng video (ô nền giữa dải, che khe sợi, xa vết) · tầng 2: hệ số k chung toàn mẫu, kiểm từng video; tách theo loại cáp chỉ khi số cho thấy khác",
+     mo_ta: "Andy phiên 32: ngưỡng 'bao nhiêu lần độ nhám là vết' tính theo từng cáp, loại cáp hay trung bình? Mục đích: xác định bề mặt bình thường của từng cáp để đo biến dạng. 'Bình thường' = trên ẢNH (vật liệu + camera)",
+     dac_trung: "Dùng thêm về sau: độ nhám nền cùng cáp tăng giữa 2 lần kiểm tra = dấu lão hoá chung (≠ vết cục bộ)",
+     anh: [], tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md], nguon: V0, trang_thai: CHUA,
+     viec: "EXP-065: đo độ nhám vùng sạch mọi video LineVue (+ Hydro bộ train, không gold) → bảng theo video + loại cáp"}
+  - {id: T2-S7, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Vết dài trên nền nhám — scratch hay dơ / bụi: ĐO PIXEL từng vết", don_vi: "lần độ nhám nền · sợi · độ",
+     thong_so: "Cách đo (ảnh GỐC, pixel_vet.py): lệch sáng ÷ độ nhám nền (MAD vùng) → vết tối ≤ −2,5 → bỏ khe giữa sợi (dài ≥ 3 · rộng ≥ 0,3 sợi · nghiêng 8–25°) → mỗi vết: độ tối tương phản z (độ sâu ảnh — KHÔNG phải mm, REF-018 §7.5) · dài · rộng · góc so trục cáp · sắc mép · VIỀN SÁNG (tỉ lệ pixel sáng ≥ +2,5 sát mép) · mức nặng = sâu × diện tích. Thử 2 ảnh (V0): F023 (Andy: chưa rõ dơ hay scratch) 30 vết — sâu 5,2 (3,7–8,8) · viền sáng 0,01 (0–0,39) · sắc mép 0,54 ‖ F082 (Andy: xước dày đặc) 26 vết — sâu 3,5 (2,9–4,4) · viền sáng 0,43 (0,22–0,57) · sắc mép 0,81",
+     nguong: "CHƯA — ⚠️ CÁCH ĐO V0 SAI (Claude tự kiểm khi Andy hỏi hình F082): (1) bắt nhầm bóng mép khe sợi ngắn thành vết · (2) BỎ SÓT cụm xước rõ mà máy bắt (chỉ dò điểm TỐI; xước là cặp sáng + tối) → số viền sáng / sắc mép bên trái CHƯA DÙNG ĐƯỢC. Tham số Claude tự đặt, chưa kiểm: độ nhám = MAD × 1,4826 trong box có vết · ngưỡng 2,5 · ô nền 35 px → thay bằng độ nhám vùng sạch theo video (T2-S0) + ngưỡng chọn trên vết Andy xác nhận. Giả thuyết đo: scratch = rãnh có NỔI → cặp tối + viền sáng, mép sắc; dơ / bụi = chỉ hút sáng → tối mà KHÔNG viền sáng, mép mềm",
+     mo_ta: "Andy phiên 32: bề mặt nhám gồ ghề + nhiều vệt dài chưa rõ là scratch nhỏ hay dơ bụi bám; nhiều vết Andy bỏ qua vì không định lượng được → mỗi vết có số đo để đặt ngưỡng 'từ đâu là scratch'",
+     dac_trung: "Khác biệt rõ nhất giữa 2 ảnh: viền sáng (0,01 ↔ 0,43) và sắc mép (0,54 ↔ 0,81); độ sâu tối KHÔNG phân biệt theo hướng mong đợi (vết dơ F023 tối hơn). Độ nhám nền khác video (MAD 9,4 ↔ 13,8) → mọi số chia theo độ nhám",
+     anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/pixel_F023.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/pixel_F082.png],
+     tai_lieu: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md], nguon: V0, trang_thai: CHUA,
+     viec: "EXP-065: đo ≥ 30 vết mỗi phía (scratch Andy xác nhận ↔ vệt dơ / bụi) → AUC viền sáng / sắc mép / sâu → ngưỡng TẠM (chỉ gắn cờ, QĐ 173)"}
+
   # ================= TẦNG 2 — ĐẶT TÊN =================
-  - {id: T2-N1, tang: "2 Đặt tên", nhom: Tên, ten: "Danh sách lớp đóng", don_vi: "-", thong_so: "7 Hydro + abrasion (+ corrosion chờ Andy chốt) + uncertain; không 'other'",
+  - {id: T2-N1, tang: "2 Đặt tên", nhom: Tên, ten: "Danh sách lớp đóng", don_vi: "-", thong_so: "7 Hydro (tên xuất long scratch → scratch, QĐ 214) + abrasion (+ corrosion chờ Andy chốt) + uncertain; không 'other'",
      nguong: "mọi box phải thuộc 1 lớp hoặc uncertain", mo_ta: "", dac_trung: "", anh: [], tai_lieu: [docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md], nguon: V0, trang_thai: TAM, viec: "chốt bộ lớp v1 (ALN-195)"}
-  - {id: T2-N2, tang: "2 Đặt tên", nhom: Tên, ten: "Quy đổi chữ GPT → lớp", don_vi: "-", thong_so: "melt / fused → welded · gap → spaced · dent / crush → crushed · scratch / gouge / scrape → long scratch · coating / residue → deposit · worn → abrasion · dirt / mold → bỏ",
-     nguong: "kiểm dấu hiệu trước khi nhận; không qua → cờ 'kiểm'", mo_ta: "", dac_trung: "từ khoá thật GPT dùng (RPT-028 / 031)", anh: [], tai_lieu: [docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md], nguon: V0, trang_thai: TAM, viec: "code ten_lop.py + test"}
-  - {id: T2-N3, tang: "2 Đặt tên", nhom: Tên, ten: "Độ chính xác gọi tên tối thiểu", don_vi: "%", thong_so: "GPT LineVue: long scratch 97 · deposit 37 · crushed 0",
+  - {id: T2-N2, tang: "2 Đặt tên", nhom: Tên, ten: "Quy đổi chữ GPT → lớp", don_vi: "-", thong_so: "melt / fused → welded · gap → spaced · dent / crush → crushed · HỌ VẾT XƯỚC → tên xuất SCRATCH (QĐ 213 gộp + QĐ 214 tên): long scratch · scratch · surface scratch · scraping / scrape / scraped strand · gouge · gouge-nick · surface gouge · surface gouging · long scrape · strand scraping → scratch; KHÔNG xuất gouge; độ dài = thuộc tính (ngắn < 1 · vừa 1–3 · dài > 3 sợi); Hydro long scratch = scratch · coating / residue → deposit · worn → abrasion · dirt / mold → bỏ",
+     nguong: "kiểm dấu hiệu trước khi nhận; không qua → cờ 'kiểm'", mo_ta: "", dac_trung: "từ khoá thật GPT dùng (RPT-028 / 031)", anh: [], tai_lieu: [docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md, docs/records/reports/ALN-RPT-027_20261106_PARETO_TEN_GPT_LINEVUE/README.md, docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md], nguon: V0, trang_thai: TAM, viec: "code ten_lop.py + test · chờ Andy: surface / strand abrasion (RPT-027 quy về scratch, nay có lớp abrasion QĐ 212)"}
+  - {id: T2-N3, tang: "2 Đặt tên", nhom: Tên, ten: "Độ chính xác gọi tên tối thiểu", don_vi: "%", thong_so: "GPT LineVue: long scratch 97 · deposit 37 · crushed 0 · GPT gọi ABRASION 120 / 702 box (LineVue 68 / 438 · Hydro 52 / 264) → Andy đồng ý abrasion chỉ 18 / 120 = 15 % (LV 16 · Hy 2); LV còn lại = long scratch 21 · welded 19 · deposit 5 · gouge 4 · không lỗi 3; Hydro chuyên gia (không có lớp abrasion) = deposit 20 · không trúng 11 · long scratch 10 · crushed 4 · spaced 4 · welded 2 · bent 1. Ngược lại 31 box Andy xếp abrasion: GPT gọi abrasion 18 · scrape 5 · gouge 6 · khác 2 (RPT-030 v3, phiên 32)",
      nguong: "đề xuất ≥ 85 % / lớp mới cho tự gán không cờ", mo_ta: "", dac_trung: "", anh: [], tai_lieu: [docs/records/reports/ALN-RPT-028_20261106_GPT_THAY_GI_SO_DINH_NGHIA/README.md], nguon: "V0 · V3", trang_thai: TAM, viec: "đo RF theo lớp trên E3 khi nghiệm thu"}
 
   # ================= TẦNG 3 — HỒ SƠ LINEVUE / HYDRO + THÔNG SỐ VẬN HÀNH =================

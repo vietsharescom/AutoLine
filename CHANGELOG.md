@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-09 — phiên 32
+- QĐ 212–215: EXP-065 APPROVED + định nghĩa abrasion · gộp gouge vào scratch (số đo không chênh) · tên xuất `scratch` · abrasion định nghĩa bằng số đo, sáng loá = không lỗi, không lớp crush LineVue. CA-040 / CA-041.
+- Mới: EXP-065 v0.4 (§8.0–8.13) + `BAO_CAO_THU_NGHIEM.md` + 17 script đo (pixel v0 / v1 / v2 trừ nền theo sợi, nhóm Andy, gouge ↔ scratch, scratch ↔ Hydro, thước riêng từng lớp, tấm kiểm, deposit S1 vs H-05, z crush ↔ abrasion, vị trí biên, Qwen + SAM 3 dải cáp) · `nhom_andy_v1_20261109.csv` · REF-018 v0.7 (§7 đo lường · §8 tổng hợp + kế hoạch) · YAML / Excel 79 dòng · backlog ALN-223…233 · nguồn QĐ 212–215.
+
 ## 2026-11-08 — phiên 29
 - QĐ 175–193: REF-017 v0.2 · REF-016 v1.4 · EXP-046 v0.7 · EXP-047 v0.7 (v0.8 §2c DRAFT) · EXP-048 · máy hỗ trợ / người xác minh / không giao CVAT (QĐ 188 / 191 / 192) · CA-037 / 038 / 039.
 - Mới: `experiments/ALN-EXP-046_…/g.py` (046A truy vết · 046B NMS × U2) · `experiments/ALN-EXP-047_…/ng.py` (đo v0.6 / v0.7, kiểm kê, trang, ổn định) · `experiments/ALN-EXP-048_…/` (lọc rác) · `scripts/cvat_197.py` · test `test_truy_vet` · `test_nms_u2` · `test_nguong_nhin` · `test_cvat_197` · `test_loc_rac` (1098 → 1198) · CONS-060…062. CVAT task 59 (máy điền sẵn, không bắt buộc). 0 USD.

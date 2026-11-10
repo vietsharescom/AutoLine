@@ -138,6 +138,10 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261109_andy_aln_qd208_exp061.md | chat phiên ALN 2026-11-09 (phiên 30) — QĐ 208 EXP-061 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd209_reset_do_lai_nen.md | chat phiên ALN 2026-11-09 (phiên 31) — QĐ 209 RESET đo lại nền (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd211_duyet_exp064.md | chat phiên ALN 2026-11-09 (phiên 31) — QĐ 211 duyệt EXP-064 v0.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd215_abrasion_dinh_nghia_do_duoc.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 215 abrasion định nghĩa bằng số đo, loá không lỗi, không lớp crush LineVue (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd210_duyet_exp062_063.md | chat phiên ALN 2026-11-09 (phiên 31) — QĐ 210 duyệt EXP-062 v0.3 + EXP-063 v0.1 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd192_may_chay_lien_khong_cvat.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 192 máy chạy liền, dùng 147 nhãn Andy, không giao CVAT (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261108_andy_aln_qd191_pilot_ve_lai_co_may_ho_tro.md | chat phiên ALN 2026-11-08 (phiên 29) — QĐ 191 ALN-197 vẽ lại pilot có máy điền sẵn, xoá task 58 (viết tại dự án, không chép) | — | — |
