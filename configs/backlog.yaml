@@ -1923,6 +1923,137 @@ items:
   kiem: []
   tai_lieu: 'docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md'
   ghi_chu: 'Phiên 31: 64 dòng 3 tầng + sheet hiện trạng (MIN–MAX 7 lớp) + đặc tính 16 × 7 lớp + cột Dùng cho. Phát hiện: Hydro vẽ box to hơn LineVue nhiều lần; vỏ bao cỡ box không tách rác; độ đồng hướng vân tách crushed (LV 0,72 · HY 0,84).'
+- key: ALN-239
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-068 đo pixel v4: nền theo sợi lành (thấy mảng to) + loại khe rộng — chỉ chạy nếu EXP-067 cho thấy mảng to bị nuốt'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → chạy → báo cáo ngay + sổ cái'
+  kiem:
+  - exp:EXP-068
+  tai_lieu: 'experiments/ALN-EXP-068_20261110_DO_PIXEL_V4_MANG_TO/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-240
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-069 đợt 2 lớp bề mặt: scratch (+ gouge) · welded · abrasion LV — thẻ lớp + abrasion ↔ crushed ↔ loá'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU + GPU mask, 0 USD)
+  dod: 'README APPROVED → chạy → báo cáo ngay + thẻ lớp YAML + sổ cái'
+  kiem:
+  - exp:EXP-069
+  tai_lieu: 'experiments/ALN-EXP-069_20261110_LOP_BE_MAT/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-241
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-070 đợt 3 lớp hình dạng: bent · crushed · spaced · broken — đặc trưng hình học khe / sợi'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU, GPU tuỳ chọn, 0 USD)
+  dod: 'README APPROVED → code đặc trưng hình học + test → chạy → báo cáo ngay + thẻ lớp + sổ cái'
+  kiem:
+  - exp:EXP-070
+  tai_lieu: 'experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-242
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-071 cặp spaced ↔ bent (chuyên gia cũng nhầm)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → chạy sau EXP-070 → báo cáo ngay + bảng cặp nhầm + sổ cái'
+  kiem:
+  - exp:EXP-071
+  tai_lieu: 'experiments/ALN-EXP-071_20261110_CAP_SPACED_BENT/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-243
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-072 vùng long scratch dày đặc LineVue: mật độ vết, ngưỡng dày đặc ↔ vết rời, quy ước box vùng'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → chạy sau EXP-069 → báo cáo ngay + sổ cái'
+  kiem:
+  - exp:EXP-072
+  tai_lieu: 'experiments/ALN-EXP-072_20261110_VUNG_SCRATCH_DAY_DAC/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-244
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-073 mốc / bụi đen ↔ deposit trên mẫu mới (T2-S16), tên lớp cảnh báo'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README + tên lớp · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → chạy sau EXP-067 → báo cáo ngay + sổ cái'
+  kiem:
+  - exp:EXP-073
+  tai_lieu: 'experiments/ALN-EXP-073_20261110_MOC_DEN_DEPOSIT/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-245
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-075 welded (chảy) ↔ deposit overheat / khối thô (sửa T2-S17)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → chạy sau EXP-067 / 069 → báo cáo ngay + sổ cái'
+  kiem:
+  - exp:EXP-075
+  tai_lieu: 'experiments/ALN-EXP-075_20261110_WELDED_DEPOSIT_KHOI_THO/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-246
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 225 — EXP-076 cờ tiêu chuẩn vào pipeline B0 → recall / precision / F1; đề xuất lớp mở rộng'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README + QĐ luật kết luận (QĐ 209) · Claude chạy (GPU máy, 0 USD)
+  dod: 'README APPROVED → chạy sau EXP-067…075 → báo cáo ngay + sổ cái'
+  kiem:
+  - exp:EXP-076
+  tai_lieu: 'experiments/ALN-EXP-076_20261110_CO_TIEU_CHUAN_VAO_PIPELINE/README.md'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-238
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 222 / CT-029 — bước MÁY cho bộ Andy gom folder: gộp frame trùng (1 ảnh / vết) → chuẩn hoá (mask dải, bóng T1-15, đơn vị sợi) → gom vết tối rõ liền kề thành KHỐI + loại vết dạng khe → tấm kiểm MẪU ~50 ô / lớp (chia đều video) → Andy xác nhận đúng chỗ; thử trước trên Andy1011 Deposit'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude (CPU, 0 USD) · Andy xem tấm kiểm mẫu
+  dod: 'script dùng chung LineVue + Hydro · bảng số vết thật sau gộp · tấm kiểm 50 ô · Andy chấm → % đúng chỗ ≥ 80 % thì dùng số đo làm đặc tính deposit LineVue'
+  kiem: []
+  tai_lieu: 'docs/records/source/20261110_andy_aln_qd222_chuan_do_pixel_vet_box_chi_vi_tri.md'
+  ghi_chu: 'Phiên 34: sau ALN-235 KHÔNG ĐẠT (vết lớn nhất trúng ~15 / 40).'
+- key: ALN-237
+  loai: Task
+  cha: ALN-053
+  ten: 'Deposit HYDRO theo QĐ 222 / 223: máy lọc mọi khung có box deposit từ nhãn chuyên gia (Andy không gom) → bảng kê từng ảnh (box mọi lớp, anomaly_id, mức, gold?) → đo VẾT pixel v3 trong box (box = chỗ) → 4 số box ↔ pixel → so deposit LineVue cùng thước; thống kê theo vết; gold báo riêng khi ALN-025 chia'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude đo + so (CPU, 0 USD)
+  dod: 'bảng deposit 2 cột Hydro | LineVue (đo vết pixel, min–max) + tấm kiểm + ghi tiêu chuẩn T2-03 / S10 / S13 / S16'
+  kiem:
+  - exp:EXP-067
+  tai_lieu: 'docs/records/source/20261110_andy_aln_qd222_chuan_do_pixel_vet_box_chi_vi_tri.md'
+  ghi_chu: 'Phiên 34: Andy "tôi sẽ xem toàn bộ deposit của hydro gom lại trong folder".'
+- key: ALN-236
+  loai: Task
+  cha: ALN-053
+  ten: 'KIỂM + KHOÁ bước bóng T1-15 (QĐ 221): phát hiện bóng trên 389 ảnh Shadow Andy1011 (5 video: _14 · _47 · old_video_1/2/3) → tỉ lệ bắt; gắn nhầm trên ảnh Deposit không bóng → đạt thì khoá ngưỡng + đưa vào src/ có test (ảnh mới tự loại bóng)'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude đo (CPU, 0 USD) · Andy "ok" phiên 34
+  dod: 'kiem_bong.py chạy 389 + 354 ảnh → bảng theo video (bắt / nhầm) + hình → T1-15 cập nhật số + trạng thái → đạt: module src + test'
+  kiem:
+  - exp:EXP-074
+  tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
+  ghi_chu: 'Phiên 34 HOÃN (Andy: "ưu tiên việc khác trước. bóng râm discoloration để sau") — EXP-074 APPROVED QĐ 228 nhưng chưa code. Phiên 34: Andy hỏi bóng đã đủ đặc trưng + kiểm chưa; T1-15 mới thử 10 ảnh _14 (để dành), chưa vào code vận hành. Andy "ok" đề xuất kiểm 389 ảnh rồi khoá, sau đó tập trung lỗi khác.'
 - key: ALN-235
   loai: Task
   cha: ALN-053
@@ -1932,7 +2063,7 @@ items:
   nguoi: Claude đo + báo cáo (CPU / GPU máy, 0 USD) · Andy xác nhận xoá
   dod: 'do_andy1011.py --chi "Deposit,space strand" đủ 356 ảnh → andy1011_phan_tich.py (chỉ Deposit, có chuẩn hoá bóng T1-15) → bảng đặc tính deposit + YAML + báo cáo EXP-065 → Andy xác nhận → xoá Andy1011'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
-  ghi_chu: 'Phiên 33: sơ bộ shadow xong (QĐ 221 bước bóng); shadow / discoloration không đo hết (Andy); khách để shadow + discoloration trong good. Andy1011 làm check_docs báo 785 tệp mồ côi → chặn commit tới khi xoá.'
+  ghi_chu: 'Phiên 34: deposit_andy1011.py 353 ảnh KHÔNG ĐẠT (EXP-065 báo cáo v0.4 §7.3) — ảnh không vị trí, vết lớn nhất trúng ~15 / 40, T2-S16 cả ảnh 100 %, 354 ảnh ≈ 113 vết thật → cần vị trí (CT-029). Phiên 33: sơ bộ shadow xong (QĐ 221 bước bóng); shadow / discoloration không đo hết (Andy); khách để shadow + discoloration trong good. Andy1011 làm check_docs báo 785 tệp mồ côi → chặn commit tới khi xoá.'
 - key: ALN-234
   loai: Task
   cha: ALN-053

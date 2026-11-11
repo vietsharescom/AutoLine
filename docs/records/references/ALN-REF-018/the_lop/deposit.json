@@ -1,0 +1,799 @@
+{
+ "lop": "deposit",
+ "nguon": "runs\\ALN-EXP-067_khoiv2\\deposit\\ket_qua.json",
+ "n_vet": {
+  "Hydro": 39,
+  "LineVue": 22
+ },
+ "cu": {
+  "T2-03": {
+   "ten": "deposit — vật bám",
+   "thong_so": "ngang 1,13 (0,34–3,52) · dài 2,94 (0,8–10,2) · dài/rộng 2,3",
+   "nguong": "TẠM ngang ≥ 0,35 sợi · mức light < 1 sợi · important > 1"
+  },
+  "T2-S10": {
+   "ten": "DEPOSIT — đặc trưng nhận dạng (thước riêng, đo lại sau CA-041), PHỦ LineVue + Hydro",
+   "thong_so": "DỮ LIỆU — LineVue ALN-DS-003 deposit nhóm Andy 29 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv) ‖ Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json deposit 610 box. Thước 1,17 × 3,07 sợi, cửa sổ trong box tại chỗ TỐI nhất, cùng cỡ 33 px / sợi. LV trung vị (p10–p90): tối hơn vành −25,4 (−38,8 … +9,2) · bão hoà màu +10,4 (−5,0 … +46,2) · sáng nổi 1,0 · bóng mịn 0,01 · nhám 0,93 · cạnh 1,02 ‖ Hydro deposit: tối −13,6 · bão hoà +3,8 · bóng mịn 0,04",
+   "nguong": "CHƯA (29 box) — MỘT PHẦN: vs NỀN tối 0,81 · không bóng 0,83 · sáng nổi thấp 0,75 ‖ vs abrasion tối 0,81 · bão hoà 0,78 · sáng nổi 0,76 ‖ vs scratch bão hoà 0,82 · tối 0,80 · ít cạnh 0,72 ‖ vs crushed Hydro không bóng 0,88 · sáng nổi 0,78 · tương phản 0,75 · tối 0,74 · nhám 0,72 · bão hoà 0,71 ‖ vs deposit Hydro chỉ bóng mịn 0,71 (AUC TB 0,60 = cùng lớp)"
+  },
+  "T2-S13": {
+   "ten": "DEPOSIT — chuẩn MỨC: cỡ (S1 Hydro) vs độ cao / dày (H-05 Andy)",
+   "thong_so": "DỮ LIỆU — Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json deposit: 610 box · 39 vết (anomaly_id; đa số khung 27 light · 12 important) · 10 % khung lệch mức vết ‖ LineVue ALN-DS-003 deposit nhóm Andy 29 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv). Đo cả box. Cỡ: cạnh ngắn light 2,67 / important 3,48 sợi · cạnh dài 5,73 / 6,34 ‖ Chênh tối −4,1 / −30,4 · cạnh 1,14 / 0,95 ‖ LV: chênh tối −7,6 · cạnh 1,21 (≈ light Hydro)",
+   "nguong": "CHƯA — S1 (> 1 sợi = important) đúng 34,9 %, AUC 0,55–0,60 → KHÔNG dùng được với box. H-05 (chỉ số thay): chênh tối AUC 0,78 [0,64–0,89] · che vân (cạnh thấp) 0,69 [0,58–0,78] → MỘT PHẦN, ủng hộ H-05"
+  },
+  "T2-S16": {
+   "ten": "DEPOSIT ↔ MỐC / BỤI ĐEN (cảnh báo, chưa có tên lớp) — QĐ 219",
+   "thong_so": "Deposit LineVue (27): vết tối lớn nhất 0,074 sợi² · rộng 0,30 · dài 0,73 sợi · ΔL* −35 · C* 6,3 ‖ Mốc / bụi đen (18): 0,007 sợi² · rộng 0,05 (≈ 3 px) · dài 0,24 sợi · ΔL* −26 · C* 12,2 ‖ Deposit Hydro (111, kể cả cháy đen overheat): ΔL* −31 · C* 3,2 · Δa* +2",
+   "nguong": "Áp cho vết TỐI thấy rõ (T2-S15): (1) diện tích vết ≥ 0,014 sợi² → DEPOSIT · (2) 0,01–0,03 sợi² (chồng lấn): ΔL* ≤ −35 và C* ≤ 6 → nghiêng deposit · C* ≥ 10 → nghiêng mốc / bụi · còn lại → người xem · (3) < 0,01 sợi² hoặc rộng < 0,07 sợi → CẢNH BÁO mốc / bụi (không lỗi, ALN-209). Mức deposit nặng / nhẹ: theo độ dày / che vân H-05 (T2-S13). TẠM — chỉ gắn cờ, không tự xoá box (QĐ 173)"
+  },
+  "T2-S17": {
+   "ten": "WELDED (kim loại CHẢY) ↔ DEPOSIT (kể cả overheat CHƯA chảy) — QĐ 220",
+   "thong_so": "Trung vị coh: welded Hydro 0,71 · deposit Hydro 0,92 · welded LineVue (4) 0,75 · deposit LineVue gốc 0,97 · deposit LineVue overheat (32, từ welded v1) 1,03 ‖ cạnh 1,50 / 1,12 / 2,14 / 1,21 / 1,32 · nhám 1,34 / 1,08 / 1,61 / 1,06 / 1,20 ‖ deposit LV overheat: sáng hơn (ΔL* −22 vs gốc −35), dài 8,6 sợi",
+   "nguong": "TẠM (Youden trên Hydro 51 welded / 117 deposit): PHÁ VÂN coh ≤ 0,79 → nghi WELDED (welded HY 78 % · deposit HY 17 % · deposit LV overheat 0 / 32 · deposit LV gốc 3 / 29) · phụ: cạnh ≥ 1,33 · nhám ≥ 1,23 · vân CÒN (coh ≈ 1) dù sém / phồng / trắng đục → DEPOSIT (overheat chưa chảy). Chỉ gắn cờ (QĐ 173)"
+  }
+ },
+ "moi": [
+  {
+   "dac_tinh": "dien_tich_toi_soi2",
+   "ten": "diện tích tối (sợi²)",
+   "hydro": {
+    "min": 0.05,
+    "p10": 0.319,
+    "trung_vi": 2.744,
+    "p90": 10.934,
+    "max": 31.798,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.013,
+    "p10": 0.072,
+    "trung_vi": 1.667,
+    "p90": 3.983,
+    "max": 16.456,
+    "n": 22
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "rong_soi",
+   "ten": "rộng (sợi)",
+   "hydro": {
+    "min": 0.424,
+    "p10": 0.994,
+    "trung_vi": 3.333,
+    "p90": 5.461,
+    "max": 7.545,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.108,
+    "p10": 0.483,
+    "trung_vi": 2.179,
+    "p90": 4.138,
+    "max": 4.271,
+    "n": 22
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "dai_soi",
+   "ten": "dài (sợi)",
+   "hydro": {
+    "min": 0.576,
+    "p10": 2.134,
+    "trung_vi": 6.121,
+    "p90": 15.891,
+    "max": 27.061,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.252,
+    "p10": 0.752,
+    "trung_vi": 5.724,
+    "p90": 13.514,
+    "max": 15.584,
+    "n": 22
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "tl_tb",
+   "ten": "tỉ lệ tương phản",
+   "hydro": {
+    "min": 0.11,
+    "p10": 0.173,
+    "trung_vi": 0.334,
+    "p90": 0.487,
+    "max": 0.679,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.381,
+    "p10": 0.391,
+    "trung_vi": 0.474,
+    "p90": 0.734,
+    "max": 0.834,
+    "n": 22
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "vet_tren_box",
+   "ten": "vết / box",
+   "hydro": {
+    "min": 0.023,
+    "p10": 0.036,
+    "trung_vi": 0.155,
+    "p90": 0.326,
+    "max": 0.516,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.017,
+    "p10": 0.029,
+    "trung_vi": 0.112,
+    "p90": 0.583,
+    "max": 1.149,
+    "n": 22
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "dL",
+   "ten": "ΔL* (âm = tối)",
+   "hydro": {
+    "min": -62.745,
+    "p10": -50.745,
+    "trung_vi": -28.235,
+    "p90": -11.451,
+    "max": -6.275,
+    "n": 39
+   },
+   "linevue": {
+    "min": -70.98,
+    "p10": -44.784,
+    "trung_vi": -23.529,
+    "p90": -11.412,
+    "max": -10.588,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.397,
+    "ktc95": [
+     0.273,
+     0.524
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.272,
+    "ktc95": [
+     0.13,
+     0.391
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "RIÊNG LineVue",
+   "ket_luan_autoline": "RIÊNG LineVue"
+  },
+  {
+   "dac_tinh": "C_vet",
+   "ten": "C* độ màu",
+   "hydro": {
+    "min": 0.0,
+    "p10": 1.331,
+    "trung_vi": 2.828,
+    "p90": 9.882,
+    "max": 40.025,
+    "n": 39
+   },
+   "linevue": {
+    "min": 2.828,
+    "p10": 3.725,
+    "trung_vi": 8.147,
+    "p90": 10.798,
+    "max": 13.742,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.631,
+    "ktc95": [
+     0.515,
+     0.74
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.426,
+    "ktc95": [
+     0.213,
+     0.624
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "da",
+   "ten": "Δa*",
+   "hydro": {
+    "min": -14.0,
+    "p10": 0.0,
+    "trung_vi": 2.0,
+    "p90": 4.4,
+    "max": 8.0,
+    "n": 39
+   },
+   "linevue": {
+    "min": -3.0,
+    "p10": -1.9,
+    "trung_vi": 0.0,
+    "p90": 2.9,
+    "max": 5.0,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.711,
+    "ktc95": [
+     0.608,
+     0.809
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.666,
+    "ktc95": [
+     0.464,
+     0.864
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "RIÊNG Hydro",
+   "ket_luan_autoline": "RIÊNG Hydro"
+  },
+  {
+   "dac_tinh": "db",
+   "ten": "Δb*",
+   "hydro": {
+    "min": -9.0,
+    "p10": -6.6,
+    "trung_vi": -2.0,
+    "p90": 6.2,
+    "max": 39.0,
+    "n": 39
+   },
+   "linevue": {
+    "min": -22.0,
+    "p10": -8.9,
+    "trung_vi": -2.25,
+    "p90": 1.9,
+    "max": 3.0,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.377,
+    "ktc95": [
+     0.273,
+     0.485
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.456,
+    "ktc95": [
+     0.246,
+     0.663
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "coh",
+   "ten": "coh (≤ 1 = phá vân)",
+   "hydro": {
+    "min": 0.467,
+    "p10": 0.768,
+    "trung_vi": 0.922,
+    "p90": 1.018,
+    "max": 1.133,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.82,
+    "p10": 0.859,
+    "trung_vi": 1.01,
+    "p90": 1.491,
+    "max": 10.876,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.131,
+    "ktc95": [
+     0.046,
+     0.231
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.302,
+    "ktc95": [
+     0.095,
+     0.521
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "RIÊNG Hydro",
+   "ket_luan_autoline": "RIÊNG Hydro"
+  },
+  {
+   "dac_tinh": "canh",
+   "ten": "cạnh",
+   "hydro": {
+    "min": 0.805,
+    "p10": 0.899,
+    "trung_vi": 1.18,
+    "p90": 1.599,
+    "max": 2.152,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.568,
+    "p10": 0.986,
+    "trung_vi": 1.43,
+    "p90": 2.138,
+    "max": 6.235,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.632,
+    "ktc95": [
+     0.496,
+     0.773
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.645,
+    "ktc95": [
+     0.426,
+     0.864
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "do_nham",
+   "ten": "nhám",
+   "hydro": {
+    "min": 0.818,
+    "p10": 0.889,
+    "trung_vi": 1.151,
+    "p90": 1.452,
+    "max": 2.093,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.667,
+    "p10": 0.821,
+    "trung_vi": 1.162,
+    "p90": 1.547,
+    "max": 3.328,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.584,
+    "ktc95": [
+     0.434,
+     0.735
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.598,
+    "ktc95": [
+     0.314,
+     0.834
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "KHÔNG DÙNG",
+   "ket_luan_autoline": "KHÔNG DÙNG"
+  },
+  {
+   "dac_tinh": "khoi_toi",
+   "ten": "khối tối",
+   "hydro": {
+    "min": 0.0,
+    "p10": 0.0,
+    "trung_vi": 0.004,
+    "p90": 0.293,
+    "max": 0.512,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.0,
+    "p10": 0.0,
+    "trung_vi": 0.0,
+    "p90": 0.044,
+    "max": 0.587,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.373,
+    "ktc95": [
+     0.24,
+     0.497
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.488,
+    "ktc95": [
+     0.361,
+     0.607
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "chenh_sang",
+   "ten": "chênh sáng",
+   "hydro": {
+    "min": -56.822,
+    "p10": -34.262,
+    "trung_vi": -10.259,
+    "p90": 18.934,
+    "max": 47.811,
+    "n": 39
+   },
+   "linevue": {
+    "min": -71.334,
+    "p10": -28.434,
+    "trung_vi": 7.043,
+    "p90": 46.558,
+    "max": 73.671,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.31,
+    "ktc95": [
+     0.179,
+     0.444
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.26,
+    "ktc95": [
+     0.107,
+     0.414
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "do_toi_lom",
+   "ten": "tối lõm",
+   "hydro": {
+    "min": 0.442,
+    "p10": 1.017,
+    "trung_vi": 2.318,
+    "p90": 5.216,
+    "max": 13.667,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.0,
+    "p10": 0.851,
+    "trung_vi": 1.575,
+    "p90": 5.662,
+    "max": 9.769,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.468,
+    "ktc95": [
+     0.344,
+     0.59
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.589,
+    "ktc95": [
+     0.438,
+     0.757
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "KHÔNG DÙNG",
+   "ket_luan_autoline": "KHÔNG DÙNG"
+  },
+  {
+   "dac_tinh": "do_sang_noi",
+   "ten": "sáng nổi",
+   "hydro": {
+    "min": 0.577,
+    "p10": 1.0,
+    "trung_vi": 1.676,
+    "p90": 5.404,
+    "max": 13.625,
+    "n": 39
+   },
+   "linevue": {
+    "min": -0.083,
+    "p10": 0.864,
+    "trung_vi": 2.317,
+    "p90": 5.682,
+    "max": 11.364,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.508,
+    "ktc95": [
+     0.384,
+     0.639
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.692,
+    "ktc95": [
+     0.467,
+     0.905
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "bao_hoa",
+   "ten": "bão hoà",
+   "hydro": {
+    "min": -41.216,
+    "p10": -30.918,
+    "trung_vi": -1.474,
+    "p90": 22.134,
+    "max": 101.291,
+    "n": 39
+   },
+   "linevue": {
+    "min": -53.399,
+    "p10": -34.53,
+    "trung_vi": -10.829,
+    "p90": 17.427,
+    "max": 24.723,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.496,
+    "ktc95": [
+     0.346,
+     0.642
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.698,
+    "ktc95": [
+     0.515,
+     0.87
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "YẾU",
+   "ket_luan_autoline": "YẾU"
+  },
+  {
+   "dac_tinh": "bong_min",
+   "ten": "bóng mịn",
+   "hydro": {
+    "min": 0.002,
+    "p10": 0.018,
+    "trung_vi": 0.06,
+    "p90": 0.199,
+    "max": 0.434,
+    "n": 39
+   },
+   "linevue": {
+    "min": 0.0,
+    "p10": 0.014,
+    "trung_vi": 0.054,
+    "p90": 0.249,
+    "max": 0.445,
+    "n": 22
+   },
+   "auc_hydro": {
+    "auc": 0.179,
+    "ktc95": [
+     0.08,
+     0.288
+    ],
+    "n": 39
+   },
+   "auc_linevue": {
+    "auc": 0.408,
+    "ktc95": [
+     0.207,
+     0.586
+    ],
+    "n": 13
+   },
+   "ket_luan_exp": "RIÊNG Hydro",
+   "ket_luan_autoline": "RIÊNG Hydro"
+  }
+ ],
+ "muc_hydro": {
+  "dien_tich_toi_soi2": {
+   "auc": 0.856,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "rong_soi": {
+   "auc": 0.66,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "dai_soi": {
+   "auc": 0.579,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "tl_tb": {
+   "auc": 0.704,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "vet_tren_box": {
+   "auc": 0.886,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "dL": {
+   "auc": 0.303,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "C_vet": {
+   "auc": 0.639,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "da": {
+   "auc": 0.64,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "db": {
+   "auc": 0.494,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "coh": {
+   "auc": 0.361,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "canh": {
+   "auc": 0.286,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "do_nham": {
+   "auc": 0.375,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "khoi_toi": {
+   "auc": 0.588,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "chenh_sang": {
+   "auc": 0.222,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "do_toi_lom": {
+   "auc": 0.653,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "do_sang_noi": {
+   "auc": 0.358,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "bao_hoa": {
+   "auc": 0.644,
+   "n": [
+    15,
+    24
+   ]
+  },
+  "bong_min": {
+   "auc": 0.389,
+   "n": [
+    15,
+    24
+   ]
+  }
+ },
+ "bon_so": {
+  "Hydro": {
+   "khung": 117,
+   "box": 120,
+   "a_vet_tren_box_trung_vi": 0.1518,
+   "c_vet_toi_ro_ngoai_box_trung_vi": 67.0,
+   "c_vet_ngoai_box_to_trung_vi": 29.0,
+   "d_box_khong_vet_ro": 0.0,
+   "khung_co_bong": 0
+  },
+  "LineVue": {
+   "khung": 56,
+   "box": 56,
+   "a_vet_tren_box_trung_vi": 0.1169,
+   "c_vet_toi_ro_ngoai_box_trung_vi": 19.0,
+   "c_vet_ngoai_box_to_trung_vi": 4.0,
+   "d_box_khong_vet_ro": 0.0,
+   "khung_co_bong": 11
+  }
+ }
+}

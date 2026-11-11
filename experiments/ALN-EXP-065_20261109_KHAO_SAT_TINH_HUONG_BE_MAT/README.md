@@ -465,6 +465,14 @@ Nhận định (V0, 10 ảnh, xem hình): (1) **bóng phát hiện đúng 9 / 9 
 ![deposit + bóng f80353 — 1 gốc · 2 vùng bóng · 3 trước · 4 sau](figs/bong/val_anomaly_new_inspection_14_unspecified_f00080353_000815.png)
 ![chỉ bóng f07649](figs/bong/val_normal_new_inspection_14_unspecified_f00007649_000131.png)
 
+### 8.12h Phiên 34 — Andy1011: deposit (ALN-235 / 238) + kiểm bóng (ALN-236) — chi tiết ở [báo cáo v0.4 §7.3–7.5](BAO_CAO_THU_NGHIEM.md)
+- [`deposit_andy1011.py`](deposit_andy1011.py): 353 ảnh Deposit, chuẩn hoá bóng → vết tối rõ lớn nhất trúng deposit ~15 / 40 → **KHÔNG ĐẠT** (ảnh không vị trí). Hình [figs/deposit_andy1011/](figs/deposit_andy1011/).
+- [`deposit_khoi.py`](deposit_khoi.py): gộp frame trùng 353 → 113 vết · gom khối trúng ~20 / 50 → CHƯA ĐẠT. Hình [figs/deposit_khoi/](figs/deposit_khoi/).
+- [`kiem_bong.py`](kiem_bong.py): T1-15 bắt 369 / 389 ảnh Shadow (94,9 %), gắn 42 / 374 ảnh khác; có ô trùm mảng deposit → chưa khoá. Hình [figs/kiem_bong/](figs/kiem_bong/).
+- Hướng tiếp: QĐ 222 / 223 → [ALN-EXP-067](../ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) (đo vết trong box chuyên gia).
+
+![tấm kiểm 50 khối](figs/deposit_khoi/tam_kiem_50.png)
+
 ### 8.13 QĐ 215 — vị trí biên / giữa + ảnh Andy "vết dọc 2 biên"
 Ước lượng dải nhanh **không dùng** ([`vi_tri_bien.py`](vi_tri_bien.py): vân sợi IoU 0,73 lan ra cỏ · cạnh dọc 0,80 có ảnh 0 so SAM 3 pilot) → chạy **Qwen3-VL 2B + SAM 3** ([`dai_cap_065.py`](dai_cap_065.py), cấu hình EXP-019, GPU máy, 0 USD): 72 ảnh, 0 cờ. Tấm kiểm: mép SAM đúng mép cáp. d = 2·min(pos, 1 − pos) (0 biên · 1 giữa).
 

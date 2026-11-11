@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-10 — phiên 34
+- QĐ 222–231: chuẩn = đo pixel vết; chương trình chuẩn hoá tiêu chuẩn EXP-067…076 (thẻ lớp the_lop/, bảng tiêu chuẩn); scratch có đặc tính chung Hydro + LineVue; spaced ↔ bent và bent ↔ broken tách bằng hình học; sửa gom khối (v2 → v3 lan viền); 4 box LineVue deposit → mốc; định nghĩa gốc Hydro Bảng S1. Không commit.
+
 ## 2026-11-10 — phiên 33
 - QĐ 216–221: EXP-066 APPROVED (DONE CHƯA RÕ) · ngưỡng thấy rõ tỉ lệ tương phản 0,30 · crush LineVue giữ · deposit ↔ mốc / bụi vào tiêu chuẩn (T2-S16) · welded = kim loại chảy, overheat chưa chảy = deposit (nhóm Andy v2 / v3) · bước phát hiện + chuẩn hoá bóng (T1-15). CA-042.
 - Mới: EXP-066 (ep.py, ve.py, RUN_INFO) · EXP-065 §8.12b–g + báo cáo v0.3 + Word v0.2 / v0.3 · ~20 script đo (pixel v3, tấm kiểm 223, mép cáp C2, kho_ve, deposit ↔ mốc / màu, welded ↔ deposit, nhóm khác, quét nâu đỏ, Andy1011, bóng) · nhom_andy_v2 / v3 · tiêu chuẩn 83 dòng · backlog ALN-234 / 235 · nguồn QĐ 216–221.

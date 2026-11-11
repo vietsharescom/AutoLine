@@ -145,6 +145,16 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261110_andy_aln_qd219_nguong_deposit_moc.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 219 ngưỡng deposit ↔ mốc / bụi đen vào tiêu chuẩn (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261110_andy_aln_qd220_welded_chay_deposit_overheat.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 220 welded = kim loại chảy, overheat chưa chảy = deposit, nhóm LineVue v2 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261110_andy_aln_qd221_chuan_hoa_bong.md | chat phiên ALN 2026-11-10 (phiên 33) — QĐ 221 bước phát hiện + chuẩn hoá bóng vào tiêu chuẩn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd222_chuan_do_pixel_vet_box_chi_vi_tri.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 222 chuẩn kỹ thuật = máy đo pixel vết, box chỉ vị trí + lớp + mức (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd223_hydro_may_loc_tu_nhan_chuyen_gia.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 223 deposit Hydro máy lọc từ nhãn chuyên gia, đo vết trong box (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd224_duyet_exp067.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 224 duyệt EXP-067 v0.1 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd225_khung_chuan_hoa_tieu_chuan.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 225 khung chuẩn hoá tiêu chuẩn AutoLine + chương trình EXP-067…076 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd226_duyet_exp067_v02.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 226 duyệt EXP-067 v0.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd227_quy_tac_chay_thu_nghiem.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 227 quy tắc chạy: dùng lại số đo, lọc trùng EDA, nhiều agent (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd228_duyet_exp070_074.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 228 duyệt EXP-070 + EXP-074 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd229_duyet_exp069_071_073_075.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 229 duyệt EXP-069 / 071 / 073 / 075 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd230_khe_mep_scratch_day_dac_uu_tien.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 230 khe / mép + scratch dày đặc ưu tiên, hoãn discoloration / bóng / corrosion (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd231_lv_deposit_la_moc.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 231 2 ảnh LineVue deposit là mốc (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

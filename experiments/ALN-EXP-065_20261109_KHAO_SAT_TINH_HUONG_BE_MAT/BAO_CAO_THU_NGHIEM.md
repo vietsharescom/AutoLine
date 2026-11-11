@@ -1,5 +1,5 @@
 # Báo cáo thử nghiệm ALN-EXP-065 (giữa kỳ, phiên 32–33) — Đặc tính kỹ thuật bề mặt từng lớp: đo lường + lượng hoá
-Phiên bản: v0.3 · Ngày: 2026-11-10 · Người viết: Claude AutoLine · Người chia nhóm / duyệt: Andy Phan
+Phiên bản: v0.4 · Ngày: 2026-11-10 · Người viết: Claude AutoLine · Người chia nhóm / duyệt: Andy Phan
 Hồ sơ gốc: [README EXP-065](README.md) v0.4 APPROVED (QĐ 212) §8.0–8.13 (phiên 33: §8.12b đo pixel v3 · §8.12c tấm kiểm ngưỡng) · thử nhỏ [EXP-066](../ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/README.md) (QĐ 216) · bảng chuẩn `configs/tieu_chuan_ky_thuat.yaml` → [Excel REF-018](../../docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT.xlsx) (79 dòng) · tổng hợp + kế hoạch: [REF-018 v0.7 §8](../../docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md) · QĐ 212–217 · CA-040 / 041
 Mức bằng chứng: **V0** = đo thật trên ảnh gốc (1 bộ / ít mẫu, chưa mẫu độc lập) · **V1** = đo lại được từ `runs/`, có người xác nhận · **V3** = giả thuyết. Chi phí 0 USD (CPU + GPU máy Andy).
 
@@ -132,6 +132,43 @@ Tình huống C2 Andy chỉ: **F141 số 1 · 2 · 3** — *"chấm đen dọc t
 
 **Kết luận (V0, 1 ảnh):** chấm đen 1–3 nằm cách mép ngoài **0,7–1,6 sợi**, tức trên **mép sợi ngoài cùng**, không phải trên đường mép cáp ↔ nền → dải 0,25 sợi **không bỏ nhầm**. "Biên cáp" Andy nói = sợi sát biên, khác "dải mép" máy bỏ. Cần kiểm thêm trên ảnh C2 khác khi làm ALN-224.
 
+### 7.3 Deposit trên 354 ảnh Andy1011 (ALN-235, phiên 34) — KHÔNG ĐẠT: không chốt được đặc tính deposit khi ảnh không có vị trí
+**Câu hỏi:** chốt đặc tính deposit (cỡ · màu · phá vân, có chuẩn hoá bóng T1-15) trên 354 ảnh Andy xếp thư mục Deposit.
+**Cách làm** ([deposit_andy1011.py](deposit_andy1011.py), CPU, 0 USD): đo pixel v3 cả dải cáp → ảnh có bóng (T1-15) thì chuẩn hoá + đo lại + bỏ vết chạm ranh giới bóng → ảnh không có box nên **giả định deposit = vết tối rõ (≥ 0,30) LỚN NHẤT** → đo cỡ, màu Lab, coh / cạnh / nhám. Số: `runs/ALN-EXP-065/deposit_andy1011.json`. 353 / 354 ảnh đo được (1 ảnh thiếu số đo gốc); 42 ảnh có bóng.
+
+| Kết quả | Số | Nghĩa |
+|---|---|---|
+| Quy tắc T2-S16 (≥ 0,014 sợi², rộng ≥ 0,07) trên CẢ ảnh | **100 %** ảnh (cả trước và sau chuẩn hoá bóng) | Mỗi ảnh có trung vị **53 vết tối rõ** (khe, mép sợi, bụi) → luật luôn đúng → **không tách được** ảnh deposit (ảnh bóng cũng 100 %, phiên 33) |
+| Chuẩn hoá bóng trên 35 ảnh bóng (phần dùng) | vết rõ trung vị 83 → 79 | Bóng chỉ giải thích một phần nhỏ vết giả; phần lớn vết giả là khe / mép sợi |
+| "Vết lớn nhất" có trúng deposit? (tấm kiểm 40 ô, **Claude nhìn sơ bộ — V3, chờ Andy**) | khoảng **15 / 40** trúng (thường chỉ trúng một góc mảng deposit) | Giả định sai phần lớn: máy chọn khe sợi, mép, kẹp; deposit to bị vỡ thành nhiều vết nhỏ |
+| Ảnh trùng (frame liền nhau cùng vết) | 354 ảnh ≈ **100–170 vết thật** (gộp frame cách ≤ 30 → 113) · inspection_20 = 100 ảnh | Tấm kiểm hàng 4: 5 frame f00081435…636 cùng một vết; trung vị bị kéo về vài video |
+| coh ≤ 0,79 (T2-S17 "nghi welded") trên vết lớn nhất | 13,9 % (dùng) · 2,8 % (để dành) | Mảng deposit xù xì lớn (f00081435…636, coh 0,23–0,53) bị T2-S17 coi là phá vân → luật welded ↔ deposit cần xét lại với deposit dạng khối thô |
+
+![tấm kiểm](figs/deposit_andy1011/tam_kiem.png)
+
+**Kết luận:** số đo "vết lớn nhất" **không phải đặc tính deposit** → **KHÔNG ghi vào tiêu chuẩn làm đặc tính** (trung vị 0,185 sợi² · ΔL* −34 · C* 9,2 · coh 0,98 chỉ lưu trong `runs/`). Đặc tính deposit LineVue giữ như T2-S10 / S16 (box) cho tới khi có vị trí. Ghi vào tiêu chuẩn: (1) T2-S16 không dùng được trên cả ảnh, kể cả sau chuẩn hoá bóng · (2) deposit dạng khối thô có coh thấp (T2-S17).
+**Hướng mới (CT-029, chờ Andy):** máy gộp frame trùng → 1 ảnh / vết · máy gom vết tối rõ liền kề thành KHỐI (deposit to bị vỡ) và loại vết dạng khe (dài dọc sợi) · chọn khối → tấm kiểm mẫu cố định ~50 ô / lớp cho Andy xác nhận đúng chỗ (không xem hết ảnh) · nếu máy không chọn đúng chỗ ≥ 80 % → Andy chấm 1 điểm / vết trên ~100–170 vết thật (sau gộp trùng).
+
+### 7.4 Bước máy QĐ 222 thử trên Andy1011 Deposit (ALN-238) — gộp trùng ĐẠT, tìm chỗ CHƯA ĐẠT
+[deposit_khoi.py](deposit_khoi.py): gộp frame cách ≤ 30 → **353 ảnh = 113 vết thật** (trung vị 2 frame / vết; inspection_22 có 1 vết 45 frame; inspection_20 100 ảnh → 23 vết; 36 ảnh thư mục cũ = 36 vết). Gom khối: mỗi ảnh trung vị 66 vết tối rõ, bỏ 47 vết dạng vạch, còn 8 khối → khối lớn nhất. Tấm kiểm mẫu 50 ô chia đều video: [tam_kiem_50.png](figs/deposit_khoi/tam_kiem_50.png) + [tam_kiem_50.csv](figs/deposit_khoi/tam_kiem_50.csv).
+**Claude nhìn sơ bộ (V3, chờ Andy chấm):** khoảng **20 / 50** khối trúng mảng deposit (thường chỉ một phần) — tốt hơn "vết lớn nhất" (~15 / 40) nhưng **xa ngưỡng 80 %**. Lý do: khe giữa sợi rộng > 0,25 sợi vẫn lọt; nhiều ảnh deposit nhỏ / mờ, không có mảng tối rõ (ô 2, 4, 13, 22, 45) — có thể Andy lướt nhanh nên lẫn ảnh không thấy deposit; ảnh màu cam (ô 25, 35) là ảnh lỗi màu camera.
+**Kết luận:** luật pixel tối KHÔNG đủ để tự tìm chỗ deposit. Gộp trùng dùng được ngay (giảm 3 lần việc xem).
+
+![tấm kiểm 50](figs/deposit_khoi/tam_kiem_50.png)
+
+### 7.5 Kiểm bước bóng T1-15 trên Andy1011 (ALN-236) — BẮT TỐT, nhưng có lúc ăn nhầm mảng deposit → CHƯA KHOÁ
+[kiem_bong.py](kiem_bong.py), tham số T1-15 giữ nguyên (không chỉnh), 763 ảnh, 0 ảnh thiếu mask. Số: `runs/ALN-EXP-065/kiem_bong.json`.
+
+| | Số |
+|---|---|
+| **Bắt** — ảnh Andy xếp Shadow có cờ bóng | **369 / 389 = 94,9 %** · Big strand 97 % · Small cable 99 % · Small strand 82 % |
+| theo video | _14 96 % · _47 100 % · old_video_1 99 % · old_video_3 100 % · **old_video_2 69 %** |
+| **Gắn bóng** ở ảnh Andy không xếp Shadow (Deposit / Discoloration) | 42 / 374 = 11,2 % (inspection_40 8 / 14 · _04 5 / 13 · thư mục cũ 11 / 36) |
+| khi có bóng | bóng phủ trung vị 28 % dải cáp · Δb* −13 (ngả xanh, như thử 10 ảnh) |
+
+**Xem hình (Claude, V3):** [sot.png](figs/kiem_bong/sot.png) — sót 2 kiểu: (1) _14 **cả đoạn cáp trong bóng** → không có phần nắng để so · (2) old_video_2 **bóng nhạt** (Δb* ≈ 0, tối ít hơn ngưỡng 0,75). [nham.png](figs/kiem_bong/nham.png) — phần lớn là **bóng thật** trên ảnh Deposit (Andy xếp theo lỗi, không xếp bóng) — không phải lỗi máy; nhưng có ô bóng **trùm lên chính mảng deposit đen** (inspection_20 f48499, _29 f69853 / f69913) và vùng máy móc (_29 f15032) → nguy hiểm: deposit bị coi là bóng thì bị làm sáng lại / bỏ vết.
+**Kết luận:** T1-15 giữ **TẠM**, chưa đưa vào `src/`. Cần sửa 2 điểm trước khi khoá: (a) vùng tối nhưng **vân sợi bị che** (deposit) không được tính là bóng — bóng giữ vân sợi liền · (b) bóng phủ cả đoạn → mốc nắng lấy theo video, không theo ảnh. Sửa xong kiểm lại cùng 763 ảnh.
+
 ## 8. Việc chờ Andy
 1. K17 / K18 "lỗi (đây là khe giữa hai cáp)": khe đó **có lỗi** (như K07) hay khe bình thường?
 2. Deposit: H-05 (độ dày / che vân) thay chuẩn cỡ S1? — ALN-229.
@@ -148,4 +185,5 @@ Tình huống C2 Andy chỉ: **F141 số 1 · 2 · 3** — *"chấm đen dọc t
 |---|---|---|
 | v0.1 | 2026-11-09 | Báo cáo giữa kỳ phiên 32 (kết quả theo lớp, đo pixel v2) |
 | v0.2 | 2026-11-10 | Phiên 33: Andy duyệt mắt F082 · đo pixel v3 + tỉ lệ tương phản · EXP-066 (QĐ 216, CHƯA RÕ) · tấm kiểm ALN-223 → QĐ 217 ngưỡng 0,30 · kế hoạch dùng lại CT-028 |
+| v0.4 | 2026-11-10 | Phiên 34: §7.3 deposit Andy1011 354 ảnh (ALN-235) KHÔNG ĐẠT — T2-S16 cả ảnh 100 %, vết lớn nhất trúng ~15 / 40, ảnh trùng 354 ≈ 113 vết; hướng mới CT-029 |
 | v0.3 | 2026-11-10 | §7.1 sơ đồ + hình dải mép cáp vs vùng sát khe · §7.2 kiểm C2 F141: dải mép 0,25 sợi không bỏ nhầm chấm đen 1–3 (0 / 47 vết) |

@@ -49,7 +49,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | Slide 3 | J20 | **2 · Open Source Models** — Qwen family · benchmark local execution · compare box accuracy vs proprietary | 6 | ▶ một phần |
 | Slide 3 | J21 | **3 · Pipeline Build** — Single-user pipeline · auto-labeling loop integration · base infrastructure for Phase 1 | 11 | … chưa |
 
-**(1b) Đang làm:** Bước 8 · `Gate 2 → Stage 1 (QĐ 119): DỪNG thử nghiệm cải tiến → NGHIỆM THU B0 (`p23_hydro1_s0` + stage1_nhap.yaml) trên gold E3 + Q4 → bàn giao mức L1` · Phiên 33 (10/11): QĐ 216–221 → EXP-066 DONE CHƯA RÕ (pixel xếp hạng box RF 0,72 > RF 0,60) · ALN-223 DONE ngưỡng thấy rõ 0,30 (QĐ 217) · crush LineVue giữ (QĐ 218) · deposit ↔ mốc T2-S16 (QĐ 219) · welded = chảy, overheat = deposit, nhóm Andy v2 / v3 (QĐ 220) · bước bóng T1-15 (QĐ 221) · bộ kho_ve 51 ô + Andy1011 (đo deposit đang chạy, ALN-235) · tiêu chuẩn 83 dòng. Phiên 32 (09/11): QĐ 212–215 → EXP-065 v0.4 chạy một phần (lượng hoá đặc tính bề mặt: scratch gồm gouge · abrasion bằng số đo · deposit mức H-05 · welded LV ≠ Hydro · trừ nền theo sợi v2) · REF-018 v0.7 · YAML 79 dòng · backlog ALN-223…233. Phiên 31 (09/11): QĐ 209 RESET · QĐ 210 → EXP-062 DONE (RF xếp hạng kém, rule không chặn; MDE 0,28 / 0,18) · EXP-063 KHÔNG ĐẠT (train lại lần 4 thua p23) · QĐ 211 → EXP-064 DONE (vỡ mảnh Q4 62 %; trần gộp mảnh −32 %) · CONS-064 GPT + Copilot · Word EXP-062 / 063 / 064
+**(1b) Đang làm:** Bước 8 · `Gate 2 → Stage 1 (QĐ 119): DỪNG thử nghiệm cải tiến → NGHIỆM THU B0 (`p23_hydro1_s0` + stage1_nhap.yaml) trên gold E3 + Q4 → bàn giao mức L1` · Phiên 34 (10/11): QĐ 222–231 chuẩn hoá tiêu chuẩn — đo pixel vết, EXP-067…075, thẻ lớp AutoLine, gom khối v3 đang đo lại (ALN-237). Phiên 33 (10/11): QĐ 216–221 → EXP-066 DONE CHƯA RÕ (pixel xếp hạng box RF 0,72 > RF 0,60) · ALN-223 DONE ngưỡng thấy rõ 0,30 (QĐ 217) · crush LineVue giữ (QĐ 218) · deposit ↔ mốc T2-S16 (QĐ 219) · welded = chảy, overheat = deposit, nhóm Andy v2 / v3 (QĐ 220) · bước bóng T1-15 (QĐ 221) · bộ kho_ve 51 ô + Andy1011 (đo deposit đang chạy, ALN-235) · tiêu chuẩn 83 dòng. Phiên 32 (09/11): QĐ 212–215 → EXP-065 v0.4 chạy một phần (lượng hoá đặc tính bề mặt: scratch gồm gouge · abrasion bằng số đo · deposit mức H-05 · welded LV ≠ Hydro · trừ nền theo sợi v2) · REF-018 v0.7 · YAML 79 dòng · backlog ALN-223…233. Phiên 31 (09/11): QĐ 209 RESET · QĐ 210 → EXP-062 DONE (RF xếp hạng kém, rule không chặn; MDE 0,28 / 0,18) · EXP-063 KHÔNG ĐẠT (train lại lần 4 thua p23) · QĐ 211 → EXP-064 DONE (vỡ mảnh Q4 62 %; trần gộp mảnh −32 %) · CONS-064 GPT + Copilot · Word EXP-062 / 063 / 064
 
 **Còn thiếu:** B0 CHƯA từng chấm trên gold E3 · khoá sha nghiệm thu mới (cấu hình hiện hành 3527… ≠ khoá ALN-030 cũ 5a82…) · README nghiệm thu · QĐ luật kết luận A / B / C / D · giờ người thật (Kinectrics) · tiêu chí bàn giao L1
 
@@ -67,7 +67,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 | **5. Build gold set — người vẽ, không bao giờ train (+ thước đo, chia, khoá, chặn rò)** (E4) | J02 | ▶ một phần | FID-000 v0.9 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-001 v1.3 DRAFT · code 2/2 · nghiệm thu ¦ FID-002 v0.6 APPROVED · code 3/3 · chưa nghiệm thu ¦ FID-006 v1.0 APPROVED · code 2/8 · chưa nghiệm thu ¦ FID-013 v1.2 APPROVED · code 5/5 · chưa nghiệm thu | EXP-012 v1.1 DONE — KHÔNG ĐẠT | ALN-022 Done · ALN-023 Blocked · ALN-025 Waiting Andy · ALN-028 Done · ALN-030 Waiting Andy · ALN-031 In Progress · ALN-032 Blocked · ALN-042 Blocked · ALN-047 In Progress · ALN-163 Done · ALN-164 To Do · ALN-165 In Progress · ALN-122 Done · ALN-148 Waiting Andy |
 | **6. VLM finds items — Qwen local · GPT chỉ dữ liệu công khai** (E5) | J03 J19 J20 | ▶ một phần | FID-014 v1.7 DONE · code 10/10 · nghiệm thu ¦ FID-008 v1.0 DONE · code 3/3 · nghiệm thu ¦ FID-013 v1.2 APPROVED · code 5/5 · chưa nghiệm thu ¦ FID-011 chưa viết | EXP-019 v1.2 DONE — KHÔNG ĐẠT ¦ EXP-020 v1.1 DONE — KHÔNG ĐẠT ¦ EXP-003 v1.0 APPROVED ¦ EXP-014  chưa viết ¦ EXP-018 v0.2 DRAFT ¦ EXP-004  chưa viết ¦ EXP-039 v1.0 DONE ¦ EXP-040 v1.0 DONE ¦ EXP-041 v1.0 DONE ¦ EXP-042 v1.0 DONE ¦ EXP-043 v0.1 DRAFT | ALN-142 Done · ALN-143 To Do · ALN-145 Waiting Andy · ALN-146 Waiting Andy · ALN-134 Done · ALN-132 Done · ALN-139 Done · ALN-136 To Do · ALN-137 Done · ALN-138 Done · ALN-050 To Do · ALN-057 Backlog · ALN-058 Blocked · ALN-053 Done · ALN-051 Blocked · ALN-082 To Do · ALN-120 Blocked · ALN-121 Blocked · ALN-150 Waiting Andy · ALN-151 Waiting Andy |
 | **7. SAM 3 makes masks: box → mask → OBB** (E5) | J04 | ✅ XONG | FID-008 v1.0 DONE · code 3/3 · nghiệm thu | EXP-030 v1.0 DONE | ALN-053 Done · ALN-059 Done · ALN-168 Done |
-| **8. Good enough? — chấm nháp trên gold → YES / NO** ◀ ĐANG LÀM (E5) | J05 J06 J07 J08 | ▶ một phần | FID-000 v0.9 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-005 v1.3 APPROVED · code 9/9 · chưa nghiệm thu | EXP-009  chưa viết ¦ EXP-027 v1.2 DONE ¦ EXP-028 v0.1 DRAFT ¦ EXP-029 v1.0 DONE — INCONCLUSIVE ¦ EXP-032 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-033 v1.1 DONE ¦ EXP-034 v1.1 DONE ¦ EXP-035 v1.0 DONE ¦ EXP-036 v1.0 DONE ¦ EXP-044 v1.0 DONE ¦ EXP-045 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-046 v0.7 APPROVED ¦ EXP-047 v0.8 APPROVED ¦ EXP-048 v1.2 DONE ¦ EXP-049 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-050 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-051 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-052 v0.1 DRAFT ¦ EXP-053 v1.0 DONE — ĐẠT ¦ EXP-054 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-055 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-056 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-059 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-060 v1.0 DONE — ĐẠT ¦ EXP-061 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-062 v1.1 DONE — ĐẠT ¦ EXP-063 v0.2 DONE — KHÔNG ĐẠT ¦ EXP-064 v1.0 DONE — ĐẠT ¦ EXP-065 v0.4 APPROVED ¦ EXP-066 v1.0 DONE — KHÔNG ĐẠT | ALN-040 In Progress · ALN-052 Blocked · ALN-054 Blocked · ALN-115 Done · ALN-116 Done · ALN-167 Done · ALN-169 Done · ALN-170 To Do |
+| **8. Good enough? — chấm nháp trên gold → YES / NO** ◀ ĐANG LÀM (E5) | J05 J06 J07 J08 | ▶ một phần | FID-000 v0.9 APPROVED · code 2/2 · chưa nghiệm thu ¦ FID-005 v1.3 APPROVED · code 9/9 · chưa nghiệm thu | EXP-009  chưa viết ¦ EXP-027 v1.2 DONE ¦ EXP-028 v0.1 DRAFT ¦ EXP-029 v1.0 DONE — INCONCLUSIVE ¦ EXP-032 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-033 v1.1 DONE ¦ EXP-034 v1.1 DONE ¦ EXP-035 v1.0 DONE ¦ EXP-036 v1.0 DONE ¦ EXP-044 v1.0 DONE ¦ EXP-045 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-046 v0.7 APPROVED ¦ EXP-047 v0.8 APPROVED ¦ EXP-048 v1.2 DONE ¦ EXP-049 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-050 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-051 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-052 v0.1 DRAFT ¦ EXP-053 v1.0 DONE — ĐẠT ¦ EXP-054 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-055 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-056 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-059 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-060 v1.0 DONE — ĐẠT ¦ EXP-061 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-062 v1.1 DONE — ĐẠT ¦ EXP-063 v0.2 DONE — KHÔNG ĐẠT ¦ EXP-064 v1.0 DONE — ĐẠT ¦ EXP-065 v0.4 APPROVED ¦ EXP-066 v1.0 DONE — KHÔNG ĐẠT ¦ EXP-067 v0.2 APPROVED ¦ EXP-068 v0.1 APPROVED ¦ EXP-069 v0.1 APPROVED ¦ EXP-070 v0.1 APPROVED ¦ EXP-071 v0.2 APPROVED ¦ EXP-072 v0.1 APPROVED ¦ EXP-073 v0.2 APPROVED ¦ EXP-074 v0.1 APPROVED ¦ EXP-075 v0.2 APPROVED ¦ EXP-076 v0.1 DRAFT | ALN-040 In Progress · ALN-052 Blocked · ALN-054 Blocked · ALN-115 Done · ALN-116 Done · ALN-167 Done · ALN-169 Done · ALN-170 To Do |
 | **9. Stage 1: lô → VLM + SAM 3 nháp → người sửa CVAT → đủ nhãn?** (E6) | J09 J10 J11 J12 J13 | ▶ một phần | FID-009 v0.2 APPROVED · code 3/3 · chưa nghiệm thu ¦ FID-010 chưa viết | EXP-005  chưa viết ¦ EXP-006  chưa viết ¦ EXP-038 v0.1 DRAFT | ALN-029 Done · ALN-060 To Do · ALN-061 To Do · ALN-062 Blocked · ALN-070 Blocked · ALN-135 Done · ALN-144 Waiting Andy · ALN-156 Done · ALN-133 In Progress · ALN-071 Blocked · ALN-024 Backlog |
 | **10. Stage 2: train v1 → model nháp → sửa → retrain, giữ khi tốt hơn trên gold** (E7) | J14 J15 J16 J17 J18 | ▶ một phần | FID-004 chưa viết ¦ FID-011 chưa viết | EXP-002  chưa viết ¦ EXP-007  chưa viết ¦ EXP-021 v1.4 DONE ¦ EXP-022 v1.2 DONE — ĐẠT ¦ EXP-023 v1.1 DONE — ĐẠT ¦ EXP-024 v1.1 DONE — ĐẠT ¦ EXP-025 v1.1 DONE — ĐẠT ¦ EXP-026 v1.1 DONE — ĐẠT | ALN-141 To Do · ALN-080 Blocked · ALN-081 Blocked · ALN-083 Blocked · ALN-084 Blocked · ALN-147 Done · ALN-152 To Do · ALN-153 Done · ALN-154 Done · ALN-155 Done · ALN-157 Done · ALN-158 Done · ALN-159 Waiting Andy · ALN-160 Waiting Andy · ALN-162 Done |
 | **11. Pipeline một người dùng + bàn giao** (E8) | J21 | … chưa | FID-012 chưa viết | EXP-008  chưa viết | ALN-140 Waiting Andy · ALN-090 Blocked · ALN-091 Blocked · ALN-092 Backlog |
@@ -442,9 +442,9 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 
 #### Bước 8. Good enough? — chấm nháp trên gold → YES / NO — E5 · ô James J05 J06 J07 J08 · ▶ một phần
 
-**Hồ sơ của bước:** [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [FID-005](../../../../docs/features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md) · EXP-009 (chưa viết) · [EXP-027](../../../../experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md) · [EXP-028](../../../../experiments/ALN-EXP-028_20261103_TO_NEN_DAI_CAP_LV/README.md) · [EXP-029](../../../../experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/README.md) · [EXP-032](../../../../experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/README.md) · [EXP-033](../../../../experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md) · [EXP-034](../../../../experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md) · [EXP-035](../../../../experiments/ALN-EXP-035_20261105_LUAT_GOP_THEO_KIEU_LOI/README.md) · [EXP-036](../../../../experiments/ALN-EXP-036_20261105_BOX_NHAP_LECH_KIEU_NAO/README.md) · [EXP-044](../../../../experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/README.md) · [EXP-045](../../../../experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md) · [EXP-046](../../../../experiments/ALN-EXP-046_20261108_GOP_U2_VA_GOP_XIEN/README.md) · [EXP-047](../../../../experiments/ALN-EXP-047_20261108_NGUONG_NHIN_DEN_ABRASION_SCRATCH/README.md) · [EXP-048](../../../../experiments/ALN-EXP-048_20261108_LOC_RAC/README.md) · [EXP-049](../../../../experiments/ALN-EXP-049_20261108_TRAIN_LAI_RFDETR_P33/README.md) · [EXP-050](../../../../experiments/ALN-EXP-050_20261109_AM_KHO_RAC_ANDY/README.md) · [EXP-051](../../../../experiments/ALN-EXP-051_20261109_TRAIN_KHONG_L01/README.md) · [EXP-052](../../../../experiments/ALN-EXP-052_20261109_NHANH_A_PILOT_13VET/README.md) · [EXP-053](../../../../experiments/ALN-EXP-053_20261109_CHAN_DOAN_GATE_12BOX/README.md) · [EXP-054](../../../../experiments/ALN-EXP-054_20261109_PRECISION_THEO_NGUON/README.md) · [EXP-055](../../../../experiments/ALN-EXP-055_20261109_LOC_GPT_DOC_QUYEN/README.md) · [EXP-056](../../../../experiments/ALN-EXP-056_20261109_SUA_U2_GIU_RF_DUNG/README.md) · [EXP-059](../../../../experiments/ALN-EXP-059_20261109_GOP_SUA_AN_TOAN/README.md) · [EXP-060](../../../../experiments/ALN-EXP-060_20261109_VET_CHI_GPT_BAT/README.md) · [EXP-061](../../../../experiments/ALN-EXP-061_20261109_KHOI_PHUC_RF_YEU/README.md) · [EXP-062](../../../../experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/README.md) · [EXP-063](../../../../experiments/ALN-EXP-063_20261109_TRAIN_LAI_NHAN_QD138/README.md) · [EXP-064](../../../../experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md) · [EXP-065](../../../../experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md) · [EXP-066](../../../../experiments/ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/README.md)
+**Hồ sơ của bước:** [FID-000](../../../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [FID-005](../../../../docs/features/ALN-FID-005_20261030_CHEP_CODE_DOT_3A.md) · EXP-009 (chưa viết) · [EXP-027](../../../../experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md) · [EXP-028](../../../../experiments/ALN-EXP-028_20261103_TO_NEN_DAI_CAP_LV/README.md) · [EXP-029](../../../../experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/README.md) · [EXP-032](../../../../experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/README.md) · [EXP-033](../../../../experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/README.md) · [EXP-034](../../../../experiments/ALN-EXP-034_20261104_VET_DAI_Q4/README.md) · [EXP-035](../../../../experiments/ALN-EXP-035_20261105_LUAT_GOP_THEO_KIEU_LOI/README.md) · [EXP-036](../../../../experiments/ALN-EXP-036_20261105_BOX_NHAP_LECH_KIEU_NAO/README.md) · [EXP-044](../../../../experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/README.md) · [EXP-045](../../../../experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md) · [EXP-046](../../../../experiments/ALN-EXP-046_20261108_GOP_U2_VA_GOP_XIEN/README.md) · [EXP-047](../../../../experiments/ALN-EXP-047_20261108_NGUONG_NHIN_DEN_ABRASION_SCRATCH/README.md) · [EXP-048](../../../../experiments/ALN-EXP-048_20261108_LOC_RAC/README.md) · [EXP-049](../../../../experiments/ALN-EXP-049_20261108_TRAIN_LAI_RFDETR_P33/README.md) · [EXP-050](../../../../experiments/ALN-EXP-050_20261109_AM_KHO_RAC_ANDY/README.md) · [EXP-051](../../../../experiments/ALN-EXP-051_20261109_TRAIN_KHONG_L01/README.md) · [EXP-052](../../../../experiments/ALN-EXP-052_20261109_NHANH_A_PILOT_13VET/README.md) · [EXP-053](../../../../experiments/ALN-EXP-053_20261109_CHAN_DOAN_GATE_12BOX/README.md) · [EXP-054](../../../../experiments/ALN-EXP-054_20261109_PRECISION_THEO_NGUON/README.md) · [EXP-055](../../../../experiments/ALN-EXP-055_20261109_LOC_GPT_DOC_QUYEN/README.md) · [EXP-056](../../../../experiments/ALN-EXP-056_20261109_SUA_U2_GIU_RF_DUNG/README.md) · [EXP-059](../../../../experiments/ALN-EXP-059_20261109_GOP_SUA_AN_TOAN/README.md) · [EXP-060](../../../../experiments/ALN-EXP-060_20261109_VET_CHI_GPT_BAT/README.md) · [EXP-061](../../../../experiments/ALN-EXP-061_20261109_KHOI_PHUC_RF_YEU/README.md) · [EXP-062](../../../../experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/README.md) · [EXP-063](../../../../experiments/ALN-EXP-063_20261109_TRAIN_LAI_NHAN_QD138/README.md) · [EXP-064](../../../../experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md) · [EXP-065](../../../../experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md) · [EXP-066](../../../../experiments/ALN-EXP-066_20261110_DIEM_PIXEL_CHAM_LAI_RF/README.md) · [EXP-067](../../../../experiments/ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) · [EXP-068](../../../../experiments/ALN-EXP-068_20261110_DO_PIXEL_V4_MANG_TO/README.md) · [EXP-069](../../../../experiments/ALN-EXP-069_20261110_LOP_BE_MAT/README.md) · [EXP-070](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md) · [EXP-071](../../../../experiments/ALN-EXP-071_20261110_CAP_SPACED_BENT/README.md) · [EXP-072](../../../../experiments/ALN-EXP-072_20261110_VUNG_SCRATCH_DAY_DAC/README.md) · [EXP-073](../../../../experiments/ALN-EXP-073_20261110_MOC_DEN_DEPOSIT/README.md) · [EXP-074](../../../../experiments/ALN-EXP-074_20261110_BONG_RAM_V2/README.md) · [EXP-075](../../../../experiments/ALN-EXP-075_20261110_WELDED_DEPOSIT_KHOI_THO/README.md) · [EXP-076](../../../../experiments/ALN-EXP-076_20261110_CO_TIEU_CHUAN_VAO_PIPELINE/README.md)
 
-**Sổ cái nhắc tới:** [SC-20261110-10](#sc-20261110-10) (10/11) · [SC-20261110-09](#sc-20261110-09) (10/11) · [SC-20261110-08](#sc-20261110-08) (10/11) · [SC-20261110-06](#sc-20261110-06) (10/11) · [SC-20261110-04](#sc-20261110-04) (10/11) · [SC-20261110-03](#sc-20261110-03) (10/11) · [SC-20261110-02](#sc-20261110-02) (10/11) · [SC-20261110-01](#sc-20261110-01) (10/11) · [SC-20261109-31](#sc-20261109-31) (09/11) · [SC-20261109-30](#sc-20261109-30) (09/11) · [SC-20261109-29](#sc-20261109-29) (09/11) · [SC-20261109-28](#sc-20261109-28) (09/11)
+**Sổ cái nhắc tới:** [SC-20261110-28](#sc-20261110-28) (10/11) · [SC-20261110-27](#sc-20261110-27) (10/11) · [SC-20261110-26](#sc-20261110-26) (10/11) · [SC-20261110-25](#sc-20261110-25) (10/11) · [SC-20261110-24](#sc-20261110-24) (10/11) · [SC-20261110-23](#sc-20261110-23) (10/11) · [SC-20261110-22](#sc-20261110-22) (10/11) · [SC-20261110-21](#sc-20261110-21) (10/11) · [SC-20261110-20](#sc-20261110-20) (10/11) · [SC-20261110-19](#sc-20261110-19) (10/11) · [SC-20261110-18](#sc-20261110-18) (10/11) · [SC-20261110-17](#sc-20261110-17) (10/11)
 
 **Hình thí nghiệm:** [exp027_ket_qua](../../../../experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/figs/exp027_ket_qua.png) · [f1_macro_engine](../../../../experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/figs/f1_macro_engine.png) · [f2_nham_engine_thang](../../../../experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/figs/f2_nham_engine_thang.png) · [f3_cap_crushed_long_scratch](../../../../experiments/ALN-EXP-029_20261104_GOI_TEN_LOP_GOLD_E3/figs/f3_cap_crushed_long_scratch.png) · [audit_luoi_1](../../../../experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/figs/audit_luoi_1.png) · [audit_luoi_2](../../../../experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/figs/audit_luoi_2.png) · [audit_luoi_3](../../../../experiments/ALN-EXP-032_20261104_TANG_PRECISION_NHAP/figs/audit_luoi_3.png) · [f1_ket_qua](../../../../experiments/ALN-EXP-033_20261104_LOVO_EXP027_FID000_V08/figs/f1_ket_qua.png)
 
@@ -670,7 +670,7 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 ### Việc ALN của bước đang làm — chi tiết (tự sinh từ `configs/backlog.yaml` + `pipeline_map.yaml`, không sửa tay)
 **Bước 8 · Good enough? — chấm nháp trên gold → YES / NO** · ô James J05, J06, J07, J08 · cổng: cổng tạm = F26 trên lô sửa đầu (giờ R, cận trên KTC 95 % < −0,20 + `human_added`, `uncertain` ≤ tối đa) → xác nhận nghiệm thu `_09` (F21) · ACC-04 Andy đọc kết luận
 
-**Đang làm:** Phiên 33 (10/11): QĐ 216–221 → EXP-066 DONE CHƯA RÕ (pixel xếp hạng box RF 0,72 > RF 0,60) · ALN-223 DONE ngưỡng thấy rõ 0,30 (QĐ 217) · crush LineVue giữ (QĐ 218) · deposit ↔ mốc T2-S16 (QĐ 219) · welded = chảy, overheat = deposit, nhóm Andy v2 / v3 (QĐ 220) · bước bóng T1-15 (QĐ 221) · bộ kho_ve 51 ô + Andy1011 (đo deposit đang chạy, ALN-235) · tiêu chuẩn 83 dòng. Phiên 32 (09/11): QĐ 212–215 → EXP-065 v0.4 chạy một phần (lượng hoá đặc tính bề mặt: scratch gồm gouge · abrasion bằng số đo · deposit mức H-05 · welded LV ≠ Hydro · trừ nền theo sợi v2) · REF-018 v0.7 · YAML 79 dòng · backlog ALN-223…233. Phiên 31 (09/11): QĐ 209 RESET · QĐ 210 → EXP-062 DONE (RF xếp hạng kém, rule không chặn; MDE 0,28 / 0,18) · EXP-063 KHÔNG ĐẠT (train lại lần 4 thua p23) · QĐ 211 → EXP-064 DONE (vỡ mảnh Q4 62 %; trần gộp mảnh −32 %) · CONS-064 GPT + Copilot · Word EXP-062 / 063 / 064
+**Đang làm:** Phiên 34 (10/11): QĐ 222–231 chuẩn hoá tiêu chuẩn — đo pixel vết, EXP-067…075, thẻ lớp AutoLine, gom khối v3 đang đo lại (ALN-237). Phiên 33 (10/11): QĐ 216–221 → EXP-066 DONE CHƯA RÕ (pixel xếp hạng box RF 0,72 > RF 0,60) · ALN-223 DONE ngưỡng thấy rõ 0,30 (QĐ 217) · crush LineVue giữ (QĐ 218) · deposit ↔ mốc T2-S16 (QĐ 219) · welded = chảy, overheat = deposit, nhóm Andy v2 / v3 (QĐ 220) · bước bóng T1-15 (QĐ 221) · bộ kho_ve 51 ô + Andy1011 (đo deposit đang chạy, ALN-235) · tiêu chuẩn 83 dòng. Phiên 32 (09/11): QĐ 212–215 → EXP-065 v0.4 chạy một phần (lượng hoá đặc tính bề mặt: scratch gồm gouge · abrasion bằng số đo · deposit mức H-05 · welded LV ≠ Hydro · trừ nền theo sợi v2) · REF-018 v0.7 · YAML 79 dòng · backlog ALN-223…233. Phiên 31 (09/11): QĐ 209 RESET · QĐ 210 → EXP-062 DONE (RF xếp hạng kém, rule không chặn; MDE 0,28 / 0,18) · EXP-063 KHÔNG ĐẠT (train lại lần 4 thua p23) · QĐ 211 → EXP-064 DONE (vỡ mảnh Q4 62 %; trần gộp mảnh −32 %) · CONS-064 GPT + Copilot · Word EXP-062 / 063 / 064
 
 **Còn thiếu:** B0 CHƯA từng chấm trên gold E3 · khoá sha nghiệm thu mới (cấu hình hiện hành 3527… ≠ khoá ALN-030 cũ 5a82…) · README nghiệm thu · QĐ luật kết luận A / B / C / D · giờ người thật (Kinectrics) · tiêu chí bàn giao L1
 
@@ -801,6 +801,170 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261110-30"></a>
+### SC-20261110-30 — **Tổng kết phiên 34:** 61 tin · QĐ 222–231 · duyệt 9 README (067 · 068 · 069 · 070 · 071 · 072 · 073 · 074 · 075) · 0 tư vấn · 0 CA mới · 1257 test xanh (đỏ do `Andy1011/` chưa xoá) · **chưa commit**
+**Kế hoạch:** bước 2 + 8 · ALN-236…246 · [SES-34](../../sessions/2026-11/ALN-SES-20261110-34.md)
+Chuẩn hoá tiêu chuẩn AutoLine: đo pixel vết (box chỉ là chỗ tìm); scratch có đặc tính chung Hydro + LineVue; lớp hình dạng tách bằng hình học (spaced ↔ bent, bent ↔ broken); deposit chưa có đặc tính chung; Andy chấm tấm kiểm → sửa gom khối v2 → v3 (đang đo lại nền khi end). Chờ Andy: chấm 072 / 073, ca khối thô, luật A–D cho 076, xoá Andy1011, commit / push.
+Hình: [figs/SC-20261110-30_PHIEN34/](figs/SC-20261110-30_PHIEN34/) — bảng kết quả 10 thử nghiệm của phiên.
+
+![tổng kết](figs/SC-20261110-30_PHIEN34/tong_ket.png)
+
+<a id="sc-20261110-29"></a>
+### SC-20261110-29 — **QĐ 231: 2 ảnh LineVue "deposit" là MỐC** (4 box) · Andy duyệt lan viền (trễ) "TỐT HƠN NHIỀU" → đo lại 5 lớp bằng khối v3 (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-237 / 244 · [Nguồn](../../source/20261110_andy_aln_qd231_lv_deposit_la_moc.md)
+Andy chấm tấm deposit: Hydro 18 / 20 ổn (C1:003 chưa phủ hết, C1:012 sơn trắng 1/3); LineVue lệch nhiều (nới 0,25 sợi = 17 px ≈ 1/4 box nhỏ; khung bao cả khe / loá) và 2 ảnh là mốc. Sửa: khối cắt đúng box + lan viền liền kề (|t| ≥ 0,22 / ΔE ≥ 12 trong 0,5 sợi) — C1:003 phủ hết; sơn trắng vẫn chưa. Đo lại 5 lớp đang chạy.
+Hình: [figs/SC-20261110-29_QD231/](figs/SC-20261110-29_QD231/) — tím = vùng sau lan viền, đỏ = khung mới, vàng đứt = khung cũ.
+
+![lan viền](figs/SC-20261110-29_QD231/tre_deposit_hydro.png)
+
+<a id="sc-20261110-28"></a>
+### SC-20261110-28 — **Đo lại 5 lớp bằng khối vùng pixel** (Andy "ok làm lại hết"): khối nay phủ đúng mảng lỗi; định nghĩa gốc Hydro (CableInspect-AD Bảng S1) vào EXP-070 §1.2 (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-237 / 239 / 240 · thẻ lớp [the_lop/](../../references/ALN-REF-018/the_lop/) (bản khối cũ: `*_khoi_cu`) · [EXP-070 §1.2](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md)
+Vùng / box deposit Hydro 1,4 → 15,5 %, LineVue 1,7 → 11,2 %. Scratch giữ chuẩn chung (cạnh, nhám, + sáng nổi). Welded Hydro mạnh hơn (phá vân / cạnh 0,99). Crushed phá vân 0,88. Deposit vẫn chưa có đặc tính chung. 6 việc scratch lỗi do ghi cache song song. Định nghĩa Hydro: broken = có cắt (partial còn nối / complete / extracted) · bent = lệch < / > 1 sợi · crushed = phần dập < / > 1 sợi · spaced = thấy / không thấy lớp sợi dưới. 073 / 075 đang chạy lại trên số mới.
+Hình: [figs/SC-20261110-28_DO_LAI_KHOI_V2/](figs/SC-20261110-28_DO_LAI_KHOI_V2/) — deposit Hydro: khung đỏ (khối mới) trùng mảng deposit, kể cả vàng / cam.
+
+![deposit khối v2](figs/SC-20261110-28_DO_LAI_KHOI_V2/deposit_hydro_khoi_v2.png)
+
+<a id="sc-20261110-27"></a>
+### SC-20261110-27 — **bent ↔ broken vẫn CHƯA TÁCH** dù thêm đầu khe / sợi lòi / gãy khúc · chẩn đoán + sửa gom khối (EXP-068 §4b–4c), đo lại 5 lớp đang chạy (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-241 / 239 · [README EXP-070 §4b](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md) · [README EXP-068 §4b–4c](../../../../experiments/ALN-EXP-068_20261110_DO_PIXEL_V4_MANG_TO/README.md)
+bent 15 ↔ broken 31 vết: tốt nhất đáy khe tối 0,74; cả hai lớp đều có khe đứt / gãy so sợi lành → cần mask từng sợi. Gom khối cũ sai 4 kiểu (bỏ vết sáng · khung không cắt theo box · chỉ 1 cụm · deposit dọc mép bị coi là khe) → khối vùng pixel; khung đúng chỗ 4 / 5 ca thử; Andy "ok làm lại hết" → đo lại 5 lớp.
+Hình: [figs/SC-20261110-27_BENT_BROKEN/](figs/SC-20261110-27_BENT_BROKEN/) — 6 bent + 6 broken với điểm khe máy dò.
+
+![bent broken](figs/SC-20261110-27_BENT_BROKEN/bent_broken.png)
+**Cập nhật cùng phiên (Andy: "xem lại thuật toán, vẫn chưa ổn"):** đổi sang đo hình dạng KHE HỞ TỐI → bent ↔ broken **TÁCH** (góc lệch 0,95: bent dọc sợi 3°, broken xiên / ngang 14°; dài / rộng 0,90); 46 % box chưa thấy khe hở (broken sợi bung sáng), ngưỡng chọn trên cùng mẫu → lạc quan. [EXP-070 §4c](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md)
+
+![khe hở tối](figs/SC-20261110-27_BENT_BROKEN/khe_ho_toi.png)
+
+<a id="sc-20261110-26"></a>
+### SC-20261110-26 — **EXP-068 khe / mép + pixel v4: MỘT PHẦN** — LineVue vết giả do khe / mép giảm 70 % · Hydro thấy mảng deposit to + deposit màu (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-239 · QĐ 230 · [README EXP-068 §4–5](../../../../experiments/ALN-EXP-068_20261110_DO_PIXEL_V4_MANG_TO/README.md)
+Khe / mép (Andy coi là trọng tâm): bỏ vạch nằm trên đường khe → LineVue vết rõ ngoài box 20 → 6 / khung, sát mép 18 → 3. Mảng to: Hydro vết / box 0,9 → 7,9 %, bắt deposit cam / vàng, nhưng vết giả ngoài box +36 %, sơn trắng vẫn trượt; LineVue không đổi. Chờ Andy chấm tấm kiểm 50 ô (S4).
+Hình: [figs/SC-20261110-26_EXP068/](figs/SC-20261110-26_EXP068/) — xanh = box người, vàng đứt = khối v3, đỏ = khối v4: v4 phủ cả mảng đen to ở Hydro.
+
+![tấm kiểm 50](figs/SC-20261110-26_EXP068/tam_kiem_50.png)
+
+<a id="sc-20261110-25"></a>
+### SC-20261110-25 — **EXP-075 welded ↔ deposit khối thô: tách MỘT PHẦN, chỉ nhờ cỡ vết** · luật mới coh + rộng vết không còn gọi nhầm khối thô (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-245 · [README EXP-075 §4–5](../../../../experiments/ALN-EXP-075_20261110_WELDED_DEPOSIT_KHOI_THO/README.md)
+Hydro 17 welded / 37 deposit vết. Đặc trưng "kim loại chảy" mới (phản xạ, khe mất, liền khối) đều yếu (0,50–0,64); tách được là rộng vết (0,76). Luật đề xuất TẠM: coh ≤ 0,79 VÀ rộng > ~0,85 sợi → deposit nhầm 4 / 37 (thay 10 / 37), khối thô Andy1011 0 / 5 (thay 5 / 5), nhưng welded chỉ bắt 7 / 17; ngưỡng chọn trên chính mẫu → lạc quan. Đo lại sau EXP-068.
+Hình: [figs/SC-20261110-25_EXP075/](figs/SC-20261110-25_EXP075/) — luật 2 điều kiện: welded / deposit / khối thô theo coh × rộng vết.
+
+![luật 2 điều kiện](figs/SC-20261110-25_EXP075/luat_2_dieu_kien.png)
+
+<a id="sc-20261110-24"></a>
+### SC-20261110-24 — **EXP-071 spaced ↔ bent: TÁCH ĐƯỢC** (đáy khe tối 0,84 · tổng hợp 0,87) · 28 % vết chồng lấn → cờ "người xem" · EXP-070 sửa gộp (vết, lớp) (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-242 / 241 · [README EXP-071 §4–5](../../../../experiments/ALN-EXP-071_20261110_CAP_SPACED_BENT/README.md) · [README EXP-070](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md)
+Cặp chuyên gia Hydro hay nhầm nay tách bằng số: spaced có đáy khe tối hơn (lộ lõi), bent có khe không đều — đúng luật H-01. Trên khung chỉ một lớp vẫn cùng chiều (G4 0,92). 3 / 4 vết chuyên gia gán cả 2 lớp nằm trong nhóm chồng lấn → ca này để người xem. QC: EXP-070 gộp theo anomaly_id trộn lớp (37 / 193 vết Hydro nhiều lớp) → sửa khoá (vết, lớp), kết luận không đổi, bent hết AUC 1,00.
+Hình: [figs/SC-20261110-24_EXP071/](figs/SC-20261110-24_EXP071/) — AUC từng đặc trưng spaced ↔ bent; tấm kiểm ca chồng lấn.
+
+![AUC cặp](figs/SC-20261110-24_EXP071/auc_cap.png)
+
+<a id="sc-20261110-23"></a>
+### SC-20261110-23 — **EXP-069 xong 4 lớp** (crushed Hydro phá vân 0,85 · abrasion LineVue phá vân / cạnh / sáng nổi 0,81–0,86, V0) · **EXP-072 scratch dày đặc: KHÔNG** với nhãn tên GPT → cần Andy chấm 40 box (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-240 / 243 · [README EXP-069 §4–5](../../../../experiments/ALN-EXP-069_20261110_LOP_BE_MAT/README.md) · [README EXP-072 §4](../../../../experiments/ALN-EXP-072_20261110_VUNG_SCRATCH_DAY_DAC/README.md) · thẻ [crushed](../../references/ALN-REF-018/the_lop/crushed.md) · [abrasion](../../references/ALN-REF-018/the_lop/abrasion.md)
+Crushed: 29 % box không có vết tối rõ (biến dạng hình, xem EXP-070). Abrasion đo trên vết tối (lệch kế hoạch — cần nhánh vết sáng). Abrasion ↔ crushed khác bộ chỉ mô tả. EXP-072: mật độ / khoảng cách / hướng không tách "vùng" ↔ "rời" theo tên GPT (AUC 0,45–0,55) — đa số box GPT là vết đơn; Hydro vẽ box dài cả đoạn.
+Hình: [figs/SC-20261110-23_EXP069_CRUSHED_ABRASION/](figs/SC-20261110-23_EXP069_CRUSHED_ABRASION/) — tấm kiểm abrasion LineVue (xanh = box, đỏ = khối vết máy đo).
+
+![abrasion](figs/SC-20261110-23_EXP069_CRUSHED_ABRASION/abrasion_tam_kiem.png)
+
+<a id="sc-20261110-22"></a>
+### SC-20261110-22 — **EXP-069 (một phần): long scratch có 2 đặc tính CHUẨN CHUNG Hydro + LineVue** (cạnh 0,90 / 0,88 · nhám 0,81 / 0,76) · welded Hydro: tối + ít bóng (0,96–0,98) (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-240 · [README EXP-069 §4](../../../../experiments/ALN-EXP-069_20261110_LOP_BE_MAT/README.md) · [thẻ scratch](../../references/ALN-REF-018/the_lop/long_scratch.md) · [thẻ welded](../../references/ALN-REF-018/the_lop/welded_strand.md)
+Scratch: Hydro 24 vết · LineVue 332 box = 42 vết (gộp frame). Lần đầu chương trình có đặc tính dùng chung 2 bộ. Riêng LineVue: phá vân / tối / sáng nổi (0,71–0,79). Welded LineVue chỉ 2 vết → chưa kết luận chung. Lỗi Claude tự phát hiện + sửa: box LineVue scratch không được đo lượt đầu (tên nhóm khác) và chưa gộp frame. Crushed + abrasion đang chạy.
+Hình: [figs/SC-20261110-22_EXP069_SCRATCH_WELDED/](figs/SC-20261110-22_EXP069_SCRATCH_WELDED/) — phân bố đặc tính vết scratch Hydro (xanh) ↔ LineVue (nâu): rộng vết trùng nhau quanh 0,3 sợi.
+
+![scratch](figs/SC-20261110-22_EXP069_SCRATCH_WELDED/scratch_so_sanh.png)
+
+<a id="sc-20261110-21"></a>
+### SC-20261110-21 — **EXP-070 lớp hình dạng ĐẠT** (4 lớp có đặc trưng hình học; spaced ↔ bent TÁCH bằng độ đều khe + đáy khe tối) · **EXP-073 mốc ↔ deposit: ngưỡng T2-S16 CẦN SỬA** (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-241 / 244 · [README EXP-070 §4–5](../../../../experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md) · [README EXP-073 §4–5](../../../../experiments/ALN-EXP-073_20261110_MOC_DEN_DEPOSIT/README.md)
+EXP-070 (Hydro, 461 việc, 0 lỗi): spaced = khe rộng (0,96) · bent = khe không đều + lệch góc (0,90–1,00, chỉ 12 vết) · broken = khe không đều + lệch góc + đứt (0,81–0,94) · crushed yếu (0,72–0,79). 5 / 6 cặp tách; **spaced ↔ bent** tách bằng G5 (0,86) + G4 (0,83) = luật H-01 nay đo bằng số; bent ↔ broken chưa tách. EXP-073 (agent chạy, Claude chính QC): cỡ vẫn tách deposit ↔ vết tối khác (0,91–0,98, cả 2 bộ) nhưng ngưỡng 0,014 sợi² cho lọt 34–50 % âm → cần ngưỡng riêng bộ; màu không tách; âm chưa thuần mốc (chờ Andy chấm).
+Hình: [figs/SC-20261110-21_EXP070_073/](figs/SC-20261110-21_EXP070_073/) — trái: AUC lớp ↔ sợi lành (đỏ đậm = tách tốt); phải: deposit ↔ vết tối khác theo cỡ.
+
+![EXP-070 AUC](figs/SC-20261110-21_EXP070_073/exp070_auc.png)
+![EXP-073](figs/SC-20261110-21_EXP070_073/exp073_deposit_vs_moc.png)
+
+<a id="sc-20261110-20"></a>
+### SC-20261110-20 — **EXP-067 deposit DONE — CHƯA ĐẠT chuẩn chung** · mức theo cỡ VẾT tách tốt (0,82) · **QĐ 230**: khe / mép + scratch dày đặc ưu tiên, cả Hydro; hoãn discoloration · bóng · corrosion (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-237 / 239 / 243 · [README EXP-067 §4–5](../../../../experiments/ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) · [thẻ lớp deposit](../../references/ALN-REF-018/the_lop/deposit.md) · [Nguồn QĐ 230](../../source/20261110_andy_aln_qd230_khe_mep_scratch_day_dac_uu_tien.md)
+Hydro 39 vết · LineVue 22 vết (sau gộp frame). Mức deposit Hydro theo cỡ VẾT pixel tách important ↔ light AUC 0,82 (cỡ box chỉ 0,55–0,60) → đo vết đúng hướng. Riêng Hydro: deposit phá vân / tối hơn / ít bóng (0,80–0,84); LineVue cùng chiều nhưng ít mẫu → 0 đặc tính chuẩn chung. Giới hạn: vết chỉ ~1,5 % box (mảng to bị nuốt → EXP-068 v4) · deposit vàng / cam / trắng bị bỏ (chỉ đo vết tối → 068 thêm nhánh vết màu) · Hydro 67 vết tối rõ ngoài box / khung. 2 khung LineVue lỗi (sửa code lúc đang chạy).
+Hình: [figs/SC-20261110-20_EXP067_DEPOSIT/](figs/SC-20261110-20_EXP067_DEPOSIT/) — xanh = box chuyên gia, đỏ = khối vết máy đo: khối chỉ phủ một phần mảng đen; deposit vàng / cam không được bắt.
+
+![tấm kiểm Hydro](figs/SC-20261110-20_EXP067_DEPOSIT/tam_kiem_Hydro.png)
+
+<a id="sc-20261110-19"></a>
+### SC-20261110-19 — **QĐ 229: duyệt EXP-069 · 071 · 073 · 075** · EXP-074 bóng râm HOÃN (Andy: bóng râm + discoloration để sau) (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-240 / 242 / 244 / 245 / 236 · [Nguồn](../../source/20261110_andy_aln_qd229_duyet_exp069_071_073_075.md)
+Ưu tiên lớp lỗi: 067 deposit (đang chạy) → 070 hình dạng (agent viết code) → 069 bề mặt / 073 mốc ↔ deposit / 075 welded ↔ deposit thô (sau 067) → 071 spaced ↔ bent (sau 070). EDA 069: LineVue 382 box nằm trong chỉ 55 ảnh, mask đủ → không cần GPU, nhanh hơn ước. Agent EXP-074 dừng trước khi ghi code.
+Hình: [figs/SC-20261110-17_QD227_EDA/](figs/SC-20261110-17_QD227_EDA/) — EDA ảnh → vết (quy tắc áp cho 069…075).
+
+![EDA lọc trùng](figs/SC-20261110-17_QD227_EDA/eda_trung.png)
+
+<a id="sc-20261110-18"></a>
+### SC-20261110-18 — **QĐ 228: duyệt EXP-070 (lớp hình dạng) + EXP-074 (bóng râm v2)** → đợt A song song: 2 agent viết code, EXP-067 chạy tiếp (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-241 / 236 · [Nguồn](../../source/20261110_andy_aln_qd228_duyet_exp070_074.md)
+Andy "duyệt" sau câu hỏi "070 + 074 trước hay cả 9" → chỉ 070 + 074 (luật duyệt ngắn); 7 README còn lại DRAFT. Agent viết code + chạy thử vài khung; Claude chính QC rồi mới chạy đủ (070 ~470 khung · 074 763 ảnh, 4 luồng mỗi việc cạnh EXP-067 8 luồng).
+Hình: [figs/SC-20261110-15_QD225_CHUONG_TRINH/](figs/SC-20261110-15_QD225_CHUONG_TRINH/) — danh mục; 070 và 074 là 2 mục chạy song song không phụ thuộc EXP-067.
+
+![chương trình](figs/SC-20261110-15_QD225_CHUONG_TRINH/chuong_trinh.png)
+
+<a id="sc-20261110-17"></a>
+### SC-20261110-17 — **QĐ 227: quy tắc chạy thử nghiệm** — dùng lại số đo cũ · lọc trùng box / frame bằng EDA trước khi đo · nhiều agent (phiên 34)
+**Kế hoạch:** bước 2 + 8 · chương trình EXP-067…076 · [Nguồn](../../source/20261110_andy_aln_qd227_quy_tac_chay_thu_nghiem.md)
+Bối cảnh: EXP-067 chạy lại từ đầu, bỏ qua 45 / 56 ảnh LineVue đã đo ở Andy1011 và mất 20 khung khi khởi động lại (không lưu từng khung) — sơ suất Claude. Quy tắc mới: kiểm kho số đo trước, lưu từng khung, bảng EDA ảnh → vết trước khi đo, thống kê theo vết.
+Hình: [figs/SC-20261110-17_QD227_EDA/](figs/SC-20261110-17_QD227_EDA/) — số ảnh / box so số vết thật sau gộp trùng: LineVue deposit 56 box chỉ ≈ 33 vết; Hydro 610 box = 39 vết.
+
+![EDA lọc trùng](figs/SC-20261110-17_QD227_EDA/eda_trung.png)
+
+<a id="sc-20261110-16"></a>
+### SC-20261110-16 — **QĐ 226: duyệt EXP-067 v0.2** (khung chương trình + danh mục) · 9 README con EXP-068…076 viết song song bằng 3 agent, Claude chính QC (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-236 / 239…246 · [Nguồn](../../source/20261110_andy_aln_qd226_duyet_exp067_v02.md)
+Andy cho chạy song song bằng agent nhưng phải kiểm chất lượng. QC phát hiện + sửa 3 lỗi trước khi trình: EXP-072 nhãn "vùng" lấy từ chính số vết (vòng lặp) → đổi sang tên GPT số nhiều / số ít · EXP-073 ghi "không đo lại" nhưng EXP-067 không lưu đặc trưng vết ngoài box · EXP-074 _14 vừa để dành vừa dùng chọn tham số. README con vẫn chờ Andy duyệt từng bản. EXP-067 chạy lại 8 tiến trình (bản 1 tiến trình ước ~4 giờ).
+Hình: [figs/SC-20261110-15_QD225_CHUONG_TRINH/](figs/SC-20261110-15_QD225_CHUONG_TRINH/) — danh mục 10 thử nghiệm (cùng hình SC-15).
+
+![chương trình](figs/SC-20261110-15_QD225_CHUONG_TRINH/chuong_trinh.png)
+
+<a id="sc-20261110-15"></a>
+### SC-20261110-15 — **QĐ 225: khung chuẩn hoá lại định nghĩa + tiêu chuẩn kỹ thuật AutoLine** (7 điểm Andy) → chương trình EXP-067…076 (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-236…246 · [README EXP-067 v0.2 §0](../../../../experiments/ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) · [Nguồn](../../source/20261110_andy_aln_qd225_khung_chuan_hoa_tieu_chuan.md)
+Ngành cáp điện, Hydro + LineVue đại diện; bám đề bài zero-shot + pipeline đang chạy; mục tiêu recall / precision / F1. Chuẩn từ khảo sát pixel mọi vết 2 bộ: mỗi lớp một thẻ (định nghĩa · kích thước · màu · nhận dạng · ngưỡng · mức) + bảng cặp dễ nhầm (spaced ↔ bent, scratch dày đặc, mốc đen, bóng râm, welded ↔ deposit thô, abrasion ↔ crushed ↔ loá, khe ↔ vết). Andy: chạy song song (agent / GPU) có kiểm chất lượng; Andy duyệt từng README cuối; xong EXP là báo cáo ngay.
+Hình: [figs/SC-20261110-15_QD225_CHUONG_TRINH/](figs/SC-20261110-15_QD225_CHUONG_TRINH/) — danh mục 10 thử nghiệm và trạng thái.
+
+![chương trình](figs/SC-20261110-15_QD225_CHUONG_TRINH/chuong_trinh.png)
+
+<a id="sc-20261110-14"></a>
+### SC-20261110-14 — **QĐ 224: duyệt ALN-EXP-067 v0.1** — đo VẾT pixel trong box chuyên gia Hydro, so LineVue cùng thước; deposit đang chạy (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-237 · [README EXP-067](../../../../experiments/ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) · [Nguồn](../../source/20261110_andy_aln_qd224_duyet_exp067.md)
+Andy "ok duyệt". Một quy trình cho mọi lớp, deposit trước: Hydro 39 vết × ≤ 3 khung = 117 khung · LineVue 56 box (bỏ Q4). Chỉ mô tả + AUC, không chốt ngưỡng tới khi chia gold. Cáp Hydro nằm ngang trên nền xanh → mask bằng màu + xoay dọc để đo như LineVue.
+Hình: [figs/SC-20261110-14_QD224_EXP067/](figs/SC-20261110-14_QD224_EXP067/) — mask dải cáp Hydro (sáng = cáp, tối = nền xanh bị loại): mask khớp mép cáp.
+
+![mask cáp Hydro](figs/SC-20261110-14_QD224_EXP067/mask_cap_hydro.jpg)
+
+<a id="sc-20261110-13"></a>
+### SC-20261110-13 — **QĐ 223: deposit Hydro — máy lọc từ nhãn chuyên gia, đo VẾT pixel trong box** · kiểm bóng T1-15 trên 763 ảnh: bắt 94,9 %, chưa khoá (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-236 / 237 · [Nguồn QĐ 223](../../source/20261110_andy_aln_qd223_hydro_may_loc_tu_nhan_chuyen_gia.md) · EXP-065 [báo cáo v0.4 §7.5](../../../../experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/BAO_CAO_THU_NGHIEM.md)
+QĐ 223: Andy tin nhãn chuyên gia Hydro, không gom lại; máy dò vết trong box, thống kê theo vết (anomaly_id), bảng kê từng ảnh (box mọi lớp, mức, gold?). Kiểm bóng: bắt 369 / 389 ảnh Shadow (old_video_2 chỉ 69 %); 42 / 374 ảnh khác bị gắn bóng — đa số bóng thật, nhưng có ô bóng trùm chính mảng deposit đen → nguy hiểm → sửa (vùng che vân ≠ bóng, mốc nắng theo video) trước khi khoá.
+Hình: [figs/SC-20261110-13_QD223_BONG/](figs/SC-20261110-13_QD223_BONG/) — nham.png: viền vàng = vùng máy gọi bóng trên ảnh Deposit (có ô trùm mảng deposit); sot.png: ảnh bóng máy bỏ sót (cả đoạn cáp trong bóng, bóng nhạt).
+
+![gắn bóng](figs/SC-20261110-13_QD223_BONG/nham.png)
+
+<a id="sc-20261110-12"></a>
+### SC-20261110-12 — **QĐ 222: chuẩn kỹ thuật = máy đo pixel VẾT; box người vẽ chỉ cho vị trí + lớp + mức** · Andy gom deposit Hydro vào folder (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-237 / 238 · CT-029 · [Nguồn](../../source/20261110_andy_aln_qd222_chuan_do_pixel_vet_box_chi_vi_tri.md)
+Andy: box Hydro do mắt người vẽ, không ổn định, gom to nhỏ không theo kích thước → không cùng hệ quy chiếu với máy. Chuẩn chung = đo pixel vết cho cả Hydro và LineVue; cỡ box trong bảng chỉ là tham khảo cách vẽ. Quy trình: Andy gom folder → máy gộp frame trùng → chuẩn hoá → tìm vết → tấm kiểm mẫu ~50 ô / lớp. Việc: Claude dựng bước máy, thử trên Andy1011 deposit (ALN-238); Andy gom deposit Hydro (ALN-237).
+Hình: [figs/SC-20261110-11_DEPOSIT_ANDY1011/](figs/SC-20261110-11_DEPOSIT_ANDY1011/) — lý do: không có vị trí thì máy chọn nhầm khe / mép (cùng hình SC-20261110-11).
+
+![không vị trí → chọn nhầm](figs/SC-20261110-11_DEPOSIT_ANDY1011/tam_kiem.png)
+
+<a id="sc-20261110-11"></a>
+### SC-20261110-11 — **ALN-235 deposit Andy1011 (353 ảnh) KHÔNG ĐẠT:** ảnh không có vị trí → không chốt được đặc tính deposit; T2-S16 trên cả ảnh báo 100 % kể cả sau chuẩn hoá bóng (phiên 34)
+**Kế hoạch:** bước 2 + 8 · ALN-235 · EXP-065 [báo cáo v0.4 §7.3](../../../../experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/BAO_CAO_THU_NGHIEM.md) · CT-029
+Đo pixel v3 + chuẩn hoá bóng T1-15 (42 ảnh có bóng) → giả định deposit = vết tối rõ lớn nhất. Mỗi ảnh có ~53 vết tối rõ (khe, mép, bụi) nên luật T2-S16 luôn đúng; vết lớn nhất trúng deposit khoảng 15 / 40 (Claude nhìn, chờ Andy); 354 ảnh chỉ ≈ 113 vết thật (frame liền nhau). Deposit khối thô có coh thấp → T2-S17 gọi nhầm welded. Không ghi trung vị làm đặc tính; ghi giới hạn vào T2-S16 / S17. Hướng mới (CT-029, chờ Andy): gộp frame trùng → gom khối + loại khe → tấm kiểm mẫu ~50 ô.
+Hình: [figs/SC-20261110-11_DEPOSIT_ANDY1011/](figs/SC-20261110-11_DEPOSIT_ANDY1011/) — 40 ảnh Deposit, khung đỏ = vết máy chọn; nhiều khung nằm trên khe sợi / mép, không trên mảng deposit.
+
+![tấm kiểm deposit Andy1011](figs/SC-20261110-11_DEPOSIT_ANDY1011/tam_kiem.png)
 
 <a id="sc-20261110-10"></a>
 ### SC-20261110-10 — **Tổng kết phiên 33:** ~75 tin · QĐ 216–221 · EXP-066 DONE CHƯA RÕ · ALN-223 DONE · tiêu chuẩn 79 → 83 dòng · báo cáo EXP-065 v0.3 + Word · CA-042 · 0 USD · **chưa commit** (Andy1011 làm check_docs đỏ tới khi xoá)
