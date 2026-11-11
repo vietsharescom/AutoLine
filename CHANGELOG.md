@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-12 — phiên 38
+- ALN-RPT-042 v0.3 — ý chính meeting (EN): key points 1–3 · 4/11 ↔ hôm nay 2 biểu đồ · định nghĩa vẽ tay 1,83 · kết luận · đề xuất + Word.
+- Mới: docs/records/reports/ALN-RPT-042_20261112_MEETING_Y_CHINH/ (README · make_figs.py · make_fig_dense.py · figs/ · Word) · sổ cái SC-20261112-14.
+
 ## 2026-11-12 — phiên 37
 - QĐ 240–251 · EXP-082…093 (luật gộp · gỡ chặn hậu xử lý B3 · Claude nhìn / duyệt box LineVue + Hydro) · Hạng 1 = B3 chỉ RF tốt nhất · RPT-038 v1.2 §9 · RPT-039 v1.2 · RPT-040 v1.0 (EN) · RPT-041 v1.1 (EN) + Word.
 - Mới: experiments/ALN-EXP-082…093 · docs/records/reports/ALN-RPT-039…041 · nguồn QĐ 240–251 · sổ cái SC-20261112-01…13.

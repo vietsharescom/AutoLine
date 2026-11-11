@@ -802,6 +802,20 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
 
+<a id="sc-20261112-14"></a>
+### SC-20261112-14 — **Phiên 38: báo cáo ý chính meeting [ALN-RPT-042](../../reports/ALN-RPT-042_20261112_MEETING_Y_CHINH/README.md) v0.3 (EN + Word)** — 7 tin · 0 QĐ · 0 CA · 0 tư vấn · 1258 test xanh (2 đỏ do `Andy1011/`) · chưa commit
+**Kế hoạch:** bước 8 · ô 5 · [ALN-SES-20261112-38](../../sessions/2026-11/ALN-SES-20261112-38.md) · nguồn số: [RPT-041](../../reports/ALN-RPT-041_20261112_SO_SANH_TOT_NHAT/README.md) · [RPT-019](../../reports/ALN-RPT-019_20261104_MEETING_JAMES/README.md)
+- Ý 1: tốt nhất 4/11 → hôm nay (Q4): box xấu 133 → 56 (−58 %) · xoá / ảnh 3,86 → 1,44 · thao tác 4,87 → 2,59 · P 0,16 → 0,27. Có được nhờ luật sau model, không nhờ model mới.
+- Ý 2: P còn 0,27 vì vết lạ / chấm đen chưa định nghĩa, vùng xước dày đặc, mép cáp / khe, và đáp án vẽ thiếu ~22 %. Kế hoạch: luật box vùng dày đặc (ALN-243).
+- Ý 3: Hydro ↔ LineVue khác bề mặt, chấm đen (nâu / đen), số vết tối / khung (67 / 20) và mật độ xước (0,14 / 1,6–2,0 / sợi²) → ngưỡng phải đặt riêng từng bộ.
+- Vẽ tay 1,83 = 55 vết / 30 ảnh. Nháp lợi hơn vẽ tay khi vẽ 1 box tốn hơn khoảng 1,7 lần xoá 1 box (chưa đo).
+Hình: [figs/SC-20261112-14_RPT042/](figs/SC-20261112-14_RPT042/).
+
+![chỉ số](figs/SC-20261112-14_RPT042/f1_chi_so.png)
+*Cách đọc: cam = tốt nhất 4/11, xanh = tốt nhất hôm nay; cùng 30 ảnh Q4, cùng cách chấm; cột cao hơn = tốt hơn.*
+
+![công người](figs/SC-20261112-14_RPT042/f2_cong.png)
+*Cách đọc: thanh trái = số thao tác người / ảnh (cam sửa · đỏ xoá · xanh vẽ); thanh dưới = vẽ tay từ đầu 1,83.*
 <a id="sc-20261112-13"></a>
 ### SC-20261112-13 — **Tổng kết phiên 37:** 43 tin · QĐ 240–251 · 12 thí nghiệm EXP-082…093 · 0 tư vấn · 0 CA · 1258 test xanh (2 đỏ do `Andy1011/`) · **chưa commit** — Hạng 1 (B3 chỉ RF) tốt nhất: Q4 P 0,16 → 0,27 · F1 0,23 → 0,32 · thao tác 4,19 → 2,59 / ảnh
 **Kế hoạch:** bước 8 · ô 5 · [ALN-SES-20261112-37](../../sessions/2026-11/ALN-SES-20261112-37.md) · [ALN-RPT-041](../../reports/ALN-RPT-041_20261112_SO_SANH_TOT_NHAT/README.md) · [ALN-RPT-039](../../reports/ALN-RPT-039_20261112_HANG1_B3_CHI_RF/README.md)

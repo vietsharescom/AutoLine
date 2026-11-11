@@ -52,6 +52,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261110-35 — Phiên 35 (10–11/11/2026, giờ Andy UTC−5) |  |  |  | 2026-11-11 | [ALN-SES-20261110-35.md](sessions/2026-11/ALN-SES-20261110-35.md) |
 | SES | ALN-SES-20261111-36 — Phiên 36 (11/11/2026, giờ Andy UTC−5) |  |  |  | 2026-11-11 | [ALN-SES-20261111-36.md](sessions/2026-11/ALN-SES-20261111-36.md) |
 | SES | ALN-SES-20261112-37 — Phiên 37 (12/11/2026, giờ Andy UTC−5) |  |  |  | 2026-11-12 | [ALN-SES-20261112-37.md](sessions/2026-11/ALN-SES-20261112-37.md) |
+| SES | ALN-SES-20261112-38 — Phiên 38 (12/11/2026, giờ Andy UTC−5; máy ghi 11/11) |  |  |  | 2026-11-12 | [ALN-SES-20261112-38.md](sessions/2026-11/ALN-SES-20261112-38.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |
@@ -274,3 +275,4 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | RPT | ALN-RPT-039 — Hạng 1 "B3 chỉ RF": chỉ số Accuracy · Precision · Recall · F1, vị trí trong lưu đồ James và luật áp dụng | v1.2 | DRAFT |  | 2026-11-12 | [ALN-RPT-039_20261112_HANG1_B3_CHI_RF/](reports/ALN-RPT-039_20261112_HANG1_B3_CHI_RF) |
 | RPT | ALN-RPT-040 — Meeting update: draft quality since 4 Nov — what improved, why, and next steps | v1.0 | DRAFT |  | 2026-11-12 | [ALN-RPT-040_20261112_MEETING_UPDATE/](reports/ALN-RPT-040_20261112_MEETING_UPDATE) |
 | RPT | ALN-RPT-041 — Best result: last meeting (4 Nov) vs today | v1.1 | DRAFT |  | 2026-11-12 | [ALN-RPT-041_20261112_SO_SANH_TOT_NHAT/](reports/ALN-RPT-041_20261112_SO_SANH_TOT_NHAT) |
+| RPT | ALN-RPT-042 — Meeting key points: from the 4 Nov meeting to today | v0.3 | DRAFT |  | 2026-11-12 | [ALN-RPT-042_20261112_MEETING_Y_CHINH/](reports/ALN-RPT-042_20261112_MEETING_Y_CHINH) |
