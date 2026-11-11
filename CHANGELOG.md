@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-11 — phiên 36
+- QĐ 238 (dừng luật pixel lọc box → README nghiệm thu B0) · QĐ 239 (áp bảng đặc tính vào B0) · CA-044 · EXP-079 v0.3 (T2-L1 trên L01 / E2) · EXP-080 v0.1 DRAFT nghiệm thu E3 · EXP-081 áp bảng đặc tính (gợi ý lớp · cờ · gom vùng) · ALN-RPT-038 tổng kết Việt + Anh · backlog ALN-252…256.
+- Mới: `experiments/ALN-EXP-079…/kiem_box_v3.py` · `experiments/ALN-EXP-081…/ap_tieu_chuan.py` · nguồn QĐ 238 / 239 · sổ cái SC-20261111-06…10.
+
 ## 2026-11-11 — phiên 35
 - QĐ 232–237 · CA-043 · EXP-070 v0.2 (bent v4) · EXP-073 v0.4 · EXP-075 v0.3 · EXP-077 bề mặt chuẩn Hydro · EXP-078 bảng lỗi B0 + báo cáo Word · EXP-079 v1 / v2 (T2-L1) · RPT-037 v0.8 + Word · bảng tiêu chuẩn 3 cột + T2-L1 (84 dòng) · backlog ALN-247…251
 

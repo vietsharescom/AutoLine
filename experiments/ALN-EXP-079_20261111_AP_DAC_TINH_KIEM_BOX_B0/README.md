@@ -1,5 +1,5 @@
 # ALN-EXP-079 — Áp bảng đặc tính kỹ thuật lên đầu ra B0: bộ kiểm box có làm pipeline tốt hơn không
-ID: ALN-EXP-079 | Version: v0.2 | Status: APPROVED — QĐ 237 (Andy "ưu tiên cho chạy thử mà chưa cần kế hoạch thử nghiệm viết sau") · ĐÃ CHẠY lượt thử 11/11 | Date: 2026-11-11
+ID: ALN-EXP-079 | Version: v0.3 | Status: APPROVED — QĐ 237 (Andy "ưu tiên cho chạy thử mà chưa cần kế hoạch thử nghiệm viết sau") · ĐÃ CHẠY lượt thử 11/11 | Date: 2026-11-11
 Truy vết: SRS-CS-004 · SRS-S1-004 · QĐ 109 (ngoại lệ QĐ 237) / 131 / 161 / 164 / 192 / 201 / 235 · [EXP-078](../ALN-EXP-078_20261110_BANG_LOI_MODEL_THEO_LOP/BAO_CAO_THU_NGHIEM.md) · [RPT-037 §0 P1](../../docs/records/reports/ALN-RPT-037_20261110_KE_HOACH_DAC_TINH_THEO_LOI_MODEL/README.md) · tiêu chuẩn T2-S0 / T2-S15 / T2-G4 | Bước pipeline: 8 (ô 5 Good enough?)
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-079/` · Code: [kiem_box.py](kiem_box.py)
 Loại: thử hậu xử lý offline trên đầu ra B0 đã lưu | Train? KHÔNG · GPT? KHÔNG · E3? KHÔNG · 0 USD · không đổi `stage1_nhap.yaml`
@@ -62,6 +62,29 @@ Box bị cờ (trên ~130 box / tập): pilot K1 27 · K2 37 · K3 42 · **K4 60
 | + T2-L1 + K6 | 0,36 · 0,40 · 0,63 (−0,11) · 4,11 | 0,21 · 0,27 · 0,70 (−0,07) · 3,34 (−0,84) |
 **Kết luận v2:** **T2-L1 có tác dụng.** Q4 (chưa dùng chọn ngưỡng): thao tác −0,30 / ảnh (−7 %), F1 +0,01, R tâm −0,006 → **mức A trên Q4**. Pilot (chính tập chọn ngưỡng): −0,43 thao tác, R tâm −0,033 (sát ngưỡng 0,03) → **B**. K6 gộp vùng giảm thao tác nhiều nhất nhưng mất vết (R tâm −0,07) → cần điều kiện chặn gộp (P2). **Bài học viết bảng:** đặc trưng tách box đúng / sai **không phải** cỡ / hình / mép (AUC ~0,5), mà là **độ tương phản trong box**. Bảng cần viết theo đặc trưng đo trên box máy (cột lọc), không theo vết ↔ nền.
 
+### 4c. Lượt v3 (11/11 phiên 36, Andy "làm NGAY — QĐ 237 áp tiếp") — T2-L1 trên 2 bộ CHƯA dùng chọn ngưỡng — [kiem_box_v3.py](kiem_box_v3.py) · [ket_qua_v3.json](ket_qua_v3.json)
+**Gỡ lỗi nào trên B0:** box máy báo nhầm, đo trên box cuối B0 của chính L01 / E2. **Ngưỡng:** đọc YAML [T2-L1](../../configs/tieu_chuan_ky_thuat.yaml) `loc_box.tp95` < 0,3306, không chọn lại. Box GPT + RF cùng chỉ được miễn. Cấu hình `stage1_nhap.yaml` hiện hành.
+- **L01:** [lô Stage 1](../../runs/STAGE1/lo_L01) gồm 10 ảnh / 60 vết, GPT v2.3 + RF `p23_hydro1_s0` có sẵn, nhãn [stage1_L01_khoa_20261105_qd138.json](../../runs/ALN-176/cvat/stage1_L01_khoa_20261105_qd138.json). ⚠️ Nhãn do người sửa từ nháp máy nên **nghiêng theo máy**.
+- **E2:** 10 ảnh / 27 vết (+ 21 vùng bất định), nhãn [e2_khoa_20261105_qd138.json](../../runs/ALN-176/cvat/e2_khoa_20261105_qd138.json). RF `p23_hydro1_s0` chạy mới trên GPU máy (978 box thô, 0 USD), **không GPT** nên B0 chỉ có phần RF.
+
+![v3](figs/v3_so_sanh.png)
+| Bộ | Biến thể | P | R | **F1** @0,3 | R tâm (Δ) | box / ảnh | thao tác / ảnh (Δ) | vết mất | Luật |
+|---|---|---|---|---|---|---|---|---|---|
+| L01 | B0 | 0,81 | 0,85 | **0,83** | 0,85 | 6,3 | 2,10 | — | |
+| L01 | + T2-L1 | 0,79 | 0,77 | **0,78** | 0,77 (−0,083) | 5,8 | 2,60 (+0,50) | 6 | **C** |
+| E2 | B0 (chỉ RF) | 0,35 | 0,37 | **0,36** | 0,52 | 3,7 | 3,20 | — | |
+| E2 | + T2-L1 | 0,35 | 0,37 | **0,36** | 0,52 (0) | 3,7 | 3,20 (0) | 0 | **D** (không cờ box nào) |
+
+![ảnh](figs/v3_anh.png)
+**Vì sao:**
+- L01 cờ 5 / 63 box, và **cả 5 đều là box đúng**: 4 box GPT nằm trên vết mờ, 1 box RF. Không cờ trúng box sai nào.
+- Box sai của B0 trên L01 / E2 có tương phản p95 trung vị **0,85**, cao như box đúng. Như vậy báo nhầm ở hai bộ này là vết **rõ** (chấm / khe / loá), không phải box GPT trên nền trơn như pilot / Q4.
+- E2 không có GPT, box RF thấp nhất có p95 = 0,40 > 0,33 nên T2-L1 không cờ box nào. Trên E2, T2-L1 **chưa được kiểm thật**.
+
+**Kết luận v3:** T2-L1 **không tổng quát**: Q4 = A, pilot = B, **L01 = C**, E2 = không kiểm được. **Không đưa vào `stage1_nhap.yaml`**; T2-L1 giữ trạng thái TẠM. Đặc trưng tương phản chỉ bắt được box GPT trên nền trơn. Muốn gỡ báo nhầm ở box rõ thì phải dùng đặc trưng khác (hình dạng chấm / khe, bụi / mốc — EXP-045: 43 % box rác là bụi / mốc).
+
+> ⚠️ **SỬA KẾT LUẬN (11/11, CA-044):** kết luận v1 "bảng gây hại" là **SAI**. v1 dùng 3 luật Claude tự đặt (K1–K3) và đem box bị cờ đi **xoá**, trong khi bảng ghi "TẠM — chỉ cờ". Cái gây hại là luật + cách áp của Claude, **không phải bảng tiêu chuẩn**. Cách áp đúng (gợi ý lớp / cờ / gom, không xoá, đọc YAML theo mã dòng): EXP-081 (QĐ 239) + RPT-037 §0.6.
+
 ## 5. Kết luận — **C (gây hại) với mọi kiểm theo ngưỡng hiện tại** (K1–K3 là luật Claude, không phải bảng — §2b); K6 gộp vùng là tín hiệu tốt nhất nhưng vẫn mất vết
 1. **Bảng đặc tính hiện tại CHƯA dùng được để lọc box:** mỗi kiểm cắt **20–46 % box** nhưng **precision gần như không đổi** (pilot 0,33 → 0,29–0,36) → kiểm **không phân biệt box đúng / sai**, cắt cả vết thật → R tâm giảm 0,08–0,28 (vượt 0,03).
 2. **Vì sao:** ngưỡng trong bảng được đo theo **"vết khác nền thế nào"** trong box chuyên gia, **không** theo **"box máy đúng khác box máy sai thế nào"**. Long scratch LineVue thật cũng **mảnh (vạch), nhỏ, mờ, gần mép** → bị K2 / K3 / K4 / K1 cắt nhầm.
@@ -79,5 +102,6 @@ Giới hạn: tiêu chí viết sau khi chạy (QĐ 237) · pilot dùng chọn n
 ## 6. Lịch sử
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 | 2026-11-11 | Lượt v3 (phiên 36, QĐ 237 áp tiếp): T2-L1 đọc YAML trên L01 (C: cờ 5 box đều đúng, mất 6 vết) + E2 chỉ RF (không cờ box nào) → không tổng quát, không đưa vào vận hành |
 | v0.2 | 2026-11-11 | Lượt v2: ngưỡng đo trên box đúng ↔ sai (pilot), ghi YAML T2-L1, đọc từ YAML; T2-L1 tương phản p95 → Q4 mức A, pilot B |
 | v0.1 | 2026-11-11 | QĐ 237 — chạy thử trước, README + kết quả viết ngay sau |

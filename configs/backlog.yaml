@@ -524,7 +524,8 @@ items:
   ma_cu: cổng E2-7, QĐ 22 B3, CT-019
   kiem:
   - fid:FID-002
-  ten: 'Nghiệm thu vận hành LineVue `_09` một lần (ALN-FID-002 v0.3; CONS-028 F19–F23: premarks N-1 → B0–B4 độc lập N-2a → duyệt cấu hình chọn N-2b)'
+  - exp:EXP-080
+  ten: 'QĐ 238: README nghiệm thu B0 trên gold E3 = ALN-EXP-080 v0.1 DRAFT (chờ Andy duyệt) · Nghiệm thu vận hành LineVue `_09` một lần (ALN-FID-002 v0.3; CONS-028 F19–F23: premarks N-1 → B0–B4 độc lập N-2a → duyệt cấu hình chọn N-2b)'
   uu_tien: 3
   blocked_by:
   - ALN-121
@@ -2007,6 +2008,61 @@ items:
   - exp:EXP-075
   tai_lieu: 'experiments/ALN-EXP-075_20261110_WELDED_DEPOSIT_KHOI_THO/README.md'
   ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-252
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-082 luật gộp mới (RPT-038 §6 #1): U2 hiện tại · chỉ RF · cả hai + chỉ RF (bỏ chỉ GPT) · xếp hạng cả hai → RF → GPT cắt theo số box / ảnh; kèm kiểm rủi ro gop_u2 mất box RF khi ảnh không có GPT'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Andy duyệt README hoặc "làm ngay" · Claude CPU, 0 USD'
+  dod: 'README → chạy pilot OOF + Q4 → TP / FP / FN · P / R / F1 @0,3 · thao tác / ảnh · vết mất + hình + sổ cái'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
+  ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
+- key: ALN-253
+  loai: Task
+  cha: ALN-053
+  ten: 'Gộp vết dài theo cách người vẽ (RPT-038 §6 #2): khe 0 / 0,25 / 0,5 sợi — T2-13 người tách 51 % cặp khe ≤ 0,5'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: 'Andy duyệt README · Claude CPU, 0 USD'
+  dod: 'pilot + Q4 → P / R / F1 @0,3 / 0,5 + hình'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
+  ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
+- key: ALN-254
+  loai: Task
+  cha: ALN-053
+  ten: '2 cờ T2-S15 (không thấy vết) + T2-S16 (mốc / bụi) → xếp cuối trong stage1_lo.py, không xoá (RPT-038 §6 #3, EXP-081 P 0,97 pilot)'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: 'Andy "ok" đưa vào vận hành · Claude'
+  dod: 'kiểm Q4: P cờ ≥ 0,9 và mất vết = 0 → sửa stage1_lo.py + test'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
+  ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
+- key: ALN-255
+  loai: Task
+  cha: ALN-053
+  ten: 'Gợi ý lớp đo trên box máy (RPT-038 §6 #4): mặc định scratch; đặc trưng tách crushed ↔ scratch ↔ deposit đo trên box máy trúng vết'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: 'Andy duyệt README · Claude CPU, 0 USD'
+  dod: 'F1 theo lớp > "mọi box = scratch" trên pilot + bộ khác'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
+  ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
+- key: ALN-256
+  loai: Task
+  cha: ALN-053
+  ten: 'Dọn hồ sơ (RPT-038 §6 #6): đăng ký 5 test mồ côi tests/test_exp068_v4 · 070 ×2 · 071 · 072 ở AIMS §6 · sinh lại Excel tiêu chuẩn'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: 'Claude'
+  dod: 'check_docs không lỗi mới'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
+  ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
 - key: ALN-251
   loai: Task
   cha: ALN-053
@@ -2036,9 +2092,10 @@ items:
   uu_tien: 1
   trang_thai: In Progress
   nguoi: Claude (CPU, 0 USD) · QĐ 237 chạy thử trước
-  dod: 'v1 C (gây hại) · v2 XONG 11/11: T2-L1 tương phản p95 < 0,33 → Q4 A / pilot B → KẾ: thêm đặc trưng pixel (phá vân · cạnh · nhám · màu so T2-S0) vào T2-L1 · README v0.3 · Excel sinh lại khi Andy đóng tệp'
+  dod: 'v1 C (gây hại) · v2 XONG 11/11: T2-L1 tương phản p95 < 0,33 → Q4 A / pilot B · v3 XONG 11/11 (phiên 36): L01 C (cờ 5 box đều đúng) · E2 chỉ RF 0 cờ → T2-L1 không tổng quát, không vào vận hành → KẾ: thêm đặc trưng pixel (phá vân · cạnh · nhám · màu so T2-S0) vào T2-L1 · README v0.3 · Excel sinh lại khi Andy đóng tệp'
   kiem:
   - exp:EXP-079
+  - exp:EXP-081
   tai_lieu: 'experiments/ALN-EXP-079_20261111_AP_DAC_TINH_KIEM_BOX_B0/README.md'
   ghi_chu: 'Phiên 35: Andy "ưu tiên cho chạy thử mà chưa cần kế hoạch thử nghiệm viết sau" (QĐ 237).'
 - key: ALN-248

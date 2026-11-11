@@ -1,0 +1,258 @@
+{
+ "cau_hinh_sha": "3527400dd4a210b25550fa291f072e4d82edb5571471c605c235035df9a94c38",
+ "luat": {
+  "SCR_NGANG": {
+   "dong": "T2-01",
+   "so": 0.25
+  },
+  "SCR_DAI": {
+   "dong": "T2-01",
+   "so": 1.0
+  },
+  "DAI_RONG": {
+   "dong": "T2-G12",
+   "so": 3.5
+  },
+  "CRU_DAI": {
+   "dong": "T2-G12",
+   "so": 1.5
+  },
+  "DEP_NGANG": {
+   "dong": "T2-03",
+   "so": 0.35
+  },
+  "DEP_DT": {
+   "dong": "T2-S16",
+   "so": 0.014
+  },
+  "LAP_LO": {
+   "dong": "T2-S16",
+   "so": 0.01
+  },
+  "LAP_HI": {
+   "dong": "T2-S16",
+   "so": 0.03
+  },
+  "DEP_DL": {
+   "dong": "T2-S16",
+   "so": -35
+  },
+  "DEP_C": {
+   "dong": "T2-S16",
+   "so": 6
+  },
+  "MOC_C": {
+   "dong": "T2-S16",
+   "so": 10
+  },
+  "RO": {
+   "dong": "T2-S15",
+   "so": 0.3
+  },
+  "RO_DAI": {
+   "dong": "T2-S15",
+   "so": 0.15
+  },
+  "VUNG_N": {
+   "dong": "T2-G4",
+   "so": 3
+  },
+  "VUNG_KHE": {
+   "dong": "T2-G4",
+   "so": 0.5
+  }
+ },
+ "bo": {
+  "pilot": {
+   "cham": {
+    "B0": {
+     "P03": 0.3277,
+     "R03": 0.5461,
+     "F1": 0.4094,
+     "R_tam": 0.7368,
+     "box_anh": 5.675,
+     "thao_tac_anh": 4.6305
+    },
+    "B0 + vùng cùng lớp (T2-G4)": {
+     "P03": 0.333,
+     "R03": 0.5461,
+     "F1": 0.4135,
+     "R_tam": 0.7368,
+     "box_anh": 5.585,
+     "thao_tac_anh": 4.5435
+    }
+   },
+   "lop": {
+    "box_B0": 261,
+    "box_trung_vet": 131,
+    "goi_y_dung": 85,
+    "goi_y_co_lop": 130,
+    "acc_goi_y": 0.649,
+    "acc_moi_box_la_scratch": 0.481,
+    "gan_lop_anh_truoc": 2.85,
+    "gan_lop_anh_sau": 1.0,
+    "gt_lop": {
+     "scratch": 63,
+     "crushed": 52,
+     "deposit": 14,
+     "welded strand": 2
+    },
+    "nham": {
+     "crushed→scratch": 24,
+     "crushed→deposit": 8,
+     "deposit→scratch": 6,
+     "scratch→deposit": 3,
+     "welded strand→scratch": 2,
+     "deposit→crushed": 2,
+     "scratch→None": 1
+    },
+    "co": {
+     "sat_nguong": {
+      "n": 30,
+      "sai_that": 8,
+      "ti_le_sai": 0.27
+     },
+     "xem_deposit_moc": {
+      "n": 3,
+      "sai_that": 3,
+      "ti_le_sai": 1.0
+     },
+     "khong_thay_vet": {
+      "n": 17,
+      "sai_that": 17,
+      "ti_le_sai": 1.0
+     },
+     "xem_crushed": {
+      "n": 33,
+      "sai_that": 11,
+      "ti_le_sai": 0.33
+     },
+     "moc_bui": {
+      "n": 14,
+      "sai_that": 13,
+      "ti_le_sai": 0.93
+     }
+    },
+    "box_rac": 130,
+    "gan_lop_anh_moi_scratch": 1.48
+   }
+  },
+  "l01": {
+   "cham": {
+    "B0": {
+     "P03": 0.8095,
+     "R03": 0.85,
+     "F1": 0.8293,
+     "R_tam": 0.85,
+     "box_anh": 6.3,
+     "thao_tac_anh": 2.1
+    },
+    "B0 + vùng cùng lớp (T2-G4)": {
+     "P03": 0.7455,
+     "R03": 0.6833,
+     "F1": 0.713,
+     "R_tam": 0.7167,
+     "box_anh": 5.5,
+     "thao_tac_anh": 3.1
+    }
+   },
+   "lop": {
+    "box_B0": 63,
+    "box_trung_vet": 51,
+    "goi_y_dung": 40,
+    "goi_y_co_lop": 49,
+    "acc_goi_y": 0.784,
+    "acc_moi_box_la_scratch": 0.882,
+    "gan_lop_anh_truoc": 5.1,
+    "gan_lop_anh_sau": 1.1,
+    "gt_lop": {
+     "scratch": 45,
+     "crushed": 6
+    },
+    "nham": {
+     "scratch→crushed": 5,
+     "scratch→deposit": 3,
+     "crushed→scratch": 1,
+     "crushed→None": 1,
+     "scratch→None": 1
+    },
+    "co": {
+     "xem_crushed": {
+      "n": 14,
+      "sai_that": 5,
+      "ti_le_sai": 0.36
+     },
+     "sat_nguong": {
+      "n": 9,
+      "sai_that": 0,
+      "ti_le_sai": 0.0
+     },
+     "moc_bui": {
+      "n": 2,
+      "sai_that": 0,
+      "ti_le_sai": 0.0
+     }
+    },
+    "box_rac": 12,
+    "gan_lop_anh_moi_scratch": 0.6
+   }
+  },
+  "e2": {
+   "cham": {
+    "B0": {
+     "P03": 0.3448,
+     "R03": 0.3704,
+     "F1": 0.3571,
+     "R_tam": 0.5185,
+     "box_anh": 3.7,
+     "thao_tac_anh": 3.2
+    },
+    "B0 + vùng cùng lớp (T2-G4)": {
+     "P03": 0.3448,
+     "R03": 0.3704,
+     "F1": 0.3571,
+     "R_tam": 0.5185,
+     "box_anh": 3.7,
+     "thao_tac_anh": 3.2
+    }
+   },
+   "lop": {
+    "box_B0": 37,
+    "box_trung_vet": 21,
+    "goi_y_dung": 12,
+    "goi_y_co_lop": 20,
+    "acc_goi_y": 0.571,
+    "acc_moi_box_la_scratch": 1.0,
+    "gan_lop_anh_truoc": 2.1,
+    "gan_lop_anh_sau": 0.9,
+    "gt_lop": {
+     "scratch": 21
+    },
+    "nham": {
+     "scratch→deposit": 4,
+     "scratch→crushed": 4,
+     "scratch→None": 1
+    },
+    "co": {
+     "xem_crushed": {
+      "n": 7,
+      "sai_that": 3,
+      "ti_le_sai": 0.43
+     },
+     "sat_nguong": {
+      "n": 2,
+      "sai_that": 2,
+      "ti_le_sai": 1.0
+     },
+     "moc_bui": {
+      "n": 1,
+      "sai_that": 0,
+      "ti_le_sai": 0.0
+     }
+    },
+    "box_rac": 16,
+    "gan_lop_anh_moi_scratch": 0.0
+   }
+  }
+ }
+}

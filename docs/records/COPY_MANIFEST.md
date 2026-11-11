@@ -161,6 +161,8 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261110_andy_aln_qd235_hieu_chinh_pilot_e2_e3_nghiem_thu.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 235 hiệu chỉnh trên pilot T11 + E2, E3 để dành nghiệm thu (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261110_andy_aln_qd236_duyet_exp078.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 236 duyệt EXP-078 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261111_andy_aln_qd237_chay_thu_truoc_exp079.md | chat phiên ALN 2026-11-11 (phiên 35) — QĐ 237 chạy thử EXP-079 trước, kế hoạch sau (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261111_andy_aln_qd238_dung_luat_pixel_nghiem_thu_b0.md | chat phiên ALN 2026-11-11 (phiên 36) — QĐ 238 dừng luật pixel lọc box, viết README nghiệm thu B0 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261111_andy_aln_qd239_ap_bang_tieu_chuan_vao_b0.md | chat phiên ALN 2026-11-11 (phiên 36) — QĐ 239 áp bảng đặc tính vào B0 ngay, EXP-081 chạy trước README sau (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

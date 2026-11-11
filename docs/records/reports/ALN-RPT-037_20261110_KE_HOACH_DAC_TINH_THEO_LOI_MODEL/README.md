@@ -1,5 +1,5 @@
 # ALN-RPT-037 — Kế hoạch chuẩn cải tiến nháp AutoLine: mục đích · khó khăn hiện tại · giải pháp đã thử / đang đề nghị · đặc tính kỹ thuật hỗ trợ model
-ID: ALN-RPT-037 | Version: v0.8 | Status: APPROVED — QĐ 234 / 235 (kế hoạch); §0 v0.8 (kế hoạch triển khai ngay, tổng hợp phiên 35) chờ Andy duyệt | Date: 2026-11-11
+ID: ALN-RPT-037 | Version: v0.9 | Status: APPROVED — QĐ 234 / 235 (kế hoạch); §0 v0.8 (kế hoạch triển khai ngay, tổng hợp phiên 35) chờ Andy duyệt | Date: 2026-11-11
 Truy vết: SRS-CS-004 · SRS-S1-004 · QĐ 107 / 119 / 131 / 154 / 161 / 164 / 192 / 201 / 209 / 222 / 225 / 227 / 233 · bước pipeline 2 + 8 · [ALN-RPT-035](../ALN-RPT-035_20261109_TONG_KET_CAI_TIEN_NHAP/README.md) · [ALN-RPT-036](../ALN-RPT-036_20261109_DINH_NGHIA_LOI_VAO_MODEL/README.md) · [ALN-CONS-064](../../consultations/ALN-CONS-064_20261109_CONSULTATION_REPORT_TU_VAN_SAU_EXP064.md) · [EXP-067 §0.1](../../../../experiments/ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md)
 Người viết: Claude · Người đọc: Andy · Mọi số trích từ EXP / RPT / CONS đã có (không đo mới), ghi nguồn từng dòng; số chưa có ghi "CHƯA ĐO".
 
@@ -59,6 +59,35 @@ Andy: *"viết tổng hợp kế hoạch triển khai ngay. rà lại toàn bộ
 3. **Bỏ 4 phiếu chấm** (068 · 070 · 072 · 073) — "ok" là bỏ.
 4. **GPT trên E2** (gọi API, ~0,03 USD / 10 ảnh theo giá lô thử phiên 21) — có / không.
 5. **Commit + xoá `Andy1011/`** — khi nào.
+
+### 0.6 KẾ HOẠCH ÁP BẢNG TIÊU CHUẨN VÀO B0 — giao phiên 36 (EXP-081, QĐ 239) · v0.9
+Andy (11/11): *"vì sao bàn giao cho phiên mới không có báo cáo kỹ phương án … viết kế hoạch cho phiên kia chạy gồm 2 chi tiết cụ thể"*. Nguồn số: mapping bảng ↔ code của phiên 36 (dán lại cho Andy) + [`configs/tieu_chuan_ky_thuat.yaml`](../../../../configs/tieu_chuan_ky_thuat.yaml). **Luật chung:** mọi ngưỡng **đọc YAML theo mã dòng**, đổi sợi → px theo loại cáp (A 69 · B 56 · C 44 px / sợi); hành động đúng như bảng ghi: **cờ / gợi ý lớp / gom — không xoá box**; đo trên đầu ra B0 có sẵn.
+
+**Dữ liệu (theo thứ tự tin cậy):** E2 phần RF (sạch) · L01 (đủ GPT + RF + nhãn người sửa, nghiêng theo máy) · Q4 (kiểm một lần) · pilot OOF (chỉ để so, đã dùng chọn ngưỡng nhiều lần). Không E3 (để nghiệm thu, EXP-080).
+**Đo mỗi biến thể so B0:** P / R / F1 @IoU 0,3 · R tâm · box / ảnh · thao tác / ảnh (giữ · kéo · xoá · vẽ thêm) · số vết mất · số box bị cờ (đúng / sai). **Kết luận A–D** (EXP-076 §2b): A = thao tác giảm **và** R tâm giảm ≤ 0,03 ở bộ sạch.
+
+#### CHI TIẾT 1 — Luật KHÔNG cần lớp (áp ngay trên B0)
+| Mã thử | Dòng bảng | Luật (px theo cáp A / B / C) | Hành động | Biến thể thử | Gỡ lỗi B0 |
+|---|---|---|---|---|---|
+| **1a** | T2-G2 / QĐ 164 · **T2-13** | Gộp 2 box cùng trục khi khe dọc ≤ 0,5 sợi (35 / 28 / 22 px) — **đang chạy**; T2-13: người vẫn tách 51 % cặp khe ≤ 0,5 sợi | gộp | (i) giữ 0,5 · (ii) khe ≤ 0,25 sợi · (iii) chỉ gộp khi chồng ngang ≥ 50 % **và** lệch trục < 15° | box lệch / FN "máy lệch" 68 % (EXP-045) |
+| **1b** | **T2-G4** / T2-12 | ≥ 3 box gần nhau, khe ≤ 0,5 sợi → 1 box vùng | gom | **có chặn** (sửa K6 EXP-079 mất vết): chỉ gom box cùng trục sợi (lệch < 15°) · bao ngang ≤ 2 sợi · không gom box GPT + RF cùng chỉ | vỡ mảnh long scratch (Q4 28 % công) |
+| **1c** | **T2-L1** | tương phản p95 trong box < 0,33 | cờ | như EXP-079 v2 | báo nhầm (L1) |
+| **1d** | **T1-09 · T2-B1** | box ngang < 0,25 sợi (17 / 14 / 11 px) **và** dài < 1 sợi | cờ "sát ngưỡng" | — | box vết li ti |
+| **1e** | **T2-S16** | vết tối lớn nhất trong box < 0,014 sợi² (67 / 44 / 27 px²), mốc trung vị 0,007 sợi² (34 / 22 / 13 px²) | cờ "mốc / chấm" | — | bụi / mốc 43 % rác (EXP-045) |
+Thứ tự chạy: từng mã riêng → gộp các mã đạt A / B. Thời gian ≈ ½ ngày (code dùng lại EXP-079 v2 + EXP-078).
+
+#### CHI TIẾT 2 — Luật CẦN lớp (phải gán lớp trước — B0 chưa có lớp)
+**Bước 2.0 gán lớp tạm (không train):** box có cha RF → lớp RF mạnh nhất (đầu 4 lớp `p23`: crushed · deposit · long scratch · welded; điểm `cid` có trong `runs/ALN-EXP-061/preds/`); box chỉ GPT → lớp GPT nếu có, không thì "chưa lớp". Đo **lớp đúng** so GT (QĐ 138) trước khi áp luật.
+| Mã thử | Dòng bảng | Luật (px A / B / C) | Hành động | Gỡ lỗi |
+|---|---|---|---|---|
+| **2a** | **T2-01** scratch | chỉ báo khi ngang ≥ 0,25 sợi (17 / 14 / 11 px) **và** dài ≥ 1 sợi · mức light < 1/3 sợi ngang, important > 1/3 | dưới ngưỡng → cờ (T2-B1) · gợi ý mức | box scratch li ti · mức |
+| **2b** | **T2-G12** | dài ≤ 1,5 sợi **và** dài / rộng < 3,5 → cờ "xem crushed" | cờ đổi lớp | sai lớp crushed ↔ scratch |
+| **2c** | **T2-03** deposit | ngang ≥ 0,35 sợi (24 / 20 / 15 px) | dưới → cờ | box deposit nhỏ |
+| **2d** | **T2-S16** deposit ↔ mốc | diện tích vết tối ≥ 0,014 sợi² → deposit; 0,01–0,03: ΔL* ≤ −35 **và** C* ≤ 6 → deposit · C* ≥ 10 → mốc | gợi ý lớp / cờ mốc | deposit ↔ mốc |
+| **2e** | T2-S9 / T2-S10 | đặc trưng bề mặt scratch / deposit (TẠM, chưa đạt) | **chỉ báo, không dùng quyết định** | — |
+Thời gian ≈ 1 ngày (2.0 ½ ngày + 2a–2d ½ ngày).
+
+**Đầu ra phiên 36:** README EXP-081 §4 bảng biến thể × chỉ số (E2 · L01 · Q4) + hình 6 ảnh (box giữ / cờ + mã dòng) + sổ cái SC (gồm **QĐ 238 / 239** — sổ cái đang thiếu QĐ 239) + đề xuất mã nào vào `stage1_nhap.yaml` (Andy quyết).
 
 ---
 *(Từ §1 trở xuống: kế hoạch v0.2–v0.7 — nền tảng / lịch sử; trình tự làm theo §0.)*
@@ -230,6 +259,7 @@ Báo cáo này không chấm gold E3 / `_09`, không dùng gold để học hay 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
+| v0.9 | 2026-11-11 | Andy: "bàn giao phiên mới không có báo cáo kỹ phương án … viết kế hoạch cho phiên kia chạy gồm 2 chi tiết cụ thể" → §0.6: chi tiết 1 luật không cần lớp (1a–1e) · chi tiết 2 luật cần lớp (2.0 gán lớp tạm + 2a–2e), px theo cáp, dữ liệu E2 / L01 / Q4, đo + A–D |
 | v0.8 | 2026-11-11 | Andy: "viết tổng hợp kế hoạch triển khai ngay … rà lại toàn bộ báo cáo, tranh luận, việc dở dang, đặc tính, bảng thông số … trình tự ưu tiên" → §0: đã có · đã chốt · dở dang · P0–P8 (P1 bộ kiểm box · P2 gộp mảnh / vùng dày đặc · … · P8 nghiệm thu E3) · 5 câu Andy |
 | v0.7 | 2026-11-10 | Andy: "K2 Andy chọn 2–3 nhóm lỗi — lại andy chọn nhóm là gì" → K2 do máy xếp hạng theo thao tác người (luật đặt trước: cộng dồn ≥ 60 %, tối đa 3 nhóm, bỏ nhóm < 5), Andy chỉ xem (QĐ 192) |
 | v0.6 | 2026-11-10 | Andy: "tại sao đã có hết mà vẫn bắt andy gán liên tục … claude tự làm được, và sau đó đã bỏ" → bỏ T5 / E5 theo QĐ 192 (Claude đưa lại nhầm) |
