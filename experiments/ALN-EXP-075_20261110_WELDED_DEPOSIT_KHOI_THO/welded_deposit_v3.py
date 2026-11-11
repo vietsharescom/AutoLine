@@ -30,8 +30,10 @@ E70 = ROOT / "experiments/ALN-EXP-070_20261110_LOP_HINH_DANG"
 for p in (E65, E67, E70, ROOT / "src", ROOT / "docs/records/references/ALN-REF-018"):
     sys.path.insert(0, str(p))
 V2 = "--khoiv2" in sys.argv   # phiên 34: khối vùng pixel (EXP-068 §4c)
-OUT = ROOT / ("runs/ALN-EXP-075_khoiv2" if V2 else "runs/ALN-EXP-075")
-FIG = HERE / ("figs_khoiv2" if V2 else "figs")
+V3K = "--khoiv3" in sys.argv  # phiên 35: khối v3 (lan viền + cắt đúng box, QĐ 231)
+HT = "_khoiv3" if V3K else "_khoiv2" if V2 else ""
+OUT = ROOT / f"runs/ALN-EXP-075{HT}"
+FIG = HERE / (f"figs{HT}" if HT else "figs")
 SEED, COH = 20261110, 0.79
 CA_KHO = ["f00081435", "f00081495", "f00081546", "f00081597", "f00081636"]   # inspection_22
 CU = ["coh", "canh", "do_nham", "dL", "bong_min", "chenh_sang", "C_vet", "da", "db", "bao_hoa", "do_sang_noi", "do_toi_lom",
@@ -132,7 +134,7 @@ def main():
         nhom[f"LV:{x['id']}"] = "overheat" if (x["nhom_andy"] == "deposit" and x["nhom_andy_v1"] == "welded_strand") else x["nhom_andy"]
     data, viec = {}, []
     for lop, ten in (("deposit", "deposit"), ("welded_strand", "welded")):
-        k = json.loads((ROOT / f"runs/ALN-EXP-067{'_khoiv2' if V2 else ''}/{lop}/ket_qua.json").read_text(encoding="utf-8"))
+        k = json.loads((ROOT / f"runs/ALN-EXP-067{HT}/{lop}/ket_qua.json").read_text(encoding="utf-8"))
         data[ten] = k
         for kh in k["khung"]:
             bx = [b for b in kh["box"] if b.get("khoi")]

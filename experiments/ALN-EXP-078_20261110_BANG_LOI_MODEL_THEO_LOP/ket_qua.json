@@ -1,0 +1,209 @@
+{
+ "cau_hinh_sha": "3527400dd4a210b25550fa291f072e4d82edb5571471c605c235035df9a94c38",
+ "luat": {
+  "mep_soi": 0.5,
+  "vach_ngan_soi": 0.35,
+  "vach_ti_le": 4.0,
+  "cham_dt_soi2": 0.36,
+  "cong_don": 0.6,
+  "toi_da": 3,
+  "toi_thieu": 5
+ },
+ "tap": {
+  "pilot": {
+   "B0": {
+    "so_anh": 23,
+    "so_seed": 2,
+    "thao_tac_anh_078": 4.629,
+    "thao_tac_anh_gv": 4.63,
+    "nhom_thao_tac_anh": {
+     "xoa|-|bao_nham_khac": 0.978,
+     "ve_them|long scratch|bo_sot": 0.761,
+     "xoa|-|bao_nham_mep": 0.717,
+     "xoa|-|bao_nham_cham": 0.565,
+     "keo|long scratch|lech_hinh": 0.457,
+     "xoa|-|bao_nham_vach": 0.413,
+     "xoa|long scratch|manh_thua": 0.326,
+     "xoa|crushed|manh_thua": 0.13,
+     "ve_them|crushed|bo_sot": 0.109,
+     "keo|crushed|lech_hinh": 0.087,
+     "keo|deposit|lech_hinh": 0.043,
+     "ve_them|deposit|bo_sot": 0.043
+    },
+    "nhom_so_luong_tb": {
+     "keo|deposit|lech_hinh": 1.0,
+     "xoa|-|bao_nham_vach": 9.5,
+     "xoa|crushed|manh_thua": 3.0,
+     "ve_them|crushed|bo_sot": 2.5,
+     "keo|long scratch|lech_hinh": 10.5,
+     "xoa|-|bao_nham_cham": 13.0,
+     "keo|crushed|lech_hinh": 2.0,
+     "xoa|-|bao_nham_khac": 22.5,
+     "xoa|-|bao_nham_mep": 16.5,
+     "xoa|long scratch|manh_thua": 7.5,
+     "ve_them|deposit|bo_sot": 1.0,
+     "ve_them|long scratch|bo_sot": 17.5
+    },
+    "uu_tien_K2": [
+     "xoa|-|bao_nham_khac",
+     "ve_them|long scratch|bo_sot",
+     "xoa|-|bao_nham_mep"
+    ],
+    "phan_tram_uu_tien": 0.531
+   },
+   "S3": {
+    "so_anh": 23,
+    "so_seed": 2,
+    "thao_tac_anh_078": 4.456,
+    "thao_tac_anh_gv": 4.457,
+    "nhom_thao_tac_anh": {
+     "xoa|-|bao_nham_khac": 0.913,
+     "ve_them|long scratch|bo_sot": 0.783,
+     "xoa|-|bao_nham_mep": 0.652,
+     "xoa|-|bao_nham_cham": 0.522,
+     "keo|long scratch|lech_hinh": 0.457,
+     "xoa|-|bao_nham_vach": 0.413,
+     "xoa|long scratch|manh_thua": 0.304,
+     "xoa|crushed|manh_thua": 0.13,
+     "ve_them|crushed|bo_sot": 0.109,
+     "keo|crushed|lech_hinh": 0.087,
+     "keo|deposit|lech_hinh": 0.043,
+     "ve_them|deposit|bo_sot": 0.043
+    },
+    "nhom_so_luong_tb": {
+     "keo|deposit|lech_hinh": 1.0,
+     "xoa|-|bao_nham_vach": 9.5,
+     "xoa|crushed|manh_thua": 3.0,
+     "ve_them|crushed|bo_sot": 2.5,
+     "keo|long scratch|lech_hinh": 10.5,
+     "xoa|-|bao_nham_cham": 12.0,
+     "keo|crushed|lech_hinh": 2.0,
+     "xoa|-|bao_nham_khac": 21.0,
+     "xoa|-|bao_nham_mep": 15.0,
+     "xoa|long scratch|manh_thua": 7.0,
+     "ve_them|deposit|bo_sot": 1.0,
+     "ve_them|long scratch|bo_sot": 18.0
+    },
+    "uu_tien_K2": [
+     "xoa|-|bao_nham_khac",
+     "ve_them|long scratch|bo_sot",
+     "xoa|-|bao_nham_mep"
+    ],
+    "phan_tram_uu_tien": 0.527
+   }
+  },
+  "q4": {
+   "B0": {
+    "so_anh": 30,
+    "so_seed": 3,
+    "thao_tac_anh_078": 4.188,
+    "thao_tac_anh_gv": 4.189,
+    "nhom_thao_tac_anh": {
+     "xoa|long scratch|manh_thua": 1.178,
+     "xoa|-|bao_nham_khac": 1.044,
+     "keo|long scratch|lech_hinh": 0.656,
+     "xoa|-|bao_nham_cham": 0.322,
+     "ve_them|long scratch|bo_sot": 0.322,
+     "xoa|-|bao_nham_vach": 0.233,
+     "xoa|-|bao_nham_mep": 0.189,
+     "ve_them|deposit|bo_sot": 0.111,
+     "xoa|deposit|manh_thua": 0.1,
+     "keo|deposit|lech_hinh": 0.033
+    },
+    "nhom_so_luong_tb": {
+     "keo|deposit|lech_hinh": 1.0,
+     "xoa|-|bao_nham_vach": 7.0,
+     "keo|long scratch|lech_hinh": 19.7,
+     "xoa|-|bao_nham_cham": 9.7,
+     "xoa|-|bao_nham_khac": 31.3,
+     "xoa|-|bao_nham_mep": 5.7,
+     "xoa|deposit|manh_thua": 3.0,
+     "xoa|long scratch|manh_thua": 35.3,
+     "ve_them|deposit|bo_sot": 3.3,
+     "ve_them|long scratch|bo_sot": 9.7
+    },
+    "uu_tien_K2": [
+     "xoa|long scratch|manh_thua",
+     "xoa|-|bao_nham_khac",
+     "keo|long scratch|lech_hinh"
+    ],
+    "phan_tram_uu_tien": 0.687
+   },
+   "S3": {
+    "so_anh": 30,
+    "so_seed": 3,
+    "thao_tac_anh_078": 3.987,
+    "thao_tac_anh_gv": 3.989,
+    "nhom_thao_tac_anh": {
+     "xoa|long scratch|manh_thua": 1.144,
+     "xoa|-|bao_nham_khac": 1.0,
+     "keo|long scratch|lech_hinh": 0.644,
+     "ve_them|long scratch|bo_sot": 0.322,
+     "xoa|-|bao_nham_cham": 0.278,
+     "xoa|-|bao_nham_vach": 0.233,
+     "xoa|-|bao_nham_mep": 0.122,
+     "ve_them|deposit|bo_sot": 0.111,
+     "xoa|deposit|manh_thua": 0.1,
+     "keo|deposit|lech_hinh": 0.033
+    },
+    "nhom_so_luong_tb": {
+     "keo|deposit|lech_hinh": 1.0,
+     "xoa|-|bao_nham_vach": 7.0,
+     "keo|long scratch|lech_hinh": 19.3,
+     "xoa|-|bao_nham_cham": 8.3,
+     "xoa|-|bao_nham_khac": 30.0,
+     "xoa|-|bao_nham_mep": 3.7,
+     "xoa|deposit|manh_thua": 3.0,
+     "xoa|long scratch|manh_thua": 34.3,
+     "ve_them|deposit|bo_sot": 3.3,
+     "ve_them|long scratch|bo_sot": 9.7
+    },
+    "uu_tien_K2": [
+     "xoa|long scratch|manh_thua",
+     "xoa|-|bao_nham_khac",
+     "keo|long scratch|lech_hinh"
+    ],
+    "phan_tram_uu_tien": 0.699
+   }
+  }
+ },
+ "kiem_cho_roi_exp045": {
+  "tong": {
+   "n": 4,
+   "khop": 1,
+   "ti_le": 0.25
+  },
+  "bang": {
+   "khac->cham": 1,
+   "khac->mep": 1,
+   "khac->khac": 1,
+   "cham->khac": 1
+  },
+  "chi_tiet": [
+   {
+    "ma_o": "F050",
+    "andy": "N04",
+    "andy_nhom": "khac",
+    "may": "cham"
+   },
+   {
+    "ma_o": "F051",
+    "andy": "N04",
+    "andy_nhom": "khac",
+    "may": "mep"
+   },
+   {
+    "ma_o": "F070",
+    "andy": "N02",
+    "andy_nhom": "khac",
+    "may": "khac"
+   },
+   {
+    "ma_o": "F098",
+    "andy": "N01",
+    "andy_nhom": "cham",
+    "may": "khac"
+   }
+  ]
+ }
+}

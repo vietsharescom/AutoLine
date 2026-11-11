@@ -1,6 +1,6 @@
 # Thẻ lớp AutoLine — welded strand
 
-Nguồn số mới: `runs\ALN-EXP-067_khoiv2\welded_strand\ket_qua.json` · vết: Hydro 17 · LineVue 2 · sinh bởi `the_lop.py` (QĐ 225 / 227). Ngưỡng TẠM tới khi chia gold Hydro (ALN-025).
+Nguồn số mới: `runs\ALN-EXP-067_khoiv3\welded_strand\ket_qua.json` · vết: Hydro 17 · LineVue 2 · sinh bởi `the_lop.py` (QĐ 225 / 227). Ngưỡng TẠM tới khi chia gold Hydro (ALN-025).
 
 ## A. Số CŨ (cách đo cũ — chỉ đối chiếu, không phải chuẩn)
 
@@ -14,24 +14,24 @@ Nguồn số mới: `runs\ALN-EXP-067_khoiv2\welded_strand\ket_qua.json` · vế
 
 | Đặc tính | Hydro trung vị [p10–p90] | LineVue trung vị [p10–p90] | AUC vết ↔ nền Hydro | AUC LineVue | Kết luận EXP | **Kết luận AutoLine** |
 |---|---|---|---|---|---|---|
-| diện tích tối (sợi²) | 3.412 [1.638–5.792] | 0.979 [0.787–1.171] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| rộng (sợi) | 3.242 [2.315–4.103] | 1.226 [1.122–1.33] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| dài (sợi) | 5.303 [3.982–6.073] | 4.231 [4.147–4.315] | — | — | — | chỉ mô tả |
-| tỉ lệ tương phản | 0.419 [0.364–0.557] | 0.491 [0.47–0.512] | — | — | — | chỉ mô tả |
-| vết / box | 0.249 [0.143–0.317] | 0.171 [0.119–0.223] | — | — | — | chỉ mô tả |
-| ΔL* (âm = tối) | -33.333 [-52.706–-28.549] | -31.667 [-40.373–-22.961] | 0.078 [0.0–0.204] | — | THIẾU | chỉ mô tả |
-| C* độ màu | 2.828 [1.414–4.335] | 8.81 [6.332–11.289] | 0.631 [0.505–0.765] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| Δa* | 2.0 [1.0–3.4] | 0.75 [0.55–0.95] | 0.891 [0.844–0.945] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| Δb* | -3.0 [-4.4–-1.0] | 0.5 [-3.1–4.1] | 0.123 [0.035–0.232] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| coh (≤ 1 = phá vân) | 0.679 [0.546–0.818] | 0.684 [0.476–0.892] | 0.0 [0.0–0.0] | — | THIẾU | chỉ mô tả |
-| cạnh | 1.599 [1.2–1.962] | 2.089 [1.537–2.641] | 0.993 [0.972–1.0] | — | THIẾU | chỉ mô tả |
-| nhám | 1.443 [1.093–1.531] | 1.572 [1.412–1.733] | 0.945 [0.851–0.997] | — | THIẾU | chỉ mô tả |
-| khối tối | 0.043 [0.0–0.185] | 0.031 [0.006–0.056] | 0.595 [0.374–0.815] | — | THIẾU | chỉ mô tả |
-| chênh sáng | 1.635 [-13.134–14.373] | -2.7 [-14.332–8.932] | 0.429 [0.218–0.637] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| tối lõm | 4.05 [1.401–6.496] | 3.0 [1.269–4.732] | 0.626 [0.436–0.824] | — | THIẾU | chỉ mô tả |
-| sáng nổi | 2.375 [1.635–5.4] | 1.204 [1.146–1.263] | 0.872 [0.758–0.972] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| bão hoà | -21.041 [-27.419–3.213] | -2.148 [-12.136–7.84] | 0.256 [0.059–0.45] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
-| bóng mịn | 0.047 [0.018–0.107] | 0.036 [0.016–0.056] | 0.059 [0.0–0.18] | — | THIẾU | chỉ mô tả |
+| diện tích tối (sợi²) | 8.635 [5.337–14.345] | 2.466 [2.281–2.65] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| rộng (sợi) | 3.061 [2.055–3.812] | 1.166 [1.151–1.181] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| dài (sợi) | 4.939 [3.8–5.812] | 3.891 [3.133–4.648] | — | — | — | chỉ mô tả |
+| tỉ lệ tương phản | 0.267 [0.221–0.312] | 0.333 [0.332–0.333] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| vết / box | 0.605 [0.473–0.74] | 0.411 [0.386–0.435] | — | — | — | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| ΔL* (âm = tối) | -34.51 [-50.509–-29.49] | -28.823 [-39.176–-18.47] | 0.074 [0.0–0.197] | — | THIẾU | chỉ mô tả |
+| C* độ màu | 2.828 [1.766–3.861] | 10.084 [8.286–11.882] | 0.666 [0.541–0.789] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| Δa* | 2.0 [1.0–4.0] | 0.25 [0.05–0.45] | 0.903 [0.854–0.958] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| Δb* | -2.0 [-5.0–-0.6] | 0.75 [-3.05–4.55] | 0.118 [0.024–0.23] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| coh (≤ 1 = phá vân) | 0.674 [0.549–0.782] | 0.711 [0.52–0.901] | 0.0 [0.0–0.0] | — | THIẾU | chỉ mô tả |
+| cạnh | 1.627 [1.165–1.817] | 2.282 [1.606–2.958] | 0.955 [0.851–1.0] | — | THIẾU | chỉ mô tả |
+| nhám | 1.394 [1.066–1.558] | 1.619 [1.386–1.851] | 0.905 [0.753–1.0] | — | THIẾU | chỉ mô tả |
+| khối tối | 0.03 [0.0–0.171] | 0.056 [0.011–0.101] | 0.531 [0.337–0.737] | — | THIẾU | chỉ mô tả |
+| chênh sáng | 1.958 [-13.155–17.809] | -0.555 [-15.1–13.99] | 0.484 [0.273–0.685] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| tối lõm | 3.391 [1.454–6.175] | 3.239 [1.329–5.148] | 0.592 [0.419–0.772] | — | THIẾU | chỉ mô tả |
+| sáng nổi | 2.667 [1.667–5.637] | 1.256 [1.162–1.35] | 0.869 [0.74–0.983] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| bão hoà | -12.126 [-28.809–2.491] | -2.059 [-11.885–7.766] | 0.239 [0.073–0.422] | — | THIẾU | chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera) |
+| bóng mịn | 0.064 [0.028–0.12] | 0.041 [0.019–0.063] | 0.052 [0.0–0.156] | — | THIẾU | chỉ mô tả |
 
 ## C. Mức light ↔ important (Hydro, AUC — > 0,5: important cao hơn)
 
@@ -45,7 +45,7 @@ Nguồn số mới: `runs\ALN-EXP-067_khoiv2\welded_strand\ket_qua.json` · vế
  "Hydro": {
   "khung": 51,
   "box": 51,
-  "a_vet_tren_box_trung_vi": 0.2322,
+  "a_vet_tren_box_trung_vi": 0.5978,
   "c_vet_toi_ro_ngoai_box_trung_vi": 64.0,
   "c_vet_ngoai_box_to_trung_vi": 26.0,
   "d_box_khong_vet_ro": 0.0,
@@ -54,7 +54,7 @@ Nguồn số mới: `runs\ALN-EXP-067_khoiv2\welded_strand\ket_qua.json` · vế
  "LineVue": {
   "khung": 4,
   "box": 4,
-  "a_vet_tren_box_trung_vi": 0.1227,
+  "a_vet_tren_box_trung_vi": 0.3801,
   "c_vet_toi_ro_ngoai_box_trung_vi": 19.5,
   "c_vet_ngoai_box_to_trung_vi": 6.0,
   "d_box_khong_vet_ro": 0.0,

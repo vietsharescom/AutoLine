@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-11 — phiên 35
+- QĐ 232–237 · CA-043 · EXP-070 v0.2 (bent v4) · EXP-073 v0.4 · EXP-075 v0.3 · EXP-077 bề mặt chuẩn Hydro · EXP-078 bảng lỗi B0 + báo cáo Word · EXP-079 v1 / v2 (T2-L1) · RPT-037 v0.8 + Word · bảng tiêu chuẩn 3 cột + T2-L1 (84 dòng) · backlog ALN-247…251
+
 ## 2026-11-10 — phiên 34
 - QĐ 222–231: chuẩn = đo pixel vết; chương trình chuẩn hoá tiêu chuẩn EXP-067…076 (thẻ lớp the_lop/, bảng tiêu chuẩn); scratch có đặc tính chung Hydro + LineVue; spaced ↔ bent và bent ↔ broken tách bằng hình học; sửa gom khối (v2 → v3 lan viền); 4 box LineVue deposit → mốc; định nghĩa gốc Hydro Bảng S1. Không commit.
 

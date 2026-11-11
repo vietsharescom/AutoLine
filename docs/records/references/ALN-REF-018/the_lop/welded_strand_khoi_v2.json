@@ -1,0 +1,571 @@
+{
+ "lop": "welded strand",
+ "nguon": "runs\\ALN-EXP-067_khoiv2\\welded_strand\\ket_qua.json",
+ "n_vet": {
+  "Hydro": 17,
+  "LineVue": 2
+ },
+ "cu": {
+  "T2-04": {
+   "ten": "welded strand — chảy hàn",
+   "thong_so": "1 mẫu LineVue: 1,29 × 4,35 sợi",
+   "nguong": "KHÔNG BAO GIỜ loại vì mờ / nhỏ (recall cao) · mức superficial / partial (sợi dính) / deep (sợi đứt do chảy)"
+  },
+  "T2-S11": {
+   "ten": "WELDED — đặc trưng (thước riêng, đo lại sau CA-041), LineVue vs Hydro",
+   "thong_so": "DỮ LIỆU — LineVue ALN-DS-003 welded_strand nhóm Andy 36 box (experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v1_20261109.csv) ‖ Hydro ALN-DS-002 data/raw/cableinspect_ad/cable_1|2|3.json welded strand 288 box. Thước 2,86 × 7,95 sợi, cửa sổ trong box tại chỗ chi tiết nhất, cùng cỡ 33 px / sợi. LV trung vị: cạnh 1,42 (1,12–1,81) · nhám 1,23 (1,02–1,61) · bão hoà −5,7 · vân 1,00 ‖ Hydro welded: vân 0,79 (phá vân) · tương phản 1,15 · tối lõm 2,9",
+   "nguong": "→ NGƯỠNG MỚI theo QĐ 220: xem T2-S17 (phá vân coh). (v1 cũ:) CHƯA — vs NỀN cạnh 0,88 · nhám 0,79 · ít màu 0,74 · khối tối 0,71 ‖ vs welded HYDRO: phá vân 0,88 · tương phản 0,80 · tối lõm 0,76 (+ độ đỏ 0,89 = camera) → KHÁC lớp ‖ vs deposit LV vân 0,72 · nhám 0,71 ‖ vs abrasion LV khối tối 0,74 (còn lại = cỡ)"
+  },
+  "T2-S17": {
+   "ten": "WELDED (kim loại CHẢY) ↔ DEPOSIT (kể cả overheat CHƯA chảy) — QĐ 220",
+   "thong_so": "Trung vị coh: welded Hydro 0,71 · deposit Hydro 0,92 · welded LineVue (4) 0,75 · deposit LineVue gốc 0,97 · deposit LineVue overheat (32, từ welded v1) 1,03 ‖ cạnh 1,50 / 1,12 / 2,14 / 1,21 / 1,32 · nhám 1,34 / 1,08 / 1,61 / 1,06 / 1,20 ‖ deposit LV overheat: sáng hơn (ΔL* −22 vs gốc −35), dài 8,6 sợi",
+   "nguong": "TẠM (Youden trên Hydro 51 welded / 117 deposit): PHÁ VÂN coh ≤ 0,79 → nghi WELDED (welded HY 78 % · deposit HY 17 % · deposit LV overheat 0 / 32 · deposit LV gốc 3 / 29) · phụ: cạnh ≥ 1,33 · nhám ≥ 1,23 · vân CÒN (coh ≈ 1) dù sém / phồng / trắng đục → DEPOSIT (overheat chưa chảy). Chỉ gắn cờ (QĐ 173)"
+  }
+ },
+ "moi": [
+  {
+   "dac_tinh": "dien_tich_toi_soi2",
+   "ten": "diện tích tối (sợi²)",
+   "hydro": {
+    "min": 1.073,
+    "p10": 1.638,
+    "trung_vi": 3.412,
+    "p90": 5.792,
+    "max": 6.743,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.739,
+    "p10": 0.787,
+    "trung_vi": 0.979,
+    "p90": 1.171,
+    "max": 1.219,
+    "n": 2
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "rong_soi",
+   "ten": "rộng (sợi)",
+   "hydro": {
+    "min": 2.061,
+    "p10": 2.315,
+    "trung_vi": 3.242,
+    "p90": 4.103,
+    "max": 5.061,
+    "n": 17
+   },
+   "linevue": {
+    "min": 1.096,
+    "p10": 1.122,
+    "trung_vi": 1.226,
+    "p90": 1.33,
+    "max": 1.357,
+    "n": 2
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "dai_soi",
+   "ten": "dài (sợi)",
+   "hydro": {
+    "min": 3.818,
+    "p10": 3.982,
+    "trung_vi": 5.303,
+    "p90": 6.073,
+    "max": 6.667,
+    "n": 17
+   },
+   "linevue": {
+    "min": 4.126,
+    "p10": 4.147,
+    "trung_vi": 4.231,
+    "p90": 4.315,
+    "max": 4.337,
+    "n": 2
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "tl_tb",
+   "ten": "tỉ lệ tương phản",
+   "hydro": {
+    "min": 0.321,
+    "p10": 0.364,
+    "trung_vi": 0.419,
+    "p90": 0.557,
+    "max": 0.606,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.464,
+    "p10": 0.47,
+    "trung_vi": 0.491,
+    "p90": 0.512,
+    "max": 0.518,
+    "n": 2
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "vet_tren_box",
+   "ten": "vết / box",
+   "hydro": {
+    "min": 0.107,
+    "p10": 0.143,
+    "trung_vi": 0.249,
+    "p90": 0.317,
+    "max": 0.355,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.106,
+    "p10": 0.119,
+    "trung_vi": 0.171,
+    "p90": 0.223,
+    "max": 0.236,
+    "n": 2
+   },
+   "auc_hydro": null,
+   "auc_linevue": null,
+   "ket_luan_exp": null,
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "dL",
+   "ten": "ΔL* (âm = tối)",
+   "hydro": {
+    "min": -55.686,
+    "p10": -52.706,
+    "trung_vi": -33.333,
+    "p90": -28.549,
+    "max": -11.765,
+    "n": 17
+   },
+   "linevue": {
+    "min": -42.549,
+    "p10": -40.373,
+    "trung_vi": -31.667,
+    "p90": -22.961,
+    "max": -20.785,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.078,
+    "ktc95": [
+     0.0,
+     0.204
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "C_vet",
+   "ten": "C* độ màu",
+   "hydro": {
+    "min": 1.414,
+    "p10": 1.414,
+    "trung_vi": 2.828,
+    "p90": 4.335,
+    "max": 5.657,
+    "n": 17
+   },
+   "linevue": {
+    "min": 5.712,
+    "p10": 6.332,
+    "trung_vi": 8.81,
+    "p90": 11.289,
+    "max": 11.909,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.631,
+    "ktc95": [
+     0.505,
+     0.765
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "da",
+   "ten": "Δa*",
+   "hydro": {
+    "min": 1.0,
+    "p10": 1.0,
+    "trung_vi": 2.0,
+    "p90": 3.4,
+    "max": 9.0,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.5,
+    "p10": 0.55,
+    "trung_vi": 0.75,
+    "p90": 0.95,
+    "max": 1.0,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.891,
+    "ktc95": [
+     0.844,
+     0.945
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "db",
+   "ten": "Δb*",
+   "hydro": {
+    "min": -9.0,
+    "p10": -4.4,
+    "trung_vi": -3.0,
+    "p90": -1.0,
+    "max": 2.0,
+    "n": 17
+   },
+   "linevue": {
+    "min": -4.0,
+    "p10": -3.1,
+    "trung_vi": 0.5,
+    "p90": 4.1,
+    "max": 5.0,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.123,
+    "ktc95": [
+     0.035,
+     0.232
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "coh",
+   "ten": "coh (≤ 1 = phá vân)",
+   "hydro": {
+    "min": 0.496,
+    "p10": 0.546,
+    "trung_vi": 0.679,
+    "p90": 0.818,
+    "max": 0.868,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.424,
+    "p10": 0.476,
+    "trung_vi": 0.684,
+    "p90": 0.892,
+    "max": 0.945,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.0,
+    "ktc95": [
+     0.0,
+     0.0
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "canh",
+   "ten": "cạnh",
+   "hydro": {
+    "min": 1.147,
+    "p10": 1.2,
+    "trung_vi": 1.599,
+    "p90": 1.962,
+    "max": 2.047,
+    "n": 17
+   },
+   "linevue": {
+    "min": 1.399,
+    "p10": 1.537,
+    "trung_vi": 2.089,
+    "p90": 2.641,
+    "max": 2.779,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.993,
+    "ktc95": [
+     0.972,
+     1.0
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "do_nham",
+   "ten": "nhám",
+   "hydro": {
+    "min": 1.066,
+    "p10": 1.093,
+    "trung_vi": 1.443,
+    "p90": 1.531,
+    "max": 1.572,
+    "n": 17
+   },
+   "linevue": {
+    "min": 1.372,
+    "p10": 1.412,
+    "trung_vi": 1.572,
+    "p90": 1.733,
+    "max": 1.773,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.945,
+    "ktc95": [
+     0.851,
+     0.997
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "khoi_toi",
+   "ten": "khối tối",
+   "hydro": {
+    "min": 0.0,
+    "p10": 0.0,
+    "trung_vi": 0.043,
+    "p90": 0.185,
+    "max": 0.271,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.0,
+    "p10": 0.006,
+    "trung_vi": 0.031,
+    "p90": 0.056,
+    "max": 0.062,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.595,
+    "ktc95": [
+     0.374,
+     0.815
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "chenh_sang",
+   "ten": "chênh sáng",
+   "hydro": {
+    "min": -18.253,
+    "p10": -13.134,
+    "trung_vi": 1.635,
+    "p90": 14.373,
+    "max": 25.017,
+    "n": 17
+   },
+   "linevue": {
+    "min": -17.24,
+    "p10": -14.332,
+    "trung_vi": -2.7,
+    "p90": 8.932,
+    "max": 11.839,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.429,
+    "ktc95": [
+     0.218,
+     0.637
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "do_toi_lom",
+   "ten": "tối lõm",
+   "hydro": {
+    "min": 0.933,
+    "p10": 1.401,
+    "trung_vi": 4.05,
+    "p90": 6.496,
+    "max": 8.3,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.836,
+    "p10": 1.269,
+    "trung_vi": 3.0,
+    "p90": 4.732,
+    "max": 5.165,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.626,
+    "ktc95": [
+     0.436,
+     0.824
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  },
+  {
+   "dac_tinh": "do_sang_noi",
+   "ten": "sáng nổi",
+   "hydro": {
+    "min": 1.463,
+    "p10": 1.635,
+    "trung_vi": 2.375,
+    "p90": 5.4,
+    "max": 6.1,
+    "n": 17
+   },
+   "linevue": {
+    "min": 1.131,
+    "p10": 1.146,
+    "trung_vi": 1.204,
+    "p90": 1.263,
+    "max": 1.277,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.872,
+    "ktc95": [
+     0.758,
+     0.972
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "bao_hoa",
+   "ten": "bão hoà",
+   "hydro": {
+    "min": -31.721,
+    "p10": -27.419,
+    "trung_vi": -21.041,
+    "p90": 3.213,
+    "max": 6.548,
+    "n": 17
+   },
+   "linevue": {
+    "min": -14.633,
+    "p10": -12.136,
+    "trung_vi": -2.148,
+    "p90": 7.84,
+    "max": 10.337,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.256,
+    "ktc95": [
+     0.059,
+     0.45
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả · lệch 2 bộ (xem cách vẽ / camera)"
+  },
+  {
+   "dac_tinh": "bong_min",
+   "ten": "bóng mịn",
+   "hydro": {
+    "min": 0.017,
+    "p10": 0.018,
+    "trung_vi": 0.047,
+    "p90": 0.107,
+    "max": 0.169,
+    "n": 17
+   },
+   "linevue": {
+    "min": 0.011,
+    "p10": 0.016,
+    "trung_vi": 0.036,
+    "p90": 0.056,
+    "max": 0.06,
+    "n": 2
+   },
+   "auc_hydro": {
+    "auc": 0.059,
+    "ktc95": [
+     0.0,
+     0.18
+    ],
+    "n": 17
+   },
+   "auc_linevue": null,
+   "ket_luan_exp": "THIẾU",
+   "ket_luan_autoline": "chỉ mô tả"
+  }
+ ],
+ "muc_hydro": {},
+ "bon_so": {
+  "Hydro": {
+   "khung": 51,
+   "box": 51,
+   "a_vet_tren_box_trung_vi": 0.2322,
+   "c_vet_toi_ro_ngoai_box_trung_vi": 64.0,
+   "c_vet_ngoai_box_to_trung_vi": 26.0,
+   "d_box_khong_vet_ro": 0.0,
+   "khung_co_bong": 0
+  },
+  "LineVue": {
+   "khung": 4,
+   "box": 4,
+   "a_vet_tren_box_trung_vi": 0.1227,
+   "c_vet_toi_ro_ngoai_box_trung_vi": 19.5,
+   "c_vet_ngoai_box_to_trung_vi": 6.0,
+   "d_box_khong_vet_ro": 0.0,
+   "khung_co_bong": 0
+  }
+ }
+}

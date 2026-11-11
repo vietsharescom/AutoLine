@@ -18,6 +18,7 @@ NGUON = ROOT / "configs" / "tieu_chuan_ky_thuat.yaml"
 OUT = ROOT / "docs" / "records" / "references" / "ALN-REF-018" / "ALN-REF-018_TIEU_CHUAN_KY_THUAT.xlsx"
 COT = [("id", "Mã", 8), ("tang", "Tầng", 14), ("nhom", "Nhóm", 11), ("ten", "Tên yêu cầu", 30), ("don_vi", "Đơn vị", 11),
        ("thong_so", "Thông số kỹ thuật (giá trị chuẩn / đo được)", 42), ("nguong", "Ngưỡng detect / chấp nhận", 36),
+       ("tc_hydro", "TIÊU CHUẨN HYDRO", 40), ("tc_linevue", "TIÊU CHUẨN LINEVUE", 40), ("tc_tong_hop", "TIÊU CHUẨN TỔNG HỢP (AutoLine)", 40),
        ("mo_ta", "Mô tả nhận dạng", 42), ("dac_trung", "Đặc trưng đã trích (số đo thật)", 32), ("anh", "Ảnh mẫu (link)", 30),
        ("tai_lieu", "Tài liệu (link)", 30), ("nguon", "Nguồn (V0 đo · V1 tài liệu · V3 ước)", 13), ("trang_thai", "Trạng thái", 10),
        ("viec", "Việc kế / cách cập nhật", 32), ("dung_cho", "Dùng cho", 20)]

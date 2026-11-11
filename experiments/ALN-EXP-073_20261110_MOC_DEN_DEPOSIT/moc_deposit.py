@@ -27,11 +27,13 @@ sys.path.insert(0, str(E67))
 sys.path.insert(0, str(E65))
 import deposit_mau as DM  # noqa: E402
 
-V2 = "--khoiv2" in sys.argv   # phiên 34: dương = khối vùng pixel (EXP-068 §4c); px vết ngoài box vẫn từ lượt cũ
+V3K = "--khoiv3" in sys.argv  # phiên 35: dương = khối v3 (QĐ 231)
+V2 = "--khoiv2" in sys.argv or V3K   # phiên 34: dương = khối vùng pixel (EXP-068 §4c); px vết ngoài box vẫn từ lượt cũ
 R67 = ROOT / "runs/ALN-EXP-067/deposit"
-R67K = ROOT / ("runs/ALN-EXP-067_khoiv2/deposit" if V2 else "runs/ALN-EXP-067/deposit")
-OUT = ROOT / ("runs/ALN-EXP-073_khoiv2" if V2 else "runs/ALN-EXP-073")
-FIG = HERE / ("figs_khoiv2" if V2 else "figs")
+HT = "_khoiv3" if V3K else "_khoiv2" if V2 else ""
+R67K = ROOT / f"runs/ALN-EXP-067{HT}/deposit"
+OUT = ROOT / f"runs/ALN-EXP-073{HT}"
+FIG = HERE / (f"figs{HT}" if HT else "figs")
 SEED, TL, NOI, N_AM = 20261110, 0.30, 0.5, 5
 DT_DEP, RONG_DEP = 0.014, 0.07           # T2-S16 (1)
 DTS = ["dien_tich_soi2", "rong_soi", "dai_soi", "tl", "dL", "C_vet", "da", "db"]

@@ -1,6 +1,6 @@
 # Thẻ lớp AutoLine — abrasion
 
-Nguồn số mới: `runs\ALN-EXP-067_khoiv2\abrasion\ket_qua.json` · vết: Hydro 0 · LineVue 16 · sinh bởi `the_lop.py` (QĐ 225 / 227). Ngưỡng TẠM tới khi chia gold Hydro (ALN-025).
+Nguồn số mới: `runs\ALN-EXP-067_khoiv3\abrasion\ket_qua.json` · vết: Hydro 0 · LineVue 16 · sinh bởi `the_lop.py` (QĐ 225 / 227). Ngưỡng TẠM tới khi chia gold Hydro (ALN-025).
 
 ## A. Số CŨ (cách đo cũ — chỉ đối chiếu, không phải chuẩn)
 
@@ -13,24 +13,24 @@ Nguồn số mới: `runs\ALN-EXP-067_khoiv2\abrasion\ket_qua.json` · vết: Hy
 
 | Đặc tính | Hydro trung vị [p10–p90] | LineVue trung vị [p10–p90] | AUC vết ↔ nền Hydro | AUC LineVue | Kết luận EXP | **Kết luận AutoLine** |
 |---|---|---|---|---|---|---|
-| diện tích tối (sợi²) | — | 0.33 [0.103–1.61] | — | — | — | chỉ mô tả |
-| rộng (sợi) | — | 0.959 [0.461–2.491] | — | — | — | chỉ mô tả |
-| dài (sợi) | — | 2.231 [0.889–8.23] | — | — | — | chỉ mô tả |
-| tỉ lệ tương phản | — | 0.471 [0.38–0.556] | — | — | — | chỉ mô tả |
-| vết / box | — | 0.133 [0.048–0.501] | — | — | — | chỉ mô tả |
-| ΔL* (âm = tối) | — | -22.353 [-41.177–-11.177] | — | 0.436 [0.209–0.717] | THIẾU | chỉ mô tả |
-| C* độ màu | — | 8.944 [5.991–14.357] | — | 0.441 [0.237–0.648] | THIẾU | chỉ mô tả |
-| Δa* | — | 0.0 [-2.0–1.0] | — | 0.423 [0.168–0.707] | THIẾU | chỉ mô tả |
-| Δb* | — | -0.5 [-6.5–2.0] | — | 0.561 [0.365–0.77] | THIẾU | chỉ mô tả |
-| coh (≤ 1 = phá vân) | — | 1.008 [0.97–1.04] | — | 0.344 [0.128–0.587] | THIẾU | chỉ mô tả |
-| cạnh | — | 1.36 [1.028–2.007] | — | 0.786 [0.592–0.929] | THIẾU | chỉ mô tả |
-| nhám | — | 1.276 [0.952–1.432] | — | 0.709 [0.495–0.898] | THIẾU | chỉ mô tả |
-| khối tối | — | 0.006 [0.0–0.037] | — | 0.508 [0.357–0.668] | THIẾU | chỉ mô tả |
-| chênh sáng | — | 10.874 [-7.487–27.046] | — | 0.561 [0.321–0.806] | THIẾU | chỉ mô tả |
-| tối lõm | — | 1.729 [0.804–2.929] | — | 0.526 [0.306–0.709] | THIẾU | chỉ mô tả |
-| sáng nổi | — | 2.048 [1.482–4.194] | — | 0.776 [0.561–0.929] | THIẾU | chỉ mô tả |
-| bão hoà | — | -8.821 [-20.933–1.546] | — | 0.418 [0.148–0.694] | THIẾU | chỉ mô tả |
-| bóng mịn | — | 0.096 [0.013–0.252] | — | 0.556 [0.306–0.791] | THIẾU | chỉ mô tả |
+| diện tích tối (sợi²) | — | 0.707 [0.266–5.307] | — | — | — | chỉ mô tả |
+| rộng (sợi) | — | 0.859 [0.386–2.381] | — | — | — | chỉ mô tả |
+| dài (sợi) | — | 2.034 [0.86–8.044] | — | — | — | chỉ mô tả |
+| tỉ lệ tương phản | — | 0.279 [0.213–0.373] | — | — | — | chỉ mô tả |
+| vết / box | — | 0.365 [0.174–0.653] | — | — | — | chỉ mô tả |
+| ΔL* (âm = tối) | — | -24.412 [-40.0–-13.529] | — | 0.38 [0.171–0.638] | THIẾU | chỉ mô tả |
+| C* độ màu | — | 9.404 [6.486–12.784] | — | 0.431 [0.252–0.61] | THIẾU | chỉ mô tả |
+| Δa* | — | 0.0 [-1.5–1.75] | — | 0.388 [0.189–0.648] | THIẾU | chỉ mô tả |
+| Δb* | — | 0.0 [-6.5–1.5] | — | 0.449 [0.235–0.651] | THIẾU | chỉ mô tả |
+| coh (≤ 1 = phá vân) | — | 0.992 [0.95–1.025] | — | 0.199 [0.036–0.439] | THIẾU | chỉ mô tả |
+| cạnh | — | 1.345 [0.952–1.947] | — | 0.594 [0.337–0.816] | THIẾU | chỉ mô tả |
+| nhám | — | 1.209 [0.91–1.359] | — | 0.673 [0.418–0.898] | THIẾU | chỉ mô tả |
+| khối tối | — | 0.013 [0.0–0.05] | — | 0.605 [0.487–0.724] | THIẾU | chỉ mô tả |
+| chênh sáng | — | 12.85 [-9.703–25.261] | — | 0.551 [0.316–0.786] | THIẾU | chỉ mô tả |
+| tối lõm | — | 1.991 [1.07–3.121] | — | 0.673 [0.5–0.837] | THIẾU | chỉ mô tả |
+| sáng nổi | — | 2.011 [1.286–4.117] | — | 0.714 [0.505–0.903] | THIẾU | chỉ mô tả |
+| bão hoà | — | -5.705 [-17.294–4.292] | — | 0.541 [0.311–0.776] | THIẾU | chỉ mô tả |
+| bóng mịn | — | 0.134 [0.024–0.26] | — | 0.51 [0.25–0.755] | THIẾU | chỉ mô tả |
 
 ## C. Mức light ↔ important (Hydro, AUC — > 0,5: important cao hơn)
 
@@ -53,10 +53,10 @@ Nguồn số mới: `runs\ALN-EXP-067_khoiv2\abrasion\ket_qua.json` · vết: Hy
  "LineVue": {
   "khung": 42,
   "box": 42,
-  "a_vet_tren_box_trung_vi": 0.1363,
+  "a_vet_tren_box_trung_vi": 0.3704,
   "c_vet_toi_ro_ngoai_box_trung_vi": 22.0,
   "c_vet_ngoai_box_to_trung_vi": 9.0,
-  "d_box_khong_vet_ro": 0.095,
+  "d_box_khong_vet_ro": 0.143,
   "khung_co_bong": 15
  }
 }

@@ -105,5 +105,10 @@ def the(lop, nguon="runs/ALN-EXP-067", hau_to=""):
 
 if __name__ == "__main__":
     v2 = "--khoiv2" in sys.argv   # phiên 34: số đo khối vùng pixel (EXP-068 §4c) → thẻ chính; bản khối cũ giữ hậu tố _khoi_cu
+    v3 = "--khoiv3" in sys.argv   # phiên 35: khối v3 (lan viền + cắt đúng box, QĐ 231) → thẻ chính; bản v2 giữ hậu tố _khoi_v2
     for lop in ([a for a in sys.argv[1:] if not a.startswith("--")] or ["deposit"]):
-        the(lop, "runs/ALN-EXP-067_khoiv2" if v2 else "runs/ALN-EXP-067", "" if v2 else "_khoi_cu")
+        if v3:
+            the(lop, "runs/ALN-EXP-067_khoiv2", "_khoi_v2")
+            the(lop, "runs/ALN-EXP-067_khoiv3", "")
+        else:
+            the(lop, "runs/ALN-EXP-067_khoiv2" if v2 else "runs/ALN-EXP-067", "" if v2 else "_khoi_cu")

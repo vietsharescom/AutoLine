@@ -1,0 +1,139 @@
+{
+ "pilot": {
+  "anh": 23,
+  "seeds": [
+   0,
+   1
+  ],
+  "vet_GT": 76.0,
+  "nguon": {
+   "gpt": {
+    "box": 77.5,
+    "TP": 23.0,
+    "FP": 52.0,
+    "trong_FP_keo": 9.5,
+    "trong_FP_xoa": 42.5,
+    "bo_qua": 2.5,
+    "P03": 0.307
+   },
+   "rf": {
+    "box": 44.5,
+    "TP": 13.0,
+    "FP": 30.5,
+    "trong_FP_keo": 3.0,
+    "trong_FP_xoa": 27.5,
+    "bo_qua": 1.0,
+    "P03": 0.299
+   },
+   "ca_hai": {
+    "box": 8.5,
+    "TP": 5.5,
+    "FP": 3.0,
+    "trong_FP_keo": 1.0,
+    "trong_FP_xoa": 2.0,
+    "bo_qua": 0,
+    "P03": 0.647
+   },
+   "tat_ca": {
+    "box": 130.5,
+    "TP": 41.5,
+    "FP": 85.5,
+    "trong_FP_keo": 13.5,
+    "trong_FP_xoa": 72.0,
+    "bo_qua": 3.5,
+    "P03": 0.327
+   }
+  },
+  "FN": 34.5,
+  "trong_FN_keo_duoc": 13.5,
+  "trong_FN_ve_them": 21.0,
+  "P03": 0.327,
+  "R03": 0.546,
+  "F1_03": 0.409,
+  "nguoi": {
+   "giu": 41.5,
+   "keo_sua": 13.5,
+   "xoa": 72.0,
+   "ve_them": 21.0,
+   "thao_tac_anh": 4.63
+  },
+  "luong": {
+   "gpt_tho": 99.0,
+   "rf_tho": 2423.5,
+   "gop_dai": 130.5,
+   "mask": 155.0,
+   "iom_topk": 211.0,
+   "u2": 156.0,
+   "gate": 2023.5
+  }
+ },
+ "q4": {
+  "anh": 30,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "vet_GT": 55.0,
+  "nguon": {
+   "gpt": {
+    "box": 87.3,
+    "TP": 9.3,
+    "FP": 76.3,
+    "trong_FP_keo": 14.3,
+    "trong_FP_xoa": 62.0,
+    "bo_qua": 1.7,
+    "P03": 0.109
+   },
+   "rf": {
+    "box": 43.0,
+    "TP": 9.3,
+    "FP": 33.7,
+    "trong_FP_keo": 5.7,
+    "trong_FP_xoa": 28.0,
+    "bo_qua": 0,
+    "P03": 0.217
+   },
+   "ca_hai": {
+    "box": 5.7,
+    "TP": 2.7,
+    "FP": 2.7,
+    "trong_FP_keo": 0.7,
+    "trong_FP_xoa": 2.0,
+    "bo_qua": 0.3,
+    "P03": 0.5
+   },
+   "tat_ca": {
+    "box": 136.0,
+    "TP": 21.3,
+    "FP": 112.7,
+    "trong_FP_keo": 20.7,
+    "trong_FP_xoa": 92.0,
+    "bo_qua": 2.0,
+    "P03": 0.159
+   }
+  },
+  "FN": 33.7,
+  "trong_FN_keo_duoc": 20.7,
+  "trong_FN_ve_them": 13.0,
+  "P03": 0.159,
+  "R03": 0.387,
+  "F1_03": 0.225,
+  "nguoi": {
+   "giu": 21.3,
+   "keo_sua": 20.7,
+   "xoa": 92.0,
+   "ve_them": 13.0,
+   "thao_tac_anh": 4.19
+  },
+  "luong": {
+   "gpt_tho": 104.0,
+   "rf_tho": 3482.7,
+   "gop_dai": 136.0,
+   "mask": 156.7,
+   "iom_topk": 216.0,
+   "u2": 159.7,
+   "gate": 2087.7
+  }
+ }
+}

@@ -1,5 +1,5 @@
 # ALN-EXP-070 — Đợt 3 lớp HÌNH DẠNG: bent · crushed · spaced · broken — đặc trưng hình học đường khe / sợi
-ID: ALN-EXP-070 | Version: v0.1 | Status: APPROVED (QĐ 228 — Andy "duyệt", phiên 34) | Date: 2026-11-10
+ID: ALN-EXP-070 | Version: v0.2 | Status: APPROVED (QĐ 228 — Andy "duyệt", phiên 34) | Date: 2026-11-10
 Truy vết: SRS-DATA-001 / 002 · QĐ 92 / 109 / 201 / 218 / 222 / 225 · [EXP-067 §0](../ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) · EXP-044 (bề rộng sợi) · tiêu chuẩn T2-02 / T2-05 / T2-06 / T2-07 | Bước pipeline: 2 + 8
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-070/`
 Loại: **đo + thống kê offline (code đo hình học mới)** — không đổi vận hành | Train? **KHÔNG** · GPT? **KHÔNG** · GPU? **phương án A: KHÔNG** (khe từ cường độ, `V2.tim_khe`) · **phương án B (tuỳ chọn): CÓ** — SAM 3 tách từng sợi trong box, chạy song song được · 0 USD (QĐ 201)
@@ -141,13 +141,49 @@ Hình: [khe_ho_toi.png](figs/khe_ho_toi.png) — tím = khe hở máy tìm: bent
 | **v3 (lan theo trục)** | **0,83 [0,69–0,96]** | 0,76 | 0,84 | bent phủ đủ; broken C3:090 / C1:001 đúng chỗ cắt ngang; C1:016 / C3:108_01 còn lan dọc khe (hạt giống nhỏ nằm trên khe) |
 → v3 vẫn **TÁCH CẶP** theo tiêu chí (≥ 0,75, cận dưới > 0,65) nhưng sát; còn 46 % box không thấy khe hở (broken sợi bung sáng).
 
+### 4d. bent ↔ broken v4 — khe hở kiểu lan viền như deposit + nhánh SÁNG + tách ngang (phiên 35, Andy: "LÀM CHO XONG BENT")
+**Code:** [khe_ho_toi_v4.py](khe_ho_toi_v4.py) — dữ liệu ra `runs/ALN-EXP-070/khe_ho_toi_v4.json`. Tham số Claude đặt trước khi chạy, không dò trên mẫu. CPU, 0 USD.
+- **Khe hở (tím):** lõi = tối ≥ 30 % + mở 0,15 sợi; giữ **mọi** lõi ≥ 0,05 sợi², **trừ** lõi chỉ rộng như khe thường (< 1,5 × bề rộng khe thường đo ở vành ngoài box của chính khung). Lõi lan sang viền tối ≥ 15 % liền kề, theo dải trục lõi, **cắt đúng box** (như khối v3, QĐ 231).
+- **Nhánh SÁNG (vàng)**, dành cho đầu sợi đứt: đốm sáng ≥ 25 % lớn nhất trong box → H7 góc lệch so hướng sợi · H8 diện tích.
+- **H9 tách ngang** (ALN-242, Hydro Bảng S1 "lệch < / > 1 sợi"): bề rộng khe hở max − bề rộng khe thường (đơn vị: sợi).
+- Lượt 1 có giới hạn lan 0,5 sợi quanh lõi → cắt mất đuôi nêm của bent (C1:032, C3:108_00), nên đã bỏ (dải trục vẫn chặn ngang). Số dưới đây là lượt 2.
+
+| Đặc trưng (vết bent / broken có đo được) | AUC theo hướng tách [KTC 95 %] | Trung vị bent / broken |
+|---|---|---|
+| **H1 góc lệch khe hở so hướng sợi** (13 / 9) | **0,92 [0,76–1,00]** (v3: 0,83 [0,69–0,96]) | 3,1° / 13,4° |
+| diện tích khe hở (13 / 9) | 0,76 [0,52–0,94] | 3,48 / 1,04 sợi² |
+| H5 dài / rộng (13 / 9) | 0,70 [0,39–0,96] | 12,4 / 3,7 |
+| H7 góc lệch đốm sáng (14 / 25) | 0,65 [0,45–0,85] | 2,8° / 6,9° |
+| H8 diện tích đốm sáng (14 / 25) | 0,63 [0,43–0,81] | 0,45 / 0,20 sợi² |
+| H9 tách ngang (13 / 9) | 0,51 [0,25–0,78] | 0,57 / 0,55 sợi · ≥ 1 sợi: bent 0 / 13 · broken 1 / 9 |
+
+- **Độ phủ:** 136 box. Có khe hở: 51 (v3: 73). Có đốm sáng: 92. Có ít nhất một trong hai: **98 / 136 = 72 %** (v3: 54 %).
+- **bent:** 13 / 15 vết có khe hở dọc sợi (lệch ~3°). Phần tô **nằm trong box**, phủ thân nêm (hình hàng 2). Đây là dấu hiệu bent ổn định.
+- **broken:** chỉ 9 / 31 vết có khe hở tối, đa số broken là sợi bung **sáng**. Nhánh sáng đã bắt được các ca này (C2:043, C2:058, C1:001_03) nhưng **không tách** được với bent (0,65), vì cạnh khe bent cũng có vệt sáng dọc sợi.
+- **H9 không dùng được:** bent có 0 / 13 vết tách ≥ 1 sợi, không tách được với broken. "Lệch 1 sợi" của Hydro là độ **lệch của chính sợi** chứ không phải bề rộng khe → cần mask từng sợi để đo (SAM 3 / nhiều khung).
+- **Sai sót phát hiện khi vẽ:** hình §4c được vẽ với cỡ sợi **cố định 33 px**, không phải cỡ sợi thật của khung. Vì vậy hình cũ ≠ số đo trong json; 2 ca "lan dọc khe thường" (C1:016, C3:108_01) chỉ có trên hình. Vẽ lại với cỡ sợi thật thì v3 không thấy khe ở 2 ca này (hàng 3), và v4 cũng vậy, không tô sai.
+- **Còn hở:** C3:090 broken vẫn lan sang khe thường cạnh chỗ cắt (hình chữ H) · C1:016, C3:108_01 không tô gì (vết mờ) · mẫu nhỏ (13 / 9), chỉ Hydro, chưa chia gold → **không chốt ngưỡng**.
+
+![v3 ↔ v4](figs/khe_ho_toi_v4.png)
+
+**22 vết broken không có khe hở tối** ([tam_broken_khong_khe.py](tam_broken_khong_khe.py)). Claude nhìn (V3, chưa Andy xác nhận). Câu "sợi bung sáng" ở trên **quá rộng**, thực tế có 4 nhóm:
+- **A. Sợi lòi ra MÉP cáp, in trên nền xanh** (ô 2, 4, 6, 7, 8, 9, 11, 14, 16, 17 — khoảng 10 vết). Nằm ở biên dạng cáp nên phép đo khe trong mask không thấy → cần đo **biên dạng mép** (sợi nhô khỏi đường viền cáp). G10 "lòi mép" ở §4b đo theo cách khác, phải kiểm lại.
+- **B. Đầu sợi đứt sáng nằm cắt ngang trên mặt cáp** (ô 3, 5, 10, 12, 13, 15 — khoảng 6). Đốm vàng bắt được một phần; ô 10 và 15 là mảnh trắng mảnh nên chưa bắt được.
+- **C. Lỗ tối nhỏ** (ô 1, 18, 19, 21 — khoảng 4). Nhỏ hơn mức tối thiểu 0,05 sợi² hoặc không đủ tối 30 %.
+- **D. Mờ, Claude không thấy rõ lỗi** (ô 20, 22).
+
+![22 vết broken không khe](figs/broken_khong_khe_22.png)
+
+Phiếu không bắt buộc: [broken_khong_khe_22_ANDY.xlsx](figs/broken_khong_khe_22_ANDY.xlsx). Andy chỉ điền những ô Claude xếp sai nhóm; để trống nghĩa là đồng ý.
+
 ## 5. Kết luận — **ĐẠT: 4 lớp hình dạng có đặc trưng hình học; 5 / 6 cặp tách** (V0, chỉ Hydro, không chốt ngưỡng)
 1. **spaced ↔ bent (cặp chuyên gia hay nhầm, QĐ 225):** tách bằng **độ ĐỀU của khe (G5)** + **đáy khe tối (G4)** — đúng luật H-01 (REF-015, bài kiểm mắt 16 / 18) nay đo được bằng số. EXP-071 làm sâu (ca chồng lấn).
 2. **crushed ↔ abrasion:** crushed có đặc trưng hình dạng (G3 / G5) nhưng yếu (0,72–0,79); abrasion chỉ LineVue, crushed chỉ Hydro → so khác bộ ở EXP-069.
-3. **bent ↔ broken CHƯA tách** → cần đặc trưng thêm (sợi lòi / đầu đứt — G7b phình chưa đủ).
+3. **bent ↔ broken TÁCH khi có khe hở tối** (§4d v4: góc lệch khe hở H1 **0,92 [0,76–1,00]** — bent khe dọc sợi ~3°, broken cắt xiên ~13°). Đặc trưng §4b (G9–G11) không tách. **Chưa đủ cho broken sợi bung SÁNG** (22 / 31 vết broken không có khe tối; nhánh sáng H7 chỉ 0,65) và độ lệch "1 sợi" theo Hydro chưa đo được (H9 0,51) → cần mask từng sợi.
 4. **Giới hạn:** bent chỉ 12 vết, AUC 1,00 (G3 / G5) có thể do mẫu nhỏ + box bent nằm ở đoạn cáp nhiều lỗi khác (201 khung nhiều lớp) → cần kiểm trên khung chỉ có bent · LineVue không có mẫu → thẻ "chỉ Hydro" · sợi 33 px TẠM · gold chưa chia → không chốt ngưỡng.
 
 ## 6. Lịch sử
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | v0.1 | 2026-11-10 | DRAFT phiên 34 — QĐ 225, danh mục EXP-067 §0 |
+| v0.2 | 2026-11-10 | Phiên 35 — §4d bent ↔ broken v4 (khe hở lan viền cắt đúng box + nhánh sáng + H9) · sửa §5 mục 3 cho khớp §4c / §4d · ghi sai sót hình §4c (sợi 33 px cố định) |

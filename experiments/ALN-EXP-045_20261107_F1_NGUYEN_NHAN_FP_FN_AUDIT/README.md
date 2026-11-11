@@ -276,7 +276,7 @@ CSV Andy: `runs/ALN-EXP-045/f1_andy_v1_20261108.csv` (147 ô; sha trong `ket_qua
 | T2c | B nay `co_vet` **2 / 10 = 20 %** (< 30 %) → số 14 % L01 **không** bị nghi thiên "giữ" | = | — |
 | T3 | `vet_chua_ve` A **12 / 40 = 30 %** · B 1 / 10 · C 6 / 35 = 17 % · gộp **19 / 85 = 22 %** (KTC 95 % theo video 0,13–0,33); A ≥ 25 % → **kích hoạt**; video `inspection_04` 5 / 9 (xem tay) | gộp 20 / 85 | kích hoạt |
 | T4 | rác thật 36 box: lớn nhất **N01 bụi / bẩn 41,7 %** (≥ 40 %) → F2 ưu tiên âm khó N01 | 6 box | ưu tiên |
-| T5 | chưa chạy (≥ 48 giờ sau 08/11) | — | chờ |
+| T5 | **BỎ — QĐ 192** (08/11: không giao gán cho Andy; máy dùng thẳng 147 nhãn) — ghi lại phiên 35 | — | không làm |
 | T6 | E 25 ô · G 12 ô | — | ✅ |
 
 **3 khối box máy bị "xoá" (n = 85):** rác thật **36 (42 %)** · thước thiếu (`vet_chua_ve`) **19 (22 %)** · bất định **13 (15 %)** · hình học **9 (11 %)** · vết đúng 8 (9 %).

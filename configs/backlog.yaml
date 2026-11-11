@@ -1958,7 +1958,7 @@ items:
   kiem:
   - exp:EXP-070
   tai_lieu: 'experiments/ALN-EXP-070_20261110_LOP_HINH_DANG/README.md'
-  ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+  ghi_chu: 'Phiên 34, chương trình QĐ 225. Phiên 35 (Andy: "ghi note làm sau hay bắt buộc làm 9 / 31"): KHÉP mức hiện tại — v4 §4d bent ↔ broken tách khi có khe tối (H1 0,92); vết không khe → cờ người xem, không chặn pipeline. CẢI TIẾN LÀM SAU (không bắt buộc): (1) nhánh LÒI MÉP — đo sợi nhô khỏi đường viền cáp trên nền xanh (~10 / 22 vết broken chưa bắt; kiểm lại G10 §4b trước) · (2) đầu sợi sáng mảnh cắt ngang (ô 10 / 15) · (3) lỗ tối nhỏ — hạ cỡ lõi tối thiểu (~4 vết) · (4) "lệch 1 sợi" Hydro cần mask từng sợi (SAM 3 / nhiều khung) · (5) C3:090 lan sang khe bên (chữ H). Tấm: figs/broken_khong_khe_22.png.'
 - key: ALN-242
   loai: Task
   cha: ALN-053
@@ -2007,6 +2007,64 @@ items:
   - exp:EXP-075
   tai_lieu: 'experiments/ALN-EXP-075_20261110_WELDED_DEPOSIT_KHOI_THO/README.md'
   ghi_chu: 'Phiên 34, chương trình QĐ 225.'
+- key: ALN-251
+  loai: Task
+  cha: ALN-053
+  ten: 'Bỏ 4 phiếu chấm giao Andy (EXP-068 tam_kiem_50 · 070 broken_khong_khe_22 · 072 vùng V / R · 073 tấm âm) theo QĐ 192 — gỡ "chờ Andy chấm" khỏi README, thay đường máy làm'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy nói "ok" · Claude sửa README
+  dod: 'Andy "ok" → 4 README ghi "phiếu bỏ — QĐ 192" + đường máy · không xoá tệp phiếu'
+  kiem: []
+  tai_lieu: 'docs/records/reports/ALN-RPT-037_20261110_KE_HOACH_DAC_TINH_THEO_LOI_MODEL/README.md'
+  ghi_chu: 'Phiên 35 hàng đợi #55 (CA-043).'
+- key: ALN-250
+  loai: Task
+  cha: ALN-053
+  ten: 'CA-043 máy chặn: check_docs báo khi README / RPT mới có "Andy gán / Andy chấm / phiếu _ANDY" (QĐ 192) + ngưỡng code EXP phải đọc từ tieu_chuan_ky_thuat.yaml (ghi mã dòng)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy đồng ý · Claude viết test + check
+  dod: 'test đỏ trước → check_docs luật mới → 0 vi phạm'
+  kiem: []
+  tai_lieu: 'PROJECT_STATUS.md'
+  ghi_chu: 'Phiên 35 #56 / #76.'
+- key: ALN-249
+  loai: Task
+  cha: ALN-053
+  ten: 'P1 (RPT-037 §0) — EXP-079 áp bảng đặc tính lên đầu ra B0 (bộ kiểm box K1 mép · K2 vạch · K3 chấm · K4 không vết rõ · K6 gộp vùng) → P / R / F1 / thao tác; kế tiếp: đo đặc trưng box TP ↔ FP trên B0 để viết lại ngưỡng lọc'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: Claude (CPU, 0 USD) · QĐ 237 chạy thử trước
+  dod: 'v1 C (gây hại) · v2 XONG 11/11: T2-L1 tương phản p95 < 0,33 → Q4 A / pilot B → KẾ: thêm đặc trưng pixel (phá vân · cạnh · nhám · màu so T2-S0) vào T2-L1 · README v0.3 · Excel sinh lại khi Andy đóng tệp'
+  kiem:
+  - exp:EXP-079
+  tai_lieu: 'experiments/ALN-EXP-079_20261111_AP_DAC_TINH_KIEM_BOX_B0/README.md'
+  ghi_chu: 'Phiên 35: Andy "ưu tiên cho chạy thử mà chưa cần kế hoạch thử nghiệm viết sau" (QĐ 237).'
+- key: ALN-248
+  loai: Task
+  cha: ALN-053
+  ten: 'K1 (RPT-037, QĐ 234) — EXP-078 bảng lỗi model theo lớp: bỏ sót · báo nhầm (rơi trên chấm / khe / loá / bóng / mép / vết lạ) · sai lớp · vỡ mảnh; B0 + S3 trên pilot OOF + Q4 (không gold), chỉ đọc kết quả sẵn'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → bang_loi.py → bảng lớp × loại lỗi + thao tác / nhóm (khớp B0 ±2 %) + tấm ảnh → Andy chọn 2–3 nhóm (K2)'
+  kiem:
+  - exp:EXP-078
+  tai_lieu: 'experiments/ALN-EXP-078_20261110_BANG_LOI_MODEL_THEO_LOP/README.md'
+  ghi_chu: 'Phiên 35: Andy "duyệt" RPT-037 (QĐ 234). QĐ 236 duyệt README → lượt 1 XONG 11/11 (pilot + Q4, SC-20261111-01); còn lượt 2 E2.'
+- key: ALN-247
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-077 bề mặt chuẩn HYDRO (T2-S0 cột Hydro): nhám nền + chấm nền (mật độ / cỡ / màu nâu) cùng cách đo LineVue T2-S0 — làm trước EXP-073 deposit ↔ chấm'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt README (QĐ 109) · Claude chạy (CPU, 0 USD)
+  dod: 'README APPROVED → be_mat_hydro.py → T2-S0 cột Hydro + chấm nền vào T2-S16 / T2-D1 + tấm Andy liếc + sổ cái'
+  kiem:
+  - exp:EXP-077
+  tai_lieu: 'experiments/ALN-EXP-077_20261110_BE_MAT_CHUAN_HYDRO/README.md'
+  ghi_chu: 'Phiên 35: Andy "việc đầu tiên là phải tìm pixel bề mặt chuẩn của Hydro … LineVue chuẩn bề mặt đã có rồi".'
 - key: ALN-246
   loai: Task
   cha: ALN-053

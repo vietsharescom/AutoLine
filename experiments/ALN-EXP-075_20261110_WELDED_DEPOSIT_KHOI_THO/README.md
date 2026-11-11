@@ -1,5 +1,5 @@
 # ALN-EXP-075 — Welded (kim loại chảy) ↔ deposit overheat / deposit khối thô: đặc trưng tách thay T2-S17 chỉ dùng phá vân
-ID: ALN-EXP-075 | Version: v0.2 | Status: APPROVED (QĐ 229 — Andy "ok", phiên 34) · ĐÃ CHẠY — kết quả V0 "CÓ ĐẶC TRƯNG TÁCH (sát ngưỡng, chỉ cỡ vết)"; chưa DONE (chưa qua run_exp.py, chờ Claude chính QC) | Date: 2026-11-10
+ID: ALN-EXP-075 | Version: v0.3 | Status: APPROVED (QĐ 229 — Andy "ok", phiên 34) · ĐÃ CHẠY — kết quả V0 "CÓ ĐẶC TRƯNG TÁCH (sát ngưỡng, chỉ cỡ vết)"; chưa DONE (chưa qua run_exp.py, chờ Claude chính QC) | Date: 2026-11-10
 Truy vết: SRS-DATA-001 / 002 · QĐ 92 / 109 / 201 / 222 / 225 · QĐ 220 (welded = kim loại chảy; overheat chưa chảy = deposit) · tiêu chuẩn T2-S17 · [EXP-065 báo cáo v0.4 §7.3](../ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/BAO_CAO_THU_NGHIEM.md) · [EXP-067 §0](../ALN-EXP-067_20261110_DAC_TINH_VET_TRONG_BOX_CHUYEN_GIA/README.md) | Bước pipeline: 2 + 8
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-075/`
 Loại: **đo + thống kê offline** — không đổi vận hành | Train? **KHÔNG** · GPT? **KHÔNG** · GPU? **KHÔNG** · 0 USD (QĐ 201)
@@ -75,6 +75,18 @@ Chạy [`welded_deposit_v3.py`](welded_deposit_v3.py) (2 tiến trình, ~4 phút
 - ⚠️ **Ca khối thô Andy1011 (5 frame) VẪN bị gọi welded** (coh 0,23–0,32, cạnh 1,32–1,47) — ca này đo bằng "vết tối lớn nhất" ảnh không box (không cùng cách với khối trong box) → cần đo lại trong box / Andy xác nhận ca này là deposit hay welded.
 - Ngưỡng chọn trên cùng mẫu → lạc quan.
 
+### 4d. ĐO LẠI trên khối v3 (phiên 35, `--khoiv3`, `runs/ALN-EXP-075_khoiv3/`, hình [figs_khoiv3/](figs_khoiv3/))
+Khối v3 = lan viền nhạt + cắt đúng box (Andy duyệt) · LineVue deposit 22 → 20 vết (QĐ 231: 4 box chuyển sang mốc).
+| | v2 | **v3** |
+|---|---|---|
+| Phá vân coh welded ↔ deposit Hydro | 0,90 [cận dưới 0,81] | **0,90 [0,81]** — welded 0,67 · deposit 0,94 |
+| cạnh · nhám | 0,81 · 0,75 | 0,82 · 0,77 |
+| Luật coh + cạnh (cạnh ≥ ngưỡng Youden) | ngưỡng 1,29: welded 12 / 17 · deposit nhầm 2 / 39 | ngưỡng 1,35: welded **12 / 17** · deposit nhầm **2 / 39** |
+| LineVue deposit (gốc / overheat) gọi welded | 0 / 9 · 0 / 11 | 0 / 7 · 0 / 11 |
+| Ca khối thô Andy1011 (5 frame) gọi welded | 3 / 5 | 2 / 5 |
+
+→ Kết luận **giữ nguyên** (có đặc trưng tách, sát ngưỡng). Ca khối thô giảm từ 3 / 5 xuống 2 / 5 chỉ vì ngưỡng cạnh chọn lại trên mẫu (1,29 → 1,35). Số đo của 5 frame này không đổi, vì chúng vẫn đo theo kiểu "vết tối lớn nhất trong ảnh không box", không phải khối trong box. Vậy **không phải cải thiện thật**. Việc mở vẫn như cũ: Andy xác nhận ca này là deposit hay welded, hoặc đo lại trong box.
+
 ## 5. Kết luận — **CÓ ĐẶC TRƯNG TÁCH, sát ngưỡng (V0)** · về thực chất MỘT PHẦN
 1. **Theo bảng tiêu chí:** "rộng vết" AUC 0,76 ≥ 0,75, cận dưới 0,62 > 0,60, và luật 2 điều kiện **không** gọi welded ở khối thô f00081435…636 (0 / 5; chỉ coh: 5 / 5) → đạt "CÓ ĐẶC TRƯNG TÁCH". Đề xuất sửa T2-S17 (TẠM, chỉ gắn cờ): **coh ≤ 0,79 VÀ rộng vết > ~0,85 sợi** → nghi welded; giảm deposit Hydro bị gọi nhầm 27 % → 11 %.
 2. **Nhưng:** đặc trưng tách là **cỡ** (không phải dấu "kim loại chảy"); sát ngưỡng (cận dưới 0,62); welded bắt được chỉ 41 %. 4 đặc trưng "chảy" mới (phản xạ kim loại, khe mất, liền khối) **không tách** trên khối pixel v3.
@@ -88,3 +100,4 @@ Chạy [`welded_deposit_v3.py`](welded_deposit_v3.py) (2 tiến trình, ~4 phút
 |---|---|---|
 | v0.1 | 2026-11-10 | DRAFT phiên 34 — theo QĐ 225 (cặp dễ nhầm welded ↔ deposit khối thô) |
 | v0.2 | 2026-11-10 | APPROVED QĐ 229 → chạy `welded_deposit_v3.py`: §4 kết quả + §5 kết luận CÓ ĐẶC TRƯNG TÁCH sát ngưỡng (cỡ vết), V0 |
+| v0.3 | 2026-11-10 | Phiên 35 — §4d đo lại trên khối v3 (`--khoiv3`); kết luận giữ nguyên |

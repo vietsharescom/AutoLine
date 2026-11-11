@@ -155,6 +155,12 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261110_andy_aln_qd229_duyet_exp069_071_073_075.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 229 duyệt EXP-069 / 071 / 073 / 075 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261110_andy_aln_qd230_khe_mep_scratch_day_dac_uu_tien.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 230 khe / mép + scratch dày đặc ưu tiên, hoãn discoloration / bóng / corrosion (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261110_andy_aln_qd231_lv_deposit_la_moc.md | chat phiên ALN 2026-11-10 (phiên 34) — QĐ 231 2 ảnh LineVue deposit là mốc (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd232_duyet_exp073_v04.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 232 duyệt EXP-073 v0.4 mốc ↔ deposit (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd233_duyet_exp077.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 233 duyệt EXP-077 bề mặt chuẩn Hydro (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd234_duyet_rpt037.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 234 duyệt kế hoạch RPT-037 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd235_hieu_chinh_pilot_e2_e3_nghiem_thu.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 235 hiệu chỉnh trên pilot T11 + E2, E3 để dành nghiệm thu (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261110_andy_aln_qd236_duyet_exp078.md | chat phiên ALN 2026-11-10 (phiên 35) — QĐ 236 duyệt EXP-078 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261111_andy_aln_qd237_chay_thu_truoc_exp079.md | chat phiên ALN 2026-11-11 (phiên 35) — QĐ 237 chạy thử EXP-079 trước, kế hoạch sau (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |
