@@ -1,0 +1,62 @@
+{
+ "scratch": {
+  "n": 35,
+  "ngang_trung_vi": 0.34,
+  "ngang_p10": 0.24,
+  "box_ngang_duoi_025": 0.17,
+  "dai_trung_vi": 2.89,
+  "dai_tren_15": 0.83,
+  "dai_rong_trung_vi": 6.71
+ },
+ "crushed": {
+  "n": 32,
+  "ngang_trung_vi": 0.63,
+  "ngang_p10": 0.29,
+  "box_ngang_duoi_025": 0.09,
+  "dai_trung_vi": 2.29,
+  "dai_tren_15": 0.66,
+  "dai_rong_trung_vi": 3.03
+ },
+ "deposit": {
+  "n": 8,
+  "ngang_trung_vi": 0.7,
+  "ngang_p10": 0.38,
+  "box_ngang_duoi_025": 0.12,
+  "dai_trung_vi": 1.76,
+  "dai_tren_15": 0.5,
+  "dai_rong_trung_vi": 2.03
+ },
+ "welded strand": {
+  "n": 1,
+  "ngang_trung_vi": 1.29,
+  "ngang_p10": 1.29,
+  "box_ngang_duoi_025": 0.0,
+  "dai_trung_vi": 4.35,
+  "dai_tren_15": 1.0,
+  "dai_rong_trung_vi": 3.36
+ },
+ "vach_claude_bo_theo_luat1": {
+  "P12": [
+   {
+    "box": [
+     1060,
+     285,
+     25,
+     85
+    ],
+    "tam_trong_vet_nguoi": true
+   }
+  ],
+  "P16": [
+   {
+    "box": [
+     1080,
+     700,
+     12,
+     60
+    ],
+    "tam_trong_vet_nguoi": true
+   }
+  ]
+ }
+}

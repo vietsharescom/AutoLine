@@ -1,0 +1,91 @@
+{
+ "sha_quyet_dinh": "60a0137573a16a2988a9f37155029f1907da78a89a6227e4447e24aa07bf8dec",
+ "anh": [
+  "Q07",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15"
+ ],
+ "rf_seed": 0,
+ "vet": 8,
+ "vet_theo_anh": {
+  "Q07": 1,
+  "Q12": 2,
+  "Q13": 0,
+  "Q14": 4,
+  "Q15": 1
+ },
+ "quyet_dinh": {
+  "gach|TP03": 2,
+  "nguon_g|gach|TP03": 2,
+  "giu|rac": 11,
+  "nguon_g|giu|rac": 3,
+  "giu|TP03": 2,
+  "nguon_b|giu|TP03": 1,
+  "nguon_b|giu|rac": 2,
+  "gach|rac": 14,
+  "nguon_r|gach|rac": 4,
+  "nguon_r|giu|rac": 6,
+  "gach|tam": 4,
+  "nguon_r|gach|tam": 3,
+  "nguon_g|gach|rac": 4,
+  "nguon_b|gach|rac": 6,
+  "nguon_g|gach|tam": 1,
+  "giu|tam": 3,
+  "nguon_g|giu|tam": 1,
+  "nguon_b|giu|tam": 1,
+  "nguon_r|giu|TP03": 1,
+  "nguon_r|giu|tam": 1
+ },
+ "B0": {
+  "box": 21,
+  "TP": 3,
+  "FP": 18,
+  "FN": 5,
+  "P": 0.143,
+  "R": 0.375,
+  "F1": 0.207,
+  "thao_tac_anh": 4.4
+ },
+ "chi_RF": {
+  "box": 25,
+  "TP": 2,
+  "FP": 23,
+  "FN": 6,
+  "P": 0.08,
+  "R": 0.25,
+  "F1": 0.121,
+  "thao_tac_anh": 5.2
+ },
+ "GPT_RF_Claude": {
+  "box": 16,
+  "TP": 2,
+  "FP": 14,
+  "FN": 6,
+  "P": 0.125,
+  "R": 0.25,
+  "F1": 0.167,
+  "thao_tac_anh": 3.8
+ },
+ "B0_Claude_thamkhao": {
+  "box": 8,
+  "TP": 1,
+  "FP": 7,
+  "FN": 7,
+  "P": 0.125,
+  "R": 0.125,
+  "F1": 0.125,
+  "thao_tac_anh": 2.6
+ },
+ "RF_Claude_thamkhao": {
+  "box": 12,
+  "TP": 2,
+  "FP": 10,
+  "FN": 6,
+  "P": 0.167,
+  "R": 0.25,
+  "F1": 0.2,
+  "thao_tac_anh": 3.0
+ }
+}

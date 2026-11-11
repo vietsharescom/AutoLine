@@ -1,0 +1,80 @@
+{
+ "sha_box_claude": "06e05d3f9a635f4abd6f293f3c9275aeed45b7a995ee01eb919d96d610dd53a2",
+ "anh": [
+  "P12",
+  "P14",
+  "P15",
+  "P16"
+ ],
+ "claude": {
+  "box": 5,
+  "TP": 1,
+  "FP": 4,
+  "FN": 9,
+  "P": 0.2,
+  "R": 0.1,
+  "F1": 0.133,
+  "thao_tac_anh": 2.75,
+  "tam_trong_vet": 4
+ },
+ "B0": {
+  "box": 23.0,
+  "TP": 5.0,
+  "FP": 17.5,
+  "FN": 5.0,
+  "P": 0.222,
+  "R": 0.5,
+  "F1": 0.308,
+  "thao_tac_anh": 4.62
+ },
+ "chi_RF": {
+  "box": 15.0,
+  "TP": 3.5,
+  "FP": 11.5,
+  "FN": 6.5,
+  "P": 0.233,
+  "R": 0.35,
+  "F1": 0.28,
+  "thao_tac_anh": 3.75
+ },
+ "lop_tren_TP": {
+  "deposit→deposit": 1,
+  "dung": 1
+ },
+ "tin_cay": {
+  "vua|FP": 2,
+  "thap|FP": 2,
+  "vua|TP": 1
+ },
+ "theo_anh": {
+  "P12": {
+   "vet": 4,
+   "claude_box": 2,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P14": {
+   "vet": 2,
+   "claude_box": 1,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P15": {
+   "vet": 0,
+   "claude_box": 1,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P16": {
+   "vet": 4,
+   "claude_box": 1,
+   "claude_TP": 1,
+   "chi_RF_TP_tb": null
+  }
+ },
+ "gt_lop": {
+  "crushed": 7,
+  "deposit": 2,
+  "scratch": 1
+ }
+}

@@ -90,6 +90,9 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 37 (2026-11-12)
+- EXP-082…093 (QĐ 240–251): Hạng 1 B3 chỉ RF tốt nhất (Q4 F1 0,32 · thao tác 2,59 / ảnh) · chờ QĐ đổi stage1_nhap.yaml + nghiệm thu E3 · Claude nhìn / duyệt box dừng. Báo cáo RPT-039…041.
+
 ### 6.0 Việc phát sinh — phiên 36 (2026-11-11)
 - Bước 8 (ô 5 "Good enough?"): **QĐ 238** dừng luật pixel lọc box · **EXP-080** v0.1 DRAFT nghiệm thu B0 trên gold E3 (ALN-030, chờ Andy duyệt §5 mới) · **QĐ 239 / EXP-081** áp bảng đặc tính vào B0 (2 cờ P 0,97 pilot; P / R / F1 box chưa đổi) · **CA-044** · việc kế **ALN-252** luật gộp mới (GPT ∪ RF là nguyên nhân P thấp) · ALN-253…256 ([ALN-RPT-038 §6](../ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md)).
 

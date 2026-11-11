@@ -1,0 +1,47 @@
+{
+ "ghi_chu": "EXP-089: Claude duyệt từng box nháp CHỈ RF (seed 0) trên ảnh lưới (runs/ALN-EXP-089/xem), áp 10 luật EXP-086 luat_ap_dung.md (bản gốc). CHƯA mở nhãn. quyet = giu / gach. Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "Q05": [
+   {"g": "R0", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng ngắn gần khe"},
+   {"g": "R1", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "rãnh tối thường"},
+   {"g": "R2", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép khe sáng = phản xạ"},
+   {"g": "R3", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"},
+   {"g": "R4", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng dọc sợi"},
+   {"g": "R5", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "không thấy vết tách khỏi vân"},
+   {"g": "R6", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "rãnh + mép khe thường"}
+  ],
+  "Q08": [
+   {"g": "R0", "quyet": "giu", "luat": "3", "tin": "cao", "ly_do": "vết mẻ / lõm có điểm sáng"},
+   {"g": "R1", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "box to, có vạch sáng dọc sợi"},
+   {"g": "R2", "quyet": "giu", "luat": "3", "tin": "cao", "ly_do": "vết lõm / khía rõ"},
+   {"g": "R3", "quyet": "giu", "luat": "3", "tin": "cao", "ly_do": "khía sáng rõ"},
+   {"g": "R4", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "không thấy vết"}
+  ],
+  "Q09": [
+   {"g": "R0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng thẳng đứng cắt ngang sợi"},
+   {"g": "R1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "cùng vạch thẳng đứng"},
+   {"g": "R2", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "cùng vạch thẳng đứng"},
+   {"g": "R3", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch quá mảnh"},
+   {"g": "R4", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "cùng vạch thẳng đứng (đầu ảnh)"},
+   {"g": "R5", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "box to, không thấy vết rõ"},
+   {"g": "R6", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "box nhỏ trùng trong R1 (1 vết = 1 box)"}
+  ],
+  "Q10": [
+   {"g": "R0", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng thẳng đứng rõ"},
+   {"g": "R1", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng thẳng đứng rõ"},
+   {"g": "R2", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng rõ"},
+   {"g": "R3", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng"},
+   {"g": "R4", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng rõ"},
+   {"g": "R5", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng"},
+   {"g": "R6", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng rõ"}
+  ],
+  "Q11": [
+   {"g": "R0", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "khía ở rãnh (lặp đều ~290 px — có thể phản xạ chỗ bắt chéo)"},
+   {"g": "R1", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "khía sáng ở rãnh (lặp đều)"},
+   {"g": "R2", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "khía sáng ở rãnh (lặp đều)"},
+   {"g": "R3", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "khía sáng ở rãnh (lặp đều)"},
+   {"g": "R4", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "rãnh thường"},
+   {"g": "R5", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "quá mờ"}
+  ]
+ }
+}

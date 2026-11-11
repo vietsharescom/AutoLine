@@ -1,0 +1,50 @@
+{
+ "ghi_chu": "EXP-090: Claude duyệt mọi ứng viên (hợp box cuối B0 + chỉ RF, seed 0; nguồn g / r / b) bằng 10 luật EXP-086 (bản gốc). CHƯA mở nhãn. Q07 không có ứng viên. ⚠️ Q13: gạch 4 khía lặp đều dùng bài học EXP-089 (Q11 khía lặp đều = phản xạ) — KHÔNG có trong 10 luật gốc. Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "Q07": [],
+  "Q12": [
+   {"c": "C0", "quyet": "gach", "luat": "9", "tin": "vua", "ly_do": "box to trùm nửa cáp"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch xước sáng"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vạch xước"},
+   {"c": "C3", "quyet": "giu", "luat": "3", "tin": "cao", "ly_do": "đốm lõm rõ"},
+   {"c": "C4", "quyet": "giu", "luat": "3", "tin": "vua", "ly_do": "đốm tối nhỏ"},
+   {"c": "C5", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"},
+   {"c": "C6", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "trùng trong C1"},
+   {"c": "C7", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "dấu nhỏ"},
+   {"c": "C8", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "không thấy vết riêng"},
+   {"c": "C9", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"}
+  ],
+  "Q13": [
+   {"c": "C0", "quyet": "gach", "luat": "9", "tin": "vua", "ly_do": "box to"},
+   {"c": "C1", "quyet": "gach", "luat": "8*", "tin": "thap", "ly_do": "khía lặp đều ở rãnh (bài học EXP-089)"},
+   {"c": "C2", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"},
+   {"c": "C3", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "dấu nhỏ mép cáp"},
+   {"c": "C4", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "đốm tối nhỏ"},
+   {"c": "C5", "quyet": "gach", "luat": "8*", "tin": "thap", "ly_do": "khía lặp đều ở rãnh (bài học EXP-089)"},
+   {"c": "C6", "quyet": "gach", "luat": "8*", "tin": "thap", "ly_do": "khía lặp đều ở rãnh (bài học EXP-089)"},
+   {"c": "C7", "quyet": "gach", "luat": "8*", "tin": "thap", "ly_do": "khía lặp đều ở rãnh (bài học EXP-089)"}
+  ],
+  "Q14": [
+   {"c": "C0", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "trùng C6 (vết hở sáng lớn)"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "box to nhưng có vệt sáng dài thật"},
+   {"c": "C2", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "trùng C4"},
+   {"c": "C3", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng dọc sợi"},
+   {"c": "C4", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vạch sáng + xước vùng phải"},
+   {"c": "C5", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "rãnh thường"},
+   {"c": "C6", "quyet": "giu", "luat": "7", "tin": "cao", "ly_do": "vết hở sáng lớn rõ"}
+  ],
+  "Q15": [
+   {"c": "C0", "quyet": "gach", "luat": "9", "tin": "vua", "ly_do": "box to trùm C7 / C8 / C10"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vạch sáng ở rãnh"},
+   {"c": "C2", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "trùng C6"},
+   {"c": "C3", "quyet": "gach", "luat": "2", "tin": "vua", "ly_do": "trùng C9"},
+   {"c": "C4", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp / rãnh"},
+   {"c": "C5", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "dấu ở mép cáp"},
+   {"c": "C6", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch tối ngắn"},
+   {"c": "C7", "quyet": "giu", "luat": "3", "tin": "vua", "ly_do": "vết lõm"},
+   {"c": "C8", "quyet": "giu", "luat": "3", "tin": "vua", "ly_do": "vết lõm có điểm sáng"},
+   {"c": "C9", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vùng xước"},
+   {"c": "C10", "quyet": "giu", "luat": "3", "tin": "thap", "ly_do": "dấu nhỏ"}
+  ]
+ }
+}

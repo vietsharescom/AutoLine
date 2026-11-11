@@ -1,0 +1,27 @@
+{
+ "ghi_chu": "EXP-088: Claude duyệt từng box GPT v2.3 lượt 0 trên ảnh lưới (runs/ALN-EXP-088/xem), áp 10 luật EXP-086 luat_ap_dung.md (bản gốc). CHƯA mở nhãn. quyet = giu / gach / sua (sua kèm box mới). Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "Q01": [
+   {"g": "G0", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt mòn sáng nhạt dọc sợi"},
+   {"g": "G1", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "giống vân mòn chung của cáp, không nổi bật"}
+  ],
+  "Q02": [
+   {"g": "G0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch xước tối dọc sợi"},
+   {"g": "G1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng ngắn rõ"},
+   {"g": "G2", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "vệt sáng theo mép khe = phản xạ"}
+  ],
+  "Q03": [
+   {"g": "G0", "quyet": "gach", "luat": "1", "tin": "vua", "ly_do": "vạch tối rất mảnh < 0,25 sợi"},
+   {"g": "G1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vùng xước sáng rõ"},
+   {"g": "G2", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng tách khỏi vân thường"}
+  ],
+  "Q04": [
+   {"g": "G0", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng dài thẳng đứng cắt ngang các sợi"},
+   {"g": "G1", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "vệt sáng mép khe như phản xạ khác"}
+  ],
+  "Q06": [
+   {"g": "G0", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "đốm sáng nhỏ < 0,25 sợi"},
+   {"g": "G1", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch sáng nhỏ < 0,25 sợi"}
+  ]
+ }
+}

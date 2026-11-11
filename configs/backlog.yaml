@@ -2013,10 +2013,11 @@ items:
   cha: ALN-053
   ten: 'EXP-082 luật gộp mới (RPT-038 §6 #1): U2 hiện tại · chỉ RF · cả hai + chỉ RF (bỏ chỉ GPT) · xếp hạng cả hai → RF → GPT cắt theo số box / ảnh; kèm kiểm rủi ro gop_u2 mất box RF khi ảnh không có GPT'
   uu_tien: 1
-  trang_thai: To Do
-  nguoi: 'Andy duyệt README hoặc "làm ngay" · Claude CPU, 0 USD'
-  dod: 'README → chạy pilot OOF + Q4 → TP / FP / FN · P / R / F1 @0,3 · thao tác / ảnh · vết mất + hình + sổ cái'
-  kiem: []
+  trang_thai: Done
+  nguoi: 'Andy "chạy ngay" (QĐ 240) · Claude CPU, 0 USD'
+  dod: 'XONG 12/11: chỉ RF tốt nhất cả 2 bộ — F1 pilot 0,41 → 0,43 · Q4 0,23 → 0,28; FP −27 / −38; thao tác −0,83 / −1,09 / ảnh; giá: pilot R 0,55 → 0,49. Rủi ro gop_u2 không xảy ra (Gx đủ mọi ảnh). Đổi nháp sang chỉ RF = đổi FINAL → chờ QĐ Andy'
+  kiem:
+  - exp:EXP-082
   tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
   ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
 - key: ALN-253
@@ -2063,6 +2064,138 @@ items:
   kiem: []
   tai_lieu: 'docs/records/reports/ALN-RPT-038_20261111_TONG_KET_PHIEN36_VA_KE_HOACH/README.md'
   ghi_chu: 'Phiên 36 — đề xuất, chờ Andy.'
+- key: ALN-257
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-083 kiểm box GPT bằng RF + 2 cờ bảng (T2-S15 / T2-S16): giữ (RF đồng ý) · gạch bỏ (cờ) · gắn cờ người xem — luồng Andy 12/11'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "chạy ngay" (QĐ 241) · Claude CPU, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — F1 = B0 (0,41 · 0,23), kém chỉ RF; gạch ~5 box GPT / lượt (27–57 % là vết thật); box gắn cờ 82–95 % sai @0,3 → chỉ RF (EXP-082) vẫn tốt nhất'
+  kiem:
+  - exp:EXP-083
+  tai_lieu: 'experiments/ALN-EXP-083_20261112_GACH_CO_BOX_GPT/README.md'
+  ghi_chu: 'Sau phiên 36 — Andy: "gpt sai thì gạch bỏ, cần human review thì gắn cờ".'
+- key: ALN-258
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-084 Claude tự dò bề mặt cáp bằng pixel + bảng đặc tính (không GPT / RF), gọi tên đốm scratch · deposit · crushed · mốc — lô mẫu pilot'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "claude tự làm cho tôi lô mẫu trên pilot tôi xem" (QĐ 242) · Claude CPU, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — F1 @0,3 0,04 (v1) / 0,03 (v2), 26–42 box / ảnh; rãnh giữa sợi + vệt sáng bị bắt thành vết; bảng chỉ dùng kiểm box có sẵn, không làm bộ dò quét cả ảnh → dừng hướng'
+  kiem:
+  - exp:EXP-084
+  tai_lieu: 'experiments/ALN-EXP-084_20261112_DO_PIXEL_BE_MAT_PILOT/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-259
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-085 lô nhỏ: Claude tự nhìn 5 ảnh pilot (Read, không API), đặt box + lớp, chấm @0,3 so B0 / chỉ RF'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "thử cho tôi lô nhỏ …" (QĐ 243) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — Claude F1 0,26 (P 0,27 R 0,25) · chỉ RF 0,63 · B0 0,51 trên P07–P11 (16 vết); lớp đúng 1 / 4; box tin cao 1 / 1 trúng, tin thấp 2 / 14'
+  kiem:
+  - exp:EXP-085
+  tai_lieu: 'experiments/ALN-EXP-085_20261112_CLAUDE_NHIN_ANH_LO_NHO/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-260
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-086 lô nhỏ: Claude tự nhìn ảnh + áp bảng đặc tính (luật ghi trước, thước 1 sợi), chấm @0,3 so B0 / chỉ RF'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "thử nghiệm áp đặc tính kỹ thuật vào với khả năng của riêng claude" (QĐ 244) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — F1 @0,3 0,13 < chỉ RF 0,28 < B0 0,31 (P12 / P14–P16, 10 vết); 4 / 5 box tâm trong vết, box rác ít nhất, nhưng box nhỏ hơn quy ước vẽ crushed LineVue + bỏ vạch < 0,25 sợi → R 0,10; P17 chọn nhầm (không thuộc pilot chấm)'
+  kiem:
+  - exp:EXP-086
+  tai_lieu: 'experiments/ALN-EXP-086_20261112_CLAUDE_NHIN_ANH_AP_DAC_TINH/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-261
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-087 luật v2 (bỏ 0,25 sợi cho vạch, box crushed / scratch theo cỡ pilot) — Claude nhìn 5 ảnh pilot mới P18, P20–P23'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "đồng ý làm" (QĐ 245) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — 0 / 17 box trúng (F1 0) vs chỉ RF 0,37 · B0 0,25; P18 / P20 không vết nhưng Claude vẽ 7 box (vân thường); phần tăng EXP-086 §4c là lạc quan → dừng hướng Claude nhìn ảnh để detect'
+  kiem:
+  - exp:EXP-087
+  tai_lieu: 'experiments/ALN-EXP-087_20261112_LUAT_CHINH_ANH_MOI/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-262
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-088 Claude dùng bộ luật đặc tính (EXP-086) duyệt từng box GPT: giữ / gạch — lô nhỏ 5 ảnh Q4'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "dùng chính rule … lên cho gpt" (QĐ 246) · Claude, 0 USD'
+  dod: 'XONG 12/11: ĐẠT (tín hiệu) — gạch 6 box GPT, 5 rác + 1 lệch, 0 box trúng; GPT P 0,08 → 0,17, R giữ; B0 F1 0,19 → 0,22, thao tác 4,13 → 3,40 (> chỉ RF 0,19 trên 5 ảnh); mẫu 12 box / 8 vết → cần lô lớn hơn'
+  kiem:
+  - exp:EXP-088
+  tai_lieu: 'experiments/ALN-EXP-088_20261112_CLAUDE_DUYET_BOX_GPT/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-263
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-089 Claude dùng bộ luật đặc tính duyệt từng box nháp CHỈ RF (seed 0): giữ / gạch — lô nhỏ 5 ảnh Q4'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "tương tự thử trên rf only với claude" (QĐ 247) · Claude, 0 USD'
+  dod: 'XONG 12/11: ĐẠT (tín hiệu) — gạch 11 box RF, 9 rác; FP 22 → 12; P 0,31 → 0,43; F1 0,39 → 0,44; thao tác 5,4 → 3,6 / ảnh; mất 1 / 10 TP; 5 rác còn giữ đều tin thấp; mẫu 32 box / 20 vết'
+  kiem:
+  - exp:EXP-089
+  tai_lieu: 'experiments/ALN-EXP-089_20261112_CLAUDE_DUYET_BOX_RF/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-264
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-090 cùng lúc GPT + RF tìm box, Claude áp bộ luật duyệt tất cả (seed 0) — lô nhỏ 5 ảnh Q4'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "thử nghiệm cùng lúc gpt claude rf áp dụng rule" (QĐ 248) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — GPT + RF + Claude F1 0,17 < B0 0,21 (> chỉ RF 0,12), thao tác 3,8 thấp nhất; Claude gạch nhầm 2 box GPT to trúng vết (luật 9 box sát + chọn box khi trùng); 3 lô 5 ảnh kết quả khác nhau → cần lô lớn'
+  kiem:
+  - exp:EXP-090
+  tai_lieu: 'experiments/ALN-EXP-090_20261112_GPT_RF_CLAUDE_CUNG_LUC/README.md'
+  ghi_chu: 'Sau phiên 36.'
+- key: ALN-265
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-091 Hydro: cùng lúc GPT + RF tìm box, Claude áp bộ luật (đã sửa) duyệt — lô nhỏ 5 khung E1'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "thử nghiệm cùng lúc gpt claude rf áp dụng rule cho data hydro" (QĐ 249) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — F1 @0,5 GPT + RF + Claude 0,13 = B0 (@0,3 0,13 → 0,27); Claude giữ 4 rác (C03 cáp mòn nặng); RF gần như không ra box trên Hydro sau gate 0,3; 6 vết'
+  kiem:
+  - exp:EXP-091
+  tai_lieu: 'experiments/ALN-EXP-091_20261112_GPT_RF_CLAUDE_HYDRO/README.md'
+  ghi_chu: 'Sau phiên 36. RF có thể đã học Hydro (khởi tạo từ model đã train trên Hydro).'
+- key: ALN-266
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-092 gỡ chặn hậu xử lý nháp (NMS / U2 IoU · bỏ gate cả ảnh · bỏ top-7 · bỏ gộp dài; có / không GPT) + RPT-038 §9 phân tích'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "cập nhật vào báo cáo phân tích và cập nhật rule, chạy thử nghiệm lại ngay" (QĐ 250) · Claude CPU, 0 USD'
+  dod: 'XONG 12/11: RF thô thấy 96–98 % vết (f), gỡ chặn FN giảm nhưng FP tăng nhanh hơn; c B3 F1 pilot 0,44 · Q4 0,30 (> B0); h B3 chỉ RF thao tác −27 / −38 %; đổi stage1_nhap.yaml cần QĐ riêng'
+  kiem:
+  - exp:EXP-092
+  tai_lieu: 'experiments/ALN-EXP-092_20261112_GO_CHAN_HAU_XU_LY/README.md'
+  ghi_chu: 'Sau phiên 36. Song song: fork agent viết RPT-038 §9.'
+- key: ALN-267
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-093 làm lại gộp GPT + RF với CÙNG bộ luật EXP-088 / 089 — Claude duyệt từng box độc lập, 3 nháp ± Claude trên 5 ảnh Q4 mới'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy "dùng giống bộ luật … làm lại" (QĐ 251) · Claude, 0 USD'
+  dod: 'XONG 12/11: KHÔNG ĐẠT — Claude duyệt làm giảm F1 cả 3 nguồn (chỉ RF 0,27 → 0,08); luật 8 gạch nhầm 4 / 5 box trúng (vết trên sợi tối); 32 box đúng chỗ nhưng lệch hình; đề xuất dừng hướng Claude nhìn duyệt'
+  kiem:
+  - exp:EXP-093
+  tai_lieu: 'experiments/ALN-EXP-093_20261112_CUNG_BO_LUAT_GPT_RF/README.md'
+  ghi_chu: 'Sau phiên 36.'
 - key: ALN-251
   loai: Task
   cha: ALN-053

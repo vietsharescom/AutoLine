@@ -1,0 +1,46 @@
+{
+ "pilot": {
+  "anh": 23,
+  "vet": 76,
+  "ve_tay_tu_dau": 3.3,
+  "do": {
+   "TP": 1.8,
+   "keo": 0.59,
+   "xoa": 3.13,
+   "ve_them": 0.91,
+   "tong": 4.63,
+   "w_hoa_von_ve_tay": 1.56
+  },
+  "xanh": {
+   "TP": 1.39,
+   "keo": 0.3,
+   "xoa": 1.48,
+   "ve_them": 1.61,
+   "tong": 3.39,
+   "w_hoa_von_ve_tay": 1.05
+  },
+  "w_hoa_von_xanh_do": 2.77
+ },
+ "q4": {
+  "anh": 30,
+  "vet": 55,
+  "ve_tay_tu_dau": 1.83,
+  "do": {
+   "TP": 0.71,
+   "keo": 0.69,
+   "xoa": 3.07,
+   "ve_them": 0.43,
+   "tong": 4.19,
+   "w_hoa_von_ve_tay": 2.69
+  },
+  "xanh": {
+   "TP": 0.69,
+   "keo": 0.41,
+   "xoa": 1.44,
+   "ve_them": 0.73,
+   "tong": 2.58,
+   "w_hoa_von_ve_tay": 1.68
+  },
+  "w_hoa_von_xanh_do": 6.37
+ }
+}

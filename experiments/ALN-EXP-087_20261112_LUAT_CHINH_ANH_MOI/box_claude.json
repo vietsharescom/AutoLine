@@ -1,0 +1,33 @@
+{
+ "ghi_chu": "EXP-087: Claude nhìn ảnh lưới + thước 1 sợi (runs/ALN-EXP-087/xem), áp luat_ap_dung_v2.md (ghi trước khi nhìn). CHƯA mở nhãn. box = [x, y, w, h] px gốc. Ghi trước khi chấm, không sửa sau. Sợi px: P18 55,5 · P20 73,7 · P21 72,3 · P22 69,3 · P23 63,8.",
+ "anh": {
+  "P18": [
+   {"box": [895, 380, 22, 180], "lop": "scratch", "dong": "T2-01", "tin": "vua", "mo_ta": "vạch sáng dài dọc mép trái"},
+   {"box": [905, 570, 22, 110], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch sáng"},
+   {"box": [955, 750, 22, 160], "lop": "scratch", "dong": "T2-01", "tin": "vua", "mo_ta": "vạch sáng dài"},
+   {"box": [1005, 880, 22, 70], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch sáng ngắn"},
+   {"box": [940, 95, 22, 120], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch sáng"}
+  ],
+  "P20": [
+   {"box": [950, 600, 26, 250], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "cụm gạch tối nhỏ dọc sợi"},
+   {"box": [1040, 90, 40, 170], "lop": "bent strand", "dong": "T2-05", "tin": "thap", "mo_ta": "khe giữa sợi mở rộng"}
+  ],
+  "P21": [
+   {"box": [895, 670, 25, 75], "lop": "scratch", "dong": "T2-01", "tin": "vua", "mo_ta": "vạch sáng ngắn"},
+   {"box": [1015, 180, 43, 166], "lop": "crushed", "dong": "T2-G12", "tin": "thap", "mo_ta": "cụm chấm lõm, box theo cỡ crushed pilot"},
+   {"box": [1075, 745, 25, 60], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vệt sáng mép khe"},
+   {"box": [1000, 1015, 25, 50], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "đốm / vạch ngắn"}
+  ],
+  "P22": [
+   {"box": [905, 140, 24, 170], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "cụm vạch xước mảnh"},
+   {"box": [1030, 370, 24, 90], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch xước"},
+   {"box": [840, 780, 24, 140], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch tối dọc sợi"}
+  ],
+  "P23": [
+   {"box": [1060, 600, 30, 110], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch xước mảnh"},
+   {"box": [1125, 860, 30, 150], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "vạch xước mảnh"},
+   {"box": [1026, 190, 38, 147], "lop": "crushed", "dong": "T2-G12", "tin": "thap", "mo_ta": "cụm lõm nhỏ, box theo cỡ crushed pilot"}
+  ]
+ },
+ "bo_theo_luat": "Bỏ: bóng râm P20 dưới (luật 8) · chấm tối rất nhỏ rời rạc trên sợi sáng P20 / P22 (luật 5) · vân mòn xù toàn mặt P18 (không tách được từng vết)."
+}

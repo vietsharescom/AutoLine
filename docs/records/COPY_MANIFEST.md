@@ -163,6 +163,18 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261111_andy_aln_qd237_chay_thu_truoc_exp079.md | chat phiên ALN 2026-11-11 (phiên 35) — QĐ 237 chạy thử EXP-079 trước, kế hoạch sau (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261111_andy_aln_qd238_dung_luat_pixel_nghiem_thu_b0.md | chat phiên ALN 2026-11-11 (phiên 36) — QĐ 238 dừng luật pixel lọc box, viết README nghiệm thu B0 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261111_andy_aln_qd239_ap_bang_tieu_chuan_vao_b0.md | chat phiên ALN 2026-11-11 (phiên 36) — QĐ 239 áp bảng đặc tính vào B0 ngay, EXP-081 chạy trước README sau (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd240_chay_ngay_luat_gop_moi.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 240 chạy ngay EXP-082 luật gộp GPT + RF mới, README sau (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd241_chay_ngay_gach_co_box_gpt.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 241 chạy ngay EXP-083 gạch / gắn cờ box GPT, README sau (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd242_claude_tu_do_pixel_lo_mau_pilot.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 242 Claude tự dò pixel bề mặt cáp, lô mẫu pilot (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd243_claude_nhin_anh_lo_nho.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 243 Claude tự nhìn 5 ảnh pilot, đặt box + lớp (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd244_claude_nhin_anh_ap_dac_tinh.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 244 Claude nhìn ảnh + áp bảng đặc tính (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd245_luat_chinh_anh_moi.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 245 luật v2 trên 5 ảnh mới (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd246_claude_duyet_box_gpt.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 246 Claude duyệt box GPT bằng bộ luật (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd247_claude_duyet_box_rf.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 247 Claude duyệt box chỉ RF bằng bộ luật (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd248_gpt_rf_claude_cung_luc.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 248 GPT + RF + Claude duyệt cùng lúc (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd249_gpt_rf_claude_hydro.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 249 GPT + RF + Claude trên Hydro (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd250_go_chan_hau_xu_ly.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 250 gỡ chặn hậu xử lý, chạy EXP-092 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd251_cung_bo_luat_gpt_rf.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 251 cùng bộ luật cho GPT / RF / GPT + RF (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

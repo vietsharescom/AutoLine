@@ -1,0 +1,33 @@
+{
+ "ghi_chu": "Claude nhìn ảnh lưới (runs/ALN-EXP-085/xem) trong phiên Claude Code, CHƯA mở nhãn. box = [x, y, w, h] px ảnh gốc 1920x1080. tin = cao / vua / thap (Claude tự đánh giá). Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "P07": [
+   {"box": [985, 115, 30, 145], "lop": "scratch", "tin": "thap", "mo_ta": "vạch sáng mảnh dọc sợi, nhạt"},
+   {"box": [1040, 200, 35, 130], "lop": "scratch", "tin": "thap", "mo_ta": "vạch sáng mảnh dọc sợi, nhạt"}
+  ],
+  "P08": [
+   {"box": [1145, 195, 30, 140], "lop": "scratch", "tin": "thap", "mo_ta": "vạch xám trong vùng cháy sáng"},
+   {"box": [1105, 640, 30, 70], "lop": "scratch", "tin": "thap", "mo_ta": "vạch tối ngắn"},
+   {"box": [1005, 315, 30, 45], "lop": "scratch", "tin": "thap", "mo_ta": "vạch tối ngắn cạnh khe"}
+  ],
+  "P09": [
+   {"box": [805, 360, 80, 290], "lop": "deposit", "tin": "cao", "mo_ta": "mảng sần sùi bám mép trái cáp"},
+   {"box": [978, 985, 16, 70], "lop": "scratch", "tin": "vua", "mo_ta": "vạch sáng mảnh"},
+   {"box": [960, 665, 16, 45], "lop": "scratch", "tin": "thap", "mo_ta": "vạch sáng ngắn"},
+   {"box": [960, 765, 16, 40], "lop": "scratch", "tin": "thap", "mo_ta": "vạch sáng ngắn"},
+   {"box": [835, 690, 30, 210], "lop": "scratch", "tin": "thap", "mo_ta": "vệt tối dọc sợi dưới mảng bám"}
+  ],
+  "P10": [
+   {"box": [976, 438, 22, 26], "lop": "crushed", "tin": "vua", "mo_ta": "chấm tối / lõm nhỏ"},
+   {"box": [1000, 565, 22, 100], "lop": "scratch", "tin": "vua", "mo_ta": "vạch tối dọc sợi"},
+   {"box": [1015, 835, 32, 115], "lop": "scratch", "tin": "thap", "mo_ta": "vạch tối dọc sợi"},
+   {"box": [928, 238, 16, 26], "lop": "scratch", "tin": "thap", "mo_ta": "chấm sáng nhỏ"}
+  ],
+  "P11": [
+   {"box": [958, 125, 35, 155], "lop": "scratch", "tin": "thap", "mo_ta": "cụm vạch xước mảnh"},
+   {"box": [1025, 60, 30, 210], "lop": "bent strand", "tin": "thap", "mo_ta": "khe hở tối rộng giữa sợi"},
+   {"box": [958, 775, 40, 150], "lop": "scratch", "tin": "thap", "mo_ta": "cụm vạch xước mảnh"},
+   {"box": [1000, 875, 40, 135], "lop": "scratch", "tin": "thap", "mo_ta": "cụm vạch xước mảnh"}
+  ]
+ }
+}

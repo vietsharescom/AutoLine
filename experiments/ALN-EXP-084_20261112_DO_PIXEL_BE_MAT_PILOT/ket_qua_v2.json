@@ -1,0 +1,38 @@
+{
+ "tong": {
+  "anh": 23,
+  "vet": 76,
+  "box_do": 972,
+  "box_anh": 42.3,
+  "TP": 13,
+  "FP": 959,
+  "FN": 63,
+  "P": 0.013,
+  "R": 0.171,
+  "F1": 0.025,
+  "tam_trong_vet": 196,
+  "lop_dung_tren_TP": 9,
+  "theo_lop": {
+   "scratch": 307,
+   "moc_bui": 217,
+   "crushed": 424,
+   "deposit": 24
+  },
+  "nham_lop": {
+   "scratch→scratch": 7,
+   "crushed→scratch": 3,
+   "deposit→scratch": 1,
+   "crushed→crushed": 2
+  },
+  "gt_lop": {
+   "scratch": 35,
+   "crushed": 32,
+   "deposit": 8,
+   "welded strand": 1
+  }
+ },
+ "tham_so_claude": {
+  "co_mep_soi": 0.25,
+  "noi_manh_soi": 0.1
+ }
+}

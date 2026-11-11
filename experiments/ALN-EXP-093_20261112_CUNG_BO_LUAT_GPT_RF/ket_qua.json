@@ -1,0 +1,145 @@
+{
+ "sha_quyet_dinh": "24dd85dcf9f7f50dd2ee87620ad06d03ad849411d21d69e76730a06e3bfba9eb",
+ "anh": [
+  "Q17",
+  "Q18",
+  "Q19",
+  "Q20",
+  "Q21"
+ ],
+ "rf_seed": 0,
+ "vet": 11,
+ "theo_luat": {
+  "gach|luat1|rac": 1,
+  "gach|luat1|tam": 6,
+  "gach|luat8|TP": 4,
+  "gach|luat8|rac": 4,
+  "gach|luat8|tam": 4,
+  "giu|luat2|TP": 2,
+  "giu|luat2|tam": 32
+ },
+ "iou03": {
+  "chi_GPT": {
+   "box": 27,
+   "TP": 1,
+   "FP": 26,
+   "FN": 10,
+   "P": 0.037,
+   "R": 0.091,
+   "F1": 0.053,
+   "thao_tac_anh": 6.0
+  },
+  "chi_GPT_Claude": {
+   "box": 19,
+   "TP": 1,
+   "FP": 18,
+   "FN": 10,
+   "P": 0.053,
+   "R": 0.091,
+   "F1": 0.067,
+   "thao_tac_anh": 4.4
+  },
+  "chi_RF": {
+   "box": 26,
+   "TP": 5,
+   "FP": 21,
+   "FN": 6,
+   "P": 0.192,
+   "R": 0.455,
+   "F1": 0.27,
+   "thao_tac_anh": 4.2
+  },
+  "chi_RF_Claude": {
+   "box": 15,
+   "TP": 1,
+   "FP": 14,
+   "FN": 10,
+   "P": 0.067,
+   "R": 0.091,
+   "F1": 0.077,
+   "thao_tac_anh": 3.8
+  },
+  "GPT_RF_B0": {
+   "box": 37,
+   "TP": 5,
+   "FP": 32,
+   "FN": 6,
+   "P": 0.135,
+   "R": 0.455,
+   "F1": 0.208,
+   "thao_tac_anh": 6.4
+  },
+  "GPT_RF_B0_Claude": {
+   "box": 20,
+   "TP": 1,
+   "FP": 19,
+   "FN": 10,
+   "P": 0.05,
+   "R": 0.091,
+   "F1": 0.065,
+   "thao_tac_anh": 4.6
+  }
+ },
+ "iou05": {
+  "chi_GPT": {
+   "box": 27,
+   "TP": 0,
+   "FP": 27,
+   "FN": 11,
+   "P": 0.0,
+   "R": 0.0,
+   "F1": 0.0,
+   "thao_tac_anh": 6.2
+  },
+  "chi_GPT_Claude": {
+   "box": 19,
+   "TP": 0,
+   "FP": 19,
+   "FN": 11,
+   "P": 0.0,
+   "R": 0.0,
+   "F1": 0.0,
+   "thao_tac_anh": 4.6
+  },
+  "chi_RF": {
+   "box": 26,
+   "TP": 3,
+   "FP": 23,
+   "FN": 8,
+   "P": 0.115,
+   "R": 0.273,
+   "F1": 0.162,
+   "thao_tac_anh": 4.6
+  },
+  "chi_RF_Claude": {
+   "box": 15,
+   "TP": 1,
+   "FP": 14,
+   "FN": 10,
+   "P": 0.067,
+   "R": 0.091,
+   "F1": 0.077,
+   "thao_tac_anh": 3.8
+  },
+  "GPT_RF_B0": {
+   "box": 37,
+   "TP": 2,
+   "FP": 35,
+   "FN": 9,
+   "P": 0.054,
+   "R": 0.182,
+   "F1": 0.083,
+   "thao_tac_anh": 7.0
+  },
+  "GPT_RF_B0_Claude": {
+   "box": 20,
+   "TP": 0,
+   "FP": 20,
+   "FN": 11,
+   "P": 0.0,
+   "R": 0.0,
+   "F1": 0.0,
+   "thao_tac_anh": 4.8
+  }
+ }
+}

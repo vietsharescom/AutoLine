@@ -1,0 +1,22 @@
+{
+ "ghi_chu": "Claude nhìn ảnh lưới có thước 1 sợi (runs/ALN-EXP-086/xem), áp luat_ap_dung.md (ghi trước khi nhìn). CHƯA mở nhãn. box = [x, y, w, h] px gốc. Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "P12": [
+   {"box": [1050, 565, 30, 52], "lop": "crushed", "dong": "T2-G12", "tin": "vua", "mo_ta": "đốm sáng gọn cạnh khe, dài ~0,7 sợi"},
+   {"box": [1035, 710, 25, 65], "lop": "crushed", "dong": "T2-G12", "tin": "thap", "mo_ta": "đốm sáng gọn, dài ~0,9 sợi"}
+  ],
+  "P14": [
+   {"box": [925, 750, 42, 112], "lop": "scratch", "dong": "T2-01", "tin": "vua", "mo_ta": "vùng mòn sáng dọc sợi, ngang ~0,6 dài ~1,6 sợi"}
+  ],
+  "P15": [
+   {"box": [715, 230, 45, 220], "lop": "scratch", "dong": "T2-01", "tin": "thap", "mo_ta": "sợi trái mòn xù dọc sợi"}
+  ],
+  "P16": [
+   {"box": [970, 640, 26, 45], "lop": "deposit", "dong": "T2-03", "tin": "vua", "mo_ta": "mảng tối trung tính cạnh khe, ngang ~0,37 sợi"}
+  ],
+  "P17": [
+   {"box": [952, 943, 26, 48], "lop": "crushed", "dong": "T2-G12", "tin": "thap", "mo_ta": "đốm sáng gọn ~0,35 sợi"}
+  ]
+ },
+ "bo_theo_luat": "Bỏ: vạch mảnh < 0,25 sợi (T1-09) ở P12 (x≈1060–1085 y≈285–370), P14 (nhiều), P16 (x≈1085 y≈700–760) · chấm tối nhỏ = mốc / bụi (T2-S16) ở P12, P15, P16 · bóng râm P15 dưới, P17 trên (luật 8)."
+}

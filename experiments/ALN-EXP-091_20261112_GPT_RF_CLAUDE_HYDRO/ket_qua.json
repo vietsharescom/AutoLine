@@ -1,0 +1,90 @@
+{
+ "sha_quyet_dinh": "4f63c2836c1a1f49f4b52c8d73af874dcf9b34da21f548859a3e104d37a67f2e",
+ "khung": [
+  "C01_A03_frame_000302",
+  "C01_B03_frame_000154",
+  "C02_A01_frame_000050",
+  "C02_B02_frame_000167",
+  "C03_A02_frame_000640"
+ ],
+ "vet": 6,
+ "lop_vet": {
+  "deposit": 1,
+  "crushed": 2,
+  "spaced strand": 1,
+  "broken strand": 2
+ },
+ "quyet_dinh": {
+  "giu|TP05": 1,
+  "giu|tam": 3,
+  "giu|rac": 4,
+  "gach|rac": 2,
+  "giu|TP03": 1,
+  "gach|tam": 1
+ },
+ "canh_bao": "RF p23_hydro1 khởi tạo từ model Auto_Label đã train trên Hydro — có thể đã học các khung này",
+ "iou05": {
+  "B0": {
+   "box": 9,
+   "TP": 1,
+   "FP": 8,
+   "FN": 5,
+   "P": 0.111,
+   "R": 0.167,
+   "F1": 0.133,
+   "thao_tac_anh": 2.2
+  },
+  "chi_RF": {
+   "box": 4,
+   "TP": 0,
+   "FP": 4,
+   "FN": 6,
+   "P": 0.0,
+   "R": 0.0,
+   "F1": 0.0,
+   "thao_tac_anh": 1.6
+  },
+  "GPT_RF_Claude": {
+   "box": 9,
+   "TP": 1,
+   "FP": 8,
+   "FN": 5,
+   "P": 0.111,
+   "R": 0.167,
+   "F1": 0.133,
+   "thao_tac_anh": 2.0
+  }
+ },
+ "iou03": {
+  "B0": {
+   "box": 9,
+   "TP": 1,
+   "FP": 8,
+   "FN": 5,
+   "P": 0.111,
+   "R": 0.167,
+   "F1": 0.133,
+   "thao_tac_anh": 2.2
+  },
+  "chi_RF": {
+   "box": 4,
+   "TP": 1,
+   "FP": 3,
+   "FN": 5,
+   "P": 0.25,
+   "R": 0.167,
+   "F1": 0.2,
+   "thao_tac_anh": 1.4
+  },
+  "GPT_RF_Claude": {
+   "box": 9,
+   "TP": 2,
+   "FP": 7,
+   "FN": 4,
+   "P": 0.222,
+   "R": 0.333,
+   "F1": 0.267,
+   "thao_tac_anh": 1.8
+  }
+ }
+}

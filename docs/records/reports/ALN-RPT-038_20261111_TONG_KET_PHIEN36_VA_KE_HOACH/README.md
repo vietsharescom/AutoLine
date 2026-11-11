@@ -1,5 +1,5 @@
 # ALN-RPT-038 — Tổng kết phiên 36 (11/11/2026) và kế hoạch tiếp theo
-ID: ALN-RPT-038 | Version: v1.0 | Status: DRAFT — chờ Andy đọc | Date: 2026-11-11
+ID: ALN-RPT-038 | Version: v1.2 | Status: DRAFT — chờ Andy đọc | Date: 2026-11-11
 Truy vết: SRS-S1-004 · SRS-CS-004 · QĐ 238 / 239 · CA-044 · EXP-079 v0.3 · EXP-080 v0.1 · EXP-081 v0.1 · sổ cái SC-20261111-06…09 · bước pipeline 8 (ô 5 "Good enough?")
 Owner: Andy Phan | Author: Claude | Bản tiếng Anh: [REPORT_EN.md](REPORT_EN.md)
 
@@ -10,6 +10,15 @@ Owner: Andy Phan | Author: Claude | Bản tiếng Anh: [REPORT_EN.md](REPORT_EN.
 4. Claude nhận sai sót **CA-044**: Andy yêu cầu áp bảng đặc tính nhiều lần nhưng chưa có bước nào trong pipeline đọc bảng; EXP-079 v1 dùng luật Claude tự đặt và đem box đi xoá, trong khi bảng ghi "chỉ cờ".
 
 ![tổng quan](figs/tong_quan.png)
+
+## 1b. Kết quả nào khả thi (Andy hỏi 12/11: "tối qua đã làm gì, có kết quả gì khả thi")
+| Kết quả | Khả thi? | Bằng chứng | Dùng thế nào |
+|---|---|---|---|
+| 2 cờ "không thấy vết" (T2-S15) + "mốc / bụi" (T2-S16) | **Có, dùng được ngay (giới hạn)** | pilot: cờ đúng box rác 97 % (P 0,97), ẩn box bị cờ → FP 85,5 → 73, F1 0,41 → 0,44, không mất vết | Xếp box bị cờ xuống cuối, không xoá (ALN-254); còn kiểm thêm trên Q4 vì L01 / E2 gần như không bật |
+| Đổi luật gộp GPT ∪ RF | **Hướng khả thi nhất, chưa chạy** | EXP-078: box chỉ GPT P 0,11–0,31 (gây 60–67 % box phải xoá); box GPT + RF cùng chỉ P 0,50–0,65 | EXP-082 (ALN-252), ½ ngày, 0 USD, dữ liệu có sẵn |
+| Gợi ý lớp theo bảng nguyên văn | Chưa | Chỉ thắng "mọi box = scratch" ở pilot (0,65 vs 0,48); thua ở L01 (0,78 vs 0,88), E2 (0,57 vs 1,00) | Đo lại ngưỡng tách lớp trên box máy (ALN-255) |
+| Luật pixel lọc / xoá box (T2-L1) | Không | L01 F1 0,83 → 0,78 (xoá 5 box đúng); E2 không cờ box nào | Đã dừng (QĐ 238) |
+| Gom vùng dày đặc cùng lớp (T2-G4) | Không | L01 R 0,85 → 0,68 | Không dùng |
 
 ## 2. Việc đã làm (theo thứ tự tin Andy)
 | # | Việc | Kết quả | Hồ sơ |
@@ -92,7 +101,68 @@ Không chạy trên E2 các biến thể có GPT vì E2 chưa có kết quả GP
 3. Xoá `Andy1011/` (2 test hỏng) · commit / push (chưa push 3 commit + toàn bộ phiên 36).
 4. Từ trước: RPT-037 §0.5 (luật A–D · bỏ 4 phiếu ALN-251 · GPT E2) · ALN-250.
 
-## 8. Lịch sử
+## 9. Sau phiên 36 (12/11): kết quả EXP-082…091 và phân tích vì sao tích hợp GPT + RF + Claude chưa tốt
+### 9.1 Kết quả (F1 @IoU 0,3 trừ khi ghi khác)
+| EXP | Thử gì | Kết quả |
+|---|---|---|
+| [082](../../../../experiments/ALN-EXP-082_20261112_LUAT_GOP_GPT_RF/README.md) | Luật gộp GPT + RF | **Chỉ RF tốt nhất**: pilot 0,43 · Q4 0,28; thao tác −18 % / −26 % |
+| [083](../../../../experiments/ALN-EXP-083_20261112_GACH_CO_BOX_GPT/README.md) | Gạch / gắn cờ box GPT bằng RF + 2 cờ bảng | = B0 — KHÔNG ĐẠT |
+| [084](../../../../experiments/ALN-EXP-084_20261112_DO_PIXEL_BE_MAT_PILOT/README.md) | Claude dò pixel cả ảnh bằng bảng | 0,04 — KHÔNG ĐẠT |
+| [085](../../../../experiments/ALN-EXP-085_20261112_CLAUDE_NHIN_ANH_LO_NHO/README.md) | Claude tự nhìn ảnh | 0,26 (chỉ RF 0,63) — KHÔNG ĐẠT |
+| [086](../../../../experiments/ALN-EXP-086_20261112_CLAUDE_NHIN_ANH_AP_DAC_TINH/README.md) | Claude nhìn + bảng | 0,13 — KHÔNG ĐẠT |
+| [087](../../../../experiments/ALN-EXP-087_20261112_LUAT_CHINH_ANH_MOI/README.md) | Luật chỉnh, ảnh mới | 0 — KHÔNG ĐẠT |
+| [088](../../../../experiments/ALN-EXP-088_20261112_CLAUDE_DUYET_BOX_GPT/README.md) | Claude duyệt box GPT | B0 0,19 → 0,22 — ĐẠT tín hiệu |
+| [089](../../../../experiments/ALN-EXP-089_20261112_CLAUDE_DUYET_BOX_RF/README.md) | Claude duyệt box chỉ RF | 0,39 → 0,44; thao tác 5,4 → 3,6 — ĐẠT tín hiệu |
+| [090](../../../../experiments/ALN-EXP-090_20261112_GPT_RF_CLAUDE_CUNG_LUC/README.md) | GPT + RF + Claude cùng lúc | 0,17 < B0 0,21 — KHÔNG ĐẠT |
+| [091](../../../../experiments/ALN-EXP-091_20261112_GPT_RF_CLAUDE_HYDRO/README.md) | Như 090, trên Hydro | @0,5: 0,13 = B0 — KHÔNG ĐẠT |
+
+### 9.2 Vì sao tích hợp chưa tốt — 4 nguyên nhân
+1. **Gộp có giảm FN (đúng như Andy nói), nhưng FP tăng nhiều hơn.** Gold E3 ([EXP-027](../../../../experiments/ALN-EXP-027_20261103_STAGE0_GOLD_E3/README.md)), P / R / F1: chỉ GPT 0,33 / 0,37 / 0,35 · chỉ RF 0,23 / 0,42 / 0,30 · gộp 0,24 / **0,52** / 0,32.
+2. **Hậu xử lý B0 chặn vết RF đã thấy — nguyên nhân lớn nhất.** [EXP-046A](../../../../experiments/ALN-EXP-046_20261108_GOP_U2_VA_GOP_XIEN/README.md), số vết còn @IoU 0,3: pilot RF thô 72 / 76 → cuối 42 (mất 43 %) · Q4 54 / 55 → 21 (mất 60 %). Bước làm mất: NMS IoMin ("box to chứa box nhỏ = trùng"), gate cả ảnh (top-1 < 0,3 thì bỏ hết RF ảnh đó), top-7, U2 IoMin. Bản sửa EXP-046B (B3 = NMS + U2 dùng IoU) trên Q4: thao tác 4,19 → 3,34 / ảnh, P 0,16 → 0,23, R 0,39 → 0,45 — chưa đưa vào vì R tâm giảm do bước gộp vết dài nối các box lồng nhau.
+3. **Dữ liệu / cách chấm.** [EXP-045](../../../../experiments/ALN-EXP-045_20261107_F1_NGUYEN_NHAN_FP_FN_AUDIT/README.md): 22 % box máy bị tính "xoá" thật ra là vết thật chưa vẽ (box GPT 30 %) → FP bị thổi phồng. EXP-085…091 mỗi lô chỉ 5 ảnh → kết quả đảo chiều giữa các lô. Hydro (EXP-091) dùng model p23 đã tinh chỉnh trên LineVue + gate cả ảnh → RF gần như không ra box.
+4. **Code chấm khớp:** B0 ra đúng số EXP-078 ở EXP-082 / 083 / 088. Lỗi Claude tự nhận: luật 9 "box ôm sát" gạch nhầm box to (EXP-090) · ngưỡng 0,25 sợi áp nhầm cho bề ngang vạch (EXP-086) · chọn nhầm ảnh P17 (không thuộc bộ chấm).
+
+### 9.3 Việc làm ngay (QĐ 250)
+EXP-092 gỡ chặn hậu xử lý trên pilot + Q4 (dự đoán đã lưu, 0 USD): NMS / U2 dùng IoU thay IoMin · bỏ gate cả ảnh · bỏ / giữ top-7 · bỏ / giữ gộp vết dài; có / không GPT. Không sửa `configs/stage1_nhap.yaml` (đổi vận hành cần QĐ riêng). Chi tiết: [README EXP-092](../../../../experiments/ALN-EXP-092_20261112_GO_CHAN_HAU_XU_LY/README.md).
+
+**Kết quả EXP-092 (IoU 0,3, V0):**
+| Biến thể | pilot P · R · F1 · thao tác / ảnh | Q4 P · R · F1 · thao tác / ảnh |
+|---|---|---|
+| a B0 hiện hành | 0,33 · 0,55 · 0,41 · 4,63 | 0,16 · 0,39 · 0,23 · 4,19 |
+| c B3 (NMS + U2 IoU, GPT + RF) | 0,38 · 0,52 · **0,44** · 4,04 | 0,23 · 0,45 · **0,30** · 3,34 |
+| h B3 chỉ RF | **0,44** · 0,42 · 0,43 · **3,39** | **0,27** · 0,38 · **0,32** · **2,59** |
+| e gỡ 3 chặn (+ bỏ gate cả ảnh, bỏ gộp dài) | 0,22 · **0,65** · 0,33 · 8,15 | 0,12 · **0,57** · 0,19 · 8,19 |
+| f gỡ 4 chặn (+ bỏ top-7) | 0,03 · **0,96** · 0,07 · 91,2 | 0,02 · **0,98** · 0,03 · 103,1 |
+![EXP-092](../../../../experiments/ALN-EXP-092_20261112_GO_CHAN_HAU_XU_LY/figs/so_sanh.png)
+- **Logic Andy đúng:** RF thô đã thấy 96–98 % vết; gỡ chặn thì FN giảm mạnh. Nhưng FP tăng nhanh hơn (f: ~100 box / ảnh).
+- **Chặn đáng gỡ ngay: "chứa = trùng" (IoMin → IoU).** c tăng F1 cả 2 bộ; h giảm thao tác 27–38 %.
+- **Gate cả ảnh, top-7, gộp dài đang làm bộ lọc rác thô** → chỉ gỡ khi có bộ lọc rác tốt đặt sau (Claude duyệt EXP-089 bớt 45 % FP; ALN-209).
+
+### 9.4 Tổng hợp tới 12/11 — kết quả nào tốt nhất (Andy hỏi)
+![tổng hợp](figs/tong_hop_tot_nhat.png)
+
+**A. So trên 2 bộ lớn (pilot 23 ảnh / 76 vết + Q4 30 ảnh / 55 vết, IoU 0,3, EXP-092) — số tin được nhất:**
+| Hạng | Cách | pilot P · R · F1 · thao tác / ảnh | Q4 P · R · F1 · thao tác / ảnh | Khi dùng |
+|---|---|---|---|---|
+| **1** | **B3 chỉ RF** | 0,44 · 0,42 · 0,43 · **3,39** | 0,27 · 0,38 · **0,32** · **2,59** | Ít công người nhất (−27 % / −38 % so B0), không tốn GPT |
+| **2** | **B3, GPT + RF** | 0,38 · 0,52 · **0,44** · 4,04 | 0,23 · 0,45 · 0,30 · 3,34 | Muốn bắt nhiều vết hơn (R cao hơn) |
+| 3 | Chỉ RF (luật B0) | 0,39 · 0,49 · 0,43 · 3,80 | 0,22 · 0,38 · 0,28 · 3,10 | — |
+| 4 | B0 hiện hành (GPT ∪ RF) | 0,33 · 0,55 · 0,41 · 4,63 | 0,16 · 0,39 · 0,23 · 4,19 | Đường cơ sở |
+B3 = NMS + U2 dùng IoU thay IoMin (bỏ luật "chứa = trùng"). RF ở đây là p23_hydro1_s0 đã train trên pilot → dùng từ lô 2 trở đi; lô đầu (cold start) vẫn cần GPT zero-shot.
+
+**B. Thử trên lô nhỏ 5 ảnh — chỉ là tín hiệu, không chọn được:**
+| Cách | Kết quả | Kết luận |
+|---|---|---|
+| Claude duyệt box (EXP-088 / 089 / 090 / 093) | Tốt ở 088 / 089 (FP −45 %), xấu ở 090 / 093 (F1 giảm, gạch nhầm vết trên sợi tối) | Không ổn định → dừng |
+| Claude tự tìm vết (EXP-084…087) | F1 0–0,26 | Không dùng |
+| Luật pixel / gom vùng / cờ bảng (EXP-079 / 081 / 083) | Lợi nhỏ hoặc hại | Không dùng; 2 cờ T2-S15 / S16 chỉ giúp ở pilot |
+| Gỡ hết chặn (EXP-092 e / f) | R tới 0,96–0,98 nhưng ~10–100 box / ảnh | Chỉ khi có bộ lọc rác tốt |
+
+**Đề xuất:** đổi nháp sang **B3 chỉ RF** (cần QĐ đổi `stage1_nhap.yaml`), rồi nghiệm thu **một lần trên E3** (pilot / Q4 đã dùng nhiều lần).
+
+## 10. Lịch sử
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-11-12 | §9 phân tích sau phiên 36 (QĐ 250) + Word · §9.4 tổng hợp kết quả tốt nhất (EXP-082…093) |
+| v1.1 | 2026-11-12 | Thêm §1b "kết quả nào khả thi" + xuất Word `ALN-RPT-038_TONG_KET_PHIEN36.docx` (Andy "báo cáo file word") |
 | v1.0 | 2026-11-11 | Tạo theo Andy "viết tôi báo cáo tổng kết hôm nay chi tiết Việt và Anh, đề xuất kế hoạch chi tiết tiếp theo, và end" |

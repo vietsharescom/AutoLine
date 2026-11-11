@@ -1,0 +1,500 @@
+{
+ "cau_hinh_sha": "3527400dd4a210b25550fa291f072e4d82edb5571471c605c235035df9a94c38",
+ "bien_the": {
+  "a_B0": {
+   "gpt": true,
+   "nms": "iomin",
+   "u2": "iomin",
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": true,
+   "ghi_chu": "B0 hiện hành (stage1_nhap.yaml)"
+  },
+  "b_chi_RF": {
+   "gpt": false,
+   "nms": "iomin",
+   "u2": "iomin",
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": true,
+   "ghi_chu": "EXP-082 b"
+  },
+  "c_B3": {
+   "gpt": true,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": true,
+   "ghi_chu": "EXP-046B B3: chứa ≠ trùng"
+  },
+  "d_B3_khong_gop": {
+   "gpt": true,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": false,
+   "ghi_chu": "B3 bỏ gộp vết dài"
+  },
+  "e_go_3_chan": {
+   "gpt": true,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": null,
+   "top_k": 7,
+   "gop_dai": false,
+   "ghi_chu": "B3 + bỏ gộp dài + bỏ gate cả ảnh (đề xuất Claude 12/11)"
+  },
+  "f_go_4_chan": {
+   "gpt": true,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": null,
+   "top_k": null,
+   "gop_dai": false,
+   "ghi_chu": "e + bỏ top-7"
+  },
+  "g_e_chi_RF": {
+   "gpt": false,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": null,
+   "top_k": 7,
+   "gop_dai": false,
+   "ghi_chu": "e nhưng không GPT"
+  },
+  "h_c_chi_RF": {
+   "gpt": false,
+   "nms": "iou",
+   "u2": "iou",
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": true,
+   "ghi_chu": "B3 không GPT"
+  }
+ },
+ "pilot": {
+  "anh": 23,
+  "seeds": [
+   0,
+   1
+  ],
+  "vet": 76.0,
+  "iou03": {
+   "a_B0": {
+    "box_anh": 5.67,
+    "TP": 41.5,
+    "FP": 85.5,
+    "FN": 34.5,
+    "P": 0.327,
+    "R": 0.546,
+    "F1": 0.409,
+    "R_tam": 0.77,
+    "xoa_anh": 3.13,
+    "thao_tac_anh": 4.63
+   },
+   "b_chi_RF": {
+    "box_anh": 4.28,
+    "TP": 37.0,
+    "FP": 58.5,
+    "FN": 39.0,
+    "P": 0.387,
+    "R": 0.487,
+    "F1": 0.431,
+    "R_tam": 0.645,
+    "xoa_anh": 2.11,
+    "thao_tac_anh": 3.8,
+    "vet_mat_so_B0": 10.5
+   },
+   "c_B3": {
+    "box_anh": 4.7,
+    "TP": 39.5,
+    "FP": 65.5,
+    "FN": 36.5,
+    "P": 0.376,
+    "R": 0.52,
+    "F1": 0.436,
+    "R_tam": 0.658,
+    "xoa_anh": 2.46,
+    "thao_tac_anh": 4.04,
+    "vet_mat_so_B0": 7.0
+   },
+   "d_B3_khong_gop": {
+    "box_anh": 8.0,
+    "TP": 47.5,
+    "FP": 133.0,
+    "FN": 28.5,
+    "P": 0.263,
+    "R": 0.625,
+    "F1": 0.37,
+    "R_tam": 0.796,
+    "xoa_anh": 5.28,
+    "thao_tac_anh": 6.52,
+    "vet_mat_so_B0": 3.0
+   },
+   "e_go_3_chan": {
+    "box_anh": 9.8,
+    "TP": 49.0,
+    "FP": 172.5,
+    "FN": 27.0,
+    "P": 0.221,
+    "R": 0.645,
+    "F1": 0.329,
+    "R_tam": 0.816,
+    "xoa_anh": 6.98,
+    "thao_tac_anh": 8.15,
+    "vet_mat_so_B0": 3.0
+   },
+   "f_go_4_chan": {
+    "box_anh": 97.67,
+    "TP": 73.0,
+    "FP": 2097.5,
+    "FN": 3.0,
+    "P": 0.034,
+    "R": 0.961,
+    "F1": 0.065,
+    "R_tam": 1.0,
+    "xoa_anh": 91.07,
+    "thao_tac_anh": 91.2,
+    "vet_mat_so_B0": 0.0
+   },
+   "g_e_chi_RF": {
+    "box_anh": 6.8,
+    "TP": 40.0,
+    "FP": 113.5,
+    "FN": 36.0,
+    "P": 0.261,
+    "R": 0.526,
+    "F1": 0.349,
+    "R_tam": 0.684,
+    "xoa_anh": 4.48,
+    "thao_tac_anh": 6.04,
+    "vet_mat_so_B0": 12.0
+   },
+   "h_c_chi_RF": {
+    "box_anh": 3.28,
+    "TP": 32.0,
+    "FP": 41.0,
+    "FN": 44.0,
+    "P": 0.438,
+    "R": 0.421,
+    "F1": 0.43,
+    "R_tam": 0.513,
+    "xoa_anh": 1.48,
+    "thao_tac_anh": 3.39,
+    "vet_mat_so_B0": 16.0
+   }
+  },
+  "iou05": {
+   "a_B0": {
+    "box_anh": 0.0,
+    "TP": 28.0,
+    "FP": 99.0,
+    "FN": 48.0,
+    "P": 0.22,
+    "R": 0.368,
+    "F1": 0.276,
+    "R_tam": 0.0,
+    "xoa_anh": 3.13,
+    "thao_tac_anh": 5.22
+   },
+   "b_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 23.0,
+    "FP": 72.5,
+    "FN": 53.0,
+    "P": 0.241,
+    "R": 0.303,
+    "F1": 0.268,
+    "R_tam": 0.0,
+    "xoa_anh": 2.11,
+    "thao_tac_anh": 4.41
+   },
+   "c_B3": {
+    "box_anh": 0.0,
+    "TP": 24.0,
+    "FP": 81.0,
+    "FN": 52.0,
+    "P": 0.229,
+    "R": 0.316,
+    "F1": 0.265,
+    "R_tam": 0.0,
+    "xoa_anh": 2.48,
+    "thao_tac_anh": 4.74
+   },
+   "d_B3_khong_gop": {
+    "box_anh": 0.0,
+    "TP": 33.0,
+    "FP": 147.5,
+    "FN": 43.0,
+    "P": 0.183,
+    "R": 0.434,
+    "F1": 0.257,
+    "R_tam": 0.0,
+    "xoa_anh": 5.28,
+    "thao_tac_anh": 7.15
+   },
+   "e_go_3_chan": {
+    "box_anh": 0.0,
+    "TP": 34.0,
+    "FP": 187.5,
+    "FN": 42.0,
+    "P": 0.153,
+    "R": 0.447,
+    "F1": 0.229,
+    "R_tam": 0.0,
+    "xoa_anh": 6.98,
+    "thao_tac_anh": 8.8
+   },
+   "f_go_4_chan": {
+    "box_anh": 0.0,
+    "TP": 56.0,
+    "FP": 2114.5,
+    "FN": 20.0,
+    "P": 0.026,
+    "R": 0.737,
+    "F1": 0.05,
+    "R_tam": 0.0,
+    "xoa_anh": 91.07,
+    "thao_tac_anh": 91.93
+   },
+   "g_e_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 25.5,
+    "FP": 128.0,
+    "FN": 50.5,
+    "P": 0.166,
+    "R": 0.336,
+    "F1": 0.222,
+    "R_tam": 0.0,
+    "xoa_anh": 4.46,
+    "thao_tac_anh": 6.65
+   },
+   "h_c_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 21.0,
+    "FP": 52.0,
+    "FN": 55.0,
+    "P": 0.288,
+    "R": 0.276,
+    "F1": 0.282,
+    "R_tam": 0.0,
+    "xoa_anh": 1.5,
+    "thao_tac_anh": 3.89
+   }
+  }
+ },
+ "q4": {
+  "anh": 30,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "vet": 55.0,
+  "iou03": {
+   "a_B0": {
+    "box_anh": 4.53,
+    "TP": 21.3,
+    "FP": 112.7,
+    "FN": 33.7,
+    "P": 0.159,
+    "R": 0.388,
+    "F1": 0.226,
+    "R_tam": 0.782,
+    "xoa_anh": 3.07,
+    "thao_tac_anh": 4.19
+   },
+   "b_chi_RF": {
+    "box_anh": 3.21,
+    "TP": 21.0,
+    "FP": 74.7,
+    "FN": 34.0,
+    "P": 0.22,
+    "R": 0.382,
+    "F1": 0.279,
+    "R_tam": 0.679,
+    "xoa_anh": 1.97,
+    "thao_tac_anh": 3.1,
+    "vet_mat_so_B0": 6.3
+   },
+   "c_B3": {
+    "box_anh": 3.66,
+    "TP": 24.7,
+    "FP": 83.0,
+    "FN": 30.3,
+    "P": 0.229,
+    "R": 0.448,
+    "F1": 0.303,
+    "R_tam": 0.703,
+    "xoa_anh": 2.33,
+    "thao_tac_anh": 3.34,
+    "vet_mat_so_B0": 3.7
+   },
+   "d_B3_khong_gop": {
+    "box_anh": 6.5,
+    "TP": 28.0,
+    "FP": 163.3,
+    "FN": 27.0,
+    "P": 0.146,
+    "R": 0.509,
+    "F1": 0.227,
+    "R_tam": 0.8,
+    "xoa_anh": 4.91,
+    "thao_tac_anh": 5.81,
+    "vet_mat_so_B0": 3.0
+   },
+   "e_go_3_chan": {
+    "box_anh": 9.32,
+    "TP": 31.3,
+    "FP": 238.3,
+    "FN": 23.7,
+    "P": 0.116,
+    "R": 0.57,
+    "F1": 0.193,
+    "R_tam": 0.867,
+    "xoa_anh": 7.4,
+    "thao_tac_anh": 8.19,
+    "vet_mat_so_B0": 3.0
+   },
+   "f_go_4_chan": {
+    "box_anh": 109.13,
+    "TP": 54.0,
+    "FP": 3094.0,
+    "FN": 1.0,
+    "P": 0.017,
+    "R": 0.982,
+    "F1": 0.034,
+    "R_tam": 1.0,
+    "xoa_anh": 103.1,
+    "thao_tac_anh": 103.13,
+    "vet_mat_so_B0": 0.3
+   },
+   "g_e_chi_RF": {
+    "box_anh": 6.78,
+    "TP": 28.3,
+    "FP": 166.0,
+    "FN": 26.7,
+    "P": 0.146,
+    "R": 0.515,
+    "F1": 0.227,
+    "R_tam": 0.83,
+    "xoa_anh": 4.97,
+    "thao_tac_anh": 5.86,
+    "vet_mat_so_B0": 6.0
+   },
+   "h_c_chi_RF": {
+    "box_anh": 2.57,
+    "TP": 20.7,
+    "FP": 55.7,
+    "FN": 34.3,
+    "P": 0.271,
+    "R": 0.376,
+    "F1": 0.315,
+    "R_tam": 0.618,
+    "xoa_anh": 1.44,
+    "thao_tac_anh": 2.59,
+    "vet_mat_so_B0": 9.0
+   }
+  },
+  "iou05": {
+   "a_B0": {
+    "box_anh": 0.0,
+    "TP": 8.0,
+    "FP": 126.0,
+    "FN": 47.0,
+    "P": 0.06,
+    "R": 0.145,
+    "F1": 0.085,
+    "R_tam": 0.0,
+    "xoa_anh": 3.07,
+    "thao_tac_anh": 4.63
+   },
+   "b_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 12.3,
+    "FP": 83.3,
+    "FN": 42.7,
+    "P": 0.129,
+    "R": 0.224,
+    "F1": 0.164,
+    "R_tam": 0.0,
+    "xoa_anh": 1.97,
+    "thao_tac_anh": 3.39
+   },
+   "c_B3": {
+    "box_anh": 0.0,
+    "TP": 11.7,
+    "FP": 96.0,
+    "FN": 43.3,
+    "P": 0.108,
+    "R": 0.212,
+    "F1": 0.143,
+    "R_tam": 0.0,
+    "xoa_anh": 2.33,
+    "thao_tac_anh": 3.78
+   },
+   "d_B3_khong_gop": {
+    "box_anh": 0.0,
+    "TP": 15.3,
+    "FP": 176.0,
+    "FN": 39.7,
+    "P": 0.08,
+    "R": 0.279,
+    "F1": 0.124,
+    "R_tam": 0.0,
+    "xoa_anh": 4.91,
+    "thao_tac_anh": 6.23
+   },
+   "e_go_3_chan": {
+    "box_anh": 0.0,
+    "TP": 16.7,
+    "FP": 253.0,
+    "FN": 38.3,
+    "P": 0.062,
+    "R": 0.303,
+    "F1": 0.103,
+    "R_tam": 0.0,
+    "xoa_anh": 7.4,
+    "thao_tac_anh": 8.68
+   },
+   "f_go_4_chan": {
+    "box_anh": 0.0,
+    "TP": 32.7,
+    "FP": 3115.3,
+    "FN": 22.3,
+    "P": 0.01,
+    "R": 0.594,
+    "F1": 0.02,
+    "R_tam": 0.0,
+    "xoa_anh": 103.1,
+    "thao_tac_anh": 103.84
+   },
+   "g_e_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 15.7,
+    "FP": 178.7,
+    "FN": 39.3,
+    "P": 0.081,
+    "R": 0.285,
+    "F1": 0.126,
+    "R_tam": 0.0,
+    "xoa_anh": 4.97,
+    "thao_tac_anh": 6.28
+   },
+   "h_c_chi_RF": {
+    "box_anh": 0.0,
+    "TP": 11.0,
+    "FP": 65.3,
+    "FN": 44.0,
+    "P": 0.144,
+    "R": 0.2,
+    "F1": 0.168,
+    "R_tam": 0.0,
+    "xoa_anh": 1.44,
+    "thao_tac_anh": 2.91
+   }
+  }
+ }
+}

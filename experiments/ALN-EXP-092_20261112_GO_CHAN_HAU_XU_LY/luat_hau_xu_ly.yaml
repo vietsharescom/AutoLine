@@ -1,0 +1,14 @@
+# EXP-092 (QĐ 250) — luật hậu xử lý nháp: B0 hiện hành + các biến thể gỡ chặn. Ghi TRƯỚC khi chạy, không sửa sau.
+# Căn cứ: EXP-046A (vết mất theo bước: NMS IoMin −10…−20 · gate −1…−10 · top-7 −4…−9 · U2 −6…−10) · EXP-046B (B3 = NMS + U2 IoU).
+# KHÔNG thay configs/stage1_nhap.yaml — đổi vận hành cần QĐ riêng.
+bien_the:
+  a_B0:            {gpt: true,  nms: iomin, u2: iomin, gate: 0.3,  top_k: 7,    gop_dai: true,  ghi_chu: "B0 hiện hành (stage1_nhap.yaml)"}
+  b_chi_RF:        {gpt: false, nms: iomin, u2: iomin, gate: 0.3,  top_k: 7,    gop_dai: true,  ghi_chu: "EXP-082 b"}
+  c_B3:            {gpt: true,  nms: iou,   u2: iou,   gate: 0.3,  top_k: 7,    gop_dai: true,  ghi_chu: "EXP-046B B3: chứa ≠ trùng"}
+  d_B3_khong_gop:  {gpt: true,  nms: iou,   u2: iou,   gate: 0.3,  top_k: 7,    gop_dai: false, ghi_chu: "B3 bỏ gộp vết dài"}
+  e_go_3_chan:     {gpt: true,  nms: iou,   u2: iou,   gate: null, top_k: 7,    gop_dai: false, ghi_chu: "B3 + bỏ gộp dài + bỏ gate cả ảnh (đề xuất Claude 12/11)"}
+  f_go_4_chan:     {gpt: true,  nms: iou,   u2: iou,   gate: null, top_k: null, gop_dai: false, ghi_chu: "e + bỏ top-7"}
+  g_e_chi_RF:      {gpt: false, nms: iou,   u2: iou,   gate: null, top_k: 7,    gop_dai: false, ghi_chu: "e nhưng không GPT"}
+  h_c_chi_RF:      {gpt: false, nms: iou,   u2: iou,   gate: 0.3,  top_k: 7,    gop_dai: true,  ghi_chu: "B3 không GPT"}
+giu_nguyen: "ngưỡng IoU NMS / U2 = 0,5 · lọc tâm trong dải cáp giãn 8 px · điểm RF min như dự đoán đã lưu · GPT v2.3 lượt 0"
+cham: "IoU 0,3 (QĐ 161) + 0,5 · tâm (chẩn đoán) · thao tác = kéo + xoá + vẽ thêm (EXP-078) · vết mất so a_B0"

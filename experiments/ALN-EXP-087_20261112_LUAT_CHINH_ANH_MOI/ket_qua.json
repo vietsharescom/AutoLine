@@ -1,0 +1,82 @@
+{
+ "sha_box_claude": "845fe2bff2c3d21e45c1133d2621f4750b654ffcd8df690dc5a1e40d7f935bb2",
+ "anh": [
+  "P18",
+  "P20",
+  "P21",
+  "P22",
+  "P23"
+ ],
+ "claude": {
+  "box": 17,
+  "TP": 0,
+  "FP": 17,
+  "FN": 7,
+  "P": 0.0,
+  "R": 0.0,
+  "F1": 0.0,
+  "thao_tac_anh": 4.6,
+  "tam_trong_vet": 1
+ },
+ "B0": {
+  "box": 25.5,
+  "TP": 4.0,
+  "FP": 21.5,
+  "FN": 3.0,
+  "P": 0.157,
+  "R": 0.571,
+  "F1": 0.246,
+  "thao_tac_anh": 4.6
+ },
+ "chi_RF": {
+  "box": 20.0,
+  "TP": 5.0,
+  "FP": 15.0,
+  "FN": 2.0,
+  "P": 0.25,
+  "R": 0.714,
+  "F1": 0.37,
+  "thao_tac_anh": 3.3
+ },
+ "lop_tren_TP": {},
+ "tin_cay": {
+  "vua|FP": 3,
+  "thap|FP": 14
+ },
+ "theo_anh": {
+  "P18": {
+   "vet": 0,
+   "claude_box": 5,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P20": {
+   "vet": 0,
+   "claude_box": 2,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P21": {
+   "vet": 3,
+   "claude_box": 4,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P22": {
+   "vet": 3,
+   "claude_box": 3,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  },
+  "P23": {
+   "vet": 1,
+   "claude_box": 3,
+   "claude_TP": 0,
+   "chi_RF_TP_tb": null
+  }
+ },
+ "gt_lop": {
+  "crushed": 4,
+  "scratch": 3
+ }
+}

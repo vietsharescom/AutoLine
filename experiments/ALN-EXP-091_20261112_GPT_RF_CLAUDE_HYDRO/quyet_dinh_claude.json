@@ -1,0 +1,27 @@
+{
+ "ghi_chu": "EXP-091: Claude duyệt ứng viên Hydro (hợp B0 + chỉ RF; nguồn g / r / b) bằng 10 luật EXP-086 đã sửa theo EXP-090 (bỏ luật 9; khi trùng giữ box to hơn — ngoại lệ C02_B02: C0g và C2r trùm 2 vết khác nhau nên giữ cả hai). CHƯA mở nhãn. Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "C01_A03_frame_000302": [
+   {"c": "C0", "quyet": "giu", "luat": "4", "tin": "vua", "ly_do": "mảng trắng mờ bám trên sợi"}
+  ],
+  "C01_B03_frame_000154": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch cắt ngang sợi"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng ngang sợi"}
+  ],
+  "C02_A01_frame_000050": [
+   {"c": "C0", "quyet": "giu", "luat": "7", "tin": "thap", "ly_do": "box rất to: khe tối mở rộng + mảng trắng (Hydro vẽ box to)"}
+  ],
+  "C02_B02_frame_000167": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "box to, có vệt sáng dài riêng x≈1020–1150"},
+   {"c": "C1", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "không thấy vết riêng trên nền nhám"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "cao", "ly_do": "vạch sáng cắt sợi rõ"},
+   {"c": "C3", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "mép cáp"},
+   {"c": "C4", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "không thấy vết riêng"}
+  ],
+  "C03_A02_frame_000640": [
+   {"c": "C0", "quyet": "giu", "luat": "7", "tin": "cao", "ly_do": "rãnh khoét / hở tối rõ"},
+   {"c": "C1", "quyet": "giu", "luat": "7", "tin": "vua", "ly_do": "khe hở tối rộng"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vết hư"}
+  ]
+ }
+}

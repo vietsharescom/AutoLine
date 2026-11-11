@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-12 — phiên 37
+- QĐ 240–251 · EXP-082…093 (luật gộp · gỡ chặn hậu xử lý B3 · Claude nhìn / duyệt box LineVue + Hydro) · Hạng 1 = B3 chỉ RF tốt nhất · RPT-038 v1.2 §9 · RPT-039 v1.2 · RPT-040 v1.0 (EN) · RPT-041 v1.1 (EN) + Word.
+- Mới: experiments/ALN-EXP-082…093 · docs/records/reports/ALN-RPT-039…041 · nguồn QĐ 240–251 · sổ cái SC-20261112-01…13.
+
 ## 2026-11-11 — phiên 36
 - QĐ 238 (dừng luật pixel lọc box → README nghiệm thu B0) · QĐ 239 (áp bảng đặc tính vào B0) · CA-044 · EXP-079 v0.3 (T2-L1 trên L01 / E2) · EXP-080 v0.1 DRAFT nghiệm thu E3 · EXP-081 áp bảng đặc tính (gợi ý lớp · cờ · gom vùng) · ALN-RPT-038 tổng kết Việt + Anh · backlog ALN-252…256.
 - Mới: `experiments/ALN-EXP-079…/kiem_box_v3.py` · `experiments/ALN-EXP-081…/ap_tieu_chuan.py` · nguồn QĐ 238 / 239 · sổ cái SC-20261111-06…10.

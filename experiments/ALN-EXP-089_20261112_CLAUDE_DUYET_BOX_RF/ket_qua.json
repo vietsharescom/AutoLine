@@ -1,0 +1,63 @@
+{
+ "sha_quyet_dinh": "f5f9211658c9030342a6e1f340f695750fe8a85c0504f2f19750daf88d114afa",
+ "anh": [
+  "Q05",
+  "Q08",
+  "Q09",
+  "Q10",
+  "Q11"
+ ],
+ "rf_seed": 0,
+ "vet": 20,
+ "box_rf_theo_quyet": {
+  "giu|rac": 5,
+  "gach|rac": 9,
+  "giu|tam": 7,
+  "giu|TP03": 9,
+  "gach|TP03": 1,
+  "gach|tam": 1
+ },
+ "theo_tin": {
+  "thap|giu|rac": 5,
+  "vua|gach|rac": 6,
+  "thap|giu|tam": 1,
+  "thap|gach|rac": 3,
+  "cao|giu|TP03": 6,
+  "thap|giu|TP03": 1,
+  "cao|giu|tam": 2,
+  "vua|giu|TP03": 2,
+  "vua|giu|tam": 4,
+  "thap|gach|TP03": 1,
+  "vua|gach|tam": 1
+ },
+ "RF_truoc": {
+  "box": 32,
+  "TP": 10,
+  "FP": 22,
+  "FN": 10,
+  "P": 0.312,
+  "R": 0.5,
+  "F1": 0.385,
+  "thao_tac_anh": 5.4
+ },
+ "RF_sau": {
+  "box": 21,
+  "TP": 9,
+  "FP": 12,
+  "FN": 11,
+  "P": 0.429,
+  "R": 0.45,
+  "F1": 0.439,
+  "thao_tac_anh": 3.6
+ },
+ "B0_seed0": {
+  "box": 39,
+  "TP": 8,
+  "FP": 31,
+  "FN": 12,
+  "P": 0.205,
+  "R": 0.4,
+  "F1": 0.271,
+  "thao_tac_anh": 7.0
+ }
+}

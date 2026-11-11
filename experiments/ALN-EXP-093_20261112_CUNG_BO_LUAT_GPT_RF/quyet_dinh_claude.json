@@ -1,0 +1,68 @@
+{
+ "ghi_chu": "EXP-093 (QĐ 251): Claude xét TỪNG ứng viên độc lập (không biết nguồn, không gạch vì trùng) bằng bộ 10 luật EXP-086 bản gốc, áp như EXP-088 / 089 (không 8*, không gạch theo luật 9). CHƯA mở nhãn. Ghi trước khi chấm, không sửa sau.",
+ "anh": {
+  "Q17": [
+   {"c": "C0", "quyet": "gach", "luat": "1", "tin": "vua", "ly_do": "vài chấm tối nhỏ"},
+   {"c": "C1", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "rãnh / mép khe thường"},
+   {"c": "C2", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "mép khe thường"}
+  ],
+  "Q18": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt xước dọc sợi"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng cắt sợi rõ"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt xước dài"},
+   {"c": "C3", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vạch mờ"},
+   {"c": "C4", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch quá mảnh"},
+   {"c": "C5", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "phản xạ mép sáng"},
+   {"c": "C6", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "trùm vạch sáng"},
+   {"c": "C7", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt xước"},
+   {"c": "C8", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch quá mảnh"},
+   {"c": "C9", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt xước dọc sợi"}
+  ],
+  "Q19": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt tối xước gần khe"},
+   {"c": "C1", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch mảnh mép khe"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "gạch tối trên sợi sáng"},
+   {"c": "C3", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước ở khe"},
+   {"c": "C4", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép khe thường"},
+   {"c": "C5", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "gạch tối dọc sợi"},
+   {"c": "C6", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt tối"},
+   {"c": "C7", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt sáng"},
+   {"c": "C8", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "chấm nhỏ"},
+   {"c": "C9", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt tối ở khe"},
+   {"c": "C10", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước ở khe"},
+   {"c": "C11", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt sáng"},
+   {"c": "C12", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt tối xước gần khe"},
+   {"c": "C13", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "vạch mảnh mép khe"},
+   {"c": "C14", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "gạch tối dọc sợi"},
+   {"c": "C15", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt tối"}
+  ],
+  "Q20": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng xước"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng xước"},
+   {"c": "C2", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt sáng"},
+   {"c": "C3", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt sáng dài"},
+   {"c": "C4", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "sợi tối, vân thường"},
+   {"c": "C5", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp / rãnh"},
+   {"c": "C6", "quyet": "gach", "luat": "8", "tin": "thap", "ly_do": "không thấy vết riêng"},
+   {"c": "C7", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"},
+   {"c": "C8", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "mép cáp"},
+   {"c": "C9", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch sáng xước"},
+   {"c": "C10", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "box to trùm vạch sáng"}
+  ],
+  "Q21": [
+   {"c": "C0", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch tối dài rõ"},
+   {"c": "C1", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước sáng"},
+   {"c": "C2", "quyet": "gach", "luat": "1", "tin": "thap", "ly_do": "chấm nhỏ"},
+   {"c": "C3", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước"},
+   {"c": "C4", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch tối dài rõ"},
+   {"c": "C5", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng"},
+   {"c": "C6", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "sợi tối, vân thường"},
+   {"c": "C7", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "sợi tối, vân thường"},
+   {"c": "C8", "quyet": "gach", "luat": "8", "tin": "vua", "ly_do": "sợi tối, vân thường"},
+   {"c": "C9", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước sáng"},
+   {"c": "C10", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vạch tối dài rõ"},
+   {"c": "C11", "quyet": "giu", "luat": "2", "tin": "vua", "ly_do": "vệt xước"},
+   {"c": "C12", "quyet": "giu", "luat": "2", "tin": "thap", "ly_do": "vệt sáng"}
+  ]
+ }
+}
