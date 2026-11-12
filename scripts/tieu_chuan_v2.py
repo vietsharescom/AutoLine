@@ -13,11 +13,11 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 ROOT = Path(__file__).resolve().parents[1]
 YAML = ROOT / "configs" / "tieu_chuan_ky_thuat.yaml"
 OUT = ROOT / "docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT_V2.xlsx"
-NHOM = ["1 Độ sáng", "2 Kết cấu", "3 Màu", "4 Hình học", "5 Hình dạng sợi"]
-VT = {"chinh": "✅ chính", "phu": "➕ phụ"}
-TT = {"CO": "CÓ", "TAM": "TẠM", "CHUA": "CHƯA"}
+NHOM = ["1 Độ sáng", "2 Kết cấu", "3 Màu", "4 Hình học", "5 Hình dạng sợi", "6 Tổng quát (z)"]  # 6: EXP-095 (QĐ 259 / 260)
+VT = {"chinh": "✅ chính", "phu": "➕ phụ", "tong_quat": "🌐 tổng quát"}
+TT = {"CO": "CÓ", "TAM": "TẠM", "CHUA": "CHƯA", "REVIEW": "CHỜ ANDY REVIEW"}
 FILL_H = PatternFill("solid", fgColor="1F4E78")
-FILL_TT = {"CÓ": PatternFill("solid", fgColor="C6EFCE"), "TẠM": PatternFill("solid", fgColor="FFEB9C"), "CHƯA": PatternFill("solid", fgColor="F4CCCC")}
+FILL_TT = {"CÓ": PatternFill("solid", fgColor="C6EFCE"), "TẠM": PatternFill("solid", fgColor="FFEB9C"), "CHƯA": PatternFill("solid", fgColor="F4CCCC"), "CHỜ ANDY REVIEW": PatternFill("solid", fgColor="D9E1F2")}
 FILL_LOP = PatternFill("solid", fgColor="DDEBF7")
 BD = Border(*(Side(style="thin", color="BFBFBF"),) * 4)
 QUY_UOC_REF016 = [  # REF-016 v1.4 (QĐ 133 / 164 / 171 / 174 / 176 / 177) — quy ước vẽ box (không có trong `dong`)
@@ -76,7 +76,7 @@ def sinh(d):
         ws.append(r)
     _xong(ws)
     # 1 Ma trận lớp
-    ws = _ws(wb, "1 Ma tran lop", ["Lớp", "Bản chất"] + NHOM + ["Trạng thái mức"], [22, 34] + [34] * 5 + [22])
+    ws = _ws(wb, "1 Ma tran lop", ["Lớp", "Bản chất"] + NHOM + ["Trạng thái mức"], [22, 34] + [34] * len(NHOM) + [22])
     for L in d["bang_loi"]:
         o = {n: [] for n in NHOM}
         for c in L["chi_tieu"]:

@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-12 — phiên 40
+- QĐ 258 (6 dạng deposit LineVue) · QĐ 259 (đặc trưng tổng quát mọi lớp, khách mới ít ảnh) · QĐ 260 → EXP-095 DONE: 8 lớp Hydro + LineVue, 8 / 8 RIÊNG NGUỒN, 0 TỔNG QUÁT · bảng tiêu chuẩn v2 nhóm "6 Tổng quát (z)" + T2-Z1 (chờ Andy review) · deposit Hydro gom theo vết (Andy1011, ngoài git).
+- Mới: experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/ · nguồn QĐ 258–260 · figs SC-20261111-11 / SC-20261112-19 / 20 / 21 · sổ cái SC-20261111-11, SC-20261112-19…21 · backlog ALN-274…277. Sửa: scripts/tieu_chuan_v2.py (nhóm 6, vai trò tổng quát, trạng thái REVIEW).
+
 ## 2026-11-12 — phiên 39
 - QĐ 252–257 · CA-045 · EXP-094 bản đồ đặc trưng deposit LineVue (CVAT task 61, 431 điểm Andy; v0.2 KHÔNG ĐẠT · v0.4 MỘT PHẦN) · QĐ 256 deposit theo giai đoạn + 20 minh chứng · T2-G14 crushed mép · bảng tiêu chuẩn v2 theo lớp (11 sheet) · ALN-RPT-043 kế hoạch KH-1…6 · RPT-038 v1.5 §9b–9d · số tin Andy máy cấp (#1001…).
 - Mới: experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/ · docs/records/reports/ALN-RPT-043_20261112_KE_HOACH_TONG_THE_PHIEN39/ · scripts/tieu_chuan_v2.py · tests/test_tieu_chuan_v2.py · tests/test_dem_tin.py · nguồn QĐ 252–257 · figs SC-20261112-15_Q23 / 16 / 17 · sổ cái SC-20261112-15…18 · backlog ALN-268…273.

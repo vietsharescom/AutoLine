@@ -1,0 +1,16 @@
+{
+    "exp": "ALN-EXP-095",
+    "python": "3.11",
+    "started_utc": "2026-11-12T07:30:00+00:00",
+    "ended_utc": "2026-11-12T13:27:12+00:00",
+    "exit_code": 0,
+    "command": [
+        "python experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/do_dac_trung.py",
+        "python …/thong_ke.py",
+        "python …/ghi_bang.py",
+        "python scripts/tieu_chuan_v2.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 40 — số đo runs/ALN-EXP-095/do.json; lượt 2 sau khi nới khoảng cách nền + thang z (README §5)",
+    "git_dirty": true,
+    "git_commit": "17c756221590eb2089122e573d4520f116844700"
+}

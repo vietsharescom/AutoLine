@@ -181,6 +181,9 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261112_andy_aln_qd255_duyet_exp094.md | chat phiên ALN 39 (2026-11-12) — QĐ 255 duyệt EXP-094 v0.2 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md | chat phiên ALN 39 (2026-11-12) — QĐ 256 deposit LineVue theo giai đoạn + 20 minh chứng (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd257_khao_sat_toan_bo_deposit.md | chat phiên ALN 39 (2026-11-12) — QĐ 257 khảo sát toàn bộ deposit (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md | chat phiên ALN 40 (2026-11-11) — QĐ 258 6 dạng deposit LineVue (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd259_dac_trung_tong_quat_moi_lop.md | chat phiên ALN 40 (2026-11-12) — QĐ 259 đặc trưng tổng quát mọi lớp (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd260_duyet_exp095.md | chat phiên ALN 40 (2026-11-12) — QĐ 260 duyệt EXP-095 v0.2 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

@@ -2194,6 +2194,50 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-277
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất (chưa làm): EXP hiệu chỉnh ngưỡng z bằng VÀI ẢNH khách mới — lấy k = 1 / 3 / 5 ảnh nguồn kia chỉnh ngưỡng chỉ tiêu EXP-095 (deposit coh · scratch nhám), đo độ chính xác cân bằng phần còn lại → khách mới cần bao nhiêu ảnh (QĐ 259)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Claude viết README → Andy duyệt (QĐ 109) · CPU 0 USD'
+  dod: 'README APPROVED → chạy → báo cáo + bảng v2 + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/README.md'
+  ghi_chu: 'Phiên 40 — từ kết luận EXP-095 §6.2 (thứ hạng đúng, thang z không chuyển nguồn).'
+- key: ALN-276
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy chốt việc treo phiên 40: (1) review từng đặc tính bảng v2 nhóm "6 Tổng quát (z)" (Tin #1126) · (2) kiểm số nhóm deposit Hydro keo / cháy / cạ trên _TONG_39_VET_DANH_SO.png (40 > 39, 39 trùng) · (3) xoá bản chép theo khung Andy1011/cABLEhYDRO/DEPOSIT_HYDRO (542 ảnh, 1,43 GB)? · (4) khung 76 = deposit nặng (QĐ 258 d)? · (5) chốt T2-D3 thu hẹp (khe bụi)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy'
+  dod: 'Andy trả lời 5 mục → Claude ghi bảng v2 / chỉ mục nhóm / nguồn QĐ'
+  tai_lieu: 'docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md'
+  ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 40 (Tin #1114 / #1117 / #1118 / #1126).'
+- key: ALN-275
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 259: khảo sát đặc trưng TỔNG QUÁT 7 lớp còn lại (scratch · abrasion · crushed · welded · spaced · bent · broken) cùng khuôn EXP-094 / 095 — Hydro + LineVue, chỉ tiêu tương đối nền cáp → bảng tiêu chuẩn bao hàm cho dữ liệu mới ít ảnh'
+  uu_tien: 2
+  trang_thai: Done
+  kiem:
+  - exp:EXP-095
+  nguoi: 'Claude viết README từng lớp → Andy duyệt (QĐ 109) · CPU 0 USD'
+  dod: 'mỗi lớp: README APPROVED → đo → báo cáo + bang_loi + sổ cái'
+  tai_lieu: 'docs/records/source/20261112_andy_aln_qd259_dac_trung_tong_quat_moi_lop.md'
+  ghi_chu: 'Sau ALN-274 (deposit Hydro). Andy phiên 40 Tin #1122.'
+- key: ALN-274
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-095 bản đồ đặc trưng deposit HYDRO (39 vết, 181 mask seg) — cùng chỉ tiêu EXP-094 v0.4 → dải p10–p90 · AUC vết ↔ nền · so LineVue (chung / riêng) → cột dai_hy bang_loi deposit; bước sau gộp dataset deposit AutoLine'
+  uu_tien: 1
+  trang_thai: Done
+  kiem:
+  - exp:EXP-095
+  nguoi: 'Andy duyệt README v0.1 · Claude CPU 0 USD'
+  dod: 'README APPROVED → đo → báo cáo §5 / §6 + bang_loi + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/README.md'
+  ghi_chu: 'Andy phiên 40 Tin #1117 / #1119 / #1120.'
 - key: ALN-273
   loai: Task
   cha: ALN-053
