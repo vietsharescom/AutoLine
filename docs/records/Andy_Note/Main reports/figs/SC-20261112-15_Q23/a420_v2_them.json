@@ -1,0 +1,327 @@
+{
+ "v1": [
+  {
+   "lop": "long scratch",
+   "box": [
+    1059.4,
+    0.0,
+    38.3,
+    1079.6
+   ],
+   "id": "V1-1"
+  },
+  {
+   "lop": "long scratch",
+   "box": [
+    916.6,
+    3.4,
+    27.6,
+    527.2
+   ],
+   "id": "V1-2"
+  },
+  {
+   "lop": "abrasion",
+   "box": [
+    865.6,
+    266.2,
+    66.1,
+    30.1
+   ],
+   "muc": "nhe",
+   "ghi_chu": "CVAT ghi crushed vì task thiếu nhãn abrasion; Andy Tin #1033 / #1035 = abrasion nhẹ (lựa chọn 2, Tin #1048)",
+   "id": "V1-3"
+  },
+  {
+   "lop": "long scratch",
+   "box": [
+    1019.6,
+    204.6,
+    40.2,
+    90.7
+   ],
+   "id": "V1-4"
+  },
+  {
+   "lop": "deposit",
+   "box": [
+    945.6,
+    343.2,
+    21.3,
+    29.9
+   ],
+   "id": "V1-5"
+  },
+  {
+   "lop": "deposit",
+   "box": [
+    879.2,
+    446.3,
+    17.3,
+    31.2
+   ],
+   "id": "V1-6"
+  },
+  {
+   "lop": "deposit",
+   "box": [
+    874.5,
+    243.5,
+    14.6,
+    16.6
+   ],
+   "id": "V1-7"
+  },
+  {
+   "lop": "crushed",
+   "box": [
+    846.3,
+    839.5,
+    17.8,
+    117.5
+   ],
+   "id": "V1-8"
+  },
+  {
+   "lop": "crushed",
+   "box": [
+    858.8,
+    108.1,
+    27.6,
+    119.2
+   ],
+   "id": "V1-9"
+  }
+ ],
+ "vet_ro_ngoai_v1": 26,
+ "cum": [
+  {
+   "box": [
+    859,
+    0,
+    32,
+    86
+   ],
+   "so_vet": 8,
+   "toi": 5,
+   "sang": 3,
+   "tl_max": 0.72,
+   "rong_soi": 0.46,
+   "dai_soi": 1.24,
+   "sat_mep": true,
+   "dac_tinh": {
+    "coh": 0.994,
+    "do_sang_noi": 2.286,
+    "canh": 1.849,
+    "bong_min": 0.0,
+    "C_vet": 11.045,
+    "do_toi_lom": 1.2
+   },
+   "nen": {
+    "coh": 0.999,
+    "do_sang_noi": 1.593,
+    "canh": 1.1,
+    "bong_min": 0.181,
+    "C_vet": 8.975
+   },
+   "ket_luan": "chưa rõ — bat_dinh",
+   "dong": "—"
+  },
+  {
+   "box": [
+    1108,
+    0,
+    17,
+    88
+   ],
+   "so_vet": 1,
+   "toi": 1,
+   "sang": 0,
+   "tl_max": 0.33,
+   "rong_soi": 0.25,
+   "dai_soi": 1.27,
+   "sat_mep": true,
+   "ket_luan": "bỏ — bóng mép cáp",
+   "dong": "T2-S15"
+  },
+  {
+   "box": [
+    1129,
+    246,
+    6,
+    12
+   ],
+   "so_vet": 1,
+   "toi": 0,
+   "sang": 1,
+   "tl_max": 0.35,
+   "rong_soi": 0.09,
+   "dai_soi": 0.17,
+   "sat_mep": true,
+   "dac_tinh": {
+    "coh": 1.02,
+    "do_sang_noi": 2.588,
+    "canh": 0.568,
+    "bong_min": 0.016,
+    "C_vet": 16.125,
+    "do_toi_lom": 0.471
+   },
+   "nen": {
+    "coh": 1.014,
+    "do_sang_noi": 1.291,
+    "canh": 1.078,
+    "bong_min": 0.21,
+    "C_vet": 10.388
+   },
+   "ket_luan": "chưa rõ — bat_dinh",
+   "dong": "—"
+  },
+  {
+   "box": [
+    855,
+    317,
+    10,
+    60
+   ],
+   "so_vet": 3,
+   "toi": 1,
+   "sang": 2,
+   "tl_max": 0.58,
+   "rong_soi": 0.14,
+   "dai_soi": 0.87,
+   "sat_mep": true,
+   "ket_luan": "bỏ — bóng mép cáp",
+   "dong": "T2-S15"
+  },
+  {
+   "box": [
+    1137,
+    384,
+    1,
+    17
+   ],
+   "so_vet": 1,
+   "toi": 1,
+   "sang": 0,
+   "tl_max": 0.37,
+   "rong_soi": 0.01,
+   "dai_soi": 0.25,
+   "sat_mep": true,
+   "dac_tinh": {
+    "coh": 0.988,
+    "do_sang_noi": 3.25,
+    "canh": 0.721,
+    "bong_min": 0.0,
+    "C_vet": 16.155,
+    "do_toi_lom": 0.917
+   },
+   "nen": {
+    "coh": 0.983,
+    "do_sang_noi": 1.68,
+    "canh": 0.654,
+    "bong_min": 0.258,
+    "C_vet": 9.899
+   },
+   "ket_luan": "vạch sát ngưỡng — cờ, không box",
+   "dong": "T2-B1"
+  },
+  {
+   "box": [
+    852,
+    428,
+    28,
+    77
+   ],
+   "so_vet": 6,
+   "toi": 4,
+   "sang": 2,
+   "tl_max": 0.71,
+   "rong_soi": 0.4,
+   "dai_soi": 1.11,
+   "sat_mep": true,
+   "dac_tinh": {
+    "coh": 1.479,
+    "do_sang_noi": 0.51,
+    "canh": 1.084,
+    "bong_min": 0.0,
+    "C_vet": 16.031,
+    "do_toi_lom": 1.265
+   },
+   "nen": {
+    "coh": 1.009,
+    "do_sang_noi": 1.287,
+    "canh": 1.049,
+    "bong_min": 0.122,
+    "C_vet": 9.201
+   },
+   "ket_luan": "chưa rõ — bat_dinh",
+   "dong": "—"
+  },
+  {
+   "box": [
+    857,
+    586,
+    11,
+    87
+   ],
+   "so_vet": 1,
+   "toi": 1,
+   "sang": 0,
+   "tl_max": 0.3,
+   "rong_soi": 0.16,
+   "dai_soi": 1.26,
+   "sat_mep": true,
+   "ket_luan": "bỏ — bóng mép cáp",
+   "dong": "T2-S15"
+  },
+  {
+   "box": [
+    873,
+    792,
+    6,
+    18
+   ],
+   "so_vet": 1,
+   "toi": 1,
+   "sang": 0,
+   "tl_max": 0.34,
+   "rong_soi": 0.09,
+   "dai_soi": 0.26,
+   "sat_mep": false,
+   "dac_tinh": {
+    "coh": 1.12,
+    "do_sang_noi": 0.677,
+    "canh": 1.116,
+    "bong_min": 0.04,
+    "C_vet": 10.817,
+    "do_toi_lom": 1.677
+   },
+   "nen": {
+    "coh": 1.008,
+    "do_sang_noi": 1.861,
+    "canh": 1.113,
+    "bong_min": 0.007,
+    "C_vet": 11.236
+   },
+   "ket_luan": "mốc / bụi — không box",
+   "dong": "T2-D1 / S16"
+  },
+  {
+   "box": [
+    1115,
+    872,
+    23,
+    147
+   ],
+   "so_vet": 4,
+   "toi": 3,
+   "sang": 1,
+   "tl_max": 0.4,
+   "rong_soi": 0.33,
+   "dai_soi": 2.12,
+   "sat_mep": true,
+   "ket_luan": "bỏ — bóng mép cáp",
+   "dong": "T2-S15"
+  }
+ ]
+}

@@ -175,6 +175,12 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261112_andy_aln_qd249_gpt_rf_claude_hydro.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 249 GPT + RF + Claude trên Hydro (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd250_go_chan_hau_xu_ly.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 250 gỡ chặn hậu xử lý, chạy EXP-092 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd251_cung_bo_luat_gpt_rf.md | chat phiên ALN 2026-11-12 (sau phiên 36) — QĐ 251 cùng bộ luật cho GPT / RF / GPT + RF (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd252_rf_detect_du_van_de_lop_nguong.md | chat phiên ALN 39 (2026-11-12) — QĐ 252 RF thấy vượt mong đợi (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd253_chon_vung_thay_diem_khao_sat.md | chat phiên ALN 39 (2026-11-12) — QĐ 253 chọn vùng thay điểm (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd254_crushed_mep_vien_cap.md | chat phiên ALN 39 (2026-11-12) — QĐ 254 T2-G14 crushed mép (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd255_duyet_exp094.md | chat phiên ALN 39 (2026-11-12) — QĐ 255 duyệt EXP-094 v0.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md | chat phiên ALN 39 (2026-11-12) — QĐ 256 deposit LineVue theo giai đoạn + 20 minh chứng (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd257_khao_sat_toan_bo_deposit.md | chat phiên ALN 39 (2026-11-12) — QĐ 257 khảo sát toàn bộ deposit (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

@@ -88,8 +88,53 @@ def so_cai_line() -> str:
     return "[Sổ cái THIẾU — ghi mục SC-… NGAY trong lượt này] " + " · ".join(miss)
 
 
+TIN_DIR = ROOT / "runs" / "tin"          # ngoai git (runs/ trong .gitignore)
+TIN_BAT_DAU = 1001                        # AIMS §11b Q4b: so cuoi co ghi = #960 (phien 19); phien 20-39 khong dem -> bat dau lai #1001
+
+
+def cap_so_tin(prompt: str = "", thu_muc: Path = None) -> int:
+    """Cap so tin moi cho Andy (Q4b): tang bo dem, ghi nhat ky jsonl. Tra ve so vua cap."""
+    import datetime
+    d = Path(thu_muc) if thu_muc else TIN_DIR
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / "dem_tin.json"
+    so = TIN_BAT_DAU - 1
+    if f.exists():
+        try:
+            so = int(json.loads(f.read_text(encoding="utf-8"))["so_cuoi"])
+        except Exception:
+            pass
+    so += 1
+    f.write_text(json.dumps({"so_cuoi": so}), encoding="utf-8")
+    dong = {"tin": so, "luc": datetime.datetime.now().isoformat(timespec="seconds"),
+            "dau": (prompt or "").strip().replace("\n", " ")[:160]}
+    with open(d / "nhat_ky_tin.jsonl", "a", encoding="utf-8") as g:
+        g.write(json.dumps(dong, ensure_ascii=False) + "\n")
+    return so
+
+
+def _doc_prompt_hook() -> str:
+    """Hook UserPromptSubmit gui JSON qua stdin ({"prompt": ...}); chay tay (tty) -> bo qua."""
+    try:
+        if sys.stdin is None or sys.stdin.isatty():
+            return None
+        raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")  # Windows: stdin mac dinh cp1252 -> loi dau tieng Viet
+        if not raw.strip():
+            return None
+        return json.loads(raw).get("prompt", "") or "(chỉ ảnh / không chữ)"   # tin Andy chỉ có ảnh vẫn cấp số
+    except Exception:
+        return ""
+
+
 def main(argv) -> int:
     if "--line" in argv:
+        pr = _doc_prompt_hook()
+        if pr and pr.lstrip().startswith(("<task-notification", "[SYSTEM NOTIFICATION", "<system-reminder")):
+            pr = None   # thông báo máy (nền xong …) — không phải tin Andy, không cấp số
+        if pr is None:  # chay tay / khong co tin Andy -> khong cap so (tranh nhay so)
+            print("[Tin #?] chay tay — khong cap so")
+        so = cap_so_tin(pr) if pr is not None else None
+        if so: print(f"[Tin #{so}] Claude: đầu câu trả lời ghi **Tin #{so}**; tin Andy có nhiều mục → mỗi mục trả lời ghi #{so}.1, #{so}.2 … (AIMS §11b Q4b)")
         print(_block(_read(MANUAL), "REMIND-LINE"))
         print(queue(_read(STATUS)))
         s = so_cai_line()

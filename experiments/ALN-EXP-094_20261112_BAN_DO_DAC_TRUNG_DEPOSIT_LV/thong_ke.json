@@ -1,0 +1,895 @@
+{
+ "n": {
+  "mang": 98,
+  "cham": 84,
+  "mo": 203,
+  "doi_chung": 588
+ },
+ "dai": {
+  "mang": {
+   "dien_tich_toi_soi2": [
+    0.118,
+    0.423,
+    1.117
+   ],
+   "rong_soi": [
+    0.62,
+    1.485,
+    2.596
+   ],
+   "dai_soi": [
+    1.528,
+    3.018,
+    6.736
+   ],
+   "tl_tb": [
+    0.375,
+    0.436,
+    0.55
+   ],
+   "dL": [
+    -46.117,
+    -30.392,
+    -18.824
+   ],
+   "C_vet": [
+    5.0,
+    8.544,
+    11.904
+   ],
+   "coh": [
+    0.923,
+    0.992,
+    1.036
+   ],
+   "canh": [
+    0.997,
+    1.239,
+    1.754
+   ],
+   "bong_min": [
+    0.004,
+    0.085,
+    0.236
+   ],
+   "do_sang_noi": [
+    0.746,
+    1.608,
+    2.548
+   ],
+   "do_toi_lom": [
+    1.232,
+    2.37,
+    5.031
+   ],
+   "do_nham": [
+    0.92,
+    1.136,
+    1.422
+   ],
+   "da": [
+    -1.0,
+    0.0,
+    3.0
+   ],
+   "db": [
+    -4.0,
+    -0.5,
+    1.3
+   ]
+  },
+  "cham": {
+   "dien_tich_toi_soi2": [
+    0.007,
+    0.027,
+    0.108
+   ],
+   "rong_soi": [
+    0.072,
+    0.201,
+    0.461
+   ],
+   "dai_soi": [
+    0.165,
+    0.479,
+    1.253
+   ],
+   "tl_tb": [
+    0.345,
+    0.421,
+    0.609
+   ],
+   "dL": [
+    -43.529,
+    -26.667,
+    -13.098
+   ],
+   "C_vet": [
+    3.645,
+    9.22,
+    13.015
+   ],
+   "coh": [
+    0.911,
+    0.995,
+    1.067
+   ],
+   "canh": [
+    0.902,
+    1.289,
+    1.726
+   ],
+   "bong_min": [
+    0.0,
+    0.032,
+    0.203
+   ],
+   "do_sang_noi": [
+    0.702,
+    1.405,
+    3.326
+   ],
+   "do_toi_lom": [
+    1.0,
+    2.48,
+    4.84
+   ],
+   "do_nham": [
+    0.803,
+    1.062,
+    1.435
+   ],
+   "da": [
+    -1.0,
+    0.0,
+    3.0
+   ],
+   "db": [
+    -3.0,
+    0.0,
+    3.0
+   ]
+  },
+  "mo": {
+   "dien_tich_toi_soi2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rong_soi": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dai_soi": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tl_tb": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dL": [
+    -44.392,
+    -26.667,
+    -13.019
+   ],
+   "C_vet": [
+    4.472,
+    8.544,
+    13.601
+   ],
+   "coh": [
+    0.949,
+    1.008,
+    1.128
+   ],
+   "canh": [
+    0.758,
+    1.163,
+    1.681
+   ],
+   "bong_min": [
+    0.0,
+    0.062,
+    0.216
+   ],
+   "do_sang_noi": [
+    0.774,
+    1.423,
+    3.497
+   ],
+   "do_toi_lom": [
+    0.908,
+    1.792,
+    5.839
+   ],
+   "do_nham": [
+    0.705,
+    1.063,
+    1.404
+   ],
+   "da": [
+    -1.0,
+    0.0,
+    2.0
+   ],
+   "db": [
+    -3.2,
+    0.0,
+    5.0
+   ]
+  },
+  "doi_chung": {
+   "dien_tich_toi_soi2": [
+    0.006,
+    0.016,
+    0.145
+   ],
+   "rong_soi": [
+    0.07,
+    0.144,
+    0.646
+   ],
+   "dai_soi": [
+    0.159,
+    0.303,
+    1.823
+   ],
+   "tl_tb": [
+    0.323,
+    0.41,
+    0.589
+   ],
+   "dL": [
+    -43.529,
+    -25.882,
+    -11.765
+   ],
+   "C_vet": [
+    4.472,
+    9.22,
+    15.232
+   ],
+   "coh": [
+    0.951,
+    1.007,
+    1.073
+   ],
+   "canh": [
+    0.813,
+    1.269,
+    1.808
+   ],
+   "bong_min": [
+    0.0,
+    0.044,
+    0.244
+   ],
+   "do_sang_noi": [
+    0.743,
+    1.415,
+    3.171
+   ],
+   "do_toi_lom": [
+    0.854,
+    1.771,
+    3.794
+   ],
+   "do_nham": [
+    0.785,
+    1.127,
+    1.496
+   ],
+   "da": [
+    -1.0,
+    0.0,
+    3.0
+   ],
+   "db": [
+    -4.0,
+    0.0,
+    4.0
+   ]
+  }
+ },
+ "auc": {
+  "deposit": [
+   {
+    "chi_tieu": "dai_soi",
+    "ten": "dài (sợi)",
+    "chieu": ">",
+    "nguong_chon": 0.7,
+    "auc_kiem": 0.627,
+    "ktc": [
+     0.514,
+     0.776
+    ],
+    "tpr_kiem": 0.467,
+    "fpr_kiem": 0.293,
+    "auc_chon": 0.771
+   },
+   {
+    "chi_tieu": "coh",
+    "ten": "phá vân coh",
+    "chieu": "<",
+    "nguong_chon": 0.995,
+    "auc_kiem": 0.619,
+    "ktc": [
+     0.54,
+     0.731
+    ],
+    "tpr_kiem": 0.6,
+    "fpr_kiem": 0.38,
+    "auc_chon": 0.594
+   },
+   {
+    "chi_tieu": "dien_tich_toi_soi2",
+    "ten": "diện tích tối (sợi²)",
+    "chieu": ">",
+    "nguong_chon": 0.08,
+    "auc_kiem": 0.616,
+    "ktc": [
+     0.517,
+     0.8
+    ],
+    "tpr_kiem": 0.267,
+    "fpr_kiem": 0.174,
+    "auc_chon": 0.787
+   },
+   {
+    "chi_tieu": "tl_tb",
+    "ten": "tương phản TB",
+    "chieu": ">",
+    "nguong_chon": 0.386,
+    "auc_kiem": 0.608,
+    "ktc": [
+     0.51,
+     0.759
+    ],
+    "tpr_kiem": 0.6,
+    "fpr_kiem": 0.511,
+    "auc_chon": 0.581
+   },
+   {
+    "chi_tieu": "db",
+    "ten": "Δb*",
+    "chieu": ">",
+    "nguong_chon": -4.0,
+    "auc_kiem": 0.565,
+    "ktc": [
+     0.516,
+     0.647
+    ],
+    "tpr_kiem": 0.8,
+    "fpr_kiem": 0.739,
+    "auc_chon": 0.598
+   },
+   {
+    "chi_tieu": "C_vet",
+    "ten": "C* độ màu",
+    "chieu": ">",
+    "nguong_chon": 6.083,
+    "auc_kiem": 0.559,
+    "ktc": [
+     0.504,
+     0.781
+    ],
+    "tpr_kiem": 0.6,
+    "fpr_kiem": 0.696,
+    "auc_chon": 0.547
+   },
+   {
+    "chi_tieu": "rong_soi",
+    "ten": "rộng (sợi)",
+    "chieu": ">",
+    "nguong_chon": 0.455,
+    "auc_kiem": 0.558,
+    "ktc": [
+     0.506,
+     0.743
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.163,
+    "auc_chon": 0.783
+   },
+   {
+    "chi_tieu": "canh",
+    "ten": "cạnh",
+    "chieu": ">",
+    "nguong_chon": 0.908,
+    "auc_kiem": 0.529,
+    "ktc": [
+     0.501,
+     0.594
+    ],
+    "tpr_kiem": 0.867,
+    "fpr_kiem": 0.826,
+    "auc_chon": 0.519
+   },
+   {
+    "chi_tieu": "bong_min",
+    "ten": "bóng mịn",
+    "chieu": ">",
+    "nguong_chon": 0.095,
+    "auc_kiem": 0.525,
+    "ktc": [
+     0.506,
+     0.602
+    ],
+    "tpr_kiem": 0.2,
+    "fpr_kiem": 0.283,
+    "auc_chon": 0.526
+   },
+   {
+    "chi_tieu": "dL",
+    "ten": "ΔL* (âm = tối)",
+    "chieu": "<",
+    "nguong_chon": -22.941,
+    "auc_kiem": 0.516,
+    "ktc": [
+     0.509,
+     0.745
+    ],
+    "tpr_kiem": 0.667,
+    "fpr_kiem": 0.685,
+    "auc_chon": 0.584
+   },
+   {
+    "chi_tieu": "do_toi_lom",
+    "ten": "lõm tối",
+    "chieu": ">",
+    "nguong_chon": 2.318,
+    "auc_kiem": 0.515,
+    "ktc": [
+     0.511,
+     0.75
+    ],
+    "tpr_kiem": 0.4,
+    "fpr_kiem": 0.457,
+    "auc_chon": 0.645
+   },
+   {
+    "chi_tieu": "do_nham",
+    "ten": "nhám",
+    "chieu": "<",
+    "nguong_chon": 1.224,
+    "auc_kiem": 0.509,
+    "ktc": [
+     0.502,
+     0.634
+    ],
+    "tpr_kiem": 0.6,
+    "fpr_kiem": 0.576,
+    "auc_chon": 0.511
+   },
+   {
+    "chi_tieu": "do_sang_noi",
+    "ten": "sáng nổi",
+    "chieu": ">",
+    "nguong_chon": 1.618,
+    "auc_kiem": 0.504,
+    "ktc": [
+     0.501,
+     0.567
+    ],
+    "tpr_kiem": 0.533,
+    "fpr_kiem": 0.446,
+    "auc_chon": 0.502
+   },
+   {
+    "chi_tieu": "da",
+    "ten": "Δa*",
+    "chieu": ">",
+    "nguong_chon": -1.0,
+    "auc_kiem": 0.501,
+    "ktc": [
+     0.501,
+     0.711
+    ],
+    "tpr_kiem": 0.8,
+    "fpr_kiem": 0.75,
+    "auc_chon": 0.525
+   }
+  ],
+  "cham": [
+   {
+    "chi_tieu": "tl_tb",
+    "ten": "tương phản TB",
+    "chieu": ">",
+    "nguong_chon": 0.35,
+    "auc_kiem": 0.593,
+    "ktc": [
+     0.5,
+     0.771
+    ],
+    "tpr_kiem": 0.75,
+    "fpr_kiem": 0.728,
+    "auc_chon": 0.561
+   },
+   {
+    "chi_tieu": "C_vet",
+    "ten": "C* độ màu",
+    "chieu": ">",
+    "nguong_chon": 9.055,
+    "auc_kiem": 0.587,
+    "ktc": [
+     0.513,
+     0.791
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.478,
+    "auc_chon": 0.526
+   },
+   {
+    "chi_tieu": "coh",
+    "ten": "phá vân coh",
+    "chieu": "<",
+    "nguong_chon": 0.987,
+    "auc_kiem": 0.585,
+    "ktc": [
+     0.511,
+     0.684
+    ],
+    "tpr_kiem": 0.417,
+    "fpr_kiem": 0.326,
+    "auc_chon": 0.562
+   },
+   {
+    "chi_tieu": "do_nham",
+    "ten": "nhám",
+    "chieu": "<",
+    "nguong_chon": 1.062,
+    "auc_kiem": 0.58,
+    "ktc": [
+     0.542,
+     0.705
+    ],
+    "tpr_kiem": 0.417,
+    "fpr_kiem": 0.326,
+    "auc_chon": 0.535
+   },
+   {
+    "chi_tieu": "do_toi_lom",
+    "ten": "lõm tối",
+    "chieu": ">",
+    "nguong_chon": 2.318,
+    "auc_kiem": 0.552,
+    "ktc": [
+     0.511,
+     0.747
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.457,
+    "auc_chon": 0.642
+   },
+   {
+    "chi_tieu": "dL",
+    "ten": "ΔL* (âm = tối)",
+    "chieu": "<",
+    "nguong_chon": -11.373,
+    "auc_kiem": 0.55,
+    "ktc": [
+     0.504,
+     0.806
+    ],
+    "tpr_kiem": 0.833,
+    "fpr_kiem": 0.935,
+    "auc_chon": 0.546
+   },
+   {
+    "chi_tieu": "db",
+    "ten": "Δb*",
+    "chieu": ">",
+    "nguong_chon": -4.5,
+    "auc_kiem": 0.55,
+    "ktc": [
+     0.532,
+     0.663
+    ],
+    "tpr_kiem": 0.833,
+    "fpr_kiem": 0.783,
+    "auc_chon": 0.547
+   },
+   {
+    "chi_tieu": "rong_soi",
+    "ten": "rộng (sợi)",
+    "chieu": ">",
+    "nguong_chon": 0.183,
+    "auc_kiem": 0.542,
+    "ktc": [
+     0.519,
+     0.66
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.391,
+    "auc_chon": 0.544
+   },
+   {
+    "chi_tieu": "do_sang_noi",
+    "ten": "sáng nổi",
+    "chieu": "<",
+    "nguong_chon": 1.158,
+    "auc_kiem": 0.539,
+    "ktc": [
+     0.502,
+     0.581
+    ],
+    "tpr_kiem": 0.25,
+    "fpr_kiem": 0.261,
+    "auc_chon": 0.521
+   },
+   {
+    "chi_tieu": "canh",
+    "ten": "cạnh",
+    "chieu": ">",
+    "nguong_chon": 1.427,
+    "auc_kiem": 0.538,
+    "ktc": [
+     0.502,
+     0.636
+    ],
+    "tpr_kiem": 0.167,
+    "fpr_kiem": 0.315,
+    "auc_chon": 0.519
+   },
+   {
+    "chi_tieu": "dai_soi",
+    "ten": "dài (sợi)",
+    "chieu": ">",
+    "nguong_chon": 0.457,
+    "auc_kiem": 0.536,
+    "ktc": [
+     0.515,
+     0.674
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.38,
+    "auc_chon": 0.541
+   },
+   {
+    "chi_tieu": "bong_min",
+    "ten": "bóng mịn",
+    "chieu": "<",
+    "nguong_chon": 0.207,
+    "auc_kiem": 0.527,
+    "ktc": [
+     0.501,
+     0.602
+    ],
+    "tpr_kiem": 0.833,
+    "fpr_kiem": 0.891,
+    "auc_chon": 0.533
+   },
+   {
+    "chi_tieu": "dien_tich_toi_soi2",
+    "ten": "diện tích tối (sợi²)",
+    "chieu": ">",
+    "nguong_chon": 0.034,
+    "auc_kiem": 0.519,
+    "ktc": [
+     0.505,
+     0.7
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.326,
+    "auc_chon": 0.566
+   },
+   {
+    "chi_tieu": "da",
+    "ten": "Δa*",
+    "chieu": ">",
+    "nguong_chon": 2.5,
+    "auc_kiem": 0.503,
+    "ktc": [
+     0.503,
+     0.736
+    ],
+    "tpr_kiem": 0.25,
+    "fpr_kiem": 0.174,
+    "auc_chon": 0.512
+   }
+  ],
+  "mang": [
+   {
+    "chi_tieu": "dien_tich_toi_soi2",
+    "ten": "diện tích tối (sợi²)",
+    "chieu": ">",
+    "nguong_chon": 0.091,
+    "auc_kiem": 1.0,
+    "ktc": [
+     1.0,
+     1.0
+    ],
+    "tpr_kiem": 1.0,
+    "fpr_kiem": 0.174,
+    "auc_chon": 0.954
+   },
+   {
+    "chi_tieu": "dai_soi",
+    "ten": "dài (sợi)",
+    "chieu": ">",
+    "nguong_chon": 1.183,
+    "auc_kiem": 0.989,
+    "ktc": [
+     0.971,
+     1.0
+    ],
+    "tpr_kiem": 1.0,
+    "fpr_kiem": 0.13,
+    "auc_chon": 0.946
+   },
+   {
+    "chi_tieu": "rong_soi",
+    "ten": "rộng (sợi)",
+    "chieu": ">",
+    "nguong_chon": 0.497,
+    "auc_kiem": 0.957,
+    "ktc": [
+     0.934,
+     0.994
+    ],
+    "tpr_kiem": 1.0,
+    "fpr_kiem": 0.163,
+    "auc_chon": 0.963
+   },
+   {
+    "chi_tieu": "canh",
+    "ten": "cạnh",
+    "chieu": "<",
+    "nguong_chon": 1.469,
+    "auc_kiem": 0.797,
+    "ktc": [
+     0.686,
+     0.863
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.717,
+    "auc_chon": 0.519
+   },
+   {
+    "chi_tieu": "dL",
+    "ten": "ΔL* (âm = tối)",
+    "chieu": "<",
+    "nguong_chon": -27.059,
+    "auc_kiem": 0.779,
+    "ktc": [
+     0.509,
+     0.955
+    ],
+    "tpr_kiem": 0.667,
+    "fpr_kiem": 0.5,
+    "auc_chon": 0.612
+   },
+   {
+    "chi_tieu": "do_nham",
+    "ten": "nhám",
+    "chieu": ">",
+    "nguong_chon": 0.9,
+    "auc_kiem": 0.775,
+    "ktc": [
+     0.657,
+     0.877
+    ],
+    "tpr_kiem": 1.0,
+    "fpr_kiem": 0.837,
+    "auc_chon": 0.506
+   },
+   {
+    "chi_tieu": "coh",
+    "ten": "phá vân coh",
+    "chieu": "<",
+    "nguong_chon": 0.995,
+    "auc_kiem": 0.755,
+    "ktc": [
+     0.649,
+     0.87
+    ],
+    "tpr_kiem": 0.667,
+    "fpr_kiem": 0.38,
+    "auc_chon": 0.618
+   },
+   {
+    "chi_tieu": "do_sang_noi",
+    "ten": "sáng nổi",
+    "chieu": ">",
+    "nguong_chon": 1.625,
+    "auc_kiem": 0.678,
+    "ktc": [
+     0.5,
+     0.882
+    ],
+    "tpr_kiem": 0.0,
+    "fpr_kiem": 0.435,
+    "auc_chon": 0.519
+   },
+   {
+    "chi_tieu": "tl_tb",
+    "ten": "tương phản TB",
+    "chieu": ">",
+    "nguong_chon": 0.397,
+    "auc_kiem": 0.67,
+    "ktc": [
+     0.579,
+     0.857
+    ],
+    "tpr_kiem": 0.667,
+    "fpr_kiem": 0.446,
+    "auc_chon": 0.597
+   },
+   {
+    "chi_tieu": "do_toi_lom",
+    "ten": "lõm tối",
+    "chieu": ">",
+    "nguong_chon": 1.691,
+    "auc_kiem": 0.634,
+    "ktc": [
+     0.519,
+     0.933
+    ],
+    "tpr_kiem": 0.667,
+    "fpr_kiem": 0.62,
+    "auc_chon": 0.647
+   },
+   {
+    "chi_tieu": "db",
+    "ten": "Δb*",
+    "chieu": "<",
+    "nguong_chon": -1.5,
+    "auc_kiem": 0.625,
+    "ktc": [
+     0.5,
+     0.744
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.424,
+    "auc_chon": 0.636
+   },
+   {
+    "chi_tieu": "C_vet",
+    "ten": "C* độ màu",
+    "chieu": "<",
+    "nguong_chon": 11.045,
+    "auc_kiem": 0.554,
+    "ktc": [
+     0.504,
+     0.879
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.663,
+    "auc_chon": 0.563
+   },
+   {
+    "chi_tieu": "bong_min",
+    "ten": "bóng mịn",
+    "chieu": ">",
+    "nguong_chon": 0.055,
+    "auc_kiem": 0.518,
+    "ktc": [
+     0.506,
+     0.719
+    ],
+    "tpr_kiem": 0.333,
+    "fpr_kiem": 0.391,
+    "auc_chon": 0.572
+   },
+   {
+    "chi_tieu": "da",
+    "ten": "Δa*",
+    "chieu": ">",
+    "nguong_chon": -1.0,
+    "auc_kiem": 0.518,
+    "ktc": [
+     0.507,
+     0.623
+    ],
+    "tpr_kiem": 1.0,
+    "fpr_kiem": 0.75,
+    "auc_chon": 0.535
+   }
+  ]
+ },
+ "ket_luan": "KHÔNG"
+}

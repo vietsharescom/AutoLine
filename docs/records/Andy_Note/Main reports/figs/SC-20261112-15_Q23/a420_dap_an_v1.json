@@ -1,0 +1,101 @@
+{
+ "nguon": "CVAT task 60 kéo lại (Tin #1048) + lựa chọn 2 · V1-5 = D1 bỏ (Andy Tin #1051)",
+ "box": [
+  {
+   "lop": "long scratch",
+   "box": [
+    1059.4,
+    0.0,
+    38.3,
+    1079.6
+   ],
+   "id": "V1-1"
+  },
+  {
+   "lop": "long scratch",
+   "box": [
+    916.6,
+    3.4,
+    27.6,
+    527.2
+   ],
+   "id": "V1-2"
+  },
+  {
+   "lop": "abrasion",
+   "box": [
+    865.6,
+    266.2,
+    66.1,
+    30.1
+   ],
+   "muc": "nhe",
+   "ghi_chu": "CVAT ghi crushed vì task thiếu nhãn abrasion; Andy Tin #1033 / #1035 = abrasion nhẹ (lựa chọn 2, Tin #1048)",
+   "id": "V1-3"
+  },
+  {
+   "lop": "long scratch",
+   "box": [
+    1019.6,
+    204.6,
+    40.2,
+    90.7
+   ],
+   "id": "V1-4"
+  },
+  {
+   "lop": "deposit",
+   "box": [
+    879.2,
+    446.3,
+    17.3,
+    31.2
+   ],
+   "id": "V1-6"
+  },
+  {
+   "lop": "deposit",
+   "box": [
+    874.5,
+    243.5,
+    14.6,
+    16.6
+   ],
+   "id": "V1-7"
+  },
+  {
+   "lop": "crushed",
+   "box": [
+    846.3,
+    839.5,
+    17.8,
+    117.5
+   ],
+   "id": "V1-8"
+  },
+  {
+   "lop": "crushed",
+   "box": [
+    858.8,
+    108.1,
+    27.6,
+    119.2
+   ],
+   "id": "V1-9"
+  }
+ ],
+ "khong_loi": [
+  {
+   "lop": null,
+   "box": [
+    945.6,
+    343.2,
+    21.3,
+    29.9
+   ],
+   "id": "V1-5",
+   "lop_cvat": "deposit",
+   "ket_luan": "KHÔNG lỗi — bụi bẩn bám mốc (D1), Andy Tin #1046 / #1051; CVAT ghi deposit"
+  }
+ ]
+}

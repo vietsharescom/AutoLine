@@ -1,0 +1,43 @@
+{
+ "box_soi": [
+  0.26,
+  1.7
+ ],
+ "dai_rong": 6.6,
+ "cach_mep_px": -9.7,
+ "ung_vien": 8,
+ "vet_ro": 8,
+ "toi": 5,
+ "sang": 3,
+ "tl_max": 0.49,
+ "dac_tinh": {
+  "dL": -20.392,
+  "C_vet": 13.601,
+  "da": 1.0,
+  "db": 4.0,
+  "coh": 1.366,
+  "canh": 1.344,
+  "do_nham": 1.013,
+  "khoi_toi": 0.0,
+  "chenh_sang": -0.501,
+  "do_toi_lom": 0.92,
+  "do_sang_noi": 2.28,
+  "bao_hoa": -2.345,
+  "bong_min": 0.055
+ },
+ "nen_tb": {
+  "dL": -17.725,
+  "C_vet": 10.056,
+  "da": -0.4,
+  "db": 0.0,
+  "coh": 1.021,
+  "canh": 1.166,
+  "do_nham": 1.123,
+  "khoi_toi": 0.061,
+  "chenh_sang": 1.444,
+  "do_toi_lom": 2.846,
+  "do_sang_noi": 1.249,
+  "bao_hoa": -3.91,
+  "bong_min": 0.063
+ }
+}

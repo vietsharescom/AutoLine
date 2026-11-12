@@ -1,0 +1,2968 @@
+[
+ {
+  "su_kien": 0,
+  "video": "inspection_04",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_04_unspecified_f00004396_001117.jpg",
+  "diem": [
+   [
+    926.5,
+    929.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 1,
+  "video": "inspection_04",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_04_unspecified_f00010642_000423.jpg",
+  "diem": [
+   [
+    1007.8,
+    597.5
+   ],
+   [
+    1026.9,
+    103.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 2,
+  "video": "inspection_04",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_04_unspecified_f00010694_000262.jpg",
+  "diem": [
+   [
+    932.9,
+    318.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 3,
+  "video": "inspection_04",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_04_unspecified_f00011168_000746.jpg",
+  "diem": [
+   [
+    980.7,
+    729.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 4,
+  "video": "inspection_04",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_04_unspecified_f00067352_000160.jpg",
+  "diem": [
+   [
+    952.0,
+    796.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 5,
+  "video": "inspection_05",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_05_unspecified_f00004624_000979.jpg",
+  "diem": [
+   [
+    885.0,
+    144.6
+   ],
+   [
+    1034.9,
+    257.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 6,
+  "video": "inspection_05",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_05_unspecified_f00022038_001029.jpg",
+  "diem": [
+   [
+    1025.3,
+    656.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 7,
+  "video": "inspection_05",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_05_unspecified_f00096489_000184.jpg",
+  "diem": [
+   [
+    1070.0,
+    130.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 8,
+  "video": "inspection_09",
+  "so_frame": 7,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00005350_000566.jpg",
+  "diem": [
+   [
+    875.4,
+    96.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 9,
+  "video": "inspection_09",
+  "so_frame": 2,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00073492_001178.jpg",
+  "diem": [
+   [
+    857.9,
+    141.4
+   ],
+   [
+    931.3,
+    174.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 10,
+  "video": "inspection_09",
+  "so_frame": 2,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00074631_000414.jpg",
+  "diem": [
+   [
+    996.6,
+    476.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 11,
+  "video": "inspection_09",
+  "so_frame": 6,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00078233_000109.jpg",
+  "diem": [
+   [
+    1087.5,
+    935.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 12,
+  "video": "inspection_09",
+  "so_frame": 3,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00078848_000633.jpg",
+  "diem": [
+   [
+    915.3,
+    294.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 13,
+  "video": "inspection_09",
+  "so_frame": 3,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00078968_000303.jpg",
+  "diem": [
+   [
+    1076.4,
+    387.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 14,
+  "video": "inspection_09",
+  "so_frame": 1,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00079004_000615.jpg",
+  "diem": [
+   [
+    993.4,
+    559.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 15,
+  "video": "inspection_09",
+  "so_frame": 4,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_09_unspecified_f00081630_000520.jpg",
+  "diem": [
+   [
+    877.0,
+    29.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 16,
+  "video": "inspection_14",
+  "so_frame": 5,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Shadow\\Bid strand\\val_anomaly_new_inspection_14_unspecified_f00080359_000458.jpg",
+  "diem": [
+   [
+    947.2,
+    911.6
+   ],
+   [
+    956.8,
+    248.3
+   ],
+   [
+    1063.6,
+    328.0
+   ],
+   [
+    856.3,
+    646.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 17,
+  "video": "inspection_15",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_15_unspecified_f00006975_000923.jpg",
+  "diem": [
+   [
+    1049.3,
+    1000.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 18,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00006582_000496.jpg",
+  "diem": [
+   [
+    1105.1,
+    749.0
+   ],
+   [
+    1081.2,
+    506.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 19,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00025895_000594.jpg",
+  "diem": [
+   [
+    1071.6,
+    733.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 20,
+  "video": "inspection_19",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00034105_001167.jpg",
+  "diem": [
+   [
+    983.9,
+    383.8
+   ],
+   [
+    975.9,
+    819.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 21,
+  "video": "inspection_19",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00038804_000371.jpg",
+  "diem": [
+   [
+    988.7,
+    270.6
+   ],
+   [
+    980.7,
+    680.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 22,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00039199_001001.jpg",
+  "diem": [
+   [
+    1009.4,
+    337.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 23,
+  "video": "inspection_19",
+  "so_frame": 5,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00041466_000583.jpg",
+  "diem": [
+   [
+    1007.8,
+    693.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 24,
+  "video": "inspection_19",
+  "so_frame": 6,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00049983_000344.jpg",
+  "diem": [
+   [
+    1030.1,
+    557.6
+   ],
+   [
+    1019.0,
+    92.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 25,
+  "video": "inspection_19",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00056801_000820.jpg",
+  "diem": [
+   [
+    1089.1,
+    646.9
+   ],
+   [
+    982.3,
+    610.2
+   ],
+   [
+    1030.1,
+    182.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 26,
+  "video": "inspection_19",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00065230_000221.jpg",
+  "diem": [
+   [
+    1058.8,
+    111.1
+   ],
+   [
+    1063.6,
+    288.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 27,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00065299_001191.jpg",
+  "diem": [
+   [
+    916.9,
+    651.7
+   ],
+   [
+    910.5,
+    84.0
+   ],
+   [
+    918.5,
+    323.2
+   ],
+   [
+    896.2,
+    793.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 28,
+  "video": "inspection_19",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00077511_000697.jpg",
+  "diem": [
+   [
+    1025.3,
+    662.9
+   ],
+   [
+    983.9,
+    481.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 29,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00085516_000872.jpg",
+  "diem": [],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 30,
+  "video": "inspection_19",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00085579_000668.jpg",
+  "diem": [
+   [
+    1066.8,
+    680.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 31,
+  "video": "inspection_19",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_19_unspecified_f00091251_001193.jpg",
+  "diem": [
+   [
+    1055.6,
+    216.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 32,
+  "video": "inspection_20",
+  "so_frame": 8,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00003565_000715.jpg",
+  "diem": [
+   [
+    1052.5,
+    913.2
+   ],
+   [
+    1049.3,
+    312.0
+   ],
+   [
+    1152.9,
+    843.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 33,
+  "video": "inspection_20",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00005010_000147.jpg",
+  "diem": [
+   [
+    1090.7,
+    463.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 34,
+  "video": "inspection_20",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00006663_000167.jpg",
+  "diem": [
+   [
+    1113.0,
+    993.0
+   ],
+   [
+    1211.9,
+    1015.3
+   ],
+   [
+    1223.1,
+    557.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 35,
+  "video": "inspection_20",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00007411_000080.jpg",
+  "diem": [
+   [
+    1197.6,
+    328.0
+   ],
+   [
+    1200.8,
+    240.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 36,
+  "video": "inspection_20",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00007546_000166.jpg",
+  "diem": [
+   [
+    1149.7,
+    723.5
+   ],
+   [
+    1173.6,
+    261.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 37,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00008121_000761.jpg",
+  "diem": [
+   [
+    1165.7,
+    34.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 38,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00008315_001104.jpg",
+  "diem": [
+   [
+    1170.5,
+    1020.1
+   ],
+   [
+    1177.9,
+    917.5
+   ],
+   [
+    1145.4,
+    961.4
+   ],
+   [
+    1124.8,
+    812.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 39,
+  "video": "inspection_20",
+  "so_frame": 6,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00008390_000478.jpg",
+  "diem": [
+   [
+    1134.6,
+    353.3
+   ],
+   [
+    1094.8,
+    751.3
+   ],
+   [
+    1107.5,
+    718.1
+   ],
+   [
+    1144.7,
+    504.8
+   ],
+   [
+    1124.8,
+    678.9
+   ],
+   [
+    1170.6,
+    750.7
+   ],
+   [
+    1148.7,
+    835.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 40,
+  "video": "inspection_20",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00008541_000975.jpg",
+  "diem": [
+   [
+    1181.9,
+    779.5
+   ],
+   [
+    1160.3,
+    909.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 41,
+  "video": "inspection_20",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00023139_000172.jpg",
+  "diem": [
+   [
+    1197.4,
+    828.9
+   ],
+   [
+    1201.5,
+    501.5
+   ],
+   [
+    1102.7,
+    800.1
+   ],
+   [
+    1107.8,
+    501.5
+   ],
+   [
+    998.7,
+    835.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 42,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00023172_000298.jpg",
+  "diem": [
+   [
+    1214.9,
+    797.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 43,
+  "video": "inspection_20",
+  "so_frame": 5,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00035036_000786.jpg",
+  "diem": [
+   [
+    1004.9,
+    331.7
+   ],
+   [
+    1052.2,
+    355.3
+   ],
+   [
+    1054.3,
+    717.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 44,
+  "video": "inspection_20",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00036033_000151.jpg",
+  "diem": [
+   [
+    976.0,
+    715.7
+   ],
+   [
+    1185.0,
+    393.4
+   ],
+   [
+    1013.1,
+    455.2
+   ],
+   [
+    1116.1,
+    351.2
+   ],
+   [
+    1104.7,
+    1049.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 45,
+  "video": "inspection_20",
+  "so_frame": 8,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00037838_000564.jpg",
+  "diem": [
+   [
+    972.9,
+    683.8
+   ],
+   [
+    1187.1,
+    355.3
+   ],
+   [
+    989.4,
+    881.4
+   ],
+   [
+    1084.1,
+    483.0
+   ],
+   [
+    1019.3,
+    365.6
+   ],
+   [
+    1048.1,
+    940.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 46,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00037889_001220.jpg",
+  "diem": [
+   [
+    1037.8,
+    370.8
+   ],
+   [
+    1184.0,
+    1029.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 47,
+  "video": "inspection_20",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00048478_000459.jpg",
+  "diem": [
+   [
+    1153.1,
+    797.0
+   ],
+   [
+    1059.4,
+    636.4
+   ],
+   [
+    1130.5,
+    646.7
+   ],
+   [
+    1069.7,
+    806.3
+   ],
+   [
+    1126.3,
+    880.4
+   ],
+   [
+    1017.2,
+    727.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 48,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00051167_001219.jpg",
+  "diem": [
+   [
+    1208.7,
+    565.4
+   ],
+   [
+    1230.3,
+    303.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 49,
+  "video": "inspection_20",
+  "so_frame": 4,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00060327_001017.jpg",
+  "diem": [
+   [
+    1240.6,
+    624.0
+   ],
+   [
+    1228.3,
+    489.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 50,
+  "video": "inspection_20",
+  "so_frame": 6,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00071802_001166.jpg",
+  "diem": [
+   [
+    1044.0,
+    379.0
+   ],
+   [
+    1082.1,
+    924.7
+   ],
+   [
+    1173.7,
+    643.6
+   ],
+   [
+    1120.2,
+    1043.1
+   ],
+   [
+    980.2,
+    709.5
+   ],
+   [
+    1177.8,
+    852.6
+   ],
+   [
+    1189.1,
+    360.5
+   ],
+   [
+    988.4,
+    937.0
+   ],
+   [
+    1115.0,
+    534.5
+   ],
+   [
+    1234.4,
+    471.7
+   ],
+   [
+    1228.3,
+    648.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 51,
+  "video": "inspection_20",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00079409_000106.jpg",
+  "diem": [
+   [
+    1184.0,
+    932.9
+   ],
+   [
+    1206.7,
+    659.0
+   ],
+   [
+    1158.3,
+    1052.3
+   ],
+   [
+    1174.7,
+    428.4
+   ],
+   [
+    1116.1,
+    611.7
+   ],
+   [
+    1085.2,
+    712.6
+   ],
+   [
+    1110.9,
+    921.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 52,
+  "video": "inspection_20",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00081055_000242.jpg",
+  "diem": [
+   [
+    1209.7,
+    415.0
+   ],
+   [
+    1186.1,
+    520.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 53,
+  "video": "inspection_20",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00081133_001155.jpg",
+  "diem": [
+   [
+    1110.9,
+    868.0
+   ],
+   [
+    1172.7,
+    624.0
+   ],
+   [
+    1006.9,
+    966.9
+   ],
+   [
+    1122.2,
+    564.3
+   ],
+   [
+    1047.1,
+    818.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 54,
+  "video": "inspection_20",
+  "so_frame": 5,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_20_unspecified_f00084855_000759.jpg",
+  "diem": [
+   [
+    1014.1,
+    345.0
+   ],
+   [
+    1006.9,
+    692.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 55,
+  "video": "inspection_22",
+  "so_frame": 1,
+  "de_danh": true,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_22_unspecified_f00010302_000351.jpg",
+  "diem": [
+   [
+    913.2,
+    740.4
+   ],
+   [
+    987.4,
+    421.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 56,
+  "video": "inspection_22",
+  "so_frame": 7,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_22_unspecified_f00011575_000412.jpg",
+  "diem": [
+   [
+    937.9,
+    489.2
+   ],
+   [
+    860.7,
+    775.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 57,
+  "video": "inspection_22",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_22_unspecified_f00054864_000647.jpg",
+  "diem": [
+   [
+    869.0,
+    707.4
+   ],
+   [
+    1024.4,
+    289.4
+   ],
+   [
+    871.0,
+    505.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 58,
+  "video": "inspection_22",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_22_unspecified_f00076653_000789.jpg",
+  "diem": [
+   [
+    1016.2,
+    852.6
+   ],
+   [
+    930.7,
+    904.1
+   ],
+   [
+    999.7,
+    954.5
+   ],
+   [
+    964.7,
+    761.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 59,
+  "video": "inspection_22",
+  "so_frame": 45,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_22_unspecified_f00081537_000098.jpg",
+  "diem": [
+   [
+    859.7,
+    847.4
+   ],
+   [
+    848.4,
+    650.8
+   ],
+   [
+    877.2,
+    719.8
+   ],
+   [
+    884.4,
+    368.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 60,
+  "video": "inspection_29",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_29_unspecified_f00011977_000699.jpg",
+  "diem": [
+   [
+    887.5,
+    550.9
+   ],
+   [
+    929.7,
+    356.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 61,
+  "video": "inspection_29",
+  "so_frame": 15,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_29_unspecified_f00015059_001027.jpg",
+  "diem": [
+   [
+    966.8,
+    637.4
+   ],
+   [
+    1014.1,
+    416.1
+   ],
+   [
+    1100.6,
+    370.8
+   ],
+   [
+    1100.6,
+    720.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 62,
+  "video": "inspection_29",
+  "so_frame": 9,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_29_unspecified_f00029185_000630.jpg",
+  "diem": [
+   [
+    1096.5,
+    1049.2
+   ],
+   [
+    1075.9,
+    529.3
+   ],
+   [
+    1137.7,
+    988.5
+   ],
+   [
+    1129.4,
+    876.3
+   ],
+   [
+    1120.2,
+    305.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 63,
+  "video": "inspection_29",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_29_unspecified_f00069730_000050.jpg",
+  "diem": [
+   [
+    1060.5,
+    369.7
+   ],
+   [
+    1024.4,
+    533.4
+   ],
+   [
+    1016.2,
+    882.5
+   ],
+   [
+    1054.3,
+    713.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 64,
+  "video": "inspection_29",
+  "so_frame": 14,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_29_unspecified_f00069862_000629.jpg",
+  "diem": [
+   [
+    1056.3,
+    646.7
+   ],
+   [
+    1111.9,
+    388.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 65,
+  "video": "inspection_40",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00005751_000932.jpg",
+  "diem": [
+   [
+    873.1,
+    976.1
+   ],
+   [
+    965.7,
+    890.7
+   ],
+   [
+    1005.9,
+    451.1
+   ],
+   [
+    951.3,
+    297.7
+   ],
+   [
+    842.2,
+    845.4
+   ],
+   [
+    893.7,
+    579.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 66,
+  "video": "inspection_40",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00009106_000804.jpg",
+  "diem": [
+   [
+    945.1,
+    902.0
+   ],
+   [
+    912.2,
+    563.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 67,
+  "video": "inspection_40",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00012268_000655.jpg",
+  "diem": [
+   [
+    953.4,
+    369.7
+   ],
+   [
+    911.2,
+    963.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 68,
+  "video": "inspection_40",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00014449_000202.jpg",
+  "diem": [
+   [
+    815.4,
+    463.4
+   ],
+   [
+    874.1,
+    493.3
+   ],
+   [
+    842.2,
+    278.1
+   ],
+   [
+    911.2,
+    316.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 69,
+  "video": "inspection_40",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00069023_000599.jpg",
+  "diem": [
+   [
+    876.2,
+    757.9
+   ],
+   [
+    844.3,
+    650.8
+   ],
+   [
+    842.2,
+    947.3
+   ],
+   [
+    884.4,
+    386.2
+   ],
+   [
+    1086.2,
+    326.5
+   ],
+   [
+    884.4,
+    458.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 70,
+  "video": "inspection_40",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00072503_000424.jpg",
+  "diem": [
+   [
+    889.6,
+    363.6
+   ],
+   [
+    915.3,
+    907.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 71,
+  "video": "inspection_40",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_40_unspecified_f00076317_000250.jpg",
+  "diem": [
+   [
+    896.8,
+    292.5
+   ],
+   [
+    819.5,
+    748.6
+   ],
+   [
+    823.7,
+    508.7
+   ],
+   [
+    947.2,
+    396.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 72,
+  "video": "inspection_47",
+  "so_frame": 3,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_47_unspecified_f00059438_001060.jpg",
+  "diem": [
+   [
+    1019.3,
+    480.9
+   ],
+   [
+    866.9,
+    927.8
+   ],
+   [
+    927.6,
+    1070.9
+   ],
+   [
+    1062.5,
+    591.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 73,
+  "video": "inspection_47",
+  "so_frame": 2,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_47_unspecified_f00059492_000579.jpg",
+  "diem": [
+   [
+    1098.5,
+    305.9
+   ],
+   [
+    1035.7,
+    568.4
+   ],
+   [
+    1110.9,
+    520.1
+   ],
+   [
+    1043.0,
+    850.5
+   ],
+   [
+    1058.4,
+    1067.8
+   ],
+   [
+    1100.6,
+    887.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 74,
+  "video": "inspection_47",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_47_unspecified_f00067271_000749.jpg",
+  "diem": [
+   [
+    1060.5,
+    648.7
+   ],
+   [
+    1053.2,
+    1007.0
+   ],
+   [
+    1107.8,
+    379.0
+   ],
+   [
+    1126.3,
+    605.5
+   ],
+   [
+    1066.6,
+    284.3
+   ],
+   [
+    1003.8,
+    491.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 75,
+  "video": "inspection_49",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_49_unspecified_f00011011_001143.jpg",
+  "diem": [
+   [
+    926.6,
+    829.9
+   ],
+   [
+    1174.7,
+    583.9
+   ],
+   [
+    962.7,
+    282.2
+   ],
+   [
+    893.7,
+    704.3
+   ],
+   [
+    1066.6,
+    432.5
+   ],
+   [
+    1160.3,
+    355.3
+   ],
+   [
+    1110.9,
+    946.3
+   ],
+   [
+    1106.8,
+    637.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 76,
+  "video": "inspection_49",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_new_inspection_49_unspecified_f00027211_001088.jpg",
+  "diem": [
+   [
+    897.8,
+    850.5
+   ],
+   [
+    1021.3,
+    536.5
+   ],
+   [
+    943.1,
+    287.4
+   ],
+   [
+    876.2,
+    614.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 77,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000126_000126.jpg",
+  "diem": [
+   [
+    927.5,
+    248.3
+   ],
+   [
+    729.7,
+    884.1
+   ],
+   [
+    883.5,
+    925.4
+   ],
+   [
+    965.3,
+    579.2
+   ],
+   [
+    847.5,
+    488.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 78,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000153_000153.jpg",
+  "diem": [
+   [
+    887.6,
+    676.8
+   ],
+   [
+    960.2,
+    256.3
+   ],
+   [
+    868.8,
+    257.2
+   ],
+   [
+    760.3,
+    646.3
+   ],
+   [
+    902.0,
+    929.6
+   ],
+   [
+    1006.9,
+    579.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 79,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg",
+  "diem": [
+   [
+    877.2,
+    334.7
+   ],
+   [
+    700.0,
+    893.2
+   ],
+   [
+    773.7,
+    921.0
+   ],
+   [
+    909.5,
+    498.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 80,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000175_000175.jpg",
+  "diem": [
+   [
+    796.3,
+    256.0
+   ],
+   [
+    662.4,
+    747.3
+   ],
+   [
+    711.8,
+    913.5
+   ],
+   [
+    817.8,
+    912.6
+   ],
+   [
+    879.8,
+    397.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 81,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000181_000181.jpg",
+  "diem": [
+   [
+    850.2,
+    314.1
+   ],
+   [
+    700.9,
+    739.5
+   ],
+   [
+    866.4,
+    922.9
+   ],
+   [
+    896.9,
+    443.6
+   ],
+   [
+    932.0,
+    847.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 82,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000201_000201.jpg",
+  "diem": [
+   [
+    938.2,
+    330.6
+   ],
+   [
+    914.8,
+    894.1
+   ],
+   [
+    770.1,
+    927.3
+   ],
+   [
+    805.2,
+    438.4
+   ],
+   [
+    795.3,
+    408.8
+   ],
+   [
+    799.8,
+    774.5
+   ],
+   [
+    963.4,
+    611.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 83,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000213_000213.jpg",
+  "diem": [
+   [
+    886.1,
+    259.4
+   ],
+   [
+    709.0,
+    774.4
+   ],
+   [
+    735.1,
+    876.8
+   ],
+   [
+    912.1,
+    361.0
+   ],
+   [
+    706.3,
+    435.6
+   ],
+   [
+    684.8,
+    609.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 84,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000332_000332.jpg",
+  "diem": [
+   [
+    805.2,
+    267.8
+   ],
+   [
+    716.3,
+    633.3
+   ],
+   [
+    823.2,
+    900.1
+   ],
+   [
+    940.0,
+    486.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 85,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000431_000431.jpg",
+  "diem": [
+   [
+    763.9,
+    257.4
+   ],
+   [
+    726.2,
+    617.1
+   ],
+   [
+    773.7,
+    742.7
+   ],
+   [
+    841.9,
+    486.1
+   ],
+   [
+    813.2,
+    330.9
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 86,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000518_000518.jpg",
+  "diem": [
+   [
+    818.5,
+    255.3
+   ],
+   [
+    722.7,
+    586.7
+   ],
+   [
+    806.0,
+    915.3
+   ],
+   [
+    937.6,
+    279.5
+   ],
+   [
+    963.6,
+    459.5
+   ],
+   [
+    726.3,
+    788.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 87,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000526_000526.jpg",
+  "diem": [
+   [
+    904.7,
+    250.2
+   ],
+   [
+    739.5,
+    707.8
+   ],
+   [
+    776.5,
+    341.4
+   ],
+   [
+    726.9,
+    552.5
+   ],
+   [
+    729.6,
+    387.4
+   ],
+   [
+    722.4,
+    441.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 88,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg",
+  "diem": [
+   [
+    979.5,
+    251.7
+   ],
+   [
+    838.8,
+    608.2
+   ],
+   [
+    829.2,
+    846.3
+   ],
+   [
+    994.0,
+    439.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 89,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg",
+  "diem": [
+   [
+    794.3,
+    269.3
+   ],
+   [
+    707.4,
+    586.5
+   ],
+   [
+    917.1,
+    281.9
+   ],
+   [
+    733.4,
+    819.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 90,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000651_000651.jpg",
+  "diem": [
+   [
+    884.4,
+    378.2
+   ],
+   [
+    662.0,
+    843.7
+   ],
+   [
+    715.6,
+    906.2
+   ],
+   [
+    786.1,
+    508.7
+   ],
+   [
+    874.6,
+    253.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 91,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000652_000652.jpg",
+  "diem": [
+   [
+    742.3,
+    626.9
+   ],
+   [
+    866.0,
+    267.6
+   ],
+   [
+    804.6,
+    877.1
+   ],
+   [
+    965.3,
+    352.3
+   ],
+   [
+    745.0,
+    253.0
+   ],
+   [
+    729.6,
+    388.6
+   ],
+   [
+    741.3,
+    924.9
+   ],
+   [
+    960.8,
+    902.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 92,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000660_000660.jpg",
+  "diem": [
+   [
+    852.2,
+    730.0
+   ],
+   [
+    956.6,
+    297.8
+   ],
+   [
+    940.4,
+    485.1
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 93,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000671_000671.jpg",
+  "diem": [
+   [
+    831.6,
+    826.8
+   ],
+   [
+    934.3,
+    530.4
+   ],
+   [
+    917.3,
+    309.9
+   ],
+   [
+    827.2,
+    593.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 94,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000680_000680.jpg",
+  "diem": [
+   [
+    766.6,
+    927.1
+   ],
+   [
+    862.1,
+    259.0
+   ],
+   [
+    859.4,
+    569.6
+   ],
+   [
+    726.1,
+    506.6
+   ],
+   [
+    957.5,
+    434.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 95,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000692_000692.jpg",
+  "diem": [
+   [
+    830.9,
+    251.5
+   ],
+   [
+    670.7,
+    685.6
+   ],
+   [
+    903.4,
+    435.9
+   ],
+   [
+    777.2,
+    939.7
+   ],
+   [
+    841.7,
+    929.0
+   ],
+   [
+    668.9,
+    814.5
+   ],
+   [
+    907.9,
+    331.2
+   ],
+   [
+    697.6,
+    295.4
+   ],
+   [
+    685.9,
+    407.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 96,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000723_000723.jpg",
+  "diem": [
+   [
+    856.1,
+    255.4
+   ],
+   [
+    742.3,
+    734.7
+   ],
+   [
+    836.4,
+    911.2
+   ],
+   [
+    973.5,
+    444.4
+   ],
+   [
+    746.8,
+    876.3
+   ],
+   [
+    795.2,
+    436.4
+   ],
+   [
+    894.7,
+    764.3
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 97,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000791_000791.jpg",
+  "diem": [
+   [
+    769.2,
+    258.8
+   ],
+   [
+    824.9,
+    808.7
+   ],
+   [
+    958.5,
+    322.5
+   ],
+   [
+    727.1,
+    693.9
+   ],
+   [
+    736.0,
+    911.0
+   ],
+   [
+    879.6,
+    672.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 98,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000802_000802.jpg",
+  "diem": [
+   [
+    824.0,
+    257.1
+   ],
+   [
+    716.3,
+    652.0
+   ],
+   [
+    750.4,
+    920.4
+   ],
+   [
+    894.9,
+    466.2
+   ],
+   [
+    836.6,
+    406.1
+   ],
+   [
+    740.6,
+    731.9
+   ],
+   [
+    841.1,
+    924.0
+   ],
+   [
+    923.7,
+    592.8
+   ],
+   [
+    955.1,
+    842.3
+   ],
+   [
+    898.5,
+    935.7
+   ],
+   [
+    718.1,
+    252.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 99,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000814_000814.jpg",
+  "diem": [
+   [
+    901.1,
+    293.8
+   ],
+   [
+    767.5,
+    840.6
+   ],
+   [
+    763.9,
+    249.8
+   ],
+   [
+    712.8,
+    510.7
+   ],
+   [
+    703.8,
+    313.5
+   ],
+   [
+    863.4,
+    757.3
+   ],
+   [
+    807.8,
+    398.6
+   ],
+   [
+    727.1,
+    745.6
+   ],
+   [
+    883.1,
+    922.2
+   ],
+   [
+    936.9,
+    646.1
+   ],
+   [
+    954.9,
+    778.8
+   ],
+   [
+    939.6,
+    926.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 100,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000823_000823.jpg",
+  "diem": [
+   [
+    978.6,
+    257.5
+   ],
+   [
+    826.3,
+    888.6
+   ],
+   [
+    807.0,
+    691.1
+   ],
+   [
+    983.4,
+    464.7
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 101,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000837_000837.jpg",
+  "diem": [
+   [
+    878.1,
+    397.9
+   ],
+   [
+    723.6,
+    921.4
+   ],
+   [
+    673.6,
+    851.7
+   ],
+   [
+    800.4,
+    695.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 102,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg",
+  "diem": [
+   [
+    792.5,
+    263.1
+   ],
+   [
+    717.3,
+    632.2
+   ],
+   [
+    719.9,
+    794.4
+   ],
+   [
+    925.1,
+    259.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 103,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000875_000875.jpg",
+  "diem": [
+   [
+    797.0,
+    254.5
+   ],
+   [
+    686.9,
+    863.5
+   ],
+   [
+    809.5,
+    486.5
+   ],
+   [
+    685.1,
+    630.6
+   ],
+   [
+    689.6,
+    284.2
+   ],
+   [
+    884.6,
+    197.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 104,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000887_000887.jpg",
+  "diem": [
+   [
+    830.7,
+    105.4
+   ],
+   [
+    728.7,
+    527.8
+   ],
+   [
+    760.9,
+    916.2
+   ],
+   [
+    958.7,
+    313.0
+   ],
+   [
+    903.2,
+    180.6
+   ],
+   [
+    766.3,
+    714.0
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 105,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000902_000902.jpg",
+  "diem": [
+   [
+    936.1,
+    120.6
+   ],
+   [
+    855.3,
+    917.2
+   ],
+   [
+    950.5,
+    928.0
+   ],
+   [
+    746.6,
+    724.1
+   ],
+   [
+    972.0,
+    717.8
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 106,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000933_000933.jpg",
+  "diem": [
+   [
+    960.0,
+    448.4
+   ],
+   [
+    836.3,
+    924.5
+   ],
+   [
+    748.4,
+    869.8
+   ],
+   [
+    930.4,
+    321.1
+   ],
+   [
+    856.9,
+    113.1
+   ],
+   [
+    740.3,
+    609.8
+   ],
+   [
+    979.7,
+    875.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 107,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000942_000942.jpg",
+  "diem": [
+   [
+    771.8,
+    904.5
+   ],
+   [
+    888.7,
+    137.0
+   ],
+   [
+    716.9,
+    697.5
+   ],
+   [
+    922.9,
+    373.6
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 108,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx000965_000965.jpg",
+  "diem": [
+   [
+    823.7,
+    137.2
+   ],
+   [
+    685.7,
+    670.3
+   ],
+   [
+    702.7,
+    845.9
+   ],
+   [
+    886.4,
+    251.0
+   ],
+   [
+    790.5,
+    914.9
+   ],
+   [
+    908.8,
+    462.4
+   ],
+   [
+    873.9,
+    911.3
+   ],
+   [
+    915.1,
+    723.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 109,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx001020_001020.jpg",
+  "diem": [
+   [
+    829.5,
+    125.3
+   ],
+   [
+    802.5,
+    926.5
+   ],
+   [
+    703.4,
+    572.7
+   ],
+   [
+    935.7,
+    359.3
+   ],
+   [
+    767.4,
+    142.4
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 110,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx001108_001108.jpg",
+  "diem": [
+   [
+    953.5,
+    128.0
+   ],
+   [
+    774.2,
+    917.2
+   ],
+   [
+    942.8,
+    916.3
+   ],
+   [
+    996.3,
+    456.2
+   ],
+   [
+    841.1,
+    505.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 111,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx001134_001134.jpg",
+  "diem": [
+   [
+    800.5,
+    105.8
+   ],
+   [
+    659.6,
+    878.2
+   ],
+   [
+    716.1,
+    121.1
+   ],
+   [
+    652.4,
+    394.7
+   ],
+   [
+    846.2,
+    934.8
+   ],
+   [
+    855.2,
+    468.3
+   ],
+   [
+    796.9,
+    670.1
+   ],
+   [
+    857.9,
+    826.2
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ },
+ {
+  "su_kien": 112,
+  "video": "old",
+  "so_frame": 1,
+  "de_danh": false,
+  "path": "D:\\AutoLine\\Andy1011\\Deposit\\val_anomaly_old_old_defect_folder_unspecified_idx001228_001228.jpg",
+  "diem": [
+   [
+    897.6,
+    114.8
+   ],
+   [
+    772.7,
+    555.2
+   ],
+   [
+    775.3,
+    136.4
+   ],
+   [
+    755.6,
+    242.4
+   ],
+   [
+    925.4,
+    472.5
+   ],
+   [
+    797.8,
+    828.4
+   ],
+   [
+    851.7,
+    902.1
+   ],
+   [
+    929.9,
+    681.9
+   ],
+   [
+    904.8,
+    313.4
+   ],
+   [
+    778.0,
+    738.5
+   ]
+  ],
+  "tag": [],
+  "khac": []
+ }
+]

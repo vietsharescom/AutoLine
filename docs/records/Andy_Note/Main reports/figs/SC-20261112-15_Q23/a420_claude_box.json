@@ -1,0 +1,12 @@
+{
+ "ghi_chu": "Tin #1021 — ảnh Andy chọn D:/Auto_Lable_temp/Test/420andy.jpg (1920x1080). Claude vẽ trên ảnh trơn, ghi TRƯỚC khi chạy RF / GPT; không có đáp án. [x, y, w, h] toạ độ ảnh gốc.",
+ "box": [
+  {"id": "C1", "box": [1020, 200, 80, 110], "mo_ta": "vạch sáng cong / xước sâu sáng trên sợi phải (vùng 1030–1090, 240–290)", "lop_doan": "scratch (có thể gouge)", "chac": "cao"},
+  {"id": "C2", "box": [865, 235, 45, 65], "mo_ta": "dấu sáng nhỏ ở mép trái cáp", "lop_doan": "scratch ngắn / abrasion", "chac": "vừa"},
+  {"id": "C3", "box": [940, 335, 35, 40], "mo_ta": "chấm tối nhỏ trên sợi giữa", "lop_doan": "deposit hoặc bụi / mốc", "chac": "thấp"},
+  {"id": "C4", "box": [975, 400, 45, 35], "mo_ta": "2 vạch ngắn sáng / tối", "lop_doan": "scratch ngắn", "chac": "thấp"},
+  {"id": "C5", "box": [1050, 280, 85, 450], "mo_ta": "nhiều vạch sáng mảnh dọc sợi bên phải — vùng xước dày đặc", "lop_doan": "long scratch (vùng day_dac)", "chac": "vừa"},
+  {"id": "C6", "box": [865, 0, 100, 230], "mo_ta": "vạch sáng mảnh trên các sợi trái, nửa trên", "lop_doan": "long scratch", "chac": "thấp"},
+  {"id": "C7", "box": [1070, 800, 65, 280], "mo_ta": "vạch sáng mảnh sợi phải, phần dưới", "lop_doan": "long scratch", "chac": "thấp"}
+ ]
+}

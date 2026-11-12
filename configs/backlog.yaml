@@ -2184,6 +2184,68 @@ items:
   - exp:EXP-092
   tai_lieu: 'experiments/ALN-EXP-092_20261112_GO_CHAN_HAU_XU_LY/README.md'
   ghi_chu: 'Sau phiên 36. Song song: fork agent viết RPT-038 §9.'
+- key: ALN-272
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy chốt 8 câu treo phiên 39: khung 76 welded? · sửa T2-D3 (khe nở / đổi màu / bụi dày = deposit)? · khung 57 vẽ 1 hay 2 box? · cặn băng keo / lớp cam / bột trắng = deposit hay corrosion? · vết thoi mặt mịn (khung 18 / 20) = crushed hay abrasion? · ALN-268 Hạng 1 · xoá Andy1011'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy trả lời · Claude ghi QĐ + sửa bảng tiêu chuẩn / bang_loi
+  dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
+  tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
+  ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-273
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-094 v0.5: task CVAT nhãn DẠNG + BẬC (0 nguy cơ … 5 chảy) trên ~20 ảnh minh chứng QĐ 256 → đo 5 nhóm chỉ tiêu theo bậc, giữ chỉ tiêu tăng đều theo bậc = thang mức deposit; đối chứng cùng khoảng cách tới rãnh (loại nhiễu v0.4); áp lên 431 điểm'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy nói "làm" + vẽ vùng ~10 phút · Claude CPU 0 USD'
+  dod: 'README v0.5 APPROVED → task CVAT → đo → báo cáo + bang_loi deposit + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/README.md'
+  ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1099 / #1102 đề xuất, chưa "làm").'
+- key: ALN-271
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-094 bản đồ đặc trưng deposit LineVue: Andy chấm 1 điểm / vết trên 113 ảnh đại diện (CVAT task 61) → máy gom vùng + đo pixel → dải p10–p90 · AUC deposit ↔ mốc / nền / scratch (chọn / kiểm theo video)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt README + chấm điểm task 61 (~5–10 phút) · Claude đo CPU 0 USD'
+  kiem:
+  - 'has:experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/README.md|Status: DONE'
+  dod: 'README APPROVED → kéo điểm → đo → báo cáo + điền bang_loi deposit + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/README.md'
+  ghi_chu: 'Phiên 39 Tin #1070–#1076. Lần 1 (EXP-065 §7.3) không vị trí → KHÔNG ĐẠT; chọn chấm điểm thay giữ / xoá box RF (Andy: xoá nhiều box tốn công).'
+- key: ALN-270
+  loai: Task
+  cha: ALN-053
+  ten: 'ĐỀ XUẤT (Andy Tin #1003 "xử lý box trước khi tạo ra"): tạo box TỪ vùng — RF thô (ngưỡng điểm thấp) → SAM 3 mask từng box → hợp mask trên dải cáp → nối theo trục sợi khe ≤ 0,5 sợi (V2) → vùng liền → 1 box / vùng; vùng ≥ K vết li ti = box vùng day_dac (V8). Thay NMS / gộp box sau'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy chọn hướng → Claude README EXP DRAFT → Andy APPROVE (QĐ 109)'
+  dod: 'README → chạy CPU / GPU máy Andy trên pilot (chọn) + Q4 (kiểm 1 lần) → so Hạng 1: thao tác / ảnh · P / R / F1 @0,3 / 0,5 · R tâm → báo cáo + sổ cái'
+  tai_lieu: 'docs/features/ALN-FID-008_*.md (SAM 3 box → mask) · REF-016 V2 / V8 · EXP-092 (RF thô thấy 96–98 % vết) · EXP-078 (vỡ mảnh 31 % Q4)'
+  ghi_chu: 'QĐ 253 (Tin #1017): Andy "ý hay chọn vùng thay vì điểm cần khảo sát" → viết README khảo sát. Minh hoạ Q23 / Q04 (figs/SC-20261112-15_Q23): box RF đúng bị top-7 bỏ vì điểm thấp. Phiên 39. Phương án B (train lại RF trên nhãn gom vùng tự động) để sau — EXP-063 4 lần train thua p23. Tranh luận T6 RPT-038 §9b.'
+- key: ALN-269
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-RPT-043 kế hoạch tổng thể phiên 39 — KH-1 Hạng 1 · KH-2 vùng dày đặc tìm K (giữ V8) · KH-3 đo khe vỡ mảnh (giữ 0,5 sợi) · KH-4 1 trạng thái xám · KH-5 đo box rác ngoài dải trước tô nền · KH-6 nghiệm thu E3'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt RPT-043 → Claude viết README từng EXP (QĐ 109)'
+  dod: 'Andy duyệt RPT-043 → README KH-2 / KH-3 / KH-4 / KH-5 DRAFT → Andy APPROVE từng cái → chạy → báo cáo + sổ cái'
+  tai_lieu: 'docs/records/reports/ALN-RPT-043_20261112_KE_HOACH_TONG_THE_PHIEN39/README.md'
+  ghi_chu: 'Phiên 39: gom đề xuất + góp ý Andy. Liên quan ALN-268 · 243 · 210 · 219 · 209 · 166 · 030.'
+- key: ALN-268
+  loai: Task
+  cha: ALN-053
+  ten: 'ĐỀ XUẤT Claude: đổi nháp Stage 1 (lô 2 trở đi) từ B0 (GPT + RF, IoMin) sang Hạng 1 (B3 chỉ RF, bỏ trùng IoU, GPT tắt); cold start giữ GPT zero-shot'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy QĐ "đổi" → Claude sửa configs/stage1_nhap.yaml + bộ FINAL cùng lượt'
+  dod: 'QĐ → stage1_nhap.yaml (khong_gpt, NMS / U2 IoU) + test_bo_chot xanh + lưu đồ FINAL + CONS-040 ghi chú + sổ cái'
+  tai_lieu: 'docs/records/reports/ALN-RPT-039_20261112_HANG1_B3_CHI_RF/README.md · docs/records/reports/ALN-RPT-041_20261112_SO_SANH_TOT_NHAT/README.md'
+  ghi_chu: 'Q4 @0,3: B0 P 0,16 R 0,39 F1 0,23 thao tác 4,19 → Hạng 1 P 0,27 R 0,38 F1 0,32 thao tác 2,58 (−38 %); tốt nhất 4/11 (RF một mình luật cũ) P 0,16 R 0,45 F1 0,23 thao tác 4,87. Giá: R pilot 0,55 → 0,42; vẫn > vẽ tay 1,83 → sau đó vẫn cần ALN-030 nghiệm thu E3 + ALN-243 vùng dày đặc. Phiên 39 (Andy hỏi lợi ích).'
 - key: ALN-267
   loai: Task
   cha: ALN-053
@@ -2428,7 +2490,7 @@ items:
   nguoi: Andy duyệt mắt · Claude sửa (CPU, 0 USD) — DONE 10/11 (QĐ 217)
   xac_nhan: 'QĐ 217 (Andy phiên 33, 10/11): ngưỡng thấy rõ 0,30 chốt sau tấm kiểm 35 ô — EXP-065 §8.12c · runs/ALN-EXP-065/tam_kiem_223/ghep.json · SC-20261110-03'
   dod: 'Andy duyệt hình v2 → sửa 3 điểm → tấm kiểm → áp ALN-224 / 228 / 229'
-  ghi_chu: 'Phiên 33 (10/11): Andy duyệt mắt F082 v2 "máy bắt đúng" (vết x 1074 thật, không phải bóng khe → KHÔNG bỏ viền bóng sát khe) · v3 xong (EXP-065 §8.12b: mask SAM · che khe không lan · tỉ lệ tương phản) · còn: tấm kiểm Andy chọn ngưỡng z / tỉ lệ tương phản → tấm kiểm 35 ô đã sinh (EXP-065 §8.12c, phiếu tam_kiem_223_phieu.csv) — Andy chấm xong: ngưỡng "thấy rõ" = tỉ lệ tương phản 0,30 (đúng 31 / 35, AUC 0,886); "lỗi" gợi ý cặp tối–sáng (V0) · sau Andy xác nhận 5 ô lệch: 35 / 35 → **QĐ 217 chốt ngưỡng thấy rõ 0,30 (vết tối), không lượt 2** · chuyển sang ALN-224: lỗi / không lỗi (cặp tối–sáng, vết nào trong cặp), K17 / K18 khe, K07 deposit trong khe · ALN-228: ngưỡng vết sáng · CT-028: nền chung dùng lại cho ALN-224…228'
+  ghi_chu: 'QĐ 254 (12/11, Tin #1050): thêm việc chọn X / Y cho T2-G14 crushed mép (viền cáp lõm) — ca đầu 420andy V1-8 / V1-9 (figs/SC-20261112-15_Q23). Phiên 33 (10/11): Andy duyệt mắt F082 v2 "máy bắt đúng" (vết x 1074 thật, không phải bóng khe → KHÔNG bỏ viền bóng sát khe) · v3 xong (EXP-065 §8.12b: mask SAM · che khe không lan · tỉ lệ tương phản) · còn: tấm kiểm Andy chọn ngưỡng z / tỉ lệ tương phản → tấm kiểm 35 ô đã sinh (EXP-065 §8.12c, phiếu tam_kiem_223_phieu.csv) — Andy chấm xong: ngưỡng "thấy rõ" = tỉ lệ tương phản 0,30 (đúng 31 / 35, AUC 0,886); "lỗi" gợi ý cặp tối–sáng (V0) · sau Andy xác nhận 5 ô lệch: 35 / 35 → **QĐ 217 chốt ngưỡng thấy rõ 0,30 (vết tối), không lượt 2** · chuyển sang ALN-224: lỗi / không lỗi (cặp tối–sáng, vết nào trong cặp), K17 / K18 khe, K07 deposit trong khe · ALN-228: ngưỡng vết sáng · CT-028: nền chung dùng lại cho ALN-224…228'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
 - key: ALN-222
   loai: Task
@@ -2464,7 +2526,7 @@ items:
   dod: 'QĐ luật kết luận → README DRAFT → Andy APPROVE → test → code → chạy CPU → báo cáo + Word + sổ cái'
   kiem: []
   tai_lieu: 'experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md'
-  ghi_chu: 'Phiên 31 (09/11): Andy "NOTE KẾ HOẠCH NÀY LẠI" — hoãn, Andy cân nhắc tạm dừng thử nghiệm để nghiệm thu pipeline. Trần EXP-064 Q4 −1,36 thao tác / ảnh. CT-027.'
+  ghi_chu: 'Phiên 39 (11/11) Andy hỏi: đã có luật V2 / V6b (QĐ 164, REF-016) khe > 0,5 sợi phải tách box, sao lại gộp? → ĐÚNG: KHÔNG nới khe > 0,5 sợi. Trước khi viết README phải đo khe thật giữa các mảnh L1 (EXP-064 §5 dòng 108): (a) khe ≤ 0,5 nhưng lệch trục / chồng < 50 % → sửa điều kiện cùng trục · (b) vết liền, máy sót đoạn giữa → gộp chỉ khi pixel khe vẫn là vết · (c) khe thật > 0,5 mà GT vẽ 1 box → lỗi GT theo V6b (EXP-045 gt_rong), không gộp. Phiên 31 (09/11): Andy "NOTE KẾ HOẠCH NÀY LẠI" — hoãn, Andy cân nhắc tạm dừng thử nghiệm để nghiệm thu pipeline. Trần EXP-064 Q4 −1,36 thao tác / ảnh. CT-027.'
 - key: ALN-218
   loai: Task
   cha: ALN-053

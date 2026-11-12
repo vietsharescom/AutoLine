@@ -1,0 +1,15 @@
+{
+    "python":  "3.11",
+    "ended_utc":  "2026-11-12T04:30:00+00:00",
+    "exit_code":  0,
+    "started_utc":  "2026-11-12T02:40:00+00:00",
+    "command":  [
+                    "python experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/ban_do_deposit.py (EXP094_BAN=v02 / v03)",
+                    "python …/thong_ke.py",
+                    "python …/khao_sat_v04.py"
+                ],
+    "ghi_chu":  "CHẠY TAY (không qua scripts/run_exp.py) phiên 39 — ghi bù cuối phiên; số đo lưu runs/ALN-EXP-094/{,v03,v04}",
+    "git_dirty":  true,
+    "exp":  "ALN-EXP-094",
+    "git_commit":  "439032a1676bc5cb649d638e754256a611f11e3a"
+}

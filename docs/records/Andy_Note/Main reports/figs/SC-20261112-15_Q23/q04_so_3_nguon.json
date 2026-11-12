@@ -1,0 +1,60 @@
+{
+ "anh": "anomaly/val_anomaly_new_inspection_04_unspecified_f00016244_000187.jpg",
+ "so_vet_dap_an": 3,
+ "dap_an": [
+  [
+   1054.7,
+   2.5,
+   58.8,
+   537.3
+  ],
+  [
+   993.1,
+   2.5,
+   42.4,
+   1076.0
+  ],
+  [
+   1079.3,
+   751.7,
+   47.8,
+   328.3
+  ]
+ ],
+ "bat_dinh": [],
+ "Claude": {
+  "box": 4,
+  "vet_iou03": 2,
+  "vet_iou05": 1,
+  "vet_tam": 2,
+  "box_ngoai_vet": 2
+ },
+ "GPT": {
+  "box": 2,
+  "vet_iou03": 1,
+  "vet_iou05": 0,
+  "vet_tam": 1,
+  "box_ngoai_vet": 1
+ },
+ "RF_tho_seed0": {
+  "box": 124,
+  "vet_iou03": 2,
+  "vet_iou05": 2,
+  "vet_tam": 3,
+  "box_ngoai_vet": 68
+ },
+ "RF_tho_seed0_diem>=0.1": {
+  "box": 27,
+  "vet_iou03": 2,
+  "vet_iou05": 2,
+  "vet_tam": 3,
+  "box_ngoai_vet": 11
+ },
+ "Hang1_seed0": {
+  "box": 6,
+  "vet_iou03": 0,
+  "vet_iou05": 0,
+  "vet_tam": 2,
+  "box_ngoai_vet": 4
+ }
+}

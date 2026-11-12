@@ -191,6 +191,14 @@ dong:
      anh: [docs/records/references/ALN-REF-018/hinh/vung_lan_hydro_1.png, docs/records/references/ALN-REF-018/hinh/vung_lan_linevue_2.png, docs/records/references/ALN-REF-018/hinh/F146_dai_dien_mix_day_dac_may_tach_tot.png],
      tai_lieu: [docs/records/references/ALN-REF-018/vung_lan_crushed.py, docs/records/references/ALN-REF-018/vung_lan_crushed.json], nguon: V0, trang_thai: TAM,
      viec: "dùng điểm này gắn cờ box LineVue nghi sai lớp để người xem lại (máy tìm, người xác nhận)"}
+  - {id: T2-G14, tang: "2 Hình học", nhom: Tách lớp, ten: "CRUSHED MÉP — viền cáp lõm vào (QĐ 254, Andy Tin #1050) — áp TRƯỚC luật bỏ bóng mép T2-S15", don_vi: "px · sợi",
+     thong_so: "Đo viền cáp theo từng hàng (cột đầu tiên sáng cáp, hoặc mép mask SAM 3) → độ lõm = lệch viền so trung vị viền lân cận ±2 sợi. Ca đầu: 420andy.jpg V1-8 (Andy CVAT task 60 crushed): viền lõm 8 px tại y 840 · 3–4 px tại y 890–900 (viền thường x ≈ 853); bề mặt KHÔNG lõm tối (0,92 vs nền 2,85), coh 1,37, dài / rộng 6,6 → T2-02 / G12 / G13 không bắt, T2-S15 xoá nhầm",
+     nguong: "TẠM: viền lõm ≥ X px trên đoạn ≥ Y sợi → cờ 'crushed mép', KHÔNG áp T2-S15 cho vùng đó · X, Y CHƯA CÓ (cần thêm ca, ALN-225)",
+     mo_ta: "Crushed nhìn từ trên xuống thể hiện qua VIỀN cáp bị méo / lõm, không qua mặt sợi; nằm sát mép nên dễ bị coi là bóng mép",
+     dac_trung: "2 ca (V1-8, V1-9 — 420andy, Andy vẽ 11/11); V1-9 chưa đo",
+     anh: ["docs/records/Andy_Note/Main reports/figs/SC-20261112-15_Q23/a420_v8_zoom.png"],
+     tai_lieu: ["docs/records/Andy_Note/Main reports/figs/SC-20261112-15_Q23/a420_v8_do.json", docs/records/source/20261112_andy_aln_qd254_crushed_mep_vien_cap.md], nguon: V0, trang_thai: TAM,
+     viec: "ALN-225: README đo viền trên mọi box crushed LineVue + Hydro (chuyển vị) vs bóng mép → chọn X, Y"}
   - {id: T2-G10, tang: "2 Hình học", nhom: Cỡ box, ten: "Tỉ lệ cạnh box xoay không ổn định", don_vi: "tỉ lệ", thong_so: "dài / rộng < 1,2 → góc xoay không tin", nguong: "1,2",
      mo_ta: "Đề xuất từ LVL, chưa có bằng chứng", dac_trung: "", anh: [], tai_lieu: [src/autoline/geometry.py], nguon: V3, trang_thai: TAM, viec: ""}
 
@@ -336,7 +344,7 @@ dong:
      viec: "EXP-065: đo ≥ 30 vết mỗi phía (scratch Andy xác nhận ↔ vệt dơ / bụi) → AUC viền sáng / sắc mép / sâu → ngưỡng TẠM (chỉ gắn cờ, QĐ 173) → THAY bằng đo pixel v3 + T2-S15 / T2-S16 (phiên 33)"}
   - {id: T2-S15, tang: "2 Bề mặt", nhom: Đặc tính bề mặt, ten: "Ngưỡng VẾT THẤY RÕ (bất thường đủ rõ để đưa người xem) — QĐ 217", don_vi: "tỉ lệ (nền − vết) / nền · sợi",
      thong_so: "Đo pixel v3 (nen_theo_soi_v3.py): khe theo từng hàng + nền = cùng vị trí ngang trên sợi lành ±2,5 sợi; ứng viên z ≤ −2,0 (z = lệch ÷ độ nhám MAD vùng), dài ≥ 0,15 sợi; vùng đo = mask dải cáp SAM 3. Tấm kiểm Andy 35 vết: rõ 0,30–0,77 · mờ 0,12–0,27; tấm kiểm lỗi khó vẽ 40 vết: 39 rõ (V25 0,32 mờ)",
-     nguong: "Vết TỐI thấy rõ ⇔ tỉ lệ tương phản ≥ 0,30 (QĐ 217) · z chỉ để lấy ứng viên (không phải ngưỡng thấy) · BỎ bóng liền dọc MÉP cáp: cách mép mask < 0,25 sợi VÀ dài ≥ 0,5 sợi VÀ cao / rộng ≥ 4 — chấm rời sát mép GIỮ · KHÔNG bỏ vùng sát khe giữa 2 sợi (vết thật, Andy F082 / K07) · vết SÁNG: dùng tạm cùng 0,30, CHƯA kiểm (ALN-228)",
+     nguong: "Vết TỐI thấy rõ ⇔ tỉ lệ tương phản ≥ 0,30 (QĐ 217) · z chỉ để lấy ứng viên (không phải ngưỡng thấy) · BỎ bóng liền dọc MÉP cáp: cách mép mask < 0,25 sợi VÀ dài ≥ 0,5 sợi VÀ cao / rộng ≥ 4 (TRỪ vùng T2-G14 crushed mép — QĐ 254) — chấm rời sát mép GIỮ · KHÔNG bỏ vùng sát khe giữa 2 sợi (vết thật, Andy F082 / K07) · vết SÁNG: dùng tạm cùng 0,30, CHƯA kiểm (ALN-228)",
      mo_ta: "Thấy ≠ lỗi: ngưỡng này chỉ quyết 'đủ rõ để người xem'; loại lỗi quyết bằng T2-S16 (deposit ↔ mốc), cỡ / độ dài (scratch ↔ mốc), hình dạng sợi (crushed, ALN-225)",
      dac_trung: "AUC rõ ↔ mờ: tỉ lệ tương phản 0,89–1,00 · |z| 0,66–0,73 (z không khớp mắt: vết 5 / 6 F082 cùng z −2,8, tương phản 60 % / 22 %) · EXP-066: tương phản trong box RF xếp hạng trúng / rác 0,72 vs điểm RF 0,60 (CHƯA RÕ)",
      anh: [experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/tam_kiem_223/ket_qua.png, experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/figs/mep_cap/so_do_mep_cap.png],
@@ -401,3 +409,128 @@ dong:
      nguong: "0,95 · 1° · 120 s", mo_ta: "Đếm giữ / xoá / sửa / thêm / đổi lớp", dac_trung: "", anh: [], tai_lieu: [src/autoline/stage1.py], nguon: V0, trang_thai: CO, viec: ""}
   - {id: T3-LV10, tang: "3 Hồ sơ LineVue", nhom: Train, ten: "Công thức train RF-DETR", don_vi: "-", thong_so: "RF-DETR Small · khởi tạo Hydro 1 lớp · 15 epoch · batch 2 × 8 · lr 1e-4 · checkpoint cuối",
      nguong: "", mo_ta: "4 lần đổi dữ liệu train không thắng p23", dac_trung: "", anh: [], tai_lieu: [experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/config.yaml], nguon: V0, trang_thai: CO, viec: ""}
+
+# ============================================================================================================
+# BẢNG THEO LỚP LỖI (v2 — Andy Tin #1068, phiên 39): mỗi lớp = bản chất · cách detect · chỉ tiêu + dải + NGƯỠNG PHÁT HIỆN · mức · cặp nhầm.
+# Số lấy NGUYÊN từ các dòng `dong` (cột nguon = mã dòng). dải = trung vị [p10–p90] đo theo KHỐI VẾT (EXP-067 khối v3) trừ khi ghi khác.
+# vai_tro: chinh (quyết lớp) · phu (hỗ trợ). trang_thai: CO / TAM / CHUA như `dong`. Sinh sheet: python scripts/tieu_chuan_v2.py
+# ============================================================================================================
+chi_tieu:
+  - {ma: tuong_phan, nhom: "1 Độ sáng", ten: "Tương phản (thấy rõ)", don_vi: "tỉ lệ 0–1", cach_tinh: "(sáng nền − sáng vết) / sáng nền; nền = cùng vị trí ngang trên sợi lành ±2,5 sợi (đo pixel v3)", y_nghia: "Đủ rõ để người thấy — KHÔNG quyết lớp", nguon: T2-S15}
+  - {ma: z, nhom: "1 Độ sáng", ten: "z (lệch / độ nhám)", don_vi: "lần MAD", cach_tinh: "(sáng vết − trung vị nền) ÷ MAD nền", y_nghia: "Chỉ để lấy ứng viên (z ≤ −2,0)", nguon: T2-S15}
+  - {ma: sang_noi, nhom: "1 Độ sáng", ten: "Sáng nổi", don_vi: "lần MAD", cach_tinh: "phần sáng vượt nền ÷ MAD vành", y_nghia: "Mảng sáng (abrasion, welded)", nguon: T2-S1}
+  - {ma: lom_toi, nhom: "1 Độ sáng", ten: "Lõm tối", don_vi: "lần MAD", cach_tinh: "phần tối dưới nền ÷ MAD vành", y_nghia: "Hõm / chấm đậm", nguon: T2-S4}
+  - {ma: dL, nhom: "3 Màu", ten: "ΔL* (âm = tối)", don_vi: "Lab", cach_tinh: "L* vết − L* nền (CIELAB)", y_nghia: "Mảng tối (deposit, welded)", nguon: T2-03}
+  - {ma: coh, nhom: "2 Kết cấu", ten: "Phá vân (coh)", don_vi: "lần (≈1 = như nền)", cach_tinh: "structure tensor: Sobel → Gauss σ 2 px → coherence √((Jxx−Jyy)²+4Jxy²)/(Jxx+Jyy); trong box ÷ vành 0,5 sợi", y_nghia: "< 1 vân bị mài / dập · > 1 có vạch thẳng mạnh (xước dài, khe, mép)", nguon: T2-S1}
+  - {ma: canh, nhom: "2 Kết cấu", ten: "Cạnh (mép sắc)", don_vi: "lần", cach_tinh: "độ lớn đạo hàm sáng trung bình trong ÷ vành", y_nghia: "Vạch có mép sắc (scratch)", nguon: T2-S9}
+  - {ma: bong_min, nhom: "2 Kết cấu", ten: "Bóng mịn", don_vi: "tỉ lệ 0–1", cach_tinh: "tỉ lệ pixel vừa sáng vừa trơn", y_nghia: "Mặt bị mài phẳng bóng (abrasion)", nguon: T2-S1}
+  - {ma: goc, nhom: "2 Kết cấu", ten: "Góc so với sợi", don_vi: "độ", cach_tinh: "hướng trục dài vết (hoặc khe) − hướng vân sợi lân cận", y_nghia: "Xước cắt ngang sợi · bent (dọc ≈ 3°) ↔ broken (xiên ≈ 13°)", nguon: T2-06}
+  - {ma: C, nhom: "3 Màu", ten: "Độ màu C*", don_vi: "Lab", cach_tinh: "√(a*² + b*²) của vết", y_nghia: "Mốc / bụi có màu (C* ≥ 10)", nguon: T2-S16}
+  - {ma: dai_rong, nhom: "4 Hình học", ten: "Dài / rộng", don_vi: "lần", cach_tinh: "cạnh dài ÷ cạnh ngắn của khối vết", y_nghia: "Mảnh dài (scratch) ↔ gọn (crushed) ↔ mảng (deposit)", nguon: T2-G12}
+  - {ma: rong, nhom: "4 Hình học", ten: "Rộng", don_vi: "sợi", cach_tinh: "px ÷ bề rộng 1 sợi (cáp A 69,3 · B 56 · C 44 px)", y_nghia: "Cỡ / mức", nguon: T1-04}
+  - {ma: dai, nhom: "4 Hình học", ten: "Dài", don_vi: "sợi", cach_tinh: "px ÷ bề rộng 1 sợi", y_nghia: "Cỡ / mức", nguon: T1-04}
+  - {ma: dien_tich_toi, nhom: "4 Hình học", ten: "Diện tích tối", don_vi: "sợi²", cach_tinh: "số px tối ÷ (bề rộng sợi)²", y_nghia: "Deposit ↔ chấm mốc", nguon: T2-S16}
+  - {ma: vien, nhom: "5 Hình dạng sợi", ten: "Lõm viền cáp / bề rộng sợi tại chỗ", don_vi: "px · lần", cach_tinh: "lệch viền (hoặc bề rộng sợi) so trung vị đoạn lân cận ±2 sợi", y_nghia: "Biến dạng (crushed)", nguon: T2-G14}
+bang_loi:
+  - lop: scratch
+    ten: "Scratch — vết xước (gồm gouge)"
+    ban_chat: "Vật cứng cào lên mặt sợi → vạch mảnh, có hướng, mép sắc; có thể đứt quãng"
+    nhin_thay: "Vạch sáng hoặc tối mảnh dài; xước dọc trục cáp CẮT NGANG các sợi xoắn (khác mép sợi / phản sáng chạy theo cung sợi)"
+    detect: "thấy rõ (tương phản ≥ 0,30) → dáng mảnh dài → mép sắc + không bóng → hướng cắt sợi → gộp đoạn cùng trục khe ≤ 0,5 sợi"
+    chi_tieu:
+      - {ma: tuong_phan, vai_tro: chinh, nguong: "≥ 0,30", dai_lv: "—", dai_hy: "—", nguon: T2-S15, trang_thai: CO}
+      - {ma: dai_rong, vai_tro: chinh, nguong: "≥ 3,5", dai_lv: "box 5,6 (dài 2,95 [1,1–10,1] · ngang 0,53 [0,24–1,16])", dai_hy: "—", nguon: T2-01, trang_thai: TAM}
+      - {ma: rong, vai_tro: chinh, nguong: "≥ 0,25 sợi (dưới → sát ngưỡng)", dai_lv: "0,35 [0,23–0,75]", dai_hy: "2,11 [1,14–6,07]", nguon: T2-B1, trang_thai: TAM}
+      - {ma: dai, vai_tro: chinh, nguong: "≥ 1 sợi (dưới → sát ngưỡng)", dai_lv: "1,64 [0,68–3,60]", dai_hy: "17,41 [7,68–39,03]", nguon: T2-B1, trang_thai: TAM}
+      - {ma: canh, vai_tro: chinh, nguong: "≥ 1,40 (LineVue)", dai_lv: "1,46 [0,99–1,97]", dai_hy: "1,29 [1,10–1,68]", nguon: T2-S9, trang_thai: TAM}
+      - {ma: bong_min, vai_tro: chinh, nguong: "≤ 0,033 (vs nền) · ≤ 0,046 (vs abrasion)", dai_lv: "—", dai_hy: "Hydro cần ngưỡng riêng", nguon: T2-S9, trang_thai: TAM}
+      - {ma: dL, vai_tro: phu, nguong: "—", dai_lv: "−26,96 [−36,94 … −15,57]", dai_hy: "—", nguon: T2-01, trang_thai: TAM}
+      - {ma: goc, vai_tro: phu, nguong: "CHƯA (đề xuất lệch ≥ ~15° so sợi = cắt sợi)", dai_lv: "—", dai_hy: "—", nguon: T2-S7, trang_thai: CHUA}
+    muc: {khong_loi: "tương phản < 0,30 · hoặc rộng < 0,25 / dài < 1 sợi (cờ sát ngưỡng) · hoặc phản sáng theo cung sợi", nhe: "dài 1–3 sợi · rộng 0,25–0,33 sợi (Hydro light < 1/3 sợi)", ro: "dài > 3 sợi hoặc rộng ≥ 1/3 sợi (Hydro important)", nang: "rãnh sâu: cặp mép sáng–tối (gouge) + rộng ≥ 0,5 sợi", trang_thai: "TAM — đề xuất Tin #1057, chưa kiểm"}
+    phan_biet: "vs abrasion: bóng mịn ≤ 0,046 · vs deposit: ngang ≤ 0,58 sợi · vs welded: ngang ≤ 0,93 sợi · vs crushed: dài / rộng ≥ 3,5 (crushed < 3,5) · vs phản sáng / mép sợi: hướng cắt sợi"
+  - lop: abrasion
+    ten: "Abrasion — mài mòn (lớp LineVue, QĐ 212 / 215)"
+    ban_chat: "Ma sát cáp cạ vào vật khác → mặt sợi bị mài phẳng / cào, mất vân; càng to + càng sáng càng nặng"
+    nhin_thay: "Mảng / đốm sáng không đều, vân sợi bị mất; thường thành cụm; không biến dạng hình sợi"
+    detect: "thấy rõ → PHÁ VÂN (coh ≤ 0,98) BẮT BUỘC → sáng hơn vành → bóng mịn ≥ 0,05 → mức theo coh + sáng nổi + cỡ"
+    chi_tieu:
+      - {ma: coh, vai_tro: chinh, nguong: "≤ 0,98 (≥ 0,99 = vân nguyên → loá, KHÔNG lỗi)", dai_lv: "0,96 [0,69–1,04] (47 box Andy)", dai_hy: "— (Hydro không có lớp)", nguon: T2-S1, trang_thai: TAM}
+      - {ma: sang_noi, vai_tro: chinh, nguong: "> nền (vành)", dai_lv: "2,41 [0,98–4,91]", dai_hy: "—", nguon: T2-S12, trang_thai: TAM}
+      - {ma: bong_min, vai_tro: chinh, nguong: "≥ 0,05", dai_lv: "0,12 [0–0,32]", dai_hy: "—", nguon: T2-S1, trang_thai: TAM}
+      - {ma: rong, vai_tro: phu, nguong: "≥ 1 sợi = rõ (nhỏ hơn = nhẹ / mòn nhẹ T2-B2)", dai_lv: "GPT box 1,2 × 5,2 sợi", dai_hy: "—", nguon: T2-08, trang_thai: TAM}
+      - {ma: canh, vai_tro: phu, nguong: "—", dai_lv: "1,33 [1,10–1,67]", dai_hy: "—", nguon: T2-S1, trang_thai: TAM}
+    muc: {khong_loi: "coh ≥ 0,99 (vân nguyên) dù sáng bao nhiêu — VD U3 420andy", nhe: "coh 0,94–0,98 · sáng nổi ≤ 2,4 · rộng < 1 sợi — VD U1 420andy (Andy: abrasion nhẹ)", ro: "coh 0,80–0,94 hoặc sáng nổi 2,4–4,9 hoặc rộng 1–2 sợi", nang: "coh < 0,80 hoặc sáng nổi > 4,9 hoặc rộng > 2 sợi", trang_thai: "TAM — đề xuất Tin #1055, mốc từ p10 / trung vị / p90 47 box Andy; nhiễu nền coh ±0,02"}
+    phan_biet: "vs loá / bóng: coh ≥ 0,99 · vs scratch: bóng mịn > 0,046 · vs crushed: KHÔNG tách bằng bề mặt (AUC 0,61) → cần hình dạng sợi; Q23: crushed không bóng (0,037) + có hõm tối · vs welded LV: phá vân 0,75"
+  - lop: crushed
+    ten: "Crushed — ép bẹp / dập"
+    ban_chat: "Lực nén ép bẹp sợi → BIẾN DẠNG HÌNH sợi (dẹt / lõm / hõm mất kim loại)"
+    nhin_thay: "Ngắn, gọn; mảnh kim loại sáng vỡ xen hõm tối; vân bị phá mạnh; ở mép cáp thấy viền cáp lõm"
+    detect: "thấy rõ → gọn (dài ≤ 1,5 sợi, dài / rộng < 3,5) → phá vân mạnh + sáng & tối xen → PHẢI thấy biến dạng (viền / bề rộng sợi) → mức theo cỡ biến dạng"
+    chi_tieu:
+      - {ma: dai_rong, vai_tro: chinh, nguong: "< 3,5 (và dài ≤ 1,5 sợi → cờ)", dai_lv: "box 2,8 · dài 0,93 [0,76–5,15] · ngang 0,32 [0,24–0,88]", dai_hy: "box 1,9 · dài 4,2", nguon: T2-02, trang_thai: TAM}
+      - {ma: coh, vai_tro: chinh, nguong: "< 1,05 (điểm G13) · Q23 F038 0,76", dai_lv: "1 ca (F038)", dai_hy: "0,87 [0,63–1,00] (AUC 0,87)", nguon: T2-G13, trang_thai: TAM}
+      - {ma: canh, vai_tro: phu, nguong: "—", dai_lv: "—", dai_hy: "1,14 [1,02–1,37]", nguon: T2-02, trang_thai: TAM}
+      - {ma: vien, vai_tro: chinh, nguong: "lõm ≥ X px trên ≥ Y sợi (X, Y CHƯA) — áp TRƯỚC luật bỏ bóng mép", dai_lv: "420andy V1-8: lõm 8 px", dai_hy: "—", nguon: T2-G14, trang_thai: TAM}
+    muc: {khong_loi: "không thấy biến dạng → xét abrasion / scratch (T2-B3; Andy: kiểu U1 = abrasion nhẹ)", nhe: "biến dạng < 1 sợi (Hydro light)", ro: "biến dạng > 1 sợi (Hydro important)", nang: "sợi dẹt hẳn / lộ lớp dưới (gần broken)", trang_thai: "TAM — theo Hydro S1; LineVue rất ít mẫu (QĐ 218)"}
+    phan_biet: "vs scratch: gọn (dài / rộng < 3,5) · vs abrasion: hõm tối + không bóng (Q23) — chưa chắc trên nhiều mẫu · vs deposit: phá vân (deposit vân nguyên) · vs bóng mép: viền lõm (T2-G14)"
+  - lop: deposit
+    ten: "Deposit — bám cặn / overheat chưa chảy (QĐ 220)"
+    ban_chat: "Lớp cặn bám hoặc sém nhiệt phủ lên mặt sợi (che vân), chưa làm chảy kim loại"
+    nhin_thay: "Mảng TỐI to, có màu, không bóng, ít cạnh; vân sợi bên dưới bị che nhưng không bị phá · LineVue (QĐ 256): mảng / vệt to chạy DỌC CÁP, chưa cháy đen; dơ đen → phồng rộp → NÂU, ít đốm đen; nhiều mẫu trông như vệt dơ dọc khe là deposit đang hình thành"
+    detect: "thấy rõ (vết tối) → MẢNG to (≥ 0,014 sợi², rộng ≥ 0,07 sợi) → vân nguyên + không bóng + ít cạnh → màu / độ dày → mức"
+    chi_tieu:
+      - {ma: dL, vai_tro: chinh, nguong: "tối hơn nền (AUC 0,77)", dai_lv: "−22,94 [−41,45 … −12,02] · Q23 −38 · EXP-094 mảng −30 [−46 … −19] (98) · chấm −27 = vết tối khác −26 (KHÔNG tách)", dai_hy: "—", nguon: T2-03, trang_thai: TAM}
+      - {ma: dien_tich_toi, vai_tro: chinh, nguong: "≥ 0,014 sợi² và rộng ≥ 0,07 sợi (chọn trên 18 mẫu — CHƯA kiểm)", dai_lv: "6,30 [0,43–16,69] · EXP-094 mảng 0,42 [0,12–1,12] · chấm 0,027 [0,007–0,11] vs vết tối khác 0,016 [0,006–0,15]", dai_hy: "10,33 [1,16–30,25]", nguon: T2-S16, trang_thai: TAM}
+      - {ma: coh, vai_tro: chinh, nguong: "≈ 1 (vân nguyên) — Q23 0,99–1,01", dai_lv: "—", dai_hy: "0,94 [0,74–1,06]", nguon: T2-03, trang_thai: TAM}
+      - {ma: bong_min, vai_tro: phu, nguong: "thấp (không bóng)", dai_lv: "0,01", dai_hy: "0,06 [0,01–0,25]", nguon: T2-S10, trang_thai: TAM}
+      - {ma: rong, vai_tro: phu, nguong: "—", dai_lv: "1,97 [0,59–4,12]", dai_hy: "3,06 [1,09–5,18]", nguon: T2-03, trang_thai: TAM}
+    muc: {khong_loi: "chấm nhỏ < 0,014 sợi² chỉ tối, không mép sáng → mốc / bụi (T2-D1 / S16)", nhe: "vệt dơ tối dọc sợi / khe (đang hình thành — QĐ 256)", ro: "phồng rộp / biến màu nâu (QĐ 256)", nang: "cháy đen (kiểu Hydro) → tiếp theo là overheat / welded / broken", trang_thai: "TAM — theo giai đoạn Andy QĐ 256, chưa có số đo; xung đột T2-D3 khe bụi chờ Andy"}
+    phan_biet: "vs mốc / chấm: cỡ + màu (CHƯA khép — EXP-073; 420andy deposit không tối hơn mốc D1) · vs crushed / welded: vân nguyên (welded phá vân coh 0,67, coh + cạnh ≥ 1,35) · deposit khối thô coh thấp dễ bị gọi welded (Andy1011)"
+  - lop: welded strand
+    ten: "Welded strand — chảy hàn (kim loại chảy, QĐ 220)"
+    ban_chat: "Nhiệt làm kim loại chảy → dính / rỗ / chảy đứt đoạn"
+    nhin_thay: "Mảng tối lõm, phá vân mạnh, nhiều cạnh; Hydro rõ, LineVue rất ít"
+    detect: "thấy rõ → phá vân + cạnh (coh + cạnh ≥ 1,35) → tối lõm → KHÔNG BAO GIỜ loại vì mờ / nhỏ"
+    chi_tieu:
+      - {ma: coh, vai_tro: chinh, nguong: "phá vân mạnh (welded 0,67 vs deposit 0,94, AUC 0,90)", dai_lv: "2 vết (0,71)", dai_hy: "0,67 [0,55–0,78]", nguon: T2-S17, trang_thai: TAM}
+      - {ma: canh, vai_tro: chinh, nguong: "coh + cạnh ≥ 1,35 (Hydro 12 / 17 · deposit nhầm 2 / 39)", dai_lv: "—", dai_hy: "1,63 [1,17–1,82]", nguon: T2-S17, trang_thai: TAM}
+      - {ma: dL, vai_tro: phu, nguong: "—", dai_lv: "—", dai_hy: "−34,51 [−50,51 … −29,49]", nguon: T2-04, trang_thai: TAM}
+      - {ma: sang_noi, vai_tro: phu, nguong: "—", dai_lv: "—", dai_hy: "2,67 [1,67–5,64]", nguon: T2-04, trang_thai: TAM}
+    muc: {khong_loi: "— (recall cao, không loại vì nhỏ)", nhe: "superficial", ro: "partial (sợi dính)", nang: "deep (sợi đứt do chảy)", trang_thai: "TAM — mức Hydro"}
+    phan_biet: "vs deposit: phá vân + cạnh · vs abrasion LV: phá vân 0,75 (bề mặt gần nhau, khác chủ yếu cỡ)"
+  - lop: spaced strand
+    ten: "Spaced strand — hở sợi"
+    ban_chat: "Các sợi tách xa nhau, khe hở đều"
+    nhin_thay: "Khe tối giữa 2 sợi song song, ĐỀU, không thấy đáy tối"
+    detect: "khe giữa sợi → đều + không đáy tối → mức theo thấy lớp sợi dưới"
+    chi_tieu:
+      - {ma: goc, vai_tro: chinh, nguong: "khe song song sợi, đều (G5) · không đáy tối (G4 AUC 0,84)", dai_lv: "— (2 ảnh)", dai_hy: "81 vết", nguon: T2-07, trang_thai: TAM}
+    muc: {khong_loi: "khe bụi đều bình thường (T2-D3)", nhe: "hở, KHÔNG thấy lớp sợi dưới", ro: "THẤY lớp sợi dưới", nang: "—", trang_thai: "TAM — Hydro; độ rộng khe CHƯA"}
+    phan_biet: "vs bent: khe đều + không đáy tối · vs khe bụi (T2-D3): không thấy lớp dưới, khe đều"
+  - lop: bent strand
+    ten: "Bent strand — cong sợi"
+    ban_chat: "Sợi bị uốn lệch khỏi đường xoắn"
+    nhin_thay: "Khe hở tối chạy DỌC sợi, không đều"
+    detect: "khe tối → lệch ≈ 3° so sợi (dọc) → không đều → mức theo độ lệch"
+    chi_tieu:
+      - {ma: goc, vai_tro: chinh, nguong: "≈ 3° (vs broken 13°, AUC 0,92)", dai_lv: "—", dai_hy: "15 vết", nguon: T2-06, trang_thai: TAM}
+    muc: {khong_loi: "—", nhe: "lệch < 1 sợi", ro: "lệch > 1 sợi", nang: "—", trang_thai: "TAM — Hydro; chưa đo được (cần mask từng sợi)"}
+    phan_biet: "vs broken: góc khe (3° vs 13°) · vs spaced: đáy khe tối + khe không đều"
+  - lop: broken strand
+    ten: "Broken strand — đứt sợi"
+    ban_chat: "Sợi bị đứt một phần hay hoàn toàn"
+    nhin_thay: "Khe tối CẮT xiên / ngang sợi; hoặc lòi mép, đầu sợi sáng, lỗ tối nhỏ"
+    detect: "khe tối xiên ≈ 13° → hoặc dấu không khe (lòi mép / đầu sợi) → cờ người xem"
+    chi_tieu:
+      - {ma: goc, vai_tro: chinh, nguong: "≈ 13° (cắt xiên sợi)", dai_lv: "—", dai_hy: "31 vết (9 có khe)", nguon: T2-05, trang_thai: TAM}
+    muc: {khong_loi: "—", nhe: "partial", ro: "complete", nang: "extracted", trang_thai: "TAM — Hydro S1"}
+    phan_biet: "vs bent: góc · không khe tối → cờ người xem (ALN-241)"
+  - lop: corrosion
+    ten: "Corrosion — ăn mòn / bóc lớp (chờ Andy chốt lớp)"
+    ban_chat: "Bề mặt bị ăn mòn / bóc lớp"
+    nhin_thay: "Đổi màu + rỗ / bóc"
+    detect: "CHƯA"
+    chi_tieu:
+      - {ma: C, vai_tro: chinh, nguong: "CHƯA (bão hoà +6,5 · đỏ +1,2 trên 2 chỗ)", dai_lv: "5 ảnh = 2 chỗ chụp lặp", dai_hy: "—", nguon: T2-S5, trang_thai: CHUA}
+    muc: {khong_loi: "biến màu không hư bề mặt → thẻ ảnh (T2-C2)", nhe: "CHƯA", ro: "CHƯA", nang: "CHƯA", trang_thai: "CHUA"}
+    phan_biet: "vs discoloration (T2-C2): có hư bề mặt"

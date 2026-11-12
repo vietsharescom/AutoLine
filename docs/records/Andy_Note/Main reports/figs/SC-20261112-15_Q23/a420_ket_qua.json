@@ -1,0 +1,102 @@
+{
+ "rf_tho": 128,
+ "rf_tho_>=0.1": 17,
+ "rf_tho_>=0.3": 5,
+ "hang1": 6,
+ "hang1_box": [
+  [
+   937,
+   338,
+   34,
+   35
+  ],
+  [
+   919,
+   0,
+   26,
+   499
+  ],
+  [
+   872,
+   436,
+   24,
+   44
+  ],
+  [
+   872,
+   242,
+   20,
+   23
+  ],
+  [
+   912,
+   536,
+   22,
+   255
+  ],
+  [
+   1033,
+   0,
+   63,
+   353
+  ]
+ ],
+ "claude_vs_rf": [
+  {
+   "id": "C1",
+   "chac": "cao",
+   "rf_tho_tam_trong": 7,
+   "rf_tho_iou_max": 0.77,
+   "diem_max_trong": 0.141,
+   "hang1_cham": true
+  },
+  {
+   "id": "C2",
+   "chac": "vừa",
+   "rf_tho_tam_trong": 5,
+   "rf_tho_iou_max": 0.58,
+   "diem_max_trong": 0.35,
+   "hang1_cham": true
+  },
+  {
+   "id": "C3",
+   "chac": "thấp",
+   "rf_tho_tam_trong": 2,
+   "rf_tho_iou_max": 0.7,
+   "diem_max_trong": 0.45,
+   "hang1_cham": true
+  },
+  {
+   "id": "C4",
+   "chac": "thấp",
+   "rf_tho_tam_trong": 3,
+   "rf_tho_iou_max": 0.65,
+   "diem_max_trong": 0.225,
+   "hang1_cham": false
+  },
+  {
+   "id": "C5",
+   "chac": "vừa",
+   "rf_tho_tam_trong": 17,
+   "rf_tho_iou_max": 0.68,
+   "diem_max_trong": 0.201,
+   "hang1_cham": true
+  },
+  {
+   "id": "C6",
+   "chac": "thấp",
+   "rf_tho_tam_trong": 10,
+   "rf_tho_iou_max": 0.62,
+   "diem_max_trong": 0.109,
+   "hang1_cham": true
+  },
+  {
+   "id": "C7",
+   "chac": "thấp",
+   "rf_tho_tam_trong": 10,
+   "rf_tho_iou_max": 0.43,
+   "diem_max_trong": 0.084,
+   "hang1_cham": false
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "ghi_chu": "Tin #1026 — Claude vẽ lại box trên 420andy.jpg THEO TIÊU CHUẨN (configs/tieu_chuan_ky_thuat.yaml v0.1 + REF-016 v1.4 + REF-017 v0.2). Nhìn ảnh phóng ×2 (a420_zoom_0/1/2.png), KHÔNG đo pixel (tương phản 0,30 T2-S15 chưa đo → mục nào phụ thuộc ngưỡng này để bat_dinh). Sợi ≈ 69 px (cáp A, T1-04) → 0,5 sợi ≈ 35 px. Đã xem box GPT / RF trước khi vẽ lần này (không mù).",
+ "box": [
+  {
+   "id": "T1",
+   "loai_box": "instance_box",
+   "lop": "scratch",
+   "box": [
+    1056,
+    0,
+    44,
+    1080
+   ],
+   "ly_do": "Vạch sáng chạy THẲNG ĐỨNG theo trục cáp, cắt ngang các sợi xoắn chéo → không phải mép sợi / phản sáng (T2-D4) mà là xước dọc trục; dài ≈ 15,6 sợi, rộng ≈ 0,6 sợi, dài/rộng ≫ 3,5 (T2-01 / T2-S9). Các đoạn đứt khe < 0,5 sợi cùng trục → 1 box (V2, QĐ 164; T2-13)."
+  },
+  {
+   "id": "T2",
+   "loai_box": "instance_box",
+   "lop": "scratch",
+   "box": [
+    1028,
+    205,
+    44,
+    80
+   ],
+   "ly_do": "Vạch sáng CONG (móc) cạnh T1, khác trục → box riêng (V2 chỉ gộp cùng trục). Có mép sáng rõ, sâu (gouge gộp scratch, QĐ 213)."
+  },
+  {
+   "id": "T3",
+   "loai_box": "instance_box",
+   "lop": "scratch",
+   "box": [
+    922,
+    0,
+    22,
+    575
+   ],
+   "ly_do": "Vạch sáng mảnh thẳng đứng trên sợi giữa-trái, cắt ngang sợi xoắn → xước dọc trục; dài ≈ 8,3 sợi, rộng ≈ 0,3 sợi (> 0,25 sợi, T2-B1). GPT G4 cũng thấy đoạn giữa."
+  },
+  {
+   "id": "U1",
+   "loai_box": "instance_box",
+   "lop": "abrasion",
+   "muc": "nhe",
+   "andy": "Tin #1033 / #1035: abrasion nhẹ",
+   "do_pixel": "sáng nổi 1,49 vs nền 1,04 · coh 0,96 vs 1,08 (phá vân) · bóng mịn 0,07 ≈ nền · không lõm tối (1,18 vs 2,89)",
+   "box": [
+    872,
+    240,
+    36,
+    55
+   ],
+   "ly_do": "Vết nhỏ tối + đốm sáng mép trái (≈ 0,5 × 0,8 sợi): gọn → T2-G12 gợi ý crushed, nhưng T2-B3 'không thấy biến dạng → scratch' và EXP-081 cho thấy luật dáng box gọi nhầm crushed → không chắc lớp."
+  },
+  {
+   "id": "U2",
+   "loai_box": "bat_dinh",
+   "lop": null,
+   "box": [
+    1000,
+    360,
+    130,
+    720
+   ],
+   "ly_do": "Nhiều vạch sáng li ti mờ dọc trục trên 2 sợi phải, nửa dưới — dạng vùng dày đặc (V8 / T2-12) nhưng V8 'lỗi trước': chưa đo được tương phản ≥ 0,30 (T2-S15) → chưa khẳng định là lỗi; box vùng day_dac chỉ khi đo qua ngưỡng."
+  }
+ ],
+ "khong_box": [
+  {
+   "vi_tri": [
+    950,
+    340,
+    15,
+    25
+   ],
+   "ly_do": "Chấm tối nhỏ (C3 cũ), chỉ tối, không mép sáng → T2-D1 mốc / bụi / chấm đen: KHÔNG box",
+   "andy": "Tin #1046: vết đen THẤY RÕ nhưng KHÔNG phải lỗi",
+   "do_pixel": "tương phản 0,30 (nền 167,1 / vết 117,0) · 0,48 sợi · chỉ tối · lõm tối 5,0 vs nền 2,36 · C* 9,2"
+  },
+  {
+   "vi_tri": [
+    978,
+    410,
+    35,
+    18
+   ],
+   "ly_do": "2 chấm / gạch tối nhỏ (C4 cũ) → T2-D1: KHÔNG box",
+   "do_pixel": "tương phản 0,18 (tối) / 0,16 (sáng) → dưới ngưỡng thấy 0,30 (QĐ 217)"
+  },
+  {
+   "vi_tri": "các đường đen chéo",
+   "ly_do": "Khe giữa 2 sợi (T2-D3): KHÔNG box"
+  },
+  {
+   "vi_tri": "kẹp kim loại ngang",
+   "ly_do": "Phụ kiện (T2-D5): KHÔNG box"
+  },
+  {
+   "vi_tri": [
+    852,
+    0,
+    26,
+    360
+   ],
+   "id_cu": "U3",
+   "ly_do": "Andy Tin #1035: phía trên chỉ là mốc / bụi đen ít, KHÔNG lỗi; mức độ không lỗi dù độ sáng giống U1 (sáng là sáng mép cáp)",
+   "do_pixel": "sáng nổi 2,51 vs 0,93 · coh 1,01 vs 1,07 · C* 13,6 (nền nâu lọt — mask chữ nhật)"
+  },
+  {
+   "vi_tri": "dọc cạnh sợi gần U1",
+   "ly_do": "Andy Tin #1035: sáng của cáp (cạnh sợi), không lỗi"
+  }
+ ],
+ "the_anh": "không (bề mặt sợi sạch, không thô / gỉ — T2-C1 / C2 / C3 không áp)",
+ "cap_doi_chieu": {
+  "ghi_chu": "Ca mẫu cho luật máy (ALN-270): U1 = abrasion nhẹ (lỗi) ↔ U3 = sáng mép + mốc ít (không lỗi), độ sáng tương đương",
+  "U1": {
+   "sang_noi": [
+    1.49,
+    1.04
+   ],
+   "coh": [
+    0.96,
+    1.08
+   ],
+   "canh": [
+    1.66,
+    1.3
+   ],
+   "lom_toi": [
+    1.18,
+    2.89
+   ]
+  },
+  "U3": {
+   "sang_noi": [
+    2.51,
+    0.93
+   ],
+   "coh": [
+    1.01,
+    1.07
+   ],
+   "canh": [
+    1.29,
+    1.05
+   ],
+   "lom_toi": [
+    1.03,
+    1.75
+   ]
+  },
+  "khac_biet_thay": "U1 phá vân rõ hơn (Δcoh −0,12 vs −0,06) + cạnh sắc hơn; U3 sáng hơn nhưng vân gần nguyên → khớp QĐ 215 'sáng mà vân nguyên = loá, không lỗi'. 1 cặp, chưa đủ đặt ngưỡng."
+ }
+}

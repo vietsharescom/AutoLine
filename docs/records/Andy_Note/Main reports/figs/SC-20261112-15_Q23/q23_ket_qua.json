@@ -1,0 +1,128 @@
+{
+ "ma": "Q23",
+ "path": "anomaly/val_anomaly_new_inspection_47_unspecified_f00059477_000353.jpg",
+ "gt": [
+  [
+   1053.2,
+   317.6,
+   51.9,
+   252.8
+  ],
+  [
+   892.4,
+   0.0,
+   134.7,
+   1080.0
+  ],
+  [
+   951.2,
+   562.1,
+   200.8,
+   436.1
+  ],
+  [
+   1022.4,
+   916.7,
+   82.7,
+   160.7
+  ],
+  [
+   834.5,
+   43.4,
+   33.1,
+   1025.7
+  ]
+ ],
+ "seed": {
+  "0": {
+   "rf_tho": 115,
+   "hang1_box": 1,
+   "tho>=0.0": {
+    "box": 115,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.1": {
+    "box": 57,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.2": {
+    "box": 18,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.3": {
+    "box": 7,
+    "vet_tam": 4,
+    "vet_iou03": 4
+   },
+   "hang1": {
+    "vet_tam": 2,
+    "vet_iou03": 2,
+    "box_trung_tam_gt": 1
+   },
+   "tho_trong_gt": 104
+  },
+  "1": {
+   "rf_tho": 109,
+   "hang1_box": 3,
+   "tho>=0.0": {
+    "box": 109,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.1": {
+    "box": 36,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.2": {
+    "box": 14,
+    "vet_tam": 4,
+    "vet_iou03": 4
+   },
+   "tho>=0.3": {
+    "box": 2,
+    "vet_tam": 2,
+    "vet_iou03": 0
+   },
+   "hang1": {
+    "vet_tam": 3,
+    "vet_iou03": 2,
+    "box_trung_tam_gt": 3
+   },
+   "tho_trong_gt": 95
+  },
+  "2": {
+   "rf_tho": 129,
+   "hang1_box": 4,
+   "tho>=0.0": {
+    "box": 129,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.1": {
+    "box": 51,
+    "vet_tam": 5,
+    "vet_iou03": 5
+   },
+   "tho>=0.2": {
+    "box": 14,
+    "vet_tam": 4,
+    "vet_iou03": 3
+   },
+   "tho>=0.3": {
+    "box": 2,
+    "vet_tam": 3,
+    "vet_iou03": 1
+   },
+   "hang1": {
+    "vet_tam": 3,
+    "vet_iou03": 2,
+    "box_trung_tam_gt": 4
+   },
+   "tho_trong_gt": 116
+  }
+ }
+}

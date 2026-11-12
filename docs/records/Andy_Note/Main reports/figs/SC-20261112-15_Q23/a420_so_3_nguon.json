@@ -1,0 +1,59 @@
+{
+ "bang": [
+  {
+   "vung_claude": "C1",
+   "gpt": [
+    "G0"
+   ],
+   "rf_tho": 10,
+   "hang1": 1
+  },
+  {
+   "vung_claude": "C2",
+   "gpt": [
+    "G5"
+   ],
+   "rf_tho": 9,
+   "hang1": 1
+  },
+  {
+   "vung_claude": "C3",
+   "gpt": [],
+   "rf_tho": 2,
+   "hang1": 1
+  },
+  {
+   "vung_claude": "C4",
+   "gpt": [],
+   "rf_tho": 3,
+   "hang1": 0
+  },
+  {
+   "vung_claude": "C5",
+   "gpt": [
+    "G0",
+    "G1"
+   ],
+   "rf_tho": 20,
+   "hang1": 0
+  },
+  {
+   "vung_claude": "C6",
+   "gpt": [],
+   "rf_tho": 12,
+   "hang1": 1
+  },
+  {
+   "vung_claude": "C7",
+   "gpt": [
+    "G2"
+   ],
+   "rf_tho": 10,
+   "hang1": 0
+  }
+ ],
+ "gpt_ngoai_vung_claude": [
+  "G3",
+  "G4"
+ ]
+}

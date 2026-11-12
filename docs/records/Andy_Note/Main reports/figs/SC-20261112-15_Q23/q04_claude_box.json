@@ -1,0 +1,9 @@
+{
+ "ghi_chu": "Tin #1011 — Claude tự vẽ trên ảnh Q04 (F100) TRƠN, ghi TRƯỚC khi mở đáp án / GPT / RF. Toạ độ ảnh gốc 1920x1080, [x, y, w, h]. Nhìn từ f100_tron_cat.png (cắt x 700–1300).",
+ "box": [
+  {"id": "C1", "box": [1000, 0, 25, 830], "mo_ta": "vạch sáng trắng mảnh, dài, gần như thẳng đứng trên sợi giữa (scratch dài)", "chac": "cao"},
+  {"id": "C2", "box": [1020, 0, 90, 560], "mo_ta": "nhiều vạch sáng mảnh dọc sợi bên phải, nửa trên (vùng xước li ti dày đặc)", "chac": "vừa"},
+  {"id": "C3", "box": [1000, 560, 115, 520], "mo_ta": "vạch mảnh dày đặc trên sợi bên phải, nửa dưới", "chac": "vừa"},
+  {"id": "C4", "box": [840, 0, 90, 400], "mo_ta": "vạch mờ trên sợi bên trái, nửa trên", "chac": "thấp"}
+ ]
+}

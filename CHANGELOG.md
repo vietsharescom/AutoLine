@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-12 — phiên 39
+- QĐ 252–257 · CA-045 · EXP-094 bản đồ đặc trưng deposit LineVue (CVAT task 61, 431 điểm Andy; v0.2 KHÔNG ĐẠT · v0.4 MỘT PHẦN) · QĐ 256 deposit theo giai đoạn + 20 minh chứng · T2-G14 crushed mép · bảng tiêu chuẩn v2 theo lớp (11 sheet) · ALN-RPT-043 kế hoạch KH-1…6 · RPT-038 v1.5 §9b–9d · số tin Andy máy cấp (#1001…).
+- Mới: experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/ · docs/records/reports/ALN-RPT-043_20261112_KE_HOACH_TONG_THE_PHIEN39/ · scripts/tieu_chuan_v2.py · tests/test_tieu_chuan_v2.py · tests/test_dem_tin.py · nguồn QĐ 252–257 · figs SC-20261112-15_Q23 / 16 / 17 · sổ cái SC-20261112-15…18 · backlog ALN-268…273.
+
 ## 2026-11-12 — phiên 38
 - ALN-RPT-042 v0.3 — ý chính meeting (EN): key points 1–3 · 4/11 ↔ hôm nay 2 biểu đồ · định nghĩa vẽ tay 1,83 · kết luận · đề xuất + Word.
 - Mới: docs/records/reports/ALN-RPT-042_20261112_MEETING_Y_CHINH/ (README · make_figs.py · make_fig_dense.py · figs/ · Word) · sổ cái SC-20261112-14.
