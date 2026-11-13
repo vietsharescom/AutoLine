@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-13 — phiên 42
+- QĐ 263 (duyệt EXP-097) · QĐ 264 (duyệt EXP-098 + EXP-099) · EXP-097 DONE KHÔNG ĐẠT · EXP-098 DONE KHÔNG ĐẠT · EXP-099 DONE MỘT PHẦN · ALN-282 RF nháp + trang review LineVue · sheet BANG_CHINH_EN.
+- Mới: experiments/ALN-EXP-097…/hinh_mask.py · chu_ky.py · figs · ket_qua.json · RUN_INFO · experiments/ALN-EXP-098_20261112_LUAT_SCRATCH_THUOC_BOX/ · experiments/ALN-EXP-099_20261112_SAM3_MASK_TU_BOX/ · scripts/ rf_nhap_lv_khao_sat · luat_scratch_rf_lv · trang_review_lv · bang_chinh_en · nguồn QĐ 263 / 264 · figs SC-20261112-29 / 30, SC-20261113-01…05 · backlog ALN-283…285. Sửa: AIMS_MANUAL §6 (đăng ký 20 script phiên 41–42) · COPY_MANIFEST · pipeline_map (EXP-098 / 099) · REF-018 V2 xlsx (+ BANG_CHINH_EN). Andy1011/…/00_LINEVUE_CHUA_PHAN_NHOM (rf_nhap / rf_tho / rf_nhap_luat / review_rf.html, ngoài git).
+
 ## 2026-11-12 — phiên 41
 - QĐ 261 (khảo sát deposit LineVue cũ không dùng, xoá Andy1011/Deposit) · QĐ 262 (file chính REF-018 V2 xlsx sheet BANG_CHINH, code đọc) · CA-046 · CA-047 · EXP-096 DONE KHÔNG ĐẠT (luật scratch 7 lớp Hydro; nhận dạng cáp 9 / 9) · EXP-097 DRAFT.
 - Mới: scripts/ gom_lop_hydro · gom_khao_sat_8_lop · do_anh_dan · do_lop_day_du · goc_truc_vet · bang_khao_sat_lop · bao_cao_lop_hydro · thong_ke_chi_tieu · xac_suat_scratch · mask_scratch_lv · loc_anh_lv_khong_trung · cat_anh_lv_track · do_cung_thuoc_scratch · so_cung_thuoc_box · bang_chinh · src/autoline/tieu_chuan.py · tests/test_bang_chinh.py · docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ · SO_DO_ANH_ANDY_DAN.md · experiments/ALN-EXP-096…, ALN-EXP-097… · nguồn QĐ 261 / 262 + nhận xét scratch Hydro. Sửa: scripts/tieu_chuan_v2.py (giữ BANG_CHINH) · configs/tieu_chuan_ky_thuat.yaml (T2-K1, scratch tầng 1 / 2, deposit EXP-094 KHÔNG DÙNG). Andy1011/KHAO_SAT_DAC_TINH (ngoài git).

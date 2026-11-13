@@ -1,0 +1,15 @@
+{
+    "exp": "ALN-EXP-097",
+    "python": "3.11",
+    "started_utc": "2026-11-13T03:00:00+00:00",
+    "ended_utc": "2026-11-13T07:30:00+00:00",
+    "exit_code": 0,
+    "command": [
+        "python scripts/do_lop_day_du.py <6 lớp> (spaced đo lại 4 luồng)",
+        "python experiments/ALN-EXP-097_20261112_CHU_KY_7_LOP_THEO_CAP/hinh_mask.py",
+        "python experiments/ALN-EXP-097_20261112_CHU_KY_7_LOP_THEO_CAP/chu_ky.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 42 — đầu vào runs/ALN-278/*_hydro_day_du.json, runs/ALN-EXP-097/hinh_mask.json, EXP-095 thong_ke.json; giờ UTC ước lượng",
+    "git_dirty": true,
+    "git_commit": "9cfdded"
+}

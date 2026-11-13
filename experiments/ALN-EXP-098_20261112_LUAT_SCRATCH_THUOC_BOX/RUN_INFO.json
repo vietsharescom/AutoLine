@@ -1,0 +1,13 @@
+{
+    "exp": "ALN-EXP-098",
+    "python": "3.11",
+    "started_utc": "2026-11-13T07:30:00+00:00",
+    "ended_utc": "2026-11-13T07:45:00+00:00",
+    "exit_code": 0,
+    "command": [
+        "python experiments/ALN-EXP-098_20261112_LUAT_SCRATCH_THUOC_BOX/luat_box.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 42 — đầu vào runs/ALN-278/*_hydro_day_du.json, nhãn khoá runs/ALN-176/cvat/{pilot_t11,e2,stage1_L01,q4_exp032}_khoa_20261105_qd138.json; đo LineVue cache runs/ALN-EXP-098/do_lv.json; giờ UTC ước lượng",
+    "git_dirty": true,
+    "git_commit": "9cfdded"
+}

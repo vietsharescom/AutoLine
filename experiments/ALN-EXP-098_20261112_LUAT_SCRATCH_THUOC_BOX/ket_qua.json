@@ -1,0 +1,159 @@
+{
+ "nguong_box_hydro": {
+  "nham": 2.374515930740379,
+  "canh": 2.247136339755969,
+  "b": -2.1148141421438864,
+  "dr": 3.0184825832103024
+ },
+ "n_hydro_box": 3820,
+ "n_hydro_nen": 19050,
+ "hydro_bo_1_cap": {
+  "C1": {
+   "P": 0.3870967741935484,
+   "n_tu_nhan": 31,
+   "R_tu_nhan": 0.04743083003952569,
+   "R_tu_nhan_bao": 0.31225296442687744,
+   "n_scratch": 253,
+   "lop_khac_goi_scratch": {
+    "deposit": "0 / 205",
+    "crushed": "14 / 216",
+    "welded strand": "0 / 118",
+    "spaced strand": "3 / 759",
+    "bent strand": "2 / 51",
+    "broken strand": "0 / 174"
+   },
+   "nen_goi_scratch": 0.0127773260541294,
+   "n_nen": 8609
+  },
+  "C2": {
+   "P": 0.9047619047619048,
+   "n_tu_nhan": 21,
+   "R_tu_nhan": 0.16101694915254236,
+   "R_tu_nhan_bao": 0.2457627118644068,
+   "n_scratch": 118,
+   "lop_khac_goi_scratch": {
+    "deposit": "0 / 129",
+    "crushed": "2 / 76",
+    "welded strand": "0 / 94",
+    "spaced strand": "0 / 358",
+    "bent strand": "0 / 77",
+    "broken strand": "0 / 228"
+   },
+   "nen_goi_scratch": 0.005504261363636364,
+   "n_nen": 5632
+  },
+  "C3": {
+   "P": 1.0,
+   "n_tu_nhan": 5,
+   "R_tu_nhan": 0.034722222222222224,
+   "R_tu_nhan_bao": 0.13194444444444445,
+   "n_scratch": 144,
+   "lop_khac_goi_scratch": {
+    "deposit": "0 / 276",
+    "crushed": "0 / 107",
+    "welded strand": "0 / 76",
+    "spaced strand": "0 / 192",
+    "bent strand": "0 / 35",
+    "broken strand": "0 / 134"
+   },
+   "nen_goi_scratch": 0.010813058847993346,
+   "n_nen": 4809
+  }
+ },
+ "lv_gop_4_bo": {
+  "P": 0.84,
+  "n_tu_nhan": 25,
+  "R_tu_nhan": 0.12280701754385964,
+  "R_tu_nhan_bao": 0.38011695906432746,
+  "n_scratch": 171,
+  "lop_khac_goi_scratch": {
+   "crushed": "3 / 18",
+   "deposit": "1 / 15",
+   "welded strand": "0 / 1"
+  },
+  "nen_goi_scratch": 0.008902077151335312,
+  "n_nen": 1011
+ },
+ "lv_theo_bo": {
+  "pilot": {
+   "P": 0.9090909090909091,
+   "n_tu_nhan": 11,
+   "R_tu_nhan": 0.19230769230769232,
+   "R_tu_nhan_bao": 0.36538461538461536,
+   "n_scratch": 52,
+   "lop_khac_goi_scratch": {
+    "crushed": "1 / 12",
+    "deposit": "0 / 8",
+    "welded strand": "0 / 1"
+   },
+   "nen_goi_scratch": 0.0113314447592068,
+   "n_nen": 353
+  },
+  "E2": {
+   "P": 1.0,
+   "n_tu_nhan": 5,
+   "R_tu_nhan": 0.19230769230769232,
+   "R_tu_nhan_bao": 0.34615384615384615,
+   "n_scratch": 26,
+   "lop_khac_goi_scratch": {
+    "deposit": "0 / 1"
+   },
+   "nen_goi_scratch": 0.027972027972027972,
+   "n_nen": 143
+  },
+  "L01": {
+   "P": 0.5,
+   "n_tu_nhan": 6,
+   "R_tu_nhan": 0.06666666666666667,
+   "R_tu_nhan_bao": 0.5111111111111111,
+   "n_scratch": 45,
+   "lop_khac_goi_scratch": {
+    "crushed": "2 / 6",
+    "deposit": "1 / 1"
+   },
+   "nen_goi_scratch": 0.003278688524590164,
+   "n_nen": 305
+  },
+  "Q4": {
+   "P": 1.0,
+   "n_tu_nhan": 3,
+   "R_tu_nhan": 0.0625,
+   "R_tu_nhan_bao": 0.2916666666666667,
+   "n_scratch": 48,
+   "lop_khac_goi_scratch": {
+    "deposit": "0 / 5"
+   },
+   "nen_goi_scratch": 0.0,
+   "n_nen": 210
+  }
+ },
+ "lv_luat_mask_hien_hanh": {
+  "P": 0.8333333333333334,
+  "n_tu_nhan": 24,
+  "R_tu_nhan": 0.11695906432748537,
+  "R_tu_nhan_bao": 0.49707602339181284,
+  "n_scratch": 171,
+  "lop_khac_goi_scratch": {
+   "crushed": "3 / 18",
+   "deposit": "1 / 15",
+   "welded strand": "0 / 1"
+  },
+  "nen_goi_scratch": 0.003956478733926805,
+  "n_nen": 1011
+ },
+ "lv_box_khong_cong": {
+  "P": 0.7941176470588235,
+  "n_tu_nhan": 34,
+  "R_tu_nhan": 0.15789473684210525,
+  "R_tu_nhan_bao": 0.543859649122807,
+  "n_scratch": 171,
+  "lop_khac_goi_scratch": {
+   "crushed": "6 / 18",
+   "deposit": "1 / 15",
+   "welded strand": "0 / 1"
+  },
+  "nen_goi_scratch": 0.008902077151335312,
+  "n_nen": 1011
+ },
+ "ket_luan": "KHÔNG ĐẠT"
+}

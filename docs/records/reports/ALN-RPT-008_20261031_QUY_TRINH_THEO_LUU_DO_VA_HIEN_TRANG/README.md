@@ -90,6 +90,9 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 42 (2026-11-13)
+- EXP-097 (chữ ký 7 lớp theo cáp) KHÔNG ĐẠT · EXP-098 (luật scratch thước box LineVue) KHÔNG ĐẠT · EXP-099 (SAM 3 mask từ box) MỘT PHẦN (QĐ 263 / 264) · ALN-282 RF nháp + trang review LineVue chờ Andy · ALN-283 đề xuất ghép Hydro + LineVue.
+
 ### 6.0 Việc phát sinh — phiên 37 (2026-11-12)
 - EXP-082…093 (QĐ 240–251): Hạng 1 B3 chỉ RF tốt nhất (Q4 F1 0,32 · thao tác 2,59 / ảnh) · chờ QĐ đổi stage1_nhap.yaml + nghiệm thu E3 · Claude nhìn / duyệt box dừng. Báo cáo RPT-039…041.
 

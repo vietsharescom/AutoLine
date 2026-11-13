@@ -1,0 +1,13 @@
+{
+    "exp": "ALN-EXP-099",
+    "python": "3.11",
+    "started_utc": "2026-11-13T05:30:00+00:00",
+    "ended_utc": "2026-11-13T05:50:00+00:00",
+    "exit_code": 0,
+    "command": [
+        "python experiments/ALN-EXP-099_20261112_SAM3_MASK_TU_BOX/sam_hydro.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 42 — SAM 3 models/sam3, GPU RTX 2060, 1.046 s; lần 1 chết mã 5 (hết RAM, chạy song song), lần 2 chạy một mình; log runs/ALN-EXP-099/log_sam.txt; giờ UTC ước lượng",
+    "git_dirty": true,
+    "git_commit": "9cfdded"
+}
