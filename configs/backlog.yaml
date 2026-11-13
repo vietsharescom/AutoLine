@@ -2237,10 +2237,11 @@ items:
   cha: ALN-053
   ten: 'ALN-CONS-065 phiếu tư vấn bảng đặc tính kỹ thuật (REF-018 V2 BANG_CHINH): mục đích · kế hoạch khảo sát từng lớp (ALN-278) · kết quả EXP-094…100 · trở ngại K1–K9 · đề xuất P1–P7 · câu hỏi Q1–Q13 (Andy Tin #1258–#1260)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: 'Andy xem phiếu → gửi GPT / Copilot / Grok (kèm REF-013 nếu AI mới) → Claude tổng hợp CONS-065 REPORT'
   dod: 'phiếu được Andy xem + gửi → trả lời lưu ALN-CONS-065/ → báo cáo tổng hợp + QĐ'
   tai_lieu: 'docs/records/consultations/ALN-CONS-065_20261113_CONSULTATION_REQUEST_BANG_DAC_TINH_KY_THUAT.md'
+  xac_nhan: 'Phiếu v0.8 gửi 3 AI (Copilot · Grok · GPT) — nguyên văn ALN-CONS-065/*_20261113.md; báo cáo tổng hợp CONS-065 REPORT v0.8 (13/11)'
 - key: ALN-286
   loai: Task
   cha: ALN-053

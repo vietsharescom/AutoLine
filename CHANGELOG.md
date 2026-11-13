@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-13 — phiên 43
+- QĐ 265 (tiêu chí L1 EXP-097) · QĐ 266 (tiêu chí L1 EXP-099) · QĐ 267 (duyệt EXP-100) · EXP-100 DONE KHÔNG ĐẠT · EXP-101 v0.2 DRAFT · ALN-CONS-065 phiếu v0.8 + báo cáo tổng hợp v0.8 (GPT · Grok · Copilot) · ALN-RPT-044 v0.2 · ALN-RPT-045 v0.1 · REF-013 v2.3 · khôi phục Andy_Note/gpt_audit.md.
+- Mới: experiments/ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/ · experiments/ALN-EXP-101_20261113_GABOR_LOC_XUOC_THEO_HUONG/ · docs/records/consultations/ALN-CONS-065_* + ALN-CONS-065/ (nguyên văn copilot · grok · grok_gabor · gpt · gpt_gabor · 2 ảnh RAG nhóm Hydro · GUI_AI_MOI / GUI_AI_DA_TU_VAN) · reports ALN-RPT-044 / 045 · scripts/goi_tu_van.py · nguồn QĐ 265–267 · figs SC-20261113-06…09 · backlog ALN-286…291 · SES-43. Sửa: AIMS_MANUAL §6 (goi_tu_van) · COPY_MANIFEST · pipeline_map (EXP-100 / 101) · README EXP-097 / 099 v1.1 · RPT-038 T22 / T23. Commit `0def9b3` (đã push).
+
 ## 2026-11-13 — phiên 42
 - QĐ 263 (duyệt EXP-097) · QĐ 264 (duyệt EXP-098 + EXP-099) · EXP-097 DONE KHÔNG ĐẠT · EXP-098 DONE KHÔNG ĐẠT · EXP-099 DONE MỘT PHẦN · ALN-282 RF nháp + trang review LineVue · sheet BANG_CHINH_EN.
 - Mới: experiments/ALN-EXP-097…/hinh_mask.py · chu_ky.py · figs · ket_qua.json · RUN_INFO · experiments/ALN-EXP-098_20261112_LUAT_SCRATCH_THUOC_BOX/ · experiments/ALN-EXP-099_20261112_SAM3_MASK_TU_BOX/ · scripts/ rf_nhap_lv_khao_sat · luat_scratch_rf_lv · trang_review_lv · bang_chinh_en · nguồn QĐ 263 / 264 · figs SC-20261112-29 / 30, SC-20261113-01…05 · backlog ALN-283…285. Sửa: AIMS_MANUAL §6 (đăng ký 20 script phiên 41–42) · COPY_MANIFEST · pipeline_map (EXP-098 / 099) · REF-018 V2 xlsx (+ BANG_CHINH_EN). Andy1011/…/00_LINEVUE_CHUA_PHAN_NHOM (rf_nhap / rf_tho / rf_nhap_luat / review_rf.html, ngoài git).
