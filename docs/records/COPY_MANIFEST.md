@@ -194,6 +194,9 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261112_andy_aln_qd262_bang_chinh_va_do_cung_thuoc.md | chat phiên ALN 41 (2026-11-12) — QĐ 262 bảng chính đặc tính + đo LineVue cùng thước, Tin #1195–#1197 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd263_duyet_exp097.md | chat phiên ALN 42 (2026-11-12) — QĐ 263 duyệt EXP-097, Tin #1213 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd264_duyet_exp098_exp099.md | chat phiên ALN 42 (2026-11-13) — QĐ 264 duyệt EXP-098 + EXP-099, Tin #1236 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd265_tieu_chi_exp097_muc_l1.md | chat phiên ALN 43 (2026-11-13) — QĐ 265 tiêu chí L1 EXP-097, Tin #1250–#1253 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd266_tieu_chi_exp099_muc_l1.md | chat phiên ALN 43 (2026-11-13) — QĐ 266 tiêu chí L1 EXP-099, Tin #1254–#1256 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd267_duyet_exp100.md | chat phiên ALN 43 (2026-11-13) — QĐ 267 duyệt EXP-100, Tin #1257 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

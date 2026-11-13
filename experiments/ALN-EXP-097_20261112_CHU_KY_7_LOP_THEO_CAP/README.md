@@ -25,6 +25,12 @@ Hydro `Andy1011/KHAO_SAT_DAC_TINH/01–07/HYDRO` — **mọi box có mask chuyê
 | **KHÔNG ĐẠT** | dưới mức trên |
 Kiểm bỏ-1-cáp ghi kèm (mô phỏng cáp mới), không dùng để kết luận.
 
+**§4b. Tiêu chí SỬA SAU KẾT QUẢ (QĐ 265, Andy Tin #1253, 13/11)** — bảng trên giữ nguyên làm mức tự nhận không người (L2 / L3). Lý do sửa: P ≥ 0,90 không neo vào đường cơ sở (baseline); ở mức L1 người xác nhận mọi box, máy chỉ gợi ý lớp (tranh luận T22, ALN-RPT-038 §9b).
+| Mức | Điều kiện |
+|---|---|
+| **ĐẠT mức L1** (máy gợi ý lớp, người xác nhận) | scratch P ≥ 0,60 VÀ R (tự nhận + báo) ≥ 0,60 |
+| Tự nhận không người (L2 / L3) | như bảng §4 (scratch P ≥ 0,90 · R ≥ 0,85) |
+
 ## 5. Kết quả (V0 — chạy máy, số đọc từ ket_qua*.json trong thư mục)
 Chạy 13/11, CPU 0 USD. Đo đủ mọi khung 6 lớp (`scripts/do_lop_day_du.py`, `runs/ALN-278/<lớp>_hydro_day_du.json`) + hình dạng 976 mask (`hinh_mask.py` → `runs/ALN-EXP-097/hinh_mask.json`) → `chu_ky.py` → [ket_qua.json](ket_qua.json). Đơn vị = mask chuyên gia (959 mask có đủ đo · 12.791 cửa sổ nền). Chỉ tiêu: 12 bề mặt (z so nền cùng video) + 5 hình (góc trục · thuôn · lõm viền · dài box / sợi · diện tích). Biên báo người 0,80 (đặt trước), 0,70 / 0,90 ghi kèm. Lần đo spaced đầu hỏng do hết RAM (chạy 3 việc nặng cùng lúc) — đo lại 4 luồng.
 
@@ -46,6 +52,8 @@ Báo người 29 % vết · vết bị gán nền 5,6 % · **nền bị gán th�
 
 **Kết luận (tiêu chí §4):** **KHÔNG ĐẠT** — scratch P 0,61 < 0,80; chỉ 2 / 7 lớp P ≥ 0,75 (spaced 0,97 · welded 0,75).
 
+**Kết luận (tiêu chí §4b, QĐ 265):** **scratch ĐẠT mức L1** (P 0,61 ≥ 0,60 · R tự nhận + báo 0,65 ≥ 0,60) — máy gợi ý lớp scratch, người xác nhận mọi box. Không đạt mức tự nhận không người. Giới hạn: chỉ trong cáp đã có nhãn (bỏ-1-cáp P 0,25 · R 0,19); P trên box RF (sau RF, bỏ nền) chưa đo. Chưa đưa vào BANG_CHINH / pipeline (cần quyết riêng).
+
 ## 6. Đánh giá
 - **Trong các vết thật, chữ ký tách scratch tốt hơn luật 1 lớp:** P scratch chỉ trong vết **0,84** (EXP-096 luật 1 lớp 0,58–0,71); scratch còn nhầm chủ yếu sang broken (17 / 142). Spaced tách gần hoàn hảo (0,98), welded khi đã tự nhận thì đúng (1,00) nhưng hầu hết vào báo người.
 - **Điểm hỏng chính = NỀN:** cửa sổ cáp lành chỉ có chỉ tiêu bề mặt (không có hình dạng) → khoảng cách tới chữ ký deposit / broken hay nhỏ hơn tới chữ ký nền → 29 % nền bị gán lỗi, kéo P deposit / crushed / broken xuống 0,13–0,25. Đây là giới hạn thiết kế §3 (nền không cùng bộ chỉ tiêu), không phải kết luận về khả năng tách lớp.
@@ -58,3 +66,4 @@ Báo người 29 % vết · vết bị gán nền 5,6 % · **nền bị gán th�
 |---|---|---|
 | v0.1 | 2026-11-12 | DRAFT theo Andy Tin #1206–#1208 · APPROVED Andy Tin #1213 (QĐ 263) |
 | v1.0 | 2026-11-13 | DONE — KHÔNG ĐẠT: scratch P 0,61 (chỉ trong vết 0,84) · nền gán lỗi 29 % · bỏ-1-cáp P 0,25 |
+| v1.1 | 2026-11-13 | QĐ 265 (Andy Tin #1253): thêm §4b tiêu chí mức L1 (sửa sau kết quả, ghi rõ) → scratch ĐẠT mức L1; số không đổi |

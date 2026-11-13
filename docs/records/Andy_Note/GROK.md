@@ -1,196 +1,238 @@
-báo cáo bổ sung ALN-RPT-033 v0.2 — Kiểm GO/NO-GO trước khi train lại RF-DETR (ALN-199). Báo cáo này làm rõ một điểm quan trọng trong phân tích trước: ALN-199 đã được Andy duyệt có điều kiện các quyết định Q1–Q5 theo QĐ196, nhưng vẫn chưa được phép GO train; Q6 còn chờ và còn các điều kiện bắt buộc trước khi chạy.
+Bảng trả lời Q1–Q14Q1 — Vai trò bảng đặc tính
 
-Vì vậy, cần điều chỉnh kế hoạch đề xuất trước đó: không nên xem ba nhánh A/B/C là việc có thể tự triển khai ngay. Chúng phải được đối chiếu với quyết định QĐ194, QĐ195, QĐ196 và README ALN-199 cuối cùng trước khi thực hiện. README(8).md
+Phương án: Bảng mạnh nhất ở V1 (gọi lớp sau RF) và V4 (định nghĩa lỗi có số). Yếu hơn train đa lớp hoặc embedding thuần khi làm V2 (lọc rác) và V3 (chuẩn chung khách mới). Nên là “chuẩn giải thích + bộ quyết định có điều kiện” (luật tầng 1/2 + cờ “báo người”), không phải bộ tìm vết.
 
-1. Báo cáo này bổ sung điều gì?
-RPT-033 không phải báo cáo đánh giá chất lượng detector. Nó là báo cáo kiểm tra điều kiện kỹ thuật, dữ liệu và quy trình trước khi train ALN-199. Giá trị lớn nhất của nó là chỉ ra chính xác những gì đã sẵn sàng, những gì còn thiếu và những quyết định Andy đã khóa.
-Trạng thái ALN-199
-READY PENDING QĐ
+Lý do: Đặc tính đo được giải thích được và ổn định trong cùng nguồn (EXP-097 scratch P 0.61). Detector đa lớp hoặc DINOv2-kNN học được tương tác phức tạp hơn nhưng khó giải thích và cần nhiều dữ liệu hơn. Bảng thắng khi cần “tại sao” và khi dữ liệu ít.
 
-- Máy và môi trường: PASS.
-- Smoke test: PASS.
-- Cấu hình train: đã đọc và xác định được.
-- score.py: PASS, nhưng còn bổ sung test.
-- Dữ liệu train: PASS có điều kiện.
-- GT đầy đủ: UNKNOWN.
-- Test độc lập: chưa có nhãn, chưa khóa.
-- Q6: đang chờ Andy.
-- GO train chính thức: chưa được phép.
-  
-  Theo ALN-RPT-033 v0.2, trạng thái ngày 08/11/2026.
+Rủi ro: Coi bảng là bộ lọc rác chính → precision tăng ít vì bề mặt tách lỗi–nền yếu (29 % nền bị gán lỗi).
 
-README(8).md
-Đây là một phân biệt rất quan trọng: máy chạy được và cấu hình tái lập được không có nghĩa là phép thử đã đủ điều kiện để đưa ra kết luận về chất lượng model.
-2. Những phát hiện mới làm thay đổi đánh giá trước đó
-2.1. Dữ liệu train thực tế nhỏ hơn nhiều so với số ảnh trong kho
-RPT-033 kiểm kê cụ thể:
-Nguồn	Ảnh	Box	Quyết định
-Pilot T11	23	76	Train
-L01	10	60	Train
-E2	10	27	Không train
-Task 56	36	0	Chưa gán nhãn
-13 box vet_chua_ve	9 ảnh pilot + 1 ảnh L01	13	Andy đã duyệt đưa vào GT
+Chỉ số tăng ước tính: Gọi lớp L1 (P/R ≥ 0.60) trên các lớp đã ĐẠT; precision pipeline tăng gián tiếp 0.03–0.07 nếu dùng tốt để bỏ rác rõ.
 
-Có một điểm cần làm rõ khi chuẩn bị manifest: 33 ảnh/136 box là số liệu trước khi cộng 13 box được Andy duyệt. Nếu 13 box đều là box bổ sung riêng biệt và không trùng box hiện có, số box sau cập nhật sẽ là 149. Không nên ghi cứng 149 cho đến khi kiểm tra việc bổ sung và chống trùng trong tệp nhãn.
-README(8).md
-Ý nghĩa đối với EXP-049 và EXP-050
+Cách kiểm rẻ: Lấy 200–300 box RF đã có nhãn (sau ALN-282), chạy luật bảng vs DINOv2-kNN vs logistic trên 17 chỉ tiêu, so P/R gọi lớp + thời gian.Q2 — Scratch mảnh nhỏ (A)
 
-Tôi điều chỉnh nhận định trước đó ở một điểm: không thể chỉ nói EXP-049/050 thất bại vì thêm L01 hoặc âm khó. RPT-033 cho thấy còn một vấn đề nền tảng hơn:
-- 10/10 video của L01 đều đã có trong pilot.
-- 5 ảnh pilot không có box đang được dùng làm ô âm.
-- 8 ảnh pilot có bat_dinh.
-- Audit EXP-045 chỉ kiểm tra một mẫu, chưa đo được toàn bộ số vết chưa vẽ.
-- Task 56 có 36 ảnh nhưng chưa có box nào.
-Như vậy, số lượng ảnh có nhãn không đồng nghĩa với số lượng ảnh có GT đủ tin cậy. Đặc biệt, vùng chưa vẽ không thể mặc nhiên coi là nền.
+Phương án: Ưu tiên pixel lệch nền + lọc đường xước theo hướng (Gabor/ridge, góc lệch sợi > 10°) kết hợp nối mảnh cùng hướng. SAM/Mask2Former hiện không đủ (IoU 0.22, mất góc 50 %+).
 
-Đề xuất bổ sung: trước khi tạo dataset train mới, phải có một báo cáo kiểm tra từng ảnh không box và từng vùng bat_dinh, ghi rõ ảnh nào được phép tạo negative tile, ảnh nào phải bỏ khỏi negative training.
-2.2. Không có test độc lập là một thiếu sót nghiêm trọng hơn tôi đã nhấn mạnh trước đó
-RPT-033 xác nhận:
-- 15 video train có 1.821 ảnh.
-- Pilot, E2, E3, Q4 và L01 đều nằm trong 15 video này.
-- Q4 có 13 video nằm trong tập pilot.
-- E3 khác cụm khung với pilot nhưng vẫn cùng lượt quay/video.
-- _09 có 194 ảnh, nhưng chỉ có 10 điểm chấm mù, không có box GT.
-- _14 có 226 ảnh, chưa nhãn, đang ở trạng thái ung_vien.
-README(8).md
-Điều này xác nhận rằng các kết quả Q4 và E3 không thể được dùng để chứng minh khả năng tổng quát hóa sang video chưa thấy.
-Tôi đề xuất coi _14 là một cổng nghiệm thu bắt buộc
-Quy trình trong RPT-033 khá hợp lý:
-1. Andy đổi trạng thái inspection_14 từ ung_vien thành test_doc_lap.
-2. Chọn 30 ảnh phân tầng theo độ sáng, độ nét và sự hiện diện của dải cáp.
-3. Khóa seed chọn ảnh và SHA danh sách.
-4. Máy điền sẵn box bằng model hiện tại.
-5. Andy xem ảnh gốc, sửa, xóa, thêm box và đánh dấu bat_dinh.
-6. Khóa GT và SHA.
-7. Chỉ sử dụng một lần ở cuối để so sánh model cũ với model mới.
-Tôi đồng ý với cách này, nhưng có một giới hạn phải ghi rõ: 30 ảnh từ một video chỉ cho biết khả năng trên inspection_14, chưa đủ để khẳng định tổng quát hóa trên toàn bộ LineVue.
-2.3. Cấu hình thật của model đã được xác minh — cần sửa cách ghi trong tài liệu
-Đây là một phát hiện quan trọng.
+Lý do: Mask chuyên gia Hydro cho AUC 0.89 chỉ khi đúng vùng; box làm loãng xuống ≤ 0.73. Pixel lệch nền đã đạt 69 % giữ góc — tốt nhất hiện có và rẻ.
 
-RPT-033 đọc trực tiếp training_config.json và xác nhận:
-Thành phần	Cấu hình thực tế
-Model	RF-DETR Small
-Backbone	dinov2_windowed_small
-Khởi tạo	Hydro checkpoint 1 lớp
-Đầu ra LineVue	4 lớp
-Batch	2
-Gradient accumulation	8
-Batch hiệu dụng	16
-Epoch	15
-LR	1e-4
-Encoder LR	1,5e-4
-Weight decay	1e-4
-EMA	0,993
-Checkpoint sử dụng	last.ckpt
-Seed	0, 1, 2
+Rủi ro: Vân sợi mạnh tạo ridge giả; cần trừ vân (FFT hoặc mẫu lặp theo chu kỳ sợi) hoặc ràng buộc hướng chặt.
 
-README(8).md
-Điều này giải quyết mâu thuẫn trước đó giữa RPT-032 D2 ghi 1 lớp và công thức p23_hydro1 thực tế dùng 4 lớp.
+Chỉ số tăng ước tính: R@0.5 +0.08–0.15; tỉ lệ vết bị vỡ mảnh giảm mạnh; thao tác giảm 0.2–0.4/ảnh nhờ gộp tốt hơn.
 
-Khuyến nghị: giữ 4 lớp như baseline trong ALN-199. Không chuyển sang 1 lớp trong cùng phép thử, vì như vậy sẽ đồng thời thay đổi cả dữ liệu và cách học nhãn, làm mất khả năng so sánh công bằng.
+Cách kiểm: Trên 30–50 box scratch LineVue + mask thô (pixel lệch), so IoU góc và số mảnh trước/sau nối với luật 0.5 sợi hiện tại.Q3 — Precision thấp (B)
 
-Cũng cần ghi rõ trong tài liệu: Hydro chỉ là checkpoint khởi tạo, không phải dữ liệu được train chung trong lượt đầu. Andy đã duyệt lựa chọn này ở Q1 và Q2.
-3. Phát hiện mới về chất lượng dữ liệu: nguy cơ bỏ sót vết mảnh
-RPT-033 ghi nhận:
-- Ô ảnh đưa vào model: 512 × 512.
-- Model resolution: 512.
-- Patch size: 16.
-- Box có cạnh ngắn nhỏ nhất: khoảng 10–11 px.
-- P10 cạnh ngắn: khoảng 14–17 px.
-Như vậy, một số vết nhỏ hơn một patch 16 px. Báo cáo đánh dấu đây là nguy cơ bỏ sót, nhưng chưa đo được mức độ ảnh hưởng. README(8).md
+Phương án: Rác chính = chấm/mảng chưa định nghĩa (bụi/mốc ~43 % rác thật) + vùng dày đặc + mép/khe. Lọc tốt nhất hiện nay là hậu xử lý sau RF (hình học + ngữ cảnh mép + ngưỡng định nghĩa). Bảng đứng sau bước chọn box. Train lại RF có hard-negative hữu ích nhưng hiệu quả thấp hơn sửa luật giữ/bỏ.
 
+Lý do: RF thô đã thấy gần hết vết; mất mát nằm ở luật. Bảng trên box loãng kém hiệu quả (EXP-079/081/083).
 
-Đây là một vấn đề cần được bổ sung vào phân tích model:
+Rủi ro: Lọc quá mạnh → mất recall (đã thấy R giảm 0.45 → 0.38).
 
-Model có thể không nhìn thấy đủ đặc trưng của vết nhỏ khi chúng bị biểu diễn trong vùng rất ít pixel.
+Chỉ số tăng ước tính: Xoá/ảnh từ 1.44 → ≤ 0.9; P@0.3 +0.08–0.15 nếu kết hợp định nghĩa chấm tối + vùng dày đặc.
 
-Tuy nhiên, chưa thể kết luận patch size 16 là nguyên nhân gây FN. Phải có phép thử riêng.
+Cách kiểm: Audit 100–150 box bị xoá của B3, phân loại nguyên nhân, thử từng bộ lọc riêng trên Q4.Q4 — Vùng dày đặc lẫn loại (C)
 
-Tôi đề xuất:
-- Không đổi resolution ngay trong ALN-199.
-- Giữ 512 làm baseline.
-- Sau khi có GT ổn định, tạo một nhánh riêng thử ô 384 được phóng lên 512.
-- Đo riêng recall của nhóm vết có cạnh ngắn dưới 16 px.
-- Đo thao tác/ảnh và precision để tránh cải thiện recall bằng cách tạo quá nhiều box rác.
-Đây là một thử nghiệm tiếp theo, không nên trộn vào ba nhánh A/B/C vì sẽ làm tăng số biến cần kiểm soát.
-4. Kiểm tra score.py: đạt nhưng còn một việc cần hoàn thiện
-RPT-033 xác nhận:
-- Ghép IoU bằng Hungarian.
-- Ghép tâm cũng bằng Hungarian.
-- Một GT chỉ được ghép với một prediction.
-- Prediction dư được tính FP.
-- unknown không được đưa vào precision.
-Đây là cách tính phù hợp để tránh một prediction ghép với nhiều GT hoặc ngược lại. README(8).md
+Phương án: 1 box vùng + danh sách lớp gợi ý (từ bảng hoặc DINOv2). Cùng loại ≥ K → box vùng day_dac (chấm iscrowd); lẫn loại → vẫn 1 vùng + multi-label gợi ý. K và X % đo từ dữ liệu (40 ảnh cắt đã có).
 
+Lý do: Detector 1 lớp không tách loại được. Ép tách làm tăng box rác và thao tác. iscrowd hợp lệ khi thước LineVue chấp nhận vùng (cần ghi rõ trong protocol).
 
-Nhưng báo cáo cũng ghi rõ còn thiếu kiểm tra riêng:
-1. Box đúng tâm nhưng IoU thấp.
-2. Box lệch tâm.
-Tôi đề nghị bổ sung hai test này trước ALN-199.
+Rủi ro: Người vẽ không nhất quán về ranh giới vùng → cần thẻ ảnh mẫu.
 
-Lý do: dự án đang có những trường hợp box đúng vị trí nhưng sai kích thước. Nếu chỉ nhìn IoU, có thể đánh đồng lỗi định vị với lỗi hình học. Hai lỗi này cần được tách ra vì cách sửa khác nhau:
-- Đúng tâm, IoU thấp: ưu tiên sửa kích thước box.
-- Lệch tâm: ưu tiên sửa vị trí hoặc cải thiện detector.
-- Không có đại diện: mới thực sự là FN.
-Đây là phần nhỏ về code nhưng có giá trị lớn đối với việc phân tích kết quả.
-5. Điều kiện máy tính: không phải nút thắt hiện tại
-RPT-033 xác nhận RTX 2060 6GB chạy được:
-- Smoke test 1 epoch: 23,9 giây.
-- VRAM cao nhất: 2.756 MB.
-- EXP-027 15 epoch: 354 giây.
-- VRAM cao nhất: 4.580 MB.
-- Mỗi lượt dự kiến khoảng 850 MB cho checkpoint và các file model.
-README(8).md
-Với LineVue-only, 3 seed dự kiến khoảng 25–30 phút theo ước tính của báo cáo. Đây là thời gian ước tính, không phải số đo thực tế của ALN-199.
+Chỉ số tăng ước tính: Thao tác giảm 0.3–0.6/ảnh trên ảnh dày đặc (hiện chiếm 31 % thao tác); R ổn định hoặc tăng nhẹ.
 
-Do đó, không cần thay GPU hoặc tối ưu hạ tầng trước khi giải quyết GT và test độc lập.
+Cách kiểm: Đánh dấu 40 ảnh mẫu → chốt K/X → chạy lại B3 trên Q4, so thao tác và R tâm.Q5 — Ngưỡng định nghĩa lỗi (D)
 
-Một điểm chưa được kiểm tra là khả năng resume sau khi bị gián đoạn. Có thể bổ sung vào checklist vận hành, nhưng không phải điều kiện ưu tiên hơn việc khóa dữ liệu và GT.
-6. Điều chỉnh kế hoạch cải thiện trước đây
-Sau khi thêm RPT-033, tôi điều chỉnh kế hoạch như sau.
-Thứ tự	Công việc	Lý do
-1	Hoàn thành Class Card và chuẩn box	EXP-045 phát hiện GT thiếu và sai hình học
-2	Xác nhận 13 box vet_chua_ve trong dataset	QĐ196 đã duyệt đưa vào
-3	Kiểm tra negative tile và vùng bat_dinh	Tránh học nhầm vùng chưa vẽ thành nền
-4	Hoàn thành EXP-048 vòng 2 theo QĐ194	Điều kiện trước ALN-199
-5	Đổi _14 thành test độc lập, gán nhãn và khóa 30 ảnh	Tạo chuẩn nghiệm thu
-6	Hoàn thiện README ALN-199 và kiểm tra score.py	Chốt phép thử
-7	Andy duyệt README cuối	Cổng GO
-8	Chạy 3 seed ALN-199	Thực hiện phép thử chính
-9	So sánh trên _14 một lần	Nghiệm thu model mới
+Phương án: Luật đơn giản dài theo sợi × tương phản × (phá vân hoặc bóng mịn). Chọn ngưỡng trên tập phát triển (pilot + L01), kiểm 1 lần. Cỡ mẫu tối thiểu ~30–40 ô “lỗi” + 30–40 “không lỗi” mỗi loại (ưu tiên biên).
 
-Đây là thứ tự phù hợp với các điều kiện trong §13b của RPT-033 và QĐ196. README(8).md
+Lý do: Nhãn “không lỗi” ít và chưa thống nhất → luật phức tạp (logistic nhiều biến) dễ quá khớp.
+
+Rủi ro: Ngưỡng quá cao làm mất scratch nhỏ thật.
+
+Chỉ số tăng ước tính: Xoá/ảnh giảm 0.3–0.5 (phần chấm đen/mốc); P@0.3 +0.05–0.10.
+
+Cách kiểm: Người gán bổ sung 20–30 ô biên mỗi loại → đặt ngưỡng → đo trên Q4 (chỉ mô tả).Q6 — Chuyển nguồn (V3)
+
+Phương án: Chấp nhận riêng nguồn + hiệu chỉnh few-shot (nhận dạng cáp từ nền + k = 3–5 ảnh có nhãn). z theo nền cùng video là cần nhưng chưa đủ.
+
+Lý do: EXP-095 cho 0/8 lớp giữ ngưỡng chéo nguồn; một số chỉ tiêu đổi chiều.
+
+Rủi ro: k nhỏ → hiệu chỉnh không ổn định.
+
+Chỉ số tăng ước tính: Khi có khách mới, P/R gọi lớp tăng từ mức gần 0 lên mức L1 trên lớp đã có chữ ký.
+
+Cách kiểm: Giả lập khách mới bằng bỏ-1-cáp hoặc bỏ-1-nguồn, đo độ lệch ngưỡng trước/sau hiệu chỉnh k ảnh.Q7 — Mục tiêu chỉ số và tiêu chí ĐẠT
+
+Phương án: Mục tiêu P ≥ 0.50 · R ≥ 0.60 · F1 ≥ 0.50 @0.3 và thao tác < 1.83 là hướng đúng nhưng hơi cao trong ngắn hạn. L1 (P/R ≥ 0.60 gọi lớp) hợp lý. Nên chuyển dần sang thao tác/giờ thật ngay khi Kinectrics đo được.
+
+Lý do: Hiện P 0.27, R 0.38; nhảy lên 0.50/0.60 cần giải quyết đồng thời nhiều nút thắt. Thao tác < 1.83 chỉ có ý nghĩa khi biết tỉ lệ thời gian xoá vs vẽ.
+
+Rủi ro: Đặt mục tiêu quá cao → liên tục “KHÔNG ĐẠT” dù đã tiến bộ thực.
+
+Chỉ số tăng ước tính: Không ước; đây là target.
+
+Cách kiểm: Giữ mục tiêu nhưng báo cáo theo mức (đạt một phần / tín hiệu tích cực / chưa đủ).Q8 — Cặp lớp chồng và nhóm chỉ tiêu 5
+
+Phương án: Tách scratch ↔ crushed ↔ broken cần hình dạng sợi (lõm viền, đứt mạch, biến dạng hình học). Đo bằng profile vuông góc sợi + độ lệch đường viền (sau khi có vùng tốt hơn).
+
+Lý do: Đặc tính bề mặt (nhám, cạnh) chồng chéo mạnh.
+
+Rủi ro: Đo hình dạng trên box loãng kém.
+
+Chỉ số tăng ước tính: Gọi lớp P/R trên 3 lớp này tăng 0.15–0.25 khi có chỉ tiêu 5.
+
+Cách kiểm: Trên mask Hydro trước (dễ), sau đó thử trên pixel lệch nền LineVue.Q9 — Ít mẫu (K8)
+
+Phương án: Viết chuẩn dạng dải + KTC + mô tả định tính + ảnh mẫu biên. Khi n < 20–25 vết hoặc KTC quá rộng → ghi “chưa đủ, báo người”. Không mượn dữ liệu ngoài nếu domain khác.
+
+Lý do: Bent/corrosion/abrasion quá mỏng để đặt ngưỡng cứng.
+
+Rủi ro: Ép số → luật sai.
+
+Cách kiểm: Bootstrap theo vết, xem độ rộng KTC.Q10 — Thước LineVue (K9)
+
+Phương án: Cần tối thiểu ~40–60 box/lớp cho lớp chính (scratch, deposit, abrasion, crushed); lớp hiếm có thể ít hơn nhưng phải ghi rõ. Lấy mẫu từ 10.249 box RF theo tầng điểm + đa dạng video + vùng nghi ngờ (không chỉ top điểm). Góc trục/thuôn là thước phụ tốt nhưng không thay được nhãn lớp.
+
+Rủi ro: RF bias → thiếu vết khó.
+
+Cách kiểm: So phân bố đặc tính mẫu RF vs mẫu người vẽ ngẫu nhiên (nếu có).Q11 — Cấu trúc BANG_CHINH
+
+Phương án: Chưa đủ cho khách mới. Cần thêm: phiên bản thước, vùng đo (box/mask/pixel lệch), KTC, ngưỡng theo cáp, công thức hiệu chỉnh few-shot, độ tin (n, AUC chéo). Luật quyết định nên nằm ở code (bảng chỉ chứa dữ liệu + tầng).
+
+Rủi ro: Luật trong bảng khó version và test.Q12 — Kế hoạch khảo sát và thứ tự việc
+
+Phương án: Quy trình 6 bước đúng hướng nhưng thiếu đo lớp↔lớp ngay từ bước 4, kiểm độ lặp người, tách tập đặt ngưỡng/kiểm theo video, và cỡ mẫu tối thiểu. Không nên làm lần lượt hoàn toàn — chữ ký 1 lớp đứng riêng đánh giá quá cao (EXP-096).Khuyến nghị mạnh: Quay lại triển khai KH-1…6 và kế hoạch 1–7 trước (luật vùng dày đặc + gộp, bổ sung đáp án, nới top-7 có kiểm soát, chấm E3). Vì RF thô đã 96–98 %; phần mất nằm ở luật giữ/bỏ. Khảo sát đặc tính tiếp tục nhưng song song và ưu tiên các lớp/chỉ tiêu phục vụ trực tiếp luật đó (scratch mảnh, chấm tối, vùng dày đặc).Thứ tự tăng chỉ số sớm nhất: P5 (vùng dày đặc) → P4 (ngưỡng định nghĩa) → P2/P3 (vùng scratch) → P7 (chấm trên box RF) → P6.
+
+Rủi ro nếu tiếp tục chỉ khảo sát: Mất thêm 1–2 tuần mà pipeline số không tăng.Q13 — Điểm mù
+
+Các điểm tự lừa chính:
+Đặt ngưỡng và kiểm trên cùng video/vết.
+Đánh giá chữ ký 1 lớp mà không có nền + lớp cạnh tranh.
+Sửa tiêu chí ĐẠT sau khi thấy số (đã xảy ra ở QĐ 265/266).
+Dùng box loãng để kết luận “đặc tính không rõ”.
+Báo cáo chỉ so với cấu hình liền trước → che mất tiến bộ cộng dồn.
+Q14 — RAG ảnh hay RAG đặc tả
+
+(a) Kết quả RAG ảnh chưa đủ tin để theo mạnh: chưa kiểm tách kho theo video/vết, chưa rõ hỏi 1 lớp hay mọi lớp, chưa rõ cách đếm recall, và có chi phí GPT. Cần thiết kế kiểm rò: chia theo vết (không theo khung), giữ TOP_K=1, báo cả P/R@0.3 và @0.5 + báo nhầm.
+
+(b) Đồng ý hướng “định nghĩa là vấn đề lớn → RAG đặc tả tiềm năng hơn”, nhưng chỉ khi có vùng đo được. Hiện thực: code đo số trên vùng → tra bảng là chính; mô tả trực quan cho VLM là phụ.
+
+(c) Thứ tự “định nghĩa → đo → tra chuẩn → kho mẫu lọc” hợp lý. Lớp chưa định nghĩa (abrasion) → luôn “báo người”, không đưa vào kho mẫu.
+
+(d) Bản nội bộ (bảng + DINOv2-kNN): kho rác/nền lấy từ box người đã xoá + cửa sổ nền sạch; TOP_K = 3–5; kiểm rò theo video. Ước tăng P@0.3 LineVue +0.05–0.12 nếu lọc tốt các box rõ là nền/bụi (không kỳ vọng lớn hơn vì nhiều rác giống vết).Điểm tranh luận còn thiếu
+Cách tạo vùng vết mảnh đủ tốt để đo đặc tính (P2) có nên trở thành bước bắt buộc trước mọi khảo sát LineVue không?
+Có nên tạm thời chấp nhận multi-label / “báo người” cho vùng lẫn loại thay vì cố tách ở Stage 1?
+Tỉ lệ thời gian thật xoá vs vẽ vs chỉnh — nếu không đo sớm, mục tiêu thao tác < 1.83 có thể sai hướng tối ưu.
+3 việc nên làm ngay để tăng precision / recall LineVue
+Triển khai luật vùng dày đặc + gộp mảnh theo protocol mới (KH-2 + kế hoạch 1–2) trên bản B3, chấm lại Q4. Đây là việc có trần giảm thao tác rõ (~0.3–0.6/ảnh) và rủi ro thấp.
+Đặt ngưỡng “là lỗi / không lỗi” cho chấm đen/mốc và scratch nhỏ (P4) trên dữ liệu biên, rồi lọc sau RF. Trực tiếp giảm xoá/ảnh.
+Bổ sung đáp án thiếu trên pilot/Q4 (qua trang review 10.249 box) rồi nới có kiểm soát ngưỡng điểm/top-k, đo cả R tâm và thao tác. Vì RF đã thấy gần hết, đây là cách lấy lại recall rẻ nhất.
+Chỗ các bạn đang sai / lệch ưu tiên:
+
+Đang dành quá nhiều công sức vào khảo sát đặc tính toàn diện trong khi nút thắt vận hành hiện tại nằm ở luật giữ/bỏ box và thiếu đáp án. Đặc tính rất cần, nhưng chỉ phát huy khi đã có vùng đo tốt hơn và pipeline đã hết các lỗi hình học rõ ràng. Hai hướng phải nối lại: khảo sát phục vụ trực tiếp các luật sắp triển khai, không chạy song song tách rời.
+
+-----------------
+Gabor Filter Optimization Techniques
+Gabor filters are widely used for oriented texture, edge, and ridge detection. Optimization focuses on selecting or learning the best parameters (orientation θ, wavelength/frequency λ or f, Gaussian envelope σ, aspect ratio γ, phase ψ) or designing efficient filter banks. Below is a structured overview of the main techniques, grouped by approach.
+1. Classical Parameter Selection & Filter Bank Design
+Traditional designs use rules of thumb, then refine them:
+
+Orientation: Typically 4–8 orientations (0°, 45°, 90°, 135° or denser 22.5°/30° spacing). Finer spacing improves discrimination of diagonal structures but increases cost.
+Frequency / Wavelength: Usually spaced in octaves. Highest frequency often set near Nyquist (e.g., √2/4 or 0.4 cycles/pixel). Bandwidth commonly 1 octave.
+σ (scale) and γ (aspect ratio): σ is tied to wavelength (controls spatial support). γ < 1 makes the filter elongated (better for lines/ridges).
+Design criteria:
+Maximize variance of channel responses across textures.
+Maximize separability of harmonic signals (Maximal Harmonic Discrimination – MHD filters).
+Fisher criterion or energy ratio between classes.
+Coverage of the frequency plane with controlled overlap.
 
 
-Điểm cần sửa so với đề xuất trước: ba nhánh A/B/C tôi đề xuất là một thiết kế chẩn đoán bổ sung, không phải thay thế ALN-199 đã được Andy duyệt có điều kiện. Chỉ nên đưa chúng vào kế hoạch nếu Andy chấp thuận phạm vi và nếu không làm thay đổi trình tự QĐ194.
-7. Những quyết định đã có và những gì còn chờ
-Đã được Andy duyệt theo QĐ196
-- Q1: Hydro chỉ dùng khởi tạo.
-- Q2: Giữ 4 lớp như p23_hydro1.
-- Q3: Đưa 13 box vet_chua_ve Andy xác nhận vào GT, ghi nguồn may_andy_xac_nhan.
-- Q4: Dùng _14 làm test độc lập, 30 ảnh được máy điền box rồi Andy xác minh.
-- Q5: Không đưa E2 vào train.
+These methods are simple and fast to design but often sub-optimal for a specific domain (e.g., thin scratches on cables).
+2. Metaheuristic / Evolutionary Optimization
+These treat parameter tuning as a black-box search problem:
 
-Còn chờ
-Q6
-Andy duyệt nội dung EXP-048 §2b.
+Genetic Algorithms (GA): Encode filter parameters (θ, f, σx, σy or γ) into chromosomes. Fitness is usually classification accuracy, texture separability, or energy contrast. Often combined with clustering to remove redundant filters (Evolutionary Gabor Filter Optimization – EGFO). Produces compact, problem-specific banks.
+Particle Swarm Optimization (PSO): Very common for adaptive Gabor filters. Particles fly in parameter space; fitness often maximizes (mean energy of defects) / (std of background) or similar contrast measures. Used successfully for surface defect inspection and iris recognition. Faster convergence than pure GA in many reported cases.
+Other: Immune genetic algorithms, PROMETHEE multi-criteria decision methods, response-surface methodology with fractional factorial designs (reduces the number of trials needed).
 
-Điều kiện trước khi GO train:
-- EXP-048 vòng 2 hoàn tất.
-- _14 được đổi trạng thái và khóa 30 ảnh đã xác minh.
-- Audit vùng chưa vẽ, không tự coi vùng không box là negative.
-- README ALN-199 ghi rõ 4 lớp, Hydro chỉ khởi tạo, 13 box và phương pháp đánh giá.
-- Andy duyệt README cuối trước khi chạy 3 seed.
-  
-  Nguồn: RPT-033 §13b.
+Advantage: Can optimize a single filter or a small bank for a specific task (e.g., one dominant scratch orientation).
 
-8. Kết luận cập nhật
-Báo cáo RPT-033 làm tôi tin tưởng hơn rằng hướng đi đúng không phải là thêm model phức tạp hơn, mà là làm cho phép thử ALN-199 có thể trả lời đúng câu hỏi: dữ liệu LineVue tốt hơn có giúp giảm công người duyệt trên video mới không?
+Drawback: Computationally expensive during design; risk of overfitting to the training textures.
+3. Learning-Based & Joint Optimization
+Modern approaches embed Gabor filters inside neural networks:
 
-Ba điều quan trọng nhất:
-1. Không train ngay: vì chưa có test độc lập và chưa khóa hết các điều kiện.
-2. Không coi vùng chưa vẽ là negative: đây là nguy cơ làm model học sai nghiêm trọng.
-3. Không dùng Q4/E3 để tuyên bố tổng quát hóa: chúng đã nằm trong các video train.
-Về kỹ thuật, tôi giữ nguyên khuyến nghị dùng RF-DETR Small, 4 lớp, Hydro chỉ khởi tạo, ba seed. Về dữ liệu, tôi bổ sung việc xác minh 13 box và negative tiles thành cổng kiểm tra bắt buộc. Về nghiệm thu, _14 là phần quan trọng nhất còn thiếu.
+Treat Gabor parameters (or even the filter coefficients themselves) as learnable.
+Place them as the first layer of a CNN and optimize end-to-end with backpropagation.
+Some methods keep the parametric Gabor form (interpretable); others allow free coefficients while initializing from Gabor.
+Jointly optimizes the filters with the downstream classifier/task loss.
 
-Tài liệu tiếp theo nên hoàn thiện: README ALN-199 bản cuối, có checklist GO/NO-GO và manifest dữ liệu sau QĐ196. Tôi có thể giúp rà soát các điều kiện này khi EXP-048 vòng 2 và nhãn _14 hoàn tất.
+This often outperforms hand-designed or purely evolutionary banks, especially when labeled data is available.
+4. Fast Implementation Techniques (Critical for Practical Use)
+Even optimized filters must run efficiently:
+
+Separable approximations: Approximate the 2-D Gabor as cascade of 1-D filters (major speed-up).
+Recursive (IIR) implementations: O(N) complexity independent of σ (Young et al. and follow-ups).
+Kernel decomposition + reuse: Decompose complex exponential so intermediate Gaussian results can be reused across orientations/frequencies.
+FFT-based: Efficient for large kernels or full filter banks.
+GPU implementations: Significant speed-ups for multi-orientation banks.
+Sparse or polynomial approximations of the sinusoidal/Gaussian parts for hardware-friendly computation.
+
+For high-resolution cable images or video, these techniques are often more important than squeezing the last bit of accuracy from parameters.
+5. Specialized Variants Relevant to Line/Ridge Detection
+
+Log-Gabor filters: Preferred by many for natural images and line detection. Advantages: zero DC component (for any bandwidth), better match to the statistics of natural images, and logarithmic frequency coverage. Often outperform standard Gabor on vehicle, face, and texture tasks.
+Single optimized filter vs. full bank: For oriented defects (scratches), a single (or few) well-tuned filter(s) matched to the expected orientation and scale can be more efficient and sometimes more discriminative than a large bank.
+Compound / adaptive bandwidth: Adjust orientation bandwidth according to local curvature or expected straightness of the structure.
+Real vs. Complex: Real Gabor (cosine) is often sufficient and cheaper for energy-based ridge detection; complex (with quadrature pair) gives phase information useful for precise localization.
+
+Practical Recommendations for Oriented Thin Scratch Detection
+For problems like thin, elongated scratches (width ~1–2 strand widths, oriented 10–30° relative to strands):
+
+Start with log-Gabor or elongated real Gabor (γ ≈ 0.3–0.7).
+Constrain orientation around the expected strand/scratch direction (or estimate local strand direction first).
+Use PSO or GA to optimize a small number of filters (or even one) on a representative set of scratch vs. background patches, maximizing contrast or Fisher score.
+Prefer separable or recursive implementations for speed.
+If labeled data exists, consider making the filters learnable inside a lightweight network.
+Combine with post-processing (non-maximum suppression along the ridge direction, hysteresis thresholding, or morphological linking) rather than relying on the filter bank alone.
+
+Summary of Trade-offs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ApproachStrengthsWeaknessesBest whenClassical bank designFast, simple, interpretableSub-optimal for specific dataBaseline / limited computeGA / PSOProblem-specific, good contrastDesign-time cost, risk of overfitMedium data, offline designBackprop / CNN jointHighest task performanceNeeds labels, less interpretableLabeled data availableLog-GaborBetter frequency behavior, 0 DCSlightly more complex designNatural images / linesFast implementationsReal-time capableApproximation errorProduction / large images
+Would you like a deeper dive into any specific technique (e.g., PSO formulation for a single ridge-detecting filter, log-Gabor design equations, or separable implementation details)?

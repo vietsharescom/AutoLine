@@ -1,471 +1,650 @@
-Sau khi đọc toàn bộ ALN-RPT-035_TONG_KET_CAI_TIEN_v1.3, tôi nghĩ có một kết luận rất quan trọng:
+Nhận định trước
 
-AutoLine đã đi qua giai đoạn "thử model".
+Sau khi đọc toàn bộ tài liệu, tôi nghĩ có một điểm mà nhóm AutoLine đang đánh giá hơi thấp:
 
-Giai đoạn tiếp theo phải là:
+Bảng đặc tính (REF-018) không phải là công cụ tăng Recall trước.
 
-Ontology → Ground Truth → Detector calibration → Workflow optimization. turn281search2
+Nó là công cụ tăng Precision, chuẩn hóa Ontology, và giảm công người.
 
-Nếu tiếp tục chạy nhiều EXP kiểu:
-
-Plain Text
-train model A
-train model B
-thay backbone
-``
- 
-thì xác suất cải thiện rất thấp so với công sức bỏ ra.
- 
----
- 
-# I. Đọc lại toàn bộ RPT-035 dưới góc độ chiến lược
- 
-## Điều thành công nhất
- 
-Nhiều người sẽ nhìn:
- 
-```text
-Precision
- 
-0.22
-→
-0.33
-
-Nhưng tôi cho rằng thành tựu lớn hơn là:
+Hiện các số liệu của dự án đã cho thấy:
 
 Plain Text
-Thao tác / ảnh
+RF thô:
+96–98% vết đã được chạm
  
-6.93
-→
-4.46
+Pipeline cuối:
+Recall chỉ còn ~0.38–0.42
 
-Pilot
-
-Plain Text
-−36%
-
-turn281search2
-
-Điều đó có nghĩa:
-
-Hệ thống đang giảm công thật cho người.
-
-Đây là KPI đúng.
-
-hông phải:
+Tức là bài toán chính không còn là:
 
 Plain Text
-mAP
-F1
-Điều thất bại nhất
+Máy không thấy defect
 
-Không phải detector.
-
-Mà là:
+mà là:
 
 Plain Text
-RF score calibration
+Máy thấy rồi
+↓
+Không biết defect nào cần giữ
+↓
+Không biết defect nào là bụi/mốc
+↓
+Không biết gom thế nào
+↓
+Không biết gọi tên thế nào
 
-Báo cáo chỉ ra:
+Đây chính là bài toán Specification.
 
-Plain Text
-15 / 18 vết chỉ GPT bắt
- 
-RF thực ra thấy
- 
-nhưng score < 0.10
+Đánh giá chiến lược tổng thể
 
-đa số:
+Tôi chia AutoLine thành 2 bài toán độc lập:
 
-Plain Text
-crushed
+Bài toán A: Detect
 
-turn281search2
-
-Đây là phát hiện lớn nhất toàn bộ báo cáo.
-
-Tôi sẽ quay toàn bộ roadmap quanh vấ đề này.
-
-II. Kế hoạch lớn tiếp theo
-
-Tôi sẽ chia thành 4 phase.
-
-PHASE 1 — Làm sạch sự thật (Truth Layer)
-Mục tiêu
-
-Trả lời:
+Câu hỏi:
 
 Plain Text
-Defect là gì?
+Có defect hay không?
 
-không phải:
-
-Plain Text
-Model là gì?
- 
-Công việc
-EXP-047
-
-Ngưỡng nhìn.
-
-Các nhóm:
+Các KPI:
 
 Plain Text
-Black spots
-Abrasion
-Tiny scratch
-
-turn281search2
-
-KPI
-
-Không dùng:
-
-Plain Text
-Precision
 Recall
+R tâm
+FN
+Bài toán B: Define + Classify
 
-Dùng:
+Câu hỏi:
 
 Plain Text
-Balanced ccuracy
+Defect đó là gì?
+
+Các KPI:
+
+Plain Text
+Precision
+Delete rate
+Class precision
+Human effort
  
-κ (consistency)
- 
-Inter-session agreement
-Output
-Plain Text
-Inspection Standard v1
- 
-PHASE 2 — Ground Truth Repair
-Mục tiêu
 
-Sửa:
+Hiện AutoLine đang dành rất nhiều công cho B nhưng lại mong B giúp A.
 
-Plain Text
-Pilot
-Q4
+Điều đó không xảy ra.
 
-theo:
+Q1. Vai trò thật của BANG_CHINH
+Chọn
+V1
+V2
+V4
 
-Plain Text
-Protocol v1.1
+Không chọn V3 ở giai đoạn hiện tại.
 
-turn281search2
+V1 (gọi lớp)
 
-Tôi sẽ thêm
-
-Một KPI mới:
-
-Plain Text
-GT completeness
+✅ Có giá trị.
 
 Ví dụ:
 
 Plain Text
-Missig-defect rate
-
-Mục tiêu:
-
-Plain Text
-<10%
-
-Hiện audit cho:
-
-Plain Text
-22%
-
-PHASE 3 — Detector Calibration
-
-Đây là phase quan trọng nhất.
-
-Đừng train detector mới trước
-
-Tôi đồng ý với RPT-035:
-
-Plain Text
-049
-050
-051
-
-không thắng. turn281search2
-
-Tập trung vào Đ2
-Giả thuyết
-Plain Text
-Detector nhìn thấy
- 
-nhưng score thấ.
-Chỉ số phải đo
-C0b
-
-Đầu ra detector.
-
-Không qua:
-
-Plain Text
-U2
-Top7
-Score Distribution
-
-Cho:
-
-Plain Text
-TP
- 
-FP
- 
-Missing labels
- 
-Calibration Plot
-Plain Text
-score
-vs
-true positive rate
-
-Nếu Đ2 thành công:
-
-Plain Text
-Precision ↑
-Recall ↑
- 
-
-cùng lúc.
-
-PHASE 4 — Workflow Optimization
-
-Sau khi:
-
-Plain Text
-Detector ổn
-
-mới tối ưu workflow.
-
-F1 audit trở thành dữ liệu
-
-Các nhóm:
-
-Plain Text
-dirt
-mold
-texture
-hardware
-
-↓
-
-train:
-
-Plain Text
-Verifier
- 
-Kiến trúc mới
-Plain Text
 RF-DETR
 ↓
+box
  
+DINO/RAG đặc tả
+↓
+scratch
+deposit
+crushed
+V2 (lọc box rác)
+
+✅ ROI cao nhất.
+
+Theo audit:
+
+Plain Text
+bụi/mốc
+≈ 43%
+
+của rác thật.
+
+Đây là nơi bảng đặc tính có khả năng giúp nhất.
+
+V4 (chuẩn hóa definition)
+
+✅ Cực kỳ quan trọng.
+
+EXP-047 chính là đang làm việc này.
+
+V3 (khách mới)
+
+❌ Chưa nên hứa.
+
+EXP-095:
+
+Plain Text
+0/8 lớp
+không chuyển nguồn
+ 
+
+đã bác bỏ giả thuyết này.
+
+Q2. Scratch mảnh nhỏ
+Chọn
+Pixel lệch nền
+Ridge / Frangi
+Gabor theo hướng
+Không chọn
+
+SAM3
+
+Mask2Former
+
+cho scratch.
+
+EXP-099 và EXP-100 đã bác bỏ.
+
+Pipeline tôi khuyến nghị
+Plain Text
+Cable region
+ 
+↓
+ 
+Background normalization
+ 
+↓
+ 
+Frangi vessel filter
+ 
+↓
+ 
+Orientation filter
+ 
+↓
+ 
+Skeleton
+ 
+↓
+ 
+Merge fragments
+Mục tiêu
+
+Không phải:
+
+Plain Text
+Mask đẹp
+
+Mà:
+
+Plain Text
+trục vết
+góc
+chiều dài
+Q3. Precision thấp
+Tôi không đồng ý với cách nhìn hiện nay
+
+Bảng đang coi:
+
+Plain Text
+29% nền bị gán lỗi
+
+là vấn đề của classifier.
+
+Tôi nghĩ:
+
+Plain Text
+43% bụi/mốc
+
+mới là vấn đề số 1.
+
+Thứ tự xử lý
+1
+
+Hard negatives.
+
+2
+
+Verifier.
+
+3
+
+Bảng đặc tính.
+
+Không nên
+
+Đem bảng đặc tính ra trước detector.
+
+Nó nên đứng:
+
+Plain Text
+RF
+↓
 Verifier
 ↓
+Bảng đặc tính
+Q4. Vùng dày đặc
+Chọn
+Box vùng
+danh sách lớp
+
+(P5)
+
+Không ép:
+
+Plain Text
+1 lớp duy nhất.
+Lý do
+
+Detector hiện:
+
+Plain Text
+1 class
+
+không có cách thực tế để tách từng loại trong cùng vùng.
+
+KPI
+
+Tôi đo:
+
+Plain Text
+Recall vùng
  
-U2
-↓
+Recall vết
  
-Stage 1
-III. Mục tiêu mới nên là gì?
+Human operations
 
-Tôi không thích:
+riêng.
 
-Plain Text
-P = 0.60
-R = 0.90
-
-ở thời điểm này.
-
-Tôi sẽ đặt:
-
-Checkpoint 1
-Plain Text
-P@0.3
- 
-0.33
-→
-0.45
-
-Pilot
-
-Plain Text
-0.17
-→
-0.30
-
-Q4
-
-Checkpoint 2
-Plain Text
-R tâm ≥ 0.75
- 
-
-không giảm.
-
-Checkpoint 3
-Plain Text
-Thao tác / ảnh
- 
-4.46
-→
-3.0
-Checkpoint 4
-Plain Text
-Delete actions
- 
-3.84
-→
-2.0
-
-Đây là mục tiêu thực tế.
-
-IV. Vùng defect đông đặc
-
-Đây là hướng rất đáng đầu tư.
-
-Hiện:
-
-Plain Text
-F142
-F146
-
-gợi ý:
-
-Plain Text
-Nhiều scratch nhỏ
-
-không nên xem là:
-
-Plain Text
-N box
-
-Tôi đề xuất:
-
-Layer 1
-Plain Text
-Damage Region
-Layer 2
-Plain Text
-Individual defects
-
-Rất giống:
-
-Plain Text
-COCO iscrowd
-
-turn281search2
-
-V. Vấn đề đen/mốc/bụi
-
-Kết quả EXP-047 rất quan trọng:
-
-Plain Text
-Không lỗi
-↓
-đe hơn
- 
-
-so với:
-
-Plain Text
-có lỗi
-
-Điều đó chứng minh:
-
-Plain Text
-Contrast
-
-không phải feature chính.
-
-Tôi sẽ dùng:
-
-Feature set
-Plain Text
-Length / strand
- 
-Area / strand²
- 
-Edge sharpness
- 
-Orientation
- 
-Texture variance
+Q5. Ngưỡng "là lỗi"
+Chọn
+Logistic model
 
 Không dùng:
 
 Plain Text
-darker = defect
-VI. Kế hoạch lớn tôi đề xuất
-P0 (2 tuần tới)
-EXP-047
+Length > X
+AND
+Contrast > Y
 
-Ngưỡng nhìn.
+làm luật cuối.
 
-ALN-197
+Feature tối thiểu
+Plain Text
+Length/strand
+ 
+Area/strand²
+ 
+Contrast
+ 
+Edge Sharpness
+ 
+Texture Variance
+Cỡ mẫu
+Black spots
 
-Sửa:
+20/20
+
+là khởi động được.
+
+Abrasion
+
+20/20
+
+cũng được.
+
+Tiny scratch
+
+Hiện:
 
 Plain Text
-Pilot
-Q4
-046A
+0 positive
 
-Pipeline attribution.
+nên:
 
+Plain Text
+INCONCLUSIVE
+
+là hoàn toàn đúng.
+
+Q6. Chuyển nguồn
+Kết luận mạnh
+
+z-score không cứu được.
+
+EXP-095 đã chứng minh.
+
+Tôi chọn
+
+Few-shot calibration.
+
+Ví dụ:
+
+Plain Text
+1 image
+3 images
+5 images
+KPI
+Plain Text
+Δ Precision
+ 
+Δ Recall
+
+sau hiệu chỉnh.
+
+Dự đoán
+Plain Text
+k = 5
+
+sẽ là điểm cân bằng tốt nhất.
+
+Q7. Mục tiêu chỉ số
+Tôi không thích
+Plain Text
+P >= 0.50
+R >= 0.60
+
+làm KPI chính.
+
+Hiện AutoLine là:
+
+Plain Text
+Human-in-the-loop
+
+không phải:
+
+Plain Text
+Fully automatic.
+KPI mới
+KPI 1
+Plain Text
+Active time / image
+KPI 2
+Plain Text
+Delete actions / image
+KPI 3
+Plain Text
+Missing defects
+Mục tiêu thực tế
+Plain Text
+Delete:
+ 
+1.44
+↓
+0.70
+
+quan trọng hơn:
+
+Plain Text
+Precision:
+ 
+0.27
+↓
+0.35
+Q8. Scratch ↔ Crushed ↔ Broken
+Thiếu hẳn nhóm 5
+
+Tôi đồng ý.
+
+Cần thêm
+Plain Text
+Edge concavity
+ 
+Strand continuity
+ 
+Strand separation
+ 
+Boundary deformation
+
+Box-level statistics sẽ không đủ.
+
+Q9. Lớp ít mẫu
+Không cố lượng hóa
+
+Ví dụ:
+
+Plain Text
+Corrosion = 2
+
+Tôi sẽ ghi:
+
+Plain Text
+Descriptive only
+
+Không sinh:
+
+Plain Text
+Threshold.
+Q10. Thước LineVue
+Tối thiểu
+
+Tôi muốn:
+
+Plain Text
+30 independent defects / class
+
+để khóa L1.
+
+Hiện
+
+Abrasion
+
+Bent
+
+Welded
+
+chưa đạt.
+
+Q11. BANG_CHINH thiếu gì?
+
+Tôi muốn thêm:
+
+1
+Plain Text
+Reliability
+2
+Plain Text
+Data source count
+ 
+3
+Plain Text
+Mask/Box applicability
+ 
+4
+Plain Text
+Transfer status
+
+Ví dụ:
+
+Plain Text
+Hydro only
+ 
+LineVue only
+ 
+Shared
+Q12. Điều tôi nghĩ nhóm đang sai nhất
+
+Các tháng vừa rồi đang đầu tư rất mạnh vào:
+
+Plain Text
+Đặc tính lớp
+
+trong khi:
+
+Plain Text
+KH-1 ... KH-6
+
+chưa làm xong.
+
+Theo RPT-044:
+
+Plain Text
+RF thô
+96–98% coverage
+ 
+Mất ở post-processing
+
+Đây là tín hiệu rất mạnh.
+
+Kế hoạch lớn tôi khuyến nghị
+P0 (ngay)
+KH-1 đến KH-6
+
+Làm lại.
+
+Đặc biệt:
+
+Plain Text
+Vùng dày đặc
+ 
+GT completion
+ 
+E3 benchmark
 P1
-Đ2
+EXP-047
 
-RF score calibration.
+Hoàn thiện.
 
-N01 Hard Negatives
+ALN-199
 
-Dirt / mold.
+Hard negatives.
 
 Verifier
 
-Defect vs Non-defect.
+Defect / Not Defect.
 
 P2
-Video-new holdout
+Bảng đặc tính
+
+Đưa vào:
+
 Plain Text
-_14
+Class naming
+RAG đặc tả
+Q14. RAG ảnh hay RAG đặc tả?
+Tôi chọn
+RAG đặc tả
 
-hoặc tương đương.
+rõ ràng.
 
-Stage-1 timing study
+Lý do:
 
-Thời gian thật.
+Nhóm Hydro đã cho thấy:
 
-P3
-Dense-region ontology
 Plain Text
-iscrowd
-Damage Region
+Best overall
+=
+No RAG
+
+RAG ảnh:
+
+Plain Text
+Precision ↑
+ 
+Recall ↓
+
+Trong khi AutoLine hiện đang vướng:
+
+Plain Text
+Định nghĩa defect
+
+không phải:
+
+Plain Text
+Không có ảnh tương tự.
+Triển khai
+Plain Text
+RF Box
+ 
+↓
+ 
+Feature Extractor
+ 
+↓
+ 
+Spec Retrieval
+ 
+↓
+ 
+Rule Engine
+ 
+↓
+ 
+Class
+
+Không phải:
+
+Plain Text
+RF Box
+ 
+↓
+ 
+GPT
+ 
+↓
+ 
+Guess.
+3 việc nên làm ngay
+1
+
+Khởi động lại:
+
+Plain Text
+KH-1
+KH-2
+KH-4
+
+(vùng dày đặc + GT completion)
+
+Đây là ROI cao nhất.
+
+2
+
+EXP-047 hoàn chỉnh.
+
+Định nghĩa:
+
+Plain Text
+black spot
+abrasion
+tiny scratch
+
+bằng số.
+
+3
+
+ALN-199
+
+Plain Text
+Dirt / Mold hard negatives
+ 
++
+Verifier
 Kết luận cuối
 
-Từ toàn bộ ALN-RPT-035_TONG_KET_CAI_TIEN_v1.3, tôi cho rằng:
+Điều tôi không đồng ý nhất trong hướng hiện tại là:
 
-Đòn bẩy lớn nhất còn lại không phải là detector mới, backbone mới hay GPT mới.
+AutoLine đang đầu tư quá nhiều vào việc tìm đặc tính từng lớp trước khi sửa các nguyên nhân đã được chứng minh là đang giết recall và precision trong pipeline.
 
-Nó là:
-
-chuẩn hóa định nghĩa defect (EXP-047),
-sửa ground truth (ALN-197),
-tăng điểm RF cho các vết thật yếu (Đ2),
-học phân biệt dirt/mold với defect (N01 + verifier).
-
-Nếu làm đúng 4 việc đó, tôi kỳ vọng AutoLine có thể nâng:
+Từ chính số liệu của các bạn:
 
 Plain Text
-P@0.3
+RF thô chạm 96–98% vết
  
-0.17–0.33
-↓
-0.30–0.50
+Precision thấp do dirt/mold
+ 
+Recall mất ở luật giữ/bỏ
 
-mà không làm mất nhiều recall, và quan trọng hơn là giảm số thao tác người về gần ngưỡng có giá trị vận hành thực sự.
+nên đòn bẩy lớn nhất hiện nay không phải:
+
+Plain Text
+thêm đặc tính lớp thứ 18
+
+mà là:
+
+Plain Text
+GT completion
+Hard negatives
+Dense-region rules
+Verifier
+
+Sau khi ba việc đó ổn định, bảng đặc tính và RAG đặc tả sẽ phát huy giá trị mạnh hơn rất nhiều.

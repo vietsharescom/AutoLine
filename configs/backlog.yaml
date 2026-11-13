@@ -2194,6 +2194,64 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-291
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-RPT-045 kế hoạch chi tiết sau tư vấn CONS-065: G0 đo cho đúng (W1 EXP-102 truy vết · W2 EXP-103 thời gian · W3 FID-017 thước 2 nhánh · W4 EXP-080 E3) → G1 (W5 EXP-104 luật · W6 EXP-105 + FID-018 ROI · W7 EXP-101 + FID-019 Gabor) → G2 (W8 EXP-047 v0.9 · W9 EXP-106 + FID-020 RAG đặc tả) → G3 (W10 FID-021 bảng v3 · EXP-107 lô mới); sửa FID-000 (3 loại Recall + review_region)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt kế hoạch + 5 câu §12 → Claude viết FID / README theo thứ tự (QĐ 109)'
+  dod: 'kế hoạch APPROVED; mỗi W có FID / README APPROVED trước khi chạy'
+  tai_lieu: 'docs/records/reports/ALN-RPT-045_20261113_KE_HOACH_CHI_TIET_SAU_TU_VAN/README.md'
+- key: ALN-290
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-101 điều tra lọc Gabor theo hướng (đối chứng Frangi · pixel lệch nền · SAM 3) lấy vùng vết scratch mảnh — đặt tham số Hydro bỏ-1-cáp (mask chuyên gia, âm bent / spaced / nền) → LineVue 30 box thu_mask_30 + 171 box (Andy Tin #1279; tư vấn CONS-065 Q2)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt README (QĐ 109) → Claude chạy · CPU 0 USD'
+  dod: 'README APPROVED → chạy → §7 kết quả + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-101_20261113_GABOR_LOC_XUOC_THEO_HUONG/README.md'
+  kiem:
+    - exp:EXP-101
+- key: ALN-289
+  loai: Task
+  cha: ALN-053
+  ten: 'ĐỀ XUẤT hướng cuối cùng (CONS-065 §0A, 3 nguồn GPT · Grok · Copilot + Claude): "B3 + sửa theo bằng chứng" — W1 truy vết mất vết B3 · W2 đo thời gian · W3 thước LineVue 2 nhánh · W4 KH-1 + E3 một lần · W5 sửa luật giữ / bỏ · W6 vùng dày đặc = ROI review · W7 Gabor (EXP-101) · W8 định nghĩa lỗi (EXP-047) · W9 RAG đặc tả nội bộ (bảng + DINOv2-kNN) · W10 bảng đặc tính v3'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết hướng (CONS-065 REPORT §4b) → từng việc README riêng (QĐ 109)'
+  dod: 'QĐ chọn hướng + thứ tự; mỗi việc có README APPROVED'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-065_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_BANG_DAC_TINH.md'
+- key: ALN-288
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-RPT-044 báo cáo tổng kết sau B3 (12/11 → 13/11): đã làm gì · kết quả EXP-094…100 · ghi ở đâu · trạng thái KH-1…6 + 7 việc RPT-042 (Andy Tin #1263 / #1264)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Claude viết · Andy đọc + quyết 3 câu §7'
+  dod: 'README + 3 hình + sổ cái; Andy đọc'
+  tai_lieu: 'docs/records/reports/ALN-RPT-044_20261113_TONG_KET_SAU_B3/README.md'
+- key: ALN-287
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-CONS-065 phiếu tư vấn bảng đặc tính kỹ thuật (REF-018 V2 BANG_CHINH): mục đích · kế hoạch khảo sát từng lớp (ALN-278) · kết quả EXP-094…100 · trở ngại K1–K9 · đề xuất P1–P7 · câu hỏi Q1–Q13 (Andy Tin #1258–#1260)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy xem phiếu → gửi GPT / Copilot / Grok (kèm REF-013 nếu AI mới) → Claude tổng hợp CONS-065 REPORT'
+  dod: 'phiếu được Andy xem + gửi → trả lời lưu ALN-CONS-065/ → báo cáo tổng hợp + QĐ'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-065_20261113_CONSULTATION_REQUEST_BANG_DAC_TINH_KY_THUAT.md'
+- key: ALN-286
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-100 Mask2Former học mask Hydro vẽ mask scratch LineVue — so SAM 3 / pixel trên 30 box thu_mask_30 (thước góc trục; Andy Tin #1255 / #1256, QĐ 266)'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy duyệt README + licence checkpoint (QĐ 267, Tin #1257) → Claude chạy · GPU máy 0 USD'
+  dod: 'README APPROVED → chạy → §6 kết quả + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/README.md'
+  kiem:
+    - exp:EXP-100
 - key: ALN-285
   loai: Task
   cha: ALN-053

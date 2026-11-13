@@ -1,0 +1,84 @@
+{
+ "n_box": 30,
+ "SAM 3": {
+  "n_thuon": 28,
+  "n_co_mask": 30,
+  "pct_gt10": 50.0,
+  "goc_tv": 9.8
+ },
+ "Pixel": {
+  "n_thuon": 26,
+  "n_co_mask": 27,
+  "pct_gt10": 69.2,
+  "goc_tv": 13.7
+ },
+ "M2F crop s0": {
+  "n_thuon": 21,
+  "n_co_mask": 21,
+  "pct_gt10": 42.9,
+  "goc_tv": 9.6,
+  "lop": {
+   "spaced strand": 5,
+   "không mask": 9,
+   "broken strand": 13,
+   "deposit": 2,
+   "crushed": 1
+  }
+ },
+ "M2F crop s1": {
+  "n_thuon": 24,
+  "n_co_mask": 25,
+  "pct_gt10": 33.3,
+  "goc_tv": 8.0,
+  "lop": {
+   "broken strand": 15,
+   "không mask": 5,
+   "spaced strand": 7,
+   "deposit": 1,
+   "crushed": 2
+  }
+ },
+ "M2F crop s2": {
+  "n_thuon": 22,
+  "n_co_mask": 23,
+  "pct_gt10": 68.2,
+  "goc_tv": 11.3,
+  "lop": {
+   "spaced strand": 13,
+   "không mask": 7,
+   "broken strand": 8,
+   "crushed": 2
+  }
+ },
+ "M2F khung s0": {
+  "n_thuon": 0,
+  "n_co_mask": 0,
+  "pct_gt10": null,
+  "goc_tv": null,
+  "lop": {
+   "không mask": 30
+  }
+ },
+ "M2F khung s1": {
+  "n_thuon": 8,
+  "n_co_mask": 8,
+  "pct_gt10": 62.5,
+  "goc_tv": 11.0,
+  "lop": {
+   "không mask": 22,
+   "broken strand": 8
+  }
+ },
+ "M2F khung s2": {
+  "n_thuon": 2,
+  "n_co_mask": 2,
+  "pct_gt10": 100.0,
+  "goc_tv": 13.9,
+  "lop": {
+   "không mask": 28,
+   "broken strand": 2
+  }
+ },
+ "ket_luan": "KHÔNG ĐẠT",
+ "pct_gt10_tb_crop": 48.1
+}

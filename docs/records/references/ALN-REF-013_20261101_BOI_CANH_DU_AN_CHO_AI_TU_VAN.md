@@ -1,5 +1,5 @@
 # ALN-REF-013 — Bối cảnh dự án AutoLine cho người / AI tư vấn
-ID: ALN-REF-013 | Version: v2.1 | Status: DONE | Date: 2026-11-09
+ID: ALN-REF-013 | Version: v2.3 | Status: DONE | Date: 2026-11-13
 Nguồn: Claude soạn từ hồ sơ AutoLine (PROJECT_STATUS, bộ FINAL ALN-RPT-012, `configs/pipeline_map.yaml`, README EXP / RPT) — phiên 31 | Độ tin cậy: V0 cho số AutoLine · V2 cho số dự án trước (LVL) | Thẻ: tư vấn, bối cảnh
 Dự án: AutoLine (project_id: autoline)
 
@@ -75,6 +75,7 @@ Slide **không** cho ngưỡng "good enough", số ảnh, N retrain → dự án
 8. Người duyệt (giữ · kéo sửa · xoá · thêm); lớp do người gán.
 - Mask SAM 3 cho vết: **không đạt** (EXP-030) → chỉ box. Gán lớp tự động: **chưa kết luận** (EXP-029; lớp RF-DETR không tách được crushed — EXP-061).
 - Cổng "Good enough?" (J05): **YES có giới hạn** → Stage 1.
+- **Bản nháp tốt nhất từ 12/11: "Hạng 1" (B3)** = RF-DETR cùng `p23` + luật sau model: ngưỡng điểm + tối đa 7 box / ảnh · chỉ box trên dải cáp · nối mảnh vết dài khe ≤ 0,5 sợi · bỏ trùng bằng **IoU** (thay IoMin) · **tắt GPT**. Chưa thay B0 trong cấu hình (chờ quyết định); chưa chấm trên gold E3.
 
 ## 8. Kết quả chính đã đo (V0)
 ### 8.1 Đến 07/11
@@ -105,10 +106,28 @@ Slide **không** cho ngưỡng "good enough", số ảnh, N retrain → dự án
 | 061 | Thay box GPT độc quyền bằng box RF yếu cùng chỗ | pilot 4,46 → 4,13, cứu 9 / 15 vết nhưng thêm gộp nhầm; Q4 không đổi; lớp RF không tách crushed |
 **Tóm tắt:** thí nghiệm chẩn đoán đều đạt; thí nghiệm cải tiến đều không đạt / chưa đủ. Phân tích 09/11 (QĐ 209) nêu 4 nguyên nhân: (1) pipeline B0 chặn box đúng; (2) nhãn chưa ổn (GT thiếu, crushed đổi định nghĩa); (3) luật kết luận (KTC < 0 mọi seed · R giảm ≤ 0,02 ≈ 1 vết / 55) gần như không đạt được với cỡ mẫu hiện có; (4) train lại bị chấm qua pipeline B0 đã chỉnh theo `p23`.
 
-## 9. Quyết định lớn còn hiệu lực
-Chủ trương linh động — lưu đồ James là kế hoạch, không phải luật cấm; luật do AI đặt không phải "cấm" (QĐ 107) · mục tiêu tự động hoá cao nhất, thước = công người (QĐ 119) · cold start = GPT zero-shot + người chốt; model Hydro chỉ là điểm khởi tạo (QĐ 93) · nhãn LineVue v1.5 cũ khoá (QĐ 92) · gold không train; được gộp Hydro + LineVue để train, ghi nguồn (QĐ 89) · chia LineVue theo video (QĐ 153) · Stage 1 chỉ box (QĐ 148) · LineVue IoU 0,3 chính (QĐ 161) · ngưỡng hình học theo **bề rộng sợi** (QĐ 163) · gộp vết dài 0,5 sợi (QĐ 164 / 166) · protocol vẽ REF-016 v1.4 + Class Card REF-017 v0.2 (QĐ 175 / 180) · máy hỗ trợ hết, người xác minh; không giao CVAT nếu máy làm được (QĐ 188 / 191 / 192) · chỉ máy chủ dự án, 0 USD, không gọi GPT (QĐ 201) · `_09` chỉ chấm theo điểm (QĐ 205) · **RESET: tạm dừng mở rule hậu xử lý mới; đo lại nền trước (QĐ 209)**.
+### 8.3 Từ 10/11 đến 13/11 — B3 và khảo sát đặc tính lỗi
+| Mảng | Kết quả (V0) |
+|---|---|
+| RF thô trước luật (EXP-062 · RPT-040 §2) | RF thấy vết nhưng xếp hạng kém; box thô đã chạm 96–98 % vết; vết mất ở bước luật giữ / bỏ box |
+| Train lại RF-DETR lần 4 (EXP-063) | không thắng `p23` |
+| Vết dài vỡ mảnh (EXP-064) | Q4: 62 % lỗi "đúng chỗ sai hình" là mảnh vỡ |
+| **B3 / Hạng 1 trên Q4** (3 seed, IoU 0,3) | **P 0,27 · R 0,38 · F1 0,32** (4/11: 0,16 · 0,45 · 0,23) · @0,5: 0,14 · 0,20 · 0,17 · box 2,6 / ảnh (vết 1,8) · **thao tác 2,59 / ảnh** (chỉnh 0,41 · xoá 1,44 · vẽ 0,73) · vẽ tay toàn bộ 1,83 · pilot P 0,44 |
+| Box rác (đo trên **B0**, EXP-045 / 078 — chưa đo lại trên B3) | lớn nhất: chấm / mảng chưa có định nghĩa (đen, bụi, mốc) ≈ 1 xoá / ảnh · vùng scratch dày đặc = 31 % thao tác Q4 · mép cáp / khe sợi 0,2–0,7 xoá / ảnh · đáp án thiếu vết: ≈ 22 % box bị xoá (19 / 85, mẫu chọn vì bị xoá) là vết thật chưa vẽ |
+| Khảo sát đủ scratch Hydro (515 box · 142 mask) | trên mask: nhám · cạnh AUC 0,89 · góc trục vết 10–32° (100 % > 10°); trên box AUC ≤ 0,73 |
+| Đặc trưng 8 lớp × 2 nguồn (EXP-095) | trong nguồn AUC 0,85–1,00; chéo nguồn 0 / 8 lớp giữ ngưỡng (riêng nguồn) |
+| Luật / chữ ký scratch (EXP-096 / 097 / 098) | Hydro 7 lớp: P 0,58–0,71; chữ ký 7 lớp P 0,61 (trong vết 0,84), nền gán lỗi 29 %, sang cáp khác P 0,25; LineVue luật trên box P 0,84 · R + báo 0,38 |
+| Mask vết (EXP-099 / 100) | SAM 3 từ box (Hydro): welded / broken / deposit / crushed IoU 0,47–0,59 · scratch 0,22; LineVue scratch 30 box: góc mask > 10° SAM 50 % · Mask2Former 48 % · pixel lệch nền 69 % (Hydro chuyên gia 93 %) |
 
-## 10. Đang làm (2026-11-09)
+## 9. Quyết định lớn còn hiệu lực
+Chủ trương linh động — lưu đồ James là kế hoạch, không phải luật cấm; luật do AI đặt không phải "cấm" (QĐ 107) · mục tiêu tự động hoá cao nhất, thước = công người (QĐ 119) · cold start = GPT zero-shot + người chốt; model Hydro chỉ là điểm khởi tạo (QĐ 93) · nhãn LineVue v1.5 cũ khoá (QĐ 92) · gold không train; được gộp Hydro + LineVue để train, ghi nguồn (QĐ 89) · chia LineVue theo video (QĐ 153) · Stage 1 chỉ box (QĐ 148) · LineVue IoU 0,3 chính (QĐ 161) · ngưỡng hình học theo **bề rộng sợi** (QĐ 163) · gộp vết dài 0,5 sợi (QĐ 164 / 166) · protocol vẽ REF-016 v1.4 + Class Card REF-017 v0.2 (QĐ 175 / 180) · máy hỗ trợ hết, người xác minh; không giao CVAT nếu máy làm được (QĐ 188 / 191 / 192) · chỉ máy chủ dự án, 0 USD, không gọi GPT (QĐ 201) · `_09` chỉ chấm theo điểm (QĐ 205) · **RESET: tạm dừng mở rule hậu xử lý mới; đo lại nền trước (QĐ 209)** · RF "thấy" đủ vết → chọn vùng thay chọn điểm (QĐ 252 / 253) · **khảo sát lại toàn bộ đặc tính mọi lớp, dạng tương đối so nền, để khách mới ít ảnh vẫn nhận dạng được (QĐ 259)** · bảng đặc tính chính = REF-018 V2 sheet `BANG_CHINH`, code đọc bảng (QĐ 262) · tiêu chí mức L1 (máy gợi ý, người xác nhận): gợi lớp P ≥ 0,60 · R ≥ 0,60; mask nháp IoU ≥ 0,45 · precision ≥ 0,65 (QĐ 265 / 266).
+
+## 10. Đang làm (2026-11-13)
+- Khảo sát đặc tính từng lớp theo quy trình gom đủ → review → đo đủ → thống kê → tầng → bảng (scratch Hydro xong; lớp khác đang gom; LineVue chờ nhãn từ trang review 10.249 box RF).
+- Kế hoạch pipeline sau B3 (đổi nháp sang B3 · vùng dày đặc · đo khe mảnh vỡ · trạng thái "xám" · tô nền · chấm E3 một lần): chưa triển khai, chờ quyết định.
+- Phiếu tư vấn đang mở: ALN-CONS-065 (bảng đặc tính kỹ thuật).
+
+## 10a. Đang làm (2026-11-09) — lịch sử
 - **ALN-EXP-062 v0.2 DRAFT (QĐ 209; đã qua GPT cross-check lần 1, chờ lần 2 + duyệt):** đóng băng rule · đường cong RF trước rule AutoLine (C0a không NMS / C0b đã lưu) cạnh B0 / S3 · sổ thay đổi đại diện từng bước (mất hẳn · lệch hình · đại diện IoU · bị gộp) · danh sách audit do máy lập · độ bất định ghép cặp cụm video + MDE dự kiến · kiểm kê video độc lập → đề xuất luật kết luận A / B / C / D cho các thí nghiệm sau.
 - Chờ chủ dự án: có dùng S3 làm cấu hình tạm không · có train lại trên nhãn crushed mới (QĐ 138) không.
 - Treo: EXP-052 (hoãn) · EXP-057 / 058 (điều tra) · EXP-047 v0.8 DRAFT.
@@ -127,6 +146,8 @@ Chủ trương linh động — lưu đồ James là kế hoạch, không phải
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v2.3 | 2026-11-13 | Andy Tin #1288: đính chính §8.3 — 22 % là box bị xoá (19 / 85) là vết thật, không phải "đáp án thiếu 22 % vết"; dòng box rác ghi đo trên B0 |
+| v2.2 | 2026-11-13 | Andy phiên 43 (Tin #1272 "lấy lại phiếu tư vấn phiên mới lần đầu gửi"): §7 thêm B3 / Hạng 1 · §8.3 kết quả 10–13/11 (EXP-062…100, B3) · §9 QĐ 252–266 · §10 đang làm 13/11 (bản 09/11 giữ ở §10a) |
 | v2.1 | 2026-11-09 | Andy phiên 31 ("tôi cần file tổng quan dự án và cập nhật đến hiện nay … gpt phiên mới cần hiểu context"): thêm QĐ 165–209 — máy hỗ trợ / người xác minh · chỉ máy, 0 USD, không gọi GPT (QĐ 201) · REF-016 v1.4 + REF-017 v0.2 · pipeline B0 đủ bước (gate theo ảnh, top-7) · §8.2 chuỗi EXP-045 → 061 + 4 nguyên nhân · RESET (QĐ 209, EXP-062 DRAFT) · cảnh báo cùng 15 video, Q4 đã xem nhiều lần, GT thiếu |
 | v2.0 | 2026-11-07 | Andy phiên 27: viết lại theo hiện trạng 07/11 — mục đích giảm công người (QĐ 119) · nhãn LineVue hiện có · 3 loại cáp + bề rộng sợi · pipeline v0 · kết quả đo AutoLine · thước IoU 0,3 (QĐ 161) · QĐ hiệu lực tới 164 |
 | v1.1 | 2026-11-01 | QĐ 57 (§5, §6, §7, §9, §10) |

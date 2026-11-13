@@ -1,0 +1,14 @@
+{
+    "exp": "ALN-EXP-100",
+    "python": "3.11",
+    "started_utc": "2026-11-13T12:36:50+00:00",
+    "ended_utc": "2026-11-13T12:37:38+00:00",
+    "exit_code": 0,
+    "command": [
+        "python experiments/ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/m2f_thu30.py",
+        "python experiments/ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/tong_hop.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 43 — Mask2Former D:/Auto_Label/experiments/exp073/m2f7_s0..s2 (chỉ đọc, QĐ 267), GPU RTX 2060, 43 s; giờ bắt đầu UTC ước lượng (kết thúc = giờ ghi runs/ALN-EXP-100/m2f_thu30.json)",
+    "git_dirty": true,
+    "git_commit": "47599ba"
+}

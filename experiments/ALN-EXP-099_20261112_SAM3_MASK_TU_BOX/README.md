@@ -26,6 +26,12 @@ Lấy lại **góc trục vết** (chỉ tiêu tầng 1 mạnh nhất của scra
 | **KHÔNG ĐẠT** — giữ luật box EXP-098, xét cách C (lọc đường xước theo hướng) | dưới mức trên |
 Lớp khác (crushed / broken …) ghi kèm IoU, không dùng để kết luận.
 
+**§4b. Tiêu chí SỬA SAU KẾT QUẢ (QĐ 266, Andy Tin #1256, 13/11)** — §4 giữ nguyên cho mục tiêu góc trục scratch. Lý do: LineVue hiện chưa có mask nào (đường cơ sở = người tự vẽ mask), QĐ 119 cần máy điền sẵn mask → mask nháp SAM dùng được ở mức L1 dù chưa đạt cổng góc trục (tranh luận T23, ALN-RPT-038 §9b).
+| Mức | Điều kiện (theo từng lớp, mask chuyên gia Hydro) |
+|---|---|
+| **ĐẠT mức L1** — SAM 3 vẽ mask nháp từ box, người sửa | IoU trung vị ≥ 0,45 VÀ precision pixel ≥ 0,65 |
+| Không đạt — người vẽ mask | dưới mức trên |
+
 ## 5. Kết quả (V0 — chạy máy, số đọc từ ket_qua*.json trong thư mục)
 Chạy 13/11 (`sam_hydro.py`, 855 mask Hydro, 1.046 s GPU RTX 2060, 0 USD). Số: [ket_qua_hydro.json](ket_qua_hydro.json) · từng mask `runs/ALN-EXP-099/sam_hydro.json` · log `runs/ALN-EXP-099/log_sam.txt`. Lần chạy đầu 12/11 chết (mã 5) do chạy cùng lúc 3 việc nặng, hết RAM — chạy lại một mình.
 
@@ -44,6 +50,8 @@ Chạy 13/11 (`sam_hydro.py`, 855 mask Hydro, 1.046 s GPU RTX 2060, 0 USD). Số
 
 **Kết luận (tiêu chí §4, scratch):** **MỘT PHẦN** — chỉ đạt vế "|Δ góc| ≤ 8°" (5,0°); IoU 0,22 < 0,30 và giữ góc > 10° chỉ 38 % (cổng ĐẠT 85 %).
 
+**Kết luận (tiêu chí §4b, QĐ 266, mask nháp L1 theo lớp):** **ĐẠT L1: welded (0,59 · 0,98) · broken (0,53 · 0,86) · deposit (0,51 · 0,95) · crushed (0,47 · 0,68)** · không đạt: scratch (0,22 · 0,31) · spaced (0,17 · 0,40) · bent (0,31 · 0,77). Số đo trên Hydro; LineVue chưa có mask đáp án. Mask scratch LineVue: thử Mask2Former Hydro ở [EXP-100](../ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/README.md) (DRAFT).
+
 ## 6. Đánh giá
 - **SAM 3 vẽ tốt vết DẠNG MẢNG** (welded / broken / deposit / crushed IoU 0,47–0,59, precision 0,68–0,98) nhưng **kém với vết MẢNH, DÀI** (scratch 0,22 · spaced 0,17): SAM ăn sang sợi lân cận (precision scratch 0,31) → trục mask bị kéo theo hướng sợi → **62 % vết scratch mất góc > 10°**. Đúng chỗ cần góc trục nhất thì SAM hỏng.
 - Hệ quả: **không dùng mask SAM làm cổng góc trục scratch LineVue** (sẽ mất ~60 % scratch). Theo §4 MỘT PHẦN: góc SAM chỉ được làm **cờ báo người**, không tự nhận.
@@ -55,3 +63,4 @@ Chạy 13/11 (`sam_hydro.py`, 855 mask Hydro, 1.046 s GPU RTX 2060, 0 USD). Số
 |---|---|---|
 | v0.1 | 2026-11-12 | DRAFT theo Andy Tin #1232–#1235 · APPROVED Andy Tin #1236 (QĐ 264) |
 | v1.0 | 2026-11-13 | DONE — MỘT PHẦN: scratch IoU 0,22 · Δ góc 5,0° · giữ góc > 10° 38 %; vết mảng IoU 0,47–0,59 |
+| v1.1 | 2026-11-13 | QĐ 266 (Andy Tin #1256): thêm §4b tiêu chí mask nháp L1 theo lớp (sửa sau kết quả, ghi rõ) → welded / broken / deposit / crushed ĐẠT L1; số không đổi |
