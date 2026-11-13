@@ -2194,6 +2194,85 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-298
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy quyết CONS-066 §6: D1 kiến trúc B + thứ tự D · D2 đo chung không ép ngưỡng chung · D3 LineVue ưu tiên, Hydro profile riêng + khởi tạo RF · D4 taxonomy lớp / thuộc tính / trạng thái · D5 scratch trước · D6 chỉ đưa đặc tính FINAL vào RF sau kiểm chứng · D7 thước = công người / ảnh · D8 chấm đen / bóng / loá / đổi màu · D9 thử nhất quán Andy 2 lần · REF-018 V3 (ngừng thêm ngưỡng V2)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết → Claude ghi QĐ → README EXP-FEATURE-01 (khoá Feature Dictionary + taxonomy scratch)'
+  dod: 'QĐ cho D1–D9 + REF-018 V3; README EXP-FEATURE-01 DRAFT'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-066_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_DAC_TINH_KY_THUAT.md'
+- key: ALN-297
+  loai: Task
+  cha: ALN-053
+  ten: 'CONS-066 phiếu tư vấn v0.2: xây đặc tính kỹ thuật lỗi cáp để tra cứu khi detect — tách riêng (A) hay đặc tính riêng + chung, detector chung (B) cho Hydro / LineVue / từng loại cáp; Q1–Q10 (CA-048, Andy Tin #1338)'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'Phiếu v0.5 gửi 3 AI; trả lời Copilot · GPT · Grok lưu consultations/ALN-CONS-066/; báo cáo tổng hợp CONS-066 REPORT v0.6 (B + D 3 / 3; từng dòng GPT 74 · Grok 35; kiểm REF-018 V2)'
+  nguoi: 'Andy xem phiếu → gửi GPT · Grok · Copilot → Claude tổng hợp báo cáo'
+  dod: 'phiếu được Andy gửi; trả lời lưu nguyên văn; báo cáo tổng hợp CONS-066'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-066_20261113_CONSULTATION_REQUEST_QUY_CHUAN_GT_DAC_TINH_KY_THUAT.md'
+- key: ALN-296
+  loai: Task
+  cha: ALN-053
+  ten: 'README EXP-109 sửa luật gộp vết dài (QĐ 164): 8 biến thể (tắt · giới hạn dài 10 / 20 sợi · tối đa 2 / 3 box con · chỉ box mảnh cùng đường · một lượt) × xếp hạng {RF, A} × k {7, 10}; bỏ-1-video lồng nhau pilot, Q4 chẩn đoán; nghiệm thu 4 điều kiện'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 274 → EXP-109 v1.0 DONE KHÔNG ĐẠT (ngoài mẫu R 0,408 / 3,70 so 0,421 / 3,39; mọi biến thể trên đường đổi R ↔ công) · SC-20261113-21'
+  nguoi: 'Andy duyệt README (QĐ 109) → Claude chạy'
+  dod: 'README APPROVED → chạy → §5 / §7 + sổ cái; ĐẠT → đề xuất QĐ sửa QĐ 164'
+  tai_lieu: 'experiments/ALN-EXP-109_20261113_SUA_LUAT_GOP_VET_DAI/README.md'
+  kiem:
+    - exp:EXP-109
+- key: ALN-295
+  loai: Task
+  cha: ALN-053
+  ten: 'W9 kéo sớm (QĐ 272): README EXP-106 v0.1 chuỗi RF → đặc trưng → BANG_CHINH (đặc trưng) → DINOv2-kNN (kho bỏ-1-video pilot) → xếp hạng; so EXP-108; chạy lại khi có nhãn W3'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 273 → EXP-106 v1.0 DONE KHÔNG ĐẠT: precision@7 tăng (pilot 0,37 → 0,42 · Q4 0,23 → 0,31) nhưng gộp dài làm hỏng (R pilot 0,28); B / C không thêm · SC-20261113-20'
+  nguoi: 'Claude viết README sau EXP-108 → Andy duyệt → Claude chạy'
+  dod: 'README APPROVED → chạy → kết quả + sổ cái'
+  tai_lieu: 'experiments/ALN-EXP-106_20261113_RF_DAC_TRUNG_BANG_DINO_XEP_HANG/README.md · docs/records/source/20261113_andy_aln_qd272_keo_som_exp106.md'
+  kiem:
+    - exp:EXP-106
+- key: ALN-294
+  loai: Task
+  cha: ALN-053
+  ten: 'W5b: README EXP-108 lớp xếp hạng lại box RF (pixel P1 · logistic · gradient boosting, 7 đặc trưng) thay thứ tự điểm RF trước top-7 Hạng 1; bỏ-1-video lồng nhau pilot, Q4 chẩn đoán; CPU 0 USD'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 271 → EXP-108 v1.0 DONE KHÔNG ĐẠT (15 / 15 lượt chọn lại Hạng 1; AUC 0,70 > RF 0,63 nhưng top-7 không tốt hơn) · sổ cái SC-20261113-19'
+  nguoi: 'Andy duyệt README (QĐ 109) → Claude chạy'
+  dod: 'README APPROVED → chạy → §5 / §7 + sổ cái; ĐẠT → đề xuất QĐ thêm lớp xếp hạng vào stage1_lo'
+  tai_lieu: 'experiments/ALN-EXP-108_20261113_LOP_XEP_HANG_BOX_RF/README.md'
+  kiem:
+    - exp:EXP-108
+- key: ALN-293
+  loai: Task
+  cha: ALN-053
+  ten: 'W5: README EXP-104 sửa top-7 + gate cả ảnh của Hạng 1 — lưới gate × ngưỡng điểm × top-k (100 tổ hợp), chọn bỏ-1-video trên pilot, Q4 chẩn đoán; CPU 0 USD (theo EXP-102)'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 270 → EXP-104 v1.0 DONE KHÔNG ĐẠT: pilot ngoài mẫu R 0,408 / thao tác 3,52 so Hạng 1 0,421 / 3,39; top-k không giới hạn R 0,05 do gộp dài nối chuỗi · sổ cái SC-20261113-18'
+  nguoi: 'Andy duyệt README (QĐ 109) → Claude chạy'
+  dod: 'README APPROVED → chạy → §5 / §7 + sổ cái cùng lượt; ĐẠT → đề xuất QĐ đổi stage1_nhap.yaml'
+  tai_lieu: 'experiments/ALN-EXP-104_20261113_SUA_TOP7_GATE_HANG1/README.md'
+  kiem:
+    - exp:EXP-104
+- key: ALN-292
+  loai: Task
+  cha: ALN-053
+  ten: 'W1 (QĐ 268): README EXP-102 truy vết vết mất B3 (Hạng 1) theo từng vết — pilot + Q4, dự đoán đã lưu, máy 0 USD (RPT-045 G0 · CONS-065 §0A.4 W1)'
+  uu_tien: 1
+  trang_thai: Done
+  xac_nhan: 'QĐ 269 (Andy "duyệt" Tin #1310) → EXP-102 v1.0 DONE: RF thô phủ 95–97 %; mất do top-7 57–64 % + gate cả ảnh 13–28 %; NMS / U2 / dải cáp 0; khớp EXP-092 · sổ cái SC-20261113-17'
+  nguoi: 'Claude viết README DRAFT → Andy duyệt chính README (QĐ 109) → Claude chạy'
+  dod: 'README APPROVED → chạy → kết quả + sổ cái cùng lượt'
+  tai_lieu: 'experiments/ALN-EXP-102_20261113_TRUY_VET_MAT_VET_B3/README.md · docs/records/source/20261113_andy_aln_qd268_duyet_huong_b3_kh1_w1.md · docs/records/reports/ALN-RPT-045_20261113_KE_HOACH_CHI_TIET_SAU_TU_VAN/README.md'
+  kiem:
+    - exp:EXP-102
 - key: ALN-291
   loai: Task
   cha: ALN-053
@@ -2427,7 +2506,11 @@ items:
   cha: ALN-053
   ten: 'ĐỀ XUẤT Claude: đổi nháp Stage 1 (lô 2 trở đi) từ B0 (GPT + RF, IoMin) sang Hạng 1 (B3 chỉ RF, bỏ trùng IoU, GPT tắt); cold start giữ GPT zero-shot'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  kiem:
+    - file:tests/test_stage1_hang1.py
+    - file:docs/records/source/20261113_andy_aln_qd268_duyet_huong_b3_kh1_w1.md
+  xac_nhan: 'QĐ 268 (Andy Tin #1304): stage1_nhap.yaml hang1_b3_qd268 (sha cũ B0 3527400d…) · stage1_lo.lay_nhap_iou / gop_u2_iou · tests/test_stage1_hang1.py (200 mẫu khớp EXP-092) · bộ FINAL RPT-012 v1.3 / CONS-040 v1.5 / lưu đồ ô 5.1 · SOFTWARE_ARCHITECTURE · sổ cái SC-20261113-16'
   nguoi: 'Andy QĐ "đổi" → Claude sửa configs/stage1_nhap.yaml + bộ FINAL cùng lượt'
   dod: 'QĐ → stage1_nhap.yaml (khong_gpt, NMS / U2 IoU) + test_bo_chot xanh + lưu đồ FINAL + CONS-040 ghi chú + sổ cái'
   tai_lieu: 'docs/records/reports/ALN-RPT-039_20261112_HANG1_B3_CHI_RF/README.md · docs/records/reports/ALN-RPT-041_20261112_SO_SANH_TOT_NHAT/README.md'

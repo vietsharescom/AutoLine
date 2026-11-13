@@ -183,10 +183,47 @@ def _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky):
     return out
 
 
+def _iou(a, b):
+    """IoU 2 box xywh (như EXP-046 g._iou — chuỗi Hạng 1 đã đo ở EXP-092)."""
+    ix = max(0.0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
+    u = a[2] * a[3] + b[2] * b[3] - ix * iy
+    return ix * iy / u if u > 0 else 0.0
+
+
+def lay_nhap_iou(v, gate=None, nguong=0.5, top_k=None):
+    """QĐ 268 (Hạng 1 / B3): như EXP-027 s0.lay_nhap nhưng NMS bằng IoU (box nhỏ ôm vết nằm trong box to ≠ trùng)."""
+    v = sorted(v, key=lambda b: -b["score"])
+    if gate is not None and (not v or v[0]["score"] < gate):
+        return []
+    keep = []
+    for b in v:
+        if all(_iou(b["box"], k["box"]) < nguong for k in keep):
+            keep.append(b)
+    return [tuple(b["box"]) for b in (keep[:top_k] if top_k else keep)]
+
+
+def gop_u2_iou(g, r, nguong=0.5):
+    """QĐ 268 (Hạng 1 / B3): như EXP-027 s0.gop_u2 (G ∪ R, GPT ưu tiên) nhưng bỏ trùng bằng IoU ≥ nguong thay IoMin."""
+    out = {}
+    for m in g:
+        bx = sorted([(b, 2.0) for b in g[m]] + [(b, 1.0 - i * 1e-3) for i, b in enumerate(r.get(m, []))], key=lambda x: -x[1])
+        keep = []
+        for b in bx:
+            if all(_iou(b[0], k[0]) < nguong for k in keep):
+                keep.append(b)
+        out[m] = [b[0] for b in keep]
+    return out
+
+
 def nhap(lo, khong_gpt=False):
-    """khong_gpt=True: bỏ bước GPT (0 USD, QĐ 201) — nháp chỉ RF-DETR + mask dải cáp + gộp vết dài (cấu hình C1-như EXP-062)."""
+    """khong_gpt=True: bỏ bước GPT (0 USD, QĐ 201) — nháp chỉ RF-DETR + mask dải cáp + gộp vết dài (cấu hình C1-như EXP-062).
+    QĐ 268: cấu hình `gpt.bat: false` cũng tắt GPT; `rf.nms` / `gop.luat` = iou → Hạng 1 (B3 chỉ RF, EXP-092 h_c_chi_RF)."""
     from PIL import Image
     cf, cf_sha = S.doc_cau_hinh(CAU_HINH)
+    khong_gpt = khong_gpt or cf["gpt"].get("bat", True) is False
+    nms_iou = cf["rf"].get("nms", "iomin") == "iou"
+    u2_iou = cf["gop"]["luat"] == "u2_iou"
     d = _lo_dir(lo)
     lo_ = _danh_sach(lo)
     S0 = _s0()
@@ -238,8 +275,11 @@ def nhap(lo, khong_gpt=False):
             raw[a["ma"]] = A.nms_keep(got, A.C["predict"]["nms_iou"])
         _w(p_rf, {"model": cf["rf"]["model"], "gpu_giay": round(time.time() - t0, 1), "anh": raw})
     rf = _r(p_rf)
-    Rx = {m: S0.lay_nhap(v, gate=cf["rf"]["gate"], iom=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()}
-    U = S0.gop_u2(Gx, Rx)
+    if nms_iou:
+        Rx = {m: lay_nhap_iou(v, gate=cf["rf"]["gate"], nguong=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()}
+    else:
+        Rx = {m: S0.lay_nhap(v, gate=cf["rf"]["gate"], iom=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()}
+    U = gop_u2_iou(Gx, Rx) if u2_iou else S0.gop_u2(Gx, Rx)
     preds, k_px = {}, cf["loc_dai_cap_k_px"]
     bang_soi, nhat_ky_soi = _bang_soi(cf), {}
     import cv2
@@ -258,8 +298,9 @@ def nhap(lo, khong_gpt=False):
                             "tang": ""})
         preds[mma] = _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky_soi)
     bx = S.gan_nhap(preds, cf_sha, lo)
-    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)" + (" — CHỈ RF, không GPT" if khong_gpt else ""),
-           "khong_gpt": khong_gpt, "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
+    out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)" + (" — CHỈ RF, không GPT" if khong_gpt else "")
+           + (" — Hạng 1 / B3 lọc trùng IoU (QĐ 268)" if nms_iou or u2_iou else ""),
+           "khong_gpt": khong_gpt, "nms": "iou" if nms_iou else "iomin", "u2": "iou" if u2_iou else "iomin", "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
            "cau_hinh_sha": cf_sha, "usd_gpt_lo": round(usd - truoc, 4), "gpu_giay_rf": rf["gpu_giay"], "anh_khong_crop": sorted(set(a["ma"] for a in ds) - set(crops)),
            "anh_loi_gpt": loi_gpt, "so_box": len(bx), "theo_nguon": {n: sum(b["nguon"] == n for b in bx) for n in ("gpt_v23", "hydro1")}, "box": bx}
     _w(d / "nhap.json", out)

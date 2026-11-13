@@ -1,786 +1,743 @@
-Tôi đã đọc toàn bộ phiếu tư vấn 13/11, gồm các mục 1.1–1.6 và đủ 14 câu hỏi Q1–Q14. Tôi sẽ lấy chính phiếu này làm căn cứ, giữ nguyên các ràng buộc của dự án: RTX 2060 6 GB, chạy nội bộ, 0 USD, ít giờ gán nhãn thủ công, mục tiêu cuối cùng là giảm công người, không mặc định rằng tăng Precision/Recall đồng nghĩa với tiết kiệm công.
+Tư vấn phản biện phiếu yêu cầu AutoLine — đặc tính kỹ thuật đa nguồn, đa loại cáp
+Tôi đã đọc toàn bộ phiếu tư vấn, gồm hiện trạng Hydro/LineVue, kết quả EXP-095 đến EXP-106, năm phương án A–E và các câu hỏi Q1–Q12. Tôi sẽ giữ đúng khung yêu cầu lần này: xây dựng đặc tính kỹ thuật để mô tả, phân loại, cảnh báo và hỗ trợ hình học box, không quay lại lấy box vẽ tay làm chân lý tuyệt đối hay chỉ bàn cách giữ/bỏ box.
+Kết luận điều hành
+Khuyến nghị: B có điều chỉnh, triển khai theo D cho khách hàng trước
+Tôi chọn B làm kiến trúc đích, nhưng chọn D làm thứ tự triển khai:
+- Kiến trúc đích B: một detector chung để đề xuất vùng nghi lỗi; một bộ đặc tính chung về định nghĩa, đại lượng, đơn vị và hình học; các ngưỡng/hiệu chỉnh riêng theo loại cáp và nguồn; tầng quyết định có thể trả về tên lớp, cảnh báo hoặc yêu cầu người xác nhận.
+- Thứ tự D: ưu tiên LineVue trước vì đây là khách hàng và điều kiện vận hành thực tế. Hydro được dùng làm nguồn tham chiếu, kiểm tra khả năng bổ sung và mở rộng sau, không được mặc định là chuẩn ngưỡng cho LineVue.
+- Không chọn A: tách model và bảng hoàn toàn từ đầu làm tăng chi phí duy trì, khó tận dụng dữ liệu và khó tiếp nhận cáp mới.
+- Không chọn C: bằng chứng hiện tại đã chống lại việc gộp mọi ngưỡng.
+- Không chọn E làm lộ trình chính: Hydro có ích cho khởi tạo detector, như EXP-027 cho thấy, nhưng đặc tính kỹ thuật Hydro không chuyển thẳng sang LineVue. E có thể là nhánh thử nghiệm cho detector, không nên là thứ tự xây chuẩn nghiệp vụ.
+Điểm cần chỉnh trong B: không nên chỉ có hai tầng “chung/riêng theo cáp”. Cần ít nhất ba tầng:
+1. Tầng ngữ nghĩa chung: định nghĩa lớp, thuộc tính, cách đo, đơn vị, quan hệ hình học.
+2. Tầng miền/cáp: chuẩn hóa theo nền, hướng sợi, màu, texture và phân phối riêng từng loại cáp.
+3. Tầng quyết định: quy tắc phân loại, cảnh báo, độ tin cậy và xử lý ngoài phân phối.
+Lý do: một đại lượng có thể dùng chung về định nghĩa và cách đo, nhưng không có nghĩa là dùng chung được ngưỡng. Đây chính là điều EXP-095 đã cho thấy: 0/8 lớp có ngưỡng z dùng chung giữa hai nguồn. Pasted markdown(4).md
 
-Nhận định sơ bộ quan trọng nhất: hiện có hai bài toán đang bị trộn với nhau:
-1. Bài toán chọn và tổ chức box: RF thô được báo cáo đã chạm 96–98% số vết, nhưng các luật giữ/bỏ box làm mất một phần vết thật. Đây là nút thắt trực tiếp của Recall.
-2. Bài toán hiểu và phân loại vùng nghi lỗi: bảng đặc tính, DINOv2-kNN và RAG có thể hỗ trợ lọc rác/gợi lớp, nhưng chưa có bằng chứng rằng chúng tạo được vùng đúng hình vết trên LineVue hoặc cải thiện số thao tác người.
-Vì vậy, tôi sẽ không mặc định “hoàn thiện bảng đặc tính” là bước ưu tiên nhất chỉ vì đó là hướng đang được khảo sát. Cần so sánh nó với việc quay lại các kế hoạch KH-1…6 và 1–7, trên cùng một thước đo và cùng một bộ dữ liệu phát triển hợp lệ.
-Tư vấn ALN-CONS-065 — phản biện kỹ thuật và kế hoạch triển khai
-Kết luận điều hành: Tôi đồng ý tiếp tục xây dựng bảng đặc tính, nhưng không đồng ý để việc khảo sát bảng tiếp tục chiếm ưu tiên chính trong khi nút thắt của pipeline chưa được xử lý.
 
-Bảng đặc tính có giá trị thực, nhưng vai trò phù hợp nhất hiện nay là chuẩn đo có thể giải thích và bộ hỗ trợ quyết định sau khi RF đã đề xuất vùng nghi lỗi. Nó chưa chứng minh được khả năng tự tìm vết, phân biệt lỗi với nền trên LineVue, hay chuyển ngưỡng sang khách mới. Đặc biệt, EXP-095 cho thấy 0/8 lớp giữ được ngưỡng khi chuyển nguồn; EXP-097 cho thấy nền bị gọi nhầm lỗi 29%; EXP-098 có P 0,84 nhưng R chỉ 0,12. Đây là những cảnh báo không thể bỏ qua.
+Phân biệt ba loại “chuẩn” rất quan trọng:
+- Chuẩn đo lường: mọi nguồn đo cùng một đại lượng theo cùng một định nghĩa.
+- Chuẩn tham chiếu: khoảng giá trị thường gặp của lớp trên một miền/cáp cụ thể.
+- Ngưỡng quyết định: ngưỡng để máy đưa ra kết luận hoặc cảnh báo.
+Không được lấy một con số trong bảng đặc tính rồi gọi nó là “tiêu chuẩn kỹ thuật” nếu nó mới chỉ là phân phối thống kê của dữ liệu hiện có.
 
-Tôi cũng muốn nói rõ một điểm: con số RF thô “đã chạm 96–98% vết” là tín hiệu rất đáng theo đuổi, nhưng chưa đủ để kết luận RF đã giải quyết xong Recall. Phải xác nhận cách ghép box–vết, đơn vị đếm, ngưỡng IoU, số vết duy nhất và việc các vết có bị trùng khung hay không. Nếu chỉ đếm “có ít nhất một box gần vết”, đó là proposal coverage, không phải chất lượng box cuối cùng.
-1. Những điểm cần sửa trong cách đặt bài toán
-1.1 Không dùng một chỉ số thay cho mục tiêu tiết kiệm công
-Q4 hiện có:
-- P = 0,27; R = 0,38; F1 = 0,32 @ IoU 0,3.
-- 2,59 thao tác/ảnh, trong khi vẽ tay là 1,83 thao tác/ảnh.
-- Trong 2,59 thao tác, có 0,41 chỉnh, 1,44 xoá, 0,73 vẽ thêm.
-Theo số thao tác, nháp hiện tại tệ hơn vẽ tay khoảng 41,5%. Nhưng số thao tác chưa phải thời gian. Với giả định một box vẽ mới tốn 1,7 lần một box xoá, nếu tạm coi một thao tác chỉnh tốn bằng một thao tác xoá thì:
+Q1. Chọn A, B, C, D hay E?
+Trả lời ngắn
+Chọn B làm kiến trúc, D làm lộ trình. Detector chung chỉ chịu trách nhiệm tìm vùng nghi lỗi; đặc tính riêng theo cáp mới quyết định phân loại và cảnh báo. Không buộc detector phải chốt lớp khi chưa đủ bằng chứng.
+Vì sao?
+Các kết quả hiện có cho thấy ba điều:
+- Hydro và LineVue có khác biệt miền dữ liệu đáng kể.
+- Đặc tính có thể phân biệt lớp tốt trong cùng nguồn, nhưng không đảm bảo chuyển nguồn.
+- Hydro pretraining có thể giúp RF-DETR khi fine-tune LineVue, nhưng điều đó không chứng minh ngưỡng kỹ thuật Hydro có thể dùng ở LineVue.
+EXP-095 có AUC nội nguồn tốt nhưng 0/8 ngưỡng z chuyển được giữa nguồn; EXP-096 nhận dạng được 9/9 cáp trong phạm vi thử nghiệm và ngưỡng riêng theo cáp đạt P=0,78; EXP-097 lại cho thấy bỏ-một-cáp giảm P còn 0,25. Đây là bằng chứng ủng hộ định nghĩa đo chung, hiệu chuẩn riêng, không phải gộp ngưỡng. Pasted markdown(4).md
+
+Kiến trúc đề nghị
+A. Detector chung
+
+RF-DETR đề xuất vùng nghi lỗi, objectness/box và có thể dự đoán nhóm rộng. Không bắt buộc phân loại chi tiết.
+
+
+B. Đo đặc tính chuẩn hóa
+
+Hình dạng, kích thước theo sợi, tương phản cục bộ, texture, hướng, cấu trúc, khoảng cách, quan hệ vùng.
+
+
+C. Hiệu chuẩn theo miền/cáp
+
+Chọn profile đúng loại cáp; kiểm tra nhận dạng cáp và độ tin cậy của profile.
+
+
+D. Bộ quyết định
+
+Lớp phù hợp / nhiều lớp có thể / cảnh báo bất thường / ngoài phân phối / cần người xác nhận.
+
+
+E. Hỗ trợ gán nhãn
+
+Đề xuất box/mask, tách hoặc gộp vùng, lớp, cảnh báo và mức độ chắc chắn.
+
+
+Một điều chỉnh quan trọng
+Không nên để “nhận dạng loại cáp 9/9” trở thành điều kiện đủ để chọn profile. Nếu nhận dạng cáp sai, toàn bộ ngưỡng phía sau có thể sai theo. Hệ thống cần có:
+- cable_type
+- cable_type_confidence
+- profile_version
+- profile_applicability
+- fallback_policy
+Nếu không chắc loại cáp, hệ thống không được âm thầm chọn một profile gần giống. Nó phải chuyển sang profile bảo thủ hoặc yêu cầu người xác nhận.
+Tiền lệ ngành và tài liệu tham chiếu
+Trong kiểm tra bề mặt công nghiệp, cách tiếp cận tách biểu diễn/đặc trưng khỏi quyết định theo miền là hợp lý, nhất là khi dữ liệu giữa thiết bị, vật liệu, ánh sáng và nhà máy khác nhau. Một số hướng nghiên cứu có liên quan:
+- Domain adaptation / domain generalization: học biểu diễn bền vững giữa các miền, nhưng không đảm bảo mọi ngưỡng đầu ra đều chuyển được.
+- Few-shot adaptation / calibration: dùng số mẫu nhỏ của miền mới để hiệu chuẩn; phải có mẫu âm và kiểm tra độc lập, không chỉ vài mẫu lỗi.
+- Open-set recognition / out-of-distribution detection: cho phép hệ thống từ chối kết luận khi gặp vật liệu hoặc dạng lỗi chưa có trong profile.
+- Anomaly detection: phát hiện khác thường so với nền bình thường, nhưng không tự động biết tên lỗi.
+Đây là các tiền lệ phương pháp, không phải tiêu chuẩn nghiệm thu cho dây cáp. Tôi không thấy dữ liệu trong phiếu đủ để tuyên bố một tiêu chuẩn ngành cụ thể quy định ngưỡng scratch/deposit cho hai bộ dữ liệu này.
+
+Q2. Tiêu chí bằng số để quyết định chỉ tiêu chung hay riêng theo cáp/nguồn
+Trả lời ngắn
+Định nghĩa và phép đo nên chung; phân phối tham chiếu và ngưỡng quyết định được phép riêng. Không dùng một tiêu chí AUC duy nhất để kết luận chỉ tiêu có thể gộp.
+
+Tôi đề nghị phân loại từng đặc tính vào một trong bốn trạng thái:
+Trạng thái	Ý nghĩa	Cách sử dụng
+COMMON	Đại lượng và quan hệ với lớp ổn định qua miền	Có thể dùng chung
+COMMON_MEASURE_DOMAIN_THRESHOLD	Cách đo chung, ngưỡng riêng theo cáp/nguồn	Trường hợp nên kỳ vọng nhiều nhất
+DOMAIN_SPECIFIC	Đại lượng hoặc quan hệ thay đổi đáng kể theo miền	Dùng profile riêng
+UNVALIDATED	Chưa đủ mẫu hoặc chưa có kiểm chứng	Không dùng để quyết định tự động
+
+Bộ kiểm định đề xuất
+Với mỗi feature \(f\), thực hiện:
+1. Độ ổn định phép đo: cùng một loại patch được xử lý giống nhau qua các nguồn, cùng đơn vị và cùng định nghĩa.
+2. Độ ổn định chiều: scratch tăng/giảm feature theo cùng chiều so với nền ở từng cáp.
+3. Khả năng phân biệt: AUC, PR-AUC hoặc effect size trong từng miền.
+4. Khả năng chuyển miền: leave-one-cable-out và leave-one-source-out.
+5. Độ ổn định ngưỡng: ngưỡng hiệu chuẩn trên các cáp phát triển có còn đạt yêu cầu trên cáp chưa tham gia hiệu chuẩn?
+6. Tác động vận hành: sai phân loại có làm tăng công người/ảnh hay gây cảnh báo sai không?
+Tôi đề xuất dùng các mức dưới đây làm ngưỡng nghiên cứu ban đầu, không phải chuẩn ngành:
+Kiểm tra	Mốc sàng lọc đề xuất
+AUC nội miền	≥ 0,80 để xem là có tín hiệu hữu ích
+AUC bỏ-một-cáp	≥ 0,75
+Chênh AUC nội miền và bỏ-một-cáp	≤ 0,10
+Chiều hiệu ứng giữa các cáp	Không đảo chiều
+Chênh ngưỡng chuẩn hóa giữa các cáp	≤ 0,5 độ lệch chuẩn gộp, nếu phân phối cho phép so sánh
+Tỷ lệ cáp đạt tiêu chí	Ít nhất 80% số cáp được kiểm tra
+
+Không nên tuyên bố feature là chung chỉ vì đạt các mốc này trên 2–3 cáp. Phải báo số cáp, số video, số defect và khoảng bất định.
+
+Một lưu ý về AUC: AUC cao không có nghĩa có thể chọn chung một ngưỡng. EXP-095 đã là ví dụ trực tiếp. Cần phân biệt discrimination (xếp hạng phân biệt tốt) với calibration/threshold transfer (ngưỡng chuyển được).
+Bổ sung một phép thử rất quan trọng
+Với mỗi feature, lập bảng:
+Feature	Hydro C1	Hydro C2	Hydro C3	LineVue cable A	LineVue cable B
+Chiều hiệu ứng	+	+	+	+	+
+AUC	...	...	...	...	...
+Ngưỡng	...	...	...	...	...
+OOD	...	...	...	...	...
+
+Nếu chiều hiệu ứng đồng nhất nhưng ngưỡng khác nhau, feature có thể là COMMON_MEASURE_DOMAIN_THRESHOLD, không cần loại bỏ.
+
+Kết luận Q2: BANG_CHINH không nên chỉ có cột “Hydro ngưỡng / LineVue ngưỡng / Chung (z)”. Nên bổ sung feature_scope, measurement_version, domain_profile, transfer_status, validation_n, uncertainty, decision_eligibility.
+
+Q3. Chuẩn hóa khác biệt sáng/tối/màu giữa các cáp
+Trả lời ngắn
+Tôi chọn chuẩn hóa cục bộ theo vùng cáp lành cùng ảnh, có điều kiện theo vị trí và hướng sợi, kết hợp chuẩn hóa hình học theo bề rộng sợi. Không chọn global histogram normalization làm phép chuẩn hóa chính.
+
+Với cáp kim loại sợi xoắn, nền không đồng nhất theo vị trí và hướng. Một vùng cáp bình thường có thể sáng/tối khác nhau chỉ vì góc phản xạ, độ cong hoặc hướng sợi.
+Thứ tự phương pháp
+Phương pháp	Vai trò	Khuyến nghị
+Local background normalization	So vết với nền lân cận cùng cáp	Chính
+Strand-relative geometry	Chuẩn hóa kích thước/hướng theo sợi	Chính
+Robust z-score / median-MAD	Giảm ảnh hưởng outlier	Nên thử
+Retinex / illumination correction	Giảm biến thiên chiếu sáng chậm	Đối chứng
+Color normalization	Hỗ trợ màu khi camera ổn định	Phụ
+Global histogram equalization	Tăng tương phản toàn ảnh	Không dùng làm chuẩn đo
+
+Cách tính đề xuất
+Với feature cường độ \(I\), tính nền tham chiếu cục bộ \(B(x,y)\) từ các vùng lành lân cận, tránh vùng lỗi và biên cáp.
 \[
-T_{\text{nháp}} = 1,44 + 0,73 \times 1,7 + 0,41 = 3,091
+D(x,y)=\frac{B(x,y)-I(x,y)}
+{|B(x,y)|+\epsilon}
 \]
 
+Với feature có thể tăng hoặc giảm theo loại lỗi, không chỉ giữ chiều tối hơn. Nên lưu cả:
+- local_delta
+- local_abs_delta
+- local_robust_z
+- background_median
+- background_mad
+Trong đó robust z-score có thể dùng:
 \[
-T_{\text{vẽ tay}} = 1,83 \times 1,7 = 3,111
+z_r=\frac{x-\operatorname{median}(B)}
+{1.4826\cdot MAD(B)+\epsilon}
 \]
 
-Hai mức gần như ngang nhau. Đây chỉ là phép tính minh hoạ, không phải kết quả đo thời gian; nó cho thấy chỉ cần chỉnh box tốn hơn một chút so với xoá, lợi ích thời gian có thể biến mất.
-
-Do đó, mọi thử nghiệm nên có hai lớp kết quả:
-1. Chất lượng máy: P/R/F1, IoU, recall tâm, phân lớp, mask.
-2. Công người: số lần giữ, kéo sửa, xoá, vẽ thêm và thời gian thực tế cho từng loại thao tác.
-Không nên tối ưu P bằng cách làm R tụt mạnh, hoặc tối ưu số box/ảnh mà khiến người phải vẽ lại nhiều hơn.
-1.2 Phải tách ba loại Recall
-Tôi đề nghị báo cáo riêng:
-- Proposal Recall: RF hoặc bước sinh vùng có đưa ra ít nhất một đề xuất đủ gần mỗi vết thật không?
-- Final Box Recall: sau tất cả luật, box cuối có ghép đúng với vết theo quy tắc chấm không?
-- Human-assisted Recall: sau khi người duyệt và sửa, có bao nhiêu vết được hoàn thiện?
-Nếu một box được gắn cờ “báo người”, có thể tính nó vào Proposal Recall nếu nó thực sự đề xuất được vùng cần xem. Nhưng không được gọi đó là máy tự nhận đúng lớp hay tự hoàn thành nhãn. Ba đại lượng này phải tách.
-1.3 E3 mù không đồng nghĩa với kiểm tra độc lập theo video
-Theo bối cảnh dự án, E3 chưa dùng để chỉnh trong chuỗi thử nghiệm 08–09/11, nhưng E3, Q4 và pilot cùng nằm trong khoảng 15 video train. Vì vậy:
-- E3 vẫn có giá trị làm thước mù theo ảnh/khung nếu thật sự chưa bị xem và không dùng để chọn ngưỡng.
-- E3 không phải bằng chứng tổng quát hoá sang video mới.
-- Q4 đã được xem nhiều lần, chỉ nên dùng chẩn đoán, không được dùng làm thước nghiệm thu mới.
-1.4 Nhãn thiếu làm sai cả Precision lẫn Recall
-Audit 19/85 box bị xoá thực ra là vết chưa được vẽ là cảnh báo nghiêm trọng. Không được tự cộng 22% vào Precision để “sửa” số cũ. Mẫu 19/85 là mẫu các box bị xoá, không đại diện cho toàn bộ dự đoán.
-
-Từ giờ, khi review phải có ít nhất ba trạng thái:
-- Lỗi thật, đủ rõ.
-- Không phải lỗi theo quy ước vẽ.
-- Chưa chắc / thiếu căn cứ (bat_dinh hoặc trạng thái tương đương).
-Không biến vùng chưa vẽ thành âm tính khi chưa được kiểm tra.
-
-2. Bảng quyết định Q1–Q14
-Các mức tăng bên dưới là ước lượng V3 để định hướng thử nghiệm, không phải dự báo đã được chứng minh. Với Q4 chỉ có 30 ảnh/55 vết và GT còn thiếu, tôi không khuyến nghị cam kết trước mức tăng P/R. Những chỗ chưa đủ căn cứ tôi ghi rõ “chưa thể ước lượng”.
-Câu	Phương án tôi chọn	Chỉ số có thể cải thiện	Ước lượng / mức chắc chắn	Ưu tiên
-Q1	Bảng là chuẩn giải thích + feature contract + hỗ trợ quyết định sau RF; không làm detector thay thế	Gọi lớp, P khi lọc sau RF	Có thể cải thiện gọi lớp; chưa có căn cứ ước lượng P toàn pipeline	P0
-Q2	Dùng vùng ứng viên từ pixel lệch nền + ridge/Gabor đa hướng + nối mảnh theo hình học; không ép SAM tạo mask	Scratch Recall, IoU 0,5, thao tác	Tiềm năng R tăng 0,05–0,15 nếu RF đã phủ đúng vị trí; V3	P0
-Q3	Giữ RF permissive; lọc sau RF bằng hard-negative classifier + ngữ cảnh + đặc tính	Precision, xoá/ảnh	P có thể tăng 0,05–0,15; R có nguy cơ giảm nếu lọc cứng; V3	P0
-Q4	Tách ROI vùng review khỏi box defect dùng chấm điểm	Thao tác/ảnh, xử lý vùng dày đặc	Có thể giảm 0,1–0,3 thao tác/ảnh nếu đúng nhóm thao tác mục tiêu; V3	P1
-Q5	Định nghĩa lỗi bằng quy ước gán nhãn + ảnh neo + vùng không chắc, sau đó mới học ngưỡng pixel	Precision thật, xoá/ảnh, độ nhất quán nhãn	Chưa thể ước lượng trước khi có thước âm/dương đáng tin	P0
-Q6	Chấp nhận ngưỡng riêng nguồn/cáp; few-shot chỉ hiệu chỉnh, không hứa một chuẩn chung	Gọi lớp và P trên khách mới	Chưa thể ước lượng; cần kiểm theo video và cáp	P1
-Q7	Giữ mục tiêu P/R/F1 như đích phát triển, không dùng làm tiêu chí bàn giao duy nhất	Tất cả	Mục tiêu tham vọng; chưa đủ dữ liệu để xác nhận khả thi	P0
-Q8	Dùng hình học sợi/cáp và cấu trúc vết để phân biệt; cho phép báo người khi chồng lớp	Gọi lớp, tỷ lệ nhầm lớp	Chưa thể ước lượng vì thiếu nhãn và mẫu độc lập	P1
-Q9	Lớp ít mẫu chỉ có mô tả/ảnh neo; chưa đủ thì báo người	Gọi lớp, tránh tự tin giả	Không nên đặt mục tiêu số khi n quá nhỏ	P0
-Q10	Lấy mẫu hai nhánh: dự đoán RF có trọng số đại diện + audit ảnh/vùng ngẫu nhiên để tìm FN	P/R đo được, hard-negative bank	Không làm tăng P/R ngay; làm thước đáng tin hơn	P0
-Q11	Bảng lưu dữ liệu/chuẩn/ngưỡng/nguồn gốc; code giữ logic quyết định	Độ tin cậy, khả năng tái lập	Không tăng chỉ số trực tiếp	P1
-Q12	Tạm ưu tiên khôi phục pipeline và kiểm tra mất vết; khảo sát đặc tính chạy song song có giới hạn	Recall, Precision, thao tác/ảnh	Là hướng có cơ hội tạo cải thiện sớm nhất; chưa thể cam kết số	P0
-Q13	Chia theo video/vết; khóa thước và ngưỡng trước test; tách mẫu phát triển khỏi mẫu kiểm	Tính hợp lệ của mọi chỉ số	Không trực tiếp tăng P/R nhưng ngăn kết luận sai	P0
-Q14	Không theo RAG ảnh GPT làm hướng vận hành; ưu tiên code đo + tra đặc tả + DINOv2-kNN nội bộ sau RF	Precision, gọi lớp	Kết quả RAG hiện tại không chứng minh cải thiện tổng thể; V0 cho bảng số, V3 cho hướng nội bộ	P1
-
-Phần dưới giải thích lựa chọn, rủi ro và cách kiểm cụ thể.
-
-Q1 — Vai trò thực sự của bảng đặc tính
-Chọn: bảng là chuẩn giải thích và hợp đồng đặc trưng; không nên là bộ phân loại duy nhất.
-
-Bảng có lợi thế ở bốn việc:
-1. Ghi rõ mỗi lớp có đặc trưng nào, đo ở đâu, đơn vị gì, chiều tăng/giảm ra sao.
-2. Cho biết một chỉ tiêu có bằng chứng trên Hydro, LineVue hay chỉ một nguồn.
-3. Giúp giải thích vì sao hệ thống gợi ý một lớp hoặc chuyển sang bat_dinh.
-4. Cho phép hiệu chỉnh theo cáp/nguồn mà không phải huấn luyện lại detector nặng.
-Nhưng bảng thủ công có ba nhược điểm lớn:
-- Ngưỡng đơn biến hoặc luật AND/OR khó mô tả các lớp chồng nhau.
-- Các đặc trưng có thể đổi chiều theo nguồn, loại cáp, ánh sáng.
-- Một ngưỡng có vẻ tốt khi so một lớp với nền có thể thất bại khi phải phân biệt lớp đó với sáu lớp còn lại.
-So với các phương án:
-Phương án	Vai trò nên dùng	Không nên giao
-Detector nhiều lớp	Tìm vị trí và học đặc trưng tổng hợp khi đủ nhãn	Chưa nên chuyển ngay khi nhãn LineVue thiếu và định nghĩa lớp chưa ổn
-DINOv2/CLIP + kNN	Tìm vùng giống mẫu, gợi lớp, phát hiện vùng khác mẫu	Không tự quyết lỗi/không lỗi bằng top-1
-Logistic/cây trên 17 chỉ tiêu	Học tổ hợp đặc trưng nhẹ, dễ chạy trên CPU	Không thay thế kiểm định theo video và không giải quyết thiếu vùng vết
-Bảng đặc tính	Chuẩn giải thích, chuẩn đo, ngưỡng tham chiếu, kiểm soát quyết định	Không làm detector và không tự nhận lớp khi đặc tính chưa đủ bằng chứng
-
-Tôi sẽ triển khai theo kiểu bảng cung cấp đặc trưng và quy tắc; một mô hình nhẹ học cách kết hợp chúng. So sánh ít nhất logistic regression và Random Forest trên cùng feature set, cùng video split. Không cần vội dùng model phức tạp hơn.
-
-Cách kiểm: với box RF đã review, so ba phương án: bảng luật, logistic/cây, DINOv2-kNN. Chấm trên cùng các video chưa dùng để đặt ngưỡng. Báo macro-P/R theo lớp, confusion matrix, tỷ lệ bat_dinh, và thao tác người sau khi áp dụng.
-Q2 — Scratch mảnh nhỏ
-Chọn: không dùng SAM 3/Mask2Former làm nguồn mask chính cho scratch. Dùng phương pháp tạo vùng ứng viên dựa trên cấu trúc đường xước.
-
-Lý do: EXP-099/100 đã cho thấy mask từ box có xu hướng phủ cả vùng, tràn sang sợi bên. Kết quả Hydro mask có AUC 0,89 nhưng box chỉ đạt ≤0,73; điều đó nói rằng đặc trưng scratch chỉ nổi bật khi vùng đo gần đúng hình vết. LineVue chưa có mask và SAM/M2F chưa giải được bài toán này.
-
-Tôi đề nghị thử theo thứ tự:
-1. Chuẩn hoá hình học cáp: ước lượng hướng trục sợi và bề rộng sợi trong từng vùng. Đưa vùng cáp về hệ tọa độ tương đối với sợi, không dùng pixel tuyệt đối.
-2. Tạo bản đồ lệch nền cục bộ: so pixel với nền cùng sợi hoặc các vùng lân cận tương ứng. Không chỉ lấy trung bình toàn box.
-3. Bộ lọc đường xước đa hướng: Gabor/ridge hoặc bộ lọc Hessian đa tỷ lệ để tìm cấu trúc dài, mảnh, khác hướng vân sợi. Góc lệch 10° là một đặc trưng ứng viên, không nên biến thành điều kiện loại cứng.
-4. Nối mảnh: nối các đoạn có hướng trục tương thích, khoảng cách đầu mút nhỏ, độ rộng tương tự và nằm trong cùng vùng cáp. Ban đầu giữ giới hạn khe theo quy ước 0,5 bề rộng sợi; thử mở rộng chỉ khi có bằng chứng khe thật từ dữ liệu review.
-5. Sinh box: box bao quanh thành phần đường xước sau khi nối. Giữ thêm đường tâm hoặc mask nháp nội bộ để đo, nhưng không nhất thiết xuất mask đó như mask chuẩn.
-Không nên bắt đầu bằng FFT trừ vân sợi. Vân sợi không nhất thiết tuần hoàn ổn định; thay đổi góc, ánh sáng, loại cáp có thể làm phép trừ tạo thêm vết giả. FFT nên là nhánh đối chứng, không phải lựa chọn chính ngay từ đầu.
-
-Thí nghiệm rẻ nhất: lấy 40 ảnh cắt đã chuẩn bị, người đánh dấu đường tâm và hai đầu vết; không cần vẽ mask pixel ngay. So pixel deviation, Gabor/ridge, và phương án kết hợp. Đo:
-- Tỷ lệ vết có đường ứng viên đi qua.
-- Tỷ lệ đường ứng viên nằm đúng vết.
-- Góc lệch so với hướng sợi.
-- Số đoạn một vết bị chia.
-- Số vết giả trên mỗi ảnh.
-Nếu không tăng được độ phủ vết trên ảnh LineVue, không nên tiếp tục tinh chỉnh mask.
-Q3 — Precision thấp
-Chọn: RF tìm ứng viên rộng; bộ lọc rác đặt sau RF. Bộ lọc phải học từ box máy đã được review, không chỉ từ box chuyên gia.
-
-Các nguồn FP đã nêu trong phiếu không giống nhau:
-- Chấm, bụi, bẩn, mốc: cần định nghĩa lỗi và mẫu âm.
-- Mép cáp, khe sợi, bóng, loá: cần ngữ cảnh hình học/ánh sáng.
-- Vùng scratch dày đặc: có thể là box dư do cách biểu diễn, không hẳn là phát hiện nhầm.
-- Box đúng nhưng bị đánh giá sai do GT thiếu: cần sửa thước trước khi huấn luyện bộ lọc.
-Vì thế, không có một chỉ tiêu bề mặt nào giải quyết toàn bộ Precision.
-
-Kiến trúc nên thử:
-- RF sinh box/vùng ứng viên với ngưỡng đủ thấp.
-- Feature extractor đo 17 chỉ tiêu và ngữ cảnh box.
-- DINOv2-kNN hoặc logistic/Random Forest đánh giá ứng viên.
-- Ba kết quả: giữ, loại, báo người. Chỉ loại khi có bằng chứng đủ mạnh.
-Không dùng loại cho vùng chưa được review. Một vùng không có box người không đồng nghĩa là nền.
-
-Cách kiểm: tạo tập box có nhãn từ ALN-282, chia theo video. Tách hard-negative bank khỏi tập đánh giá đại diện. Đo Precision, Recall, số box bị loại nhưng thực ra là vết thật, và số thao tác người. Mục tiêu của bộ lọc không phải P cao nhất mà là giảm thao tác mà không làm rơi vết.
-Q4 — Vùng dày đặc lẫn nhiều loại
-Chọn: tách “box vùng để người review” khỏi “box defect để chấm điểm”.
-
-Đây là điểm tôi không đồng ý với cách diễn đạt P5 hiện tại nếu hiểu rằng một box vùng sẽ thay thế nhiều box lỗi trong bộ nhãn chuẩn.
-
-Một vùng ROI bao quanh nhiều vết rất hữu ích cho giao diện người dùng, nhưng nếu tính nó như một defect box thì:
-- Một ROI có thể che nhiều defect khác nhau.
-- IoU box với từng defect không còn ý nghĩa như cũ.
-- Recall theo defect có thể bị tăng giả.
-- Một box vùng không cho biết có bao nhiêu vết thật.
-Tôi đề nghị hai tầng:
-1. Review ROI: một box vùng lớn, có thể kèm danh sách lớp nghi ngờ và mức bất định.
-2. Defect annotations: các box riêng theo quy ước REF-016 để xuất nhãn và tính P/R.
-Với vùng cùng loại, giao diện có thể nhóm chúng thành một ROI để người xử lý nhanh. Với vùng lẫn loại, chỉ đưa danh sách gợi ý; không ép máy 1 lớp tự tách loại nếu chưa có căn cứ.
-
-iscrowd là khái niệm trong một số định dạng đánh giá detection, không nên dùng nó để lén thay đổi ý nghĩa của một defect box. Nếu cần nhóm ROI, hãy lưu thành kiểu annotation riêng, ví dụ review_region, không tính TP/FP/FN như defect.
-
-K và X% phủ: lấy từ 40 ảnh cắt mà người đã đánh dấu. Tính số defect thật trong từng vùng, khoảng cách gần nhất, tỷ lệ diện tích phủ và số thao tác khi xử lý từng cách. Chọn ngưỡng K/X trên tập phát triển, không nhìn tập nghiệm thu để chọn.
-Q5 — Ngưỡng định nghĩa lỗi
-Chọn: định nghĩa nghiệp vụ trước, ngưỡng pixel sau.
-
-Điểm nguy hiểm nhất là nhầm hai loại ngưỡng:
-- Ngưỡng định nghĩa: vùng nào được quy ước là lỗi cần vẽ.
-- Ngưỡng model: model phải tự tin đến đâu mới giữ/gợi ý box.
-Một bộ đo pixel không thể tự quyết định điều gì là lỗi theo quy ước khách hàng. Ví dụ, một chấm tối có tương phản cao vẫn có thể là bụi; một vùng sáng có thể là phản xạ; abrasion nhẹ có thể không được xem là defect cần vẽ.
-
-Tôi đề nghị mỗi nhóm ranh giới có ảnh neo:
-- Dương tính rõ.
-- Âm tính rõ.
-- Vùng sát ranh giới.
-- bat_dinh.
-Sau đó mới đo chiều dài theo bề rộng sợi, tương phản, kết cấu, màu CIELAB và đặc trưng khác. Không chọn ngưỡng bằng cách tối đa hoá AUC rồi gọi đó là định nghĩa lỗi.
-
-Cỡ mẫu: không có một số tối thiểu chung cho mọi lớp. Có thể bắt đầu 20–30 trường hợp dương và 20–30 âm độc lập để khảo sát sơ bộ, nhưng chưa đủ để tuyên bố chuẩn ổn định. Cần tăng số trường hợp và đặc biệt phải có các video khác nhau. Nếu không gom đủ âm tính đáng tin, lớp đó phải ở trạng thái chưa đủ chuẩn và báo người.
-Q6 — Vì sao z theo nền cùng video không chuyển nguồn?
-z-score dùng median/MAD chỉ chuẩn hoá một phần phân phối. Nó không loại được:
-- Thay đổi phổ ánh sáng và cân bằng màu.
-- Thay đổi góc nhìn, độ nét, nén ảnh.
-- Thay đổi cấu trúc nền do loại cáp khác nhau.
-- Thay đổi độ rộng sợi và tần số vân sợi.
-- Phản xạ/loá có tính cục bộ và phi tuyến.
-EXP-095 0/8 ngưỡng chéo nguồn và EXP-097 bỏ-1-cáp P 0,25 cho thấy không nên tiếp tục cố tìm một ngưỡng chung bằng cách thêm nhiều phép chuẩn hoá đơn giản.
-
-Chọn: ngưỡng riêng nguồn/cáp + hiệu chỉnh few-shot có kiểm soát.
-
-Chuẩn hoá nên gồm:
-1. Độ dài, độ rộng theo bề rộng sợi.
-2. Góc vết tương đối với hướng sợi.
-3. Độ sáng tương đối với vùng nền lân cận phù hợp.
-4. Đặc trưng kết cấu tương đối trong cùng loại cáp.
-5. Mã hoá nguồn/cáp và lưu ngưỡng hiệu chỉnh riêng.
-k=1/3/5 ảnh chỉ có ý nghĩa nếu ảnh được chọn để bao phủ các điều kiện khác nhau. Không nên lấy 5 ảnh liên tiếp trong cùng video rồi tuyên bố đã hiệu chỉnh cho khách mới.
-
-Với k nhỏ, chỉ nên hiệu chỉnh tham số đơn giản hoặc độ lệch phân phối; không học lại bộ phân loại nhiều lớp từ đầu. Phải có tập kiểm riêng không tham gia hiệu chỉnh.
-Q7 — Mục tiêu chỉ số và tiêu chí ĐẠT
-Mục tiêu P≥0,50, R≥0,60, F1≥0,50 @0,3 là hợp lý như đích phát triển, nhưng chưa đủ căn cứ làm cam kết nghiệm thu.
-
-Nếu P=0,50 và R=0,60 thì F1 xấp xỉ 0,545. Do đó điều kiện F1≥0,50 không phải ràng buộc khó nhất; hai điều kiện P/R mới quyết định.
-
-Từ hiện tại Q4 P=0,27, R=0,38 lên P=0,50, R=0,60 là một bước nhảy lớn. Tôi không thể khẳng định đạt được từ dữ liệu hiện có.
-Đề nghị sửa tiêu chí L1/L2/L3
-- L1 — Gợi ý cho người: ưu tiên Recall cao, cho phép báo người; đánh giá theo lớp và tỷ lệ vùng phải xem.
-- L2 — Tự động điền nhãn nháp: yêu cầu Precision cao hơn, mask/box đủ dùng và có tỷ lệ sửa thấp.
-- L3 — Tự chấp nhận không cần xem: chỉ áp dụng khi có bằng chứng độc lập đủ mạnh; hiện chưa nên đặt làm mục tiêu.
-P≥0,60 và R≥0,60 cho gợi lớp L1 có thể là tiêu chí sơ bộ, nhưng phải báo theo từng lớp, không chỉ gộp chung. Không nên gọi một lớp đạt nếu chỉ một vài mẫu dễ tạo ra P cao.
-
-Mask IoU≥0,45 và precision≥0,65 cũng chưa đủ cho scratch nếu mask vẫn phủ sai hướng sợi. Cần thêm chỉ số giữ đúng trục vết, tỷ lệ mask tràn sang sợi bên và tỷ lệ chiều dài vết được bao phủ.
-
-Thước cuối: thao tác/ảnh và phút/ảnh. Ghi thời gian thực tế trong CVAT cho một mẫu đại diện: vẽ mới, xoá, kéo sửa, xác nhận, xử lý bat_dinh. Nếu Kinectrics chưa đo giờ, dự án vẫn có thể đo nội bộ bằng ghi nhận thời gian cho một lô cố định.
-Q8 — Scratch ↔ crushed ↔ broken và nhóm chỉ tiêu 5
-Chọn: bổ sung hình học sợi/cáp, nhưng không kỳ vọng một chỉ tiêu pixel đơn lẻ tách được ba lớp.
-
-Những dấu hiệu nên khảo sát:
-Dấu hiệu	Scratch	Crushed	Broken
-Hướng vết so với sợi	Có thể cắt chéo, thường lệch hướng sợi	Có thể làm biến dạng nhiều sợi	Có thể theo vùng đứt/gãy của sợi
-Liên tục của sợi	Vân sợi có thể còn liên tục dưới vết	Có thể bị lõm/biến dạng	Có thể mất tính liên tục rõ
-Biên dạng	Dải hẹp, dài	Vùng biến dạng/mảng	Đầu gãy/khe đứt hoặc mất đoạn
-Hình học	Thuôn, tỷ lệ dài/rộng cao	Diện tích và biến dạng cục bộ	Có thể không thuôn, có điểm đứt
-
-Đây là giả thuyết đo, không phải định nghĩa đã xác nhận.
-
-Cách khả thi trên máy hiện tại:
-- Ước lượng đường biên sợi và hướng sợi.
-- Tạo ảnh làm nổi bật cấu trúc sợi bằng gradient/structure tensor.
-- Đo tính liên tục của đường sợi qua vùng nghi lỗi.
-- Đo độ lõm/độ lệch biên so với sợi lân cận.
-- Đo số đường sợi bị đứt hoặc mất liên tục.
-Với 15 vết bent và số mẫu ít ở các lớp khác, không nên đặt bộ phân loại cứng. Nếu đặc trưng chồng lấn, trả bat_dinh hoặc gợi ý nhiều lớp.
-Q9 — Ít mẫu
-Chọn: ghi “chưa đủ bằng chứng”, không tổng hợp ngưỡng bằng cách mượn số của lớp khác.
-- Bent 15 vết, trong đó C1 chỉ có 1: chưa đủ để tạo ngưỡng tổng quát theo cáp.
-- Corrosion 2 vị trí: không thể suy ra phân phối hay ngưỡng.
-- Abrasion chỉ có LineVue: không có dữ liệu Hydro để chứng minh chuyển nguồn.
-Có thể ghi mô tả định tính và ảnh neo, nhưng phải đánh dấu rõ provisional. Dữ liệu ngoài có thể dùng để hình thành giả thuyết hoặc tên đặc trưng, không dùng để tuyên bố đã đạt trên LineVue.
-
-Tôi đề nghị bảng có trạng thái rõ: đủ bằng chứng, sơ bộ, chỉ mô tả, chưa đủ — báo người. Lớp ở hai trạng thái cuối không được đưa vào kho mẫu chuẩn để tự động quyết định.
-Q10 — Xây dựng thước LineVue từ 10.249 box RF
-Chọn: không chỉ review 10.249 box RF. Phải có một nhánh audit ảnh/vùng ngẫu nhiên để tìm vết RF chưa thấy.
-
-Nếu chỉ review box RF:
-- Có thể đo Precision của những gì RF đã đề xuất.
-- Có thể xây kho hard negatives rất tốt.
-- Nhưng không đo được Recall một cách đầy đủ, vì vết RF chưa đề xuất sẽ không bao giờ xuất hiện trong danh sách cần review.
-Tôi đề nghị chia thành hai tập dữ liệu có mục đích khác nhau:
-
-A. Tập đại diện để đo chỉ số
-
-Lấy mẫu xác suất từ dự đoán RF, phân tầng theo:
-- Điểm RF: thấp, trung bình, cao.
-- Loại cáp A/B/C.
-- Video.
-- Vị trí: giữa cáp, mép cáp, khe sợi, vùng có phụ kiện.
-- Loại hình ảnh: sáng, tối, bóng, loá nếu có.
-Phải lưu xác suất chọn mẫu để khi lấy mẫu không đều có thể tính trọng số trở lại phân phối thực tế. Nếu chỉ lấy nhiều box khó hoặc nhiều box điểm thấp, Precision đo được sẽ không đại diện cho sản xuất.
-
-B. Tập tìm FN và hard negative
-
-Lấy ngẫu nhiên ảnh hoặc đoạn dải cáp, không phụ thuộc RF có tạo box hay không. Người rà soát toàn vùng đã chọn, đánh dấu:
-- Vết RF đã thấy.
-- Vết RF bỏ sót.
-- Vùng nền dễ nhầm.
-- Vùng không chắc.
-Tập này mới giúp đánh giá Recall và phát hiện loại lỗi RF không đề xuất.
-
-Cỡ mẫu: nếu muốn ước lượng Precision quanh 0,5 với sai số xấp xỉ ±0,1 ở mức tin cậy 95%, cần khoảng 96 dự đoán độc lập theo phép tính nhị thức đơn giản. Nhưng box cùng video và cùng một vết không độc lập; số cần review thực tế sẽ lớn hơn. Mỗi lớp cần đủ mẫu riêng, không thể lấy 100 box tổng rồi tuyên bố mọi lớp đều đáng tin.
-
-Có thể bắt đầu với một đợt review 300–500 box được lấy mẫu có thiết kế, cộng một mẫu ảnh/vùng ngẫu nhiên độc lập. Đây là đợt thăm dò để xác định cấu trúc lỗi, không phải thước cuối cùng.
-
-Góc trục và độ thuôn không đủ làm thước thay thế. Chúng là feature, không phải nhãn. Cần người xác nhận vùng đó có thực sự là defect theo quy ước hay không.
-Q11 — Cấu trúc BANG_CHINH
-Chọn: giữ Excel làm nơi quản lý chuẩn, nhưng không đặt toàn bộ logic ra quyết định trong Excel.
-
-Bảng hiện có lớp, tầng, chỉ tiêu, đơn vị, chiều, số Hydro/LineVue, chuẩn chung, trạng thái và nguồn. Đây là nền tốt. Nhưng để khách mới sử dụng được, cần bổ sung các trường sau:
-Nhóm	Cột nên có
-Định nghĩa	Mã lớp, tên lớp, phiên bản Class Card, quy ước vẽ, lớp gần dễ nhầm
-Đo lường	Công thức, đơn vị, vùng đo (box/mask/ROI), phiên bản code, tiền xử lý
-Nền	Cách chọn nền đối chứng, bán kính/vùng nền, median/MAD, điều kiện không đo được
-Phân phối	n box, n defect, n video, n cáp; μ/σ hoặc median/IQR; p10/p50/p90
-Bằng chứng	AUC lớp–nền, AUC lớp–lớp gần, KTC, số video độc lập, cách chia tập
-Hiệu chỉnh	Ngưỡng theo nguồn/cáp, tham số hiệu chỉnh, số ảnh hiệu chỉnh k, ngày/version
-Quyết định	Hành động giữ/gợi ý/loại/báo người, độ tin cậy, trạng thái chuẩn
-Truy xuất	ID ảnh, ID video, ID defect, ID box, nguồn nhãn, người review
-
-Một vấn đề quan trọng: bảng phải phân biệt rõ số đo trên box người, mask chuyên gia, box RF, ROI và vùng nền. Một ngưỡng đo trên mask không được tự động áp cho box RF. EXP-079/081/083 đã cho thấy đây là lỗi thiết kế thực tế, không phải rủi ro lý thuyết.
-
-Logic quyết định nên ở code có version, còn Excel lưu dữ liệu và cấu hình. Code phải ghi lại bảng version nào, feature extractor version nào, ngưỡng nào đã được dùng trong một lần chạy.
-Q12 — Quy trình khảo sát và thứ tự ưu tiên
-Đây là câu quan trọng nhất của phiếu.
-
-Tôi chọn: tạm chuyển trọng tâm về pipeline KH-1…6 và kế hoạch 1–7; tiếp tục khảo sát bảng nhưng thu hẹp thành nhánh hỗ trợ, không tiếp tục khảo sát tuần tự tất cả lớp như công việc chính.
-
-Lý do:
-1. Mục tiêu dự án là giảm công người, nhưng sau B3 chưa có cải thiện pipeline được chứng minh.
-2. RF thô có tín hiệu phủ vết cao; nếu đúng, việc mất vết xảy ra sau bước sinh ứng viên. Bảng đặc tính không thể cứu box đã bị loại trước đó.
-3. Bảng chưa có vùng vết đúng hình trên LineVue. Đo trên box loãng đã cho thấy kết quả yếu.
-4. Các chữ ký riêng nguồn chưa chuyển được; tiếp tục đo thêm nhiều lớp có nguy cơ tạo thêm bảng số nhưng chưa có đường đưa vào pipeline.
-Sửa thứ tự 6 bước khảo sát
-Quy trình hiện tại có hướng đúng, nhưng thiếu các cổng kiểm soát quan trọng:
-1. Chia dữ liệu theo video trước khi phân tích. Mọi khung của cùng một vết/đợt quay phải nằm cùng một split.
-2. Gom ảnh/box/mask và loại trùng, nhưng giữ liên kết tới video và defect ID.
-3. Người review nhãn, phân biệt đúng lớp, sai lớp, không lỗi và không chắc.
-4. Đo cả lớp–nền và lớp–lớp gần nhau ngay trong cùng phân tích; không đánh giá một lớp đơn độc.
-5. Kiểm tra độ lặp lại khi cùng người review lại và khi người khác review nếu có thể. Nếu chỉ có một người, ít nhất cần một đợt review lặp mù để đo độ ổn định nội bộ.
-6. Chia tập phát triển/validation/test theo video. Chọn feature và ngưỡng trên development/validation; khoá lại trước khi test.
-7. Báo kết quả theo defect và video, kèm số mẫu thực tế. Không dùng box như đơn vị độc lập nếu nhiều box thuộc cùng một vết.
-8. Sau khi chuẩn đạt, mới ghi vào BANG_CHINH và đưa vào pipeline.
-Thứ tự việc tôi đề xuất
-P0 — Làm trước
-1. Khóa baseline B3 và kiểm kê mất vết theo từng bước.
-- Dùng một bản B3 cố định.
-- Lưu box RF thô, box sau từng gate/NMS/top-K, box sau nối mảnh, box cuối.
-- Với từng vết GT, ghi bước đầu tiên làm mất vết: không sinh box, bị ngưỡng loại, bị NMS loại, bị top-K loại, bị vùng cáp loại, bị gộp sai hay box cuối sai hình.
-- Phải kiểm tra lại cách tính 96–98% raw coverage.
-Đây là cách trả lời trực tiếp câu hỏi “nên sửa bước nào để lấy lại Recall?” thay vì thêm một luật mới theo phỏng đoán.
-
-2. Triển khai lại luật vùng dày đặc và gộp mảnh, nhưng chỉ sau khi có mẫu người đánh dấu.
-- 40 ảnh cắt cần được người đánh dấu trước.
-- Đo khoảng cách, hướng, số mảnh, số vết thật, diện tích ROI và thao tác người.
-- Tách ROI review khỏi defect box để không làm sai thước.
-3. Bổ sung đáp án thiếu và hard negatives từ ALN-282.
-- Không nới top-7 hoặc ngưỡng chỉ vì muốn tăng Recall.
-- Trước hết phải biết các box bị loại là vết thật hay rác.
-- Sau khi có nhãn mới, thử nới ngưỡng trên validation theo video và đo cả FP lẫn FN.
-P1 — Chạy song song có giới hạn
-4. Khảo sát đặc tính tiếp tục trên scratch và deposit trước.
-- Scratch: ưu tiên giải quyết vùng đo đúng hình vết.
-- Deposit: làm lại theo QĐ 261 và review nhóm keo/cháy/cạ.
-- Không mở rộng sang tất cả lớp với mục tiêu tìm ngưỡng chung khi chưa có thước đáng tin.
-5. Chấm E3 một lần sau khi khóa B3.
-
-Tôi đồng ý cần có số nghiệm thu B3. Nhưng phải ghi rõ đây là kết quả trên ảnh/khung mù trong các video đã xuất hiện ở train, không phải video độc lập. Không được dùng kết quả đó để chỉnh rồi tiếp tục gọi là test.
-
-6. Đo thời gian CVAT.
-
-Đây là việc cần làm sớm, không phải chờ pipeline hoàn hảo. Chỉ cần đo một lô có đủ thao tác xoá, chỉnh, vẽ, xác nhận và bat_dinh là đã có dữ liệu tốt hơn giả định 1,7 lần.
-Hai hướng kết hợp thế nào?
-- Pipeline KH-1…6 giải quyết đưa đúng vùng tới người và giảm thao tác.
-- Bảng đặc tính giải quyết giải thích vùng đó là lớp nào, có đủ điều kiện giữ hay phải báo người.
-- Không để bảng lọc box trước khi kiểm tra Recall của RF thô.
-- Không cho bảng tự loại box chỉ dựa trên một chỉ tiêu chưa đạt kiểm chéo.
-- Chỉ dùng bảng để quyết định giữ/loại khi có đủ dữ liệu chứng minh trên đúng nguồn/cáp và split độc lập.
-Q13 — Những chỗ có thể tự lừa
-Tôi thấy ít nhất 10 nguy cơ:
-1. Rò cùng video: khung khác nhau nhưng cùng một defect quay liên tiếp. Chia ngẫu nhiên theo ảnh vẫn có thể để cùng vết ở train và test.
-2. Rò kho RAG: ảnh mẫu và ảnh query có thể là hai khung của cùng một vết.
-3. Rò ngưỡng: chọn ngưỡng trên cùng vết/video rồi báo kết quả trên chính chúng.
-4. Chọn mẫu theo nhãn: chỉ lấy box RF hoặc chỉ lấy ảnh có nhãn sẽ không đại diện toàn bộ ảnh khách.
-5. Đếm box thay vì defect: một vết bị chia thành 10 box có thể làm thống kê và metric sai lệch.
-6. Một lớp so với nền: không phản ánh bài toán đa lớp khi scratch dễ nhầm crushed/broken.
-7. Box/mask không cùng vùng đo: threshold học trên mask chuyên gia rồi áp lên box RF.
-8. GT thiếu: box đúng bị tính FP vì người chưa vẽ vết; không thể chỉ nhìn Precision để kết luận máy tệ.
-9. Sửa tiêu chí sau khi xem kết quả: QĐ 265/266 đã thay tiêu chí. Việc đó có thể hợp lý, nhưng phải lưu version cũ, version mới, lý do và không áp tiêu chí mới ngược lên cùng tập kiểm rồi gọi là xác nhận độc lập.
-10. Chỉ báo seed trung bình: ba seed không thay thế được nhiều video độc lập. Bootstrap theo video mới là cách phù hợp hơn, dù chỉ khoảng 15 video nên KTC sẽ rộng.
-Một điểm nữa: ảnh có bat_dinh không tính TP/FP/FN có thể làm metric trông đẹp hơn nếu tỷ lệ vùng bất định cao. Vì vậy phải báo riêng tỷ lệ bat_dinh, số vùng được đưa cho người và công xử lý chúng.
-
-Quy tắc bắt buộc: một tập test đã xem để sửa luật thì không còn là test độc lập cho luật mới. Đổi version tiêu chí thì phải có tập kiểm mới hoặc ghi rõ đây là phân tích hồi cứu.
-Q14 — RAG ảnh hay RAG đặc tả?
-(a) Kết quả RAG ảnh có đáng tin không?
-Chưa đủ tin để đưa vào quyết định vận hành.
-
-So sánh L4 không RAG với L4 + RAG tốt nhất:
-- P@0,3: 0,530 → 0,586.
-- R@0,3: 0,512 → 0,443.
-- F1@0,3: 0,52 → 0,50.
-- P@0,5: 0,421 → 0,386.
-- R@0,5: 0,405 → 0,293.
-RAG tăng Precision @0,3 nhưng giảm Recall và F1. Ở IoU 0,5, cả P và R đều giảm. Điều này không chứng minh RAG cải thiện tổng thể; nhiều nhất nó cho thấy một cấu hình RAG có thể giảm một số báo nhầm trong một tập kiểm chưa rõ tính độc lập.
-
-“Báo nhầm khung lành = 0” không đủ kết luận nếu không biết số khung lành được kiểm, cách lấy mẫu và có tách video hay không.
-Thiết kế kiểm RAG đúng trên Hydro
-1. Gom toàn bộ khung theo video và defect ID.
-2. Chia train/gallery, validation và test theo video. Không để ảnh cùng defect xuất hiện ở hai phía.
-3. Khi test một video, loại toàn bộ mẫu của video đó khỏi gallery.
-4. Nếu có nhiều khung của cùng defect, phải gom cùng nhóm trước khi chia.
-5. Chạy hai bài toán riêng:
-   - Biết trước lớp cần tìm.
-   - Không biết trước lớp, phải phân biệt tất cả lớp và nền.
-6. Đo theo defect và box, không chỉ theo khung.
-7. Báo P/R/F1 ở IoU 0,3 và 0,5, tỷ lệ báo nhầm nền, nhầm lớp, độ phủ theo video và thời gian.
-8. Chạy lặp với nhiều seed hoặc nhiều cách chia video nếu số video cho phép.
-Đặc biệt, TOP_K=1 rất dễ khuếch đại một mẫu sai. Phải so TOP_K=1, 3, 5 và cách tổng hợp có trọng số theo khoảng cách; không mặc định nhiều mẫu hơn là tốt hơn.
-(b) RAG đặc tả có tiềm năng hơn RAG ảnh không?
-Đồng ý một phần. Vấn đề định nghĩa lỗi là một nguyên nhân lớn của Precision thấp, nhưng không phải nguyên nhân duy nhất. Recall đang vướng ở bước giữ/bỏ box; RAG đặc tả không giải quyết được vết đã bị loại.
-
-RAG đặc tả nên được triển khai theo hướng code đo trước, tra chuẩn sau, không phải đưa một bảng số pixel cho GPT rồi kỳ vọng GPT tự áp dụng.
-
-Luồng phù hợp:
-1. Code xác định vùng ứng viên và đo feature.
-2. Tra BANG_CHINH theo lớp/cáp/nguồn.
-3. Trả kết quả định lượng: đạt, không đạt, sát ngưỡng, thiếu dữ liệu.
-4. DINOv2-kNN tìm các mẫu đã review gần nhất.
-5. Hệ thống đề xuất lớp và lý do; khi không đủ căn cứ thì báo người.
-Mô tả trực quan cho VLM chỉ là lớp hỗ trợ giải thích, không thay thế phép đo pixel.
-(c) Thứ tự định nghĩa → đo → tra chuẩn → kho mẫu có hợp lý?
-Có, nhưng phải bổ sung thước và split trước khi chọn ngưỡng.
-
-Thứ tự tôi chọn:
-1. Định nghĩa nghiệp vụ và ảnh neo.
-2. Chốt quy ước vẽ, gồm vùng không chắc.
-3. Chia dữ liệu theo video.
-4. Đo feature trên vùng đã review.
-5. Phân tích lớp–nền và lớp–lớp gần.
-6. Chọn ngưỡng trên development/validation.
-7. Khóa chuẩn.
-8. Tạo kho mẫu đạt chuẩn và kho hard negatives.
-9. Kiểm một lần trên test độc lập.
-Abrasion hiện chưa có định nghĩa đủ chắc và không có dữ liệu Hydro tương ứng. Không đưa abrasion vào kho mẫu tự động. Chỉ hiển thị ảnh neo và chuyển báo người cho tới khi có đủ nhãn.
-(d) Bảng + DINOv2-kNN nội bộ
-Đây là hướng tôi ưu tiên hơn RAG ảnh GPT, vì phù hợp ràng buộc 0 USD và chạy nội bộ. Nhưng không nên dùng kNN để tự loại box ngay từ đầu.
-
-Kho nên có ba nhóm:
-- Positive prototypes: vùng lỗi đã được review và đạt định nghĩa.
-- Hard-negative prototypes: box RF đã review là bụi, bóng, mép cáp, khe sợi, phụ kiện, nền, loá…
-- Unknown: vùng không chắc; không dùng làm âm tính.
-Không lấy mẫu âm từ vùng “không có box người”. Đó là cách tạo nhãn âm giả.
-
-TOP_K nên thử 1, 3, 5, 10. Tôi nghiêng về bắt đầu K=5, có cân nhắc khoảng cách và độ đồng thuận của hàng xóm; nhưng K=5 chỉ là cấu hình khởi đầu để kiểm, không phải kết luận. Cần kiểm tra cả trường hợp hàng xóm gần nhất rất xa: hệ thống nên báo “ngoài phân phối” thay vì buộc gán lớp.
-
-Chống rò: gallery và query phải khác video, khác defect; khi đánh giá theo video, loại toàn bộ video test khỏi gallery. Tập hard negatives dùng để phát triển không được đồng thời dùng để báo Precision test.
-
-Về mức tăng Precision LineVue: chưa thể ước lượng có trách nhiệm. Kết quả DINOv2 gọi lớp 0,70 trên Hydro không chứng minh lọc rác tốt trên LineVue. Chỉ sau khi có nhãn review ALN-282 và hard-negative bank mới có thể ước lượng.
-
-3. Ba việc nên làm ngay
-Tôi xếp theo khả năng tác động lên mục tiêu cuối cùng, không xếp theo độ hấp dẫn kỹ thuật.
-Việc 1 — Truy vết RF và khóa baseline
-P0
-
-Mục đích: lấy lại Recall đang mất ở các bước hậu xử lý.
-- Đóng băng một cấu hình B3, ghi hash/config.
-- Truy vết từng defect qua RF thô → gate → NMS/top-7 → lọc dải cáp → gộp mảnh → box cuối.
-- Phân loại nguyên nhân mất vết, không chỉ đếm số box.
-- Chấm E3 một lần sau khi khóa cấu hình, ghi rõ giới hạn cùng video với train.
-Đầu ra bắt buộc: bảng defect-level cho biết vết nào mất ở bước nào và vì sao.
-
-Việc 2 — Sửa thước LineVue và tạo kho hard negatives
-P0
-
-Mục đích: cải thiện Precision mà không làm hỏng Recall.
-- Review ALN-282 theo mẫu có phân tầng.
-- Bổ sung nhánh audit ảnh/vùng ngẫu nhiên để tìm FN mà RF không đề xuất.
-- Phân loại FP theo nguyên nhân: bụi, bóng, loá, khe sợi, mép cáp, phụ kiện, nền…
-- Đánh dấu riêng vùng đúng nhưng GT thiếu và vùng bat_dinh.
-Đầu ra bắt buộc: tập dự đoán có nhãn đáng tin, tập hard negatives và tập audit FN độc lập với RF.
-
-Việc 3 — Thử sinh vùng từ RF và xử lý scratch dày đặc
-P1
-
-Mục đích: giảm box vụn, lấy lại hình dạng vết và giảm thao tác người.
-- Người đánh dấu 40 ảnh cắt đã chuẩn bị.
-- Thử ridge/Gabor + nối mảnh theo hướng và khoảng cách.
-- Tạo review ROI riêng, không thay thế defect box trong thước.
-- So với B3 bằng cùng tập phát triển và cùng quy tắc chấm.
-Đầu ra bắt buộc: so sánh B3 với phương án vùng mới về Recall, IoU 0,5, số thao tác và thời gian nếu đo được.
-
-4. Những việc tôi khuyên chưa nên làm
-1. Chưa train RF-DETR thêm một vòng nữa. Bốn lượt train trước chưa thắng p23; cần xác định dữ liệu/luật nào đang làm mất vết trước khi tiêu thêm lượt train.
-2. Chưa khảo sát đồng loạt cả 9 lớp để tìm ngưỡng quyết định. Ưu tiên scratch và deposit; các lớp ít mẫu chỉ lưu mô tả, ảnh neo và trạng thái chưa đủ bằng chứng.
-3. Chưa đưa bảng đặc tính vào bước loại box trước RF hoặc trước khi kiểm Recall thô. Làm vậy có thể mất vết mà không biết.
-4. Chưa triển khai RAG ảnh GPT làm pipeline vận hành. Kết quả hiện có không cải thiện F1 tổng thể, lại không phù hợp ràng buộc 0 USD.
-5. Chưa dùng số box/ảnh làm mục tiêu độc lập. Một vết bị chia thành nhiều box và một ROI bao nhiều vết là hai tình huống khác nhau. Số box ít hơn không tự động đồng nghĩa với ít công người hơn.
-5. Những điểm tôi cho rằng kế hoạch hiện tại đang sai hoặc thiếu
-Điểm trong kế hoạch	Phản biện thẳng
-Khảo sát toàn bộ đặc tính rồi mới quay lại pipeline	Sai thứ tự ưu tiên. Có thể tạo ra nhiều số đo nhưng chưa giải quyết việc box đúng bị loại.
-Tìm chuẩn chung Hydro + LineVue	Chưa có bằng chứng. 0/8 ngưỡng chéo nguồn là bằng chứng ngược lại. Nên lưu chuẩn riêng trước, tìm phần giao nhau sau.
-Dùng bảng để lọc rác	Chưa đủ. Bảng đo đặc trưng, nhưng FP có nhiều nguyên nhân khác nhau; cần hard negatives và ngữ cảnh.
-Lấy 10.249 box RF làm thước LineVue	Không đo được FN nằm ngoài các box RF. Phải có audit ảnh/vùng không phụ thuộc RF.
-Gộp vùng dày đặc thành một box	Hợp lý cho giao diện review, nhưng nguy hiểm nếu dùng làm một defect trong thước P/R.
-Mục tiêu mask IoU 0,45	Chưa phản ánh đủ chất lượng scratch. Cần đo trục, độ phủ chiều dài và tràn sang sợi bên.
-Dùng RAG ảnh làm bằng chứng hệ thống hiểu lỗi	Không hợp lệ khi chưa loại trừ cùng video/cùng defect trong gallery và test.
-
-6. Thông tin nào còn thiếu để tôi đưa ra con số sát hơn?
-Tôi đã có đủ dữ liệu để đưa ra khuyến nghị chiến lược ở trên; chưa cần bạn trả lời thêm câu hỏi để hiểu mục đích dự án.
-
-Nhưng để chuyển những ước lượng V3 thành dự báo có cơ sở và viết kế hoạch thử nghiệm cụ thể, tôi cần các tài liệu sau:
-1. REF-018 V2 – Excel thật, sheet BANG_CHINH: để kiểm tra từng chỉ tiêu, cách tính, số mẫu và các ngưỡng hiện có. Phiếu tư vấn mới mô tả cấu trúc bảng, chưa có đủ 64 dòng dữ liệu.
-2. ALN-282 – kết quả review 10.249 box: nếu đã review một phần, cần cả nhãn và cách chọn mẫu; nếu chưa review, cần trạng thái hiện tại.
-3. Kết quả truy vết RF thô và từng bước hậu xử lý: để xác minh 96–98% raw coverage và xác định bước gây mất vết.
-4. Bản protocol và Class Card mới nhất: để chắc chắn quy tắc box, vùng dày đặc, lớp và bat_dinh chưa đổi so với phần mô tả trong phiếu.
-5. Thời gian thao tác CVAT: nếu chưa có, tôi sẽ đề xuất một cách đo tối giản; không cần chờ Kinectrics.
-Kết luận cuối: tôi không khuyên bỏ bảng đặc tính. Tôi khuyên đặt bảng về đúng vị trí trong hệ thống: chuẩn đo và hỗ trợ phân loại sau RF. Trong ngắn hạn, hãy tập trung vào ba nút thắt theo thứ tự: không làm mất vết ở hậu xử lý → sửa thước và nhãn → sinh vùng/box tốt hơn để giảm thao tác. Sau đó mới dùng dữ liệu đã review để hoàn thiện bảng, DINOv2-kNN và chuẩn cho khách mới.
-
-Nếu bạn gửi REF-018 V2 và kết quả ALN-282, tôi có thể phản biện trực tiếp từng dòng bảng và thiết kế đợt thử nghiệm tiếp theo với tiêu chí dừng/đạt rõ ràng.
-
-Tôi cũng có thể rà soát tiến độ AutoLine mỗi tuần và tổng hợp các thí nghiệm, kết quả, điểm nghẽn còn mở vào sáng thứ Hai nếu bạn muốn.
-
-----------
-Tôi đánh giá phần khuyến nghị này có giá trị thực tiễn cao và nên được đưa vào kế hoạch nghiên cứu AutoLine, đặc biệt vì nó nhắm đúng một trường hợp khó: vết xước mảnh, kéo dài, rộng khoảng 1–2 bề rộng sợi cáp và lệch 10–30° so với hướng sợi.
-
-Tuy nhiên, tôi không khuyến nghị áp dụng nguyên văn tất cả các ý. Có ba điểm cần điều chỉnh quan trọng:
-1. Không nên tối ưu Gabor chỉ để tăng độ tương phản trên patch; phải tối ưu khả năng phân biệt scratch với cấu trúc sợi cáp bình thường.
-2. Không nên mặc định một hướng Gabor cố định cho mọi ảnh; nên ước lượng hướng sợi cáp cục bộ rồi tìm vết xước theo góc lệch tương đối.
-3. Cần sửa cách diễn đạt về non-maximum suppression (NMS): với một ridge detector, thường giữ cực đại theo phương vuông góc với đường ridge, sau đó nối các đoạn theo phương tiếp tuyến. Không nên hiểu đơn giản là NMS dọc theo đường xước.
-Dưới đây là đánh giá từng đề xuất, gắn với tình trạng dữ liệu và pipeline AutoLine.
-1. Log-Gabor hoặc elongated real Gabor
-Nên thử trong EXP
-Đề xuất bắt đầu bằng log-Gabor hoặc Gabor thực có dạng kéo dài với \(\gamma \approx 0.3–0.7\) là hợp lý.
-
-
-
-
-
-
-
-
-
-
-Elongated real Gabor
-
-Phù hợp để dò cấu trúc có hướng và tần số không gian xác định.
-
-
-
-
-
-
-
-
-
-
-
-Log-Gabor
-
-Có đáp ứng DC bằng 0 và khả năng thiết kế băng thông theo thang log-tần số.
-
-
-Điểm cần lưu ý
-- \(\gamma\) điều khiển tỷ lệ co giãn của Gaussian envelope. Nhưng quy ước \(\gamma=\sigma_x/\sigma_y\) hay nghịch đảo có thể khác nhau giữa các thư viện và tài liệu. Phải kiểm tra hướng kéo dài thực tế của kernel.
-- Log-Gabor không mặc nhiên tốt hơn real Gabor cho scratch. Nó có ưu thế về đặc tính phổ, nhưng vẫn phải chứng minh bằng dữ liệu cáp.
-- Vết xước rộng 1–2 bề rộng sợi không có nghĩa chỉ cần một wavelength tương ứng. Độ rộng vết, tương phản, biên và cấu trúc nền cùng ảnh hưởng đến đáp ứng.
-Khuyến nghị: Đừng chọn một loại duy nhất ngay từ đầu. Giữ hai baseline: elongated real Gabor và log-Gabor, cùng ROI và cùng bộ ảnh đánh giá.
-2. Giới hạn orientation hoặc ước lượng hướng sợi cáp trước
-Ưu tiên cao nhất
-Đây là phần tôi đánh giá có giá trị nhất trong toàn bộ đề xuất.
-
-Với scratch lệch 10–30° so với strand, vấn đề không chỉ là tìm một đường có hướng. Ta cần phát hiện một cấu trúc có hướng khác với hướng cấu trúc nền tại chính vị trí đó.
-
-Tôi đề xuất quy trình:
-Ảnh ROI cáp
-
-Loại bỏ vùng ngoài cáp trước khi phân tích
-
-
-Ước lượng local strand orientation
-
-Structure tensor hoặc orientation estimator
-
-
-Tạo orientation bank tương đối
-
-Quét góc lệch 10–30° quanh hướng sợi cục bộ
-
-
-Gabor response + đánh giá tính liên tục
-
-Phân biệt scratch với strand bình thường
-
-
-Scratch candidate map
-
-Chuyển thành vùng hoặc box để hỗ trợ người gán nhãn
-
-
-Có một chi tiết kỹ thuật rất dễ nhầm: orientation của Gabor có thể biểu diễn hướng sóng (normal) thay vì hướng đường vân (tangent). Vì vậy, nếu scratch tạo thành một đường nghiêng 20° so với strand, không được mặc định truyền trực tiếp 20° vào tham số orientation. Cần kiểm tra quy ước góc của kernel bằng ảnh tổng hợp có hướng đã biết.
-
-Đề xuất quan trọng: thử hai biến thể:
-- Gabor tuyệt đối: quét các hướng cố định trong ảnh.
-- Gabor tương đối: ước lượng hướng strand cục bộ rồi quét các góc lệch tương đối.
-Biến thể thứ hai có khả năng phù hợp hơn với ảnh cáp có độ xoay và biến thiên hướng giữa các ảnh.
-3. Dùng PSO hoặc GA tối ưu filter
-Nên nghiên cứu, nhưng phải giới hạn mục tiêu
-Ý tưởng dùng Particle Swarm Optimization (PSO) hoặc Genetic Algorithm (GA) để tối ưu một số ít bộ lọc là hợp lý trong điều kiện AutoLine có giới hạn tài nguyên.
-
-Thay vì thử thủ công hàng trăm tổ hợp, có thể tối ưu các tham số:
-Tham số	Khoảng khởi đầu đề xuất
-\(\gamma\)	0.3–0.7
-Orientation offset	10–30° so với strand
-Wavelength	1–4 lần bề rộng strand
-Sigma	Thử theo nhiều tỷ lệ so với wavelength
-Number of orientations	3–7
-Number of scales	2–3
-
-Đây là khoảng khởi đầu để khảo sát, không phải cấu hình tối ưu đã được chứng minh cho LineVue.
-Vấn đề của Fisher score và contrast maximization
-Fisher score thường có dạng:
-\[
-J=\frac{(\mu_s-\mu_b)^2}{\sigma_s^2+\sigma_b^2+\epsilon}
-\]
-
-Trong đó:
-- \(s\): scratch patches.
-- \(b\): background patches.
-- \(\mu\): trung bình đáp ứng.
-- \(\sigma^2\): phương sai đáp ứng.
-Cách này dễ hiểu và phù hợp để sàng lọc tham số. Nhưng có một rủi ro: Gabor có thể đạt Fisher score cao vì phân biệt được độ sáng hoặc loại cáp, chứ không thực sự phân biệt scratch.
-
+Phải lưu cả dấu của \(z_r\), không chỉ trị tuyệt đối. Với một số loại scratch, vết có thể sáng hơn nền ở một cáp nhưng tối hơn ở cáp khác; phiếu đã nêu dấu hiệu ngược chiều giữa hai nguồn. Pasted markdown(4).md
+
+Sáu cửa sổ nền cùng ảnh hiện tại có đủ không?
+Chưa chắc. Sáu cửa sổ là khởi đầu hợp lý, nhưng phải kiểm tra:
+- Cùng strand hay khác strand?
+- Cùng vị trí tương đối trên mặt cáp?
+- Có cùng hướng phản xạ?
+- Có nằm quá gần scratch?
+- Có vô tình lấy vùng lỗi khác làm nền?
+Tôi đề nghị bổ sung nền theo ba vòng:
+1. Local: hai bên vùng nghi lỗi.
+2. Strand-matched: cùng loại sợi và vị trí tương đối.
+3. Image-level: phân phối nền toàn vùng cáp lành.
+Nếu ba phép so sánh cho kết quả mâu thuẫn, gắn background_unreliable thay vì chọn kết quả có lợi cho phân loại.
+
+Không nên chuẩn hóa màu đến mức xóa mất tín hiệu lỗi. Màu và độ sáng vẫn phải được lưu như feature gốc; giá trị đã chuẩn hóa là feature bổ sung, không ghi đè.
+
+Q4. Danh mục đặc tính tối thiểu cho từng lớp
+Trả lời ngắn
+Nên xây một bộ đặc tính chung có nhóm thuộc tính hình học, tương phản, texture, cấu trúc và ngữ cảnh, sau đó chọn subset cho từng lớp. Không cần đo tất cả feature cho tất cả lớp ngay lập tức.
+
+Tôi đề xuất chuẩn hóa theo bảng sau:
+Nhóm	Đặc tính	Phép đo	Đơn vị
+Hình học	Chiều dài	Skeleton/geodesic length	px, strand-width
+Hình học	Chiều rộng	Distance transform	px, strand-width
+Hình học	Diện tích	Pixel count	px², strand²
+Hình học	Độ thuôn	Length/width	Không đơn vị
+Hình học	Góc so với sợi	Orientation difference	độ
+Hình học	Độ phân nhánh	Skeleton endpoints/junctions	Số
+Tương phản	Độ sáng tương đối	Local median difference	L* hoặc normalized
+Tương phản	Tương phản cục bộ	Robust z / normalized contrast	Không đơn vị
+Màu	b*, chroma	CIELAB	b*, C*
+Texture	Độ nhám	Gradient/Laplacian statistics	Theo định nghĩa filter, cần ghi scale
+Texture	Năng lượng cạnh	Gradient magnitude	Theo pixel/scale
+Texture	Gabor response	Filter bank response	Không đơn vị sau normalization
+Texture	Hướng vân	Orientation histogram	độ
+Texture	Coherence	Structure tensor	0–1
+Cấu trúc	Tính liên tục	Skeleton continuity	0–1
+Cấu trúc	Phân mảnh	Số đoạn/độ dài đoạn	Số, px
+Quan hệ	Khoảng cách lỗi	Nearest-neighbor distance	px, strand-width
+Quan hệ	Mật độ lỗi	Số vùng/diện tích ROI	defects/mm² chỉ khi có scale vật lý
+Box	Độ phủ cáp	Box-mask overlap	0–1
+Box	Tỷ lệ kích thước	Box width/strand width	Không đơn vị
+
+“Độ sâu” — phải sửa cách gọi
+Đây là chỗ tôi phản biện mạnh nhất.
+
+Ảnh RGB 2D thông thường không đo được độ sâu vật lý của vết xước. Nó chỉ đo được các tín hiệu gián tiếp như:
+- Độ tối tương đối.
+- Độ rộng vùng bóng.
+- Mức thay đổi texture.
+- Độ mạnh cạnh.
+- Tương phản sáng/tối.
+Không được ghi depth_mm nếu không có phép đo 3D hoặc hệ thống quang học đã hiệu chuẩn để suy ra chiều cao/độ sâu.
+
+Nếu muốn có độ sâu vật lý, cần một phương pháp đo bề mặt có dữ liệu cao độ như profilometry, confocal, structured light hoặc phương pháp đo 3D phù hợp. ISO 25178-2:2021 là tài liệu chuẩn về tham số texture bề mặt theo phương pháp đo diện; nó không biến một ảnh RGB thông thường thành phép đo chiều sâu. 
+ISO+1
+
+
+Do đó, trong BANG_CHINH nên đổi tên:
+- depth_visual_proxy — độ sâu biểu kiến/tín hiệu bóng tối.
+- physical_depth — chỉ điền khi có thiết bị và phép đo 3D đã hiệu chuẩn.
+- depth_status — NOT_MEASURED, VISUAL_PROXY, 3D_MEASURED.
+Feature tối thiểu theo lớp
+Lớp	Nhóm feature ưu tiên
+Scratch	Dài/rộng, góc với strand, độ liên tục, tương phản, Gabor/ridge, phân mảnh
+Deposit	Diện tích, texture, tương phản, độ lồi/biểu kiến, biên vùng
+Crush	Hình dạng biến dạng, độ rộng, mất cấu trúc strand, coherence, quan hệ nhiều sợi
+Abrasion	Mức mất texture, diện tích, tương phản, cạnh và tính phân bố
+Broken	Sự gián đoạn strand, endpoint, khoảng hở, hình học đứt
+Bent	Độ cong đường strand, lệch khỏi đường tham chiếu, biến dạng cục bộ
+Welded strand	Hình thái vùng nối, texture, biên và cấu trúc sợi liên kết
+Spaced	Khoảng cách giữa strand, độ đều khoảng cách, vùng tách
+Black spot	Kích thước, độ tối tương đối, hình dạng, biên
+Shadow	Quan hệ chiếu sáng, độ mềm biên, tính liên tục theo ánh sáng; không tự động coi là lỗi
+Discoloration	CIELAB, phân bố màu, vùng chuyển tiếp; phải phân biệt đổi màu thật và ánh sáng
+
+Đây là danh mục đặc tính đề xuất, không phải định nghĩa chuyên gia đã được xác nhận cho từng lớp.
+
+Q5. Xây ngưỡng đáng tin khi cả hai nguồn đều có nhãn bằng mắt
+Trả lời ngắn
+Không dùng box vẽ tay làm chuẩn pixel tuyệt đối. Xây chuẩn tham chiếu theo cấp độ: người xác nhận vị trí/lớp, máy đo đặc tính, nhiều người kiểm tra mẫu khó, và lưu độ không chắc chắn.
+
+Tôi đề xuất ba loại ground truth:
+Loại	Vai trò
+Semantic GT	Có lỗi hay không, tên lớp nào, người xác nhận
+Geometry GT	Vùng tương đối của lỗi, mask/box/skeleton khi có thể xác định
+Measurement GT	Giá trị feature được tính theo phép đo cố định
+
+Không phải mọi vết đều cần mask hoàn hảo. Nhưng mẫu dùng để đặt ngưỡng cần có vị trí đủ chính xác để tách vùng lỗi khỏi nền.
+Quy trình tạo chuẩn
+1. Người kiểm tra xác nhận vùng lỗi và lớp, không bắt họ đo pixel bằng mắt.
+2. Dùng quy tắc hình học thống nhất để tạo ROI đo.
+3. Máy đo feature theo code/version cố định.
+4. Hai người đánh giá độc lập một phần mẫu khó.
+5. Người thứ ba giải quyết bất đồng.
+6. Lưu mức đồng thuận và độ không chắc chắn.
+Không nên chọn ngưỡng trên toàn bộ mẫu rồi báo AUC trên chính các mẫu đó. Cần chia:
+- calibration/development,
+- validation,
+- evaluation độc lập theo video.
+Với LineVue, pilot đã được dùng trong phát triển; Q4 đã xem nhiều lần; E3 được bảo vệ. Vì vậy, không đưa E3 vào việc lựa ngưỡng. Đây là nguyên tắc cần duy trì.
+Mốc số lượng mẫu
+Tôi đề xuất giai đoạn đầu:
+- 30–50 mẫu dương đã review cho mỗi lớp/cáp để khảo sát phân phối.
+- 50–100 mẫu nền khó theo mỗi loại cáp.
+- Sau đó mở rộng nếu phân phối đa dạng hoặc bất ổn.
+- Không công bố ngưỡng tự động nếu chỉ có vài mẫu dương.
+Đây là mức khởi đầu thực dụng, không phải kích thước mẫu đủ để chứng minh hiệu năng tổng quát. Số mẫu cuối cùng phải dựa trên độ biến thiên giữa video và độ rộng khoảng tin cậy.
+
+Một sửa đổi lớn: nhãn REVIEW trong REF-018 không có nghĩa là feature đó đã đủ để làm ngưỡng. Cần tách measurement_reviewed, semantic_validated, threshold_validated, operational_validated. Phiếu cho biết hiện 61 dòng nhưng duyệt 0; vì vậy tuyệt đối không gọi bảng hiện tại là tiêu chuẩn final. Pasted markdown(4).md
+
+
+Q6. Hợp nhất bộ lớp khác nhau giữa Hydro và LineVue
+Trả lời ngắn
+Không ép tất cả thành một flat class list. Dùng taxonomy phân cấp gồm lớp ngữ nghĩa chung, lớp con/biến thể theo nguồn và thuộc tính mô tả.
+Cấu trúc đề xuất
+Tầng	Ví dụ	Vai trò
+L0	DEFECT, NON_DEFECT, UNCERTAIN	Trạng thái tổng quát
+L1	SURFACE_DAMAGE, STRUCTURAL_DAMAGE, DEPOSIT, DISCOLORATION	Nhóm lỗi chung
+L2	SCRATCH, ABRASION, CRUSH, BROKEN, BENT, WELDED_STRAND, SPACED	Lớp cụ thể
+L3	LONG_SCRATCH, DENSE_SCRATCH, BLACK_SPOT, SHADOW_LIKE	Biến thể/nhãn con có điều kiện
+
+Không phải lớp nào trong ví dụ cũng có thể ánh xạ 1–1 giữa hai nguồn. Cần có bảng mapping:
+
+source_class → canonical_class → mapping_confidence → mapping_rule_version
+Phải tách lớp lỗi khỏi thuộc tính
 Ví dụ:
-- Scratch trong Hydro có độ tương phản cao.
-- Background trong Hydro tương đối đồng nhất.
-- Nhưng scratch trong LineVue có độ tương phản thấp và nằm trên nền sợi cáp nhiều kết cấu.
-Bộ lọc tối ưu trên Hydro có thể thất bại khi chuyển sang LineVue.
+- scratch là lớp.
+- dark là thuộc tính tương phản.
+- thin là thuộc tính hình học.
+- dense là thuộc tính phân bố.
+- oblique_to_strand là thuộc tính hướng.
+- uncertain là trạng thái quyết định, không phải loại defect.
+Đặc biệt:
+- shadow không tự động là defect.
+- discoloration có thể là bất thường bề mặt nhưng chưa chắc là hư hỏng cơ học.
+- black spot cần phân biệt deposit, bóng và lỗi màu.
+- abrasion có thể là biểu hiện hoặc cơ chế hư hại; không nên gộp tùy tiện với scratch nếu tiêu chí hình thái khác nhau.
+Đề xuất: giữ các lớp Hydro có định nghĩa chuyên gia như nhãn nguồn; tạo canonical taxonomy để liên kết, không xóa nhãn gốc. LineVue có thể có nhãn riêng chưa ánh xạ cho đến khi đủ bằng chứng.
 
-Vì vậy, tôi đề nghị hàm mục tiêu nhiều thành phần:
-\[
-J_{\text{total}} =
-\alpha J_{\text{separation}}
-+\beta J_{\text{recall}}
--\lambda J_{\text{false-positive}}
--\eta J_{\text{instability}}
-\]
+Q7. Xử lý vùng scratch dày đặc và nhiều lỗi trộn lẫn
+Trả lời ngắn
+Không nên áp dụng một quy tắc “mỗi vùng liên thông là một lỗi” hoặc “mỗi vết nhỏ là một box”. Cần tách vùng review, instance defect và nhóm lỗi thành ba khái niệm riêng.
 
-Trong đó:
-- \(J_{\text{separation}}\): khả năng phân biệt scratch/background.
-- \(J_{\text{recall}}\): khả năng phát hiện các scratch đã được xác nhận.
-- \(J_{\text{false-positive}}\): phản ứng sai trên strand bình thường.
-- \(J_{\text{instability}}\): độ biến động khi thay đổi loại cáp, nguồn ảnh hoặc điều kiện chiếu sáng.
-Tôi sẽ không để PSO/GA tối ưu trực tiếp trên E3. E3 phải được giữ làm tập đánh giá độc lập theo đúng quy định gold. Việc chia train/validation cũng nên theo video, không chia ngẫu nhiên patch từ cùng video sang hai tập.
-PSO hay GA?
-Tiêu chí	PSO	GA
-Không gian tham số liên tục	Phù hợp	Có thể dùng
-Tìm kiếm tham số rời rạc	Cần mã hóa	Linh hoạt
-Cài đặt ban đầu	Tương đối đơn giản	Phức tạp hơn
-Kiểm soát số lần đánh giá	Dễ giới hạn	Dễ giới hạn
-Khuyến nghị	Thử trước	Đối chứng nếu cần
+Đây là vấn đề hình học và ngữ nghĩa, không chỉ là vấn đề chọn ngưỡng pixel.
+Ba cấp biểu diễn
+Cấp	Định nghĩa	Dùng để
+Review ROI	Vùng cần người kiểm tra	Giảm thao tác tìm kiếm
+Defect instance	Một lỗi cụ thể có thể tách biệt	Box/mask và đếm lỗi
+Defect cluster	Nhóm nhiều lỗi gần nhau hoặc chồng lấn	Cảnh báo vùng dày đặc
 
-Khuyến nghị: bắt đầu với grid search nhỏ để kiểm tra tính đúng đắn, sau đó PSO. Chưa cần GA nếu PSO đã tìm được cấu hình ổn định. Cả hai đều chỉ là phương pháp tìm kiếm tham số, không phải bằng chứng rằng bộ lọc tốt hơn.
-4. Separable hoặc recursive implementation
-Nên tối ưu sau khi chứng minh hiệu quả
-Đây là đề xuất có ích về mặt triển khai, nhưng không nên ưu tiên trước chất lượng phát hiện.
+Ví dụ, một vùng 100 × 100 px có thể chứa:
+- 5 vết scratch tách biệt;
+- 2 scratch giao nhau;
+- một vùng abrasion lớn;
+- một deposit nằm cạnh scratch.
+Không được buộc cả vùng thành một nhãn scratch duy nhất chỉ vì scratch là thành phần chiếm đa số.
+Luật tách/gộp đề xuất
+Tách thành instance riêng khi:
+- Có khoảng cách nền rõ giữa các thành phần.
+- Hướng hoặc hình thái cho thấy hai đường lỗi độc lập.
+- Có thể xác định hai trục trung tâm riêng.
+- Tách ra không làm mất tính liên tục hình học của từng lỗi.
+Gộp thành một instance khi:
+- Thành phần thực sự liên tục về cấu trúc.
+- Không thể xác định ranh giới giữa các phần một cách đáng tin cậy.
+- Chúng tạo thành một vùng hư hại chung mà việc tách sẽ là tùy tiện.
+Gắn cluster khi:
+- Nhiều instance ở quá gần nhau.
+- Vùng bị che khuất hoặc giao nhau.
+- Không đủ bằng chứng xác định số instance.
+Đặc tính nên đo cho vùng dày đặc
+- Số component sau segmentation.
+- Khoảng cách giữa các skeleton.
+- Hướng từng component.
+- Tỷ lệ diện tích phủ.
+- Mật độ scratch trên diện tích ROI.
+- Mức giao nhau.
+- Số điểm junction.
+- Độ tin cậy tách instance.
+Với scratch mảnh, tôi khuyến nghị thử skeleton/ridge + orientation-aware linking, nhưng không dùng skeleton làm ground truth tuyệt đối. Nếu scratch quá gần nhau, kết quả nên là DENSE_MIXED_REGION, yêu cầu người xem xét.
+Đặt tên vùng trộn
+Nên dùng nhãn có cấu trúc:
+region_type = DENSE_MIXED_DEFECT
+members = [SCRATCH, ABRASION, DEPOSIT]
+instance_count = UNKNOWN
+review_required = true
 
-Gabor 2D có Gaussian envelope có thể khai thác cấu trúc separable trong một số trường hợp. Tuy nhiên, kernel Gabor xoay bất kỳ không phải lúc nào cũng tách chính xác thành hai phép tích chập 1D đơn giản.
 
-Recursive filtering có thể tăng tốc, nhưng thường liên quan đến xấp xỉ và phải kiểm tra sai số.
+Đừng tạo lớp mới như scratch_deposit_crush cho từng tổ hợp. Số lớp tổ hợp sẽ bùng nổ và không thể duy trì.
 
-Tôi đề xuất so sánh ba phiên bản:
-1. Direct 2D convolution — baseline tham chiếu.
-2. Separable hoặc low-rank approximation — nếu sai số chấp nhận được.
-3. Recursive approximation — nếu thực sự giảm thời gian.
-Đo trên cùng ảnh, cùng cấu hình:
-- Thời gian xử lý mỗi ROI.
-- Peak memory.
-- Sai số của response map so với direct convolution.
-- Sai khác số lượng scratch candidate.
-- Sai khác precision/recall sau hậu xử lý.
-Với RTX 2060 6GB và giới hạn chi phí của AutoLine, cần đo cả CPU và GPU. Không mặc định GPU nhanh hơn cho các ROI nhỏ, vì chi phí truyền dữ liệu và khởi tạo kernel có thể lớn hơn thời gian tính toán.
-5. Learnable Gabor trong lightweight network
-Chưa nên ưu tiên ở giai đoạn hiện tại
-Đây là hướng có tiềm năng, nhưng tôi không khuyến nghị đưa ngay vào nhánh thực nghiệm đầu tiên.
+Đầu ra hệ thống nên có hai đối tượng: một review ROI bao ngoài và các instance candidate bên trong. Điều này phù hợp với mục tiêu giảm công người/ảnh hơn là cố ép mọi vùng thành box riêng ngay lập tức.
 
-Có hai cách:
-- Fixed Gabor initialization: tạo bank Gabor cố định, dùng response map làm input cho một classifier nhỏ.
-- Learnable Gabor: khởi tạo bằng Gabor rồi cho phép mạng học một phần hoặc toàn bộ tham số filter.
-Cách thứ nhất phù hợp hơn với AutoLine hiện tại vì:
-- Dễ giải thích.
-- Ít tham số.
-- Dễ kiểm tra từng response.
-- Có thể đánh giá tác dụng của Gabor độc lập với classifier.
-Nếu dùng learnable Gabor, tôi khuyến nghị giữ tham số có ràng buộc, tránh để mạng biến filter thành một bộ convolution không còn đặc tính Gabor. Ví dụ, chỉ cho phép học orientation, wavelength và một số tham số hình dạng trong khoảng đã xác định.
+Q8. Thiết kế bảng tra cứu khi detect
+Trả lời ngắn
+REF-018 nên chuyển dần từ một bảng Excel đo feature thành một bộ profile có schema và version, trong đó Excel là giao diện quản lý/duyệt, còn logic quyết định nằm trong code có test.
+Kiến trúc bảng đề xuất
+Bảng	Nội dung
+FEATURE_DICTIONARY	Tên, định nghĩa, đơn vị, công thức, scale, hướng tốt/xấu
+CANONICAL_CLASSES	Taxonomy và định nghĩa lớp
+SOURCE_CLASS_MAPPING	Mapping Hydro/LineVue sang lớp chung
+CABLE_PROFILES	Loại cáp, nguồn, đặc tính nền và profile
+CLASS_FEATURE_RULES	Phân phối/miền giá trị feature theo lớp
+DECISION_RULES	Quy tắc đặt tên, cảnh báo, review
+VALIDATION_RECORDS	Bộ dữ liệu, video, số mẫu, metric và phiên bản
+PROFILE_HISTORY	Lịch sử thay đổi, người duyệt, lý do
 
-Điều kiện để triển khai: phải có tập scratch/background đã được kiểm tra nhãn đủ tin cậy, phân chia theo video, và có đủ mẫu đại diện cho các loại cáp. Nếu chưa có, mạng có thể học đặc điểm của nguồn ảnh thay vì học scratch.
-6. Hậu xử lý: NMS, hysteresis và morphological linking
-Nên đưa vào cùng EXP
-Đây là phần rất quan trọng. Một bộ lọc Gabor đơn lẻ thường tạo ra response map có nhiều đoạn đứt, phản ứng trên sợi cáp bình thường và các vùng nhiễu.
+Mỗi rule nên có tối thiểu:
+rule_id
+canonical_class
+feature_id
+cable_profile_id
+measurement_version
+lower_bound
+upper_bound
+expected_direction
+confidence
+validation_status
+source_dataset
+n_positive
+n_negative
+video_count
+valid_from
+version
 
-Tôi đề xuất quy trình:
 
-A. Directional non-maximum suppression
+Luồng tra cứu
+1. Detector tạo vùng nghi lỗi.
+2. Hệ thống nhận dạng loại cáp và độ tin cậy.
+3. Chọn profile cáp.
+4. Đo các feature theo đúng measurement_version.
+5. Kiểm tra dữ liệu có nằm trong miền đã xác thực không.
+6. So sánh với từng lớp.
+7. Trả về lớp phù hợp nhất, các lớp cạnh tranh, cảnh báo hoặc review.
+Khi các feature mâu thuẫn
+Ví dụ:
+- Hình dạng rất giống scratch.
+- Texture giống abrasion.
+- Độ sáng không phù hợp cả hai.
+- Loại cáp được nhận dạng với confidence thấp.
+Không nên cộng điểm đơn giản rồi buộc chọn lớp cao nhất. Nên trả về:
+predicted_class = UNCERTAIN
+candidate_classes = [SCRATCH, ABRASION]
+conflict_features = [texture, local_contrast]
+reason = FEATURE_CONFLICT
+review_required = true
 
-Nếu đang dò một đường ridge:
-- Giữ cực đại theo phương vuông góc với ridge.
-- Không xóa các điểm liên tiếp theo chiều dài của ridge.
-Mục đích là làm đường xước mảnh hơn mà không làm mất tính liên tục.
 
-B. Hysteresis thresholding
+Khi ngoài phân phối (OOD)
+Có ít nhất bốn trường hợp:
+- Loại cáp chưa có profile.
+- Feature nằm ngoài miền đo đã xác nhận.
+- Kết hợp feature chưa từng xuất hiện trong tập phát triển.
+- Hình thái lỗi không thuộc taxonomy.
+Khi đó trả về OUT_OF_DISTRIBUTION hoặc UNSEEN_DEFECT, không ép phân loại.
 
-Dùng hai ngưỡng:
-- Ngưỡng cao: xác định vùng scratch có độ tin cậy cao.
-- Ngưỡng thấp: giữ các điểm yếu nhưng nối được với vùng tin cậy cao.
-Cách này phù hợp với scratch có độ tương phản thay đổi dọc chiều dài.
+Đây là một hướng có tiền lệ trong nhận dạng lỗi công nghiệp: phân biệt nhận dạng lớp đã biết với bất thường/lớp chưa biết. Nhưng OOD detector cũng có false positive và cần đánh giá trên dữ liệu miền mới; không nên xem nó là cơ chế bảo đảm phát hiện mọi lỗi chưa biết. Các khảo sát gần đây về phát hiện lỗi bề mặt công nghiệp cũng phân biệt close-set và open-set detection. 
+ScienceDirect+1
 
-C. Orientation-aware morphological linking
 
-Nối các đoạn scratch dựa trên:
-- Khoảng cách giữa hai đoạn.
-- Chênh lệch hướng.
-- Độ liên tục hình học.
-- Độ rộng tương đối.
-- Mức độ tương đồng của response.
-Không nên dùng closing với kernel lớn trên toàn ảnh. Nó có thể nối các sợi cáp bình thường với nhau hoặc biến nhiều vết xước gần nhau thành một vùng giả.
+Một quy tắc quan trọng: profile chưa được kiểm chứng không được phép tự động phát ra cảnh báo có tính kết luận. Chỉ được đưa ra gợi ý và yêu cầu người xem.
 
-D. Giữ lại uncertainty
+Q9. Khách/cáp mới ít ảnh: cần bao nhiêu mẫu và hiệu chỉnh thế nào?
+Trả lời ngắn
+Không có một con số k-shot duy nhất bảo đảm hiệu chuẩn đáng tin. k=1/3/5 phù hợp để nghiên cứu khởi tạo profile, nhưng không đủ để tự động kết luận ngưỡng đã ổn định.
 
-Không ép mọi candidate thành scratch hoặc background. Cần có ba trạng thái:
-- Scratch candidate.
-- Background.
-- Uncertain — chuyển cho người kiểm tra.
-Đây là cách phù hợp với mục tiêu giảm thao tác con người, thay vì chỉ tối đa hóa số lượng candidate tự động.
-7. Đánh giá lại bảng Trade-offs
-Bảng trong tài liệu có hướng phân loại đúng, nhưng một số nhận định cần diễn đạt thận trọng hơn.
-Phương pháp	Đánh giá đối với AutoLine	Quyết định
-Classical Gabor bank	Baseline dễ kiểm tra, ít rủi ro	Bắt buộc thử
-PSO/GA	Có thể tìm cấu hình phù hợp dữ liệu cáp, nhưng dễ overfit	Thử PSO sau baseline
-Backprop/CNN joint	Có thể đạt hiệu năng cao hơn nếu có nhãn tốt	Để giai đoạn sau
-Log-Gabor	Đáng thử vì đặc tính phổ, nhưng chưa chứng minh tốt hơn real Gabor trên ảnh cáp	So sánh trực tiếp
-Fast implementation	Giảm thời gian nếu response thực sự trở thành nút thắt	Chỉ tối ưu sau benchmark
+Tôi đề xuất chia hai loại dữ liệu:
+- Ảnh/vùng cáp lành để học nền và độ biến thiên.
+- Vết lỗi đã được xác nhận để hiệu chuẩn phân phối lỗi.
+Nếu chỉ có 5 ảnh lỗi mà không có nền lành đại diện, hệ thống không thể ước lượng đáng tin mức false-positive.
+Giai đoạn hiệu chuẩn đề xuất
+Giai đoạn	Mẫu khởi đầu	Hệ thống được phép làm gì
+K=1	1 mẫu lỗi + nền lân cận	Gợi ý, chưa tự động kết luận
+K=3	3 mẫu lỗi ở các ảnh khác nhau	Tạo profile thử nghiệm
+K=5	5 mẫu lỗi, có đa dạng hình thái	Đánh giá khả năng hiệu chỉnh
+K=10–20	Nhiều video/điều kiện	Bắt đầu xem xét profile có kiểm soát
+Mở rộng	Theo độ biến thiên thực tế	Xác nhận profile vận hành
 
-Hai điểm cần chỉnh trong bảng gốc:
-- “Log-Gabor — Better frequency behavior, 0 DC — Best for natural images/lines”: 0 DC là đặc tính đúng, nhưng không đủ để kết luận log-Gabor tốt nhất cho natural images hoặc scratch trên cáp.
-- “Backprop/CNN joint — Highest task performance”: đây không phải kết luận tổng quát. Hiệu năng phụ thuộc dữ liệu, nhãn, kiến trúc, cách chia tập và khả năng tổng quát hóa.
+Các con số trên là thiết kế khảo sát, không phải định mức đủ mẫu. Nếu 10 vết đều đến từ một video, chúng có thể cung cấp ít thông tin hơn 5 vết từ nhiều video khác nhau.
+Phương pháp hiệu chỉnh
+Ưu tiên:
+1. Ước lượng nền cục bộ của cáp mới.
+2. So sánh với phân phối feature của profile đã có.
+3. Dịch/chỉnh ngưỡng theo feature có bằng chứng ổn định.
+4. Chỉ hiệu chỉnh feature được chứng minh cần thích ứng.
+5. Giữ các feature khác ở trạng thái chưa hiệu chuẩn.
+6. Kiểm tra trên một số ảnh/video không tham gia tạo profile.
+Không nên điều chỉnh tất cả ngưỡng bằng một hệ số duy nhất.
+Phải có trạng thái profile
+- COLD_START: chưa đủ dữ liệu.
+- PROVISIONAL: đã có hiệu chỉnh ban đầu.
+- VALIDATED: đã kiểm tra độc lập.
+- PRODUCTION_APPROVED: được duyệt vận hành.
+- SUSPENDED: có drift hoặc lỗi nghiêm trọng.
+Đây là cách an toàn hơn việc lưu một ngưỡng rồi mặc định nó có hiệu lực cho khách mới.
 
-8. Đề xuất EXP cụ thể cho AutoLine
-Tôi đề nghị tách thành một nhánh thực nghiệm riêng, ví dụ EXP-GABOR-OPT, không gộp chung với EXP đo feature của tất cả các lớp khuyết tật.
-EXP-GABOR-OPT — Oriented Thin Scratch
-Đề xuất thiết kế, chưa phải EXP đã duyệt
-Mục tiêu
+Các nghiên cứu few-shot industrial anomaly detection có thử nghiệm 1/2/4-shot, nhưng đó là các giao thức cụ thể của nghiên cứu và benchmark, không phải bằng chứng rằng 1–4 mẫu đủ để hiệu chuẩn ngưỡng vật lý cho cáp. 
+Open Access CVF+2
 
-Kiểm tra liệu Gabor có thể tạo ra scratch candidate tốt hơn trên nền sợi cáp, đặc biệt với scratch lệch 10–30° so với strand.
 
-Các nhánh đối chứng
-1. Classical elongated real Gabor.
-2. Log-Gabor.
-3. Orientation-adaptive Gabor dựa trên local strand direction.
-4. Orientation-adaptive Gabor + PSO optimization.
-5. Gabor response + directional NMS + hysteresis + linking.
+Q11. Tích hợp đặc tính FINAL vào RF-DETR rồi train
+Trả lời ngắn
+Tôi chọn lộ trình (e) trước, (a) có kiểm soát sau, (d) song song; (b) khi dữ liệu đủ; (c) chưa ưu tiên.
 
-Dữ liệu và đánh giá
-- Dùng các patch scratch và background đã được người kiểm tra xác nhận.
-- Background phải bao gồm strand bình thường, vùng giao nhau, vùng phản sáng và vùng có texture mạnh.
-- Chia dữ liệu theo video.
-- Không dùng E3 trong quá trình tối ưu.
-- Đánh giá riêng Hydro và LineVue, không gộp hai nguồn thành một kết quả duy nhất.
-  
-  Đầu ra bắt buộc
-- Precision/Recall/F1 cho scratch.
-- False-positive rate trên vùng strand bình thường.
-- Recall theo nhóm độ rộng scratch.
-- Recall theo góc lệch so với strand.
-- Tỷ lệ scratch bị phân mảnh.
-- Số thao tác thêm/xóa/sửa trên mỗi ảnh.
-- Thời gian xử lý mỗi ảnh.
+Không nên đưa toàn bộ feature table vào RF-DETR ngay khi bảng chưa được xác nhận. Đặc tính phải được chứng minh độc lập trước khi trở thành mục tiêu huấn luyện.
+Xếp hạng năm phương án
+Phương án	Khuyến nghị	Lý do
+(a) Chuẩn hóa nhãn train	Có điều kiện	Chỉ làm sau khi taxonomy và quy tắc hình học được duyệt
+(b) Auxiliary heads / multi-task	Giai đoạn sau	Có thể học thuộc tính, nhưng cần nhãn thuộc tính tin cậy
+(c) Đặc tính làm đầu vào phụ	Chưa ưu tiên	Dễ phụ thuộc pipeline feature và lỗi hiệu chuẩn
+(d) Hard negatives / sample weighting	Nên thử sớm	Có thể cải thiện phân biệt nền và lỗi khó
+(e) Giữ RF, tra cứu sau detect	Bắt buộc làm baseline	Đo giá trị của bảng mà không thay đổi detector
 
-Các phép đo nên ưu tiên
-Đây là các chiều đánh giá đề xuất, chưa phải số liệu thực nghiệm.
-Phân nhóm	Mục đích
-Góc lệch 10–15°	Kiểm tra scratch gần song song với strand
-Góc lệch 15–20°	Kiểm tra khả năng phân biệt hướng
-Góc lệch 20–30°	Kiểm tra khả năng phát hiện scratch rõ hướng
-Rộng 1 strand	Trường hợp mảnh nhất
-Rộng 1–2 strands	Trường hợp mục tiêu
-Scratch đứt đoạn	Kiểm tra linking
-Strand bình thường	Đo false positives
-Giao nhau/texture mạnh	Kiểm tra nhiễu khó
+Lộ trình kỹ thuật
+Giai đoạn 1 — Không thay RF-DETR
 
-Không nên dùng các nhóm góc này để tạo ra một tiêu chí nghiệm thu quá sớm nếu số lượng mẫu mỗi nhóm chưa đủ.
-9. Điều tôi muốn bổ sung vào chiến lược tổng thể
-Tôi không đề xuất thay RF-DETR bằng Gabor.
+RF-DETR sinh candidate. Bộ đặc tính chạy sau detector để:
+- phân loại lại;
+- phát hiện xung đột;
+- đề xuất box/mask;
+- cảnh báo OOD;
+- ưu tiên review.
+Đo công người/ảnh. Đây là baseline bắt buộc.
 
-Vai trò phù hợp hơn là:
-RF-DETR
+Giai đoạn 2 — Chuẩn hóa nhãn
 
-Sinh defect candidates và đảm bảo khả năng bao phủ các loại khuyết tật
+Chỉ chuẩn hóa nhãn của các mẫu đã được người duyệt theo quy tắc đã khóa. Không tự động sửa toàn bộ nhãn cũ bằng feature table rồi dùng chính chúng làm dữ liệu huấn luyện.
 
-Gabor scratch detector
+Giai đoạn 3 — Hard-negative mining
 
-Tìm tín hiệu scratch mảnh, định hướng trong ROI cáp
+Thu thập các vùng nền dễ bị nhầm:
+- strand bình thường;
+- phản sáng;
+- bóng;
+- giao nhau;
+- vùng mòn nhưng không phải scratch;
+- các vùng texture mạnh.
+Chỉ đưa vào negative set sau khi người kiểm tra xác nhận. Trường hợp chưa rõ phải để ignore/uncertain, không ép thành negative.
 
-Candidate fusion / review prioritization
+Giai đoạn 4 — Auxiliary heads
 
-Kết hợp box RF, scratch response và mức độ không chắc chắn
+Khi có nhãn thuộc tính đủ tin cậy, thử thêm các đầu ra:
+- defect class;
+- scratch width group;
+- orientation relative to strand;
+- severity/extent;
+- dense-region indicator.
+Không cần huấn luyện mọi thuộc tính ngay từ đầu.
+Rủi ro vòng lặp tự xác nhận
+Đây là nguy cơ thực sự:
+1. Dùng feature table tạo nhãn.
+2. Train RF-DETR bằng nhãn đó.
+3. Dùng RF-DETR dự đoán.
+4. Dùng feature table xác nhận RF-DETR đúng.
+Kết quả có thể tự củng cố sai lệch của chính luật ban đầu.
 
-Human review
+Cách tránh:
+- Nhãn train phải có người xác nhận độc lập.
+- Giữ một tập evaluation không tham gia tạo feature rule.
+- Tách video, không chỉ tách ảnh.
+- Feature table không được tự động quyết định nhãn của tập kiểm.
+- Báo kết quả detector và kết quả tra cứu riêng.
+- Chỉ chấp nhận cải tiến khi công người/ảnh giảm mà tỷ lệ lỗi bị bỏ sót không tăng vượt giới hạn đã duyệt.
+Bao nhiêu mẫu mỗi lớp mới nên train?
+Không có ngưỡng phổ quát. Với RF-DETR Small và GPU 6GB, tôi không khuyên đặt một con số cố định rồi coi đó là đủ.
 
-Giữ quyền quyết định cuối cùng cho người gán nhãn
+Có thể dùng các mốc để lập kế hoạch:
+- Dưới 30 instance đã review/lớp: chủ yếu nghiên cứu feature và lỗi nhãn.
+- 30–100: thử nghiệm huấn luyện có kiểm soát, kết luận còn yếu.
+- 100–300: có thể đánh giá một thử nghiệm fine-tune nếu có nhiều video và hình thái đa dạng.
+- Trên 300: bắt đầu có điều kiện tốt hơn để thử auxiliary attributes, nhưng vẫn phụ thuộc độ đa dạng và chất lượng nhãn.
+Đây là mốc quản lý thử nghiệm, không phải định luật thống kê. 300 vết cùng một kiểu trong một video không thay thế được dữ liệu đa dạng từ nhiều video/cáp.
 
-Đặc biệt, cần phân biệt hai trường hợp:
-- RF bỏ sót scratch nhưng Gabor phát hiện được: Gabor có giá trị bổ sung recall.
-- RF đã phát hiện scratch nhưng Gabor chỉ làm tăng confidence: Gabor có thể giúp ưu tiên review, nhưng chưa chắc giảm số thao tác.
-Chỉ trường hợp đầu tiên mới trực tiếp chứng minh Gabor bổ sung khả năng phát hiện. Cả hai trường hợp đều cần đo tác động lên thao tác con người.
-10. Kết luận và thứ tự ưu tiên
-Tôi xếp mức ưu tiên như sau:
-Hạng	Hạng mục	Ưu tiên
-1	Local strand orientation estimation	Rất cao
-2	Real Gabor vs. Log-Gabor baseline	Rất cao
-3	Orientation-relative filter bank	Rất cao
-4	Directional NMS + hysteresis + linking	Cao
-5	PSO optimization	Cao, sau baseline
-6	Separable/recursive implementation	Sau khi chứng minh hiệu quả
-7	Learnable Gabor / lightweight CNN	Giai đoạn sau
+Kết luận Q11: Đặc tính FINAL nên đi vào RF-DETR trước hết dưới dạng định nghĩa nhãn và dữ liệu huấn luyện có kiểm soát, không phải tất cả đều phải biến thành input tensor hoặc loss function.
 
-Một điểm tôi muốn nhấn mạnh: AutoLine đang cần chứng minh giảm chi phí gán nhãn, không chỉ chứng minh Gabor phát hiện được scratch. Do đó, chỉ số cuối cùng phải là số thao tác người dùng cần thực hiện trên mỗi ảnh và thời gian thực tế, cùng với recall và precision để bảo đảm không đánh đổi khả năng phát hiện.
-Tôi cần thêm một thông tin để chốt thiết kế
-Trong dữ liệu LineVue, vết xước mảnh hiện có mask/đường trung tâm đã được người gán nhãn xác nhận, hay chủ yếu chỉ có bounding box?
+Q12. Nếu chọn D hoặc E: khi nào LineVue ổn định và đưa Hydro vào thế nào?
+Trả lời ngắn
+Chọn D làm trình tự triển khai. Nhưng ổn định LineVue không có nghĩa là đạt một con số recall hoặc chạy tốt vài lô. Phải ổn định cả chất lượng phát hiện, công người/ảnh và khả năng giữ kết quả qua các lô/video mới.
 
-Điều này quyết định cách thiết kế hàm mục tiêu cho PSO: nếu có mask, ta có thể đo response trên scratch và nền một cách chính xác hơn; nếu chỉ có box, cần tránh để phần lớn nền bên trong box làm sai lệch Fisher score.
+EXP-027 cho thấy khởi tạo từ Hydro rồi fine-tune LineVue tốt hơn COCO trong thí nghiệm được mô tả; EXP-020 cho thấy Hydro chạy thẳng trên LineVue không có tín hiệu. Vì vậy, Hydro nên được xem là nguồn hỗ trợ học biểu diễn, không phải nguồn chuẩn hóa ngưỡng LineVue. Pasted markdown(4).md
+
+Định nghĩa LineVue ổn định
+Tôi đề xuất yêu cầu đồng thời năm điều kiện:
+Tiêu chí	Mốc đề xuất ban đầu
+Số lô Stage 1	Ít nhất 3 lô liên tiếp
+Video/điều kiện	Có nhiều video, không chỉ cùng một video
+Công người/ảnh	Không dao động lớn giữa các lô; không còn xu hướng tăng/giảm mạnh
+Recall lỗi quan trọng	Không tụt vượt giới hạn đã duyệt
+Profile đặc tính	Các feature trọng yếu không thay đổi phân phối ngoài mức dự kiến
+
+Không lấy “chênh dưới 5%” làm chuẩn tuyệt đối. Có thể dùng 5% làm mốc cảnh báo thử nghiệm, nhưng phải xét số ảnh, số defect và độ bất định.
+Đề xuất tiêu chí vận hành
+- Công người/ảnh giảm ít nhất 15% so với baseline thủ công hoặc baseline hiện tại, nếu phép đo thời gian xác nhận được.
+- Không tăng đáng kể số lỗi nghiêm trọng bị bỏ sót.
+- Không có lớp quan trọng nào giảm recall vượt giới hạn được chủ dự án duyệt.
+- Không có một loại cáp/video mới làm tăng đột biến thao tác sửa.
+- Kết quả ổn định trên ít nhất 3 lô liên tiếp.
+Các ngưỡng này là đề xuất để Andy duyệt, chưa phải tiêu chí đã được xác nhận.
+Đưa Hydro vào sau khi LineVue ổn định
+Không nên làm một lần theo kiểu trộn toàn bộ Hydro và LineVue rồi train lại.
+
+Tôi đề nghị bốn thử nghiệm tách biệt:
+Thử nghiệm	Dữ liệu	Mục đích
+H0	Model LineVue hiện hành	Baseline không thay đổi
+H1	Hydro bổ sung cùng lớp	Kiểm tra khả năng tăng đa dạng hình thái
+H2	Hydro bổ sung lớp mới	Kiểm tra khả năng mở rộng taxonomy
+H3	Hydro + LineVue, huấn luyện lại có cân bằng	Kiểm tra khả năng tổng quát hóa
+
+Đối với từng thử nghiệm:
+- Giữ một tập LineVue evaluation cố định.
+- Không dùng tập evaluation để chọn checkpoint hoặc chỉnh ngưỡng.
+- Theo dõi riêng từng loại cáp.
+- Báo công người/ảnh.
+- Báo false negative và false positive.
+- Nếu LineVue giảm chất lượng, phải có khả năng quay về H0.
+Cân bằng dữ liệu
+Không nên quyết định tỷ lệ Hydro/LineVue bằng một tỷ lệ cố định từ đầu. Cần thử một số mức có kiểm soát và cân bằng theo:
+- lớp;
+- loại cáp;
+- hình thái lỗi;
+- số video;
+- chất lượng nhãn.
+Hydro chỉ được thêm vào một lớp nếu mapping giữa lớp Hydro và canonical class đủ rõ. Nếu không, giữ nhãn nguồn và không ép ánh xạ.
+Đặc tính Hydro nên xây khi nào?
+Làm song song ở mức khảo sát, chưa đưa vào profile vận hành LineVue.
+
+Cụ thể:
+- Đo Hydro theo cùng định nghĩa feature.
+- Lưu riêng profile Hydro.
+- Kiểm tra sự khác biệt với LineVue.
+- Chỉ dùng làm dữ liệu bổ sung cho detector nếu thử nghiệm chứng minh có lợi.
+- Không lấy ngưỡng Hydro để thay ngưỡng LineVue.
+Đây là cách tận dụng dữ liệu công khai mà không làm nhiễm chuẩn nghiệp vụ của khách hàng.
+
+Q10. Kế hoạch 2–3 tuần: việc nào trước, việc nào không nên làm?
+Trả lời ngắn
+Tôi đề nghị không triển khai đồng thời tất cả 9 lớp. Trong 2–3 tuần, tập trung xây được một hệ thống đặc tính có định nghĩa rõ, đo lặp lại được và có thể kiểm chứng, bắt đầu từ scratch, sau đó deposit và crush/abrasion.
+Tuần 1 — Khóa khung đo lường
+Ưu tiên số 1
+1. Chốt taxonomy chung và mapping Hydro/LineVue.
+2. Chốt dictionary cho feature: định nghĩa, đơn vị, công thức, scale, vùng đo.
+3. Chọn một nhóm feature cho scratch.
+4. Kiểm tra code đo feature trên các ảnh có người review.
+5. Xác định feature nào là COMMON, DOMAIN_SPECIFIC hoặc UNVALIDATED.
+Đầu ra:
+- FEATURE_DICTIONARY v0.1.
+- CANONICAL_CLASSES v0.1.
+- Scratch feature profile v0.1.
+- Báo cáo chất lượng đo.
+Không làm: thêm hàng loạt ngưỡng mới vào REF-018 trước khi thống nhất định nghĩa và phép đo.
+Tuần 2 — Xây profile LineVue scratch
+1. Review mẫu scratch và nền cáp lành.
+2. Đo lại các feature quan trọng.
+3. Kiểm tra riêng từng loại cáp.
+4. Thử local normalization và strand-relative geometry.
+5. Xác định đặc tính chung/riêng.
+6. Tạo profile thử nghiệm, chưa cho phép tự động phân loại cuối.
+Đầu ra:
+- LINEVUE_SCRATCH_PROFILE v0.1.
+- Bảng phân phối feature.
+- Các trường hợp feature mâu thuẫn.
+- Báo cáo chuyển cáp/ngoài phân phối.
+Tuần 3 — Kiểm chứng tích hợp và giá trị vận hành
+1. Chạy detector hiện hành.
+2. Đo feature trên vùng detector đề xuất.
+3. Tra profile và đưa ra gợi ý lớp/cảnh báo.
+4. So sánh với quy trình hiện tại về công người/ảnh.
+5. Review các lỗi phân loại và vùng chưa chắc chắn.
+6. Chốt feature nào được phép dùng tự động, feature nào chỉ hỗ trợ người.
+Đầu ra:
+- Pipeline detector → feature → profile → review.
+- Báo cáo công người/ảnh.
+- Danh sách feature được duyệt hoặc phải nghiên cứu thêm.
+
+Những việc tôi khuyên không làm trong 2–3 tuần
+Không nên làm	Vì sao
+Gộp tất cả ngưỡng Hydro và LineVue	EXP-095 đã cho thấy thất bại
+Xây đủ 9 lớp cùng lúc	Dàn trải nguồn lực, khó review
+Đặt depth_mm từ ảnh RGB	Không có cơ sở đo chiều sâu vật lý
+Dùng box vẽ tay làm chuẩn pixel tuyệt đối	Nhãn chưa có độ chính xác đo lường
+Tối ưu mọi feature bằng ML ngay	Chưa biết feature nào thực sự hữu ích
+Train lại RF-DETR ngay	Chưa khóa nhãn và đặc tính
+Đưa feature table thành input RF ngay	Rủi ro vòng lặp tự xác nhận
+Dùng 1/3/5-shot để tuyên bố profile ổn định	Không đủ cơ sở tổng quát hóa
+Xây một hệ thống cảnh báo tự động cho lớp chưa xác thực	Rủi ro vận hành
+
+
+15. Những điểm tôi cho rằng nhóm đang hiểu chưa chính xác
+Đây là phần quan trọng hơn việc chọn A–E.
+1. “Đặc tính kỹ thuật” không đồng nghĩa với “ngưỡng phân loại”
+Một đặc tính là đại lượng đo được. Một ngưỡng là quy tắc quyết định. Hai thứ không thể đồng nhất.
+
+Ví dụ, scratch width = 1.5 strand widths là mô tả hình học. Nó không có nghĩa mọi vùng rộng 1.5 strand widths đều là scratch.
+2. “Ngưỡng chung” không phải mục tiêu bắt buộc
+Một đại lượng có thể có ý nghĩa chung nhưng phân phối khác nhau theo cáp. Không cần ép mọi feature về một ngưỡng chung để gọi là hệ thống đa miền.
+3. “Bảng đặc tính” không thể thay hoàn toàn ground truth
+Bảng đặc tính giúp:
+- chuẩn hóa cách đo;
+- mô tả các lớp;
+- phát hiện mâu thuẫn;
+- hỗ trợ phân loại;
+- xác định trường hợp cần review.
+Nhưng bảng không thể tự chứng minh một vùng ảnh là scratch nếu dữ liệu tham chiếu và định nghĩa lớp chưa được xác nhận.
+4. “Detector chung” không có nghĩa “một model phải làm tất cả”
+Detector có thể chung, trong khi calibration và decision profile riêng. Đây là phân tách trách nhiệm có lợi cho việc tiếp nhận cáp mới.
+5. “Đưa đặc tính vào RF-DETR” không nhất thiết phải đưa mọi feature thành đầu vào
+Có thể dùng đặc tính để:
+- tạo nhãn huấn luyện nhất quán;
+- bổ sung nhãn thuộc tính;
+- mining hard negatives;
+- xây auxiliary task;
+- hiệu chuẩn sau detect.
+Không cần thay kiến trúc ngay lập tức.
+6. Công người/ảnh phải là tiêu chí quyết định
+Một bảng có AUC cao hoặc một detector có recall cao vẫn có thể làm tăng công nếu tạo quá nhiều candidate sai, vùng trộn lẫn khó sửa hoặc box không đúng hình học.
+
+Đây là lý do tôi không khuyến nghị tối ưu bảng chỉ bằng AUC.
+
+16. Đề xuất thay đổi trực tiếp đối với ALN-REF-018 V2
+Tôi không khuyên xóa bảng hiện tại. Nên giữ nguyên dữ liệu và chuyển dần thành cấu trúc chuẩn hóa.
+REF-018 V3 — Technical Feature Registry
+Kiến trúc đề xuất
+Đề xuất tổ chức dữ liệu, chưa phải quyết định đã duyệt.
+Phần	Nội dung
+A	Feature dictionary
+B	Canonical defect taxonomy
+C	Hydro profile
+D	LineVue profile
+E	Cable-specific profile
+F	Decision thresholds
+G	Validation and provenance
+H	OOD and uncertainty rules
+I	Model integration mapping
+
+
+Mỗi dòng feature cần có trạng thái độc lập:
+- MEASURED
+- MEASUREMENT_REVIEWED
+- SEMANTIC_VALIDATED
+- THRESHOLD_VALIDATED
+- TRANSFER_VALIDATED
+- OPERATIONAL_VALIDATED
+- FINAL
+Không nên chỉ có REVIEW, TẠM, CHỜ REVIEW. Những trạng thái đó không cho biết chính xác feature đã được xác nhận đến mức nào.
+
+17. Quyết định đề nghị Andy duyệt
+Tôi đề xuất chốt 7 quyết định sau:
+Mã	Đề xuất quyết định
+D1	Chọn kiến trúc B, triển khai theo thứ tự D
+D2	Chuẩn hóa định nghĩa/đo lường chung, không ép ngưỡng chung
+D3	LineVue là profile vận hành ưu tiên; Hydro là profile riêng và nguồn hỗ trợ detector
+D4	Xây taxonomy phân cấp; tách lớp lỗi, thuộc tính và trạng thái cảnh báo
+D5	Bắt đầu với scratch, sau đó deposit, crush/abrasion
+D6	Chỉ tích hợp feature FINAL vào RF-DETR sau khi có kiểm chứng độc lập
+D7	Thước nghiệm thu cuối là công người/ảnh, kèm các giới hạn chất lượng và tỷ lệ bỏ sót
+
+18. Ba EXP nên thực hiện tiếp
+Tôi đề nghị không tạo quá nhiều EXP nhỏ. Có thể gom thành ba nhánh có đầu ra rõ ràng:
+EXP đề xuất	Mục tiêu	Đầu ra
+EXP-FEATURE-01	Khóa phép đo và dictionary scratch	Feature definitions + measurement tests
+EXP-FEATURE-02	Kiểm tra chung/riêng theo cáp và nguồn	Profile LineVue/Hydro + transfer report
+EXP-FEATURE-03	Tra cứu đặc tính sau RF-DETR	Decision engine + human effort evaluation
+
+Không nên đưa việc train RF-DETR vào ba EXP đầu. Đó là bước sau khi đặc tính và quy tắc nhãn đã được kiểm chứng.
+
+19. Phán quyết cuối cùng
+B + D
+B làm kiến trúc dài hạn. D làm thứ tự triển khai.
+- Một detector chung tìm vùng nghi lỗi.
+- Một hệ đo lường chung định nghĩa đặc tính.
+- Profile riêng theo nguồn và loại cáp.
+- Bộ quyết định có khả năng từ chối phân loại khi không chắc chắn.
+- RF-DETR chỉ được huấn luyện bằng nhãn/đặc tính đã được xác nhận.
+- Hiệu quả cuối được đánh giá bằng công người/ảnh.
+
+Điều tôi muốn Andy tránh nhất: biến REF-018 thành một bảng chứa thật nhiều con số và ngưỡng nhưng không biết con số đó đã được đo đúng, có chuyển được giữa cáp hay có làm giảm công người hay chưa.
+
+Một bảng nhỏ, có định nghĩa rõ, đo lặp lại được và có kiểm chứng độc lập sẽ có giá trị hơn một bảng rất lớn nhưng tất cả vẫn ở trạng thái REVIEW/TẠM.
+
+Nếu triển khai tiếp, bước đầu tiên nên là khóa Feature Dictionary và taxonomy, không phải đo thêm hàng trăm mẫu hay train lại RF-DETR. Khi hai thứ đó được chốt, việc mở rộng các lớp còn lại sẽ ít rủi ro hơn.
+
+Tài liệu tham chiếu ngoài phiếu
+- ISO 25178-2:2021 — tham số đo texture bề mặt theo phương pháp đo diện; chỉ dùng làm tham chiếu về ngôn ngữ đo lường bề mặt, không phải chuẩn ngưỡng defect cáp. 
+  ISO+1
+- ISO 25178-700:2022 — hiệu chuẩn, điều chỉnh và xác minh thiết bị đo địa hình bề mặt. 
+  ISO
+- A comprehensive survey for real-world industrial surface defect detection (Journal of Manufacturing Systems, 2026) — tổng quan close-set/open-set và 2D/3D trong phát hiện lỗi công nghiệp. 
+  ScienceDirect
+- FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection (CVPR 2026) — một ví dụ nghiên cứu few-shot, không phải bằng chứng rằng 1–4 ảnh đủ để tạo profile cáp vận hành. 
+  Open Access CVF
+Giới hạn của tư vấn: Các số liệu EXP và hiện trạng Hydro/LineVue ở trên là dữ liệu được trích từ phiếu của nhóm, không phải tôi đã chạy lại thí nghiệm. Các ngưỡng và cỡ mẫu tôi đề xuất là mốc thiết kế nghiên cứu để Andy xem xét, không phải tiêu chuẩn kỹ thuật đã được chứng nhận.

@@ -1,8 +1,12 @@
 # ALN-FID-009 v0.2 phần A (QĐ 131) — cấu hình nháp Stage 1 KHOÁ TẠM. sha tệp này ghi vào mọi box (T6).
 # Câu 2 tờ trình FID-009 §7.4 (cấu hình nháp chính thức) CHƯA quyết → đây là bản tạm theo đề xuất EXP-032 (U2 + top 7 + mask k = 8, GPT 1 lượt).
 # Đổi bất kỳ dòng nào = cấu hình mới (sha mới) → lô mới; không đổi giữa lô.
-loai: tam_phan_a_qd131
+# QĐ 268 (2026-11-13, Andy Tin #1304): nháp Stage 1 lô 2 trở đi = HẠNG 1 (B3 chỉ RF, EXP-092 h_c_chi_RF · ALN-RPT-039):
+#   GPT tắt · NMS + gộp U2 bằng IoU ≥ 0,5 (thay IoMin). Bản B0 trước đó sha 3527400dd4a210b25550fa291f072e4d82edb5571471c605c235035df9a94c38.
+#   Cold start (lô 1) vẫn GPT zero-shot (CONS-040 A1) — khối gpt dưới giữ để chạy cold start / so sánh.
+loai: hang1_b3_qd268
 gpt:
+  bat: false             # QĐ 268: Stage 1 không gọi GPT (0 USD)
   prompt: v23            # E1 kham_pha v23 (prompt + sha khoá trong config E1)
   zoom: 1
   luot: [0]              # 1 lượt
@@ -10,10 +14,11 @@ gpt:
 rf:
   model: runs/ALN-EXP-027/models/p23_hydro1_s0   # RF-DETR Hydro 1 lớp, train pilot p23 seed 0 (EXP-027)
   gate: 0.3
-  iom: 0.5
+  nms: iou               # QĐ 268: NMS bằng IoU (B0 cũ: iomin)
+  iom: 0.5               # ngưỡng bỏ trùng (IoU khi nms: iou)
   top_k: 7
 gop:
-  luat: u2               # G ∪ R, bỏ box lồng IoMin ≥ 0,5, GPT ưu tiên (EXP-027 s0.gop_u2)
+  luat: u2_iou           # QĐ 268: G ∪ R, bỏ trùng IoU ≥ 0,5 (B0 cũ: u2 = IoMin, EXP-027 s0.gop_u2) — stage1_lo.gop_u2_iou
 loc_dai_cap_k_px: 8      # giữ box có tâm trong mask dải cáp giãn 8 px
 gop_vet_dai:              # QĐ 164 (ALN-EXP-044 v1.0 DONE): gộp box cùng trục, khe dọc trục cáp ≤ khe_soi × bề rộng sợi (QĐ 133 Q1)
   khe_soi: 0.5

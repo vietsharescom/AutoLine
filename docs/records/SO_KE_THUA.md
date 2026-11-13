@@ -115,3 +115,4 @@ fdetr-small-hydro\`, sha256 `df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f
 - phiên 41 (2026-11-12): 0 tệp chép từ LVL
 - phiên 42 (2026-11-12 → 13): 0 tệp chép từ LVL
 - phiên 43 (2026-11-13): 0 tệp chép từ LVL (EXP-100 đọc checkpoint Mask2Former `D:/Auto_Label/experiments/exp073/m2f7_s0..s2` tại chỗ, không chép — QĐ 267)
+- phiên 44 (2026-11-13): 0 tệp chép từ LVL

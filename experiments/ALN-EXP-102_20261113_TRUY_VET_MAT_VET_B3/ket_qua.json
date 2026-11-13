@@ -1,0 +1,260 @@
+{
+ "pilot": {
+  "theo_seed": [
+   {
+    "seed": 0,
+    "vet": 76,
+    "final_TP_cham082": 33,
+    "final_R_cham082": 0.4342,
+    "A_recall": {
+     "0.3": {
+      "tho": 71,
+      "gate": 60,
+      "nms": 60,
+      "top7": 39,
+      "u2": 39,
+      "dai_cap": 39,
+      "gop_dai": 33
+     },
+     "0.5": {
+      "tho": 53,
+      "gate": 47,
+      "nms": 47,
+      "top7": 25,
+      "u2": 25,
+      "dai_cap": 25,
+      "gop_dai": 21
+     }
+    },
+    "B_mat_dau_tien": {
+     "0.3": {
+      "top7": 21,
+      "con": 32,
+      "gop_dai": 7,
+      "tho": 5,
+      "gate": 11
+     },
+     "0.5": {
+      "top7": 22,
+      "con": 20,
+      "tho": 23,
+      "gop_dai": 5,
+      "gate": 6
+     }
+    },
+    "ly_do_03": {
+     "topk": 21,
+     "gop_dai_lam_hong": 7,
+     "tho_gan_iou_thap": 4,
+     "gate": 11,
+     "tho_khong_gan": 1
+    }
+   },
+   {
+    "seed": 1,
+    "vet": 76,
+    "final_TP_cham082": 31,
+    "final_R_cham082": 0.4079,
+    "A_recall": {
+     "0.3": {
+      "tho": 74,
+      "gate": 73,
+      "nms": 73,
+      "top7": 36,
+      "u2": 36,
+      "dai_cap": 36,
+      "gop_dai": 31
+     },
+     "0.5": {
+      "tho": 56,
+      "gate": 55,
+      "nms": 55,
+      "top7": 23,
+      "u2": 23,
+      "dai_cap": 23,
+      "gop_dai": 21
+     }
+    },
+    "B_mat_dau_tien": {
+     "0.3": {
+      "top7": 37,
+      "con": 30,
+      "gop_dai": 6,
+      "tho": 2,
+      "gate": 1
+     },
+     "0.5": {
+      "top7": 32,
+      "con": 20,
+      "tho": 20,
+      "gop_dai": 3,
+      "gate": 1
+     }
+    },
+    "ly_do_03": {
+     "topk": 37,
+     "gop_dai_lam_hong": 6,
+     "tho_gan_iou_thap": 2,
+     "gate": 1
+    }
+   }
+  ],
+  "final_R_tb": 0.421,
+  "final_R_EXP092": 0.421,
+  "chenh": 0.0,
+  "khop_001": true
+ },
+ "q4": {
+  "theo_seed": [
+   {
+    "seed": 0,
+    "vet": 55,
+    "final_TP_cham082": 20,
+    "final_R_cham082": 0.3636,
+    "A_recall": {
+     "0.3": {
+      "tho": 53,
+      "gate": 46,
+      "nms": 46,
+      "top7": 22,
+      "u2": 22,
+      "dai_cap": 22,
+      "gop_dai": 20
+     },
+     "0.5": {
+      "tho": 35,
+      "gate": 32,
+      "nms": 32,
+      "top7": 15,
+      "u2": 15,
+      "dai_cap": 15,
+      "gop_dai": 11
+     }
+    },
+    "B_mat_dau_tien": {
+     "0.3": {
+      "gate": 7,
+      "top7": 23,
+      "tho": 2,
+      "con": 21,
+      "gop_dai": 2
+     },
+     "0.5": {
+      "gate": 3,
+      "tho": 20,
+      "top7": 17,
+      "con": 11,
+      "gop_dai": 4
+     }
+    },
+    "ly_do_03": {
+     "gate": 7,
+     "topk": 23,
+     "tho_gan_iou_thap": 2,
+     "gop_dai_lam_hong": 2
+    }
+   },
+   {
+    "seed": 1,
+    "vet": 55,
+    "final_TP_cham082": 20,
+    "final_R_cham082": 0.3636,
+    "A_recall": {
+     "0.3": {
+      "tho": 54,
+      "gate": 43,
+      "nms": 43,
+      "top7": 27,
+      "u2": 27,
+      "dai_cap": 27,
+      "gop_dai": 20
+     },
+     "0.5": {
+      "tho": 33,
+      "gate": 28,
+      "nms": 28,
+      "top7": 13,
+      "u2": 13,
+      "dai_cap": 13,
+      "gop_dai": 9
+     }
+    },
+    "B_mat_dau_tien": {
+     "0.3": {
+      "gate": 11,
+      "top7": 16,
+      "con": 20,
+      "gop_dai": 7,
+      "tho": 1
+     },
+     "0.5": {
+      "gate": 5,
+      "top7": 15,
+      "tho": 22,
+      "gop_dai": 6,
+      "con": 7
+     }
+    },
+    "ly_do_03": {
+     "gate": 11,
+     "topk": 16,
+     "gop_dai_lam_hong": 7,
+     "tho_gan_iou_thap": 1
+    }
+   },
+   {
+    "seed": 2,
+    "vet": 55,
+    "final_TP_cham082": 22,
+    "final_R_cham082": 0.4,
+    "A_recall": {
+     "0.3": {
+      "tho": 53,
+      "gate": 42,
+      "nms": 42,
+      "top7": 22,
+      "u2": 22,
+      "dai_cap": 22,
+      "gop_dai": 22
+     },
+     "0.5": {
+      "tho": 30,
+      "gate": 27,
+      "nms": 27,
+      "top7": 13,
+      "u2": 13,
+      "dai_cap": 13,
+      "gop_dai": 13
+     }
+    },
+    "B_mat_dau_tien": {
+     "0.3": {
+      "gate": 11,
+      "tho": 2,
+      "con": 21,
+      "top7": 20,
+      "gop_dai": 1
+     },
+     "0.5": {
+      "gate": 3,
+      "tho": 25,
+      "top7": 14,
+      "con": 11,
+      "gop_dai": 2
+     }
+    },
+    "ly_do_03": {
+     "gate": 11,
+     "tho_gan_iou_thap": 2,
+     "topk": 20,
+     "gop_dai_lam_hong": 1
+    }
+   }
+  ],
+  "final_R_tb": 0.3757,
+  "final_R_EXP092": 0.376,
+  "chenh": -0.0003,
+  "khop_001": true
+ },
+ "loi_bat_bien": []
+}

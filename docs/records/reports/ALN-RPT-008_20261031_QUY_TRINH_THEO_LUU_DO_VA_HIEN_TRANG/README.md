@@ -90,6 +90,10 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 44 (2026-11-13)
+- Cuối phiên: QĐ 269–274 · EXP-102 DONE · EXP-104 / 108 / 106 / 109 KHÔNG ĐẠT · CA-048 (thước box vẽ tay chưa chuẩn) · CONS-066 (B + D 3 / 3; kiểm REF-018 V2) → ALN-298 chờ Andy quyết D1–D9.
+- QĐ 268: duyệt hướng "B3 + sửa theo bằng chứng" · nháp Stage 1 lô 2+ = Hạng 1 (B3 chỉ RF, IoU, GPT tắt) — cấu hình + code + test + bộ FINAL (ALN-268 Done, SC-20261113-16) · QĐ 269 → EXP-102 DONE: vết mất do top-7 57–64 % + gate cả ảnh 13–28 %, NMS / U2 / dải cáp 0, RF thô phủ 95–97 % (SC-20261113-17) → W5 sửa top-7 + gate.
+
 ### 6.0 Việc phát sinh — phiên 43 (2026-11-13)
 - QĐ 265 / 266 tiêu chí mức L1 (EXP-097 scratch gợi lớp ĐẠT · EXP-099 SAM mask nháp 4 lớp mảng ĐẠT) · EXP-100 Mask2Former KHÔNG ĐẠT (QĐ 267) · tư vấn CONS-065 (3 / 3 nguồn: quay về pipeline sau B3) · kế hoạch ALN-RPT-045 (W1 truy vết mất vết B3 trước) · EXP-101 Gabor DRAFT — chờ Andy duyệt hướng + KH-1.
 

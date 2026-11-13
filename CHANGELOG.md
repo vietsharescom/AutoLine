@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-13 — phiên 44
+- QĐ 268–274 · nháp Stage 1 = Hạng 1 (stage1_nhap.yaml hang1_b3_qd268, stage1_lo IoU) · EXP-102 DONE · EXP-104 / 108 / 106 / 109 DONE KHÔNG ĐẠT · CA-048 · ALN-CONS-066 phiếu v0.5 + báo cáo v0.6 · bộ FINAL RPT-012 v1.3 / CONS-040 v1.5 · lưu đồ EN · Word EXP-108
+- Mới: experiments/ALN-EXP-102 · 104 · 106 · 108 · 109 · tests/test_stage1_hang1 · test_exp102_truy_vet · test_exp104 · test_exp106 · test_exp108 · test_exp109 · docs/records/consultations/ALN-CONS-066* · source QĐ 268–274 + gt_andy_ve_chua_chuan
+
 ## 2026-11-13 — phiên 43
 - QĐ 265 (tiêu chí L1 EXP-097) · QĐ 266 (tiêu chí L1 EXP-099) · QĐ 267 (duyệt EXP-100) · EXP-100 DONE KHÔNG ĐẠT · EXP-101 v0.2 DRAFT · ALN-CONS-065 phiếu v0.8 + báo cáo tổng hợp v0.8 (GPT · Grok · Copilot) · ALN-RPT-044 v0.2 · ALN-RPT-045 v0.1 · REF-013 v2.3 · khôi phục Andy_Note/gpt_audit.md.
 - Mới: experiments/ALN-EXP-100_20261113_MASK2FORMER_THU_MASK_30/ · experiments/ALN-EXP-101_20261113_GABOR_LOC_XUOC_THEO_HUONG/ · docs/records/consultations/ALN-CONS-065_* + ALN-CONS-065/ (nguyên văn copilot · grok · grok_gabor · gpt · gpt_gabor · 2 ảnh RAG nhóm Hydro · GUI_AI_MOI / GUI_AI_DA_TU_VAN) · reports ALN-RPT-044 / 045 · scripts/goi_tu_van.py · nguồn QĐ 265–267 · figs SC-20261113-06…09 · backlog ALN-286…291 · SES-43. Sửa: AIMS_MANUAL §6 (goi_tu_van) · COPY_MANIFEST · pipeline_map (EXP-100 / 101) · README EXP-097 / 099 v1.1 · RPT-038 T22 / T23. Commit `0def9b3` (đã push).
