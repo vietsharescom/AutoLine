@@ -4,6 +4,8 @@ Truy vết: SRS-DATA-001 / 002 · QĐ 92 / 109 / 192 / 201 / 213 / 217 / 220 / 2
 Owner: Andy Phan | Author: Claude | Backlog: **ALN-271** (con ALN-235) | Yêu cầu: Andy phiên 39 Tin #1070–#1074 ("claude đọc tất cả ảnh phân tích … bản đồ đặc trưng deposit" → "cần andy làm ngay sau rf có tốt hơn không" → "rf vẽ nhiều box xoá tốn công" → chấm 1 điểm → "ok" · "cho cvat")
 Loại: **đo + thống kê** — không train, không GPT, không đổi vận hành · CPU · 0 USD
 
+> **⛔ QĐ 261 (2026-11-12, Andy Tin #1192): kết quả thí nghiệm này KHÔNG DÙNG làm thông số đặc tính — bộ Andy1011/Deposit lẫn lỗi khác, vùng đo không cắt đúng vết, nhiễu rãnh chưa loại. Bộ Andy1011/Deposit đã xoá (danh sách: docs/records/source/20261112_andy_aln_qd261_danh_sach_deposit_andy1011_da_xoa.csv). Khảo sát lại từ bộ ảnh cắt (ALN-278).**
+
 ## 1. Mục tiêu
 Lần 1 (EXP-065 §7.3–7.4) KHÔNG ĐẠT vì thư mục chỉ có nhãn cả ảnh: máy tự đoán vị trí deposit trúng ~15–20 / 40–50. Lần này **Andy chỉ vị trí bằng 1 điểm / vết**, máy gom vùng quanh điểm rồi đo → **dải thông số deposit LineVue** (p10–p90 từng chỉ tiêu) + so mốc / nền / scratch → điền `bang_loi` deposit (sheet 2–3 bảng v2) + đề xuất thang mức.
 

@@ -1,0 +1,16 @@
+{
+    "exp": "ALN-EXP-096",
+    "python": "3.11",
+    "started_utc": "2026-11-13T03:20:00+00:00",
+    "ended_utc": "2026-11-13T03:45:00+00:00",
+    "exit_code": 0,
+    "command": [
+        "python experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/kiem_luat.py            (ket_qua.json, cổng dài/rộng ≥ 2)",
+        "python experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/kiem_luat.py --dr 6     (ket_qua_dr6.json)",
+        "python experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/ve_hinh.py",
+        "python experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/ghi_bang_chinh.py"
+    ],
+    "ghi_chu": "CHẠY TAY (không qua scripts/run_exp.py) phiên 41 — đầu vào runs/ALN-EXP-095/do.json, runs/ALN-278/long_scratch_hydro_day_du.json, runs/ALN-278/cung_thuoc_scratch.json; giờ UTC ước lượng",
+    "git_dirty": true,
+    "git_commit": "b0778f7"
+}

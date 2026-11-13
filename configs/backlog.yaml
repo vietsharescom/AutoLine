@@ -2194,6 +2194,56 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-282
+  loai: Task
+  cha: ALN-053
+  ten: 'Trang đánh dấu LineVue (phím lớp 1–8 · 0 không lỗi · 9 không chắc + bấm vào vết) cho 1.408 ảnh Andy1011/KHAO_SAT_DAC_TINH/00_LINEVUE_CHUA_PHAN_NHOM (QĐ 261 bộ mới deposit + mọi lớp LineVue)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Claude dựng HTML khi Andy nói "làm" · Andy đánh dấu (~30 phút anomaly)'
+  dod: 'CSV ten_track · lop · x · y → cắt vào NN_<lop>/LINEVUE/andy_chon → khảo sát như scratch'
+  tai_lieu: 'Andy1011/KHAO_SAT_DAC_TINH/README.md · docs/records/source/20261112_andy_aln_qd261_khao_sat_deposit_lv_lam_lai.md'
+  ghi_chu: 'Phiên 41 Tin #1183 / #1193 — chờ Andy "làm".'
+- key: ALN-281
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy review BANG_CHINH (REF-018 V2 xlsx, QĐ 262) dòng scratch + cột Andy_review scratch_hydro.xlsx (515 box) + chấm 30 tấm thu_mask_30; xoá scratch_hydro_moi.xlsx thừa?'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: 'Andy duyệt / sửa thẳng trong Excel → QĐ chuyển CHỜ REVIEW → TẠM / CÓ'
+  tai_lieu: 'docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT_V2.xlsx · docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/README.md'
+  ghi_chu: 'Phiên 41.'
+- key: ALN-280
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-097 chữ ký 7 lớp Hydro theo cáp (nhận dạng cáp → giống lớp nào nhất; tách scratch ↔ crushed ↔ broken) — README v0.1 DRAFT chờ Andy duyệt'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Claude chạy sau khi Andy duyệt README (QĐ 109) · CPU 0 USD'
+  dod: 'README APPROVED → đo đủ 6 lớp còn lại → chữ ký theo cáp → kiểm theo vết + bỏ-1-cáp → BANG_CHINH 7 lớp'
+  tai_lieu: 'experiments/ALN-EXP-097_20261112_CHU_KY_7_LOP_THEO_CAP/README.md'
+  ghi_chu: 'Phiên 41 Tin #1206–#1208. Sau EXP-096 KHÔNG ĐẠT.'
+- key: ALN-279
+  loai: Task
+  cha: ALN-053
+  ten: 'Đề xuất (chưa làm): đưa đặc tính scratch (KHAO_SAT_SCRATCH_HYDRO) vào code — bang_loi scratch (yaml) cập nhật góc trục ≥ 10° + luật ≥ 2 / 5 dấu hiệu · src/autoline/dac_tinh.py (đo + z + góc + phân loại, đọc ngưỡng từ yaml) · src/autoline/vung_pixel.py (vùng pixel thay SAM) · bước ap_dac_tinh trong scripts/stage1_lo.py sau RF / GPT (gắn gợi ý lớp + cờ, chưa xoá box) · công tắc configs/stage1_nhap.yaml · tests/test_dac_tinh.py'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Claude viết FID + README EXP → Andy duyệt (QĐ 109) · CPU 0 USD'
+  dod: 'cổng 1 kiểm bỏ-1-cáp · cổng 2 IoU vùng pixel ↔ mask chuyên gia · cổng 3 EXP Stage 1 Hydro + LineVue (P / R / thao tác / ảnh) → QĐ bật'
+  tai_lieu: 'docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/README.md · experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/README.md (EXP-096 cổng 1 + 3: KHÔNG ĐẠT) · → ALN-280'
+  ghi_chu: 'Phiên 41, Andy Tin #1173. EXP-096 (Tin #1203) DONE KHÔNG ĐẠT → luật 1 lớp không đủ, cần chữ ký 7 lớp cùng lúc. RF không đọc luật → cách A (luật sau RF) trước, B (train lại) Stage 2.'
+- key: ALN-278
+  loai: Task
+  cha: ALN-053
+  ten: 'Quy trình Andy (Tin #1116 / #1122 / #1142): từng lớp, từng ảnh đang có — gom TOÀN BỘ ảnh lớp đó (Hydro: scratch · crushed · welded · spaced · bent · broken; deposit đã gom) thành thư mục riêng + tấm theo vết → Andy review → Claude phân tích → Andy + Claude xem từng hình → bảng đặc trưng; sau đó tương tự LineVue'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: 'Claude gom (chép, không di chuyển; Andy1011/ ngoài git) · Andy review từng lớp'
+  dod: 'mỗi lớp (Andy Tin #1177 / #1178): Andy1011/KHAO_SAT_DAC_TINH/NN_<lop>/HYDRO + LINEVUE (ảnh cắt + chi_muc) → Andy review từng hình → đo đủ từng box → thống kê xu hướng (μ / σ / phân bố / AUC theo cáp) → kết luận đặc trưng RIÊNG Hydro + RIÊNG LineVue → chỉ tiêu CHUNG 2 nguồn chọn TẦNG 1 / TẦNG 2 (luật khoá trước) → ghi bảng đặc tính kỹ thuật (yaml) → link code (ALN-279)'
+  tai_lieu: 'Andy1011/KHAO_SAT_DAC_TINH/ · docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/README.md · experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/README.md'
+  ghi_chu: 'Phiên 41. EXP-095 đã phân tích 7 lớp trước khi gom + Andy review (lệch quy trình, CA-047) → kết quả EXP-095 coi là sơ bộ. Làm scratch Hydro trước.'
 - key: ALN-277
   loai: Task
   cha: ALN-053
@@ -2207,7 +2257,7 @@ items:
 - key: ALN-276
   loai: Task
   cha: ALN-053
-  ten: 'Andy chốt việc treo phiên 40: (1) review từng đặc tính bảng v2 nhóm "6 Tổng quát (z)" (Tin #1126) · (2) kiểm số nhóm deposit Hydro keo / cháy / cạ trên _TONG_39_VET_DANH_SO.png (40 > 39, 39 trùng) · (3) xoá bản chép theo khung Andy1011/cABLEhYDRO/DEPOSIT_HYDRO (542 ảnh, 1,43 GB)? · (4) khung 76 = deposit nặng (QĐ 258 d)? · (5) chốt T2-D3 thu hẹp (khe bụi)'
+  ten: 'Andy chốt việc treo phiên 40: (1) review từng đặc tính bảng v2 nhóm "6 Tổng quát (z)" (Tin #1126) · (2) kiểm số nhóm deposit Hydro keo / cháy / cạ trên _TONG_39_VET_DANH_SO.png (nay ở Andy1011/KHAO_SAT_DAC_TINH/02_deposit/HYDRO/theo_vet_danh_so; 40 > 39, 39 trùng) · (3) ~~xoá bản chép theo khung Andy1011/cABLEhYDRO/DEPOSIT_HYDRO~~ ĐÃ XOÁ phiên 41 (Andy Tin #1188) · (4) khung 76 = deposit nặng (QĐ 258 d)? · (5) chốt T2-D3 thu hẹp (khe bụi)'
   uu_tien: 1
   trang_thai: Waiting Andy
   nguoi: 'Andy'

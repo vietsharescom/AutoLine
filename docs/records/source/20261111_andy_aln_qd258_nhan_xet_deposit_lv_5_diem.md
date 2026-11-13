@@ -25,6 +25,7 @@ Tin #1115:
 > *"tôi nhận xét deposit của hydro cáp sạch hơn linvue nhiều. cáp nhiều loại đường kính và vật liệu cáp khác nhau. : 1. deposit hoá chất keo plactic 1,2,3,6,7,8,9,11, 15,16,17,20,21,22,23,29,30,34,35,36,37,38,39 2. overheat biến cáp cháy đen 4,5,18, 32,33 3. deposit do cạ 12,28,39,40 ..."*
 
 Số Andy gọi theo tấm tổng `Andy1011/cABLEhYDRO/DEPOSIT_HYDRO_THEO_VET/_TONG_39_VET.png` (chưa có số in trên ảnh). Bảng số ↔ vết: `_so_thu_tu.txt` + tấm có số `_TONG_39_VET_DANH_SO.png`. **Chờ Andy kiểm lại số** (có 40 > 39 vết; 39 ở cả nhóm 1 và 3) trước khi dùng làm nhãn nhóm.
+*(Ghi chú Claude phiên 41, Andy Tin #1188: thư mục `DEPOSIT_HYDRO_THEO_VET` đã CHUYỂN sang `Andy1011/KHAO_SAT_DAC_TINH/02_deposit/HYDRO/theo_vet_danh_so/` — cùng tệp, cùng số.)*
 
 ## Diễn giải của Claude (chờ Andy xác nhận — không đổi vận hành)
 - D-d + QĐ 220 → khung 76 (kim loại đã chảy, mặt trắng sủi, chưa thấy đứt sợi) xếp **deposit bậc nặng**, không tách sang welded — trả lời câu 1 ALN-272 theo hướng này **nếu Andy đồng ý**.

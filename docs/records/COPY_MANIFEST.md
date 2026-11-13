@@ -184,6 +184,14 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md | chat phiên ALN 40 (2026-11-11) — QĐ 258 6 dạng deposit LineVue (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd259_dac_trung_tong_quat_moi_lop.md | chat phiên ALN 40 (2026-11-12) — QĐ 259 đặc trưng tổng quát mọi lớp (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261112_andy_aln_qd260_duyet_exp095.md | chat phiên ALN 40 (2026-11-12) — QĐ 260 duyệt EXP-095 v0.2 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_nhan_xet_scratch_hydro.md | chat phiên ALN 41 (2026-11-12) — Andy nhận xét scratch Hydro ↔ LineVue, Tin #1147 / #1148 / #1158 / #1168 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_nhan_xet_scratch_hydro/C1_004_04_andy_chi_vet.png | hình Andy dán chat phiên ALN 41, Tin #1147 | — | — |
+| docs/records/source/20261112_andy_aln_nhan_xet_scratch_hydro/C1_028_00_andy_vet_so_1.png | hình Andy dán chat phiên ALN 41, Tin #1148 | — | — |
+| docs/records/source/20261112_andy_aln_nhan_xet_scratch_hydro/C1_A02_189_vs_C2_B01_502_andy.png | hình Andy dán chat phiên ALN 41, Tin #1158 | — | — |
+| docs/records/source/20261112_andy_aln_nhan_xet_scratch_hydro/C02_B03_279_C2_066_01_dom_roi.png | hình Andy dán chat phiên ALN 41, Tin #1168 | — | — |
+| docs/records/source/20261112_andy_aln_qd261_khao_sat_deposit_lv_lam_lai.md | chat phiên ALN 41 (2026-11-12) — QĐ 261 khảo sát deposit LineVue cũ không dùng, xoá Andy1011/Deposit, Tin #1191 / #1192 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261112_andy_aln_qd261_danh_sach_deposit_andy1011_da_xoa.csv | danh sách 354 tệp Andy1011/Deposit trước khi xoá (QĐ 261) — tên · ảnh gốc data/raw · sha16 (sinh tại dự án) | — | — |
+| docs/records/source/20261112_andy_aln_qd262_bang_chinh_va_do_cung_thuoc.md | chat phiên ALN 41 (2026-11-12) — QĐ 262 bảng chính đặc tính + đo LineVue cùng thước, Tin #1195–#1197 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd212_duyet_exp065_dinh_nghia_abrasion.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 212 duyệt EXP-065 v0.2 + định nghĩa abrasion (viết tại dự án, không chép) | — | — |

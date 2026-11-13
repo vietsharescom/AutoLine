@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-12 — phiên 41
+- QĐ 261 (khảo sát deposit LineVue cũ không dùng, xoá Andy1011/Deposit) · QĐ 262 (file chính REF-018 V2 xlsx sheet BANG_CHINH, code đọc) · CA-046 · CA-047 · EXP-096 DONE KHÔNG ĐẠT (luật scratch 7 lớp Hydro; nhận dạng cáp 9 / 9) · EXP-097 DRAFT.
+- Mới: scripts/ gom_lop_hydro · gom_khao_sat_8_lop · do_anh_dan · do_lop_day_du · goc_truc_vet · bang_khao_sat_lop · bao_cao_lop_hydro · thong_ke_chi_tieu · xac_suat_scratch · mask_scratch_lv · loc_anh_lv_khong_trung · cat_anh_lv_track · do_cung_thuoc_scratch · so_cung_thuoc_box · bang_chinh · src/autoline/tieu_chuan.py · tests/test_bang_chinh.py · docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ · SO_DO_ANH_ANDY_DAN.md · experiments/ALN-EXP-096…, ALN-EXP-097… · nguồn QĐ 261 / 262 + nhận xét scratch Hydro. Sửa: scripts/tieu_chuan_v2.py (giữ BANG_CHINH) · configs/tieu_chuan_ky_thuat.yaml (T2-K1, scratch tầng 1 / 2, deposit EXP-094 KHÔNG DÙNG). Andy1011/KHAO_SAT_DAC_TINH (ngoài git).
+
 ## 2026-11-12 — phiên 40
 - QĐ 258 (6 dạng deposit LineVue) · QĐ 259 (đặc trưng tổng quát mọi lớp, khách mới ít ảnh) · QĐ 260 → EXP-095 DONE: 8 lớp Hydro + LineVue, 8 / 8 RIÊNG NGUỒN, 0 TỔNG QUÁT · bảng tiêu chuẩn v2 nhóm "6 Tổng quát (z)" + T2-Z1 (chờ Andy review) · deposit Hydro gom theo vết (Andy1011, ngoài git).
 - Mới: experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/ · nguồn QĐ 258–260 · figs SC-20261111-11 / SC-20261112-19 / 20 / 21 · sổ cái SC-20261111-11, SC-20261112-19…21 · backlog ALN-274…277. Sửa: scripts/tieu_chuan_v2.py (nhóm 6, vai trò tổng quát, trạng thái REVIEW).

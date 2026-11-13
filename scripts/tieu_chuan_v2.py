@@ -133,8 +133,24 @@ def sinh(d):
         w.append([", ".join(map(str, v)) if isinstance(v, list) else (str(v) if isinstance(v, dict) else v) for v in (r.get(kk, "") for kk in k)])
     _xong(w)
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    _giu_bang_chinh(wb)
     wb.save(OUT)
     return OUT
+
+
+def _giu_bang_chinh(wb):
+    """QĐ 262: BANG_CHINH + LICH_SU là phần Andy sửa trong Excel → sinh lại phụ lục từ yaml KHÔNG được xoá 2 sheet này."""
+    if not OUT.exists():
+        return
+    from openpyxl import load_workbook
+    cu = load_workbook(OUT)
+    if "BANG_CHINH" not in cu.sheetnames:
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import bang_chinh as BC
+    rows = [list(r) for r in cu["BANG_CHINH"].iter_rows(min_row=2, values_only=True) if any(v not in (None, "") for v in r)]
+    ls = [list(r) for r in cu["LICH_SU"].iter_rows(min_row=2, values_only=True)] if "LICH_SU" in cu.sheetnames else []
+    BC.ghi(wb, rows, ls)
 
 
 def kiem(d):
