@@ -108,6 +108,7 @@ Hệ quả đã nói: nhãn / checkpoint LineVue của LVL **không dùng** (k�
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| (phiên 45) 2 · Tin #1354 | "đã đóng cons" | 2026-11-13 | XONG → chuyển Word CONS-065 v0.8 vào `ALN-CONS-065/` (đúng mẫu) + commit |
 | (phiên 45) 1 · Tin #1352 / #1353 | "start" · "commit" | 2026-11-13 | XONG → báo đầu phiên (ALERT: WORKING_ON lệch git · test đỏ do Andy1011 chưa ignore + CONS-065 docx sai chỗ) · commit PROJECT_STATUS + Word RPT-045 v0.1 |
 | (phiên 44) 1 · Tin #1299–#1303 | "start" · "B3 + sửa theo bằng chứng và ALN-268 KH-1 là gì" · "ô 2 vẫn GPT zero-shot?" · "vì sao R pilot 0,55 → 0,42" · "ai đề xuất, đổi gì code" | 2026-11-13 | XONG → báo đầu phiên · trả lời (CONS-065 §0A.3 · RPT-039 §1 / §4) |
 | (phiên 44) 39 · Tin #1349 | "CÒN 21% END" | 2026-11-13 | XONG → end phiên 44 (SES-44 · DAY · CHANGELOG · SO_KE_THUA · sổ cái SC-20261113-23 · ALN-297 Done · ALN-298 mới) — chưa commit |
