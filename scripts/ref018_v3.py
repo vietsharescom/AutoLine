@@ -114,6 +114,47 @@ def chuyen_annotation(cay):
             "lop": lop}
 
 
+GOI_LOP_SUY = {"LONG_SCRATCH.goc_truc": "AUC so scratch ↔ bent + spaced (lớp ↔ lớp)",
+               "LONG_SCRATCH.dai_rong_mask": "% scratch ↔ crushed / broken / deposit / welded ≥ 6 (lớp ↔ lớp, EXP-096)",
+               "BENT_STRAND.goc": "góc ≈ 3° bent ↔ 13° broken (lớp ↔ lớp)",
+               "BROKEN_STRAND.goc": "góc broken ↔ bent (lớp ↔ lớp)",
+               "SPACED_STRAND.goc": "góc spaced ↔ scratch (lớp ↔ lớp)"}
+
+
+def chuyen_decision(m):
+    """P7 (Tin #1481, QĐ 297): ghi tay 'việc' cho từng đặc tính — Claude suy (viec_suy) trừ chỗ V2 / Tin #1418 đã ghi rõ."""
+    dong = []
+    for f in m["features"]:
+        tang = (f.get("v2") or {}).get("tang")
+        if f.get("vai_tro") == "muc_do":
+            r = ("cham_muc", False, "dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)")
+        elif tang == "LOẠI":
+            r = ("cho_theo_cap", False, "QĐ 298: V2 LOẠI theo AUC gộp — tách được theo cáp / nguồn nhưng đổi chiều")
+        elif tang == "QUYẾT":
+            r = ("tong_hop", False, "luật gộp nhiều đặc tính (tự nhận / báo người / bỏ) — EXP-096 / 097 KHÔNG ĐẠT")
+        elif f["feature_id"] in GOI_LOP_SUY:
+            r = ("goi_lop", True, GOI_LOP_SUY[f["feature_id"]])
+        else:
+            r = ("tim_vet", True, "dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)")
+        dong.append({"feature_id": f["feature_id"], "viec": r[0], "viec_suy": r[1], "ly_do": r[2]})
+    return {"ref": "ALN-REF-018 V3 — Phần D Decision Specification (đặc tính nào được dùng vào việc gì)",
+            "phien_ban": "0.1", "ngay": "2026-11-14",
+            "trang_thai_tai_lieu": "KHUNG — QĐ 297 (Andy Tin #1481 'ĐỒNG Ý GHI NGAY VÀO CHI TIẾT'); cột 'viec' viec_suy=true = Claude suy, Andy kiểm",
+            "muc_dich": ("Máy đo được nhiều số trên mỗi box. Bảng này ghi rõ với từng số đo máy được làm gì với box và cần bằng chứng gì "
+                         "— để máy không tự xoá vết thật bằng số chưa kiểm (bài học EXP-102 mất vết do top-7 + cổng · "
+                         "EXP-104 / 106 / 108 / 109 hậu xử lý chỉ đổi R ↔ công). Mục tiêu dự án = bớt công người (QĐ 107): "
+                         "loại đúng box sai thì bớt xoá, loại nhầm box đúng thì mất vết → quyền loại box đi sau bằng chứng."),
+            "viec": {"tim_vet": "xác nhận box có vết thật (vết ↔ nền)", "goi_lop": "tách lớp này với lớp khác (lớp ↔ lớp)",
+                     "cham_muc": "chấm mức trong lớp", "loai_tru": "nhận ra cái không phải lỗi (bụi · khe sợi · phản xạ) — hiện 0 dòng",
+                     "tong_hop": "luật gộp nhiều đặc tính", "cho_theo_cap": "chưa dùng chung — tách được theo cáp / nguồn nhưng đổi chiều; chờ hồ sơ cáp (QĐ 298)", "khong_dung": "không dùng — chỉ khi đo ở mọi cáp / nguồn đều không tách"},
+            "hanh_dong": {k: {"trang_thai_toi_thieu": v[0], "nghia": v[1]} for k, v in v3.HANH_DONG.items()},
+            "luat": ["quyền · phạm vi · bằng chứng · điều kiện TÍNH từ machine_spec (src/autoline/ref018_v3.py quyet_dinh_dong) — không ghi tay",
+                     "chỉ làm trong phạm vi nguồn có đủ n + vùng đo; nguồn khác = chưa được (EXP-095: 8 / 8 đặc tính riêng nguồn)",
+                     "loại box chỉ khi OPERATIONAL_VALIDATED — hiện 0 dòng được loại",
+                     "cảnh báo, không chặn (QĐ 275)"],
+            "dong": dong}
+
+
 def ghi_excel(m, d, a):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
@@ -122,7 +163,8 @@ def ghi_excel(m, d, a):
     ws.title = "C_machine_spec"
     cot = ["feature_id", "node", "ten", "don_vi", "chieu", "trang_thai", "quyen_dung", "HY vung_do", "HY n", "HY auc",
            "HY nguong", "LV vung_do", "LV n", "LV auc", "LV nguong", "CHUNG nguong_z", "CHUNG hanh_dong",
-           "cong_thuc_version", "so_video", "transfer_status", "V2 tang", "V2 trang_thai", "nguon_phep_do", "canh_bao"]
+           "cong_thuc_version", "so_video", "transfer_status", "V2 tang", "V2 trang_thai", "nguon_phep_do", "canh_bao",
+           "f_id", "ho_cong_thuc", "HY p10", "HY p50", "HY p90", "LV p10", "LV p50", "LV p90", "ly_do_chua_version"]
     ws.append(cot)
     nodes = ct.load_cay()["nodes"]
     vang = PatternFill("solid", fgColor="FFF2CC")
@@ -133,7 +175,8 @@ def ghi_excel(m, d, a):
                    hy["vung_do"], hy["n"], hy["auc"], hy["nguong"], lv["vung_do"], lv["n"], lv["auc"], lv["nguong"],
                    f["chung"]["nguong_z"], f["chung"]["hanh_dong"], f["cong_thuc_version"], f["so_video"],
                    f["transfer_status"], (f.get("v2") or {}).get("tang", "mức (Tin #1418)"), (f.get("v2") or {}).get("trang_thai", ""), " · ".join(f["nguon_phep_do"] or []),
-                   " · ".join(cb)])
+                   " · ".join(cb), f.get("f_id"), f.get("ho_cong_thuc"),
+                   *[(s.get("bat_dinh") or {}).get(q) for s in (hy, lv) for q in ("p10", "p50", "p90")], f.get("ly_do_chua_version")])
         if f["trang_thai"] == "MEASURED":
             ws.cell(ws.max_row, 6).fill = PatternFill("solid", fgColor="D9EAD3")
         if hy["vung_do_suy"] or lv["vung_do_suy"]:
@@ -145,6 +188,57 @@ def ghi_excel(m, d, a):
         w.append(keys)
         for r in blk:
             w.append([", ".join((x.get("anh_goc") or x.get("danh_sach_anh_goc")) + (f" box {x['box_xywh']}" if x.get("box_xywh") else "") if isinstance(x, dict) else str(x) for x in (r.get(k) or [])) if isinstance(r.get(k), list) else (str(r.get(k)) if r.get(k) is not None else "") for k in keys])
+    # Từ điển đặc tính (P2, Tin #1494)
+    td = v3.DIR / "feature_dictionary.yaml"
+    if td.exists():
+        tdd = yaml.safe_load(open(td, encoding="utf-8"))
+        w = wb.create_sheet("E_feature_dictionary")
+        w.append(["f_id", "khai_niem", "ten", "so_ho_cong_thuc", "ho_cong_thuc → don_vi · version", "dong", "canh_bao"])
+        do = PatternFill("solid", fgColor="F4CCCC")
+        for e in tdd["tu_dien"]:
+            w.append([e["f_id"], e["khai_niem"], e["ten"], len(e["bien_the"]),
+                      " | ".join(f"{h}: {', '.join(b['don_vi'])} · {', '.join(b['cong_thuc_version'])}" for h, b in e["bien_the"].items()),
+                      ", ".join(e["dong"]), e["canh_bao"] or ""])
+            if e["canh_bao"]:
+                w.cell(w.max_row, 4).fill = do
+        w2 = wb.create_sheet("E_ho_cong_thuc")
+        w2.append(["ho", "ten", "cong_thuc", "script"])
+        for k, v in tdd["ho_cong_thuc"].items():
+            w2.append([k, v["ten"], v["cong_thuc"], " · ".join(v["script"])])
+    # Phần D — Decision Spec (P7, QĐ 297)
+    if v3.DECISION.exists():
+        dk, rows = v3.load_decision()
+        w = wb.create_sheet("D_decision_spec", 0)
+        cot_d = ["feature_id", "node", "viec", "viec_suy (Claude suy)", "trang_thai", "duoc_lam_ngay", "chua_duoc", "pham_vi",
+                 "loai_box", "bang_chung", "dieu_kien_len_quyen", "ly_do"]
+        w.append(cot_d)
+        xanh = PatternFill("solid", fgColor="D9EAD3")
+        for r in rows:
+            w.append([r["feature_id"], r["node"], r["viec"], "có" if r["viec_suy"] else "", r["trang_thai"],
+                      ", ".join(r["duoc_lam_ngay"]) or "—", ", ".join(r["chua_duoc"]), ", ".join(r["pham_vi"]) or "—",
+                      "CÓ" if r["loai_box"] else "không", " | ".join(r["bang_chung"]), " | ".join(r["dieu_kien_len_quyen"]),
+                      r["ly_do"] or ""])
+            if r["duoc_lam_ngay"]:
+                w.cell(w.max_row, 6).fill = xanh
+            if r["viec_suy"]:
+                w.cell(w.max_row, 3).fill = vang
+        k = wb.create_sheet("D_khung_muc_dich", 0)
+        k.append(["MỤC ĐÍCH"])
+        k.append([dk["muc_dich"]])
+        k.append([])
+        k.append(["hành động", "trạng thái tối thiểu", "nghĩa"])
+        for h, v in dk["hanh_dong"].items():
+            k.append([h, v["trang_thai_toi_thieu"], v["nghia"]])
+        k.append([])
+        k.append(["việc", "nghĩa", "số dòng"])
+        for vi, nghia in dk["viec"].items():
+            k.append([vi, nghia, sum(r["viec"] == vi for r in rows)])
+        k.append([])
+        k.append(["luật"])
+        for lu in dk["luat"]:
+            k.append([lu])
+        k.column_dimensions["A"].width = 30
+        k.column_dimensions["C"].width = 90
     for w in wb.worksheets:
         for c in w[1]:
             c.font = Font(bold=True)
@@ -167,7 +261,11 @@ def main():
             p.write_text(yaml.safe_dump(fn(), allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
             print(f"ghi {p.relative_to(ROOT)}")
     m, d, an = (yaml.safe_load(open(p, encoding="utf-8")) for p in (v3.MACHINE, v3.DEFECT, v3.ANNOT))
+    if not v3.DECISION.exists():
+        v3.DECISION.write_text(yaml.safe_dump(chuyen_decision(m), allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+        print(f"ghi {v3.DECISION.relative_to(ROOT)}")
     ghi_excel(m, d, an)
+    print(f"cảnh báo Decision Spec: {v3.kiem_decision() or 'không'}")
     print(f"ghi {OUT_XLSX.relative_to(ROOT)} · {v3.tom_tat()}")
     k = v3.kiem()
     print(f"cảnh báo: {len(k)} / {len(m['features'])} dòng")

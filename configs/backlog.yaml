@@ -2235,6 +2235,104 @@ items:
   - 'has:docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V3_KIEM_KE/README.md|QĐ 295'
   xac_nhan: 'Andy Tin #1447 "ok" → QĐ 295'
 
+- key: ALN-312
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-118 cổng lớp vòng 3: máy học 306 box → tấm mù ~50 box nháp RF (ưu tiên abrasion / deposit) → Andy chấm → mục tiêu macro-F1 ≥ 0,70 → dùng cổng 3 lớp có cờ (tin thấp → người)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude sinh tấm (tam_cham_vong2.py làm mẫu) → Andy chấm
+  dod: 'macro-F1 bỏ-1-video ≥ 0,70; ghi EXP-118 §12'
+  tai_lieu: 'experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md'
+- key: ALN-313
+  loai: Task
+  cha: ALN-053
+  ten: 'Chờ Andy (phiên 47): (a) vết "nhỏ chưa gọi lỗi" EXP-072 ô 2 · 4 · 7 · 8 · 11 · 12 · 13 · 18 · 19 · 21 · 30 là xước nhỏ hay bẩn / chấm (OTHER)? (b) dùng cờ "nghi vùng li ti" (B ≥ 0,19 sợi, bắt 8 / 9, P 0,62) xếp hàng người xem?'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy trả lời
+  dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
+  tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-311
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-118 hướng 2 VÒNG 2 (Andy Tin #1545): máy học 263 box → tấm mù 50 box nháp RF (nghi abrasion 20 · deposit 15 · không chắc 15, 19 video) → Andy chấm S / D / A / C / K → học lại, mục tiêu macro-F1 ≥ 0,70'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Andy chấm experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/figs/tam_cham_vong2_ANDY.xlsx
+  dod: 'Andy chấm xong → hoc_lai vòng 2 (bỏ-1-video) · gom mẫu crushed'
+  tai_lieu: 'experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/tam_cham_vong2.py'
+  xac_nhan: 'Andy chấm vòng 2 (Tin #1547) · EXP-118 §11: macro-F1 0,68 · runs/ALN-EXP-118/hoc_lai_vong2.json'
+- key: ALN-310
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-118 hướng 2 (Andy Tin #1536): tấm chấm mù 50 box nháp RF (ALN-282) máy nghi deposit 20 · abrasion 20 · không chắc 10 → Andy chấm S / D / A / K → thêm mẫu, học lại cổng lớp'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Andy chấm experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/figs/tam_cham_dep_abr_ANDY.xlsx
+  dod: 'Andy chấm xong → Claude so nhãn máy ↔ Andy (độ đúng ứng viên) + gộp vào tập học, chạy lại bỏ-1-video (README v1.3 / mới)'
+  tai_lieu: 'experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/tam_cham_dep_abr.py'
+  xac_nhan: 'Andy chấm 50 (Tin #1544) · EXP-118 §10: macro-F1 0,55 → 0,63 · runs/ALN-EXP-118/hoc_lai.json'
+- key: ALN-309
+  loai: Task
+  cha: ALN-053
+  ten: 'README EXP-118 cổng lớp scratch / deposit / abrasion (DINOv2 kNN / logistic + đặc tính đo, bỏ-1-video) trước cây gom QĐ 302 — DRAFT chờ Andy duyệt (QĐ 109)'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: Andy duyệt README → Claude chạy
+  dod: 'README APPROVED; macro-F1 ≥ 0,80 (đạt) / ≥ 0,70 (có cờ)'
+  tai_lieu: 'experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md'
+  xac_nhan: 'README EXP-118 §7–§8 DONE KHÔNG ĐẠT (14/11, QĐ 303) — runs/ALN-EXP-118/ket_qua.json'
+- key: ALN-307
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 302 — tấm chấm mù mở rộng 34 ô (ứng viên vùng li ti + nhô theo cây gom, ngoài 40 ô EXP-072) → Andy chấm V / R / N / C / K'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Andy chấm experiments/ALN-EXP-072_20261110_VUNG_SCRATCH_DAY_DAC/figs/tam_cham_mo_rong_ANDY.xlsx
+  dod: 'Andy chấm xong → Claude so nhãn máy (runs/ALN-EXP-072/tam_cham_mo_rong_may.json) ↔ Andy, cập nhật ngưỡng QĐ 302'
+  tai_lieu: 'experiments/ALN-EXP-072_20261110_VUNG_SCRATCH_DAY_DAC/tam_cham_mo_rong.py'
+  xac_nhan: 'Andy chấm 34 ô (Tin #1531) · BANG_40_O §6: B1 0 / 4 · B2 14 / 15 · 10 mẫu V'
+- key: ALN-308
+  loai: Task
+  cha: ALN-053
+  ten: 'README EXP-117 độ sâu hõm: tách khoét / ngấn ↔ vết nhỏ chưa gọi lỗi (QĐ 302 bước 3) — DRAFT chờ Andy duyệt (QĐ 109)'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Andy duyệt README → Claude chạy tập A; tập B sau ALN-307
+  dod: 'README APPROVED; AUC ≥ 0,80 tập A, ≥ 0,70 tập B'
+  tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+  xac_nhan: 'README EXP-117 §6–§7 DONE KHÔNG ĐẠT tập A (14/11, QĐ 305) — runs/ALN-EXP-117/ket_qua.json'
+- key: ALN-306
+  loai: Task
+  cha: ALN-053
+  ten: 'README EXP-116 nhô lên hay lõm xuống: chỉ số hình khối S từ bóng đổ theo hướng chiếu sáng (kiểm Hydro scratch / crushed ↔ deposit + LineVue nhóm v5 + ô 20) — DRAFT chờ Andy duyệt (QĐ 109)'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Andy duyệt README → Claude chạy
+  dod: 'README APPROVED; AUC S deposit ↔ scratch + crushed ≥ 0,75 cùng chiều 2 nguồn'
+  tai_lieu: 'experiments/ALN-EXP-116_20261114_NHO_LEN_HAY_LOM_XUONG/README.md'
+  xac_nhan: 'README EXP-116 §7–§8 DONE (14/11, QĐ 301): KHÔNG ĐẠT tiêu chí lớp · mẫu Andy đúng thứ tự 3 / 3 — runs/ALN-EXP-116/ket_qua.json'
+- key: ALN-305
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 V11 phần A — README EXP-115 vùng li ti ở thang người (QĐ 300: ≈ 35 px / sợi): hiệu chỉnh trên 40 ô EXP-072, kiểm mù trên V4 pilot — DRAFT chờ Andy duyệt (QĐ 109)'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: Andy duyệt README → Claude chạy phần A; phần B sau V4 pilot
+  dod: 'README APPROVED; phần A khớp nhóm xước dọc; phần B P(V) ≥ 0,70 · R(V) ≥ 0,80'
+  tai_lieu: 'experiments/ALN-EXP-115_20261114_VUNG_LI_TI_THANG_NGUOI/README.md'
+  xac_nhan: 'README EXP-115 §7–§8 phần A KHÔNG ĐẠT (14/11) — runs/ALN-EXP-115/ket_qua.json'
+- key: ALN-304
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 V11 phần A — README EXP-114 vùng li ti: đo vạch mảnh sáng / tối · tản hướng · giao cắt trên 40 ô EXP-072 nhãn Andy (Tin #1502 / #1503) — DRAFT chờ Andy duyệt (QĐ 109)'
+  uu_tien: 2
+  trang_thai: Done
+  nguoi: 'QĐ 299 duyệt → chạy 14/11: KHÔNG ĐẠT (máy đo mép sợi, không thấy vạch li ti)'
+  dod: 'README APPROVED; chạy; báo AUC V ↔ R + tấm khung xương; ĐẠT → tấm chấm mù 20 V + 20 R'
+  tai_lieu: 'experiments/ALN-EXP-114_20261114_VUNG_LI_TI_VACH_MANH/README.md'
+  xac_nhan: 'README EXP-114 §7–§8 DONE KHÔNG ĐẠT (14/11) — runs/ALN-EXP-114/ket_qua.json + figs/khung_xuong_40_o.png'
 - key: ALN-303
   loai: Task
   cha: ALN-053

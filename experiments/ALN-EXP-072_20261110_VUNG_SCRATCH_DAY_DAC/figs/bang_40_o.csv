@@ -1,0 +1,41 @@
+﻿o,id,video,andy_VR,nhom,mo_ta_andy,ten_gpt,rong_soi,dai_soi,dien_tich_soi2,toi_so_vet,toi_kc_nn,sang_so_vet,manh_sang,manh_toi,giao_cat_sang_soi2,S,B2
+1,A2-001,inspection_04,V,1,V rõ (#1498) · đúng mắt Andy (#1500) · nhóm 1 vân mây (#1522),Abrasion,0.8,1.68,1.35,0.0,,3.0,3,1,3.7,,
+2,A1-157,inspection_05,R,4,,Surface scratch,0.22,1.34,0.3,1.0,,1.0,1,0,0.0,-0.39,-0.25
+3,A3-019,inspection_09,R,3,"cùng vết với 23, 31 (#1498) · nhóm 3 khoét / ngấn",Strand gouge,0.25,0.64,0.16,1.0,,0.0,0,0,0.0,,
+4,A1-136,inspection_15,R,4,,Scratch,0.1,0.58,0.06,0.0,,0.0,0,0,0.0,,
+5,A2-017,inspection_19,R,2,,Surface abrasion,0.32,4.11,1.33,7.0,0.38,1.0,3,1,1.5,0.02,-0.62
+6,A3-046,inspection_20,R,2,"xước dọc LineVue thường, phóng to thấy li ti, mắt gom lại (#1509) · nhóm 2",Surface gouge,0.33,3.57,1.16,5.0,0.5,3.0,3,1,1.72,0.09,-1.36
+7,A1-102,inspection_22,R,4,,Long scratches,0.59,2.38,1.4,2.0,0.17,0.0,0,1,0.0,,
+8,A1-142,inspection_29,R,4,,Scratch,0.17,0.52,0.09,0.0,,0.0,1,0,0.0,,0.96
+9,A1-089,inspection_40,R,5,nhô lên (#1519),Long scratches,0.39,1.78,0.69,5.0,0.15,3.0,1,1,1.45,0.29,-1.86
+10,A3-048,inspection_47,R,6,ngấn nhẹ giữa scratch và gouge (#1526),Surface gouge,0.35,0.8,0.28,2.0,0.1,0.0,0,0,0.0,1.0,
+11,A3-061,val_anomaly_old_old_defect_folder_unspecified_idx001228_001228,R,4,"giống 2, 4 — nhỏ, chưa gọi xước (#1526)",Surface gouges,0.64,1.23,0.79,1.0,,1.0,0,0,0.0,,
+12,A3-040,inspection_04,R,4,nhiều chấm chân li ti nhưng hội tụ 1 vết → R (#1507) · xước dọc đặc trưng = 1 vết (QĐ 300) · nhóm 4 khá nhỏ (#1523),Surface gouge,0.3,0.69,0.2,1.0,,1.0,0,0,4.93,0.87,-0.35
+13,A3-043,inspection_05,R,4,,Surface gouge,0.3,1.29,0.39,1.0,,1.0,1,0,0.0,-0.4,-0.07
+14,A3-021,inspection_09,R,3,"giống 3, 23 — khoét / ngấn (#1526)",Strand gouge,0.28,0.48,0.13,1.0,,3.0,0,1,0.0,,
+15,A1-022,inspection_15,R,2,,Long scratch,0.19,2.42,0.46,2.0,1.29,0.0,0,0,0.0,0.16,-0.57
+16,A2-020,inspection_19,R,2,,Surface abrasion,0.36,1.77,0.64,1.0,,2.0,0,0,0.0,0.5,-0.57
+17,A1-154,inspection_20,R,2,"máy không sai khi nhìn kỹ, mắt người gom 1 vết (#1507) · xước dọc LineVue thường (#1509) · nhóm 2",Surface scratch,0.22,3.56,0.78,1.0,,1.0,1,0,2.57,-0.01,-0.87
+18,A1-150,inspection_22,R,4,,Scratches,0.66,1.47,0.98,1.0,,0.0,1,0,1.03,0.43,
+19,A1-101,inspection_29,R,4,"giống 2, 4 — nhỏ, chưa gọi xước (#1526)",Long scratches,0.58,1.35,0.78,5.0,0.31,6.0,0,0,0.0,,
+20,A1-092,inspection_40,R,5,"không phải scratch: vật liệu dư nhô / rỗ, chấm nhô dọc cạnh cáp (#1508) → OTHER (#1513) · nhô (#1519)",Long scratch,0.46,2.37,1.09,11.0,0.14,3.0,1,1,1.83,0.81,-0.69
+21,A3-049,inspection_47,R,4,"giống 2, 4 — nhỏ, chưa gọi xước (#1526)",Surface gouge,0.37,0.52,0.19,3.0,0.37,3.0,0,0,0.0,0.36,0.42
+22,A2-038,inspection_04,V,1,V rõ (#1498) · đúng mắt Andy (#1500) · nhóm 1 vân mây (#1522) · cùng ảnh ô 1,Surface abrasion,1.0,1.68,1.68,0.0,,3.0,3,2,2.38,,
+23,A3-014,inspection_09,R,3,"cùng vết với 3, 31 · nhóm 3",Gouge,0.23,0.58,0.13,1.0,,0.0,0,0,0.0,,
+24,A1-114,inspection_15,V,6,V — nhóm > 6 vết li ti (#1498) · đúng mắt Andy (#1500) → ngấn nhẹ giữa scratch và gouge (#1526),Long scratches,0.79,3.54,2.78,0.0,,0.0,2,1,5.04,,
+25,A1-078,inspection_19,R,2,xước dọc đặc trưng = 1 vết (QĐ 300) · nhóm 2,Long scratches,0.35,4.16,1.46,7.0,0.38,1.0,3,1,1.37,0.04,-0.55
+26,A1-164,inspection_20,R,2,,Surface scratch,0.27,3.65,1.0,1.0,,1.0,2,1,1.0,0.01,-0.86
+27,A1-130,inspection_22,V,7,"V; bản chất deposit overheating / bỏng rộp, hiện scratch (#1498, #1504) → rộp NHÔ lên, không phải lõm, do vật liệu thay đổi theo thời gian, rất nhẹ (#1526)",Long scratches,1.59,5.6,8.88,3.0,1.25,2.0,5,2,1.58,0.11,1.4
+28,A1-098,inspection_29,R,2,lõm (#1518) · nhóm 2 (#1522),Long scratches,0.52,4.65,2.4,12.0,0.24,7.0,2,2,0.42,,
+29,A1-105,inspection_40,V,5,"V (#1498) → nhô lên, nhiều chấm li ti nhô (#1518) → OTHER tới khi khảo sát loại nhô (#1521, QĐ 301)",Long scratches,0.61,3.46,2.11,22.0,0.18,20.0,1,2,2.37,,
+30,A3-056,inspection_47,R,4,,Surface gouge,0.49,0.49,0.24,4.0,0.41,2.0,0,0,0.0,,1.02
+31,A3-036,inspection_09,R,3,"cùng vết với 3, 23 · nhóm 3",Surface gouge,0.25,0.64,0.16,1.0,,0.0,0,0,0.0,,
+32,A1-009,inspection_15,R,2,,Long scratch,0.14,2.88,0.41,0.0,,0.0,0,0,0.0,,
+33,A1-162,inspection_19,R,2,"máy không sai khi nhìn kỹ, mắt người gom 1 vết (#1507) · xước dọc LineVue thường (#1509) · nhóm 2",Surface scratches,0.29,3.65,1.05,5.0,0.14,3.0,1,1,3.81,0.92,-0.88
+34,A3-039,inspection_20,R,2,xước dọc đặc trưng = 1 vết (QĐ 300) · nhóm 2,Surface gouge,0.27,2.3,0.62,3.0,0.17,1.0,1,1,1.6,0.04,-2.16
+35,A4-001,inspection_29,R,2,lõm xuống — scratch (#1517) · nhóm 2 (#1522),Long scrape,0.27,3.36,0.89,11.0,0.24,7.0,0,1,0.0,0.06,-0.19
+36,A1-116,inspection_40,R,5,"nhô lên — 2 biên có bóng (#1517, #1519)",Long scratch,0.74,2.81,2.08,11.0,0.46,10.0,2,1,2.89,0.32,-0.85
+37,A3-057,inspection_47,R,3,,Surface gouge,0.51,0.52,0.26,3.0,0.37,3.0,0,0,0.0,0.27,0.51
+38,A3-011,inspection_09,R,3,,Gouge,0.22,0.31,0.07,2.0,0.1,1.0,0,0,0.0,-0.21,-0.73
+39,A1-055,inspection_15,R,2,,Long scratches,0.28,2.33,0.65,0.0,,0.0,0,0,0.0,,
+40,A1-167,inspection_19,R,2,,Surface scratches,0.42,1.54,0.65,2.0,0.33,2.0,1,1,3.08,-0.98,0.16

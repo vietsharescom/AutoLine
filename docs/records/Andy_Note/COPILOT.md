@@ -1,463 +1,404 @@
-ALN-RPT-046 – Tư vấn chuyên sâu V4
-EXP-A: Annotation Specification v0.1 → v0.2 và kiểm tra đồng thuận
+Tư vấn V2 — REF-018 V3: Sổ đặc tính kỹ thuật 3 phần
 
-Tôi đánh giá V4 là bước quan trọng nhất để biến AutoLine từ một hệ thống AI thử nghiệm thành hệ thống gán nhãn có tiêu chuẩn kỹ thuật.
+Sau khi đọc lại toàn bộ ALN-RPT-046 v1.4, tôi đánh giá V2 là một trong những thành phần quan trọng nhất của kiến trúc AutoLine.
 
-Tôi đồng ý với hướng Claude thiết kế, nhưng có một số điểm cần làm chặt hơn. Đặc biệt, phải phân biệt ba câu hỏi:
+Tôi đồng ý với hướng Claude đề xuất, nhưng muốn làm rõ một điểm:
 
-Hai người có nhìn thấy cùng một lỗi không?
-Hai người có thống nhất một lỗi hay nhiều lỗi không?
-Hai người có vẽ box giống nhau không?
+V2 không đơn thuần là nâng cấp file Excel. V2 phải trở thành cơ sở dữ liệu Specification mà máy có thể đọc, đo, đối chiếu và đưa ra quyết định.
 
-Ba câu này không thể dùng một chỉ số IoU để đánh giá chung.
+Nếu thiết kế đúng, V2 sẽ là cầu nối giữa kiến thức chuyên gia, hình ảnh thực tế và các model AI.
 
-1. V4 thực sự giải quyết vấn đề gì?
+Tôi đề xuất giữ kiến trúc 3 phần, nhưng bổ sung một số yêu cầu để tránh việc bảng đặc tính trở thành tập hợp các ngưỡng rời rạc khó sử dụng.
 
-Hiện AutoLine có một vấn đề nền tảng:
+1. V2 phải giải quyết ba câu hỏi khác nhau
 
-Plain Text
-Ảnh LineVue
-↓
-Andy nhìn thấy 5 vết
-↓
-Andy vẽ 5 box
- 
+Claude đề xuất tách thành:
 
-Nhưng chưa có bằng chứng rằng một người khác nhìn cùng ảnh sẽ:
+Phần	Tên	Trả lời câu hỏi
+1	Defect Specification	Lỗi là gì? Khi nào được coi là lỗi?
+2	Annotation Specification	Con người phải vẽ và gán nhãn thế nào?
+3	Machine Specification	Máy phải đo, nhận diện, phân loại và quyết định thế nào?
 
-Thấy đúng 5 vết.
-Gọi đúng 5 lỗi.
-Vẽ đúng 5 box.
-Tách/gộp các vết giống Andy.
+Tôi hoàn toàn đồng ý.
 
-Nếu không thống nhất điều này, model sẽ học cách Andy vẽ chứ chưa chắc học được cách nhận diện defect.
-
-Đây là lý do V4 cần tồn tại.
-
-Tôi đề xuất V4 có 4 mục tiêu
-Mục tiêu	Câu hỏi cần trả lời
-M1. Detection agreement	Có cùng nhận ra vùng lỗi không?
-M2. Instance agreement	Có thống nhất số lượng lỗi không?
-M3. Classification agreement	Có gọi cùng tên lỗi không?
-M4. Geometry agreement	Có vẽ box/mask tương tự không?
-
-Không được gộp cả bốn thành một điểm đồng thuận duy nhất.
-
-Ví dụ, hai người cùng xác nhận một vùng có scratch nhưng một người vẽ 1 box, người kia vẽ 3 box. M1 đạt, M2 và M4 có thể không đạt.
-
-Đó là thông tin quan trọng để sửa Annotation Specification.
-
-2. V4.1 – Ba loại đối tượng phải được định nghĩa rõ
-
-Tôi đồng ý với ba loại trong RPT-046.
-
-A. defect_instance
-
-Đây là một lỗi vật lý hoặc một đơn vị lỗi theo quy chuẩn.
+Tuy nhiên, ba phần này phải liên kết với nhau bằng cùng một class_id và feature_id.
 
 Ví dụ:
 
 Plain Text
-Một scratch liên tục
-= 1 defect_instance
+LONG_SCRATCH
+|
++-- Defect Specification
+| Định nghĩa vết xước dài
+|
++-- Annotation Specification
+| Quy định vẽ box / mask
+|
++-- Machine Specification
+Đo chiều dài, chiều rộng,
+coherence, contrast...
 
-Một scratch đứt thành ba đoạn nhưng được quy chuẩn xác định là cùng một vết:
+Như vậy, khi Andy thay đổi định nghĩa hoặc ngưỡng, hệ thống biết chính xác phần nào bị ảnh hưởng.
 
-Plain Text
-1 defect_instance
-├── fragment 1
-├── fragment 2
-└── fragment 3
+2. Phần 1: Defect Specification
 
-Không được mặc định mỗi box là một defect.
+Đây là phần quan trọng nhất.
 
-B. tight_box
-
-Box ôm sát vùng lỗi thực sự.
-
-Dùng cho:
-
-Định vị.
-Đo đặc tính.
-Train detector.
-Đánh giá hình học.
-
-Đây phải là box chuẩn chính của Annotation Specification.
-
-C. review_roi
-
-Vùng rộng hơn để người xem ngữ cảnh.
+Mục tiêu là định nghĩa bản chất vật lý của từng defect, không phải chỉ mô tả hình ảnh.
 
 Ví dụ:
 
+LONG_SCRATCH
+Thuộc tính	Specification
+Bản chất	Bề mặt bị cào xước
+Hình thái	Dài, mảnh, có hướng
+Quan hệ với sợi	Có thể cắt chéo sợi
+Biến dạng sợi	Không nhất thiết có
+Mất vật liệu	Có thể nhẹ
+Đặc tính chính	Chiều dài, chiều rộng, góc, coherence
+Phân biệt với	Abrasion, gouge, crushed
+Trạng thái	Đã có bằng chứng một phần
+ABRASION
+Thuộc tính	Specification
+Bản chất	Bề mặt bị mài mòn
+Hình thái	Thường là mảng hoặc vùng kéo dài
+Đặc tính chính	Diện tích, độ nhám, phá vân, cạnh
+Độ sáng	Có thể sáng hơn nền
+Phân biệt với	Scratch, glare, discoloration
+Trạng thái	Cần xác nhận thêm
+GOUGE / NICK
+Thuộc tính	Specification
+Bản chất	Bị khía, khoét hoặc mất vật liệu cục bộ
+Hình thái	Rãnh hoặc hốc
+Đặc tính chính	Cạnh, hình dạng, chiều rộng, dấu hiệu mất vật liệu
+Phân biệt với	Scratch và crushed
+Trạng thái	Candidate, chưa khóa
+CRUSHED
+Thuộc tính	Specification
+Bản chất	Sợi bị ép hoặc biến dạng
+Hình thái	Bẹt, lõm, méo
+Đặc tính chính	Biến dạng đường viền sợi, bất đối xứng
+Mất vật liệu	Không bắt buộc
+Phân biệt với	Gouge, scratch
+Trạng thái	Cần chuẩn hóa LineVue
+Điều tôi đặc biệt muốn bổ sung
+
+Mỗi defect phải có hai định nghĩa:
+
+Positive definition
+
+Điều kiện nào đủ để xác nhận đây là defect?
+
+Negative definition
+
+Những hiện tượng nào nhìn giống defect nhưng không được tính?
+
+Ví dụ LONG_SCRATCH:
+
+Positive: vết dài, có cấu trúc định hướng, thể hiện sự thay đổi bề mặt.
+Negative: đường tối tự nhiên giữa hai sợi, bóng phản xạ, vân sợi bình thường.
+
+Đây là dữ liệu cực kỳ quan trọng để giảm False Positive.
+
+3. Phần 2: Annotation Specification
+
+Đây là phần quyết định Ground Truth có nhất quán hay không.
+
+Tôi muốn V2 ghi rõ bốn loại đối tượng.
+
+Loại	Mục đích
+defect_instance	Một lỗi vật lý
+tight_box	Box ôm sát vùng lỗi
+review_roi	Vùng rộng để người xem
+dense_region	Vùng có nhiều lỗi li ti
+
+Không nên coi bốn loại này là một.
+
+Ví dụ scratch đứt đoạn
 Plain Text
-Một vùng có 15 scratch nhỏ
+Scratch A Scratch B Scratch C
+--- --- ---
 
-Thay vì bắt người vẽ 15 box, hệ thống có thể tạo một review ROI.
+Annotation Specification phải quy định:
 
-Nhưng cần lưu ý:
+Cùng một defect hay nhiều defect?
+Khoảng cách được đo theo hướng nào?
+Khi nào tạo fragment_ids?
+Khi nào tạo một review_roi?
+Có được gộp các vết khác lớp không?
 
-Review ROI không phải defect_instance và không được dùng thay tight_box khi tính IoU hoặc đo kích thước defect.
-
-Tôi muốn bổ sung trường:
+Tôi khuyến nghị lưu quan hệ:
 
 Plain Text
+defect_id
+fragment_id
 parent_region_id
+class_id
+annotation_version
 
-để liên kết defect_instance với review_roi.
+Điều này giúp máy hiểu một vết có thể gồm nhiều đoạn, thay vì nhầm mỗi box là một defect độc lập.
 
-3. V4.2 – Quy chuẩn hình học phải cụ thể đến mức nào?
+Lưu ý: Không tự động lấy luật 0,5 sợi của máy làm luật bắt buộc cho người. Quy chuẩn vẽ phải được kiểm định độc lập bằng V4.
 
-Đây là phần tôi muốn Claude làm kỹ hơn.
+4. Phần 3: Machine Specification
 
-Một Annotation Specification tốt phải trả lời được câu hỏi: hai người khác nhau cầm cùng ảnh, họ có thể vẽ theo cùng một quy trình không?
+Đây là phần biến Specification thành thuật toán.
 
-Tôi đề xuất các quy định sau.
+Tôi đề xuất chia thành ba nhóm.
 
-3.1. Hệ tọa độ
+4.1. Feature Dictionary
 
-Phải khóa:
+Mỗi feature phải có định nghĩa kỹ thuật duy nhất.
+
+Ví dụ:
+
+Feature ID	Tên	Đơn vị	Ý nghĩa
+F001	length_strand	strand	Chiều dài theo sợi
+F002	width_strand	strand	Chiều rộng theo sợi
+F003	aspect_ratio	ratio	Độ thuôn
+F004	local_contrast	normalized	Chênh lệch với nền
+F005	coherence	0–1	Mức độ có hướng
+F006	edge_energy	normalized	Mức năng lượng cạnh
+F007	texture_roughness	normalized	Độ nhám
+F008	orientation_error	degree	Góc lệch so hướng sợi
+F009	area_strand	strand²	Diện tích chuẩn hóa
+F010	fragment_count	count	Số đoạn vết
+
+Đặc biệt, tôi đồng ý bổ sung Structure Tensor và Coherence vào V7.
+
+Nhưng phải đo riêng trên các nhóm:
+
+Scratch.
+Dirt/mold.
+Deposit.
+Abrasion.
+Texture sợi.
+
+Không mặc định coherence cao nghĩa là scratch. Vân sợi cáp cũng có hướng và có thể cho coherence cao.
+
+4.2. Cable-specific Profile
+
+Đây là phần quan trọng nhất để giải quyết Hydro và LineVue khác nhau.
+
+Ví dụ:
 
 Plain Text
-Image width
-Image height
+Feature:
+length_strand
  
-x_min
-y_min
-x_max
-y_max
+Hydro profile:
+P10 / P50 / P90
+ 
+LineVue cable A:
+P10 / P50 / P90
+ 
+LineVue cable B:
+P10 / P50 / P90
+ 
+LineVue cable C:
+P10 / P50 / P90
 
-Quy định rõ:
+Không dùng một ngưỡng pixel chung.
 
-Tọa độ bắt đầu từ 0 hay 1.
-Biên phải/dưới inclusive hay exclusive.
-Có cho phép tọa độ thực không.
-Cách làm tròn.
-Cách clipping khi box vượt ảnh.
-Cách xử lý box có chiều rộng hoặc chiều cao bằng 0.
+Cần phân biệt:
 
-Không được để CVAT, Python và RF-DETR hiểu tọa độ khác nhau.
+Định nghĩa phép đo có thể chung.
+Phân bố đặc tính có thể khác.
+Ngưỡng quyết định có thể riêng theo cáp.
 
-3.2. Quy định tight_box
+Đây là bài học trực tiếp từ EXP-095.
+
+4.3. Decision Specification
+
+Đây là phần máy sử dụng để quyết định.
 
 Tôi đề xuất:
 
-Box phải bao toàn bộ pixel được người xác nhận là defect, không bao thêm phần nền không cần thiết.
+Plain Text
+Feature extraction
+|
+v
+Cable profile
+|
+v
+Class specification
+|
+v
+Decision engine
+|
++-- KEEP
++-- REVIEW
++-- REJECT
++-- UNCERTAIN
++-- CONFLICT_REVIEW
 
-Không dùng một tỷ lệ lề chung cho tất cả lớp.
+Không nên lưu toàn bộ logic quyết định trực tiếp trong Excel.
+
+Excel/REF-018 quản lý dữ liệu và Specification.
+
+Code Python thực hiện phép đo và quyết định.
+
+5. Tôi đề nghị bổ sung 5 trường bắt buộc vào V2
+
+Hiện Claude đã đề xuất 14 trường. Tôi muốn nhấn mạnh thêm năm trường sau:
+
+Trường	Vì sao cần
+feature_role	Đặc tính dùng để detect, classify, severity hay exclusion?
+decision_eligibility	Đặc tính đã đủ quyền tham gia quyết định tự động chưa?
+uncertainty	Độ bất định của phép đo
+source_domain	Hydro, LineVue hay nguồn khác
+negative_examples	Ví dụ âm để tránh nhận diện nhầm
+
+Đặc biệt:
+
+Một feature đã MEASURED không đồng nghĩa được phép dùng để REJECT box.
+
+Ví dụ coherence đã đo được nhưng chưa chứng minh phân biệt scratch với texture sợi trên LineVue.
+
+Nó chỉ được dùng để nghiên cứu hoặc xếp hạng, chưa được phép tự động loại defect.
+
+6. Hệ thống trạng thái 7 bậc
+
+Tôi đồng ý với ý tưởng trạng thái MEASURED → FINAL.
+
+Tuy nhiên, tôi đề xuất phân biệt rõ các trạng thái:
+
+Trạng thái	Ý nghĩa	Quyền sử dụng
+NOT_DEFINED	Chưa có định nghĩa	Không dùng
+DEFINED	Có định nghĩa, chưa đo	Chỉ tài liệu
+MEASURED	Đã đo	Nghiên cứu
+REPLICATED	Đo lặp lại ổn định	Phân tích
+VALIDATED	Được kiểm định độc lập	Có thể gợi ý
+APPROVED	Andy/chuyên gia duyệt	Được dùng theo phạm vi duyệt
+FINAL	Đặc tả chính thức	Được tích hợp theo phiên bản
+
+Tôi muốn thêm điều kiện:
+
+Plain Text
+FINAL
+
+không có nghĩa:
+
+Plain Text
+Dùng được cho mọi loại cáp.
 
 Ví dụ:
 
-Scratch: box ôm vệt mảnh.
-Deposit: box bao toàn bộ vùng deposit.
-Crushed: box bao vùng biến dạng.
-Welded: box bao phần kim loại/sợi bị hợp nhất.
-3.3. Quy định vết đứt đoạn
-
-Phải phân biệt:
-
 Plain Text
-Một defect nhiều fragment
-
-với:
-
-Plain Text
-Nhiều defect độc lập
-
-Tôi đề xuất lưu:
-
-JSON
-{
-"defect_id": "D001",
-"fragment_ids": ["F001", "F002", "F003"],
-"class_id": "LONG_SCRATCH"
-}
-
-Không nên chỉ lưu ba box độc lập mà mất quan hệ giữa chúng.
-
-3.4. Quy định vùng dày đặc
-
-Cần có ví dụ minh họa riêng:
-
-Nhiều scratch cùng loại.
-Scratch và abrasion trộn.
-Deposit nằm cạnh scratch.
-Vết giao nhau.
-Vết nhìn rõ riêng trong vùng dày đặc.
-
-Không bắt người gán nhãn phải tách những vết mà bản thân ảnh không đủ thông tin để phân biệt.
-
-4. V4.3 – Thiết kế kiểm tra đồng thuận
-
-Đây là phần quan trọng nhất về mặt thống kê.
-
-Tôi đồng ý với thiết kế của Claude:
-
-30 ROI pilot.
-Hai người gán độc lập.
-Sửa Specification thành v0.2.
-Khoảng 100 ROI xác nhận từ video khác.
-
-Nhưng tôi muốn chia thành hai vòng rõ ràng.
-
-Vòng 1: 30 ROI để phát hiện lỗi trong Specification
-
-Tôi đề xuất phân tầng:
-
-Nhóm	Số ROI đề xuất
-Scratch thưa	5
-Scratch đứt đoạn	5
-Scratch dày đặc	5
-Deposit / chấm đen	5
-Abrasion / glare	5
-Crushed / gouge / vùng hỗn hợp	5
-Tổng	30
-
-Đây là phân bổ đề xuất.
-
-Nếu một nhóm không có đủ mẫu thì không ép quota, ghi rõ thiếu.
-
-Cách thực hiện
-Plain Text
-Cùng 30 ROI
-|
-+------ Andy
-|
-+------ Annotator 2
+coherence
+Status = FINAL
  
-Hai người làm độc lập
-Không xem nhãn của nhau
-Không xem box máy
-Không trao đổi trong lúc gán
-|
-↓
-So sánh kết quả
-|
-↓
-Phân tích bất đồng
-|
-↓
-Sửa Annotation Specification
-|
-↓
-v0.2
+Scope = LineVue Cable A
 
-Không được dùng 30 ROI này để tuyên bố v0.2 đã được kiểm định độc lập, vì chính các ROI này đã tham gia sửa quy chuẩn.
+không có nghĩa tự động áp dụng cho Hydro hoặc Cable C.
 
-Vòng 2: 100 ROI xác nhận
+7. REF-018 V3 nên tổ chức thế nào?
 
-Dùng video khác với 30 ROI pilot.
+Tôi khuyến nghị không chỉ có một sheet BANG_CHINH.
 
-Không chỉnh quy chuẩn trong lúc gán.
+Nên có cấu trúc:
 
-Nếu có bất đồng, ghi nhận nhưng không sửa kết quả để làm đẹp thống kê.
+Sheet	Nội dung
+CLASS_SPEC	Định nghĩa vật lý từng defect
+ANNOTATION_SPEC	Quy chuẩn vẽ
+FEATURE_DICTIONARY	Công thức đo từng feature
+SOURCE_PROFILE	Phân bố theo Hydro/LineVue
+CABLE_PROFILE	Phân bố theo từng loại cáp
+THRESHOLD_PROFILE	Ngưỡng và phạm vi áp dụng
+DECISION_RULES	KEEP/REVIEW/REJECT
+POSITIVE_EXAMPLES	Ảnh mẫu lỗi
+NEGATIVE_EXAMPLES	Ảnh mẫu không lỗi
+VALIDATION_LOG	Bằng chứng kiểm định
 
-Nếu phát hiện lỗi quy chuẩn nghiêm trọng, tạo v0.3 và một tập xác nhận mới.
+Mỗi dòng phải có ID và version.
 
-Đây là nguyên tắc quan trọng để tránh overfitting vào 30 ROI ban đầu.
+Không xóa số V2 cũ. Giữ lịch sử để truy xuất.
 
-5. V4.4 – Các chỉ số phải đo
-
-Tôi đề xuất không chỉ sử dụng IoU và Cohen's Kappa.
-
-Phải chia thành bốn nhóm.
-
-Nhóm A: Đồng thuận có lỗi hay không
-
-Sử dụng:
-
-Cohen's Kappa.
-Positive agreement.
-Negative agreement.
-Confusion matrix.
-
-Vì tỷ lệ lỗi và không lỗi có thể mất cân bằng, chỉ báo cáo Kappa có thể gây hiểu nhầm.
-
-Ví dụ: hai người đồng ý 95% vùng là không lỗi nhưng bất đồng ở phần lớn defect hiếm. Accuracy cao không có nghĩa quy chuẩn tốt.
-
-Nhóm B: Đồng thuận số lượng defect
-
-Đo:
-
-Plain Text
-Number of defects per ROI
-
-Ví dụ:
-
-ROI	Andy	Annotator 2
-A	3	3
-B	5	2
-C	1	1
-D	8	6
-
-Đây là chỉ số đặc biệt quan trọng cho scratch dày đặc.
-
-Nhóm C: Đồng thuận lớp lỗi
-
-Dùng:
-
-Macro-F1 giữa hai người.
-Cohen's Kappa.
-Weighted Kappa cho severity.
-Confusion matrix theo lớp.
-
-Phải báo riêng:
-
-Plain Text
-Scratch ↔ Abrasion
-Crushed ↔ Gouge
-Deposit ↔ Mold
-
-Đây là những cặp dễ bất đồng nhất hiện nay.
-
-Nhóm D: Đồng thuận hình học
-
-Đo:
-
-IoU box giữa hai người.
-Median IoU.
-Phân vị P10/P90.
-Số box không ghép được.
-Sai lệch diện tích.
-Sai lệch tâm.
-Sai lệch chiều dài/rộng theo sợi.
-
-Đặc biệt, phải ghép box theo quy tắc 1–1 trước khi tính IoU.
-
-Không được lấy một box của Andy ghép với nhiều box của người thứ hai.
-
-6. Các ngưỡng nghiệm thu của V4
-
-Trong RPT-046, Claude đề xuất:
-
-Chỉ số	Mốc pilot nội bộ
-Đồng thuận số instance	≥ 85%
-Kappa lớp	≥ 0,70
-Weighted Kappa severity	≥ 0,60
-Median IoU	≥ 0,70
-
-Tôi đồng ý giữ các con số này làm mốc nội bộ để xem xét, không coi là tiêu chuẩn quốc tế.
-
-Tôi muốn bổ sung:
-
-Không chỉ báo trung bình chung.
-Phải báo riêng theo loại defect.
-Phải báo riêng vùng dày đặc.
-Phải báo số trường hợp bất định.
-
-Ví dụ:
-
-Plain Text
-Overall Kappa = 0.82
-
-nhưng:
-
-Plain Text
-Scratch = 0.90
-Deposit = 0.85
-Abrasion = 0.48
-Crushed = 0.55
-
-thì Annotation Specification chưa thể coi là ổn định cho tất cả lớp.
-
-7. Một rủi ro quan trọng: hai người cùng sai
-
-Đây là điểm tôi muốn bổ sung vào RPT-046.
-
-Hai người đồng ý không có nghĩa họ đúng theo bản chất vật lý.
-
-Ví dụ:
-
-Cả hai cùng gọi một chấm đen là deposit.
-Nhưng thực tế đó là bụi.
-Kappa vẫn cao.
-
-Do đó V4 cần thêm expert adjudication cho một số trường hợp khó.
+8. Thứ tự làm V2
 
 Tôi đề xuất:
 
-Hai người gán độc lập.
-Người chuyên môn thứ ba phân xử các bất đồng quan trọng.
-Các trường hợp không có đủ bằng chứng được giữ UNCERTAIN.
+Bước 1 — Khóa schema
 
-Nếu không có chuyên gia thứ ba, phải ghi rõ đây là mức đồng thuận nội bộ, không phải ground truth chuyên gia.
+Thiết kế cấu trúc 3 phần và các trường bắt buộc.
 
-8. Tôi sẽ sửa gì trong thiết kế V4 hiện tại?
+Bước 2 — Di chuyển dữ liệu V2
 
-Tôi đề xuất giữ nguyên 30 ROI và 100 ROI, nhưng thêm bốn đầu ra bắt buộc:
+Giữ nguyên số đo cũ, đánh dấu trạng thái thật.
 
-instance_agreement.csv: so số lượng và quan hệ fragment.
-class_agreement.csv: so class và severity.
-geometry_agreement.csv: so box/mask.
-disagreement_catalog.csv: lưu từng trường hợp bất đồng và nguyên nhân.
+Không nâng dữ liệu REVIEW thành APPROVED chỉ vì đã đưa vào V3.
 
-Mỗi trường hợp bất đồng phải được phân loại:
+Bước 3 — Xây Feature Dictionary
+
+Bắt đầu với scratch, vì đây là lớp có dữ liệu nhiều nhất.
+
+Bước 4 — Tạo Cable Profile
+
+Hydro và LineVue riêng.
+
+Bước 5 — Tạo Decision Specification
+
+Quy định feature nào được dùng để:
+
+Gợi lớp.
+Xếp hạng.
+Cảnh báo.
+Loại box.
+Bước 6 — Kiểm tra code đọc bảng
+
+Test:
+
+Thiếu ngưỡng.
+Thiếu vùng đo.
+Sai đơn vị.
+Sai version.
+Đặc tính không được phép dùng để reject.
+9. Điều tôi muốn Andy đặc biệt lưu ý
+
+Có ba sai lầm cần tránh.
+
+Sai lầm 1: Coi mọi số đo là ngưỡng.
+
+Một feature có thể giúp phân biệt hai lớp nhưng không đủ tin để quyết định một box là lỗi hay không.
+
+Sai lầm 2: Gộp Hydro và LineVue thành một phân bố.
+
+Có thể dùng chung công thức, nhưng không được gộp ngưỡng khi chưa chứng minh chuyển nguồn.
+
+Sai lầm 3: Để model tự tạo tiêu chuẩn rồi dùng tiêu chuẩn đó chấm model.
+
+Specification phải được xác nhận độc lập bởi con người. Sau đó mới dùng làm mục tiêu học.
+
+10. Kết luận và khuyến nghị
+
+Tôi đề xuất duyệt hướng REF-018 V3 theo cấu trúc ba phần, với một điều chỉnh quan trọng:
+
+V2 phải trở thành một hệ thống quản lý đặc tính kỹ thuật có provenance, version, vùng đo, phạm vi áp dụng và quyền quyết định, chứ không chỉ là bảng thống kê các ngưỡng.
+
+Kiến trúc cuối:
 
 Plain Text
-D1: Không thống nhất có defect hay không
- 
-D2: Không thống nhất số defect
- 
-D3: Không thống nhất class
- 
-D4: Không thống nhất severity
- 
-D5: Không thống nhất box geometry
- 
-D6: Không thống nhất tách/gộp fragment
- 
-D7: Không đủ thông tin
+DEFECT SPECIFICATION
+|
+v
+ANNOTATION SPECIFICATION
+|
+v
+FEATURE DICTIONARY
+|
+v
+SOURCE / CABLE PROFILE
+|
+v
+DECISION SPECIFICATION
+|
+v
+Python Feature Engine
+|
+v
+RF-DETR + DINOv2-kNN
+|
+v
+KEEP / REVIEW / REJECT / UNCERTAIN
 
-Nhờ đó, khi sửa v0.2, Andy biết phải sửa định nghĩa nào thay vì chỉ tăng số lượng mẫu.
-
-9. V4 có ảnh hưởng gì tới RF-DETR?
-
-Rất lớn.
-
-Nếu V4 không ổn định:
-
-Plain Text
-Annotation không nhất quán
-↓
-Training label nhiễu
-↓
-RF-DETR học không ổn định
-↓
-Precision / Recall khó cải thiện
-
-Ngược lại, khi V4 đạt mức đồng thuận phù hợp:
-
-Plain Text
-Annotation Specification v0.2
-↓
-Ground Truth có kiểm soát
-↓
-RF-DETR training
-↓
-DINOv2-kNN
-↓
-Machine evaluation
-
-Đây là lý do tôi không muốn train lại RF trước khi hoàn thành V4.
-
-10. Quyết định cuối cùng tôi khuyến nghị
-Hạng mục	Khuyến nghị
-V4 v0.1	Giữ cấu trúc hiện tại
-30 ROI pilot	APPROVE
-Hai người gán độc lập	Bắt buộc nếu có thể
-Sửa thành v0.2	Sau khi phân tích bất đồng
-100 ROI xác nhận	APPROVE
-Kappa	Đo riêng từng nhiệm vụ
-IoU	Đo riêng hình học
-Vùng dày đặc	Có nhóm riêng
-UNCERTAIN	Bắt buộc hỗ trợ
-Người thứ ba	Ưu tiên cho ca khó
-Kết luận quan trọng nhất
-
-V4 không nhằm chứng minh Andy vẽ đúng hay người thứ hai vẽ đúng. V4 nhằm chứng minh hai người có thể áp dụng cùng một Specification và tạo ra dữ liệu nhất quán hay không.
-
-Nếu chưa đạt, phải sửa Specification, không được đổ lỗi cho model.
-
-Và tôi muốn giữ một nguyên tắc cho toàn bộ AutoLine:
-
-Model chỉ được train trên một quy chuẩn mà con người đã hiểu, áp dụng và kiểm tra được mức đồng thuận. Không được dùng model để thay thế việc giải quyết bất đồng trong chính định nghĩa defect.
+Ưu tiên của tôi: hoàn thiện V2 cho LONG_SCRATCH và DEPOSIT trước, không cố hoàn thành cả 9 lớp cùng lúc. Đây là cách nhanh nhất để biến REF-018 thành một thành phần thực sự có thể sử dụng trong AutoLine, thay vì tiếp tục tích lũy các phép đo chưa được kiểm chứng.

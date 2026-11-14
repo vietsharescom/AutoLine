@@ -1,0 +1,316 @@
+ref: ALN-REF-018 V3 — Phần D Decision Specification (đặc tính nào được dùng vào việc gì)
+phien_ban: '0.1'
+ngay: '2026-11-14'
+trang_thai_tai_lieu: 'KHUNG — QĐ 297 (Andy Tin #1481 ''ĐỒNG Ý GHI NGAY VÀO CHI TIẾT''); cột ''viec'' viec_suy=true = Claude suy, Andy kiểm'
+muc_dich: 'Máy đo được nhiều số trên mỗi box. Bảng này ghi rõ với từng số đo máy được làm gì với box và cần bằng chứng gì — để máy không tự xoá vết thật bằng số chưa kiểm (bài học EXP-102 mất vết do top-7
+  + cổng · EXP-104 / 106 / 108 / 109 hậu xử lý chỉ đổi R ↔ công). Mục tiêu dự án = bớt công người (QĐ 107): loại đúng box sai thì bớt xoá, loại nhầm box đúng thì mất vết → quyền loại box đi sau bằng chứng.'
+viec:
+  tim_vet: xác nhận box có vết thật (vết ↔ nền)
+  goi_lop: tách lớp này với lớp khác (lớp ↔ lớp)
+  cham_muc: chấm mức trong lớp
+  loai_tru: nhận ra cái không phải lỗi (bụi · khe sợi · phản xạ) — hiện 0 dòng
+  tong_hop: luật gộp nhiều đặc tính
+  cho_theo_cap: chưa dùng chung — tách được theo cáp / nguồn nhưng đổi chiều; chờ hồ sơ cáp (QĐ 298)
+  khong_dung: không dùng — chỉ khi đo ở mọi cáp / nguồn đều không tách (hiện 0 dòng)
+hanh_dong:
+  gan_co:
+    trang_thai_toi_thieu: MEASURED
+    nghia: hiện chú thích 'nghi …' cho người — người vẫn quyết
+  xep_hang:
+    trang_thai_toi_thieu: THRESHOLD_VALIDATED
+    nghia: đưa box chắc hơn lên duyệt trước — người vẫn xem hết
+  goi_lop:
+    trang_thai_toi_thieu: THRESHOLD_VALIDATED
+    nghia: điền sẵn lớp, người sửa — chỉ trong phạm vi nguồn / cáp đã kiểm
+  cham_muc:
+    trang_thai_toi_thieu: THRESHOLD_VALIDATED
+    nghia: điền sẵn mức, người sửa — theo từng lớp, trong phạm vi
+  loai_box:
+    trang_thai_toi_thieu: OPERATIONAL_VALIDATED
+    nghia: 'xoá box, người KHÔNG thấy — chỉ khi chạy thật: bớt xoá mà R không giảm trên video riêng'
+luat:
+- quyền · phạm vi · bằng chứng · điều kiện TÍNH từ machine_spec (src/autoline/ref018_v3.py quyet_dinh_dong) — không ghi tay
+- 'chỉ làm trong phạm vi nguồn có đủ n + vùng đo; nguồn khác = chưa được (EXP-095: 8 / 8 đặc tính riêng nguồn)'
+- loại box chỉ khi OPERATIONAL_VALIDATED — hiện 0 dòng được loại
+- cảnh báo, không chặn (QĐ 275)
+dong:
+- feature_id: LONG_SCRATCH.goc_truc
+  viec: goi_lop
+  viec_suy: true
+  ly_do: AUC so scratch ↔ bent + spaced (lớp ↔ lớp)
+- feature_id: LONG_SCRATCH.dai_rong_mask
+  viec: goi_lop
+  viec_suy: true
+  ly_do: '% scratch ↔ crushed / broken / deposit / welded ≥ 6 (lớp ↔ lớp, EXP-096)'
+- feature_id: LONG_SCRATCH.nham
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.b
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.ti_sang
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.L_p90
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.L_p10
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.lech_huong
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.coh
+  viec: cho_theo_cap
+  viec_suy: false
+  ly_do: 'QĐ 298: tách được THEO CÁP nhưng đổi chiều — Hydro C1 AUC 0,72 · C3 0,83 (vết thấp hơn nền) · C2 0,12 (= 0,88 ngược chiều, vết cao hơn); gộp 3 cáp 0,60 vì 2 chiều triệt tiêu; LineVue box 0,40. Luật khảo sát chỉ xét AUC gộp → xếp LOẠI là sai'
+- feature_id: LONG_SCRATCH.L_tb
+  viec: cho_theo_cap
+  viec_suy: false
+  ly_do: 'QĐ 298: khác NGUỒN, không vô dụng — Hydro mask AUC 0,85 (vết sáng hơn nền, yếu cáp C1) · LineVue box AUC 0,41 (vết tối hơn nền, ngược chiều). Dùng riêng từng nguồn khi có hồ sơ nguồn / cáp'
+- feature_id: LONG_SCRATCH.luat_scratch
+  viec: tong_hop
+  viec_suy: false
+  ly_do: luật gộp nhiều đặc tính (tự nhận / báo người / bỏ) — EXP-096 / 097 KHÔNG ĐẠT
+- feature_id: ABRASION.coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.sang_noi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.bong_min
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.rong
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.z_canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.z_nham
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: ABRASION.z_coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.dai_rong
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.vien
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.z_ti_sang
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.z_nham
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CRUSHED.z_canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.dL
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.dien_tich_toi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.bong_min
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.rong
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_C
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_C_p90
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_nham
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: DEPOSIT.z_L_p10
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.dL
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.sang_noi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_rong_dai
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_coh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_ti_toi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_nham
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_canh
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: WELDED_STRAND.z_ti_sang
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: SPACED_STRAND.goc
+  viec: goi_lop
+  viec_suy: true
+  ly_do: góc spaced ↔ scratch (lớp ↔ lớp)
+- feature_id: SPACED_STRAND.z_ti_toi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: SPACED_STRAND.z_dai_toi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: SPACED_STRAND.z_L_p10
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BENT_STRAND.goc
+  viec: goi_lop
+  viec_suy: true
+  ly_do: góc ≈ 3° bent ↔ 13° broken (lớp ↔ lớp)
+- feature_id: BENT_STRAND.z_rong_dai
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BENT_STRAND.z_C_p90
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BENT_STRAND.z_ti_toi
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BROKEN_STRAND.goc
+  viec: goi_lop
+  viec_suy: true
+  ly_do: góc broken ↔ bent (lớp ↔ lớp)
+- feature_id: BROKEN_STRAND.z_lech_huong
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BROKEN_STRAND.z_C_p90
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: BROKEN_STRAND.z_C
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: CORROSION.C
+  viec: tim_vet
+  viec_suy: true
+  ly_do: dấu hiệu vết ↔ nền của lớp (AUC trong V2 so vết với nền, không so giữa lớp)
+- feature_id: LONG_SCRATCH.muc_light_important.rong_box
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: CRUSHED.muc_light_important.dien_tich_mask
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: BENT_STRAND.muc_light_important.rong_dai
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: SPACED_STRAND.muc_light_important.rong_box
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: DEPOSIT.muc_light_important.canh
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: WELDED_STRAND.muc_superficial_partial.rong_box
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: WELDED_STRAND.muc_partial_deep.rong_dai
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: BROKEN_STRAND.muc_partial_complete.L_p10
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: BROKEN_STRAND.muc_complete_extracted.dai_box
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'

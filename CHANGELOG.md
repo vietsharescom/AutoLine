@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-14 — phiên 47
+- QĐ 297–305 · CA-050 (đóng) · T30–T32 · V2 REF-018 V3 v1.2 (Phần D decision_spec · từ điển feature_dictionary 28 F · annotation_spec v0.4 · defect_spec bỏ luật khe 0,5 sợi) · EXP-072 v0.2 · EXP-114 / 115 / 116 / 117 / 118 DONE · cây gom 4 bước · cổng 2 bước · cổng lớp 0,68.
+- Mới: scripts/ref018_tu_dien.py · configs/ref018_v3/{decision_spec,feature_dictionary}.yaml · experiments/ALN-EXP-114…118 · EXP-072 bang_40_o / nguong_gom / tam_cham_mo_rong / so_tam_mo_rong / phan_tich_andy / ve_phieu_cham · SES-47 · DAY-20261114.
+
 ## 2026-11-13 — phiên 46
 - QĐ 278–296 · V1 cây lớp v1.1 (canonical_classes / source_class_mapping 1.1.0, canonical_taxonomy.py) · V2 REF-018 V3 chính thức (configs/ref018_v3, ref018_v3.py) · V3 kiểm kê + chia tập (kiem_ke_v3.py, V3_KIEM_KE) · kế hoạch chuẩn v1.5 · EXP-113 README v1.0 APPROVED · CONS-068 · CA-049.
 - Mới: tests/test_canonical_taxonomy.py · tests/test_ref018_v3.py · scripts/cay_lop_sheet.py · scripts/ref018_v3.py · scripts/kiem_ke_v3.py · experiments/ALN-EXP-113.

@@ -1,0 +1,51 @@
+﻿o,video,anh_goc,may,andy_ma,lop_andy,andy_ghi_chu
+1,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00022560_000690.jpg,khong_chac,a,abrasion,nhẹ vết dài
+2,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00003300_000361.jpg,khong_chac,a,khong_loi,khg lỗi
+3,old_old_video_4,val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00008100_000778.jpg,nghi_abrasion,a,khong_loi,khg lỗi
+4,inspection_04,val_normal_new_inspection_04_unspecified_f00014604_000806.jpg,khong_chac,s,scratch,nhẹ vết dài
+5,inspection_40,val_normal_new_inspection_40_unspecified_f00000756_000505.jpg,khong_chac,s,scratch,nhẹ vết dài
+6,val_anomaly_old_old_defect_folder_unspecified_idx000518_000518,val_anomaly_old_old_defect_folder_unspecified_idx000518_000518.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+7,val_anomaly_old_old_defect_folder_unspecified_idx000532_000532,val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+8,inspection_22,val_anomaly_new_inspection_22_unspecified_f00076611_000776.jpg,nghi_abrasion,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+9,inspection_19,val_anomaly_new_inspection_19_unspecified_f00025910_000575.jpg,khong_chac,d,deposit,đặc trưng bụi deposit giữa 2 dây và có xu hướng overheat như các mẫu insp_22 tương lại
+10,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00023760_000752.jpg,nghi_abrasion,crush ,crushed,mài mỏn hoặc bị dập crush hoạcc abrassion. Khả năng cao dập crush
+11,val_anomaly_old_old_defect_folder_unspecified_idx000875_000875,val_anomaly_old_old_defect_folder_unspecified_idx000875_000875.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+12,inspection_47,val_anomaly_new_inspection_47_unspecified_f00067316_000228.jpg,nghi_deposit,a,abrasion,đặc trưng bị mòn xoắn theo dây cạ tạo vết đen
+13,inspection_19,val_anomaly_new_inspection_19_unspecified_f00065293_000325.jpg,nghi_abrasion,d,deposit,giữa hai cáp
+14,inspection_19,val_anomaly_new_inspection_19_unspecified_f00056831_000845.jpg,nghi_abrasion,a,abrasion,
+15,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00020460_000555.jpg,nghi_deposit,a,abrasion,
+16,inspection_47,val_anomaly_new_inspection_47_unspecified_f00027005_000612.jpg,nghi_deposit,d,deposit,đặc trưng bụi deposit giữa 2 dây và có xu hướng overheat như các mẫu insp_22 tương lại
+17,inspection_40,val_normal_new_inspection_40_unspecified_f00001158_000776.jpg,khong_chac,s,scratch,sước liti gom được
+18,inspection_47,val_anomaly_new_inspection_47_unspecified_f00030278_000030.jpg,nghi_abrasion,a,abrasion,
+19,inspection_22,val_anomaly_new_inspection_22_unspecified_f00011578_000063.jpg,nghi_deposit,d,deposit,đặc trưng bụi deposit giữa 2 dây và có xu hướng overheat như các mẫu insp_22 tương lại
+20,val_anomaly_old_old_defect_folder_unspecified_idx000636_000636,val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+21,inspection_19,val_anomaly_new_inspection_19_unspecified_f00056783_001005.jpg,nghi_deposit,a,abrasion,đặc trưng bị mòn xoắn theo dây cạ tạo vết đen
+22,inspection_47,val_anomaly_new_inspection_47_unspecified_f00027020_000369.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+23,old_old_video_3,val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00014760_000766.jpg,nghi_abrasion,a,abrasion,mài mỏn hoặc bị dập crush hoạcc abrassion. Khả năng cao dập abrassio
+24,val_anomaly_old_old_defect_folder_unspecified_idx000823_000823,val_anomaly_old_old_defect_folder_unspecified_idx000823_000823.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+25,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00018420_000471.jpg,khong_chac,k,khac,"khe hở giữa hai sơi nhỏ chưa đũ là space strand, có deposit nhỏ không xác định. Có thể là lá cây"
+26,old_old_video_4,val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00006720_000857.jpg,nghi_abrasion,a,khong_loi,không phải lỗi
+27,old_old_video_3,val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00006840_000949.jpg,nghi_abrasion,crush ,crushed,
+28,old_old_video_3,val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00022740_000833.jpg,nghi_abrasion,d,deposit,bụi bẩn đen cặn bám theo sơi. Dạng này khá nhiều trong linvue
+29,val_anomaly_old_old_defect_folder_unspecified_idx000161_000161,val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg,nghi_abrasion,s,scratch,
+30,val_anomaly_old_old_defect_folder_unspecified_idx000849_000849,val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+31,old_old_video_1,val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00034500_000194.jpg,nghi_deposit,a,abrasion,"chấm trắng trên nền deposit, mà đây là trường hợp đặc biệt ghi là sợi bị corossion, biến màu, hoặc deposit. Nếu tính chấm là a brasion, nếu tình hết là deposit"
+32,inspection_40,val_anomaly_new_inspection_40_unspecified_f00076362_001173.jpg,khong_chac,s,scratch,
+33,inspection_04,val_normal_new_inspection_04_unspecified_f00006646_000616.jpg,khong_chac,s,scratch,vết vùng có thể gom
+34,old_old_video_1,val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00036120_000084.jpg,nghi_deposit,s,scratch,trân dạn sợi dây cáp nhỏ này bề mặt khác hơn các loại khác. Và vết bĩ rổ khó nhận dạng. Trong ảnh là vết xước đen có thể là bụi đen
+35,inspection_05,val_normal_new_inspection_05_unspecified_f00003482_000111.jpg,nghi_deposit,k,khac,chụp nền đât 
+36,inspection_22,val_anomaly_new_inspection_22_unspecified_f00011590_000893.jpg,nghi_deposit,d,deposit,đặc trưng bụi deposit giữa 2 dây và có xu hướng overheat như các mẫu insp_22 tương lại
+37,inspection_47,val_anomaly_new_inspection_47_unspecified_f00059375_001170.jpg,nghi_deposit,k,khac,chụp support khung đỡ
+38,inspection_04,val_normal_new_inspection_04_unspecified_f00070472_000781.jpg,nghi_abrasion,a,abrasion,bóng abrassion mòn nhẹ
+39,val_anomaly_old_old_defect_folder_unspecified_idx000597_000597,val_anomaly_old_old_defect_folder_unspecified_idx000597_000597.jpg,nghi_abrasion,a,abrasion, dạng này sáng cạnh biên cáp 
+40,inspection_05,val_normal_new_inspection_05_unspecified_f00089184_000217.jpg,nghi_abrasion,a,abrasion, dạng này sáng mặt dây cáp giống như ngần crush nhẹ. Dạng này cũng nhiều dọc theo thân cáp. Có thể gọi là vùng đám kiểu khác scratch
+41,val_anomaly_old_old_defect_folder_unspecified_idx000680_000680,val_anomaly_old_old_defect_folder_unspecified_idx000680_000680.jpg,khong_chac,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+42,old_old_video_4,val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00005400_000172.jpg,nghi_abrasion,s,scratch,có bám bụi đen
+43,val_anomaly_old_old_defect_folder_unspecified_idx000802_000802,val_anomaly_old_old_defect_folder_unspecified_idx000802_000802.jpg,nghi_deposit,d,deposit,đặc trưng bụi deposit giữa 2 dây và có xu hướng overheat như các mẫu insp_22 tương lại
+44,inspection_22,val_anomaly_new_inspection_22_unspecified_f00076650_000782.jpg,nghi_abrasion,a,abrasion,
+45,old_old_video_1,val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00020100_000218.jpg,nghi_abrasion,k,khac,"trân dạn sợi dây cáp nhỏ này bề mặt khác hơn các loại khác. Và vết bĩ rổ khó nhận dạng. Trong ảnh là vết chấm đen nhỏ trên bề mặt dây cũ, khó nhận dạng là lỗi"
+46,inspection_47,val_anomaly_new_inspection_47_unspecified_f00067253_000197.jpg,nghi_abrasion,a,abrasion, dạng này sáng mặt dây cáp giống như ngần crush nhẹ. Dạng này cũng nhiều dọc theo thân cáp. Có thể gọi là vùng đám kiểu khác scratch
+47,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00023040_000865.jpg,nghi_abrasion,crush ,crushed,mài mỏn hoặc bị dập crush hoạcc abrassion. Khả năng cao dập crush
+48,inspection_49,val_anomaly_new_inspection_49_unspecified_f00010978_000533.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+49,inspection_04,val_anomaly_new_inspection_04_unspecified_f00076917_001041.jpg,nghi_abrasion,a,abrasion, dạng này sáng mặt dây cáp giống như ngần crush nhẹ. Dạng này cũng nhiều dọc theo thân cáp. Có thể gọi là vùng đám kiểu khác scratch
+50,inspection_22,val_anomaly_new_inspection_22_unspecified_f00011548_000706.jpg,nghi_deposit,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue

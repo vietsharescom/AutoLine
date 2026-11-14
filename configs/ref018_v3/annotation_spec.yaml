@@ -1,27 +1,59 @@
 ref: ALN-REF-018 V3 — Phần B Annotation Specification
-phien_ban: '0.1'
-ngay: '2026-11-13'
-trang_thai_tai_lieu: APPROVED khung (QĐ 292) — KHUNG — nội dung chuẩn vẽ = V4 EXP-A (ALN-303, chờ README Andy duyệt)
+phien_ban: '0.4'
+ngay: '2026-11-14'
+trang_thai_tai_lieu: 'APPROVED khung (QĐ 292) · v0.2 (14/11, Andy Tin #1494) thêm DENSE_REGION · uncertain_box · liên kết id · quy tắc vùng li ti theo EXP-113 v1.0 (QĐ 296); luật vẽ chi tiết + ngưỡng =
+  V4 / EXP-072 / V11'
 chung:
   hinh_hoc:
     tight_box: ôm sát vùng pixel người xác nhận (lề 0) — đo đặc tính, định vị
     review_roi: lề 1–2 sợi để xem ngữ cảnh — KHÔNG dùng làm GT hình học
     defect_instance: một lỗi vật lý / đơn vị lỗi
+    DENSE_REGION: vùng nhiều dấu nhỏ dày đặc không tách được tin cậy — annotation CẤP VÙNG, không phải instance; có class_id + cờ mixed khi trộn lớp (EXP-113 §2.2 / §2.3)
+    uncertain_box: vùng nghi (UNCERTAIN_CANDIDATE) — vẫn vẽ, không ép lớp (EXP-113 §2.2)
   vung_do:
   - mask_nguoi
   - mask_SAM_nguoi_chinh
   - pixel_lech_nen
   - box
   other: không box — vùng âm (QĐ 286)
+  lien_ket:
+    defect_id / instance_id: một lỗi vật lý; một instance có thể gồm nhiều fragment
+    fragment_id: một mảnh nhìn thấy của instance (đứt đoạn / bị che); instance_link_status CONFIRMED · UNCERTAIN · NOT_LINKED
+    parent_region_id: instance / fragment thuộc review_roi hoặc DENSE_REGION nào (Copilot C5)
+    class_id: lớp cây v1.1; class_confidence_status CHAC_LOP · CHI_CHAC_NHOM_L1 · CHUA_RO
+    annotation_version: phiên bản quy chuẩn vẽ dùng khi vẽ (spec EXP-113 vX)
+  vung_li_ti:
+    cung_lop_khong_tach: 1 DENSE_REGION mang lớp đó
+    khac_lop_phan_biet_duoc: mỗi lớp 1 box, cờ chong_lan (Hydro 441 / 3.290 có ≥ 2 lớp cùng chỗ — box riêng)
+    tron_khong_tach: 1 DENSE_REGION + cờ mixed
+    chua_chac_lop: 1 candidate, CHI_CHAC_NHOM_L1 / CHUA_RO — không vẽ 2 nhãn "cho chắc"
+    vet_ro_noi_bat_trong_vung: vẽ riêng, nối vùng bằng parent_region_id
+    so_do_nguong: CHƯA CÓ — "≥ 3 vết" chưa đo; ngưỡng mật độ = EXP-072 (chờ Andy chấm 40 ô) · quy ước kiểm ở V4 pilot 10 ô vùng dày · thuật toán gom cụm = V11 EXP-B (README chờ duyệt)
+    thang_nhan_biet: 'QĐ 300: phán V / R ở thang người = thang bảng 40 hình EXP-072 (ảnh thu ≈ 0,5, ≈ 35 px hiển thị / sợi); không phán ở thang phóng to / hiển vi'
+    xuoc_doc_linevue: 'QĐ 300: xước dọc LineVue đặc trưng (EXP-072 ô 6 · 12 · 17 · 25 · 33 · 34) — li ti chỉ thấy khi phóng to, mắt người gom lại → 1 vết (R, 1 box)'
+    hoi_tu_mot_duong: 'Andy Tin #1507: chấm / vạch li ti hội tụ theo một đường → R; rải một diện nhiều hướng → V'
+    co_li_ti_vi_mo: máy giữ chi tiết thang hiển vi làm cờ phụ, không đổi nhãn V / R (QĐ 300)
+    cay_gom_qd302:
+      trang_thai: ỨNG VIÊN — hiệu chỉnh trên 33 ô EXP-072, chưa kiểm tập mới
+      b1_vung: rộng ≥ 0,8 sợi và ≤ 1 vết tối → DENSE_REGION
+      b2_mot_vet: rộng ≤ 0,52 sợi và dài ≥ 1,5 sợi và tương phản vết tối ≤ 0,67 → 1 vết scratch (tự gán)
+      b3_ngan: dài < 1,5 sợi → người xem (khoét / ngấn hay nhỏ chưa gọi xước)
+      b4_con_lai: → người xem, nghi nhô
+      nguong_gom_1_vet: mọi mảnh trong dải rộng ≤ 0,5 sợi, dài ≥ 1,5 sợi = 1 vết; li ti bên trong = cờ vi mô
+      cong_lop_qd304: 'trước cây gom: chỉ box máy gọi scratch tin ≥ 0,966 (EXP-118 C3) mới vào cây; còn lại người chọn lớp · b1 vùng li ti tạm người xem (kiểm mù 0 / 4)'
+  khoang_cach_gop: KHÔNG dùng khe 0,5 sợi (hay khoảng cách nào) để gộp — chỉ là dấu hiệu (EXP-113 §2.6, E4)
 lop:
 - node: LONG_SCRATCH
   hinh_hoc:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: CRUSHED
@@ -29,9 +61,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: BENT_STRAND
@@ -39,9 +74,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: BROKEN_STRAND
@@ -49,9 +87,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: SPACED_STRAND
@@ -59,9 +100,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: WELDED_STRAND
@@ -69,9 +113,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: DEPOSIT
@@ -79,9 +126,12 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
 - node: ABRASION
@@ -89,8 +139,11 @@ lop:
   - defect_instance
   - tight_box
   - review_roi
-  luat_ve: null
-  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  - DENSE_REGION
+  - uncertain_box
+  luat_ve: EXP-113 §2.4–2.8 (spec v0.1) — kiểm ở V4 pilot
+  vet_dut_doan: nhiều box chung instance_id khi có bằng chứng; không chắc → UNCERTAIN, không tự gộp (EXP-113 §2.6)
   tai_lieu:
+  - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md

@@ -1,6 +1,6 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.2'
-ngay: '2026-11-13'
+phien_ban: '0.3'
+ngay: '2026-11-14'
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
 lop:
@@ -11,7 +11,7 @@ lop:
   muc_do:
   - light
   - important
-  dau_hieu_duong: Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ; đứt quãng khe ≤ 0,5 sợi = 1 box
+  dau_hieu_duong: Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ
   khong_nham_voi:
   - bụi kéo dài theo rãnh (N01)
   - khe tối giữa sợi (N03)
@@ -40,6 +40,8 @@ lop:
   train: lop
   dinh_nghia_am: vệt tối đều song song sợi đúng chu kỳ khe = khe sợi; vệt chỉ tối không cặp sáng–tối, lau được = bụi; vệt sáng đổi vị trí giữa khung = phản xạ
   nguon_am: REF-017 §3.2 · REF-016 N01–N03 · QĐ 284 (F073 vết đen = dơ bụi)
+  gia_thuyet_v4: '"đứt quãng khe ≤ 0,5 sợi = 1 box" (luật máy cũ) KHÔNG dùng làm luật vẽ cho người — EXP-113 §2.6 / E4: khoảng cách gần không chứng minh cùng lỗi; ghi khe theo trục vết để V11 tìm số (Copilot
+    V2 §3)'
 - node: CRUSHED
   duong: DEFECT > DEFORMATION > CRUSHED
   dinh_nghia: dập / ép bẹp (phải thấy biến dạng — QĐ 138)

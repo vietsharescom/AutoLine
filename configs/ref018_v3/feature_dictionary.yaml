@@ -1,0 +1,487 @@
+ref: ALN-REF-018 V3 — Từ điển đặc tính (Feature Dictionary)
+phien_ban: '0.1'
+ngay: '2026-11-14'
+trang_thai_tai_lieu: 'Andy Tin #1494 ''làm cho xong v2'' — P2; máy sinh từ machine_spec, không đo lại'
+muc_dich: Một khái niệm đo = một mã F; mỗi cách tính (họ công thức) ghi 1 lần + script + commit. Cùng tên mà khác họ → không so được giữa lớp / nguồn (vd coh scratch z ↔ coh crushed lần).
+ho_cong_thuc:
+  z6_nen_box:
+    ten: z so 6 cửa sổ nền cáp lành cùng khung (khảo sát đủ ALN-278)
+    cong_thuc: z = (giá trị trong vùng vết − trung vị 6 cửa sổ nền) ÷ độ lệch nền; vùng = mask chuyên gia (Hydro) / box (LineVue)
+    script:
+    - scripts/do_lop_day_du.py
+    - scripts/thong_ke_chi_tieu.py
+    - scripts/so_cung_thuoc_box.py
+  z_mad_video:
+    ten: z tương đối so nền cùng video (EXP-095)
+    cong_thuc: z = (giá trị − trung vị nền cùng video) ÷ MAD nền cùng video (video < 10 cửa sổ nền → cả nguồn)
+    script:
+    - experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/thong_ke.py
+  ti_so_nen:
+    ten: tỉ số vết ÷ nền (≈ 1 = như nền) — khối v3 / bề mặt
+    cong_thuc: tỉ số = giá trị vùng vết ÷ giá trị nền cùng ảnh
+    script:
+    - docs/records/references/ALN-REF-018/dac_tinh_be_mat.py
+  lab_tuyet_doi:
+    ten: Lab tuyệt đối / chênh Lab (ΔL*, C*)
+    cong_thuc: ΔL* = L* vết − L* nền (CIELAB); C* = √(a*² + b*²)
+    script: []
+  hinh_hoc_soi:
+    ten: hình học theo đơn vị sợi (dài · rộng · góc · diện tích)
+    cong_thuc: đo trên box / mask, chia bề rộng sợi tại chỗ (sợi, sợi², độ so trục sợi)
+    script: []
+  ti_le_vung:
+    ten: tỉ lệ pixel trong vùng (0–1)
+    cong_thuc: số pixel đạt điều kiện ÷ số pixel vùng
+    script: []
+  luat:
+    ten: luật gộp nhiều đặc tính
+    cong_thuc: xem README thí nghiệm
+    script: []
+  muc:
+    ten: 'ngưỡng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+    cong_thuc: đặc tính đo trên box / mask chuyên gia, ngưỡng Youden giữa 2 mức, KTC theo video
+    script:
+    - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+tu_dien:
+- f_id: F001
+  khai_niem: goc_truc
+  ten: Góc trục vết lệch hướng sợi
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - độ
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+  dong:
+  - LONG_SCRATCH.goc_truc
+  canh_bao: null
+- f_id: F002
+  khai_niem: dai_rong_mask
+  ten: 'Độ thuôn vết: dài / rộng vùng vết (PCA mask)'
+  bien_the:
+    hinh_hoc_soi:
+      don_vi:
+      - lần
+      cong_thuc_version:
+      - hinh_hoc_soi:kiem_luat.py@9cfdded
+  dong:
+  - LONG_SCRATCH.dai_rong_mask
+  canh_bao: null
+- f_id: F003
+  khai_niem: nham
+  ten: Độ nhám |Laplace|
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - LONG_SCRATCH.nham
+  - ABRASION.z_nham
+  - CRUSHED.z_nham
+  - DEPOSIT.z_nham
+  - WELDED_STRAND.z_nham
+  canh_bao: cùng khái niệm 'nham' có 2 họ công thức (z6_nen_box, z_mad_video) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F004
+  khai_niem: canh
+  ten: Năng lượng cạnh
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    ti_so_nen:
+      don_vi:
+      - lần
+      cong_thuc_version:
+      - ti_so_nen:dac_tinh_be_mat.py@44716d6
+      - ti_so_nen:welded_deposit_v2.py@f0fcb0e
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - LONG_SCRATCH.canh
+  - ABRASION.canh
+  - ABRASION.z_canh
+  - CRUSHED.canh
+  - CRUSHED.z_canh
+  - DEPOSIT.z_canh
+  - WELDED_STRAND.canh
+  - WELDED_STRAND.z_canh
+  - DEPOSIT.muc_light_important.canh
+  canh_bao: cùng khái niệm 'canh' có 4 họ công thức (z6_nen_box, ti_so_nen, z_mad_video, muc) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F005
+  khai_niem: b
+  ten: Độ vàng b* (thấp hơn nền)
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+  dong:
+  - LONG_SCRATCH.b
+  canh_bao: null
+- f_id: F006
+  khai_niem: ti_sang
+  ten: Tỉ lệ pixel sáng
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - LONG_SCRATCH.ti_sang
+  - CRUSHED.z_ti_sang
+  - WELDED_STRAND.z_ti_sang
+  canh_bao: cùng khái niệm 'ti_sang' có 2 họ công thức (z6_nen_box, z_mad_video) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F007
+  khai_niem: L_p90
+  ten: Độ sáng chỗ sáng nhất (L* p90)
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+  dong:
+  - LONG_SCRATCH.L_p90
+  canh_bao: null
+- f_id: F008
+  khai_niem: L_p10
+  ten: Độ sáng chỗ tối nhất (L* p10)
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - LONG_SCRATCH.L_p10
+  - DEPOSIT.z_L_p10
+  - SPACED_STRAND.z_L_p10
+  - BROKEN_STRAND.muc_partial_complete.L_p10
+  canh_bao: cùng khái niệm 'L_p10' có 3 họ công thức (z6_nen_box, z_mad_video, muc) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F009
+  khai_niem: lech_huong
+  ten: Hướng vân lệch sợi
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - LONG_SCRATCH.lech_huong
+  - BROKEN_STRAND.z_lech_huong
+  canh_bao: cùng khái niệm 'lech_huong' có 2 họ công thức (z6_nen_box, z_mad_video) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F010
+  khai_niem: coh
+  ten: Độ đồng hướng vân (coh)
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+    ti_so_nen:
+      don_vi:
+      - lần (≈1 = như nền)
+      cong_thuc_version:
+      - ti_so_nen:dac_tinh_be_mat.py@44716d6
+      - ti_so_nen:vung_lan_crushed.py@effd78d
+      - ti_so_nen:welded_deposit_v2.py@f0fcb0e
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - LONG_SCRATCH.coh
+  - ABRASION.coh
+  - ABRASION.z_coh
+  - CRUSHED.coh
+  - DEPOSIT.coh
+  - DEPOSIT.z_coh
+  - WELDED_STRAND.coh
+  - WELDED_STRAND.z_coh
+  canh_bao: cùng khái niệm 'coh' có 3 họ công thức (z6_nen_box, ti_so_nen, z_mad_video) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F011
+  khai_niem: L_tb
+  ten: Độ sáng trung bình L*
+  bien_the:
+    z6_nen_box:
+      don_vi:
+      - z
+      cong_thuc_version:
+      - z6_nen_box:do_lop_day_du.py@9cfdded + thong_ke_chi_tieu.py@9cfdded + so_cung_thuoc_box.py@9cfdded
+  dong:
+  - LONG_SCRATCH.L_tb
+  canh_bao: null
+- f_id: F012
+  khai_niem: luat_scratch
+  ten: LUẬT QUYẾT ĐỊNH
+  bien_the:
+    luat:
+      don_vi:
+      - —
+      cong_thuc_version:
+      - luat:kiem_luat.py@9cfdded
+  dong:
+  - LONG_SCRATCH.luat_scratch
+  canh_bao: null
+- f_id: F013
+  khai_niem: sang_noi
+  ten: Sáng nổi
+  bien_the:
+    ti_so_nen:
+      don_vi:
+      - lần MAD
+      cong_thuc_version:
+      - ti_so_nen:dac_tinh_be_mat.py@44716d6
+  dong:
+  - ABRASION.sang_noi
+  - WELDED_STRAND.sang_noi
+  canh_bao: null
+- f_id: F014
+  khai_niem: bong_min
+  ten: Bóng mịn
+  bien_the:
+    ti_le_vung:
+      don_vi:
+      - tỉ lệ 0–1
+      cong_thuc_version:
+      - None
+      - ti_le_vung:dac_tinh_be_mat.py@44716d6
+  dong:
+  - ABRASION.bong_min
+  - DEPOSIT.bong_min
+  canh_bao: null
+- f_id: F015
+  khai_niem: rong
+  ten: Rộng
+  bien_the:
+    hinh_hoc_soi:
+      don_vi:
+      - sợi
+      cong_thuc_version:
+      - None
+  dong:
+  - ABRASION.rong
+  - DEPOSIT.rong
+  canh_bao: null
+- f_id: F016
+  khai_niem: dai_rong
+  ten: Dài / rộng
+  bien_the:
+    ti_so_nen:
+      don_vi:
+      - lần
+      cong_thuc_version:
+      - ti_so_nen:dac_tinh_be_mat.py@44716d6
+  dong:
+  - CRUSHED.dai_rong
+  canh_bao: null
+- f_id: F017
+  khai_niem: vien
+  ten: Lõm viền cáp / bề rộng sợi tại chỗ
+  bien_the:
+    hinh_hoc_soi:
+      don_vi:
+      - px · lần
+      cong_thuc_version:
+      - hinh_hoc_soi:a420_v8_do.py@17c7562
+  dong:
+  - CRUSHED.vien
+  canh_bao: null
+- f_id: F018
+  khai_niem: dL
+  ten: ΔL* (âm = tối)
+  bien_the:
+    lab_tuyet_doi:
+      don_vi:
+      - Lab
+      cong_thuc_version:
+      - None
+  dong:
+  - DEPOSIT.dL
+  - WELDED_STRAND.dL
+  canh_bao: null
+- f_id: F019
+  khai_niem: dien_tich_toi
+  ten: Diện tích tối
+  bien_the:
+    hinh_hoc_soi:
+      don_vi:
+      - sợi²
+      cong_thuc_version:
+      - hinh_hoc_soi:deposit_vs_moc.py@f0fcb0e + deposit_mau.py@f0fcb0e
+  dong:
+  - DEPOSIT.dien_tich_toi
+  canh_bao: null
+- f_id: F020
+  khai_niem: C
+  ten: C* độ màu — dạng tương đối
+  bien_the:
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+    lab_tuyet_doi:
+      don_vi:
+      - Lab
+      cong_thuc_version:
+      - lab_tuyet_doi:dac_tinh_be_mat.py@44716d6
+  dong:
+  - DEPOSIT.z_C
+  - BROKEN_STRAND.z_C
+  - CORROSION.C
+  canh_bao: cùng khái niệm 'C' có 2 họ công thức (z_mad_video, lab_tuyet_doi) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F021
+  khai_niem: C_p90
+  ten: C* p90 — dạng tương đối
+  bien_the:
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - DEPOSIT.z_C_p90
+  - BENT_STRAND.z_C_p90
+  - BROKEN_STRAND.z_C_p90
+  canh_bao: null
+- f_id: F022
+  khai_niem: rong_dai
+  ten: bề rộng dải tối (sợi) — dạng tương đối
+  bien_the:
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - WELDED_STRAND.z_rong_dai
+  - BENT_STRAND.z_rong_dai
+  - BENT_STRAND.muc_light_important.rong_dai
+  - WELDED_STRAND.muc_partial_deep.rong_dai
+  canh_bao: cùng khái niệm 'rong_dai' có 2 họ công thức (z_mad_video, muc) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+- f_id: F023
+  khai_niem: ti_toi
+  ten: tỉ lệ pixel tối — dạng tương đối
+  bien_the:
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - WELDED_STRAND.z_ti_toi
+  - SPACED_STRAND.z_ti_toi
+  - BENT_STRAND.z_ti_toi
+  canh_bao: null
+- f_id: F024
+  khai_niem: goc
+  ten: Góc so với sợi
+  bien_the:
+    hinh_hoc_soi:
+      don_vi:
+      - độ
+      cong_thuc_version:
+      - None
+  dong:
+  - SPACED_STRAND.goc
+  - BENT_STRAND.goc
+  - BROKEN_STRAND.goc
+  canh_bao: null
+- f_id: F025
+  khai_niem: dai_toi
+  ten: dải tối dọc sợi — dạng tương đối
+  bien_the:
+    z_mad_video:
+      don_vi:
+      - z (MAD nền cùng video)
+      cong_thuc_version:
+      - z_mad_video:thong_ke.py@b0778f7
+  dong:
+  - SPACED_STRAND.z_dai_toi
+  canh_bao: null
+- f_id: F026
+  khai_niem: rong_box
+  ten: 'Mức light → important: rong_box'
+  bien_the:
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - LONG_SCRATCH.muc_light_important.rong_box
+  - SPACED_STRAND.muc_light_important.rong_box
+  - WELDED_STRAND.muc_superficial_partial.rong_box
+  canh_bao: null
+- f_id: F027
+  khai_niem: dien_tich_mask
+  ten: 'Mức light → important: dien_tich_mask'
+  bien_the:
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - CRUSHED.muc_light_important.dien_tich_mask
+  canh_bao: null
+- f_id: F028
+  khai_niem: dai_box
+  ten: 'Mức complete → extracted: dai_box'
+  bien_the:
+    muc:
+      don_vi:
+      - sợi / sợi² / z (xem dac_tinh)
+      cong_thuc_version:
+      - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  dong:
+  - BROKEN_STRAND.muc_complete_extracted.dai_box
+  canh_bao: null

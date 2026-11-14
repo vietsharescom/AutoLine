@@ -1,0 +1,35 @@
+﻿o,id,andy_nguyen_van,andy,may,nhom_v5,rong_soi,dai_soi,toi_so_vet,tp_max_toi
+1,A2-055,Deposit nhóm đại diện bị rất nhei62u bong dộp bề mặt,DEP,nghi_nho,deposit,3.15,7.08,43,0.57
+2,A1-037,r,R,ngan,long_scratch,0.21,1.07,2,0.52
+3,A1-010,r,R,ngan,gouge_nick,0.13,0.85,1,0.67
+4,A4-044,v,V,ngan,long_scratch,0.46,0.95,4,0.59
+5,A2-043,k kiểu abrassion nhẹ,ABR,nghi_nho,abrasion,1.59,10.27,17,0.54
+6,A3-082,k kiểu vết bụi đenm chưa biết có lỗi ẩn dưới không,K,nghi_nho,long_scratch,0.71,1.94,5,0.46
+7,A2-009,không phải xướcm vệt đen giữa cáp,K,nghi_nho,deposit,1.44,3.07,2,0.43
+8,A1-050,v,V,1_vet,long_scratch,0.23,2.03,3,0.42
+9,A3-073,k nhô lên nhẹ,N,nghi_nho,abrasion,0.49,1.87,8,0.7
+10,A2-051,"kiểu dộp lên overheat nhưng chưa thấy rõ, khg phải xước",DEP,nghi_nho,deposit,2.89,8.89,41,0.58
+11,A1-028,v nhưng mắt người gộp 1 vết,R_gop,1_vet,long_scratch,0.21,2.84,0,0.0
+12,A6-003,v nhưng mắt người gộp 1 vết,R_gop,1_vet,long_scratch,0.32,4.21,4,0.66
+13,A1-013,v nhưng mắt người gộp 1 vết,R_gop,ngan,long_scratch,0.16,1.0,0,0.0
+14,A7-001,deposit nhóm đại diện bị rất nhei62u bong dộp bề mặt,DEP,V,deposit,1.13,1.86,1,0.65
+15,A3-079,k nhô lên nhẹ,N,nghi_nho,long_scratch,0.65,3.9,19,0.69
+16,A4-016,v nhưng mắt người gộp 1 vết,R_gop,ngan,gouge_nick,0.13,0.53,2,0.64
+17,A2-049,"kiểu dộp lên overheat nhưng thấy rõ, khg phải xước",DEP,nghi_nho,deposit,2.84,9.87,87,0.9
+18,A1-128,k kiểu abrassion,ABR,V,abrasion,1.23,2.77,1,0.48
+19,A2-040,box nhìn bãi cỏ,K,V,abrasion,1.19,5.17,0,0.0
+20,A2-067,deposit biến mầu,DEP,nghi_nho,deposit,4.13,15.58,116,0.83
+21,A2-031,xước hơn bình thường,R,nghi_nho,gouge_nick,0.74,3.8,23,0.84
+22,A2-039,"kiểu dộp lên overheat nhưng thấy rõ, khg phải xước",DEP,nghi_nho,deposit,1.13,2.91,4,0.61
+23,A3-002,kiễu lũng hõm xuống,R,ngan,gouge_nick,0.16,0.51,0,0.0
+24,A1-085,v,V,nghi_nho,long_scratch,0.37,1.54,5,0.77
+25,A1-106,v,V,nghi_nho,long_scratch,0.62,4.52,23,0.69
+26,A1-127,v,V,nghi_nho,long_scratch,1.13,4.27,23,0.73
+27,A1-148,v,V,ngan,gouge_nick,0.4,1.0,4,0.62
+28,A1-120,v,V,nghi_nho,long_scratch,0.98,4.12,16,0.56
+29,A2-010,kiều abrassion,ABR,nghi_nho,abrasion,1.59,5.56,8,0.47
+30,A4-056,v,V,nghi_nho,long_scratch,0.64,1.94,2,0.57
+31,A4-072,deposit,DEP,nghi_nho,deposit,1.73,2.24,10,0.81
+32,A3-069,kiều abrassion,ABR,V,abrasion,1.94,1.98,0,0.0
+33,A2-053,"kiểu dộp lên overheat nhưng thấy rõ, khg phải xước",DEP,nghi_nho,deposit,3.09,13.52,123,0.69
+34,F142,kiều abrassion,ABR,nghi_nho,abrasion,1.68,8.39,24,0.55
