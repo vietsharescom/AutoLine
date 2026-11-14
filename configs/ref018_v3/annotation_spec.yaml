@@ -1,0 +1,96 @@
+ref: ALN-REF-018 V3 — Phần B Annotation Specification
+phien_ban: '0.1'
+ngay: '2026-11-13'
+trang_thai_tai_lieu: APPROVED khung (QĐ 292) — KHUNG — nội dung chuẩn vẽ = V4 EXP-A (ALN-303, chờ README Andy duyệt)
+chung:
+  hinh_hoc:
+    tight_box: ôm sát vùng pixel người xác nhận (lề 0) — đo đặc tính, định vị
+    review_roi: lề 1–2 sợi để xem ngữ cảnh — KHÔNG dùng làm GT hình học
+    defect_instance: một lỗi vật lý / đơn vị lỗi
+  vung_do:
+  - mask_nguoi
+  - mask_SAM_nguoi_chinh
+  - pixel_lech_nen
+  - box
+  other: không box — vùng âm (QĐ 286)
+lop:
+- node: LONG_SCRATCH
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: CRUSHED
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: BENT_STRAND
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: BROKEN_STRAND
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: SPACED_STRAND
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: WELDED_STRAND
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: DEPOSIT
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+- node: ABRASION
+  hinh_hoc:
+  - defect_instance
+  - tight_box
+  - review_roi
+  luat_ve: null
+  vet_dut_doan: fragment_ids, không tự gộp (RPT-046 §3.3)
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md

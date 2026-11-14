@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-13 — phiên 46
+- QĐ 278–296 · V1 cây lớp v1.1 (canonical_classes / source_class_mapping 1.1.0, canonical_taxonomy.py) · V2 REF-018 V3 chính thức (configs/ref018_v3, ref018_v3.py) · V3 kiểm kê + chia tập (kiem_ke_v3.py, V3_KIEM_KE) · kế hoạch chuẩn v1.5 · EXP-113 README v1.0 APPROVED · CONS-068 · CA-049.
+- Mới: tests/test_canonical_taxonomy.py · tests/test_ref018_v3.py · scripts/cay_lop_sheet.py · scripts/ref018_v3.py · scripts/kiem_ke_v3.py · experiments/ALN-EXP-113.
+
 ## 2026-11-13 — phiên 45
 - QĐ 275 (không chặn: AIMS v2.21 §0 · SRS §4 · ARCH §3 · CLAUDE.md · leak_guard.preflight WARN · test hồ sơ cảnh báo) · QĐ 276 · QĐ 277 (duyệt kế hoạch chuẩn ALN-RPT-046 v1.4) · T29
 - Mới: ALN-RPT-046 (README v1.3 + KE_HOACH_CHUAN_v1.4 + Word + nguyên văn Grok / GPT) · ALN-CONS-067 (phiếu + REPORT v0.3 + 3 nguyên văn) · CONS-066 REPORT v0.9 · phiếu v0.6 · source QĐ 275–277 · sổ cái SC-20261113-24…26 · backlog ALN-299…303 · SES-45

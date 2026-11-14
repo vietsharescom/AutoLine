@@ -1,0 +1,51 @@
+{
+ "so_anh": 2241,
+ "so_video": 18,
+ "khop_tap": {
+  "pilot": [
+   25,
+   25
+  ],
+  "E2": [
+   10,
+   10
+  ],
+  "E3": [
+   20,
+   20
+  ],
+  "Q4": [
+   30,
+   30
+  ],
+  "L01": [
+   10,
+   10
+  ],
+  "RPT030": [
+   57,
+   57
+  ],
+  "EXP065": [
+   71,
+   71
+  ],
+  "Andy1011": [
+   414,
+   414
+  ]
+ },
+ "video_doc_lap": [],
+ "anh_chua_dung": 1705,
+ "trung_sha_trong_kho": 9,
+ "vai_tap": {
+  "pilot": "train RF p23_hydro1 + chọn luật / ngưỡng",
+  "E2": "thước E2 (vẽ tay)",
+  "E3": "gold nghiệm thu — không train",
+  "Q4": "thước quyết định EXP-032…",
+  "L01": "Stage 1 lô 1 (train lượt EXP-049)",
+  "RPT030": "GPT gọi tên + Andy đánh dấu",
+  "EXP065": "khảo sát đặc tính / ngưỡng",
+  "Andy1011": "Andy xếp tay (Shadow · Discloration · space strand · KHAO_SAT …) — đã xem"
+ }
+}

@@ -1,0 +1,129 @@
+# SOURCE_CLASS_MAPPING v0.1 — nhãn nguồn → node cây chuẩn (configs/taxonomy/canonical_classes_v0.1.yaml) · ALN-300 · RPT-046 v1.4 V1.
+# Một dòng = một nhãn nguồn. KHÔNG sửa định nghĩa nguồn; chỉ chỉ ra nó nằm ở node nào + độ tin.
+# loai: lop (→ node) · thuoc_tinh (→ gan thuộc tính, dich có thể null) · co_nhan (cờ audit GT) · bo_qua (không phải nhãn vết) · chua_anh_xa (ghi rõ, chờ)
+# do_tin: exact (cùng định nghĩa) · high (QĐ Andy chỉ thẳng) · medium (suy theo tài liệu, cần kiểm) · low (gợi ý, phải kiểm trước khi nhận) · none (chưa ánh xạ)
+# mo_ho: true → nằm trong danh sách Andy xem (V1_CAY_LOP/README.md §4).
+# Đổi một dòng → tăng mapping_rule_version của dòng đó + mapping_version tệp; ghi lich_su.
+mapping_id: ALN-SOURCE-CLASS-MAPPING
+mapping_version: '1.1.0'
+taxonomy_version: '1.1.0'
+trang_thai: APPROVED     # QĐ 287 (Andy Tin #1413) — M1–M7 chốt QĐ 278–284 · QĐ 285 / 286
+
+nguon:
+  # ------------------------------------------------------------------ Hydro (CableInspect-AD, 7 lớp, S1) ----
+  hydro:
+    mo_ta: 'categories cable_1/2/3.json — tên = configs/taxonomy/hydro7_manifest.yaml (khớp đúng, máy kiểm)'
+    nhan:
+      - {nhan: broken strand, loai: lop, dich: BROKEN_STRAND, do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: welded strand, loai: lop, dich: WELDED_STRAND, do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: bent strand,   loai: lop, dich: BENT_STRAND,   do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: long scratch,  loai: lop, dich: LONG_SCRATCH,  do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: crushed,       loai: lop, dich: CRUSHED,       do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: spaced strand, loai: lop, dich: SPACED_STRAND, do_tin: exact, mapping_rule_version: '1'}
+      - {nhan: deposit,       loai: lop, dich: DEPOSIT,       do_tin: exact, mapping_rule_version: '1', ghi_chu: 'Hydro gom cả sém quá nhiệt chưa chảy (QĐ 220 điểm 2)'}
+    # gradation → muc_do của lớp (giữ nguyên chữ S1; kiểm trong muc_do canonical)
+
+  # ------------------------------------------------------------------ LineVue — cột nhom_andy (nhóm Andy v2, EXP-065) ----
+  linevue_nhom_andy:
+    mo_ta: 'experiments/ALN-EXP-065_*/nhom_andy_v5_20261113.csv cột nhom_andy (461 box, bản mới nhất; v5 = QĐ 284 Andy xét 9 box M6; v2 = QĐ 220 · v3 = 5 ảnh deposit/New folder · v4 = QĐ 283 welded 4 → deposit)'
+    nhan:
+      - {nhan: long_scratch,  loai: lop, dich: LONG_SCRATCH,  do_tin: high,   mapping_rule_version: '1', ghi_chu: 'định nghĩa Hydro (bề rộng theo 1/3 sợi); LineVue chưa kiểm cùng vùng đo — RPT-046 §3.4'}
+      - {nhan: abrasion,      loai: lop, dich: ABRASION,      do_tin: high,   mapping_rule_version: '1', quyet_dinh: 'QĐ 278 (M2)', ghi_chu: 'QĐ 212 / 215 / 278 — lớp riêng LineVue, ngưỡng TẠM'}
+      - {nhan: gouge_nick,    loai: lop, dich: LONG_SCRATCH,  do_tin: high,   mapping_rule_version: '2', quyet_dinh: 'QĐ 278 (M1)', ghi_chu: 'QĐ 213 / 214: gouge gộp scratch (số đo không tách, EXP-065 §8.2); v1 Claude để GOUGE_NICK là sai'}
+      - {nhan: deposit,       loai: lop, dich: DEPOSIT,       do_tin: high,   mapping_rule_version: '1', ghi_chu: 'QĐ 220 (v2: +32 ảnh từ welded)'}
+      - {nhan: welded_strand, loai: lop, dich: WELDED_STRAND, do_tin: high,   mapping_rule_version: '1', ghi_chu: 'QĐ 220 / 279: chỉ kim loại chảy · v4 (QĐ 283): 0 box — 4 box cũ → deposit; giữ dòng cho nhãn cũ'}
+      - {nhan: Crushed,       loai: lop, dich: CRUSHED,       do_tin: high,   mapping_rule_version: '1', ghi_chu: 'QĐ 218 (crush LineVue có nhưng ít)'}
+      - {nhan: canh_bao_moc_bui, loai: lop, dich: BLACK_SPOT, do_tin: high, mapping_rule_version: '1', ghi_chu: 'v3: A2-029 · A5-004 (EXP-065 §8, Andy "ok")'}
+      - {nhan: không_lỗi,     loai: lop, dich: NON_DEFECT,    do_tin: high,   mapping_rule_version: '1', ghi_chu: 'L0, chưa rõ loại không lỗi nào'}
+      - {nhan: khác,          loai: lop, dich: CORROSION, do_tin: medium, mapping_rule_version: '1', quyet_dinh: 'QĐ 280 (M5)', ghi_chu: 'corrosion / bóc lớp (5 box)'}
+      - {nhan: o_F_EXP045,    loai: chua_anh_xa, dich: null, do_tin: none, mapping_rule_version: '1', ghi_chu: 'nhóm tạm "ô F" EXP-045, không phải lớp — 7 box chờ phân loại'}
+
+  # ------------------------------------------------------------------ LineVue — cột lop_andy (tên / thẻ Andy, tách theo khoảng trắng nếu không khớp nguyên chuỗi) ----
+  linevue_lop_andy:
+    mo_ta: 'cùng CSV, cột lop_andy — nguyên chuỗi khớp trước; không khớp → tách thẻ'
+    nhan:
+      - {nhan: long scratch,                 loai: lop, dich: LONG_SCRATCH,  do_tin: high, mapping_rule_version: '1'}
+      - {nhan: 'abrasion (mòn bề mặt)',      loai: lop, dich: ABRASION,      do_tin: high, mapping_rule_version: '1'}
+      - {nhan: abrasion,                     loai: lop, dich: ABRASION,      do_tin: high, mapping_rule_version: '1'}
+      - {nhan: abrasion_nhe,                 loai: lop, dich: ABRASION,      do_tin: high, mapping_rule_version: '1', gan: {muc_do: nhe}}
+      - {nhan: gouge-nick,                   loai: lop, dich: LONG_SCRATCH,  do_tin: high, mapping_rule_version: '2', quyet_dinh: 'QĐ 278 (M1)', ghi_chu: 'QĐ 213 / 214'}
+      - {nhan: deposit,                      loai: lop, dich: DEPOSIT,       do_tin: high, mapping_rule_version: '1'}
+      - {nhan: welded strand,                loai: lop, dich: WELDED_STRAND, do_tin: low, mapping_rule_version: '2', quyet_dinh: 'QĐ 279 (M3)', ghi_chu: 'cột lop_andy cũ (trước QĐ 220): chỉ kim loại chảy mới là welded, sém / dộp chưa chảy = deposit → dùng nhom_andy v3'}
+      - {nhan: welded_doc,                   loai: lop, dich: WELDED_STRAND, do_tin: low, mapping_rule_version: '2', gan: {huong: doc}, quyet_dinh: 'QĐ 279 (M3)', ghi_chu: 'chỉ nhận khi thấy kim loại chảy (Hydro S1); không chảy → DEPOSIT'}
+      - {nhan: không lỗi,                    loai: lop, dich: NON_DEFECT,    do_tin: high, mapping_rule_version: '1'}
+      - {nhan: khong_vet,                    loai: lop, dich: NON_DEFECT,    do_tin: high, mapping_rule_version: '1'}
+      - {nhan: 'khác (corrosion / bóc lớp)', loai: lop, dich: CORROSION, do_tin: medium, mapping_rule_version: '1', quyet_dinh: 'QĐ 280 (M5)'}
+      - {nhan: khac,                         loai: lop, dich: CORROSION, do_tin: medium, mapping_rule_version: '1', quyet_dinh: 'QĐ 280 (M5)'}
+      - {nhan: mold,                         loai: lop, dich: DIRT_MOLD,     do_tin: high, mapping_rule_version: '1'}
+      - {nhan: discoloration,                loai: lop, dich: DISCOLORATION, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: cap_oxy_hoa,                  loai: lop, dich: OXIDATION_PITTING, do_tin: medium, mapping_rule_version: '1', quyet_dinh: 'QĐ 280 (M5)'}
+      - {nhan: khe_bui,                      loai: lop, dich: STRAND_GAP_DIRT, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: N01,                          loai: lop, dich: DIRT_MOLD,     do_tin: high, mapping_rule_version: '1', ghi_chu: 'mã REF-016'}
+      - {nhan: N02,                          loai: lop, dich: GLARE,         do_tin: high, mapping_rule_version: '1'}
+      - {nhan: N03,                          loai: lop, dich: STRAND_GAP_DIRT, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: N04,                          loai: lop, dich: NORMAL_TEXTURE, do_tin: high, mapping_rule_version: '1', ghi_chu: 'REF-016 N04 gồm cả discoloration — cây tách DISCOLORATION riêng'}
+      - {nhan: N05,                          loai: lop, dich: ACCESSORY,     do_tin: high, mapping_rule_version: '1'}
+      - {nhan: N09,                          loai: lop, dich: OUTSIDE_CABLE, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: N10,                          loai: lop, dich: NON_DEFECT,    do_tin: medium, mapping_rule_version: '1', ghi_chu: 'EXP-045 "khác" trong khong_vet — L0 không lỗi, chưa rõ loại'}
+      - {nhan: lop_crush_scratch,            loai: co_nhan, dich: null, gan: {co_nhan: xung_dot_lop}, do_tin: low, mapping_rule_version: '1', quyet_dinh: 'QĐ 284 (M6)', ghi_chu: 'crush hay scratch — người phân xử'}
+      - {nhan: vet_doc_bien,                 loai: thuoc_tinh, dich: null, gan: {vi_tri_ngang: bien}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: vung_day_dac,                 loai: thuoc_tinh, dich: null, gan: {mat_do: vung_day_dac}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: mix_chong,                    loai: thuoc_tinh, dich: null, gan: {chong_lan: mix_chong}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: nho_duoi_nguong,              loai: thuoc_tinh, dich: null, gan: {duoi_nguong: true}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: gt_thua,                      loai: co_nhan, dich: null, gan: {co_nhan: gt_thua}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: gt_rong,                      loai: co_nhan, dich: null, gan: {co_nhan: gt_rong}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: chua_co_lop,                  loai: co_nhan, dich: UNCERTAIN, gan: {co_nhan: chua_co_lop}, do_tin: high, mapping_rule_version: '1'}
+      - {nhan: '',                           loai: chua_anh_xa, dich: null, do_tin: none, mapping_rule_version: '1', ghi_chu: 'ô trống (1 box)'}
+
+  # ------------------------------------------------------------------ LineVue — thư mục Andy (Andy1011/, ngoài git) ----
+  linevue_thu_muc_andy:
+    mo_ta: 'tên thư mục con trong Andy1011/ (Andy tự xếp ảnh)'
+    nhan:
+      - {nhan: Discloration,      loai: lop, dich: DISCOLORATION, do_tin: high,   mapping_rule_version: '1', ghi_chu: 'chính tả Andy giữ nguyên'}
+      - {nhan: Shadow,            loai: lop, dich: SHADOW,        do_tin: high,   mapping_rule_version: '1'}
+      - {nhan: space strand,      loai: lop, dich: SPACED_STRAND, do_tin: medium, mapping_rule_version: '1', quyet_dinh: 'QĐ 281 (M4)', ghi_chu: 'Andy: hở sợi, theo định nghĩa Hydro S1; mức light / important chưa đo (cáp sợi dẹt LineVue)'}
+      - {nhan: KHAO_SAT_DAC_TINH, loai: bo_qua,      dich: null,          do_tin: none,   mapping_rule_version: '1', ghi_chu: 'thư mục kết quả khảo sát, không phải nhãn'}
+
+  # ------------------------------------------------------------------ LineVue — 6 dạng deposit Andy (QĐ 258) ----
+  linevue_dang_deposit:
+    mo_ta: 'docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md — mã dạng D-a…D-f'
+    nhan:
+      - {nhan: D-a, loai: lop, dich: DEPOSIT, do_tin: high, mapping_rule_version: '1', ghi_chu: 'bụi bám dọc cáp giữa 2 sợi, lâu ngày biến chất'}
+      - {nhan: D-b, loai: lop, dich: DEPOSIT, do_tin: high, mapping_rule_version: '1', ghi_chu: 'overheat phồng rộp chưa chảy (QĐ 279)'}
+      - {nhan: D-c, loai: lop, dich: DEPOSIT, do_tin: high, mapping_rule_version: '1', ghi_chu: 'cạ dây dẫn: đen bám + cạ sáng (dễ lẫn crushed / abrasion)'}
+      - {nhan: D-d, loai: lop, dich: DEPOSIT, do_tin: high, mapping_rule_version: '2', quyet_dinh: 'QĐ 283 (M7)', ghi_chu: 'chảy TRÀN mặt cáp LineVue = deposit (Andy Tin #1404 — cùng 4 ảnh thư mục welded_strand)'}
+      - {nhan: D-e, loai: lop, dich: DEPOSIT, do_tin: high, mapping_rule_version: '1', ghi_chu: 'băng keo / vết keo chảy'}
+      - {nhan: D-f, loai: lop, dich: OXIDATION_PITTING, do_tin: high, mapping_rule_version: '1', quyet_dinh: 'QĐ 282', ghi_chu: 'sủi bọt từ trong, bề mặt như bột, lủng lỗ — trước xếp deposit; nay gom other'}
+
+  # ------------------------------------------------------------------ Tên GPT (REF-018 §2.2) — chỉ gợi ý, luôn kiểm trước khi nhận ----
+  gpt_tu_khoa:
+    mo_ta: 'từ khoá GPT → node (REF-018 §2.2 v0); do_tin tối đa low — dùng cho V12 (VLM gợi ý), không làm nhãn'
+    khop: tu_khoa      # nhãn GPT chứa từ khoá (chữ thường) → node; nhiều node → CONFLICT_REVIEW; không khớp → UNCERTAIN
+    nhan:
+      - {nhan: [fused, melt, melted, weld, bead, flowing metal], loai: lop, dich: WELDED_STRAND, do_tin: low, mapping_rule_version: '1', ghi_chu: 'kiểm sợi chảy thật; chỉ sém → DEPOSIT'}
+      - {nhan: [gap, separate, spacing, opening], loai: lop, dich: SPACED_STRAND, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [dent, flatten, crush, pressed, deformed], loai: lop, dich: CRUSHED, do_tin: low, mapping_rule_version: '1', ghi_chu: 'không thấy biến dạng → LONG_SCRATCH (QĐ 138)'}
+      - {nhan: [scratch, groove, scor, bright line], loai: lop, dich: LONG_SCRATCH, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [goug, scrap, nick], loai: lop, dich: LONG_SCRATCH, do_tin: low, mapping_rule_version: '2', ghi_chu: 'QĐ 214: tên xuất scratch'}
+      - {nhan: [deposit, coating, residue, buildup, contamination], loai: lop, dich: DEPOSIT, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [abrasion, worn, polished, rubbed], loai: lop, dich: ABRASION, do_tin: low, mapping_rule_version: '1', ghi_chu: 'Hydro "abrasion" GPT phần lớn là deposit (RPT-031)'}
+      - {nhan: [broken, cut, snapped, frayed, loose strand], loai: lop, dich: BROKEN_STRAND, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [bent, kinked, misaligned], loai: lop, dich: BENT_STRAND, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [dirt, stain, spot, mold], loai: lop, dich: DIRT_MOLD, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [corrosion, rust, oxidation, pitting], loai: lop, dich: OXIDATION_PITTING, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [discoloration], loai: lop, dich: DISCOLORATION, do_tin: low, mapping_rule_version: '1'}
+      - {nhan: [tape, clamp, bolt], loai: lop, dich: ACCESSORY, do_tin: low, mapping_rule_version: '1'}
+
+lich_su:
+  - {mapping_version: '1.1.0', ngay: '2026-11-13', ly_do: 'theo cây 1.1.0 (QĐ 289) — dòng ánh xạ không đổi'}
+  - {mapping_version: '1.0.0', ngay: '2026-11-13', ly_do: 'QĐ 287 (Tin #1413): APPROVED — V1 khép'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tạo theo RPT-046 v1.4 V1 (ALN-300, Tin #1393)'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1406 QĐ 284: CSV v5 · M6 chốt'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1404 QĐ 283 mục 4: M7 chốt — D-d chảy tràn → DEPOSIT'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1403 QĐ 283: CSV v4 — welded_strand 4 box → deposit'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1401 QĐ 282: thêm nguồn linevue_dang_deposit D-a…D-f; D-f → OXIDATION_PITTING (OTHER); D-d mơ hồ M7'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1400 QĐ 281: M4 chốt — space strand → SPACED_STRAND theo Hydro'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1398 QĐ 280: M5 chốt — khác / corrosion → CORROSION, oxy hoá → OXIDATION_PITTING, đều dưới OTHER'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1397 QĐ 279: M3 chốt — welded theo Hydro (chảy); welded strand / welded_doc cột cũ → do_tin low'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tin #1396 QĐ 278: M1 / M2 Andy chốt (gouge → LONG_SCRATCH · abrasion lớp riêng) — bỏ cờ mơ hồ 2 dòng'}
+  - {mapping_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Sửa trong bản (Tin #1394): gouge → LONG_SCRATCH (QĐ 213 / 214) · CSV v3 · +canh_bao_moc_bui · cột ma_mo_ho M1–M6'}

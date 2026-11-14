@@ -1,0 +1,328 @@
+# ALN-EXP-113 — EXP-A: Quy chuẩn vẽ box (Annotation Specification v0.1 → v0.2) + kiểm tra đồng thuận
+ID: ALN-EXP-113 | Version: v1.0 | Status: APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý claude ghi vào báo cáo chuyển approve": spec v0.1 · kế hoạch · K1–K9 · trang HTML cục bộ) | Date: 2026-11-13
+Truy vết: SRS-S1-004 · SRS-DATA-001 · kế hoạch chuẩn [ALN-RPT-046 v1.5](../../docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md) **V4** (việc thứ 4 trong V1–V19) · backlog ALN-303 · QĐ 277 (E1–E9) · tư vấn [CONS-067](../../docs/records/consultations/ALN-CONS-067_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_QUY_CHUAN_VE_BOX.md) · thẩm định GPT [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (2 lần) | Bước pipeline: 8 (Gate 2 → Stage 1)
+Ý kiến: [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (GPT 2 lần · Copilot V4 — §3c)
+Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-113/` (ngoài git) | Dự án: AutoLine | Train: KHÔNG | Stage: 1 | Chi phí: 0 USD, CPU
+
+---
+
+## 0. Đối chiếu đủ — kế hoạch chuẩn V4 + Copilot (Andy Tin #1460)
+**A. Từng ý của kế hoạch RPT-046 v1.5 V4 → nằm ở đâu trong README**
+| Ý kế hoạch V4 | README |
+|---|---|
+| chuẩn hình học + ngữ nghĩa **trước** khi đánh giá máy | §1 |
+| CONFIRMED_DEFECT · UNCERTAIN_CANDIDATE · NON_DEFECT | §2.2 |
+| tight_box · review_roi · defect_instance | §2.3 |
+| toạ độ: số nguyên / thực + làm tròn · biên inclusive / exclusive · clipping · mask cùng cỡ ảnh gốc · định dạng lưu | §2.9 |
+| vết sát nhau / khác lớp / vết dài / đứt đoạn / vùng dày / bị che · `fragment_ids` | §2.6 · §2.7 |
+| mức **riêng theo lớp** (`severity_label` người + `severity_features` máy) | §2.2 · §2.1 |
+| số phiên bản quy chuẩn | §2.9 `spec_version` |
+| 30–50 thẻ: dương · âm · khó · không vẽ · vẽ liền · vẽ tách · vùng trộn | §2.10 |
+| tương phản 0,30 chỉ hỗ trợ · không dùng dài 1 sợi phủ nhận lỗi nhỏ | §2.4 |
+| pilot 30 ROI phân tầng (≥ 10 vùng dày nếu có · thưa · dài · mảnh · bóng / loá · không chắc) | §3.2 |
+| 2 người độc lập, không xem nhau → v0.2 → ~100 ROI video khác; thiếu → "xác nhận nội bộ" | §3.1 · §3.3 |
+| không có người 2 → intra-rater, không thay inter-rater | §3.3 |
+| đánh giá (1) có / không lỗi · (2) instance · (3) lớp + mức (kappa · weighted) · (4) IoU sau ghép 1–1 + box không ghép · (5) lệch diện tích / biên mask · thời gian | §3.4 · §3.5 |
+| mốc nội bộ 85 % · 0,70 · 0,60 · 0,70; không đạt → sửa định nghĩa / thẻ trước khi mở rộng | §3.5 · §3.6 |
+| đầu ra: Spec v0.1 → v0.2 · **Class Cards** · báo cáo bất đồng | §3.8 |
+| công 2–3 phiên · Andy ~4 giờ · người 2 ~4 giờ | §4 |
+
+**B. Từng ý Copilot (`Andy_Note/COPILOT.md`, 462 dòng, sha256 `63d8ed1819b65cba…`) → xử lý**
+| # | Ý Copilot | Xử lý | README |
+|---|---|---|---|
+| C1 | 4 mục tiêu M1 phát hiện · M2 instance · M3 lớp · M4 hình học, không gộp 1 điểm | ✅ trùng | §1 |
+| C2 | `defect_instance` nhiều fragment; không mặc định mỗi box = 1 lỗi | ✅ trùng | §2.3 · §2.6 |
+| C3 | tight_box là box chuẩn chính (định vị · đo · train · hình học) | ✅ trùng | §2.3 |
+| C4 | review_roi không phải instance, không dùng tính IoU / đo cỡ | ✅ trùng | §2.3 |
+| C5 | **`parent_region_id`** nối instance ↔ review_roi | ✅ **thêm** | §2.2 |
+| C6 | toạ độ: gốc 0 hay 1 · inclusive / exclusive · số thực · làm tròn · clipping · box cỡ 0 — CVAT / Python / RF-DETR hiểu giống nhau | ✅ **thêm chi tiết** | §2.9 |
+| C7 | tight_box theo lớp, không lề chung | ✅ trùng | §2.4 · §2.8 |
+| C8 | lưu `defect_id` + `fragment_ids` + `class_id` (JSON) | ✅ **thêm ví dụ JSON** | §2.9 |
+| C9 | thẻ vùng dày 5 ca: nhiều scratch cùng loại · scratch + abrasion trộn · deposit cạnh scratch · vết giao nhau · vết rõ riêng trong vùng dày; không bắt tách khi ảnh không đủ | ✅ **thêm** | §2.10 |
+| C10 | 2 vòng: 30 ROI pilot (không dùng tuyên bố v0.2 độc lập) · 100 ROI xác nhận (không sửa quy chuẩn giữa chừng, không sửa kết quả) | ✅ trùng + **thêm câu** | §3.1 |
+| C11 | **quota pilot 6 nhóm × 5** | ✎ **gộp với kế hoạch** (≥ 10 vùng dày): 4 · 4 · **10** · 4 · 4 · 4; "gouge" → scratch (QĐ 278) | §3.2 |
+| C12 | lỗi quy chuẩn nghiêm trọng ở vòng 2 → **v0.3 + tập xác nhận mới** | ✅ **thêm** | §3.6 |
+| C13 | nhóm A: kappa + positive / negative agreement + confusion matrix | ✅ trùng | §3.5 |
+| C14 | **nhóm B: số lỗi mỗi ROI** (so từng ROI) | ✅ **thêm** | §3.5 |
+| C15 | nhóm C: **macro-F1 giữa 2 người** + kappa + weighted kappa + confusion; báo riêng cặp dễ nhầm | ✅ **thêm** — cặp: scratch ↔ abrasion · crushed ↔ scratch (gouge đã gộp) · deposit ↔ bụi / mốc / chấm đen | §3.5 |
+| C16 | nhóm D: median · **P10 / P90** IoU · box không ghép · **lệch diện tích · lệch tâm · lệch dài / rộng theo sợi**; ghép 1–1 | ✅ **thêm** | §3.4 |
+| C17 | báo **riêng theo lớp** · vùng dày · số bất định; kappa chung cao mà 1 lớp thấp → chưa ổn định lớp đó | ✅ **thêm luật** | §3.6 |
+| C18 | **hai người cùng sai** → người thứ 3 phân xử ca khó; không có → "đồng thuận nội bộ, không phải GT chuyên gia" | ✅ **thêm** | §3.3 · §3.6 |
+| C19 | **4 tệp đầu ra** + **danh mục bất đồng D1–D7** | ✅ **thêm** | §3.8 |
+| C20 | không train lại RF trước khi xong V4; model không thay việc giải quyết bất đồng định nghĩa | ✅ trùng kế hoạch (V17 sau V4) | §1 |
+
+## 0b. Quan điểm tư vấn của Claude (Andy Tin #1463 — sau khi nghe GPT 2 lần + Copilot)
+**Một câu:** V4 là **bài kiểm tra độ rõ của quy chuẩn**, không phải bài chứng minh độ tin cậy của nhãn — nên làm **gọn, nhanh, đo đúng 3 thứ quyết định**, phần còn lại chỉ để tìm chỗ sửa.
+
+| # | Claude khuyên | Vì sao |
+|---|---|---|
+| K1 | **3 chỉ số quyết định PASS:** (1) đồng thuận **có lỗi** (positive agreement ≥ 0,80) · (2) **số instance** khớp ≥ 85 % · (3) **kappa lớp ≥ 0,70** — chỉ cho lớp có **≥ 10 vết ghép được** | đây là 3 điều gây nhiễu nhãn train nhiều nhất (thấy / tách / gọi tên); các lớp hiếm ở LineVue (bent · spaced · broken · welded ≈ 0 vết) không thể đo bằng 30 ROI → ghi "không đủ mẫu", không đạt cũng không trượt |
+| K2 | **Mức (severity) chỉ báo kèm** ở vòng pilot (weighted kappa) | mức người chọn theo chữ S1 · abrasion chưa có số · đã có 6 ngưỡng máy tạm (QĐ 290) để kiểm chéo sau — không để mức chặn việc chốt quy chuẩn lớp / hình học |
+| K3 | **Hình học đo bằng Andy ↔ Andy** (vẽ lại **cùng 30 ROI pilot sau ≥ 48 giờ**, ~1 giờ), **không** bằng Andy ↔ Claude | Claude ước toạ độ kém → so với Claude chỉ đo sai số của Claude; Andy vẽ lại cho số **ổn định hình học thật** của quy chuẩn (intra-rater, ghi rõ) — rẻ nhất, có ích nhất |
+| K4 | **Claude là người 2 cho ngữ nghĩa** (thấy lỗi · số instance · lớp · trạng thái) — `HUMAN_AI_PILOT` | Andy chọn (Tin #1456); hợp với phần ngữ nghĩa; nhãn Claude không thành GT (E8) |
+| K5 | **Vòng 2 (~100 ROI) nên có người 2 thật** nếu tìm được (người gán nhãn bên khách / bất kỳ ai đọc quy chuẩn); không có → giữ Andy + Claude và ghi "đồng thuận nội bộ" | chỉ người thật mới cho câu trả lời "người khác áp dụng được quy chuẩn không" — là điều James / Kinectrics cần khi bàn giao |
+| K6 | **Vùng dày là trọng tâm:** 10 / 30 ROI + chấm riêng | vùng dày = nơi LineVue mất công nhất (chấm vùng bớt 0,44 xoá / ảnh Q4) và chưa có quy ước đã kiểm (QĐ 291) |
+| K7 | Báo kèm (để sửa quy chuẩn, **không** quyết định): negative agreement · macro-F1 · P10 / P90 IoU · lệch diện tích / tâm / dài / rộng · bảng số lỗi mỗi ROI · danh mục bất đồng D1–D8 | nhiều số với n nhỏ dễ dao động; dùng để **tìm ca xấu**, không để chấm đỗ / trượt |
+| K8 | **Không chờ hoàn hảo:** Bước 0 trong 1 phiên → pilot ngay; sửa v0.2 theo bất đồng thật | thêm quy tắc trên giấy không thay được 30 ROI vẽ thật |
+| K9 | Không train lại RF cho tới khi PASS (ít nhất lớp scratch + vùng dày) | nhãn chưa nhất quán thì train chỉ học cách vẽ của một người |
+
+**Công dự kiến theo khuyên này:** Bước 0 ~1 phiên Claude · Andy: 3 ca thử + 30 ROI (~1,5 giờ) + vẽ lại 30 ROI sau ≥ 48 giờ (~1 giờ) + duyệt bất đồng (~0,5 giờ) · vòng 2: ~100 ROI (~2,5 giờ) · 0 USD.
+
+## 1. Mục tiêu
+Chốt **cách người vẽ box** (hình học + ngữ nghĩa) **trước** khi dùng nhãn để đánh giá máy — mọi số đo sau (V5–V19) phụ thuộc vào đây.
+Đo **riêng 4 thứ**, không gộp vào một chỉ số (CONS-068):
+| | Câu hỏi |
+|---|---|
+| (a) | Hai lần vẽ có cùng **thấy lỗi** ở cùng chỗ không? |
+| (b) | Có cùng **số instance** (cùng tách / gộp) không? |
+| (c) | Có cùng **lớp + mức** không? |
+| (d) | Khi đã cùng một lỗi, **box** có giống nhau không? |
+Kết quả: Annotation Specification **v0.1 → v0.2** (định nghĩa + thẻ ảnh mẫu) + **Class Cards** + báo cáo bất đồng. Không train, không đổi pipeline. **Không train lại RF trước khi V4 xong** (kế hoạch V17) — model không thay việc giải quyết bất đồng định nghĩa (Copilot C20).
+
+---
+
+## 2. Annotation Specification v0.1
+
+### 2.1. Nền tảng (đã có quyết định)
+| Nền | Nội dung | Nguồn |
+|---|---|---|
+| Lớp | **8 lớp lỗi** cây v1.1: LONG_SCRATCH (gồm gouge) · ABRASION · CRUSHED · BENT_STRAND · SPACED_STRAND · BROKEN_STRAND · WELDED_STRAND · DEPOSIT | QĐ 278 / 289 |
+| Định nghĩa | lớp Hydro theo **S1** · abrasion = "mài mòn làm sáng bề mặt" (LineVue) · welded = kim loại **chảy**; sém / dộp / chảy tràn chưa đứt = deposit · crushed **phải thấy biến dạng** | QĐ 279 / 283 / 138 |
+| Không lỗi | **OTHER** (bụi / mốc · chấm đen · loá · bóng · đổi màu · khe · vân · phụ kiện · ngoài cáp · oxy hoá / sủi bọt · corrosion) — **không box lỗi** | QĐ 280 / 282 / 286 |
+| Mức | chữ S1 Hydro (light / important · superficial / partial / deep · partial / complete / extracted) · abrasion nhẹ / rõ / nặng | QĐ 212 / 288 / 290 |
+| Nguyên tắc tư vấn | E1 không dùng box cũ làm đáp án hình học · E3 tách tight_box / review_roi / instance · E4 không dùng 0,5 sợi làm luật · E7 cho phép lớp cha + chưa chắc · E8 VLM không tạo GT · E9 người 2 | QĐ 277 |
+
+### 2.2. Đối tượng gán nhãn và trạng thái (gắn cho **từng candidate**, không cho cả ROI)
+| Cấp | Trường | Giá trị |
+|---|---|---|
+| ROI | `roi_review_status` | DA_XEM_HET · BO_QUA (lý do) |
+| Candidate (mỗi vùng nghi) | `candidate_status` | **CONFIRMED_DEFECT** (chắc là lỗi, có lớp) · **UNCERTAIN_CANDIDATE** (nghi — **vẫn vẽ vùng** `uncertain_box`, không ép lớp) · **NON_DEFECT** (không box lỗi; chỉ ghi `hard_negative` khi là âm khó cần ghi nhận) |
+| Instance | `class_id` · `class_confidence_status` | lớp v1.1 · CHAC_LOP · CHI_CHAC_NHOM_L1 · CHUA_RO |
+| Instance | `severity_label` | theo lớp (§2.1); abrasion báo riêng |
+| Box | `geometry_status` · `boundary_uncertain` | XAC_NHAN · BAT_DINH · true / false |
+| Fragment | `fragment_id` · `instance_id` · `instance_link_status` | CONFIRMED · UNCERTAIN · NOT_LINKED |
+| Liên kết vùng | `parent_region_id` | instance / fragment thuộc review_roi hoặc DENSE_REGION nào (Copilot C5) |
+| Vùng dày | `DENSE_REGION` + `class_id` (+ cờ `mixed`) | annotation **cấp vùng**, không phải instance |
+| Cờ | `chong_lan` · `bi_che` · `can_tach` · `dau_hieu_ghi_nhan` | |
+
+### 2.3. Ba loại hình học
+| Loại | Định nghĩa | Ai tạo | Dùng làm |
+|---|---|---|---|
+| **tight_box** | bao **phần pixel có bằng chứng hình ảnh trực tiếp** về lỗi | người | GT hình học, đo đặc tính |
+| **review_roi** | tight_box + 1–2 sợi mỗi bên (ngữ cảnh) | máy tự sinh | xem; **không** làm GT hình học / detector |
+| **defect_instance** | một đơn vị lỗi theo định nghĩa lớp + bằng chứng ảnh; **không suy chỉ từ khoảng cách box** | người | đếm instance |
+| **DENSE_REGION** | vùng ≥ 3 vết cùng lớp không tách được tin cậy | người | chấm riêng vùng dày |
+
+### 2.4. Cỡ box
+1. Box **bao hết** phần lỗi nhìn thấy, **sát** nhất có thể — **không padding** (px hay sợi).
+2. Không bao cả đoạn cáp dài chỉ vì lỗi nằm trên đó; **không** lấy bóng đổ, phản chiếu, nền.
+3. Biên không rõ → vẽ phần xác nhận được + `boundary_uncertain = true`; **không** mở rộng để bao vùng nghi.
+4. **Không có cỡ tối thiểu** (không "dài ≥ 1 sợi", không số px chung): lỗi nhỏ có bằng chứng vẫn vẽ; chưa chắc là lỗi → UNCERTAIN_CANDIDATE; dấu hiệu dưới ngưỡng nhìn thấy → không vẽ, ghi `dau_hieu_ghi_nhan` (QĐ 284).
+5. Tương phản 0,30 (QĐ 217) chỉ là **dấu hiệu hỗ trợ** cho vết tối, không phải luật.
+Căn cứ: CONS-067 R7 / P21 (lề 0,2 sợi ≈ 9–14 px làm IoU vết mảnh tụt mạnh) · CONS-068 G2 · kế hoạch V4.
+
+### 2.5. Box thẳng (không xoay)
+- **Chỉ box thẳng** (4 cạnh song song cạnh ảnh). Vết xiên 30° vẫn vẽ box thẳng bao trọn — box rộng hơn ở hai đầu là bình thường.
+- **Không** box xoay, **không** đường trục. Hướng / góc vết + bề rộng thật do **máy đo** pixel trong box (`LONG_SCRATCH.goc_truc`, mask SAM khi cần).
+- Lý do: thông lệ object detection (COCO · Pascal VOC · RF-DETR / YOLO); Hydro **95,2 %** box thẳng (2,2 % xoay ≥ 5°); hai người khó chọn cùng góc; QĐ 149 (số chính box thẳng). Box xoay chỉ phổ biến ở ảnh vệ tinh / chữ.
+
+### 2.6. Một box hay nhiều box (gộp box ≠ gộp instance)
+| Tình huống | Vẽ |
+|---|---|
+| Một lỗi liền, không đứt | **1 box**, 1 instance |
+| Một lỗi đứt đoạn / bị che giữa, **có bằng chứng** cùng lỗi | **nhiều box** (mỗi mảnh 1), chung `instance_id`, `instance_link_status = CONFIRMED` — **không** vẽ 1 box to trùm khe |
+| Không chắc hai mảnh cùng lỗi | nhiều box, `instance_link_status = UNCERTAIN`, **không tự gộp** |
+| Hai lỗi cùng lớp **gần / chạm** nhau nhưng phân biệt được | **2 box**, 2 instance |
+| Nhiều dấu nhỏ dày đặc **không tách được** | **1 DENSE_REGION** — không coi là 1 instance |
+| Không chắc nên tách hay gộp | cờ `can_tach` |
+- **Không dùng khe 0,5 sợi** (hay khoảng cách nào) để quyết định gộp (E4) — khoảng cách gần chỉ là dấu hiệu, không chứng minh cùng lỗi. Ghi khoảng khe **đo theo trục vết** để V11 tìm số.
+
+### 2.7. Khác lớp trùng / gần nhau
+| Tình huống | Vẽ |
+|---|---|
+| Hai lớp chắc chắn cùng vùng (vd CRUSHED + ABRASION · DEPOSIT đè BROKEN) | **2 box, 2 lớp**, cờ `chong_lan` — box chồng nhau **không** phải lỗi nhãn |
+| Hai hiện tượng riêng gần nhau (vd BENT gần SPACED) | 2 box |
+| **Chưa chắc lớp** (vd crushed hay abrasion) | **1 candidate**, `class_confidence_status` = CHI_CHAC_NHOM_L1 / CHUA_RO — **không** tạo 2 nhãn "cho chắc" |
+| Hai lớp trong vùng dày không tách được | vẽ riêng nếu phân biệt được; không → DENSE_REGION / uncertain |
+Căn cứ: Hydro **441 / 3.290** (ảnh, vết) có ≥ 2 lớp, mỗi lớp 1 box (vd 005_00 spaced + welded) · cây lớp D4.
+
+### 2.8. Vùng box bao theo từng lớp
+| Lớp | tight_box bao | Lưu ý |
+|---|---|---|
+| LONG_SCRATCH | toàn bộ phần vết xước nhìn thấy; đứt đoạn có bằng chứng → nhiều fragment box | vết xiên: box thẳng rộng ở hai đầu |
+| ABRASION | vùng mài mòn làm sáng / phá vân | sáng mà vân còn nguyên = loá → không box |
+| CRUSHED | vùng sợi **biến dạng** nhìn thấy | không thấy biến dạng → không phải crushed |
+| BENT_STRAND | đoạn sợi cong / lệch **kèm phần sợi để nhận ra độ cong** | thẻ mẫu riêng |
+| SPACED_STRAND | khe hở bất thường **kèm phần 2 sợi kề** | khe bụi đều = không lỗi (N03) — thẻ mẫu riêng |
+| BROKEN_STRAND | vùng đứt / gãy (đầu sợi, phần lòi ra) | |
+| WELDED_STRAND | vùng **kim loại chảy** | LineVue hiện 0 box (QĐ 283) |
+| DEPOSIT | phần vật chất bám | chấm bụi rời → không box (OTHER) |
+
+### 2.9. Toạ độ + định dạng lưu (chuẩn CVAT → COCO 1.0, như Hydro)
+| Mục | Quy định |
+|---|---|
+| Gốc toạ độ | **(0, 0) = góc trên-trái** ảnh gốc; trục x sang phải, y xuống dưới |
+| Kiểu số | **số thực** (pixel ảnh gốc), lưu **2 chữ số thập phân** |
+| Box | `bbox = [x, y, w, h]` (COCO) — biên phải / dưới **không gồm** (exclusive): box phủ pixel từ `x` tới `x + w` |
+| Đổi sang `[x_min, y_min, x_max, y_max]` (RF-DETR / Python) | `x_max = x + w` · `y_max = y + h` (cùng quy ước exclusive); khi cần pixel nguyên: `floor(x_min)`, `ceil(x_max)` |
+| Clipping | box vượt ảnh → cắt về `[0, W] × [0, H]`; ghi `clipped = true` |
+| Box cỡ 0 | `w ≤ 0` hoặc `h ≤ 0` sau clip → **không hợp lệ**, công cụ không cho lưu |
+| Màn hình → ảnh gốc | mọi resize / zoom / pan đổi ngược về toạ độ ảnh gốc trước khi lưu; **không** lưu toạ độ màn hình |
+| Vùng dày | `iscrowd = 1` |
+| Mask | cùng cỡ ảnh gốc, PNG nhị phân |
+| Tệp | 1 JSON / người / ROI: `spec_version` · người vẽ · `roi_id` · ảnh gốc + sha256 · thời gian bắt đầu / kết thúc · danh sách annotation |
+| Kiểm 1 lần | 1 hàm chuyển đổi dùng chung cho trang vẽ, chấm điểm, xuất RF-DETR — unit test §4 |
+
+Ví dụ 1 instance scratch đứt 2 mảnh (Copilot C8):
+```json
+{"spec_version": "0.1", "roi_id": "R017", "nguoi_ve": "andy", "anh_goc": "data/raw/linevue/anomaly/...jpg",
+ "annotations": [
+  {"id": "F001", "loai": "fragment", "instance_id": "D001", "class_id": "LONG_SCRATCH", "bbox": [812.0, 140.5, 18.0, 96.0],
+   "attributes": {"candidate_status": "CONFIRMED_DEFECT", "class_confidence_status": "CHAC_LOP", "severity_label": "light",
+                  "instance_link_status": "CONFIRMED", "boundary_uncertain": false, "parent_region_id": "R017"}},
+  {"id": "F002", "loai": "fragment", "instance_id": "D001", "class_id": "LONG_SCRATCH", "bbox": [826.0, 260.0, 16.5, 80.0],
+   "attributes": {"candidate_status": "CONFIRMED_DEFECT", "instance_link_status": "CONFIRMED", "bi_che": true, "parent_region_id": "R017"}}]}
+```
+
+### 2.10. Thẻ ảnh mẫu (khoá trước pilot)
+- **30–50 thẻ**, mỗi thẻ dạy **1 quy tắc**: dương rõ · dương biên mờ · vết nhỏ có thật · vết dài + đứt đoạn · hai vết gần nhau · vùng dày · khác lớp chồng · bị che · âm khó (bóng · loá · bụi · khe sợi · phụ kiện) · chưa chắc · mức từng lớp · bent / spaced (bao phần sợi).
+- Mỗi thẻ: ID · ảnh gốc + sha256 · ROI · lớp / trạng thái · **box tham chiếu do người duyệt** · quy tắc minh hoạ · lý do không vẽ cách khác. **Không box máy** (tránh neo).
+- **Thẻ vùng dày bắt buộc 5 ca** (Copilot C9): nhiều scratch cùng loại · scratch + abrasion trộn · deposit cạnh scratch · vết giao nhau · vết rõ riêng nằm trong vùng dày — **không bắt tách** khi ảnh không đủ thông tin.
+- Nguồn: ảnh đã xác nhận (ảnh âm REF-018 V3 phần A · 9 box M6 QĐ 284 · ảnh đại diện REF-017 / REF-018), trỏ **ảnh gốc + box** (QĐ 293).
+- Ảnh thẻ (+ cụm khung ± 30) **không trùng** ảnh pilot / xác nhận — loại theo **ảnh + cụm khung** (thẻ nằm trong 15 video phát triển).
+
+### 2.11. Không làm
+không cỡ tối thiểu · không padding · không box xoay · không luật khe 0,5 sợi · không box cũ / box máy làm đáp án (E1) · VLM không tạo GT (E8) · không 2 nhãn "cho chắc" · không tính DENSE_REGION như instance.
+
+### 2.12. Tham chiếu: Hydro vẽ box thế nào (số đo 3.864 box + bài báo ALN-REF-007)
+| Mục | Hydro | Áp cho LineVue |
+|---|---|---|
+| Định dạng | CVAT → COCO `bbox [x, y, w, h]` + `attributes {gradation · rotation · anomaly_id}` | cùng định dạng |
+| Thẳng / xoay | 95,2 % thẳng · 2,5 % xoay < 5° · 2,2 % xoay ≥ 5° (trung vị 14°) | chỉ box thẳng |
+| Cỡ box | trùm rộng (scratch trung vị 1,8 × 22 sợi); *"bounding boxes lack precision"* | không dùng làm chuẩn hình học; LineVue ôm sát |
+| Vùng dày | 0 box iscrowd · khe gần nhất trung vị 5,57 sợi | vùng dày là quy ước LineVue (kiểm ở đây — QĐ 291) |
+| Khác lớp cùng vết | 441 / 3.290 có ≥ 2 lớp | box riêng |
+| Cùng vết nhiều khung | `anomaly_id` | `instance_id` |
+| Vết rất nhẹ | có thể sót; vừa / nặng vẽ đủ | vết nhỏ thấy rõ vẫn vẽ |
+| Đồng thuận | ≥ 4 chuyên gia, 5 vòng rà, không đo số | đo bằng số (§3) |
+
+---
+
+## 3. Kế hoạch chạy (chốt TRƯỚC khi chạy — không sửa sau)
+
+### 3.1. Các bước
+| Bước | Việc | Ai |
+|---|---|---|
+| **0** | Khoá (hash) spec v0.1 + thẻ mẫu + code công cụ · viết + **kiểm thử** trang HTML (§4) · chốt ngưỡng ghép (§3.4) trên box mảnh / dài / sát nhau · **3 ca chạy thử** A / B / C (không thuộc ROI pilot, không tính điểm): **A** hai vết xước cùng lớp cách ~0,3 sợi nhìn thấy riêng → 2 box · **B** vết dài bị che giữa → 2 box, chung `instance_id` chỉ khi có bằng chứng · **C** deposit chồng broken → 2 box khác lớp | Claude · Andy xem |
+| **A** | Máy chọn **30 ROI pilot** (§3.2) — mẫu **thử thách**, không ước tỉ lệ lỗi; **không** dùng 30 ROI này để tuyên bố v0.2 đã kiểm định (chính chúng sửa quy chuẩn) | Claude |
+| **B** | **Vẽ độc lập** 30 ROI: người 1 = **Andy** (trang HTML) · người 2 = **Claude** (vẽ mù) | Andy · Claude |
+| **C** | **Phân tích bất đồng** theo 7 loại: phát hiện · trạng thái · instance · lớp · mức · hình học · vùng dày → **sửa v0.2** (mỗi thay đổi có lý do + ví dụ trước / sau + thẻ); **không sửa cách chấm** sau khi xem số | Claude soạn · **Andy duyệt** |
+| **D** | Khoá v0.2 · **xác nhận ~100 ROI** từ **video khác** bước A (cùng tầng, không cần cùng số mỗi tầng; thiếu vùng dày → ghi thiếu, không thay bằng vùng thưa) · vẽ lại 2 người như bước B · **không sửa quy chuẩn giữa chừng**, bất đồng chỉ ghi nhận, **không sửa kết quả** cho đẹp số | Andy · Claude |
+| **E** | Báo cáo PASS / FAIL / INCONCLUSIVE + sổ cái | Claude |
+
+### 3.2. Chọn ROI
+- **Nguồn:** chỉ **video phát triển** (QĐ 295): 11 inspection (04 · 05 · 15 · 19 · 20 · 22 · 29 · 40 · 46 · 47 · 49) + old_old_video 1–4. **Loại:** `new_inspection_09` · `new_inspection_14` · 20 ảnh E3 + cụm khung ± 30 · ảnh thẻ mẫu + cụm khung · old_old_defect_folder (nguồn chưa rõ).
+- **Quota 30 ROI (seed 113)** — gộp kế hoạch (≥ 10 vùng dày) + Copilot C11; thiếu mẫu → **không ép**, ghi thiếu:
+| Nhóm | ROI |
+|---|---|
+| scratch thưa (gồm vết mảnh, vết nhỏ) | 4 |
+| scratch đứt đoạn / vết dài | 4 |
+| **vùng dày** (scratch dày · trộn lớp) | **10** |
+| deposit / chấm đen (âm khó bụi / mốc) | 4 |
+| abrasion / loá / bóng | 4 |
+| crushed / vùng hỗn hợp / ca không chắc | 4 |
+| **Tổng** | **30** |
+- **Ứng viên lấy từ:** manifest V3 + nhóm Andy v5 + khảo sát REF-018 (chỉ để **chọn chỗ**; **không** hiện box nào trên ROI).
+- **Pilot ∩ xác nhận theo video = 0.** Mỗi ROI = review_roi cắt từ ảnh gốc, mã ROI ẩn nguồn.
+
+### 3.3. Người vẽ
+- **Người 1 = Andy** · **người 2 = Claude** (Andy Tin #1456 "claude làm tôi duyệt"): cùng spec + thẻ đã khoá; không xem nhãn nhau; không trao đổi từng ROI; không xem box máy / box cũ.
+- Kết quả gọi **`HUMAN_AI_PILOT`** — **không** tuyên bố đồng thuận giữa 2 người.
+- **Giới hạn khi người 2 là Claude:** (i) E8 → nhãn Claude **chỉ để đo độ rõ quy chuẩn**, không thành GT / thước / dữ liệu train · (ii) Claude ước toạ độ kém chính xác (vết mảnh có thể lệch hàng chục px) → **hình học (d) báo riêng, không tính vào PASS** · (iii) đã thấy nhiều ảnh LineVue trong phiên, mù với ROI cụ thể.
+- **Hình học (K3):** Andy **vẽ lại cùng 30 ROI pilot sau ≥ 48 giờ** → đo hình học Andy ↔ Andy (intra-rater, ghi rõ); vòng 2 có người 2 thật thì đo thêm người ↔ người.
+- **Hai người cùng sai** (Copilot C18): đồng thuận ≠ đúng vật lý (vd cả hai gọi chấm bụi là deposit). Ca khó / bất đồng quan trọng → **người thứ 3 phân xử** nếu có; **hiện chưa có** chuyên gia thứ 3 → mọi kết quả ghi **"đồng thuận nội bộ, không phải GT chuyên gia"**; ca thiếu bằng chứng giữ UNCERTAIN; Andy chốt định nghĩa dựa định nghĩa Hydro S1 + QĐ.
+
+### 3.4. Cách ghép + đo (3 tầng — không một ngưỡng IoU cho cả ba)
+- **Tầng A — ghép instance:** cặp ứng viên theo IoU **và** khoảng cách tâm **chuẩn hoá theo bề rộng sợi** của video (EXP-044: cáp A 69 · B 56 · C 44 px); **không** ghép khác loại (DENSE_REGION ↔ instance); ghép 1–1 tối đa số cặp hợp lệ; ngưỡng chốt ở Bước 0 (không mặc định 0,1); báo số không ghép mỗi phía.
+- **Tầng B — hình học:** chỉ trên cặp đã ghép (1–1 — **không** ghép 1 box với nhiều box): median · IQR · **P10 / P90** IoU · IoU theo lớp / cỡ box · **lệch diện tích · lệch tâm** · lệch biên 4 phía · **lệch dài / rộng theo sợi** (Copilot C16).
+- **Tầng C — ngữ nghĩa:** lớp · mức · nhóm L1 · confusion matrix · **macro-F1 giữa 2 người** · số mẫu từng lớp · **báo riêng cặp dễ nhầm**: scratch ↔ abrasion · crushed ↔ scratch · deposit ↔ bụi / mốc / chấm đen (Copilot C15). Báo riêng: cùng vùng–cùng instance–cùng lớp · cùng vùng–khác lớp · một bên thấy / bên kia không · cùng lớp khác số instance.
+- **Vùng dày:** đồng thuận có vùng dày · lớp · IoU vùng · % ROI bất đồng "tách được hay không" · % không phân xử được — **không** vào IoU tight_box.
+
+### 3.5. Tiêu chí — tách **quyết định** và **báo kèm** (K1 / K2 / K7; mốc nội bộ, không phải chuẩn quốc tế)
+**Quyết định PASS:**
+| Tiêu chí | Ngưỡng | Đơn vị | Giữa |
+|---|---|---|---|
+| (1) Thấy lỗi | **positive agreement ≥ 0,80** | candidate | Andy ↔ Claude |
+| (2) Số instance | **≥ 85 %** instance ghép được (vùng dày chấm riêng §3.4) | instance | Andy ↔ Claude |
+| (3) Lớp | **kappa ≥ 0,70** — chỉ lớp **≥ 10 vết ghép được**; lớp ít hơn → "không đủ mẫu" | instance đã ghép | Andy ↔ Claude |
+| (4) Hình học | **median IoU tight_box ≥ 0,70** | cặp box | **Andy ↔ Andy (≥ 48 giờ)** |
+
+**Báo kèm** (tìm chỗ sửa, không chấm đỗ / trượt): negative agreement · kappa có / không lỗi · weighted kappa **mức** (abrasion riêng) · macro-F1 · bảng nhầm lớp + 3 cặp dễ nhầm · bảng số lỗi mỗi ROI · IQR · P10 / P90 IoU · lệch diện tích / tâm / biên / dài / rộng theo sợi · hình học Andy ↔ Claude · thời gian giây / ROI · danh mục bất đồng D1–D8.
+
+### 3.6. Luật kết luận
+- **PASS:** đạt (1)–(4) + không có lỗi hệ thống nghiêm trọng → dùng v0.2 làm chuẩn nhãn **trong phạm vi đã kiểm** (các lớp đủ mẫu + vùng dày).
+- **FAIL:** một tiêu chí quyết định không đạt hoặc spec gây sai nhãn → sửa định nghĩa / thẻ, **không** mở rộng.
+- **INCONCLUSIVE:** mẫu ít, thiếu vùng dày, KTC quá rộng — **không** thành PASS bằng cách bỏ lớp khó.
+- **Theo lớp:** PASS ghi rõ lớp nào đạt; lớp đủ mẫu mà dưới mốc → "chưa ổn định", sửa định nghĩa lớp đó; lớp < 10 vết → "không đủ mẫu".
+- **Vòng 2 phát hiện lỗi quy chuẩn nghiêm trọng** → tạo **v0.3** + **tập xác nhận mới** (video chưa dùng), không vá trên tập cũ (Copilot C12).
+- Mọi kết quả: "đồng thuận nội bộ" (§3.3). KTC: **bootstrap theo video**; chỉ 15 video phát triển → mỗi bên ~7–8 video → KTC rộng — báo kèm.
+
+### 3.7. Kiểm theo bài học LVL (AIMS E11)
+| Ô | Điền |
+|---|---|
+| Đơn vị đếm + luật vết nhỏ (BH-M1) | candidate / instance vật lý; vết nhỏ có thật vẫn vẽ |
+| Cách ghép (BH-M2) | 3 tầng §3.4 |
+| IoU + lý do theo cỡ (BH-M3) | median IoU ≥ 0,70 người ↔ người; box mảnh báo lệch biên theo sợi |
+| Nguồn gốc thước (BH-M4) | 2 người vẽ mù; không box máy / box cũ |
+| Luật kết luận (BH-M5) | §3.6 |
+| Chọn trên tập nào (BH-M7 / M8) | không chọn model; v0.2 sửa trên pilot, xác nhận trên video khác (đọc 1 lần) |
+| Giao nhau theo video (BH-D3 / M9) | pilot ∩ xác nhận = 0; ∩ `_09` / `_14` / E3 = 0 — script kiểm theo manifest V3 |
+| GPU (BH-P3) | không dùng |
+| Số trích EXP khác (BH-R8) | DENSE: REF-018 khao_sat_toan_bo.json (không E3: 16 vùng / 63 vết) |
+
+### 3.8. Đầu ra bắt buộc (Copilot C19 + kế hoạch V4)
+| Tệp | Nội dung |
+|---|---|
+| `instance_agreement.csv` | ghép instance · số lỗi mỗi ROI · quan hệ fragment |
+| `class_agreement.csv` | lớp · mức · confusion · kappa · macro-F1 theo lớp |
+| `geometry_agreement.csv` | IoU · lệch diện tích / tâm / biên / dài / rộng theo sợi |
+| `disagreement_catalog.csv` | **từng** bất đồng + mã nguyên nhân: **D1** có lỗi hay không · **D2** số lỗi · **D3** lớp · **D4** mức · **D5** hình học box · **D6** tách / gộp fragment · **D7** không đủ thông tin (+ D8 vùng dày) |
+| Annotation Specification v0.2 | mỗi thay đổi có lý do + ví dụ trước / sau |
+| **Class Cards** | thẻ lớp cập nhật (REF-017 kiểu mới) cho 8 lớp + OTHER |
+| Báo cáo | PASS / FAIL / INCONCLUSIVE theo lớp + sổ cái |
+
+---
+
+## 4. Công cụ + tệp
+- **Trang vẽ HTML cục bộ** (không CVAT — QĐ 192), xuất CVAT → COCO. **12 yêu cầu:** ảnh gốc + review_roi đúng tỉ lệ · zoom / pan không đổi toạ độ gốc · lưu đúng quy ước · undo / redo · chọn trạng thái / lớp / mức / cờ / instance · nhiều fragment cùng instance · tạo DENSE_REGION · không hiện box máy / nhãn người khác · không sửa ảnh gốc · JSON theo người + ROI + `spec_version` · nhật ký thao tác · không ghi đè kết quả người kia.
+- **Unit test bắt buộc trước khi dùng:** không resize · resize theo rộng · theo cao · zoom · pan · box sát biên · box 1 px · clip · box kéo ngược · lưu → tải lại đúng vị trí.
+- Tệp (sẽ viết sau duyệt): `chon_roi.py` (seed 113, danh sách khoá sha) · `trang_ve/` (HTML + test) · `cham_dong_thuan.py` (3 tầng ghép · agreement · kappa · IoU · bootstrap theo video) · `the_mau/` (thẻ khoá hash).
+- **Công:** Andy ~4 giờ (3 ca thử + 30 + ~100 ROI) · Claude ~2–3 phiên (+ vẽ người 2) · 0 USD.
+
+---
+
+## 5. Andy duyệt
+| # | Câu | Trạng thái |
+|---|---|---|
+| 1 | Duyệt spec v0.1 (§2) + kế hoạch (§3) + K1–K9 (§0b) | ✅ **QĐ 296** (Tin #1465) |
+| 2 | Người thứ 2 | ✅ Claude, Andy duyệt (Tin #1456) |
+| 3 | Công cụ vẽ: trang HTML cục bộ | ✅ **QĐ 296** (Tin #1465) |
+| 4 | Box xoay / đường trục | ✅ không — chỉ box thẳng (Tin #1457) |
+
+## 6. Kết quả · 7. Kết luận · 8. Đánh giá
+(điền sau khi chạy)
+
+## 9. Lịch sử
+| Version | Date | Thay đổi |
+|---|---|---|
+| **v1.0 APPROVED** | 2026-11-13 | **QĐ 296** (Andy Tin #1465): duyệt nội dung v0.10 — trạng thái + bảng §5; việc kế Bước 0 |
+| v0.10 | 2026-11-13 | Andy Tin #1463 "quan điểm Claude tư vấn tốt nhất": **§0b K1–K9** · tiêu chí tách **quyết định** (thấy lỗi · số instance · kappa lớp ≥ 10 vết · hình học **Andy ↔ Andy sau ≥ 48 giờ**) và **báo kèm** (mức · macro-F1 · P10 / P90 · lệch · Andy ↔ Claude hình học) · vòng 2 nên có người 2 thật |
+| v0.9 | 2026-11-13 | Andy Tin #1460 rà kế hoạch V4 + Copilot: **§0 bảng đối chiếu** (16 ý kế hoạch · 20 ý Copilot C1–C20); thêm `parent_region_id` · toạ độ chi tiết (gốc 0, exclusive, làm tròn, clip, box 0, đổi xyxy, 1 hàm chung) + JSON mẫu · 5 thẻ vùng dày · quota 30 ROI (dày 10) · hai người cùng sai → "đồng thuận nội bộ" · số lỗi / ROI · macro-F1 + cặp dễ nhầm · P10 / P90, lệch diện tích / tâm · PASS theo lớp · v0.3 + tập mới · 4 tệp đầu ra + D1–D7 · Class Cards |
+| v0.8 | 2026-11-13 | Andy Tin #1459 "bổ sung vào trình tôi xem lại, không để thiếu chi tiết": **viết lại gộp** toàn bộ v0.1–v0.7 thành 1 bản có thứ tự (nền · trạng thái · hình học · cỡ · thẳng · gộp · khác lớp · theo lớp · toạ độ · thẻ · không làm · Hydro · bước 0–E · chọn ROI · người vẽ · ghép · tiêu chí · kết luận · công cụ); bỏ chữ cũ mâu thuẫn ("cờ region", "đường trục") |
+| v0.7 | 2026-11-13 | Tin #1458: vùng bao theo lớp · chưa chắc lớp = 1 candidate · 3 ca chạy thử |
+| v0.6 | 2026-11-13 | Tin #1457: chỉ box thẳng, bỏ đường trục |
+| v0.5 | 2026-11-13 | Tin #1456: người 2 = Claude, Andy duyệt · `HUMAN_AI_PILOT` |
+| v0.4 | 2026-11-13 | Tin #1455: 12 ý GPT + 4 điểm sửa (CONS-068) |
+| v0.3 | 2026-11-13 | Tin #1452 / #1453: cách Hydro vẽ box · toạ độ CVAT → COCO |
+| v0.2 | 2026-11-13 | Tin #1451: cách vẽ box (cỡ · thẳng / xiên · gộp · khác lớp) |
+| v0.1 | 2026-11-13 | Kế hoạch DRAFT (ALN-303, Tin #1450) |

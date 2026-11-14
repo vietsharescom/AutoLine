@@ -1,0 +1,241 @@
+{
+ "viec": "ALN-189",
+ "qd": "QĐ 152",
+ "nguon": "data/raw/linevue/anomaly (ALN-DS-003) — old_old_defect_folder, RPT-007 R18",
+ "vai_tro": "train (thả cách ly mục đích train — gold_registry releases)",
+ "anh": [
+  {
+   "ma": "C01",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000112_000112.jpg",
+   "sha256": "6b3303a3d8a49c003c4472023a8982d0f251d91da50f493a891b1dd4f892ff77",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C02",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000126_000126.jpg",
+   "sha256": "895d6237975a4b66f33103bd9802c453394b4a85bc96720e9bb824c8c7fa9f11",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C03",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000153_000153.jpg",
+   "sha256": "f5defb8d8bf44265a853087a9b1020719cc31bb5ba7a00064f11d8432e6e5a12",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C04",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg",
+   "sha256": "9894984d321aa8fc7722d6f31d90a765b6a5208ec50dcf6fd0b2daea5a7e206b",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C05",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000175_000175.jpg",
+   "sha256": "07bb135e9f020dbce1f988d482910a4a2e0362ca74bcc54c1fe8abaae8d5f67a",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C06",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000181_000181.jpg",
+   "sha256": "6db48954b0471aa63cd64179b37b2084ccf7dbe5258fc7b356234bfad1bba8f8",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C07",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000201_000201.jpg",
+   "sha256": "73df3045ca69acd003df286742fbfbd3b117a0369f034f713ff018284524079f",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C08",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000213_000213.jpg",
+   "sha256": "7d8e8328b14cdfe4521bbbfc3c6342df0ed4cdd209bd03d0d14ab335afaf73c7",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C09",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000332_000332.jpg",
+   "sha256": "48030834e9dbd43a95ab646bf598a4a571f970f143fbf82824338d2fda6c2fd6",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C10",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000431_000431.jpg",
+   "sha256": "361ffe144ab216fcd29797f8e5f8206ebe81ef1a55ff03ef91ff0d53698e624e",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C11",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000518_000518.jpg",
+   "sha256": "b94f378361336570ba979aab2b9c009c8507ce1e9a9479a8393f035f22e2ab45",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C12",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000526_000526.jpg",
+   "sha256": "09d05f8a18281b16c939ec020c807ef0e8a9cf5f36296390cb151abe1b4d3f66",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C13",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000532_000532.jpg",
+   "sha256": "a23093cc5e9e65f24957033115fab7be11c31aac32d6ea4db4bed4e29f8aab31",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C14",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000597_000597.jpg",
+   "sha256": "8780284b6326898fdec22b257e546f96b196cfea0c5049e58d733b15895affae",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C15",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000636_000636.jpg",
+   "sha256": "be56258d3c4753f26c0d4f0ecb9e60d961c19597341d10d88d721f400dfcd49a",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C16",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000651_000651.jpg",
+   "sha256": "04e0eafc9e4a57140a39e8f163ee3f86dd66e09a3113dc7f6accf28a4aa4d6a7",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C17",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000652_000652.jpg",
+   "sha256": "3811edeeae66d57cb76964a5909fe624136dae280b39171f5f50cf398e7ffdfa",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C18",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000660_000660.jpg",
+   "sha256": "c88d39459c18cca2a00243e3ad82465e3f35309ad8c4b9d3936e2f27e516f88d",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C19",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000671_000671.jpg",
+   "sha256": "edb7aac4a5b4002c6dc9814165d69ab0253601ace7a5e92e48835b821a760441",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C20",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000680_000680.jpg",
+   "sha256": "9d05f63725c531a73b52316f9abd26ab5c249280f186668e92f81b70ab587dca",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C21",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000692_000692.jpg",
+   "sha256": "817fca677ea91f9eb3be0acc91c2ddd3d1160273278f435a03cf766e1fa70561",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C22",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000723_000723.jpg",
+   "sha256": "54bae3ef725789682960408866afcfaf6eaf749752d990e47213a6807ae7dcf6",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C23",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000791_000791.jpg",
+   "sha256": "8fb24e62ba929a82a708648408cc7940945f3177554fbd95be7a02840866029f",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C24",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000802_000802.jpg",
+   "sha256": "313ee8a8f1b1b46becae941795a8ec27c6fc6589dfcd087f16503ee261d48ef0",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C25",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000814_000814.jpg",
+   "sha256": "60a749f1e8f2bd86b86b5961e0882611f840a87054d5688b9b1cc0b7edd24c9e",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C29",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000875_000875.jpg",
+   "sha256": "0140e66ab0fc326637f3a6a4b5f756abbf74f2d887d8d13a60c6985211e2ac7b",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C30",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000887_000887.jpg",
+   "sha256": "4c44f2581f163bb3bdadf9058878354a9cb17d2e1412fa498f13178b937ce494",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C31",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000902_000902.jpg",
+   "sha256": "9eb79d314d2189a105ee408d63e0c91b60c60ea23a03fe2a4277b40981d026fa",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C32",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000933_000933.jpg",
+   "sha256": "276fd59c892b6469a7ed01a0408be5da21156d4adef5514259f112cad92f95f6",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C33",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000942_000942.jpg",
+   "sha256": "541fe7a414bac01d255f54c145cf27d0d83cf596dee6a696667e842a3ca735cc",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C34",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx000965_000965.jpg",
+   "sha256": "e7e9e074dec47c3b2ba570ee05b59212ee0d016998147c97672547b305388616",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C35",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001020_001020.jpg",
+   "sha256": "bea8f092fb5c775bd92754479d4548bcbcdc29e99d92087febeb73c7372906cf",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C36",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001108_001108.jpg",
+   "sha256": "8dd6962d544b7174589fc9957518f3f791de244b5e43de7b08039033f9faa9e5",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C37",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001134_001134.jpg",
+   "sha256": "ba855a12c4e09549acf2d0ff9eabd8b39f44eb6cbcb5fb03e275fdd9bbd1542d",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C38",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001194_001194.jpg",
+   "sha256": "747790e153aa415c405ed9b46d310bdf697d39ddef8aaf0d15832ec5a7b43714",
+   "video": "old_old_defect_folder"
+  },
+  {
+   "ma": "C39",
+   "path": "anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001228_001228.jpg",
+   "sha256": "054c91943150037da2c50f5e67d16cbdc0661640f5101f42d361c388929026dd",
+   "video": "old_old_defect_folder"
+  }
+ ],
+ "bo_trung_byte": [
+  {
+   "ma": "C26",
+   "trung_voi": "C13",
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000823_000823.jpg"
+  },
+  {
+   "ma": "C27",
+   "trung_voi": "C16",
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000837_000837.jpg"
+  },
+  {
+   "ma": "C28",
+   "trung_voi": "C15",
+   "anh": "val_anomaly_old_old_defect_folder_unspecified_idx000849_000849.jpg"
+  }
+ ]
+}

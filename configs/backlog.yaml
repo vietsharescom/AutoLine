@@ -2200,37 +2200,50 @@ items:
   cha: ALN-053
   ten: 'RPT-046 v1.4 V1 — cây lớp L0–L3 + bảng ánh xạ nguồn (CANONICAL_CLASSES v0.1 · SOURCE_CLASS_MAPPING v0.1, mapping_rule_version, lớp cha SURFACE_DAMAGE, subtype abrasion / gouge-nick, D8)'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude (máy, không phải thử nghiệm) · Andy xem ~20 phút
   dod: 'YAML + sheet + test máy nhãn không hợp lệ; Andy xem ca mơ hồ'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+  kiem:
+  - 'has:configs/taxonomy/canonical_classes_v0.1.yaml|trang_thai: APPROVED'
+  - has:docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/README.md|v1.0 APPROVED
+  xac_nhan: 'Andy Tin #1413 "ok" → QĐ 287'
+
 - key: ALN-301
   loai: Task
   cha: ALN-053
   ten: 'RPT-046 v1.4 V2 — REF-018 V3 sổ đặc tính 3 phần (Defect · Annotation · Machine Spec), vùng đo 1 / 4 loại, trạng thái 7 bậc, chuyển 61 dòng V2 không xoá số, tieu_chuan.py đọc V3 + test cảnh báo'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude · Andy xem 5 dòng mẫu
   dod: 'REF-018 V3 + tieu_chuan.py + test; D10'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+  kiem:
+  - 'has:configs/ref018_v3/machine_spec.yaml|QĐ 292'
+  xac_nhan: 'Andy Tin #1428 "ok" → QĐ 292'
+
 - key: ALN-302
   loai: Task
   cha: ALN-053
   ten: 'RPT-046 v1.4 V3 — kiểm kê dữ liệu + chia tập theo video: số video LineVue độc lập · frame trùng · hướng cáp + severity Hydro · số proposal / ô + tỉ lệ trùng RF · manifest + split'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Done
   nguoi: Claude (máy)
   dod: 'data manifest + bảng split + báo cáo chất lượng dữ liệu; không video giao nhau giữa tập tuyên bố độc lập'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+  kiem:
+  - 'has:docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V3_KIEM_KE/README.md|QĐ 295'
+  xac_nhan: 'Andy Tin #1447 "ok" → QĐ 295'
+
 - key: ALN-303
   loai: Task
   cha: ALN-053
-  ten: 'RPT-046 v1.4 V4 — README EXP-A Annotation Specification v0.1 → v0.2 + đồng thuận (CONFIRMED / UNCERTAIN / NON_DEFECT · tight_box / review_roi / instance · toạ độ · 30–50 thẻ mẫu · 30 ROI pilot 2 người · 100 ROI xác nhận) — DRAFT trình Andy duyệt (QĐ 109)'
+  ten: 'RPT-046 v1.4 V4 — README EXP-113 (EXP-A) Annotation Specification v0.1 → v0.2 + đồng thuận (CONFIRMED / UNCERTAIN / NON_DEFECT · tight_box / review_roi / instance · toạ độ · 30–50 thẻ mẫu · 30 ROI pilot 2 người · 100 ROI xác nhận) — DRAFT trình Andy duyệt (QĐ 109)'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: In Progress
   nguoi: Claude viết README → Andy duyệt → Andy + người 2 vẽ mù
   dod: 'README EXP-A APPROVED; chạy pilot; Annotation Spec v0.2'
-  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+  tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
 - key: ALN-299
   loai: Task
   cha: ALN-053
@@ -3007,6 +3020,8 @@ items:
   dod: 'trang xem → Andy chọn từng ảnh (có vết lớp hiếm / có vết thường / không dùng) → QĐ → nếu dùng: FID / kế hoạch chuẩn hoá + vẽ; nếu không: ghi lý do vào gold_registry'
   tai_lieu: 'docs/records/reports/ALN-RPT-007_20261030_DANH_MUC_NGUON_RO/README.md (R18) · configs/gold_registry.yaml (quarantined_videos)'
   ghi_chu: 'Andy phiên 23: "39 ảnh cách ly lấy từ đâu làm gì vì sao chưa dùng" → Claude đề xuất xem → Andy "ok". Chỉ xem, chưa đưa vào học. Andy 05/11: C38 (idx001194) = bent strand — sợi bản giãn bung ("cực quan trọng … ảnh hiếm"); LineVue chưa có bent nào. QĐ 152 (Andy "đưa dataset này vào"): thả cách ly mục đích train · 36 ảnh (3 cặp trùng byte) · CVAT task 56 — chờ Andy vẽ.'
+  ke_hoach_v14: 'Tin #1446 — đưa vào kế hoạch chuẩn RPT-046 v1.4: V5 kho mẫu người xác nhận (35 deposit · 1 bent · có abrasion / scratch, nguồn old_defect, cỡ ảnh khác → ghi source) + vẽ box ở lượt vẽ V4 / V5; sau đó dùng V17 (train lại RF, chỉ học — QĐ 152 / 294). Không gold / nghiệm thu / test.'
+
 - key: ALN-188
   loai: Task
   cha: ALN-053

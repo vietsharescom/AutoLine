@@ -1,0 +1,329 @@
+ref: ALN-REF-018 V3 — Phần A Defect Specification
+phien_ban: '0.2'
+ngay: '2026-11-13'
+trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
+cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
+lop:
+- node: LONG_SCRATCH
+  duong: DEFECT > MATERIAL_REMOVAL > LONG_SCRATCH
+  dinh_nghia: xước dài
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - light
+  - important
+  dau_hieu_duong: Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ; đứt quãng khe ≤ 0,5 sợi = 1 box
+  khong_nham_voi:
+  - bụi kéo dài theo rãnh (N01)
+  - khe tối giữa sợi (N03)
+  - vệt phản xạ / mép sáng sợi (N02)
+  - 'dent / crushed: không thấy biến dạng mới là scratch (QĐ 138)'
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/lv_long_scratch.png
+  - docs/records/references/ALN-REF-018/hinh/hy_long_scratch.png
+  anh_am:
+  - id: F073
+    anh_goc: data/raw/linevue/good/val_normal_new_inspection_29_unspecified_f00084200_000467.jpg
+    box_xywh:
+    - 847.9
+    - 98.0
+    - 41.3
+    - 101.4
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F073_pilot.png
+  tc_hydro: '24 vết (khối v3). Dấu hiệu: cạnh vết > nền: 1,29 [1,10–1,68] (AUC 0,77); nhám vết > nền: 1,22 [1,07–1,37] (AUC 0,78). Cỡ (sợi): diện tích tối (sợi²) 10,41 [4,63–35,08] · rộng (sợi) 2,11 [1,14–6,07]
+    · dài (sợi) 17,41 [7,68–39,03]'
+  tc_linevue: '42 vết (khối v3). Dấu hiệu: ΔL* (âm = tối) vết < nền: -26,96 [-36,94–-15,57] (AUC 0,72); coh (≤ 1 = phá vân) vết < nền: 0,99 [0,94–1,02] (AUC 0,79); cạnh vết > nền: 1,46 [0,99–1,97] (AUC
+    0,88); nhám vết > nền: 1,14 [0,84–1,44] (AUC 0,77). Cỡ (sợi): diện tích tối (sợi²) 0,33 [0,11–1,24] · rộng (sợi) 0,35 [0,23–0,75] · dài (sợi) 1,64 [0,68–3,60]'
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+  train: lop
+  dinh_nghia_am: vệt tối đều song song sợi đúng chu kỳ khe = khe sợi; vệt chỉ tối không cặp sáng–tối, lau được = bụi; vệt sáng đổi vị trí giữa khung = phản xạ
+  nguon_am: REF-017 §3.2 · REF-016 N01–N03 · QĐ 284 (F073 vết đen = dơ bụi)
+- node: CRUSHED
+  duong: DEFECT > DEFORMATION > CRUSHED
+  dinh_nghia: dập / ép bẹp (phải thấy biến dạng — QĐ 138)
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - light
+  - important
+  dau_hieu_duong: Sợi bị ép bẹp / lõm / biến dạng do lực nén; ngắn, gọn; không thấy biến dạng → long scratch
+  khong_nham_voi:
+  - mảng sáng abrasion (không biến dạng sợi)
+  - 'vệt tối scratch (ALN-176: 119 / 139 box "crushed" là vệt xước)'
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/lv_crushed.png
+  - docs/records/references/ALN-REF-018/hinh/hy_crushed.png
+  - docs/records/references/ALN-REF-018/hinh/mix_chong_crush_scratch.png
+  anh_am: []
+  tc_hydro: '29 vết (khối v3). Dấu hiệu: coh (≤ 1 = phá vân) vết < nền: 0,87 [0,63–1,00] (AUC 0,87); cạnh vết > nền: 1,14 [1,02–1,37] (AUC 0,78). Cỡ (sợi): diện tích tối (sợi²) 2,36 [1,05–8,51] · rộng (sợi)
+    1,88 [1,08–3,99] · dài (sợi) 3,73 [2,33–5,86]'
+  tc_linevue: — không có mẫu
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  train: lop
+  dinh_nghia_am: không thấy biến dạng hình sợi (mép lệch, bề rộng đổi, rãnh méo) → không phải crushed (QĐ 138)
+  nguon_am: REF-017 §3.2 · QĐ 138
+- node: BENT_STRAND
+  duong: DEFECT > DEFORMATION > BENT_STRAND
+  dinh_nghia: sợi cong
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - light
+  - important
+  dau_hieu_duong: Sợi cong / gập NGAY TẠI KHE (khe hình thang); khe song song → spaced
+  khong_nham_voi:
+  - spaced (khe song song, 2 sợi vẫn song song)
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/hy_bent_strand.png
+  anh_am: []
+  tc_hydro: '15 vết (EXP-070 / 071). Khe hở tối chạy DỌC sợi, lệch ≈ 3° (v4: bent 3,1° vs broken 13,4°, AUC 0,92 [0,76]); vs spaced: đáy khe tối G4 AUC 0,84 [0,72] + khe không đều G5 0,80. Mức light < 1
+    sợi / important > 1 sợi (Hydro S1) — CHƯA đo được (cần mask từng sợi)'
+  tc_linevue: — không có mẫu
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  train: lop
+  dinh_nghia_am: khe đều, không đáy tối, 2 sợi song song = spaced (EXP-071 G4 0,84)
+  nguon_am: T2-06 / T2-07
+- node: BROKEN_STRAND
+  duong: DEFECT > STRAND_SEPARATION > BROKEN_STRAND
+  dinh_nghia: sợi đứt
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - partial
+  - complete
+  - extracted
+  dau_hieu_duong: Sợi đứt / bị cắt, kể cả đoạn sợi lòi ra ngoài cáp
+  khong_nham_voi:
+  - welded deep (đứt do chảy)
+  - bent (cong, không đứt)
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/hy_broken_strand.png
+  anh_am: []
+  tc_hydro: '31 vết (EXP-070 §4d). Có khe tối (9 / 31): khe CẮT xiên / ngang sợi, lệch ≈ 13° (vs bent AUC 0,92). Không khe (22 / 31): lòi mép ~10 · đầu sợi sáng ~6 · lỗ tối nhỏ ~4 · mờ 2 — CHƯA có số (ALN-241)'
+  tc_linevue: — không có mẫu
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  train: lop
+  dinh_nghia_am: khe dọc sợi lệch ≈ 3° = bent; broken khe cắt xiên ≈ 13° (EXP-070, AUC 0,92)
+  nguon_am: T2-05 / T2-06
+- node: SPACED_STRAND
+  duong: DEFECT > STRAND_SEPARATION > SPACED_STRAND
+  dinh_nghia: hở sợi
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - light
+  - important
+  dau_hieu_duong: Khe hở bất thường giữa 2 sợi liền kề, 2 sợi vẫn SONG SONG; khác khe đen do bụi
+  khong_nham_voi:
+  - khe đen do bụi bám lâu ngày giữa 2 sợi (N03)
+  - sợi cong tại khe = bent
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/hy_spaced_strand.png
+  anh_am: []
+  tc_hydro: '81 vết (EXP-071). Khe ĐỀU + không thấy đáy tối (vs bent: G4 0,84 [0,72] · G5 0,80 · logistic 0,87); khung một lớp G4 0,92'
+  tc_linevue: — (Andy1011 2 ảnh, không box)
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  train: lop
+  dinh_nghia_am: khe tối đều, không rộng hơn khe bên cạnh = khe thường; khe hình thang / sợi lệch tại khe = bent (H-01)
+  nguon_am: REF-018 dòng 16 · T2-07
+- node: WELDED_STRAND
+  duong: DEFECT > FUSION > WELDED_STRAND
+  dinh_nghia: 'sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - superficial
+  - partial
+  - deep
+  dau_hieu_duong: Kim loại CHẢY do nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây
+  khong_nham_voi:
+  - deposit / overheat sém, dộp chưa chảy (QĐ 220 / 279)
+  - chảy tràn mặt cáp chưa đứt LineVue = deposit (QĐ 283)
+  - vệt bẩn dài dọc sợi
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/lv_welded_strand.png
+  - docs/records/references/ALN-REF-018/hinh/F079_welded_doc_day.png
+  - docs/records/references/ALN-REF-018/hinh/hy_hydro_figure1.png
+  anh_am:
+  - id: A3-084
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00010642_000423.jpg
+    box_xywh:
+    - 966.4
+    - 63.7
+    - 65.6
+    - 273.2
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/deposit/A3-084.png
+  - id: A6-014
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00010642_000423.jpg
+    box_xywh:
+    - 935.5
+    - 432.0
+    - 103.5
+    - 260.3
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/deposit/A6-014.png
+  - id: A4-014
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_22_unspecified_f00081648_000140.jpg
+    box_xywh:
+    - 816.9
+    - 366.1
+    - 83.1
+    - 521.6
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/deposit/A4-014.png
+  - id: A6-013
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_22_unspecified_f00081648_000140.jpg
+    box_xywh:
+    - 816.5
+    - 364.0
+    - 83.1
+    - 302.4
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/deposit/A6-013.png
+  tc_hydro: '17 vết (khối v3). Dấu hiệu: ΔL* (âm = tối) vết < nền: -34,51 [-50,51–-29,49] (AUC 0,93); Δa* vết > nền: 2,00 [1,00–4,00] (AUC 0,90); Δb* vết < nền: -2,00 [-5,00–-0,60] (AUC 0,88); coh (≤ 1
+    = phá vân) vết < nền: 0,67 [0,55–0,78] (AUC 1,00); cạnh vết > nền: 1,63 [1,17–1,82] (AUC 0,95); nhám vết > nền: 1,39 [1,07–1,56] (AUC 0,91); sáng nổi vết > nền: 2,67 [1,67–5,64] (AUC 0,87); bóng mịn
+    vết < nền: 0,06 [0,03–0,12] (AUC 0,95). Cỡ (sợi): diện tích tối (sợi²) 8,63 [5,34–14,35] · rộng (sợi) 3,06 [2,06–3,81] · dài (sợi) 4,94 [3,80–5,81]'
+  tc_linevue: '2 vết (khối v3). Dấu hiệu: CHƯA có đặc tính đạt (AUC ≥ 0,70). Cỡ (sợi): diện tích tối (sợi²) 2,47 [2,28–2,65] · rộng (sợi) 1,17 [1,15–1,18] · dài (sợi) 3,89 [3,13–4,65]'
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  train: lop
+  dinh_nghia_am: vân sợi còn (coh ≈ 1) dù sém / phồng / trắng đục = deposit (T2-S17)
+  nguon_am: QĐ 220 / 279 / 283 (4 ảnh thư mục welded cũ → deposit)
+- node: DEPOSIT
+  duong: DEFECT > SURFACE_DEPOSIT > DEPOSIT
+  dinh_nghia: chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
+  chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
+  muc_do:
+  - light
+  - important
+  dau_hieu_duong: Lớp vật liệu BÁM PHỦ lên sợi, ranh giới rõ, có độ dày / khối; sợi dưới còn nguyên; khác mốc (chấm rời chỉ tối)
+  khong_nham_voi:
+  - chấm bụi / mốc rời, tròn / méo, chỉ tối, không mép sáng (N01)
+  - discoloration (đổi màu không hư bề mặt)
+  - sủi bọt bề mặt như bột → OTHER (QĐ 282)
+  - băng dính / phụ kiện (N05)
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/lv_deposit.png
+  - docs/records/references/ALN-REF-018/hinh/hy_deposit.png
+  anh_am:
+  - id: A2-029
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_old_old_defect_folder_unspecified_idx001228_001228.jpg
+    box_xywh:
+    - 963.8
+    - 800.3
+    - 42.2
+    - 79.9
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/canh_bao_moc_bui/A2-029.png
+  - id: A5-004
+    anh_goc: data/raw/linevue/good/val_normal_new_inspection_29_unspecified_f00001236_000828.jpg
+    box_xywh:
+    - 1041.2
+    - 69.2
+    - 24.6
+    - 40.9
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/canh_bao_moc_bui/A5-004.png
+  - id: Andy1011/Discloration
+    danh_sach_anh_goc: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V3_KIEM_KE/andy1011_anh_goc_20261113.csv (thu_muc = Discloration)
+    so_anh: 40
+  tc_hydro: '39 vết (khối v3). Dấu hiệu: coh (≤ 1 = phá vân) vết < nền: 0,94 [0,74–1,06] (AUC 0,80); bóng mịn vết < nền: 0,06 [0,01–0,25] (AUC 0,77). Cỡ (sợi): diện tích tối (sợi²) 10,33 [1,16–30,25] ·
+    rộng (sợi) 3,06 [1,09–5,18] · dài (sợi) 6,06 [2,25–15,73]'
+  tc_linevue: '20 vết (khối v3). Dấu hiệu: ΔL* (âm = tối) vết < nền: -22,94 [-41,45–-12,02] (AUC 0,77). Cỡ (sợi): diện tích tối (sợi²) 6,30 [0,43–16,69] · rộng (sợi) 1,97 [0,59–4,12] · dài (sợi) 5,92 [1,05–13,71]'
+  tai_lieu:
+  - docs/records/references/ALN-REF-015_20261101_CHUAN_7_LOP_CO_HINH.md
+  - docs/records/references/ALN-REF-018/the_lop/deposit.md
+  train: lop
+  dinh_nghia_am: nhiều chấm nhỏ ≤ 0,15 sợi rời rạc, không khối = bụi / mốc (T2-S4 đề xuất); đổi màu hồng / gỉ nhẹ không lớp phủ = discoloration
+  nguon_am: REF-017 §3.2 · T2-S4 · EXP-065 §8 (A2-029 / A5-004 Andy "ok" cảnh báo mốc bụi) · QĐ 280 / 282
+- node: ABRASION
+  duong: DEFECT > MATERIAL_REMOVAL > ABRASION
+  dinh_nghia: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi'
+  chuan_nguon: LineVue (QĐ)
+  muc_do:
+  - nhe
+  - ro
+  - nang
+  dau_hieu_duong: 'QĐ 212 (Andy): do MA SÁT — cáp cạ vào vật khác; càng TO + càng SÁNG → càng NẶNG. LineVue: đốm sáng không đều thành cụm → 1 box lớn trùm cụm; sáng nhẹ đơn lẻ chưa phải lỗi. Mảng sáng /
+    mài phẳng, ít cạnh sắc, KHÔNG biến dạng sợi; hay gần kẹp'
+  khong_nham_voi:
+  - loá / sáng mà vân sợi còn nguyên (QĐ 215)
+  - mép sáng sợi
+  - discoloration
+  - vệt sáng nhẹ dưới ngưỡng — chỉ ghi nhận (QĐ 284)
+  anh_duong:
+  - docs/records/references/ALN-REF-018/hinh/F147_dai_dien_abrasion_mai_mon.png
+  anh_am:
+  - id: F118
+    anh_goc: data/raw/linevue/good/val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00005760_000947.jpg
+    box_xywh:
+    - 1057.6
+    - 905.6
+    - 29.2
+    - 76.7
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F118_l01.png
+  - id: F126
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_22_unspecified_f00081507_000772.jpg
+    box_xywh:
+    - 1046.9
+    - 675.0
+    - 15.1
+    - 44.3
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F126_pilot.png
+  - id: F144
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_22_unspecified_f00011599_000041.jpg
+    box_xywh:
+    - 903.9
+    - 382.3
+    - 44.2
+    - 154.4
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F144_q4.png
+  - id: F145
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_22_unspecified_f00081507_000772.jpg
+    box_xywh:
+    - 964.9
+    - 985.0
+    - 16.1
+    - 70.2
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F145_pilot.png
+  - id: F137
+    anh_goc: data/raw/linevue/anomaly/val_anomaly_new_inspection_05_unspecified_f00004600_000435.jpg
+    box_xywh:
+    - 1079.1
+    - 747.4
+    - 13.9
+    - 41.0
+    nguon_nhom: nhom_andy_v5_20261113.csv
+    anh_cat_tam: runs/ALN-EXP-065/cat_chuan/không_lỗi/F137_q4.png
+  tc_hydro: — không có mẫu
+  tc_linevue: '16 vết (khối v3). Dấu hiệu: CHƯA có đặc tính đạt (AUC ≥ 0,70). Cỡ (sợi): diện tích tối (sợi²) 0,71 [0,27–5,31] · rộng (sợi) 0,86 [0,39–2,38] · dài (sợi) 2,03 [0,86–8,04]'
+  tai_lieu:
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+  - docs/records/reports/ALN-RPT-031_20261106_BAN_DO_DAC_TRUNG_TEN_GPT/README.md
+  train: lop
+  dinh_nghia_am: sáng nhưng vân còn nguyên (coh ≥ 0,99) = loá; dấu hiệu abrasion dài / nhỏ dưới ngưỡng + không vết = không lỗi, ghi nhận
+  nguon_am: QĐ 215 · QĐ 284 (Andy xét 9 box M6)
+- node: OTHER
+  duong: NON_DEFECT > NON_DEFECT_APPEARANCE > OTHER
+  dinh_nghia: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other")'
+  chuan_nguon: LineVue (QĐ)
+  muc_do: null
+  dau_hieu_duong: null
+  khong_nham_voi:
+  - deposit thật (khối, ranh giới rõ, có độ dày)
+  - scratch thật (cặp sáng–tối, có hướng)
+  anh_duong: []
+  anh_am: []
+  tc_hydro: null
+  tc_linevue: null
+  tai_lieu: []
+  train: vung_am
+  dinh_nghia_am: vùng âm — không box (QĐ 286); nghi lỗi thật → REVIEW
+  nguon_am: QĐ 280 / 286
+ghi_chu_anh: 'QĐ 293: ảnh âm trỏ ẢNH GỐC + box (data/raw); ảnh cắt cat_chuan / Andy1011 là tạm, sẽ xoá'

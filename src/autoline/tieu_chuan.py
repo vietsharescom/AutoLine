@@ -1,4 +1,5 @@
-"""QĐ 262 — đọc BẢNG CHÍNH đặc tính kỹ thuật (sheet BANG_CHINH của file chính duy nhất ALN-REF-018 V2 xlsx).
+"""QĐ 292 (2026-11-13): REF-018 V3 (configs/ref018_v3/, doc_v3) là bản CHÍNH THỨC; V2 dưới đây ĐÓNG BĂNG — chỉ đọc lịch sử, không thêm ngưỡng.
+QĐ 262 — đọc BẢNG CHÍNH đặc tính kỹ thuật (sheet BANG_CHINH của file chính duy nhất ALN-REF-018 V2 xlsx).
 Code KHÔNG ghi cứng ngưỡng: mọi ngưỡng / tầng lấy từ đây. Andy sửa thẳng trong Excel.
 @req QĐ 262"""
 from pathlib import Path
@@ -48,4 +49,10 @@ def nguong_chung(lop, rows=None):
             for r in rows if r["Lớp"] == lop and isinstance(r.get("CHUNG ngưỡng z (máy đọc)"), (int, float))}
 
 
-__all__ = ["FILE_CHINH", "doc_bang_chinh", "kiem", "nguong_chung"]
+def doc_v3():
+    """REF-018 V3 (ALN-301, QĐ 277 D10) — Machine Spec 3 phần; V2 BANG_CHINH giữ để đọc lịch sử, ngừng thêm ngưỡng."""
+    from autoline import ref018_v3
+    return ref018_v3.load_machine()
+
+
+__all__ = ["FILE_CHINH", "doc_bang_chinh", "kiem", "nguong_chung", "doc_v3"]

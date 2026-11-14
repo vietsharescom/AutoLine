@@ -1,0 +1,104 @@
+"""ALN-301 (RPT-046 v1.4 V2): REF-018 V3 — chuyển đủ 61 dòng V2 không mất số · trạng thái 7 bậc · cảnh báo thiếu trường."""
+import copy
+
+import pytest
+
+from autoline import canonical_taxonomy as ct
+from autoline import ref018_v3 as v3
+from autoline import tieu_chuan
+
+
+@pytest.fixture(scope="module")
+def m():
+    return v3.load_machine()
+
+
+@pytest.fixture(scope="module")
+def nodes():
+    return ct.load_cay()["nodes"]
+
+
+def test_chuyen_du_61_dong_khong_mat_so(m):
+    v2 = tieu_chuan.doc_bang_chinh()
+    assert len([f for f in m["features"] if f.get("v2")]) == len(v2) == 61
+    by = {(f["v2"]["lop"], f["v2"]["ma"]): f for f in m["features"] if f.get("v2")}
+    for r in v2:
+        f = by[(r["Lớp"], r["Mã"])]
+        for nguon, ten in (("hydro", "HYDRO"), ("linevue", "LINEVUE")):
+            for k, cot in (("nguong", f"{ten} ngưỡng"), ("auc", f"{ten} AUC"), ("n", f"{ten} n")):
+                goc = r[cot]
+                if goc not in (None, ""):
+                    assert str(f["theo_nguon"][nguon][k]).strip() == str(goc).strip(), (f["feature_id"], k)
+
+
+def test_node_thuoc_cay_lop(m, nodes):
+    assert all(f["node"] in nodes for f in m["features"])
+
+
+def test_khong_dong_nao_vuot_measured_khi_chua_duyet(m):
+    for f in m["features"]:
+        assert v3.THANG.index(f["trang_thai"]) <= v3.THANG.index("MEASURED")
+        assert f["trang_thai"] == v3.trang_thai_toi_da(f)
+
+
+def test_quyen_khong_vuot_trang_thai(m):
+    for f in m["features"]:
+        assert v3.QUYEN.index(f["quyen_dung"]) <= v3.QUYEN.index(v3.QUYEN_TOI_DA[f["trang_thai"]])
+
+
+@pytest.mark.parametrize("sua, cb", [
+    (lambda f: f.update(trang_thai="THRESHOLD_VALIDATED"), "cần ghi `duyet`"),
+    (lambda f: f.update(quyen_dung="quyet_dinh"), "vượt mức"),
+    (lambda f: f["theo_nguon"]["hydro"].update(vung_do="vung_tu_che"), "không thuộc 4 loại"),
+    (lambda f: f.update(node="KHONG_CO"), "không có trong cây"),
+    (lambda f: f.update(ten=None), "thiếu ten"),
+    (lambda f: [s.update(n=None) for s in f["theo_nguon"].values()], "hạ CANDIDATE"),
+])
+def test_canh_bao_bat_loi(m, nodes, sua, cb):
+    f = copy.deepcopy(next(x for x in m["features"] if x["trang_thai"] == "MEASURED"))
+    sua(f)
+    assert any(cb in c for c in v3.canh_bao_dong(f, nodes))
+
+
+def test_defect_spec_phu_cay(nodes):
+    import yaml
+    d = yaml.safe_load(open(v3.DEFECT, encoding="utf-8"))
+    co = {r["node"] for r in d["lop"]}
+    can = {n["id"] for n in nodes.values() if n.get("vai_tro") == "lop_loi"} | {"OTHER"}
+    assert can <= co
+
+
+def test_doc_v3_qua_tieu_chuan():
+    assert len([f for f in tieu_chuan.doc_v3()["features"] if f.get("v2")]) == 61
+
+
+def test_muc_do_hydro_7_lop_tin1418(m):
+    """Tin #1418: mức chuyên gia Hydro quy ra số — 9 cặp mức (5 lớp 2 mức + welded / broken 3 mức), MEASURED, có KTC theo video."""
+    mm = [f for f in m["features"] if f.get("vai_tro") == "muc_do"]
+    assert len(mm) == 9 and {f["node"] for f in mm} == {"LONG_SCRATCH", "CRUSHED", "BENT_STRAND", "SPACED_STRAND", "DEPOSIT", "WELDED_STRAND", "BROKEN_STRAND"}
+    for f in mm:
+        h = f["theo_nguon"]["hydro"]
+        assert f["trang_thai"] == "MEASURED" and h["n"] > 0 and h["ktc_video"] and f["cong_thuc_version"]
+
+
+def test_defect_spec_co_dinh_nghia_am_qd289():
+    """QĐ 289 (ý Copilot): mỗi lớp có 'không nhầm với' + định nghĩa âm; ảnh âm trỏ tệp có thật."""
+    import os
+    import yaml
+    d = yaml.safe_load(open(v3.DEFECT, encoding="utf-8"))
+    for r in d["lop"]:
+        assert r.get("khong_nham_voi") and r.get("dinh_nghia_am"), r["node"]
+        for a in r.get("anh_am") or []:
+            # QĐ 293: trỏ ẢNH GỐC (data/raw) — không phụ thuộc thư mục dẫn xuất sẽ xoá
+            if "anh_goc" in a:
+                assert a["anh_goc"].startswith("data/raw/") and os.path.exists(v3.ROOT / a["anh_goc"]), a
+                assert len(a["box_xywh"]) == 4
+            else:
+                assert os.path.exists(v3.ROOT / a["danh_sach_anh_goc"].split(" ")[0]), a
+    so_anh_am = sum(len(r.get("anh_am") or []) for r in d["lop"])
+    assert so_anh_am >= 13
+
+
+def test_qd290_6_nguong_muc_tam(m):
+    ok = [f for f in m["features"] if f.get("chap_nhan_tam")]
+    assert len(ok) == 6 and all(f["quyen_dung"] == "chi_gan_co" and f["trang_thai"] == "MEASURED" for f in ok)

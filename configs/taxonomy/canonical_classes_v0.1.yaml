@@ -1,0 +1,143 @@
+# CANONICAL_CLASSES v0.1 — cây lớp chung AutoLine, nhiều tầng L0 → L3 (ALN-300 · ALN-RPT-046 v1.4 V1 · QĐ 277 D4 / D8).
+# Mục đích: Hydro + LineVue (+ tên GPT) ánh xạ vào MỘT cây mà KHÔNG mất định nghĩa gốc. Định nghĩa nhãn nguồn KHÔNG chép vào đây —
+#   chỉ trỏ tới nơi giữ định nghĩa (Hydro: configs/taxonomy/hydro7_manifest.yaml bảng S1; LineVue: tệp QĐ trong docs/records/source/).
+# Tách 4 thứ (D4): LỚP (nodes) · THUỘC TÍNH (thuoc_tinh) · MỨC ĐỘ (muc_do) · TRẠNG THÁI QUYẾT ĐỊNH (trang_thai_quyet_dinh).
+#   Lớp chỉ trả lời "vết là gì"; mỏng / tối / dày đặc / dọc biên = thuộc tính; uncertain = trạng thái, không phải lớp.
+# Không thay hồ sơ hydro7 (configs/domains/cable/profiles/hydro7.yaml) và không đổi 7 lớp Hydro: node L2 Hydro mang hydro_class_id = class_id danh mục.
+# Kiểm bằng máy: src/autoline/canonical_taxonomy.py + tests/test_canonical_taxonomy.py. Đổi cây → tăng taxonomy_version + ghi lich_su.
+taxonomy_id: ALN-CANONICAL
+taxonomy_version: '1.1.0'
+chuan_dinh_nghia: 'QĐ 279 — mọi lớp có ở Hydro dùng định nghĩa Hydro S1 làm chuẩn (hydro7_manifest.yaml); LineVue chỉ BỔ SUNG định nghĩa cho lớp Hydro không có (abrasion)'
+trang_thai: APPROVED     # v1.1 QĐ 289 (Andy Tin #1422) · v1.0 QĐ 287
+nguon:
+  ke_hoach: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md (V1)
+  quyet_dinh: [QĐ 18, QĐ 84, QĐ 212, QĐ 213, QĐ 214, QĐ 215, QĐ 278, QĐ 279, QĐ 280, QĐ 282, QĐ 283, QĐ 284, QĐ 285, QĐ 286, QĐ 287, QĐ 288, QĐ 289, QĐ 290, QĐ 291, QĐ 218, QĐ 220, QĐ 277 (D4, D8)]
+  tu_van: ALN-CONS-066 C35 / C36 (cây Copilot làm L1) · Q6 / P37 (khung L0–L3 GPT) · M7 / M10 (subtype abrasion / gouge-nick — gouge KHÔNG mở — QĐ 213 / 214 số đo không tách)
+  hydro_dinh_nghia: configs/taxonomy/hydro7_manifest.yaml
+
+tang:
+  L0: 'lỗi / không lỗi / chưa chắc'
+  L1: 'nhóm vật lý (cơ chế hư hỏng)'
+  L2: 'lớp chuẩn (đơn vị gán nhãn / train)'
+  L3: 'biến thể (subtype) — chỉ khi có định nghĩa đo được; chưa đủ → để ở L2 cha'
+
+# vai_tro: lop_loi (box lỗi) · lop_cha (gom subtype, gán được khi chưa chắc subtype) · mau_am (vùng âm cho model học bỏ qua, không box lỗi)
+#          · co (cờ — D8: ghi nhận, không tính lỗi) · cho_xu_ly (chưa đủ căn cứ, chuyển người)
+# trang_thai_lop: hydro_chuan (7 lớp Hydro, định nghĩa S1) · linevue_qd (lớp LineVue có QĐ Andy) · ung_vien (chưa QĐ mở lớp chính)
+nodes:
+  # ---------- L0 ----------
+  - {id: DEFECT,     tang: L0, cha: null, ten_vi: 'lỗi'}
+  - {id: NON_DEFECT, tang: L0, cha: null, ten_vi: 'không lỗi'}
+  - {id: UNCERTAIN,  tang: L0, cha: null, ten_vi: 'chưa chắc — không tự gán lớp, chuyển người (RPT-046 §2.2 D)'}
+
+  # ---------- L1 dưới DEFECT (cây Copilot C35) ----------
+  - {id: MATERIAL_REMOVAL,  tang: L1, cha: DEFECT, ten_vi: 'mất vật liệu bề mặt (xước / mòn / khoét)'}
+  - {id: DEFORMATION,       tang: L1, cha: DEFECT, ten_vi: 'biến dạng sợi (ép · cong)'}
+  - {id: STRAND_SEPARATION, tang: L1, cha: DEFECT, ten_vi: 'tách / đứt sợi (hở · đứt)'}
+  - {id: FUSION,            tang: L1, cha: DEFECT, ten_vi: 'chảy / hàn dính do nhiệt'}
+  - {id: SURFACE_DEPOSIT,   tang: L1, cha: DEFECT, ten_vi: 'vật liệu bám phủ'}
+
+  # ---------- L1 dưới NON_DEFECT / UNCERTAIN ----------
+  - {id: NON_DEFECT_APPEARANCE, tang: L1, cha: NON_DEFECT, ten_vi: 'ngoài lớp lỗi chuẩn (bụi, bóng, loá, đổi màu, khe, kết cấu, phụ kiện, oxy hoá, corrosion)'}
+  - {id: UNRESOLVED,            tang: L1, cha: UNCERTAIN,  ten_vi: 'hình thái ngoài cây / chưa có định nghĩa (OOD kiểu 4 — CONS-066 P48)'}
+
+  # ---------- L2 lỗi: 7 lớp Hydro (định nghĩa S1 giữ nguyên, trỏ manifest) ----------
+  - {id: LONG_SCRATCH,  tang: L2, cha: MATERIAL_REMOVAL,  vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 4, ten_vi: 'xước dài'}
+  - {id: CRUSHED,       tang: L2, cha: DEFORMATION,       vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 5, ten_vi: 'dập / ép bẹp (phải thấy biến dạng — QĐ 138)'}
+  - {id: BENT_STRAND,   tang: L2, cha: DEFORMATION,       vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 3, ten_vi: 'sợi cong'}
+  - {id: BROKEN_STRAND, tang: L2, cha: STRAND_SEPARATION,       vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 1, ten_vi: 'sợi đứt'}
+  - {id: SPACED_STRAND, tang: L2, cha: STRAND_SEPARATION, vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 6, ten_vi: 'hở sợi'}
+  - {id: WELDED_STRAND, tang: L2, cha: FUSION,            vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 2, ten_vi: 'sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'}
+  - {id: DEPOSIT,       tang: L2, cha: SURFACE_DEPOSIT,   vai_tro: lop_loi, trang_thai_lop: hydro_chuan, hydro_class_id: 7, ten_vi: 'chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)'}
+
+  # ---------- L2 lỗi LineVue (QĐ 289: bỏ cha SURFACE_DAMAGE — chỉ còn 1 con sau QĐ 213 / 278) ----------
+  - {id: ABRASION,   tang: L2, cha: MATERIAL_REMOVAL, vai_tro: lop_loi, trang_thai_lop: linevue_qd, ten_vi: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi', can_cu: 'QĐ 212 + QĐ 215 · số đo EXP-065 §8.9: tách scratch (bóng mịn AUC 0,82), deposit (0,78–0,81); KHÔNG tách crushed Hydro · mẫu: 48 box / 22 ảnh / 10 video LineVue (nhom_andy_v3), box GPT RPT-030 v3 + EXP-045, 1 người xếp (Andy) · QĐ 278 Andy chốt TÁCH lớp riêng; ngưỡng TẠM tới khi đo cùng bộ (crushed chưa kết luận)', nguon_dinh_nghia: 'docs/records/source/20261109_andy_aln_qd215_abrasion_dinh_nghia_do_duoc.md'}
+
+  # ---------- L2 không lỗi (D8: bóng / loá / đổi màu = cờ; chấm đen = mẫu âm + đo tách deposit / cảnh báo) ----------
+  # ---------- L2 OTHER (QĐ 280): lớp gom mọi thứ ngoài lớp lỗi chuẩn; L3 giữ chi tiết để truy vết + D8 ----------
+  - {id: OTHER, tang: L2, cha: NON_DEFECT_APPEARANCE, vai_tro: lop_cha, train: vung_am, ten_vi: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other")'}
+  - {id: DIRT_MOLD,         tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N01, ten_vi: 'bụi / bẩn / mốc (lau được)'}
+  - {id: BLACK_SPOT,        tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N01, canh_bao: true, ten_vi: 'chấm đen — mặc định không lỗi; đo tách deposit, nghi → REVIEW (D8)'}
+  - {id: GLARE,             tang: L3, cha: OTHER, vai_tro: co,     ma_ref016: N02, ten_vi: 'loá / phản sáng / mép sáng sợi — sáng mà vân nguyên (QĐ 215)'}
+  - {id: SHADOW,            tang: L3, cha: OTHER, vai_tro: co,     ten_vi: 'bóng tối do chiếu sáng'}
+  - {id: DISCOLORATION,     tang: L3, cha: OTHER, vai_tro: co,     ma_ref016: N04, ten_vi: 'đổi màu hồng / gỉ nhẹ, không hư bề mặt (Andy chốt không lỗi — REF-017)'}
+  - {id: STRAND_GAP_DIRT,   tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N03, ten_vi: 'khe giữa sợi / khe bám bụi (không phải spaced strand)'}
+  - {id: NORMAL_TEXTURE,    tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N04, ten_vi: 'kết cấu / vân bình thường, bề mặt thô, vệt sáng nhẹ dưới ngưỡng'}
+  - {id: ACCESSORY,         tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N05, ten_vi: 'bu-lông / kẹp / băng dính / phụ kiện'}
+  - {id: OUTSIDE_CABLE,     tang: L3, cha: OTHER, vai_tro: mau_am, ma_ref016: N09, ten_vi: 'ngoài dải cáp'}
+
+  # ---------- UNCERTAIN › UNRESOLVED: để trống — hình thái mới ngoài cây (OOD) ----------
+  - {id: OXIDATION_PITTING,     tang: L3, cha: OTHER, vai_tro: mau_am, ten_vi: 'oxy hoá / rỗ / sủi bọt bề mặt như bột (D-f QĐ 258, MC 20 khung 1 inspection_04 — trước xếp deposit; QĐ 282 không tách corrosion) → gom other (QĐ 280 / 282)'}
+  - {id: CORROSION, tang: L3, cha: OTHER, vai_tro: mau_am, ten_vi: 'corrosion / bóc lớp (dải nâu đỏ dọc sợi, 5 box / 1 video) → gom other (QĐ 280)'}
+
+# ---------- CÁCH DÙNG OTHER KHI TRAIN (QĐ 286) ----------
+# Mọi mục dưới OTHER = VÙNG ÂM: không box, không phải lớp train; model học BỎ QUA. Cờ D8 (bóng / loá / đổi màu) vẫn ghi nhận, không vào train như lớp.
+train_other: vung_am
+
+# ---------- QUY TẮC MỞ LỚP (QĐ 285) — lớp Hydro không có chỉ tách khi đủ cả 4 ----------
+quy_tac_mo_lop:
+  auc_toi_thieu: 0.75            # so TỪNG lớp lân cận
+  can_duoi_ktc_toi_thieu: 0.70   # KTC 95 %
+  cung_bo_cung_vung_do: true     # không so LineVue ↔ Hydro (RPT-046 §3.4)
+  so_vet_toi_thieu: 30
+  so_video_toi_thieu: 5
+  nguoi_thu_2_dong_y: true       # D9
+  khong_dat: 'gán nhóm cha gần nhất (L1), không gộp vào lớp anh em'
+  khong_co_data: 'QĐ 291: biến thể / lớp con không có data đủ → gộp chung vào lớp / nhóm cha (L3 scratch chờ V4)'
+  ngoai_le: {ABRASION: 'QĐ 278 Andy quyết trước quy tắc — chưa đạt 2–4 với crushed, ngưỡng TẠM'}
+
+# ---------- MỨC ĐỘ (severity) — theo lớp; Hydro = gradation S1 nguyên văn ----------
+muc_do:
+  BROKEN_STRAND: [partial, complete, extracted]
+  WELDED_STRAND: [superficial, partial, deep]
+  BENT_STRAND:   [light, important]
+  LONG_SCRATCH:  [light, important]
+  CRUSHED:       [light, important]
+  SPACED_STRAND: [light, important]
+  DEPOSIT:       [light, important]
+  ABRASION:      [nhe, ro, nang]     # QĐ 215 / 212 — ngưỡng TẠM, chỉ gắn cờ
+
+# ---------- THUỘC TÍNH (không phải lớp) ----------
+thuoc_tinh:
+  huong:            {gia_tri: [doc, ngang, xien], ghi_chu: 'welded_doc LineVue = WELDED_STRAND + huong: doc (REF-017)'}
+  vi_tri_ngang:     {gia_tri: [bien, giua], ghi_chu: 'QĐ 215 điểm 3 — vết dọc 2 biên'}
+  mat_do:           {gia_tri: [don, vung_day_dac], ghi_chu: 'vùng dày đặc = kiểu COCO iscrowd (REF-018 dòng 9, REF-016 V8) — hình học, không phải lớp'}
+  chong_lan:        {gia_tri: [khong, mix_chong], ghi_chu: 'nhiều loại vết chồng nhau trong một vùng'}
+  sang_toi:         {gia_tri: [sang, toi, hon_hop]}
+  do_dai:           {gia_tri: [ngan, vua, dai], ghi_chu: 'QĐ 214: ngắn < 1 · vừa 1–3 · dài > 3 sợi; gouge-nick = scratch (QĐ 213)'}
+  manh:             {gia_tri: [nguyen, dut_doan], ghi_chu: 'vết đứt đoạn: fragment_ids, không tự gộp (RPT-046 §3.3)'}
+  duoi_nguong:      {gia_tri: [true, false], ghi_chu: 'vết có thật nhưng nhỏ dưới ngưỡng vẽ (nhóm B REF-017)'}
+  dau_hieu_ghi_nhan: {gia_tri: [ABRASION, LONG_SCRATCH, DEPOSIT, CRUSHED], ghi_chu: 'QĐ 284: dấu hiệu lỗi GHI NHẬN nhưng chưa phải lỗi (vd abrasion dài dưới ngưỡng) — box không lỗi'}
+  tinh_trang_be_mat: {cap: anh, gia_tri: [normal, rough, discoloration, oxidized, pitted, mixed, uncertain], ghi_chu: 'thẻ cấp ảnh REF-017 §3.1'}
+
+# ---------- CỜ CHẤT LƯỢNG NHÃN (audit GT, không phải lớp, không phải thuộc tính vết) ----------
+co_nhan:
+  gt_thua:     'box GT thừa (không có vết)'
+  gt_rong:     'GT rỗng chỗ có vết (thước thiếu)'
+  chua_co_lop: 'vết có thật, chưa có lớp phù hợp'
+  xung_dot_lop: 'người ghi 2 lớp mâu thuẫn (vd lop_crush_scratch)'
+
+# ---------- TRẠNG THÁI QUYẾT ĐỊNH (RPT-046 §3.2) — đầu ra pipeline, không phải lớp ----------
+trang_thai_quyet_dinh: [KEEP, REVIEW, REJECT, UNCERTAIN, CONFLICT_REVIEW]
+
+# ---------- TRẠNG THÁI NHÃN đã có (taxonomy.TRANG_THAI, CONS-034 B05) → node L0 tương ứng ----------
+trang_thai_nhan:
+  not_defect:   NON_DEFECT
+  uncertain:    UNCERTAIN
+  out_of_scope: null          # lớp không bật trong hồ sơ — giữ class_id gốc, không đổi node
+  other_defect: UNRESOLVED
+  not_assessed: null          # chưa xét — không phải kết luận
+
+lich_su:
+  - {taxonomy_version: '1.1.0', ngay: '2026-11-13', ly_do: 'QĐ 289 (Tin #1422, ý Copilot): BROKEN_STRAND → STRAND_SEPARATION · bỏ SURFACE_DAMAGE, ABRASION lên L2 dưới MATERIAL_REMOVAL · định nghĩa âm / ảnh âm ở REF-018 V3 phần A'}
+  - {taxonomy_version: '1.0.0', ngay: '2026-11-13', ly_do: 'QĐ 287 (Tin #1413): APPROVED — V1 khép'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Tạo theo RPT-046 v1.4 V1 (ALN-300, Tin #1393); cây Copilot làm L1 trong khung L0–L3 GPT; D8 cho bóng / loá / đổi màu / chấm đen'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 286 (Tin #1412): OTHER = vùng âm khi train (học bỏ qua)'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 285 (Tin #1409): khối quy_tac_mo_lop'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 284 (Tin #1406): thuộc tính dau_hieu_ghi_nhan — dấu hiệu dưới ngưỡng = không lỗi, chỉ ghi nhận'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 283 (Tin #1403 / #1404): welded LineVue 0 box; chảy tràn D-d = deposit'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 282 (Tin #1401): deposit sủi bọt (D-f) → OXIDATION_PITTING dưới OTHER'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 280 (Tin #1398): lớp OTHER (L2) gom bụi mốc / chấm đen / loá / bóng / đổi màu / khe / vân / phụ kiện / ngoài cáp / oxy hoá / corrosion (thành L3); bỏ OTHER_SURFACE_ANOMALY → CORROSION'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 279 (Tin #1397): chuẩn định nghĩa = Hydro S1 · abrasion định nghĩa bổ sung LineVue · welded theo Hydro (chảy, kể cả đứt) · overheat dộp chưa chảy = deposit'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'QĐ 278 (Tin #1396): abrasion tách lớp riêng · gouge gộp long scratch'}
+  - {taxonomy_version: '0.1.0', ngay: '2026-11-13', ly_do: 'Sửa trong bản (Tin #1394, chưa phát hành): bỏ node GOUGE_NICK — Claude đặt sai, trái QĐ 213 / 214 (gouge ↔ scratch AUC 0,52–0,70 không tách, EXP-065 §8.2); thêm thuộc tính do_dai; ABRASION ghi can_cu'}

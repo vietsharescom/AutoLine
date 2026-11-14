@@ -1,0 +1,35 @@
+{
+ "rong_box_soi": {
+  "n_light": 394,
+  "n_important": 121,
+  "tv_light": 1.27,
+  "tv_important": 4.61,
+  "auc": 0.86,
+  "youden": 2.18,
+  "bat_important": 0.87,
+  "light_vuot": 0.25,
+  "light_duoi_1_3_soi": 0.0
+ },
+ "rong_mask_uoc_soi": {
+  "n_light": 94,
+  "n_important": 48,
+  "tv_light": 1.14,
+  "tv_important": 1.37,
+  "auc": 0.62,
+  "youden": 0.76,
+  "bat_important": 0.83,
+  "light_vuot": 0.63,
+  "light_duoi_1_3_soi": 0.09
+ },
+ "dien_tich_mask_soi2": {
+  "n_light": 94,
+  "n_important": 48,
+  "tv_light": 6.16,
+  "tv_important": 11.28,
+  "auc": 0.64,
+  "youden": 8.61,
+  "bat_important": 0.69,
+  "light_vuot": 0.38,
+  "light_duoi_1_3_soi": 0.01
+ }
+}

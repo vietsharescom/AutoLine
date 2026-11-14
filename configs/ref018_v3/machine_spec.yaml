@@ -1,0 +1,2693 @@
+ref: ALN-REF-018 V3 — Phần C Machine Specification
+phien_ban: '0.1'
+ngay: '2026-11-13'
+trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin #1428) — bản CHÍNH THỨC thay V2; nguồn = YAML này, Excel V3 = bản xem sinh lại
+nguon_chuyen: docs\records\references\ALN-REF-018\ALN-REF-018_TIEU_CHUAN_KY_THUAT_V2.xlsx sheet BANG_CHINH (61 dòng, không xoá số)
+luat: 'QĐ 277 D10: ngừng thêm ngưỡng vào V2 · trạng thái 7 bậc + CANDIDATE · quyền dùng tối đa theo trạng thái · cảnh báo, không chặn (QĐ 275)'
+features:
+- feature_id: LONG_SCRATCH.goc_truc
+  node: LONG_SCRATCH
+  ten: Góc trục vết lệch hướng sợi
+  don_vi: độ
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≥ 10° (mask chuyên gia)
+      dai: μ 18,6° σ 8,1° · p10 / p50 / p90 10,4 / 16,3 / 32,0 · 100 % vết > 10° · bent 1,9° · spaced 2,1°
+      auc: 0.97
+      n: 140
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: CHƯA đo tin cậy (mask pixel KHÔNG ĐẠT IoU)
+      dai: 'tham khảo mask pixel: trung vị 11.3° · 56% > 10°'
+      auc: null
+      n: 200
+      vung_do: pixel_lech_nen
+      vung_do_suy: true
+  chung:
+    nguong_z: 10
+    hanh_dong: đạt → ứng viên scratch (tách bent / spaced < 6°)
+  transfer_status: CHUA_KIEM
+  ghi_chu: AUC Hydro = so bent + spaced; cần vùng đúng hình vết
+  v2:
+    lop: scratch
+    tang: '1'
+    ma: goc_truc
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.dai_rong_mask
+  node: LONG_SCRATCH
+  ten: 'Độ thuôn vết: dài / rộng vùng vết (PCA mask)'
+  don_vi: lần
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/README.md
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≥ 6 (đề xuất EXP-096)
+      dai: scratch p10 / p50 / p90 4,0 / 21,2 / 72,0 · 82 % ≥ 6 · crushed 26 % · broken 46 % · deposit 14 % · welded 0 %
+      auc: null
+      n: 142
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: CHƯA (cần vùng đúng hình vết)
+      dai: null
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: 6
+    hanh_dong: cổng hình học cùng góc trục
+  transfer_status: CHUA_KIEM
+  ghi_chu: giảm broken 37 % → 6 % bị gọi nhầm; mất R 0,63 → 0,54
+  v2:
+    lop: scratch
+    tang: '1'
+    ma: dai_rong_mask
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: LONG_SCRATCH.nham
+  node: LONG_SCRATCH
+  ten: Độ nhám |Laplace|
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≥ 2,37 (p95 nền, mask)
+      dai: 'mask p10 / p50 / p90: 0.15 / 3.21 / 6.89 (z)'
+      auc: '0.89'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: 'box: AUC 0.88'
+      dai: 'box GPT: trung vị z +3.32 (Hydro box +1.38)'
+      auc: 0.88
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: 2.63
+    hanh_dong: 'tầng 1 bề mặt: nhám HOẶC cạnh'
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'CÙNG CHIỀU 2 nguồn · đo box: Hydro AUC 0.73 bắt 23% · LineVue bắt 61% ở z chung'
+  v2:
+    lop: scratch
+    tang: '1'
+    ma: nham
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.canh
+  node: LONG_SCRATCH
+  ten: Năng lượng cạnh
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≥ 2,18 (p95 nền, mask)
+      dai: 'mask p10 / p50 / p90: 0.19 / 3.11 / 6.39 (z)'
+      auc: '0.887'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: 'box: AUC 0.88'
+      dai: 'box GPT: trung vị z +3.15 (Hydro box +1.20)'
+      auc: 0.88
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: 2.55
+    hanh_dong: gộp với nhám (1 phiếu)
+  transfer_status: CHUA_KIEM
+  ghi_chu: gần trùng nhám
+  v2:
+    lop: scratch
+    tang: '1'
+    ma: canh
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.b
+  node: LONG_SCRATCH
+  ten: Độ vàng b* (thấp hơn nền)
+  don_vi: z
+  chieu: <
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≤ −2,01 (p5 nền, mask)
+      dai: 'mask p10 / p50 / p90: -3.84 / -1.54 / 0.68 (z)'
+      auc: '0.761'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: 'box: AUC 0.70'
+      dai: 'box GPT: trung vị z -1.54 (Hydro box -0.56)'
+      auc: 0.7
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: -2.84
+    hanh_dong: dấu hiệu xác nhận
+  transfer_status: CHUA_KIEM
+  ghi_chu: cùng chiều 2 nguồn · bắt Hydro 3% / LineVue 30% (box)
+  v2:
+    lop: scratch
+    tang: '2'
+    ma: b
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.ti_sang
+  node: LONG_SCRATCH
+  ten: Tỉ lệ pixel sáng
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≥ 3,15 (mask) — yếu ở C1
+      dai: 'mask p10 / p50 / p90: 0.43 / 6.86 / 16.59 (z)'
+      auc: '0.915'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: NGƯỢC chiều / yếu (box AUC 0,60)
+      dai: 'box GPT: trung vị z +0.00 (Hydro box +0.97)'
+      auc: 0.6
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chỉ Hydro (ngưỡng theo nguồn)
+  transfer_status: CHUA_KIEM
+  ghi_chu: Hydro sáng (kim loại cạo / vết trắng C2) · LineVue không sáng hơn nền
+  v2:
+    lop: scratch
+    tang: '2'
+    ma: ti_sang
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.L_p90
+  node: LONG_SCRATCH
+  ten: Độ sáng chỗ sáng nhất (L* p90)
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≥ 1,86 (mask)
+      dai: 'mask p10 / p50 / p90: -0.15 / 3.0 / 7.89 (z)'
+      auc: '0.895'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: box AUC 0,61
+      dai: 'box GPT: trung vị z +0.21 (Hydro box +0.34)'
+      auc: 0.61
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chỉ Hydro
+  transfer_status: CHUA_KIEM
+  ghi_chu: null
+  v2:
+    lop: scratch
+    tang: '2'
+    ma: L_p90
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.L_p10
+  node: LONG_SCRATCH
+  ten: Độ sáng chỗ tối nhất (L* p10)
+  don_vi: z
+  chieu: <
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: yếu (box AUC 0,58)
+      dai: 'mask p10 / p50 / p90: -1.22 / 1.4 / 2.93 (z)'
+      auc: '0.719'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: 'box: AUC 0.71'
+      dai: 'box GPT: trung vị z -1.45 (Hydro box -0.37)'
+      auc: 0.71
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chỉ LineVue
+  transfer_status: CHUA_KIEM
+  ghi_chu: LineVue tối hơn nền
+  v2:
+    lop: scratch
+    tang: '2'
+    ma: L_p10
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.lech_huong
+  node: LONG_SCRATCH
+  ten: Hướng vân lệch sợi
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: z ≥ 3,27 (mask)
+      dai: 'mask p10 / p50 / p90: -1.49 / 4.58 / 14.96 (z)'
+      auc: '0.801'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: box AUC 0,68
+      dai: 'box GPT: trung vị z +1.26 (Hydro box -0.05)'
+      auc: 0.68
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: Hydro (mask)
+  transfer_status: CHUA_KIEM
+  ghi_chu: null
+  v2:
+    lop: scratch
+    tang: '2'
+    ma: lech_huong
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.coh
+  node: LONG_SCRATCH
+  ten: Độ đồng hướng vân (coh)
+  don_vi: z
+  chieu: <
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: đổi chiều theo cáp (C2 + / C3 −)
+      dai: 'mask p10 / p50 / p90: -4.93 / -1.22 / 4.26 (z)'
+      auc: '0.596'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: box AUC 0,40
+      dai: 'box GPT: trung vị z +0.21 (Hydro box +0.01)'
+      auc: 0.4
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: không dùng
+  transfer_status: CHUA_KIEM
+  ghi_chu: null
+  v2:
+    lop: scratch
+    tang: LOẠI
+    ma: coh
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.L_tb
+  node: LONG_SCRATCH
+  ten: Độ sáng trung bình L*
+  don_vi: z
+  chieu: '>'
+  cong_thuc_version: null
+  nguon_phep_do:
+  - docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md
+  - runs/ALN-278/so_cung_thuoc_box.json
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: mask AUC 0,85 nhưng yếu C1
+      dai: 'mask p10 / p50 / p90: -0.39 / 2.72 / 10.41 (z)'
+      auc: '0.849'
+      n: '142'
+      vung_do: mask_nguoi
+      vung_do_suy: true
+    linevue:
+      nguong: NGƯỢC chiều (box AUC 0,41)
+      dai: 'box GPT: trung vị z -1.03 (Hydro box +0.12)'
+      auc: 0.41
+      n: 209
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: không dùng chung
+  transfer_status: CHUA_KIEM
+  ghi_chu: null
+  v2:
+    lop: scratch
+    tang: LOẠI
+    ma: L_tb
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: LONG_SCRATCH.luat_scratch
+  node: LONG_SCRATCH
+  ten: LUẬT QUYẾT ĐỊNH
+  don_vi: —
+  chieu: —
+  cong_thuc_version: null
+  nguon_phep_do:
+  - experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/README.md
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: góc ≥ 10° + (nhám HOẶC cạnh) + ≥ 1 dấu hiệu tầng 2 → tự nhận; chỉ tầng 1 → báo người
+      dai: 'EXP-096 dữ liệu thật 7 lớp, bỏ-1-cáp: P tự nhận 0,58 · R 0,63 (dài/rộng ≥ 2) | 0,71 · 0,54 (dài/rộng ≥ 6) — KHÔNG ĐẠT (P ≥ 0,90 & R ≥ 0,85). Nhầm chính: broken 37 % → 6 % · crushed 27 % → 19
+        % (dài/rộng ≥ 2 → ≥ 6). (Đo chỉ trên vùng scratch: 84 % / 4,9 % — đánh giá quá cao)'
+      auc: null
+      n: 142
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: chưa kiểm
+      dai: 'box GPT, chỉ bề mặt: nhóm nhám đạt scratch 51 % · deposit 11 % · abrasion 20 % · nền 5,5 %'
+      auc: null
+      n: null
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: tự nhận / báo người / bỏ
+  transfer_status: CHUA_KIEM
+  ghi_chu: Luật 1 lớp đứng riêng KHÔNG đủ → xét 7 lớp cùng lúc (chữ ký từng lớp), làm cùng khảo sát các lớp còn lại
+  v2:
+    lop: scratch
+    tang: QUYẾT
+    ma: luat_scratch
+    trang_thai: CHỜ ANDY REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.coh
+  node: ABRASION
+  ten: Phá vân (coh)
+  don_vi: lần (≈1 = như nền)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≤ 0,98 (≥ 0,99 = vân nguyên → loá, KHÔNG lỗi)
+      dai: — (Hydro không có lớp)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 0,96 [0,69–1,04] (47 box Andy)
+      auc: null
+      n: null
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: '1'
+    ma: coh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.sang_noi
+  node: ABRASION
+  ten: Sáng nổi
+  don_vi: lần MAD
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: '> nền (vành)'
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 2,41 [0,98–4,91]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: '1'
+    ma: sang_noi
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.bong_min
+  node: ABRASION
+  ten: Bóng mịn
+  don_vi: tỉ lệ 0–1
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≥ 0,05
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 0,12 [0–0,32]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: '1'
+    ma: bong_min
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.rong
+  node: ABRASION
+  ten: Rộng
+  don_vi: sợi
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≥ 1 sợi = rõ (nhỏ hơn = nhẹ / mòn nhẹ T2-B2)
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: GPT box 1,2 × 5,2 sợi
+      auc: null
+      n: null
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: '2'
+    ma: rong
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.canh
+  node: ABRASION
+  ten: Cạnh (mép sắc)
+  don_vi: lần
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: —
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 1,33 [1,10–1,67]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: '2'
+    ma: canh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.z_canh
+  node: ABRASION
+  ten: năng lượng cạnh — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.929 [0.875–0.975] chiều > nền · nhất quán 97 % · z vết 1.81 [0.78 … 4.7] (36 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: z (sơ bộ)
+    ma: z_canh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.z_nham
+  node: ABRASION
+  ten: độ nhám |Laplace| — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.9 [0.833–0.963] chiều > nền · nhất quán 94 % · z vết 1.55 [0.35 … 4.27] (36 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: z (sơ bộ)
+    ma: z_nham
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: ABRASION.z_coh
+  node: ABRASION
+  ten: coh đồng hướng vân — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.803 [0.692–0.893] chiều < nền · nhất quán 77 % · z vết -1.21 [-8.91 … 0.49] (36 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: abrasion
+    tang: z (sơ bộ)
+    ma: z_coh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.dai_rong
+  node: CRUSHED
+  ten: Dài / rộng
+  don_vi: lần
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: < 3,5 (và dài ≤ 1,5 sợi → cờ)
+      dai: box 1,9 · dài 4,2
+      auc: null
+      n: null
+      vung_do: box
+      vung_do_suy: true
+    linevue:
+      nguong: null
+      dai: box 2,8 · dài 0,93 [0,76–5,15] · ngang 0,32 [0,24–0,88]
+      auc: null
+      n: null
+      vung_do: box
+      vung_do_suy: true
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: '1'
+    ma: dai_rong
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.coh
+  node: CRUSHED
+  ten: Phá vân (coh)
+  don_vi: lần (≈1 = như nền)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: < 1,05 (điểm G13) · Q23 F038 0,76
+      dai: 0,87 [0,63–1,00] (AUC 0,87)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 1 ca (F038)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: '1'
+    ma: coh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.canh
+  node: CRUSHED
+  ten: Cạnh (mép sắc)
+  don_vi: lần
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: —
+      dai: 1,14 [1,02–1,37]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: '2'
+    ma: canh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.vien
+  node: CRUSHED
+  ten: Lõm viền cáp / bề rộng sợi tại chỗ
+  don_vi: px · lần
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: lõm ≥ X px trên ≥ Y sợi (X, Y CHƯA) — áp TRƯỚC luật bỏ bóng mép
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: '420andy V1-8: lõm 8 px'
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: '1'
+    ma: vien
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.z_ti_sang
+  node: CRUSHED
+  ten: tỉ lệ pixel sáng — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.917 [0.86–0.974] chiều > nền · nhất quán 96 % · z vết 1.63 [0.5 … 12.03] (29 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: z (sơ bộ)
+    ma: z_ti_sang
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.z_nham
+  node: CRUSHED
+  ten: độ nhám |Laplace| — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.912 [0.809–0.97] chiều > nền · nhất quán 82 % · z vết 1.69 [0.2 … 3.5] (29 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: z (sơ bộ)
+    ma: z_nham
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CRUSHED.z_canh
+  node: CRUSHED
+  ten: năng lượng cạnh — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.868 [0.756–0.964] chiều > nền · nhất quán 86 % · z vết 1.38 [0.3 … 3.62] (29 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: crushed
+    tang: z (sơ bộ)
+    ma: z_canh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.dL
+  node: DEPOSIT
+  ten: ΔL* (âm = tối)
+  don_vi: Lab
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: tối hơn nền (AUC 0,77)
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: '−22,94 [−41,45 … −12,02] · Q23 −38 · [EXP-094 KHÔNG DÙNG — QĐ 261: mảng −30 [−46 … −19] (98) · chấm −27 = vết tối khác −26]'
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: '1'
+    ma: dL
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.dien_tich_toi
+  node: DEPOSIT
+  ten: Diện tích tối
+  don_vi: sợi²
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≥ 0,014 sợi² và rộng ≥ 0,07 sợi (chọn trên 18 mẫu — CHƯA kiểm)
+      dai: 10,33 [1,16–30,25]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: '6,30 [0,43–16,69] · [EXP-094 KHÔNG DÙNG — QĐ 261: mảng 0,42 [0,12–1,12] · chấm 0,027 vs vết tối khác 0,016]'
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: '1'
+    ma: dien_tich_toi
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.coh
+  node: DEPOSIT
+  ten: Phá vân (coh)
+  don_vi: lần (≈1 = như nền)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≈ 1 (vân nguyên) — Q23 0,99–1,01
+      dai: 0,94 [0,74–1,06]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: '1'
+    ma: coh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.bong_min
+  node: DEPOSIT
+  ten: Bóng mịn
+  don_vi: tỉ lệ 0–1
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: thấp (không bóng)
+      dai: 0,06 [0,01–0,25]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 0,01
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: '2'
+    ma: bong_min
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.rong
+  node: DEPOSIT
+  ten: Rộng
+  don_vi: sợi
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: —
+      dai: 3,06 [1,09–5,18]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 1,97 [0,59–4,12]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: '2'
+    ma: rong
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_C
+  node: DEPOSIT
+  ten: C* độ màu — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z 0.85 (HY) / 0.18 (LV) — chéo: HY→LV 0.554 · LV→HY 0.756'
+      dai: AUC 0.87 [0.794–0.952] chiều > nền · nhất quán 92 % · z vết 2.86 [0.14 … 34.68] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.537 [0.416–0.636] chiều > nền · nhất quán 39 % · z vết -0.34 [-5.11 … 1.8] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_C
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_C_p90
+  node: DEPOSIT
+  ten: C* p90 — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z 1.05 (HY) / -0.02 (LV) — chéo: HY→LV 0.589 · LV→HY 0.731'
+      dai: AUC 0.855 [0.764–0.933] chiều > nền · nhất quán 92 % · z vết 2.16 [-0.51 … 33.77] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.573 [0.444–0.7] chiều > nền · nhất quán 46 % · z vết 0.24 [-3.83 … 2.4] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_C_p90
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_coh
+  node: DEPOSIT
+  ten: coh đồng hướng vân — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z -1.06 (HY) / -0.39 (LV) — chéo: HY→LV 0.768 · LV→HY 0.718'
+      dai: AUC 0.808 [0.71–0.907] chiều < nền · nhất quán 82 % · z vết -2.55 [-10.48 … 0.76] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.851 [0.751–0.943] chiều < nền · nhất quán 89 % · z vết -1.38 [-9.38 … 0.14] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_coh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_canh
+  node: DEPOSIT
+  ten: năng lượng cạnh — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z -1.07 (HY) / 0.38 (LV) — chéo: HY→LV 0.482 · LV→HY 0.5'
+      dai: AUC 0.534 [0.414–0.644] chiều < nền · nhất quán 43 % · z vết -0.53 [-3.45 … 3.02] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.807 [0.699–0.922] chiều > nền · nhất quán 85 % · z vết 1.5 [-0.35 … 4.37] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_canh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_nham
+  node: DEPOSIT
+  ten: độ nhám |Laplace| — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z -1.43 (HY) / 0.42 (LV) — chéo: HY→LV 0.5 · LV→HY 0.564'
+      dai: AUC 0.515 [0.396–0.636] chiều < nền · nhất quán 51 % · z vết -0.56 [-2.86 … 3.15] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.791 [0.69–0.904] chiều > nền · nhất quán 85 % · z vết 1.26 [-0.44 … 4.15] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_nham
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: DEPOSIT.z_L_p10
+  node: DEPOSIT
+  ten: L* p10 (chỗ tối nhất) — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: 'z -0.92 (HY) / -1.15 (LV) — chéo: HY→LV 0.661 · LV→HY 0.718'
+      dai: AUC 0.686 [0.53–0.803] chiều < nền · nhất quán 66 % · z vết -1.3 [-9.68 … 2.14] (39 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.735 [0.615–0.846] chiều < nền · nhất quán 82 % · z vết -1.55 [-6.78 … -0.0] (28 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: deposit
+    tang: z (sơ bộ)
+    ma: z_L_p10
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.coh
+  node: WELDED_STRAND
+  ten: Phá vân (coh)
+  don_vi: lần (≈1 = như nền)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: phá vân mạnh (welded 0,67 vs deposit 0,94, AUC 0,90)
+      dai: 0,67 [0,55–0,78]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 2 vết (0,71)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: '1'
+    ma: coh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.canh
+  node: WELDED_STRAND
+  ten: Cạnh (mép sắc)
+  don_vi: lần
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: coh + cạnh ≥ 1,35 (Hydro 12 / 17 · deposit nhầm 2 / 39)
+      dai: 1,63 [1,17–1,82]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: '1'
+    ma: canh
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.dL
+  node: WELDED_STRAND
+  ten: ΔL* (âm = tối)
+  don_vi: Lab
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: —
+      dai: −34,51 [−50,51 … −29,49]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: '2'
+    ma: dL
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.sang_noi
+  node: WELDED_STRAND
+  ten: Sáng nổi
+  don_vi: lần MAD
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: —
+      dai: 2,67 [1,67–5,64]
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: '2'
+    ma: sang_noi
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_rong_dai
+  node: WELDED_STRAND
+  ten: bề rộng dải tối (sợi) — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.997 [0.986–1.0] chiều > nền · nhất quán 100 % · z vết 10.27 [2.01 … 18.86] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.625 [0.5–1.0] chiều < nền · nhất quán 50 % · z vết 0.5 [0.0 … 1.0] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_rong_dai
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_coh
+  node: WELDED_STRAND
+  ten: coh đồng hướng vân — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.99 [0.969–1.0] chiều < nền · nhất quán 100 % · z vết -9.1 [-13.55 … -2.23] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.812 [0.75–1.0] chiều < nền · nhất quán 100 % · z vết -13.3 [-28.23 … -1.71] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_coh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_ti_toi
+  node: WELDED_STRAND
+  ten: tỉ lệ pixel tối — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.969 [0.891–1.0] chiều > nền · nhất quán 94 % · z vết 5.44 [1.01 … 11.41] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.625 [0.25–1.0] chiều > nền · nhất quán 75 % · z vết 2.02 [-0.28 … 5.83] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_ti_toi
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_nham
+  node: WELDED_STRAND
+  ten: độ nhám |Laplace| — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.862 [0.683–0.988] chiều > nền · nhất quán 76 % · z vết 2.46 [-0.19 … 6.0] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 1.0 [1.0–1.0] chiều > nền · nhất quán 100 % · z vết 5.07 [1.68 … 8.79] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_nham
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_canh
+  node: WELDED_STRAND
+  ten: năng lượng cạnh — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.858 [0.692–0.983] chiều > nền · nhất quán 76 % · z vết 2.22 [-0.31 … 5.56] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 1.0 [1.0–1.0] chiều > nền · nhất quán 100 % · z vết 4.76 [1.81 … 7.8] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_canh
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: WELDED_STRAND.z_ti_sang
+  node: WELDED_STRAND
+  ten: tỉ lệ pixel sáng — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.865 [0.656–1.0] chiều > nền · nhất quán 82 % · z vết 2.12 [-0.43 … 7.16] (17 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: AUC 0.875 [0.5–1.0] chiều > nền · nhất quán 50 % · z vết 0.18 [0.0 … 0.57] (4 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: welded strand
+    tang: z (sơ bộ)
+    ma: z_ti_sang
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: SPACED_STRAND.goc
+  node: SPACED_STRAND
+  ten: Góc so với sợi
+  don_vi: độ
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: khe song song sợi, đều (G5) · không đáy tối (G4 AUC 0,84)
+      dai: 81 vết
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: — (2 ảnh)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: spaced strand
+    tang: '1'
+    ma: goc
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: SPACED_STRAND.z_ti_toi
+  node: SPACED_STRAND
+  ten: tỉ lệ pixel tối — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.989 [0.977–0.997] chiều > nền · nhất quán 100 % · z vết 3.4 [1.74 … 6.1] (81 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: spaced strand
+    tang: z (sơ bộ)
+    ma: z_ti_toi
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: SPACED_STRAND.z_dai_toi
+  node: SPACED_STRAND
+  ten: dải tối dọc sợi — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.988 [0.975–0.997] chiều > nền · nhất quán 100 % · z vết 3.01 [1.84 … 6.02] (81 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: spaced strand
+    tang: z (sơ bộ)
+    ma: z_dai_toi
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: SPACED_STRAND.z_L_p10
+  node: SPACED_STRAND
+  ten: L* p10 (chỗ tối nhất) — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.986 [0.97–0.997] chiều < nền · nhất quán 98 % · z vết -5.75 [-10.37 … -2.0] (81 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: spaced strand
+    tang: z (sơ bộ)
+    ma: z_L_p10
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BENT_STRAND.goc
+  node: BENT_STRAND
+  ten: Góc so với sợi
+  don_vi: độ
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≈ 3° (vs broken 13°, AUC 0,92)
+      dai: 15 vết
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: bent strand
+    tang: '1'
+    ma: goc
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BENT_STRAND.z_rong_dai
+  node: BENT_STRAND
+  ten: bề rộng dải tối (sợi) — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.996 [0.982–1.0] chiều > nền · nhất quán 100 % · z vết 6.93 [1.62 … 10.21] (15 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: bent strand
+    tang: z (sơ bộ)
+    ma: z_rong_dai
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BENT_STRAND.z_C_p90
+  node: BENT_STRAND
+  ten: C* p90 — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.987 [0.953–1.0] chiều > nền · nhất quán 100 % · z vết 2.01 [1.16 … 4.71] (15 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: bent strand
+    tang: z (sơ bộ)
+    ma: z_C_p90
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BENT_STRAND.z_ti_toi
+  node: BENT_STRAND
+  ten: tỉ lệ pixel tối — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.978 [0.924–1.0] chiều > nền · nhất quán 100 % · z vết 4.17 [2.52 … 5.75] (15 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: bent strand
+    tang: z (sơ bộ)
+    ma: z_ti_toi
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BROKEN_STRAND.goc
+  node: BROKEN_STRAND
+  ten: Góc so với sợi
+  don_vi: độ
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: ≈ 13° (cắt xiên sợi)
+      dai: 31 vết (9 có khe)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: broken strand
+    tang: '1'
+    ma: goc
+    trang_thai: TAM
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BROKEN_STRAND.z_lech_huong
+  node: BROKEN_STRAND
+  ten: lệch hướng so sợi (°) — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.958 [0.909–0.992] chiều > nền · nhất quán 96 % · z vết 8.75 [2.89 … 26.16] (31 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: broken strand
+    tang: z (sơ bộ)
+    ma: z_lech_huong
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BROKEN_STRAND.z_C_p90
+  node: BROKEN_STRAND
+  ten: C* p90 — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.896 [0.821–0.962] chiều > nền · nhất quán 93 % · z vết 2.9 [0.64 … 10.59] (31 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: broken strand
+    tang: z (sơ bộ)
+    ma: z_C_p90
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: BROKEN_STRAND.z_C
+  node: BROKEN_STRAND
+  ten: C* độ màu — dạng tương đối
+  don_vi: z (MAD nền cùng video)
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: chỉ một nguồn — chưa kiểm chéo
+      dai: AUC 0.892 [0.83–0.956] chiều > nền · nhất quán 93 % · z vết 3.01 [0.63 … 7.84] (31 vết)
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: broken strand
+    tang: z (sơ bộ)
+    ma: z_C
+    trang_thai: REVIEW
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: CORROSION.C
+  node: CORROSION
+  ten: Độ màu C*
+  don_vi: Lab
+  chieu: null
+  cong_thuc_version: null
+  nguon_phep_do:
+  - configs/tieu_chuan_ky_thuat.yaml
+  so_video: null
+  so_cap: null
+  theo_nguon:
+    hydro:
+      nguong: CHƯA (bão hoà +6,5 · đỏ +1,2 trên 2 chỗ)
+      dai: —
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      nguong: null
+      dai: 5 ảnh = 2 chỗ chụp lặp
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: chờ khảo sát đủ (ALN-278)
+  transfer_status: CHUA_KIEM
+  ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
+  v2:
+    lop: corrosion
+    tang: '1'
+    ma: C
+    trang_thai: CHUA
+    cap_nhat: '2026-11-12'
+  trang_thai: CANDIDATE
+  quyen_dung: chi_tham_khao
+- feature_id: LONG_SCRATCH.muc_light_important.rong_box
+  node: LONG_SCRATCH
+  ten: 'Mức light → important: rong_box'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/long_scratch_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 2.179'
+      dai: tv light 1.266 · important 4.609 · bắt important 87% · light vượt 25%
+      auc: 0.86
+      n: 515
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.77
+      - 0.9
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'
+- feature_id: CRUSHED.muc_light_important.dien_tich_mask
+  node: CRUSHED
+  ten: 'Mức light → important: dien_tich_mask'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/crushed_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 1.833'
+      dai: tv light 1.632 · important 4.913 · bắt important 100% · light vượt 39%
+      auc: 0.82
+      n: 105
+      vung_do: mask_nguoi
+      vung_do_suy: false
+      ktc_video:
+      - 0.76
+      - 0.99
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'
+- feature_id: BENT_STRAND.muc_light_important.rong_dai
+  node: BENT_STRAND
+  ten: 'Mức light → important: rong_dai'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/bent_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 0.653'
+      dai: tv light 0.445 · important 0.727 · bắt important 100% · light vượt 7%
+      auc: 0.97
+      n: 163
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.93
+      - 1.0
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'
+- feature_id: SPACED_STRAND.muc_light_important.rong_box
+  node: SPACED_STRAND
+  ten: 'Mức light → important: rong_box'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/spaced_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 4.862'
+      dai: tv light 3.326 · important 8.838 · bắt important 81% · light vượt 17%
+      auc: 0.86
+      n: 1309
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.73
+      - 0.92
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'
+- feature_id: DEPOSIT.muc_light_important.canh
+  node: DEPOSIT
+  ten: 'Mức light → important: canh'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: <
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/deposit_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: < 107.651
+      dai: tv light 113.877 · important 76.906 · bắt important 88% · light vượt 43%
+      auc: 0.81
+      n: 610
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.67
+      - 0.89
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: WELDED_STRAND.muc_superficial_partial.rong_box
+  node: WELDED_STRAND
+  ten: 'Mức superficial → partial: rong_box'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/welded_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 3.282'
+      dai: tv superficial 2.541 · partial 3.518 · bắt partial 62% · superficial vượt 15%
+      auc: 0.79
+      n: 173
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.63
+      - 0.9
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: WELDED_STRAND.muc_partial_deep.rong_dai
+  node: WELDED_STRAND
+  ten: 'Mức partial → deep: rong_dai'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/welded_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 0.682'
+      dai: tv partial 0.513 · deep 0.818 · bắt deep 68% · partial vượt 22%
+      auc: 0.79
+      n: 208
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.69
+      - 0.91
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: BROKEN_STRAND.muc_partial_complete.L_p10
+  node: BROKEN_STRAND
+  ten: 'Mức partial → complete: L_p10'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: <
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/broken_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: < -34.039
+      dai: tv partial -23.02 · complete -44.314 · bắt complete 81% · partial vượt 9%
+      auc: 0.88
+      n: 221
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.73
+      - 0.98
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'
+- feature_id: BROKEN_STRAND.muc_complete_extracted.dai_box
+  node: BROKEN_STRAND
+  ten: 'Mức complete → extracted: dai_box'
+  don_vi: sợi / sợi² / z (xem dac_tinh)
+  chieu: '>'
+  cong_thuc_version: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+  nguon_phep_do:
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py
+  - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.json
+  - runs/ALN-278/broken_strand_hydro_day_du.json
+  so_video: 9
+  so_cap: 3
+  theo_nguon:
+    hydro:
+      nguong: '> 3.564'
+      dai: tv complete 1.827 · extracted 14.388 · bắt extracted 97% · complete vượt 11%
+      auc: 0.98
+      n: 417
+      vung_do: box
+      vung_do_suy: false
+      ktc_video:
+      - 0.96
+      - 0.99
+    linevue:
+      nguong: null
+      dai: LineVue chưa có mức chuyên gia
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: 'gợi ý mức (chỉ gắn cờ) — Tin #1418'
+  transfer_status: CHUA_KIEM
+  ghi_chu: mức chuyên gia Hydro S1; box Hydro vẽ trùm → phụ thuộc cách vẽ box
+  v2: null
+  vai_tro: muc_do
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  chap_nhan_tam: 'QĐ 290 (Andy Tin #1424): ngưỡng TẠM — máy gợi ý mức, người chốt'

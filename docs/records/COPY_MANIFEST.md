@@ -319,3 +319,22 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261029_andy_bai_hoc_go_rang_buoc_cho_autoline.md | `D:\LineVue_Label\docs\records\source\20261029_andy_bai_hoc_go_rang_buoc_cho_autoline.md` (LVL @`de096d2`) — Andy 29/10 #2288–#2291 — bài học gỡ ràng buộc + bài học toàn bộ LVL (căn cứ ALN-REF-008 §11b / §11c); chép 2026-10-29 (Andy tin #17 ALN) | `b88e18ee4b42d7bbee2f1ec598abddede25e0b3f2887f0eaf6290e034d7d9458` | 1905 |
 | docs/records/source/20261029_andy_qd175_lvl_tra_loi_trong_aln_rpt_002.md | `D:\LineVue_Label\docs\records\source\20261029_andy_qd175_lvl_tra_loi_trong_aln_rpt_002.md` (LVL @`de096d2`) — Andy 29/10 #2292–#2293 — phiên LVL được trả lời ngay trong ALN-RPT-002 (→ QĐ 175, ngoại lệ hẹp của QĐ 174); chép 2026-10-29 | `82d151d6ddde817e6ab8d3a95ba81476ffea7a8358551febe8bcb9a2ada9d105` | 1281 |
 | docs/records/source/20261029_andy_qd174_ban_giao_autoline_tu_lam.md | `D:\LineVue_Label\docs\records\source\20261029_andy_qd174_ban_giao_autoline_tu_lam.md` (LVL, chưa commit) — Andy 29/10 #2281 — bàn giao, AutoLine tự làm (→ QĐ 174); chép 2026-10-29 | `4864a30102245049031af30776f7ec738ef25dd1652b82e435d93259ccb0e8e9` | 1395 |
+| docs/records/source/20261113_andy_aln_qd278_tach_abrasion_gop_gouge.md | chat phiên ALN 46 (2026-11-13) — QĐ 278 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd279_chuan_hydro_abrasion_welded.md | chat phiên ALN 46 (2026-11-13) — QĐ 279 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd280_lop_other_gom.md | chat phiên ALN 46 (2026-11-13) — QĐ 280 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd281_space_strand_theo_hydro.md | chat phiên ALN 46 (2026-11-13) — QĐ 281 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd282_sui_bot_vao_other.md | chat phiên ALN 46 (2026-11-13) — QĐ 282 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd283_welded_folder_la_deposit.md | chat phiên ALN 46 (2026-11-13) — QĐ 283 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd284_m6_xet_9_box.md | chat phiên ALN 46 (2026-11-13) — QĐ 284 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd285_quy_tac_mo_lop.md | chat phiên ALN 46 (2026-11-13) — QĐ 285 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd286_other_vung_am.md | chat phiên ALN 46 (2026-11-13) — QĐ 286 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd287_duyet_v1_cay_lop.md | chat phiên ALN 46 (2026-11-13) — QĐ 287 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd288_muc_do_quy_ra_so.md | chat phiên ALN 46 (2026-11-13) — QĐ 288 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd289_cay_v11_y_copilot.md | chat phiên ALN 46 (2026-11-13) — QĐ 289 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd290_nhan_6_nguong_muc_tam.md | chat phiên ALN 46 (2026-11-13) — QĐ 290 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd291_l3_cho_v4_khong_data_thi_gop.md | chat phiên ALN 46 (2026-11-13) — QĐ 291 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd292_ref018_v3_chinh_thuc.md | chat phiên ALN 46 (2026-11-13) — QĐ 292 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd293_du_lieu_dan_xuat_se_xoa.md | chat phiên ALN 46 (2026-11-13) — QĐ 293 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd294_c39_bent_deposit.md | chat phiên ALN 46 (2026-11-13) — QĐ 294 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd295_v19_inspection14_e3_so_sanh.md | chat phiên ALN 46 (2026-11-13) — QĐ 295 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd296_duyet_exp113.md | chat phiên ALN 46 (2026-11-13) — QĐ 296 (viết tại dự án, không chép) | — | — |
