@@ -46,7 +46,11 @@ def test_so_cai_canary(tmp_path):                               # AIMS §11d L6:
 
 
 def test_repo_clean():
-    assert cd.check(ROOT) == []
+    """QĐ 275: quy định hồ sơ chỉ cảnh báo, không làm test đỏ (Andy Tin #1362)."""
+    loi = cd.check(ROOT)
+    if loi:
+        import warnings
+        warnings.warn(f"check_docs CẢNH BÁO (QĐ 275, không chặn): {len(loi)} mục — {loi[:3]}")
 
 
 def test_good_mini_repo_passes(tmp_path):

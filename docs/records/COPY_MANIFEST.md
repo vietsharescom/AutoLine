@@ -204,6 +204,7 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261113_andy_aln_qd272_keo_som_exp106.md | chat phiên ALN 44 (2026-11-13) — QĐ 272 kéo sớm EXP-106, Tin #1319 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261113_andy_aln_qd273_duyet_exp106.md | chat phiên ALN 44 (2026-11-13) — QĐ 273 duyệt EXP-106, Tin #1324 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261113_andy_aln_qd274_duyet_exp109.md | chat phiên ALN 44 (2026-11-13) — QĐ 274 duyệt EXP-109, Tin #1328 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261113_andy_aln_qd275_khong_chan.md | chat phiên ALN 45 (2026-11-13) — QĐ 275 không chặn, Tin #1361 / #1362 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261113_andy_aln_gt_andy_ve_chua_chuan.md | chat phiên ALN 44 (2026-11-13) — Andy: box Andy vẽ chưa chuẩn, không làm GT, Tin #1334 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 214 tên xuất họ vết xước = scratch (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261109_andy_aln_qd213_gop_gouge_vao_scratch.md | chat phiên ALN 2026-11-09 (phiên 32) — QĐ 213 gộp gouge vào scratch khi số đo không chênh (viết tại dự án, không chép) | — | — |

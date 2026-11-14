@@ -39,6 +39,7 @@ Nguồn nháp theo thứ tự **[QĐ 93]**: cold start = **GPT zero-shot** (Qwen
 Danh sách module = **dự kiến** theo tên ở LVL (`D:\LineVue_Label\src\lvl\`); chép đợt nào, sửa gì → [SO_KE_THUA.md](../records/SO_KE_THUA.md).
 
 ## 3. LUẬT TUYỆT ĐỐI (ABSOLUTE RULES)
+**QĐ 275 (Andy Tin #1362, 2026-11-13) — chỉ luật 1 (gold không train) là chặn thật; luật 2 phần "nhãn LineVue v1.5" theo QĐ 92 giữ.** Luật 3–9 là **cách làm nên theo** — lệch thì cảnh báo + ghi lại, không dừng việc; licence ở luật 5 **không cần rà** (ghi nguồn khi biết). `leak_guard.preflight`: mã R20 / R23 / R25 / R29 / R31 + mọi lỗi nhắc gold + thiếu bằng chứng khi train → dừng; mã khác → `WARN`, làm tiếp.
 1. **Gold không bao giờ vào train — hai lớp:** (a) `store` **khoá thư mục gold**: chỉ mở qua `gold.read_for_scoring` với `GOLD_KEY`, `store.path("gold")` không khoá → `IsolationError` (giữ cơ chế LVL — V0 `src/lvl/store.py`, `gold.py:12, 221, 284–288`) · (b) mọi lệnh train gọi `split_audit` kiểm giao nhau train / gold trước, đỏ thì dừng (SRS-CS-003). Cả hai có test.
 2. **Lệnh train chỉ nhận nguồn có `usage` chứa `train_candidate` và không chứa `gold`** (giá trị theo AIMS §13.2 D2) trong manifest; thiếu / sai → lỗi, không cảnh báo — đây là cổng thay cho "cấm gộp" (SRS-DATA-013 điều kiện (a)–(f); nhãn LineVue chưa chấm lại theo Hydro **không** được gán `train_candidate`; DS-007 quyền đã duyệt — QĐ 8 — gán khi có dữ liệu + quy đổi).
 3. **Nhãn Hydro chỉ đọc** — không ghi đè; khác ý → sổ bất đồng (SRS-DATA-002).

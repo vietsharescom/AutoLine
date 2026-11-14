@@ -12,4 +12,4 @@ Thực thi SESSION START cho AutoLine (ALN) theo `docs/iso/AIMS_MANUAL.md` §11.
 7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).
 8. Báo 1 khối: SESSION START ALN [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH · **KHO DỮ LIỆU** (`data/DATASET_TABLE.md`: số bộ · tổng tệp / GB · biến động từ 5c) · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
 
-KHÔNG: đọc .env / token · ghi ra ngoài `D:\AutoLine` · commit / push · sửa file trước khi Andy chọn việc.
+KHÔNG: đọc .env / token · ghi ra ngoài `D:\AutoLine` · commit / push khi Andy chưa confirm. (QĐ 275: không chặn gì khác — test hồ sơ đỏ / thiếu sổ cái chỉ báo.)

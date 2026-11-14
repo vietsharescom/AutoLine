@@ -647,11 +647,12 @@ def test_t005_C19_S17_fold_cham_dung_chon_nguong(tmp_path):
     p = tmp_path / "selection.json"
     p.write_text(json.dumps(NGUONG), encoding="utf-8")
     assert S.official_preflight(p, 2, "b" * 64)["status"] == "PASS"
-    with pytest.raises(LG.LeakGuardError) as e:
-        S.official_preflight(p, 1, "b" * 64)
-    assert e.value.code == "R26"
-    with pytest.raises(LG.LeakGuardError):
-        S.official_preflight(p, 2, "c" * 64)                                         # cau hinh khac cau hinh khoa
+    # QĐ 275: R26 (fold đã dùng chọn ngưỡng / cấu hình khác khoá) vẫn phát hiện nhưng chỉ cảnh báo, không dừng
+    with pytest.warns(UserWarning, match="QĐ 275"):
+        r = S.official_preflight(p, 1, "b" * 64)
+    assert r["status"] == "WARN" and r["code"] == "R26"
+    with pytest.warns(UserWarning, match="QĐ 275"):
+        assert S.official_preflight(p, 2, "c" * 64)["status"] == "WARN"              # cau hinh khac cau hinh khoa
 
 
 def test_t005_C11_C12_S14_nhom_o_ca_hai_phia():

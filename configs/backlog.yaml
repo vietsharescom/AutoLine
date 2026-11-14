@@ -1481,9 +1481,10 @@ items:
 - key: ALN-140
   loai: Task
   cha: ALN-010
-  ten: 'Rà licence Hydro CC BY-NC-SA cho dữ liệu + checkpoint dùng trong sản phẩm / bàn giao (CONS-040 X7) + cờ licence_scope cho mọi checkpoint'
+  ten: 'Rà licence Hydro CC BY-NC-SA cho dữ liệu + checkpoint dùng trong sản phẩm / bàn giao (CONS-040 X7) + cờ licence_scope cho mọi checkpoint — HUỶ: QĐ 275 không cần licence (Andy Tin #1362)'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 275 — docs/records/source/20261113_andy_aln_qd275_khong_chan.md'
   nguoi: Andy / người có thẩm quyền → Claude ghi cờ
   dod: 'văn bản xác nhận phạm vi licence (thử nghiệm / sản phẩm) + mọi checkpoint có licence_scope trong provenance'
   tai_lieu: 'BO_CHOT/ALN-CONS-040 §4.2 X7 · RPT-012 cũ T3 · SRS bảng licence'
@@ -2194,6 +2195,15 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-299
+  loai: Task
+  cha: ALN-053
+  ten: 'ALN-RPT-046 kế hoạch triển khai sau CONS-066 (đặc tính kỹ thuật): H0 quyết D1–D11 → tuần 1 H1 cây lớp · H2 EXP-110 từ điển đặc tính scratch · H3 REF-018 V3 · H4 Andy chấm mù → tuần 2 H5 người xác nhận mẫu · H6 EXP-111 hồ sơ scratch LineVue → tuần 3 H7 log công · H8 EXP-112 tra cứu sau RF đo công người; sau: H9 deposit · H10 Hydro H0–H3 · H11 train RF có điều kiện · H12 E3'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt kế hoạch + phiếu §5A (ALN-298) → Claude viết H1 + README EXP-110 (QĐ 109)'
+  dod: 'RPT-046 APPROVED; mỗi EXP có README APPROVED trước khi chạy'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md'
 - key: ALN-298
   loai: Task
   cha: ALN-053
@@ -2202,7 +2212,7 @@ items:
   trang_thai: Waiting Andy
   nguoi: 'Andy quyết → Claude ghi QĐ → README EXP-FEATURE-01 (khoá Feature Dictionary + taxonomy scratch)'
   dod: 'QĐ cho D1–D9 + REF-018 V3; README EXP-FEATURE-01 DRAFT'
-  tai_lieu: 'docs/records/consultations/ALN-CONS-066_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_DAC_TINH_KY_THUAT.md'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md'
 - key: ALN-297
   loai: Task
   cha: ALN-053

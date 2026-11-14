@@ -181,6 +181,7 @@ Cột "Đã có": code / kết quả ở LVL có thể **chép chọn lọc** (Q
 | SRS-NFR-004 | SHALL đổi namespace `lvl` → `autoline` và `project_id = autoline` cho mọi code chép từ LVL; không còn đường dẫn cứng `projects/linevue` (QĐ 170 câu 2, 7) | BO-03 | Must | — | — | chưa làm |
 
 ## 4. RÀNG BUỘC
+- **QĐ 275 (Andy Tin #1362, 2026-11-13): không chặn, không rule tự đặt, không cần licence.** Ràng buộc chặn thật chỉ: gold không train · nhãn LineVue v1.5 khoá (QĐ 92) · hỏi Andy trước commit / push / xoá / tiêu tiền / gửi ngoài / chạy EXP chưa duyệt README (QĐ 109). Các dòng SRS "SHALL" khác là yêu cầu chất lượng, lệch thì cảnh báo, không dừng. Licence: không cần rà trước khi dùng (ghi nguồn khi biết).
 - **Gộp dữ liệu để train được phép có điều kiện** (SRS-DATA-013, QĐ 4) — EXP train gộp phải ghi đủ điều kiện (a)–(f).
 - Model train trên Hydro **được giao Kinectrics** (QĐ 161, QĐ 3 — văn bản giấy phép do Kinectrics lưu); luôn ghi nguồn Hydro-Québec. ~~Giao khách khác ngoài Kinectrics: hỏi Andy~~ → **được giao khách khác (QĐ 8)**; giữ nghĩa vụ ghi nguồn.
 - Model train trên dữ liệu **LineVue** được giao Kinectrics và khách khác — phần LineVue không chặn (QĐ 6, phạm vi QĐ 36 / 171).

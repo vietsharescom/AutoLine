@@ -66,4 +66,8 @@ def test_so_cai_khoi_viec_buoc_dang_lam():
 
 
 def test_repo_so_cai_du():
-    assert cd.so_cai_thieu(ROOT) == []
+    """QĐ 275: sổ cái thiếu → cảnh báo, không làm test đỏ."""
+    thieu = cd.so_cai_thieu(ROOT)
+    if thieu:
+        import warnings
+        warnings.warn(f"Sổ cái THIẾU (QĐ 275, chỉ cảnh báo): {thieu[:5]}")

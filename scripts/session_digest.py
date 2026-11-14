@@ -49,7 +49,7 @@ def queue(st: str) -> str:
         c = [x.strip() for x in r.strip("|").split("|")]
         return f"#{c[0]} {c[1][:70]}"
     if not rows:
-        return "[Hàng đợi phiên] trống — việc Andy giao phải ghi vào PROJECT_STATUS \"HÀNG ĐỢI PHIÊN\" trước khi làm."
+        return "[Hàng đợi phiên] trống — việc Andy giao: ghi vào PROJECT_STATUS \"HÀNG ĐỢI PHIÊN\" (QĐ 275: ghi để theo dõi, không chặn)."
     return ("[Hàng đợi phiên] ĐANG LÀM: " + ("; ".join(short(r) for r in doing) or "—") +
             " | CHỜ: " + ("; ".join(short(r) for r in waiting) or "—") +
             f" | tổng {len(rows)} việc (§11b: việc mới → ghi CHỜ, 1 việc đang làm)")
@@ -85,7 +85,7 @@ def so_cai_line() -> str:
         return f"[Sổ cái] không kiểm được ({type(e).__name__}) — tự kiểm SO_CAI trước khi trả lời"
     if not miss:
         return ""
-    return "[Sổ cái THIẾU — ghi mục SC-… NGAY trong lượt này] " + " · ".join(miss)
+    return "[Sổ cái thiếu — nên ghi SC-… (QĐ 275: cảnh báo, không chặn)] " + " · ".join(miss)
 
 
 TIN_DIR = ROOT / "runs" / "tin"          # ngoai git (runs/ trong .gitignore)

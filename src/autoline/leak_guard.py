@@ -670,9 +670,27 @@ def preflight(entry, *, manifest=None, model=None, inventory=None, request=None,
         elif entry == "diagnostic_analysis":
             checked = check_diagnostic(results, out_dir)
     except LeakGuardError as e:
+        if not andy_chan(e, entry):
+            # QĐ 275: lỗi không thuộc chỗ dừng Andy cho phép → cảnh báo, ghi report, làm tiếp
+            import warnings
+            warnings.warn(f"[leak_guard CẢNH BÁO — QĐ 275, không chặn] {e}", stacklevel=2)
+            extra["canh_bao_qd275"] = {"code": e.code, "msg": str(e), "violations": e.violations}
+            return _report(out_dir, entry, "WARN", checked, e.violations, e.code, sha, reg["sha256"], extra)
         _report(out_dir, entry, e.status, checked, e.violations, e.code, sha, reg["sha256"], extra)
         raise
     return _report(out_dir, entry, "PASS", checked, [], None, sha, reg["sha256"], extra)
+
+
+# QĐ 275 (Andy Tin #1362): chỉ giữ chặn cho điều Andy tự đặt — gold không train / không nhiễm gold, nhãn LineVue v1.5 khoá (QĐ 92).
+ANDY_CHAN_MA = {"R20", "R23", "R25", "R29", "R31"}
+
+
+def andy_chan(e, entry=None):
+    """True = vẫn dừng (Andy cho phép); False = chỉ cảnh báo."""
+    if e.code in ANDY_CHAN_MA or "gold" in str(e).lower():
+        return True
+    # thiếu bằng chứng khi đưa dữ liệu vào train / nhãn giả: không kiểm được gold có lọt → vẫn dừng
+    return e.code == "EVID" and entry in ("train", "pseudo_label")
 
 
 # ---------------------------------------------------------------- ALN-FID-014 v1.3 §3.8, §3.10 (ALN-056 dot 2): 3 cho vuong

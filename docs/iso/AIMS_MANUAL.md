@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.20 (v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.21 (v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.21  2026-11-13  QĐ 275 (Andy Tin #1361 / #1362 "không có bất cứ chặn nào khi chưa được phép andy. không rule không chặn không cần license" — source/20261113_andy_aln_qd275_khong_chan.md): §0 mới (ĐÈ mọi mục dưới) · §3 bỏ "không làm ④ khi ③ chưa APPROVE" trừ README EXP (QĐ 109) · §8.1 thẻ nhắc + dòng nhắc · §8.2–8.4 / §9 = cảnh báo, không chặn · bỏ licence. Lệnh của Andy.
 # v2.20  2026-11-07  QĐ 161 (Andy "ok" — source/20261107_andy_aln_qd161_iou_03_linevue.md): §13.1 E10 — dữ liệu LineVue: ngưỡng IoU chính 0,3 (P / R / F1 @ 0,3; AP30 khi có điểm), kèm IoU 0,5 + ghép tâm; Hydro giữ 0,5.
 # v2.19  2026-11-02  QĐ 93 (Andy #724 / #725 — source/20261102_andy_aln_qd93_duyet_bo_final.md): §8.1 thẻ nhắc + dòng nhắc trỏ BỘ FINAL ALN-RPT-012 (bỏ "detector-first"); §6 đăng ký configs/bo_chot.yaml + tests/test_bo_chot.py; QĐ 92: configs/cam_dung.yaml + tests/test_cam_dung.py.
 # v1.0  2026-10-28  Tạo dự án từ ISO_lean_template (`D:\ISO\ISO_lean_template`).
@@ -45,6 +46,17 @@
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
+## 0. QĐ 275 — KHÔNG CHẶN (ĐÈ mọi mục dưới khi mâu thuẫn; Andy Tin #1362, 2026-11-13)
+Andy nguyên văn: *"không có bất cứ chặn nào khi chưa được phép andy. không rule không chặn không cần license"*.
+| | Nội dung |
+|---|---|
+| **Chỉ dừng hỏi Andy khi** | commit · push · xoá / di chuyển tệp · tiêu tiền (QĐ 201) · gửi ra ngoài · chạy thử nghiệm khi README chưa được Andy duyệt (QĐ 109) |
+| **Luôn giữ (Andy đặt)** | gold không bao giờ train · nhãn + số LineVue v1.5 khoá (QĐ 92) |
+| **Hết chặn — chỉ còn cảnh báo / gợi ý** | "phải có SRS / FID APPROVED / có trong pipeline.html / chờ Andy nói làm" · "phải ra QĐ mới đổi hướng" · check_docs · sổ cái · bộ FINAL (`test_bo_chot`) · đăng ký §6 · tên hồ sơ · leak_guard với mã không thuộc gold / QĐ 92 (báo `WARN`, làm tiếp) · licence (không cần) · tải > 1 GB |
+| **Vẫn làm (để Andy theo dõi)** | ghi PROJECT_STATUS · hàng đợi · sổ cái · pipeline · báo cáo — thiếu thì báo, **không dừng việc** |
+| **QĐ cũ / bộ FINAL / kế hoạch** | là ghi kết quả + hướng lúc đó, không phải rào chặn; Andy duyệt hướng mới → QĐ mới tự thay phần cũ (ghi "thay phần X của QĐ Y"), không cần QĐ sửa riêng |
+Chữ "bắt buộc / cấm / chặn / không được" ở các mục dưới, nếu không thuộc 2 dòng đầu bảng này, đọc là **"nên — cảnh báo"**.
+
 ## 1. BỘ TÀI LIỆU NỀN (chỉ chừng này — thêm loại mới phải sửa sổ tay này trước)
 | Tài liệu | Trả lời | Ai sửa | Ai duyệt |
 |---|---|---|---|
@@ -76,7 +88,7 @@ Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md
 ⑥ GHI KẾT QUẢ   → README thí nghiệm mục 4–6 (kết luận ĐẠT / KHÔNG ĐẠT theo tiêu chí ③) → Status DONE; SRS cột FID + Trạng thái; FID → DONE
 ⑦ ĐÓNG          → CHANGELOG → Andy confirm → commit `<loại>(ALN): … [mã]` → PROJECT_STATUS → cuối phiên ALN-SES, cuối ngày ALN-DAY
 ```
-Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần → bỏ ②③. Bước nào fail → dừng, ghi PROJECT_STATUS, báo Andy.
+~~Không làm ④ khi ③ chưa APPROVE.~~ **QĐ 275:** trình tự trên là **gợi ý**, không chặn — chỉ **chạy thử nghiệm** cần README Andy duyệt (QĐ 109); code / tài liệu / FID làm luôn, báo Andy. Sửa tài liệu / chính tả thuần → bỏ ②③. Bước nào fail → ghi PROJECT_STATUS, báo Andy, làm tiếp phần còn làm được.
 
 ## 4. HỆ THỐNG HỒ SƠ — loại nào, ghi gì, khi nào, ở đâu
 | Loại hồ sơ | Mã / tên tệp | Khi nào viết | Nội dung tối thiểu | Ở đâu |
@@ -251,18 +263,19 @@ Truy ngược: commit → CHANGELOG → FID / EXP → SRS → nguồn. Tên tệ
 
 ### 8.1 THẺ NHẮC (script đọc nguyên văn khối này — sửa ở đây là đổi lời nhắc; không chép ra nơi khác)
 <!-- REMIND-CARD-START -->
-ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
-1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; ghi V0–V3; không chắc → nói "chưa kiểm".
-2 KẾ HOẠCH: việc phải có trong SRS / FID APPROVED + pipeline.html (ke_hoach / backlog ALN), yêu cầu truy về docs/records/source/; Andy nói "làm" mới bắt đầu.
-3 KIẾN TRÚC: theo BỘ FINAL ALN-RPT-012 (QĐ 93): cold start = GPT zero-shot + người chốt; RF-DETR Hydro chỉ là ứng viên; Stage 2 = detector học nhãn khách đã duyệt; người duyệt cả box + mask; Gate 0–5 (CONS-040 v1.0).
-4 HỎI ANDY TRƯỚC: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định. Gold không bao giờ train. QĐ 89: Hydro / LineVue / Kinectrics + GPT / API dùng được, gộp train được (ghi nguồn).
+ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
+0 KHÔNG CHẶN: không rule / không chặn do Claude / AI tự đặt; QĐ cũ + bộ FINAL không phải rào chặn; thiếu hồ sơ → báo, làm tiếp. Không cần licence.
+1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; không chắc → nói "chưa kiểm".
+2 HỎI ANDY TRƯỚC (chỉ chừng này): commit · push · xoá / di chuyển tệp · tiêu tiền · gửi ngoài · chạy thử nghiệm khi README chưa Andy duyệt (QĐ 109).
+3 LUÔN GIỮ: gold không bao giờ train · LineVue v1.5 khoá (QĐ 92). QĐ 89: Hydro / LineVue / Kinectrics dùng được, gộp train được (ghi nguồn); QĐ 201 không tốn tiền.
+4 HƯỚNG: bộ FINAL ALN-RPT-012 + kế hoạch hiện hành (RPT-046) là hướng đang dùng, linh động (QĐ 107) — có bằng chứng khác thì đề xuất / làm, báo Andy.
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] Không claim khi chưa có bằng chứng · cần SRS + FID APPROVED + kế hoạch pipeline.html, chờ Andy "làm" · gold không train · hỏi Andy trước commit / push / xoá / tiền · ghi ngay PROJECT_STATUS · theo bộ FINAL RPT-012 (QĐ 93) · QĐ 89 thử nghiệm · LineVue v1.5 KHOÁ (QĐ 92) · trả lời ngắn.
+[ALN nhắc] QĐ 275 KHÔNG CHẶN, không licence · chỉ hỏi Andy: commit / push / xoá / tiền / gửi ngoài / EXP chưa duyệt · gold không train · LineVue v1.5 khoá · hướng bộ FINAL + RPT-046 (linh động) · có bằng chứng mới claim · ghi PROJECT_STATUS · ngắn.
 <!-- REMIND-LINE-END -->
 
-### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm)
+### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm) — QĐ 275: là cách làm cho đúng, **không** là lý do dừng việc; G01 "dừng, báo Andy" → báo Andy, làm tiếp phần không mâu thuẫn
 | Mã | Lớp | Quy tắc |
 |---|---|---|
 | O01 | L1 | Nêu số / kết quả chạy → đã chạy / đọc trong phiên này; ghi lệnh hoặc tệp nguồn |
@@ -292,6 +305,7 @@ ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
 **Andy sở hữu cả 5 lớp.** Claude vận hành L1–L3, L5 và **dừng ở L4**. Vi phạm → CA-NNN trong PROJECT_STATUS (mã quy tắc §8.2, nguyên nhân, khắc phục, bằng chứng đóng).
 
 ### 8.4 CƠ CHẾ NHẮC VÀ CHẶN (cấu hình `.claude/settings.json`)
+**Thực tế 13/11 (QĐ 275):** `.claude/settings.json` chỉ nối `SessionStart` + `UserPromptSubmit` (nhắc). Hai dòng `PreToolUse` dưới (`hook_guard.py path` / `commit`) **không nối, không chặn** — giữ làm tài liệu; QĐ 275 không nối lại. Test đỏ không chặn commit; Andy confirm là đủ.
 | Lúc dễ quên / dễ sai | Hook | Làm gì | Script |
 |---|---|---|---|
 | Mở phiên, **sau khi ngữ cảnh bị nén (compact)**, clear, resume | `SessionStart` | nạp WORKING_ON, hàng đợi, 3 việc tiếp, việc mở, sai sót mở + **thẻ nhắc §8.1** | `scripts/session_digest.py --json` |
@@ -303,7 +317,7 @@ ALN — 5 ĐIỀU (CLAUDE.md, Andy #653) + QĐ 89 thử nghiệm
 Hook không thay được việc Andy duyệt (L4) — chỉ bảo đảm lời nhắc luôn có mặt và việc cấm không lọt. **Kết quả kiểm ở AutoLine:** ghi trong PROJECT_STATUS (CT-001, bằng chứng từng lệnh). **Lỗ đã biết:** (đã sửa 2026-10-29, M6) `git -C <dự án chỉ đọc> tag --list / -l` từng bị chặn nhầm — nay nhận là lệnh đọc (test canary); script python chạy từ tệp khác vẫn lọt → đọc LVL / Auto_Label bằng script **chỉ đọc**, sau mỗi đợt chép / nhập kiểm lại sha256 với manifest đóng băng LVL (§13.2 D1). **Dự án mới: phiên đầu tiên kiểm hook chạy thật** (thử ghi `D:\<tệp ngoài dự án>` phải bị chặn; tạo tạm tệp mồ côi rồi `git commit --dry-run` và `git -C <dự án> commit --dry-run` phải bị chặn; xoá tệp).
 
 ## 9. KIỂM TRA BẰNG CODE (nhẹ)
-`python scripts/check_docs.py` (0 vi phạm = sạch) chạy trong `python -m pytest tests -q` → **test đỏ = vi phạm quy định**. `--index` sinh lại [INDEX.md](../records/INDEX.md). Kiểm:
+`python scripts/check_docs.py` (0 vi phạm = sạch) chạy trong `python -m pytest tests -q` → **QĐ 275: vi phạm hồ sơ = cảnh báo** (`test_repo_clean`, `test_repo_so_cai_du` in cảnh báo, không đỏ); test đỏ chỉ còn cho lỗi code thật và gold / QĐ 92 (`test_cam_dung`). `--index` sinh lại [INDEX.md](../records/INDEX.md). Kiểm:
 1. tên hồ sơ đúng mẫu §4 / §5; FID / EXP / RPT / DEC có header dòng 2 + `Truy vết:` dòng 3; SES / DAY / MOM có dòng `ID:`;
 2. **truy vết:** mã SRS trong hồ sơ có thật trong SRS; FID ghi ở cột truy vết SRS có tệp thật;
 3. `docs/iso/` chỉ chứa tệp ở §1; thư mục con `docs/records/` chỉ là loại ở §6;

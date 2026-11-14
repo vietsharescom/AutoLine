@@ -35,6 +35,20 @@ def man(tmp_path, records, name="m.json", kind="training_eligible", parent=None)
 
 
 def expect(code, fn, *a, exc=LeakGuardError, **k):
+    """Luật vẫn PHÁT HIỆN đúng mã R. QĐ 275: qua preflight, mã không thuộc chỗ dừng Andy (gold / QĐ 92) → báo WARN, không dừng."""
+    if fn is preflight or getattr(fn, "__name__", "") == "vlm":
+        import warnings
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            try:
+                rep = fn(*a, **k)
+            except LeakGuardError as e:
+                assert isinstance(e, exc) and e.code == code, e
+                assert G.andy_chan(e, a[0] if a else None), f"QĐ 275: {e.code} không thuộc chỗ dừng Andy mà vẫn dừng"
+                return e
+        assert rep["status"] == "WARN" and rep["code"] == code, rep
+        assert any("QĐ 275" in str(x.message) for x in w)
+        return rep
     with pytest.raises(exc) as e:
         fn(*a, **k)
     assert e.value.code == code, e.value

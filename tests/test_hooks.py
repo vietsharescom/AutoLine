@@ -20,7 +20,7 @@ guard = _load("hook_guard")
 def test_digest_has_working_on_and_full_card():
     text = digest.build()
     assert "WORKING_ON:" in text and "khong tim thay" not in text
-    for layer in ("1 TRUNG THỰC", "2 KẾ HOẠCH", "3 KIẾN TRÚC", "4 HỎI ANDY TRƯỚC", "5 GHI"):          # thẻ mới QĐ 89 (Andy #651)
+    for layer in ("0 KHÔNG CHẶN", "1 TRUNG THỰC", "2 HỎI ANDY TRƯỚC", "3 LUÔN GIỮ", "4 HƯỚNG", "5 GHI"):   # thẻ QĐ 275 (Andy #1362)
         assert layer in text
     assert "THIEU" not in text
 
