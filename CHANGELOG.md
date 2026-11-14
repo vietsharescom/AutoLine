@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-13 — phiên 45
+- QĐ 275 (không chặn: AIMS v2.21 §0 · SRS §4 · ARCH §3 · CLAUDE.md · leak_guard.preflight WARN · test hồ sơ cảnh báo) · QĐ 276 · QĐ 277 (duyệt kế hoạch chuẩn ALN-RPT-046 v1.4) · T29
+- Mới: ALN-RPT-046 (README v1.3 + KE_HOACH_CHUAN_v1.4 + Word + nguyên văn Grok / GPT) · ALN-CONS-067 (phiếu + REPORT v0.3 + 3 nguyên văn) · CONS-066 REPORT v0.9 · phiếu v0.6 · source QĐ 275–277 · sổ cái SC-20261113-24…26 · backlog ALN-299…303 · SES-45
+
 ## 2026-11-13 — phiên 44
 - QĐ 268–274 · nháp Stage 1 = Hạng 1 (stage1_nhap.yaml hang1_b3_qd268, stage1_lo IoU) · EXP-102 DONE · EXP-104 / 108 / 106 / 109 DONE KHÔNG ĐẠT · CA-048 · ALN-CONS-066 phiếu v0.5 + báo cáo v0.6 · bộ FINAL RPT-012 v1.3 / CONS-040 v1.5 · lưu đồ EN · Word EXP-108
 - Mới: experiments/ALN-EXP-102 · 104 · 106 · 108 · 109 · tests/test_stage1_hang1 · test_exp102_truy_vet · test_exp104 · test_exp106 · test_exp108 · test_exp109 · docs/records/consultations/ALN-CONS-066* · source QĐ 268–274 + gt_andy_ve_chua_chuan

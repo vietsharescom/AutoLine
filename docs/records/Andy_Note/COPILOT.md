@@ -1,644 +1,427 @@
-ALN-CONS-066: Tư vấn chiến lược đặc tính kỹ thuật chung cho Hydro và LineVue
-Kết luận điều hành
+ALN-CONS-067 — Tư vấn quy chuẩn kỹ thuật vẽ box và phát hiện lỗi cáp điện
+1. Kết luận quan trọng nhất
 
-Andy đang đặt ra một câu hỏi kiến trúc rất quan trọng: Có nên xây một tiêu chuẩn kỹ thuật chung cho tất cả cáp điện, hay phải xây tiêu chuẩn riêng cho từng loại cáp?
+Andy đang đặt đúng vấn đề: AutoLine không thể tự động vẽ box nhất quán nếu chưa có quy chuẩn kỹ thuật xác định vết nào được xem là lỗi, kích thước nào được xem là một vết, và khi nào phải tách hoặc gộp box.
 
-Tôi không chọn A, C, D hoặc E nguyên trạng.
+Tôi đề xuất xây dựng một hệ thống gồm ba thành phần:
 
-Tôi chọn B, nhưng nâng cấp thành kiến trúc 3 tầng:
+Defect Specification: định nghĩa lỗi về bản chất vật lý và hình thái.
+Annotation Specification: quy định chính xác cách con người và máy vẽ box.
+Machine Specification: quy định cách model phát hiện, phân loại, đánh giá mức độ và từ chối khi không đủ bằng chứng.
 
-Tầng vật lý chung (Universal Defect Ontology): định nghĩa bản chất của từng loại hư hại, dùng chung cho mọi cáp điện.
-Tầng đặc tính theo cáp (Cable-specific Specification): ngưỡng, hình thái, độ sáng, texture, kích thước và hiệu chỉnh theo từng loại cáp, camera, điều kiện kiểm tra.
-Tầng quyết định của máy (Machine Decision Engine): đo đặc tính trên ảnh, kết hợp detector, DINOv2, luật kỹ thuật và cơ chế từ chối khi không đủ bằng chứng.
-
-Đây là kiến trúc tôi tin có khả năng phục vụ cả Hydro, LineVue và khách hàng cáp điện mới.
-
-Không nên có 7 model riêng cho 7 lớp. Cũng không nên ép tất cả nguồn dữ liệu dùng một bộ ngưỡng pixel chung.
-
-Một tiêu chuẩn chung về bản chất vật lý, nhưng ngưỡng đo được phép khác nhau theo cáp.
-
-PHẦN I. Trả lời từng câu hỏi Q1–Q12
-Q1. Chọn A, B, C, D hay E?
-Kết luận: B+, kết hợp một phần D và E
-
-Kiến trúc:
-
-Plain Text
-UNIVERSAL DEFECT ONTOLOGY
-|
-Định nghĩa bản chất 7+ loại lỗi
-|
-COMMON FEATURES
-|
-+----------------+----------------+
-| |
-HYDRO PROFILE LINEVUE PROFILE
-| |
-Ngưỡng Hydro Ngưỡng LineVue
-Hình thái Hydro Hình thái LineVue
-Texture Hydro Texture LineVue
-| |
-+----------------+----------------+
-|
-FEATURE ENGINE
-|
-DECISION ENGINE
-|
-RF-DETR + VERIFIER
-|
-DINOv2-kNN / Rules
-|
-KEEP / REVIEW / REJECT
-Vì sao không chọn A?
-
-A là tách hoàn toàn:
-
-Plain Text
-Hydro model
-LineVue model
-Customer C model
-Customer D model
-
-Ưu điểm là dễ tối ưu riêng từng nguồn.
-
-Nhược điểm:
-
-Khách mới phải xây lại nhiều thành phần.
-Không tận dụng được kiến thức chung về hư hại vật liệu.
-Tăng chi phí duy trì.
-Các model dễ phát triển thành những hệ thống không thống nhất.
-
-Tôi chỉ dùng model riêng nếu hình thái cáp hoặc hệ thống camera khác biệt quá lớn, khiến model chung không tổng quát hóa được.
-
-Vì sao không chọn C?
-
-EXP-095 đã cho thấy:
-
-Plain Text
-0/8 lớp giữ được ngưỡng chung giữa Hydro và LineVue.
-
-Do đó không thể lấy ngưỡng pixel của Hydro áp trực tiếp cho LineVue.
-
-Vì sao không chọn D hoặc E làm kiến trúc cuối?
-
-D và E là chiến lược thứ tự triển khai, không phải kiến trúc dữ liệu lâu dài.
-
-D: LineVue trước, Hydro sau.
-E: Hydro trước, LineVue sau.
-
-Tôi không chọn một trong hai làm nguyên tắc tuyệt đối.
-
-Tôi chọn B+:
-
-Dùng Hydro làm nguồn kiến thức chuyên gia.
-Dùng LineVue làm nguồn phát triển và kiểm chứng theo khách hàng.
-Không cho Hydro áp đặt ngưỡng LineVue.
-Không cho LineVue làm thay đổi định nghĩa vật lý của Hydro nếu chưa có quyết định chuyên gia.
-
-Độ tin cậy: Cao về kiến trúc; vừa về khả năng chuyển giao giữa hai nguồn.
-
-Q2. Tiêu chí nào để quyết định đặc tính chung hay riêng?
-
-Đây là phần phải làm rất cẩn thận.
-
-Không được nhìn hai giá trị trung bình gần nhau rồi kết luận chúng dùng chung được.
-
-Tôi đề xuất bốn điều kiện.
-
-Điều kiện 1: Cùng chiều đặc tính
+Điểm quan trọng: ba loại specification này liên quan chặt chẽ nhưng không được nhập làm một.
 
 Ví dụ:
 
-Đặc tính	Hydro	LineVue
-Scratch dài hơn theo trục vết	Có	Có
-Scratch có cấu trúc định hướng	Có	Có
-Scratch làm biến dạng sợi	Thường không	Thường không
+Một vết scratch có thể được xác định là lỗi.
+Nhưng chưa đủ dài để báo cáo theo ngưỡng khách hàng.
+Box của vết scratch vẫn phải được vẽ theo quy chuẩn annotation.
+Model có thể phát hiện vết nhưng không đủ chắc để gọi lớp.
 
-Nếu cùng chiều, đó là ứng viên đặc tính chung.
+Đây là bốn quyết định khác nhau.
 
-Điều kiện 2: Khả năng phân biệt vẫn giữ được khi đổi cáp
+2. Q1 — Quy chuẩn vẽ box có số
+Kết luận: Chọn H-b + H-a, bổ sung H-c
 
-Đo:
+Tôi không chọn riêng một phương án.
 
-AUC.
-Balanced accuracy.
+Quy chuẩn tốt nhất phải có:
+
+Số đo kỹ thuật.
+Ảnh mẫu.
+Mục đích sử dụng của box.
+2.1. Phải phân biệt ba loại box
+Loại box	Mục đích	Cách vẽ
+Detection box	Xác định vị trí lỗi	Bao đủ vùng lỗi
+Measurement box	Đo đặc tính vật lý	Ôm vùng pixel thực sự có vết
+Review box	Giúp người kiểm tra nhanh	Có thể bao cả vùng nhiều vết
+
+Không được dùng một box duy nhất cho cả ba mục đích.
+
+Đây là một trong những nguyên nhân khiến các EXP trước có kết quả mâu thuẫn.
+
+Ví dụ:
+
+RF-DETR cần detection target ổn định.
+BANG_CHINH cần vùng đo không chứa quá nhiều nền.
+CVAT cần box giúp người duyệt xử lý nhanh.
+2.2. Quy chuẩn kích thước theo sợi
+
+Tôi đề xuất lưu:
+
+Wn=WdefectWstrandW_n=\frac{W_{defect}}{W_{strand}}Wn​=Wstrand​Wdefect​​ Ln=LdefectWstrandL_n=\frac{L_{defect}}{W_{strand}}Ln​=Wstrand​Ldefect​​
+
+Trong đó:
+
+WnW_nWn​: chiều rộng vết tính theo sợi.
+LnL_nLn​: chiều dài vết tính theo sợi.
+
+Đơn vị này tốt hơn pixel vì cáp A, B, C có kích thước sợi khác nhau.
+
+2.3. Ngưỡng tối thiểu
+
+Tôi không khuyến nghị lấy ngay một ngưỡng chung cho mọi lớp.
+
+Cần có hai loại ngưỡng:
+
+Ngưỡng nhìn thấy (visibility threshold): vết có đủ bằng chứng hình ảnh để người gán xác nhận không?
+
+Ngưỡng báo cáo (reporting threshold): vết đã được xác nhận nhưng có đủ mức độ để đưa vào báo cáo khách hàng không?
+
+Ví dụ:
+
+Trạng thái	Xử lý
+Không nhìn thấy rõ	Không vẽ
+Nhìn thấy nhưng chưa đủ chắc	Bất định
+Nhìn thấy rõ	Vẽ box
+Vết rõ nhưng dưới ngưỡng báo cáo	Giữ nhãn, gắn mức nhẹ
+
+Không nên đồng nhất:
+
+Plain Text
+Không phải lỗi
+
+với:
+
+Plain Text
+Lỗi nhẹ dưới ngưỡng báo cáo.
+
+Đây là khác biệt quan trọng đối với việc huấn luyện model.
+
+2.4. Khe giữa hai vết
+
+QĐ 164 quy định 0,5 sợi cho luật gộp máy.
+
+Tôi đề xuất chưa tự động biến con số này thành luật vẽ của người.
+
+Cần khảo sát hai nhóm:
+
+Hai đoạn thuộc cùng một vết.
+Hai vết độc lập.
+
+Đo khe theo trục vết, không theo trục ảnh.
+
+Đầu ra cần có hai phân bố:
+
+Plain Text
+Same defect gap distribution
+ 
+Different defect gap distribution
+
+Sau đó mới xác định ngưỡng tách/gộp.
+
+Đề xuất: giữ 0,5 sợi làm mức khởi đầu để kiểm chứng, chưa tuyên bố đó là chuẩn vật lý phổ quát.
+
+3. Q2 — Có nên dùng 0,5 sợi cho cả người và máy?
+Kết luận: Không nên mặc định hai quy trình phải giống nhau
+
+Người và máy có mục đích khác nhau.
+
+Người vẽ
+
+Cần:
+
+Box dễ hiểu.
+Ít box trùng.
+Không bỏ sót vùng lỗi.
+Nhất quán giữa các annotator.
+Máy gộp
+
+Cần:
+
+Không nối nhầm hai vết.
+Không làm mất defect nhỏ.
+Không tạo box quá lớn.
+Không làm tăng công người.
+
+Tôi đề xuất:
+
+Plain Text
+Human annotation rule
+
+và:
+
+Plain Text
+Machine merge rule
+
+được lưu thành hai phần riêng trong Specification.
+
+Chúng có thể dùng cùng một đơn vị sợi nhưng không bắt buộc dùng cùng thuật toán.
+
+Đặc biệt, EXP-109 đã cho thấy QĐ 164 có thể bỏ box hơn là thực sự nối các mảnh scratch. Vì vậy không nên tiếp tục coi 0,5 sợi là lời giải hoàn chỉnh.
+
+4. Q3 — RF-DETR có giới hạn gì ở vùng scratch dày đặc?
+Kết luận: Không nên vội đổi model. Phải đo mật độ và giới hạn truy vấn trước.
+
+RF-DETR thuộc nhóm DETR, dự đoán một số lượng object thông qua các query. Khi một tile chứa rất nhiều defect nhỏ và sát nhau, các yếu tố sau có thể làm giảm hiệu quả:
+
+Số query hữu hạn.
+Các vết có đặc trưng gần giống nhau.
+Nhiều vết nằm gần cùng một vùng.
+Độ phân giải không đủ để tách từng vết.
+NMS và các bước hậu xử lý có thể loại các box gần nhau.
+
+Tuy nhiên, không được kết luận rằng giới hạn query chính là nguyên nhân nếu chưa đo.
+
+Tôi đề xuất thử theo thứ tự
+Phương án	Mục tiêu	Ưu tiên
+A. Tile nhỏ hơn	Tăng độ phân giải cục bộ	P0
+B. Tăng overlap	Giảm mất vết tại biên tile	P0
+C. Tăng độ phân giải đầu vào	Giữ tín hiệu scratch mảnh	P1
+D. RF khoanh vùng + pixel tách vết	Xử lý vùng dày đặc	P1
+E. Tăng số query	Kiểm tra giới hạn proposal	P2
+Bộ dữ liệu thử nghiệm
+
+Tôi đề xuất:
+
+30–40 vùng dày đặc.
+Ít nhất 5 video.
+Có vùng thưa, vừa và dày.
+Có scratch đơn, scratch song song và scratch trộn abrasion/deposit.
+
+Đây là cỡ mẫu thăm dò, không phải cỡ mẫu nghiệm thu cuối.
+
+Chỉ số phải đo
+Region Recall.
+Instance Recall.
 Precision.
-Recall.
-Confusion matrix.
+Số defect bị nhập nhầm.
+Số defect bị chia vụn.
+Thao tác người/vùng.
 
-Thực hiện:
+Quan trọng nhất: phải báo riêng Region Recall và Instance Recall.
 
-Plain Text
-Train / calibrate Hydro
-↓
-Test LineVue
- 
-Train / calibrate LineVue
-↓
-Test Hydro
+Không được dùng một chỉ số để đại diện cho cả hai.
 
-Không trộn dữ liệu trước khi kiểm tra khả năng chuyển nguồn.
+5. Q4 — Dùng lại 4.798 ảnh Hydro thế nào?
+Kết luận: Dùng Hydro cho ba mục đích, nhưng không dùng box Hydro làm chuẩn hình học tuyệt đối cho LineVue.
+Thành phần Hydro	Nên sử dụng
+Hình ảnh	Học đặc trưng vật lý
+Class labels	Học ontology
+Expert boxes	Huấn luyện detector, với giới hạn đã biết
+Expert masks	Học segmentation cho các lớp phù hợp
+Severity	Học mức độ
+Video/cable metadata	Kiểm tra domain shift
+Có nên vẽ lại box Hydro không?
 
-Điều kiện 3: Độ ổn định theo từng loại cáp
+Không nên vẽ lại toàn bộ 4.798 ảnh ngay.
+
+Tôi đề xuất:
+
+Giữ box chuyên gia gốc.
+Chọn mẫu đại diện theo lớp và cáp.
+Andy hoặc chuyên gia vẽ lại một tập con theo protocol mới.
+So sánh box chuyên gia với box theo protocol mới.
+Định lượng mức khác biệt.
+
+Mục tiêu không phải thay thế toàn bộ nhãn Hydro, mà xác định phần nào của nhãn Hydro đáng tin cho từng nhiệm vụ.
 
 Ví dụ:
 
-Plain Text
-Cable A: 69 px / strand
-Cable B: 56 px / strand
-Cable C: 44 px / strand
+Lớp: có thể đáng tin.
+Vị trí: có thể đáng tin.
+Hình học box: cần kiểm tra.
+Mask: dùng khi có mask chuyên gia.
+6. Q5 — Phân biệt crushed, abrasion, gouge/nick
 
-Nếu một scratch dài 100 px:
+Đây là vấn đề ontology rất quan trọng.
 
-Trên A: 1,45 sợi.
-Trên B: 1,79 sợi.
-Trên C: 2,27 sợi.
+Tôi đề xuất trước mắt không ép ba loại vào một ngưỡng duy nhất.
 
-Đặc tính vật lý tương đối vẫn giống nhau, nhưng pixel tuyệt đối khác nhau.
+Loại	Bản chất vật lý	Đặc tính cần kiểm tra
+Scratch	Cào xước bề mặt	Vệt dài, hẹp, có hướng
+Abrasion	Mài mòn bề mặt	Mảng mòn, phá vân, thay đổi texture
+Gouge/Nick	Khía, khoét, mất vật liệu cục bộ	Hốc, rãnh, cạnh sắc
+Crushed	Ép, dập, biến dạng sợi	Lõm, bẹt, biến dạng hình học
+Điểm quan trọng
 
-Vì vậy phải chuẩn hóa theo bề rộng sợi.
-
-Điều kiện 4: Quy tắc quyết định
-
-Tôi đề xuất tiêu chí ban đầu:
-
-Điều kiện	Quyết định
-Cùng chiều, hiệu ứng ổn định, AUC chéo nguồn ≥ 0,75	Ứng viên chung
-Cùng chiều nhưng AUC chéo nguồn thấp	Đặc tính chung, ngưỡng riêng
-Ngược chiều giữa nguồn	Đặc tính riêng nguồn
-Không đủ mẫu	Chưa kết luận
-
-Các mức AUC trên là ngưỡng đề xuất, chưa phải kết quả đã đo.
-
-Độ tin cậy: Cao về phương pháp.
-
-Q3. Chuẩn hóa sáng, tối, màu giữa các loại cáp
-
-Tôi không chọn một phương pháp duy nhất.
-
-Tôi đề xuất kết hợp ba mức.
-
-Mức 1: Chuẩn hóa theo bề rộng sợi
-
-Đây là chuẩn cơ bản.
+Andy đã mô tả hợp lý:
 
 Plain Text
-Length / strand width
-Width / strand width
-Area / strand width²
-Gap / strand width
+Scratch
+↓
+Gouge / Nick
+↓
+Crushed
 
-Không dùng pixel tuyệt đối làm chuẩn chung.
+theo mức độ hư hại cơ học.
 
-Mức 2: Chuẩn hóa theo nền cục bộ
+Nhưng đây không phải lúc nào cũng là một thang severity tuyến tính.
 
-Với mỗi vùng nghi ngờ:
+Một gouge ngắn có thể nguy hiểm hơn một scratch dài.
+
+Vì vậy cần lưu hai trường riêng:
 
 Plain Text
-Crop defect
-+
-6 vùng nền xung quanh
+Defect type
+Severity
+
+Không dùng tên lớp thay cho mức độ nghiêm trọng.
+
+Đặc tính cần bổ sung
+Edge sharpness.
+Local concavity.
+Material loss evidence.
+Strand deformation.
+Surface texture disruption.
+Length/width ratio.
+
+Giới hạn quan trọng: ảnh RGB 2D không đo được độ sâu vật lý tuyệt đối. Chỉ có thể dùng shadow, shading, highlight và hình thái để suy luận độ lõm. Nếu cần độ sâu thật phải có stereo, photometric stereo, profilometry hoặc phương pháp đo 3D.
+
+7. Q6 — Có nên dùng VLM chạy trên máy?
+Kết luận: Có, nhưng chỉ làm bộ mô tả và gợi ý, không làm trọng tài cuối.
+
+Với RTX 2060 6 GB, tôi đề xuất thử một VLM nhỏ chạy local.
+
+Luồng:
+
+Plain Text
+RF box
+↓
+Crop + context
+↓
+VLM
+↓
+Mô tả hình thái
+↓
+Specification
+↓
+DINO / Rule Engine
+↓
+KEEP / REVIEW / UNKNOWN
+
+Ví dụ VLM trả:
+
+JSON
+{
+"appearance": "dark rounded spot",
+"shape": "compact",
+"orientation": "no dominant direction",
+"possible_causes": [
+"dirt",
+"deposit",
+"shadow"
+]
+}
+
+Sau đó hệ thống tra chuẩn.
+
+Không cho VLM tự quyết định class cuối nếu các dấu hiệu mâu thuẫn.
+
+Thử nghiệm
+
+Tôi đề xuất 100–150 crop:
+
+Scratch.
+Deposit.
+Abrasion.
+Black spots.
+Dirt/mold.
+Shadow.
+Texture.
+Unknown.
+
+So sánh:
+
+Pixel features.
+VLM description.
+Pixel + VLM.
 
 Đo:
 
-Median nền.
-MAD nền.
-Local contrast.
-L* tương đối.
-Texture tương đối.
+Accuracy mô tả thuộc tính.
+Class precision.
+Unknown rate.
+Thời gian xử lý.
+VRAM.
+Thao tác người giảm được bao nhiêu.
+Người chấm thứ hai
 
-Ví dụ:
+Tôi rất khuyến nghị có người từ Kinectrics tham gia.
 
-z=x−medianbackground1.4826×MADz=\frac{x-\text{median}_{background}}{1.4826\times MAD}z=1.4826×MADx−medianbackground​​
+Ít nhất 30–50 vùng khó, đặc biệt:
 
-Hệ số 1,4826 giúp MAD tương ứng với độ lệch chuẩn trong trường hợp phân phối chuẩn.
+Crushed vs gouge.
+Abrasion vs glare.
+Deposit vs dirt.
+Welded vs discoloration.
 
-Nhưng phải loại vùng nền bị bóng, phụ kiện hoặc defect khác.
+Không nhất thiết phải có người thứ hai chấm toàn bộ dữ liệu, nhưng cần có một tập đồng thuận độc lập.
 
-Mức 3: Hiệu chỉnh theo cáp
+8. Tôi đề xuất Specification cuối cùng có cấu trúc thế nào?
 
-Sau hai mức trên vẫn còn khác biệt, lưu:
+Tôi muốn Andy hình dung bảng đặc tính không chỉ là Excel chứa các ngưỡng.
 
-Plain Text
-Cable profile
-Camera profile
-Lighting profile
+Nó phải trở thành một Defect Specification Database.
 
-Không ép một ngưỡng chung.
+Mỗi lớp có cấu trúc:
 
-Kiến trúc:
-Plain Text
-Image
-↓
-Cable recognition
-↓
-Strand width estimation
-↓
-Local background normalization
-↓
-Cable-specific calibration
-↓
-Feature extraction
+Trường	Nội dung
+Class ID	Mã lớp chuẩn
+Physical mechanism	Cơ chế hư hại
+Positive definition	Điều kiện được xem là lỗi
+Negative definition	Điều kiện không phải lỗi
+Appearance	Hình thái hình ảnh
+Geometry	Dài, rộng, diện tích, thuôn
+Intensity	Sáng/tối tương đối
+Texture	Nhám, cạnh, coherence
+Strand relationship	Quan hệ với sợi
+Severity	Nhẹ/rõ/nặng
+Threshold	Ngưỡng theo cáp
+Confidence	Độ tin cậy của ngưỡng
+Reference images	Ảnh dương/âm
+Review policy	KEEP/REVIEW/REJECT
+Version	Phiên bản đặc tả
 
-Độ tin cậy: Cao.
+Điều đặc biệt quan trọng: mỗi ngưỡng phải có nguồn chứng cứ, số mẫu, video, cáp và phiên bản thước.
 
-Q4. Danh mục đặc tính kỹ thuật tối thiểu cho từng lớp
+9. Thứ tự ưu tiên tôi khuyến nghị
 
-Đây là phần tôi muốn AutoLine đầu tư nhiều nhất.
+Tôi không khuyến nghị khảo sát tất cả lớp cùng lúc.
 
-Tôi đề xuất xây Specification v1 với các trường thống nhất:
+Ưu tiên	Công việc	Mục đích
+P0	Quy chuẩn vẽ box v0.1	Tạo ground truth nhất quán
+P0	Scratch LineVue	Hoàn thiện lớp có nhiều dữ liệu và tác động lớn
+P0	Deposit / Dirt / Mold	Giải quyết nguồn precision thấp
+P1	Crushed / Abrasion / Gouge	Giải quyết ranh giới lớp
+P1	Dense-region protocol	Giảm công xử lý vùng dày đặc
+P2	Các lớp Hydro còn lại	Mở rộng ontology
+P2	VLM local	Gợi ý thuộc tính và tên gọi
+10. Ba quyết định tôi muốn Andy đặc biệt chú ý
 
-Hình thái.
-Kích thước tương đối.
-Độ sáng / tối.
-Texture.
-Hướng.
-Biến dạng hình học.
-Quan hệ giữa các sợi.
-Mức độ nghiêm trọng.
-Thuộc tính loại trừ.
+Thứ nhất: Không lấy Hydro làm chuẩn hình học tuyệt đối. Hydro là nguồn chuyên gia rất có giá trị về ontology, nhưng box vẫn được vẽ theo mắt.
 
-Dưới đây là bảng đề xuất.
+Thứ hai: Không biến tất cả đặc tính thành ngưỡng cứng. Có những lớp cần luật, có lớp cần model, có lớp cần con người quyết định.
 
-4.1 Bảng đặc tính 7 lớp Hydro và LineVue
-Lớp	Bản chất vật lý	Đặc tính chính cần đo	Đặc tính xác nhận	Tình trạng hiện tại
-Long scratch	Cào/xước bề mặt	Dài, rộng, độ thuôn, hướng lệch sợi	Coherence, cạnh, nhám, số mảnh	Hydro khá đầy đủ; LineVue thiếu mask
-Deposit	Vật chất bám trên bề mặt	Diện tích, texture, sáng/tối	Màu, cạnh, độ đồng nhất	Hydro có dữ liệu; LineVue cần khảo sát lại
-Crushed	Sợi bị ép/dập	Biến dạng tiết diện, lõm, bẹt	Lệch viền sợi, độ rộng, vùng mất đối xứng	Thiếu đặc tính nhóm 5
-Welded	Các sợi bị nóng chảy/dính	Vùng hợp nhất, hình thái kim loại	Độ liên tục, ranh giới nóng chảy	Cần thêm mẫu LineVue
-Spaced strand	Khoảng cách giữa hai sợi tăng bất thường	Khe hở, độ rộng khe, chiều dài khe	Lộ lớp dưới, lệch vị trí sợi	Hydro có; cần luật theo cáp
-Bent strand	Sợi cong/lệch khỏi đường bình thường	Góc lệch, độ cong, độ dịch chuyển	Tính liên tục của sợi	Cần định nghĩa phân biệt với spaced
-Broken strand	Sợi bị đứt	Đứt liên tục, đầu sợi, khoảng hở	Sợi thò ra, số đầu đứt	Cần mẫu đủ lớn
+Thứ ba: Không dùng một box cho mọi mục đích. Box đo đặc tính, box detector và box review có thể cần các quy ước khác nhau.
 
-Các đặc tính trên là đề xuất Specification, không phải tất cả đã có ngưỡng xác nhận.
+Kết luận chiến lược
 
-4.2 Ba loại lỗi LineVue cần bổ sung
-Abrasion
+Tôi chọn hướng B+, nhưng có một điều chỉnh quan trọng:
 
-Andy đã nêu một điểm rất quan trọng:
+Xây một chuẩn vật lý chung cho lỗi cáp điện, nhưng xây profile hình ảnh và ngưỡng riêng theo từng loại cáp, nguồn ảnh và điều kiện kiểm tra.
 
-Gouge/nick sâu hơn scratch nhưng nhẹ hơn crushed.
-
-Tôi đồng ý phải đưa nhóm này vào chuẩn khảo sát.
-
-Abrasion có thể gồm:
-
-Mòn bề mặt.
-Mảng sáng do mất lớp bề mặt.
-Vùng ma sát.
-Mòn không tạo đường xước sắc.
-
-Đặc tính cần đo:
+Sau đó:
 
 Plain Text
-Area / strand²
-Length / strand
-Width / strand
-L* p10 / p90
-Edge sharpness
-Texture variance
-Coherence
-
-Không được mặc định abrasion = long scratch.
-
-Black spot / Mold
-
-Cần phân biệt:
-
-Bụi bám.
-Mốc đen.
-Deposit thật.
-Chấm tối trong khe sợi.
-Vết tối do bóng.
-
-Đặc tính:
-
-Plain Text
-Area
-Length
-Circularity
-Coherence
-Local contrast
-Edge sharpness
-Position relative to strand
-
-EXP-047 đã cho thấy độ tối đơn thuần không đủ.
-
-Discoloration / Oxidation
-
-Tôi đồng ý với hướng hiện tại:
-
-Plain Text
-Discoloration
-=
-Surface condition
-
-không tự động là defect.
-
-Nên có trạng thái riêng để ghi nhận tình trạng bề mặt, không ép thành lớp lỗi.
-
-Q5. Đặt ngưỡng thế nào khi nhãn người cũng chưa hoàn hảo?
-
-Tôi phản đối việc lấy toàn bộ box người vẽ làm chuẩn pixel tuyệt đối.
-
-Phải tách hai việc:
-
-Con người xác nhận bản chất vật lý và vị trí. Máy đo đặc tính định lượng.
-
-Quy trình:
-
-Plain Text
-Ảnh
+Human + Expert
 ↓
-Người xác nhận vùng nghi ngờ
+Defect Specification
 ↓
-Người chọn:
-Defect / Non-defect / Uncertain
+Annotation Standard
 ↓
-Máy đo đặc tính pixel
+Ground Truth
 ↓
-Thống kê phân bố
+Feature Extraction
 ↓
-Đặt ngưỡng
+RF-DETR + Verifier
 ↓
-Kiểm tra trên video chưa dùng
-
-Với mỗi lớp, cần:
-
-Positive examples.
-Negative examples.
-Hard negatives.
-Uncertain examples.
-
-Không được bỏ uncertain.
-
-Đặc biệt, nên đo độ nhất quán của Andy qua hai lần gán mù cách nhau ít nhất 48 giờ. Nếu cùng một người thay đổi nhãn nhiều, chưa thể khóa ngưỡng.
-
-Độ tin cậy: Cao.
-
-Q6. Gộp lớp giữa Hydro và LineVue thế nào?
-
-Tôi đề xuất một ontology phân cấp.
-
-Plain Text
-Cable Surface Condition
-│
-├── Defect
-│ ├── Material Removal
-│ │ ├── Scratch
-│ │ ├── Abrasion
-│ │ └── Gouge / Nick
-│ │
-│ ├── Deformation
-│ │ ├── Crushed
-│ │ ├── Bent
-│ │ └── Broken
-│ │
-│ ├── Strand Separation
-│ │ └── Spaced Strand
-│ │
-│ ├── Fusion
-│ │ └── Welded Strand
-│ │
-│ └── Surface Deposit
-│ └── Deposit
-│
-└── Non-defect / Surface condition
-├── Dirt
-├── Mold-like spot
-├── Shadow
-├── Glare
-└── Discoloration
-
-Lưu ý: đây là ontology đề xuất, không phải quyết định thay đổi 7 lớp Hydro đã duyệt.
-
-Các lớp LineVue như abrasion, gouge/nick nên có subtype hoặc trạng thái ứng viên trước khi quyết định mở rộng class chính.
-
-Q7. Vùng scratch dày đặc, nhiều loại lỗi
-
-Tôi không khuyến nghị ép toàn bộ thành một box.
-
-Nên có hai cấp:
-
-Cấp 1: Damage region
-
-Khoanh vùng tổng thể.
-
-Cấp 2: Defect instances
-
-Các vết nhìn rõ bên trong vùng.
-
-Ví dụ:
-
-Plain Text
-Region 01
-├── Long scratch
-├── Abrasion
-└── Deposit
-
-Nếu không thể tách đáng tin cậy:
-
-Plain Text
-region_mixed
-
-và gắn cờ người duyệt.
-
-Đối với Stage 2, không dùng một nhãn lớp duy nhất cho vùng có nhiều loại lỗi.
-
-Q8. Thiết kế hệ thống tra cứu
-
-Tôi đề xuất:
-
-Plain Text
-RF-DETR
+Class / Severity / Mask
 ↓
-Candidate box
+Human Review
 ↓
-Feature extraction
+Verified Data
 ↓
-Identify cable type
-↓
-Universal specification
-↓
-Cable-specific specification
-↓
-DINOv2-kNN
-↓
-Decision engine
+Retrain
 
-Đầu ra chỉ có ba trạng thái:
-
-Trạng thái	Ý nghĩa
-KEEP	Có bằng chứng defect đủ mạnh
-REVIEW	Có dấu hiệu nhưng chưa đủ chắc
-REJECT	Có bằng chứng rõ là nền/không lỗi
-
-Không dùng một ngưỡng duy nhất cho tất cả lớp.
-
-Khi các đặc tính mâu thuẫn:
-
-Plain Text
-Rule conflict
-→ REVIEW
-
-Khi ảnh khác xa kho mẫu:
-
-Plain Text
-Out-of-distribution
-→ REVIEW
-
-Đây là nguyên tắc rất quan trọng cho khách mới.
-
-Q9. Khách mới cần bao nhiêu mẫu?
-
-Tôi không hứa rằng 1–3 ảnh đủ để tạo chuẩn mới.
-
-Cần phân biệt:
-
-Nhận dạng loại cáp.
-Hiệu chỉnh nền sáng/tối.
-Hiệu chỉnh ngưỡng defect.
-Học classifier.
-
-Đề xuất thử nghiệm:
-
-Mục tiêu	Mẫu ban đầu
-Nhận dạng cáp	3–5 ảnh sạch
-Ước lượng nền	5–10 ảnh
-Hiệu chỉnh đặc tính	5 positive + 5 negative mỗi lớp
-Kiểm chứng	Video độc lập
-
-Đây là mức thử nghiệm đề xuất, không phải ngưỡng bảo đảm.
-
-Q11. Tích hợp đặc tính vào RF-DETR và train lại
-
-Đây là câu hỏi quan trọng nhất của Andy.
-
-Tôi không khuyên nhúng toàn bộ BANG_CHINH vào RF-DETR ngay.
-
-Tôi đề xuất ba giai đoạn:
-
-Giai đoạn 1: Giữ RF nguyên, đặc tính chạy sau detector
-Plain Text
-RF-DETR
-↓
-Box
-↓
-Feature extraction
-↓
-Specification + DINO
-↓
-Decision
-
-Mục tiêu: chứng minh đặc tính có giá trị.
-
-Giai đoạn 2: Chuẩn hóa nhãn train
-
-Sau khi Specification FINAL:
-
-Sửa nhãn lớp.
-Sửa box theo protocol.
-Bổ sung hard negatives.
-Gắn thuộc tính và mức độ.
-Giữ gold riêng, không train.
-Giai đoạn 3: Multi-task learning
-
-Khi có đủ dữ liệu mới thử:
-
-Plain Text
-RF-DETR backbone
-├── Defect detection head
-├── Class head
-├── Severity head
-└── Attribute head
-
-Tôi ưu tiên (a) trước, (d) song song, (b) sau. Chưa khuyến nghị (c) đưa đặc tính thủ công thành kênh ảnh ngay.
-
-Không train và chấm trên cùng vết. Phải chia theo video/vết để tránh vòng lặp tự xác nhận.
-
-Q12. Chọn D hay E?
-
-Tôi chọn D trước, E song song ở mức nghiên cứu, nhưng chưa gộp vào model LineVue.
-
-Lý do:
-
-LineVue là khách hàng thực tế cần giải quyết.
-Hydro có ontology và dữ liệu chuyên gia tốt.
-Hydro đã chứng minh giá trị khởi tạo RF-DETR, nhưng không chuyển trực tiếp.
-EXP-095 chứng minh ngưỡng đặc tính không chuyển nguồn.
-
-Vì vậy:
-
-Plain Text
-LineVue
-→ xây chuẩn vận hành thực tế
- 
-Hydro
-→ giữ làm nguồn kiến thức chuyên gia
- 
-Sau khi LineVue ổn định
-→ thử thêm Hydro vào training
-
-Không bỏ Hydro, nhưng không để Hydro quyết định ngưỡng LineVue.
-
-Tiêu chí ổn định nên dựa trên nhiều video độc lập, độ ổn định P/R, tỷ lệ sửa nhãn và thời gian người.
-
-Q10. Kế hoạch ưu tiên 2–3 tuần
-
-Tôi đề xuất:
-
-Ưu tiên	Việc	Kết quả cần đạt
-P0	Hoàn thiện Specification chung và riêng LineVue	Có định nghĩa, trạng thái, nguồn và mức tin cậy
-P0	Hoàn thành khảo sát scratch / deposit LineVue	Có dữ liệu đo từng vết
-P0	ALN-282 review box RF	Có kho dương, âm, bất định
-P1	Verifier DINOv2-kNN	Đo khả năng lọc rác
-P1	Structure Tensor / Gabor	Đo khả năng tách scratch với texture
-P1	Dense-region experiment	Đo công người theo vùng
-P2	RF multi-task	Chỉ mở khi Specification và GT đủ ổn
-Ba điểm tôi phản biện mạnh
-
-1. Không nên tuyên bố có một ngưỡng chung cho mọi cáp.
-
-EXP-095 đã bác bỏ điều này.
-
-2. Không được lấy box làm vùng đo chính cho scratch.
-
-EXP-098 cho thấy đặc tính trên box có thể mất tín hiệu so với vùng mask.
-
-3. Không nên tích hợp ngay toàn bộ đặc tính vào RF-DETR.
-
-Trước tiên phải chứng minh đặc tính cải thiện kết quả sau detector. Nếu không, việc thêm feature vào model chỉ tăng độ phức tạp.
-
-Quyết định chiến lược cuối cùng
-
-Tôi đề xuất Andy duyệt kiến trúc:
-
-Plain Text
-UNIVERSAL DEFECT ONTOLOGY
-|
-COMMON PHYSICAL SPECIFICATION
-|
-CABLE-SPECIFIC SPECIFICATION
-|
-↓
-Image → Cable identification
-↓
-RF-DETR
-↓
-Box proposal
-↓
-Feature extraction
-↓
-Specification + DINOv2-kNN
-↓
-KEEP / REVIEW / REJECT
-↓
-Human review
-↓
-Verified training data
-↓
-RF-DETR improvement
-
-Đây là kiến trúc phù hợp nhất với mục tiêu lâu dài của Andy: khách mới chỉ cần cung cấp một số ít ảnh mẫu, AutoLine có thể nhận dạng loại cáp, đo đặc tính, tra Specification và đưa ra nhãn đề xuất mà không phải xây lại toàn bộ hệ thống.
-
-Điều quan trọng nhất: xây một chuẩn chung về bản chất vật lý, nhưng cho phép ngưỡng và đặc tính quan sát được khác nhau theo từng loại cáp.
+Đây là con đường hợp lý nhất để AutoLine tiến từ một hệ thống phát hiện box thành hệ thống kiểm tra và gán nhãn lỗi cáp có tiêu chuẩn kỹ thuật, có khả năng mở rộng sang khách hàng mới.

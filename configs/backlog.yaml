@@ -2195,21 +2195,59 @@ items:
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
   ghi_chu: 'CHUYỂN từ HÀNG ĐỢI PHIÊN 39 (Tin #1095–#1108).'
+- key: ALN-300
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 v1.4 V1 — cây lớp L0–L3 + bảng ánh xạ nguồn (CANONICAL_CLASSES v0.1 · SOURCE_CLASS_MAPPING v0.1, mapping_rule_version, lớp cha SURFACE_DAMAGE, subtype abrasion / gouge-nick, D8)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude (máy, không phải thử nghiệm) · Andy xem ~20 phút
+  dod: 'YAML + sheet + test máy nhãn không hợp lệ; Andy xem ca mơ hồ'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+- key: ALN-301
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 v1.4 V2 — REF-018 V3 sổ đặc tính 3 phần (Defect · Annotation · Machine Spec), vùng đo 1 / 4 loại, trạng thái 7 bậc, chuyển 61 dòng V2 không xoá số, tieu_chuan.py đọc V3 + test cảnh báo'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude · Andy xem 5 dòng mẫu
+  dod: 'REF-018 V3 + tieu_chuan.py + test; D10'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+- key: ALN-302
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 v1.4 V3 — kiểm kê dữ liệu + chia tập theo video: số video LineVue độc lập · frame trùng · hướng cáp + severity Hydro · số proposal / ô + tỉ lệ trùng RF · manifest + split'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude (máy)
+  dod: 'data manifest + bảng split + báo cáo chất lượng dữ liệu; không video giao nhau giữa tập tuyên bố độc lập'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
+- key: ALN-303
+  loai: Task
+  cha: ALN-053
+  ten: 'RPT-046 v1.4 V4 — README EXP-A Annotation Specification v0.1 → v0.2 + đồng thuận (CONFIRMED / UNCERTAIN / NON_DEFECT · tight_box / review_roi / instance · toạ độ · 30–50 thẻ mẫu · 30 ROI pilot 2 người · 100 ROI xác nhận) — DRAFT trình Andy duyệt (QĐ 109)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude viết README → Andy duyệt → Andy + người 2 vẽ mù
+  dod: 'README EXP-A APPROVED; chạy pilot; Annotation Spec v0.2'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
 - key: ALN-299
   loai: Task
   cha: ALN-053
   ten: 'ALN-RPT-046 kế hoạch triển khai sau CONS-066 (đặc tính kỹ thuật): H0 quyết D1–D11 → tuần 1 H1 cây lớp · H2 EXP-110 từ điển đặc tính scratch · H3 REF-018 V3 · H4 Andy chấm mù → tuần 2 H5 người xác nhận mẫu · H6 EXP-111 hồ sơ scratch LineVue → tuần 3 H7 log công · H8 EXP-112 tra cứu sau RF đo công người; sau: H9 deposit · H10 Hydro H0–H3 · H11 train RF có điều kiện · H12 E3'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 277 — RPT-046 v1.4 kế hoạch chuẩn APPROVED (Andy Tin #1388)'
   nguoi: 'Andy duyệt kế hoạch + phiếu §5A (ALN-298) → Claude viết H1 + README EXP-110 (QĐ 109)'
   dod: 'RPT-046 APPROVED; mỗi EXP có README APPROVED trước khi chạy'
-  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md'
 - key: ALN-298
   loai: Task
   cha: ALN-053
   ten: 'Andy quyết CONS-066 §6: D1 kiến trúc B + thứ tự D · D2 đo chung không ép ngưỡng chung · D3 LineVue ưu tiên, Hydro profile riêng + khởi tạo RF · D4 taxonomy lớp / thuộc tính / trạng thái · D5 scratch trước · D6 chỉ đưa đặc tính FINAL vào RF sau kiểm chứng · D7 thước = công người / ảnh · D8 chấm đen / bóng / loá / đổi màu · D9 thử nhất quán Andy 2 lần · REF-018 V3 (ngừng thêm ngưỡng V2)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'QĐ 277 — D1–D11 + E1–E9 theo cột Claude khuyên (Andy Tin #1388)'
   nguoi: 'Andy quyết → Claude ghi QĐ → README EXP-FEATURE-01 (khoá Feature Dictionary + taxonomy scratch)'
   dod: 'QĐ cho D1–D9 + REF-018 V3; README EXP-FEATURE-01 DRAFT'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md'

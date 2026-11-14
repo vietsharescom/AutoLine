@@ -1,5 +1,5 @@
 # ALN-CONS-066 — Tổng hợp tư vấn: đặc tính kỹ thuật lỗi cáp để tra cứu khi detect — tách riêng hay gộp chung Hydro / LineVue / loại cáp (Copilot + GPT + Grok)
-ID: ALN-CONS-066 | Version: v0.6 | Status: DRAFT — Copilot + GPT + Grok xong; chờ Andy quyết (§6) | Date: 2026-11-13
+ID: ALN-CONS-066 | Version: v0.9 | Status: DRAFT — Copilot + GPT + Grok xong; chờ Andy quyết (§6) | Date: 2026-11-13
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: [phiếu yêu cầu CONS-066 v0.5](ALN-CONS-066_20261113_CONSULTATION_REQUEST_QUY_CHUAN_GT_DAC_TINH_KY_THUAT.md) · CA-048 · tranh luận T24–T28 (ALN-RPT-038 §9b) · BANG_CHINH (ALN-REF-018 V2) · EXP-020 / 027 / 095 / 096 / 097 / 098 / 101 / 106
 Nguồn tư vấn: Copilot (Andy dán `Andy_Note/COPILOT.md`, Tin #1342) · GPT (`Andy_Note/GPT.md`, Tin #1343) · Grok (`Andy_Note/GROK.md`, Tin #1345) — nguyên văn lưu [`copilot_20261113.md`](ALN-CONS-066/copilot_20261113.md) · [`gpt_20261113.md`](ALN-CONS-066/gpt_20261113.md) · [`grok_20261113.md`](ALN-CONS-066/grok_20261113.md) (không sửa)
@@ -11,7 +11,7 @@ Dự án: AutoLine (project_id: autoline) | Người viết: Claude · Người 
 - **Bước đầu tiên (GPT, Copilot đồng ý):** **khoá Feature Dictionary + taxonomy** (định nghĩa, đơn vị, công thức, vùng đo, lớp phân cấp) — **trước** khi đo thêm hàng trăm mẫu hay train lại RF. Bắt đầu **scratch**, rồi deposit, crush / abrasion; **không** làm 9 lớp cùng lúc.
 - **Tích hợp vào RF-DETR:** cả hai: trước hết **giữ RF, tra cứu đặc tính sau detect** (đường cơ sở bắt buộc, đo bằng **công người / ảnh**) → **chuẩn hoá nhãn train** chỉ trên mẫu người đã duyệt theo quy tắc khoá → mẫu âm khó (song song) → đầu ra phụ (multi-task) khi đủ nhãn thuộc tính; **chưa** đưa đặc tính thành đầu vào RF. Chống **vòng lặp tự xác nhận**: nhãn train có người xác nhận độc lập, tách theo video, bảng đặc tính không được tự quyết nhãn tập kiểm.
 - **"Độ sâu"**: GPT phản biện mạnh — ảnh RGB 2D **không đo được độ sâu vật lý**; chỉ có tín hiệu gián tiếp (tối, bóng, cạnh) → đổi tên `depth_visual_proxy`, không ghi `depth_mm`.
-- **Grok** đồng thuận B + D, ngắn hơn; khác ở 3 điểm: (1) chấm đen · bóng · đổi màu = **lớp riêng nguồn LineVue**, còn mốc nhẹ / dưới ngưỡng = nhóm cảnh báo; (2) hiệu chỉnh khách mới bằng **dịch toàn bộ ngưỡng z theo độ lệch nền** (GPT phản đối một hệ số chung); (3) đưa **train lại RF một lần có kiểm soát** vào 2–3 tuần (GPT: không train RF trong 3 EXP đầu). Grok nhấn: đặc tính **không thay hoàn toàn GT** — chỉ thay phần ngưỡng + hình học + đặt tên; vị trí + quyết định cuối vẫn cần người.
+- **Grok** đồng thuận B + D, ngắn hơn; khác ở 3 điểm: (1) chấm đen · bóng · đổi màu = **lớp riêng nguồn LineVue**, còn mốc nhẹ / dưới ngưỡng = nhóm cảnh báo; (2) hiệu chỉnh khách mới bằng **dịch toàn bộ ngưỡng z theo độ lệch nền** (GPT phản đối một hệ số chung); (3) đưa **train lại RF một lần có kiểm soát** vào 2–3 tuần (GPT: không train RF trong 3 EXP đầu). **v0.8:** đọc lại từng dòng — 6 ý Grok từng bị Claude gạch / làm yếu do QĐ cũ (215), thước cũ (EXP-109 trên box vẽ tay), D5 hoặc chọn theo GPT → **đã đưa lại** (§2.3c, §4, RPT-046 v0.4 §2B). Grok nhấn: đặc tính **không thay hoàn toàn GT** — chỉ thay phần ngưỡng + hình học + đặt tên; vị trí + quyết định cuối vẫn cần người.
 - **Claude đánh giá:** ba tư vấn đồng thuận cao, khớp bằng chứng dự án và chủ trương Andy. **Cần Andy quyết 7 điểm D1–D7 (GPT) + 2 điểm riêng** (§6) — trong đó **chấm đen / bóng / đổi màu là lỗi hay tình trạng bề mặt** (cả hai AI nghiêng "không tự động là lỗi", khác cách Andy gọi "defect phụ").
 
 ## 1. Nguồn tư vấn
@@ -38,6 +38,89 @@ Dự án: AutoLine (project_id: autoline) | Người viết: Claude · Người 
 | Q11 | 3 giai đoạn: sau detector → chuẩn hoá nhãn → multi-task; ưu tiên a, d, b; chưa c | Đồng ý |
 | Q12 | D trước, E song song nghiên cứu; Hydro = kiến thức chuyên gia | Đồng ý; giữ Hydro làm khởi tạo RF (EXP-027) |
 | Phản biện | không ngưỡng chung · không đo scratch trên box (mask AUC 0,89 vs box 0,73 — số ở EXP-101 §1, Copilot gán EXP-098) · chưa tích hợp ngay vào RF | Đồng ý |
+
+### 2.1b Copilot — phân tích từng dòng (Andy Tin #1365 "đọc lại ngay copilot tư vấn từng dòng")
+Đọc lại nguyên văn [copilot_20261113.md](ALN-CONS-066/copilot_20261113.md) (644 dòng). Ký hiệu như §2.2b: ✅ đúng / khớp bằng chứng · ⚠️ đúng một phần · ❌ sai · 💬 ý kiến / mốc thiết kế · **🔻 bị mất / làm yếu trong bản tổng hợp v0.6** (xem §2.1c).
+| # | Dòng Copilot (dòng gốc · rút gọn đúng ý) | Kiểm | Bằng chứng / lý do |
+|---|---|---|---|
+| C1 | (8–12) **B nâng cấp 3 tầng:** ontology vật lý chung · đặc tính theo cáp · tầng quyết định (detector + DINOv2 + luật + **từ chối khi không đủ bằng chứng**) | ✅ | Trùng GPT P5; 3 / 3 |
+| C2 | (16) Không 7 model riêng cho 7 lớp; không ép một bộ ngưỡng pixel chung | ✅ | EXP-095 0 / 8 |
+| C3 | (18 · 644) "Một chuẩn chung về **bản chất vật lý**, ngưỡng đo khác theo cáp" | ✅ | = D2 |
+| C4 | (26–51) Sơ đồ: ontology → common features → profile Hydro / LineVue → feature engine → decision → RF + verifier → DINOv2-kNN / rules → KEEP / REVIEW / REJECT | ✅ | Khớp §4 |
+| C5 | (54–69) Không A: khách mới xây lại, không tận dụng kiến thức chung, chi phí duy trì, hệ không thống nhất | ✅ | QĐ 259 |
+| C6 | (71) **Ngoại lệ:** dùng model riêng nếu hình thái cáp / hệ camera khác biệt quá lớn | ✅ 🔻 | Hợp lý; v0.6 không ghi → thêm vào điều kiện fallback (§2.1c M1) |
+| C7 | (75–80) Không C: EXP-095 0 / 8 lớp giữ ngưỡng chung | ✅ | EXP-095 |
+| C8 | (84–89) D / E là **thứ tự triển khai**, không phải kiến trúc | ✅ | Trùng GPT P1 |
+| C9 | (93–94) Hydro = nguồn kiến thức chuyên gia · LineVue = nguồn phát triển + kiểm chứng theo khách | ✅ | D3 |
+| C10 | (95) Không cho Hydro áp đặt ngưỡng LineVue | ✅ | EXP-095 |
+| C11 | (96) **Không cho LineVue đổi định nghĩa vật lý Hydro khi chưa có quyết định chuyên gia** | ✅ 🔻 | QĐ 18 (giữ nhãn Hydro gốc); v0.6 không ghi rõ chiều ngược này → §2.1c M2 |
+| C12 | (98) Độ tin: cao về kiến trúc, vừa về chuyển giao | ✅ | Trung thực |
+| C13 | (104) Không nhìn hai trung bình gần nhau rồi kết luận dùng chung | ✅ | Đúng bài học EXP-095 |
+| C14 | (108–117) ĐK 1 cùng chiều (scratch dài theo trục, định hướng, không làm biến dạng sợi) | ✅ | BANG_CHINH nhám / cạnh cùng chiều |
+| C15 | (119–140) ĐK 2 chuyển nguồn **2 chiều**: calibrate Hydro → test LineVue và ngược lại; đo AUC · balanced accuracy · P · R · confusion matrix; **không trộn trước khi kiểm chuyển nguồn** | ✅ 🔻 | GPT chỉ nói "bỏ-1-nguồn"; Copilot cụ thể hơn (2 chiều + confusion matrix) — v0.6 gộp vào bộ GPT, mất chi tiết → §2.1c M3 |
+| C16 | (142–159) ĐK 3 chuẩn hoá theo bề rộng sợi: cáp A 69 / B 56 / C 44 px / sợi; 100 px = 1,45 / 1,79 / 2,27 sợi | ✅ | V0 `configs/stage1_nhap.yaml`: A 69,3 · B 56,0 · C 43,6 px (100 / 43,6 = 2,29 — Copilot làm tròn) |
+| C17 | (161–171) ĐK 4 bảng quyết định: AUC chéo ≥ 0,75 → chung · cùng chiều AUC thấp → đặc tính chung ngưỡng riêng · ngược chiều → riêng · thiếu mẫu → chưa kết luận; "AUC là đề xuất, chưa đo" | ✅ / 💬 | Copilot tự ghi mốc; = 4 trạng thái GPT |
+| C18 | (181–191) Chuẩn hoá mức 1 theo sợi: length / width / area (sợi²) / **gap** (sợi); không pixel tuyệt đối | ✅ | |
+| C19 | (193–214) Mức 2 nền cục bộ: crop + 6 vùng nền; median · MAD · local contrast · L* tương đối · texture tương đối; robust z = (x − median) / (1,4826 × MAD) | ✅ | Công thức đúng (1,4826 ≈ 1 / Φ⁻¹(0,75)); đang dùng ở BANG_CHINH |
+| C20 | (216) Loại vùng nền bị bóng, phụ kiện, defect khác | ✅ | Trùng GPT P22 / nền 3 vòng |
+| C21 | (218–227) Mức 3 hiệu chỉnh: **cable profile · camera profile · lighting profile** | ✅ 🔻 | v0.6 / RPT-046 chỉ còn "profile theo cáp" — **mất camera + ánh sáng** → §2.1c M4 |
+| C22 | (229–241) Luồng: ảnh → nhận dạng cáp → ước bề rộng sợi → chuẩn hoá nền → hiệu chỉnh cáp → trích đặc tính | ✅ | |
+| C23 | (247) "Phần muốn AutoLine đầu tư nhiều nhất" = Specification | ✅ | Khớp chủ trương Andy (Tin #1336) |
+| C24 | (249–259) Specification v1, 9 trường: hình thái · kích thước tương đối · sáng / tối · texture · hướng · biến dạng hình học · quan hệ giữa các sợi · **mức độ nghiêm trọng** · **thuộc tính loại trừ** | ✅ 🔻 | RPT-046 H2 chưa có **mức độ** + **thuộc tính loại trừ** (đặc tính "không phải lớp này") → §2.1c M5 |
+| C25 | (263–273) **Bảng đặc tính 7 lớp** (bản chất · đặc tính chính · xác nhận · hiện trạng): scratch (dài / rộng / thuôn / hướng lệch sợi; coherence / cạnh / nhám / số mảnh) · deposit (diện tích / texture / sáng tối; màu / cạnh / đồng nhất) · crushed (biến dạng tiết diện / lõm / bẹt; lệch viền sợi / độ rộng / mất đối xứng) · welded (vùng hợp nhất / hình thái kim loại; liên tục / ranh giới nóng chảy) · spaced (khe / rộng khe / dài khe; lộ lớp dưới / lệch vị trí sợi) · bent (góc lệch / độ cong / dịch chuyển; liên tục sợi) · broken (đứt / đầu sợi / khoảng hở; sợi thò / số đầu đứt) | ✅ 🔻 | **Đây là bảng đặc tính kỹ thuật cho cả 7 lớp — v0.6 chỉ ghi "bảng 7 lớp", RPT-046 chỉ có scratch** → §2.1c M6. Hiện trạng Copilot ghi khớp BANG_CHINH (chỉ scratch có n + AUC) |
+| C26 | (273) "Đặc tính là đề xuất, chưa có ngưỡng xác nhận" | ✅ | Trung thực |
+| C27 | (276–302) **Abrasion:** gouge / nick sâu hơn scratch, nhẹ hơn crushed (ý Andy); gồm mòn bề mặt · mảng sáng mất lớp · vùng ma sát · mòn không tạo đường xước sắc; đo area / sợi² · length · width / sợi · L* p10 / p90 · **edge sharpness** · texture variance · coherence; **không mặc định abrasion = scratch** | ✅ 🔻 | QĐ 215 abrasion = lớp LineVue; v0.6 không ghi danh sách đặc tính abrasion; RPT-046 dời abrasion sang vòng 3 → §2.1c M7 |
+| C28 | (304–325) **Black spot / mốc:** tách bụi · mốc đen · deposit thật · **chấm tối trong khe sợi** · vết tối do bóng; đo area · length · **circularity** · coherence · local contrast · edge sharpness · **vị trí so với sợi**; EXP-047: độ tối đơn thuần không đủ | ✅ / ⚠️ 🔻 | Khớp EXP-047 (S1 chấm tối rời · S2 vệt tối theo khe — v0.7 N5 FAIL; Claude chưa đọc lại chi tiết N5). v0.6 D8 có hướng tách nhưng **mất 5 nhóm + circularity + vị trí so sợi** → §2.1c M8 |
+| C29 | (327–338) Discoloration / oxidation = **tình trạng bề mặt**, không tự động là defect; trạng thái riêng, không ép thành lớp | ✅ | QĐ 18 (không tính); = D8 Claude đề xuất |
+| C30 | (342) **Phản đối lấy box người vẽ làm chuẩn pixel tuyệt đối** | ✅ | CA-048 · T26 |
+| C31 | (346) Người xác nhận bản chất + vị trí, máy đo định lượng | ✅ | T27 |
+| C32 | (350–364) Quy trình: ảnh → người xác nhận **vùng nghi ngờ** → Defect / Non-defect / Uncertain → máy đo → thống kê → đặt ngưỡng → kiểm trên **video chưa dùng** | ✅ 🔻 | v0.6 §5 dòng cuối **đọc sai** thành "người chọn vùng" và gạch đi — Copilot nói **xác nhận** vùng nghi ngờ (P0 của Copilot là ALN-282 review box RF = máy đề xuất) → sửa §5 (§2.1c M9) |
+| C33 | (366–373) Mỗi lớp cần positive · negative · hard negative · **uncertain — không được bỏ uncertain** | ✅ | = H5 RPT-046 |
+| C34 | (375) Andy gán mù 2 lần cách ≥ 48 giờ; người tự đổi nhãn nhiều → chưa khoá ngưỡng | ✅ | = D9 / H4 |
+| C35 | (381–411) **Ontology:** Defect → Material Removal (scratch · abrasion · **gouge / nick**) · Deformation (crushed · bent · broken) · Strand Separation (spaced) · Fusion (welded) · Surface Deposit (deposit); Non-defect → dirt · mold-like · shadow · glare · discoloration | ✅ 🔻 | Cây cụ thể nhất trong 3 AI. v0.6 lấy taxonomy GPT (L0–L3 trừu tượng), **mất cây nhóm L1 của Copilot + lớp gouge / nick** → §2.1c M10 |
+| C36 | (413–415) Ontology là đề xuất, không đổi 7 lớp Hydro; abrasion / gouge / nick là **subtype / ứng viên** trước khi mở lớp chính | ✅ | QĐ 18 / 84 / 215 |
+| C37 | (419–444) Vùng dày đặc 2 cấp: damage region + defect instances; không tách được → `region_mixed` + cờ người duyệt | ✅ | = GPT P41 |
+| C38 | (446) Stage 2 không dùng một nhãn lớp cho vùng nhiều loại lỗi | ✅ | |
+| C39 | (452–467) Luồng tra cứu: RF → box → đặc tính → nhận dạng cáp → spec chung → spec cáp → DINOv2-kNN → quyết định | ✅ | |
+| C40 | (469–474) **3 trạng thái KEEP / REVIEW / REJECT** | ✅ | Gọn hơn GPT (5 trạng thái); dùng làm đầu ra người thấy |
+| C41 | (476–490) Không 1 ngưỡng mọi lớp; mâu thuẫn luật → REVIEW; ngoài phân phối → REVIEW | ✅ | |
+| C42 | (494–511) Không hứa 1–3 ảnh đủ; tách 4 việc (nhận dạng cáp · nền · ngưỡng · classifier); 3–5 ảnh sạch · 5–10 nền · 5 + 5 / lớp · video độc lập; "mức đề xuất" | ✅ / 💬 | ALN-277 |
+| C43 | (517) Không nhúng toàn bộ BANG_CHINH vào RF ngay | ✅ | D6 |
+| C44 | (521–533) GĐ 1 giữ RF, đặc tính chạy sau detector — **mục tiêu chứng minh giá trị** | ✅ | = H8 |
+| C45 | (535–543) GĐ 2 sau Spec FINAL: sửa nhãn lớp · sửa box theo protocol · thêm hard negative · gắn **thuộc tính + mức độ** · gold riêng | ✅ | = H11; GPT thêm điều kiện "chỉ mẫu người duyệt" |
+| C46 | (544–553) GĐ 3 multi-task: detection · class · **severity** · attribute head | ✅ / 💬 | Khi đủ dữ liệu |
+| C47 | (555) Ưu tiên (a) → (d) song song → (b); chưa (c) | ✅ | 3 / 3 |
+| C48 | (557) Không train và chấm cùng vết; chia theo video / vết | ✅ | |
+| C49 | (561) **D trước, E song song ở mức nghiên cứu**, chưa gộp vào model LineVue | ✅ 🔻 | RPT-046 dời Hydro (H10) ra **sau** vòng scratch — mất "song song nghiên cứu" → §2.1c M11 |
+| C50 | (565–568) Lý do: LineVue là khách thật · Hydro ontology tốt · Hydro giúp khởi tạo RF, không chuyển thẳng · EXP-095 | ✅ | EXP-027 / 095 |
+| C51 | (584) Ổn định = nhiều video độc lập · P / R ổn · **tỉ lệ sửa nhãn** · **thời gian người** | ✅ | D7 |
+| C52 | (590–597) Kế hoạch: **P0** Specification chung + riêng LineVue · **P0 khảo sát scratch / deposit LineVue** · P0 ALN-282 review box RF · **P1 verifier DINOv2-kNN** · **P1 Structure Tensor / Gabor** · **P1 dense-region đo công người theo vùng** · P2 RF multi-task | ✅ 🔻 | RPT-046 giữ P0 #1 / #3; **deposit dời vòng 2, DINOv2 verifier bỏ, Gabor có điều kiện, dense-region dời sau H8** → §2.1c M12–M14 |
+| C53 | (602) Phản biện 1: không ngưỡng chung (EXP-095) | ✅ | |
+| C54 | (604–606) Phản biện 2: không lấy box làm vùng đo chính cho scratch — "EXP-098" | ⚠️ | Ý đúng; số mask 0,89 vs box 0,73 nằm ở EXP-101 §1 / BANG_CHINH (EXP-098 là luật thước box LineVue) — sai mã thí nghiệm |
+| C55 | (608–610) Phản biện 3: chưa tích hợp ngay vào RF — chứng minh sau detector trước | ✅ | |
+| C56 | (614–640) Kiến trúc cuối: … → KEEP / REVIEW / REJECT → người duyệt → **dữ liệu train đã xác nhận → cải thiện RF** (vòng lặp) | ✅ | |
+| C57 | (642) Mục tiêu: khách mới vài ảnh → nhận dạng cáp, đo, tra Spec, nhãn đề xuất mà không xây lại hệ | ✅ | QĐ 259 |
+**Tổng (57 dòng):** ✅ 51 · ✅/💬 3 (C17, C42, C46) · ✅/⚠️ 1 (C28) · ⚠️ 1 (C54 sai mã EXP) · ❌ 0. **🔻 14 dòng bị mất / làm yếu trong bản tổng hợp v0.6 hoặc kế hoạch RPT-046** (C6, C11, C15, C21, C24, C25, C27, C28, C32, C35, C49, C52 ×3).
+
+### 2.1c Ràng buộc quy định có làm mất ý tư vấn không? (Andy Tin #1365) — có, 14 ý
+Claude đối chiếu từng dòng 🔻 với lý do bị bỏ trong v0.6 / RPT-046. **Kết luận: có.** 8 / 14 ý bị mất do Claude áp ràng buộc / QĐ cũ như rào chặn (sau QĐ 275 không còn hiệu lực chặn); 6 / 14 do Claude chọn "theo GPT" khi gộp nên bỏ chi tiết Copilot.
+| # | Ý Copilot bị mất | Vì sao mất trong v0.6 / RPT-046 | Loại | Sau QĐ 275 — đưa lại vào đâu |
+|---|---|---|---|---|
+| M1 | C6 model riêng khi cáp / camera khác quá lớn | gộp theo GPT "fallback profile bảo thủ" | chọn GPT | điều kiện fallback H8: hồ sơ không khớp + ngoài phân phối kéo dài → cân nhắc model / hồ sơ riêng |
+| M2 | C11 LineVue không đổi định nghĩa Hydro khi chưa có chuyên gia | không ghi | chọn GPT | H1 bảng ánh xạ: chiều Hydro → chuẩn khoá; LineVue chỉ thêm subtype |
+| M3 | C15 kiểm chuyển nguồn **2 chiều** + balanced accuracy + confusion matrix; không trộn trước | gộp vào "bỏ-1-nguồn" của GPT | chọn GPT | H6 EXP-111: báo cả Hydro→LineVue và LineVue→Hydro, confusion matrix |
+| M4 | C21 **camera profile + lighting profile** | RPT-046 chỉ "profile theo cáp" | chọn GPT | H2 / H6: hồ sơ = cáp × camera × ánh sáng (video làm khoá tạm) |
+| M5 | C24 trường **mức độ nghiêm trọng** + **thuộc tính loại trừ** | D5 "scratch trước", H2 chỉ đặc tính phát hiện | ràng buộc D5 (Claude đặt) | H2 FEATURE_DICTIONARY thêm `muc_do` + `loai_tru` |
+| M6 | C25 **bảng đặc tính 7 lớp** | D5 + QĐ 259 / 261 (thứ tự, deposit LineVue cũ không dùng) → chỉ giữ scratch | **QĐ cũ như rào** | §1A RPT-046 + H1: ghi bảng 7 lớp Copilot làm khung Specification v1 (trạng thái `UNVALIDATED`) ngay, đo dần |
+| M7 | C27 **abrasion**: gouge / nick + 7 đặc tính; không = scratch | D5 dời vòng 3; QĐ 18 "chỉ 7 lớp Hydro" | **QĐ cũ như rào** | H1 subtype abrasion / gouge-nick (QĐ 215 đã có lớp abrasion LineVue); đo cùng vòng scratch vì dễ nhầm scratch |
+| M8 | C28 black spot 5 nhóm + **circularity + vị trí so sợi** | QĐ 18 "không vẽ / không tính" → chỉ ghi D8 hướng | **QĐ cũ như rào** | H1 L0 NON_DEFECT / cảnh báo + H2 thêm `circularity`, `vi_tri_so_soi`; H5 nút lý do 5 nhóm |
+| M9 | C32 người **xác nhận** vùng nghi ngờ | v0.6 §5 đọc sai thành "người chọn vùng" rồi gạch | **Claude đọc sai** | sửa §5 (đã sửa dưới) |
+| M10 | C35 cây ontology cụ thể (Material Removal · Deformation · Strand Separation · Fusion · Surface Deposit) + gouge / nick | QĐ 18 (7 lớp Hydro) · chọn taxonomy GPT | **QĐ cũ như rào** + chọn GPT | H1: dùng cây Copilot làm L1 trong khung L0–L3 GPT |
+| M11 | C49 **E song song nghiên cứu** (Hydro) | RPT-046 dời H10 ra sau vòng scratch | ràng buộc thứ tự (Claude đặt) | H10 chạy song song từ tuần 2 (máy, không cần người) |
+| M12 | C52 **khảo sát deposit LineVue P0** cùng scratch | QĐ 259 / 261 (bộ cũ bỏ, chờ Andy chọn bộ mới) + D5 | **QĐ cũ như rào** | Andy chọn bộ deposit mới → đo song song scratch |
+| M13 | C52 **verifier DINOv2-kNN P1** | EXP-106 "DINOv2 không thêm" — nhưng đo trên **box vẽ tay** (CA-048 thước chưa chuẩn) | **QĐ cũ / thước cũ như rào** | đưa lại vào H8 làm 1 nhánh, đo bằng công người trên lô mới |
+| M14 | C52 **Structure Tensor / Gabor P1** · **dense-region đo công người P1** | Gabor: EXP-101 DRAFT (QĐ 109 — Andy giữ); dense-region: QĐ 238 dừng luật pixel + dời sau H8 | Gabor: chờ Andy duyệt README (giữ) · dense: **QĐ cũ như rào** | Gabor: Andy duyệt EXP-101 là chạy · dense-region: H8 nhánh phụ đo công theo vùng |
+**GPT / Grok:** ~~đều bỏ vì số đo dự án, không vì QĐ cũ~~ — **sửa v0.8:** đọc lại Grok từng dòng (§2.3c) thấy **không đúng hết**: G16 bỏ vì QĐ 215, G18 bỏ vì EXP-109 đo trên box vẽ tay (thước CA-048 chưa chuẩn), G32 / G33 bị D5 / "không train RF" (Claude + GPT đặt) làm yếu. GPT mốc số P15 / P35 / P60 / P62 vẫn là mốc thiết kế, không mất.
 
 ### 2.2 GPT
 | Câu | GPT | Bằng chứng dự án | Claude đánh giá |
@@ -139,6 +222,30 @@ Ký hiệu: ✅ đúng / khớp bằng chứng · ⚠️ đúng một phần / c
 | P74 | Giới hạn: số EXP là trích phiếu, không chạy lại; ngưỡng / cỡ mẫu là mốc thiết kế | ✅ | Trung thực |
 **Tổng (74 dòng):** ✅ 61 · ✅/💬 3 (P20, P30, P52) · ⚠️ 4 (P32 nguồn lực 2 người · P34 E3 cũng vẽ cảm tính · P39 đổi màu tự mâu thuẫn · P42 luật tách / gộp chưa có số) · ❌ 0 · 💬 4 (P15, P35, P60, P62) · 🔎 2 (P50, P54). **GPT là tư vấn chặt nhất trong 3: không có dòng sai; chỗ yếu duy nhất là chưa cho số cho luật tách / liền box — đúng câu Andy cần.**
 
+### 2.2d GPT — đọc lại toàn văn + ràng buộc có làm mất ý không (Andy Tin #1370)
+Đọc lại nguyên văn [gpt_20261113.md](ALN-CONS-066/gpt_20261113.md) (743 dòng) đối chiếu §2.2b (P1–P74), §4 và kế hoạch [RPT-046 v0.4](../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md). **Kết luận: có — 5 ý GPT bị mất / làm yếu do Claude áp QĐ cũ hoặc ràng buộc tự đặt như rào chặn; thêm 6 ý bị bỏ sót khi tóm tắt (không do rule).** GPT là AI bị mất ít nhất vì v0.6 lấy GPT làm khung chính.
+
+**(a) Mất / làm yếu do ràng buộc**
+| # | Ý GPT (dòng gốc) | v0.6 / RPT-046 xử lý | Ràng buộc gây mất | Sau QĐ 275 — đưa lại vào đâu |
+|---|---|---|---|---|
+| L1 | (2 · 469–474) Mục đích bảng đặc tính gồm **hỗ trợ hình học box**; giai đoạn 1 sau detect: phân loại lại · phát hiện xung đột · **đề xuất box / mask** · cảnh báo OOD · **ưu tiên review** | RPT-046 H8 chỉ còn giữ / loại / gợi lớp — **bỏ phần sửa hình box / mask và xếp thứ tự review** | CA-048 + QĐ 270–274 "dừng chỉnh hậu xử lý box" bị Claude hiểu thành "không đụng hình box" — trong khi T27 / Andy: **pixel quyết hình học** | H8 nhánh (d) **sửa hình box / mask theo đặc tính** (pixel quyết hình học; SAM mask đã ĐẠT L1 ở 4 lớp mảng — QĐ 266) · (e) **xếp thứ tự review** theo độ chắc |
+| L2 | (246–248) **2 người đánh giá độc lập** mẫu khó + người thứ 3 + lưu mức đồng thuận | P32 ⚠️ → thay bằng Andy chấm mù 2 lần | QĐ 192 "không giao CVAT cho Andy" + memory "không chờ khách" dùng như rào → bỏ hẳn người thứ 2 | H4 giữ (Andy 2 lần) **và** thêm người thứ 2 (người gán nhãn Kinectrics / người Andy chọn) **khi có** — không chặn, ghi mức đồng thuận |
+| L3 | (186 · 217) **Gabor response** là đặc tính chuẩn trong bảng Q4 + ưu tiên cho scratch | RPT-046 §1A.3 `gabor_huong` "chỉ thêm nếu Andy duyệt EXP-101" | Claude tự buộc đặc tính vào một thí nghiệm khác (EXP-101 là tách vết bằng Gabor, không phải đo đặc tính) | đo `gabor_response` ngay trong H2 (EXP-110 — README đó Andy duyệt là đủ, QĐ 109) |
+| L4 | (415–447) **Khách / cáp mới ít ảnh**: K = 1 / 3 / 5 / 10–20, cần **nền lành**, chỉ hiệu chỉnh feature đã chứng minh cần, 5 trạng thái profile | §2.2b P51–P53 ✅ nhưng **RPT-046 không có hạng mục nào** | thứ tự D / D5 (LineVue scratch trước) do Claude đặt → đẩy khách mới ra ngoài kế hoạch, trái chủ trương Andy QĐ 259 | **H13 mới** (song song, máy): giả lập khách mới bằng **bỏ-1-cáp** (Hydro C1–C3 · LineVue A / B / C) → đo K = 1 / 3 / 5 / 10 cần bao nhiêu để profile đạt PROVISIONAL (= ALN-277) |
+| L5 | (463) **(d) hard negatives / sample weighting — "nên thử sớm"** | RPT-046 dồn vào H11 (sau, có điều kiện) cùng train RF | Claude gộp (d) vào "không train RF trong 3 EXP đầu" | gom hard negative ngay ở H5 (đã có) · thử **trọng số mẫu + hard negative** như 1 nhánh của H10 (H10 vốn đã train trên máy Andy) |
+
+**(b) Bỏ sót khi tóm tắt (không do rule)**
+| # | Ý GPT (dòng gốc) | Đưa vào |
+|---|---|---|
+| L6 | (37) Detector có thể dự đoán **nhóm rộng** (L1), không bắt buộc lớp chi tiết | nhánh H10 / H11: RF đầu ra nhóm L1 thay 1 lớp |
+| L7 | (140–145) Lưu 5 trường nền: `local_delta` · `local_abs_delta` · `local_robust_z` · `background_median` · `background_mad`; (129) **Retinex** làm đối chứng | H2 dictionary (trường lưu) · đối chứng chuẩn hoá cùng gray-world / vùng kim loại |
+| L8 | (213–214) `physical_depth` + `depth_status` (NOT_MEASURED / VISUAL_PROXY / 3D_MEASURED) | H2 / H3 cột V3 |
+| L9 | (180 · 193–194) **độ phân nhánh** (endpoint / junction) · **box–mask overlap** · **box width / strand** | §1A.3 RPT-046 |
+| L10 | (226) **Shadow**: quan hệ chiếu sáng · độ mềm biên · liên tục theo ánh sáng (không tự động là lỗi) | §1A.5 RPT-046 thêm dòng bóng |
+| L11 | (277) `mapping_rule_version` trong bảng ánh xạ lớp | H1 |
+**Sửa nhầm của Claude:** §2.3c G42 ghi "GPT chỉ nói chọn hard negative; trọng số mẫu là ý riêng Grok" — **sai**: GPT dòng 463 có "hard negatives / **sample weighting** — nên thử sớm". Ý này là **GPT + Grok**.
+**Không mất (đứng vì lý do kỹ thuật, giữ):** GPT tự đặt quy tắc an toàn sản phẩm "profile chưa kiểm chứng không phát cảnh báo kết luận" (413) và "không train RF trong 3 EXP đầu" (716) — đây là **thiết kế / khuyến nghị của tư vấn**, không phải rào chặn việc của dự án (QĐ 275): Andy có thể chọn khác.
+
 ### 2.2c Kiểm REF-018 V2 (BANG_CHINH) theo cảnh báo GPT §19 — số đọc thẳng từ file
 Cảnh báo GPT: *"tránh biến REF-018 thành một bảng chứa thật nhiều con số và ngưỡng nhưng không biết con số đó đã được đo đúng…"*. Claude đọc `ALN-REF-018_TIEU_CHUAN_KY_THUAT_V2.xlsx` sheet `BANG_CHINH` (qua `src/autoline/tieu_chuan.py`, Tin #1348):
 | Kiểm | Số | Nghĩa |
@@ -193,9 +300,9 @@ Ký hiệu: ✅ đúng / khớp bằng chứng · ⚠️ đúng một phần / c
 | G13 | Q5: người xác nhận có lỗi / loại / khoảng đâu; máy đo trên **vùng pixel lệch nền / mask thô, không trên box loãng** | ✅ | Khớp T27 và EXP-101 §1 (đo trên mask AUC 0,89 vs trên box 0,73) |
 | G14 | Q5: đặt ngưỡng ở **p10–p15 của phân bố lỗi đã xác nhận** | ⚠️ | Chỉ nhìn phía lỗi → giữ ~85–90 % lỗi đã xác nhận, nhưng **không kiểm phía nền** → không biết bao nhiêu nền vượt ngưỡng (báo nhầm). Phải đặt ngưỡng trên **cả hai phân bố** (lỗi + nền lành / âm khó) |
 | G15 | Q5: 30–50 vùng biên / loại · thẻ ảnh mẫu "là / không phải lỗi" | ✅ | Khớp GPT (30–50 dương) + Copilot; thẻ ảnh mẫu = ảnh neo EXP-047 / W8 |
-| G16 | Q6: 3 nhóm lớp — lõi chung · **riêng nguồn LineVue: chấm đen, bóng, discoloration** · cảnh báo (dưới ngưỡng, bề mặt thô, mốc nhẹ) | ⚠️ | Đưa **bóng** vào "lớp" là trái QĐ 215 (loá = cờ) và trái Copilot / GPT (bóng không tự động là lỗi); chấm đen phải đo tách deposit / bụi (GPT) → xem D8 |
+| G16 | Q6: 3 nhóm lớp — lõi chung · **riêng nguồn LineVue: chấm đen, bóng, discoloration** · cảnh báo (dưới ngưỡng, bề mặt thô, mốc nhẹ) | 💬 | ~~⚠️ trái QĐ 215~~ **v0.8 (K1):** QĐ 215 chỉ nói loá, không nói bóng / chấm đen; chưa có số bác → là **1 trong 3 cách D8** (Copilot cờ · GPT tách · Grok lớp riêng nguồn), Andy chọn |
 | G17 | Q6: "crushed / abrasion" cùng ô lớp lõi; định nghĩa lõi theo Hydro | ⚠️ | **Hydro không có lớp abrasion**; abrasion là lớp LineVue (QĐ 215) → không lấy định nghĩa Hydro cho abrasion được |
-| G18 | Q7: cùng loại + **khe < 0,5 sợi → 1 box / vùng** | ❌ | Đây chính là luật gộp QĐ 164; EXP-109 đo: luật này thực chất là **bỏ box trùng**, R vết dài ≥ 3 sợi **thấp nhất** (0,39) ở luật này → không dùng làm luật tách / liền |
+| G18 | Q7: cùng loại + **khe < 0,5 sợi → 1 box / vùng** | ⚠️ | ~~❌~~ **v0.8 (K2):** EXP-109 đo luật QĐ 164 trên **box Andy vẽ tay** (thước CA-048 chưa chuẩn) — chưa đủ bác; ý Grok là luật **vẽ vùng cho người** → đo lại bằng công người ở nhánh vùng dày đặc (RPT-046 H8+ b) |
 | G19 | Q7: khác loại hoặc rõ từng cái → tách, hoặc 1 vùng + danh sách lớp gợi ý; tên "vùng hỗn hợp" hoặc lớp ưu thế + cờ trộn | ✅ | Khớp Copilot `region_mixed` · GPT `DENSE_MIXED_REGION`; "lớp ưu thế" GPT khuyên **không** dùng làm nhãn duy nhất |
 | G20 | Q7: đặc tính hỗ trợ — mật độ điểm lệch, phương sai hướng, số thành phần liên thông | ✅ | Đo được; GPT liệt kê thêm skeleton / junction |
 | G21 | Q8: tầng chung → tầng cáp → tên + mức / báo người / "lạ"; mâu thuẫn → ưu tiên tầng 1, vẫn xung đột → báo người | ✅ | Khớp 2 AI kia; Grok **thiếu**: độ tin cậy nhận dạng cáp + fallback (GPT) |
@@ -210,11 +317,36 @@ Ký hiệu: ✅ đúng / khớp bằng chứng · ⚠️ đúng một phần / c
 | G30 | Q12: thêm Hydro — tập kiểm LineVue cố định · 20–40 % batch đầu · fine-tune tiếp, không train lại | 💬 | Tỉ lệ 20–40 % không căn cứ; GPT đề xuất 4 nhánh H0–H3 có kiểm soát — rõ hơn |
 | G31 | Q12: đặc tính Hydro song song, chỉ vào bảng khi kiểm không làm hỏng ngưỡng LineVue | ✅ | Trùng GPT |
 | G32 | Q10 nên làm: chốt danh mục + chuẩn hoá · khảo sát scratch + deposit + abrasion / chấm đen LineVue · bảng 2 tầng + nhận dạng cáp + tra cứu | ✅ | Khớp GPT tuần 1–3 |
-| G33 | Q10 nên làm: **chuẩn hoá một phần nhãn pilot theo luật mới → train / fine-tune RF một lần** trong 2–3 tuần | ❌ | **Tự mâu thuẫn với G27**: pilot có 76 vết cho mọi lớp, dưới mức "< 40–50 thường không đủ" của chính Grok; GPT: không train RF trong 3 EXP đầu; và chuẩn hoá nhãn chỉ hợp lệ khi đặc tính đã kiểm chứng (Grok G25) |
+| G33 | Q10 nên làm: **chuẩn hoá một phần nhãn pilot theo luật mới → train / fine-tune RF một lần** trong 2–3 tuần | ✅ / ⚠️ | **v0.8 (K4) tách 2 phần:** (1) **chuẩn hoá một phần nhãn pilot** theo Specification = ✅ làm được (RPT-046 H11(1)) · (2) train RF ngay = ⚠️ pilot 76 vết < mức 40–50 / lớp Grok tự nêu, 4 lần train lại chưa thắng `p23` → Andy quyết khi đủ vết (không cấm) |
 | G34 | Q10 không nên: gộp ngưỡng · 9 lớp Hydro trước · đặc tính vào loss ngay · **chỉnh luật box theo IoU box vẽ tay** | ✅ | Đúng bài học CA-048 |
 | G35 | "Đặc tính thay hoàn toàn GT là quá tham vọng — chỉ thay ngưỡng + hình học + đặt tên; vị trí + quyết định cuối vẫn cần người" | ✅ | Trùng GPT §15.3; khớp T27 (người quyết vị trí + lớp) |
 | G36 | Không nói: schema / version bảng · thang trạng thái · độ tin cậy nhận dạng cáp + fallback · 3 cấp ROI / instance / cluster · rủi ro tự xác nhận khi chuẩn hoá nhãn | — | Các điểm này lấy từ GPT |
-**Tổng (36 dòng, 35 chấm + G36 phần thiếu):** ✅ 20 · ⚠️ 7 · ❌ 4 (G9 hiểu sai EXP-095 · G18 luật khe 0,5 sợi đã đo hỏng · G23 dịch toàn bộ ngưỡng z · G33 train RF 1 lần tự mâu thuẫn) · 💬 4. **Grok đúng ở khung lớn (B + D, độ sâu, đo trên vùng pixel, thứ tự tích hợp), nhưng 4 chỗ sai đều rơi vào chi tiết vận hành — không lấy Grok làm nguồn cho luật tách / liền, hiệu chỉnh khách mới và lịch train RF.**
+~~**Tổng v0.4:** ✅ 20 · ⚠️ 7 · ❌ 4 · 💬 4~~ → **Tổng v0.8 (sau §2.3c, 42 ý = 36 + G37–G42):** ✅ 21 (+ G38) · ✅/⚠️ 1 (G33) · ⚠️ 7 (G16 ra, G18 vào) · ❌ 2 (G9 hiểu sai EXP-095 · G23 dịch toàn bộ ngưỡng z — vẫn đứng vì số) · 💬 8 (+ G16 · G37 · G39 · G42) · 🔻 đưa lại 6 ý. Câu đánh giá dưới là bản v0.4: **Grok đúng ở khung lớn (B + D, độ sâu, đo trên vùng pixel, thứ tự tích hợp), nhưng 4 chỗ sai đều rơi vào chi tiết vận hành — không lấy Grok làm nguồn cho luật tách / liền, hiệu chỉnh khách mới và lịch train RF.**
+
+### 2.3c Grok — đọc lại từng dòng + ràng buộc có làm mất ý không (Andy Tin #1366)
+Đọc lại nguyên văn [grok_20261113.md](ALN-CONS-066/grok_20261113.md) (73 dòng). §2.3b đã chấm G1–G36; đọc lại thấy **6 ý chưa ghi** (G37–G42) và **3 dòng chấm cũ dựa vào QĐ / thước cũ** cần sửa.
+**(a) Ý Grok chưa có trong §2.3b**
+| # | Dòng Grok (dòng gốc · rút gọn đúng ý) | Kiểm | Bằng chứng / lý do |
+|---|---|---|---|
+| G37 | (3) Tiền lệ: shared backbone / detector + **domain-specific heads** hoặc calibration | 💬 🔻 | Không nêu tài liệu; là một **cách kiến trúc cụ thể** cho B (đầu ra riêng theo nguồn trên cùng RF) — v0.6 không ghi; nên là 1 nhánh của H10 / H11 |
+| G38 | (5) Detector chung = RF hiện tại **hoặc tiếp tục fine-tune** | ✅ | Khớp `p23_hydro1` |
+| G39 | (11) Cân bằng màu **theo vùng kim loại** (ngoài gray-world) nếu dùng b* / C* | 💬 🔻 | Chưa thử; v0.6 chỉ ghi gray-world → đối chứng H2 |
+| G40 | (21) Đặc tính quan hệ: **khoảng cách tới mép cáp** (cùng khoảng cách tới lỗi gần nhất) | ✅ 🔻 | v0.6 / RPT-046 §1A.3 chỉ lấy "khoảng cách tới lỗi gần nhất" — **mất "tới mép cáp"**; mép cáp là nơi dễ báo nhầm (bóng / mép sáng) |
+| G41 | (38) Đầu ra khi đủ tầng 1: **tên lớp + mức** | ✅ 🔻 | Trùng Copilot C24 (mức độ) — v0.6 không đưa "mức" vào đầu ra |
+| G42 | (47) (d) hard negative **+ trọng số mẫu theo đặc tính** (bụi / mốc, dưới ngưỡng) | 💬 🔻 | ~~GPT chỉ nói chọn hard negative; trọng số mẫu là ý riêng Grok~~ **sửa v0.9:** GPT dòng 463 cũng có "sample weighting — nên thử sớm" → ý **GPT + Grok**, bị dồn ra sau (§2.2d L5) |
+
+**(b) Ràng buộc / thước cũ làm mất hoặc làm yếu ý Grok**
+| # | Ý Grok | v0.6 xử lý | Lý do thật | Loại | Sau QĐ 275 — đưa lại vào đâu |
+|---|---|---|---|---|---|
+| K1 | G16 **bóng · chấm đen · discoloration = lớp riêng nguồn LineVue** | ⚠️ "trái QĐ 215 (loá = cờ)" | QĐ 215 nói **loá** (sáng mà vân nguyên), không nói bóng / chấm đen; chưa có số đo bác ý Grok | **QĐ cũ như rào** | D8 để Andy chọn giữa 3 cách (Copilot cờ · GPT tách · Grok lớp riêng nguồn); không gạch Grok |
+| K2 | G18 cùng loại + khe < 0,5 sợi → 1 vùng | ❌ "EXP-109: luật này là bỏ box trùng" | EXP-109 đo R / thao tác trên **box Andy vẽ tay** — thước CA-048 / T26 chưa chuẩn; ý Grok là luật **vẽ vùng cho người**, không phải luật lọc box máy | **thước cũ như rào** | hạ ❌ → ⚠️ "chưa kiểm trên thước đúng"; đo lại ở nhánh dense-region H8 (cùng Copilot M14) bằng công người |
+| K3 | G32 khảo sát đủ **scratch + deposit + abrasion / chấm đen** LineVue (ưu tiên khách) | ✅ nhưng RPT-046 dời deposit / abrasion / chấm đen ra sau | D5 "scratch trước" (Claude + GPT đặt) + QĐ 259 / 261 | **QĐ / D5 như rào** | song song scratch (cùng Copilot M7 / M8 / M12) |
+| K4 | G33 chuẩn hoá **một phần nhãn pilot** theo luật mới → train RF **một lần có kiểm soát** | ❌ "tự mâu thuẫn G27; GPT không train RF 3 EXP đầu" | Phần **train** vẫn có lý do số (pilot 76 vết < 40–50 / lớp Grok tự nêu; 4 lần train lại chưa thắng `p23`). Phần **chuẩn hoá nhãn** (không train) bị gạch theo — không có lý do | **gạch quá tay** | tách: chuẩn hoá nhãn pilot theo Specification = làm được (đầu vào H5 / H11) · train RF = Andy quyết khi đủ vết (không cấm) |
+| K5 | G30 thêm Hydro **20–40 % batch đầu**, fine-tune tiếp | 💬 "không căn cứ, GPT H0–H3 rõ hơn" | chọn GPT | chọn GPT | dùng làm tham số nhánh H1 / H3 của H10 (thử 20 % / 40 %) |
+| K6 | G23 khách mới **dịch toàn bộ ngưỡng z** theo offset nền | ❌ | EXP-095 (pixel trong nguồn, không phải box vẽ tay) — **lý do số vẫn đứng** | số đo | giữ ❌; vẫn là nhánh thử ALN-277 |
+| K7 | G9 "z toàn ảnh thất bại EXP-095" | ❌ hiểu sai EXP-095 | sự thật thí nghiệm | số đo | giữ ❌ |
+| K8 | G26 Q4 / E3 làm tập kiểm | ⚠️ | T24 (Q4 chung video pilot) · T26 (E3 vẽ cảm tính) — sự thật dữ liệu | số đo | giữ ⚠️ |
+**Kết luận Grok:** 42 ý (36 cũ + 6 mới). **6 ý bị mất / làm yếu do ràng buộc hoặc thước cũ** (K1–K5 + G40 / G41 / G42 do chọn GPT) → đưa lại §4; 3 ý bỏ vẫn đứng vì số đo (K6–K8). Sửa chấm §2.3b: G16 ⚠️ → 💬 (Andy chọn, D8) · G18 ❌ → ⚠️ (chưa kiểm trên thước đúng) · G33 tách 2 phần (chuẩn hoá nhãn ✅ · train RF ngay ⚠️).
 
 ## 3. So sánh Copilot ↔ GPT ↔ Grok
 | Chủ đề | Copilot | GPT | Grok | Claude chốt |
@@ -225,11 +357,11 @@ Ký hiệu: ✅ đúng / khớp bằng chứng · ⚠️ đúng một phần / c
 | Chuẩn hoá | sợi + nền cục bộ + hồ sơ cáp | + nền 3 vòng, `background_unreliable`, giữ dấu z | nền cục bộ + sợi + gray-world nhẹ | **dùng bộ GPT** |
 | Độ sâu | không trả lời | `depth_visual_proxy`, không `depth_mm` | gần như không đo được, chỉ gián tiếp | **theo GPT** |
 | Lớp | ontology; shadow / discoloration = non-defect | taxonomy L0–L3; tách lớp / thuộc tính / trạng thái; discoloration "bất thường bề mặt" | lõi chung · **riêng nguồn (chấm đen, bóng, đổi màu)** · cảnh báo | **taxonomy GPT**; vị trí chấm đen / bóng / đổi màu → **Andy quyết** |
-| Vùng dày đặc | region → instances, `region_mixed` | Review ROI · instance · cluster, `DENSE_MIXED_REGION` | khe < 0,5 sợi → 1 vùng; trộn → multi-label + cờ | **theo GPT** |
+| Vùng dày đặc | region → instances, `region_mixed` | Review ROI · instance · cluster, `DENSE_MIXED_REGION` | khe < 0,5 sợi → 1 vùng; trộn → multi-label + cờ | **theo GPT** + **v0.8:** luật Grok là nhánh đo công người (K2) |
 | Bảng tra cứu | luồng + KEEP / REVIEW / REJECT | 8 bảng schema, rule 17 trường, Excel chỉ để duyệt, logic trong code | tầng chung → tầng cáp → tên / báo người / lạ | **theo GPT** (= W10 CONS-065) |
 | Tích hợp RF | 3 giai đoạn; a, d, b; chưa c | e bắt buộc trước; a có điều kiện; d sớm; b sau; c chưa | e → a → d → b → c; ≥ 80–120 vết / lớp | **đồng thuận** |
 | Nhất quán người vẽ | chấm mù 2 lần cách ≥ 48 giờ | 2 người độc lập + người thứ 3 cho mẫu khó | thẻ ảnh mẫu là / không phải lỗi; ngưỡng p10–p15 | **làm cả hai** (rẻ) |
-| Việc đầu tiên | Specification + khảo sát scratch / deposit + ALN-282 | **khoá Feature Dictionary + taxonomy trước khi đo thêm** | chốt danh mục + chuẩn hoá; có train RF 1 lần trong 2–3 tuần | **theo GPT** |
+| Việc đầu tiên | Specification + khảo sát scratch / deposit + ALN-282 | **khoá Feature Dictionary + taxonomy trước khi đo thêm** | chốt danh mục + chuẩn hoá; **khảo sát scratch + deposit + abrasion / chấm đen**; có train RF 1 lần trong 2–3 tuần | **theo GPT** + **v0.8:** khảo sát song song (K3) · chuẩn hoá nhãn pilot (K4); train RF Andy quyết |
 | Thước cuối | công người, P / R ổn định | **công người / ảnh là tiêu chí quyết định** | công người / ảnh + tỉ lệ báo người đúng | **công người / ảnh** |
 
 ## 4. Phương án tốt nhất — Claude đề xuất sau Copilot + GPT + Grok (chưa phải QĐ)
@@ -252,6 +384,12 @@ REF-018 V3: Excel = giao diện duyệt; logic = code có test; thang trạng th
 | 3 | **Tra cứu sau RF (đường cơ sở e):** RF → đo → tra profile → gợi ý lớp / cảnh báo → **đo công người / ảnh** so quy trình hiện tại | báo cáo công người · danh sách feature dùng tự động / chỉ hỗ trợ | Claude · người gán nhãn |
 → 3 README: EXP-FEATURE-01 / 02 / 03 (đánh số EXP thật khi viết). **Không train RF** trong 3 EXP này.
 
+**Lấy lại từ Copilot (v0.7, §2.1c — 14 ý bị mất do Claude áp QĐ cũ như rào chặn / chọn GPT):** bảng đặc tính **7 lớp** làm khung Specification v1 (M6) · cây ontology Copilot làm L1 + subtype **abrasion / gouge-nick** (M7, M10) · black spot 5 nhóm + `circularity` + `vi_tri_so_soi` (M8) · trường **mức độ** + **thuộc tính loại trừ** (M5) · hồ sơ **cáp × camera × ánh sáng** (M4) · kiểm chuyển nguồn **2 chiều** + confusion matrix (M3) · đầu ra người thấy **KEEP / REVIEW / REJECT** · song song: khảo sát **deposit** LineVue (M12) · Hydro nghiên cứu (M11) · nhánh **DINOv2-kNN** + **dense-region** đo bằng công người trên lô mới (M13, M14) · LineVue không đổi định nghĩa Hydro (M2) · model / hồ sơ riêng khi cáp / camera khác quá lớn (M1).
+
+**Lấy lại từ GPT (v0.9, §2.2d):** bảng đặc tính **hỗ trợ hình học box / mask** + **xếp thứ tự review** sau detect (L1 — pixel quyết hình học) · người thứ 2 độc lập khi có (L2) · `gabor_response` đo ngay trong dictionary (L3) · **hiệu chỉnh khách mới K = 1 / 3 / 5 / 10 bằng bỏ-1-cáp** (L4, QĐ 259) · hard negative + trọng số mẫu thử sớm (L5) · RF đầu ra nhóm L1 (L6) · 5 trường nền + Retinex đối chứng (L7) · `physical_depth` / `depth_status` (L8) · phân nhánh · box–mask overlap · box width / strand (L9) · dòng **bóng** (L10) · `mapping_rule_version` (L11).
+
+**Lấy lại từ Grok (v0.8, §2.3c):** chấm đen / bóng / đổi màu = **lớp riêng nguồn** là 1 trong 3 lựa chọn D8, không gạch (K1) · luật "vùng cùng loại khe < 0,5 sợi" đo lại bằng công người ở nhánh dense-region (K2) · deposit + abrasion + chấm đen khảo sát song song scratch (K3) · **chuẩn hoá một phần nhãn pilot** theo Specification (K4; train RF để Andy quyết khi đủ vết) · Hydro 20 / 40 % batch làm tham số H10 (K5) · đặc tính **khoảng cách tới mép cáp** (G40) · đầu ra **tên lớp + mức** (G41) · **trọng số mẫu theo đặc tính** khi train (G42) · đầu ra riêng theo nguồn trên cùng RF (G37) · cân bằng màu theo vùng kim loại làm đối chứng (G39).
+
 **Lấy thêm từ Grok:** chỉ số **tỉ lệ "báo người" đúng** (trong các vùng máy báo người, bao nhiêu thật cần người) đưa vào thước tuần 3 · đặc trưng **khoảng cách tới lỗi gần nhất (theo sợi)** vào FEATURE_DICTIONARY · đo trên **vùng pixel lệch nền / mask thô**, không trên box (G13) · ngưỡng đặt trên **cả** phân bố lỗi lẫn nền (sửa G14) · khởi tạo RF từ Hydro giữ nguyên (`p23_hydro1`, G28).
 
 ## 5. Không nhận / để sau — vì sao
@@ -261,11 +399,11 @@ REF-018 V3: Excel = giao diện duyệt; logic = code có test; thang trạng th
 | Đưa đặc tính làm đầu vào RF (c) | Hai AI cùng khuyên chưa làm (rủi ro tự xác nhận, phụ thuộc pipeline đo) |
 | Làm đủ 9 lớp cùng lúc | Dàn trải; bắt đầu scratch |
 | `depth_mm` từ ảnh RGB | Không có cơ sở đo; dùng `depth_visual_proxy` |
-| Grok G18: cùng loại + khe < 0,5 sợi → 1 box | Chính là luật QĐ 164; EXP-109 đo: thực chất bỏ box trùng, R vết dài thấp nhất |
+| ~~Grok G18: cùng loại + khe < 0,5 sợi → 1 box~~ | **v0.8 rút khỏi danh sách không nhận (K2):** EXP-109 đo trên box vẽ tay, chưa đủ bác → đo lại bằng công người |
 | Grok G23: khách mới dịch toàn bộ ngưỡng z theo độ lệch nền | EXP-095: ngưỡng z (đã trừ nền cục bộ) vẫn 0 / 8 chuyển nguồn; GPT phản đối một hệ số chung — chỉ là nhánh thử ALN-277 |
-| Grok G33: chuẩn hoá nhãn pilot rồi train RF 1 lần trong 2–3 tuần | Pilot 76 vết cho mọi lớp < mức tối thiểu chính Grok nêu (40–50 / lớp); GPT: không train RF trong 3 EXP đầu |
+| Grok G33 — **chỉ phần train RF ngay** | Pilot 76 vết < 40–50 / lớp (Grok tự nêu); 4 lần train lại chưa thắng `p23` → để Andy quyết khi đủ vết. **v0.8 (K4):** phần **chuẩn hoá nhãn pilot** nhận |
 | Grok G26: Q4 / E3 làm tập kiểm | Q4 chung video pilot (T24); E3 vẽ cảm tính (T26) — chỉ lô Stage 1 mới, người xác nhận |
-| Copilot "người chọn vùng nghi ngờ" | Để máy đề xuất vùng (RF phủ 95–97 % vết vẽ), người chỉ xác nhận — giảm công |
+| ~~Copilot "người chọn vùng nghi ngờ"~~ | ~~Để máy đề xuất vùng…~~ **Rút lại (v0.7, §2.1c M9):** Claude đọc sai — Copilot viết "người **xác nhận** vùng nghi ngờ" (dòng 353), và P0 của Copilot là ALN-282 review box RF = máy đề xuất. Ý này **nhận**. |
 
 ## 6. Việc tiếp theo — cần Andy quyết
 **7 quyết định GPT đề nghị (Copilot đồng ý về nội dung):**
@@ -279,13 +417,17 @@ REF-018 V3: Excel = giao diện duyệt; logic = code có test; thang trạng th
 | D6 | Chỉ tích hợp đặc tính **FINAL** vào RF-DETR sau khi có kiểm chứng độc lập |
 | D7 | Thước nghiệm thu cuối = **công người / ảnh**, kèm giới hạn chất lượng + tỉ lệ bỏ sót |
 **Thêm 2 điểm riêng:**
-- **D8 — chấm đen / mốc · bóng · loá · đổi màu** — 3 AI chia 3 cách: Copilot = NON_DEFECT / tình trạng bề mặt · GPT = bóng không tự động là lỗi, đổi màu "bất thường bề mặt" chưa chắc hư hỏng, chấm đen phải tách (deposit / bóng / lỗi màu) · Grok = **lớp riêng nguồn LineVue**, mốc nhẹ / dưới ngưỡng = cảnh báo. **Claude đề xuất tách từng loại:** **bóng · loá** = NON_DEFECT, gắn cờ (như QĐ 215 cho loá) · **chấm đen** = đo để tách: đạt đặc tính deposit → **deposit** (lỗi); bụi / mốc nhẹ / dưới ngưỡng → **cảnh báo, không tính lỗi** · **đổi màu** = thuộc tính / cờ "bất thường bề mặt", **không tính lỗi** cho tới khi có đặc tính đo phân biệt được với ánh sáng.
+- **D8 — chấm đen / mốc · bóng · loá · đổi màu** — 3 AI chia 3 cách: Copilot = NON_DEFECT / tình trạng bề mặt · GPT = bóng không tự động là lỗi, đổi màu "bất thường bề mặt" chưa chắc hư hỏng, chấm đen phải tách (deposit / bóng / lỗi màu) · Grok = **lớp riêng nguồn LineVue**, mốc nhẹ / dưới ngưỡng = cảnh báo (**v0.8:** không gạch vì QĐ 215 — QĐ 215 chỉ nói loá). **Claude đề xuất tách từng loại:** **bóng · loá** = NON_DEFECT, gắn cờ (như QĐ 215 cho loá) · **chấm đen** = đo để tách: đạt đặc tính deposit → **deposit** (lỗi); bụi / mốc nhẹ / dưới ngưỡng → **cảnh báo, không tính lỗi** · **đổi màu** = thuộc tính / cờ "bất thường bề mặt", **không tính lỗi** cho tới khi có đặc tính đo phân biệt được với ánh sáng.
 - **D9 — thử nhất quán Andy** (chấm mù ~30 vùng 2 lần cách ≥ 48 giờ)?
 Và: **gửi tiếp Grok** hay quyết theo Copilot + GPT?
+**Bổ sung v0.7 (QĐ 275, không chặn):** phiếu quyết D1–D11 nằm ở [ALN-RPT-046 §5A](../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/README.md); 14 ý Copilot ở §2.1c đưa lại vào kế hoạch (RPT-046 cập nhật theo bảng §2.1c cột cuối khi Andy duyệt). D5 "scratch trước" **không còn chặn** deposit / abrasion / black spot — làm song song khi có dữ liệu.
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.9 | 2026-11-13 | §2.2d đọc lại GPT toàn văn (743 dòng): **5 ý mất do ràng buộc** (L1 hỗ trợ hình học box / mask + xếp thứ tự review — bị "dừng hậu xử lý box" che · L2 người thứ 2 — QĐ 192 · L3 Gabor buộc vào EXP-101 · L4 khách mới K-shot — thứ tự D / D5, trái QĐ 259 · L5 hard negative / sample weighting sớm) + 6 ý sót khi tóm tắt (L6–L11) → §4 · sửa nhầm G42 (Andy Tin #1370) |
+| v0.8 | 2026-11-13 | (bổ sung Tin #1368: cập nhật nốt các chỗ cũ còn gạch Grok — §0 · §2.3b G16 / G18 / G33 + dòng tổng · §3 vùng dày đặc / việc đầu tiên · §5 G18 / G33 · §6 D8) · §2.3c đọc lại Grok từng dòng: +6 ý chưa ghi (G37–G42) · **ràng buộc / thước cũ làm mất 6 ý Grok** (K1 QĐ 215 · K2 EXP-109 trên box vẽ tay · K3 D5 · K4 gạch quá tay · K5 + G40–G42 chọn GPT), 3 ý bỏ vẫn đứng vì số (K6–K8) → đưa lại §4 · sửa câu "GPT / Grok bỏ đều vì số đo" ở §2.1c (Andy Tin #1366) |
+| v0.7 | 2026-11-13 | §2.1b phân tích từng dòng Copilot (57 dòng: ✅ 51 · ✅/💬 3 · ✅/⚠️ 1 · ⚠️ 1 · ❌ 0) · **§2.1c kiểm ràng buộc làm mất ý tư vấn: 14 ý Copilot bị mất** (8 do Claude áp QĐ cũ / D5 như rào chặn, 6 do chọn GPT) → đưa lại §4 · §5 rút lại dòng đọc sai "người chọn vùng" · §6 bổ sung QĐ 275 (Andy Tin #1365) |
 | v0.6 | 2026-11-13 | §2.2b phân tích từng dòng GPT (74 dòng: ✅ 61 · ✅/💬 3 · ⚠️ 4 · ❌ 0 · 💬 4 · 🔎 2) · §2.2c kiểm REF-018 V2 theo cảnh báo GPT §19 (61 dòng: n 12 · AUC 10 · vùng đo 10 · APPROVED 0) (Andy Tin #1348) |
 | v0.5 | 2026-11-13 | Ghi Grok vào §3 (3 / 3) · §4 (phần lấy từ Grok) · §5 (4 ý Grok không nhận) (Andy Tin #1347) |
 | v0.4 | 2026-11-13 | §2.3b phân tích từng dòng Grok (35 dòng chấm: ✅ 20 · ⚠️ 7 · ❌ 4 · 💬 4), sửa so sánh mốc Q2 (Andy Tin #1346) |

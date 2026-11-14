@@ -1,743 +1,1498 @@
-Tư vấn phản biện phiếu yêu cầu AutoLine — đặc tính kỹ thuật đa nguồn, đa loại cáp
-Tôi đã đọc toàn bộ phiếu tư vấn, gồm hiện trạng Hydro/LineVue, kết quả EXP-095 đến EXP-106, năm phương án A–E và các câu hỏi Q1–Q12. Tôi sẽ giữ đúng khung yêu cầu lần này: xây dựng đặc tính kỹ thuật để mô tả, phân loại, cảnh báo và hỗ trợ hình học box, không quay lại lấy box vẽ tay làm chân lý tuyệt đối hay chỉ bàn cách giữ/bỏ box.
-Kết luận điều hành
-Khuyến nghị: B có điều chỉnh, triển khai theo D cho khách hàng trước
-Tôi chọn B làm kiến trúc đích, nhưng chọn D làm thứ tự triển khai:
-- Kiến trúc đích B: một detector chung để đề xuất vùng nghi lỗi; một bộ đặc tính chung về định nghĩa, đại lượng, đơn vị và hình học; các ngưỡng/hiệu chỉnh riêng theo loại cáp và nguồn; tầng quyết định có thể trả về tên lớp, cảnh báo hoặc yêu cầu người xác nhận.
-- Thứ tự D: ưu tiên LineVue trước vì đây là khách hàng và điều kiện vận hành thực tế. Hydro được dùng làm nguồn tham chiếu, kiểm tra khả năng bổ sung và mở rộng sau, không được mặc định là chuẩn ngưỡng cho LineVue.
-- Không chọn A: tách model và bảng hoàn toàn từ đầu làm tăng chi phí duy trì, khó tận dụng dữ liệu và khó tiếp nhận cáp mới.
-- Không chọn C: bằng chứng hiện tại đã chống lại việc gộp mọi ngưỡng.
-- Không chọn E làm lộ trình chính: Hydro có ích cho khởi tạo detector, như EXP-027 cho thấy, nhưng đặc tính kỹ thuật Hydro không chuyển thẳng sang LineVue. E có thể là nhánh thử nghiệm cho detector, không nên là thứ tự xây chuẩn nghiệp vụ.
-Điểm cần chỉnh trong B: không nên chỉ có hai tầng “chung/riêng theo cáp”. Cần ít nhất ba tầng:
-1. Tầng ngữ nghĩa chung: định nghĩa lớp, thuộc tính, cách đo, đơn vị, quan hệ hình học.
-2. Tầng miền/cáp: chuẩn hóa theo nền, hướng sợi, màu, texture và phân phối riêng từng loại cáp.
-3. Tầng quyết định: quy tắc phân loại, cảnh báo, độ tin cậy và xử lý ngoài phân phối.
-Lý do: một đại lượng có thể dùng chung về định nghĩa và cách đo, nhưng không có nghĩa là dùng chung được ngưỡng. Đây chính là điều EXP-095 đã cho thấy: 0/8 lớp có ngưỡng z dùng chung giữa hai nguồn. Pasted markdown(4).md
-
-
-Phân biệt ba loại “chuẩn” rất quan trọng:
-- Chuẩn đo lường: mọi nguồn đo cùng một đại lượng theo cùng một định nghĩa.
-- Chuẩn tham chiếu: khoảng giá trị thường gặp của lớp trên một miền/cáp cụ thể.
-- Ngưỡng quyết định: ngưỡng để máy đưa ra kết luận hoặc cảnh báo.
-Không được lấy một con số trong bảng đặc tính rồi gọi nó là “tiêu chuẩn kỹ thuật” nếu nó mới chỉ là phân phối thống kê của dữ liệu hiện có.
-
-Q1. Chọn A, B, C, D hay E?
-Trả lời ngắn
-Chọn B làm kiến trúc, D làm lộ trình. Detector chung chỉ chịu trách nhiệm tìm vùng nghi lỗi; đặc tính riêng theo cáp mới quyết định phân loại và cảnh báo. Không buộc detector phải chốt lớp khi chưa đủ bằng chứng.
-Vì sao?
-Các kết quả hiện có cho thấy ba điều:
-- Hydro và LineVue có khác biệt miền dữ liệu đáng kể.
-- Đặc tính có thể phân biệt lớp tốt trong cùng nguồn, nhưng không đảm bảo chuyển nguồn.
-- Hydro pretraining có thể giúp RF-DETR khi fine-tune LineVue, nhưng điều đó không chứng minh ngưỡng kỹ thuật Hydro có thể dùng ở LineVue.
-EXP-095 có AUC nội nguồn tốt nhưng 0/8 ngưỡng z chuyển được giữa nguồn; EXP-096 nhận dạng được 9/9 cáp trong phạm vi thử nghiệm và ngưỡng riêng theo cáp đạt P=0,78; EXP-097 lại cho thấy bỏ-một-cáp giảm P còn 0,25. Đây là bằng chứng ủng hộ định nghĩa đo chung, hiệu chuẩn riêng, không phải gộp ngưỡng. Pasted markdown(4).md
-
-Kiến trúc đề nghị
-A. Detector chung
-
-RF-DETR đề xuất vùng nghi lỗi, objectness/box và có thể dự đoán nhóm rộng. Không bắt buộc phân loại chi tiết.
-
-
-B. Đo đặc tính chuẩn hóa
-
-Hình dạng, kích thước theo sợi, tương phản cục bộ, texture, hướng, cấu trúc, khoảng cách, quan hệ vùng.
-
-
-C. Hiệu chuẩn theo miền/cáp
-
-Chọn profile đúng loại cáp; kiểm tra nhận dạng cáp và độ tin cậy của profile.
-
-
-D. Bộ quyết định
-
-Lớp phù hợp / nhiều lớp có thể / cảnh báo bất thường / ngoài phân phối / cần người xác nhận.
-
-
-E. Hỗ trợ gán nhãn
-
-Đề xuất box/mask, tách hoặc gộp vùng, lớp, cảnh báo và mức độ chắc chắn.
-
-
-Một điều chỉnh quan trọng
-Không nên để “nhận dạng loại cáp 9/9” trở thành điều kiện đủ để chọn profile. Nếu nhận dạng cáp sai, toàn bộ ngưỡng phía sau có thể sai theo. Hệ thống cần có:
-- cable_type
-- cable_type_confidence
-- profile_version
-- profile_applicability
-- fallback_policy
-Nếu không chắc loại cáp, hệ thống không được âm thầm chọn một profile gần giống. Nó phải chuyển sang profile bảo thủ hoặc yêu cầu người xác nhận.
-Tiền lệ ngành và tài liệu tham chiếu
-Trong kiểm tra bề mặt công nghiệp, cách tiếp cận tách biểu diễn/đặc trưng khỏi quyết định theo miền là hợp lý, nhất là khi dữ liệu giữa thiết bị, vật liệu, ánh sáng và nhà máy khác nhau. Một số hướng nghiên cứu có liên quan:
-- Domain adaptation / domain generalization: học biểu diễn bền vững giữa các miền, nhưng không đảm bảo mọi ngưỡng đầu ra đều chuyển được.
-- Few-shot adaptation / calibration: dùng số mẫu nhỏ của miền mới để hiệu chuẩn; phải có mẫu âm và kiểm tra độc lập, không chỉ vài mẫu lỗi.
-- Open-set recognition / out-of-distribution detection: cho phép hệ thống từ chối kết luận khi gặp vật liệu hoặc dạng lỗi chưa có trong profile.
-- Anomaly detection: phát hiện khác thường so với nền bình thường, nhưng không tự động biết tên lỗi.
-Đây là các tiền lệ phương pháp, không phải tiêu chuẩn nghiệm thu cho dây cáp. Tôi không thấy dữ liệu trong phiếu đủ để tuyên bố một tiêu chuẩn ngành cụ thể quy định ngưỡng scratch/deposit cho hai bộ dữ liệu này.
-
-Q2. Tiêu chí bằng số để quyết định chỉ tiêu chung hay riêng theo cáp/nguồn
-Trả lời ngắn
-Định nghĩa và phép đo nên chung; phân phối tham chiếu và ngưỡng quyết định được phép riêng. Không dùng một tiêu chí AUC duy nhất để kết luận chỉ tiêu có thể gộp.
-
-Tôi đề nghị phân loại từng đặc tính vào một trong bốn trạng thái:
-Trạng thái	Ý nghĩa	Cách sử dụng
-COMMON	Đại lượng và quan hệ với lớp ổn định qua miền	Có thể dùng chung
-COMMON_MEASURE_DOMAIN_THRESHOLD	Cách đo chung, ngưỡng riêng theo cáp/nguồn	Trường hợp nên kỳ vọng nhiều nhất
-DOMAIN_SPECIFIC	Đại lượng hoặc quan hệ thay đổi đáng kể theo miền	Dùng profile riêng
-UNVALIDATED	Chưa đủ mẫu hoặc chưa có kiểm chứng	Không dùng để quyết định tự động
-
-Bộ kiểm định đề xuất
-Với mỗi feature \(f\), thực hiện:
-1. Độ ổn định phép đo: cùng một loại patch được xử lý giống nhau qua các nguồn, cùng đơn vị và cùng định nghĩa.
-2. Độ ổn định chiều: scratch tăng/giảm feature theo cùng chiều so với nền ở từng cáp.
-3. Khả năng phân biệt: AUC, PR-AUC hoặc effect size trong từng miền.
-4. Khả năng chuyển miền: leave-one-cable-out và leave-one-source-out.
-5. Độ ổn định ngưỡng: ngưỡng hiệu chuẩn trên các cáp phát triển có còn đạt yêu cầu trên cáp chưa tham gia hiệu chuẩn?
-6. Tác động vận hành: sai phân loại có làm tăng công người/ảnh hay gây cảnh báo sai không?
-Tôi đề xuất dùng các mức dưới đây làm ngưỡng nghiên cứu ban đầu, không phải chuẩn ngành:
-Kiểm tra	Mốc sàng lọc đề xuất
-AUC nội miền	≥ 0,80 để xem là có tín hiệu hữu ích
-AUC bỏ-một-cáp	≥ 0,75
-Chênh AUC nội miền và bỏ-một-cáp	≤ 0,10
-Chiều hiệu ứng giữa các cáp	Không đảo chiều
-Chênh ngưỡng chuẩn hóa giữa các cáp	≤ 0,5 độ lệch chuẩn gộp, nếu phân phối cho phép so sánh
-Tỷ lệ cáp đạt tiêu chí	Ít nhất 80% số cáp được kiểm tra
-
-Không nên tuyên bố feature là chung chỉ vì đạt các mốc này trên 2–3 cáp. Phải báo số cáp, số video, số defect và khoảng bất định.
-
-Một lưu ý về AUC: AUC cao không có nghĩa có thể chọn chung một ngưỡng. EXP-095 đã là ví dụ trực tiếp. Cần phân biệt discrimination (xếp hạng phân biệt tốt) với calibration/threshold transfer (ngưỡng chuyển được).
-Bổ sung một phép thử rất quan trọng
-Với mỗi feature, lập bảng:
-Feature	Hydro C1	Hydro C2	Hydro C3	LineVue cable A	LineVue cable B
-Chiều hiệu ứng	+	+	+	+	+
-AUC	...	...	...	...	...
-Ngưỡng	...	...	...	...	...
-OOD	...	...	...	...	...
-
-Nếu chiều hiệu ứng đồng nhất nhưng ngưỡng khác nhau, feature có thể là COMMON_MEASURE_DOMAIN_THRESHOLD, không cần loại bỏ.
-
-Kết luận Q2: BANG_CHINH không nên chỉ có cột “Hydro ngưỡng / LineVue ngưỡng / Chung (z)”. Nên bổ sung feature_scope, measurement_version, domain_profile, transfer_status, validation_n, uncertainty, decision_eligibility.
-
-Q3. Chuẩn hóa khác biệt sáng/tối/màu giữa các cáp
-Trả lời ngắn
-Tôi chọn chuẩn hóa cục bộ theo vùng cáp lành cùng ảnh, có điều kiện theo vị trí và hướng sợi, kết hợp chuẩn hóa hình học theo bề rộng sợi. Không chọn global histogram normalization làm phép chuẩn hóa chính.
-
-Với cáp kim loại sợi xoắn, nền không đồng nhất theo vị trí và hướng. Một vùng cáp bình thường có thể sáng/tối khác nhau chỉ vì góc phản xạ, độ cong hoặc hướng sợi.
-Thứ tự phương pháp
-Phương pháp	Vai trò	Khuyến nghị
-Local background normalization	So vết với nền lân cận cùng cáp	Chính
-Strand-relative geometry	Chuẩn hóa kích thước/hướng theo sợi	Chính
-Robust z-score / median-MAD	Giảm ảnh hưởng outlier	Nên thử
-Retinex / illumination correction	Giảm biến thiên chiếu sáng chậm	Đối chứng
-Color normalization	Hỗ trợ màu khi camera ổn định	Phụ
-Global histogram equalization	Tăng tương phản toàn ảnh	Không dùng làm chuẩn đo
-
-Cách tính đề xuất
-Với feature cường độ \(I\), tính nền tham chiếu cục bộ \(B(x,y)\) từ các vùng lành lân cận, tránh vùng lỗi và biên cáp.
-\[
-D(x,y)=\frac{B(x,y)-I(x,y)}
-{|B(x,y)|+\epsilon}
-\]
-
-Với feature có thể tăng hoặc giảm theo loại lỗi, không chỉ giữ chiều tối hơn. Nên lưu cả:
-- local_delta
-- local_abs_delta
-- local_robust_z
-- background_median
-- background_mad
-Trong đó robust z-score có thể dùng:
-\[
-z_r=\frac{x-\operatorname{median}(B)}
-{1.4826\cdot MAD(B)+\epsilon}
-\]
-
-Phải lưu cả dấu của \(z_r\), không chỉ trị tuyệt đối. Với một số loại scratch, vết có thể sáng hơn nền ở một cáp nhưng tối hơn ở cáp khác; phiếu đã nêu dấu hiệu ngược chiều giữa hai nguồn. Pasted markdown(4).md
-
-Sáu cửa sổ nền cùng ảnh hiện tại có đủ không?
-Chưa chắc. Sáu cửa sổ là khởi đầu hợp lý, nhưng phải kiểm tra:
-- Cùng strand hay khác strand?
-- Cùng vị trí tương đối trên mặt cáp?
-- Có cùng hướng phản xạ?
-- Có nằm quá gần scratch?
-- Có vô tình lấy vùng lỗi khác làm nền?
-Tôi đề nghị bổ sung nền theo ba vòng:
-1. Local: hai bên vùng nghi lỗi.
-2. Strand-matched: cùng loại sợi và vị trí tương đối.
-3. Image-level: phân phối nền toàn vùng cáp lành.
-Nếu ba phép so sánh cho kết quả mâu thuẫn, gắn background_unreliable thay vì chọn kết quả có lợi cho phân loại.
-
-Không nên chuẩn hóa màu đến mức xóa mất tín hiệu lỗi. Màu và độ sáng vẫn phải được lưu như feature gốc; giá trị đã chuẩn hóa là feature bổ sung, không ghi đè.
-
-Q4. Danh mục đặc tính tối thiểu cho từng lớp
-Trả lời ngắn
-Nên xây một bộ đặc tính chung có nhóm thuộc tính hình học, tương phản, texture, cấu trúc và ngữ cảnh, sau đó chọn subset cho từng lớp. Không cần đo tất cả feature cho tất cả lớp ngay lập tức.
-
-Tôi đề xuất chuẩn hóa theo bảng sau:
-Nhóm	Đặc tính	Phép đo	Đơn vị
-Hình học	Chiều dài	Skeleton/geodesic length	px, strand-width
-Hình học	Chiều rộng	Distance transform	px, strand-width
-Hình học	Diện tích	Pixel count	px², strand²
-Hình học	Độ thuôn	Length/width	Không đơn vị
-Hình học	Góc so với sợi	Orientation difference	độ
-Hình học	Độ phân nhánh	Skeleton endpoints/junctions	Số
-Tương phản	Độ sáng tương đối	Local median difference	L* hoặc normalized
-Tương phản	Tương phản cục bộ	Robust z / normalized contrast	Không đơn vị
-Màu	b*, chroma	CIELAB	b*, C*
-Texture	Độ nhám	Gradient/Laplacian statistics	Theo định nghĩa filter, cần ghi scale
-Texture	Năng lượng cạnh	Gradient magnitude	Theo pixel/scale
-Texture	Gabor response	Filter bank response	Không đơn vị sau normalization
-Texture	Hướng vân	Orientation histogram	độ
-Texture	Coherence	Structure tensor	0–1
-Cấu trúc	Tính liên tục	Skeleton continuity	0–1
-Cấu trúc	Phân mảnh	Số đoạn/độ dài đoạn	Số, px
-Quan hệ	Khoảng cách lỗi	Nearest-neighbor distance	px, strand-width
-Quan hệ	Mật độ lỗi	Số vùng/diện tích ROI	defects/mm² chỉ khi có scale vật lý
-Box	Độ phủ cáp	Box-mask overlap	0–1
-Box	Tỷ lệ kích thước	Box width/strand width	Không đơn vị
-
-“Độ sâu” — phải sửa cách gọi
-Đây là chỗ tôi phản biện mạnh nhất.
-
-Ảnh RGB 2D thông thường không đo được độ sâu vật lý của vết xước. Nó chỉ đo được các tín hiệu gián tiếp như:
-- Độ tối tương đối.
-- Độ rộng vùng bóng.
-- Mức thay đổi texture.
-- Độ mạnh cạnh.
-- Tương phản sáng/tối.
-Không được ghi depth_mm nếu không có phép đo 3D hoặc hệ thống quang học đã hiệu chuẩn để suy ra chiều cao/độ sâu.
-
-Nếu muốn có độ sâu vật lý, cần một phương pháp đo bề mặt có dữ liệu cao độ như profilometry, confocal, structured light hoặc phương pháp đo 3D phù hợp. ISO 25178-2:2021 là tài liệu chuẩn về tham số texture bề mặt theo phương pháp đo diện; nó không biến một ảnh RGB thông thường thành phép đo chiều sâu. 
-ISO+1
-
-
-Do đó, trong BANG_CHINH nên đổi tên:
-- depth_visual_proxy — độ sâu biểu kiến/tín hiệu bóng tối.
-- physical_depth — chỉ điền khi có thiết bị và phép đo 3D đã hiệu chuẩn.
-- depth_status — NOT_MEASURED, VISUAL_PROXY, 3D_MEASURED.
-Feature tối thiểu theo lớp
-Lớp	Nhóm feature ưu tiên
-Scratch	Dài/rộng, góc với strand, độ liên tục, tương phản, Gabor/ridge, phân mảnh
-Deposit	Diện tích, texture, tương phản, độ lồi/biểu kiến, biên vùng
-Crush	Hình dạng biến dạng, độ rộng, mất cấu trúc strand, coherence, quan hệ nhiều sợi
-Abrasion	Mức mất texture, diện tích, tương phản, cạnh và tính phân bố
-Broken	Sự gián đoạn strand, endpoint, khoảng hở, hình học đứt
-Bent	Độ cong đường strand, lệch khỏi đường tham chiếu, biến dạng cục bộ
-Welded strand	Hình thái vùng nối, texture, biên và cấu trúc sợi liên kết
-Spaced	Khoảng cách giữa strand, độ đều khoảng cách, vùng tách
-Black spot	Kích thước, độ tối tương đối, hình dạng, biên
-Shadow	Quan hệ chiếu sáng, độ mềm biên, tính liên tục theo ánh sáng; không tự động coi là lỗi
-Discoloration	CIELAB, phân bố màu, vùng chuyển tiếp; phải phân biệt đổi màu thật và ánh sáng
-
-Đây là danh mục đặc tính đề xuất, không phải định nghĩa chuyên gia đã được xác nhận cho từng lớp.
-
-Q5. Xây ngưỡng đáng tin khi cả hai nguồn đều có nhãn bằng mắt
-Trả lời ngắn
-Không dùng box vẽ tay làm chuẩn pixel tuyệt đối. Xây chuẩn tham chiếu theo cấp độ: người xác nhận vị trí/lớp, máy đo đặc tính, nhiều người kiểm tra mẫu khó, và lưu độ không chắc chắn.
-
-Tôi đề xuất ba loại ground truth:
-Loại	Vai trò
-Semantic GT	Có lỗi hay không, tên lớp nào, người xác nhận
-Geometry GT	Vùng tương đối của lỗi, mask/box/skeleton khi có thể xác định
-Measurement GT	Giá trị feature được tính theo phép đo cố định
-
-Không phải mọi vết đều cần mask hoàn hảo. Nhưng mẫu dùng để đặt ngưỡng cần có vị trí đủ chính xác để tách vùng lỗi khỏi nền.
-Quy trình tạo chuẩn
-1. Người kiểm tra xác nhận vùng lỗi và lớp, không bắt họ đo pixel bằng mắt.
-2. Dùng quy tắc hình học thống nhất để tạo ROI đo.
-3. Máy đo feature theo code/version cố định.
-4. Hai người đánh giá độc lập một phần mẫu khó.
-5. Người thứ ba giải quyết bất đồng.
-6. Lưu mức đồng thuận và độ không chắc chắn.
-Không nên chọn ngưỡng trên toàn bộ mẫu rồi báo AUC trên chính các mẫu đó. Cần chia:
-- calibration/development,
-- validation,
-- evaluation độc lập theo video.
-Với LineVue, pilot đã được dùng trong phát triển; Q4 đã xem nhiều lần; E3 được bảo vệ. Vì vậy, không đưa E3 vào việc lựa ngưỡng. Đây là nguyên tắc cần duy trì.
-Mốc số lượng mẫu
-Tôi đề xuất giai đoạn đầu:
-- 30–50 mẫu dương đã review cho mỗi lớp/cáp để khảo sát phân phối.
-- 50–100 mẫu nền khó theo mỗi loại cáp.
-- Sau đó mở rộng nếu phân phối đa dạng hoặc bất ổn.
-- Không công bố ngưỡng tự động nếu chỉ có vài mẫu dương.
-Đây là mức khởi đầu thực dụng, không phải kích thước mẫu đủ để chứng minh hiệu năng tổng quát. Số mẫu cuối cùng phải dựa trên độ biến thiên giữa video và độ rộng khoảng tin cậy.
-
-Một sửa đổi lớn: nhãn REVIEW trong REF-018 không có nghĩa là feature đó đã đủ để làm ngưỡng. Cần tách measurement_reviewed, semantic_validated, threshold_validated, operational_validated. Phiếu cho biết hiện 61 dòng nhưng duyệt 0; vì vậy tuyệt đối không gọi bảng hiện tại là tiêu chuẩn final. Pasted markdown(4).md
-
-
-Q6. Hợp nhất bộ lớp khác nhau giữa Hydro và LineVue
-Trả lời ngắn
-Không ép tất cả thành một flat class list. Dùng taxonomy phân cấp gồm lớp ngữ nghĩa chung, lớp con/biến thể theo nguồn và thuộc tính mô tả.
-Cấu trúc đề xuất
-Tầng	Ví dụ	Vai trò
-L0	DEFECT, NON_DEFECT, UNCERTAIN	Trạng thái tổng quát
-L1	SURFACE_DAMAGE, STRUCTURAL_DAMAGE, DEPOSIT, DISCOLORATION	Nhóm lỗi chung
-L2	SCRATCH, ABRASION, CRUSH, BROKEN, BENT, WELDED_STRAND, SPACED	Lớp cụ thể
-L3	LONG_SCRATCH, DENSE_SCRATCH, BLACK_SPOT, SHADOW_LIKE	Biến thể/nhãn con có điều kiện
-
-Không phải lớp nào trong ví dụ cũng có thể ánh xạ 1–1 giữa hai nguồn. Cần có bảng mapping:
-
-source_class → canonical_class → mapping_confidence → mapping_rule_version
-Phải tách lớp lỗi khỏi thuộc tính
-Ví dụ:
-- scratch là lớp.
-- dark là thuộc tính tương phản.
-- thin là thuộc tính hình học.
-- dense là thuộc tính phân bố.
-- oblique_to_strand là thuộc tính hướng.
-- uncertain là trạng thái quyết định, không phải loại defect.
-Đặc biệt:
-- shadow không tự động là defect.
-- discoloration có thể là bất thường bề mặt nhưng chưa chắc là hư hỏng cơ học.
-- black spot cần phân biệt deposit, bóng và lỗi màu.
-- abrasion có thể là biểu hiện hoặc cơ chế hư hại; không nên gộp tùy tiện với scratch nếu tiêu chí hình thái khác nhau.
-Đề xuất: giữ các lớp Hydro có định nghĩa chuyên gia như nhãn nguồn; tạo canonical taxonomy để liên kết, không xóa nhãn gốc. LineVue có thể có nhãn riêng chưa ánh xạ cho đến khi đủ bằng chứng.
-
-Q7. Xử lý vùng scratch dày đặc và nhiều lỗi trộn lẫn
-Trả lời ngắn
-Không nên áp dụng một quy tắc “mỗi vùng liên thông là một lỗi” hoặc “mỗi vết nhỏ là một box”. Cần tách vùng review, instance defect và nhóm lỗi thành ba khái niệm riêng.
-
-Đây là vấn đề hình học và ngữ nghĩa, không chỉ là vấn đề chọn ngưỡng pixel.
-Ba cấp biểu diễn
-Cấp	Định nghĩa	Dùng để
-Review ROI	Vùng cần người kiểm tra	Giảm thao tác tìm kiếm
-Defect instance	Một lỗi cụ thể có thể tách biệt	Box/mask và đếm lỗi
-Defect cluster	Nhóm nhiều lỗi gần nhau hoặc chồng lấn	Cảnh báo vùng dày đặc
-
-Ví dụ, một vùng 100 × 100 px có thể chứa:
-- 5 vết scratch tách biệt;
-- 2 scratch giao nhau;
-- một vùng abrasion lớn;
-- một deposit nằm cạnh scratch.
-Không được buộc cả vùng thành một nhãn scratch duy nhất chỉ vì scratch là thành phần chiếm đa số.
-Luật tách/gộp đề xuất
-Tách thành instance riêng khi:
-- Có khoảng cách nền rõ giữa các thành phần.
-- Hướng hoặc hình thái cho thấy hai đường lỗi độc lập.
-- Có thể xác định hai trục trung tâm riêng.
-- Tách ra không làm mất tính liên tục hình học của từng lỗi.
-Gộp thành một instance khi:
-- Thành phần thực sự liên tục về cấu trúc.
-- Không thể xác định ranh giới giữa các phần một cách đáng tin cậy.
-- Chúng tạo thành một vùng hư hại chung mà việc tách sẽ là tùy tiện.
-Gắn cluster khi:
-- Nhiều instance ở quá gần nhau.
-- Vùng bị che khuất hoặc giao nhau.
-- Không đủ bằng chứng xác định số instance.
-Đặc tính nên đo cho vùng dày đặc
-- Số component sau segmentation.
-- Khoảng cách giữa các skeleton.
-- Hướng từng component.
-- Tỷ lệ diện tích phủ.
-- Mật độ scratch trên diện tích ROI.
-- Mức giao nhau.
-- Số điểm junction.
-- Độ tin cậy tách instance.
-Với scratch mảnh, tôi khuyến nghị thử skeleton/ridge + orientation-aware linking, nhưng không dùng skeleton làm ground truth tuyệt đối. Nếu scratch quá gần nhau, kết quả nên là DENSE_MIXED_REGION, yêu cầu người xem xét.
-Đặt tên vùng trộn
-Nên dùng nhãn có cấu trúc:
-region_type = DENSE_MIXED_DEFECT
-members = [SCRATCH, ABRASION, DEPOSIT]
-instance_count = UNKNOWN
-review_required = true
-
-
-Đừng tạo lớp mới như scratch_deposit_crush cho từng tổ hợp. Số lớp tổ hợp sẽ bùng nổ và không thể duy trì.
-
-Đầu ra hệ thống nên có hai đối tượng: một review ROI bao ngoài và các instance candidate bên trong. Điều này phù hợp với mục tiêu giảm công người/ảnh hơn là cố ép mọi vùng thành box riêng ngay lập tức.
-
-Q8. Thiết kế bảng tra cứu khi detect
-Trả lời ngắn
-REF-018 nên chuyển dần từ một bảng Excel đo feature thành một bộ profile có schema và version, trong đó Excel là giao diện quản lý/duyệt, còn logic quyết định nằm trong code có test.
-Kiến trúc bảng đề xuất
-Bảng	Nội dung
-FEATURE_DICTIONARY	Tên, định nghĩa, đơn vị, công thức, scale, hướng tốt/xấu
-CANONICAL_CLASSES	Taxonomy và định nghĩa lớp
-SOURCE_CLASS_MAPPING	Mapping Hydro/LineVue sang lớp chung
-CABLE_PROFILES	Loại cáp, nguồn, đặc tính nền và profile
-CLASS_FEATURE_RULES	Phân phối/miền giá trị feature theo lớp
-DECISION_RULES	Quy tắc đặt tên, cảnh báo, review
-VALIDATION_RECORDS	Bộ dữ liệu, video, số mẫu, metric và phiên bản
-PROFILE_HISTORY	Lịch sử thay đổi, người duyệt, lý do
-
-Mỗi rule nên có tối thiểu:
-rule_id
-canonical_class
-feature_id
-cable_profile_id
-measurement_version
-lower_bound
-upper_bound
-expected_direction
-confidence
-validation_status
-source_dataset
-n_positive
-n_negative
-video_count
-valid_from
-version
-
-
-Luồng tra cứu
-1. Detector tạo vùng nghi lỗi.
-2. Hệ thống nhận dạng loại cáp và độ tin cậy.
-3. Chọn profile cáp.
-4. Đo các feature theo đúng measurement_version.
-5. Kiểm tra dữ liệu có nằm trong miền đã xác thực không.
-6. So sánh với từng lớp.
-7. Trả về lớp phù hợp nhất, các lớp cạnh tranh, cảnh báo hoặc review.
-Khi các feature mâu thuẫn
-Ví dụ:
-- Hình dạng rất giống scratch.
-- Texture giống abrasion.
-- Độ sáng không phù hợp cả hai.
-- Loại cáp được nhận dạng với confidence thấp.
-Không nên cộng điểm đơn giản rồi buộc chọn lớp cao nhất. Nên trả về:
-predicted_class = UNCERTAIN
-candidate_classes = [SCRATCH, ABRASION]
-conflict_features = [texture, local_contrast]
-reason = FEATURE_CONFLICT
-review_required = true
-
-
-Khi ngoài phân phối (OOD)
-Có ít nhất bốn trường hợp:
-- Loại cáp chưa có profile.
-- Feature nằm ngoài miền đo đã xác nhận.
-- Kết hợp feature chưa từng xuất hiện trong tập phát triển.
-- Hình thái lỗi không thuộc taxonomy.
-Khi đó trả về OUT_OF_DISTRIBUTION hoặc UNSEEN_DEFECT, không ép phân loại.
-
-Đây là một hướng có tiền lệ trong nhận dạng lỗi công nghiệp: phân biệt nhận dạng lớp đã biết với bất thường/lớp chưa biết. Nhưng OOD detector cũng có false positive và cần đánh giá trên dữ liệu miền mới; không nên xem nó là cơ chế bảo đảm phát hiện mọi lỗi chưa biết. Các khảo sát gần đây về phát hiện lỗi bề mặt công nghiệp cũng phân biệt close-set và open-set detection. 
-ScienceDirect+1
-
-
-Một quy tắc quan trọng: profile chưa được kiểm chứng không được phép tự động phát ra cảnh báo có tính kết luận. Chỉ được đưa ra gợi ý và yêu cầu người xem.
-
-Q9. Khách/cáp mới ít ảnh: cần bao nhiêu mẫu và hiệu chỉnh thế nào?
-Trả lời ngắn
-Không có một con số k-shot duy nhất bảo đảm hiệu chuẩn đáng tin. k=1/3/5 phù hợp để nghiên cứu khởi tạo profile, nhưng không đủ để tự động kết luận ngưỡng đã ổn định.
-
-Tôi đề xuất chia hai loại dữ liệu:
-- Ảnh/vùng cáp lành để học nền và độ biến thiên.
-- Vết lỗi đã được xác nhận để hiệu chuẩn phân phối lỗi.
-Nếu chỉ có 5 ảnh lỗi mà không có nền lành đại diện, hệ thống không thể ước lượng đáng tin mức false-positive.
-Giai đoạn hiệu chuẩn đề xuất
-Giai đoạn	Mẫu khởi đầu	Hệ thống được phép làm gì
-K=1	1 mẫu lỗi + nền lân cận	Gợi ý, chưa tự động kết luận
-K=3	3 mẫu lỗi ở các ảnh khác nhau	Tạo profile thử nghiệm
-K=5	5 mẫu lỗi, có đa dạng hình thái	Đánh giá khả năng hiệu chỉnh
-K=10–20	Nhiều video/điều kiện	Bắt đầu xem xét profile có kiểm soát
-Mở rộng	Theo độ biến thiên thực tế	Xác nhận profile vận hành
-
-Các con số trên là thiết kế khảo sát, không phải định mức đủ mẫu. Nếu 10 vết đều đến từ một video, chúng có thể cung cấp ít thông tin hơn 5 vết từ nhiều video khác nhau.
-Phương pháp hiệu chỉnh
+KẾ HOẠCH TRIỂN KHAI AUTOLINE
+
+Chuẩn hoá dữ liệu, đặc tính kỹ thuật, mô hình AI và đánh giá hiệu quả gán nhãn
+
+Mã tài liệu: ALN-RPT-046
+Phiên bản: v1.1
+Trạng thái: DỰ THẢO CUỐI — chờ chủ dự án phê duyệt
+Chủ dự án: Andy Phan
+Phạm vi: AutoLine — hỗ trợ phát hiện và gán nhãn lỗi trên ảnh cáp điện cao áp
+Cơ sở lập kế hoạch: ALN-RPT-046 v1.0; CONS-066; CONS-067; các quyết định dự án đang có hiệu lực
+Nguyên tắc ngân sách: 0 USD; chạy trên máy cục bộ hiện có
+Thời gian dự kiến: 4 tuần cho phần việc ưu tiên, có thể kéo dài nếu các điều kiện dữ liệu và kiểm định chưa đạt
+
+1. TÓM TẮT ĐIỀU HÀNH
+
+1.1. Mục tiêu dự án
+
+Mục tiêu chính của AutoLine không phải chỉ tăng Precision, Recall hoặc F1 của mô hình. Mục tiêu vận hành là:
+
+Giảm thời gian và số thao tác thực tế mà con người phải bỏ ra để tạo ra bộ nhãn lỗi cáp có chất lượng chấp nhận được.
+
+Hệ thống cần hỗ trợ người gán nhãn ở các công đoạn:
+
+Phát hiện vùng có khả năng chứa lỗi.
+
+Đo đặc tính kỹ thuật của vùng nghi lỗi.
+
+Đề xuất lớp lỗi, mức độ và độ tin cậy.
+
+Phân biệt trường hợp có thể giữ, cần xem lại hoặc phải loại.
+
+Hỗ trợ chỉnh sửa hình học box hoặc mask khi có đủ căn cứ.
+
+Đưa trường hợp không chắc chắn cho con người quyết định.
+
+Không được coi việc tăng số box máy tạo ra là cải thiện nếu số thao tác sửa, xoá, vẽ lại hoặc kiểm tra của con người tăng lên.
+
+1.2. Hiện trạng làm căn cứ
+
+Hạng mục
+
+Số liệu hiện có
+
+Cách diễn giải
+
+Công người trên Q4
+
+2,59 thao tác/ảnh với B3; 1,83 thao tác/ảnh khi vẽ tay
+
+Pipeline hiện tại chưa giảm công
+
+Thời gian
+
+1,97 phút/ảnh trên thử nghiệm 10 ảnh
+
+Mẫu nhỏ, chưa đại diện cho vận hành theo lô
+
+RF coverage
+
+95–97% vết Andy vẽ trên pilot/Q4 tại IoU 0,3
+
+Không phải độ phủ trên ground truth độc lập
+
+REF-018 V2
+
+61 dòng; 0 dòng APPROVED
+
+Chưa đủ điều kiện dùng làm bộ quyết định tự động
+
+Chuyển ngưỡng Hydro ↔ LineVue
+
+0/8 lớp chuyển được theo EXP-095
+
+Không giả định ngưỡng phổ quát giữa hai nguồn
+
+Scratch Hydro
+
+515 box, 24 vết, 142 mask
+
+Box và mask có mức độ tin cậy hình học khác nhau
+
+Scratch LineVue
+
+171 box Andy trong EXP-098; 30 box trong EXP-100
+
+Nhãn tham khảo, không mặc nhiên là ground truth hình học
+
+RF proposals
+
+10.249 box trên 1.408 ảnh
+
+Là đề xuất máy, không phải 10.249 mẫu lỗi đã xác nhận
+
+Các số liệu trên là điểm xuất phát, không phải tiêu chí nghiệm thu cho phiên bản tiếp theo.
+
+1.3. Kiến trúc được chọn
+
+Áp dụng kiến trúc B, thứ tự D:
+
+Một RF detector chung để tìm vùng nghi lỗi.
+
+Một từ điển đặc tính kỹ thuật dùng chung về định nghĩa và phép đo.
+
+Hồ sơ hiệu chỉnh và ngưỡng riêng theo nguồn dữ liệu, loại cáp và điều kiện ảnh khi cần.
+
+Một tầng quyết định có khả năng trả về KEEP, REVIEW, REJECT hoặc UNCERTAIN.
+
+LineVue là nguồn ưu tiên cho mục tiêu triển khai hiện tại.
+
+Hydro là nguồn hỗ trợ huấn luyện, tham chiếu ngữ nghĩa và nghiên cứu; không tự động dùng ngưỡng Hydro cho LineVue.
+
+Không gộp mọi đặc tính và ngưỡng thành một bảng quyết định chung nếu chưa có bằng chứng chuyển nguồn.
+
+1.4. Kết quả cuối cùng cần trả lời
+
+Sau giai đoạn ưu tiên, dự án phải trả lời được câu hỏi:
+
+Việc đo và tra cứu đặc tính sau RF có làm giảm công người gán nhãn trên một lô LineVue mới, độc lập với dữ liệu phát triển hay không?
+
+Nếu không chứng minh được lợi ích vận hành, không đưa tầng đặc tính vào chế độ tự động sản xuất. Có thể giữ nó như công cụ hỗ trợ người gán nhãn.
+
+2. NGUYÊN TẮC QUẢN TRỊ VÀ CHUẨN MỰC
+
+Kế hoạch áp dụng các nguyên tắc quản lý chất lượng và vòng đời AI phù hợp với quy mô AutoLine. Đây là cách tổ chức triển khai theo định hướng tiêu chuẩn quốc tế, không phải tuyên bố dự án đã được chứng nhận hoặc tuân thủ đầy đủ một tiêu chuẩn ISO.
+
+2.1. Các nguyên tắc tham chiếu
+
+Tham chiếu
+
+Nguyên tắc được áp dụng trong AutoLine
+
+ISO/IEC 42001:2023
+
+Quản trị hệ thống AI, vai trò chịu trách nhiệm, kiểm soát vòng đời, theo dõi và cải tiến
+
+ISO/IEC 23894:2023
+
+Nhận diện, đánh giá, xử lý và theo dõi rủi ro AI
+
+ISO/IEC 5259 series
+
+Quản lý chất lượng dữ liệu dùng cho phân tích và học máy
+
+ISO/IEC 23053:2022
+
+Mô tả hệ thống AI/ML và các thành phần trong vòng đời
+
+ISO/IEC TS 4213:2022
+
+Tham khảo phương pháp đánh giá hiệu năng phân loại học máy
+
+Các tiêu chuẩn này được dùng làm khung tham chiếu. Khi cần tuyên bố phù hợp chính thức, phải đối chiếu toàn văn tiêu chuẩn, phạm vi áp dụng và bằng chứng thực hiện. Không suy ra chứng nhận từ việc áp dụng một số thực hành.
+
+2.2. Nguyên tắc bắt buộc
+
+A. Truy xuất nguồn gốc
+
+Mỗi kết quả phải truy ngược được:
+
+Dataset, video, ảnh và nguồn nhãn.
+
+Phiên bản taxonomy.
+
+Phiên bản annotation specification.
+
+Phiên bản phép đo và mã nguồn.
+
+Model checkpoint, cấu hình và seed.
+
+Tập train, validation và test.
+
+README và quyết định phê duyệt thử nghiệm.
+
+B. Tách dữ liệu theo video
+
+Không chia ngẫu nhiên theo frame nếu các frame thuộc cùng video hoặc có tương quan hình ảnh cao. Việc chia train/validation/test phải theo video hoặc nhóm nguồn độc lập phù hợp.
+
+Q4 không được xem là test độc lập nếu còn chia sẻ phần lớn video với train. E3 được bảo vệ làm tập nghiệm thu cuối; không dùng để phát triển prompt, chọn ngưỡng, chọn mô hình hoặc sửa pipeline.
+
+C. Tách phát triển và đánh giá
+
+Không dùng cùng một mẫu để:
+
+Chọn đặc tính.
+
+Chọn ngưỡng.
+
+Tinh chỉnh quy tắc.
+
+Báo cáo kết quả cuối cùng.
+
+Nếu dữ liệu ít, phải ghi rõ đây là kết quả exploratory/pilot, không gọi là xác nhận tổng quát.
+
+D. Con người giữ quyền quyết định
+
+AI là công cụ hỗ trợ. Trường hợp không đủ bằng chứng phải chuyển REVIEW hoặc UNCERTAIN, không tự ép thành một lớp lỗi.
+
+E. Không thay đổi tiêu chí sau khi xem kết quả
+
+Mọi thay đổi định nghĩa, ngưỡng, cách matching hoặc cách tính metric sau khi xem tập đánh giá phải được ghi thành phiên bản mới và đánh giá trên dữ liệu độc lập khác.
+
+3. KIẾN TRÚC KỸ THUẬT MỤC TIÊU
+
+3.1. Luồng xử lý
+
+Nhận ảnh và xác định nguồn, loại cáp, camera và điều kiện ảnh nếu có.
+
+RF-DETR tạo vùng đề xuất.
+
+Kiểm tra chất lượng và nguồn gốc proposal.
+
+Đo đặc tính trong vùng phù hợp.
+
+Tra cứu hồ sơ đặc tính theo nguồn/cáp.
+
+Đề xuất lớp lỗi, thuộc tính, mức độ và độ tin cậy.
+
+Đưa ra trạng thái xử lý.
+
+Người gán nhãn xác nhận hoặc chỉnh sửa.
+
+Ghi log thao tác, thời gian và kết quả cuối.
+
+3.2. Các trạng thái quyết định
+
+Trạng thái
+
+Ý nghĩa
+
+Hành động
+
+KEEP
+
+Có đủ căn cứ giữ đề xuất
+
+Giữ, người có thể xác nhận
+
+REVIEW
+
+Có khả năng là lỗi nhưng cần kiểm tra
+
+Đưa vào hàng chờ
+
+REJECT
+
+Có đủ căn cứ xác định là nền hoặc không phải lỗi
+
+Loại theo quyền người dùng hoặc quy tắc đã duyệt
+
+UNCERTAIN
+
+Không đủ căn cứ phân loại
+
+Không tự gán lớp; chuyển người xem
+
+CONFLICT_REVIEW
+
+Các nguồn gợi ý mâu thuẫn
+
+Giữ cả thông tin và yêu cầu phân xử
+
+Không dùng một ngưỡng confidence duy nhất để thay thế toàn bộ các trạng thái trên.
+
+3.3. Tách ba loại hình học
+
+defect_instance: một đối tượng lỗi vật lý hoặc một đơn vị lỗi theo quy chuẩn.
+
+tight_box: box ôm sát vùng lỗi được xác nhận.
+
+review_roi: vùng rộng hơn để người xem xét ngữ cảnh, có thể bao gồm lề theo số sợi.
+
+Không dùng review_roi làm box ground truth để tính localization mà không chuyển đổi theo quy chuẩn.
+
+Với vết đứt đoạn, phải lưu quan hệ giữa các mảnh bằng fragment_ids hoặc cấu trúc tương đương. Không tự gộp các mảnh chỉ vì khoảng cách gần.
+
+4. KẾ HOẠCH TRIỂN KHAI V1–V19
+
+GIAI ĐOẠN 1 — CHUẨN BỊ TAXONOMY, TỪ ĐIỂN VÀ DỮ LIỆU
+
+V1. Cây lớp lỗi và bảng ánh xạ nguồn
+
+Mục tiêu: Tạo taxonomy chuẩn để Hydro và LineVue có thể được ánh xạ mà không làm mất định nghĩa gốc của từng nguồn.
+
+Thực hiện:
+
+Xây các tầng L0–L3.
+
+L0: DEFECT, NON_DEFECT, UNCERTAIN.
+
+L1: nhóm bản chất vật lý như Material Removal, Deformation, Strand Separation, Fusion, Surface Deposit, Non-defect.
+
+L2: lớp chuẩn.
+
+L3: subtype hoặc biến thể.
+
+Tách class, attribute, severity và decision status.
+
+Có bảng ánh xạ từ nhãn nguồn sang lớp chuẩn.
+
+Ghi mapping_rule_version.
+
+Giữ nguyên định nghĩa nhãn LineVue và Hydro tại nguồn; không âm thầm đổi nghĩa.
+
+Đầu vào: Danh sách nhãn LineVue, Hydro và các quyết định dự án đang có hiệu lực.
+
+Đầu ra: CANONICAL_CLASSES v0.1, SOURCE_CLASS_MAPPING v0.1.
+
+Đánh giá: Mọi nhãn nguồn phải có ánh xạ hoặc được đánh dấu chưa ánh xạ; test máy kiểm tra nhãn không hợp lệ; Andy duyệt các trường hợp mơ hồ.
+
+Ước lượng: 0,5 phiên máy; Andy khoảng 20 phút duyệt.
+
+V2. REF-018 V3 — Sổ đặc tính kỹ thuật
+
+Mục tiêu: Chuyển REF-018 từ bảng mô tả/ngưỡng rời rạc thành từ điển đặc tính có thể kiểm tra và truy xuất.
+
+Thực hiện:
+Tách ba lớp tài liệu:
+
+Defect Specification: định nghĩa lỗi, không lỗi và chưa chắc.
+
+Annotation Specification: con người phải vẽ và ghi nhãn như thế nào.
+
+Machine Specification: máy đo, phát hiện, nối mảnh, phân lớp và từ chối như thế nào.
+
+Mỗi đặc tính phải có:
+
+feature_id.
+
+Định nghĩa và ý nghĩa vật lý.
+
+Đơn vị.
+
+Công thức và phiên bản.
+
+Vùng đo.
+
+Đầu vào: ảnh, box, mask hoặc vùng nền.
+
+Điều kiện hợp lệ.
+
+Lý do không hợp lệ.
+
+Nguồn dữ liệu.
+
+Số mẫu, số video và số loại cáp.
+
+Kết quả theo từng nguồn/cáp.
+
+AUC hoặc metric phù hợp nếu có.
+
+Trạng thái chuyển nguồn.
+
+Quyền sử dụng trong quyết định.
+
+Giữ nguyên số liệu V2 nhưng đánh dấu trạng thái thực tế. Không biến số liệu cũ thành MEASURED nếu thiếu vùng đo, n hoặc phiên bản phép đo.
+
+Đầu ra: REF-018 V3 và module đọc/kiểm tra.
+
+Đánh giá: Test tự động cảnh báo khi thiếu trường bắt buộc; kiểm tra khả năng đọc bảng; kiểm tra 5 dòng mẫu.
+
+Ước lượng: 1 phiên.
+
+V3. Kiểm kê dữ liệu và chia tập
+
+Mục tiêu: Xác định dữ liệu nào thực sự độc lập và đủ điều kiện cho từng thử nghiệm.
+
+Thực hiện:
+
+Đếm video LineVue chưa dùng để train.
+
+Kiểm tra video/frame trùng hoặc gần trùng.
+
+Kiểm tra nguồn và hướng cáp Hydro.
+
+Kiểm tra Hydro có trường severity hay không.
+
+Kiểm kê model, cấu hình RF và số proposal.
+
+Lập manifest ảnh/video và checksum.
+
+Xác định train, development, validation và test theo video.
+
+Đánh dấu rõ các tập có liên hệ hoặc rò rỉ nguồn.
+
+Đầu ra: Data manifest, bảng split và báo cáo chất lượng dữ liệu.
+
+Đánh giá: Mọi ảnh phải truy được về video/nguồn; không có video giao nhau giữa các tập được tuyên bố độc lập; các trường thiếu được ghi rõ.
+
+Ước lượng: 0,5 phiên.
+
+GIAI ĐOẠN 2 — QUY CHUẨN VẼ VÀ THƯỚC ĐÁNH GIÁ CỦA CON NGƯỜI
+
+V4. EXP-A — Quy chuẩn annotation box và kiểm tra đồng thuận
+
+Mục tiêu: Thiết lập chuẩn hình học và ngữ nghĩa trước khi dùng nhãn để đánh giá máy.
+
+Thực hiện:
+
+Định nghĩa CONFIRMED_DEFECT, UNCERTAIN_CANDIDATE, NON_DEFECT.
+
+Định nghĩa tight_box, review_roi, defect_instance.
+
+Quy định tọa độ, hệ trục, quy tắc biên, làm tròn, clipping và định dạng lưu.
+
+Quy định cách xử lý lỗi sát nhau, khác lớp, vết dài, vết đứt đoạn, vùng dày và vùng bị che.
+
+Quy định severity riêng theo từng lớp.
+
+Tạo bộ ảnh mẫu dương, âm, khó và trường hợp không vẽ.
+
+Quy định cách ghi fragment và quan hệ giữa các mảnh.
+
+Tương phản 0,30 chỉ là dấu hiệu hỗ trợ đối với lỗi tối theo QĐ 217; không áp dụng thành điều kiện loại bỏ mọi lỗi sáng hoặc lớp khác.
+
+Không dùng chiều dài tối thiểu một sợi để loại bỏ một lỗi nhỏ nhưng có thật. Đây là tiêu chí gợi ý phân loại/kiểm tra, không phải luật phủ nhận sự tồn tại của lỗi.
+
+Kiểm tra đồng thuận:
+
+Pilot 30 vùng phân tầng, có ít nhất 10 vùng dày nếu dữ liệu cho phép.
+
+Hai người gán nhãn độc lập và không xem nhãn của nhau.
+
+Nếu không có người thứ hai, Andy gán lại sau ít nhất 48 giờ; kết quả này chỉ đo intra-rater, không thay thế inter-rater.
+
+Sau pilot, sửa quy chuẩn thành v0.2.
+
+Tiếp tục xác nhận trên khoảng 100 vùng nếu nguồn dữ liệu cho phép.
+
+Đánh giá:
+
+Đồng thuận có/không có lỗi.
+
+Số instance.
+
+Đồng thuận lớp và severity.
+
+Cohen’s kappa hoặc metric phù hợp với loại nhãn.
+
+Weighted kappa cho severity nếu phù hợp.
+
+IoU box sau matching một-một.
+
+Số trường hợp không ghép được.
+
+Thời gian gán nhãn mỗi vùng.
+
+Các mốc 85% đồng thuận, kappa 0,70 và IoU 0,70 trong kế hoạch là mục tiêu pilot nội bộ, không phải tiêu chuẩn quốc tế. Nếu không đạt, phải sửa định nghĩa hoặc ảnh mẫu trước khi mở rộng.
+
+Đầu ra: Annotation Specification v0.1 → v0.2, Class Cards và báo cáo bất đồng.
+
+Ước lượng: 2 phiên; Andy khoảng 4 giờ; người thứ hai khoảng 4 giờ.
+
+V5. Kho mẫu người xác nhận
+
+Mục tiêu: Xây kho mẫu dương, âm khó và chưa chắc có nguồn gốc rõ ràng.
+
+Thực hiện:
+
+Mở rộng trang review ALN-282.
+
+Chọn mẫu phân tầng theo RF score, loại cáp, video và nhóm lỗi.
+
+Ghi lớp, trạng thái, lý do không lỗi và người xác nhận.
+
+Nhóm âm khó gồm bụi, mốc, bóng, loá, mép cáp, khe sợi, phụ kiện và chấm tối trong khe.
+
+Không lấy proposal RF làm positive chỉ vì model đã phát hiện.
+
+Chỉ đưa vào kho positive sau khi người xác nhận theo V4.
+
+Không dùng E3 làm kho phát triển.
+
+Đầu vào: 10.249 RF proposals, 1.408 ảnh LineVue và Annotation Specification V4.
+
+Đầu ra: Kho mẫu có version và provenance.
+
+Đánh giá: Kiểm tra độ phủ theo cáp/video/lớp; số mẫu thiếu; số ảnh trùng; tỷ lệ uncertain; xác nhận không có E3 trong kho phát triển.
+
+Lưu ý: Mục tiêu 30–50 positive/lớp/cáp và 50–100 hard negative/cáp là mục tiêu lấy mẫu khi dữ liệu cho phép, không phải điều kiện giả định rằng mọi lớp đều có đủ mẫu.
+
+Ước lượng: 0,5 phiên máy; 2–4 giờ người xác nhận.
+
+V6. Ngưỡng nhìn thấy theo số đo
+
+Mục tiêu: Xác định giới hạn quan sát và khả năng phát hiện theo lớp/cáp, không chọn ngưỡng chỉ vì AUC cao.
+
+Thực hiện:
+
+Lấy mẫu lỗi rõ, lỗi nhẹ, nền lành và hard negative.
+
+Đo tương phản, chiều dài, chiều rộng theo sợi, diện tích và tính liên tục.
+
+Phân tích theo lớp và loại cáp.
+
+Dùng đường Precision–Recall hoặc ROC phù hợp.
+
+Chọn điểm vận hành theo chi phí bỏ sót, báo nhầm và công người.
+
+Dùng bootstrap theo video nếu số video đủ; không bootstrap frame như thể mọi frame độc lập.
+
+Đầu ra: Bảng ngưỡng nhìn thấy v0.1 theo lớp/cáp, kèm độ bất định.
+
+Đánh giá: Báo cáo P/R, số positive/negative, số video/cáp, confidence interval và chi phí thao tác.
+
+Ước lượng: 1 phiên.
+
+GIAI ĐOẠN 3 — TỪ ĐIỂN ĐẶC TÍNH VÀ KIỂM ĐỊNH ĐẶC TÍNH
+
+V7. EXP-110 — Feature Dictionary và độ lặp lại phép đo
+
+Mục tiêu: Chuyển các đặc tính đang có thành phép đo có định nghĩa, phiên bản và điều kiện sử dụng rõ ràng.
+
+Nhóm đặc tính ưu tiên:
+
+Hình học: góc lệch sợi, chiều dài, chiều rộng theo sợi, diện tích, độ thuôn.
+
+Texture: nhám, năng lượng cạnh, coherence.
+
+Tương phản: local contrast, signed contrast, độ sáng tương đối với nền.
+
+Cấu trúc: số mảnh, liên tục, phân nhánh, khoảng cách tới lỗi gần nhất.
+
+Hướng: hướng vân và đáp ứng Gabor theo hướng.
+
+Ngữ cảnh: khoảng cách mép cáp, vùng nền cục bộ và cấu trúc sợi lân cận.
+
+Đặc tính phụ: depth_visual_proxy, box-mask overlap, box width/strand width.
+
+Không dùng physical_depth nếu chỉ có ảnh RGB 2D. depth_visual_proxy chỉ là chỉ dấu hình ảnh gián tiếp, không phải phép đo độ sâu vật lý.
+
+Thực hiện:
+
+Dùng lại code và kết quả EXP-095/096/097/101 khi phù hợp.
+
+Ghi rõ công thức, vùng đo và phiên bản code.
+
+Đo trên mask người, mask SAM và box ở các nhánh riêng.
+
+Kiểm tra độ nhạy khi thay crop, mask, nền hoặc hướng cáp.
+
+Ghi trạng thái không hợp lệ thay vì ép ra số.
+
+Giữ cả raw value và normalized value.
+
+Giữ dấu của tương phản, không chuẩn hóa mất chiều sáng/tối.
+
+Đưa gabor_response vào danh mục đo; không coi Gabor là bộ phân loại đã được xác nhận.
+
+Gabor bank cố định làm baseline; tối ưu bank hoặc dùng PSO/GA chỉ sau khi có tập validation độc lập theo video.
+
+Đầu ra: FEATURE_DICTIONARY v0.1, module đo có version, unit tests và báo cáo repeatability.
+
+Đánh giá:
+
+Cùng đầu vào, cùng version phải cho kết quả xác định.
+
+Độ lệch khi đổi mask/vùng đo phải được lượng hóa.
+
+Mỗi đặc tính có n, số video, số cáp và điều kiện hợp lệ.
+
+Không chuyển trạng thái sang MEASURED nếu thiếu n, vùng đo hoặc version.
+
+Ước lượng: 1,5 phiên.
+
+V8. Kiểm định đặc tính chung và đặc tính riêng theo nguồn/cáp
+
+Mục tiêu: Xác định đặc tính nào dùng chung được về phép đo và đặc tính nào cần hiệu chỉnh riêng.
+
+Phân loại trạng thái:
+
+COMMON: phép đo và hành vi đã được kiểm tra trong phạm vi xác định.
+
+COMMON_MEASURE_DOMAIN_THRESHOLD: phép đo chung, ngưỡng riêng theo domain.
+
+DOMAIN_SPECIFIC: chỉ có căn cứ trong một domain/cáp.
+
+UNVALIDATED: chưa đủ bằng chứng.
+
+Thực hiện:
+
+So sánh Hydro và LineVue.
+
+Phân tích theo từng loại cáp.
+
+Kiểm tra leave-one-cable-out.
+
+Kiểm tra bootstrap theo video.
+
+Ghi AUC, PR, CI và cỡ mẫu.
+
+Không lấy AUC trong nguồn làm bằng chứng tự động chuyển ngưỡng sang nguồn khác.
+
+Không coi ba loại cáp là đại diện cho mọi loại cáp mới.
+
+Đầu ra: Hồ sơ transfer status và decision eligibility cho từng đặc tính.
+
+Đánh giá: Báo cáo riêng từng nguồn/cáp; ghi rõ đặc tính nào chỉ được gợi ý, đặc tính nào đủ điều kiện tham gia quyết định.
+
+Các mốc AUC 0,80 hoặc 0,75 chỉ là mốc sàng lọc nội bộ. Không được tự động phê duyệt đặc tính chỉ vì vượt mốc này.
+
+Ước lượng: 1,5 phiên.
+
+V9. Ranh giới lớp lỗi và thuộc tính phụ
+
+Mục tiêu: Kiểm tra khả năng phân biệt deposit, abrasion, gouge/nick, crush và các dấu hiệu phụ trong LineVue.
+
+Thực hiện:
+
+Giữ lớp con trong dữ liệu khi có căn cứ.
+
+Cho phép lớp cha SURFACE_DAMAGE.
+
+Cho phép UNCERTAIN.
+
+Ghi các thuộc tính như texture disruption, edge sharpness, signed contrast, strand-relative area, shadow và discoloration.
+
+Chấm đen/mốc phân tích theo các nhóm giả thuyết: bụi, mốc, deposit thật, chấm tối trong khe và bóng.
+
+Không dùng màu sáng/tối làm tiêu chí duy nhất để xác định lớp.
+
+Không suy luận độ sâu vật lý từ RGB.
+
+Kiểm tra ba phương án: lớp riêng; lớp cha + thuộc tính; lớp riêng có quyền uncertain.
+
+Đầu vào: V4, V5 và các ảnh LineVue đã xác nhận.
+
+Đầu ra: Class Cards và báo cáo ranh giới lớp.
+
+Đánh giá: Macro-F1, confusion matrix, precision/recall từng lớp, số uncertain, kết quả theo video và tỷ lệ bất đồng người gán nhãn.
+
+Ước lượng: 2 phiên.
+
+V10. EXP-C — Audit nhãn Hydro và 142 mask scratch
+
+Mục tiêu: Xác định nhãn Hydro dùng được cho nhiệm vụ nào; không coi toàn bộ box/mask hiện tại là ground truth hình học tuyệt đối.
+
+Thực hiện:
+
+Giữ nhãn Hydro cho huấn luyện detector hoặc tham chiếu ngữ nghĩa trong phạm vi được xác nhận.
+
+Audit độc lập 142 mask scratch.
+
+Lấy mẫu phân tầng theo lớp, cáp và chất lượng nhãn.
+
+Người xác nhận vùng và lớp trước.
+
+Máy có thể đề xuất mask; người chỉnh theo V4.
+
+Người thứ hai kiểm chéo 20–30% nếu có thể.
+
+Nếu không có người thứ hai, ghi rõ đây là kiểm tra một người và giới hạn kết luận.
+
+Lưu nguồn nhãn, người sửa, phiên bản và lịch sử hình học.
+
+Đầu ra: Bảng mức độ sử dụng được của Hydro theo lớp/nhiệm vụ; tập hình học đã được người xác nhận.
+
+Đánh giá:
+
+IoU và boundary F-score khi có nhãn đối chiếu phù hợp.
+
+Sai khác diện tích.
+
+Số lần sửa.
+
+Thời gian sửa.
+
+Tỷ lệ trường hợp không thể phân xử.
+
+Ước lượng: 2 phiên; Andy hoặc người duyệt khoảng 1–2 giờ.
+
+GIAI ĐOẠN 4 — RF VÙNG DÀY, VLM VÀ ĐO HIỆU QUẢ VẬN HÀNH
+
+V11. EXP-B — RF ở vùng dày đặc và nối mảnh
+
+Mục tiêu: Xác định nguyên nhân RF bỏ sót, định vị sai, gộp nhầm hoặc chia một lỗi thành nhiều proposal trong vùng dày.
+
+Định nghĩa dữ liệu:
+
+Mật độ phải dựa trên số instance do người xác nhận, không dựa trên số box RF.
+
+Phân tầng: 1–2, 3–5, từ 6 instance trở lên; thêm nhóm không thể đếm riêng.
+
+Mục tiêu 200–300 ROI và ít nhất 8 video độc lập nếu dữ liệu thực sự có. Nếu không đủ, dùng toàn bộ video độc lập hiện có và ghi kết quả là pilot.
+
+Thí nghiệm RF — mỗi lượt thay một yếu tố:
+
+Tile 512 làm baseline.
+
+Tile 384.
+
+Tile 256 chỉ trên vùng dày.
+
+Thử độ phân giải đầu vào.
+
+Thử số query sau khi xác minh cấu hình model và khả năng fine-tune.
+
+So sánh RF proposal với phương án RF ROI + pixel segmentation.
+
+Không đồng nhất num_select với num_queries. Mọi thử nghiệm query phải xác minh kiến trúc, cấu hình huấn luyện và giới hạn VRAM thực tế.
+
+Thử nghiệm nối mảnh:
+
+M0: baseline theo quy tắc hiện tại.
+
+M1: khe theo trục vết 0,25 / 0,5 / 0,75 bề rộng sợi.
+
+M2: bổ sung điều kiện lệch hướng 15° / 30°.
+
+M3: bổ sung skeleton, tính liên tục và tương phản nối.
+
+Các giá trị trên là nhánh thí nghiệm, không phải quy chuẩn vẽ cho con người. Không dùng khoảng cách 0,5 sợi làm luật nối duy nhất. Không tự động gộp hai lỗi khác instance hoặc khác lớp.
+
+Ba nhóm lỗi phải báo cáo riêng:
+
+Miss: không có proposal phù hợp.
+
+Localization error: có proposal nhưng hình học không đạt.
+
+Instance merge/fragmentation: gộp nhầm hoặc chia một instance thành nhiều proposal.
+
+Đầu ra: Cấu hình RF tốt nhất trong phạm vi kiểm tra, quy tắc nối được đánh giá, báo cáo box lifecycle.
+
+Đánh giá:
+
+Recall @IoU 0,3 và 0,5.
+
+Recall theo từng instance và mật độ.
+
+Tỷ lệ merge nhầm.
+
+Tỷ lệ fragmentation.
+
+Số thao tác và thời gian người.
+
+VRAM và runtime.
+
+Bootstrap theo video nếu đủ số video.
+
+Ước lượng: 3 phiên máy; người xác nhận sử dụng kho V5.
+
+V12. EXP-D — Đánh giá VLM cục bộ
+
+Mục tiêu: Kiểm tra liệu VLM chạy cục bộ có giúp mô tả hoặc gợi ý nhãn cho các dấu hiệu phụ mà feature truyền thống khó phân biệt hay không.
+
+Cấu hình thử nghiệm:
+
+Bắt đầu với Qwen2.5-VL-3B quantized trên RTX 2060 6GB.
+
+Đo VRAM và runtime thực tế trước khi chạy lô.
+
+Không mặc định 7B có thể chạy ổn định.
+
+Prompt lượt 1: mô tả dấu hiệu quan sát được, không ép lớp.
+
+Prompt lượt 2: chọn trong taxonomy đã duyệt, tối đa 3 nhãn và có UNCERTAIN.
+
+Đầu vào gồm crop RF, crop rộng có sợi lân cận, ảnh mẫu và ảnh đối chứng bóng/loá.
+
+Khoảng 100–150 crop là quy mô pilot; prompt development và test phải tách theo video.
+
+So sánh ba phương án:
+
+Feature/CV.
+
+VLM.
+
+Feature/CV + VLM.
+
+Cùng một bộ crop, cùng điều kiện đầu vào, thứ tự đánh giá được kiểm soát.
+
+Đầu ra: Báo cáo chất lượng gợi ý, runtime, VRAM và nhóm lỗi phù hợp.
+
+Đánh giá:
+
+Precision theo nhãn.
+
+Tỷ lệ uncertain.
+
+Tỷ lệ conflict.
+
+Thời gian người tăng/giảm.
+
+Lỗi do VLM tự suy diễn hoặc mô tả không có bằng chứng.
+
+VLM không tạo ground truth và không được dùng để phân xử chính nó. Mâu thuẫn giữa VLM và CV phải đưa vào CONFLICT_REVIEW.
+
+Ước lượng: 1,5 phiên.
+
+V13. Ghi log công người theo lô
+
+Mục tiêu: Đảm bảo số thao tác và thời gian đo được có thể tin cậy.
+
+Thực hiện:
+Ghi riêng các hành động:
+
+Keep.
+
+Edit.
+
+Delete.
+
+Draw.
+
+Join.
+
+Split.
+
+Reclassify.
+
+Mark uncertain.
+
+Phân biệt:
+
+Thời gian thao tác chủ động của người.
+
+Thời gian chờ hệ thống.
+
+Thời gian inference.
+
+Thời gian gián đoạn hoặc không thao tác.
+
+Kiểm tra đối chiếu log FID-009 với hành động thực tế trên giao diện. Mốc sai lệch khoảng 6% trong thử 10 ảnh chỉ là kết quả ban đầu; cần kiểm tra trên ít nhất 30 ảnh và nhiều loại thao tác trước khi dùng làm ngưỡng kiểm soát.
+
+Đầu ra: Bảng thời gian và thao tác theo ảnh/lô.
+
+Đánh giá: Đối chiếu log và quan sát thực tế; báo cáo sai lệch, ảnh lỗi và hành động bị thiếu.
+
+Ước lượng: 0,3 phiên.
+
+V14. EXP-112 — Thử nghiệm chốt: tra cứu đặc tính sau RF có giảm công người không?
+
+Mục tiêu: Đây là thử nghiệm quyết định giá trị vận hành của kiến trúc đặc tính.
+
+Hai nhánh so sánh:
+
+A: Stage 1 Hạng 1 hiện hành.
+
+B: Hạng 1 + đo và tra cứu đặc tính đã được kiểm định.
+
+Không thêm đồng thời DINOv2, chỉnh hình box, thay thứ tự review và nhiều cơ chế mới vào cùng một nhánh thử nghiệm ban đầu.
+
+Nếu cần đánh giá các nhánh bổ sung, thực hiện ablation riêng sau khi so sánh A/B cơ bản.
+
+Thiết kế:
+
+Dùng lô LineVue mới, không dùng dữ liệu đã dùng phát triển ngưỡng hoặc prompt.
+
+Cùng bộ ảnh cho A và B.
+
+Cùng quy chuẩn annotation.
+
+Cùng điều kiện phần cứng.
+
+Cùng người đánh giá hoặc thiết kế crossover có kiểm soát.
+
+Thứ tự A/B được cân bằng để giảm ảnh hưởng học trước và mệt mỏi.
+
+Nhãn tham chiếu do người xác nhận độc lập với đầu ra máy.
+
+Metric chính:
+
+Thời gian chủ động của người trên mỗi ảnh.
+
+Số thao tác trên mỗi ảnh.
+
+Công sửa/xoá/vẽ/ghép/tách.
+
+Số lỗi thật bị loại nhầm.
+
+Số lỗi bị bỏ sót.
+
+Tỷ lệ uncertain và thời gian xử lý uncertain.
+
+P/R, F1 và IoU là metric chất lượng hỗ trợ; không thay thế metric công người.
+
+Guardrails:
+
+Không chấp nhận giảm công bằng cách làm tăng bỏ sót lỗi thật.
+
+Không chấp nhận giảm thao tác bằng cách tự động loại các vùng khó.
+
+Báo cáo median, IQR và phân bố theo video/lớp/cáp.
+
+Có khoảng bất định; không kết luận từ một trung bình đơn lẻ.
+
+Mốc giảm công 15% là mục tiêu nghiên cứu nội bộ, không phải ngưỡng chứng minh thống kê. Cỡ mẫu phải được xác định theo biến thiên thời gian và mức chênh lệch cần phát hiện; nếu chưa đủ, kết luận chỉ là pilot.
+
+Đầu ra: Báo cáo A/B, khuyến nghị giữ, sửa hoặc dừng tầng đặc tính.
+
+Ước lượng: 2,5 phiên máy; người xác nhận khoảng 2–4 giờ.
+
+GIAI ĐOẠN 5 — MỞ RỘNG SAU KHI CÓ BẰNG CHỨNG
+
+V15. Hiệu chỉnh cho khách hàng hoặc loại cáp mới ít dữ liệu
+
+Mục tiêu: Xác định lượng dữ liệu tối thiểu cần có để hiệu chỉnh một hồ sơ mới.
+
+Thực hiện:
+
+Thử K = 1, 3, 5, 10 mẫu lỗi.
+
+Có ảnh nền lành cùng nguồn.
+
+Dùng leave-one-cable-out hoặc leave-one-domain-out trong phạm vi dữ liệu cho phép.
+
+Chỉ hiệu chỉnh đặc tính đã có bằng chứng cần hiệu chỉnh.
+
+Không mặc định dịch toàn bộ ngưỡng z.
+
+Đánh dấu hồ sơ COLD_START, PROVISIONAL hoặc VALIDATED.
+
+Đầu ra: Quy trình cold-start và bảng mức dữ liệu tối thiểu mang tính provisional.
+
+Đánh giá: P/R, báo nhầm trên nền lành, hiệu năng trên video không dùng phát triển và độ bất định.
+
+Ước lượng: 1,5 phiên.
+
+V16. Thử nghiệm bổ sung Hydro vào detector
+
+Mục tiêu: Kiểm tra Hydro có cải thiện khả năng tìm vùng trên LineVue mà không làm giảm hiệu năng LineVue hay không.
+
+Thực hiện:
+
+H0: LineVue hiện hành.
+
+H1: LineVue + Hydro cùng lớp với tỷ lệ thử nghiệm.
+
+H2: thêm lớp Hydro mới.
+
+H3: trộn cân bằng.
+
+Có nhánh hard negative và trọng số mẫu nếu có lý do.
+
+Giữ nguyên tập kiểm LineVue.
+
+Chia theo video.
+
+Dùng nhiều seed nếu khả năng tính toán cho phép.
+
+Không thay đổi đồng thời nhiều yếu tố.
+
+Đầu ra: Báo cáo so sánh có/không thêm Hydro và khuyến nghị.
+
+Đánh giá: P/R theo lớp/cáp, khoảng bất định, công người và hiện tượng suy giảm trên LineVue.
+
+Nếu LineVue giảm đáng kể hoặc công người tăng, quay về H0. Không đưa nhánh Hydro vào sản xuất chỉ vì metric trung bình tăng.
+
+Ước lượng: 3 phiên máy.
+
+V17. Chuẩn hoá nhãn pilot và quyết định train lại RF
+
+Phần 1 — Chuẩn hoá nhãn:
+
+Chọn mẫu pilot có người xác nhận.
+
+Chuẩn hoá lớp, box, thuộc tính và severity theo V4/V7.
+
+Giữ nguồn gốc nhãn.
+
+Không đưa nhãn chưa xác nhận vào tập chuẩn.
+
+Phần 2 — Train lại RF:
+
+Chỉ thực hiện khi có đủ dữ liệu chất lượng và có quyết định riêng.
+
+Mốc 80–300 vết/lớp là định hướng lấy mẫu ban đầu, không phải quy luật phổ quát.
+
+Phải xét số video, độ đa dạng, cáp, chất lượng nhãn và tỷ lệ lỗi hiếm.
+
+So sánh với p23 trên lô mới độc lập.
+
+Đầu ra: Bộ nhãn pilot đã chuẩn hoá và báo cáo quyết định train lại.
+
+Đánh giá: P/R, công người, theo video/lớp/cáp; không chỉ dựa vào metric train/validation.
+
+Ước lượng: 1 phiên cho chuẩn hoá; ít nhất 2 phiên cho train/evaluate nếu được duyệt.
+
+V18. Mở rộng sang các lớp lỗi khác
+
+Sau khi scratch có quy trình ổn định, lặp lại chu trình:
+
+Feature Dictionary → Validation → Operational A/B
+
 Ưu tiên:
-1. Ước lượng nền cục bộ của cáp mới.
-2. So sánh với phân phối feature của profile đã có.
-3. Dịch/chỉnh ngưỡng theo feature có bằng chứng ổn định.
-4. Chỉ hiệu chỉnh feature được chứng minh cần thích ứng.
-5. Giữ các feature khác ở trạng thái chưa hiệu chuẩn.
-6. Kiểm tra trên một số ảnh/video không tham gia tạo profile.
-Không nên điều chỉnh tất cả ngưỡng bằng một hệ số duy nhất.
-Phải có trạng thái profile
-- COLD_START: chưa đủ dữ liệu.
-- PROVISIONAL: đã có hiệu chỉnh ban đầu.
-- VALIDATED: đã kiểm tra độc lập.
-- PRODUCTION_APPROVED: được duyệt vận hành.
-- SUSPENDED: có drift hoặc lỗi nghiêm trọng.
-Đây là cách an toàn hơn việc lưu một ngưỡng rồi mặc định nó có hiệu lực cho khách mới.
 
-Các nghiên cứu few-shot industrial anomaly detection có thử nghiệm 1/2/4-shot, nhưng đó là các giao thức cụ thể của nghiên cứu và benchmark, không phải bằng chứng rằng 1–4 mẫu đủ để hiệu chuẩn ngưỡng vật lý cho cáp. 
-Open Access CVF+2
+Welded strand.
 
+Spaced strand.
 
-Q11. Tích hợp đặc tính FINAL vào RF-DETR rồi train
-Trả lời ngắn
-Tôi chọn lộ trình (e) trước, (a) có kiểm soát sau, (d) song song; (b) khi dữ liệu đủ; (c) chưa ưu tiên.
+Bent strand.
 
-Không nên đưa toàn bộ feature table vào RF-DETR ngay khi bảng chưa được xác nhận. Đặc tính phải được chứng minh độc lập trước khi trở thành mục tiêu huấn luyện.
-Xếp hạng năm phương án
-Phương án	Khuyến nghị	Lý do
-(a) Chuẩn hóa nhãn train	Có điều kiện	Chỉ làm sau khi taxonomy và quy tắc hình học được duyệt
-(b) Auxiliary heads / multi-task	Giai đoạn sau	Có thể học thuộc tính, nhưng cần nhãn thuộc tính tin cậy
-(c) Đặc tính làm đầu vào phụ	Chưa ưu tiên	Dễ phụ thuộc pipeline feature và lỗi hiệu chuẩn
-(d) Hard negatives / sample weighting	Nên thử sớm	Có thể cải thiện phân biệt nền và lỗi khó
-(e) Giữ RF, tra cứu sau detect	Bắt buộc làm baseline	Đo giá trị của bảng mà không thay đổi detector
+Broken strand.
 
-Lộ trình kỹ thuật
-Giai đoạn 1 — Không thay RF-DETR
+Các lớp khác theo mức độ sẵn có của dữ liệu.
 
-RF-DETR sinh candidate. Bộ đặc tính chạy sau detector để:
-- phân loại lại;
-- phát hiện xung đột;
-- đề xuất box/mask;
-- cảnh báo OOD;
-- ưu tiên review.
-Đo công người/ảnh. Đây là baseline bắt buộc.
+Không sao chép ngưỡng scratch sang lớp khác. Mỗi lớp phải có hồ sơ dữ liệu, đặc tính và quyết định riêng.
 
-Giai đoạn 2 — Chuẩn hóa nhãn
+Đầu ra: Hồ sơ đặc tính và kết quả đánh giá theo từng lớp.
 
-Chỉ chuẩn hóa nhãn của các mẫu đã được người duyệt theo quy tắc đã khóa. Không tự động sửa toàn bộ nhãn cũ bằng feature table rồi dùng chính chúng làm dữ liệu huấn luyện.
+Ước lượng: Khoảng một tuần/lớp, phụ thuộc dữ liệu và người xác nhận.
 
-Giai đoạn 3 — Hard-negative mining
+V19. Nghiệm thu cuối trên E3
 
-Thu thập các vùng nền dễ bị nhầm:
-- strand bình thường;
-- phản sáng;
-- bóng;
-- giao nhau;
-- vùng mòn nhưng không phải scratch;
-- các vùng texture mạnh.
-Chỉ đưa vào negative set sau khi người kiểm tra xác nhận. Trường hợp chưa rõ phải để ignore/uncertain, không ép thành negative.
+Mục tiêu: Đánh giá cuối cùng trên tập E3 được bảo vệ.
 
-Giai đoạn 4 — Auxiliary heads
+Điều kiện trước khi mở E3:
 
-Khi có nhãn thuộc tính đủ tin cậy, thử thêm các đầu ra:
-- defect class;
-- scratch width group;
-- orientation relative to strand;
-- severity/extent;
-- dense-region indicator.
-Không cần huấn luyện mọi thuộc tính ngay từ đầu.
-Rủi ro vòng lặp tự xác nhận
-Đây là nguy cơ thực sự:
-1. Dùng feature table tạo nhãn.
-2. Train RF-DETR bằng nhãn đó.
-3. Dùng RF-DETR dự đoán.
-4. Dùng feature table xác nhận RF-DETR đúng.
-Kết quả có thể tự củng cố sai lệch của chính luật ban đầu.
+Khoá model checkpoint.
 
-Cách tránh:
-- Nhãn train phải có người xác nhận độc lập.
-- Giữ một tập evaluation không tham gia tạo feature rule.
-- Tách video, không chỉ tách ảnh.
-- Feature table không được tự động quyết định nhãn của tập kiểm.
-- Báo kết quả detector và kết quả tra cứu riêng.
-- Chỉ chấp nhận cải tiến khi công người/ảnh giảm mà tỷ lệ lỗi bị bỏ sót không tăng vượt giới hạn đã duyệt.
-Bao nhiêu mẫu mỗi lớp mới nên train?
-Không có ngưỡng phổ quát. Với RF-DETR Small và GPU 6GB, tôi không khuyên đặt một con số cố định rồi coi đó là đủ.
+Khoá mã nguồn và commit.
 
-Có thể dùng các mốc để lập kế hoạch:
-- Dưới 30 instance đã review/lớp: chủ yếu nghiên cứu feature và lỗi nhãn.
-- 30–100: thử nghiệm huấn luyện có kiểm soát, kết luận còn yếu.
-- 100–300: có thể đánh giá một thử nghiệm fine-tune nếu có nhiều video và hình thái đa dạng.
-- Trên 300: bắt đầu có điều kiện tốt hơn để thử auxiliary attributes, nhưng vẫn phụ thuộc độ đa dạng và chất lượng nhãn.
-Đây là mốc quản lý thử nghiệm, không phải định luật thống kê. 300 vết cùng một kiểu trong một video không thay thế được dữ liệu đa dạng từ nhiều video/cáp.
+Khoá cấu hình inference.
 
-Kết luận Q11: Đặc tính FINAL nên đi vào RF-DETR trước hết dưới dạng định nghĩa nhãn và dữ liệu huấn luyện có kiểm soát, không phải tất cả đều phải biến thành input tensor hoặc loss function.
+Khoá taxonomy.
 
-Q12. Nếu chọn D hoặc E: khi nào LineVue ổn định và đưa Hydro vào thế nào?
-Trả lời ngắn
-Chọn D làm trình tự triển khai. Nhưng ổn định LineVue không có nghĩa là đạt một con số recall hoặc chạy tốt vài lô. Phải ổn định cả chất lượng phát hiện, công người/ảnh và khả năng giữ kết quả qua các lô/video mới.
+Khoá annotation specification.
 
-EXP-027 cho thấy khởi tạo từ Hydro rồi fine-tune LineVue tốt hơn COCO trong thí nghiệm được mô tả; EXP-020 cho thấy Hydro chạy thẳng trên LineVue không có tín hiệu. Vì vậy, Hydro nên được xem là nguồn hỗ trợ học biểu diễn, không phải nguồn chuẩn hóa ngưỡng LineVue. Pasted markdown(4).md
+Khoá metric và matching rule.
 
-Định nghĩa LineVue ổn định
-Tôi đề xuất yêu cầu đồng thời năm điều kiện:
-Tiêu chí	Mốc đề xuất ban đầu
-Số lô Stage 1	Ít nhất 3 lô liên tiếp
-Video/điều kiện	Có nhiều video, không chỉ cùng một video
-Công người/ảnh	Không dao động lớn giữa các lô; không còn xu hướng tăng/giảm mạnh
-Recall lỗi quan trọng	Không tụt vượt giới hạn đã duyệt
-Profile đặc tính	Các feature trọng yếu không thay đổi phân phối ngoài mức dự kiến
+Lưu checksum và manifest.
 
-Không lấy “chênh dưới 5%” làm chuẩn tuyệt đối. Có thể dùng 5% làm mốc cảnh báo thử nghiệm, nhưng phải xét số ảnh, số defect và độ bất định.
-Đề xuất tiêu chí vận hành
-- Công người/ảnh giảm ít nhất 15% so với baseline thủ công hoặc baseline hiện tại, nếu phép đo thời gian xác nhận được.
-- Không tăng đáng kể số lỗi nghiêm trọng bị bỏ sót.
-- Không có lớp quan trọng nào giảm recall vượt giới hạn được chủ dự án duyệt.
-- Không có một loại cáp/video mới làm tăng đột biến thao tác sửa.
-- Kết quả ổn định trên ít nhất 3 lô liên tiếp.
-Các ngưỡng này là đề xuất để Andy duyệt, chưa phải tiêu chí đã được xác nhận.
-Đưa Hydro vào sau khi LineVue ổn định
-Không nên làm một lần theo kiểu trộn toàn bộ Hydro và LineVue rồi train lại.
+Ghi rõ người thực hiện và thời điểm đánh giá.
 
-Tôi đề nghị bốn thử nghiệm tách biệt:
-Thử nghiệm	Dữ liệu	Mục đích
-H0	Model LineVue hiện hành	Baseline không thay đổi
-H1	Hydro bổ sung cùng lớp	Kiểm tra khả năng tăng đa dạng hình thái
-H2	Hydro bổ sung lớp mới	Kiểm tra khả năng mở rộng taxonomy
-H3	Hydro + LineVue, huấn luyện lại có cân bằng	Kiểm tra khả năng tổng quát hóa
+E3 chỉ được dùng cho đánh giá cuối một lần theo quy trình đã duyệt. Không dùng kết quả E3 để chỉnh ngưỡng, prompt, taxonomy hoặc model rồi báo cáo lại trên chính E3 như một kết quả độc lập.
 
-Đối với từng thử nghiệm:
-- Giữ một tập LineVue evaluation cố định.
-- Không dùng tập evaluation để chọn checkpoint hoặc chỉnh ngưỡng.
-- Theo dõi riêng từng loại cáp.
-- Báo công người/ảnh.
-- Báo false negative và false positive.
-- Nếu LineVue giảm chất lượng, phải có khả năng quay về H0.
-Cân bằng dữ liệu
-Không nên quyết định tỷ lệ Hydro/LineVue bằng một tỷ lệ cố định từ đầu. Cần thử một số mức có kiểm soát và cân bằng theo:
-- lớp;
-- loại cáp;
-- hình thái lỗi;
-- số video;
-- chất lượng nhãn.
-Hydro chỉ được thêm vào một lớp nếu mapping giữa lớp Hydro và canonical class đủ rõ. Nếu không, giữ nhãn nguồn và không ép ánh xạ.
-Đặc tính Hydro nên xây khi nào?
-Làm song song ở mức khảo sát, chưa đưa vào profile vận hành LineVue.
+Đầu ra: Báo cáo nghiệm thu, giới hạn sử dụng và danh sách rủi ro còn tồn tại.
 
-Cụ thể:
-- Đo Hydro theo cùng định nghĩa feature.
-- Lưu riêng profile Hydro.
-- Kiểm tra sự khác biệt với LineVue.
-- Chỉ dùng làm dữ liệu bổ sung cho detector nếu thử nghiệm chứng minh có lợi.
-- Không lấy ngưỡng Hydro để thay ngưỡng LineVue.
-Đây là cách tận dụng dữ liệu công khai mà không làm nhiễm chuẩn nghiệp vụ của khách hàng.
+Đánh giá: Theo protocol được khoá trước. E3 gồm 20 ảnh/60 vết theo hồ sơ hiện tại; đây là tập nhỏ và các box cũng có yếu tố đánh giá bằng mắt, vì vậy kết quả phải được diễn giải là nghiệm thu trong phạm vi tập này, không phải bằng chứng tổng quát cho mọi nguồn cáp.
 
-Q10. Kế hoạch 2–3 tuần: việc nào trước, việc nào không nên làm?
-Trả lời ngắn
-Tôi đề nghị không triển khai đồng thời tất cả 9 lớp. Trong 2–3 tuần, tập trung xây được một hệ thống đặc tính có định nghĩa rõ, đo lặp lại được và có thể kiểm chứng, bắt đầu từ scratch, sau đó deposit và crush/abrasion.
-Tuần 1 — Khóa khung đo lường
-Ưu tiên số 1
-1. Chốt taxonomy chung và mapping Hydro/LineVue.
-2. Chốt dictionary cho feature: định nghĩa, đơn vị, công thức, scale, vùng đo.
-3. Chọn một nhóm feature cho scratch.
-4. Kiểm tra code đo feature trên các ảnh có người review.
-5. Xác định feature nào là COMMON, DOMAIN_SPECIFIC hoặc UNVALIDATED.
-Đầu ra:
-- FEATURE_DICTIONARY v0.1.
-- CANONICAL_CLASSES v0.1.
-- Scratch feature profile v0.1.
-- Báo cáo chất lượng đo.
-Không làm: thêm hàng loạt ngưỡng mới vào REF-018 trước khi thống nhất định nghĩa và phép đo.
-Tuần 2 — Xây profile LineVue scratch
-1. Review mẫu scratch và nền cáp lành.
-2. Đo lại các feature quan trọng.
-3. Kiểm tra riêng từng loại cáp.
-4. Thử local normalization và strand-relative geometry.
-5. Xác định đặc tính chung/riêng.
-6. Tạo profile thử nghiệm, chưa cho phép tự động phân loại cuối.
-Đầu ra:
-- LINEVUE_SCRATCH_PROFILE v0.1.
-- Bảng phân phối feature.
-- Các trường hợp feature mâu thuẫn.
-- Báo cáo chuyển cáp/ngoài phân phối.
-Tuần 3 — Kiểm chứng tích hợp và giá trị vận hành
-1. Chạy detector hiện hành.
-2. Đo feature trên vùng detector đề xuất.
-3. Tra profile và đưa ra gợi ý lớp/cảnh báo.
-4. So sánh với quy trình hiện tại về công người/ảnh.
-5. Review các lỗi phân loại và vùng chưa chắc chắn.
-6. Chốt feature nào được phép dùng tự động, feature nào chỉ hỗ trợ người.
-Đầu ra:
-- Pipeline detector → feature → profile → review.
-- Báo cáo công người/ảnh.
-- Danh sách feature được duyệt hoặc phải nghiên cứu thêm.
+Ước lượng: 1 phiên.
 
-Những việc tôi khuyên không làm trong 2–3 tuần
-Không nên làm	Vì sao
-Gộp tất cả ngưỡng Hydro và LineVue	EXP-095 đã cho thấy thất bại
-Xây đủ 9 lớp cùng lúc	Dàn trải nguồn lực, khó review
-Đặt depth_mm từ ảnh RGB	Không có cơ sở đo chiều sâu vật lý
-Dùng box vẽ tay làm chuẩn pixel tuyệt đối	Nhãn chưa có độ chính xác đo lường
-Tối ưu mọi feature bằng ML ngay	Chưa biết feature nào thực sự hữu ích
-Train lại RF-DETR ngay	Chưa khóa nhãn và đặc tính
-Đưa feature table thành input RF ngay	Rủi ro vòng lặp tự xác nhận
-Dùng 1/3/5-shot để tuyên bố profile ổn định	Không đủ cơ sở tổng quát hóa
-Xây một hệ thống cảnh báo tự động cho lớp chưa xác thực	Rủi ro vận hành
+5. THIẾT KẾ ĐÁNH GIÁ VÀ QUY TẮC THỐNG KÊ CHUNG
 
+5.1. Matching box
 
-15. Những điểm tôi cho rằng nhóm đang hiểu chưa chính xác
-Đây là phần quan trọng hơn việc chọn A–E.
-1. “Đặc tính kỹ thuật” không đồng nghĩa với “ngưỡng phân loại”
-Một đặc tính là đại lượng đo được. Một ngưỡng là quy tắc quyết định. Hai thứ không thể đồng nhất.
+Không dùng phép ghép tham lam đơn giản nếu có nhiều box gần nhau.
 
-Ví dụ, scratch width = 1.5 strand widths là mô tả hình học. Nó không có nghĩa mọi vùng rộng 1.5 strand widths đều là scratch.
-2. “Ngưỡng chung” không phải mục tiêu bắt buộc
-Một đại lượng có thể có ý nghĩa chung nhưng phân phối khác nhau theo cáp. Không cần ép mọi feature về một ngưỡng chung để gọi là hệ thống đa miền.
-3. “Bảng đặc tính” không thể thay hoàn toàn ground truth
-Bảng đặc tính giúp:
-- chuẩn hóa cách đo;
-- mô tả các lớp;
-- phát hiện mâu thuẫn;
-- hỗ trợ phân loại;
-- xác định trường hợp cần review.
-Nhưng bảng không thể tự chứng minh một vùng ảnh là scratch nếu dữ liệu tham chiếu và định nghĩa lớp chưa được xác nhận.
-4. “Detector chung” không có nghĩa “một model phải làm tất cả”
-Detector có thể chung, trong khi calibration và decision profile riêng. Đây là phân tách trách nhiệm có lợi cho việc tiếp nhận cáp mới.
-5. “Đưa đặc tính vào RF-DETR” không nhất thiết phải đưa mọi feature thành đầu vào
-Có thể dùng đặc tính để:
-- tạo nhãn huấn luyện nhất quán;
-- bổ sung nhãn thuộc tính;
-- mining hard negatives;
-- xây auxiliary task;
-- hiệu chuẩn sau detect.
-Không cần thay kiến trúc ngay lập tức.
-6. Công người/ảnh phải là tiêu chí quyết định
-Một bảng có AUC cao hoặc một detector có recall cao vẫn có thể làm tăng công nếu tạo quá nhiều candidate sai, vùng trộn lẫn khó sửa hoặc box không đúng hình học.
+Quy trình:
 
-Đây là lý do tôi không khuyến nghị tối ưu bảng chỉ bằng AUC.
+Xác định điều kiện matching trước, ví dụ IoU tối thiểu.
 
-16. Đề xuất thay đổi trực tiếp đối với ALN-REF-018 V2
-Tôi không khuyên xóa bảng hiện tại. Nên giữ nguyên dữ liệu và chuyển dần thành cấu trúc chuẩn hóa.
-REF-018 V3 — Technical Feature Registry
-Kiến trúc đề xuất
-Đề xuất tổ chức dữ liệu, chưa phải quyết định đã duyệt.
-Phần	Nội dung
-A	Feature dictionary
-B	Canonical defect taxonomy
-C	Hydro profile
-D	LineVue profile
-E	Cable-specific profile
-F	Decision thresholds
-G	Validation and provenance
-H	OOD and uncertainty rules
-I	Model integration mapping
+Tìm matching một-một tối đa số cặp hợp lệ.
 
+Nếu có nhiều matching cùng số cặp, tối ưu tiêu chí phụ đã định nghĩa trước.
 
-Mỗi dòng feature cần có trạng thái độc lập:
-- MEASURED
-- MEASUREMENT_REVIEWED
-- SEMANTIC_VALIDATED
-- THRESHOLD_VALIDATED
-- TRANSFER_VALIDATED
-- OPERATIONAL_VALIDATED
-- FINAL
-Không nên chỉ có REVIEW, TẠM, CHỜ REVIEW. Những trạng thái đó không cho biết chính xác feature đã được xác nhận đến mức nào.
+Báo cáo TP, FP, FN và unmatched.
 
-17. Quyết định đề nghị Andy duyệt
-Tôi đề xuất chốt 7 quyết định sau:
-Mã	Đề xuất quyết định
-D1	Chọn kiến trúc B, triển khai theo thứ tự D
-D2	Chuẩn hóa định nghĩa/đo lường chung, không ép ngưỡng chung
-D3	LineVue là profile vận hành ưu tiên; Hydro là profile riêng và nguồn hỗ trợ detector
-D4	Xây taxonomy phân cấp; tách lớp lỗi, thuộc tính và trạng thái cảnh báo
-D5	Bắt đầu với scratch, sau đó deposit, crush/abrasion
-D6	Chỉ tích hợp feature FINAL vào RF-DETR sau khi có kiểm chứng độc lập
-D7	Thước nghiệm thu cuối là công người/ảnh, kèm các giới hạn chất lượng và tỷ lệ bỏ sót
+Không để một prediction ghép với nhiều GT hoặc ngược lại.
 
-18. Ba EXP nên thực hiện tiếp
-Tôi đề nghị không tạo quá nhiều EXP nhỏ. Có thể gom thành ba nhánh có đầu ra rõ ràng:
-EXP đề xuất	Mục tiêu	Đầu ra
-EXP-FEATURE-01	Khóa phép đo và dictionary scratch	Feature definitions + measurement tests
-EXP-FEATURE-02	Kiểm tra chung/riêng theo cáp và nguồn	Profile LineVue/Hydro + transfer report
-EXP-FEATURE-03	Tra cứu đặc tính sau RF-DETR	Decision engine + human effort evaluation
+Báo cáo tối thiểu:
 
-Không nên đưa việc train RF-DETR vào ba EXP đầu. Đó là bước sau khi đặc tính và quy tắc nhãn đã được kiểm chứng.
+IoU 0,3 là metric chính theo quy ước dự án hiện tại.
 
-19. Phán quyết cuối cùng
-B + D
-B làm kiến trúc dài hạn. D làm thứ tự triển khai.
-- Một detector chung tìm vùng nghi lỗi.
-- Một hệ đo lường chung định nghĩa đặc tính.
-- Profile riêng theo nguồn và loại cáp.
-- Bộ quyết định có khả năng từ chối phân loại khi không chắc chắn.
-- RF-DETR chỉ được huấn luyện bằng nhãn/đặc tính đã được xác nhận.
-- Hiệu quả cuối được đánh giá bằng công người/ảnh.
+IoU 0,5 là metric bổ sung.
 
-Điều tôi muốn Andy tránh nhất: biến REF-018 thành một bảng chứa thật nhiều con số và ngưỡng nhưng không biết con số đó đã được đo đúng, có chuyển được giữa cáp hay có làm giảm công người hay chưa.
+Center matching chỉ là chẩn đoán khi phù hợp.
 
-Một bảng nhỏ, có định nghĩa rõ, đo lặp lại được và có kiểm chứng độc lập sẽ có giá trị hơn một bảng rất lớn nhưng tất cả vẫn ở trạng thái REVIEW/TẠM.
+Báo cáo theo lớp, kích thước, mật độ, cáp và video.
 
-Nếu triển khai tiếp, bước đầu tiên nên là khóa Feature Dictionary và taxonomy, không phải đo thêm hàng trăm mẫu hay train lại RF-DETR. Khi hai thứ đó được chốt, việc mở rộng các lớp còn lại sẽ ít rủi ro hơn.
+5.2. Đo công người
 
-Tài liệu tham chiếu ngoài phiếu
-- ISO 25178-2:2021 — tham số đo texture bề mặt theo phương pháp đo diện; chỉ dùng làm tham chiếu về ngôn ngữ đo lường bề mặt, không phải chuẩn ngưỡng defect cáp. 
-  ISO+1
-- ISO 25178-700:2022 — hiệu chuẩn, điều chỉnh và xác minh thiết bị đo địa hình bề mặt. 
-  ISO
-- A comprehensive survey for real-world industrial surface defect detection (Journal of Manufacturing Systems, 2026) — tổng quan close-set/open-set và 2D/3D trong phát hiện lỗi công nghiệp. 
-  ScienceDirect
-- FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection (CVPR 2026) — một ví dụ nghiên cứu few-shot, không phải bằng chứng rằng 1–4 ảnh đủ để tạo profile cáp vận hành. 
-  Open Access CVF
-Giới hạn của tư vấn: Các số liệu EXP và hiện trạng Hydro/LineVue ở trên là dữ liệu được trích từ phiếu của nhóm, không phải tôi đã chạy lại thí nghiệm. Các ngưỡng và cỡ mẫu tôi đề xuất là mốc thiết kế nghiên cứu để Andy xem xét, không phải tiêu chuẩn kỹ thuật đã được chứng nhận.
+Metric vận hành chính:
+
+Human effort per image = active human time + action counts
+
+Không gộp thời gian inference vào thời gian người thao tác. Phải báo cáo riêng thời gian máy, thời gian chờ và thời gian người chủ động.
+
+Các hành động phải phân biệt: keep, edit, delete, draw, join, split, reclassify, uncertain.
+
+5.3. Khoảng bất định và tính độc lập
+
+Báo cáo số ảnh, số video, số cáp và số lỗi.
+
+Khi bootstrap, đơn vị lấy mẫu phải phù hợp với cấu trúc phụ thuộc; ưu tiên video thay vì frame.
+
+Báo cáo confidence interval khi cỡ mẫu cho phép.
+
+Không diễn giải chênh lệch nhỏ trên vài video là cải thiện chắc chắn.
+
+Kết quả theo lớp hiếm phải ghi rõ số mẫu và độ bất định.
+
+5.4. Không trộn ba loại bằng chứng
+
+Mọi báo cáo phải phân biệt:
+
+Kết quả đo: số liệu trực tiếp từ thí nghiệm.
+
+Kết quả pilot: có dữ liệu nhưng chưa đủ để khẳng định tổng quát.
+
+Giả thuyết/đề xuất: chưa được kiểm nghiệm.
+
+Không đổi trạng thái từ giả thuyết sang đã xác nhận chỉ vì một lần chạy cho kết quả tốt.
+
+6. CỔNG KIỂM SOÁT VÀ ĐIỀU KIỆN CHUYỂN GIAI ĐOẠN
+
+Các cổng dưới đây là cơ chế quản trị đề xuất của bản v1.1. Chúng không thay thế quy định phê duyệt README đang có hiệu lực.
+
+G1 — Sẵn sàng dữ liệu và taxonomy
+
+Điều kiện:
+
+V1 hoàn thành.
+
+V2 có schema và version.
+
+V3 có manifest và split theo video.
+
+Nhãn chưa ánh xạ được ghi rõ.
+
+Không có tuyên bố độc lập cho tập còn trùng video.
+
+Không đạt: tiếp tục chuẩn bị dữ liệu; không mở rộng đánh giá mô hình.
+
+G2 — Sẵn sàng annotation
+
+Điều kiện:
+
+V4 có quy chuẩn và ảnh mẫu.
+
+Có kết quả pilot đồng thuận.
+
+Bất đồng được ghi lại.
+
+V5 có nguồn gốc và trạng thái xác nhận.
+
+V6 tách được lỗi rõ, lỗi nhẹ và nền khó.
+
+Không đạt: sửa annotation specification; không lấy nhãn chưa ổn định làm ground truth.
+
+G3 — Sẵn sàng đo đặc tính
+
+Điều kiện:
+
+V7 có định nghĩa, công thức, vùng đo và version.
+
+V8 có phân tích theo nguồn/cáp.
+
+Đặc tính không đủ bằng chứng ở trạng thái UNVALIDATED.
+
+Không dùng ngưỡng chuyển nguồn chưa được xác nhận.
+
+Không đạt: giữ đặc tính ở chế độ đo/nghiên cứu, không cho tự quyết.
+
+G4 — Sẵn sàng thử nghiệm hệ thống
+
+Điều kiện:
+
+V9 có báo cáo ranh giới lớp.
+
+V10 có audit nhãn Hydro.
+
+V11 có phân tích riêng miss, localization, merge và fragmentation.
+
+V12 có benchmark runtime và chất lượng.
+
+V13 log công người đã được kiểm tra.
+
+Không đạt: không tích hợp các nhánh mới vào pipeline vận hành.
+
+G5 — Sẵn sàng thử nghiệm chốt và nghiệm thu
+
+Điều kiện:
+
+V14 có thiết kế A/B trên lô mới.
+
+Metric và guardrails được khoá trước.
+
+Không có rò rỉ dữ liệu.
+
+Kết quả công người và chất lượng được báo cáo đồng thời.
+
+Chỉ sau đó mới quyết định V15–V18.
+
+V19 thực hiện trên E3 sau khi khoá toàn bộ cấu hình.
+
+Không đạt: không tuyên bố hệ thống đã giảm công hoặc đã sẵn sàng sản xuất.
+
+7. QUẢN LÝ THỬ NGHIỆM, MÃ NGUỒN VÀ TÀI LIỆU
+
+Mọi thử nghiệm cần phê duyệt README theo QĐ 109 trước khi chạy.
+
+README tối thiểu phải có:
+
+Mã và tên thử nghiệm.
+
+Câu hỏi nghiên cứu.
+
+Giả thuyết.
+
+Phạm vi và giới hạn.
+
+Dataset manifest và split.
+
+Đầu vào, đầu ra.
+
+Model, checkpoint, config, seed.
+
+Biến độc lập và biến kiểm soát.
+
+Metric và matching rule.
+
+Cỡ mẫu và cách lấy mẫu.
+
+Điều kiện dừng.
+
+Rủi ro và phương án xử lý.
+
+Kết quả dự kiến không được diễn giải quá mức.
+
+Người phê duyệt.
+
+Kết quả thực tế và sai lệch so với kế hoạch.
+
+Mỗi lần chạy phải lưu:
+
+Commit hoặc source version.
+
+Checkpoint hash.
+
+Config hash.
+
+Dataset manifest hash.
+
+Seed.
+
+Log runtime/VRAM.
+
+Prediction và kết quả matching.
+
+Báo cáo metric.
+
+Các trường hợp lỗi đại diện.
+
+Không ghi đè kết quả cũ. Mỗi lần sửa quy tắc hoặc code phải tạo phiên bản có thể truy lại.
+
+8. LỊCH TRIỂN KHAI VÀ NGUỒN LỰC
+
+8.1. Lịch dự kiến
+
+Thời gian
+
+Hạng mục
+
+Kết quả cần đạt
+
+Tuần 1
+
+V1, V2, V3, khởi động V4
+
+Taxonomy, schema, manifest, annotation v0.1
+
+Tuần 2
+
+Hoàn thiện V4, V5, V6, V7; khởi động V10/V11 nếu đủ điều kiện
+
+Quy chuẩn nhãn, kho mẫu, feature dictionary
+
+Tuần 3
+
+V8, V9, V10, V11, V12, V13, V15/V16 ở nhánh nghiên cứu riêng
+
+Báo cáo đặc tính, Hydro, RF vùng dày, VLM, log
+
+Tuần 4
+
+V14
+
+Kết quả A/B về công người và chất lượng
+
+Sau tuần 4
+
+V17, V18, V19
+
+Chuẩn hoá nhãn, mở rộng lớp, nghiệm thu E3
+
+Lịch 4 tuần là kế hoạch mục tiêu, không phải cam kết hoàn thành bất kể chất lượng dữ liệu. Nếu V4 hoặc các điều kiện dữ liệu chưa đạt, phải lùi các bước phụ thuộc; không bỏ qua kiểm định để giữ lịch.
+
+8.2. Nguồn lực
+
+Nguồn lực
+
+Dự kiến
+
+Máy tính
+
+Máy cục bộ hiện có, RTX 2060 6GB
+
+Ngân sách
+
+0 USD
+
+Claude/ChatGPT
+
+Hỗ trợ phân tích, viết tài liệu, code và kiểm tra
+
+Andy
+
+Chủ dự án, duyệt quy chuẩn, quyết định thử nghiệm và nghiệm thu
+
+Người thứ hai
+
+Kiểm tra độc lập V4 và một phần V10 nếu có
+
+Thời gian máy
+
+Khoảng 25–28 phiên cho V1–V17(1), theo ước lượng của bản gốc
+
+Thời gian Andy
+
+Khoảng 6–10 giờ
+
+Người thứ hai
+
+Khoảng 4–6 giờ
+
+V18
+
+Tính riêng theo từng lớp
+
+Các ước lượng thời gian phải cập nhật sau tuần đầu. Không được xem đây là dự báo chắc chắn về tốc độ hoàn thành.
+
+9. RỦI RO CHÍNH VÀ BIỆN PHÁP KIỂM SOÁT
+
+Rủi ro
+
+Hậu quả
+
+Biện pháp
+
+Box cũ không phải ground truth hình học
+
+Metric localization sai lệch
+
+V4 tạo chuẩn mới; box cũ chỉ là nhãn tham khảo
+
+Rò rỉ video
+
+Kết quả quá lạc quan
+
+Chia tập theo video và kiểm manifest
+
+Đặc tính phụ thuộc mask
+
+Ngưỡng không ổn định
+
+Ghi vùng đo, đo độ nhạy, gắn cờ
+
+Chuyển ngưỡng giữa nguồn
+
+Báo nhầm hoặc bỏ sót
+
+Hồ sơ riêng theo domain/cáp
+
+RF gộp hoặc chia vết
+
+Sai số instance và tăng công sửa
+
+Box lifecycle; đo merge/fragmentation riêng
+
+VLM suy diễn
+
+Tạo nhãn sai có vẻ thuyết phục
+
+Chỉ gợi ý, có uncertain và conflict review
+
+Thiếu người thứ hai
+
+Không đo được inter-rater
+
+Ghi rõ giới hạn; không gọi intra-rater là đồng thuận giữa người
+
+E3 bị dùng để tinh chỉnh
+
+Mất giá trị nghiệm thu
+
+Khoá E3 và quy trình mở tập
+
+Giảm thao tác nhưng tăng bỏ sót
+
+Lợi ích giả
+
+Guardrails chất lượng và kiểm tra độc lập
+
+Thiếu dữ liệu lớp hiếm
+
+Kết luận không đáng tin
+
+Ghi UNVALIDATED; không ép đủ mẫu bằng cách lấy proposal máy làm GT
+
+10. TIÊU CHÍ THÀNH CÔNG CỦA KẾ HOẠCH
+
+Kế hoạch được xem là đạt mục tiêu nghiên cứu khi có đủ bằng chứng để trả lời:
+
+Annotation Specification có giúp người gán nhãn tạo nhãn nhất quán hơn không?
+
+Các đặc tính kỹ thuật có phép đo tái lập được không?
+
+Đặc tính nào dùng chung được về phép đo, đặc tính nào cần ngưỡng riêng?
+
+RF đang thất bại do miss, localization hay merge/fragmentation?
+
+Hydro có thể hỗ trợ nhiệm vụ nào mà không làm sai lệch LineVue?
+
+VLM có tăng giá trị hỗ trợ sau khi tính cả thời gian người kiểm tra không?
+
+Tầng tra cứu đặc tính sau RF có giảm công người trên lô mới không?
+
+Chất lượng lỗi thật có được bảo toàn khi giảm thao tác không?
+
+Tiêu chí triển khai: Chỉ đưa một thành phần vào pipeline vận hành khi có bằng chứng phù hợp với nhiệm vụ, nguồn dữ liệu và phạm vi sử dụng đã xác định. Thành phần chưa đủ bằng chứng phải ở chế độ nghiên cứu hoặc hỗ trợ người.
+
+11. CÁC QUYẾT ĐỊNH CẦN CHỦ DỰ ÁN PHÊ DUYỆT
+
+11.1. Nhóm D1–D11
+
+Các quyết định kiến trúc và phạm vi trong ALN-298 phải được ghi nhận riêng theo trạng thái:
+
+Đồng ý.
+
+Đồng ý có sửa.
+
+Không đồng ý.
+
+Không tự xem việc viết lại kế hoạch là bằng chứng Andy đã phê duyệt các quyết định này.
+
+11.2. Nhóm E1–E9
+
+Đề xuất giữ các nguyên tắc:
+
+E1: Không dùng box cũ của Andy/Hydro làm ground truth hình học tuyệt đối.
+
+E2: Quy chuẩn vẽ phải có số đo, ảnh mẫu và mục đích sử dụng.
+
+E3: Tách tight_box, review_roi, defect_instance.
+
+E4: Không dùng khoảng cách 0,5 sợi làm luật bắt buộc cho người hoặc luật nối duy nhất của máy.
+
+E5: Kiểm tra vùng dày trước khi tăng query hoặc đổi kiến trúc.
+
+E6: Hydro dùng cho detector/ngữ nghĩa; hình học chỉ dùng sau audit.
+
+E7: Giữ lớp con và thuộc tính; cho phép lớp cha và uncertain.
+
+E8: VLM chỉ gợi ý mô tả/nhãn, không tạo ground truth.
+
+E9: Có người thứ hai cho vòng xác nhận khi có thể; nếu không, ghi rõ giới hạn intra-rater.
+
+11.3. Phê duyệt thử nghiệm
+
+Sau khi phê duyệt kế hoạch tổng thể, từng thử nghiệm vẫn phải có README riêng được duyệt theo QĐ 109 trước khi chạy.
+
+Phê duyệt kế hoạch không đồng nghĩa với phê duyệt mọi thay đổi code, mọi lần train hoặc mọi nhánh thí nghiệm.
+
+12. KẾT LUẬN VÀ KIẾN NGHỊ
+
+Kiến nghị triển khai AutoLine theo thứ tự:
+
+Chuẩn hoá taxonomy và dữ liệu.
+
+Khoá quy chuẩn annotation.
+
+Xây kho mẫu có người xác nhận.
+
+Chuẩn hoá phép đo và từ điển đặc tính.
+
+Kiểm định đặc tính theo nguồn/cáp.
+
+Audit Hydro và phân tích RF vùng dày.
+
+Đánh giá VLM như một bộ gợi ý.
+
+Đo công người một cách có thể kiểm chứng.
+
+Thực hiện A/B V14 trên lô mới.
+
+Chỉ mở rộng train, lớp và nghiệm thu sau khi có bằng chứng.
+
+Quyết định kỹ thuật cốt lõi: RF tìm vùng; feature dictionary đo và mô tả; hồ sơ theo domain/cáp hiệu chỉnh; tầng quyết định có quyền từ chối; con người giữ quyền xác nhận.
+
+Quyết định vận hành cốt lõi: Không tối ưu detector chỉ để có nhiều box hơn. Tối ưu toàn bộ quy trình để giảm công người mà không làm tăng bỏ sót lỗi thật.
+
+Khuyến nghị cuối: Phê duyệt ALN-RPT-046 v1.1 làm kế hoạch điều hành sau khi Andy xác nhận các quyết định D/E. V1–V3 có thể chuẩn bị; các thử nghiệm cần README được duyệt riêng. V14 là thử nghiệm quyết định giá trị vận hành. V19 là nghiệm thu cuối trên E3 đã được bảo vệ.
+
+Kết thúc tài liệu ALN-RPT-046 v1.1
+Trạng thái phê duyệt: Chờ chủ dự án xác nhận
+Không được hiểu là: kết quả thử nghiệm đã hoàn tất, pipeline đã được nghiệm thu hoặc hệ thống đã đạt chứng nhận ISO.
+
+------------
+Những điểm tôi đã chủ động chỉnh so với v1.0
+1. Không còn coi 4 tuần là cam kết cứng. Lịch phụ thuộc chất lượng nhãn, số video độc lập và khả năng kiểm tra của người thứ hai.
+2. Tách rõ ground truth ngữ nghĩa và ground truth hình học. Box Hydro/LineVue cũ không được mặc định là chuẩn hình học tuyệt đối.
+3. Sửa cách hiểu về đồng thuận người gán nhãn. Andy tự gán hai lần chỉ đo tính nhất quán của chính Andy, không đo đồng thuận giữa hai người.
+4. Làm rõ cách matching. Không để một prediction ghép nhiều GT; phải báo cả unmatched, merge và fragmentation.
+5. V14 trở thành thử nghiệm quyết định. A/B trên cùng lô mới, kiểm soát người đánh giá và không trộn nhiều cải tiến cùng lúc.
+6. E3 được bảo vệ. Chỉ mở sau khi khóa model, code, config, taxonomy, annotation spec và metric.
+7. Không tuyên bố đạt chuẩn ISO. Bản này áp dụng các nguyên tắc tham chiếu; ISO/IEC 42001 là tiêu chuẩn hệ thống quản lý AI, ISO/IEC 23894 là hướng dẫn quản trị rủi ro AI, còn ISO/IEC 5259 tập trung chất lượng dữ liệu cho ML. 
+   AI management systems+2
+Đề nghị của tôi: lấy v1.1 làm bản trình duyệt, nhưng chưa ghi trạng thái APPROVED và chưa chạy các EXP cho đến khi Andy xác nhận D/E và duyệt README tương ứng. Đây là điểm quan trọng để không nhầm giữa kế hoạch đã viết xong và thử nghiệm đã được phép chạy.

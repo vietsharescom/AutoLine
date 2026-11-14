@@ -1,73 +1,80 @@
-Tư vấn nhanh – đặc tính kỹ thuật & chiến lược nguồn/cápQ1. Câu chính: A / B / C / D / E?Chọn B (đặc tính 2 tầng + detector chung), kết hợp tinh thần D (ưu tiên LineVue trước).
+Đánh giá kế hoạch triển khai ALN-RPT-046 v1.01. Đánh giá tổng thểKế hoạch đạt mức tốt và có thể duyệt với điều kiện chỉnh sửa nhỏ.Đây là bản kế hoạch rõ ràng, có thứ tự phụ thuộc hợp lý, lấy công người / ảnh làm thước chính (đúng QĐ 119 và bài học CA-048), và đã hấp thụ hầu hết ý tư vấn quan trọng từ CONS-066 + CONS-067. Việc đưa quy chuẩn vẽ box (H14 / V4) lên trước là điểm mạnh nhất — đúng trọng tâm chủ dự án nêu ở Tin #1334.Tuy nhiên, kế hoạch vẫn còn một số điểm kỹ thuật cần siết chặt trước khi chạy để tránh lặp lại các lỗi đã gặp (đo trên box loãng, rò video, tự xác nhận, quá nhiều việc song song).Kết luận đề xuất:
 
-Lý do / bằng chứng: EXP-095 cho 0/8 lớp có ngưỡng z dùng chung được giữa nguồn; EXP-096/097 cho thấy nhận dạng cáp tốt (9/9) nhưng chuyển ngưỡng kém. Detector chỉ cần tìm “vùng nghi”, ít phụ thuộc ngưỡng tuyệt đối → có thể dùng chung và tận dụng mẫu đa dạng. Tiền lệ ngành (kiểm tra bề mặt kim loại, NDT, multi-domain defect): thường dùng shared backbone / detector + domain-specific heads hoặc calibration (few-shot / domain adaptation), không train model riêng từ đầu khi dữ liệu mỗi domain mỏng.
+Duyệt có điều kiện — cho phép bắt đầu Giai đoạn 0 và H14 ngay sau khi chỉnh 5 điểm bắt buộc dưới đây.2. Điểm mạnh (giữ nguyên)
+Thứ tự đúng: Quy chuẩn vẽ box → Từ điển đặc tính → Đo trên vùng đúng → Tra cứu sau RF → mới đụng đến train lại.
+Tách rõ “đo chung / ngưỡng riêng theo cáp-nguồn” (kiến trúc B).
+Ưu tiên LineVue trước, Hydro hỗ trợ (đúng hướng D).
+Thước đánh giá chuyển sang công người + xác nhận trên video mới, không còn lấy box vẽ tay cũ làm ground truth hình học.
+Có người thứ 2 và đo đồng thuận (IoU instance, kappa) — rất cần thiết.
+Có kế hoạch kiểm riêng vùng dày đặc và luật nối mảnh M0–M3.
+Có cơ chế “UNCERTAIN / báo người” thay vì ép quyết định.
+3. Các điểm bắt buộc phải chỉnh trước khi chạy (Priority P0)
+Định nghĩa rõ “vùng đo” cho mọi đặc tính (quan trọng nhất)
 
-Việc cụ thể: Xây bảng 2 tầng (chung = định nghĩa + đại lượng đo theo sợi/nền cục bộ; riêng = ngưỡng + hệ số hiệu chỉnh theo cáp/nguồn). Detector chung (RF-DETR hiện tại hoặc tiếp tục fine-tune).
+Hiện vẫn còn nguy cơ đo lẫn box / mask SAM / pixel lệch nền.
 
-Rủi ro: Nếu đặc tính chung quá yếu thì detector chung vẫn bị kéo bởi domain chiếm ưu thế.Q2. Tiêu chí số để quyết chỉ tiêu “chung” hay “theo cáp/nguồn”Chung khi: (1) cùng chiều trên ≥ 80 % cáp/nguồn, (2) chênh lệch ngưỡng (sau chuẩn hoá) < 0,25–0,30 MAD, (3) AUC bỏ-1-cáp / bỏ-1-nguồn giảm < 0,10 so với AUC trong nguồn. Ngược lại → theo cáp.
+Yêu cầu: Mỗi dòng trong REF-018 V3 phải ghi bắt buộc một trong bốn loại:
+mask_nguoi
+mask_SAM_duoc_nguoi_chinh
+pixel_lech_nen (công thức + tham số)
+box (chỉ dùng tạm, ghi rõ hạn chế)
+Không được trộn trong cùng một chỉ tiêu khi so sánh Hydro vs LineVue.
 
-Việc cụ thể: Với mỗi chỉ tiêu, tính phân vị p10–p90 và dấu (vết > nền hay < nền) trên từng cáp; chạy leave-one-cable và leave-one-source.
+Tập kiểm vùng dày đặc phải độc lập video
 
-Rủi ro: Ngưỡng 0,25–0,30 là gợi ý (ý kiến), cần tinh chỉnh trên dữ liệu thật.Q3. Chuẩn hoá sáng/tối/màuTốt nhất hiện nay: z-score theo nền cáp lành cục bộ (cửa sổ vành quanh hoặc vùng cáp cùng ảnh, không phải toàn ảnh) + chuẩn hoá độ dài theo bề rộng 1 sợi. Thêm cân bằng màu nhẹ (gray-world hoặc theo vùng kim loại) nếu b* / C* dùng nhiều.
+H15 yêu cầu ≥ 8 video chưa dùng train là đúng, nhưng cần ghi rõ tiêu chí “chưa dùng train” (kể cả không nằm trong pilot, Q4, E3, và không dùng để chọn ngưỡng).
 
-Lý do: z toàn ảnh vẫn thất bại (EXP-095); nền cục bộ bắt được thay đổi chiếu sáng dọc cáp.
+Nếu không đủ 8 video → phải giảm quy mô và ghi rõ giới hạn suy rộng.
+Quy chuẩn vẽ box v0.1 phải có phiên bản và ảnh mẫu bắt buộc
+Tách rõ 3 khái niệm: tight_box, review_roi, defect_instance.
+Ảnh mẫu phải có cả trường hợp “không vẽ”, “vẽ liền”, “vẽ tách”, “vùng trộn”.
+Đồng thuận tối thiểu đề xuất giữ: số instance ≥ 85 %, median IoU ≥ 0,70 (khi cùng số instance), kappa lớp ≥ 0,70.
 
-Rủi ro: Vùng dày đặc hoặc mép cáp làm ước lượng nền lệch → cần mask dải cáp tốt + loại pixel ngoại lai.Q4. Danh mục đặc tính tối thiểu
-Hình dạng: góc trục so hướng sợi (°), độ thuôn (dài/rộng), số mảnh.
-Kích thước: dài / rộng theo đơn vị sợi.
-Độ sâu / đậm nhạt: tương phản L* (nền – vết)/nền hoặc z-L*; tỉ lệ pixel tối/sáng. Độ sâu thật từ ảnh 2D gần như không đo được — chỉ ước lượng gián tiếp qua tương phản + bóng (ý kiến + thực tế photogrammetry).
-Texture: |Laplace| hoặc energy cạnh, độ đồng hướng vân (coh), phá vân sợi.
-Màu: b*, C* (nếu ổn định).
-Quan hệ: khoảng cách đến lỗi gần nhất (theo sợi), khoảng cách đến mép cáp.
-Đơn vị: luôn quy về sợi hoặc z so nền cục bộ.
-Q5. Đặt ngưỡng khi nhãn vẽ bằng mắtCách đáng tin: Người chỉ xác nhận “có lỗi / loại gì / khoảng đâu”; máy đo trên vùng pixel lệch nền hoặc mask thô (không trên box loãng). Ngưỡng đặt ở phân vị mà người gần như luôn gọi là lỗi (ví dụ p10–p15 của phân bố “lỗi” đã xác nhận).
+Phạm vi H14b (ngưỡng nhìn thấy)
 
-Việc cụ thể: 30–50 vùng biên mỗi loại → người gắn nhãn nhị phân → máy tính phân bố → chọn ngưỡng.
+Không chọn ngưỡng chỉ theo AUC. Phải báo cáo đường P–R và chọn điểm theo ảnh hưởng đến công người / ảnh (đúng như kế hoạch đã viết, nhưng cần nhấn mạnh trong README).
+Giới hạn phạm vi tuần 1–2
 
-Rủi ro: Vẫn còn chủ quan ở vùng biên; cần thẻ ảnh mẫu “là lỗi / không phải lỗi”.Q6. Bộ lớp khác nhauGộp theo 3 nhóm:
-Lớp lõi chung (scratch, deposit, crushed/abrasion, welded…).
-Lớp riêng nguồn (LineVue: chấm đen, bóng, discoloration).
-Nhóm “cảnh báo / không tính lỗi” (dưới ngưỡng, bề mặt thô, mốc nhẹ).
-Định nghĩa lớp lõi lấy theo Hydro (có mô tả chuẩn hơn) rồi bổ sung biến thể LineVue.
-Q7. Vùng scratch dày đặc + lỗi trộnLuật:
-Cùng loại + khe < 0,5 sợi → 1 box/vùng.
-Khác loại hoặc nhìn rõ từng cái → tách hoặc 1 vùng + danh sách lớp gợi ý (multi-label).
-Đặt tên vùng trộn: “vùng hỗn hợp (scratch + deposit)” hoặc ưu tiên lớp chiếm diện tích/ảnh hưởng lớn nhất + cờ “trộn”.
-Đặc tính hỗ trợ: mật độ điểm lệch, phương sai hướng, số thành phần liên thông.
-Q8. Hệ thống tra cứu khi detectLuồng: Detector → vùng → đo chỉ tiêu (chuẩn hoá) → tra tầng chung → tra tầng cáp (sau khi nhận dạng cáp) → quyết định:
-Trong phân phối + đủ tầng 1 → đặt tên lớp + mức.
-Sát ngưỡng hoặc mâu thuẫn tầng → “báo người” hoặc “cảnh báo”.
-Ngoài phân phối mạnh → “lạ / báo người”.
-Xử lý mâu thuẫn: ưu tiên tầng 1; nếu vẫn xung đột thì hạ xuống “báo người”.
-Q9. Khách/cáp mới ít ảnhTối thiểu: 3–5 ảnh có nhãn (hoặc 8–15 vết/lớp chính) để dịch ngưỡng theo nền mới.
+Hiện có quá nhiều việc song song (H5b, H10, H11(1), H13…).
 
-Cách hiệu chỉnh: (1) ước lượng offset nền mới, (2) dịch toàn bộ ngưỡng z theo offset đó, (3) kiểm tra lại trên 1–2 ảnh hold-out. Few-shot embedding (DINOv2) chỉ dùng hỗ trợ, không thay ngưỡng pixel.Q11. Tích hợp đặc tính FINAL vào RF-DETR rồi trainThứ tự an toàn & hiệu quả (ý kiến + kinh nghiệm multi-task):
-(e) giữ RF nguyên + tra cứu sau — làm trước, rủi ro thấp nhất.
-(a) chuẩn hoá lại nhãn train theo luật pixel + lớp (quan trọng nhất để model học đúng hình học).
-(d) chọn hard-negative + weight mẫu theo đặc tính (bụi/mốc, dưới ngưỡng…).
-(b) multi-task (thêm đầu ra mức độ/thuộc tính) chỉ khi đã có đủ nhãn.
-(c) đưa đặc tính làm kênh/embedding — thử sau cùng, dễ gây vòng lặp.
-Tránh tự xác nhận: Tập kiểm (Q4/E3 hoặc lô Stage 1 mới) không dùng luật đặc tính để tạo nhãn; chỉ dùng nhãn người (hoặc người xác nhận sau khi máy gợi ý). Đo công người / ảnh + tỉ lệ “báo người đúng”.
+Đề xuất siết: Tuần 1 chỉ làm H1 + H3 + H14 (+ H14b nếu kịp). Các việc song song khác chỉ được bắt đầu sau khi quy chuẩn v0.1 được Andy duyệt.
+4. Các điểm nên cải thiện (P1 – không chặn)
+H15 (RF vùng dày đặc): Nên đo thêm “số proposal thực tế trên mỗi ô” và “tỉ lệ query bị trùng” trước khi tăng num_queries. RF-DETR với số query cố định dễ thiếu khi mật độ cao.
+H16 (Audit Hydro): Ưu tiên audit 142 mask scratch trước (vì bảng đặc tính đang dựa vào chúng), sau đó mới mở rộng 150–200 mẫu các lớp khác.
+H17 (VLM): Chỉ dùng model ≤ 3B (Qwen2.5-VL-3B hoặc tương đương) và đo VRAM + giây thật trên RTX 2060. Prompt 2 lượt là hợp lý. Khi mâu thuẫn với đặc tính pixel → luôn chuyển CONFLICT_REVIEW, không bỏ phiếu.
+H11 (chuẩn hoá nhãn pilot): Chỉ chuẩn hoá hình học + lớp theo quy chuẩn mới. Không được dùng đặc tính máy để tạo nhãn train trong vòng đầu (tránh tự xác nhận).
+Thêm cột mapping_rule_version và measurement_version vào mọi bảng kết quả.
+5. Đánh giá tính khả thi thời gian & nguồn lực
+Ước lượng ~4 tuần, Claude 25–28 phiên, Andy 6–10 giờ là khả thi nếu tuân thủ phạm vi tuần 1–2 như trên.
+Rủi ro lớn nhất về tiến độ: chờ người thứ 2 và việc Andy phải vẽ/mù 30 vùng. Nên chuẩn bị phương án Andy tự vẽ 2 lần cách ≥ 48 giờ nếu không có người thứ 2 kịp.
+0 USD là đúng với ràng buộc hiện tại.
+6. Kết luận và đề xuất quyết định
 
-Số lượng: Với RF-DETR Small + 6 GB, nên có ≥ 80–120 vết/lớp chính đã chuẩn hoá mới kỳ vọng thắng rõ model hiện tại; dưới 40–50 vết thường không đủ.Q12. Nếu chọn D hoặc EKhuyến nghị kết hợp: Bắt đầu theo tinh thần D (LineVue trước) vì đích thật là khách, nhưng khởi tạo trọng số từ model Hydro (đúng như p23_hydro1 hiện tại – EXP-027 đã chứng minh tốt hơn COCO).Tiêu chí “ổn định” LineVue (gợi ý số):
-Qua ≥ 2–3 lô Stage 1 liên tiếp,
-Công người / ảnh giảm < 5 % giữa hai lô,
-R tâm và P@0.3 dao động trong khoảng bootstrap 95 %.
-Thêm Hydro sau khi ổn định:
-Giữ tập kiểm LineVue cố định để phát hiện tụt.
-Thêm dần mẫu Hydro cùng lớp (tỉ lệ 20–40 % batch đầu),
-Fine-tune tiếp (không train lại từ đầu),
-Đặc tính Hydro xây song song nhưng chỉ đưa vào bảng khi đã kiểm không làm hỏng ngưỡng LineVue.
-Q10. Thứ tự 2–3 tuần (ưu tiên cao → thấp)Nên làm trước:
-Chốt danh mục đặc tính tối thiểu + quy tắc chuẩn hoá (Q3–Q4).
-Khảo sát đủ scratch + deposit + abrasion/chấm đen trên LineVue (ưu tiên khách).
-Xây bảng 2 tầng + nhận dạng cáp + luồng tra cứu đơn giản.
-Chuẩn hoá lại một phần nhãn pilot theo luật mới → train/fine-tune RF một lần có kiểm soát.
-Không nên làm lúc này:
-Gộp ngưỡng tuyệt đối hai nguồn.
-Xây hết 9 lớp Hydro trước khi LineVue có đặc tính dùng được.
-Đưa đặc tính vào loss/multi-task ngay từ đầu (dễ tự xác nhận).
-Chỉnh luật giữ/bỏ box theo IoU với box vẽ tay cũ (đúng như bạn đã nhận ra là khung sai).
-Chỗ đang hiểu sai / lệch:
 
-Đặc tính kỹ thuật muốn thay thế hoàn toàn ground-truth vẽ tay là quá tham vọng ở giai đoạn này — nó chỉ thay được phần “ngưỡng + hình học + đặt tên”. Vị trí và quyết định cuối vẫn cần người (hoặc người xác nhận). Tập trung vào LineVue trước sẽ cho kết quả thực tế nhanh hơn là cố xây hệ thống hoàn hảo cho cả hai nguồn ngay.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Hạng mụcĐề xuấtDuyệt tổng thểCó – với 5 điều kiện P0 ở mục 3Cho phép bắt đầu ngayH1 (cây lớp), H3 (cấu trúc REF-018 V3), H14 (quy chuẩn vẽ box v0.1)Chặn tạmMọi đo đặc tính mới (H2, H5, H6…) và mọi thử nghiệm RF cho đến khi quy chuẩn v0.1 được duyệtThước thành công vòng 1(1) Có quy chuẩn v0.1 + đồng thuận đạt ngưỡng, (2) Từ điển scratch có vùng đo rõ ràng và trạng thái MEASURED / DOMAIN_SPECIFIC rõ, (3) Tra cứu sau RF (V14) cho thấy giảm công người trên lô mới hoặc ít nhất không tăngKhuyến nghị hành động tiếp theo của Andy:
+Xác nhận 5 điểm P0.
+Duyệt hoặc chỉnh draft quy chuẩn vẽ box v0.1 (H14).
+Quyết định có người thứ 2 hay Andy tự double-label.
+Kế hoạch này đã đi đúng hướng chiến lược (đặc tính kỹ thuật + quy chuẩn vẽ trước, train sau). Chỉ cần siết phần “vùng đo” và phạm vi tuần đầu là đủ chuẩn để triển khai.

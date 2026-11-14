@@ -1,5 +1,5 @@
 # ALN-CONS-066 — Phiếu xin tư vấn: xây đặc tính kỹ thuật lỗi cáp để hệ thống tra cứu khi detect — tách riêng hay gộp chung Hydro / LineVue / từng loại cáp?
-ID: ALN-CONS-066 | Version: v0.5 | Status: DRAFT — chờ Andy xem trước khi gửi | Date: 2026-11-13
+ID: ALN-CONS-066 | Version: v0.6 | Status: DONE — đã gửi v0.5 (GPT · Grok · Copilot, 3 / 3 trả lời) — §2 rà sau tư vấn (v0.6) | Date: 2026-11-13
 Loại: PHIẾU YÊU CẦU
 Gửi: GPT · Grok · Copilot (đã tư vấn CONS-065 — chỉ cần tệp này, tệp tự đủ; AI mới gửi kèm ALN-REF-013)
 Liên quan: ALN-CONS-065 (tư vấn trước — khung sai, xem 1.3) · CA-048 · tranh luận T24–T28 (ALN-RPT-038 §9b) · BANG_CHINH (ALN-REF-018 V2) · EXP-095 / 096 / 097 / 098 / 102–109 · QĐ 62 / 107 / 119 / 217 / 259 / 262
@@ -78,3 +78,36 @@ Trả lời theo mã Q1 … Q10. Mỗi câu: **trả lời ngắn (1–3 dòng)*
 **Q11. Tích hợp đặc tính kỹ thuật FINAL vào RF-DETR rồi train** (yêu cầu chủ dự án, Tin #1339): cách nào hiệu quả nhất và an toàn nhất — (a) chuẩn hoá lại nhãn train theo đặc tính (lớp + box theo luật pixel) · (b) thêm đầu ra phụ / multi-task (mức độ, thuộc tính đo được) · (c) đặc tính làm đầu vào phụ (kênh ảnh / embedding) · (d) chọn mẫu âm khó + trọng số mẫu / loss theo đặc tính · (e) giữ RF nguyên, đặc tính chỉ ở bước tra cứu sau detect? Rủi ro **vòng lặp tự xác nhận** (model học đúng luật dùng để chấm nó) — tránh thế nào, chấm bằng gì? Cần tối thiểu bao nhiêu vết / lớp đã chuẩn hoá để train lại có lợi (RF-DETR Small, GPU 6 GB)?
 **Q12. Nếu chọn D (LineVue trước, Hydro sau) hoặc E (Hydro trước, LineVue sau):** với E, đã có tín hiệu "Hydro làm nền rồi tinh chỉnh LineVue" tốt hơn COCO (EXP-027) nhưng Hydro chạy thẳng thì không (EXP-020) — đặc tính kỹ thuật chuẩn hoá nhãn có giúp bước chuyển này không? ·  tiêu chí bằng số để nói model LineVue đã **"ổn định"** (vd qua mấy lô Stage 1, chênh chỉ số giữa lô, công người / ảnh không giảm thêm)? Khi đó **thêm Hydro thế nào** để không làm hỏng LineVue (thêm mẫu cùng lớp · thêm lớp mới · fine-tune tiếp vs train lại · trộn tỉ lệ · giữ tập kiểm LineVue cố định để phát hiện tụt)? Đặc tính Hydro xây lúc nào (song song nhưng chưa dùng, hay sau)?
 **Q10.** Thứ tự việc cho 2–3 tuần (máy: RTX 2060, không chi tiền GPU, không gọi GPT API cho việc chính; người: chủ dự án ít thời gian) — việc nào trước, việc nào **không nên** làm; chỗ nào chúng tôi đang hiểu sai?
+
+## 2. Rà phiếu sau tư vấn (v0.6, Andy Tin #1373) — phiếu có bị ràng buộc / thiếu ý Andy không?
+§1 giữ **nguyên văn bản v0.5 đã gửi** (không sửa). Mục này chỉ ghi kết quả rà. Kết luận: **có — 5 chỗ phiếu bị ràng buộc / khung do Claude đặt làm hẹp câu trả lời, 4 ý Andy nói chưa thành câu hỏi.**
+
+### 2.1 Chỗ phiếu bị ràng buộc / khung Claude đặt → ảnh hưởng câu trả lời
+| # | Trong phiếu | Ràng buộc / khung | Ảnh hưởng thấy được trong 3 câu trả lời |
+|---|---|---|---|
+| S1 | §1.5 bước 1: "bắt đầu **scratch → deposit → crush / abrasion → lỗi phụ**" | **Claude tự đặt thứ tự** ngay trong phiếu (không phải lời Andy) | GPT D5 lặp lại đúng thứ tự này; sau đó thành D5 → làm mất ý khảo sát song song (CONS-066 REPORT §2.1c M6 / M7 / M12 · §2.3c K3) |
+| S2 | §1.4 dòng cuối: "Chúng tôi **nghiêng về B**" + mô tả B chi tiết hơn A / C / D / E | **câu dẫn** (cùng lỗi phiếu CONS-009 Q3) | 3 / 3 chọn B — đồng thuận có thể một phần do mồi; không AI nào thử bảo vệ A hay E nghiêm túc |
+| S3 | §1.2 bảng bằng chứng: EXP-098 (P 0,84 · R 0,38) · EXP-106 ("không thêm thông tin") · pilot / Q4 / E3 — **không ghi** là đo trên box Andy vẽ tay | trình bày số trên thước CA-048 như bằng chứng thật | AI nhận EXP-106 như căn cứ → bộ lọc DINOv2 bị xem nhẹ (REPORT §2.1c M13); Copilot dẫn EXP-098 sai mã |
+| S4 | Không nhắc **QĐ 164** (khe gộp 0,5 sợi) dù hỏi tách / liền ở Q7 | Claude coi QĐ 164 là đã chốt, không đưa ra phản biện | Grok trả lời đúng con số 0,5 sợi (G18); GPT không cho số (P42) → câu Andy cần nhất ("khe bao nhiêu sợi thì tách / liền") **vẫn chưa có số** |
+| S5 | Q10: "không gọi GPT API cho việc chính; người: chủ dự án ít thời gian" | QĐ 201 (Andy) đúng, nhưng phiếu **không nói** còn VLM chạy máy (Qwen) và người gán nhãn Kinectrics | không AI nào bàn VLM cục bộ cho đặt tên lỗi phụ (chấm đen / bóng / đổi màu); người thứ 2 chỉ GPT nêu, Copilot / Grok dồn hết vào Andy |
+
+### 2.2 Ý Andy đã nói nhưng phiếu chưa hỏi thành câu
+| # | Andy nói (nguyên văn) | Phiếu v0.5 | Thiếu |
+|---|---|---|---|
+| A1 | Tin #1334: *"chưa định nghĩa **vết size nào**, **mức độ thế nào**? **khoản cách bao nhiêu sợi vẽ tách box hay liền box**"* | chỉ có ở §1.1 (b) mục đích + Q7 (vùng dày đặc) | **không có câu hỏi riêng xin quy chuẩn vẽ box có số**: cỡ tối thiểu (sợi) · thang mức độ (nhẹ / rõ / nặng) cho LineVue · khe tách / liền (sợi) → 3 AI không cho số (đúng chỗ Andy cần) |
+| A2 | Tin #1330: *"bản chất RF là thuật toán **patch thành tile** và tìm **regional proposal** … ảnh **vùng dày đặc scratch**"* | không hỏi | không hỏi RF có tìm vùng tốt ở **vùng dày đặc** không / cách thử (tile nhỏ hơn, độ phân giải) |
+| A3 | Tin #1335: *"gt của hydro **cũng vẽ theo mắt**, không theo phân tích pixel"* | có ở §1.2 bảng | không hỏi **cách dùng lại 4.798 khung Hydro** khi nhãn cảm tính (vẽ lại bằng luật pixel? chỉ dùng vị trí?) |
+| A4 | Tin #1338: LineVue **crush "nghiêng về abrasion"** + **gouge / nick** (Copilot nhắc là ý Andy) | có ở §1.2 | không hỏi riêng **ranh giới crush ↔ abrasion ↔ gouge** bằng đặc tính nào |
+
+### 2.3 Lỗi hình thức
+- Dòng 67 ghi "Trả lời theo mã Q1 … Q10" nhưng phiếu có Q11, Q12, và Q10 đặt cuối → cả 3 AI vẫn trả lời đủ.
+- Dòng 2 ghi DRAFT dù đã gửi → sửa DONE (đã gửi) ở v0.6.
+
+### 2.4 Đề xuất
+Gửi **phiếu bổ sung ngắn** → đã soạn [ALN-CONS-067 v0.1](ALN-CONS-067_20261113_CONSULTATION_REQUEST_QUY_CHUAN_VE_BOX_VA_CAU_BO_SUNG.md) (Andy Tin #1374) chỉ gồm A1–A4 + S4 (QĐ 164 khe 0,5 sợi có đúng không) + S5 (VLM cục bộ cho lỗi phụ), **không nghiêng phương án**, ghi rõ số nào đo trên box vẽ tay — chờ Andy quyết gửi hay không.
+
+## 3. Lịch sử
+| Version | Date | Thay đổi |
+|---|---|---|
+| v0.6 | 2026-11-13 | §2 rà sau tư vấn: 5 chỗ ràng buộc / khung (S1–S5) · 4 ý Andy chưa thành câu hỏi (A1–A4) · lỗi hình thức · đề xuất phiếu bổ sung; Status → DONE (đã gửi); §1 giữ nguyên v0.5 (Andy Tin #1373) |
+| v0.5 | 2026-11-13 | bản gửi 3 AI (Andy Tin #1341) |
