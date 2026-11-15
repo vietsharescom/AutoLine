@@ -2,6 +2,17 @@
 # Con trỏ cho Claude đọc mỗi phiên. KHÔNG chứa quy định riêng — mọi quy định ở docs/iso/AIMS_MANUAL.md (nguồn duy nhất).
 # ============================================================================
 
+## 🎯 TẬP TRUNG KẾ HOẠCH — KHÔNG LAN MAN (QĐ 330, Andy Tin #1726, 2026-11-15)
+Mỗi việc phải là **một task trong [TASK v0.2](docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md)** và đi theo **§6b thứ tự**. Câu hỏi phụ → phép kiểm rẻ nhất (metadata / số có sẵn) rồi quay lại task chính; **không** dựng EXP / pipeline mới cho việc phụ (bài học EXP-135, QĐ 329). Tư vấn AI đề xuất thêm việc → ghi vào TASK làm ghi chú của task đang có, không mở nhánh mới khi Andy chưa duyệt. Đầu mỗi trả lời về "làm gì tiếp": nói **task nào · bước nào §6b**.
+
+## 📊 HAI BẢNG BẮT BUỘC — LUÔN NHỚ · LUÔN CẬP NHẬT (QĐ 336, Andy Tin #1748 · AIMS §13.2 D5–D7, CA-052)
+| Bảng (người đọc) | Nguồn (máy) | Đọc | Ghi — cùng lượt |
+|---|---|---|---|
+| **DỮ LIỆU** [data/DATASET_TABLE.xlsx](data/DATASET_TABLE.xlsx) | `configs/data_sources.yaml` (+ V3.1 `V3_KIEM_KE/V3_1/`) | ảnh · nhãn (`bo_nhan`) · vai trò video **qua registry, kiểm sha**; không loader / đường dẫn EXP cũ; số box / lớp khớp sheet 9 | đổi dữ liệu / bộ nhãn / vai trò → `python scripts/data_table.py` |
+| **ĐẶC TẢ** [ALN-REF-018_V3_SO_DAC_TINH.xlsx](docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) | `configs/ref018_v3/*.yaml` | định nghĩa lớp sheet A · đặc tính theo **`feature_id`** + trạng thái sheet C · công thức sheet E | đổi / thêm số đo, trạng thái, định nghĩa → sửa YAML + `python scripts/ref018_v3.py --excel` |
+Máy nhắc: dòng nhắc mỗi tin · `start` 5c / `end` 4c chạy `data_table.py --check` + `ref018_v3.py --check` (bảng cũ → ALERT). Trước khi chạy mới: tra kết quả cũ (dự đoán RF, GPT) đã có.
+**Máy KIỂM (QĐ 337 — không để miss):** `scripts/check_docs.py` `hai_bang_thieu()` + `tests/test_hai_bang.py` — CLAUDE.md · SRS · SAD · AIMS · RPT-046 v1.6 · TASK v0.2 · **FID ≥ 023 · EXP ≥ 134** phải link cả `DATASET_TABLE` + `SO_DAC_TINH`; cấm tên trạng thái cũ (`DESCRIPTIVE_ONLY` / `UNVALIDATED` / `OUT_OF_DOMAIN` → dùng 7 bậc sổ); script EXP mới không đọc nhãn `nhan_thay_the` / loader cũ; sổ không cũ. Lệch → hook in **"[2 BẢNG LỆCH n chỗ — SỬA TRƯỚC]"** ở **mỗi tin** → sửa trước khi làm việc khác. Viết FID / EXP mới: thêm dòng "Hai bảng: dữ liệu = DATASET_TABLE … · đặc tả = Sổ đặc tính …".
+
 ## 🟢 QĐ 275 — KHÔNG CHẶN (Andy Tin #1362, 2026-11-13) — ĐÈ MỌI MỤC DƯỚI
 Andy: *"không có bất cứ chặn nào khi chưa được phép andy. không rule không chặn không cần license"*. Chi tiết: [AIMS §0](docs/iso/AIMS_MANUAL.md) · [nguồn](docs/records/source/20261113_andy_aln_qd275_khong_chan.md).
 - **Chỉ hỏi Andy trước:** commit · push · xoá / di chuyển tệp · tiêu tiền · gửi ngoài · chạy thử nghiệm khi README chưa Andy duyệt (QĐ 109).

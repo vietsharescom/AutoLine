@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-15 — phiên 51
+- QĐ 327–337 · CA-052 · rà chéo V3 → V3.1 · FID-026 APPROVED (cổng VLM lõi + adapter OpenAI) · EXP-134 APPROVED (Bước 0 + lượt thử) · EXP-135 dừng · kiến trúc vận hành pilot (QĐ 334) · hai bảng bắt buộc DATASET_TABLE + Sổ đặc tính (QĐ 336 / 337).
+- Sửa: CLAUDE.md (🎯 + 📊) · AIMS (§13.2 D6 / D7 · REMIND-LINE · §6) · SRS · SAD · RPT-046 v1.6 (md + docx) · TASK v0.2 (md + docx) · FID-026 · V3 README v1.2 · data_sources.yaml (bộ nhãn exp118_cong_lop) · machine_spec.yaml (ket_qua_exp) · dataset_xlsx.py / data_table.py / ref018_v3.py (--check) / check_docs.py (hai_bang_thieu) / session_digest.py · md_to_docx.py · start / end.
+- Mới: CONS-074 REPORT · FID-023 · EXP-134 · EXP-135 · src/autoline/vlm_gateway.py · configs/vlm_gateway.yaml · configs/cong_lop.yaml · scripts/v31_kiem_may.py · scripts/xuat_bo_nhan_exp118.py · tests/test_vlm_gateway.py · tests/test_hai_bang.py · nguồn QĐ 327–337 · SES-51.
+
 ## 2026-11-15 — phiên 50
 - QĐ 321–326 · rà chéo kiến trúc ↔ ISO (ALN-RPT-047) · lưu đồ kiến trúc v1.5 · chuẩn = cây lớp + đặc tả (QĐ 324) · TASK v0.2 = kế hoạch duy nhất (QĐ 326)
 - Sửa: SRS v3.10 · SOFTWARE_ARCHITECTURE v1.6 · AIMS v2.23 · BO_CHOT README v1.4 · CONS-040 v1.6 · bo_chot.yaml · CLAUDE.md · REF-013 v2.5 · RPT-008 v1.3 · canonical_classes · FID-026 v0.3 · V1 README · EXP-121 README (dòng 2–3) · pipeline_map · backlog

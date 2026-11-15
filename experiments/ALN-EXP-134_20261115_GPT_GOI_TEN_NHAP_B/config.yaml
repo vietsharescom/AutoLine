@@ -1,0 +1,21 @@
+# ALN-EXP-134 v1.0 (QĐ 335) — cấu hình chạy. Đổi bất kỳ dòng nào sau --thu → sha lệch → --het từ chối.
+adapter: openai
+model_id: gpt-6.1-sol                       # cùng model T11 (experiments/ALN-EXP-017…/config.yaml dòng 23, QĐ 79)
+phien_ban: ''
+prompt_version: exp134_v1
+env_file: D:/LineVue_Label/docs/.env        # đọc lúc chạy, KHÔNG chép / in / ghi (như T11, Andy #502)
+key_label: API Key
+image_detail: high
+max_completion_tokens: 2000
+temperature: 0                              # ghi nhận; strict schema
+retry: 2
+top_k: 7
+usd_moi_trieu_token_vao: 2.0                # đơn giá như T11 config (chưa xác nhận — đối chiếu usage OpenAI sau lượt)
+usd_moi_trieu_token_ra: 10.0
+uoc_usd_moi_anh: 0.05                       # cập nhật theo --thu
+ngan_sach_usd_anh: 0.5
+ngan_sach_usd_lo: 5.0                       # QĐ 335 — trần 5 USD; chạm trần → dừng
+anh_toan_canh_rong: 1280                    # ảnh đánh số thu về rộng 1280 px
+o_cat_canh_dai: 448                         # ô cắt từng box: cạnh dài ≤ 448 px
+o_cat_vanh_soi: 0.5                         # vành quanh box = 0,5 bề rộng sợi
+jpeg_q: 90

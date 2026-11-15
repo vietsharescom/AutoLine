@@ -1,7 +1,7 @@
 # ALN-FID-026 — Cổng VLM + phối hợp gọi tên lớp (GPT ↔ đặc tính kỹ thuật ↔ người xác nhận)
-ID: ALN-FID-026 | Version: v0.3 | Status: DRAFT | Date: 2026-11-15
+ID: ALN-FID-026 | Version: v0.3 | Status: APPROVED | Date: 2026-11-15
 Truy vết: SRS-CS-001, SRS-S1-005 | Bước pipeline: 8 · ô James [J1-3] / [J1-5] / [J2-2] / [J2-4] · kiến trúc đích QĐ 319
-Owner: Andy Phan | Author: Claude AutoLine | Làm ở: (chưa code) dự kiến `src/autoline/vlm_gateway.py` · `configs/vlm_gateway.yaml` · `configs/prompts/vlm_chon_lop.schema.json` (sửa enum) · `tests/test_vlm_gateway.py`
+Owner: Andy Phan | Author: Claude AutoLine | Làm ở: `src/autoline/vlm_gateway.py` · `configs/vlm_gateway.yaml` · `configs/cong_lop.yaml` · `tests/test_vlm_gateway.py` (schema tên lớp sinh từ cây lớp v1.1 trong code — `vlm_chon_lop.schema.json` M1 cũ 7 lớp giữ nguyên cho EXP cũ)
 Dự án: AutoLine · Backlog: **ALN-325** · Căn cứ: [QĐ 318](../records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md) (GPT trước mắt, kiến trúc đổi model) · [QĐ 319](../records/source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) (kiến trúc đích, [lưu đồ](../records/Andy_Note/KIEN_TRUC_DICH_QD319.png)) · Andy Tin #1653–#1661 (giải thích ở [RPT-046 §4a.1](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md)) · FID-014 (class card, schema M1) · cây lớp v1.1 (QĐ 287 / 289) · REF-018 V3 (trạng thái đặc tính)
 Thay số FID-026 cũ trong kế hoạch task v0.1 ("bộ gọi lớp DINOv2 + Qwen + novelty") → nay là cổng VLM chung; DINOv2 / Qwen là model cắm vào cổng sau (QĐ 318).
 
@@ -31,10 +31,10 @@ Dùng **box, không dùng điểm** (Tin #1660): box > điểm khi làm prompt m
 - Bộ tên do **Andy quyết** (Claude / AI tư vấn đề xuất, chuẩn Hydro QĐ 18). GPT chỉ **chọn trong danh sách**.
 
 ### 3.3 Đầu vào đặc tính (Tin #1658)
-Hai lần đo, hai đối tượng: **hồ sơ cáp / miền** = nền (1 lần / ảnh — thước) · **đặc tính candidate** = trong từng box (rộng / sợi · góc lệch sợi · sáng / tối hơn nền · cắt mấy sợi · coh). Số vết được **chuẩn hoá bằng số nền** (vd rộng 8 px / sợi 30 px = 0,27 sợi). Mỗi đặc tính mang `validity_status` theo **lớp × miền × cáp**: `VALIDATED` · `DESCRIPTIVE_ONLY` (mặc định) · `UNVALIDATED` · `OUT_OF_DOMAIN`.
+Hai lần đo, hai đối tượng: **hồ sơ cáp / miền** = nền (1 lần / ảnh — thước) · **đặc tính candidate** = trong từng box (rộng / sợi · góc lệch sợi · sáng / tối hơn nền · cắt mấy sợi · coh). Số vết được **chuẩn hoá bằng số nền** (vd rộng 8 px / sợi 30 px = 0,27 sợi). **[QĐ 337] Đặc tính lấy theo `feature_id` + `trang_thai` (7 bậc `CANDIDATE … FINAL`) + `quyen_dung` của [Sổ đặc tính REF-018 V3](../records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) sheet C / E** (nguồn `configs/ref018_v3/machine_spec.yaml`); **phiếu có thẩm quyền** = trạng thái có quyền tối đa `xep_hang` / `quyet_dinh` (≥ THRESHOLD_VALIDATED); ngoài miền / cáp = cờ riêng, không là phiếu. *(Bộ tên cũ VALIDATED / DESCRIPTIVE_ONLY / UNVALIDATED / OUT_OF_DOMAIN bỏ — v0.3.)* Dữ liệu đo lấy qua [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` (AIMS §13.2 D6).
 
 ### 3.4 Decision Policy — phối hợp GPT ↔ đặc tính (Tin #1661)
-Đặc tính **VALIDATED** chạm ngưỡng = **phiếu thứ 2 độc lập** với GPT cấu hình A (số đo pixel ↔ nhìn ảnh). Cấu hình B (GPT đã đọc Feature Card) → **không độc lập**, chỉ tính 1 phiếu.
+*(Trong bảng: "VALIDATED" = **có thẩm quyền theo sổ** (≥ THRESHOLD_VALIDATED, `co_tham_quyen()`); "không VALIDATED" = các bậc dưới (CANDIDATE … SEMANTIC_VALIDATED) — QĐ 337.)* Đặc tính **có thẩm quyền** chạm ngưỡng = **phiếu thứ 2 độc lập** với GPT cấu hình A (số đo pixel ↔ nhìn ảnh). Cấu hình B (GPT đã đọc Feature Card) → **không độc lập**, chỉ tính 1 phiếu.
 | Đặc tính (VALIDATED) | GPT (cấu hình A) | Trạng thái | Hành động |
 |---|---|---|---|
 | X | X | 2 phiếu cùng ý | **PREFILL** X nếu lớp X đã qua cổng; chưa → REVIEW (gợi ý X) |
@@ -43,7 +43,7 @@ Hai lần đo, hai đối tượng: **hồ sơ cáp / miền** = nền (1 lần 
 | *không VALIDATED* | X | GPT một mình | PREFILL nếu lớp X qua cổng · chưa → REVIEW, tên GPT chỉ gợi ý |
 | *không VALIDATED* | UNCERTAIN | — | **UNCERTAIN_REVIEW** |
 | không có thẩm quyền | — | — | đặc tính = **NO_OPINION** (không đổi thành UNCERTAIN) |
-Luật thêm: GPT Discovery + GPT gọi tên trên cùng box = **cùng nguồn, 1 bằng chứng** · A / B không là 2 phiếu · đặc tính DESCRIPTIVE_ONLY **không** tạo xung đột · không trạng thái nào tự thành nhãn — người L1 luôn xác nhận.
+Luật thêm: GPT Discovery + GPT gọi tên trên cùng box = **cùng nguồn, 1 bằng chứng** · A / B không là 2 phiếu · đặc tính dưới THRESHOLD_VALIDATED **không** tạo xung đột · không trạng thái nào tự thành nhãn — người L1 luôn xác nhận.
 **Một ngưỡng thường chỉ tách 1 lớp với phần còn lại** (vd "lệch > 10° → scratch / không"), không chọn giữa 8 lớp → mỗi lớp có bộ đặc tính riêng; nhiều đặc tính VALIDATED cùng chỉ lớp khác nhau → CONFLICT_REVIEW.
 
 ### 3.5 Mức tự động theo lớp (QĐ 119 / CONS-044) + lộ trình
@@ -62,11 +62,15 @@ Hồ sơ cáp / miền → GPT Discovery (ô phóng theo bề rộng sợi + hư
 T1 tên ngoài enum bị từ chối · T2 bảng §3.4 đủ 6 ca · T3 cấu hình B không tính 2 phiếu · T4 Discovery + gọi tên cùng box = 1 nguồn · T5 lớp chưa qua cổng không PREFILL · T6 vượt ngân sách dừng · T7 đổi adapter không đổi đầu ra schema.
 
 ## 5. Kết luận
-(DRAFT — chờ Andy duyệt. Code sau khi duyệt; chạy thử cần README riêng.)
+**APPROVED — QĐ 331 (Andy Tin #1727 "ok FID-026 v0.3").** Code T28 0 USD, không gọi GPT; chạy thử cần README riêng (QĐ 109) + duyệt USD (QĐ 318).
+**▶ Code phần nền xong (15/11, V0 — `pytest tests/test_vlm_gateway.py` 18 / 18 xanh):** tên lớp khoá = cây lớp v1.1 (8 lớp lỗi + OTHER + UNCERTAIN, đọc từ `canonical_classes_v0.1.yaml`) · schema gọi tên theo `candidate_id` (không vẽ lại box) · bảng luật §3.4 đủ ca + NO_OPINION + nhiều đặc tính khác lớp + DINOv2 cùng nguồn đặc tính · `cong_lop.yaml` mọi lớp **L1** (chưa lớp nào PREFILL) · một request / ảnh, top-k 7, gọi lại 2 lần rồi UNCERTAIN + `schema_fail` · ngân sách **0 USD** → gọi model trả tiền bị chặn (VuotNganSach) · adapter `gia`; adapter OpenAI / Qwen = `NotImplementedError` tới khi có README + duyệt USD.
+**QĐ 333 (Andy Tin #1730–#1732) — đơn giản trước, hạ tầng sau:** pha 1 = lõi T28a + **T28c** adapter GPT thật + prompt 2 chế độ (`goi_ten` · `discovery`) → đo bằng EXP-134 / EXP-133. **§3.4 Decision Policy · §3.5 L1/L2/L3 · §3.5b DINOv2 = pha 2, chỉ làm khi EXP đạt** — code `quyet_dinh` / `cong_lop.yaml` giữ, **chưa dùng**.
+**QĐ 332 (Andy Tin #1728):** phần trên = **T28a VLM Gateway Foundation ✅**. **T28b Decision Policy Integration** (chỉ khi FID-023 / 024 / 025 có interface ổn định): nối Candidate Store (FID-023, T03) + đặc tính có `validity_status` (FID-024, T04) vào `quyet_dinh` · adapter GPT thật + prompt gọi tên (EXP-134 / EXP-133, README + USD) · Discovery ghi box vào Store.
 
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 + sửa | 2026-11-15 | QĐ 337 (Andy Tin #1750): §3.3 trạng thái đặc tính = 7 bậc Sổ đặc tính REF-018 V3 + link sổ / DATASET_TABLE; code `co_tham_quyen()` thay bộ tên riêng |
 | v0.3 | 2026-11-15 | QĐ 320 / 321 / 324: tiêu đề "người L1" → "người xác nhận" (L1 chỉ cho mức tự động) · §3.5b bộ gọi lớp = logistic trên DINOv2 đóng băng, cold start chỉ khi K0 có bộ cùng miền · chuẩn tên lớp = cây lớp AutoLine (không phải Hydro) |
 | v0.2 | 2026-11-15 | QĐ 320 (Tin #1663): §3.5 định nghĩa L1 / L2 / L3 đúng QĐ 119 (PREFILL = L2) · §3.5b DINOv2 phiếu thứ 3 Stage 1 · §3.5c hồ sơ sợi vào GPT từ đầu |
 | v0.1 | 2026-11-15 | Tạo từ Andy Tin #1662 "ghi vào thiết kế và báo cáo": gom Tin #1653–#1661 (2 vai GPT · box · khoá tên · 2 lần đo · bảng phối hợp đặc tính ↔ GPT · PREFILL theo lớp · cổng đổi model) |

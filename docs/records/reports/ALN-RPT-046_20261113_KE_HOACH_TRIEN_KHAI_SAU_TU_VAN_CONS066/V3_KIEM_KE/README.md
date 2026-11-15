@@ -1,4 +1,4 @@
-# V3 — Kiểm kê dữ liệu LineVue theo video + đề xuất chia tập (ALN-302) · v1.0 — QĐ 295
+# V3 — Kiểm kê dữ liệu LineVue theo video + đề xuất chia tập (ALN-302) · v1.2 — QĐ 295 · **QĐ 327 (V3.1, §7)**
 
 Thuộc: [ALN-RPT-046 kế hoạch chuẩn v1.4](../ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md) §4 V3 · nguyên tắc §2.2 B (tách theo video, E3 được bảo vệ) · sau QĐ 292.
 Loại việc: máy làm, không phải thử nghiệm. Chạy: `python scripts/kiem_ke_v3.py`.
@@ -76,7 +76,27 @@ Hệ quả: số EXP cũ trên E3 / Q4 = **phát triển**, không phải độc
 | `data_table.py --check` | 0 biến động |
 **Kết luận:** chia tập v2 (QĐ 295) **giữ nguyên**, chưa có rò mới vào test `_14` / nghiệm thu `_09` sạch / E3. Còn mở như §5 (Hydro chưa vào manifest · hướng cáp Hydro · số proposal RF chưa đo lại) — không chặn V4 Bước 0 (LineVue).
 
+## 7. V3.1 — QĐ 327 (Andy Tin #1716, rà chéo GPT ×2 + Grok: [CONS-074 v1.0](../../../consultations/ALN-CONS-074_20261115_CONSULTATION_REPORT_TONG_HOP_RA_CHEO_V3.md))
+V3 **giữ** (không chia lại 17 video); nâng V3.1 bằng vai trò + lịch sử tiếp xúc. **Thay phần QĐ 295 "V19 trên `_14`"**: `_14` là Gold v1 có hạn chế, không là test cuối độc lập sạch.
+| Video / nhóm | `split_role` | `prior_exposure` | Không được tuyên bố |
+|---|---|---|---|
+| 11 `inspection_*` (trừ `_09`, `_14`) | DEV | đã phát triển / train | holdout độc lập |
+| 4 `old_video` | DEV_REFERENCE · CALIBRATION_DEV | đã phát triển | CALIB độc lập |
+| `_09` (193 ảnh, bỏ f72) | EFFORT_PILOT (compromised) | 1 ảnh đã dùng RPT-030 / EXP-065 | số đo công bàn giao |
+| `_14` (226 ảnh) | GOLD_V1_LIMITED (`COMPROMISED_AUDIT`) | ~~CATEGORY_ONLY~~ → **MEASURED** (M05; **QĐ 328** Andy Tin #1723): Andy xếp Shadow / Discoloration · **5 ảnh f80353…365 Andy từng xếp cả Deposit** · EXP-065 đo đặc tính **94 ảnh** bóng (`runs/ALN-EXP-065/andy1011/`, ghi "chỉ mô tả") · luật bóng **T1-15** (QĐ 221, TẠM) thử trên **10 ảnh `_14`** (`bong.py`, ghi "chẩn đoán, không đặt ngưỡng") — T1-15 **chưa** vào code / nháp B | bằng chứng good enough cuối · đánh giá luật bóng / deposit-trong-bóng trên `_14` |
+| E3 (20 ảnh trong 14 video DEV) | DEV_REGRESSION_BENCHMARK | ±30 khung cách ly | test độc lập; không vào RAG / prompt |
+| old_old_defect_folder (39) | REFERENCE_ONLY | nguồn chưa rõ | split độc lập |
+| CALIBRATION độc lập · Gold v2 · tập đo công sạch | **để trống** — chờ video mới (T45), gán vai trò trước khi mở ảnh | — | — |
+**M04a — cùng lượt quay? (QĐ 329, V0 — `python scripts/v31_kiem_may.py --buoc m04a` → [V3_1/m04a_luot_quay.csv](V3_1/m04a_luot_quay.csv)):**
+- **Metadata ảnh không phân biệt được lượt:** 0 / 17 video có EXIF (không ngày giờ, không máy); mọi ảnh cùng 1920×1080 + cùng bảng nén JPEG → do **một công cụ xuất lại**. Số thứ hai trong tên (`_000744`) là chỉ số chung của bộ xuất (894 / 1.245 giá trị trùng giữa video) → không phải dấu lượt.
+- **13 `new_inspection_*`:** mỗi mã có **bộ đếm khung riêng bắt đầu gần 0** (f12…f652, trừ `_15` / `_46` / `_49` / `_47` / `_22` bắt đầu muộn) và chạy tới 9.737…96.534; trùng số khung giữa hai mã là trùng số ngẫu nhiên (V3 / QĐ 153: 0 ảnh trùng sha, 0 cặp gần trùng dHash giữa video) → **không có bằng chứng hai mã nào là một lượt**. Tên **không có ngày giờ** → chưa biết quay cùng ngày / cùng tuyến không (hỏi khách — T45).
+- **4 `old_video`:** tên có **giờ bắt đầu ghi**, cùng máy `k_655xxx`, cùng ngày 17/06/2024: v1 10:06:12 (cáp C) · v2 10:34:48 · v3 10:48:28 · v4 13:43:40 (cáp B). Ước 30 khung / giây: v2 kết thúc ≈ 10:48:00 → **v3 bắt đầu sau 28 giây** → v2 + v3 nhiều khả năng **một buổi quay liền, cùng cáp B** (khớp EXP-135: cặp duy nhất ngoài `19`↔`20` có cosine cao). Bước khung chia hết 60 (khác `new_inspection_*` bước 3) → xuất bằng quy trình khác.
+- **Hệ quả chia tập:** `_09`, `_14` **không có liên kết metadata nào** với video DEV · nhóm `luot_quay`: old_video_2 + 3 (+ 4 cùng buổi) = một nhóm — đều đã ở DEV → **không đổi chia tập**. Theo QĐ 329: **chưa cần** nhận dạng cùng đoạn cáp vật lý.
+
+Kiểm máy còn thiếu → **T44**: M04 cùng đoạn cáp · M05 ảnh dẫn xuất · M06 lịch sử dùng · M07 bề rộng sợi `_09` / `_14` → GOLD_PREPARATION_GATE (chưa qua → chưa vẽ Gold cuối). Số liệu phiếu (1.762 / 1.782 · 193 · 225 + 2) đã đối chiếu manifest: không lỗi (CONS-074 REPORT §2.1).
+
 ## Lịch sử
+| v1.2 | 2026-11-15 | §7 V3.1 — QĐ 327: vai trò + tiếp xúc; `_14` Gold v1 có hạn chế; T44 / T45 |
 | Version | Ngày | Thay đổi |
 |---|---|---|
 | v1.1 | 2026-11-14 | §6 rà lại trước V4 (ALN-303): chạy lại trùng khít · phiên 47 không chạm _14 / E3; _09 chỉ ảnh f72 đã biết |

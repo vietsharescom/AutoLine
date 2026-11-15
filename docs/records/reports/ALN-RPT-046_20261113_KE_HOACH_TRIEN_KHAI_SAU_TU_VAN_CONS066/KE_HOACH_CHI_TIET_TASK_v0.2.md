@@ -2,6 +2,7 @@
 Mã: ALN-RPT-046 / phụ lục task | Version: v0.2 | Status: **APPROVED — QĐ 326 (Andy Tin #1705): MỌI VIỆC PHẢI THEO TỆP NÀY**; kế hoạch nào được duyệt khác → cập nhật vào RPT-046 (tệp này / KE_HOACH_CHUAN) **và ra FID** trước khi làm | Date: 2026-11-15 | Andy Tin #1699 / #1705 (ALN-324)
 Nguồn: [KE_HOACH_CHUAN v1.6](ALN-RPT-046_KE_HOACH_CHUAN_v1.6.md) §0 (QĐ 318–325) + §4 V1–V19 · [lưu đồ kiến trúc v1.5](../../Andy_Note/KIEN_TRUC_DICH_QD319.png) · [SRS v3.10](../../../iso/SRS.md) nhóm KT · [ALN-RPT-047 §00](../ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md) · bản v0.1: [KE_HOACH_CHI_TIET_TASK_v0.1](KE_HOACH_CHI_TIET_TASK_v0.1.md) (chi tiết "làm gì / đầu vào / đầu ra" của T01–T27 vẫn đọc ở v0.1 khi v0.2 không ghi lại).
 Mục đích: **một danh sách duy nhất** mọi việc · FID · EXP còn phải làm, gắn ô lưu đồ, thứ tự trước–sau, cái Andy cần duyệt, có tốn tiền không.
+**[QĐ 336 / 337] Hai bảng bắt buộc cho mọi task:** DỮ LIỆU = [DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` (T07 · T35 · T37 · T44 · T45 · mọi EXP: đọc qua registry + sha) · ĐẶC TẢ = [Sổ đặc tính REF-018 V3](../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) ← `configs/ref018_v3/` (T04 · T05 · T09 · T11 · T21 · T28 · mọi EXP đo đặc tính: theo `feature_id` + trạng thái 7 bậc; kết quả → YAML + sinh lại sổ cùng lượt).
 
 ---
 
@@ -26,7 +27,7 @@ Trạng thái: ✅ xong · ▶ làm được ngay · ⏳ chờ task trước · 
 ```
 P0 ✅ V1–V3 · nháp B (QĐ 311) · QĐ 318–325 · lưu đồ v1.5 · SRS / SAD / FINAL đồng bộ
 P1 Nền (song song, 0 USD)
- ├─ T28 FID-026 code cổng VLM + Decision Policy + schema tên v1.1 + cong_lop.yaml   (0 USD, chưa gọi GPT)
+ ├─ T28a FID-026 VLM Gateway Foundation ✅ (QĐ 331 / 332) · T28b Decision Policy Integration ⏳ sau T03 / T04 / T18
  ├─ T03 FID-023 Candidate Store + lineage (mọi nguồn) ─┐
  ├─ T34 FID-028 pixel candidate (ô 11) ─────────────────┤
  ├─ T04 FID-024 máy đo đặc tính + T30 sửa góc lệch sợi ─┼─→ T05 EXP-110 ổn định đo
@@ -49,7 +50,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 |---|---|---|---|---|---|---|---|
 | **T01** | Trang review / vẽ 3 tầng (7 box · xem thêm · kho) + log thao tác + giây; **G1 thước đo · G2 hai lượt · G3 nguồn gợi ý ngoài hệ** cho vẽ Gold; thẻ mẫu V4 | 25 · 28a · 42 | **FID-022** + EXP-113 Bước 0 | — | xem FID-022 · duyệt thẻ mẫu | 0 | ▶ |
 | **T02** | V4 đồng thuận → Annotation Spec v0.2 (intra-rater 2 lượt) | 28a | **EXP-113** (APPROVED QĐ 296) | T01 | gán 2 lượt ~4 giờ | 0 | ⏳ |
-| **T03** | **Candidate Store**: mọi nguồn (RF · pixel · GPT Discovery) · `candidate_id` · lineage · 5 loại box · `drop_reason` (không xoá) | 13 | **FID-023** | — | xem FID | 0 | ▶ |
+| **T03** | **Candidate Store**: mọi nguồn (RF · pixel · GPT Discovery) · `candidate_id` · lineage · 5 loại box · `drop_reason` (không xoá) | 13 | **FID-023** (ALN-330) | — | xem FID + trả lời Q1 | 0 | ⏸ **FID-023 v0.1 DRAFT — HOÃN (QĐ 333)** tới khi EXP-134 / 133 đạt |
 | **T04** | Máy đo đặc tính mọi candidate (REF-018 V3 Phần C), chuẩn hoá theo sợi, `validity_status` | 14–15 | **FID-024** | T03 | xem FID | 0 | ⏳ |
 | **T05** | Độ ổn định phép đo → Feature Dictionary v0.1 | 14 | **EXP-110** | T04 · T30 | duyệt README | 0 | ⏳ |
 | **T06** | → dời thành **T24b** (đối chứng T34 = EXP-124) | — | — | — | — | — | — |
@@ -75,7 +76,9 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T25** | Bổ sung Hydro vào detector H0–H3 (V16, nhánh thử) | K0 → 47 | **EXP-131** | T23 | duyệt README | 0 | ⏳ |
 | **T26** | Lớp khác: welded · spaced · bent · broken (V18) | 14–17 | EXP theo lớp | G5 | duyệt README | 0 | ⏳ |
 | **T27** | Nghiệm thu cuối trên `new_inspection_14` (V19) — chấm 1 lần | 53 | **EXP-132** | T35 · mọi task chốt | duyệt README | 0 | ⏳ |
-| **T28** | **Code cổng VLM**: `vlm_gateway.py` · `configs/vlm_gateway.yaml` · schema tên **cây lớp v1.1** (thay 7 lớp Hydro) · Decision Policy 6 ca · `cong_lop.yaml` (mọi lớp L1) · ngân sách dừng máy · log · test T1–T7 — **chưa gọi GPT** | 16–24 | **FID-026 v0.3** (ALN-325) | — | xem FID-026 rồi "ok" | **0** | ⏸ |
+| **T28a** | **VLM Gateway Foundation (QĐ 332)**: `vlm_gateway.py` · `configs/vlm_gateway.yaml` · schema tên **cây lớp v1.1** · bảng luật `quyet_dinh` (đầu vào test) · `cong_lop.yaml` (mọi lớp L1) · ngân sách dừng máy · top-k · log · test T1–T7 — **chưa gọi GPT** | 16–24 | **FID-026 v0.3** APPROVED (QĐ 331) · ALN-325 | — | — | **0** | ✅ 15/11 (18 test) |
+| **T28c** | **[QĐ 333] Adapter GPT thật + prompt 2 chế độ**: `goi_ten` (ảnh + 7 box nháp B đánh số + class card + đặc tính pixel → lớp / UNCERTAIN từng box) · `discovery` (ảnh + class card + hồ sơ sợi → box mới, JSON tên trường FID-023) — dùng lõi T28a (schema · trần USD · log) | 15–17 · 11 | FID-026 v0.4 | README EXP-134 duyệt | duyệt README + USD | 0 (code) | ⏳ sau README |
+| **T28b** | **Decision Policy Integration (QĐ 332)**: nối `quyet_dinh` với candidate thật (Candidate Store) + đặc tính có `validity_status` + hồ sơ cáp / miền | 13–24 | FID-026 + FID-023 / 024 / 025 | **T03 · T04 · T18** (interface ổn định) · **[QĐ 333] DỪNG tới khi EXP-134 / 133 đạt** | — | **0** | ⏸ |
 | **T29** | Quyết định nghĩa scratch **dọc / chéo** sợi (Hydro 140 / 140 chéo) → cập nhật class card + REF-018 Phần A | 08 | NGƯỜI (ALN-326) | — | **quyết** | 0 | ⏸ |
 | **T30** | Sửa phép đo **góc lệch sợi** LineVue (chưa tin cậy) — điều kiện đưa hồ sơ sợi cho GPT (D1) | 09 · 14 | MÁY trong FID-024 / EXP-110 | T04 | — | 0 | ⏳ |
 | **T31** | **GPT Discovery** D0 (chỉ ảnh) / D1 (+ hồ sơ sợi, ô phóng) / D2 (+ box RF, tìm vết còn thiếu) trên pilot T11 | 12 | **EXP-133** | T28 · T30 | duyệt README + **USD** | **USD** | ⏳ |
@@ -91,6 +94,9 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T41** | Ánh xạ đủ **54 ô ↔ 12 bước** trong `configs/pipeline_map.yaml` → pipeline.html | — | MÁY | — | — | 0 | ▶ |
 | **T42** | Xác nhận **Q-L1**: "L1" trong QĐ 265 / 266 / 313 = "đã qua người xác nhận" | — | NGƯỜI | — | **trả lời** | 0 | ⏸ |
 | **T43** | Commit phiên 49 + 50 · `Andy1011/` vào `.gitignore` hay không | — | NGƯỜI | — | **lệnh commit** | 0 | ⏸ |
+| **T44** | **V3.1 (QĐ 327)**: manifest + `split_role` · `prior_exposure` · `physical_segment_group` · M05 quét ảnh dẫn xuất (`runs/` · `Andy1011/`; không truy được = UNKNOWN) · M06 lịch sử dùng theo video · M07 bề rộng sợi `_09` / `_14` · M04 cùng đoạn cáp (dHash/pHash + DINOv2 lọc → khớp điểm + hình học → Andy xác nhận) → **GOLD_PREPARATION_GATE** | 02–07 · 28a | MÁY + FID-002 v0.7 / FID-023 · **EXP-135** (M04) | QĐ 327 | — | 0 | ▶ **M05 / M06 / M07 ✅** ([V3_1/](V3_KIEM_KE/V3_1/): `_09` cáp A · `_14` cáp A PROVISIONAL · 533 ảnh dẫn xuất · `_14` = **MEASURED** QĐ 328) · **M04 = EXP-135 đã chạy**: Q3 INCONCLUSIVE · `_14` / `_09` 0 ứng viên · POSSIBLE 2 · UNKNOWN 100 (README §8 / §9) · còn: Andy tầng 3 (10 cặp) + quyết v1.1 → cột `physical_segment_group` + cổng |
+| **T46** | **[QĐ 336 / 337] Hai bảng bắt buộc + máy kiểm**: sửa 10 chỗ rà Tin #1749 (link DATASET_TABLE / Sổ đặc tính ở SRS · SAD · RPT-046 · TASK · FID · EXP; bộ trạng thái 7 bậc ở FID-026 / `vlm_gateway` / EXP-134; kết quả EXP-114…118 vào sổ; bộ nhãn EXP-118 vào registry; Word RPT-046) + `check_docs.py` kiểm "hai bảng" + cảnh báo mỗi tin | — | MÁY · AIMS §13.2 D5–D7 | — | — | 0 | ✅ 15/11 (SC-20261115-21) |
+| **T45** | Xin khách **video mới** cho Gold v2 + tập đo công; gán vai trò trước khi mở ảnh (QĐ 327 mục 10) | 01–02 · 28a | NGƯỜI (Andy gửi) | — | **Andy gửi** | 0 | ⏸ |
 
 ## 4. FID cần làm (đủ)
 | FID | Tên | Ô | Task | Trạng thái |
@@ -98,10 +104,10 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **FID-000 v1.0** | Thước good enough: đóng băng · 2 cổng · NOT EVALUABLE (sửa v0.9) | 28–35a | T36 | chưa viết |
 | **FID-002 v0.7** | Vai trò data theo video · giữ chỗ Gold · tập đo công (sửa v0.6) | 03–07 | T07 · T37 | chưa viết |
 | **FID-022** | Trang review / vẽ 3 tầng · log công · G1–G3 | 25 · 28a · 42 | T01 · T16 · T35 | chưa viết |
-| **FID-023** | Candidate Store + lineage mọi nguồn | 13 | T03 | chưa viết |
+| **FID-023** | Candidate Store + lineage mọi nguồn | 13 | T03 | **v0.1 DRAFT** (15/11) |
 | **FID-024** | Feature engine (+ sửa góc lệch sợi) | 14–15 | T04 · T30 | chưa viết |
 | **FID-025** | Hồ sơ cáp / miền + thư viện K0 | 09 · K0 | T18 | chưa viết |
-| **FID-026** | Cổng VLM + Decision Policy + bộ gọi lớp DINOv2 + mức tự động (+ RAG ô 15a khi EXP-123 đạt) | 15a–24 · 41 · 49 | T28 · T19 | **v0.3 DRAFT** |
+| **FID-026** | Cổng VLM + Decision Policy + bộ gọi lớp DINOv2 + mức tự động (+ RAG ô 15a khi EXP-123 đạt) | 15a–24 · 41 · 49 | T28 · T19 | **v0.3 APPROVED (QĐ 331)** — ✅ phần nền code xong (`vlm_gateway.py`, 18 test, 0 USD) · còn: nối FID-023 / 024 + adapter GPT (EXP-133 / 134) |
 | **FID-027** | Sinh nhãn theo tiêu chuẩn + provenance + người xác nhận | 26 · 46 | T21 | chưa viết |
 | **FID-028** | Pixel candidate | 11 | T34 | chưa viết (mới) |
 | **FID-029** | Gói bàn giao khách | 54 | T38 | chưa viết (mới) |
@@ -124,7 +130,8 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **EXP-129** | T23 | Train RF 1 lớp + bộ gọi lớp trên nhãn chuẩn (Stage 2) | 0 | ⏸ QĐ 313 |
 | **EXP-130 · 131 · 132** | T24 · T25 · T27 | V15 K-mẫu · V16 Hydro · V19 nghiệm thu `_14` | 0 | sau G5 |
 | **EXP-133** | T31 | GPT Discovery D0 / D1 / D2 | **USD** | chưa viết (mới) |
-| **EXP-134** | T32 | Cổng VLM A/B gọi tên | **USD** | chưa viết (mới) |
+| **EXP-134** | T32 | **[QĐ 333 / 334] GPT gọi tên 7 box nháp B (pilot 23 + Q4 30 ảnh) · A0 class card / A1 + số đo đặc tính** | **USD** (ước ≤ 3, trần 5) | **APPROVED v1.0 (QĐ 335) · trần 5 USD** — đang làm Bước 0 + T28c |
+| **EXP-135** | T44 | M04 cùng đoạn cáp giữa video (DINOv2 + dHash → SIFT + hình học → Andy; P1 / P2 / N1 / N2) — QĐ 327 | 0 | **APPROVED v1.0 (QĐ 328) · đã chạy: Q3 INCONCLUSIVE, `_14` / `_09` 0 ứng viên** · chờ Andy tầng 3 + v1.1 |
 
 ## 6. Andy cần làm (gom)
 | Khi | Andy | Ước |
@@ -138,14 +145,30 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | Bước | Việc | Task | Ai | Tiền |
 |---|---|---|---|---|
 | 0 | Andy: duyệt TASK v0.2 · "ok" **FID-026 v0.3** · quyết scratch dọc / chéo · Phần D "loại box" → "ẩn, vẫn lưu" · vai trò `_09` / tập đo công · lệnh commit | T29 · T42 · T43 | Andy | 0 |
-| 1 | **Code cổng VLM (FID-026)** — làm TRƯỚC: nền cho GPT Discovery, A/B, RAG, Decision Policy | **T28** | Claude | 0 (chưa gọi GPT) |
-| 2 | Song song: FID-000 v1.0 (2 cổng) · FID-002 v0.7 (vai trò data) · FID-023 (Candidate Store) | T36 · T07 · T03 | Claude | 0 |
+| 1 | **Code cổng VLM (FID-026)** — làm TRƯỚC: nền cho GPT Discovery, A/B, RAG, Decision Policy — **✅ phần nền xong 15/11 (FID-026 v0.3 APPROVED, QĐ 331): `src/autoline/vlm_gateway.py` + `configs/vlm_gateway.yaml` + `configs/cong_lop.yaml` + 18 test** · phần nối Store / đặc tính chờ T03 / T04 → **tiếp: bước 2** | **T28** | Claude | 0 (chưa gọi GPT) |
+| **★** | **[QĐ 334] KIẾN TRÚC VẬN HÀNH PILOT:** `RF-DETR (nháp B ✅) → Feature Engine (T04 / T05) → Technical Spec (REF-018 V3 ✅ · V4 T01 / T02) → GPT + class card (T28c · EXP-134) → Andy review (T16) → Verified Spec Data (T21 FID-027) → RF-DETR training (T23 EXP-129) → Gold (T35 · T36 · T27)`. **Song song:** bước 1b (EXP-134) ∥ FID-000 v1.0 (T36) + V4 Bước 0 (T01 / T02). **Sau EXP-134:** ĐẠT → T20 EXP-112 A/B công người · đạt nhờ số đo → T04 FID-024 + EXP-110 · không đạt → giữ nháp B + người chọn lớp · rồi EXP-133 | — | Claude → Andy | — |
+| **1b** | **[QĐ 333] GPT đơn giản trước:** README **EXP-134** (mục tiêu B — GPT gọi tên 7 box nháp B, Stage 1, ước USD) → Andy duyệt → code **T28c** → chạy → báo cáo · rồi README **EXP-133** (mục tiêu A — Discovery). T28b + FID-023 hoãn tới khi đạt | T32 · T28c · T31 | Claude → Andy | USD khi chạy |
+| 2 | Song song: FID-000 v1.0 (2 cổng) · FID-002 v0.7 (vai trò data) · ~~FID-023 (Candidate Store)~~ hoãn (QĐ 333) | T36 · T07 | Claude | 0 |
 | 3 | V4: README EXP-113 v1.1 (G1–G3, 5 loại box, scratch) + FID-022 trang vẽ → Andy duyệt → **V4 Bước 0** | T01 · T02 | Claude → Andy | 0 |
 | 4 | EXP-123 RAG (+ EXP-121 chạy chung) Bước 0–1, chỉ khi Andy duyệt README | T33 · T14 | Andy duyệt → Claude | 0 |
 | 5 | Gửi CONS-073 / 074 → báo cáo tổng hợp → chỉnh TASK nếu cần | — | Andy gửi → Claude | 0 |
-| 0b | **Andy rà chéo V3** (Tin #1706) — đọc trả lời GPT [ALN-CONS-074/gpt_20261115.md](../../consultations/ALN-CONS-074/gpt_20261115.md) + mục §6c dưới → quyết vai trò `_14` / `_09` / E3 / CALIBRATION | T44 | Andy | 0 |
+| 0b | ~~Andy rà chéo V3~~ ✅ **QĐ 327** (phiên 51) → T44 M05–M07 ✅ · `_14` MEASURED ✅ (QĐ 328) | T44 | Andy | 0 |
+| **0c** | **[phiên 51, QĐ 328] EXP-135 M04** (cùng đoạn cáp): ✅ đã chạy (Q3 INCONCLUSIVE · `_14` / `_09` 0 ứng viên) — **giữ làm tham khảo**; README v1.1 không làm (QĐ 329) | T44 | — | 0 |
+| **0c'** | **[QĐ 329] M04a — cùng lượt quay?** kiểm metadata (tên tệp · ngày · EXIF · kích thước / mã hoá JPEG) + trình tự / khoảng số khung của 17 mã video → bảng cặp "cùng lượt / khác lượt / chưa rõ" → cột `luot_quay` V3.1. Chỉ khi chia tập cần mới mở rộng sang cùng đoạn cáp | T44 | Claude | 0 | ✅ **xong**: `_09` / `_14` không liên kết · old 2+3(+4) một buổi (DEV) · không đổi chia tập |
+| 0d | Andy gửi khách: xin **video mới** (Gold v2 + tập đo công) + hỏi GPS / thời gian / mã cột (EXP-135 §6) | T45 | Andy | 0 |
 
-### 6c. Rà chéo V3 — GPT trả lời CONS-074 (15/11, nguyên văn đã lưu) — ĐỀ XUẤT, chờ Andy (phiên tới)
+### 6d. [QĐ 330, phiên 51] Quay lại kế hoạch — T44 khép · 6 vấn đề tư vấn (Andy Tin #1726) — ĐỀ XUẤT, chờ Andy
+T44 **khép** (M04a + M05–M07 ✅, chia tập không đổi; EXP-135 dừng — tham khảo). Bước tiếp theo §6b = **bước 1 T28 FID-026**.
+| # | Vấn đề tư vấn | Claude đánh giá | Ghi vào task nào |
+|---|---|---|---|
+| 1 | Thiếu EXP-135 trong V3 | ✅ đã có (V3 §7, QĐ 327–329) — nay khép | T44 |
+| 2 | FID-026 triển khai trước dependency | **✅ QĐ 332 (Andy Tin #1728): T28a làm ngay (xong) · T28b sau FID-023 / 024 / 025** — FID-026 đọc candidate từ FID-023 + đặc tính từ FID-024 chưa có → tách **T28a skeleton** (adapter VLM · Decision Policy · schema tên v1.1 · test với candidate giả, 0 USD) và **T28b integration** (nối Candidate Store + Feature Engine, sau T03 / T04) | T28 |
+| 3 | Candidate Store chưa đủ lineage pixel / GPT | Đúng — viết vào FID-023 (nguồn · tham số · phiên bản · split_role kế thừa, QĐ 327 mục 8) | T03 |
+| 4 | Gold + độc lập theo đoạn cáp chưa khoá | Phần lượt quay ✅ (M04a); ghi khoá `split_role` / `prior_exposure` / `gold_lock` vào FID-002 v0.7 + FID-000 v1.0 | T07 · T36 |
+| 5 | Feature Engine dùng feature chưa VALIDATED | Đúng — FID-024: feature chỉ vào cổng / luật khi trạng thái VALIDATED (EXP-110 đo ổn định) | T04 · T05 |
+| 6 | Train RF-DETR chưa có cổng cho nhãn tự sinh | Đúng (P1) — FID-027 + EXP-129: chỉ train nhãn đã người xác nhận / đạt cổng; nhãn máy chưa xác nhận không vào train | T21 · T23 |
+
+### 6c. Rà chéo V3 — GPT trả lời CONS-074 (15/11, nguyên văn đã lưu) — **ĐÃ QUYẾT: QĐ 327** (Andy Tin #1716 duyệt [báo cáo tổng hợp CONS-074 v1.0](../../consultations/ALN-CONS-074_20261115_CONSULTATION_REPORT_TONG_HOP_RA_CHEO_V3.md) §4: GPT ×2 + Grok) → `_14` Gold v1 có hạn chế · `_09` pilot đo công · E3 DEV_REGRESSION · CALIB độc lập để trống · T44 / T45. Bảng dưới = đề xuất GPT lượt 1 (lịch sử).
 **Claude đã kiểm 3 "lệch số" GPT nêu (V0, manifest `V3_KIEM_KE/manifest_linevue_v3.csv`) — không có lỗi số, chỉ do phiếu ghi chưa rõ:** (a) 15 video = **1.782** ảnh **gồm** 20 ảnh E3 → phát triển trừ E3 = 1.762 ✔ · (b) `_09` ±30 khung quanh frame 72 chỉ có **đúng 1 ảnh** (khung kề gần nhất 12 và 108) → 194 − 1 = 193 ✔ · (c) `_14`: 223 Shadow + **2 vừa Discoloration vừa Shadow** + 1 không nhóm = 226 (chồng lấp, không đếm sai) ✔.
 | Đề xuất GPT | Mức | Đưa vào |
 |---|---|---|
@@ -173,5 +196,9 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-11-15 | Phiên 51 — QĐ 331–333: FID-026 APPROVED · T28a ✅ · T28b dừng · T28c mới · FID-023 hoãn · §6b bước 1b README EXP-134 → EXP-133 |
+| v0.2 | 2026-11-15 | Phiên 51 — QĐ 329 (M04a metadata) · QĐ 330: T44 khép, EXP-135 dừng, §6d 6 vấn đề tư vấn + đề xuất T28a / T28b |
+| v0.2 | 2026-11-15 | Phiên 51 — QĐ 328 (Andy Tin #1723): T44 M05–M07 xong · `_14` MEASURED · EXP-135 APPROVED · §6b bước 0c / 0d · KE_HOACH_CHUAN §0.5 |
+| v0.2 | 2026-11-15 | Phiên 51 — QĐ 327 (Andy Tin #1716): §6c đã quyết · T44 chi tiết · thêm T45 xin video mới |
 | v0.2 DRAFT | 2026-11-15 | Andy Tin #1699: theo QĐ 318–325 + việc phiên 49 / 50 — 43 task · 10 FID · EXP đánh số lại (EXP-123 = RAG; 124…134) · bỏ REJECT · nháp B · người xác nhận |
 | v0.1 DRAFT | 2026-11-14 | Tạo (Andy Tin #1631) — 27 task |

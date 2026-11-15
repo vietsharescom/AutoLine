@@ -34,6 +34,9 @@ def add_inline(p, text):
             r = p.add_run(part[2:-2]); r.font.strike = True
         elif part.startswith("["):
             m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", part)
+            if not m:                                    # link có ký tự lạ → in nguyên văn, không dừng
+                p.add_run(part)
+                continue
             r = p.add_run(m.group(1)); r.font.color.rgb = RGBColor(0x1F, 0x5F, 0xBF); r.underline = True
         else:
             p.add_run(part)

@@ -39,9 +39,28 @@ E10 = ROOT / "experiments/ALN-EXP-010_20261029_GROUP_EDA/results"
 sens = json.load(open(E10 / "split_sensitivity.json", encoding="utf-8"))
 HYLOCK = json.load(open(ROOT / "projects/autoline/split/split_hydro_lock.json", encoding="utf-8"))   # FID-001 tệp chia KHOÁ (thay mô phỏng EXP-010)
 FOLD_KHOA = {g: x["fold"] for x in HYLOCK["fold_cum"] for g in x["nhom"]}
-# QĐ 153 (Andy "A", 2026-11-06): LineVue chia theo TRỌN video — FID-002 v0.5
-CHIA_LV = {"new_inspection_09": ("GOLD (val) — Andy vẽ mù 40–60 khung theo cụm; không bao giờ train", "gold"),
-           "new_inspection_14": ("TEST — mở MỘT lần lúc bàn giao", "test")}
+# QĐ 153 (Andy "A", 2026-11-06): LineVue chia theo TRỌN video — FID-002 v0.5 → V3.1 (QĐ 327 / 328 / 329, 15/11): vai trò + tiếp xúc đọc từ kết quả máy
+V31 = ROOT / "docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V3_KIEM_KE/V3_1"
+def _csv(p):
+    return list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
+def _k(v):                                           # tên video EXP-010 / manifest → khoá chung (inspection_09 · old_video_1 · old_defect)
+    v = v.replace("new_", "").replace("old_old_", "old_")
+    return "old_defect" if "defect" in v else ("_".join(v.split("_")[:3]) if v.startswith("old_video") else v)
+M06 = {_k(r["video"]): r for r in _csv(V31 / "m06_lich_su_dung.csv")}
+M04A = {_k(r["video"]): r for r in _csv(V31 / "m04a_luot_quay.csv")}
+SOI_V = {_k(v): x for v, x in json.load(open(ROOT / "experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/soi_px.json", encoding="utf-8"))["video"].items()}
+M07 = json.load(open(V31 / "m07_tom_tat.json", encoding="utf-8")) if (V31 / "m07_tom_tat.json").exists() else {}
+LOAI_CAP = {"old_video_1": "C", "old_video_2": "B", "old_video_3": "B", "old_video_4": "B", "old_defect": "?"}
+LUOT_NHOM = {"old_video_2": "buổi 17/06/2024 (v2 → v3 cách ~28 s)", "old_video_3": "buổi 17/06/2024 (v2 → v3 cách ~28 s)", "old_video_4": "buổi 17/06/2024"}
+def soi_cap(k):
+    if k in M07:
+        sam, pix = (M07[k].get("soi_sam") or [None])[0], (M07[k].get("soi_pixel") or [None])[0]
+        txt = f"{sam} px (mask SAM)" if sam else f"{pix} px pixel ≈ {round(pix * 1.07, 1)} chỉnh (PROVISIONAL)"
+        return txt, "A" if sam else "A (PROVISIONAL)"
+    s = (SOI_V.get(k) or {}).get("soi_px")
+    return (f"{s} px" if s else "—"), LOAI_CAP.get(k, "A")
+CHIA_LV = {"new_inspection_09": ("EFFORT_PILOT — pilot đo công có tiếp xúc (1 ảnh f72 đã loại); KHÔNG là số bàn giao (QĐ 327)", "effort"),
+           "new_inspection_14": ("GOLD_V1_LIMITED — Gold v1 có hạn chế, prior_exposure MEASURED (xếp nhóm + EXP-065 đo 94 ảnh + T1-15 thử 10 ảnh); chạy thử chấm, KHÔNG là bằng chứng good enough cuối (QĐ 327 / 328)", "gold_v1")}
 C39 = ROOT / "runs/ALN-189/danh_sach_khoa.json"
 C39_INFO = json.load(open(C39, encoding="utf-8")) if C39.exists() else None
 CLASSES = ["spaced strand", "deposit", "broken strand", "crushed", "long scratch", "welded strand", "bent strand"]
@@ -103,7 +122,7 @@ rows = [
     ("4_Hydro_theo_fold", "Hydro: từng fold 5-fold — nhóm chấm, box chấm, box / khung sạch train bị bỏ vì vùng đệm ±15 (không holdout — QĐ 25)"),
     ("5_Hydro_phuong_an", "Hydro: so phương án A / B / C / D + ý kiến Copilot · Grok · GPT (CONS-009) + trạng thái"),
     ("6_Hydro_tung_nhom", "Hydro: 193 nhóm vết, mỗi nhóm 1 dòng — cáp, lớp, box, khung, video, cụm, vai trò mô phỏng"),
-    ("7_LineVue_theo_video", "LineVue (khách): 18 nhóm video — ảnh, anomaly / good, phần chia theo trọn video (QĐ 153)"),
+    ("7_LineVue_theo_video", "LineVue (khách): 18 nhóm video — ảnh, anomaly / good, vai trò V3.1 + tiếp xúc + bề rộng sợi + lượt quay (QĐ 327–329)"),
     ("8_Cho_Andy_quyet", "Các quyết định còn mở về chia dữ liệu"),
     ("9_LineVue_bo_nhan", "LineVue: bộ nhãn Andy vẽ (pilot T11 · E2 · gold E3 · Q4 · L01) — ảnh / box / lớp / lượt quay / phần chia QĐ 153 + KIỂM RÒ theo cụm khung (QĐ 114)"),
     ("10_Bien_dong", "Biến động dữ liệu + cách chia gần nhất (ALN-176 · QĐ 152 · QĐ 153 · CA-033 · số đo gần trùng 05/11)"),
@@ -269,40 +288,48 @@ ws.cell(last + 2, 2, f"=COUNTA(A5:A{last})").font = BB
 ws.cell(last + 3, 1, "Kiểm: Box cộng phải = 3.864; số nhóm = 193. Cột Khung cộng = 3.290 cặp (nhóm, khung), không phải số khung riêng (2.639). 'Mã cụm' là mã số của cụm, không phải số vết trong cụm (ALN-REF-010 đề nghị e).").font = NOTE
 
 # ---------- 7. LineVue ----------
-ws = sheet("7_LineVue_theo_video", "LineVue (khách) — theo video + PHẦN CHIA (QĐ 153: train 15 video · gold _09 · test _14)",
-           "Số = V0 EXP-010 linevue_cluster_gap.csv. Cột cuối = số ảnh từng bộ nhãn Andy đã vẽ (pilot T11 · E2 · gold E3) theo lượt quay — chi tiết box / lớp / kiểm rò ở sheet 9. Chia theo TRỌN video (QĐ 153, Andy \"A\", 2026-11-06; FID-002 v0.5): không cần vùng đệm, không cần đếm cụm vì cả video đi một phần. 5 bộ đã vẽ đều rút từ 1.782 ảnh phía train. Dữ liệu khách riêng — không gửi ra ngoài.")
+ws = sheet("7_LineVue_theo_video", "LineVue (khách) — theo video + VAI TRÒ V3.1 (QĐ 327 / 328 / 329: DEV 15 video · Gold v1 có hạn chế _14 · pilot đo công _09)",
+           "Số = V0 EXP-010 linevue_cluster_gap.csv. Vai trò / tiếp xúc / lượt quay / cáp đọc từ kết quả máy V3.1 (V3_KIEM_KE/V3_1: m06 · m04a · m07) — không ghi tay. "
+           "Không còn tập độc lập sạch: CALIBRATION độc lập trống · Gold v2 + tập đo công sạch = video mới (T45). Cột cuối = số ảnh từng bộ nhãn Andy theo lượt quay — chi tiết sheet 9. Dữ liệu khách riêng.")
 lv = list(csv.DictReader(open(E10 / "linevue_cluster_gap.csv", encoding="utf-8")))
-role = {"new_inspection_09": ("Gold khách = HOLDOUT khách (cổng, giữ — QĐ 25) — ứng viên", "ĐỀ XUẤT"), "new_inspection_14": ("Gold khách = HOLDOUT khách (cổng, giữ — QĐ 25) — ứng viên", "ĐỀ XUẤT")}
-hdr = ["Video", "Ảnh", "anomaly (cờ khách)", "good (cờ khách)", "Vai trò (QĐ 153)", "Trạng thái", "Ghi chú", "Phần chia"] + \
-      [f"{b['ten']} (ảnh)" for b in BN.get("bo", [])]
+hdr = ["Video", "Ảnh", "anomaly (cờ khách)", "good (cờ khách)", "Vai trò V3.1 (split_role)", "Trạng thái", "Ghi chú", "Phần chia",
+       "prior_exposure (M06)", "Bề rộng sợi (M07 / EXP-044)", "Loại cáp", "Lượt quay (M04a)"] + [f"{b['ten']} (ảnh)" for b in BN.get("bo", [])]
 rows = []
 for x in sorted(lv, key=lambda x: -int(x["anh"])):
     v = x["video"]
+    k = _k(v)
     if v in CHIA_LV:
         ro, phan = CHIA_LV[v]
     elif v == "old_defect_folder":
         n36 = len(C39_INFO["anh"]) if C39_INFO else "?"
-        ro, phan = f"TRAIN — chỉ học: {n36} ảnh (bỏ 3 trùng byte), thả cách ly mục đích train (QĐ 152); CVAT task 56 chờ Andy vẽ", "train"
+        ro, phan = f"REFERENCE_ONLY — chỉ học / tham khảo: {n36} ảnh (bỏ 3 trùng byte), nguồn chưa rõ (QĐ 152 / 327)", "reference"
+    elif k.startswith("old_video"):
+        ro, phan = "DEV_REFERENCE · CALIBRATION_DEV — phát triển / hiệu chỉnh có ghi lịch sử; KHÔNG là CALIB độc lập (QĐ 327)", "dev"
     else:
-        ro, phan = "TRAIN — học (pilot · E2 · L01 · lô Stage 1) + kiểm nội bộ (E3 · Q4)", "train"
-    st = "ĐÃ CHỐT"
+        ro, phan = "DEV — phát triển (pilot · E2 · L01 · lô Stage 1); E3 = DEV_REGRESSION (so model ↔ model, không test cuối)", "dev"
     co_gold = any(BN_LUOT[b["id"]].get(v) for b in BN.get("bo", []) if b["vai_tro"] == "gold")
     if co_gold:
-        ro += " · có ảnh E3 (kiểm nội bộ): ảnh E3 + ảnh sát nó (cách ≤ 30 khung) không train (QĐ 114)"
-    rows.append((v, int(x["anh"]), int(x["anomaly"]), int(x["good"]), ro, st, x["ghi_chu"], phan) +
+        ro += " · có ảnh E3: ảnh E3 + ảnh sát nó (≤ 30 khung) không train (QĐ 114)"
+    sp, lc = soi_cap(k)
+    m4 = M04A.get(k) or {}
+    luot = LUOT_NHOM.get(k) or ((f"ghi {m4['bat_dau_ghi']}" if m4.get("bat_dau_ghi") else "bộ đếm khung riêng, tên không có ngày") if m4 else "—")
+    rows.append((v, int(x["anh"]), int(x["anomaly"]), int(x["good"]), ro, "ĐÃ CHỐT", x["ghi_chu"], phan,
+                 (M06.get(k) or {}).get("prior_exposure", "—"), sp, lc, luot) +
                 tuple(BN_LUOT[b["id"]].get(v) or "" for b in BN.get("bo", [])))
-last = table(ws, 4, hdr, rows, [22, 8, 12, 12, 52, 12, 30, 9] + [11] * len(BN.get("bo", [])), status_col=6,
-             blue_cols=(2, 3, 4) + tuple(range(9, 9 + len(BN.get("bo", [])))))
+nb = len(BN.get("bo", []))
+last = table(ws, 4, hdr, rows, [22, 8, 12, 12, 56, 12, 26, 10, 34, 20, 12, 30] + [11] * nb, status_col=6,
+             blue_cols=(2, 3, 4) + tuple(range(13, 13 + nb)))
 ws.cell(last + 1, 1, "Tổng").font = BB
-for j in (2, 3, 4) + tuple(range(9, 9 + len(BN.get("bo", [])))):
+for j in (2, 3, 4) + tuple(range(13, 13 + nb)):
     col = get_column_letter(j); ws.cell(last + 1, j, f"=SUM({col}5:{col}{last})").font = BB
-for k, (ten, khoa) in enumerate((("Train (15 video + old_defect)", "train"), ("Gold _09", "gold"), ("Test _14", "test"))):
-    rr = last + 2 + k
+for k2, (ten, khoa) in enumerate((("DEV (15 video)", "dev"), ("Gold v1 có hạn chế _14", "gold_v1"), ("Pilot đo công _09", "effort"), ("Reference old_defect", "reference"))):
+    rr = last + 2 + k2
     ws.cell(rr, 1, ten).font = BB
     for j in (2, 3, 4):
         col = get_column_letter(j); ws.cell(rr, j, f'=SUMIF($H$5:$H${last},"{khoa}",{col}5:{col}{last})').font = BB
     c = ws.cell(rr, 5, f"=B{rr}/B{last + 1}"); c.number_format = "0.0%"; c.font = BB
-ws.cell(last + 5, 1, "Kiểm: ảnh = 2.241 (17 video 2.202 + old_defect_folder 39, trong đó 3 trùng byte → 36 dùng). Train 1.821 = 1.782 (15 video) + 39; gold 194; test 226. Cột E = % trên 2.241.").font = NOTE
+ws.cell(last + 6, 1, "Kiểm: ảnh = 2.241 (17 video 2.202 + old_defect_folder 39). DEV 1.782 (gồm E3 20 · Q4) · Gold v1 _14 226 · pilot đo công _09 194 (dùng 193, bỏ f72) · reference 39. "
+        "V3.1: [V3_KIEM_KE §7] · QĐ 327 / 328 / 329 · EXP-135 dừng (QĐ 330).").font = NOTE
 
 # ---------- 8. Chờ Andy ----------
 ws = sheet("8_Cho_Andy_quyet", "Quyết định còn mở về chia dữ liệu")
@@ -311,7 +338,9 @@ rows = [
     (2, "Vùng đệm Hydro ±15 khung có đủ?", "Đo 05/11 (dHash): Hydro gần như không giảm theo khoảng khung (10–18 % gần trùng tới 300 khung) → đệm ±15 gần như vô tác dụng; đề xuất thêm kiểm để-một-cáp-ra (FID-001 v1.4)", "CHỜ ANDY"),
     (3, "Tập hiệu chỉnh Hydro: fold kế tiếp hay tách bên trong 4 fold train?", "Tách bên trong (GPT / Copilot) — tốn GPU ~2×", "CHỜ ANDY"),
     (4, "Khung sạch: nhóm gần nhất hay khối liền?", "Đo số khối lẫn vai trò ở EXP-012", "CHƯA ĐO"),
-    (5, "Chia LineVue thế nào?", "QĐ 153: theo trọn video — train 15 video · gold _09 (vẽ mù 40–60 khung) · test _14 (1 lần)", "ĐÃ CHỐT"),
+    (5, "Chia LineVue thế nào?", "QĐ 153 theo trọn video → **V3.1 (QĐ 327 / 328)**: DEV 15 video · Gold v1 có hạn chế _14 (MEASURED) · pilot đo công _09 · E3 DEV_REGRESSION · CALIB độc lập trống", "ĐÃ CHỐT"),
+    (12, "Hai mã video có cùng lượt quay / cùng đoạn cáp?", "M04a metadata (QĐ 329): _09 / _14 không liên kết với DEV; old_video_2 + 3 (+4) một buổi (đều DEV) → không đổi chia; cùng đoạn cáp (EXP-135) dừng (QĐ 330)", "ĐÃ CHỐT"),
+    (13, "Gold v2 + tập đo công sạch lấy từ đâu?", "Xin khách video mới, gán vai trò trước khi mở ảnh (QĐ 327 mục 10, T45) + hỏi ngày / tuyến quay", "CHỜ ANDY"),
     (6, "old_video_1…4 (chỉ good) dùng làm gì?", "Phía train (QĐ 153)", "ĐÃ CHỐT"),
     (8, "R08 Hydro: khung trơn cùng chỗ khác lượt 1 / 2 / 3 rơi khác fold?", "Đo số cặp gần trùng khác fold toàn Hydro (0 USD) — thay QĐ 35 cho phần này", "CHỜ ANDY"),
     (9, "Đo gần trùng GIỮA 17 video LineVue trước khi khoá FID-002?", "Có (FID-002 §6 câu 3)", "CHỜ ANDY"),
@@ -326,7 +355,7 @@ if BN.get("bo"):
     ws = sheet("9_LineVue_bo_nhan", "LineVue — bộ nhãn Andy vẽ theo chuẩn Hydro + KIỂM RÒ theo cụm khung (TỰ SINH từ configs/data_sources.yaml `bo_nhan`)",
                "Đọc danh sách + tệp nhãn khoá, kiểm sha. Cụm = gom TOÀN kho LineVue, khoảng hở > 30 khung → cụm mới, gộp anomaly / good cùng lượt quay (QĐ 114). "
                "Ảnh bộ train / đo giờ cùng cụm với ảnh gold → phải 'loại khỏi train', nếu không `data_table.py --check` báo biến động (CA-028). Dữ liệu khách riêng.")
-    PHAN9 = {"gold_e3": "train-side · kiểm nội bộ (không học)", "q4_exp032": "train-side · kiểm nội bộ (không học)", "e2": "train-side · đo giờ (chưa cho học — RPT-024 §6 câu 5)"}
+    PHAN9 = {"gold_e3": "DEV_REGRESSION — so model ↔ model, không test cuối, không RAG / prompt (QĐ 327)", "q4_exp032": "DEV · kiểm nội bộ (không học)", "e2": "DEV · đo giờ (chưa cho học — RPT-024 §6 câu 5)"}
     rows = [(b["ten"], b["vai_tro"], PHAN9.get(b["id"], "train-side · học"), b.get("so_anh"), b.get("so_box") if b.get("so_box") is not None else "chưa vẽ",
              " · ".join(f"{k} {v}" for k, v in (b.get("lop") or {}).items()) or "—", len(b.get("luot") or {}),
              ", ".join(b["loai_khoi_train"]) or "—", b["viec"], b["danh_sach"], b["nhan"] or "—",
@@ -335,7 +364,7 @@ if BN.get("bo"):
     if C39_INFO:
         rows.append(("old_defect (ALN-189, QĐ 152)", "train", "train-side · học", len(C39_INFO["anh"]), "chưa vẽ", "Andy: phần lớn welded · C38 bent", 0, "—", "ALN-189",
                      "runs/ALN-189/danh_sach_khoa.json", "—", "CHỜ ANDY", "CVAT task 56 — chờ vẽ; 3 ảnh trùng byte đã bỏ (C26 · C27 · C28)"))
-    last = table(ws, 4, ["Bộ", "Vai trò", "Phần chia (QĐ 153)", "Ảnh", "Box", "Box theo lớp", "Lượt quay", "Loại khỏi train", "Việc", "Danh sách", "Nhãn khoá", "Trạng thái", "Ghi chú"],
+    last = table(ws, 4, ["Bộ", "Vai trò", "Phần chia (V3.1, QĐ 327)", "Ảnh", "Box", "Box theo lớp", "Lượt quay", "Loại khỏi train", "Việc", "Danh sách", "Nhãn khoá", "Trạng thái", "Ghi chú"],
                  rows, [16, 9, 20, 7, 8, 40, 9, 14, 9, 34, 40, 11, 44], status_col=12, blue_cols=(4, 5, 7))
     r = last + 2
     ws.cell(r, 1, "Kiểm rò theo cụm khung — ảnh bộ khác nằm trong cụm của ảnh gold").font = BB
@@ -364,6 +393,10 @@ rows = [
     ("2026-11-05", "Đo gần trùng LineVue theo khoảng khung (cùng video)", "96 % @1–3 khung · 29 % @21–30 · 12 % @61–120 · 5 % @121–300 · 1 % @301–1.000 · 0 % > 1.000", "Đệm 30 khung (E3) hở; chia trọn video không cần đệm", "ĐÃ CHỐT", "SC-20261105-20"),
     ("2026-11-05", "Đo gần trùng Hydro", "Theo khoảng khung: 18 % @13–20 · 10 % @121–300 (gần như không giảm) · khác lượt A01 → A02: 90 % ≤ 20 bit", "Đệm ±15 khung gần như vô tác dụng; R08 có thật → đề xuất kiểm để-một-cáp-ra", "CHỜ ANDY", "SC-20261105-20 · FID-001 R08"),
     ("2026-11-05", "Số lần đọc thước", "Gold E3: 12 lần (so_doc_gold.jsonl) · Q4: ≥ 4 lần", "E3 / Q4 mòn → gold _09 (QĐ 153)", "ĐÃ CHỐT", "RPT-024 §4"),
+    ("2026-11-15", "Rà chéo V3 (GPT ×2 + Grok) → V3.1", "DEV 15 video 1.782 · Gold v1 _14 226 (có hạn chế) · pilot đo công _09 193 · reference 39 · CALIB độc lập trống", "Không còn tập độc lập sạch → Gold v2 = video mới (T45); sheet 7 đọc vai trò từ V3_1/m06", "ĐÃ CHỐT", "QĐ 327 · CONS-074 REPORT v1.0 · SC-20261115-11"),
+    ("2026-11-15", "M05 quét ảnh dẫn xuất · _14 MEASURED", "533 ảnh dẫn xuất _09 / _14 · EXP-065 đo 94 ảnh _14 · luật bóng T1-15 thử 10 ảnh _14 · 5 ảnh từng xếp Deposit", "_14 không dùng đánh giá luật bóng / deposit-trong-bóng", "ĐÃ CHỐT", "QĐ 328 · SC-20261115-12"),
+    ("2026-11-15", "M07 bề rộng sợi · M04a lượt quay", "_09 cáp A 71,2 px (SAM) · _14 A PROVISIONAL (pixel) · không EXIF; old_video_2 → 3 cách ~28 s (một buổi)", "Không đổi chia tập; cùng đoạn cáp không cần (EXP-135 dừng)", "ĐÃ CHỐT", "QĐ 329 / 330 · SC-20261115-14"),
+    ("2026-11-15", "CA-052: EXP-134 đọc nhãn cũ", "Q4 bản trước QĐ 138 (12 crushed) thay bản khoá (0 crushed)", "AIMS §13.2 D6: mọi EXP đọc qua data_sources.yaml / bảng này, kiểm sha", "ĐÃ CHỐT", "CA-052 · SC-20261115-19"),
     ("2026-11-06", "Sheet 6 cột fold", "Trước: fold MÔ PHỎNG EXP-010 (lệch tệp khoá, vd C3:109_00 ghi 5 / khoá 3) → nay lấy fold từ split_hydro_lock.json", "Cột mô phỏng cũ giữ để đối chiếu", "ĐÃ CHỐT", "phiên 23"),
 ]
 table(ws, 4, ["Ngày", "Biến động", "Số", "Hệ quả", "Trạng thái", "Nguồn"], rows, [11, 40, 70, 46, 12, 30], status_col=5)

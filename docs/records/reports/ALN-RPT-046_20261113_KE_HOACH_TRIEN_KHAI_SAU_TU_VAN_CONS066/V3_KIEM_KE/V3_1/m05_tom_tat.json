@@ -1,0 +1,32 @@
+{
+ "so_anh_quet": 42044,
+ "so_tep_chu_quet": 7896,
+ "thu_muc_quet": [
+  "runs",
+  "Andy1011",
+  "experiments",
+  "docs",
+  "data/derived",
+  "configs"
+ ],
+ "anh_dan_xuat": {
+  "inspection_09 | C_dhash_le4": 29,
+  "inspection_14 | B_ten_tep": 155,
+  "inspection_09 | B_ten_tep": 122,
+  "inspection_14 | A_trung_sha": 227
+ },
+ "theo_thu_muc": {
+  "runs/ALN-030 | inspection_09": 10,
+  "runs/ALN-EXP-065 | inspection_14": 15,
+  "runs/ALN-EXP-065 | inspection_09": 1,
+  "runs/ALN-EXP-067 | inspection_09": 3,
+  "runs/ALN-EXP-067_khoiv2 | inspection_09": 3,
+  "runs/ALN-EXP-067_khoiv3 | inspection_09": 3,
+  "Andy1011/Discloration | inspection_14": 2,
+  "Andy1011/KHAO_SAT_DAC_TINH | inspection_09": 118,
+  "Andy1011/KHAO_SAT_DAC_TINH | inspection_14": 130,
+  "Andy1011/Shadow | inspection_14": 225,
+  "experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT | inspection_14": 10,
+  "docs/records | inspection_09": 13
+ }
+}

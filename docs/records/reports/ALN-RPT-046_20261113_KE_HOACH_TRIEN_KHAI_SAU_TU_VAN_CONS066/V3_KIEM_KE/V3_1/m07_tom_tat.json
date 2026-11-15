@@ -1,0 +1,48 @@
+{
+ "inspection_09": {
+  "so_anh": 10,
+  "soi_sam": [
+   71.2,
+   7
+  ],
+  "soi_pixel": [
+   66.4,
+   5
+  ],
+  "rong_dai_sam": [
+   281.0,
+   10
+  ],
+  "rong_dai_pixel": [
+   248.0,
+   10
+  ],
+  "iou_cot_pixel_vs_sam": [
+   0.8,
+   10
+  ]
+ },
+ "inspection_14": {
+  "so_anh": 20,
+  "soi_sam": [
+   null,
+   0
+  ],
+  "soi_pixel": [
+   60.1,
+   10
+  ],
+  "rong_dai_sam": [
+   null,
+   0
+  ],
+  "rong_dai_pixel": [
+   243.0,
+   20
+  ],
+  "iou_cot_pixel_vs_sam": [
+   null,
+   0
+  ]
+ }
+}

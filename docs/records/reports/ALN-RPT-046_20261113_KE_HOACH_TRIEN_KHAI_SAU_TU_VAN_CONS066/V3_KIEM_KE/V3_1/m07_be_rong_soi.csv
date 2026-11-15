@@ -1,0 +1,31 @@
+video,ma,path,nguon_mask,soi_px_sam,rong_dai_sam,dai_pixel,iou_cot_pixel_vs_sam,soi_px_pixel,rong_dai_pixel
+inspection_09,N09-01,anomaly/val_anomaly_new_inspection_09_unspecified_f00005350_000566.jpg,SAM3 (lo_N09),,281.0,789-1052,0.797,,263
+inspection_09,N09-02,anomaly/val_anomaly_new_inspection_09_unspecified_f00011418_000503.jpg,SAM3 (lo_N09),71.2,281.0,830-1092,0.806,64.5,262
+inspection_09,N09-03,anomaly/val_anomaly_new_inspection_09_unspecified_f00073198_000313.jpg,SAM3 (lo_N09),73.7,281.0,783-1027,0.754,68.0,244
+inspection_09,N09-04,anomaly/val_anomaly_new_inspection_09_unspecified_f00073477_000360.jpg,SAM3 (lo_N09),67.3,282.0,830-1075,0.744,,245
+inspection_09,N09-05,anomaly/val_anomaly_new_inspection_09_unspecified_f00078839_001211.jpg,SAM3 (lo_N09),66.8,278.0,810-1042,0.725,,232
+inspection_09,N09-06,anomaly/val_anomaly_new_inspection_09_unspecified_f00078968_000303.jpg,SAM3 (lo_N09),,280.0,826-1076,0.778,,250
+inspection_09,N09-07,anomaly/val_anomaly_new_inspection_09_unspecified_f00080200_000947.jpg,SAM3 (lo_N09),,282.0,795-1040,0.749,,245
+inspection_09,N09-08,anomaly/val_anomaly_new_inspection_09_unspecified_f00081630_000520.jpg,SAM3 (lo_N09),68.7,281.0,785-1094,0.951,65.8,309
+inspection_09,N09-09,good/val_normal_new_inspection_09_unspecified_f00009484_000167.jpg,SAM3 (lo_N09),73.1,282.0,804-1050,0.758,68.4,246
+inspection_09,N09-10,good/val_normal_new_inspection_09_unspecified_f00010222_000163.jpg,SAM3 (lo_N09),73.1,281.0,859-1122,0.804,66.4,263
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00000168_000275.jpg,pixel,,,829-1067,,,238
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00000720_000789.jpg,pixel,,,813-1079,,,266
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00001326_000937.jpg,pixel,,,828-1061,,,233
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00002226_000905.jpg,pixel,,,784-1078,,,294
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00005099_000995.jpg,pixel,,,810-1099,,,289
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00005177_000523.jpg,pixel,,,769-1010,,,241
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00006202_000100.jpg,pixel,,,739-969,,62.2,230
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00007793_000228.jpg,pixel,,,793-1022,,64.2,229
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00008735_000825.jpg,pixel,,,798-1024,,,226
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00010807_000600.jpg,pixel,,,765-991,,63.7,226
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00014999_000775.jpg,pixel,,,815-1099,,60.3,284
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00067583_000081.jpg,pixel,,,822-1041,,,219
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00068678_000591.jpg,pixel,,,793-1016,,,223
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00068744_000454.jpg,pixel,,,769-1074,,,305
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00068795_000401.jpg,pixel,,,794-1088,,62.8,294
+inspection_14,,good/val_normal_new_inspection_14_unspecified_f00071447_000714.jpg,pixel,,,820-1120,,53.5,300
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00079292_000315.jpg,pixel,,,767-1012,,59.8,245
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00079376_000689.jpg,pixel,,,774-1004,,60.0,230
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00080299_000370.jpg,pixel,,,816-1094,,59.1,278
+inspection_14,,anomaly/val_anomaly_new_inspection_14_unspecified_f00080359_000458.jpg,pixel,,,812-1098,,57.4,286

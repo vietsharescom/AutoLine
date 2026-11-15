@@ -73,6 +73,21 @@ def build() -> str:
     return "\n".join(out)
 
 
+def hai_bang_line() -> str:
+    """QĐ 336 / 337: tài liệu kiến trúc / FID / EXP lệch HAI BẢNG (DATASET_TABLE + Sổ đặc tính) → 1 dòng cảnh báo mỗi tin."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_docs", Path(__file__).with_name("check_docs.py"))
+        cd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cd)
+        loi = cd.hai_bang_thieu()
+    except Exception as e:      # noqa: BLE001
+        return f"[2 BẢNG] không kiểm được ({type(e).__name__}) — tự kiểm link DATASET_TABLE + Sổ đặc tính trước khi trả lời"
+    if not loi:
+        return ""
+    return f"[2 BẢNG LỆCH {len(loi)} chỗ — SỬA TRƯỚC (QĐ 337)] " + " · ".join(loi[:3]) + (" …" if len(loi) > 3 else "")
+
+
 def so_cai_line() -> str:
     """So cai thieu su kien chinh (AIMS §11d L1, Andy #414, CA-018) — dung chung ham voi check_docs. Loi doc -> bao, khong im lang."""
     try:
@@ -140,6 +155,9 @@ def main(argv) -> int:
         s = so_cai_line()
         if s:
             print(s)
+        h = hai_bang_line()
+        if h:
+            print(h)
     elif "--json" in argv:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": build()}}, ensure_ascii=False))
     else:

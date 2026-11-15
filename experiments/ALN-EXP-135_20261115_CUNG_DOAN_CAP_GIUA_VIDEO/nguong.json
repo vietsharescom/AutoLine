@@ -1,0 +1,46 @@
+{
+ "tau1_cos": 0.9716,
+ "tau2_cao": 0.0,
+ "tau2_thap": 9.0,
+ "tau2_tach": false,
+ "nhom_video": {
+  "inspection_29": "DEV",
+  "inspection_46": "DEV",
+  "inspection_05": "DEV",
+  "inspection_19": "DEV",
+  "inspection_04": "DEV",
+  "inspection_47": "DEV",
+  "inspection_15": "VAL",
+  "inspection_40": "VAL",
+  "inspection_20": "VAL",
+  "inspection_22": "VAL",
+  "inspection_49": "VAL",
+  "old_video_3_20240617": "DEV",
+  "old_video_2_20240617": "DEV",
+  "old_video_4_20240617": "VAL",
+  "old_video_1_20240617": "DEV"
+ },
+ "cau_hinh": {
+  "seed": 135,
+  "P1_GAP": 12,
+  "N2_GAP": 5000,
+  "N_MAU": 300,
+  "DHASH_MAX": 20,
+  "H_SIFT": 720,
+  "dai": "v31_kiem_may.dai_pixel",
+  "dino": "dinov2_small 224x896 CLS+mean",
+  "sift": "v2: khop 1-1 + co 0,7-1,4 + xoay <= 15"
+ },
+ "sha_cau_hinh": "6a4b27daf640a15bb541ecb4342904452ce71cb0b02426937a44e5c2012a1191",
+ "sha_mau": "d07afb9372194702f67ad30e2dff5aefd623b50d03577a6af2cf697804b6db70",
+ "so_mau": {
+  "DEV_P1": 166,
+  "DEV_N1": 300,
+  "DEV_N2": 240,
+  "DEV_P2a": 166,
+  "VAL_P1": 146,
+  "VAL_N1": 300,
+  "VAL_N2": 180,
+  "VAL_P2a": 146
+ }
+}

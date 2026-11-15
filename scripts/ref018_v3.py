@@ -205,6 +205,13 @@ def ghi_excel(m, d, a):
         w2.append(["ho", "ten", "cong_thuc", "script"])
         for k, v in tdd["ho_cong_thuc"].items():
             w2.append([k, v["ten"], v["cong_thuc"], " · ".join(v["script"])])
+    # QĐ 337 / AIMS D7: kết quả EXP đo đặc tính → sổ (bằng chứng, kể cả KHÔNG ĐẠT)
+    if m.get("ket_qua_exp"):
+        wf = wb.create_sheet("F_ket_qua_exp")
+        wf.append(["exp", "ngay", "ket_qua", "dac_tinh_do", "feature_lien_quan", "anh_huong_trang_thai", "nguon"])
+        for r in m["ket_qua_exp"]:
+            wf.append([r["exp"], r["ngay"], r["ket_qua"], r["dac_tinh_do"], " · ".join(r.get("feature_lien_quan") or []),
+                       r["anh_huong_trang_thai"], r["nguon"]])
     # Phần D — Decision Spec (P7, QĐ 297)
     if v3.DECISION.exists():
         dk, rows = v3.load_decision()
@@ -247,10 +254,24 @@ def ghi_excel(m, d, a):
     wb.save(OUT_XLSX)
 
 
+def so_cu():
+    """QĐ 336 / AIMS §13.2 D7: sổ đặc tính cũ hơn nguồn (YAML ref018_v3 · cây lớp · script) → danh sách tệp mới hơn sổ."""
+    if not OUT_XLSX.exists():
+        return ["(chưa có sổ)"]
+    t0 = OUT_XLSX.stat().st_mtime + 1
+    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py"]
+    return [str(p.relative_to(ROOT)) for p in nguon if p.exists() and p.stat().st_mtime > t0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--excel", action="store_true")
+    ap.add_argument("--check", action="store_true", help="QĐ 336: báo sổ đặc tính cũ (start 5c / end 4c)")
     a = ap.parse_args()
+    if a.check:
+        c = so_cu()
+        print(f"sổ đặc tính: {'CŨ — nguồn mới hơn: ' + ' · '.join(c) + ' → python scripts/ref018_v3.py --excel' if c else 'mới (khớp YAML)'}")
+        return 1 if c else 0
     v3.DIR.mkdir(parents=True, exist_ok=True)
     cay = ct.load_cay()
     if not a.excel:
@@ -272,4 +293,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

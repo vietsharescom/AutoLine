@@ -1,0 +1,9 @@
+# Mức tự động theo lớp × miền (ALN-FID-026 v0.3 §3.5, QĐ 119 / 320 / 331).
+# L1 = máy nháp, người chọn lớp (REVIEW, tên máy chỉ gợi ý) · L2 = máy điền sẵn (PREFILL), người xác nhận / sửa · L3 = máy tự chấp nhận + kiểm mẫu (sau này).
+# Lên mức chỉ khi có bằng chứng (EXP đạt cổng) + QĐ Andy; ghi nguồn ở `bang_chung`. Lớp / miền không có dòng = L1.
+# Hiện trạng 15/11: 0 đặc tính VALIDATED (REF-018 V3) · GPT gọi tên pilot T11 trùng Andy 54 % → MỌI LỚP L1.
+mac_dinh: L1
+lop: {}
+#  vi_du:
+#  LONG_SCRATCH:
+#    linevue_cap_A: {muc: L2, bang_chung: "EXP-… + QĐ …"}

@@ -3431,3 +3431,40 @@ features:
   ma_t2: null
   f_id: F028
   ho_cong_thuc: muc
+# QĐ 337 / AIMS §13.2 D7 (15/11): kết quả EXP đo đặc tính — bằng chứng vào sổ, kể cả KHÔNG ĐẠT (sheet F_ket_qua_exp)
+ket_qua_exp:
+- exp: ALN-EXP-114
+  ngay: '2026-11-14'
+  ket_qua: DONE — KHÔNG ĐẠT (QĐ 299)
+  dac_tinh_do: vùng li ti — vạch mảnh sáng / tối · tản hướng · giao cắt (M1–M3)
+  feature_lien_quan: [MỚI — chưa có dòng (DENSE_REGION.vach_manh · tan_huong · giao_cat) → thêm CANDIDATE ở FID-024]
+  anh_huong_trang_thai: không lên bậc; ngưỡng DENSE_REGION chưa đưa vào Phần A
+  nguon: experiments/ALN-EXP-114_20261114_VUNG_LI_TI_VACH_MANH/README.md
+- exp: ALN-EXP-115
+  ngay: '2026-11-14'
+  ket_qua: DONE phần A — KHÔNG ĐẠT (QĐ 305); phần B chờ V4 pilot
+  dac_tinh_do: vùng li ti ở thang người — hiệu chỉnh ngưỡng nhận biết người ↔ máy (T, k / b / h)
+  feature_lien_quan: [MỚI — chưa có dòng (DENSE_REGION.thang_nguoi) → thêm CANDIDATE ở FID-024]
+  anh_huong_trang_thai: không lên bậc; tập A 4 V → không ổn định
+  nguon: experiments/ALN-EXP-115_20261114_VUNG_LI_TI_THANG_NGUOI/README.md
+- exp: ALN-EXP-116
+  ngay: '2026-11-14'
+  ket_qua: DONE — KHÔNG ĐẠT theo tiêu chí lớp · đúng thứ tự trên mẫu Andy (QĐ 301)
+  dac_tinh_do: chỉ số hình khối S (nhô lên / lõm xuống) từ bóng đổ theo hướng chiếu sáng
+  feature_lien_quan: [MỚI — chưa có dòng (S_nho_lom cho LONG_SCRATCH · CRUSHED · DEPOSIT) → thêm CANDIDATE ở FID-024]
+  anh_huong_trang_thai: không lên bậc; chưa thêm định nghĩa nhô / lõm vào Phần A
+  nguon: experiments/ALN-EXP-116_20261114_NHO_LEN_HAY_LOM_XUONG/README.md
+- exp: ALN-EXP-117
+  ngay: '2026-11-14'
+  ket_qua: DONE — KHÔNG ĐẠT tập A (QĐ 305)
+  dac_tinh_do: độ sâu hõm — khoét / ngấn (lỗi) ↔ vết nhỏ chưa gọi lỗi
+  feature_lien_quan: [MỚI — chưa có dòng (do_sau_hom) → thêm CANDIDATE ở FID-024]
+  anh_huong_trang_thai: không lên bậc; tập A dương 6 / âm 11
+  nguon: experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md
+- exp: ALN-EXP-118
+  ngay: '2026-11-14'
+  ket_qua: DONE — KHÔNG ĐẠT (QĐ 303); C3 DINOv2 + đặc tính macro-F1 0,57 [0,48–0,65] bỏ-1-video
+  dac_tinh_do: cổng lớp scratch / deposit / abrasion — rộng / dài theo sợi · vết tối / sáng · tương phản (+ DINOv2)
+  feature_lien_quan: [LONG_SCRATCH.ti_sang, ABRASION.sang_noi, DEPOSIT.dien_tich_toi, DEPOSIT.canh]
+  anh_huong_trang_thai: giữ MEASURED; không đủ cho quyền gọi lớp (cần THRESHOLD_VALIDATED); bộ nhãn 345 box đăng ký registry (QĐ 337 D3)
+  nguon: experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md

@@ -2256,15 +2256,26 @@ items:
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
   xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-330
+  loai: Task
+  cha: ALN-053
+  ten: 'T03 · FID-023 Candidate Store: mọi nguồn (RF · pixel · GPT Discovery) · candidate_id · lineage + kế thừa split_role · 5 loại box · gộp trùng ghi · không xoá (ẩn, vẫn lưu) · chặn xuất Gold · bộ chuyển nháp B — nền cho T28b (QĐ 332)'
+  uu_tien: 1
+  trang_thai: Backlog
+  nguoi: 'HOÃN — QĐ 333 (Tin #1732): chỉ duyệt / code khi EXP-134 / 133 đạt; JSON Discovery dùng tên trường FID-023'
+  dod: 'FID-023 APPROVED + candidate_store.py + test T1–T8 xanh; nháp B qua Store không đổi số box hiện'
+  tai_lieu: 'docs/features/ALN-FID-023_20261115_CANDIDATE_STORE.md'
+  kiem: fid:FID-023
 - key: ALN-329
   loai: Task
   cha: ALN-053
-  ten: 'T44 · V3.1 (TASK v0.2 §6c — GPT rà chéo CONS-074): kiểm máy M01–M10 (manifest / frame / trùng / cùng đoạn cáp vật lý / lineage ảnh dẫn xuất / lịch sử dùng / hồ sơ cáp _09 _14 / khoá + mọi đường vào train-tune-prompt-RAG) + GOLD_PREPARATION_GATE + physical_segment_group'
+  ten: 'T44 · V3.1 + EXP-135 (M04 cùng đoạn cáp) (TASK v0.2 §6c — GPT rà chéo CONS-074): kiểm máy M01–M10 (manifest / frame / trùng / cùng đoạn cáp vật lý / lineage ảnh dẫn xuất / lịch sử dùng / hồ sơ cáp _09 _14 / khoá + mọi đường vào train-tune-prompt-RAG) + GOLD_PREPARATION_GATE + physical_segment_group'
   uu_tien: 1
-  trang_thai: Waiting Andy
-  nguoi: 'Andy rà chéo V3 phiên 51 (Tin #1706) → quyết vai trò _14 / _09 / E3 / CALIBRATION → Claude chạy (0 USD)'
+  trang_thai: Done
+  nguoi: 'QĐ 330 (Tin #1726): KHÉP — M04a + M05–M07 xong, chia tập không đổi, EXP-135 dừng · QĐ 328 (Tin #1723): M05–M07 xong, _14 MEASURED, EXP-135 APPROVED đang làm · QĐ 327 (Andy Tin #1716 duyệt CONS-074 REPORT v1.0): vai trò đã quyết (V3 README §7) → Claude M05 / M06 / M07 ngay (0 USD); M04 DINOv2 cần README EXP Andy duyệt'
   dod: 'V3.1 manifest + bảng cặp video MATCHED / POSSIBLE / UNKNOWN + lineage + gold_lock; cổng GOLD_PREPARATION_GATE đạt trước khi vẽ Gold cuối'
-  tai_lieu: 'docs/records/consultations/ALN-CONS-074/gpt_20261115.md'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-074_20261115_CONSULTATION_REPORT_TONG_HOP_RA_CHEO_V3.md'
+  xac_nhan: 'Andy Tin #1726 (QĐ 330) khép T44 · V3_KIEM_KE §7 + V3_1/m04a_luot_quay.csv · m05 / m06 / m07 (scripts/v31_kiem_may.py) · SC-20261115-12…14'
 - key: ALN-328
   loai: Task
   cha: ALN-053
@@ -2295,10 +2306,10 @@ items:
 - key: ALN-325
   loai: Task
   cha: ALN-053
-  ten: 'QĐ 318 — cổng VLM chung (thay được model) + EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
+  ten: 'QĐ 318 / 333 / 334 — cổng VLM chung (T28a ✅) + T28c adapter GPT + EXP-134 GPT gọi tên 7 box nháp B (pilot, A0 / A1 số đo) · cũ: EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
   uu_tien: 1
-  trang_thai: Waiting Andy
-  nguoi: 'Andy duyệt FID-026 v0.2 (phiên 50, Tin #1667 mai duyệt từng fid) → Claude code vlm_gateway + test 0 USD · FID-026 v0.1 DRAFT (cổng VLM + phối hợp gọi tên, Tin #1662) → Andy duyệt · rồi README EXP Discovery (D0 / D1 / D2) + A/B (QĐ 109) + duyệt chi phí GPT'
+  trang_thai: In Progress
+  nguoi: 'P51 END: T28a + T28c xong · EXP-134 APPROVED (QĐ 335) Bước 0 + lượt thử → phiên mới README v1.1 (Feature Card theo feature_id sổ — Tin #1756) · QĐ 331 (Tin #1727): FID-026 v0.3 APPROVED → Claude code vlm_gateway (T28, 0 USD) · cũ: Andy duyệt FID-026 v0.2 (phiên 50, Tin #1667 mai duyệt từng fid) → Claude code vlm_gateway + test 0 USD · FID-026 v0.1 DRAFT (cổng VLM + phối hợp gọi tên, Tin #1662) → Andy duyệt · rồi README EXP Discovery (D0 / D1 / D2) + A/B (QĐ 109) + duyệt chi phí GPT'
   dod: 'FID-026 APPROVED + code cổng VLM có test; README duyệt → chạy → báo cáo R tìm + đúng lớp theo lớp + USD; cổng VLM có test, Qwen thay vào chạy được cùng thước'
   tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md'
 - key: ALN-324

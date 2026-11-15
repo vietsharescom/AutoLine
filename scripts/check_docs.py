@@ -454,6 +454,68 @@ def _qd_in(text: str) -> set:
     return out
 
 
+# ---------------------------------------------------------------- QĐ 336 / 337: HAI BẢNG BẮT BUỘC (DATASET_TABLE + Sổ đặc tính)
+HB_DATA, HB_SPEC = "DATASET_TABLE", "SO_DAC_TINH"
+HB_TAI_LIEU = ("CLAUDE.md", "docs/iso/SRS.md", "docs/iso/SOFTWARE_ARCHITECTURE.md", "docs/iso/AIMS_MANUAL.md",
+               "docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.6.md",
+               "docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md")
+HB_FID_TU, HB_EXP_TU = 23, 134                   # FID / EXP từ số này trở đi phải link hai bảng (QĐ 337)
+HB_TEN_CU = re.compile(r"(?<![A-Z_])(DESCRIPTIVE_ONLY|UNVALIDATED|OUT_OF_DOMAIN)(?![A-Z_])")   # bộ trạng thái cũ — dùng 7 bậc sổ
+HB_LOADER_CU = re.compile(r"\b(nap_q4|nap_pilot|tv104)\b")
+
+
+def _hb_doc_moi(root):
+    fid = [p for p in (root / "docs/features").glob("ALN-FID-*.md") if int(p.name[8:11]) >= HB_FID_TU]
+    exp = [p for p in (root / "experiments").glob("ALN-EXP-*") if p.is_dir() and int(p.name[8:11]) >= HB_EXP_TU]
+    return fid, exp
+
+
+def hai_bang_thieu(root: Path = ROOT) -> list:
+    """QĐ 336 / 337: tài liệu kiến trúc + FID ≥ 023 + EXP ≥ 134 phải link DATASET_TABLE + Sổ đặc tính; không dùng tên trạng thái
+    đặc tính cũ; script EXP mới không đọc nhãn thay thế / loader cũ; sổ đặc tính không cũ. Trả danh sách lỗi (rỗng = sạch)."""
+    loi = []
+    fid, exp = _hb_doc_moi(root)
+    docs = [root / r for r in HB_TAI_LIEU] + fid + [d / "README.md" for d in exp]
+    for p in docs:
+        if not p.exists():
+            continue
+        t = _txt(p)
+        thieu = [k for k in (HB_DATA, HB_SPEC) if k not in t]
+        if thieu:
+            loi.append(f"{p.relative_to(root).as_posix()}: thiếu link {' + '.join(thieu)}")
+    code = list((root / "src/autoline").glob("*.py")) + [f for d in exp for f in d.glob("*.py")] + fid + [d / "README.md" for d in exp]
+    for p in code:
+        if not p.exists():
+            continue
+        for i, ln in enumerate(_txt(p).splitlines(), 1):
+            if ln.lstrip().startswith("| v") or "bộ tên cũ" in ln or "Bộ tên cũ" in ln or "bỏ bộ" in ln.lower():
+                continue                          # dòng lịch sử / dòng nói về việc bỏ tên cũ
+            m = HB_TEN_CU.search(ln)
+            if m:
+                loi.append(f"{p.relative_to(root).as_posix()}:{i}: tên trạng thái cũ `{m.group(1)}` — dùng 7 bậc Sổ đặc tính (QĐ 337)")
+    try:
+        import yaml
+        cu = [x["path"] for x in (yaml.safe_load(_txt(root / "configs/data_sources.yaml")) or {}).get("nhan_thay_the") or []]
+    except Exception:                            # noqa: BLE001
+        cu = []
+    for f in (f for d in exp for f in d.glob("*.py")):
+        t = _txt(f)
+        for c in cu:
+            if c in t:
+                loi.append(f"{f.relative_to(root).as_posix()}: đọc tệp nhãn đã THAY THẾ {c} — đọc qua registry (AIMS D6)")
+        if HB_LOADER_CU.search(t) and "data_sources.yaml" not in t:
+            loi.append(f"{f.relative_to(root).as_posix()}: dùng loader EXP cũ, không đọc registry (AIMS D6, CA-052)")
+    so = root / "docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx"
+    if so.exists():
+        t0 = so.stat().st_mtime + 1
+        moi = [p for p in (root / "configs/ref018_v3").glob("*.yaml") if p.stat().st_mtime > t0]
+        if moi:
+            loi.append(f"Sổ đặc tính cũ hơn {', '.join(p.name for p in moi)} → python scripts/ref018_v3.py --excel")
+    else:
+        loi.append("thiếu Sổ đặc tính ALN-REF-018_V3_SO_DAC_TINH.xlsx")
+    return loi
+
+
 def so_cai_thieu(root: Path = ROOT) -> list:
     """Su kien chinh chua co trong so cai: QĐ AutoLine >= QD_TU · CA >= CA_TU · FID APPROVED / DONE ban hien hanh."""
     found = so_cai_path(root)

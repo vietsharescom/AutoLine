@@ -25,6 +25,7 @@ XLSX_REL = Path("data") / "DATASET_TABLE.xlsx"
 STAMP = "Sinh lúc:"
 XLSX_SHA_CELL = ("0_Tong_quan", "B3")   # sha256 noi dung bang (bo dong thoi gian) -> --check so voi ban moi
 XLSX_INPUT_DIR = Path("experiments") / "ALN-EXP-010_20261029_GROUP_EDA" / "results"   # dau vao sheet 3-7
+XLSX_V31_DIR = Path("docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V3_KIEM_KE/V3_1")   # vai tro V3.1 sheet 7 (QĐ 327-329) — doi -> Excel cu
 
 
 def _sha(p: Path) -> str:
@@ -270,7 +271,8 @@ def xlsx_stale(root: Path, body: str) -> bool:
     except Exception:
         return True
     t0 = x.stat().st_mtime + 1
-    inputs = list((root / XLSX_INPUT_DIR).glob("*")) + [root / "scripts" / "dataset_xlsx.py", root / "configs" / "data_sources.yaml"]
+    inputs = list((root / XLSX_INPUT_DIR).glob("*")) + list((root / XLSX_V31_DIR).glob("*")) + \
+        [root / "scripts" / "dataset_xlsx.py", root / "configs" / "data_sources.yaml", root / XLSX_V31_DIR.parent / "manifest_linevue_v3.csv"]
     return any(p.exists() and p.stat().st_mtime > t0 for p in inputs)
 
 

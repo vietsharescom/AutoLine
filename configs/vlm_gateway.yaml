@@ -1,0 +1,15 @@
+# Cổng VLM chung (ALN-FID-026 v0.3 §3.6, QĐ 318 / 331). Đổi model = đổi adapter ở đây, pipeline không sửa.
+# Tên lớp KHÔNG ghi ở đây — lấy từ cây lớp configs/taxonomy/canonical_classes_v0.1.yaml (L2 lop_loi + OTHER + UNCERTAIN, §3.2).
+# Ngân sách 0 USD = không được gọi model trả tiền (T28 code 0 USD; chạy thử cần README EXP + Andy duyệt USD, QĐ 109 / 318).
+adapter: gia                 # gia (test, không mạng) · openai (chỉ khi có README + duyệt USD) · qwen (sau)
+model_id: CHUA_CHON          # điền khi README EXP duyệt (vd model GPT cụ thể) — không đoán tên
+phien_ban: ''
+prompt_version: goi_ten_v0.1
+cau_hinh: A                  # A = ảnh + box đánh số (độc lập với đặc tính) · B = + Feature Card (không độc lập, §3.4)
+temperature: 0
+retry: 2                     # tên ngoài danh sách → gọi lại tối đa N lần, vẫn hỏng → UNCERTAIN + schema_fail
+top_k: 7                     # một request / ảnh, tối đa top_k box (theo điểm nguồn); box còn lại vẫn ở Store, log "khong_gui"
+uoc_usd_moi_anh: 0.0         # ước chi phí 1 request — README EXP ghi số thật
+ngan_sach_usd_anh: 0.0
+ngan_sach_usd_lo: 0.0
+log: runs/vlm_gateway/log.jsonl

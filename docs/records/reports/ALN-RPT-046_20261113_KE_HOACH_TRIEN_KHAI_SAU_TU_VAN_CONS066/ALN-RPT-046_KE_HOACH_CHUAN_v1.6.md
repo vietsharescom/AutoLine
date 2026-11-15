@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã tài liệu | **ALN-RPT-046** — bản kế hoạch chuẩn |
-| Phiên bản | **v1.6 (15/11) — thêm §0 cập nhật theo QĐ 318–325 + TASK v0.2 (danh sách đủ việc / FID / EXP)** · trước đó: **v1.5 + §3.0 (QĐ 314–317) + §4b (QĐ 313), 14/11** — §3.0 cold start / Stage 1 / Stage 2 + quy trình chuẩn khách mới (ALN-CONS-071) · §4b lộ trình sau V2 theo kiến trúc Andy (ALN-CONS-070); v1.5 — v1.4 + ghi phần **đã thực hiện** vào đúng chỗ trong trình tự (Andy Tin #1448); nội dung kế hoạch v1.4 giữ nguyên, phần mới đánh dấu **▶ Đã thực hiện** |
+| Phiên bản | **v1.6 + §0.5 (15/11 phiên 51) — QĐ 327 / 328: rà chéo V3 → V3.1, `_14` Gold v1 có hạn chế + MEASURED, EXP-135 APPROVED** · **v1.6 (15/11) — thêm §0 cập nhật theo QĐ 318–325 + TASK v0.2 (danh sách đủ việc / FID / EXP)** · trước đó: **v1.5 + §3.0 (QĐ 314–317) + §4b (QĐ 313), 14/11** — §3.0 cold start / Stage 1 / Stage 2 + quy trình chuẩn khách mới (ALN-CONS-071) · §4b lộ trình sau V2 theo kiến trúc Andy (ALN-CONS-070); v1.5 — v1.4 + ghi phần **đã thực hiện** vào đúng chỗ trong trình tự (Andy Tin #1448); nội dung kế hoạch v1.4 giữ nguyên, phần mới đánh dấu **▶ Đã thực hiện** |
 | Trạng thái | **v1.6: §0 ghi lại các QĐ 318–325 Andy đã duyệt; TASK v0.2 DRAFT chờ Andy duyệt** · nền: **APPROVED — QĐ 277** · cập nhật thực hiện v1.5 theo QĐ 278–295 (phiên 46) (Andy "đồng ý duyệt", Tin #1388): kế hoạch điều hành; D1–D11 + E1–E9 theo cột "Claude khuyên". Mỗi thử nghiệm vẫn cần README duyệt trước khi chạy (QĐ 109) |
 | Chủ dự án | Andy Phan (Maple Leaf Group) |
 | Người lập | Claude AutoLine |
@@ -21,6 +21,7 @@ Andy Tin #1699: *"tổng ra những công việc đề xuất phiên trước, v
 
 ### 0.1. Kiến trúc hiện hành (đọc trước kế hoạch)
 [Lưu đồ kiến trúc đích v1.5](../../Andy_Note/KIEN_TRUC_DICH_QD319.png) (54 ô + 02a / 02b / 15a / 28a / 35a / K0) · [SOFTWARE_ARCHITECTURE v1.6](../../../iso/SOFTWARE_ARCHITECTURE.md) · [SRS v3.10](../../../iso/SRS.md) nhóm KT-001…014 · rà chéo [ALN-RPT-047](../ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md) · bản đồ tài liệu [BAN_DO_TAI_LIEU_HE_THONG](../../Andy_Note/BAN_DO_TAI_LIEU_HE_THONG.md).
+**[QĐ 336 / 337] HAI BẢNG BẮT BUỘC — mọi task / FID / EXP đọc và cập nhật từ đây:** DỮ LIỆU = [DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` · ĐẶC TẢ = [Sổ đặc tính ALN-REF-018 V3](../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) ← `configs/ref018_v3/` (đặc tính theo `feature_id`, trạng thái 7 bậc). **Kiến trúc vận hành pilot (QĐ 334):** RF-DETR (nháp B) → Feature Engine → Technical Spec (sổ) → GPT + class card → Andy review → Verified Spec Data → RF-DETR training → Gold.
 **Vận hành thật hôm nay = nháp B** (QĐ 311: RF-DETR 1 lớp `p23_hydro1_s0` + NMS IoU + 7 box hiện trước, box còn lại lưu "xem thêm", GPT tắt, không gọi lớp). Khối đích bật **dần**, mỗi khối khi FID của nó code xong + EXP đo đạt.
 
 ### 0.2. Điều v1.5 bị thay
@@ -28,7 +29,7 @@ Andy Tin #1699: *"tổng ra những công việc đề xuất phiên trước, v
 |---|---|---|
 | Bảng đầu — Ngân sách · §7 | 0 USD, không gọi API trả tiền (QĐ 201) | **Local mặc định 0 USD; GPT được dùng** qua cổng VLM — mỗi lượt có README + ước USD, Andy duyệt tiền (QĐ 318) |
 | §1.3 · §3.2 trạng thái | KEEP · REVIEW · **REJECT** · … | **Không REJECT / không xoá candidate** (QĐ 311 / 316 mục 6). Trạng thái: PREFILL (L2) · REVIEW (L1) · CONFLICT_REVIEW · UNCERTAIN_REVIEW · NO_OPINION · (L3 tự chấp nhận, sau này) — FID-026 §3.4 |
-| §2.2 B | E3 bảo vệ làm tập nghiệm thu cuối | E3 = **tập so sánh có ghi sổ**; nghiệm thu cuối = `new_inspection_14` (QĐ 295); Gold mới **giữ chỗ video ngay lúc nhận ảnh, vẽ khi cần chấm** (QĐ 322) |
+| §2.2 B | E3 bảo vệ làm tập nghiệm thu cuối | E3 = **tập so sánh có ghi sổ** (QĐ 327: DEV_REGRESSION); nghiệm thu cuối = `new_inspection_14` (QĐ 295) → **[QĐ 327 / 328] `_14` = Gold v1 có hạn chế (MEASURED), không là bằng chứng good enough cuối; Gold sạch = video mới (§0.5)**; Gold mới **giữ chỗ video ngay lúc nhận ảnh, vẽ khi cần chấm** (QĐ 322) |
 | §3.0 cold start | zero-shot class card + **Qwen3-VL local** (vì QĐ 201 chặn GPT) | mọi nguồn candidate cùng chạy: RF 1 lớp + pixel + **GPT Discovery** → Candidate Store → đặc tính → **cổng VLM GPT** gọi tên (QĐ 318 / 319); Qwen chỉ gọi lớp trên box khi đo đạt (QĐ 317) |
 | §4a.1 b / f | "Người L1" chốt · bộ tên "chuẩn Hydro" | **Người xác nhận** (L1 / L2 / L3 chỉ cho mức tự động — QĐ 320 / 321) · **chuẩn = cây lớp AutoLine + bảng đặc tả có đo**, Hydro không là chuẩn (QĐ 324) |
 | GĐ 4 V12 | VLM ≤ 3B, bắt đầu Qwen2.5-VL-3B | VLM = **GPT qua cổng** (FID-026); Qwen = adapter thử (EXP-121 / EXP-123 Bước 1, local) |
@@ -61,6 +62,24 @@ Andy Tin #1699: *"tổng ra những công việc đề xuất phiên trước, v
 | | ánh xạ 54 ô ↔ 12 bước `pipeline_map` | T41 |
 | | xác nhận Q-L1 ("L1" trong QĐ 265 / 266 / 313 = đã qua người xác nhận) | T42 (Andy) |
 | | schema tên lớp GPT còn 7 lớp Hydro | trong T28 |
+
+### 0.5. Cập nhật phiên 51 (15/11) — QĐ 327 / 328: rà chéo V3 → V3.1
+| Nguồn | Nội dung | Thay chỗ nào ở dưới | Task |
+|---|---|---|---|
+| [CONS-074 REPORT v1.0](../../consultations/ALN-CONS-074_20261115_CONSULTATION_REPORT_TONG_HOP_RA_CHEO_V3.md) (GPT ×2 + Grok) · **QĐ 327** | V3 giữ, nâng **V3.1**: cột `split_role` · `prior_exposure` · `physical_segment_group`; không chia lại 17 video | V3 (GĐ 1) · bảng chia §4 V3 | T44 |
+| QĐ 327 mục 2 | `_14` = **Gold v1 có hạn chế** (chạy thử chấm 2 cổng; **không** là bằng chứng good enough cuối) — thay "V19 trên `_14`" (QĐ 295) | §0.2 dòng "§2.2 B" · bảng chia V3 dòng Test · V19 | T27 · T35 |
+| QĐ 327 mục 3–6 | CALIB độc lập **để trống** (chỉ `CALIBRATION_DEV`) · `_09` = pilot đo công có tiếp xúc · E3 = DEV_REGRESSION · old_old = REFERENCE_ONLY | V3 · V14 · §4b | T07 · T37 |
+| QĐ 327 mục 7–10 | T44 kiểm máy M04–M07 → GOLD_PREPARATION_GATE · lineage + `gold_lock` (FID-023) · lớp hiếm INCONCLUSIVE (FID-000 v1.0) · lô mới gán vai trò trước khi mở ảnh + **xin video mới** | GĐ 2 (thước) · Gold ô 28a | T44 · T36 · T45 |
+| **T44 đã chạy** (`scripts/v31_kiem_may.py` → [V3_KIEM_KE/V3_1/](V3_KIEM_KE/V3_1/)) | **M07:** `_09` cáp A (sợi 71,2 px, mask SAM) · `_14` cáp A khả năng cao (pixel, PROVISIONAL) · **M05:** 42.044 ảnh + 7.896 tệp chữ quét → 533 ảnh dẫn xuất `_09` / `_14` · **M06:** bảng lịch sử dùng 18 video | V3 | T44 |
+| M05 phát hiện · **QĐ 328** | `_14` **prior_exposure = MEASURED**: EXP-065 đo 94 ảnh bóng · luật bóng T1-15 thử trên 10 ảnh `_14` · 5 ảnh từng xếp Deposit → **không dùng `_14` đánh giá luật bóng / deposit-trong-bóng**. T1-15 chưa vào code / nháp B | V3 · V19 | T44 · T27 |
+| **QĐ 328** | **EXP-135 v1.0 APPROVED** — M04 cùng đoạn cáp (DINOv2 + dHash → SIFT + hình học → Andy ≤ 40 cặp; mẫu P1 / P2 / N1 / N2; Q3 PASS / PASS_PROXY / INCONCLUSIVE / FAIL); Grok + GPT đã rà README | V3 | T44 |
+| **EXP-135 đã chạy (15/11)** — [README §8 / §9](../../../../experiments/ALN-EXP-135_20261115_CUNG_DOAN_CAP_GIUA_VIDEO/README.md) | Lượt 1 hỏng (lỗi SIFT, lưu riêng) · lượt 2: **Q3 INCONCLUSIVE** (mẫu dương "khung kề" chỉ ~15 % chồng thật — lỗi thiết kế mẫu của Claude) · âm không vượt 13 inlier · **102 cặp thật: 0 cặp khung vượt vùng âm; `_14` / `_09` 0 ứng viên** · máy: POSSIBLE 2 (`19`↔`20`, `old_2`↔`old_3`) · UNKNOWN 100 → **cổng M04 chưa mở**; chờ Andy tầng 3 (10 cặp) + quyết README v1.1 (P1 sạch + SIFT mọi khung cho `_14` / `_09`) | V3 | T44 |
+| **QĐ 329** (Andy Tin #1724) | **M04 thu hẹp:** hai mã video có **cùng lượt quay** không → kiểm **metadata + trình tự khung** trước (máy, 0 USD, không model). DINOv2 + SIFT (EXP-135) chỉ mở rộng khi chia tập thật sự cần; README v1.1 EXP-135 **không làm** | V3 | T44 (M04a) |
+| **M04a đã chạy** ([V3_KIEM_KE §7](V3_KIEM_KE/README.md)) | Không EXIF, cùng cỡ + bảng nén JPEG → metadata ảnh không phân biệt lượt · 13 `new_inspection_*` bộ đếm khung riêng, không bằng chứng cùng lượt, tên không có ngày · `old_video_2` + `3` (+ `4`) cùng máy, cùng ngày, v3 bắt đầu ~28 giây sau khi v2 dừng → một buổi quay (đều DEV) · **`_09` / `_14` không liên kết** → **không đổi chia tập; chưa cần cùng đoạn cáp** (QĐ 329) · hỏi khách ngày / tuyến quay kèm T45 | V3 | T44 · T45 |
+| **QĐ 330–333** (Andy Tin #1725–#1732) | Quay lại kế hoạch chính (CLAUDE.md "tập trung, không lan man") · FID-026 v0.3 APPROVED → **T28a lõi cổng ✅** (18 test) · **nguyên tắc: không xây hạ tầng trước khi chứng minh giá trị** → **T28c** adapter GPT + prompt 2 chế độ · **T28b Decision Policy dừng** · **FID-023 hoãn** · thứ tự: **EXP-134** (GPT gọi tên 7 box nháp B, Stage 1) → **EXP-133** (Discovery) | V12 · §3.0 · §4a | T28a–c · T32 · T31 · T03 |
+| **QĐ 334** (Andy Tin #1733–#1735) | **Kiến trúc vận hành pilot:** `Ảnh → RF-DETR (nháp B) → Feature Engine → Technical Spec → GPT + class card → Andy review → Verified Spec Data → RF-DETR training → Independent Validation (Gold)` — lưu đồ v1.5 = đích, phần đích chưa chứng minh thêm sau (QĐ 333). **Thứ tự:** EXP-134 ∥ FID-000 v1.0 + V4 Bước 0 → sau EXP-134: ĐẠT → T20 A/B công người · đạt nhờ số đo → T04 FID-024 · không đạt → giữ nháp B + người chọn lớp → EXP-133 | §0.1 · §4a · V12–V19 | T32 · T36 · T01 / T02 · T20 · T04 |
+| **QĐ 336 / 337** (Andy Tin #1748–#1751) | **Hai bảng bắt buộc** (DATASET_TABLE + Sổ đặc tính) ở CLAUDE.md · AIMS §13.2 D5–D7 · dòng nhắc · start / end; rà Tin #1749 → sửa 10 chỗ (link SRS / SAD / RPT-046 / TASK / FID / EXP · bộ trạng thái đặc tính = 7 bậc sổ · kết quả EXP-114…118 vào sổ · bộ nhãn EXP-118 vào registry · Word v1.6) + **máy kiểm "hai bảng" mỗi tin** | §0.1 · V2 · V3 | T46 |
+| QĐ 328 mục 3 | Mọi kết quả / việc mới → cập nhật RPT-046 (tệp này + TASK) **trước** khi làm chi tiết (nhắc lại QĐ 326) | — | — |
 
 ### 0.4. Trạng thái tệp này
 v1.6 = v1.4 (APPROVED QĐ 277) + phần thực hiện v1.5 + **§0 cập nhật theo QĐ 318–325** (các QĐ đó Andy đã duyệt; §0 chỉ ghi lại vào kế hoạch). **TASK v0.2 = DRAFT, chờ Andy duyệt** thứ tự + danh sách. Mỗi EXP vẫn cần README duyệt trước khi chạy (QĐ 109); tiêu tiền GPT cần Andy duyệt số USD.
@@ -329,6 +348,8 @@ Nguồn: [QĐ 313](../../source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_
 | Chỉ học (QĐ 152 / 294) | old_old_defect_folder (36 ảnh khác nhau: 1 bent · 35 deposit) | 39 | 0 | 39 | 1,7 % |
 
 > Hệ quả: E3 / Q4 **không** độc lập theo video (chung video pilot); "độc lập" chỉ tuyên bố trên `new_inspection_14`.
+
+**▶ V3.1 (15/11, phiên 51 — QĐ 327 / 328; thay dòng "Test = V19" và câu "Hệ quả" ngay trên):** rà chéo GPT ×2 + Grok → **không còn tập nào độc lập sạch**. `_14` = **Gold v1 có hạn chế**, `prior_exposure` = **MEASURED** (đã xếp nhóm + đo đặc tính ở EXP-065 + thử luật bóng) · `_09` = pilot đo công · E3 = DEV_REGRESSION · CALIB độc lập trống · Gold v2 / tập đo công sạch = **video mới** (T45). Bảng vai trò: [V3_KIEM_KE §7](V3_KIEM_KE/README.md) · kết quả máy M05–M07: [V3_KIEM_KE/V3_1/](V3_KIEM_KE/V3_1/) · M04 cùng đoạn cáp: [EXP-135](../../../../experiments/ALN-EXP-135_20261115_CUNG_DOAN_CAP_GIUA_VIDEO/README.md) (APPROVED, đang làm).
 
 ### GIAI ĐOẠN 2 — QUY CHUẨN VẼ VÀ THƯỚC ĐÁNH GIÁ CỦA NGƯỜI
 

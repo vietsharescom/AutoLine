@@ -345,3 +345,14 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md | chat phiên ALN 50 (2026-11-15) — QĐ 324 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261115_andy_aln_qd325_gold_tro_giup_ban_giao_o_rag.md | chat phiên ALN 50 (2026-11-15) — QĐ 325 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261115_andy_aln_qd326_task_v02_la_ke_hoach_duy_nhat.md | chat phiên ALN 50 (2026-11-15) — QĐ 326 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd327_duyet_cons074_v31_chia_tap.md | chat phiên ALN 51 (2026-11-15) — QĐ 327 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd328_duyet_exp135_14_measured.md | chat phiên ALN 51 (2026-11-15) — QĐ 328 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd329_m04_metadata_truoc.md | chat phiên ALN 51 (2026-11-15) — QĐ 329 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd330_tap_trung_ke_hoach.md | chat phiên ALN 51 (2026-11-15) — QĐ 330 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd331_duyet_fid026_v03.md | chat phiên ALN 51 (2026-11-15) — QĐ 331 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd332_tach_t28a_t28b.md | chat phiên ALN 51 (2026-11-15) — QĐ 332 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd333_gpt_don_gian_truoc.md | chat phiên ALN 51 (2026-11-15) — QĐ 333 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd334_kien_truc_pilot.md | chat phiên ALN 51 (2026-11-15) — QĐ 334 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd335_duyet_exp134_5usd.md | chat phiên ALN 51 (2026-11-15) — QĐ 335 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd336_hai_bang_bat_buoc.md | chat phiên ALN 51 (2026-11-15) — QĐ 336 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd337_tai_lieu_link_dung_may_kiem.md | chat phiên ALN 51 (2026-11-15) — QĐ 337 (viết tại dự án, không chép) | — | — |
