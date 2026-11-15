@@ -1,5 +1,7 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.21 (v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.23 (v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.23  2026-11-15  QĐ 324 (Andy Tin #1687 "sửa hết lại cho phù hợp" — source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md): §8.1 thẻ nhắc mục 4 (tệp 0 kiến trúc đích, chuẩn = cây lớp + đặc tả) · §8.3 K4 khớp §8.4 (hook không nối) + cổng mức tự động · E10 (c) chỉ số theo cây lớp AutoLine, OTHER báo riêng · dòng Trạng thái sửa.
+# v2.22  2026-11-15  QĐ 321 (Andy Tin #1675 "đồng ý" — source/20261115_andy_aln_qd321_doi_ten_5_lop_k1_k5.md): §8 đổi tên 5 lớp kiểm soát AI L1–L5 → K1–K5 (Output · Validation · Governance · Human gate · Audit) để khỏi trùng mức tự động L1 / L2 / L3 (QĐ 320). Chỉ đổi tên, không đổi nội dung. 5 lớp là thiết kế riêng của khuôn ISO_lean_template, không phải điều khoản ISO.
 # v2.21  2026-11-13  QĐ 275 (Andy Tin #1361 / #1362 "không có bất cứ chặn nào khi chưa được phép andy. không rule không chặn không cần license" — source/20261113_andy_aln_qd275_khong_chan.md): §0 mới (ĐÈ mọi mục dưới) · §3 bỏ "không làm ④ khi ③ chưa APPROVE" trừ README EXP (QĐ 109) · §8.1 thẻ nhắc + dòng nhắc · §8.2–8.4 / §9 = cảnh báo, không chặn · bỏ licence. Lệnh của Andy.
 # v2.20  2026-11-07  QĐ 161 (Andy "ok" — source/20261107_andy_aln_qd161_iou_03_linevue.md): §13.1 E10 — dữ liệu LineVue: ngưỡng IoU chính 0,3 (P / R / F1 @ 0,3; AP30 khi có điểm), kèm IoU 0,5 + ghép tâm; Hydro giữ 0,5.
 # v2.19  2026-11-02  QĐ 93 (Andy #724 / #725 — source/20261102_andy_aln_qd93_duyet_bo_final.md): §8.1 thẻ nhắc + dòng nhắc trỏ BỘ FINAL ALN-RPT-012 (bỏ "detector-first"); §6 đăng ký configs/bo_chot.yaml + tests/test_bo_chot.py; QĐ 92: configs/cam_dung.yaml + tests/test_cam_dung.py.
@@ -42,7 +44,7 @@
 # v2.15 2026-10-31  Andy hàng đợi #268 "ghi vào quy định hệ thống từ đây bắt buộc phải bám theo html và cập nhật báo cáo": §14.0 L8 (trước việc: thuộc bước; sau việc: dang_lam + sinh lại pipeline.html; cập nhật ALN-RPT-008; ô James J01–J21). **APPROVED v2.13–v2.15 — QĐ 55 (Andy "ok hết").**
 # v2.14 2026-10-31  QĐ 54 (Andy "thực hiện cho dự án autoline này đúng bài quản lý dự án này"): §14.0 quản lý theo lưu đồ pipeline — luật L1–L7, epic theo bước, một nguồn thứ tự `quy_trinh` (ALN-REF-012).
 # v2.13 2026-10-31  Hệ quả ALN-FID-005 v1.3 đợt 3a-2 (Andy "làm 3a-2"): §6 đăng ký `manifest`, `provenance`, `prep`, test + `tests/mutation_3a2/`; §13.1 cấu trúc lượt `runs/<mã>/run-<run_id>/` + `RUN_INFO_<run_id>.json`, E3 không ghi đè.
-# Trạng thái: **APPROVED v2.12** (Andy 2026-10-30); v2.13 chờ Andy xác nhận. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# Trạng thái: **v2.23** (QĐ 324, 2026-11-15) — các bản v2.13–v2.23 là lệnh / QĐ của Andy ghi ở từng dòng lịch sử; bản APPROVED theo duyệt riêng gần nhất: v2.20 (QĐ 161). *(Dòng cũ ghi "APPROVED v2.12; v2.13 chờ" — lạc hậu.)* NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # Chuẩn chỉ dùng làm khung, không xin chứng nhận.
 # ============================================================================
 
@@ -185,6 +187,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `docs/records/references/` (+ `REF_TEMPLATE.md`, thư mục `ALN-REF-…/`) | tài liệu tham khảo; **bản chép hồ sơ LVL** (ALN-REF-001…006: tệp gốc nguyên byte trong `ALN-REF-NNN/`, kể cả bằng chứng dataset `ALN-REF-004/bang_chung/`) | INDEX (thẻ chủ đề), SO_KE_THUA mục C | Claude · khi Andy `lưu tham khảo` / xử lý inbox / chép từ LVL |
 | `configs/data_sources.yaml` | nguồn nhập từng bộ dữ liệu / model + sha256 tổng + `usage` + danh sách chưa nhập (LVL-RPT-040 §4b.3, SRS-DATA-008) — có từ 2026-10-29 (ALN-DS-001…006) | thẻ ALN-DS, §13.2 D1 / D2 | Claude · mỗi lần nhập nguồn (Andy duyệt) |
 | `scripts/data_table.py` · `scripts/dataset_xlsx.py` · `tests/test_data_table.py` · `data/DATASET_TABLE.md` + `data/DATASET_TABLE.xlsx` *(ngoài git, tự sinh — không sửa tay)* | bảng kho dữ liệu luôn mới: đọc `data_sources.yaml` + manifest, so với đĩa, sinh bảng `.md` + **bảng Excel dataset duy nhất** (chia dữ liệu theo mục đích, chép ALN-RPT-003 v0.3 — Andy Tin #159) trong `data/`; `--check` ở `start` / `end` báo biến động hoặc bảng `.md` / Excel cũ (D5) | `start` 5c, `end` 4c, ALN-RPT-003 | Claude · mỗi lần dữ liệu đổi (Andy tin #39) |
+| `scripts/ban_do_tai_lieu.py` · `tests/test_ban_do_tai_lieu.py` · `docs/records/Andy_Note/BAN_DO_TAI_LIEU_HE_THONG.md` *(máy sinh — không sửa tay)* | **bản đồ file nguồn + hệ thống 6 lớp** cho Andy theo dõi (link bấm được + đường dẫn đầy đủ + phiên bản / trạng thái); tệp có phiên bản trong tên tự trỏ bản mới nhất; `--check` báo bản đồ cũ (Andy Tin #1694–#1696) | `scripts/progress.py` gọi mỗi lần chạy (kể cả hook SessionStart) · CLAUDE.md | Claude · thêm / bớt tài liệu điều khiển → sửa `LOP` trong script |
 | `docs/records/BAI_HOC_ALN.md` *(chưa có — tạo khi có bài học đầu)* | sổ bài học riêng AutoLine, mã `BH-ALN-NNN`; bài học LVL ở ALN-REF-008 (bản chép đóng băng, không sửa) | FID / EXP ô "Bài học áp dụng", §13.1 E11 | Claude · khi có sai sót / thí nghiệm cho bài học mới |
 | `docs/records/reports/` (thư mục `ALN-RPT-…/`) · `decisions/` · `meetings/` | RPT · DEC · MOM | INDEX, PROJECT_STATUS | Claude · khi phát sinh |
 | `docs/records/sent/` (+ `SENT_LOG.md`) | bản đã gửi ra ngoài, đóng băng | INDEX, RPT | Claude · cùng lượt Andy báo đã gửi; không sửa |
@@ -257,7 +260,7 @@ nguồn (đề bài, slide, quyết định Andy) → SRS §1–2 (BO) → SRS �
 ```
 Truy ngược: commit → CHANGELOG → FID / EXP → SRS → nguồn. Tên tệp đổi → NAME_MAP.
 
-## 8. KIỂM SOÁT AI — 5 LỚP, AI QUẢN LÝ, VÀ CƠ CHẾ NHẮC
+## 8. KIỂM SOÁT AI — 5 LỚP, AI QUẢN LÝ, VÀ CƠ CHẾ NHẮC (tên lớp K1–K5 — QĐ 321; L1 / L2 / L3 chỉ dùng cho mức tự động QĐ 320)
 **Vấn đề cần giải:** AI hay quên, trí nhớ suy giảm, cần nhắc để làm việc nhất quán và không bịa.
 → Không dựa vào việc AI tự nhớ: (a) **thẻ nhắc** tự nạp vào ngữ cảnh đúng lúc dễ quên; (b) **chặn bằng code** việc cấm; (c) trạng thái nằm **trên đĩa** (§11).
 
@@ -268,7 +271,7 @@ ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
 1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; không chắc → nói "chưa kiểm".
 2 HỎI ANDY TRƯỚC (chỉ chừng này): commit · push · xoá / di chuyển tệp · tiêu tiền · gửi ngoài · chạy thử nghiệm khi README chưa Andy duyệt (QĐ 109).
 3 LUÔN GIỮ: gold không bao giờ train · LineVue v1.5 khoá (QĐ 92). QĐ 89: Hydro / LineVue / Kinectrics dùng được, gộp train được (ghi nguồn); QĐ 201 không tốn tiền.
-4 HƯỚNG: bộ FINAL ALN-RPT-012 + kế hoạch hiện hành (RPT-046) là hướng đang dùng, linh động (QĐ 107) — có bằng chứng khác thì đề xuất / làm, báo Andy.
+4 HƯỚNG: bộ FINAL ALN-RPT-012 (tệp 0 = kiến trúc đích QĐ 319–324) + kế hoạch hiện hành (RPT-046) là hướng đang dùng, linh động (QĐ 107); chuẩn = cây lớp AutoLine + đặc tả đo, không phải Hydro (QĐ 324) — có bằng chứng khác thì đề xuất / làm, báo Andy.
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
@@ -278,31 +281,31 @@ ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
 ### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm) — QĐ 275: là cách làm cho đúng, **không** là lý do dừng việc; G01 "dừng, báo Andy" → báo Andy, làm tiếp phần không mâu thuẫn
 | Mã | Lớp | Quy tắc |
 |---|---|---|
-| O01 | L1 | Nêu số / kết quả chạy → đã chạy / đọc trong phiên này; ghi lệnh hoặc tệp nguồn |
-| O02 | L1 | Nói về nội dung tệp → đã Read tệp trong phiên này |
-| O03 | L1 | Nói "đã commit / push / tạo tệp" → đối chiếu `git log` / `ls` thật |
-| O04 | L1 | Công nghệ / licence / pháp lý → đọc nguồn chính; chỉ có tóm tắt → V2 |
-| O05 | L1 | Trích ý kiến AI khác → từ tệp gốc lưu nguyên văn; kiểm ai nói |
-| O06 | L1 | Ngưỡng, %, mốc thời gian chưa đo → ghi "ước tính / giả thuyết" hoặc không nêu |
-| O07 | L1 | URL / đường dẫn / lệnh → chỉ dùng cái đã lấy hoặc đã kiểm |
-| O08 | L1 | Sau khi sửa một bản ghi → kiểm lại chính bản sửa |
-| O09 | L1 | Báo "kiểm tra PASS" → kiểm tra phải có test chứng minh nó bắt được lỗi (canary); kết luận "không có lỗ" chỉ cho đúng các kiểu đã thử |
-| V01 | L2 | Trước: phạm vi đã duyệt? tệp trạng thái đã đọc? phụ thuộc xong? |
-| V02 | L2 | Sau: kiểm độc lập; cập nhật SRS cột truy vết / PROJECT_STATUS |
-| G01 | L3 | Hai nguồn mâu thuẫn → dừng, báo Andy, không tự quyết |
-| G02 | L3 | Quyết định đã chốt chỉ đổi qua DEC mới, không sửa âm thầm |
-| H01 | L4 | Câu ngắn hai nghĩa dẫn tới đổi chính sách → hỏi lại trước khi ghi |
-| A01 | L5 | Ghi ngay khi phát sinh, không dồn cuối phiên |
+| O01 | K1 | Nêu số / kết quả chạy → đã chạy / đọc trong phiên này; ghi lệnh hoặc tệp nguồn |
+| O02 | K1 | Nói về nội dung tệp → đã Read tệp trong phiên này |
+| O03 | K1 | Nói "đã commit / push / tạo tệp" → đối chiếu `git log` / `ls` thật |
+| O04 | K1 | Công nghệ / licence / pháp lý → đọc nguồn chính; chỉ có tóm tắt → V2 |
+| O05 | K1 | Trích ý kiến AI khác → từ tệp gốc lưu nguyên văn; kiểm ai nói |
+| O06 | K1 | Ngưỡng, %, mốc thời gian chưa đo → ghi "ước tính / giả thuyết" hoặc không nêu |
+| O07 | K1 | URL / đường dẫn / lệnh → chỉ dùng cái đã lấy hoặc đã kiểm |
+| O08 | K1 | Sau khi sửa một bản ghi → kiểm lại chính bản sửa |
+| O09 | K1 | Báo "kiểm tra PASS" → kiểm tra phải có test chứng minh nó bắt được lỗi (canary); kết luận "không có lỗ" chỉ cho đúng các kiểu đã thử |
+| V01 | K2 | Trước: phạm vi đã duyệt? tệp trạng thái đã đọc? phụ thuộc xong? |
+| V02 | K2 | Sau: kiểm độc lập; cập nhật SRS cột truy vết / PROJECT_STATUS |
+| G01 | K3 | Hai nguồn mâu thuẫn → dừng, báo Andy, không tự quyết |
+| G02 | K3 | Quyết định đã chốt chỉ đổi qua DEC mới, không sửa âm thầm |
+| H01 | K4 | Câu ngắn hai nghĩa dẫn tới đổi chính sách → hỏi lại trước khi ghi |
+| A01 | K5 | Ghi ngay khi phát sinh, không dồn cuối phiên |
 
 ### 8.3 AI QUẢN LÝ TỪNG LỚP
 | Lớp | Claude làm | Andy làm | Máy kiểm (§8.4) |
 |---|---|---|---|
-| L1 Output | ghi nguồn + mức cho mọi số / trạng thái | đọc lướt, hỏi lại khi nghi | check_docs: liên kết, mã SRS có thật |
-| L2 Validation | kiểm trước / sau bước ③–⑤ (§3) | duyệt SRS, FID | test + check_docs xanh trước commit |
-| L3 Governance | tuân thủ, báo khi phải vượt | cho phép ngoại lệ | hook chặn ghi ngoài dự án; `.gitignore`; check_docs (tên, nơi lưu, mồ côi) |
-| L4 Human gate | dừng và hỏi | **quyết định**; ghi người + lý do (DEC hoặc PROJECT_STATUS) | hook chặn commit / push khi đỏ |
-| L5 Audit trail | ghi theo §4, WORKING_ON theo §11 | xem PROJECT_STATUS, DAY | `start` đối chiếu git ↔ PROJECT_STATUS |
-**Andy sở hữu cả 5 lớp.** Claude vận hành L1–L3, L5 và **dừng ở L4**. Vi phạm → CA-NNN trong PROJECT_STATUS (mã quy tắc §8.2, nguyên nhân, khắc phục, bằng chứng đóng).
+| K1 Output | ghi nguồn + mức cho mọi số / trạng thái | đọc lướt, hỏi lại khi nghi | check_docs: liên kết, mã SRS có thật |
+| K2 Validation | kiểm trước / sau bước ③–⑤ (§3) | duyệt SRS, FID | test + check_docs xanh trước commit |
+| K3 Governance | tuân thủ, báo khi phải vượt | cho phép ngoại lệ | hook chặn ghi ngoài dự án; `.gitignore`; check_docs (tên, nơi lưu, mồ côi) |
+| K4 Human gate | dừng và hỏi (chỉ ở các chỗ §0 QĐ 275) | **quyết định**; ghi người + lý do (DEC hoặc PROJECT_STATUS) | Andy confirm commit / push (hook chặn commit **không nối** từ QĐ 275 — §8.4); trong sản phẩm: mức tự động lớp lên L2 / L3 = Andy duyệt (`cong_lop.yaml`, QĐ 119 / 320) |
+| K5 Audit trail | ghi theo §4, WORKING_ON theo §11 | xem PROJECT_STATUS, DAY | `start` đối chiếu git ↔ PROJECT_STATUS |
+**Andy sở hữu cả 5 lớp.** Claude vận hành K1–K3, K5 và **dừng ở K4**. Vi phạm → CA-NNN trong PROJECT_STATUS (mã quy tắc §8.2, nguyên nhân, khắc phục, bằng chứng đóng).
 
 ### 8.4 CƠ CHẾ NHẮC VÀ CHẶN (cấu hình `.claude/settings.json`)
 **Thực tế 13/11 (QĐ 275):** `.claude/settings.json` chỉ nối `SessionStart` + `UserPromptSubmit` (nhắc). Hai dòng `PreToolUse` dưới (`hook_guard.py path` / `commit`) **không nối, không chặn** — giữ làm tài liệu; QĐ 275 không nối lại. Test đỏ không chặn commit; Andy confirm là đủ.
@@ -459,7 +462,7 @@ runs/ALN-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ; mỗi lư�
 | **Cấp ảnh, chỉ có / không** — VLM trả lời yes / no | **P / R / F1** (lớp dương = lỗi) | TPR · FPR · TPR − FPR (Youden J) · ma trận TP / FN / FP / TN | đếm |
 | **Phát hiện bất thường** (anomalib) | **AUROC cấp ảnh** + **AUPRO** (FPR ≤ 0,3; chuẩn MVTec AD) | AUROC pixel · F1 cấp ảnh tại ngưỡng vận hành | `anomalib` metrics |
 
-Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (vết / khung / lượt) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / vết / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp (QĐ 167 — theo lớp Hydro, không theo mức), kèm bản gộp; **chỉ số chính chỉ tính 7 lớp Hydro; không có lớp `other`** (QĐ 164 → QĐ 2 → **QĐ 18**: vết ngoài 7 lớp không vẽ, không tính); (d) báo cáo gửi James chỉ P / R / F1 + 1 câu kết (LVL #451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
+Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (vết / khung / lượt) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / vết / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp (QĐ 167 — theo lớp Hydro, không theo mức), kèm bản gộp; **[QĐ 324] chỉ số chính theo lớp của cây lớp AutoLine** (8 lớp lỗi; **OTHER** báo riêng, train = vùng âm — QĐ 280 / 286); số trên Hydro (nếu cần) theo 7 nhãn gốc. *Bản trước: "chỉ 7 lớp Hydro; không có `other`" (QĐ 164 → QĐ 2 → QĐ 18) — hết hiệu lực;* (d) báo cáo gửi James chỉ P / R / F1 + 1 câu kết (LVL #451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
 
 Báo cáo tổng hợp (RPT) cùng kiểu: thư mục `docs/records/reports/ALN-RPT-NNN_YYYYMMDD_TEN/` (README + figs + docx). Bản đã gửi → chép thêm vào `sent/` (§4).
 
@@ -557,6 +560,7 @@ Luật chi tiết từng điểm: §11d L1–L7.
 | `scripts/backlog.py` · `tests/test_backlog.py` | tính trạng thái + kiểm backlog | đổi tiền tố mã `ALN` trong `KEY_RE` |
 | `configs/BACKLOG_TEMPLATE.yaml` | mẫu backlog | chép thành `configs/backlog.yaml`, thay `ALN` |
 | `scripts/progress.py` · `tests/test_progress.py` · `configs/pipeline_map.yaml` | sinh `pipeline.html` (bảng backlog kiểu Jira đứng đầu) | đổi mã hồ sơ `ALN-` |
+| `scripts/ban_do_tai_lieu.py` · `tests/test_ban_do_tai_lieu.py` · `docs/records/Andy_Note/BAN_DO_TAI_LIEU_HE_THONG.md` *(máy sinh — không sửa tay)* | bản đồ file nguồn + hệ thống 6 lớp cho Andy theo dõi; `progress.py` gọi mỗi lần chạy (kể cả hook SessionStart) → link luôn mới; tệp có phiên bản trong tên tự trỏ bản mới nhất (Andy Tin #1694–#1696) | sửa danh sách `LOP` trong script khi thêm / bớt tài liệu điều khiển |
 | `scripts/data_table.py` · `scripts/dataset_xlsx.py` · `tests/test_data_table.py` | bảng dataset `.md` + Excel | sheet mục đích trong `dataset_xlsx.py` viết lại theo dự án |
 | `scripts/check_docs.py` (phần `so_cai_issues`) · `tests/test_check_docs.py` | kiểm sổ cái | không đổi (tìm `SO_CAI_*.md`) |
 | `docs/records/Andy_Note/Main reports/SO_CAI_TEMPLATE.md` · `Main reports/scripts/md_to_docx.py` · `Main reports/scripts/hanh_trinh_du_an.py` | sổ cái + bản Word + biểu đồ hành trình | chép mẫu thành `SO_CAI_<TÊN>.md`; sửa danh sách chặng trong `hanh_trinh_du_an.py` |

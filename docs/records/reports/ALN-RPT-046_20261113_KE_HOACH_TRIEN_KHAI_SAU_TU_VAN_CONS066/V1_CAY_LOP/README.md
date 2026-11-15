@@ -12,7 +12,7 @@ Loại việc: máy làm, **không phải thử nghiệm** (không cần README 
 | 4 | [test_canonical_taxonomy.py](../../../../../tests/test_canonical_taxonomy.py) | 35 test xanh: 18 ca nhãn / cây sai bị bắt · gouge → scratch (QĐ 213 / 214) · phủ đủ nhãn CSV v3 + thư mục Andy1011 · Hydro khớp manifest |
 | 5 | [CANONICAL_TAXONOMY_v0.1_r2.xlsx](CANONICAL_TAXONOMY_v0.1_r2.xlsx) | sheet `ca_mo_ho` (M1–M6 + căn cứ + dữ liệu đếm) · `cay_lop` (cột `can_cu`) · `anh_xa` (cột `ma_mo_ho`, dòng mơ hồ tô vàng) · `phu_nhan_linevue`; sinh lại: `python scripts/cay_lop_sheet.py` |
 
-**Chuẩn định nghĩa (QĐ 279):** lớp có ở Hydro → định nghĩa Hydro S1; abrasion (Hydro không có) → định nghĩa bổ sung LineVue = mài mòn làm sáng bề mặt.
+**[QĐ 324, 15/11] Chuẩn = cây lớp này + bảng đặc tả có đo (REF-018 V3), chung cho máy và người; bộ lớp tăng / giảm theo khách (QĐ 285).** Định nghĩa Hydro S1 chỉ là tham chiếu ban đầu. *(Bản trước — QĐ 279: lớp có ở Hydro → định nghĩa Hydro S1 làm chuẩn; abrasion → định nghĩa bổ sung LineVue.)*
 
 Giữ nguyên: 7 lớp Hydro + định nghĩa S1 (cây chỉ trỏ [hydro7_manifest.yaml](../../../../../configs/taxonomy/hydro7_manifest.yaml), máy kiểm mức độ khớp) · hồ sơ `hydro7` + `taxonomy.py` không đổi.
 
@@ -32,7 +32,7 @@ NON_DEFECT (không lỗi)
 UNCERTAIN (chưa chắc → người)
 └─ UNRESOLVED (hình thái mới ngoài cây — trống)
 ```
-**Không phải lớp:** mức độ (Hydro S1 nguyên chữ; abrasion nhẹ / rõ / nặng) · thuộc tính (hướng · biên / giữa · vùng dày đặc · chồng lấn · sáng / tối · **độ dài** · đứt đoạn · dưới ngưỡng · tình trạng bề mặt cấp ảnh) · cờ nhãn · trạng thái quyết định KEEP / REVIEW / REJECT / UNCERTAIN / CONFLICT_REVIEW.
+**Không phải lớp:** mức độ (Hydro S1 nguyên chữ; abrasion nhẹ / rõ / nặng) · thuộc tính (hướng · biên / giữa · vùng dày đặc · chồng lấn · sáng / tối · **độ dài** · đứt đoạn · dưới ngưỡng · tình trạng bề mặt cấp ảnh) · cờ nhãn · trạng thái quyết định **[QĐ 311 / 316 / 320] PREFILL · REVIEW · CONFLICT_REVIEW · UNCERTAIN_REVIEW · NO_OPINION — không có REJECT, không xoá candidate** *(bản trước ghi KEEP / REVIEW / REJECT / UNCERTAIN / CONFLICT_REVIEW)*.
 
 ## 3. Căn cứ lớp ngoài Hydro + dữ liệu đếm được từ đâu
 **Dữ liệu đếm:** [`nhom_andy_v3_20261110.csv`](../../../../../experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/nhom_andy_v3_20261110.csv) — 461 box LineVue. **Box do GPT zero-shot vẽ** (RPT-030 v3: 438 · EXP-045: 23) → Andy đặt tên trên trang đánh dấu (cột `lop_andy`) → Andy chuyển thư mục `runs/ALN-EXP-065/cat_chuan/` (v1 09/11 → v2 QĐ 220 → v3 10/11). **Một người xếp, box lỏng, không phải gold, không phải chuyên gia Hydro.**

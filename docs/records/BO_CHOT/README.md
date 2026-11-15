@@ -1,14 +1,17 @@
 # ALN-RPT-012 — KIM CHỈ NAM AUTOLINE = MỤC LỤC BỘ FINAL: đề bài · bộ tài liệu FINAL · quyết định hiệu lực · việc được làm · luật làm việc
-ID: ALN-RPT-012 | Version: v1.3 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-RPT-012 | Version: v1.4 | Status: APPROVED | Date: 2026-11-15
 Truy vết: SRS-S1-003, SRS-S1-004, SRS-S2-004 · 3 slide James (`docs/records/source/20261009_james_slides/`, ảnh Andy đánh số: `Pipeline Original Jame.jpg`) · QĐ 2, 4, 5, 10, 14, 18, 25, 29, 56–59, 62, 83, 84, 88–93 · ALN-CONS-040 v1.0 FINAL · ALN-CONS-028 v1.3
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Yêu cầu: Andy phiên 14 (#702) "kim chỉ nam phải bám theo" · phiên 15 (#724 / #725, **QĐ 93**): "cập nhật bộ file và link final … claude.md phải lưu và bắt buộc hệ thống phải duy trì nhắc nhở không đi sai" · "TRÌNH LẠI BẢN CUỐI VÀ GHI VÀO ĐÚNG ISO" · chọn "RPT-012 thành trang mục lục bộ FINAL"
 
 > **APPROVED — QĐ 93.** Đây là **trang đầu tiên phải đọc** sau PROJECT_STATUS. Mọi việc trỏ về một tệp trong bộ FINAL dưới đây. Lệch bộ FINAL → dừng, hỏi Andy. Nội dung chi tiết bản v0.2 (kiểm toán, hiện trạng cũ) còn trong lịch sử git.
 
-## 0. BỘ FINAL — 4 tệp
+> **[QĐ 324 — 2026-11-15, v1.4] KIẾN TRÚC ĐÍCH THẮNG.** Andy (Tin #1687): *"đúng phải sửa theo kiến trúc mới bám vào đặc tính kỹ thuật rà lại tài liệu hệ thống còn thiếu gì sửa hết lại cho phù hợp."* → **Tệp 0** dưới (lưu đồ kiến trúc đích v1.4 + SOFTWARE_ARCHITECTURE v1.5 + SRS v3.9) đứng **trên** CONS-040 và lưu đồ `luu_do_stage_0_1_2` khi mâu thuẫn. **Chuẩn = cây lớp AutoLine + bảng đặc tả có đo (REF-018 V3)**, không phải Hydro. Các dòng CONS-040 hết hiệu lực: **A1 / A3 / A4 / A5 / A6** (xem banner đầu CONS-040). Lưu đồ `luu_do_stage_0_1_2` (vi / en) = **lịch sử** (bước 0 / 1 / 2 cũ, ô 3 "GPT zero-shot" không còn đúng) — chưa vẽ lại; gửi khách dùng lưu đồ kiến trúc đích. Nguồn: [QĐ 324](../source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md) · rà chéo [ALN-RPT-047](../reports/ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md).
+
+## 0. BỘ FINAL — 5 tệp
 | # | Tệp | Trả lời câu hỏi gì | Trạng thái |
 |---|---|---|---|
+| **0** | **Lưu đồ kiến trúc đích** [KIEN_TRUC_DICH_QD319.png](../Andy_Note/KIEN_TRUC_DICH_QD319.png) (nguồn [KIEN_TRUC_DICH_QD319.mmd](../Andy_Note/KIEN_TRUC_DICH_QD319.mmd)) v1.4 + [SOFTWARE_ARCHITECTURE](../../iso/SOFTWARE_ARCHITECTURE.md) v1.5 + [SRS](../../iso/SRS.md) v3.9 nhóm KT | Hệ thống làm gì, ô nào, model nào, data / Gold / Hydro vào đâu, đang vận hành gì (nháp B) và đích là gì | **HIỆN HÀNH** (QĐ 319–324) |
 | 1 | **Lưu đồ công nghệ + dữ liệu** [luu_do_stage_0_1_2.html](luu_do_stage_0_1_2.html) (ảnh: [.png](luu_do_stage_0_1_2.png)) | Stage 0 / 1 / 2 + bàn giao theo **số ô slide James** (A 1–6 · B 6–15 · C 1–3); model nào ở ô nào; Hydro vào đâu; LineVue vào lúc nào; ô nào đã có QĐ | FINAL (QĐ 93) |
 | 1en | **Flowchart — English version** [luu_do_stage_0_1_2_en.html](luu_do_stage_0_1_2_en.html) (image: [.png](luu_do_stage_0_1_2_en.png)) | Cùng nội dung bản 1, tiếng Anh — dùng gửi James / khách (CLAUDE.md: tài liệu gửi khách bằng tiếng Anh). Sinh cùng script với bản 1; sửa bản 1 thì phải sinh lại bản này | FINAL (QĐ 93) |
 | 2 | **Tư vấn tổng hợp FINAL** [ALN-CONS-040](ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) v1.0 | A1–A19 · X1–X10 đã chốt · **§4.3 các dòng CONS-028 đã sửa** · Gate 0–5 | APPROVED (QĐ 93) |
@@ -24,7 +27,7 @@ Danh sách máy đọc của bộ FINAL: `configs/bo_chot.yaml` (test `tests/tes
 |---|---|---|
 | 1 | 3 slide James + lời Andy trong `docs/records/source/` | Đề bài |
 | 2 | Quyết định Andy (QĐ) — số lớn thắng số nhỏ khi cùng nội dung; mới nhất: **QĐ 93** | Luật |
-| 3 | **ALN-CONS-040 v1.5** (X2 sửa bởi QĐ 94 + QĐ 161; nháp Stage 1 QĐ 268; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
+| 3 | **[QĐ 324] Tệp 0: lưu đồ kiến trúc đích v1.4 + SOFTWARE_ARCHITECTURE v1.5 + SRS v3.9** · sau đó **ALN-CONS-040 v1.6** (phần còn hiệu lực; X2 sửa bởi QĐ 94 + QĐ 161; nháp Stage 1 QĐ 268 / 311; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
 | 4 | **Tệp này + lưu đồ FINAL** | Bản đọc hợp nhất; lệch bậc 1–3 thì bậc 1–3 đúng và phải sửa tệp này |
 | 5 | `pipeline.html` (sinh từ `configs/pipeline_map.yaml` + `configs/backlog.yaml`) | Thứ tự thi hành + trạng thái việc ALN |
 | 6 | FID / README EXP đã APPROVED | Đặc tả từng việc |

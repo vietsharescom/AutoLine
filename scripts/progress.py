@@ -822,6 +822,9 @@ if __name__ == "__main__":
         sys.exit(0)
     chk = "--check" in sys.argv
     errs = run(check=chk)
+    if not chk:                                    # Andy Tin #1696: bản đồ tài liệu Andy_Note luôn mới cùng lúc với pipeline.html
+        import ban_do_tai_lieu
+        ban_do_tai_lieu.main(quiet=True)
     if "--quiet" in sys.argv:                      # hook SessionStart: sinh lai im lang moi lan mo phien (Andy tin #48)
         sys.exit(0)
     for x in errs:

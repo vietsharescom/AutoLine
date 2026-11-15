@@ -1,9 +1,17 @@
 # ALN-CONS-040 — FINAL — Tổng hợp rà soát CONS-039: pipeline theo đề bài — model ↔ dataset, zero-shot / few-shot, kết hợp model, gold, nhận dataset khách, bộ lớp 3 tầng (sửa ALN-CONS-028)
-ID: ALN-CONS-040 | Version: v1.5 | Status: APPROVED | Date: 2026-11-02
+ID: ALN-CONS-040 | Version: v1.6 | Status: APPROVED | Date: 2026-11-15
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: phiếu [ALN-CONS-039](../consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md) v0.3 · **sửa [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) FINAL (bảng §4.3)** · ALN-138 · QĐ 5 / 14 / 29 / 56–58 / 62 / 83 / 84 / 88 / 89 / 91 / 92 / **93** · ALN-CONS-034 B01–B18 · [ALN-RPT-012](README.md) v1.0 (mục lục bộ FINAL) · [lưu đồ FINAL](luu_do_stage_0_1_2.html) · [bảng kết quả](bang_ket_qua_thi_nghiem.md)
 Nguồn tư vấn: Claude · Copilot · GPT (vòng 1 + cross-check vòng 2) — nguyên văn ở `ALN-CONS-039/` (không sửa). Grok: không gửi.
 Dự án: AutoLine (project_id: autoline)
+
+> **[QĐ 324 — 2026-11-15, v1.6] HẾT HIỆU LỰC một phần — kiến trúc đích thắng** (lưu đồ `docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.png` v1.4 · SOFTWARE_ARCHITECTURE v1.5 · SRS v3.9; Andy Tin #1687 "sửa hết lại cho phù hợp"):
+> - **A1** "cold start = GPT zero-shot" → mọi nguồn candidate cùng chạy (RF 1 lớp + pixel + GPT Discovery) → Candidate Store (QĐ 319).
+> - **A3 / A4** "model nền Hydro = ứng viên, không vào workflow" → RF-DETR 1 lớp = lưới vét **trong** workflow, checkpoint từ kho tri thức nền K0 (QĐ 313 / 319 / 323).
+> - **A5** "tạm dừng GPT gọi tên M2" → GPT gọi tên qua cổng VLM (QĐ 318, FID-026).
+> - **A6** "không union / cascade ở cold start" → hết (đã không chặn từ QĐ 107; nay thay hẳn bằng QĐ 319).
+> - Mọi chỗ coi **Hydro là chuẩn lớp / chuẩn nhãn** → chuẩn = cây lớp AutoLine + bảng đặc tả có đo (QĐ 324). Gold khách: QĐ 322 (Gold là cổng chấm, giữ chỗ video).
+> Các dòng khác (X1–X10, Gate, QĐ 92 khoá LineVue v1.5, gold không train …) giữ khi không mâu thuẫn tệp 0 của [RPT-012](README.md).
 
 <!-- Andy #717: "viết tổng hợp báo cáo trình andy duyệt …" · #718: cross-check GPT vòng 2 · #719 / #720: QĐ 92 khoá nhãn LineVue v1.5 ·
      #724 / #725 (QĐ 93): "Duyệt toàn bộ theo đề xuất" + X8 "Có — người duyệt cả mask" + RPT-012 thành mục lục bộ FINAL · "TRÌNH LẠI BẢN CUỐI VÀ GHI VÀO ĐÚNG ISO".

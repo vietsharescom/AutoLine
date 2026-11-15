@@ -1,10 +1,12 @@
 # ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
-ID: ALN-RPT-008 | Version: v1.2 | Status: DONE | Date: 2026-11-01
+ID: ALN-RPT-008 | Version: v1.3 | Status: DONE | Date: 2026-11-15
 Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
 
 **Cách dùng báo cáo này:** số trạng thái chụp ngày 31/10. Trạng thái **sống** luôn ở `docs/records/Andy_Note/Main reports/pipeline.html` (máy sinh từ hồ sơ). Báo cáo này cập nhật khi đổi bước hoặc cuối phiên (AIMS §14.0 L8 (c)).
+
+> **[QĐ 319–324, 2026-11-15] Lưu đồ quản lý đổi:** quy trình kỹ thuật hiện hành = [lưu đồ kiến trúc đích v1.4](../../Andy_Note/KIEN_TRUC_DICH_QD319.png) (53 ô + 02a / 02b / 28a / 35a / K0, mã ô James [J1-n] / [J2-n]) · [SOFTWARE_ARCHITECTURE v1.5](../../../iso/SOFTWARE_ARCHITECTURE.md) · [SRS v3.9](../../../iso/SRS.md) nhóm KT. 12 bước dưới (J01–J21) giữ làm khung quản lý `pipeline.html`; tên bước 6–10 đã đổi theo kiến trúc đích (`configs/pipeline_map.yaml`). Ánh xạ đủ 53 ô ↔ 12 bước: **chưa làm**. Rà chéo: [ALN-RPT-047](../ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md).
 
 ## 1. Tóm tắt
 - **Quy trình mới:** quản lý theo **lưu đồ gốc James**, không theo đợt viết code. 21 ô trên 3 slide được đánh số **J01–J21**; 12 bước của dự án (0–11) gắn vào các ô đó; mỗi bước có FID (viết · duyệt · code · nghiệm thu) + EXP (chạy · kết quả) + cổng sang bước kế. Chuẩn căn cứ: ISO/IEC 5338, ISO/IEC/IEEE 29148, CRISP-ML(Q) ([ALN-REF-012](../../references/ALN-REF-012_20261031_QUY_TRINH_PIPELINE_TEMPLATE.md)).

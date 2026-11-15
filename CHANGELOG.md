@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-15 — phiên 50
+- QĐ 321–326 · rà chéo kiến trúc ↔ ISO (ALN-RPT-047) · lưu đồ kiến trúc v1.5 · chuẩn = cây lớp + đặc tả (QĐ 324) · TASK v0.2 = kế hoạch duy nhất (QĐ 326)
+- Sửa: SRS v3.10 · SOFTWARE_ARCHITECTURE v1.6 · AIMS v2.23 · BO_CHOT README v1.4 · CONS-040 v1.6 · bo_chot.yaml · CLAUDE.md · REF-013 v2.5 · RPT-008 v1.3 · canonical_classes · FID-026 v0.3 · V1 README · EXP-121 README (dòng 2–3) · pipeline_map · backlog
+- Mới: ALN-RPT-047 · RPT-046 KE_HOACH_CHUAN v1.6 + TASK v0.2 (+ docx) · EXP-123 README · CONS-073 / 074 (+ ALN-CONS-074/gpt_20261115.md) · scripts/ban_do_tai_lieu.py + tests/test_ban_do_tai_lieu.py · Andy_Note/BAN_DO_TAI_LIEU_HE_THONG.md · source QĐ 321–326 · SES-50
+
 ## 2026-11-15 — phiên 49
 - QĐ 318–320 · kiến trúc đích AutoLine (lưu đồ v1.1 APPROVED) · RPT-046 §4a / §4a.1 · SOFTWARE_ARCHITECTURE §1 · T35–T37
 - Mới: docs/features/ALN-FID-026 (cổng VLM, DRAFT) · docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.{mmd,png} · KIEN_TRUC_MOI_20261114.html · source QĐ 318–320 · SES-49 · DAY-20261115

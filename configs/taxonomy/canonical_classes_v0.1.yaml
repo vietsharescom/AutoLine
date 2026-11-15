@@ -7,7 +7,7 @@
 # Kiểm bằng máy: src/autoline/canonical_taxonomy.py + tests/test_canonical_taxonomy.py. Đổi cây → tăng taxonomy_version + ghi lich_su.
 taxonomy_id: ALN-CANONICAL
 taxonomy_version: '1.1.0'
-chuan_dinh_nghia: 'QĐ 279 — mọi lớp có ở Hydro dùng định nghĩa Hydro S1 làm chuẩn (hydro7_manifest.yaml); LineVue chỉ BỔ SUNG định nghĩa cho lớp Hydro không có (abrasion)'
+chuan_dinh_nghia: 'QĐ 324 (2026-11-15) — chuẩn = cây lớp này + bảng đặc tả có đo REF-018 V3 (configs/ref018_v3/), chung cho máy và người; định nghĩa Hydro S1 (hydro7_manifest.yaml) chỉ là THAM CHIẾU BAN ĐẦU khi mở lớp, không phải chuẩn; bộ lớp tăng / giảm theo khách (QĐ 285). Bản trước: QĐ 279 — lớp có ở Hydro dùng định nghĩa Hydro S1 làm chuẩn'
 trang_thai: APPROVED     # v1.1 QĐ 289 (Andy Tin #1422) · v1.0 QĐ 287
 nguon:
   ke_hoach: docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.4.md (V1)

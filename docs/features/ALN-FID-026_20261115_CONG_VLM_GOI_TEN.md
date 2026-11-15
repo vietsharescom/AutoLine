@@ -1,5 +1,5 @@
-# ALN-FID-026 — Cổng VLM + phối hợp gọi tên lớp (GPT ↔ đặc tính kỹ thuật ↔ người L1)
-ID: ALN-FID-026 | Version: v0.2 | Status: DRAFT | Date: 2026-11-15
+# ALN-FID-026 — Cổng VLM + phối hợp gọi tên lớp (GPT ↔ đặc tính kỹ thuật ↔ người xác nhận)
+ID: ALN-FID-026 | Version: v0.3 | Status: DRAFT | Date: 2026-11-15
 Truy vết: SRS-CS-001, SRS-S1-005 | Bước pipeline: 8 · ô James [J1-3] / [J1-5] / [J2-2] / [J2-4] · kiến trúc đích QĐ 319
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: (chưa code) dự kiến `src/autoline/vlm_gateway.py` · `configs/vlm_gateway.yaml` · `configs/prompts/vlm_chon_lop.schema.json` (sửa enum) · `tests/test_vlm_gateway.py`
 Dự án: AutoLine · Backlog: **ALN-325** · Căn cứ: [QĐ 318](../records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md) (GPT trước mắt, kiến trúc đổi model) · [QĐ 319](../records/source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) (kiến trúc đích, [lưu đồ](../records/Andy_Note/KIEN_TRUC_DICH_QD319.png)) · Andy Tin #1653–#1661 (giải thích ở [RPT-046 §4a.1](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md)) · FID-014 (class card, schema M1) · cây lớp v1.1 (QĐ 287 / 289) · REF-018 V3 (trạng thái đặc tính)
@@ -49,8 +49,8 @@ Luật thêm: GPT Discovery + GPT gọi tên trên cùng box = **cùng nguồn, 
 ### 3.5 Mức tự động theo lớp (QĐ 119 / CONS-044) + lộ trình
 **L1** = máy nháp, người chọn lớp (REVIEW, tên máy chỉ gợi ý) · **L2** = máy **điền sẵn** lớp (PREFILL), người bấm xác nhận / sửa · **L3** = máy **tự chấp nhận**, người chỉ kiểm mẫu ngẫu nhiên + ảnh gold cài ẩn. "L1 / L2 / L3" chỉ dùng cho mức tự động; người làm việc gọi là **người xác nhận** (QĐ 320). Bảng `cong_lop.yaml`: mỗi lớp × miền: mức hiện tại + bằng chứng. Hiện trạng (15/11): **0 đặc tính VALIDATED** (REF-018 V3: cao nhất MEASURED, chỉ gắn cờ); tốt nhất scratch góc lệch sợi Hydro AUC 0,97 n 140 nhưng LineVue phép đo chưa tin cậy; ngưỡng không chuyển nguồn (EXP-095 0 / 8); GPT gọi tên pilot T11 trùng Andy 54 %, crushed 0 / 33 → **trước mắt GPT gọi tên một mình, mọi lớp REVIEW**. Lớp nào có đặc tính VALIDATED trên đúng cáp → đặc tính gọi tên lớp đó, GPT chỉ kiểm chéo / lo lớp khác → tự động hoá lớp đó trước, tiền GPT giảm dần.
 
-### 3.5b DINOv2 gọi lớp — phiếu thứ 3 ở Stage 1 (QĐ 320)
-DINOv2-small + đặc tính, logistic (EXP-118; QĐ 304 / 306): macro-F1 bỏ-1-video **0,68** trên 345 box; cổng 2 bước: scratch tin ≥ 0,966 → máy gán, abrasion + tin thấp → người. Chạy ở **Stage 1** (cần nhãn đã gán — cold start không có) · train lại ở Stage 2. **Không độc lập với đặc tính** (đã dùng đặc tính làm đầu vào) → DINOv2 + đặc tính cùng ý chỉ tính **1 phiếu**; độc lập với GPT cấu hình A. Luật: GPT A = DINOv2 → coi như 2 phiếu · khác nhau → CONFLICT_REVIEW. Số 0,68 (macro-F1, 345 box Andy) và 54 % GPT (trùng Andy, pilot T11) khác thước, khác bộ box — **không so trực tiếp**.
+### 3.5b Bộ gọi lớp DINOv2 — phiếu thứ 3 ở Stage 1 (QĐ 320)
+**Bộ gọi lớp** = logistic trên embedding **DINOv2-small đóng băng** (không train DINOv2) + đặc tính đo; Stage 2 chỉ **train lại phần logistic**; dùng ở cold start chỉ khi kho tri thức nền K0 có bộ đã train **cùng miền / loại cáp** (QĐ 323 / 324). DINOv2-small + đặc tính, logistic (EXP-118; QĐ 304 / 306): macro-F1 bỏ-1-video **0,68** trên 345 box; cổng 2 bước: scratch tin ≥ 0,966 → máy gán, abrasion + tin thấp → người. Chạy ở **Stage 1** (cần nhãn đã gán — cold start không có) · train lại ở Stage 2. **Không độc lập với đặc tính** (đã dùng đặc tính làm đầu vào) → DINOv2 + đặc tính cùng ý chỉ tính **1 phiếu**; độc lập với GPT cấu hình A. Luật: GPT A = DINOv2 → coi như 2 phiếu · khác nhau → CONFLICT_REVIEW. Số 0,68 (macro-F1, 345 box Andy) và 54 % GPT (trùng Andy, pilot T11) khác thước, khác bộ box — **không so trực tiếp**.
 
 ### 3.5c Hồ sơ sợi vào GPT từ đầu (QĐ 320)
 Hồ sơ cáp / miền → GPT Discovery (ô phóng theo bề rộng sợi + hướng sợi + mô tả vết theo sợi) và → prompt gọi tên ("sợi ở ảnh này rộng ~X px, hướng Y°"). Đây là thông tin **nền**, không phải đặc tính vết → không làm mất tính độc lập của cấu hình A. Cách đưa cụ thể đo trong EXP Discovery (D0 / D1 / D2).
@@ -67,5 +67,6 @@ T1 tên ngoài enum bị từ chối · T2 bảng §3.4 đủ 6 ca · T3 cấu h
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 | 2026-11-15 | QĐ 320 / 321 / 324: tiêu đề "người L1" → "người xác nhận" (L1 chỉ cho mức tự động) · §3.5b bộ gọi lớp = logistic trên DINOv2 đóng băng, cold start chỉ khi K0 có bộ cùng miền · chuẩn tên lớp = cây lớp AutoLine (không phải Hydro) |
 | v0.2 | 2026-11-15 | QĐ 320 (Tin #1663): §3.5 định nghĩa L1 / L2 / L3 đúng QĐ 119 (PREFILL = L2) · §3.5b DINOv2 phiếu thứ 3 Stage 1 · §3.5c hồ sơ sợi vào GPT từ đầu |
 | v0.1 | 2026-11-15 | Tạo từ Andy Tin #1662 "ghi vào thiết kế và báo cáo": gom Tin #1653–#1661 (2 vai GPT · box · khoá tên · 2 lần đo · bảng phối hợp đặc tính ↔ GPT · PREFILL theo lớp · cổng đổi model) |

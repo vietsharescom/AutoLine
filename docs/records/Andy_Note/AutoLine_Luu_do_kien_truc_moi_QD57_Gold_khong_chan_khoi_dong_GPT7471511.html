@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoLine — Lưu đồ kiến trúc mới, khách hàng mới không bắt buộc Gold để khởi động</title>
+<style>
+:root{
+ --ink:#17283b;--muted:#536579;--line:#ccd6e1;--bg:#f2f5f9;--white:#fff;
+ --blue:#e8f1ff;--blueb:#4b7dbd;--yellow:#fff5d9;--yellowb:#bd9226;
+ --orange:#fff0e7;--orangeb:#c8794c;--purple:#f1eaff;--purpleb:#8a66bd;
+ --green:#e9f6ec;--greenb:#4e9561;--grey:#edf1f5;--greyb:#8392a2;
+ --red:#fff0f0;--redb:#c65d5d;--teal:#e4f5f4;--tealb:#438b86;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 "Segoe UI",Arial,sans-serif}
+main{max-width:1500px;margin:auto;padding:22px}
+header{background:linear-gradient(130deg,#142c47,#28527a);color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:15px}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px}
+header p{margin:0;color:#e1eaf3}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.meta span{font-size:11px;border:1px solid #ffffff55;border-radius:99px;padding:4px 9px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 15px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.legend span{font-size:12px;display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;border:1px solid #0002}
+section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;margin:14px 0;box-shadow:0 3px 12px #20385009}
+.head{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px}
+.secno{width:35px;height:35px;flex:none;display:grid;place-items:center;border-radius:10px;background:#203e5d;color:white;font-weight:800}
+h2{font-size:20px;margin:0}
+h3{font-size:14px;margin:0 0 5px}
+.sub{font-size:12px;color:var(--muted);margin:3px 0 0}
+.grid{display:grid;gap:10px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;min-width:0;background:#fff;position:relative}
+.card p{font-size:12px;color:#405367;margin:4px 0 0}
+.card strong{font-size:13px;display:block}
+.num{display:inline-grid;place-items:center;min-width:29px;height:23px;padding:0 5px;border-radius:6px;background:#203e5d;color:white;font-weight:800;font-size:11px;margin-right:6px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;background:#ffffffbd;border-radius:4px;padding:2px 6px;margin:0 0 5px}
+.blue{background:var(--blue);border-color:var(--blueb)}
+.yellow{background:var(--yellow);border-color:var(--yellowb)}
+.orange{background:var(--orange);border-color:var(--orangeb)}
+.purple{background:var(--purple);border-color:var(--purpleb)}
+.green{background:var(--green);border-color:var(--greenb)}
+.grey{background:var(--grey);border-color:var(--greyb)}
+.red{background:var(--red);border-color:var(--redb)}
+.teal{background:var(--teal);border-color:var(--tealb)}
+.down{text-align:center;color:#8190a0;font-size:22px;line-height:1.05;padding:4px}
+.flow{display:flex;align-items:stretch;gap:8px}
+.flow .card{flex:1}
+.arr{align-self:center;color:#8190a0;font-size:22px;font-weight:800}
+.gate{border:2px dashed #7f8e9d;background:#fbfcfd;border-radius:11px;padding:12px;text-align:center;font-weight:750}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.branch{border:1.5px solid var(--line);border-radius:11px;padding:12px}
+.branch p{font-size:12px;margin:4px 0 0;color:#405367}
+.ok{background:#f2faf4;border-color:var(--greenb)}
+.review{background:#fffaf0;border-color:var(--yellowb)}
+.fail{background:#fff6f6;border-color:var(--redb)}
+.info{background:#f1f6fb;border-left:4px solid #4b7dbd;border-radius:0 8px 8px 0;padding:10px 13px;font-size:12px;margin-top:11px}
+.warn{background:#fff7e9;border:1px solid #dfc47a;border-radius:10px;padding:11px 13px;font-size:12px;margin-top:11px}
+.warn.redwarn{background:#fff3f3;border-color:#d99a9a}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}
+th{background:#edf2f7}
+tbody tr:nth-child(even){background:#fbfcfd}
+.small{font-size:11px;color:var(--muted)}
+.center{text-align:center}
+.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800}
+.pill.greenpill{background:#dff2e3;color:#23643a}
+.pill.yellowpill{background:#fff0c2;color:#765600}
+.pill.redpill{background:#ffe0e0;color:#8c2929}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:900px){main{padding:12px}.four,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column}.arr{transform:rotate(90deg);align-self:center}}
+@media(max-width:580px){h1{font-size:22px}.two,.three,.four,.branches{grid-template-columns:1fr}section{padding:13px}}
+@media print{body{background:white}main{max-width:none;padding:6mm}header,.card,.legend,.branch{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>AutoLine — Lưu đồ kiến trúc mới</h1>
+<p>Khách hàng mới có thể bắt đầu Human-in-the-Loop mà không cần vẽ Gold riêng trước. Gold là cổng đánh giá Good enough, không phải điều kiện nhập liệu / khởi động.</p>
+<div class="meta">
+<span>Bản đề xuất sửa từ KIEN_TRUC_MOI_20261114 / QĐ319</span>
+<span>Đánh số ô 00–49</span>
+<span>Giữ mã [J1-n] / [J2-n] của James</span>
+<span>QĐ57: không bắt buộc Gold để bắt đầu khách hàng mới</span>
+<span>Kiến trúc ≠ duyệt chạy · QĐ109</span>
+</div>
+</header>
+<div class="legend">
+<span><i class="dot" style="background:var(--yellow)"></i>GPT / VLM</span>
+<span><i class="dot" style="background:var(--blue)"></i>Model / máy</span>
+<span><i class="dot" style="background:var(--orange)"></i>Người</span>
+<span><i class="dot" style="background:var(--purple)"></i>Đặc tính kỹ thuật</span>
+<span><i class="dot" style="background:var(--green)"></i>Train</span>
+<span><i class="dot" style="background:var(--grey)"></i>Dữ liệu / cổng</span>
+<span><i class="dot" style="background:var(--teal)"></i>Profile / vận hành</span>
+<span><i class="dot" style="background:var(--red)"></i>Chặn / chưa đủ bằng chứng</span>
+</div>
+
+<section>
+<div class="head"><div class="secno">A</div><div><h2>TIẾP NHẬN DATA KHÁCH HÀNG MỚI — KHÔNG CHẶN BỞI GOLD</h2><p class="sub">Đầu vào có thể chỉ vài chục ảnh. Không ép chia thành 4 tập nhỏ ngay từ đầu.</p></div></div>
+<div class="flow">
+<div class="card grey"><strong><span class="num">00</span>Ảnh mới / khách mới</strong><p>Khách hàng · loại cáp · lô / batch · ảnh hoặc video.</p></div><div class="arr">→</div>
+<div class="card grey"><strong><span class="num">01</span>Kiểm tra đầu vào</strong><p>Định dạng, ảnh lỗi, trùng lặp, nguồn, quyền sử dụng dữ liệu.</p></div><div class="arr">→</div>
+<div class="card grey"><strong><span class="num">02</span>Hash + Manifest</strong><p>Image ID · video ID · customer/domain/cable ID · metadata · hash · phiên bản.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card grey"><strong><span class="num">03</span>Nhóm theo VIDEO và gán vai trò dữ liệu trước khi xem proposal</strong><p>Chỉ tách những vai trò thực sự cần cho mục đích hiện tại. Không chia ngẫu nhiên ảnh cùng video thành các tập độc lập giả.</p></div>
+<div class="down">↓</div>
+<div class="gate">04 · Có đủ video độc lập để lập holdout Gold ngay không?</div>
+<div class="branches">
+<div class="branch ok"><h3><span class="pill greenpill">CÓ</span> Nhánh đánh giá có thể chuẩn bị song song</h3><p>Giữ riêng video chưa ai xem proposal để có thể vẽ Gold độc lập sau này. Không cần vẽ ngay nếu mục tiêu hiện tại chỉ là bắt đầu hỗ trợ có người kiểm tra.</p></div>
+<div class="branch review"><h3><span class="pill yellowpill">CHƯA / CHỈ VÀI CHỤC ẢNH</span> Nhánh vận hành trước</h3><p>Gán DEV / PILOT. Tiếp tục Human-in-the-Loop. Không ép chia CALIBRATION, DEV, Gold và Effort thành các phần quá nhỏ.</p></div>
+</div>
+<div class="info"><b>Quy tắc:</b> Vai trò dữ liệu phụ thuộc mục tiêu. Có thể dùng cùng batch cho đo profile và phát triển có kiểm soát; nhưng một mẫu đã xem proposal / dùng tuning không còn là Gold độc lập. Tập đo công độc lập chỉ cần tạo khi muốn chứng minh hiệu quả vận hành.</div>
+</section>
+
+<section>
+<div class="head"><div class="secno">B</div><div><h2>COLD START — KHỞI ĐỘNG KHÁCH HÀNG MỚI</h2><p class="sub">Giữ tinh thần Slide 1 James: Define class → Build gold (khi cần đánh giá) → VLM tìm / gọi tên candidate → human check. Gold không chặn bước bắt đầu.</p></div></div>
+<div class="grid two">
+<div class="card orange"><strong><span class="num">05</span>[J1-1] DEFINE CLASS</strong><p>Chọn taxonomy hiện hành; tạo / chọn Class Card + Prompt có version. Lớp mới hoặc chưa rõ → UNKNOWN_CLASS / UNCERTAIN, không ép thành NON_DEFECT.</p></div>
+<div class="card purple"><strong><span class="num">06</span>ĐỌC PROFILE CÁP / DOMAIN</strong><p>Code AutoLine đo nền: strand width, hướng sợi, L*, C*, roughness, coherence… lưu raw + normalized + validity. Đối chiếu profile Hydro / LineVue nếu phù hợp.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="gate"><span class="num">07</span>Đánh giá trạng thái profile — MATCH / NEAR / OOD / COLD_START</div>
+<div class="branches">
+<div class="branch ok"><h3>MATCH / NEAR</h3><p>Dùng profile đã có cho phép đo đã được xác nhận tương thích. Không suy ra rằng mọi ngưỡng defect đều chuyển giao.</p></div>
+<div class="branch review"><h3>OOD / COLD_START</h3><p>Tạo profile khách hàng / cáp mới; đánh dấu thành phần chưa xác thực. Vẫn chạy candidate sources, không tắt nguồn.</p></div>
+</div>
+<div class="down">↓</div>
+<h3><span class="num">08</span>[J1-3] TẠO CANDIDATE — CÁC NGUỒN BỔ SUNG NHAU</h3>
+<div class="grid three">
+<div class="card blue"><strong>RF-DETR 1 lớp</strong><p>Detector defect chung; tạo box proposals. Không để class caller định nghĩa defect.</p></div>
+<div class="card purple"><strong>Pixel / feature candidate</strong><p>Code AutoLine đo lệch nền, tương phản, cấu trúc sợi; chỉ phát hiện vùng cần xem khi rule chưa VALIDATED.</p></div>
+<div class="card yellow"><strong>GPT Discovery</strong><p><b>Cold Start: luôn chạy</b> như nguồn candidate bổ sung; per-image, có budget và log model/prompt/input/cost.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card grey"><strong><span class="num">09</span>Candidate Store + lineage</strong><p>candidate_id · box · source (RF / pixel / GPT) · model/prompt version · thời điểm · liên kết vùng trùng/ghép. Không âm thầm xoá box điểm thấp.</p></div>
+<div class="down">↓</div>
+<div class="grid two">
+<div class="card purple"><strong><span class="num">10</span>ĐO ĐẶC TÍNH KỸ THUẬT</strong><p>Đo trên candidate / vùng pixel hợp lệ; lưu feature_id, công thức/version, đơn vị, ROI, raw, normalized, validity flag và invalid_reason.</p></div>
+<div class="card purple"><strong><span class="num">11</span>FEATURE CARD + PROFILE CARD</strong><p>Mặc định DESCRIPTIVE_ONLY. Chỉ VALIDATED theo lớp × domain × loại cáp mới được tham gia quyết định. Không tự tạo nhãn GT.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card yellow"><strong><span class="num">12</span>[J1-3] GPT VLM GATEWAY — GỌI TÊN / KIỂM CANDIDATE</strong><p>Gửi ảnh sạch + các vùng đánh số; cấu hình A mặc định. Cấu hình B (overlay + Feature Card) chỉ thay A khi A/B cùng candidate list chứng minh tốt hơn. Một request có thể chứa nhiều candidate trong một ảnh; log per-image.</p></div>
+<div class="down">↓</div>
+<div class="card grey"><strong><span class="num">13</span>DECISION POLICY + KIỂM TRA LINEAGE</strong><p>Xét kết quả VLM, nguồn candidate, profile, feature validity và trạng thái lớp. GPT Discovery tìm vùng rồi GPT Gateway gọi lớp cho chính vùng đó = cùng lineage, không phải hai xác nhận độc lập. A/B không phải hai phiếu.</p></div>
+<div class="down">↓</div>
+<div class="gate"><span class="num">14</span>PREFILL được phép cho lớp này chưa? — áp dụng riêng từng lớp theo L1 → L2 → L3 (QĐ119)</div>
+<div class="branches">
+<div class="branch ok"><h3>PREFILL — ĐẠT</h3><p>Chỉ lớp đã qua đủ cổng mới được điền sẵn; người vẫn phải xác nhận.</p></div>
+<div class="branch review"><h3>REVIEW — CHƯA ĐẠT</h3><p>GPT chỉ là gợi ý; không prefill, không tạo hiệu ứng neo nhãn.</p></div>
+</div>
+<div class="grid three" style="margin-top:10px">
+<div class="card grey"><strong><span class="num">15</span>CONFLICT_REVIEW</strong><p>Nguồn mâu thuẫn; xem lineage trước, không majority vote.</p></div>
+<div class="card grey"><strong><span class="num">16</span>UNCERTAIN_REVIEW</strong><p>Ứng viên chưa đủ căn cứ hoặc không rõ subclass.</p></div>
+<div class="card grey"><strong><span class="num">17</span>NO_OPINION</strong><p>VLM không đưa ra kết luận có thẩm quyền.</p></div>
+</div>
+<div class="down">↓ tất cả nhánh → người</div>
+<div class="card orange"><strong><span class="num">18</span>L1 HUMAN REVIEW ★</strong><p>Người xác nhận / sửa box / vẽ thiếu / xoá proposal sai / đổi lớp / đánh dấu uncertain. Ghi thao tác, thời gian active và thời gian elapsed; giữ audit trail.</p></div>
+<div class="down">↓</div>
+<div class="grid two">
+<div class="card grey"><strong><span class="num">19</span>DEV LABELS ĐÃ XÁC NHẬN</strong><p>Nhãn sau human review được dùng cho phát triển / học có giám sát theo quy trình được duyệt. Đây không phải Gold độc lập vì người đã thấy proposal.</p></div>
+<div class="card blue"><strong><span class="num">20</span>[J1-4] SAM 3 — TUỲ CHỌN, SAU L1</strong><p>Box đã được người duyệt → SAM tạo mask → người sửa mask. Mask thô không phải vùng đo/GT chuẩn.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card teal"><strong><span class="num">21</span>VÒNG LẶP COLD START</strong><p>Tiếp tục nhận ảnh, review, cập nhật Class Card / profile / dữ liệu DEV. Không chờ Gold mới được vận hành; không tự động train hoặc đổi production nếu chưa có README + quyết định duyệt.</p></div>
+</section>
+
+<section>
+<div class="head"><div class="secno">C</div><div><h2>CỔNG GOOD ENOUGH — GOLD LÀ CỔNG ĐÁNH GIÁ, KHÔNG PHẢI CỔNG KHỞI ĐỘNG</h2><p class="sub">Đây là nhánh đánh giá riêng. Có thể chạy sau khi đã có pilot và có dữ liệu độc lập phù hợp.</p></div></div>
+<div class="gate"><span class="num">22</span>Có mục tiêu tuyên bố Good enough / PASS cho khách hàng hoặc domain này không?</div>
+<div class="branches">
+<div class="branch review"><h3>CHƯA — tiếp tục PILOT</h3><p>Vận hành có người kiểm tra; tích luỹ DEV labels và log công. Trạng thái hệ thống: PILOT / NOT YET EVALUATED, không tuyên bố Good enough.</p></div>
+<div class="branch ok"><h3>CÓ — chuẩn bị đánh giá</h3><p>Kiểm tra có video độc lập, người gán nhãn và số mẫu đủ để đánh giá câu hỏi đã định trước hay không.</p></div>
+</div>
+<div class="down">↓ nhánh đánh giá</div>
+<div class="gate"><span class="num">23</span>Có video độc lập chưa xem proposal và đủ mẫu theo lớp / domain không?</div>
+<div class="branches">
+<div class="branch fail"><h3>KHÔNG ĐỦ</h3><p><span class="num">24</span>NOT EVALUABLE / INCONCLUSIVE. Không chia ngẫu nhiên frame cùng video để giả lập độc lập. Tiếp tục pilot và thu thập video mới.</p></div>
+<div class="branch ok"><h3>ĐỦ — lập Gold</h3><p><span class="num">25</span>Chốt manifest/video holdout trước khi xem proposal; không đưa các mẫu này vào prompt tuning, calibration hay train.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card orange"><strong><span class="num">26</span>[J1-2] BUILD GOLD v1 — VẼ ĐỘC LẬP THEO V4</strong><p>Annotator không xem proposal / overlay / kết quả GPT; vẽ từ đầu theo V4. Nếu chỉ Andy thì ghi rõ đây là single-rater; không gọi là inter-rater agreement. Gold không train, không tune.</p></div>
+<div class="down">↓</div>
+<div class="card grey"><strong><span class="num">27</span>ĐÓNG BĂNG HỆ THỐNG TRƯỚC KHI CHẤM</strong><p>Model · prompt · profile · feature code · threshold · policy · annotation spec · commit/hash. Ghi trước metrics và điều kiện PASS / FAIL / INCONCLUSIVE.</p></div>
+<div class="down">↓</div>
+<div class="grid two">
+<div class="card blue"><strong><span class="num">28</span>CHẠY HỆ THỐNG ĐÃ ĐÓNG BĂNG TRÊN GOLD</strong><p>Chạy một cấu hình cố định; không chỉnh hệ thống giữa lượt chấm.</p></div>
+<div class="card orange"><strong><span class="num">29</span>ĐO CÔNG NGƯỜI TRÊN TẬP ĐO CÔNG</strong><p>Tập đo riêng / crossover có kiểm soát; ghi giây/ảnh, median/IQR và thao tác. Không dùng Gold làm tập đo công thay thế.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="grid two">
+<div class="card grey"><strong><span class="num">30</span>CHẤM CHẤT LƯỢNG TRÊN GOLD</strong><p>Candidate recall, precision, localization/IoU, per-class, unmatched/missed, n và CI; lớp hiếm thiếu mẫu → INCONCLUSIVE.</p></div>
+<div class="card grey"><strong><span class="num">31</span>CHẤM GIÁ TRỊ VẬN HÀNH</strong><p>Human time/image + số lần xác nhận, sửa, xoá, vẽ, đổi lớp, uncertain. 15% giảm công chỉ là mục tiêu thăm dò nếu chưa có quyết định khác.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="gate"><span class="num">32</span>GOOD ENOUGH? — CHẤT LƯỢNG ĐỘC LẬP ĐẠT + CÔNG NGƯỜI ĐẠT + PHẠM VI ĐÁNH GIÁ ĐỦ</div>
+<div class="branches">
+<div class="branch ok"><h3>PASS — trong phạm vi đã kiểm tra</h3><p>Cho phép chuyển sang Stage 1 theo đúng domain/cáp/lớp/config đã đánh giá. Không suy rộng sang domain hoặc lớp chưa kiểm tra.</p></div>
+<div class="branch fail"><h3>FAIL</h3><p>Quay lại DEV để sửa hệ thống. Gold v1 giữ nguyên; không sửa nhãn Gold để làm kết quả đẹp hơn.</p></div>
+<div class="branch review" style="grid-column:1/-1"><h3>INCONCLUSIVE</h3><p>Tạo Gold v2 chỉ từ video độc lập mới, manifest/version mới. Gold v1 bất biến; không gộp/sửa v1 thành v2. Nếu chưa có dữ liệu mới thì giữ trạng thái NOT EVALUATED.</p></div>
+</div>
+</section>
+
+<section>
+<div class="head"><div class="secno">D</div><div><h2>STAGE 1 — VẬN HÀNH LÔ MỚI SAU / TRONG PILOT</h2><p class="sub">Có thể chạy human-in-the-loop ngay cả khi Good enough chưa PASS; khi đó trạng thái là pilot có giám sát, không phải production đã chứng nhận.</p></div></div>
+<div class="flow">
+<div class="card grey"><strong><span class="num">33</span>[J2-1] LÔ MỚI</strong><p>Ingest, manifest, video grouping.</p></div><div class="arr">→</div>
+<div class="card blue"><strong><span class="num">34</span>[J2-2] RF + PIXEL</strong><p>Tạo candidate; GPT Gateway gọi tên / kiểm candidate.</p></div><div class="arr">→</div>
+<div class="card purple"><strong><span class="num">35</span>PROFILE + FEATURE + POLICY</strong><p>Gắn validity, domain novelty, class novelty.</p></div><div class="arr">→</div>
+<div class="card orange"><strong><span class="num">36</span>[J2-4] L1 HUMAN</strong><p>Prefill chỉ lớp đã qua QĐ119; còn lại review.</p></div>
+</div>
+<div class="info"><b>GPT Discovery ở Stage 1:</b> chỉ OOD / audit cho tới khi EXP Discovery chứng minh được incremental candidate recall và giá trị vận hành. GPT class calling là chức năng riêng. Không được mặc định bật Discovery trên mọi batch chỉ vì Cold Start có chạy.</div>
+<div class="grid two" style="margin-top:10px">
+<div class="card blue"><strong><span class="num">37</span>[J2-3] SAM 3 — TUỲ CHỌN</strong><p>Chỉ sau L1; mask cần người kiểm sửa nếu dùng làm nhãn train.</p></div>
+<div class="card grey"><strong><span class="num">38</span>KIỂM TRA NHÃN / LƯU AUDIT</strong><p>Confirmed / uncertain / non-defect; box, instance, fragment, geometry và thao tác người tách biệt.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card teal"><strong><span class="num">39</span>TIẾP TỤC THU THẬP DEV LABELS + HUMAN EFFORT</strong><p>Chỉ nhãn đã L1 xác nhận mới đủ điều kiện đi vào pool train theo quy trình. Chưa đủ dữ liệu thì tiếp tục Stage 1, không ép Stage 2.</p></div>
+</section>
+
+<section>
+<div class="head"><div class="secno">E</div><div><h2>STAGE 2 — TRAIN DETECTOR, VALIDATION VÀ ĐÁNH GIÁ CUỐI</h2><p class="sub">Stage 2 là nhánh nghiên cứu / phát triển riêng, cần README và phê duyệt thực hiện riêng theo QĐ109.</p></div></div>
+<div class="gate"><span class="num">40</span>Đã đủ nhãn L1 đã xác nhận và có phê duyệt Stage 2 chưa?</div>
+<div class="branches">
+<div class="branch review"><h3>CHƯA</h3><p>Quay lại Stage 1 để tiếp tục thu thập nhãn và đo công.</p></div>
+<div class="branch ok"><h3>ĐỦ + ĐƯỢC DUYỆT</h3><p>Chỉ dùng dữ liệu đúng phạm vi README / quyết định.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="grid two">
+<div class="card grey"><strong><span class="num">41</span>CHIA TRAIN / VALIDATION THEO VIDEO</strong><p>Validation Stage 2 tách khỏi train theo video; không dùng Gold để chọn checkpoint / threshold.</p></div>
+<div class="card purple"><strong><span class="num">42</span>KIỂM NHÃN TRƯỚC TRAIN</strong><p>Feature chỉ gắn cờ nhãn cần người xem lại; không tự xoá nhãn. Loại nhãn chưa được xác nhận theo quy tắc đã duyệt.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="flow">
+<div class="card green"><strong><span class="num">43</span>[J2-6] TRAIN RF-DETR 1 LỚP</strong><p>ALN-322; cấu hình, seed, split, log.</p></div><div class="arr">→</div>
+<div class="card blue"><strong><span class="num">44</span>[J2-7] MODEL DRAFT</strong><p>Candidate proposals trên batch mới.</p></div><div class="arr">→</div>
+<div class="card yellow"><strong><span class="num">45</span>GPT VLM GATEWAY</strong><p>Conflict / uncertain / lớp mới khi có bằng chứng giá trị.</p></div><div class="arr">→</div>
+<div class="card orange"><strong><span class="num">46</span>[J2-8] HUMAN VERIFY</strong><p>Người xác nhận / sửa.</p></div>
+</div>
+<div class="down">↓</div>
+<div class="card grey"><strong><span class="num">47</span>[J2-9] CHỌN / SO SÁNH MODEL BẰNG VALIDATION STAGE 2</strong><p>So với baseline trên cùng split, cùng tiêu chí; theo dõi recall, precision, per-class và human effort. Retrain chỉ khi có bằng chứng và được duyệt.</p></div>
+<div class="down">↓</div>
+<div class="gate"><span class="num">48</span>Model candidate có thắng theo validation + guardrail công người không?</div>
+<div class="branches">
+<div class="branch fail"><h3>KHÔNG</h3><p>Không thay model production; phân tích lỗi hoặc quay lại thiết kế thí nghiệm.</p></div>
+<div class="branch ok"><h3>CÓ</h3><p><span class="num">49</span>Đóng băng model/config. Đánh giá cuối bằng holdout Gold độc lập chưa từng dùng để tuning / chọn model. Nếu Gold cũ đã được mở để gate hoặc chọn quyết định trước đó, phải có holdout mới cho đánh giá release cuối.</p></div>
+</div>
+<div class="warn redwarn"><b>Gold guardrail:</b> Gold không dùng lặp để chọn checkpoint, chỉnh threshold, prompt, profile hoặc quyết định retrain. Nếu một Gold đã ảnh hưởng quyết định phát triển, nó không còn là holdout cuối độc lập cho vòng quyết định đó. Không gọi Stage 2 PASS chỉ dựa trên Validation Stage 2.</div>
+</section>
+
+<section>
+<div class="head"><div class="secno">F</div><div><h2>QUY TẮC PHÂN VAI DỮ LIỆU — KHÔNG ÉP CHIA NHIỀU TẬP KHI DATA NHỎ</h2><p class="sub">Phân vai theo mục tiêu và lịch sử sử dụng, không chỉ theo tên folder.</p></div></div>
+<table>
+<thead><tr><th>Vai trò</th><th>Có cần ngay khi khách mới chỉ có vài chục ảnh?</th><th>Được dùng cho</th><th>Không được dùng cho</th></tr></thead>
+<tbody>
+<tr><td><b>DEV / PILOT</b></td><td><span class="pill greenpill">Có — bắt đầu ngay</span></td><td>GPT/RF/pixel draft; human review; phát triển class card, prompt, profile; nhãn L1 đã xác nhận cho nghiên cứu được duyệt.</td><td>Không gọi là Gold độc lập sau khi người đã xem proposal.</td></tr>
+<tr><td><b>PROFILE / CALIBRATION</b></td><td><span class="pill yellowpill">Khi cần</span></td><td>Đo nền cáp, đặc tính ảnh; calibrate trên tập phù hợp và tách khỏi đánh giá cuối.</td><td>Không chứng minh tự thân rằng ngưỡng defect chuyển domain.</td></tr>
+<tr><td><b>GOLD</b></td><td><span class="pill yellowpill">Không bắt buộc để khởi động</span></td><td>Đánh giá độc lập Good enough / release khi đủ video và mẫu; vẽ từ đầu theo V4.</td><td>Không train, prompt tuning, threshold selection, model selection lặp.</td></tr>
+<tr><td><b>HUMAN EFFORT</b></td><td><span class="pill yellowpill">Khi muốn chứng minh giảm công</span></td><td>Đo thời gian và thao tác bằng thiết kế kiểm soát phù hợp.</td><td>Không thay Gold chất lượng; không dùng kết quả trên batch đã tối ưu làm bằng chứng độc lập.</td></tr>
+<tr><td><b>STAGE 2 VALIDATION</b></td><td><span class="pill yellowpill">Chỉ khi Stage 2 được duyệt</span></td><td>Chọn model / checkpoint / cấu hình trong vòng phát triển.</td><td>Không gọi là Gold; không dùng thay holdout đánh giá cuối.</td></tr>
+</tbody></table>
+<div class="warn"><b>Trường hợp chỉ một video / vài video:</b> có thể tiếp tục PILOT có người giám sát, nhưng không được tuyên bố độc lập bằng cách tách frame ngẫu nhiên từ cùng video. Trạng thái đánh giá là NOT EVALUABLE hoặc INCONCLUSIVE cho tới khi có dữ liệu độc lập phù hợp.</div>
+</section>
+
+<section>
+<div class="head"><div class="secno">G</div><div><h2>CÁC THỬ NGHIỆM CẦN README + QUYẾT ĐỊNH RIÊNG (QĐ109)</h2><p class="sub">Sơ đồ này mô tả kiến trúc đề xuất, không phải lệnh cho phép chạy mọi nhánh.</p></div></div>
+<div class="grid four">
+<div class="card yellow"><strong>Discovery</strong><p>RF + pixel + GPT Discovery có tăng candidate recall / giảm số defect người phải vẽ thêm?</p></div>
+<div class="card yellow"><strong>VLM A/B</strong><p>Ảnh sạch A hay overlay + Feature Card B tốt hơn trên cùng candidate list?</p></div>
+<div class="card orange"><strong>Operational value</strong><p>Human seconds/image và thao tác có giảm mà không vi phạm quality guardrail?</p></div>
+<div class="card green"><strong>Stage 2 · ALN-322</strong><p>RF-DETR train trên nhãn L1 có thắng baseline trên Validation Stage 2 và holdout cuối?</p></div>
+</div>
+<div class="info"><b>Kết luận thiết kế:</b> Khách hàng mới có thể đi từ ô 00 đến ô 21 và vận hành Human-in-the-Loop mà không cần Gold. Muốn tuyên bố Good enough thì phải đi qua nhánh C với Gold độc lập và phép đo công phù hợp. Nếu data chưa đủ, tiếp tục PILOT; không hạ chuẩn Gold và không giả lập độc lập bằng cách chia frame.</div>
+</section>
+<footer>AutoLine · Lưu đồ kiến trúc mới · Bản vẽ lại theo cấu trúc đánh số của KIEN_TRUC_DICH_QD319 · Đề xuất kỹ thuật, không thay quyết định chính thức</footer>
+</main></body></html>

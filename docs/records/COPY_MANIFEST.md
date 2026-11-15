@@ -338,3 +338,10 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261113_andy_aln_qd294_c39_bent_deposit.md | chat phiên ALN 46 (2026-11-13) — QĐ 294 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261113_andy_aln_qd295_v19_inspection14_e3_so_sanh.md | chat phiên ALN 46 (2026-11-13) — QĐ 295 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261113_andy_aln_qd296_duyet_exp113.md | chat phiên ALN 46 (2026-11-13) — QĐ 296 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd320_luu_do_v11_ho_so_soi_gpt_dinov2.md | chat phiên ALN 49 (2026-11-15) — QĐ 320 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd321_doi_ten_5_lop_k1_k5.md | chat phiên ALN 50 (2026-11-15) — QĐ 321 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md | chat phiên ALN 50 (2026-11-15) — QĐ 322 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd323_luu_do_v13_eda_tri_thuc_nen.md | chat phiên ALN 50 (2026-11-15) — QĐ 323 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md | chat phiên ALN 50 (2026-11-15) — QĐ 324 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd325_gold_tro_giup_ban_giao_o_rag.md | chat phiên ALN 50 (2026-11-15) — QĐ 325 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd326_task_v02_la_ke_hoach_duy_nhat.md | chat phiên ALN 50 (2026-11-15) — QĐ 326 (viết tại dự án, không chép) | — | — |

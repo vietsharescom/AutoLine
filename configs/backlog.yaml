@@ -2256,6 +2256,24 @@ items:
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
   xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-329
+  loai: Task
+  cha: ALN-053
+  ten: 'T44 · V3.1 (TASK v0.2 §6c — GPT rà chéo CONS-074): kiểm máy M01–M10 (manifest / frame / trùng / cùng đoạn cáp vật lý / lineage ảnh dẫn xuất / lịch sử dùng / hồ sơ cáp _09 _14 / khoá + mọi đường vào train-tune-prompt-RAG) + GOLD_PREPARATION_GATE + physical_segment_group'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy rà chéo V3 phiên 51 (Tin #1706) → quyết vai trò _14 / _09 / E3 / CALIBRATION → Claude chạy (0 USD)'
+  dod: 'V3.1 manifest + bảng cặp video MATCHED / POSSIBLE / UNKNOWN + lineage + gold_lock; cổng GOLD_PREPARATION_GATE đạt trước khi vẽ Gold cuối'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-074/gpt_20261115.md'
+- key: ALN-328
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-123 RAG ví dụ đã xác nhận cho vết nhỏ / dài mảnh LineVue (Andy Tin #1690 / #1692 + Copilot RAG-ELONGATED): Qwen local card vs card + RAG K = 3 / 1, kho L / L+Hydro, so cổng logistic DINOv2 (0,68); GPT chỉ sau khi Andy duyệt USD'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt README v0.1 DRAFT (QĐ 109) → Claude chạy Bước 0 + 1 (0 USD)'
+  dod: 'ket_qua.json + hình + §5 / §6 README + sổ cái; kết luận ĐẠT / MỘT PHẦN / KHÔNG ĐẠT theo §4; quyết vẽ ô 15a RAG'
+  tai_lieu: 'experiments/ALN-EXP-123_20261115_RAG_VET_DAI_MANH/README.md'
 - key: ALN-327
   loai: Task
   cha: ALN-053
@@ -2279,16 +2297,17 @@ items:
   cha: ALN-053
   ten: 'QĐ 318 — cổng VLM chung (thay được model) + EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: Waiting Andy
   nguoi: 'Andy duyệt FID-026 v0.2 (phiên 50, Tin #1667 mai duyệt từng fid) → Claude code vlm_gateway + test 0 USD · FID-026 v0.1 DRAFT (cổng VLM + phối hợp gọi tên, Tin #1662) → Andy duyệt · rồi README EXP Discovery (D0 / D1 / D2) + A/B (QĐ 109) + duyệt chi phí GPT'
   dod: 'FID-026 APPROVED + code cổng VLM có test; README duyệt → chạy → báo cáo R tìm + đúng lớp theo lớp + USD; cổng VLM có test, Qwen thay vào chạy được cùng thước'
   tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md'
 - key: ALN-324
   loai: Task
   cha: ALN-053
-  ten: 'Andy duyệt kế hoạch chi tiết theo task ALN-RPT-046 (KE_HOACH_CHI_TIET_TASK_v0.1: 27 task T01–T27, FID-022…027, EXP-123…131) + quyết vai trò GPT (gọi lớp cùng Qwen / không) + có thêm task đo RF Hydro zero-shot trên cáp mới'
+  ten: 'Andy duyệt kế hoạch chi tiết theo task ALN-RPT-046 — **v0.2 (15/11): KE_HOACH_CHI_TIET_TASK_v0.2, 43 task T01–T43, FID-000 v1.0 · 002 v0.7 · 022…029, EXP-110…113 · 121…134 (EXP-123 = RAG; đối chứng T34 = EXP-124)** + KE_HOACH_CHUAN v1.6 §0 (QĐ 318–325) · bản cũ v0.1: 27 task T01–T27, FID-022…027, EXP-123…131 + quyết vai trò GPT (gọi lớp cùng Qwen / không) + có thêm task đo RF Hydro zero-shot trên cáp mới'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  xac_nhan: 'KE_HOACH_CHI_TIET_TASK_v0.2 + KE_HOACH_CHUAN v1.6 APPROVED QĐ 326 (Andy Tin #1705, 15/11)'
   nguoi: 'Phiên 49: bản v0.1 CŨ (trước QĐ 318–320: Qwen, FID-026 cũ) → Claude làm v0.2 rồi Andy duyệt từng FID (Tin #1667)'
   dod: 'Andy duyệt / sửa kế hoạch task → backlog từng task T01–T27 + làm ngay T01 / T03 / T06 / T07'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.1.md'

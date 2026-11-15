@@ -1,5 +1,12 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.3 APPROVED
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6 APPROVED (kiến trúc theo QĐ 319–325)
 # Version History:
+# v1.6  2026-11-15  QĐ 325 (Andy Tin #1693): lưu đồ v1.5 — ô 28a G1–G3 (Gold có trợ giúp không rò) · ô 15a RAG ví dụ chưa bật (chờ EXP-123) · ô 54 Bàn giao khách.
+# v1.5  2026-11-15  QĐ 323 / 324 (Andy Tin #1682 / #1687 "sửa hết lại cho phù hợp"): chuẩn = cây lớp AutoLine + đặc tả đo (không Hydro) · nguyên lý QĐ 313 + 3 lớp tài liệu · K0 tri thức nền · 02a / 02b · "hiện hành vận hành ≠ đích" (nháp B) · bộ gọi lớp DINOv2 = logistic trên DINOv2 đóng băng · FID-022…025 ghi "chưa viết" · luật 1 theo cơ chế thật `leak_guard` · luật 6 theo QĐ 324 · luật 10 QĐ 316 · §4 bỏ "ngoài CVAT" (RPT-047 §2 S-a…S-c).
+# v1.4a 2026-11-15  QĐ 322 (Andy Tin #1679): lưu đồ v1.2 — Gold là cổng chấm, không là điều kiện bắt đầu; giữ chỗ video Gold ô 03; ô 35a NOT EVALUABLE (§1 hàng "Tiếp nhận" + "Good enough").
+# v1.4  2026-11-15  QĐ 318–320 (Andy Tin #1667 duyệt lưu đồ v1.1; Tin #1670–#1671 "chưa change kiến trúc các tài liệu"): viết lại §1 / §2 / §5 theo kiến trúc đích —
+#                   chia tập theo video ngay đầu (DEV · CALIB · GOLD · tập đo công) · mọi nguồn candidate cùng chạy → Candidate Store (thay "không union ở cold start" A6)
+#                   · hồ sơ sợi → GPT từ đầu · cổng VLM (GPT nay, đổi model được) · Decision Policy · mức tự động L1 / L2 / L3 theo lớp · DINOv2 gọi lớp Stage 1
+#                   · good enough = 2 cổng (Gold + công người) · Stage 2 duyệt riêng. Luật 6 theo cây lớp v1.1 (QĐ 278 / 280 / 289). Bản §1–§2 cũ: lịch sử git `b15a19d`.
 # v1.3a 2026-11-13  QĐ 268 (CONS-040 v1.5): nháp Stage 1 lô 2+ = Hạng 1 (B3 chỉ RF, lọc trùng IoU) — dòng nguồn nháp §2.
 # v1.3  2026-11-02  QĐ 93 (ALN-CONS-040 v1.0): model nền = ứng viên chuyển miền (A3 / A4); nguồn nháp cold start = GPT, không union ở cold start (A6); kiến trúc model 4 tầng định hướng (X10); checkpoint A khoá (QĐ 92).
 # v1.2  2026-10-31  QĐ 55 (Andy "ok hết", ALN-118 phần kiến trúc): T1 theo QĐ 25 — bỏ holdout Hydro (thay QĐ 15).
@@ -20,53 +27,85 @@
 # ============================================================================
 
 ## 1. TỔNG QUAN
-Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp mỗi dự án → **Stage 1** (nháp, người sửa CVAT) → **Stage 2** (model pre-label nháp, retrain khi đủ nhãn mới, giữ khi tốt hơn trên gold). Một **dự án** = một `project_id` (đầu tiên: `autoline` — dữ liệu LineVue, chuẩn lớp Hydro). Bản Phase 1 = một người dùng, một lệnh (SRS-P1-001).
-**Pipeline "C có điều kiện" (QĐ 5)** — **2 mức model** (thiết kế mới theo SRS-DATA-013 / S1-003; **cần FID riêng trước khi code**, trước A6):
-| Mức | Train trên | Thuộc về | Dùng làm | Giữ khi |
-|---|---|---|---|---|
-| **(a) Model nền** | kho gộp có phiên bản (SRS-DATA-011) — chỉ nguồn có `usage` chứa `train_candidate` và không chứa `gold` | không thuộc riêng khách nào; có phiên bản + sổ nguồn dữ liệu + licence | **[QĐ 93] ứng viên chuyển miền** — chỉ chạy kỹ thuật có phạm vi duyệt, không vào workflow trước cổng vận hành (SRS-S1-003, CONS-040 A3 / A4); không phải nguồn nháp chính mặc định; khởi điểm cho model dự án | tốt hơn phiên bản trước trên gold các dự án đã có |
-| **(b) Model dự án** | nhãn đã kiểm của `project_id` (+ khởi từ model nền) | một `project_id` | Stage 2 của dự án (SL2) | tốt hơn trên **gold của dự án đó** (ACC-01) |
-Nguồn nháp theo thứ tự **[QĐ 93]**: cold start = **GPT zero-shot** (Qwen không tìm vết — chỉ dải cáp, F06) · **không union / cascade ở cold start** (CONS-040 A6) · model nền Hydro = ứng viên (A3 / A4) · Stage 2 = detector học nhãn khách đã duyệt, chuyển giao qua benchmark mỗi ảnh một nguồn (A6) · nhánh dự phòng = **người tự gán**. Checkpoint A (RF-DETR train trên nhãn LineVue v1.5): **KHOÁ QĐ 92 — cấm dùng**. Định hướng model 4 tầng: định vị (không lớp) · phân loại theo hồ sơ · hình học · kiểm soát; model gặp lớp không hỗ trợ → `model_unsupported_class` (X10). Đổi nguồn nháp mặc định chỉ sau thí nghiệm phân xử vẽ tay / A / C (SRS-S1-004). **[QĐ 268, 2026-11-13] Stage 1 từ lô 2: nháp = Hạng 1 (B3 chỉ RF)** — RF-DETR p23 + lọc trùng IoU ≥ 0,5 (NMS + U2), GPT tắt (`configs/stage1_nhap.yaml` `hang1_b3_qd268`, `scripts/stage1_lo.py` `lay_nhap_iou` / `gop_u2_iou`, test `tests/test_stage1_hang1.py`); cold start lô 1 giữ GPT zero-shot. Căn cứ ALN-RPT-039; hướng tiếp CONS-065 §0A.3.
+Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp mỗi dự án → **Stage 1** (máy nháp, người xác nhận) → **Stage 2** (model học nhãn đã xác nhận, retrain khi đủ, giữ khi tốt hơn). Mục tiêu (QĐ 107 / 119): **tự động gán nhãn cao nhất** — máy điền sẵn box + lớp (+ mask), người chỉ xác nhận / sửa / kiểm mẫu; thước đo = chất lượng trên Gold **và** công người / ảnh. Một **dự án** = một `project_id` (đầu tiên: `autoline` — LineVue). **Chuẩn = cây lớp AutoLine + bảng đặc tả có đo (REF-018 V3), chung cho máy và người; Hydro không phải chuẩn** (QĐ 324, thay QĐ 279 phần "chuẩn = Hydro").
 
-**[QĐ 319, 2026-11-14] KIẾN TRÚC ĐÍCH HIỆN HÀNH** — [lưu đồ v1.0](../records/Andy_Note/KIEN_TRUC_DICH_QD319.png) · [RPT-046 §4a](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md) (thay câu "không union ở cold start" ở trên — nay mọi nguồn candidate cùng chạy, ghi lineage):
-| Khối | Làm gì | Thiết kế |
+**Nguyên lý (QĐ 313):** *tiêu chuẩn kỹ thuật là thông số dẫn đường và thước đo, không phải giới hạn học của model.* Kiến trúc **đi từ pixel, chưa cần biết lớp**: tìm chỗ (1 lớp) → đo đặc tính → gọi tên theo cây lớp → người xác nhận → model học thêm, vượt luật cố định nhưng **không tự định nghĩa lại lỗi** → Gold độc lập kiểm tiến bộ. Bộ lớp hiện 8 + OTHER, **tăng / giảm theo khách** sau khảo sát (QĐ 285).
+
+**Ba lớp tài liệu** (để kiến trúc không đổi theo từng EXP): **Architecture** = tệp này (thành phần · vai trò · luồng · luật bảo vệ dữ liệu, không ngưỡng / số) · **Specification** = cây lớp (`configs/taxonomy/`) · REF-018 V3 (Phần A định nghĩa · B Annotation Spec V4 · C máy đo · D quyết định) · hồ sơ cáp · **Implementation** = FID · README EXP · code · YAML · test. Phase 1 = một người dùng, một lệnh (SRS-P1-001).
+
+**Kiến trúc đích hiện hành = lưu đồ v1.5, 54 ô + 02a / 02b / 15a / 28a / 35a / K0 (QĐ 319 · 320 · 322 · 323 · 324 · 325)** — nguồn: [KIEN_TRUC_DICH_QD319.mmd](../records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd) · giải thích: [RPT-046 §4a / §4a.1](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md).
+
+![Kiến trúc đích AutoLine v1.1 (QĐ 319 / 320)](../records/Andy_Note/KIEN_TRUC_DICH_QD319.png)
+
+| Khối (ô lưu đồ) | Làm gì | Thiết kế / căn cứ |
 |---|---|---|
-| Chia data | DEV · CALIB · GOLD v1 · tập đo công, theo video, trước khi xem nháp | QĐ 319 |
-| Tìm chỗ | RF-DETR 1 lớp (lưới vét) + pixel + GPT Discovery (cold start luôn · Stage 1 OOD / audit) → Candidate Store (đánh số · nguồn · gộp trùng · không xoá) | FID-023 (lineage) |
-| Đo | hồ sơ cáp / miền = **nền** (thước) · đặc tính candidate = **trong box**, chuẩn hoá theo nền | FID-024 / FID-025 |
-| Gọi tên | **cổng VLM** (GPT nay, Qwen sau): tên khoá enum cây lớp v1.1 · Decision Policy phối hợp GPT ↔ đặc tính VALIDATED · PREFILL theo lớp | **[FID-026](../features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md) v0.1 DRAFT** |
-| Người | L1 xác nhận / sửa / vẽ thêm, log giây · SAM 3 sau L1 | FID-022 |
-| Cổng | good enough = chất lượng Gold + công người tập đo công · Stage 2 duyệt riêng | QĐ 319 |
+| **K0 · Tri thức nền** | kho có phiên bản: chuẩn (cây lớp + REF-018 V3) · Hydro GT (tìm chỗ không lớp · mẫu đo · định nghĩa tham chiếu — **không** chuẩn lớp / Gold / cỡ box) · nhãn LineVue đã xác nhận · thư viện hồ sơ cáp · checkpoint RF · bộ gọi lớp. Nối → 08 / 09 / 10 / 17, ⇢ 47 (gộp Hydro = nhánh thử) | QĐ 323 / 324 · `configs/data_sources.yaml` |
+| **0 · Tiếp nhận + vai trò data** (01–07) | ảnh khách / loại cáp **mới** (lô Stage 1 vào ô 39) → hash · manifest · video ID → **02a EDA lọc trùng khung** (QĐ 227) → **02b chuẩn hoá ảnh** (cắt dải cáp, che thước, tô nền — FID-003) → **nhóm theo video, gán vai trò**: DEV (**bắt đầu vận hành ngay, không cần Gold**) · CALIBRATION · **tập đo công** (Kinectrics) · **giữ chỗ video Gold trước khi ai xem nháp** (không đủ video độc lập → "Gold: chưa có", không ép đủ 4 tập). **GOLD v1 vẽ khi cần chấm cổng**, độc lập theo V4, không train. Nhãn người sửa từ nháp = dữ liệu phát triển, không phải Gold | QĐ 319 · **QĐ 322** (thay QĐ 57 mục 1–2) · V3 kiểm kê (QĐ 293–295) |
+| **Khai lớp** (08) [J1-1] | Class Card + prompt có phiên bản; tên lớp = cây lớp AutoLine; khách / miền mới khởi động từ định nghĩa sơ bộ + so hồ sơ (QĐ 314 / 315) | FID-014 · `configs/taxonomy/canonical_classes_v0.1.yaml` (taxonomy 1.1.0) |
+| **Hồ sơ cáp / miền** (09) | đo **nền** 1 lần / ảnh: bề rộng sợi, hướng sợi, màu, nhám → so thư viện K0 → MATCH / NEAR / OOD / COLD_START; CALIBRATION (05) hiệu chỉnh ngưỡng / profile. Chỉ chỉnh mức tin / ngưỡng / cờ — **không tắt nguồn candidate**. **Hồ sơ sợi đưa vào GPT từ đầu** (Discovery + prompt gọi tên) | FID-024 / 025 **(chưa viết)** · QĐ 320 / 323 |
+| **Tìm chỗ** (10–13) [J1-3] | **mọi nguồn cùng chạy**: RF-DETR 1 lớp (checkpoint từ K0, giữ toàn bộ box) + pixel lệch nền + **GPT Discovery** (cold start luôn · Stage 1 chỉ OOD / audit) → **Candidate Store**: `candidate_id` · box · nguồn · lineage · gộp trùng · không xoá vì điểm thấp · 5 loại box tách tên `rf_proposal_box` / `pixel_candidate_region` / `tight_box` / `review_roi` / `training_box` | FID-023 **(chưa viết)** · QĐ 313 / 319 (thay "không union ở cold start" CONS-040 A6) |
+| **Đo đặc tính** (14–15) | trong từng box, chuẩn hoá theo nền (đơn vị sợi) → Feature Card; `validity_status` theo lớp × miền × cáp, mặc định `DESCRIPTIVE_ONLY`; quyền dùng từng đặc tính theo REF-018 V3 Phần D (loại box chỉ khi OPERATIONAL_VALIDATED) | FID-024 / 025 **(chưa viết)** · REF-018 V3 · QĐ 297 |
+| **RAG ví dụ** (15a) — **chưa bật** | 3 ví dụ đã người xác nhận giống nhất (video khác) + dòng đặc tả lớp ứng viên → prompt gọi tên; bật chỉ khi EXP-123 ĐẠT; cùng kho K0 với bộ gọi lớp → 1 phiếu | QĐ 325 · SRS-KT-014 · EXP-123 (DRAFT) |
+| **Gọi tên** (16) [J1-3] | **cổng VLM** (GPT nay, Qwen / model khác sau — đổi adapter, không đổi pipeline): tên khoá enum cây lớp v1.1; 1 request / ảnh; log + ngân sách USD; mặc định cấu hình A (ảnh sạch), B chỉ thay khi A/B chứng minh | **[FID-026](../features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md)** · QĐ 318 |
+| **Decision Policy** (17) | bảng luật gộp GPT · **bộ gọi lớp DINOv2** (logistic trên DINOv2 đóng băng + đặc tính; chỉ khi K0 có bộ đã train cùng miền) · đặc tính VALIDATED → 1 trạng thái / box; không bỏ phiếu ngầm; nguồn không độc lập = 1 phiếu | FID-026 §3.4 / §3.5b |
+| **Mức tự động theo lớp** (18–24) | **L1** REVIEW (tên máy chỉ gợi ý, người chọn lớp) · **L2** PREFILL (máy điền sẵn, người bấm xác nhận / sửa) · **L3** tự chấp nhận, người kiểm mẫu ngẫu nhiên + gold cài ẩn · CONFLICT / UNCERTAIN / NO_OPINION → người. Hiện trạng 15/11: **mọi lớp L1** | QĐ 119 · QĐ 320 mục 3 · `cong_lop.yaml` (FID-026 §3.5) |
+| **Người xác nhận** (25–27) [J1-4] | xác nhận / sửa lớp / sửa box / vẽ thêm, log thao tác + giây · nhãn ra = dữ liệu phát triển, **không phải Gold** · SAM 3 tuỳ chọn, **sau** người xác nhận (box đã duyệt → mask) | FID-022 **(chưa viết)** |
+| **Good enough** (28–38) [J1-5] | đóng băng cấu hình có phiên bản → **vẽ Gold (28a) trên video giữ chỗ theo V4 với G1 thước đo · G2 hai lượt · G3 nguồn gợi ý ngoài hệ đang chấm** (QĐ 325) → chạy trên **Gold** (cổng 1 chất lượng: recall candidate · box · lớp theo từng lớp · n · CI; lớp hiếm thiếu mẫu = INCONCLUSIVE) **và** trên **tập đo công** (cổng 2: giây / ảnh + thao tác) → đạt **cả 2** = PASS · FAIL → sửa trên DEV, không sửa Gold v1 · INCONCLUSIVE → video mới → GOLD v2 · **NOT EVALUABLE** (ô 35a, chưa có Gold hợp lệ) → không tự PASS, tiếp tục vận hành có người xác nhận, không lên Stage 1 | QĐ 319 · QĐ 322 · QĐ 316 |
+| **Stage 1** (39–44) [J2-1…5] | lô mới → RF + pixel candidate · GPT gọi tên (Discovery chỉ OOD / audit) → đặc tính + **bộ gọi lớp DINOv2** (dùng bộ đã train — EXP-118, cổng 2 bước QĐ 304 / 306) → Decision Policy → người xác nhận; chỉ lớp đã lên L2 mới điền sẵn | QĐ 304 / 306 / 320 |
+| **Bàn giao** (54) | chỉ khi ô 53 đạt: cấu hình đóng băng + kết quả Gold một lần + mức tự động từng lớp + công người + hướng dẫn (tiếng Anh) | QĐ 325 · SRS-KT-013 |
+| **Stage 2** (45–53) [J2-6…10] — **duyệt riêng** | **vòng học có đặc tả (QĐ 313):** tách Validation Stage 2 theo video (không phải Gold) → **kiểm nhãn trước train bằng đặc tả** (gắn cờ, không tự xoá; OTHER = vùng âm QĐ 286) → train RF-DETR 1 lớp + **train lại bộ gọi lớp** (logistic; DINOv2 giữ đóng băng) chỉ trên nhãn đã người xác nhận → draft → cổng VLM xử lý conflict / uncertain / lớp mới → người → retrain có kiểm soát, chọn model chỉ trên Validation · Gold chỉ đánh giá cuối khi đã đóng băng | QĐ 313 / 319 · ALN-322 (cần README + QĐ) |
+
+**Hiện hành vận hành ≠ kiến trúc đích (Copilot điểm 2).** Code đang chạy thật = **nháp B** (`configs/stage1_nhap.yaml` `loai: hang1_b_qd311`, `scripts/stage1_lo.py`): RF-DETR 1 lớp `p23_hydro1_s0` + NMS IoU 0,5 + top-7 hiện trước, box còn lại lưu `box_diem_thap` (không xoá), **GPT tắt, không gọi lớp, chưa có pixel candidate / Candidate Store / cổng VLM / Decision Policy** (QĐ 268 / 311). Các khối đích bật **dần**, mỗi khối khi FID của nó APPROVED + EXP đo đạt (QĐ 109) — không coi lưu đồ là đã triển khai.
+
+**Model (cập nhật từ "2 mức" QĐ 5 / QĐ 93):**
+| Model | Vai | Ghi chú |
+|---|---|---|
+| RF-DETR 1 lớp (`p23_hydro1`) | lưới vét candidate (không gọi lớp) | train local RTX 2060 (QĐ 201); giữ khi tốt hơn trên Gold dự án (ACC-01) |
+| GPT (qua cổng VLM) | Discovery + gọi tên | QĐ 318: trước mắt GPT; mọi lượt chạy có README + ước USD, hỏi Andy trước khi tiêu tiền |
+| Qwen / model miễn phí | adapter cổng VLM, sau | cùng schema, chấm cùng thước (FID-026 §3.6) |
+| Bộ gọi lớp: logistic trên DINOv2-small **đóng băng** + đặc tính | phiếu gọi lớp Stage 1; Stage 2 **train lại phần logistic** (DINOv2 không train) | chỉ khi có nhãn cùng miền (K0); cáp mới hoàn toàn: không có ở cold start (QĐ 317 / 320) |
+| SAM 3 | mask từ box đã duyệt | tuỳ chọn, sau người xác nhận |
+
+Checkpoint A (RF-DETR trên nhãn LineVue v1.5): **khoá QĐ 92**. Nhánh dự phòng = người tự gán.
+
+*Đã thay (giữ để truy vết):* "cold start = GPT zero-shot, không union / cascade" (QĐ 93, CONS-040 A6) → nay mọi nguồn cùng chạy + lineage (QĐ 319) · "GPT không làm nguồn nháp chính, trần ~2 box / ảnh" (§5 cũ) → GPT Discovery là một nguồn candidate có ngân sách · "model nền = ứng viên chuyển miền" (QĐ 93 A3 / A4) → RF-DETR 1 lớp là lưới vét · "2 mức model nền / dự án" (QĐ 5) → bảng model trên. Bản đầy đủ cũ: git `b15a19d`.
 
 ## 2. CÁC TẦNG
-| Tầng | Làm gì | SRS | Module (chép LVL ở A3 → đổi tên `autoline`; V0 docstring LVL) |
-|---|---|---|---|
-| T0 Dữ liệu + cấu hình | kho `data/raw/<nguồn>/` + manifest sha256 có `usage`; kho gộp có phiên bản; cấu hình dự án; chuẩn hoá S1–S5 + thu gọn khung video (qua EXP) | SRS-DATA-005…013, SRS-P1-003, SRS-CS-001 | `manifest` `data` `provenance` `project` `store` (3a / 3b) · chuẩn hoá / thu gọn khung: viết theo EXP N1 |
-| T1 Gold + chia | **QĐ 25: Hydro không holdout — toàn bộ chia k-fold theo cụm, nhóm vết nguyên khối** (SRS-CS-002 v3.2; thay QĐ 15) · gold riêng dự án — **gold chính Hydro chia lại + bộ kiểm LineVue vẽ mới theo Hydro (QĐ 10)**, khoá sha256; split theo vết; chặn gold khỏi train; **holdout chạy một lần** — sổ lượt đọc, lệnh chấm lần hai bị từ chối | SRS-CS-002, SRS-CS-003, SRS-CS-009, SRS-DATA-012, SRS-NFR-006 | `gold` `split` `split_audit` (3b) |
-| T2 Cold start / Stage 1 | khai lớp (anchors, class card) → nguồn nháp (zero-shot / model nền / dự phòng) → chuẩn bị ảnh cho nguồn nháp (`prep`: cắt dải cáp, ô, zoom) → SAM 3 mask → OBB → gộp nguồn nháp cho CVAT (`fuse`) → chấm trên gold → quyết định → người sửa CVAT | SRS-CS-001…007, SRS-S1-001…004, SRS-P1-006 | `anchors` `class_card` `prep` `fuse` `geometry` `masks` `score` `score_mask` `decide` `cvat_client` (3a / 3b) — VLM / SAM 3 ở A5 |
-| T3 Stage 2 | chọn lô · vai trò dữ liệu · train model dự án (và model nền — FID riêng) → nháp → retrain due → giữ / bỏ (promotion) | SRS-S2-001…004, SRS-DATA-013 | `batch_select` `data_roles` `promotion` `stage2*` `rfdetr_tiles` (A6) |
-| T4 Pipeline | một lệnh nối T0–T3, ghi lượt chạy | SRS-P1-001…003 | `monitor` (3a) + A6 |
-Danh sách module = **dự kiến** theo tên ở LVL (`D:\LineVue_Label\src\lvl\`); chép đợt nào, sửa gì → [SO_KE_THUA.md](../records/SO_KE_THUA.md).
+| Tầng | Ô lưu đồ | Làm gì | SRS | Module (`src/autoline/` hiện có · *dự kiến*) |
+|---|---|---|---|---|
+| T0 Dữ liệu + cấu hình | 01–03 · K0 | kho `data/raw/<nguồn>/` + manifest sha256 có `usage`; cấu hình dự án; EDA lọc trùng (02a); chuẩn hoá ảnh / dải cáp (02b); kho tri thức nền K0 | SRS-DATA-005…013, SRS-P1-003, SRS-CS-001 | `manifest` `data` `provenance` `normalize` `dai_cap` `prep` |
+| T1 Chia + Gold | 03–07 · 38 · 53 | **chia theo video ngay đầu** (DEV · CALIB · GOLD v1 · tập đo công); gold khoá sha256, chặn khỏi train; gold v2 khi INCONCLUSIVE | SRS-CS-002, CS-003, CS-009, DATA-012, NFR-006 | `leak_guard` · *`split` `split_audit` `gold`* |
+| T2a Khai lớp + hồ sơ | 08–09 | cây lớp v1.1 + class card + prompt có phiên bản · hồ sơ cáp / miền (bề rộng / hướng sợi) | SRS-CS-001…004 | `canonical_taxonomy` `taxonomy` `classes` `declare` `be_rong_soi` |
+| T2b Candidate | 10–13 · 40 | RF + pixel + GPT Discovery → Candidate Store (lineage, gộp trùng, không xoá) | SRS-S1-001…004 | `geometry` · *`candidate_store` (FID-023)* |
+| T2c Đặc tính | 14–15 · 41 | đặc tính trong box chuẩn hoá theo nền + `validity_status` | SRS-S1-005 | `ref018_v3` `tieu_chuan` · *FID-024 / 025* |
+| T2d Gọi tên + Decision Policy | 16–24 · 41 | cổng VLM · Decision Policy · DINOv2 (Stage 1) · mức tự động theo lớp | SRS-CS-001, SRS-S1-005 | `g5` (gọi tên theo thuộc tính, FID-014) · *`vlm_gateway` (FID-026)* |
+| T2e Người xác nhận | 25–27 · 42–43 | màn xác nhận / sửa, log giây · SAM 3 sau người | SRS-P1-006 | `stage1` (đếm thao tác / giây, FID-009) `masks` `mask_obb` · *FID-022* |
+| T3 Good enough | 28–37 | đóng băng · chấm Gold · đo công trên tập đo công · 2 cổng | SRS-CS-005…007 | `score` `tim_vung` (chấm tìm vùng) `stats` (KTC bootstrap) · *đo công (FID-022)* |
+| T4 Stage 2 | 45–53 | validation Stage 2 · kiểm nhãn trước train · train / retrain có kiểm soát (duyệt riêng) | SRS-S2-001…004, SRS-DATA-013 | *`batch_select` `data_roles` `promotion` `stage2*`* |
+| T5 Pipeline | toàn bộ | một lệnh nối T0–T4, ghi lượt chạy | SRS-P1-001…003 | *`monitor`* |
+
+Chép từ LVL: [SO_KE_THUA.md](../records/SO_KE_THUA.md). Module in nghiêng = chưa có tệp.
 
 ## 3. LUẬT TUYỆT ĐỐI (ABSOLUTE RULES)
 **QĐ 275 (Andy Tin #1362, 2026-11-13) — chỉ luật 1 (gold không train) là chặn thật; luật 2 phần "nhãn LineVue v1.5" theo QĐ 92 giữ.** Luật 3–9 là **cách làm nên theo** — lệch thì cảnh báo + ghi lại, không dừng việc; licence ở luật 5 **không cần rà** (ghi nguồn khi biết). `leak_guard.preflight`: mã R20 / R23 / R25 / R29 / R31 + mọi lỗi nhắc gold + thiếu bằng chứng khi train → dừng; mã khác → `WARN`, làm tiếp.
-1. **Gold không bao giờ vào train — hai lớp:** (a) `store` **khoá thư mục gold**: chỉ mở qua `gold.read_for_scoring` với `GOLD_KEY`, `store.path("gold")` không khoá → `IsolationError` (giữ cơ chế LVL — V0 `src/lvl/store.py`, `gold.py:12, 221, 284–288`) · (b) mọi lệnh train gọi `split_audit` kiểm giao nhau train / gold trước, đỏ thì dừng (SRS-CS-003). Cả hai có test.
+1. **Gold không bao giờ vào train.** **Cơ chế đang có (15/11):** `src/autoline/leak_guard.py` — `gold_lock` (khoá danh sách ảnh / video gold theo sha256) + `gold_hit` (mã **R20**: ảnh / crop / video trùng gold → dừng) + `preflight` trước lệnh train / chấm; test `tests/test_leak_guard.py` · `tests/test_leak_guard_e3.py` (FID-013, SRS-CS-011). Video **giữ chỗ cho Gold** (ô 07) phải vào `gold_lock` ngay lúc giữ chỗ (QĐ 322). *Cơ chế LVL dự kiến chép (`store` / `gold.read_for_scoring` / `GOLD_KEY` / `IsolationError` / `split_audit`) **chưa có trong `src/`** — bản trước của luật này ghi nhầm là đã có test.*
 2. **Lệnh train chỉ nhận nguồn có `usage` chứa `train_candidate` và không chứa `gold`** (giá trị theo AIMS §13.2 D2) trong manifest; thiếu / sai → lỗi, không cảnh báo — đây là cổng thay cho "cấm gộp" (SRS-DATA-013 điều kiện (a)–(f); nhãn LineVue chưa chấm lại theo Hydro **không** được gán `train_candidate`; DS-007 quyền đã duyệt — QĐ 8 — gán khi có dữ liệu + quy đổi).
 3. **Nhãn Hydro chỉ đọc** — không ghi đè; khác ý → sổ bất đồng (SRS-DATA-002).
 4. **Không đường dẫn cứng** tới dự án khác (`D:\LineVue_Label`, `D:\Auto_Label`, `projects/linevue`) trong code — đường dẫn vào qua cấu hình / manifest (SRS-NFR-003, SRS-NFR-004). **Kiểm bằng test:** grep `LineVue_Label` / `Auto_Label` / `projects/linevue` / `lvl` trong `src/` + `configs/` = 0 (danh sách kiểm 5 mục, AIMS §13.4) — viết test khi chép đợt 3a.
 5. Mỗi model ghi **sổ nguồn dữ liệu + licence + phiên bản kho**; model có dữ liệu Hydro ghi attribution Hydro-Québec (SRS-NFR-001) và **được giao Kinectrics và khách khác** (QĐ 161, QĐ 3, QĐ 8); sổ licence ghi đủ nghĩa vụ (ghi nguồn, SAM License).
-6. **Chỉ số chính = 7 lớp chuyên gia Hydro** (`class_id` = nhãn gốc `cable_*.json`); **không có `other`** — vết ngoài 7 lớp không vẽ / không tính (QĐ 18, SRS-DATA-001).
+6. **Chuẩn lớp = cây lớp AutoLine + bảng đặc tả có đo** (QĐ 324; `configs/taxonomy/canonical_classes_v0.1.yaml` taxonomy 1.1.0 · REF-018 V3): 8 lớp lỗi (LONG_SCRATCH · ABRASION · CRUSHED · BENT · SPACED · BROKEN · WELDED · DEPOSIT) + **OTHER** (gom ngoài-lỗi, QĐ 280; **train = vùng âm** QĐ 286) + NON_DEFECT; **UNCERTAIN là trạng thái**. Bộ lớp **tăng / giảm theo khách** sau khảo sát (QĐ 285). 7 lớp Hydro chỉ là **ánh xạ nguồn** (`source_class_mapping`); số chấm riêng trên Hydro (nếu cần) theo 7 nhãn gốc. *Thay QĐ 18 "không có other" và QĐ 279 phần "chuẩn = Hydro".* (SRS-DATA-001 / 002)
 7. Nhãn xuất mang `project_id` + ontology + nguồn + bảng quy đổi (tên nguồn → đích) (SRS-NFR-005, SRS-NFR-007).
 8. **Gỡ ràng buộc an toàn** (AIMS E12, ALN-REF-008 §11b(3)): đổi hành vi = **thêm tham số có mặc định giữ hành vi cũ** (vd IoU của `score` thành tham số, mặc định 0,5 theo E10); cấu hình mới = phiên bản mới + EXP mới; test cũ phải còn xanh.
 9. **Prompt gửi model khoá bằng test snapshot** (ALN-REF-008 BH-P5): chuỗi gửi đi đúng câu chữ đã duyệt (SRS-CS-004), không chứa ghi chú `#` của yaml.
+10. **Máy không tự** (QĐ 316, SRS-KT-010): chọn Qwen 2B / 4B · lên Stage 1 vì vài chục mẫu · lấy gold 20–30 ảnh làm nghiệm thu cuối · áp toàn bộ ngưỡng hồ sơ cũ cho data mới · tự khai lớp mới · tự loại box theo hồ sơ · train RF mới khi chưa có README duyệt. Nhãn máy chưa người xác nhận **không vào train** (QĐ 313).
 
 ## 4. NGOÀI PHẠM VI KIẾN TRÚC
-Deploy, nhiều người dùng, giao diện riêng ngoài CVAT.
+Deploy, nhiều người dùng. *(Bản trước còn "giao diện riêng ngoài CVAT" — bỏ: màn người xác nhận / vẽ Gold có thể là trang HTML riêng — FID-022, V4 Bước 0; QĐ 192 không bắt buộc CVAT.)*
 
 ## 4b. CODE Ở ĐÂU
 | Đường dẫn | Nội dung |
 |---|---|
-| `src/autoline/` | package Python (namespace `autoline`, khai trong `pyproject.toml`) — A1: chỉ `__init__.py`; module chép theo đợt A3, mỗi tệp một dòng [SO_KE_THUA.md](../records/SO_KE_THUA.md) |
+| `src/autoline/` | package Python (namespace `autoline`, khai trong `pyproject.toml`) — 22 module (15/11), xếp theo tầng ở §2; module chép từ LVL ghi ở [SO_KE_THUA.md](../records/SO_KE_THUA.md) |
 | `scripts/` | công cụ quy trình: `check_docs` · `hook_guard` · `session_digest` · `run_exp` · `progress` |
 | `configs/pipeline_map.yaml` | bản đồ tầng / bước + kế hoạch (nguồn cho `scripts/progress.py`) |
 | `configs/projects/<project_id>.project.yaml` | cấu hình dự án (lớp, prompt, ngưỡng) — **giữ quy ước LVL** (`pipeline.open_project` đọc đây — V0 `src/lvl/pipeline.py:987`) → ít sửa code; **K-2 chốt — QĐ 7** (tạo ở A4) |
@@ -79,9 +118,10 @@ Deploy, nhiều người dùng, giao diện riêng ngoài CVAT.
 ### Mặc định thiết kế đã biết trước FID (ALN-REF-008 §11b / §11c — bài học LVL; FID chi tiết hoá, không đổi lặng lẽ)
 | Tầng | Mặc định | Căn cứ |
 |---|---|---|
-| T2 | **Tìm vùng trước, gọi tên sau:** box chấm 1 lớp `defect`, tên từ danh sách cố định **7 lớp Hydro** (QĐ 18) | SRS-S1-005 · BH-L1 / L2 |
-| T2 | Prompt VLM trung tính + "Only consider the cable itself…"; không câu lọc ngầm | SRS-CS-004 · §11b |
-| T2 | SAM 3 nhận **box** làm prompt (không điểm) | SRS-CS-005 · BH-X2 |
-| T2 / T3 | Cách nhìn ảnh của detector (cả ảnh / ô dải cáp độ phân giải gốc) = **EXP, không mặc định** | SRS-S1-008 · BH-X1 |
-| T2 | GPT không làm nguồn nháp chính (trần mềm ~2 box / ảnh); Qwen cho cổng zero-shot + benchmark, nạp tuần tự / NF4 trên GPU 6 GB | SRS-P1-005 / 006 · BH-X4 / X5 |
-| T0 / T1 | Cắt dải cáp trước mọi nguồn nháp; chia + kiểm giao nhau theo **video + vết** | SRS-DATA-006 · CS-003 · BH-D1 / D3 / M9 |
+| T2b / T2d | **Tìm chỗ trước, gọi tên sau:** candidate 1 lớp `defect` từ mọi nguồn → cổng VLM gọi tên theo `candidate_id`, **không vẽ lại box**; tên khoá enum cây lớp v1.1 | SRS-S1-005 · BH-L1 / L2 · FID-026 §3.1–3.2 |
+| T2d | Prompt VLM trung tính + "Only consider the cable itself…"; không câu lọc ngầm; hồ sơ sợi (bề rộng / hướng) được đưa vào prompt (QĐ 320) | SRS-CS-004 · §11b |
+| T2b / T2e | Prompt cho SAM 3 / GPT Discovery bằng **box** (không điểm) | SRS-CS-005 · BH-X2 · FID-026 §3.1 |
+| T2b | Cách nhìn ảnh của detector (cả ảnh / ô dải cáp độ phân giải gốc) = **EXP, không mặc định** | SRS-S1-008 · BH-X1 |
+| T2b / T2d | **[QĐ 318 / 319] GPT = một nguồn candidate (Discovery, có ngân sách / ảnh) + người gọi tên qua cổng VLM**; Qwen / model miễn phí = adapter sau, nạp tuần tự / NF4 trên GPU 6 GB. *Thay "GPT không làm nguồn nháp chính, trần ~2 box / ảnh".* | QĐ 318 / 319 · SRS-P1-005 / 006 |
+| T2d | Không trạng thái nào tự thành nhãn khi lớp còn L1; PREFILL chỉ cho lớp đã qua cổng L2 | QĐ 119 · FID-026 §3.4–3.5 |
+| T0 / T1 | Cắt dải cáp trước mọi nguồn nháp; **chia theo video ngay đầu** (DEV · CALIB · GOLD · tập đo công) + kiểm giao nhau theo **video + vết** | SRS-DATA-006 · CS-003 · BH-D1 / D3 / M9 · QĐ 319 |

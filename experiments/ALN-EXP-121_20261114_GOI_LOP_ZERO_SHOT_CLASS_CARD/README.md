@@ -1,6 +1,6 @@
 # ALN-EXP-121 — Ô 1 "Define class" chạy thật: gọi lớp zero-shot / few-shot bằng class card + prompt (Qwen3-VL local) so với cổng DINOv2
-ID: ALN-EXP-121 | Version: v0.1 | Status: **DRAFT — chờ Andy duyệt (QĐ 109)** | Date: 2026-11-14
-Truy vết: slide 1 James bước 1 (J01 "Define class: type · anchors · prompts") · [ALN-REF-017 Class Card LineVue v0.2](../../docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md) (APPROVED QĐ 175) · FID-014 v1.7 DONE (khai báo lớp) · [EXP-017](../ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) (GPT M1 chọn lớp Hydro top-1 macro 0,579) · [EXP-118](../ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md) §13 (DINOv2 logistic 345 box: accuracy 0,739 · macro-F1 0,677) · QĐ 88 (dừng cải thiện GPT) · QĐ 201 (không tốn tiền GPT) | Bước pipeline: 2 → 8
+ID: ALN-EXP-121 | Version: v0.1 | Status: DRAFT — chờ Andy duyệt (QĐ 109) | Date: 2026-11-14
+Truy vết: SRS-CS-001, SRS-S1-005 · slide 1 James bước 1 (J01 "Define class: type · anchors · prompts") · [ALN-REF-017 Class Card LineVue v0.2](../../docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md) (APPROVED QĐ 175) · FID-014 v1.7 DONE (khai báo lớp) · [EXP-017](../ALN-EXP-017_20261101_N1_GOI_TEN_HYDRO/README.md) (GPT M1 chọn lớp Hydro top-1 macro 0,579) · [EXP-118](../ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md) §13 (DINOv2 logistic 345 box: accuracy 0,739 · macro-F1 0,677) · QĐ 88 (dừng cải thiện GPT) · QĐ 201 (không tốn tiền GPT) | Bước pipeline: 2 → 8
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-121/` | Train: KHÔNG | Chi phí: 0 USD — Qwen3-VL chạy **local** RTX 2060 (`models/qwen3vl_4b`, `models/qwen3vl_2b`), không gọi GPT
 
 ---
