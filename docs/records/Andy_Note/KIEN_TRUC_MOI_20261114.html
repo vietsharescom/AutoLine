@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến trúc AutoLine đích</title>
+<style>
+  :root { --bg:#fafafa; --fg:#1d2733; --muted:#5b6673; --line:#d5dbe3; }
+  body { background:var(--bg); color:var(--fg); font-family:Segoe UI, Arial, sans-serif; margin:0; padding:16px 24px; }
+  h1 { font-size:22px; margin:4px 0; }
+  h2 { font-size:17px; margin:24px 0 8px; }
+  p.sub { color:var(--muted); margin:0 0 10px; font-size:13px; }
+  table { border-collapse:collapse; font-size:13px; margin:8px 0 16px; }
+  th, td { border:1px solid var(--line); padding:5px 8px; vertical-align:top; text-align:left; }
+  th { background:#eef2f7; }
+  .mermaid { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; }
+  .k { display:inline-block; padding:1px 6px; border-radius:4px; font-size:12px; margin-right:4px; }
+  .fix { background:#fff0f0; }
+</style>
+</head>
+<body>
+<h1>Kiến trúc AutoLine đích — v1.0 APPROVED (QĐ 319, Andy Tin #1650)</h1>
+<p class="sub">Bản vẽ chính thức (kiểu mermaid final, xếp dọc): <a href="KIEN_TRUC_DICH_QD319.png">KIEN_TRUC_DICH_QD319.png</a> · nguồn <a href="KIEN_TRUC_DICH_QD319.mmd">.mmd</a>. Sơ đồ dưới là bản làm việc v0.4 có đánh dấu chỗ sửa.</p>
+<p class="sub">v0.4 · 14/11/2026 · Tin #1648 / #1649 · gốc: mermaid-diagram 7 / final (GPT.md) + 3 sửa #1647.2 + GPT Discovery theo Tin #1648. Mã [J1-n] / [J2-n] = slide 1 / 2 James · ★ ô mới · ◆ đặc tính kỹ thuật · <b style="color:#c0392b">🔴 = chỗ sửa so với bản final</b>. Duyệt kiến trúc ≠ duyệt chạy (QĐ 109).</p>
+<p class="sub">
+<span class="k" style="background:#fff3c4">vàng = GPT / VLM</span>
+<span class="k" style="background:#dbe9fb">xanh = model / máy</span>
+<span class="k" style="background:#fbe1d3">cam = người</span>
+<span class="k" style="background:#d8f0d8">lục = train</span>
+<span class="k" style="background:#efe3fb">tím = đặc tính</span>
+<span class="k" style="background:#eee">xám = dữ liệu / cổng</span>
+</p>
+
+<div class="mermaid">
+flowchart TB
+  classDef vlm fill:#fff3c4,stroke:#c9a400,color:#222
+  classDef may fill:#dbe9fb,stroke:#4a7bc4,color:#222
+  classDef nguoi fill:#fbe1d3,stroke:#d0703c,color:#222
+  classDef train fill:#d8f0d8,stroke:#3c9a3c,color:#222
+  classDef dt fill:#efe3fb,stroke:#8a5cc4,color:#222
+  classDef data fill:#eeeeee,stroke:#888,color:#222
+  classDef sua stroke:#c0392b,stroke-width:3px
+
+  subgraph S0["0 · TIẾP NHẬN VÀ CHIA DATA ★"]
+    D0["Ảnh mới · khách / loại cáp / lô"]:::data
+    D1["Hash · manifest · metadata · video ID"]:::data
+    D2{{"Chia tập theo VIDEO ngay từ đầu<br/>trước khi xem proposal"}}:::data
+    TC["TẬP ĐO CÔNG ★<br/>video chưa ai xem / người đo khác<br/>Kinectrics (QĐ 119)"]:::data
+    CAL["CALIBRATION<br/>hiệu chỉnh ngưỡng / prompt"]:::data
+    DEV["DEV<br/>phát triển / thử nghiệm"]:::data
+    GOLD[("GOLD v1<br/>vẽ độc lập theo V4<br/>không xem nháp · không train")]:::data
+    D0 --> D1 --> D2
+    D2 --> TC
+    D2 --> CAL
+    D2 --> DEV
+    D2 --> GOLD
+  end
+
+  subgraph CS["COLD START · slide 1 James"]
+    C1["[J1-1] DEFINE CLASS<br/>class card + prompt có phiên bản"]:::nguoi
+    P1["◆ Hồ sơ cáp / miền<br/>bề rộng, hướng sợi, màu, nhám<br/>MATCH / NEAR / OOD / COLD_START"]:::dt
+    subgraph TIM["[J1-3] TẠO CANDIDATE · mọi nguồn đều chạy ★"]
+      R1["RF-DETR 1 lớp<br/>giữ toàn bộ box"]:::may
+      PX["◆ Pixel candidate<br/>lệch nền / cấu trúc sợi"]:::dt
+      GD["GPT Discovery<br/>🔴 cold start: LUÔN chạy<br/>có ngân sách theo ảnh"]:::vlm
+    end
+    KHO["Candidate Store ★<br/>id · box · nguồn · lineage<br/>không xoá vì điểm thấp"]:::data
+    DO["◆ Đo đặc tính từng candidate<br/>🔴 chỉ box / pixel_lech_nen<br/>raw + normalized + validity flag"]:::dt
+    THE["◆ Feature Card + ảnh<br/>mặc định DESCRIPTIVE_ONLY<br/>VALIDATED theo lớp × miền × cáp"]:::dt
+    VG["CỔNG VLM · QĐ 318<br/>GPT · mặc định A (ảnh sạch)<br/>B chỉ thay A khi A/B chứng minh"]:::vlm
+    DP{{"Decision Policy ★<br/>VLM + lineage + profile + validity<br/>chỉ VALIDATED được phản đối VLM<br/>A / B không là 2 phiếu<br/>🔴 GPT Discovery + GPT gọi lớp = CÙNG NGUỒN, 1 bằng chứng"}}:::data
+    PF{"PREFILL theo TỪNG LỚP<br/>L1 → L2 → L3 (QĐ 119)?"}:::data
+    PRE["PREFILL<br/>điền sẵn, người xác nhận"]:::data
+    REV["REVIEW<br/>tên GPT chỉ là gợi ý"]:::data
+    CON["CONFLICT_REVIEW"]:::data
+    UNC["UNCERTAIN_REVIEW"]:::data
+    NOP["NO_OPINION"]:::data
+    HR["L1 HUMAN REVIEW ★<br/>xác nhận / sửa / vẽ thêm<br/>log thao tác + giây"]:::nguoi
+    SAM["[J1-4] SAM 3 · TUỲ CHỌN<br/>🔴 SAU L1: box đã duyệt → mask → người sửa<br/>dùng cho kiểm nhãn train"]:::may
+    LB[("Nhãn DEV / CALIB<br/>đã L1 xác nhận")]:::data
+  end
+
+  subgraph EV["[J1-5] GOOD-ENOUGH ★"]
+    FZ["Đóng băng hệ thống có phiên bản<br/>model · prompt · profile · feature code · ngưỡng · policy"]:::data
+    RG["Chạy hệ thống ĐÃ ĐÓNG BĂNG<br/>trên ảnh Gold v1"]:::may
+    EG["Chấm trên Gold<br/>candidate recall · box · lớp theo lớp<br/>n + CI · lớp thiếu mẫu = INCONCLUSIVE"]:::data
+    RT["Chạy quy trình đã chọn<br/>trên TẬP ĐO CÔNG"]:::may
+    EC["Đo giây / ảnh + thao tác người<br/>xác nhận · sửa · xoá · vẽ · đổi lớp"]:::nguoi
+    GQ{"Cổng 1 · CHẤT LƯỢNG<br/>chỉ từ Gold"}:::data
+    GC{"Cổng 2 · CÔNG NGƯỜI<br/>chỉ từ tập đo công"}:::data
+    GE{"Good enough?<br/>🔴 PHẢI ĐẠT CẢ 2 cổng · báo riêng<br/>không dùng cổng này thay cổng kia"}:::data
+  end
+  FAIL["FAIL → quay lại DEV / sửa hệ thống<br/>không sửa Gold v1"]:::data
+  INC["INCONCLUSIVE → video độc lập mới"]:::data
+  GOLD2[("🔴 GOLD v2 — bộ MỚI, vẽ độc lập<br/>Gold v1 giữ nguyên, không cập nhật")]:::data
+
+  subgraph ST1["STAGE 1 · slide 2 James hàng trên"]
+    B1["[J2-1] Lô mới"]:::data
+    B2["[J2-2] RF + pixel tạo candidate · GPT gọi tên / kiểm<br/>🔴 GPT Discovery CHỈ khi OOD / audit<br/>cho tới khi EXP Discovery đo được tăng recall"]:::may
+    B2D["◆ Đo đặc tính + Profile + Decision Policy<br/>PREFILL chỉ lớp đã qua cổng"]:::dt
+    B4["[J2-4] L1 xác nhận / sửa / vẽ thêm"]:::nguoi
+    B3["[J2-3] SAM 3 · tuỳ chọn · sau L1"]:::may
+    B5{"[J2-5] Đủ nhãn L1 theo lớp<br/>+ chất lượng / công người đạt?"}:::data
+  end
+
+  subgraph ST2["STAGE 2 · slide 2 James hàng dưới · PHÊ DUYỆT RIÊNG"]
+    VS["🔴 Tách VALIDATION Stage 2<br/>từ nhãn L1, theo video, không phải Gold"]:::data
+    T0["◆ Kiểm nhãn trước train<br/>đặc tính gắn cờ → người xem lại<br/>không tự xoá"]:::dt
+    T1["[J2-6] Train RF-DETR 1 lớp<br/>ALN-322 · README + QĐ duyệt chạy"]:::train
+    T2["[J2-7] Model tạo draft"]:::may
+    T3["CỔNG VLM<br/>chỉ conflict / uncertain / lớp mới<br/>giảm gọi khi có bằng chứng"]:::vlm
+    T4["[J2-8] Human verify"]:::nguoi
+    T5{"[J2-9] Cần retrain?"}:::data
+    T6["[J2-10] Retrain<br/>🔴 chọn model CHỈ trên VALIDATION Stage 2<br/>KHÔNG nhìn Gold trong vòng lặp"]:::train
+    TF["🔴 Đánh giá cuối trên Gold<br/>chỉ khi cấu hình đã đóng băng<br/>theo kế hoạch đánh giá đã duyệt · ghi mỗi lần dùng"]:::data
+  end
+
+  DEV --> C1
+  CAL --> C1
+  C1 --> P1
+  P1 -. chỉ chỉnh mức tin / ngưỡng / cờ · KHÔNG tắt nguồn .-> R1
+  P1 --> PX
+  P1 --> GD
+  R1 --> KHO
+  PX --> KHO
+  GD --> KHO
+  KHO --> DO --> THE --> VG --> DP
+  P1 -.-> DP
+  DP --> PF
+  PF -->|Đạt| PRE
+  PF -->|Chưa đạt| REV
+  DP --> CON
+  DP --> UNC
+  DP --> NOP
+  PRE --> HR
+  REV --> HR
+  CON --> HR
+  UNC --> HR
+  NOP --> HR
+  HR --> LB
+  LB -.-> SAM
+
+  LB --> FZ --> RG
+  GOLD --> RG --> EG --> GQ --> GE
+  FZ --> RT
+  TC --> RT --> EC --> GC --> GE
+  GE -->|FAIL| FAIL --> DEV
+  GE -->|INCONCLUSIVE| INC --> GOLD2
+  GOLD2 -. lần chấm sau .-> RG
+  GE -->|PASS| B1
+
+  B1 --> B2 --> B2D --> B4 --> B5
+  B4 -.-> B3
+  B5 -->|Chưa| B1
+  B5 -->|Đủ · cổng riêng| VS --> T0 --> T1 --> T2 --> T3 --> T4 --> T5
+  T5 -->|Có · cần duyệt| T6 --> T2
+  T6 -. khi chốt model .-> TF
+  GOLD -.-> TF
+  T5 -->|Không| B1
+
+  class GD,DO,SAM,GE,GQ,GC,B2,VS,T6,TF,GOLD2,DP sua
+</div>
+
+<h2>4 chỗ sửa so với bản "final" (= bản 7)</h2>
+<table>
+<tr><th>#</th><th>Ô</th><th>Bản final</th><th>Bản sửa</th><th>Lý do</th></tr>
+<tr class="fix"><td>1</td><td>[J1-5] Good enough</td><td>Đo công người là đường cụt; cổng chỉ chấm Gold</td><td>Cổng xét 2 tiêu chí: chất lượng Gold + công người tập đo công</td><td>Thước chính = công người / ảnh (QĐ 119)</td></tr>
+<tr class="fix"><td>2</td><td>[J2-10] Retrain</td><td>"validation độc lập" — không có tập nào</td><td>Tách VALIDATION Stage 2 từ nhãn L1 theo video; Gold chỉ chấm cuối, ghi mỗi lần dùng</td><td>Tránh Gold thành tập chọn model</td></tr>
+<tr class="fix"><td>3</td><td>[J1-4] SAM 3</td><td>Người sửa mask TRƯỚC khi đo (trước L1)</td><td>Đo trên box / pixel_lech_nen; SAM chạy SAU L1 cho kiểm nhãn train</td><td>Tránh 2 lượt người / ảnh</td></tr>
+<tr class="fix"><td>4</td><td>GPT Discovery</td><td>Chạy mọi lô (cả Stage 1)</td><td>Cold start: luôn chạy · Stage 1: chỉ OOD / audit tới khi EXP Discovery đo được tăng recall · Discovery + gọi lớp cùng GPT = 1 bằng chứng</td><td>Andy Tin #1648 / #1649</td></tr>
+<tr class="fix"><td>5</td><td>INCONCLUSIVE</td><td>Mũi tên về GOLD (dễ hiểu là sửa Gold v1)</td><td>Ô riêng GOLD v2 = bộ mới vẽ độc lập; Gold v1 giữ nguyên</td><td>Tin #1649 mục 1</td></tr>
+<tr class="fix"><td>6</td><td>Good enough</td><td>1 ô gộp chất lượng + công</td><td>2 cổng riêng (Gold → chất lượng · tập đo công → công người), phải đạt cả 2, báo riêng</td><td>Tin #1649 mục 3</td></tr>
+<tr class="fix"><td>7</td><td>Stage 2 Gold</td><td>"chấm cuối trên Gold" trong mỗi vòng retrain</td><td>Vòng lặp chỉ nhìn Validation Stage 2; Gold chỉ 1 lần khi cấu hình đã đóng băng, theo kế hoạch đã duyệt</td><td>Tin #1649 mục 2</td></tr>
+</table>
+
+<h2>Đặc tính kỹ thuật (◆) áp vào tập nào</h2>
+<table>
+<tr><th>Tập</th><th>Áp?</th><th>Dùng để</th><th>Không được</th></tr>
+<tr><td>DEV / lô Stage 1</td><td>✅ chính</td><td>Hồ sơ miền · pixel candidate · đo candidate · Feature Card · gắn cờ</td><td>Tự xoá box khi chưa VALIDATED</td></tr>
+<tr><td>CALIBRATION</td><td>✅</td><td>Chỉnh ngưỡng theo cáp → VALIDATED · chọn prompt / thẻ</td><td>—</td></tr>
+<tr><td>GOLD</td><td>❌ khi vẽ · chỉ trong hệ thống đóng băng lúc chấm</td><td>Chấm cuối</td><td>Chọn ngưỡng / prompt / đặc tính trên Gold</td></tr>
+<tr><td>Data train (Stage 2)</td><td>✅ kiểm nhãn</td><td>Gắn cờ nhãn lệch → người xem lại</td><td>Tự loại nhãn · nhãn chưa xác nhận vào train</td></tr>
+</table>
+
+<h2>Sau khi duyệt kiến trúc — vẫn cần README riêng (QĐ 109)</h2>
+<table>
+<tr><th>Thử nghiệm</th><th>Câu hỏi</th></tr>
+<tr><td>Discovery</td><td>RF + pixel + GPT Discovery có tăng candidate recall, giảm vết người vẽ thêm?</td></tr>
+<tr><td>VLM A/B</td><td>Ảnh sạch hay ảnh + overlay + Feature Card gọi lớp đúng hơn trên cùng candidate list?</td></tr>
+<tr><td>Giá trị vận hành</td><td>Giảm giây / ảnh mà không giảm chất lượng (tập đo công)?</td></tr>
+<tr><td>Stage 2 (ALN-322)</td><td>RF train trên nhãn L1 thắng p23 trên Gold + giảm công?</td></tr>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad:true, theme:'default', flowchart:{ htmlLabels:true, curve:'basis' } });</script>
+</body>
+</html>

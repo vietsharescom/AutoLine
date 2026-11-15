@@ -2256,13 +2256,40 @@ items:
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
   xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-327
+  loai: Task
+  cha: ALN-053
+  ten: 'Lưu tư vấn GPT kiến trúc QĐ 319 / 320 (GPT.md phiên 49, bị ghi đè mỗi lần dán) thành ALN-CONS-072 + đánh dấu SUPERSEDED 9 README DRAFT cũ (EXP-015 · 018 · 028 · 038 · 043 · 052 · 076 · 080 · 101) — chỉ đổi trạng thái, không xoá'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: 'Claude (Andy Tin #1666 thấy)'
+  dod: 'CONS-072 có nguồn + phản biện qua lại sơ đồ 4 → 7 / final; 9 README ghi SUPERSEDED + QĐ thay thế'
+  tai_lieu: 'docs/records/Andy_Note/GPT.md'
+- key: ALN-326
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy quyết trước khi viết class card GPT: (a) định nghĩa scratch chạy DỌC hay CHÉO sợi (Hydro 140 / 140 lệch > 10°, REF-018 V3 §4 mục 9) · (b) tách DINOv2 thành ô riêng 41b trên lưu đồ v1.1 (Tin #1665)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết (phiên 50)'
+  dod: 'QĐ định nghĩa scratch → class card + schema vlm_chon_lop nâng cây lớp v1.1 (FID-026 §3.2) · ô 41b vẽ hoặc bỏ'
+  tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md'
+- key: ALN-325
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 318 — cổng VLM chung (thay được model) + EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Andy duyệt FID-026 v0.2 (phiên 50, Tin #1667 mai duyệt từng fid) → Claude code vlm_gateway + test 0 USD · FID-026 v0.1 DRAFT (cổng VLM + phối hợp gọi tên, Tin #1662) → Andy duyệt · rồi README EXP Discovery (D0 / D1 / D2) + A/B (QĐ 109) + duyệt chi phí GPT'
+  dod: 'FID-026 APPROVED + code cổng VLM có test; README duyệt → chạy → báo cáo R tìm + đúng lớp theo lớp + USD; cổng VLM có test, Qwen thay vào chạy được cùng thước'
+  tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md'
 - key: ALN-324
   loai: Task
   cha: ALN-053
   ten: 'Andy duyệt kế hoạch chi tiết theo task ALN-RPT-046 (KE_HOACH_CHI_TIET_TASK_v0.1: 27 task T01–T27, FID-022…027, EXP-123…131) + quyết vai trò GPT (gọi lớp cùng Qwen / không) + có thêm task đo RF Hydro zero-shot trên cáp mới'
   uu_tien: 1
   trang_thai: Waiting Andy
-  nguoi: 'Andy duyệt (phiên 48 Tin #1631–#1634 chưa trả lời)'
+  nguoi: 'Phiên 49: bản v0.1 CŨ (trước QĐ 318–320: Qwen, FID-026 cũ) → Claude làm v0.2 rồi Andy duyệt từng FID (Tin #1667)'
   dod: 'Andy duyệt / sửa kế hoạch task → backlog từng task T01–T27 + làm ngay T01 / T03 / T06 / T07'
   tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.1.md'
 - key: ALN-323
@@ -2344,9 +2371,9 @@ items:
   loai: Task
   cha: ALN-053
   ten: 'EXP-121 ô 1 Define class chạy thật trên LineVue: Qwen3-VL local + class card REF-017 gọi lớp zero / few-shot trên 345 box Andy, so cổng DINOv2 (0,74 / 0,68) — 0 USD'
-  uu_tien: 1
+  uu_tien: 3
   trang_thai: Waiting Andy
-  nguoi: 'Vai trò duyệt QĐ 317 (Tin #1623); README v0.1 DRAFT — sửa v0.2 (2B trước · lỗi JSON · VRAM) + quyết nhánh GPT (Tin #1634) rồi Andy duyệt'
+  nguoi: 'QĐ 318 (Tin #1640): Qwen = nghiên cứu sau, GPT trước mắt → hạ ưu tiên; chạy qua cổng VLM chung ALN-325. Vai trò duyệt QĐ 317 (Tin #1623); README v0.1 DRAFT — sửa v0.2 (2B trước · lỗi JSON · VRAM) + quyết nhánh GPT (Tin #1634) rồi Andy duyệt'
   dod: 'Andy duyệt README → chạy → báo cáo; ĐẠT → đề xuất phiếu thứ 2 cho cổng lớp'
   tai_lieu: 'experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md'
 - key: ALN-314

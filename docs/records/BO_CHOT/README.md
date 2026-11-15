@@ -59,6 +59,7 @@ Bước AutoLine thêm, không có trên slide: kho dữ liệu, EDA, chuẩn ho
 | 88 | Tạm dừng cải thiện GPT gọi tên; gợi ý lớp chỉ là gợi ý |
 | 91 | Kế hoạch E1 → E2 → E3 → F26 |
 | 92 | **Nhãn + số LineVue v1.5 của LVL KHOÁ** (`configs/cam_dung.yaml`) |
+| **319** | **Kiến trúc đích AutoLine (lưu đồ v1.0)**: chia tập theo video ngay đầu (+ tập đo công) · RF + pixel + GPT Discovery (cold start luôn, Stage 1 OOD / audit) · cổng VLM GPT mặc định A · PREFILL theo lớp · good enough = chất lượng Gold + công người · Stage 2 duyệt riêng. Thay lưu đồ FINAL ở phần kiến trúc; QĐ 268 (nháp B3) vẫn là nguồn RF trong ô candidate [nguồn](../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) · [lưu đồ](../Andy_Note/KIEN_TRUC_DICH_QD319.png) |
 | **268** | **Nháp Stage 1 từ lô 2 = Hạng 1 (B3 chỉ RF)**: RF-DETR p23 + lọc trùng IoU ≥ 0,5, GPT tắt; cold start lô 1 giữ GPT zero-shot · hướng "B3 + sửa theo bằng chứng" (CONS-065 §0A.3) → CONS-040 **v1.5** [nguồn](../source/20261113_andy_aln_qd268_duyet_huong_b3_kh1_w1.md) |
 | **161** | **Thước theo bộ:** LineVue ngưỡng IoU chính **0,3** (kèm 0,5 + ghép tâm) · Hydro **0,5** (kèm 0,3) — sửa X2 / QĐ 94 cho LineVue → CONS-040 **v1.4** [nguồn](../source/20261107_andy_aln_qd161_iou_03_linevue.md) |
 | **119** | **Tự động gán nhãn cao nhất** (máy điền sẵn box + lớp + mask, người kiểm; L1 → L2 → L3 theo lớp) · cổng ô 5 = độ đúng trên gold (IoU 0,5) → EXP-027 **YES có giới hạn** · giờ người **Kinectrics đo** · CONS-040 **v1.3** [Nguồn](../source/20261104_andy_aln_qd119_duyet_cons044_tu_dong_hoa.md) |

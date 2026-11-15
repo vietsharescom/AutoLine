@@ -28,6 +28,16 @@ Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp m�
 | **(b) Model dự án** | nhãn đã kiểm của `project_id` (+ khởi từ model nền) | một `project_id` | Stage 2 của dự án (SL2) | tốt hơn trên **gold của dự án đó** (ACC-01) |
 Nguồn nháp theo thứ tự **[QĐ 93]**: cold start = **GPT zero-shot** (Qwen không tìm vết — chỉ dải cáp, F06) · **không union / cascade ở cold start** (CONS-040 A6) · model nền Hydro = ứng viên (A3 / A4) · Stage 2 = detector học nhãn khách đã duyệt, chuyển giao qua benchmark mỗi ảnh một nguồn (A6) · nhánh dự phòng = **người tự gán**. Checkpoint A (RF-DETR train trên nhãn LineVue v1.5): **KHOÁ QĐ 92 — cấm dùng**. Định hướng model 4 tầng: định vị (không lớp) · phân loại theo hồ sơ · hình học · kiểm soát; model gặp lớp không hỗ trợ → `model_unsupported_class` (X10). Đổi nguồn nháp mặc định chỉ sau thí nghiệm phân xử vẽ tay / A / C (SRS-S1-004). **[QĐ 268, 2026-11-13] Stage 1 từ lô 2: nháp = Hạng 1 (B3 chỉ RF)** — RF-DETR p23 + lọc trùng IoU ≥ 0,5 (NMS + U2), GPT tắt (`configs/stage1_nhap.yaml` `hang1_b3_qd268`, `scripts/stage1_lo.py` `lay_nhap_iou` / `gop_u2_iou`, test `tests/test_stage1_hang1.py`); cold start lô 1 giữ GPT zero-shot. Căn cứ ALN-RPT-039; hướng tiếp CONS-065 §0A.3.
 
+**[QĐ 319, 2026-11-14] KIẾN TRÚC ĐÍCH HIỆN HÀNH** — [lưu đồ v1.0](../records/Andy_Note/KIEN_TRUC_DICH_QD319.png) · [RPT-046 §4a](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md) (thay câu "không union ở cold start" ở trên — nay mọi nguồn candidate cùng chạy, ghi lineage):
+| Khối | Làm gì | Thiết kế |
+|---|---|---|
+| Chia data | DEV · CALIB · GOLD v1 · tập đo công, theo video, trước khi xem nháp | QĐ 319 |
+| Tìm chỗ | RF-DETR 1 lớp (lưới vét) + pixel + GPT Discovery (cold start luôn · Stage 1 OOD / audit) → Candidate Store (đánh số · nguồn · gộp trùng · không xoá) | FID-023 (lineage) |
+| Đo | hồ sơ cáp / miền = **nền** (thước) · đặc tính candidate = **trong box**, chuẩn hoá theo nền | FID-024 / FID-025 |
+| Gọi tên | **cổng VLM** (GPT nay, Qwen sau): tên khoá enum cây lớp v1.1 · Decision Policy phối hợp GPT ↔ đặc tính VALIDATED · PREFILL theo lớp | **[FID-026](../features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md) v0.1 DRAFT** |
+| Người | L1 xác nhận / sửa / vẽ thêm, log giây · SAM 3 sau L1 | FID-022 |
+| Cổng | good enough = chất lượng Gold + công người tập đo công · Stage 2 duyệt riêng | QĐ 319 |
+
 ## 2. CÁC TẦNG
 | Tầng | Làm gì | SRS | Module (chép LVL ở A3 → đổi tên `autoline`; V0 docstring LVL) |
 |---|---|---|---|

@@ -1,0 +1,133 @@
+%%{init: {"theme":"base","flowchart":{"curve":"basis","htmlLabels":true,"nodeSpacing":30,"rankSpacing":40},"themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#e5f3ff","primaryBorderColor":"#c9d9e8","primaryTextColor":"#004f99","lineColor":"#8f8f8f","clusterBkg":"#f3f3f3","clusterBorder":"#dddddd","edgeLabelBackground":"#f5faff","tertiaryColor":"#f5faff"}}}%%
+flowchart TB
+  classDef base fill:#e5f3ff,stroke:#c9d9e8,color:#004f99,rx:14,ry:14
+  classDef nguoi fill:#fbe0d2,stroke:#e8a07a,color:#004f99
+  classDef dt fill:#efe3fb,stroke:#a07ad8,color:#004f99
+  classDef vlm fill:#fff4c2,stroke:#e0c040,color:#004f99
+  classDef may fill:#dfeafc,stroke:#7aa2e0,color:#004f99
+  classDef train fill:#dcf2dc,stroke:#70b870,color:#004f99
+  classDef data fill:#eeeeee,stroke:#cccccc,color:#004f99
+  classDef cong fill:#ffffff,stroke:#555555,stroke-dasharray:4 3,color:#004f99
+  classDef policy fill:#ffffff,stroke:#222222,stroke-width:2px,color:#004f99
+
+  subgraph S0["0 · TIẾP NHẬN VÀ CHIA DATA ★"]
+    D0["01 · Ảnh mới · khách / loại cáp / lô"]:::data
+    D1["02 · Hash · manifest · metadata · video ID"]:::data
+    D2["03 · Chia tập theo VIDEO ngay từ đầu<br/>trước khi xem proposal"]:::cong
+    TC["04 · TẬP ĐO CÔNG ★<br/>video chưa ai xem hoặc người đo khác<br/>Kinectrics theo QĐ 119"]:::data
+    CAL["05 · CALIBRATION<br/>hiệu chỉnh ngưỡng / prompt"]:::data
+    DEV["06 · DEV<br/>phát triển / thử nghiệm"]:::data
+    GOLD[("07 · [J1-2] GOLD v1<br/>vẽ độc lập theo V4<br/>không xem nháp · không train")]:::data
+    D0 --> D1 --> D2
+    D2 --> TC
+    D2 --> CAL
+    D2 --> DEV
+    D2 --> GOLD
+  end
+
+  subgraph CS["COLD START · slide 1 James"]
+    C1["08 · [J1-1] DEFINE CLASS<br/>Class Card + Prompt có phiên bản<br/>khai báo lớp / thuộc tính / trường hợp chưa rõ"]:::nguoi
+    P1["09 · ◆ Hồ sơ cáp / miền<br/>đo nền: bề rộng, hướng sợi, màu, nhám…<br/>MATCH / NEAR / OOD / COLD_START"]:::dt
+    subgraph TIM["[J1-3] CANDIDATE · mọi nguồn chạy ★"]
+      R1["10 · RF-DETR 1 lớp<br/>tạo proposal · giữ toàn bộ box"]:::may
+      PX["11 · ◆ Pixel candidate<br/>tìm vùng lệch nền / cấu trúc sợi"]:::dt
+      GD["12 · GPT Discovery · LUÔN CHẠY ở cold start<br/>nhận hồ sơ sợi: ô phóng theo bề rộng sợi<br/>+ hướng sợi + lớp mô tả bằng đặc tính<br/>có ngân sách theo ảnh"]:::vlm
+    end
+    KHO["13 · [J1-3] Candidate Store ★<br/>candidate_id · box · source · lineage<br/>không xoá proposal chỉ vì điểm thấp"]:::data
+    DO["14 · ◆ Đo đặc tính từng candidate<br/>box / pixel_lech_nen<br/>raw + normalized · validity flag"]:::dt
+    THE["15 · ◆ Feature Card + ảnh đầu vào<br/>mặc định DESCRIPTIVE_ONLY<br/>VALIDATED chỉ theo lớp × miền × cáp"]:::dt
+    VG["16 · [J1-3] GPT VLM Gateway · QĐ 318<br/>A/B là THỬ NGHIỆM, không phải hai phiếu<br/>Production mặc định A: ảnh sạch<br/>B chỉ thay A nếu A/B chứng minh tốt hơn"]:::vlm
+    DP["17 · Decision Policy ★ = BẢNG LUẬT GỘP Ý KIẾN<br/>GPT · DINOv2 (khi có nhãn) · đặc tính VALIDATED<br/>→ 1 trạng thái / box · không bỏ phiếu ngầm<br/>GPT Discovery + GPT gọi lớp = cùng nguồn, 1 bằng chứng"]:::policy
+    PF("18 · Lớp này đang ở MỨC TỰ ĐỘNG nào? ★ (QĐ 119)<br/>L1 máy nháp · L2 điền sẵn · L3 tự chấp nhận"):::cong
+    PRE["19 · L2 PREFILL: điền sẵn lớp<br/>người bấm xác nhận / sửa"]:::data
+    REV["20 · L1 REVIEW: lớp chưa đạt<br/>tên GPT chỉ là GỢI Ý, người chọn lớp"]:::data
+    CON["21 · CONFLICT_REVIEW<br/>nguồn mâu thuẫn / lineage không độc lập"]:::data
+    UNC["22 · UNCERTAIN_REVIEW<br/>chưa đủ căn cứ phân lớp"]:::data
+    NOP["23 · NO_OPINION<br/>không có ý kiến có thẩm quyền"]:::data
+    L3["24 · L3 TỰ CHẤP NHẬN (sau này)<br/>vào thẳng nhãn · người kiểm MẪU ngẫu nhiên"]:::data
+    HR["25 · NGƯỜI XÁC NHẬN ★<br/>xác nhận / sửa lớp / sửa box / vẽ thêm<br/>log thao tác + thời gian thực"]:::nguoi
+    LB[("26 · Nhãn DEV / CALIBRATION<br/>đã người xác nhận")]:::data
+    SAM["27 · [J1-4] SAM 3 · TUỲ CHỌN · SAU NGƯỜI XÁC NHẬN<br/>box đã duyệt → mask → người sửa<br/>dùng cho kiểm nhãn train"]:::may
+  end
+
+  subgraph EV["[J1-5] GOOD ENOUGH ★"]
+    FZ["28 · Đóng băng hệ thống có phiên bản<br/>model · prompt · profile · feature code<br/>ngưỡng · policy · cấu hình"]:::data
+    RG["29 · Chạy hệ thống ĐÃ ĐÓNG BĂNG<br/>trên ảnh Gold<br/>không chỉnh sửa trong lúc chấm"]:::may
+    EG["30 · Evaluation trên Gold ★<br/>candidate recall · box / localization<br/>lớp theo từng lớp · n · CI<br/>lớp hiếm thiếu mẫu = INCONCLUSIVE"]:::data
+    RT["31 · Chạy quy trình đã chọn<br/>trên TẬP ĐO CÔNG"]:::may
+    EC["32 · Đo giây / ảnh và thao tác người<br/>xác nhận · sửa · xoá · vẽ · đổi lớp<br/>người đo không nhớ ảnh"]:::nguoi
+    GQ("33 · Cổng 1 · CHẤT LƯỢNG<br/>chỉ từ Gold"):::cong
+    GC("34 · Cổng 2 · CÔNG NGƯỜI<br/>chỉ từ tập đo công"):::cong
+    GE("35 · [J1-5] Good enough?<br/>phải đạt CẢ 2 cổng · báo riêng"):::cong
+  end
+  FAIL["36 · [J1-NO] FAIL → quay lại DEV / sửa hệ thống<br/>không sửa Gold v1"]:::data
+  INC["37 · Bổ sung video độc lập mới"]:::data
+  GOLD2[("38 · GOLD v2 · bộ MỚI vẽ độc lập<br/>Gold v1 giữ nguyên · dùng cho lần chấm sau")]:::data
+
+  subgraph ST1["STAGE 1 · slide 2 hàng trên"]
+    B1["39 · [J2-1] Nhận batch mới"]:::data
+    B2["40 · [J2-2] RF + pixel tạo candidate<br/>GPT gọi tên / kiểm vùng<br/>GPT Discovery CHỈ khi OOD / audit"]:::may
+    B2D["41 · ◆ Đo đặc tính + Profile<br/>+ DINOv2 gọi lớp (EXP-118, macro-F1 0,68)<br/>+ GPT gọi tên → Decision Policy<br/>điền sẵn chỉ lớp đã lên L2"]:::dt
+    B4["42 · [J2-4] Người xác nhận / sửa / vẽ thêm<br/>lớp còn L1 vẫn REVIEW"]:::nguoi
+    B3["43 · [J2-3] SAM 3 · tuỳ chọn · sau người xác nhận"]:::may
+    B5("44 · [J2-5] Đủ nhãn đã xác nhận theo lớp<br/>và chất lượng / công người đạt?<br/>Chưa → lô tiếp theo [J2-1]"):::cong
+  end
+
+  subgraph ST2["STAGE 2 · slide 2 hàng dưới · DUYỆT RIÊNG"]
+    VS["45 · Tách VALIDATION Stage 2<br/>từ nhãn đã xác nhận, theo video · không phải Gold"]:::data
+    T0["46 · ◆ Kiểm nhãn trước train ★<br/>đặc tính gắn cờ nhãn lệch → người xem lại<br/>không tự xoá nhãn"]:::dt
+    T1["47 · [J2-6] Train RF-DETR 1 lớp + DINOv2 gọi lớp<br/>chỉ nhãn đã người xác nhận<br/>ALN-322 · cần README + QĐ duyệt chạy"]:::train
+    T2["48 · [J2-7] Model tạo draft"]:::may
+    T3["49 · [J2-7] GPT VLM Gateway<br/>xử lý conflict / uncertain / lớp mới<br/>chỉ giảm gọi khi có bằng chứng vận hành"]:::vlm
+    T4["50 · [J2-8] Human verify"]:::nguoi
+    T5("51 · [J2-9] Có cần retrain?<br/>Không → lô tiếp theo [J2-1]"):::cong
+    T6["52 · [J2-10] Retrain có kiểm soát<br/>chọn model CHỈ trên Validation Stage 2<br/>không nhìn Gold trong vòng lặp"]:::train
+    TF[("53 · Đánh giá cuối trên GOLD<br/>chỉ khi cấu hình đã đóng băng<br/>theo kế hoạch đã duyệt · ghi mỗi lần dùng")]:::data
+  end
+
+  DEV --> C1
+  CAL --> C1
+  C1 --> P1
+  P1 -- "chỉ điều chỉnh mức tin / ngưỡng / cờ<br/>KHÔNG tắt nguồn candidate" --> R1
+  P1 --> PX
+  P1 == "hồ sơ sợi: bề rộng · hướng sợi<br/>→ phóng ô + mô tả vết theo sợi" ==> GD
+  R1 --> KHO
+  PX --> KHO
+  GD --> KHO
+  KHO --> DO --> THE --> VG --> DP
+  P1 == "hồ sơ sợi vào prompt gọi tên" ==> VG
+  DO -. "đặc tính VALIDATED = phiếu riêng" .-> DP
+  P1 -.-> DP
+  DP --> PF
+  PF -- L2 --> PRE
+  PF -. "L3 (chưa lớp nào)" .-> L3
+  PF -- L1 --> REV
+  DP --> CON
+  DP --> UNC
+  DP --> NOP
+  PRE --> HR
+  REV --> HR
+  CON --> HR
+  UNC --> HR
+  NOP --> HR
+  HR --> LB
+  LB -.-> SAM
+
+  LB --> FZ
+  FZ --> RG
+  GOLD -- "Gold độc lập · đánh giá theo kế hoạch<br/>không dùng làm tập train" --> RG
+  RG --> EG --> GQ --> GE
+  FZ --> RT
+  TC --> RT
+  RT --> EC --> GC --> GE
+  GE -- FAIL --> FAIL
+  GE -- INCONCLUSIVE --> INC --> GOLD2
+  GE -- "[J1-YES] PASS" --> B1
+
+  B1 --> B2 --> B2D --> B4 --> B5
+  B4 -.-> B3
+  B5 -- "Đủ · qua cổng riêng" --> VS
+  VS --> T0 --> T1 --> T2 --> T3 --> T4 --> T5
+  T5 -- "Có · cần phê duyệt" --> T6
+  T6 --> T2
+  T6 -. khi chốt model .-> TF

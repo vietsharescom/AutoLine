@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-15 — phiên 49
+- QĐ 318–320 · kiến trúc đích AutoLine (lưu đồ v1.1 APPROVED) · RPT-046 §4a / §4a.1 · SOFTWARE_ARCHITECTURE §1 · T35–T37
+- Mới: docs/features/ALN-FID-026 (cổng VLM, DRAFT) · docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.{mmd,png} · KIEN_TRUC_MOI_20261114.html · source QĐ 318–320 · SES-49 · DAY-20261115
+
 ## 2026-11-14 — phiên 48
 - QĐ 306–317 · CA-051 (đóng) · T33 / T34 · EXP-119 DONE (bỏ luật xoá) · EXP-120 DONE KHÔNG ĐẠT · `configs/stage1_nhap.yaml` = B (QĐ 311) · `scripts/stage1_lo.py` ngoai_top_k_iou + box_diem_thap · CONS-069 / 070 / 071 · ALN-RPT-046 §3.0 + §4b + KE_HOACH_CHI_TIET_TASK v0.1 · annotation_spec v0.5–v0.7
 - Mới: experiments/ALN-EXP-119…122 · EXP-118 bang_nham_vong3.py · tests/test_exp120.py · docs/records/consultations/ALN-CONS-069…071

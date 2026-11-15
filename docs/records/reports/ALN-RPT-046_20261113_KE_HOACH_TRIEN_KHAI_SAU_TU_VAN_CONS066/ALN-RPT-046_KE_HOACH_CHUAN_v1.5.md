@@ -154,6 +154,60 @@ Thời gian = **ước của Claude** (1 phiên ≈ một buổi làm việc). M
 | 11–14 | V11 RF vùng dày · V12 VLM · V13 log công · V14 thử nghiệm chốt | chờ |
 | 15–19 | V15–V18 mở rộng · V19 nghiệm thu cuối trên new_inspection_14 | sau tuần 4 |
 
+### ▶ §4a. KIẾN TRÚC ĐÍCH (QĐ 319, 14/11, Andy Tin #1648 / #1650) — lưu đồ v1.0
+[Lưu đồ PNG](../../Andy_Note/KIEN_TRUC_DICH_QD319.png) · [mermaid](../../Andy_Note/KIEN_TRUC_DICH_QD319.mmd) · [HTML + bảng](../../Andy_Note/KIEN_TRUC_MOI_20261114.html) · [nguồn](../../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md). Bổ sung cho §3.0 / §4b, không thay số thứ tự việc:
+- Chia tập theo video **ngay đầu**: DEV · CALIBRATION · GOLD v1 (vẽ độc lập, không xem nháp) · **TẬP ĐO CÔNG**.
+- Candidate: RF 1 lớp + pixel + **GPT Discovery (cold start luôn chạy; Stage 1 chỉ OOD / audit)** → Candidate Store (lineage). Profile **không tắt nguồn**.
+- Cổng VLM (QĐ 318) mặc định A ảnh sạch · Decision Policy · PREFILL **theo lớp** · đặc tính DESCRIPTIVE_ONLY tới khi VALIDATED · SAM 3 sau L1.
+- Good enough = **2 cổng riêng** (chất lượng Gold + công người tập đo công) · INCONCLUSIVE → Gold v2 mới · Stage 2 duyệt riêng, retrain chọn model trên Validation Stage 2.
+- Thử nghiệm Discovery · VLM A/B · giá trị vận hành · Stage 2 = README riêng (QĐ 109).
+
+**§4a.1 Làm rõ vai trò từng ô (Andy Tin #1653–#1656, 15/11, phiên 49)**
+
+*a. Hồ sơ cáp / miền ≠ class card + prompt (Tin #1654)*
+| | [J1-1] Class card + prompt | ◆ Hồ sơ cáp / miền |
+|---|---|---|
+| Là gì | Định nghĩa **lớp lỗi** bằng chữ | Số đo **nền** ảnh (sợi lành), không đo vết |
+| Ai làm | Người viết, có phiên bản | Máy đo trên ảnh mới |
+| Nội dung | Tên lớp, định nghĩa, ảnh mẫu, ca chưa rõ | Bề rộng sợi (px), hướng sợi, màu / độ sáng nền, nhám |
+| Kết quả | Văn bản cho GPT | MATCH / NEAR / OOD / COLD_START |
+| Dùng | GPT gọi tên / tìm | Chọn bộ ngưỡng · phóng to theo bề rộng sợi · cảnh báo cáp lạ |
+Hồ sơ nền chỉ nhận **miền**, không kết luận lớp lỗi (§3.0). Hai thứ gặp nhau ở nhánh D1 (mục c): số hồ sơ điền vào prompt → prompt đổi theo loại cáp.
+
+*b. RF tìm chỗ — GPT gọi tên — người chốt (Tin #1655)*
+| | RF-DETR 1 lớp (p23) | GPT tìm vết |
+|---|---|---|
+| Vết thật tìm được (LineVue) | giữ mọi box **R 0,95**, ~100 box / ảnh (EXP-119) | **R 0,10–0,26** (E1, EXP-019) |
+| Vết < 20 px | có bắt | sót ở mọi prompt |
+| Chi phí / ổn định | 0 USD, local, chạy lại ra y nguyên | tốn tiền, dao động |
+→ RF = lưới vét (1 lớp, **không gọi tên**); GPT Discovery = nguồn tìm phụ.
+| Gọi tên lớp | Ai | Vai trò |
+|---|---|---|
+| Cold start + Stage 1 | **GPT qua cổng VLM** | tên + lý do + độ tin trên mọi box; gắn "không phải lỗi" |
+| Hỗ trợ | ◆ đặc tính | thẻ số cho GPT; chỉ VALIDATED được phản đối |
+| Chốt | **Người L1** | lớp đã qua cổng → điền sẵn; chưa → tên GPT chỉ gợi ý |
+| Stage 2 | bộ gọi lớp riêng (QĐ 313) học từ nhãn L1 | GPT giảm dần, còn box khó / lớp mới |
+
+*c. GPT Discovery dùng thông tin gì (Tin #1653) — đề xuất, đo trong EXP Discovery, chưa chốt*
+Lưu đồ v1.0 chỉ có mũi tên hồ sơ → GPT Discovery, chưa ghi GPT nhận gì → GPT tìm "mù" như E1.
+| Nhánh | GPT nhận | Lợi | Rủi ro |
+|---|---|---|---|
+| D0 | chỉ ảnh (= E1) | đường cơ sở | sót vết nhỏ |
+| D1 | D0 + hồ sơ sợi: cắt ô phóng to theo bề rộng sợi + hướng sợi · class card viết bằng đặc tính | thấy vết nhỏ; biết hình dạng cần tìm | nhiều lượt gọi hơn; góc lệch sợi LineVue chưa tin cậy |
+| D2 | D1 + vẽ sẵn box RF / pixel, hỏi "tìm vết **CÒN THIẾU**" | tập trung phần RF sót, ít trùng | GPT bị box dẫn dắt — phải đo |
+D2 không phạm luật "cùng nguồn" (GPT chỉ thêm vùng mới, không xác nhận box RF). Chọn nhánh bằng **tăng recall + số vết người vẽ thêm**; có số → sửa ô GPT Discovery trên lưu đồ (thêm mũi tên RF / pixel → GPT Discovery).
+
+*d. GPT gọi tên lớp — khoá tên + xử lý gọi sai (Tin #1656)* → ghi vào FID cổng VLM (ALN-325)
+1. **Tên ngoài danh sách** (vd "gouge", "nick", "crack") → máy chặn 100 %: JSON schema, trường `lop` chỉ nhận cây lớp v1.1 (QĐ 287 / 289) `LONG_SCRATCH · ABRASION · CRUSHED · BENT · SPACED · BROKEN · WELDED · DEPOSIT · OTHER · UNCERTAIN`; sai → từ chối, gọi lại. Class card ghi gộp "gouge / nick → LONG_SCRATCH" (QĐ 213 / 278); tên tự do chỉ vào `mo_ta`. Lớp chặn 2: SOURCE_CLASS_MAPPING (V1, 72 dòng).
+2. **Đúng tên nhưng sai lớp** → schema không chặn được: pilot T11 GPT trùng Andy **54 %**, crushed **0 / 33**. Xử lý: PREFILL theo lớp đã qua cổng · lớp chưa qua → REVIEW, tên GPT chỉ gợi ý · cho phép UNCERTAIN, không ép chọn · A/B đo thẻ đặc tính có giúp phân biệt (vd crushed ↔ broken).
+→ Nhãn trong kho **luôn đúng tên chuẩn**; độ đúng lớp hiện ~½ nên người vẫn chốt tới khi từng lớp qua cổng.
+
+*e. Candidate Store + đo 2 lần (Tin #1658)* — Store = kho chung: đánh số · ghi nguồn (RF / pixel / GPT) · gộp box trùng (1 box nhiều nguồn) · không xoá điểm thấp (QĐ 311). Đo 2 lần **khác đối tượng**: hồ sơ = **nền** (1 lần / ảnh, làm thước) · candidate = **trong từng box vết** (rộng / sợi · góc lệch sợi · sáng hơn nền · cắt mấy sợi · coh), chuẩn hoá bằng số nền (vd 8 px / sợi 30 px = 0,27 sợi).
+
+*f. Hai vai GPT + box (Tin #1659 / #1660)* — Discovery = **tìm thêm box** (cold start luôn, Stage 1 OOD / audit) · cổng VLM = **gọi tên + kiểm từng box đánh số**, không vẽ lại box. "Cổng" = cửa chung: đổi model · khoá tên · log · ngân sách · cấu hình A / B. Dùng **box** (box > điểm 0,42 vs 0,27; vết dài cần chiều dài). GPT biết tên từ class card [J1-1]; bộ tên do **Andy quyết** (chuẩn Hydro), gán tên từng box = GPT đề xuất → người L1 chốt. Gộp 2 vai 1 lượt / ảnh = nhánh đo trong EXP Discovery.
+
+*g. Phối hợp đặc tính ↔ GPT gọi tên (Tin #1661)* — đặc tính **VALIDATED** chạm ngưỡng = phiếu thứ 2 **độc lập** với GPT cấu hình A: cùng X → PREFILL (lớp đã qua cổng) · X ↔ Y → CONFLICT_REVIEW · GPT UNCERTAIN → REVIEW gợi ý X · đặc tính chưa VALIDATED → GPT một mình (REVIEW nếu lớp chưa qua cổng). Cấu hình B không độc lập. Hiện **0 đặc tính VALIDATED** → trước mắt GPT gọi tên một mình; lớp nào đặc tính chín → máy tự gọi lớp đó, GPT giảm dần (L1 → L2 → L3 theo lớp, QĐ 119). Chi tiết thiết kế: **[ALN-FID-026](../../../features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md) v0.1 DRAFT** §3.1–§3.6.
+
 ### ▶ §4b. LỘ TRÌNH SAU V2 — KIẾN TRÚC ANDY (QĐ 313, Andy Tin #1605 · ALN-CONS-070 v1.0 · Grok duyệt có điều kiện)
 **Nguyên lý:** tiêu chuẩn kỹ thuật = thông số dẫn đường + thước đo, **không phải giới hạn học của model**; tiêu chuẩn sinh nhãn → người xác nhận (L1) → model học thêm đặc trưng → gold độc lập kiểm. Model không tự định nghĩa lại lỗi.
 **Cấu trúc:** RF-DETR **1 lớp** (giữ hết box — QĐ 311) + **bộ gọi lớp riêng** · 5 đối tượng hình học `rf_proposal_box` · `pixel_candidate_region` · `tight_box` · `review_roi` · `training_box` · chỉ nhãn L1 đã xác nhận vào train.

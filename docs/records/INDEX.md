@@ -14,6 +14,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | FID | ALN-FID-009 — Stage 1: đưa nháp tự động (box + lớp + mask) vào CVAT cho người kiểm · nhật ký công người · ảnh gold ẩn · chọn lô active learning · round-trip | v0.2 | APPROVED |  | 2026-11-04 | [ALN-FID-009_20261104_STAGE1_CVAT_NHAP_TU_DONG.md](../../docs/features/ALN-FID-009_20261104_STAGE1_CVAT_NHAP_TU_DONG.md) |
 | FID | ALN-FID-013 — Bộ chặn rò: kiểm bằng code, từ chối chạy khi vi phạm hoặc thiếu bằng chứng | v1.2 | APPROVED |  | 2026-11-03 | [ALN-FID-013_20261030_BO_CHAN_RO.md](../../docs/features/ALN-FID-013_20261030_BO_CHAN_RO.md) |
 | FID | ALN-FID-014 — Khai báo lớp: class card + prompt + anchor + gọi tên theo thuộc tính (ô James J01 "Define class — Type, anchors, prompts") | v1.7 | DONE |  | 2026-11-04 | [ALN-FID-014_20261031_KHAI_BAO_LOP.md](../../docs/features/ALN-FID-014_20261031_KHAI_BAO_LOP.md) |
+| FID | ALN-FID-026 — Cổng VLM + phối hợp gọi tên lớp (GPT ↔ đặc tính kỹ thuật ↔ người L1) | v0.2 | DRAFT |  | 2026-11-15 | [ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md](../../docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md) |
 | SES | ALN-SES-20261029-01 — Phiên AutoLine 2026-10-29: nhận bàn giao LVL → P0 qua → bắt đầu F0 |  |  |  | 2026-10-29 | [ALN-SES-20261029-01.md](sessions/2026-10/ALN-SES-20261029-01.md) |
 | SES | ALN-SES-20261029-02 — Phiên AutoLine 2026-10-29 tối: EDA theo nhóm vết · thước đo một bộ luật · chia gold Hydro |  |  |  | 2026-10-29 | [ALN-SES-20261029-02.md](sessions/2026-10/ALN-SES-20261029-02.md) |
 | SES | ALN-SES-20261030-01 — Phiên AutoLine 2026-10-30: chia gold Hydro (tư vấn · QĐ 25) · sổ cái toàn dự án · backlog chuẩn ALN-nnn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-SES-20261030-01.md](sessions/2026-10/ALN-SES-20261030-01.md) |
@@ -63,6 +64,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261113-46 — Phiên 46 (13/11/2026) |  |  |  | 2026-11-13 | [ALN-SES-20261113-46.md](sessions/2026-11/ALN-SES-20261113-46.md) |
 | SES | ALN-SES-20261114-47 — Phiên 47 (14/11/2026) |  |  |  | 2026-11-14 | [ALN-SES-20261114-47.md](sessions/2026-11/ALN-SES-20261114-47.md) |
 | SES | ALN-SES-20261114-48 — Phiên 48 (14/11/2026) |  |  |  | 2026-11-14 | [ALN-SES-20261114-48.md](sessions/2026-11/ALN-SES-20261114-48.md) |
+| SES | ALN-SES-20261115-49 — Phiên 49 (14–15/11/2026) |  |  |  | 2026-11-15 | [ALN-SES-20261115-49.md](sessions/2026-11/ALN-SES-20261115-49.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |
@@ -79,6 +81,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | DAY | ALN-DAY-20261112 — Nhật ký ngày 12/11/2026 |  |  |  | 2026-11-12 | [ALN-DAY-20261112.md](daily/2026-11/ALN-DAY-20261112.md) |
 | DAY | ALN-DAY-20261113 — Nhật ký ngày 13/11/2026 |  |  |  | 2026-11-13 | [ALN-DAY-20261113.md](daily/2026-11/ALN-DAY-20261113.md) |
 | DAY | ALN-DAY-20261114 — Nhật ký ngày 14/11/2026 |  |  |  | 2026-11-14 | [ALN-DAY-20261114.md](daily/2026-11/ALN-DAY-20261114.md) |
+| DAY | ALN-DAY-20261115 — Nhật ký ngày 15/11/2026 |  |  |  | 2026-11-15 | [ALN-DAY-20261115.md](daily/2026-11/ALN-DAY-20261115.md) |
 | CONS | ALN-CONS-001 — Phản biện kế hoạch AutoLine v0.1 (bản phản biện "linevue" + đánh giá GPT) → kế hoạch v0.2 | v1.0 | DONE |  | 2026-10-29 | [ALN-CONS-001_20261029_CONSULTATION_REPORT_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md](consultations/ALN-CONS-001_20261029_CONSULTATION_REPORT_PHAN_BIEN_KE_HOACH_LINEVUE_GPT.md) |
 | CONS | ALN-CONS-002 — Góp ý PILOT về ALN-FID-000: split theo nhóm · Coverage Recall · LineVue chưa có vết theo khung | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-002_20261029_CONSULTATION_REPORT_PILOT_COVERAGE_RECALL_SPLIT_THEO_NHOM.md](consultations/ALN-CONS-002_20261029_CONSULTATION_REPORT_PILOT_COVERAGE_RECALL_SPLIT_THEO_NHOM.md) |
 | CONS | ALN-CONS-003 — GPT đánh giá EDA-0 + phương án: Hydro / LineVue tách hay gộp, thứ tự FID | v0.1 | DRAFT |  | 2026-10-29 | [ALN-CONS-003_20261029_CONSULTATION_REPORT_GPT_DANH_GIA_EDA0_PHUONG_AN.md](consultations/ALN-CONS-003_20261029_CONSULTATION_REPORT_GPT_DANH_GIA_EDA0_PHUONG_AN.md) |
