@@ -1,0 +1,3284 @@
+{
+ "pilot": {
+  "tat_ca": {
+   "n": 152,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.526,
+    "8–15": 0.224,
+    "16–30": 0.079,
+    "31–50": 0.072,
+    "> 50": 0.053,
+    "không có box": 0.046
+   },
+   "hang_p50": 7.0,
+   "hang_p75": 14.0
+  },
+  "1–2 vết / ảnh": {
+   "n": 22,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.5,
+    "8–15": 0.318,
+    "16–30": 0.091,
+    "31–50": 0.0,
+    "> 50": 0.045,
+    "không có box": 0.045
+   },
+   "hang_p50": 5.0,
+   "hang_p75": 13.0
+  },
+  "3–5": {
+   "n": 58,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.534,
+    "8–15": 0.207,
+    "16–30": 0.069,
+    "31–50": 0.069,
+    "> 50": 0.069,
+    "không có box": 0.052
+   },
+   "hang_p50": 7.0,
+   "hang_p75": 14.5
+  },
+  "≥ 6": {
+   "n": 72,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.528,
+    "8–15": 0.208,
+    "16–30": 0.083,
+    "31–50": 0.097,
+    "> 50": 0.042,
+    "không có box": 0.042
+   },
+   "hang_p50": 7.0,
+   "hang_p75": 14.0
+  },
+  "dong": [
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b0",
+    "hang": 43,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b1",
+    "hang": 7,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b2",
+    "hang": 3,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b3",
+    "hang": 5,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b4",
+    "hang": 2,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b5",
+    "hang": 10,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b6",
+    "hang": 4,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b7",
+    "hang": 1,
+    "so_box": 144,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b0",
+    "hang": 28,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b1",
+    "hang": 12,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b2",
+    "hang": 2,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b3",
+    "hang": 5,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b4",
+    "hang": 7,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b5",
+    "hang": 1,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b6",
+    "hang": 8,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b7",
+    "hang": 10,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b8",
+    "hang": 4,
+    "so_box": 125,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b0",
+    "hang": 4,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b1",
+    "hang": 3,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b2",
+    "hang": 5,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b3",
+    "hang": 30,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b4",
+    "hang": 2,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b5",
+    "hang": 7,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b6",
+    "hang": 9,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b7",
+    "hang": 35,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b8",
+    "hang": null,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b9",
+    "hang": 13,
+    "so_box": 138,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b0",
+    "hang": 1,
+    "so_box": 45,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b1",
+    "hang": 10,
+    "so_box": 45,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b2",
+    "hang": null,
+    "so_box": 45,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b0",
+    "hang": 15,
+    "so_box": 108,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b1",
+    "hang": 4,
+    "so_box": 108,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b2",
+    "hang": 7,
+    "so_box": 108,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b3",
+    "hang": 43,
+    "so_box": 108,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b4",
+    "hang": 14,
+    "so_box": 108,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P06",
+    "video": "inspection_19",
+    "vet": "P06:b0",
+    "hang": 3,
+    "so_box": 42,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P06",
+    "video": "inspection_19",
+    "vet": "P06:b1",
+    "hang": 1,
+    "so_box": 42,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b0",
+    "hang": 1,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b1",
+    "hang": 3,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b2",
+    "hang": 2,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P09",
+    "video": "inspection_22",
+    "vet": "P09:b0",
+    "hang": 14,
+    "so_box": 124,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P09",
+    "video": "inspection_22",
+    "vet": "P09:b1",
+    "hang": 2,
+    "so_box": 124,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b0",
+    "hang": 1,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b1",
+    "hang": 3,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b2",
+    "hang": 50,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b3",
+    "hang": 19,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b4",
+    "hang": 2,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b5",
+    "hang": null,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b6",
+    "hang": 8,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b7",
+    "hang": 4,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b8",
+    "hang": 7,
+    "so_box": 85,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P11",
+    "video": "old_old_video_1",
+    "vet": "P11:b0",
+    "hang": 13,
+    "so_box": 104,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P11",
+    "video": "old_old_video_1",
+    "vet": "P11:b1",
+    "hang": 5,
+    "so_box": 104,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b0",
+    "hang": 3,
+    "so_box": 105,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b1",
+    "hang": 6,
+    "so_box": 105,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b2",
+    "hang": 18,
+    "so_box": 105,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b3",
+    "hang": 7,
+    "so_box": 105,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P13",
+    "video": "inspection_29",
+    "vet": "P13:b0",
+    "hang": 22,
+    "so_box": 127,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P13",
+    "video": "inspection_29",
+    "vet": "P13:b1",
+    "hang": 8,
+    "so_box": 127,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P14",
+    "video": "inspection_05",
+    "vet": "P14:b0",
+    "hang": 3,
+    "so_box": 67,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P14",
+    "video": "inspection_05",
+    "vet": "P14:b1",
+    "hang": 8,
+    "so_box": 67,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b0",
+    "hang": 2,
+    "so_box": 97,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b1",
+    "hang": 73,
+    "so_box": 97,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b2",
+    "hang": 7,
+    "so_box": 97,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b3",
+    "hang": 6,
+    "so_box": 97,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b0",
+    "hang": 7,
+    "so_box": 131,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b1",
+    "hang": null,
+    "so_box": 131,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b2",
+    "hang": 3,
+    "so_box": 131,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b0",
+    "hang": 2,
+    "so_box": 103,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b1",
+    "hang": 1,
+    "so_box": 103,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b2",
+    "hang": 3,
+    "so_box": 103,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P23",
+    "video": "inspection_15",
+    "vet": "P23:b0",
+    "hang": 1,
+    "so_box": 141,
+    "vet_anh": 1
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b0",
+    "hang": null,
+    "so_box": 119,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b1",
+    "hang": 32,
+    "so_box": 119,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b2",
+    "hang": 18,
+    "so_box": 119,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 0,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b3",
+    "hang": 35,
+    "so_box": 119,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b0",
+    "hang": 29,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b1",
+    "hang": 7,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b2",
+    "hang": 1,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b3",
+    "hang": 4,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b4",
+    "hang": 3,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b5",
+    "hang": 10,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b6",
+    "hang": 6,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P01",
+    "video": "inspection_15",
+    "vet": "P01:b7",
+    "hang": 2,
+    "so_box": 126,
+    "vet_anh": 8
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b0",
+    "hang": 16,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b1",
+    "hang": 8,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b2",
+    "hang": 12,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b3",
+    "hang": 10,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b4",
+    "hang": 6,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b5",
+    "hang": 3,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b6",
+    "hang": 5,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b7",
+    "hang": 90,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P02",
+    "video": "inspection_40",
+    "vet": "P02:b8",
+    "hang": 2,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b0",
+    "hang": 32,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b1",
+    "hang": 14,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b2",
+    "hang": 1,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b3",
+    "hang": 23,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b4",
+    "hang": 6,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b5",
+    "hang": 40,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b6",
+    "hang": 41,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b7",
+    "hang": 15,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b8",
+    "hang": 137,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P03",
+    "video": "inspection_29",
+    "vet": "P03:b9",
+    "hang": 12,
+    "so_box": 158,
+    "vet_anh": 10
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b0",
+    "hang": 4,
+    "so_box": 80,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b1",
+    "hang": 15,
+    "so_box": 80,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P04",
+    "video": "inspection_19",
+    "vet": "P04:b2",
+    "hang": 39,
+    "so_box": 80,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b0",
+    "hang": 14,
+    "so_box": 128,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b1",
+    "hang": 1,
+    "so_box": 128,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b2",
+    "hang": 9,
+    "so_box": 128,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b3",
+    "hang": 10,
+    "so_box": 128,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P05",
+    "video": "inspection_04",
+    "vet": "P05:b4",
+    "hang": 6,
+    "so_box": 128,
+    "vet_anh": 5
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P06",
+    "video": "inspection_19",
+    "vet": "P06:b0",
+    "hang": 1,
+    "so_box": 67,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P06",
+    "video": "inspection_19",
+    "vet": "P06:b1",
+    "hang": 2,
+    "so_box": 67,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b0",
+    "hang": 1,
+    "so_box": 91,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b1",
+    "hang": 2,
+    "so_box": 91,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P08",
+    "video": "inspection_15",
+    "vet": "P08:b2",
+    "hang": 3,
+    "so_box": 91,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P09",
+    "video": "inspection_22",
+    "vet": "P09:b0",
+    "hang": 8,
+    "so_box": 95,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P09",
+    "video": "inspection_22",
+    "vet": "P09:b1",
+    "hang": 2,
+    "so_box": 95,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b0",
+    "hang": 5,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b1",
+    "hang": 13,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b2",
+    "hang": 99,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b3",
+    "hang": 33,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b4",
+    "hang": 1,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b5",
+    "hang": null,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b6",
+    "hang": 4,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b7",
+    "hang": 3,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P10",
+    "video": "inspection_40",
+    "vet": "P10:b8",
+    "hang": 2,
+    "so_box": 101,
+    "vet_anh": 9
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P11",
+    "video": "old_old_video_1",
+    "vet": "P11:b0",
+    "hang": 24,
+    "so_box": 110,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P11",
+    "video": "old_old_video_1",
+    "vet": "P11:b1",
+    "hang": null,
+    "so_box": 110,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b0",
+    "hang": 27,
+    "so_box": 120,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b1",
+    "hang": 9,
+    "so_box": 120,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b2",
+    "hang": 58,
+    "so_box": 120,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P12",
+    "video": "inspection_46",
+    "vet": "P12:b3",
+    "hang": 12,
+    "so_box": 120,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P13",
+    "video": "inspection_29",
+    "vet": "P13:b0",
+    "hang": 14,
+    "so_box": 138,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P13",
+    "video": "inspection_29",
+    "vet": "P13:b1",
+    "hang": 1,
+    "so_box": 138,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P14",
+    "video": "inspection_05",
+    "vet": "P14:b0",
+    "hang": 92,
+    "so_box": 96,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P14",
+    "video": "inspection_05",
+    "vet": "P14:b1",
+    "hang": 8,
+    "so_box": 96,
+    "vet_anh": 2
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b0",
+    "hang": 3,
+    "so_box": 93,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b1",
+    "hang": 14,
+    "so_box": 93,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b2",
+    "hang": 11,
+    "so_box": 93,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P16",
+    "video": "inspection_20",
+    "vet": "P16:b3",
+    "hang": 4,
+    "so_box": 93,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b0",
+    "hang": 9,
+    "so_box": 78,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b1",
+    "hang": 59,
+    "so_box": 78,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P21",
+    "video": "inspection_46",
+    "vet": "P21:b2",
+    "hang": 5,
+    "so_box": 78,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b0",
+    "hang": 2,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b1",
+    "hang": 1,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P22",
+    "video": "inspection_04",
+    "vet": "P22:b2",
+    "hang": 5,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P23",
+    "video": "inspection_15",
+    "vet": "P23:b0",
+    "hang": 1,
+    "so_box": 108,
+    "vet_anh": 1
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b0",
+    "hang": 7,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b1",
+    "hang": 3,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b2",
+    "hang": 28,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "pilot",
+    "seed": 1,
+    "anh": "P24",
+    "video": "inspection_47",
+    "vet": "P24:b3",
+    "hang": 54,
+    "so_box": 134,
+    "vet_anh": 4
+   }
+  ]
+ },
+ "q4": {
+  "tat_ca": {
+   "n": 165,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.521,
+    "8–15": 0.182,
+    "16–30": 0.158,
+    "31–50": 0.048,
+    "> 50": 0.061,
+    "không có box": 0.03
+   },
+   "hang_p50": 7.0,
+   "hang_p75": 16.0
+  },
+  "1–2 vết / ảnh": {
+   "n": 54,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.407,
+    "8–15": 0.204,
+    "16–30": 0.185,
+    "31–50": 0.037,
+    "> 50": 0.13,
+    "không có box": 0.037
+   },
+   "hang_p50": 12.0,
+   "hang_p75": 25.5
+  },
+  "3–5": {
+   "n": 72,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.528,
+    "8–15": 0.153,
+    "16–30": 0.181,
+    "31–50": 0.069,
+    "> 50": 0.028,
+    "không có box": 0.042
+   },
+   "hang_p50": 6.0,
+   "hang_p75": 16.0
+  },
+  "≥ 6": {
+   "n": 39,
+   "nhom": {
+    "1–7 (hiện ngay)": 0.667,
+    "8–15": 0.205,
+    "16–30": 0.077,
+    "31–50": 0.026,
+    "> 50": 0.026,
+    "không có box": 0.0
+   },
+   "hang_p50": 5.0,
+   "hang_p75": 8.0
+  },
+  "dong": [
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b0",
+    "hang": 8,
+    "so_box": 120,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b1",
+    "hang": 96,
+    "so_box": 120,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q02",
+    "video": "inspection_04",
+    "vet": "Q02:b0",
+    "hang": 1,
+    "so_box": 89,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q03",
+    "video": "inspection_04",
+    "vet": "Q03:b0",
+    "hang": 13,
+    "so_box": 130,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b0",
+    "hang": 22,
+    "so_box": 121,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b1",
+    "hang": null,
+    "so_box": 121,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b2",
+    "hang": 16,
+    "so_box": 121,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b0",
+    "hang": 7,
+    "so_box": 116,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b1",
+    "hang": 30,
+    "so_box": 116,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q06",
+    "video": "inspection_05",
+    "vet": "Q06:b0",
+    "hang": 17,
+    "so_box": 93,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q07",
+    "video": "inspection_05",
+    "vet": "Q07:b0",
+    "hang": 21,
+    "so_box": 101,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b0",
+    "hang": 13,
+    "so_box": 103,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b1",
+    "hang": 3,
+    "so_box": 103,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b2",
+    "hang": 1,
+    "so_box": 103,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b3",
+    "hang": 2,
+    "so_box": 103,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b4",
+    "hang": 25,
+    "so_box": 103,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b0",
+    "hang": 1,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b1",
+    "hang": 5,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b2",
+    "hang": 75,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b3",
+    "hang": 8,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b4",
+    "hang": 4,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b5",
+    "hang": 9,
+    "so_box": 147,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b0",
+    "hang": 9,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b1",
+    "hang": 1,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b2",
+    "hang": 20,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b3",
+    "hang": 7,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b4",
+    "hang": 2,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b5",
+    "hang": 26,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b6",
+    "hang": 3,
+    "so_box": 123,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b0",
+    "hang": 5,
+    "so_box": 129,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b1",
+    "hang": 6,
+    "so_box": 129,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b0",
+    "hang": 31,
+    "so_box": 92,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b1",
+    "hang": 12,
+    "so_box": 92,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b2",
+    "hang": 3,
+    "so_box": 92,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b3",
+    "hang": 13,
+    "so_box": 92,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q15",
+    "video": "inspection_22",
+    "vet": "Q15:b0",
+    "hang": 43,
+    "so_box": 127,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b0",
+    "hang": 29,
+    "so_box": 95,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b1",
+    "hang": 8,
+    "so_box": 95,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b0",
+    "hang": 62,
+    "so_box": 113,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b1",
+    "hang": 16,
+    "so_box": 113,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b0",
+    "hang": 6,
+    "so_box": 113,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b1",
+    "hang": 1,
+    "so_box": 113,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b2",
+    "hang": 22,
+    "so_box": 113,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b3",
+    "hang": 4,
+    "so_box": 113,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b0",
+    "hang": 1,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b1",
+    "hang": 85,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b2",
+    "hang": 4,
+    "so_box": 119,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q22",
+    "video": "inspection_40",
+    "vet": "Q22:b0",
+    "hang": null,
+    "so_box": 129,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b0",
+    "hang": 7,
+    "so_box": 113,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b1",
+    "hang": 6,
+    "so_box": 113,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b2",
+    "hang": 6,
+    "so_box": 113,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b3",
+    "hang": 3,
+    "so_box": 113,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b4",
+    "hang": 12,
+    "so_box": 113,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b0",
+    "hang": 20,
+    "so_box": 109,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 0,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b1",
+    "hang": 1,
+    "so_box": 109,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b0",
+    "hang": 2,
+    "so_box": 103,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b1",
+    "hang": 27,
+    "so_box": 103,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q02",
+    "video": "inspection_04",
+    "vet": "Q02:b0",
+    "hang": 1,
+    "so_box": 84,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q03",
+    "video": "inspection_04",
+    "vet": "Q03:b0",
+    "hang": 8,
+    "so_box": 117,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b0",
+    "hang": 6,
+    "so_box": 139,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b1",
+    "hang": 7,
+    "so_box": 139,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b2",
+    "hang": 2,
+    "so_box": 139,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b0",
+    "hang": 3,
+    "so_box": 104,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b1",
+    "hang": 5,
+    "so_box": 104,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q06",
+    "video": "inspection_05",
+    "vet": "Q06:b0",
+    "hang": 4,
+    "so_box": 112,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q07",
+    "video": "inspection_05",
+    "vet": "Q07:b0",
+    "hang": 12,
+    "so_box": 117,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b0",
+    "hang": 15,
+    "so_box": 87,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b1",
+    "hang": 6,
+    "so_box": 87,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b2",
+    "hang": 2,
+    "so_box": 87,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b3",
+    "hang": 1,
+    "so_box": 87,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b4",
+    "hang": 5,
+    "so_box": 87,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b0",
+    "hang": 1,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b1",
+    "hang": 2,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b2",
+    "hang": 3,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b3",
+    "hang": 8,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b4",
+    "hang": 5,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b5",
+    "hang": 6,
+    "so_box": 119,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b0",
+    "hang": 1,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b1",
+    "hang": 2,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b2",
+    "hang": 6,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b3",
+    "hang": 7,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b4",
+    "hang": 9,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b5",
+    "hang": 8,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b6",
+    "hang": 3,
+    "so_box": 119,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b0",
+    "hang": 25,
+    "so_box": 117,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b1",
+    "hang": 14,
+    "so_box": 117,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b0",
+    "hang": null,
+    "so_box": 87,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b1",
+    "hang": 13,
+    "so_box": 87,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b2",
+    "hang": 1,
+    "so_box": 87,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b3",
+    "hang": 26,
+    "so_box": 87,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q15",
+    "video": "inspection_22",
+    "vet": "Q15:b0",
+    "hang": 12,
+    "so_box": 122,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b0",
+    "hang": 3,
+    "so_box": 94,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b1",
+    "hang": 2,
+    "so_box": 94,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b0",
+    "hang": 15,
+    "so_box": 109,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b1",
+    "hang": 3,
+    "so_box": 109,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b0",
+    "hang": 6,
+    "so_box": 99,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b1",
+    "hang": 35,
+    "so_box": 99,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b2",
+    "hang": 4,
+    "so_box": 99,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b3",
+    "hang": 16,
+    "so_box": 99,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b0",
+    "hang": 1,
+    "so_box": 117,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b1",
+    "hang": 19,
+    "so_box": 117,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b2",
+    "hang": 4,
+    "so_box": 117,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q22",
+    "video": "inspection_40",
+    "vet": "Q22:b0",
+    "hang": 98,
+    "so_box": 118,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b0",
+    "hang": 7,
+    "so_box": 109,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b1",
+    "hang": 3,
+    "so_box": 109,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b2",
+    "hang": 10,
+    "so_box": 109,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b3",
+    "hang": 15,
+    "so_box": 109,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b4",
+    "hang": 4,
+    "so_box": 109,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b0",
+    "hang": 12,
+    "so_box": 107,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 1,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b1",
+    "hang": 3,
+    "so_box": 107,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b0",
+    "hang": 1,
+    "so_box": 136,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q01",
+    "video": "inspection_04",
+    "vet": "Q01:b1",
+    "hang": null,
+    "so_box": 136,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q02",
+    "video": "inspection_04",
+    "vet": "Q02:b0",
+    "hang": 1,
+    "so_box": 129,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q03",
+    "video": "inspection_04",
+    "vet": "Q03:b0",
+    "hang": 7,
+    "so_box": 142,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b0",
+    "hang": 6,
+    "so_box": 163,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b1",
+    "hang": null,
+    "so_box": 163,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q04",
+    "video": "inspection_04",
+    "vet": "Q04:b2",
+    "hang": 17,
+    "so_box": 163,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b0",
+    "hang": 4,
+    "so_box": 124,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q05",
+    "video": "inspection_05",
+    "vet": "Q05:b1",
+    "hang": 7,
+    "so_box": 124,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q06",
+    "video": "inspection_05",
+    "vet": "Q06:b0",
+    "hang": 2,
+    "so_box": 137,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q07",
+    "video": "inspection_05",
+    "vet": "Q07:b0",
+    "hang": 96,
+    "so_box": 136,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b0",
+    "hang": 8,
+    "so_box": 133,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b1",
+    "hang": 9,
+    "so_box": 133,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b2",
+    "hang": 4,
+    "so_box": 133,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b3",
+    "hang": 2,
+    "so_box": 133,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q08",
+    "video": "inspection_05",
+    "vet": "Q08:b4",
+    "hang": 23,
+    "so_box": 133,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b0",
+    "hang": 3,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b1",
+    "hang": 4,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b2",
+    "hang": 31,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b3",
+    "hang": 6,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b4",
+    "hang": 5,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q09",
+    "video": "inspection_15",
+    "vet": "Q09:b5",
+    "hang": 8,
+    "so_box": 153,
+    "vet_anh": 6
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b0",
+    "hang": 2,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b1",
+    "hang": 3,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b2",
+    "hang": 16,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b3",
+    "hang": 11,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b4",
+    "hang": 5,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b5",
+    "hang": 1,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q10",
+    "video": "inspection_19",
+    "vet": "Q10:b6",
+    "hang": 6,
+    "so_box": 146,
+    "vet_anh": 7
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b0",
+    "hang": 49,
+    "so_box": 149,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q12",
+    "video": "inspection_19",
+    "vet": "Q12:b1",
+    "hang": 13,
+    "so_box": 149,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b0",
+    "hang": 37,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b1",
+    "hang": 16,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b2",
+    "hang": 2,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q14",
+    "video": "inspection_20",
+    "vet": "Q14:b3",
+    "hang": 38,
+    "so_box": 134,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q15",
+    "video": "inspection_22",
+    "vet": "Q15:b0",
+    "hang": 137,
+    "so_box": 165,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b0",
+    "hang": 28,
+    "so_box": 106,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q18",
+    "video": "inspection_29",
+    "vet": "Q18:b1",
+    "hang": 6,
+    "so_box": 106,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b0",
+    "hang": 24,
+    "so_box": 123,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q19",
+    "video": "inspection_29",
+    "vet": "Q19:b1",
+    "hang": 14,
+    "so_box": 123,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b0",
+    "hang": 5,
+    "so_box": 131,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b1",
+    "hang": 44,
+    "so_box": 131,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b2",
+    "hang": 16,
+    "so_box": 131,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q20",
+    "video": "inspection_40",
+    "vet": "Q20:b3",
+    "hang": 1,
+    "so_box": 131,
+    "vet_anh": 4
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b0",
+    "hang": 4,
+    "so_box": 154,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b1",
+    "hang": 108,
+    "so_box": 154,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q21",
+    "video": "inspection_40",
+    "vet": "Q21:b2",
+    "hang": 6,
+    "so_box": 154,
+    "vet_anh": 3
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q22",
+    "video": "inspection_40",
+    "vet": "Q22:b0",
+    "hang": 92,
+    "so_box": 148,
+    "vet_anh": 1
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b0",
+    "hang": 30,
+    "so_box": 129,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b1",
+    "hang": 8,
+    "so_box": 129,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b2",
+    "hang": 5,
+    "so_box": 129,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b3",
+    "hang": 2,
+    "so_box": 129,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q23",
+    "video": "inspection_47",
+    "vet": "Q23:b4",
+    "hang": 17,
+    "so_box": 129,
+    "vet_anh": 5
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b0",
+    "hang": 77,
+    "so_box": 132,
+    "vet_anh": 2
+   },
+   {
+    "tap": "q4",
+    "seed": 2,
+    "anh": "Q28",
+    "video": "old_old_video_3",
+    "vet": "Q28:b1",
+    "hang": 1,
+    "so_box": 132,
+    "vet_anh": 2
+   }
+  ]
+ }
+}

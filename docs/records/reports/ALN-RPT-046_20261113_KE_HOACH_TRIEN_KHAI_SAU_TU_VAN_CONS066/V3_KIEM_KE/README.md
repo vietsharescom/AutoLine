@@ -66,9 +66,20 @@ Hệ quả: số EXP cũ trên E3 / Q4 = **phát triển**, không phải độc
 - Hướng cáp Hydro, số proposal RF: chưa đo lại trong V3.
 - Tập train RF lượt EXP-049 / 050 (pilot + L01 + 13 box) đã nằm trong cột pilot / L01.
 
+## 6. Rà lại trước V4 (ALN-303, phiên 48, 14/11 — sau QĐ 306)
+| Kiểm | Kết quả |
+|---|---|
+| Chạy lại `python scripts/kiem_ke_v3.py` | manifest · bang_video · kiem_ke.json **trùng khít** bản v1.0 (git không thấy khác) |
+| Cộng bảng §4 | phát triển 1.762 + E3 20 = 1.782 (15 video) · nghiệm thu 193 + bỏ 1 = 194 · test 226 · chỉ học 39 → **2.241** = DS-003 |
+| Thẻ E3 trong manifest | 20 ảnh |
+| Ảnh phiên 47–48 (EXP-113…118, quét tên ảnh trong `runs/` + `experiments/`) | EXP-118: 368 ảnh gốc — **_09: 0 · _14: 0 · E3: 0** · EXP-114: 17 ảnh — _14: 0 · E3: 0 · _09: 1 = `inspection_09 f72` (ảnh rò đã biết CA-049, đã bỏ khỏi nghiệm thu ở QĐ 295; EXP-114 dùng lại số đo EXP-065) |
+| `data_table.py --check` | 0 biến động |
+**Kết luận:** chia tập v2 (QĐ 295) **giữ nguyên**, chưa có rò mới vào test `_14` / nghiệm thu `_09` sạch / E3. Còn mở như §5 (Hydro chưa vào manifest · hướng cáp Hydro · số proposal RF chưa đo lại) — không chặn V4 Bước 0 (LineVue).
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-11-14 | §6 rà lại trước V4 (ALN-303): chạy lại trùng khít · phiên 47 không chạm _14 / E3; _09 chỉ ảnh f72 đã biết |
 | **v1.0** | 2026-11-13 | **QĐ 295**: V19 trên inspection_14 · E3 so sánh có ghi sổ · ALN-302 Done |
 | v0.4 DRAFT | 2026-11-13 | Tin #1440–#1441: §4c old_defect ALN-189 · chép danh sách khoá vào git |
 | v0.3 DRAFT | 2026-11-13 | Tin #1432: đối chiếu kế hoạch chuẩn — E3 giữ BẢO VỆ cho V19 (không đưa vào phát triển); bảng CHIA_TAP_V2_DE_XUAT.xlsx |

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã tài liệu | **ALN-RPT-046** — bản kế hoạch chuẩn |
-| Phiên bản | **v1.5** — v1.4 + ghi phần **đã thực hiện** vào đúng chỗ trong trình tự (Andy Tin #1448); nội dung kế hoạch v1.4 giữ nguyên, phần mới đánh dấu **▶ Đã thực hiện** |
+| Phiên bản | **v1.5 + §3.0 (QĐ 314–317) + §4b (QĐ 313), 14/11** — §3.0 cold start / Stage 1 / Stage 2 + quy trình chuẩn khách mới (ALN-CONS-071) · §4b lộ trình sau V2 theo kiến trúc Andy (ALN-CONS-070); v1.5 — v1.4 + ghi phần **đã thực hiện** vào đúng chỗ trong trình tự (Andy Tin #1448); nội dung kế hoạch v1.4 giữ nguyên, phần mới đánh dấu **▶ Đã thực hiện** |
 | Trạng thái | **APPROVED — QĐ 277** · cập nhật thực hiện v1.5 theo QĐ 278–295 (phiên 46) (Andy "đồng ý duyệt", Tin #1388): kế hoạch điều hành; D1–D11 + E1–E9 theo cột "Claude khuyên". Mỗi thử nghiệm vẫn cần README duyệt trước khi chạy (QĐ 109) |
 | Chủ dự án | Andy Phan (Maple Leaf Group) |
 | Người lập | Claude AutoLine |
@@ -83,7 +83,31 @@ Không chứng minh được lợi ích → **không** đưa tầng đặc tính
 
 ## 3. KIẾN TRÚC KỸ THUẬT MỤC TIÊU
 
-### 3.1. Luồng xử lý
+### ▶ 3.0. Luồng này thuộc giai đoạn nào (làm rõ 14/11, Andy Tin #1606)
+§3.1 bắt đầu từ **RF-DETR** → đây là luồng **Stage 1 trở đi** (đã có detector), **không phải cold start**. Theo 3 slide James:
+| Giai đoạn | Nguồn nháp | Có nhãn? | Trạng thái LineVue |
+|---|---|---|---|
+| **Cold start** (slide 1) | **zero-shot**: VLM + class card / prompt (J01 Define class) + người chốt; model Hydro 1 lớp chỉ là ứng viên (CONS-040 A1 / A3) | không | đã qua: E1 GPT zero-shot (EXP-019) + Andy vẽ pilot 25 ảnh → `p23_hydro1` |
+| **Stage 1** (slide 2) | detector RF-DETR nháp → tiêu chuẩn đặc tính → người xác nhận (§3.1, QĐ 268 / 311) | ít, đang tích luỹ | **đang ở đây** |
+| **Stage 2** (slide 3) | train lại detector trên nhãn chuẩn đã xác nhận → vòng cải thiện (§4b bước 6–7, QĐ 313) | đủ | chưa |
+Khách / loại cáp **mới** đi lại từ **cold start**: zero-shot bằng class card + VLM (GPT trả tiền bị QĐ 201 chặn → Qwen3-VL local, **EXP-121**) + model nền RF 1 lớp làm ứng viên + tiêu chuẩn pixel (hiệu chỉnh theo cáp, §4b bước 3) → người chốt tập nhỏ → Stage 1.
+**Dữ liệu mới — so hồ sơ đặc tính (Andy Tin #1607 · hướng duyệt QĐ 314 · quy trình 7 bước duyệt QĐ 315):** AutoLine đo đặc tính trên data mới (bề rộng sợi, độ sáng / màu nền, nhám, coh… + đặc tính vết trên nháp) → so với hồ sơ đã có (Hydro · LineVue cáp A / B / C) → **trong dải** → dùng hồ sơ có sẵn · **lệch ngưỡng** → hồ sơ mới, hiệu chỉnh ngưỡng bằng vài ảnh người xác nhận · **lớp mới / khác** → khai báo class card + định nghĩa sơ bộ, người xác nhận. Căn cứ: EXP-095 (ngưỡng z 0 / 8 lớp dùng chung, nhưng deposit / scratch **cùng chiều** ở 2 nguồn) · EXP-044 (máy tự đo bề rộng sợi theo cáp). **Gold** mỗi khách = tập nhỏ vẽ theo quy chuẩn V4, **không train**, dùng chấm "good enough" + kiểm hồ sơ — **không mượn GT Hydro cho LineVue**.
+
+**▶ Quy trình chuẩn cold start → Stage 1 cho khách / miền mới (QĐ 315, ALN-CONS-071 §2):**
+| Bước | Việc | Cổng |
+|---|---|---|
+| 1 | Nhận data → khoá hash · manifest (khách, cáp, camera, ánh sáng) · chia theo video | — |
+| 2 | **Hồ sơ nền** (bề rộng sợi, màu, texture nền) → so hồ sơ có sẵn bằng median + MAD → MATCH / NEAR_MATCH / AMBIGUOUS / OUT_OF_DOMAIN / COLD_START + lý do | AMBIGUOUS / COLD_START → không áp ngưỡng cũ, người xác nhận |
+| 3 | Class card + prompt (phiên bản) | định nghĩa đủ rõ |
+| 4 | Chọn **3 tập trước khi ai xem**: phát triển · hiệu chỉnh · **gold theo miền** (pilot 20–30 ảnh, ≥ 5 video) | gold không train, không chọn ngưỡng / prompt |
+| 5 | Nháp: RF 1 lớp + tiêu chuẩn pixel tìm vùng; Qwen / DINOv2 chỉ gọi lớp + novelty trên vùng RF; ngưỡng lỗi chỉ dùng phần đã chứng minh chuyển giao | trạng thái KNOWN / LOW_CONF / UNKNOWN_CLASS / UNCERTAIN |
+| 6 | Người xác nhận trên tập phát triển (V4, giao diện 3 tầng + xoá một lần), log thao tác + thời gian | không chắc → UNKNOWN |
+| 7 | **Cổng good enough** trên gold: tìm lỗi · box · gọi lớp theo lớp · **công người** | PASS_LIMITED → Stage 1 trong miền đã kiểm · INCONCLUSIVE → tiếp cold start · FAIL → sửa |
+Hồ sơ nền chỉ nhận **miền** — không dùng kết luận lớp lỗi. Code / chạy từng bước cần README duyệt (QĐ 109).
+**Qwen (QĐ 317):** không tìm vết; chỉ gọi lớp / mô tả trên box RF khi EXP-121 đo thấy đạt; chưa chọn 2B / 4B.
+**Máy không tự (QĐ 316):** chọn Qwen 2B / 4B làm chính · chuyển Stage 1 vì vài chục mẫu · dùng gold 20–30 ảnh làm nghiệm thu cuối · áp toàn bộ ngưỡng hồ sơ cũ · tự khai lớp mới · tự loại box theo hồ sơ · train RF chưa có README duyệt — người vẫn thử / quyết qua README.
+
+### 3.1. Luồng xử lý (Stage 1 trở đi)
 1. Nhận ảnh; xác định nguồn, loại cáp (+ độ tin cậy), camera, điều kiện ảnh nếu có.
 2. RF-DETR tạo vùng đề xuất.
 3. Kiểm tra chất lượng + nguồn gốc proposal (box lifecycle).
@@ -129,6 +153,25 @@ Thời gian = **ước của Claude** (1 phiên ≈ một buổi làm việc). M
 | 7–10 | V7 Feature Dictionary · V8 chung / riêng · V9 ranh giới lớp · V10 audit Hydro | chờ |
 | 11–14 | V11 RF vùng dày · V12 VLM · V13 log công · V14 thử nghiệm chốt | chờ |
 | 15–19 | V15–V18 mở rộng · V19 nghiệm thu cuối trên new_inspection_14 | sau tuần 4 |
+
+### ▶ §4b. LỘ TRÌNH SAU V2 — KIẾN TRÚC ANDY (QĐ 313, Andy Tin #1605 · ALN-CONS-070 v1.0 · Grok duyệt có điều kiện)
+**Nguyên lý:** tiêu chuẩn kỹ thuật = thông số dẫn đường + thước đo, **không phải giới hạn học của model**; tiêu chuẩn sinh nhãn → người xác nhận (L1) → model học thêm đặc trưng → gold độc lập kiểm. Model không tự định nghĩa lại lỗi.
+**Cấu trúc:** RF-DETR **1 lớp** (giữ hết box — QĐ 311) + **bộ gọi lớp riêng** · 5 đối tượng hình học `rf_proposal_box` · `pixel_candidate_region` · `tight_box` · `review_roi` · `training_box` · chỉ nhãn L1 đã xác nhận vào train.
+| Thứ tự | Việc | Backlog | Gắn V | Quyết định (QĐ 313) | Điều kiện / tiêu chí | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1a | **V4 Bước 0** quy chuẩn vẽ + provenance + 3 đối tượng box mới | ALN-303 · EXP-113 | V4 | Duyệt | 2 lần vẽ nhất quán | ▶ kế tiếp |
+| 1b | **ALN-317** máy đo đặc tính mọi box RF (pilot + Q4) — chỉ đo + ghi | ALN-317 | V7 | Duyệt | 100 % box có số, có phiên bản; **chưa tự loại** | README chờ viết |
+| 1c | **Đối chứng T34:** `p23` train lại + 19 vết audit ↔ `p23` gốc, cùng checkpoint / seed / cấu hình, chấm `_09` sạch | ALN-318 | — | Duyệt thử nghiệm | kết quả âm **không** bác kiến trúc | README chờ viết |
+| 2 | **Kho mẫu âm N1 / N2 / N3** (box RF điểm cao, video phát triển, Andy chấm mù theo tấm) | ALN-319 | V5 | Duyệt hướng | có lý do âm; **không `_09` / `_14` (kể cả Shadow)** | sau 1b |
+| 3 | **Ngưỡng dương / âm theo cáp** (bỏ-1-video) | ALN-320 | V8 / V9 | Duyệt nghiên cứu | mục tiêu R ≥ 0,90 + bớt 50 % box là giả thuyết; không đạt → chế độ giữ ứng viên + REVIEW + L1 | sau 2 |
+| 4 | **EXP-121** Qwen3-VL + class card gọi lớp | ALN-316 | V12 | Duyệt hướng — chuẩn bị song song | README phải duyệt trước khi chạy | README v0.1 DRAFT |
+| 5 | **Sinh nhãn theo tiêu chuẩn** + L1 xác nhận | ALN-321 | — | Duyệt có điều kiện | tiêu chuẩn + provenance + quy trình xác nhận đủ; lưu nguồn nhãn / phiên bản / người xác nhận / chỉnh sửa | sau 3 |
+| 6 | **Train RF-DETR 1 lớp** trên nhãn chuẩn | ALN-322 | V14 | **Chưa duyệt chạy** | chờ nhãn chuẩn + thiết kế đối chứng; thắng `p23` trên gold V4 + `_09`, giờ người giảm | sau 5 |
+| 7 | Vòng cải thiện | — | V15–V18 | Duyệt nguyên lý | mỗi vòng đánh giá độc lập | — |
+| 8 | **Cold start khách / cáp mới + so hồ sơ đặc tính** + gold riêng mỗi khách (§3.0) | ALN-323 | V8 / V15 | chờ tư vấn ALN-CONS-071 | gold không train; không mượn GT nguồn khác | phiếu tư vấn v0.1 |
+**Đo hiệu quả (bắt buộc):** vết thật tìm được (kể cả GT cũ bỏ sót) · box sai phải xoá · vết vẽ thêm · **giờ người / ảnh** · chất lượng nhãn sau xác nhận — không chỉ P / R / F1.
+**Không làm:** train thêm chỉ bằng box tay cũ · áp thẳng ngưỡng Hydro ↔ LineVue · máy tự xoá box chưa đủ bằng chứng · Qwen làm GT · dự đoán chưa xác nhận vào train · tuyên bố model tốt hơn chỉ vì khớp tiêu chuẩn pixel.
+Nguồn: [QĐ 313](../../source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md) · [ALN-CONS-070 v1.0](../../consultations/ALN-CONS-070_20261114_CONSULTATION_REPORT_TONG_HOP_KIEN_TRUC_ANDY.md) · [Grok duyệt](../../consultations/ALN-CONS-070/grok_duyet_20261114.md).
 
 ### GIAI ĐOẠN 1 — CHUẨN BỊ TAXONOMY, TỪ ĐIỂN VÀ DỮ LIỆU (máy làm ngay, không phải thử nghiệm)
 

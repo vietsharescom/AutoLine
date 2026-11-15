@@ -1,5 +1,5 @@
 ref: ALN-REF-018 V3 — Phần B Annotation Specification
-phien_ban: '0.4'
+phien_ban: '0.7'
 ngay: '2026-11-14'
 trang_thai_tai_lieu: 'APPROVED khung (QĐ 292) · v0.2 (14/11, Andy Tin #1494) thêm DENSE_REGION · uncertain_box · liên kết id · quy tắc vùng li ti theo EXP-113 v1.0 (QĐ 296); luật vẽ chi tiết + ngưỡng =
   V4 / EXP-072 / V11'
@@ -36,11 +36,14 @@ chung:
     cay_gom_qd302:
       trang_thai: ỨNG VIÊN — hiệu chỉnh trên 33 ô EXP-072, chưa kiểm tập mới
       b1_vung: rộng ≥ 0,8 sợi và ≤ 1 vết tối → DENSE_REGION
+      b1_qd308: 'cờ B ≥ 0,19 sợi (T 70, EXP-115 §9: R 0,89 · P 0,62 trên 34 ô; bỏ-1-video 0,56 / 0,56) → máy điền sẵn DENSE_REGION mức L1, người xác nhận / đổi sang 1 vết (QĐ 308, Andy Tin #1561) — thay "b1 tạm người xem"'
       b2_mot_vet: rộng ≤ 0,52 sợi và dài ≥ 1,5 sợi và tương phản vết tối ≤ 0,67 → 1 vết scratch (tự gán)
       b3_ngan: dài < 1,5 sợi → người xem (khoét / ngấn hay nhỏ chưa gọi xước)
+      b3_qd307: 'người chọn vẽ scratch hoặc không vẽ (không dùng OTHER cho vết nhỏ) — EXP-072 nhóm C 11 ô: vẽ 7 (ô 2 · 8 · 12 · 13 · 19 · 21 · 30) · không vẽ 4 (ô 4 · 7 · 11 · 18) (QĐ 307, Andy Tin #1557)'
+      b3_qd309: 'vết ngắn < 1,5 sợi → máy vẽ sẵn scratch L1, người xác nhận / xoá; rộng < 0,15 hoặc > 0,58 sợi → cờ "nghi không vẽ" lên đầu hàng (16 vết EXP-072: vẽ hết 0,81 · luật rộng 16 / 16 trong mẫu, ngưỡng tạm — kiểm V4) (QĐ 309, Andy Tin #1565) — thay "b3 người xem"'
       b4_con_lai: → người xem, nghi nhô
       nguong_gom_1_vet: mọi mảnh trong dải rộng ≤ 0,5 sợi, dài ≥ 1,5 sợi = 1 vết; li ti bên trong = cờ vi mô
-      cong_lop_qd304: 'trước cây gom: chỉ box máy gọi scratch tin ≥ 0,966 (EXP-118 C3) mới vào cây; còn lại người chọn lớp · b1 vùng li ti tạm người xem (kiểm mù 0 / 4)'
+      cong_lop_qd304: 'trước cây gom: chỉ box máy gọi scratch tin ≥ 0,966 (EXP-118 C3) mới vào cây; còn lại người chọn lớp · b1 vùng li ti → điền sẵn L1 theo QĐ 308 (trước: tạm người xem, kiểm mù 0 / 4)'
   khoang_cach_gop: KHÔNG dùng khe 0,5 sợi (hay khoảng cách nào) để gộp — chỉ là dấu hiệu (EXP-113 §2.6, E4)
 lop:
 - node: LONG_SCRATCH

@@ -2240,19 +2240,127 @@ items:
   cha: ALN-053
   ten: 'EXP-118 cổng lớp vòng 3: máy học 306 box → tấm mù ~50 box nháp RF (ưu tiên abrasion / deposit) → Andy chấm → mục tiêu macro-F1 ≥ 0,70 → dùng cổng 3 lớp có cờ (tin thấp → người)'
   uu_tien: 1
-  trang_thai: To Do
-  nguoi: Claude sinh tấm (tam_cham_vong2.py làm mẫu) → Andy chấm
+  trang_thai: Done
+  nguoi: 'Andy chấm xong Tin #1551 → hoc_lai_vong3.py: 345 box macro-F1 0,677 — KHÔNG ĐẠT 0,70, bão hoà (abrasion recall 0,52); EXP-118 §12'
   dod: 'macro-F1 bỏ-1-video ≥ 0,70; ghi EXP-118 §12'
+  kiem:
+  - 'has:experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md|## 12. Vòng 3'
   tai_lieu: 'experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md'
 - key: ALN-313
   loai: Task
   cha: ALN-053
   ten: 'Chờ Andy (phiên 47): (a) vết "nhỏ chưa gọi lỗi" EXP-072 ô 2 · 4 · 7 · 8 · 11 · 12 · 13 · 18 · 19 · 21 · 30 là xước nhỏ hay bẩn / chấm (OTHER)? (b) dùng cờ "nghi vùng li ti" (B ≥ 0,19 sợi, bắt 8 / 9, P 0,62) xếp hàng người xem?'
   uu_tien: 2
-  trang_thai: Waiting Andy
-  nguoi: Andy trả lời
+  trang_thai: Done
+  nguoi: '(a) XONG QĐ 307 (Tin #1557): vẽ 7 · không vẽ 4 · OTHER 0 · (b) XONG QĐ 308 (Tin #1561): cờ B ≥ 0,19 → điền sẵn DENSE_REGION L1'
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
+  xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-324
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy duyệt kế hoạch chi tiết theo task ALN-RPT-046 (KE_HOACH_CHI_TIET_TASK_v0.1: 27 task T01–T27, FID-022…027, EXP-123…131) + quyết vai trò GPT (gọi lớp cùng Qwen / không) + có thêm task đo RF Hydro zero-shot trên cáp mới'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt (phiên 48 Tin #1631–#1634 chưa trả lời)'
+  dod: 'Andy duyệt / sửa kế hoạch task → backlog từng task T01–T27 + làm ngay T01 / T03 / T06 / T07'
+  tai_lieu: 'docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.1.md'
+- key: ALN-323
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-122 · cold start khách / cáp mới + so hồ sơ đặc tính (Andy Tin #1607): data mới → đo đặc tính nền + vết → so hồ sơ Hydro / LineVue A·B·C → trong dải dùng hồ sơ cũ · lệch → hồ sơ mới + hiệu chỉnh · lớp mới → class card; gold riêng mỗi khách (V4, không train) chấm good enough'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'QĐ 314–317 · README ALN-EXP-122 v0.1 DRAFT (thử gán hồ sơ nền bỏ-1-video, Tin #1626) — chờ Andy duyệt (QĐ 109)'
+  dod: 'Quy trình cold start → Stage 1 có tiêu chí + thiết kế so hồ sơ (đầu vào · phép đo · quyết định · kiểm)'
+  tai_lieu: 'experiments/ALN-EXP-122_20261114_GAN_HO_SO_NEN_BO_1_VIDEO/README.md'
+- key: ALN-318
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 313 bước 1c — đối chứng giả thuyết T34: train lại p23 trên pilot + 19 vết audit (vet_chua_ve EXP-045) ↔ p23 gốc, cùng checkpoint / seed / cấu hình, chấm _09 sạch'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Claude viết README → Andy duyệt (QĐ 109)'
+  dod: 'bảng R / P / box / ảnh 2 model; kết quả âm không bác kiến trúc'
+  tai_lieu: 'docs/records/source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md'
+- key: ALN-319
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 313 bước 2 — kho mẫu âm N1 nền vật liệu / N2 hiện tượng ảnh / N3 dễ nhầm: box RF điểm cao trên video phát triển, Andy chấm mù theo tấm, có lý do âm; không _09 / _14 (kể cả Shadow)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'sau ALN-317; Andy chấm ~6 tấm'
+  dod: '≥ 300 âm + 200 dương có lý do, provenance'
+  tai_lieu: 'docs/records/source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md'
+- key: ALN-320
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 313 bước 3 — ngưỡng dương / âm theo cáp (bỏ-1-video) trên đặc tính ALN-317 + kho ALN-319'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'README → Andy duyệt'
+  dod: 'bảng AUC + ngưỡng theo cáp; R ≥ 0,90 + bớt 50 % box là giả thuyết'
+  tai_lieu: 'docs/records/source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md'
+- key: ALN-321
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 313 bước 5 — sinh nhãn theo tiêu chuẩn trên lô mới + người xác nhận L1, lưu nguồn nhãn / phiên bản tiêu chuẩn + code / box gốc / người xác nhận / chỉnh sửa'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'chỉ khi tiêu chuẩn + provenance + quy trình xác nhận đủ'
+  dod: 'bộ nhãn chuẩn đã L1 + tỉ lệ người sửa'
+  tai_lieu: 'docs/records/source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md'
+- key: ALN-322
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 313 bước 6 — train RF-DETR 1 lớp trên nhãn chuẩn đã xác nhận (CHƯA DUYỆT CHẠY)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'chờ ALN-321 + thiết kế đối chứng'
+  dod: 'thắng p23 trên gold V4 + _09 sạch; giờ người / ảnh giảm'
+  tai_lieu: 'docs/records/source/20261114_andy_aln_qd313_duyet_kien_truc_andy_lo_trinh_cons070.md'
+- key: ALN-317
+  loai: Task
+  cha: ALN-053
+  ten: 'Kiến trúc Andy (Tin #1592 / #1596 / #1598): (1) khảo sát pixel → tiêu chuẩn REF-018 V3 · (2) code tiêu chuẩn sau RF (giữ hết box → đo đặc tính → luật dương + âm → giữ / gọi lớp / cờ) + sinh nhãn theo tiêu chuẩn (người xác nhận L1, gồm vết nhỏ / lạ GT cũ thiếu) → TRAIN RF-DETR học tiếp trên nhãn chuẩn · (3) tiêu chuẩn = thông số dẫn đường + thước, model học đặc trưng nâng độ chính xác. Bước đầu: README áp luật spec lên kho box RF pilot / Q4'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Claude viết README EXP (DRAFT) → Andy duyệt (QĐ 109)'
+  dod: 'Luật spec chạy trên kho box RF pilot + Q4: box / ảnh còn lại · R (kiểm theo đáp án) · mẫu Andy chấm mù; đặc tính nào thiếu định nghĩa âm → ghi để bổ sung spec'
+  tai_lieu: 'docs/records/consultations/ALN-CONS-069_20261114_CONSULTATION_REPORT_GPT_EXP119_BO_LUAT_XOA.md'
+- key: ALN-315
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-120 xếp hạng 7 box hiện trước trên cấu hình B: điểm RF ↔ điểm A / A₁ (logistic RF + hình học + pixel, nhãn 1–1) — bớt xoá ≥ 25 % mà R@7 không giảm > 0,02'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'QĐ 312 duyệt (Tin #1590) → chạy: KHÔNG ĐẠT — A / A₁ không bớt xoá (pilot +2…+5 %); Q4 chẩn đoán R@7 +0,08'
+  dod: 'Andy duyệt README → chạy → báo cáo ĐẠT / MỘT PHẦN / KHÔNG ĐẠT'
+  xac_nhan: 'Andy Tin #1590 "duyệt EXP-120" → QĐ 312'
+  kiem:
+  - 'has:experiments/ALN-EXP-120_20261114_XEP_HANG_A_TREN_B/README.md|## 8. Đánh giá'
+  tai_lieu: 'experiments/ALN-EXP-120_20261114_XEP_HANG_A_TREN_B/README.md'
+- key: ALN-316
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-121 ô 1 Define class chạy thật trên LineVue: Qwen3-VL local + class card REF-017 gọi lớp zero / few-shot trên 345 box Andy, so cổng DINOv2 (0,74 / 0,68) — 0 USD'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Vai trò duyệt QĐ 317 (Tin #1623); README v0.1 DRAFT — sửa v0.2 (2B trước · lỗi JSON · VRAM) + quyết nhánh GPT (Tin #1634) rồi Andy duyệt'
+  dod: 'Andy duyệt README → chạy → báo cáo; ĐẠT → đề xuất phiếu thứ 2 cho cổng lớp'
+  tai_lieu: 'experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md'
+- key: ALN-314
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 310 — bỏ luật xoá trong nháp Hạng 1 (gate cả ảnh · top-7 · gộp dài): EXP-119 đo R ↔ công → Andy chọn đổi stage1_nhap.yaml sang B hay giữ H1'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy chọn B (Tin #1584 "OK") → QĐ 311: stage1_nhap.yaml B + box_diem_thap; test_stage1_hang1'
+  dod: 'Andy chọn → sửa stage1_nhap.yaml (sha mới) hoặc giữ; ghi QĐ'
+  kiem:
+  - 'has:experiments/ALN-EXP-119_20261114_BO_LUAT_XOA_NHAP/README.md|## 4. Đánh giá'
+  xac_nhan: 'Andy Tin #1584 "OK" → QĐ 311'
+  tai_lieu: 'experiments/ALN-EXP-119_20261114_BO_LUAT_XOA_NHAP/README.md'
 - key: ALN-311
   loai: Task
   cha: ALN-053

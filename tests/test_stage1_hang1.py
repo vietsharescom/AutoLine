@@ -48,9 +48,37 @@ def test_hang1_khop_exp092():
             assert all(abs(u - v) < 1e-6 for u, v in zip(a, b)), f"lệch box ở mẫu {k}"
 
 
-def test_cau_hinh_la_hang1():
+def test_cau_hinh_la_b_qd311():
+    """QĐ 311 (ALN-314, EXP-119 B): gate bỏ · gộp dài tắt · top-7 hiện trước · lưu box ngoài top-k."""
     cf = yaml.safe_load((ROOT / "configs/stage1_nhap.yaml").read_text(encoding="utf-8"))
     assert cf["gpt"]["bat"] is False
-    assert cf["rf"]["nms"] == "iou" and cf["rf"]["iom"] == 0.5 and cf["rf"]["gate"] == 0.3 and cf["rf"]["top_k"] == 7
+    assert cf["rf"]["nms"] == "iou" and cf["rf"]["iom"] == 0.5 and cf["rf"]["gate"] is None and cf["rf"]["top_k"] == 7
+    assert cf["rf"]["luu_ngoai_top_k"] is True
     assert cf["gop"]["luat"] == "u2_iou"
-    assert cf["loc_dai_cap_k_px"] == 8 and cf["gop_vet_dai"]["khe_soi"] == 0.5
+    assert cf["loc_dai_cap_k_px"] == 8 and cf["gop_vet_dai"]["bat"] is False and cf["gop_vet_dai"]["khe_soi"] == 0.5
+    assert SL._bang_soi(cf) is None                                 # gộp tắt → không nạp bảng sợi, không gộp
+
+
+def test_b_khop_exp119():
+    """Cấu hình B = EXP-119 'B' (EXP-046 g.truy_vet_anh gate None · top_k 7 · không gộp)."""
+    G = _g046()
+    rd = random.Random(20261114)
+    for k in range(200):
+        rf = _rf_ngau_nhien(rd, rd.randint(0, 25))
+        ref = [tuple(f["final_xywh"]) for f in G.truy_vet_anh([], rf, {"gate": None, "iom": 0.5, "top_k": 7}, mask=None, khe_px=None, nms="iou", u2="iou")["final"]]
+        moi = [tuple(b) for b in SL.gop_u2_iou({"a": []}, {"a": SL.lay_nhap_iou(rf, gate=None, nguong=0.5, top_k=7)})["a"]]
+        assert len(moi) == len(ref), f"lệch số box ở mẫu {k}"
+
+
+def test_ngoai_top_k_khong_mat_box():
+    """top-k + ngoài top-k = mọi box sau NMS (không xoá); hạng nối tiếp từ k + 1, điểm giảm dần."""
+    rd = random.Random(7)
+    for _ in range(100):
+        rf = _rf_ngau_nhien(rd, rd.randint(0, 30))
+        tat = SL.lay_nhap_iou(rf, gate=None, nguong=0.5, top_k=None)
+        top = SL.lay_nhap_iou(rf, gate=None, nguong=0.5, top_k=7)
+        ngoai = SL.ngoai_top_k_iou(rf, gate=None, nguong=0.5, top_k=7)
+        assert top + [b["box"] for b in ngoai] == tat
+        assert [b["hang"] for b in ngoai] == list(range(8, len(tat) + 1))
+        assert all(x["score"] >= y["score"] for x, y in zip(ngoai, ngoai[1:]))
+    assert SL.ngoai_top_k_iou(rf, top_k=None) == []

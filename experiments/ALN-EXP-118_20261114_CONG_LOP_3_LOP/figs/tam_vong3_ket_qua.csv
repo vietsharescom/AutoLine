@@ -1,0 +1,51 @@
+﻿o,video,anh_goc,may,p_scratch,p_deposit,p_abrasion,andy_ma,lop_andy,andy_ghi_chu
+1,inspection_22,val_anomaly_new_inspection_22_unspecified_f00081579_000255.jpg,nghi_deposit,0.0,1.0,0.0,D,deposit,deposit đặctrưng
+2,inspection_05,val_anomaly_new_inspection_05_unspecified_f00086112_000818.jpg,nghi_abrasion,0.06,0.002,0.938,A,abrasion,sáng vết dải
+3,inspection_04,val_normal_new_inspection_04_unspecified_f00070598_000419.jpg,nghi_abrasion,0.182,0.022,0.797,S,scratch,sước dài nhỏ
+4,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00023640_000677.jpg,khong_chac,0.543,0.0,0.457,c,crushed,ngấn
+5,inspection_05,val_normal_new_inspection_05_unspecified_f00002978_000985.jpg,khong_chac,0.541,0.459,0.0,K,khac,NỀN ĐẤT
+6,val_anomaly_old_old_defect_folder_unspecified_idx000671_000671,val_anomaly_old_old_defect_folder_unspecified_idx000671_000671.jpg,nghi_abrasion,0.114,0.004,0.882,A,abrasion,sáng mòn bề mặt
+7,inspection_29,val_anomaly_new_inspection_29_unspecified_f00015029_001233.jpg,nghi_deposit,0.001,0.999,0.0,D,deposit,đặc trưng deposit overheat
+8,old_old_video_2,val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00001860_000763.jpg,nghi_abrasion,0.214,0.0,0.785,S,scratch,sước ngấn 
+9,inspection_04,val_anomaly_new_inspection_04_unspecified_f00011168_000746.jpg,nghi_abrasion,0.028,0.0,0.972,D,deposit,"deposit cháy đỏ, có thể do ruber bị cháy"
+10,inspection_22,val_anomaly_new_inspection_22_unspecified_f00054876_000114.jpg,nghi_abrasion,0.001,0.0,0.999,S,scratch,Vùng liti gom được 1
+11,inspection_05,val_normal_new_inspection_05_unspecified_f00002378_000854.jpg,khong_chac,0.096,0.497,0.408,a,abrasion,sáng mòn bề mặt. Dạng này khá đặc trung mòn dọc hai mèp cáp
+12,inspection_19,val_anomaly_new_inspection_19_unspecified_f00041466_000583.jpg,nghi_deposit,0.0,0.997,0.003,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+13,inspection_40,val_anomaly_new_inspection_40_unspecified_f00014428_000409.jpg,khong_chac,0.521,0.347,0.133,s,scratch,sước dài nhỏ
+14,val_anomaly_old_old_defect_folder_unspecified_idx000652_000652,val_anomaly_old_old_defect_folder_unspecified_idx000652_000652.jpg,khong_chac,0.025,0.402,0.573,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+15,inspection_04,val_normal_new_inspection_04_unspecified_f00000994_000870.jpg,khong_chac,0.241,0.353,0.406,S,scratch,sước ngấn 
+16,inspection_04,val_normal_new_inspection_04_unspecified_f00069002_000867.jpg,nghi_abrasion,0.364,0.001,0.636,s,scratch,sước dài nhẹ
+17,inspection_46,val_anomaly_new_inspection_46_unspecified_f00009381_000223.jpg,nghi_abrasion,0.153,0.015,0.832,c,crushed,sước ngấn hơn vết scrath
+18,inspection_05,val_normal_new_inspection_05_unspecified_f00089760_000632.jpg,nghi_abrasion,0.02,0.0,0.98,A,abrasion,sáng mòn bề mặt. Dạng này khá đặc trung mòn dọc hai mèp cáp
+19,val_anomaly_old_old_defect_folder_unspecified_idx000112_000112,val_anomaly_old_old_defect_folder_unspecified_idx000112_000112.jpg,nghi_abrasion,0.025,0.14,0.835,A,abrasion,sáng mòn bề mặt. Trên vết đặc trưng deposit overheat
+20,inspection_22,val_anomaly_new_inspection_22_unspecified_f00058832_001232.jpg,nghi_abrasion,0.273,0.017,0.71,s,scratch,sước dài
+21,inspection_20,val_anomaly_new_inspection_20_unspecified_f00071802_001166.jpg,nghi_abrasion,0.026,0.095,0.879,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+22,inspection_47,val_anomaly_new_inspection_47_unspecified_f00030293_000076.jpg,khong_chac,0.23,0.224,0.546,s,scratch,sước dài nhẹ
+23,inspection_19,val_anomaly_new_inspection_19_unspecified_f00050004_000710.jpg,nghi_deposit,0.007,0.993,0.0,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+24,inspection_40,val_normal_new_inspection_40_unspecified_f00001224_000101.jpg,nghi_deposit,0.022,0.965,0.013,K,khac,NỀN ĐẤT
+25,inspection_22,val_anomaly_new_inspection_22_unspecified_f00076617_000741.jpg,nghi_deposit,0.002,0.998,0.0,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+26,inspection_22,val_anomaly_new_inspection_22_unspecified_f00081504_000734.jpg,khong_chac,0.486,0.513,0.0,d,deposit,deposit đặctrưng
+27,inspection_15,val_normal_new_inspection_15_unspecified_f00008801_000362.jpg,khong_chac,0.529,0.471,0.0,K,khac,NỀN ĐẤT
+28,val_anomaly_old_old_defect_folder_unspecified_idx000814_000814,val_anomaly_old_old_defect_folder_unspecified_idx000814_000814.jpg,khong_chac,0.523,0.474,0.002,d,deposit,vết deposit đất bụi giữa 2 sợi cáp
+29,val_anomaly_old_old_defect_folder_unspecified_idx000933_000933,val_anomaly_old_old_defect_folder_unspecified_idx000933_000933.jpg,nghi_deposit,0.001,0.95,0.049,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+30,inspection_05,val_normal_new_inspection_05_unspecified_f00007430_000036.jpg,nghi_deposit,0.027,0.973,0.0,K,khac,NỀN ĐẤT
+31,inspection_22,val_anomaly_new_inspection_22_unspecified_f00081624_000918.jpg,nghi_deposit,0.009,0.969,0.022,d,deposit,dạng này deposit nhưng sơi sủi có lổ có thể quá nhiệt làm tạo bọt sước
+32,inspection_47,val_anomaly_new_inspection_47_unspecified_f00059441_001106.jpg,khong_chac,0.464,0.007,0.529,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+33,inspection_20,val_anomaly_new_inspection_20_unspecified_f00037844_001078.jpg,nghi_deposit,0.0,1.0,0.0,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+34,inspection_15,val_normal_new_inspection_15_unspecified_f00005758_000987.jpg,nghi_deposit,0.006,0.994,0.0,K,khac,NỀN ĐẤT
+35,val_anomaly_old_old_defect_folder_unspecified_idx000902_000902,val_anomaly_old_old_defect_folder_unspecified_idx000902_000902.jpg,nghi_abrasion,0.028,0.033,0.94,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+36,inspection_05,val_normal_new_inspection_05_unspecified_f00002774_000557.jpg,nghi_deposit,0.001,0.998,0.0,K,khac,NỀN ĐẤT
+37,val_anomaly_old_old_defect_folder_unspecified_idx000723_000723,val_anomaly_old_old_defect_folder_unspecified_idx000723_000723.jpg,nghi_deposit,0.072,0.928,0.0,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+38,inspection_22,val_anomaly_new_inspection_22_cable_deform_f00072677_001035.jpg,khong_chac,0.423,0.002,0.574,s,scratch,sước dài
+39,inspection_04,val_normal_new_inspection_04_unspecified_f00013920_000343.jpg,nghi_abrasion,0.224,0.021,0.755,s,scratch,sước dài
+40,inspection_29,val_normal_new_inspection_29_unspecified_f00002316_000859.jpg,nghi_abrasion,0.164,0.002,0.833,s,scratch,sước dài
+41,inspection_05,val_normal_new_inspection_05_unspecified_f00003152_000208.jpg,nghi_abrasion,0.0,0.0,1.0,d,deposit,dạng này deposit nhưng sơi sủi có lổ có thể quá nhiệt làm tạo bọt sước
+42,inspection_15,val_normal_new_inspection_15_unspecified_f00001636_000738.jpg,nghi_deposit,0.026,0.965,0.009,K,khac,NỀN ĐẤT
+43,inspection_05,val_normal_new_inspection_05_unspecified_f00083656_000331.jpg,nghi_abrasion,0.003,0.0,0.997,k,khac,vết phồng lên như bề bật gồ ghề
+44,inspection_19,val_anomaly_new_inspection_19_unspecified_f00049977_000727.jpg,khong_chac,0.374,0.502,0.124,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+45,val_anomaly_old_old_defect_folder_unspecified_idx000837_000837,val_anomaly_old_old_defect_folder_unspecified_idx000837_000837.jpg,khong_chac,0.473,0.527,0.0,d,deposit,deposit giữa hai sợ cáp đặc trưng
+46,inspection_22,val_anomaly_new_inspection_22_unspecified_f00081588_001102.jpg,nghi_deposit,0.0,1.0,0.0,d,deposit,deposit đặctrưng
+47,inspection_40,val_anomaly_new_inspection_40_unspecified_f00076320_000556.jpg,nghi_abrasion,0.001,0.134,0.866,K,khac,NỀN ĐẤT
+48,inspection_19,val_anomaly_new_inspection_19_unspecified_f00077469_001082.jpg,nghi_abrasion,0.061,0.057,0.882,d,deposit,đặc trưng overheat mảng lớn hướng xoắn dây. Dạng này rất nhiều chiếm đa số trong linvue
+49,inspection_22,val_anomaly_new_inspection_22_unspecified_f00054864_000647.jpg,nghi_abrasion,0.05,0.126,0.823,a,abrasion,
+50,inspection_05,val_normal_new_inspection_05_unspecified_f00082702_000581.jpg,khong_chac,0.572,0.002,0.426,a,abrasion,

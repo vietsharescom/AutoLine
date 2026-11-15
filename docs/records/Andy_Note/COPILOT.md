@@ -1,404 +1,524 @@
-Tư vấn V2 — REF-018 V3: Sổ đặc tính kỹ thuật 3 phần
+ALN-CONS-070 — Báo cáo tư vấn chiến lược: Kiến trúc Specification-guided Learning cho AutoLine
 
-Sau khi đọc lại toàn bộ ALN-RPT-046 v1.4, tôi đánh giá V2 là một trong những thành phần quan trọng nhất của kiến trúc AutoLine.
+Quan điểm của tôi: Đồng ý với kiến trúc mới của Andy, nhưng cần điều chỉnh cách triển khai để tránh biến Specification thành một nguồn Ground Truth sai mới.
 
-Tôi đồng ý với hướng Claude đề xuất, nhưng muốn làm rõ một điểm:
+Sau khi xem toàn bộ tiến trình AutoLine, từ EXP-045, EXP-047, EXP-102, EXP-104, EXP-106, EXP-118 đến REF-018 V3, tôi cho rằng Andy đã xác định đúng một vấn đề nền tảng:
 
-V2 không đơn thuần là nâng cấp file Excel. V2 phải trở thành cơ sở dữ liệu Specification mà máy có thể đọc, đo, đối chiếu và đưa ra quyết định.
+Model hiện tại đang học từ những nhãn con người tạo ra bằng quan sát, trong khi dự án muốn model học từ những đặc tính vật lý có thể đo lường và kiểm chứng.
 
-Nếu thiết kế đúng, V2 sẽ là cầu nối giữa kiến thức chuyên gia, hình ảnh thực tế và các model AI.
+Đây là hướng có tiềm năng tạo ra sự khác biệt lâu dài, đặc biệt khi AutoLine cần phục vụ nhiều khách hàng, nhiều loại cáp và điều kiện camera khác nhau.
 
-Tôi đề xuất giữ kiến trúc 3 phần, nhưng bổ sung một số yêu cầu để tránh việc bảng đặc tính trở thành tập hợp các ngưỡng rời rạc khó sử dụng.
+Tuy nhiên, tôi muốn làm rõ ba nguyên tắc:
 
-1. V2 phải giải quyết ba câu hỏi khác nhau
+Specification phải được xác nhận bằng dữ liệu và chuyên gia, không phải chỉ do thuật toán tự suy ra.
+Nhãn sinh từ Specification phải qua kiểm soát chất lượng trước khi train RF-DETR.
+Model sau khi train phải được kiểm tra độc lập, không dùng chính Specification tạo nhãn làm thước duy nhất để chứng minh model đúng.
+PHẦN I. Đánh giá 9 câu hỏi
+Q1. Kiến trúc Andy có đúng hướng không?
+Kết luận: ĐỒNG Ý. Đây là hướng nên phát triển thành kiến trúc chính thức của AutoLine.
 
-Claude đề xuất tách thành:
+Tôi đánh giá kiến trúc của Andy tốt hơn việc tiếp tục train RF-DETR trên Ground Truth cũ mà không thay đổi nguồn nhãn.
 
-Phần	Tên	Trả lời câu hỏi
-1	Defect Specification	Lỗi là gì? Khi nào được coi là lỗi?
-2	Annotation Specification	Con người phải vẽ và gán nhãn thế nào?
-3	Machine Specification	Máy phải đo, nhận diện, phân loại và quyết định thế nào?
+Vì sao?
 
-Tôi hoàn toàn đồng ý.
+Hiện trạng:
 
-Tuy nhiên, ba phần này phải liên kết với nhau bằng cùng một class_id và feature_id.
+Plain Text
+Ảnh
+↓
+Human vẽ box
+↓
+Ground Truth
+↓
+Train RF-DETR
+
+Vấn đề là Ground Truth có thể thiếu defect nhỏ, box không ôm sát pixel và định nghĩa lớp chưa thống nhất.
+
+EXP-045 đã phát hiện trong 85 box bị xóa:
+
+35 box là rác thật.
+19 box là defect thật nhưng chưa có trong thước.
+14 box bất định.
+9 box sai hình học.
+8 box thực tế có vết đúng.
+
+Điều này chứng minh không thể coi mọi box người vẽ là chân lý tuyệt đối.
+
+Kiến trúc mới
+Plain Text
+Ảnh gốc
+↓
+Human + Expert + AI
+↓
+Pixel Feature Discovery
+↓
+Technical Specification
+↓
+Code Feature Engine
+↓
+RF-DETR Proposal
+↓
+Đo đặc tính
+↓
+Sinh nhãn ứng viên
+↓
+Human xác nhận L1
+↓
+Training Dataset chuẩn
+↓
+Train RF-DETR
+↓
+Independent Validation
+ 
+Điểm tôi muốn bổ sung
+
+Andy đang mô tả Specification như thông số dẫn đường. Tôi đồng ý, nhưng Specification phải có hai cấp:
+
+Cấp 1: Physical Definition
 
 Ví dụ:
 
-Plain Text
-LONG_SCRATCH
-|
-+-- Defect Specification
-| Định nghĩa vết xước dài
-|
-+-- Annotation Specification
-| Quy định vẽ box / mask
-|
-+-- Machine Specification
-Đo chiều dài, chiều rộng,
-coherence, contrast...
+Scratch là hiện tượng cào xước bề mặt.
+Crushed là biến dạng do ép/dập.
+Abrasion là mài mòn bề mặt.
+Deposit là vật chất bám trên bề mặt.
 
-Như vậy, khi Andy thay đổi định nghĩa hoặc ngưỡng, hệ thống biết chính xác phần nào bị ảnh hưởng.
-
-2. Phần 1: Defect Specification
-
-Đây là phần quan trọng nhất.
-
-Mục tiêu là định nghĩa bản chất vật lý của từng defect, không phải chỉ mô tả hình ảnh.
+Cấp 2: Measurable Specification
 
 Ví dụ:
 
-LONG_SCRATCH
-Thuộc tính	Specification
-Bản chất	Bề mặt bị cào xước
-Hình thái	Dài, mảnh, có hướng
-Quan hệ với sợi	Có thể cắt chéo sợi
-Biến dạng sợi	Không nhất thiết có
-Mất vật liệu	Có thể nhẹ
-Đặc tính chính	Chiều dài, chiều rộng, góc, coherence
-Phân biệt với	Abrasion, gouge, crushed
-Trạng thái	Đã có bằng chứng một phần
-ABRASION
-Thuộc tính	Specification
-Bản chất	Bề mặt bị mài mòn
-Hình thái	Thường là mảng hoặc vùng kéo dài
-Đặc tính chính	Diện tích, độ nhám, phá vân, cạnh
-Độ sáng	Có thể sáng hơn nền
-Phân biệt với	Scratch, glare, discoloration
-Trạng thái	Cần xác nhận thêm
-GOUGE / NICK
-Thuộc tính	Specification
-Bản chất	Bị khía, khoét hoặc mất vật liệu cục bộ
-Hình thái	Rãnh hoặc hốc
-Đặc tính chính	Cạnh, hình dạng, chiều rộng, dấu hiệu mất vật liệu
-Phân biệt với	Scratch và crushed
-Trạng thái	Candidate, chưa khóa
-CRUSHED
-Thuộc tính	Specification
-Bản chất	Sợi bị ép hoặc biến dạng
-Hình thái	Bẹt, lõm, méo
-Đặc tính chính	Biến dạng đường viền sợi, bất đối xứng
-Mất vật liệu	Không bắt buộc
-Phân biệt với	Gouge, scratch
-Trạng thái	Cần chuẩn hóa LineVue
-Điều tôi đặc biệt muốn bổ sung
+Length/strand.
+Width/strand.
+Coherence.
+Local contrast.
+Edge sharpness.
+Texture variance.
 
-Mỗi defect phải có hai định nghĩa:
+Cấp 1 trả lời defect là gì.
 
-Positive definition
+Cấp 2 giúp máy đo và phân biệt defect đó.
 
-Điều kiện nào đủ để xác nhận đây là defect?
+Không được dùng một đại lượng pixel duy nhất để thay thế định nghĩa vật lý.
 
-Negative definition
+Mức tin cậy: Cao.
 
-Những hiện tượng nào nhìn giống defect nhưng không được tính?
+Q2. Xây định nghĩa âm thế nào khi 94–97 box/ảnh là rác?
+Kết luận: Phải xây Hard Negative Dataset có phân loại nguyên nhân, không chỉ gom các box người xóa.
 
-Ví dụ LONG_SCRATCH:
+Đây là phần quan trọng nhất để cải thiện Precision.
 
-Positive: vết dài, có cấu trúc định hướng, thể hiện sự thay đổi bề mặt.
-Negative: đường tối tự nhiên giữa hai sợi, bóng phản xạ, vân sợi bình thường.
+Hiện RF tạo khoảng 97–109 box/ảnh, trong khi chỉ khoảng 3 box đúng theo số liệu đo hiện tại.
 
-Đây là dữ liệu cực kỳ quan trọng để giảm False Positive.
+Tỷ lệ này cho thấy vấn đề không chỉ nằm ở detector mà còn ở khả năng phân biệt defect với nền.
 
-3. Phần 2: Annotation Specification
+Tôi đề xuất xây 3 nhóm âm
+Nhóm	Nội dung	Ví dụ
+N1	Nền vật liệu bình thường	Vân sợi, khe sợi, mép sợi
+N2	Hiện tượng hình ảnh không phải lỗi	Bụi, bóng, glare, đổi màu
+N3	Vùng dễ nhầm với defect	Scratch giả, mảng tối, vệt sáng, texture bất thường
 
-Đây là phần quyết định Ground Truth có nhất quán hay không.
-
-Tôi muốn V2 ghi rõ bốn loại đối tượng.
-
-Loại	Mục đích
-defect_instance	Một lỗi vật lý
-tight_box	Box ôm sát vùng lỗi
-review_roi	Vùng rộng để người xem
-dense_region	Vùng có nhiều lỗi li ti
-
-Không nên coi bốn loại này là một.
-
-Ví dụ scratch đứt đoạn
-Plain Text
-Scratch A Scratch B Scratch C
---- --- ---
-
-Annotation Specification phải quy định:
-
-Cùng một defect hay nhiều defect?
-Khoảng cách được đo theo hướng nào?
-Khi nào tạo fragment_ids?
-Khi nào tạo một review_roi?
-Có được gộp các vết khác lớp không?
-
-Tôi khuyến nghị lưu quan hệ:
+Đặc biệt phải có:
 
 Plain Text
-defect_id
-fragment_id
-parent_region_id
-class_id
-annotation_version
+Hard Negative
++
+Positive
++
+Uncertain
 
-Điều này giúp máy hiểu một vết có thể gồm nhiều đoạn, thay vì nhầm mỗi box là một defect độc lập.
+Không ép mọi vùng không có Ground Truth thành Negative.
 
-Lưu ý: Không tự động lấy luật 0,5 sợi của máy làm luật bắt buộc cho người. Quy chuẩn vẽ phải được kiểm định độc lập bằng V4.
+Có nên dùng box RF bị xóa làm âm?
 
-4. Phần 3: Machine Specification
+Có, nhưng chỉ sau khi kiểm tra.
 
-Đây là phần biến Specification thành thuật toán.
+EXP-045 đã chứng minh một phần box bị xóa thực ra là defect thật.
 
-Tôi đề xuất chia thành ba nhóm.
-
-4.1. Feature Dictionary
-
-Mỗi feature phải có định nghĩa kỹ thuật duy nhất.
-
-Ví dụ:
-
-Feature ID	Tên	Đơn vị	Ý nghĩa
-F001	length_strand	strand	Chiều dài theo sợi
-F002	width_strand	strand	Chiều rộng theo sợi
-F003	aspect_ratio	ratio	Độ thuôn
-F004	local_contrast	normalized	Chênh lệch với nền
-F005	coherence	0–1	Mức độ có hướng
-F006	edge_energy	normalized	Mức năng lượng cạnh
-F007	texture_roughness	normalized	Độ nhám
-F008	orientation_error	degree	Góc lệch so hướng sợi
-F009	area_strand	strand²	Diện tích chuẩn hóa
-F010	fragment_count	count	Số đoạn vết
-
-Đặc biệt, tôi đồng ý bổ sung Structure Tensor và Coherence vào V7.
-
-Nhưng phải đo riêng trên các nhóm:
-
-Scratch.
-Dirt/mold.
-Deposit.
-Abrasion.
-Texture sợi.
-
-Không mặc định coherence cao nghĩa là scratch. Vân sợi cáp cũng có hướng và có thể cho coherence cao.
-
-4.2. Cable-specific Profile
-
-Đây là phần quan trọng nhất để giải quyết Hydro và LineVue khác nhau.
-
-Ví dụ:
+Vì vậy:
 
 Plain Text
-Feature:
-length_strand
- 
-Hydro profile:
-P10 / P50 / P90
- 
-LineVue cable A:
-P10 / P50 / P90
- 
-LineVue cable B:
-P10 / P50 / P90
- 
-LineVue cable C:
-P10 / P50 / P90
+Box bị xóa
+≠
+Negative chắc chắn
 
-Không dùng một ngưỡng pixel chung.
+Tôi đề xuất mỗi mẫu âm có:
 
-Cần phân biệt:
+Plain Text
+negative_reason
+review_status
+source_video
+cable_type
+Cỡ mẫu đề xuất
 
-Định nghĩa phép đo có thể chung.
-Phân bố đặc tính có thể khác.
-Ngưỡng quyết định có thể riêng theo cáp.
+Vòng đầu:
 
-Đây là bài học trực tiếp từ EXP-095.
+100–150 mẫu âm N1.
+100–150 mẫu âm N2.
+100–150 mẫu âm N3.
+200–300 mẫu dương đối chứng.
 
-4.3. Decision Specification
+Đây là quy mô thử nghiệm ban đầu, không phải yêu cầu thống kê cuối cùng.
 
-Đây là phần máy sử dụng để quyết định.
+Mức tin cậy: Cao.
+
+Q3. Sau V2 nên làm V4 trước hay ALN-317 trước?
+Kết luận: Làm song song, nhưng có thứ tự phụ thuộc rõ ràng.
+
+Tôi không muốn chờ hoàn tất toàn bộ V4 mới bắt đầu code đặc tính.
+
+Nhưng cũng không cho phép ALN-317 tự động loại box khi chưa có Specification được xác nhận.
 
 Tôi đề xuất:
 
 Plain Text
-Feature extraction
+REF-018 V3
+|
++---------------------+
+| |
+v v
+V4 Annotation Spec ALN-317
+| Feature Engine
+| |
++----------+----------+
 |
 v
-Cable profile
+Pixel Measurement
 |
 v
-Class specification
+Human Verification
 |
 v
-Decision engine
+Specification v1
 |
-+-- KEEP
-+-- REVIEW
-+-- REJECT
-+-- UNCERTAIN
-+-- CONFLICT_REVIEW
+v
+Generate Labels
+|
+v
+Train RF
+Phân biệt quyền sử dụng
+Trạng thái đặc tính	Được phép làm gì?
+MEASURED	Phân tích
+REPLICATED	So sánh
+VALIDATED	Gợi ý
+APPROVED	Dùng trong quy trình
+FINAL	Dùng làm tiêu chuẩn chính thức
 
-Không nên lưu toàn bộ logic quyết định trực tiếp trong Excel.
+ALN-317 có thể đo và ghi dữ liệu ngay.
 
-Excel/REF-018 quản lý dữ liệu và Specification.
+Nhưng chưa được tự động xóa box dựa trên những ngưỡng chưa được duyệt.
 
-Code Python thực hiện phép đo và quyết định.
+Mức tin cậy: Cao.
 
-5. Tôi đề nghị bổ sung 5 trường bắt buộc vào V2
+Q4. Train RF-DETR trên nhãn sinh theo Specification như thế nào?
+Kết luận: Train một lớp defect trước, sau đó mới mở rộng multi-class.
 
-Hiện Claude đã đề xuất 14 trường. Tôi muốn nhấn mạnh thêm năm trường sau:
+Tôi không khuyến nghị ngay lập tức train RF-DETR 7 lớp.
 
-Trường	Vì sao cần
-feature_role	Đặc tính dùng để detect, classify, severity hay exclusion?
-decision_eligibility	Đặc tính đã đủ quyền tham gia quyết định tự động chưa?
-uncertainty	Độ bất định của phép đo
-source_domain	Hydro, LineVue hay nguồn khác
-negative_examples	Ví dụ âm để tránh nhận diện nhầm
+Lý do:
 
-Đặc biệt:
+Scratch, abrasion, crushed còn chồng lấn.
+Deposit và dirt/mold chưa có ranh giới ổn định.
+Một số lớp ít mẫu.
+Vùng dày đặc có thể chứa nhiều loại defect.
+Giai đoạn 1: Chuẩn hóa Ground Truth
+Plain Text
+RF proposal
+↓
+Feature measurement
+↓
+Specification
+↓
+Candidate label
+↓
+Human L1
+↓
+Verified label
 
-Một feature đã MEASURED không đồng nghĩa được phép dùng để REJECT box.
+Nhãn phải lưu:
 
-Ví dụ coherence đã đo được nhưng chưa chứng minh phân biệt scratch với texture sợi trên LineVue.
+Class.
+Box.
+Attributes.
+Severity.
+Source.
+Confidence.
+Specification version.
+Giai đoạn 2: Train RF-DETR một lớp
+Plain Text
+Class = DEFECT
 
-Nó chỉ được dùng để nghiên cứu hoặc xếp hạng, chưa được phép tự động loại defect.
+Mục tiêu:
 
-6. Hệ thống trạng thái 7 bậc
+Phát hiện defect.
+Không bỏ sót defect nhỏ.
+Học nền âm khó.
+Giai đoạn 3: Train nhiều lớp
 
-Tôi đồng ý với ý tưởng trạng thái MEASURED → FINAL.
+Chỉ mở khi Class Specification đủ ổn định.
 
-Tuy nhiên, tôi đề xuất phân biệt rõ các trạng thái:
+Có nên đưa pixel features thành đầu vào RF-DETR?
 
-Trạng thái	Ý nghĩa	Quyền sử dụng
-NOT_DEFINED	Chưa có định nghĩa	Không dùng
-DEFINED	Có định nghĩa, chưa đo	Chỉ tài liệu
-MEASURED	Đã đo	Nghiên cứu
-REPLICATED	Đo lặp lại ổn định	Phân tích
-VALIDATED	Được kiểm định độc lập	Có thể gợi ý
-APPROVED	Andy/chuyên gia duyệt	Được dùng theo phạm vi duyệt
-FINAL	Đặc tả chính thức	Được tích hợp theo phiên bản
+Tôi đề xuất thử theo thứ tự:
 
-Tôi muốn thêm điều kiện:
+Giữ RF-DETR hiện tại.
+Train trên nhãn chuẩn mới.
+Thử auxiliary attribute heads.
+Cuối cùng mới thử thêm feature maps hoặc kênh ảnh phụ.
+
+Không nên sửa backbone và input representation ngay khi chưa biết nhãn chuẩn mới có cải thiện hay không.
+
+Tránh vòng tự xác nhận
+
+Gold không bao giờ train.
+
+Nhãn sinh theo Specification phải có người xác nhận.
+
+Video kiểm cuối phải độc lập với video dùng để xây Specification.
+
+Mức tin cậy: Cao về thứ tự; vừa về kiến trúc multi-task cụ thể.
+
+Q5. Ngưỡng theo từng loại cáp và khách mới
+Kết luận: Dùng Specification chung về cách đo, nhưng hiệu chỉnh ngưỡng theo cáp.
+
+EXP-095 đã chứng minh:
 
 Plain Text
-FINAL
+0/8 lớp giữ được ngưỡng z dùng chung
 
-không có nghĩa:
+Đây là bằng chứng rất rõ.
+
+Tôi đề xuất:
 
 Plain Text
-Dùng được cho mọi loại cáp.
+Universal Feature Definition
+|
+v
+Cable Identification
+|
+v
+Cable-specific Profile
+|
+v
+Threshold Calibration
 
 Ví dụ:
 
 Plain Text
-coherence
-Status = FINAL
+Cable A
+69 px / strand
  
-Scope = LineVue Cable A
+Cable B
+56 px / strand
+ 
+Cable C
+44 px / strand
 
-không có nghĩa tự động áp dụng cho Hydro hoặc Cable C.
+Cùng một scratch có thể có kích thước pixel khác nhau.
 
-7. REF-018 V3 nên tổ chức thế nào?
+Khách mới
 
-Tôi khuyến nghị không chỉ có một sheet BANG_CHINH.
+Tôi đề xuất thử:
 
-Nên có cấu trúc:
+1 ảnh sạch để nhận dạng cáp.
+3 ảnh có nhãn để hiệu chỉnh ban đầu.
+5 ảnh để kiểm tra hiệu quả hiệu chỉnh.
 
-Sheet	Nội dung
-CLASS_SPEC	Định nghĩa vật lý từng defect
-ANNOTATION_SPEC	Quy chuẩn vẽ
-FEATURE_DICTIONARY	Công thức đo từng feature
-SOURCE_PROFILE	Phân bố theo Hydro/LineVue
-CABLE_PROFILE	Phân bố theo từng loại cáp
-THRESHOLD_PROFILE	Ngưỡng và phạm vi áp dụng
-DECISION_RULES	KEEP/REVIEW/REJECT
-POSITIVE_EXAMPLES	Ảnh mẫu lỗi
-NEGATIVE_EXAMPLES	Ảnh mẫu không lỗi
-VALIDATION_LOG	Bằng chứng kiểm định
+Đây là kế hoạch thí nghiệm, chưa phải bảo đảm đủ mẫu cho mọi lớp.
 
-Mỗi dòng phải có ID và version.
+Mức tin cậy: Cao.
 
-Không xóa số V2 cũ. Giữ lịch sử để truy xuất.
+Q6. Có nên giữ toàn bộ box RF?
+Kết luận: Đồng ý với Andy, không giới hạn Top-K cứng ở tầng proposal.
 
-8. Thứ tự làm V2
+EXP-102 và EXP-119 đã chứng minh:
+
+Top-7 làm mất nhiều defect.
+Bỏ toàn bộ giới hạn làm công người tăng quá lớn.
+Cần một tầng xác minh và phân loại ứng viên.
 
 Tôi đề xuất:
 
-Bước 1 — Khóa schema
+Plain Text
+RF-DETR
+↓
+NMS box trùng
+↓
+Candidate pool
+↓
+Specification / Verifier
+↓
+KEEP / REVIEW / REJECT
 
-Thiết kế cấu trúc 3 phần và các trường bắt buộc.
+Không tự động loại chỉ vì điểm RF thấp.
 
-Bước 2 — Di chuyển dữ liệu V2
-
-Giữ nguyên số đo cũ, đánh dấu trạng thái thật.
-
-Không nâng dữ liệu REVIEW thành APPROVED chỉ vì đã đưa vào V3.
-
-Bước 3 — Xây Feature Dictionary
-
-Bắt đầu với scratch, vì đây là lớp có dữ liệu nhiều nhất.
-
-Bước 4 — Tạo Cable Profile
-
-Hydro và LineVue riêng.
-
-Bước 5 — Tạo Decision Specification
-
-Quy định feature nào được dùng để:
-
-Gợi lớp.
-Xếp hạng.
-Cảnh báo.
-Loại box.
-Bước 6 — Kiểm tra code đọc bảng
-
-Test:
-
-Thiếu ngưỡng.
-Thiếu vùng đo.
-Sai đơn vị.
-Sai version.
-Đặc tính không được phép dùng để reject.
-9. Điều tôi muốn Andy đặc biệt lưu ý
-
-Có ba sai lầm cần tránh.
-
-Sai lầm 1: Coi mọi số đo là ngưỡng.
-
-Một feature có thể giúp phân biệt hai lớp nhưng không đủ tin để quyết định một box là lỗi hay không.
-
-Sai lầm 2: Gộp Hydro và LineVue thành một phân bố.
-
-Có thể dùng chung công thức, nhưng không được gộp ngưỡng khi chưa chứng minh chuyển nguồn.
-
-Sai lầm 3: Để model tự tạo tiêu chuẩn rồi dùng tiêu chuẩn đó chấm model.
-
-Specification phải được xác nhận độc lập bởi con người. Sau đó mới dùng làm mục tiêu học.
-
-10. Kết luận và khuyến nghị
-
-Tôi đề xuất duyệt hướng REF-018 V3 theo cấu trúc ba phần, với một điều chỉnh quan trọng:
-
-V2 phải trở thành một hệ thống quản lý đặc tính kỹ thuật có provenance, version, vùng đo, phạm vi áp dụng và quyền quyết định, chứ không chỉ là bảng thống kê các ngưỡng.
-
-Kiến trúc cuối:
+Mỗi box bị loại phải có:
 
 Plain Text
-DEFECT SPECIFICATION
-|
-v
-ANNOTATION SPECIFICATION
-|
-v
-FEATURE DICTIONARY
-|
-v
-SOURCE / CABLE PROFILE
-|
-v
-DECISION SPECIFICATION
-|
-v
-Python Feature Engine
-|
-v
-RF-DETR + DINOv2-kNN
-|
-v
-KEEP / REVIEW / REJECT / UNCERTAIN
+drop_reason
 
-Ưu tiên của tôi: hoàn thiện V2 cho LONG_SCRATCH và DEPOSIT trước, không cố hoàn thành cả 9 lớp cùng lúc. Đây là cách nhanh nhất để biến REF-018 thành một thành phần thực sự có thể sử dụng trong AutoLine, thay vì tiếp tục tích lũy các phép đo chưa được kiểm chứng.
+và truy vết được.
+
+Tuy nhiên, cần có cơ chế giới hạn tải công việc người duyệt bằng cách phân nhóm review, không phải xóa defect theo Top-K.
+
+Mức tin cậy: Cao.
+
+Q7. Zero-shot và Class Card có nên quay lại?
+Kết luận: Có. Tôi đồng ý duyệt thử nghiệm EXP-121.
+
+Đây là phần bị bỏ sót trong các vòng trước.
+
+Hiện:
+
+REF-017 Class Card đã duyệt.
+DINOv2 Logistic đã đạt macro-F1 0,677.
+Scratch F1 0,85.
+Abrasion F1 0,49.
+Qwen3-VL local chưa từng thử gọi lớp trên LineVue.
+
+Đây là cơ hội để kiểm tra một hướng khác.
+
+Tôi đề xuất so sánh bốn nhánh
+Nhánh	Cách làm
+D	DINOv2 Logistic
+Q4z	Qwen3-VL 4B zero-shot
+Q4f	Qwen3-VL 4B few-shot
+Q2z	Qwen3-VL 2B zero-shot
+
+Thêm một nhánh kết hợp:
+
+Plain Text
+DINO confidence thấp
+↓
+Qwen second opinion
+↓
+Review / class suggestion
+Vai trò hợp lý của Qwen
+Đọc Class Card.
+Mô tả hình thái.
+Gợi ý tên lỗi.
+Nhận diện các trường hợp chưa rõ.
+Đưa ra giải thích.
+
+Không dùng Qwen làm detector chính.
+
+Không dùng kết quả Qwen làm Ground Truth tự động.
+
+Mức tin cậy: Cao về việc nên thử; vừa về khả năng chạy tốt trên RTX 2060 6 GB.
+
+Q8. Thước đo nào đáng tin khi Ground Truth cũ không chuẩn?
+Kết luận: Phải dùng ba thước độc lập.
+Thước	Vai trò
+Independent expert review	Xác nhận defect thực sự
+Pixel Specification	Kiểm tra đặc tính vật lý
+Human workflow	Đo công thực tế
+
+Tôi không muốn dùng IoU box vẽ tay cũ làm thước cuối duy nhất.
+
+Cần đo:
+
+Recall theo defect.
+Precision theo defect.
+Class accuracy.
+Mask/region quality khi có thước phù hợp.
+Thời gian người/ảnh.
+Tỷ lệ người phải sửa hoặc từ chối kết quả máy.
+
+Đặc biệt cần một tập video mới không tham gia xây Specification hoặc train.
+
+Mức tin cậy: Cao.
+
+Q9. Có đang đi sai hướng không?
+Kết luận: Hướng đúng, nhưng có ba nguy cơ.
+
+Rủi ro 1: Specification học theo chính box cũ
+
+Nếu đo trên box cũ rồi dùng box cũ để xác nhận ngưỡng, sẽ lặp lại sai lệch ban đầu.
+
+Rủi ro 2: Model học luật nhưng không học defect thật
+
+Nếu Specification sinh nhãn mà không có human verification, model có thể học sai một cách rất nhất quán.
+
+Rủi ro 3: Gộp tất cả nguồn dữ liệu thành một ngưỡng chung
+
+EXP-095 đã cảnh báo rõ điều này.
+
+Tôi đề nghị giữ ba nguyên tắc:
+
+Gold độc lập không train.
+Specification có version và provenance.
+Mọi ngưỡng tự động loại phải có bằng chứng riêng.
+
+Mức tin cậy: Cao.
+
+PHẦN II. Kế hoạch 7 việc tiếp theo sau V2
+
+Đây là thứ tự tôi thực sự khuyến nghị cho AutoLine.
+
+Ưu tiên	Việc	Đầu ra	Điều kiện hoàn thành
+P0	V4 Annotation Specification	Quy chuẩn vẽ box v0.2	Hai người áp dụng được nhất quán
+P0	ALN-317 Feature Engine	Code đo đặc tính	Đo được từng box, có nguồn và version
+P0	Negative Dataset	Kho mẫu âm	Có nhãn nguyên nhân và review
+P1	EXP-121 Qwen Zero/Few-shot	Kết quả gọi lớp	So với DINOv2 trên video holdout
+P1	Specification Label Generation	Nhãn chuẩn ứng viên	Human L1 xác nhận
+P1	RF-DETR retraining	Model mới	Tốt hơn p23 trên gold độc lập
+P2	Continuous Learning	Chu trình cập nhật	Có quy trình kiểm định trước khi đưa model mới vào sử dụng
+PHẦN III. Những gì không nên làm
+
+Tôi khuyến nghị dừng hoặc hoãn:
+
+Không train RF-DETR thêm trên nhãn box tay cũ.
+Không ép một ngưỡng pixel chung cho Hydro và LineVue.
+Không cho Qwen tự quyết Ground Truth.
+Không dùng DINO-kNN làm nguồn duy nhất để loại box.
+Không tự động reject các defect chưa đủ đặc tính.
+Không tuyên bố model chính xác hơn chỉ vì nó khớp Specification mà chính model đã học.
+PHẦN IV. Quyết định chiến lược của tôi
+
+Tôi muốn Andy xem đây là ba tầng của một hệ thống duy nhất:
+
+Plain Text
+TẦNG 1 — TECHNICAL KNOWLEDGE
+Human + Expert + Pixel analysis
+↓
+Defect Specification
+↓
+Annotation Specification
+ 
+TẦNG 2 — MACHINE IMPLEMENTATION
+RF-DETR
+↓
+Feature Engine
+↓
+Specification Rules
+↓
+Qwen / DINO / Verifier
+↓
+Generate standardized labels
+↓
+Human verification
+ 
+TẦNG 3 — MACHINE LEARNING
+Verified standardized labels
+↓
+Train RF-DETR
+↓
+Model learns deeper features
+↓
+Independent validation
+↓
+Continuous improvement
+Kết luận cuối cùng
+
+Tôi đồng ý với Andy về nguyên tắc kiến trúc.
+
+Điều AutoLine đang xây dựng không phải chỉ là một detector tốt hơn, mà là một hệ thống có khả năng biến kiến thức kỹ thuật của con người thành tiêu chuẩn đo được, sau đó biến tiêu chuẩn đó thành dữ liệu huấn luyện để model ngày càng thông minh hơn.
+
+Đây là hướng có tiềm năng nhất để AutoLine phục vụ nhiều loại cáp và khách hàng mới.
+
+Nhưng thành công phải được chứng minh bằng ba kết quả độc lập:
+
+Specification phân biệt được defect thật với nền.
+Nhãn sinh theo Specification được con người xác nhận.
+Model train trên nhãn chuẩn mới thực sự tốt hơn model p23 trên video chưa từng thấy.
+
+Nếu ba điều này đạt, AutoLine mới thực sự hoàn thành vòng lặp mà Andy mong muốn: Human discovers → Specification defines → Machine learns → Independent validation → Machine improves.

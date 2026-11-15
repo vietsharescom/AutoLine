@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-14 — phiên 48
+- QĐ 306–317 · CA-051 (đóng) · T33 / T34 · EXP-119 DONE (bỏ luật xoá) · EXP-120 DONE KHÔNG ĐẠT · `configs/stage1_nhap.yaml` = B (QĐ 311) · `scripts/stage1_lo.py` ngoai_top_k_iou + box_diem_thap · CONS-069 / 070 / 071 · ALN-RPT-046 §3.0 + §4b + KE_HOACH_CHI_TIET_TASK v0.1 · annotation_spec v0.5–v0.7
+- Mới: experiments/ALN-EXP-119…122 · EXP-118 bang_nham_vong3.py · tests/test_exp120.py · docs/records/consultations/ALN-CONS-069…071
+
 ## 2026-11-14 — phiên 47
 - QĐ 297–305 · CA-050 (đóng) · T30–T32 · V2 REF-018 V3 v1.2 (Phần D decision_spec · từ điển feature_dictionary 28 F · annotation_spec v0.4 · defect_spec bỏ luật khe 0,5 sợi) · EXP-072 v0.2 · EXP-114 / 115 / 116 / 117 / 118 DONE · cây gom 4 bước · cổng 2 bước · cổng lớp 0,68.
 - Mới: scripts/ref018_tu_dien.py · configs/ref018_v3/{decision_spec,feature_dictionary}.yaml · experiments/ALN-EXP-114…118 · EXP-072 bang_40_o / nguong_gom / tam_cham_mo_rong / so_tam_mo_rong / phan_tich_andy / ve_phieu_cham · SES-47 · DAY-20261114.

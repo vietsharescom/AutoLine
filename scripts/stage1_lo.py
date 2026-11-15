@@ -153,7 +153,7 @@ def _va_e1(S0, d, ds, ref):
 def _bang_soi(cf):
     """QĐ 164: bảng bề rộng sợi theo video (EXP-044, khoá sha). Cấu hình cũ không có `gop_vet_dai` → None (không gộp)."""
     g = cf.get("gop_vet_dai")
-    if not g:
+    if not g or g.get("bat", True) is False:                        # QĐ 311: gop_vet_dai.bat false → không gộp
         return None
     f = ROOT / g["bang_soi"]
     if hashlib.sha256(f.read_bytes()).hexdigest() != g["bang_soi_sha256"]:
@@ -183,6 +183,12 @@ def _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky):
     return out
 
 
+def _tam_trong_mask(b, mk):
+    """Tâm box xywh nằm trong mask dải cáp (đã giãn) — như lọc box nháp trong nhap()."""
+    y, x = int(round(b[1] + b[3] / 2)), int(round(b[0] + b[2] / 2))
+    return 0 <= y < mk.shape[0] and 0 <= x < mk.shape[1] and bool(mk[y, x])
+
+
 def _iou(a, b):
     """IoU 2 box xywh (như EXP-046 g._iou — chuỗi Hạng 1 đã đo ở EXP-092)."""
     ix = max(0.0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]))
@@ -201,6 +207,21 @@ def lay_nhap_iou(v, gate=None, nguong=0.5, top_k=None):
         if all(_iou(b["box"], k["box"]) < nguong for k in keep):
             keep.append(b)
     return [tuple(b["box"]) for b in (keep[:top_k] if top_k else keep)]
+
+
+def ngoai_top_k_iou(v, gate=None, nguong=0.5, top_k=None):
+    """QĐ 311: box SAU NMS IoU nằm ngoài top-k (cùng thứ tự lay_nhap_iou) → [{box, score, hang}] — tầng "xem thêm", không xoá.
+    hang = thứ hạng 1-based sau NMS (box top-k có hạng 1…k). gate (nếu còn dùng) bỏ trắng ảnh → không có box nào."""
+    v = sorted(v, key=lambda b: -b["score"])
+    if gate is not None and (not v or v[0]["score"] < gate):
+        return []
+    keep = []
+    for b in v:
+        if all(_iou(b["box"], k["box"]) < nguong for k in keep):
+            keep.append(b)
+    if not top_k:
+        return []
+    return [{"box": tuple(b["box"]), "score": b["score"], "hang": i + 1} for i, b in enumerate(keep) if i >= top_k]
 
 
 def gop_u2_iou(g, r, nguong=0.5):
@@ -280,6 +301,9 @@ def nhap(lo, khong_gpt=False):
     else:
         Rx = {m: S0.lay_nhap(v, gate=cf["rf"]["gate"], iom=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()}
     U = gop_u2_iou(Gx, Rx) if u2_iou else S0.gop_u2(Gx, Rx)
+    luu_ngoai = bool(cf["rf"].get("luu_ngoai_top_k")) and nms_iou
+    Nx = {m: ngoai_top_k_iou(v, gate=cf["rf"]["gate"], nguong=cf["rf"]["iom"], top_k=cf["rf"]["top_k"]) for m, v in rf["anh"].items()} if luu_ngoai else {}
+    diem_thap = {}
     preds, k_px = {}, cf["loc_dai_cap_k_px"]
     bang_soi, nhat_ky_soi = _bang_soi(cf), {}
     import cv2
@@ -297,12 +321,18 @@ def nhap(lo, khong_gpt=False):
                 giu.append({"points": [b[0], b[1], b[0] + b[2], b[1] + b[3]], "nguon": "gpt_v23" if b in Gx[mma] else "hydro1",
                             "tang": ""})
         preds[mma] = _gop_vet_dai(giu, a, d, cf, bang_soi, nhat_ky_soi)
+        if luu_ngoai:                                                # QĐ 311: box ngoài top-k, trong dải cáp — lưu, không xoá
+            diem_thap[mma] = [{"points": [b["box"][0], b["box"][1], b["box"][0] + b["box"][2], b["box"][1] + b["box"][3]],
+                               "score": b["score"], "hang": b["hang"], "nguon": "hydro1"}
+                              for b in Nx.get(mma, []) if _tam_trong_mask(b["box"], mk)]
     bx = S.gan_nhap(preds, cf_sha, lo)
     out = {"loai": "ALN-FID-009 phần A — nháp máy (cấu hình khoá tạm QĐ 131; gộp vết dài QĐ 164)" + (" — CHỈ RF, không GPT" if khong_gpt else "")
            + (" — Hạng 1 / B3 lọc trùng IoU (QĐ 268)" if nms_iou or u2_iou else ""),
            "khong_gpt": khong_gpt, "nms": "iou" if nms_iou else "iomin", "u2": "iou" if u2_iou else "iomin", "soi_theo_anh": nhat_ky_soi, "lo": lo, "cau_hinh": str(CAU_HINH.relative_to(ROOT)),
            "cau_hinh_sha": cf_sha, "usd_gpt_lo": round(usd - truoc, 4), "gpu_giay_rf": rf["gpu_giay"], "anh_khong_crop": sorted(set(a["ma"] for a in ds) - set(crops)),
-           "anh_loi_gpt": loi_gpt, "so_box": len(bx), "theo_nguon": {n: sum(b["nguon"] == n for b in bx) for n in ("gpt_v23", "hydro1")}, "box": bx}
+           "anh_loi_gpt": loi_gpt, "so_box": len(bx), "theo_nguon": {n: sum(b["nguon"] == n for b in bx) for n in ("gpt_v23", "hydro1")}, "box": bx,
+           "box_diem_thap": diem_thap, "so_box_diem_thap": sum(len(v) for v in diem_thap.values()),
+           "ghi_chu_diem_thap": "QĐ 311: box ngoài top-k sau NMS IoU + dải cáp — tầng 'xem thêm', không đẩy CVAT, không xoá"}
     _w(d / "nhap.json", out)
     print(f"[stage1] nháp lô {lo}: {len(bx)} box ({out['theo_nguon']}) · GPT {out['usd_gpt_lo']} USD · lỗi GPT {loi_gpt or 'không'} · "
           f"không crop {out['anh_khong_crop'] or 'không'}")

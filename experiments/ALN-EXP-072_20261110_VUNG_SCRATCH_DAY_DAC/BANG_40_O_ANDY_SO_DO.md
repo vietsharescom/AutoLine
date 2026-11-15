@@ -114,3 +114,30 @@ Tấm: [tam_cham_mo_rong_ANDY.xlsx](figs/tam_cham_mo_rong_ANDY.xlsx) · so: [so_
 3. **R_gop** (4 ô: 11 · 12 · 13 · 16): Andy thấy li ti nhưng gộp 1 vết — đúng QĐ 300; máy gọi 1 vết 2 / 4, còn lại vào "ngắn".
 4. **B2 tự gán 1 vết vẫn giữ:** 14 / 15 tổng (sai: ô 8 Andy V) → P ≈ 0,93, cận dưới KTC 95 % ≈ 0,68.
 5. Nay có **10 mẫu vùng li ti** (1 · 22 + 8 ô tấm mới) — đủ để chạy EXP-115 (thang người · hội tụ một đường) **sau cổng lớp**.
+
+## 7. Nhóm C "nhỏ chưa gọi lỗi" — Andy quyết từng ô (ALN-313 a · QĐ 307, Tin #1557)
+| Ô | id | dài × rộng (sợi) | vết tối · vết sáng | Andy |
+|---|---|---|---|---|
+| 2 | A1-157 | 1.34 × 0.22 | 1.0 · 1.0 | **1 vẽ scratch** |
+| 4 | A1-136 | 0.58 × 0.1 | 0.0 · 0.0 | 3 không vẽ |
+| 7 | A1-102 | 2.38 × 0.59 | 2.0 · 0.0 | 3 không vẽ |
+| 8 | A1-142 | 0.52 × 0.17 | 0.0 · 0.0 | **1 vẽ scratch** |
+| 11 | A3-061 | 1.23 × 0.64 | 1.0 · 1.0 | 3 không vẽ |
+| 12 | A3-040 | 0.69 × 0.3 | 1.0 · 1.0 | **1 vẽ scratch** |
+| 13 | A3-043 | 1.29 × 0.3 | 1.0 · 1.0 | **1 vẽ scratch** |
+| 18 | A1-150 | 1.47 × 0.66 | 1.0 · 0.0 | 3 không vẽ |
+| 19 | A1-101 | 1.35 × 0.58 | 5.0 · 6.0 | **1 vẽ scratch** |
+| 21 | A3-049 | 0.52 × 0.37 | 3.0 · 3.0 | **1 vẽ scratch** |
+| 30 | A3-056 | 0.49 × 0.49 | 4.0 · 2.0 | **1 vẽ scratch** |
+
+**Kết quả:** vẽ scratch 7 · không vẽ 4 · OTHER 0. Nhóm C không còn là nhãn riêng — b3 (dài < 1,5 sợi) người chọn vẽ / không vẽ.
+**Giả thuyết số (n = 11, chưa kiểm tập mới):** rộng 0,17–0,58 sợi → 7 / 7 vẽ; rộng 0,10 hoặc ≥ 0,59 → 4 / 4 không vẽ. Hình: [SC-20261114-19](../../docs/records/Andy_Note/Main%20reports/figs/SC-20261114-19_QD307/nhom_c_andy.png).
+
+## 8. Vết ngắn < 1,5 sợi — vẽ sẵn + cờ (QĐ 309, Andy Tin #1563–#1565)
+16 vết ngắn (ô 23 = 31 tính 1): Andy vẽ 13 (rộng 0,17–0,58) · không vẽ 3 (ô 4 · 11 · 18: rộng 0,10 · 0,64 · 0,66).
+| Cách | Đúng | Accuracy | Công người |
+|---|---|---|---|
+| vẽ hết | 13 / 16 | 0,81 | xoá 3 |
+| vẽ hết + cờ "nghi không vẽ" (rộng ngoài 0,15–0,58) | cờ 3 / 3 đúng | 1,00 (trong mẫu) | 13 xác nhận · 3 xoá có cờ |
+Ngưỡng tạm, chọn trên chính mẫu — kiểm V4 pilot. Hình: [SC-20261114-21](../../docs/records/Andy_Note/Main%20reports/figs/SC-20261114-21_QD309/qd309_vet_ngan.png).
+

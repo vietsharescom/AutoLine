@@ -111,9 +111,32 @@ Theo video: `_15` 97 % · `_29` 90 % (scratch nhiều) ↔ `_04` 40 % · `_22` 2
 **Ghi nhận Andy (ca trùng lớp):** *"abrasion trên khu vực deposit nhóm A"* (ô 10) · *"scratch trên khu vực deposit nhóm A"* (ô 19 · 27) · *"chấm trắng trên nền deposit … nếu tính chấm là abrasion, tính hết là deposit"* (ô 11 · 37 · 49) · *"bụi đen giữa dây không phải lỗi"* (ô 5) · *"d do vết dán keo cũ"* (ô 25). Sổ mẫu crushed: 5 ([figs/mau_crushed_linevue.csv](figs/mau_crushed_linevue.csv)).
 **Đề xuất:** vòng 3 (~50) để vượt 0,70 → dùng cổng 3 lớp **có cờ** (tin thấp → người).
 
+## 12. Vòng 3 (ALN-312, Andy Tin #1550) — [tam_cham_vong3.py](tam_cham_vong3.py) · [figs/tam_cham_vong3.png](figs/tam_cham_vong3.png) · [figs/tam_cham_vong3_ANDY.xlsx](figs/tam_cham_vong3_ANDY.xlsx)
+**Sinh tấm:** logistic học 306 box (scratch 186 · deposit 64 · abrasion 56) → chấm 365 box nháp RF hợp lệ (2048 ứng viên, trừ ảnh tập học / vòng 1 / vòng 2 / E3 / Q4) → tấm mù 50: nghi abrasion 20 · nghi deposit 15 · không chắc 15 · 19 video. ~7 ô box nằm ngoài cáp (nền / khung) — chấm K.
+**Andy chấm xong (Tin #1551)** — [hoc_lai_vong3.py](hoc_lai_vong3.py) · [figs/tam_vong3_ket_qua.csv](figs/tam_vong3_ket_qua.csv): deposit 21 · scratch 11 · abrasion 7 · crushed 2 (ô 4 · 17 "ngấn") · khác 9 (nền đất 8 · ô 43 "vết phồng gồ ghề").
+**Ứng viên máy:** nghi deposit → **deposit 10 / 15** (5 còn lại là nền đất) · nghi abrasion → **abrasion 5 / 20** (scratch 7 · deposit 5 — vòng 2: 11 / 20) · không chắc → deposit 6 · scratch 4 · abrasion 2.
+| Tập học | n | macro-F1 kNN · logistic | recall scratch · deposit · abrasion (logistic) |
+|---|---|---|---|
+| + vòng 2 | 306 | 0,62 · **0,68** | 0,85 · 0,69 · 0,52 |
+| **+ vòng 3 (39)** | **345** | 0,58 · **0,68** (0,677) | 0,83 · 0,69 · 0,52 |
+**Kết luận vòng 3 — KHÔNG ĐẠT 0,70; đã bão hoà:** thêm 39 mẫu không tăng (0,681 → 0,677). Nghẽn = **abrasion** (recall 0,52; máy tìm abrasion chỉ trúng 5 / 20): embedding DINOv2 không tách được "sáng mòn bề mặt / mòn dọc 2 mép cáp" khỏi scratch / deposit. Thêm vòng chấm cùng cách **không còn hiệu quả**.
+**QĐ 306 (Andy Tin #1552 "đồng ý"):** dừng vòng chấm · cổng lớp 0,68 dùng dạng 2 bước có cờ (QĐ 304): tin cao → máy gán · abrasion + tin thấp → người.
+**Mô tả Andy mới:** abrasion = *"sáng mòn bề mặt — khá đặc trưng mòn dọc hai mép cáp"* · deposit = *"overheat mảng lớn hướng xoắn dây — chiếm đa số LineVue"* · *"deposit giữa hai sợi cáp"* · *"deposit nhưng sợi sủi có lỗ — quá nhiệt tạo bọt"* (ô 31 · 41) · ô 9 *"deposit cháy đỏ, có thể do rubber cháy"* · ô 10 *"vùng li ti gom được 1"*.
+
+## 13. Bảng nhầm lẫn cổng lớp 345 box (Andy Tin #1567) — [bang_nham_vong3.py](bang_nham_vong3.py) · `runs/ALN-EXP-118/bang_nham_vong3.json`
+Logistic, bỏ-1-video. **Accuracy 0,739 · macro-F1 0,677.**
+| Lớp (Andy) | n | P | R | F1 | máy gọi scratch · deposit · abrasion |
+|---|---|---|---|---|---|
+| scratch | 197 | 0,86 | 0,83 | 0,85 | 163 · 12 · 22 |
+| deposit | 85 | 0,70 | 0,69 | 0,70 | 9 · 59 · 17 |
+| abrasion | 63 | 0,46 | 0,52 | 0,49 | 17 · 13 · 33 |
+Box ngắn (cạnh dài box < 1,5 sợi): n 20 (scratch 2 · deposit 9 · abrasion 9) — accuracy 0,75 · macro-F1 0,72; n quá nhỏ để kết luận.
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v1.6 | 2026-11-14 | §13 bảng nhầm lẫn 345 box: accuracy 0,739 · F1 scratch 0,85 · deposit 0,70 · abrasion 0,49 |
+| v1.5 | 2026-11-14 | §12 vòng 3 (ALN-312): 345 box, macro-F1 0,677 — không đạt 0,70, bão hoà; nghẽn abrasion 0,52 |
 | v1.4 | 2026-11-14 | §11 vòng 2: macro-F1 0,68 (abrasion 0,52 · deposit 0,69); ứng viên deposit 79 % |
 | v1.3 | 2026-11-14 | §10 hướng 2: Andy chấm 50 → ứng viên deposit đúng 65 %; học lại macro-F1 0,55 → 0,63, abrasion recall 0,22 → 0,44 |
 | v1.2 | 2026-11-14 | §9 cổng 2 bước (QĐ 304): qua 106 / 223 P 0,94; tự gán trọn 27 (12 %) đúng 27 / 27 |

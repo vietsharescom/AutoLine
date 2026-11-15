@@ -1,0 +1,347 @@
+{
+ "cau_hinh_sha": "407c736308323607a4dc01230340208ec303a8ac37f21ff94e21690871e715be",
+ "cau_hinh": {
+  "H1": {
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": true
+  },
+  "D": {
+   "gate": 0.3,
+   "top_k": 7,
+   "gop_dai": false
+  },
+  "A": {
+   "gate": null,
+   "top_k": 7,
+   "gop_dai": true
+  },
+  "B": {
+   "gate": null,
+   "top_k": 7,
+   "gop_dai": false
+  },
+  "C": {
+   "gate": null,
+   "top_k": null,
+   "gop_dai": false
+  }
+ },
+ "pilot": {
+  "n_anh": 23,
+  "seeds": [
+   0,
+   1
+  ],
+  "iou03": {
+   "H1": {
+    "TP": 32.0,
+    "FP": 41.0,
+    "vet": 76.0,
+    "P": 0.4384,
+    "R": 0.4211,
+    "F1": 0.4295,
+    "box_anh": 3.28,
+    "xoa_anh": 1.478,
+    "ve_them_anh": 1.609,
+    "thao_tac_anh": 3.391,
+    "thao_tac_w_anh": 5.0,
+    "thao_tac_fp78_anh": 3.066
+   },
+   "D": {
+    "TP": 37.5,
+    "FP": 71.0,
+    "vet": 76.0,
+    "P": 0.3456,
+    "R": 0.4934,
+    "F1": 0.4065,
+    "box_anh": 4.83,
+    "xoa_anh": 2.717,
+    "ve_them_anh": 1.304,
+    "thao_tac_anh": 4.391,
+    "thao_tac_w_anh": 5.696,
+    "thao_tac_fp78_anh": 3.793
+   },
+   "A": {
+    "TP": 33.0,
+    "FP": 62.5,
+    "vet": 76.0,
+    "P": 0.3455,
+    "R": 0.4342,
+    "F1": 0.3848,
+    "box_anh": 4.28,
+    "xoa_anh": 2.326,
+    "ve_them_anh": 1.478,
+    "thao_tac_anh": 4.196,
+    "thao_tac_w_anh": 5.674,
+    "thao_tac_fp78_anh": 3.684
+   },
+   "B": {
+    "TP": 40.0,
+    "FP": 113.5,
+    "vet": 76.0,
+    "P": 0.2606,
+    "R": 0.5263,
+    "F1": 0.3486,
+    "box_anh": 6.8,
+    "xoa_anh": 4.478,
+    "ve_them_anh": 1.109,
+    "thao_tac_anh": 6.043,
+    "thao_tac_w_anh": 7.152,
+    "thao_tac_fp78_anh": 5.058
+   },
+   "C": {
+    "TP": 72.5,
+    "FP": 2080.5,
+    "vet": 76.0,
+    "P": 0.0337,
+    "R": 0.9539,
+    "F1": 0.0651,
+    "box_anh": 96.91,
+    "xoa_anh": 90.326,
+    "ve_them_anh": 0.022,
+    "thao_tac_anh": 90.478,
+    "thao_tac_w_anh": 90.5,
+    "thao_tac_fp78_anh": 70.607
+   }
+  },
+  "iou05": {
+   "H1": {
+    "TP": 21.0,
+    "FP": 52.0,
+    "vet": 76.0,
+    "P": 0.2877,
+    "R": 0.2763,
+    "F1": 0.2819,
+    "box_anh": 3.28,
+    "xoa_anh": 1.5,
+    "ve_them_anh": 1.63,
+    "thao_tac_anh": 3.891,
+    "thao_tac_w_anh": 5.522,
+    "thao_tac_fp78_anh": 3.561
+   },
+   "D": {
+    "TP": 24.0,
+    "FP": 84.5,
+    "vet": 76.0,
+    "P": 0.2212,
+    "R": 0.3158,
+    "F1": 0.2602,
+    "box_anh": 4.83,
+    "xoa_anh": 2.696,
+    "ve_them_anh": 1.283,
+    "thao_tac_anh": 4.957,
+    "thao_tac_w_anh": 6.239,
+    "thao_tac_fp78_anh": 4.363
+   },
+   "A": {
+    "TP": 22.0,
+    "FP": 73.5,
+    "vet": 76.0,
+    "P": 0.2304,
+    "R": 0.2895,
+    "F1": 0.2566,
+    "box_anh": 4.28,
+    "xoa_anh": 2.348,
+    "ve_them_anh": 1.5,
+    "thao_tac_anh": 4.696,
+    "thao_tac_w_anh": 6.196,
+    "thao_tac_fp78_anh": 4.179
+   },
+   "B": {
+    "TP": 25.5,
+    "FP": 128.0,
+    "vet": 76.0,
+    "P": 0.1661,
+    "R": 0.3355,
+    "F1": 0.2222,
+    "box_anh": 6.8,
+    "xoa_anh": 4.457,
+    "ve_them_anh": 1.087,
+    "thao_tac_anh": 6.652,
+    "thao_tac_w_anh": 7.739,
+    "thao_tac_fp78_anh": 5.672
+   },
+   "C": {
+    "TP": 54.5,
+    "FP": 2098.5,
+    "vet": 76.0,
+    "P": 0.0253,
+    "R": 0.7171,
+    "F1": 0.0489,
+    "box_anh": 96.91,
+    "xoa_anh": 90.326,
+    "ve_them_anh": 0.022,
+    "thao_tac_anh": 91.261,
+    "thao_tac_w_anh": 91.283,
+    "thao_tac_fp78_anh": 71.389
+   }
+  },
+  "anh_trang_tb": {
+   "H1": 7.0,
+   "D": 7.0,
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0
+  }
+ },
+ "q4": {
+  "n_anh": 30,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "iou03": {
+   "H1": {
+    "TP": 20.67,
+    "FP": 55.67,
+    "vet": 55.0,
+    "P": 0.2707,
+    "R": 0.3758,
+    "F1": 0.3147,
+    "box_anh": 2.57,
+    "xoa_anh": 1.444,
+    "ve_them_anh": 0.733,
+    "thao_tac_anh": 2.589,
+    "thao_tac_w_anh": 3.322,
+    "thao_tac_fp78_anh": 2.271
+   },
+   "D": {
+    "TP": 23.67,
+    "FP": 86.33,
+    "vet": 55.0,
+    "P": 0.2152,
+    "R": 0.4303,
+    "F1": 0.2869,
+    "box_anh": 3.72,
+    "xoa_anh": 2.411,
+    "ve_them_anh": 0.578,
+    "thao_tac_anh": 3.456,
+    "thao_tac_w_anh": 4.033,
+    "thao_tac_fp78_anh": 2.925
+   },
+   "A": {
+    "TP": 25.67,
+    "FP": 94.33,
+    "vet": 55.0,
+    "P": 0.2139,
+    "R": 0.4667,
+    "F1": 0.2933,
+    "box_anh": 4.1,
+    "xoa_anh": 2.667,
+    "ve_them_anh": 0.5,
+    "thao_tac_anh": 3.644,
+    "thao_tac_w_anh": 4.144,
+    "thao_tac_fp78_anh": 3.058
+   },
+   "B": {
+    "TP": 28.33,
+    "FP": 166.0,
+    "vet": 55.0,
+    "P": 0.1458,
+    "R": 0.5152,
+    "F1": 0.2273,
+    "box_anh": 6.78,
+    "xoa_anh": 4.967,
+    "ve_them_anh": 0.322,
+    "thao_tac_anh": 5.856,
+    "thao_tac_w_anh": 6.178,
+    "thao_tac_fp78_anh": 4.763
+   },
+   "C": {
+    "TP": 53.33,
+    "FP": 3082.0,
+    "vet": 55.0,
+    "P": 0.017,
+    "R": 0.9697,
+    "F1": 0.0334,
+    "box_anh": 108.71,
+    "xoa_anh": 102.678,
+    "ve_them_anh": 0.0,
+    "thao_tac_anh": 102.733,
+    "thao_tac_w_anh": 102.733,
+    "thao_tac_fp78_anh": 80.144
+   }
+  },
+  "iou05": {
+   "H1": {
+    "TP": 11.0,
+    "FP": 65.33,
+    "vet": 55.0,
+    "P": 0.1441,
+    "R": 0.2,
+    "F1": 0.1675,
+    "box_anh": 2.57,
+    "xoa_anh": 1.444,
+    "ve_them_anh": 0.733,
+    "thao_tac_anh": 2.911,
+    "thao_tac_w_anh": 3.644,
+    "thao_tac_fp78_anh": 2.593
+   },
+   "D": {
+    "TP": 13.67,
+    "FP": 96.33,
+    "vet": 55.0,
+    "P": 0.1242,
+    "R": 0.2485,
+    "F1": 0.1657,
+    "box_anh": 3.72,
+    "xoa_anh": 2.411,
+    "ve_them_anh": 0.578,
+    "thao_tac_anh": 3.789,
+    "thao_tac_w_anh": 4.367,
+    "thao_tac_fp78_anh": 3.258
+   },
+   "A": {
+    "TP": 14.0,
+    "FP": 106.0,
+    "vet": 55.0,
+    "P": 0.1167,
+    "R": 0.2545,
+    "F1": 0.16,
+    "box_anh": 4.1,
+    "xoa_anh": 2.667,
+    "ve_them_anh": 0.5,
+    "thao_tac_anh": 4.033,
+    "thao_tac_w_anh": 4.533,
+    "thao_tac_fp78_anh": 3.447
+   },
+   "B": {
+    "TP": 15.67,
+    "FP": 178.67,
+    "vet": 55.0,
+    "P": 0.0806,
+    "R": 0.2848,
+    "F1": 0.1257,
+    "box_anh": 6.78,
+    "xoa_anh": 4.967,
+    "ve_them_anh": 0.322,
+    "thao_tac_anh": 6.278,
+    "thao_tac_w_anh": 6.6,
+    "thao_tac_fp78_anh": 5.185
+   },
+   "C": {
+    "TP": 32.67,
+    "FP": 3102.67,
+    "vet": 55.0,
+    "P": 0.0104,
+    "R": 0.5939,
+    "F1": 0.0205,
+    "box_anh": 108.71,
+    "xoa_anh": 102.678,
+    "ve_them_anh": 0.0,
+    "thao_tac_anh": 103.422,
+    "thao_tac_w_anh": 103.422,
+    "thao_tac_fp78_anh": 80.833
+   }
+  },
+  "anh_trang_tb": {
+   "H1": 14.0,
+   "D": 14.0,
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0
+  }
+ }
+}
