@@ -6,13 +6,14 @@ Chủ sổ: Andy Phan | Người ghi: Claude AutoLine | Mở sổ: 2026-10-30 (A
 **Nguồn ảnh:** CableInspect-AD © Hydro-Québec (CC BY-NC-SA 4.0). Ảnh LineVue là dữ liệu khách — chỉ dùng nội bộ.
 ---
 
-## Phần A — Tổng dự án (cập nhật: 2026-11-04)
+## Phần A — Tổng dự án (cập nhật: 2026-11-15 — ★ MỐC phiên 50: [SC-20261115-10](#sc-20261115-10))
 | Mục | Trạng thái | Nguồn |
 |---|---|---|
 | Đề bài | 3 slide James 09/10: cold start lớp mới (VLM + SAM 3 + gold, gold không bao giờ train) → vòng gán nhãn 2 stage với model pre-label riêng dự án → Phase 1 | [source/20261009_james_slides/](../../source/20261009_james_slides/) |
-| Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue, **chuẩn nhãn = chuyên gia Hydro-Québec**; từ **QĐ 84** bộ lớp **linh động** (gói → danh mục → hồ sơ, luôn có "other"), 7 lớp Hydro = hồ sơ chuẩn đầu tiên `hydro7` | [CLAUDE.md](../../../../CLAUDE.md) |
-| Tài liệu hệ thống | SRS v3.5 · AIMS · kiến trúc APPROVED · **bộ FINAL QĐ 93** (RPT-012 **v1.1** · CONS-040 **v1.3** · lưu đồ · bảng kết quả) · FID: 000 v0.6 (+ §3.15 v0.7 DRAFT) · 003 v1.2 · 005 v1.3 · 006 v1.0 · 007 v1.7 · **013 v1.2 APPROVED** (khoá gold E3 theo cụm) · 014 v1.4 (+ §3.13 v1.5 DRAFT) · **009 v0.1 DRAFT** (Stage 1 CVAT) · tư vấn **CONS-044 v1.1 APPROVED** (GPT + Copilot 3 vòng) | [RPT-012](../../BO_CHOT/README.md) · [CONS-044](../../consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) |
-| Kế hoạch | **QĐ 119 (04/11): AutoLine = tự động gán nhãn cao nhất** — máy điền sẵn box + lớp + mask, người kiểm; L1 → L2 → L3 theo lớp; thước đo công người / ảnh; giờ người do Kinectrics đo · **bước 8 Gate 2**: cổng ô 5 (EXP-027) **YES có giới hạn** · việc kế: 6 tài liệu DRAFT chờ duyệt (FID-000 §3.15 · EXP-032 · EXP-029 · EXP-030 · FID-009 · FID-014 §3.13) | [pipeline.html](pipeline.html) · [kế hoạch](../ke_hoach_thu_nghiem_sau_LVL.md) |
+| ★ **Mốc 15/11 (phiên 50)** | **Chốt kiến trúc đích + đồng bộ toàn bộ hệ tài liệu ISO + một kế hoạch duy nhất** (QĐ 319–326): đi từ pixel, lớp gọi sau · chuẩn = cây lớp AutoLine + bảng đặc tả có đo (Hydro không còn là chuẩn) · Gold là cổng chấm · TASK v0.2 = kế hoạch duy nhất | [SC-20261115-10](#sc-20261115-10) · [lưu đồ v1.5](../KIEN_TRUC_DICH_QD319.png) · [TASK v0.2](../../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md) |
+| Dự án | AutoLine = pipeline tự gán nhãn lỗi dây cáp cao thế; dự án đầu `autoline` = dữ liệu khách LineVue; **[QĐ 324, 15/11] chuẩn = cây lớp AutoLine (8 lớp + OTHER, tăng / giảm theo khách) + bảng đặc tả có đo** — *bản trước: chuẩn nhãn = chuyên gia Hydro-Québec*; từ **QĐ 84** bộ lớp **linh động** (gói → danh mục → hồ sơ, luôn có "other"), 7 lớp Hydro = hồ sơ chuẩn đầu tiên `hydro7` | [CLAUDE.md](../../../../CLAUDE.md) |
+| Tài liệu hệ thống | **[15/11] SRS v3.10 (nhóm KT) · SOFTWARE_ARCHITECTURE v1.6 · AIMS v2.23 · bộ FINAL RPT-012 v1.4 (tệp 0 = kiến trúc đích) · CONS-040 v1.6 · REF-013 v2.5 · bản đồ tài liệu [BAN_DO_TAI_LIEU_HE_THONG](../BAN_DO_TAI_LIEU_HE_THONG.md)** · *bản 04/11:* SRS v3.5 · AIMS · kiến trúc APPROVED · **bộ FINAL QĐ 93** (RPT-012 **v1.1** · CONS-040 **v1.3** · lưu đồ · bảng kết quả) · FID: 000 v0.6 (+ §3.15 v0.7 DRAFT) · 003 v1.2 · 005 v1.3 · 006 v1.0 · 007 v1.7 · **013 v1.2 APPROVED** (khoá gold E3 theo cụm) · 014 v1.4 (+ §3.13 v1.5 DRAFT) · **009 v0.1 DRAFT** (Stage 1 CVAT) · tư vấn **CONS-044 v1.1 APPROVED** (GPT + Copilot 3 vòng) | [RPT-012](../../BO_CHOT/README.md) · [CONS-044](../../consultations/ALN-CONS-044_20261104_CONSULTATION_REPORT_TONG_HOP_STAGE0_KET_QUA_VA_VIEC_TIEP.md) |
+| Kế hoạch | **[QĐ 326, 15/11] kế hoạch duy nhất = RPT-046 TASK v0.2** (43 task · 10 FID · EXP-110…134) + KE_HOACH_CHUAN v1.6; vận hành thật = nháp B (QĐ 311) · *bản 04/11:* **QĐ 119 (04/11): AutoLine = tự động gán nhãn cao nhất** — máy điền sẵn box + lớp + mask, người kiểm; L1 → L2 → L3 theo lớp; thước đo công người / ảnh; giờ người do Kinectrics đo · **bước 8 Gate 2**: cổng ô 5 (EXP-027) **YES có giới hạn** · việc kế: 6 tài liệu DRAFT chờ duyệt (FID-000 §3.15 · EXP-032 · EXP-029 · EXP-030 · FID-009 · FID-014 §3.13) | [pipeline.html](pipeline.html) · [kế hoạch](../ke_hoach_thu_nghiem_sau_LVL.md) |
 | Dữ liệu | 9 bộ **32.617 tệp / 15,61 GB** + SAM 3 + 2 checkpoint baseline A; 0 biến động (V0 2026-10-30) | [data/DATASET_TABLE.xlsx](../../../../data/DATASET_TABLE.xlsx) · `.md` |
 | Hydro | 4.798 khung · 193 nhóm vết · 236 cặp (nhóm, lớp) · 3.864 box · **114 cụm chung khung** · 4 / 7 lớp < 30 nhóm | EXP-000 / EXP-010 (V0) |
 | LineVue | 2.241 ảnh · 18 lượt quay · niêm phong `_09` / `_14` 420 ảnh · **pilot T11** 25 ảnh / 82 box (train 23, bỏ P17 / P19) · **gold E3** 20 ảnh / 60 vết (Andy vẽ mù, khoá cả cụm khung) · **E2** 10 ảnh / 27 box · kho chưa xem 1.544 · nháp tốt nhất **gộp GPT v2.3 + RF-DETR Hydro 1**: R tâm 0,722 · IoU 0,5 0,378 · P 0,237 (EXP-027) | [DATASET_TABLE](../../../../data/DATASET_TABLE.md) · EXP-027 (V0) |
@@ -710,6 +711,8 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 | 8. AutoLine bước 2 Define class (E2) + bước 3 Hydro | 31/10–02/11 | chuẩn hoá 4.798 ảnh Hydro (ALN-036) · chuẩn lớp có bằng chứng EXP-016 / T01 / T03 (ALN-126) · N1 EXP-017 FAIL → M1 gọi tên chính (ALN-119) · T8 CVAT ĐẠT (ALN-043) · T11 vẽ mù (ALN-044) · **bộ lớp linh động QĐ 84** |
 | 9. Khép E1 + thử nghiệm RF-DETR trên pilot LineVue | 02–03/11 | E1 khép (QĐ 99): GPT zero-shot = nháp một phần · RF-DETR ô dải học nhãn Andy (EXP-021…026): khởi tạo Hydro > COCO (R @ 0,3 0,44 → 0,53 / 0,56) · gộp GPT + RF-DETR bổ trợ |
 | 10. Gold E3 + cổng ô 5 + QĐ 119 | 03–04/11 | gold E3 20 ảnh / 60 vết khoá theo cụm (QĐ 114 / 115) · **EXP-027 cổng ô 5 YES có giới hạn** (U2 R tâm 0,722 · IoU 0,5 0,378 · P 0,237) · tư vấn 3 AI → **QĐ 119 tự động gán nhãn cao nhất** · 6 tài liệu DRAFT |
+| *(05–13/11)* | 05–13/11 | khảo sát đặc tính kỹ thuật · REF-018 · hậu xử lý nháp · kế hoạch chuẩn RPT-046 (QĐ 277) · V1–V3 — chi tiết ở Phần B |
+| ★ **11. Chốt kiến trúc đích + hệ ISO** | 14–15/11 | nháp B bỏ luật xoá (QĐ 311) · kiến trúc Andy (QĐ 313) · **kiến trúc đích lưu đồ v1.0 → v1.5 (QĐ 319–325)** · rà chéo kiến trúc ↔ ISO (RPT-047) · **chuẩn = cây lớp + đặc tả (QĐ 324)** · Gold là cổng chấm (QĐ 322) · **TASK v0.2 kế hoạch duy nhất (QĐ 326)** — [SC-20261115-10](#sc-20261115-10) |
 
 
 > **Hình — Hành trình toàn dự án 09/10 → 04/11** (V1, vẽ từ bảng trên — `scripts/hanh_trinh_du_an.py`). **Cách đọc:** trục ngang = ngày; mỗi thanh = một chặng (dài = số ngày), chữ bên phải = kết quả chính; vạch đứt = ngày chuyển LVL → AutoLine (28/10). Xanh lá = hướng hiệu quả (model train riêng) · đỏ = không đạt (nháp zero-shot) · cam = có tiến bộ nhưng chưa đủ tốt · xanh dương = chuyển sang AutoLine theo chuẩn Hydro.
@@ -719,6 +722,7 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ### Dòng thời gian AutoLine (chi tiết ở Phần B)
 | Ngày | Mục | Điểm chính |
 |---|---|---|
+| ★ 15/11 | [SC-20261115-10](#sc-20261115-10) | **MỐC: chốt kiến trúc đích + đồng bộ hệ ISO + kế hoạch duy nhất (QĐ 319–326)** |
 | 28/10 | [SC-20261028-01](#sc-20261028-01) | LVL đóng băng → khởi động AutoLine, dựng repo A1 |
 | 29/10 | [SC-20261029-01](#sc-20261029-01) | nhận bàn giao (QĐ 174), chốt chuẩn Hydro, tài liệu hệ thống APPROVED |
 | 29/10 | [SC-20261029-02](#sc-20261029-02) | nhập 9 bộ dữ liệu, kế hoạch epic, **P0 QUA** |
@@ -801,6 +805,34 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 ## Phần B — Sự kiện (mới nhất ở trên)
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
+
+<a id="sc-20261115-10"></a>
+### ★ SC-20261115-10 — **MỐC DỰ ÁN (Andy: "phiên này rất quan trọng"):** chốt **kiến trúc đích** AutoLine + **đồng bộ toàn bộ hệ tài liệu ISO** + **một kế hoạch duy nhất** (QĐ 319–326, phiên 49–50, 14–15/11)
+**Kế hoạch:** ALN-324 Done · ALN-325 (FID-026) · ALN-328 (EXP-123) · ALN-329 (V3.1) · [ALN-SES-20261115-50](../../sessions/2026-11/ALN-SES-20261115-50.md) · commit `d664fcb` (Andy Tin #1707) · Andy Tin #1708 "ghi vào sổ cái, phiên này rất quan trọng"
+
+**Vì sao là mốc:** trước phiên này dự án có **hai kiến trúc chạy song song trên giấy** — kiến trúc mới (QĐ 319) chỉ ở 3 tệp, còn SRS (dừng ở QĐ 175), bộ FINAL (CONS-040, đứng *trên* lưu đồ theo thứ bậc), CLAUDE.md, AIMS vẫn ghi kiến trúc cũ → theo luật, kiến trúc cũ vẫn "thắng". Sau phiên này: **một kiến trúc · một chuẩn · một kế hoạch**, máy tự giữ link luôn mới.
+
+| | Trước (đầu phiên 50) | Sau (cuối phiên 50) |
+|---|---|---|
+| Kiến trúc | lưu đồ v1.1 (QĐ 320) chỉ ở SAD §1 + FID-026 + RPT-046 §4a; CONS-040 A1 / A3–A6 (GPT zero-shot một mình, không union) còn hiệu lực | **lưu đồ v1.5 = tệp 0 bộ FINAL**, thắng CONS-040 (A1 / A3–A6 hết hiệu lực) · 54 ô + 02a / 02b / 15a / 28a / 35a / K0 |
+| Chuẩn lớp | "chuẩn = chuyên gia Hydro, 7 lớp, không other" (QĐ 18 / 279) còn ở SRS / CLAUDE.md / AIMS | **cây lớp AutoLine (8 lớp + OTHER, tăng / giảm theo khách) + bảng đặc tả có đo**, chung người + máy; Hydro = nguồn ảnh / vết · mẫu đo · định nghĩa tham chiếu (QĐ 324) |
+| Gold | "không vẽ bộ kiểm riêng" (QĐ 57) mâu thuẫn "GOLD v1 ngay đầu" (QĐ 319) | **Gold là cổng chấm**, không là điều kiện bắt đầu: giữ chỗ video ngay lúc nhận ảnh · vẽ ở ô 28a với G1 thước đo / G2 hai lượt / G3 nguồn ngoài hệ · chưa có Gold → NOT EVALUABLE (QĐ 322 / 325) |
+| Tên "L1" | 4 nghĩa (AIMS 5 lớp · mức tự động · tầng cây · người) | L1 / L2 / L3 **chỉ** cho mức tự động; AIMS = K1–K5 (QĐ 321) |
+| Kế hoạch | RPT-046 v1.5 + TASK v0.1 (viết trước QĐ 318) | **TASK v0.2 = kế hoạch duy nhất** (QĐ 326): 43 task · 10 FID · EXP-110…134; kế hoạch duyệt khác → RPT-046 + FID |
+| SRS / SAD / AIMS | v3.7 / v1.3–1.4 / v2.21 | **v3.10 (+ KT-001…014) / v1.6 / v2.23** |
+| Theo dõi | đường dẫn rải rác | [BAN_DO_TAI_LIEU_HE_THONG](../BAN_DO_TAI_LIEU_HE_THONG.md) máy sinh, tự trỏ bản mới nhất (test giữ) |
+
+**Quyết định của mốc:** QĐ 318 (GPT trước mắt) · 319 (kiến trúc đích) · 320 (lưu đồ v1.1) · **321** (K1–K5) · **322** (Gold là cổng chấm) · **323** (EDA, K0) · **324** (chuẩn = đặc tả) · **325** (G1–G3 · ô 54 · ô 15a RAG) · **326** (TASK v0.2 duy nhất).
+**Bằng chứng giữ đúng đường:** `test_bo_chot` (tệp 0) · `test_ban_do_tai_lieu` · CLAUDE.md chuỗi đọc kiến trúc → kế hoạch → trạng thái · 1373 test xanh · `progress` 0 vi phạm.
+**Còn mở sau mốc:** Andy rà chéo V3 (GPT CONS-074: `_14` không còn Gold sạch, kiểm cùng đoạn cáp) · "ok" FID-026 → code cổng VLM · scratch dọc / chéo · Phần D "loại box" → "ẩn, vẫn lưu" · lưu đồ FINAL cũ bản EN chưa vẽ lại.
+Hình: [figs/SC-20261115-10_MOC_KIEN_TRUC/](figs/SC-20261115-10_MOC_KIEN_TRUC/).
+
+![Kiến trúc đích v1.5](figs/SC-20261115-10_MOC_KIEN_TRUC/kien_truc_dich_v15.png)
+*Cách đọc: lưu đồ kiến trúc đích v1.5 — khối 0 tiếp nhận + vai trò data (trên) · cold start: candidate mọi nguồn → đặc tính → cổng VLM → Decision Policy → mức tự động → người xác nhận · Good enough 2 cổng (Gold vẽ ô 28a) · Stage 1 · Stage 2 → ô 54 bàn giao; K0 (phải trên) = tri thức nền.*
+
+![QĐ trong tài liệu — trước](figs/SC-20261115-10_MOC_KIEN_TRUC/qd_truoc_dong_bo.png)
+![QĐ trong tài liệu — sau](figs/SC-20261115-10_MOC_KIEN_TRUC/qd_sau_dong_bo.png)
+*Cách đọc: số QĐ gần đây (176 → 321 / 326) có mặt trong từng tài liệu điều khiển, trên = đầu phiên 50, dưới = cuối phiên 50. SRS 1 → 21 · CONS-040 1 → 6 · SOFTWARE_ARCHITECTURE 10 → 23 · kế hoạch RPT-046 33 → 40: hệ tài liệu đã theo kịp các quyết định.*
 
 <a id="sc-20261115-09"></a>
 ### SC-20261115-09 — **Tổng kết phiên 50:** 25 dòng tin (#1668–#1706) · QĐ 321–326 (6) · rà chéo kiến trúc ↔ ISO + đồng bộ toàn bộ tài liệu · TASK v0.2 = kế hoạch duy nhất · tư vấn Copilot ×2 + GPT ×2 (CONS-074 có trả lời) · 0 CA · 0 USD · **chưa commit** · 1373 test xanh
