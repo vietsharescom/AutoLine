@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-16 — phiên 54
+- QĐ 350 (bộ exp118 vào kho, ALN-DS-010) · **QĐ 351** (CONS-075 xây GT kiến trúc mới, duyệt hai mức) · **QĐ 352** (bộ mã tập TR / VA / CA / EF / TG / RP / LG) · gói GT DRAFT chờ duyệt.
+- Sửa: FID-002 v0.7 DRAFT · FID-000 §3.16 v1.0 DRAFT · EXP-113 v1.1 DRAFT · EXP-135 / EXP-136 / EXP-137 Status · RPT-046 KE_HOACH_CHUAN v1.6 (md + docx) · TASK v0.2 · RPT-038 §9b T42–T47 · data_sources.yaml (ALN-DS-010, `ma_tap`) · gold_registry.yaml (`ma_tap`) · data_table.py (kiểm tệp + sha ảnh bộ nhãn, `ma_tap`) · dataset_xlsx.py (DS-010, chữ vai trò V3.1, mã tập) · pipeline_map · backlog.
+- Mới: ALN-DS-010 `data/raw/linevue_anh_cat` (120 tệp) · CONS-075 REQUEST + REPORT + 5 tệp nguyên văn · EXP-139 README · lưu đồ `KIEN_TRUC_DICH_QD319_v17_DRAFT.mmd` · nguồn QĐ 350–352 · SES-54 · DAY-20261116.
+
 ## 2026-11-15 — phiên 51
 - QĐ 327–337 · CA-052 · rà chéo V3 → V3.1 · FID-026 APPROVED (cổng VLM lõi + adapter OpenAI) · EXP-134 APPROVED (Bước 0 + lượt thử) · EXP-135 dừng · kiến trúc vận hành pilot (QĐ 334) · hai bảng bắt buộc DATASET_TABLE + Sổ đặc tính (QĐ 336 / 337).
 - Sửa: CLAUDE.md (🎯 + 📊) · AIMS (§13.2 D6 / D7 · REMIND-LINE · §6) · SRS · SAD · RPT-046 v1.6 (md + docx) · TASK v0.2 (md + docx) · FID-026 · V3 README v1.2 · data_sources.yaml (bộ nhãn exp118_cong_lop) · machine_spec.yaml (ket_qua_exp) · dataset_xlsx.py / data_table.py / ref018_v3.py (--check) / check_docs.py (hai_bang_thieu) / session_digest.py · md_to_docx.py · start / end.

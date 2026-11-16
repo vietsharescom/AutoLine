@@ -1,5 +1,6 @@
 # ALN-EXP-113 — EXP-A: Quy chuẩn vẽ box (Annotation Specification v0.1 → v0.2) + kiểm tra đồng thuận
-ID: ALN-EXP-113 | Version: v1.0 | Status: APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý claude ghi vào báo cáo chuyển approve": spec v0.1 · kế hoạch · K1–K9 · trang HTML cục bộ) | Date: 2026-11-13
+ID: ALN-EXP-113 | Version: v1.0 | Status: APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý claude ghi vào báo cáo chuyển approve": spec v0.1 · kế hoạch · K1–K9 · trang HTML cục bộ) | Date: 2026-11-13 · **bản sửa v1.1 DRAFT (16/11, gói GT — §2.13 Pixel GT Specification · §3.1 Bước B2 lượt máy-đề-xuất + đo neo · §5 câu 5–7) chờ Andy duyệt (QĐ 109); chưa chạy**
+Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) (ROI từ **TR-LV** — mã tập QĐ 352) · đặc tả = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) · gói GT cùng [FID-002 v0.7](../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · [FID-000 §3.16](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · QĐ [351](../../docs/records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md) / [352](../../docs/records/source/20261116_andy_aln_qd352_bo_ma_tap_du_lieu.md)
 Truy vết: SRS-S1-004 · SRS-DATA-001 · kế hoạch chuẩn [ALN-RPT-046 v1.5](../../docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md) **V4** (việc thứ 4 trong V1–V19) · backlog ALN-303 · QĐ 277 (E1–E9) · tư vấn [CONS-067](../../docs/records/consultations/ALN-CONS-067_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_QUY_CHUAN_VE_BOX.md) · thẩm định GPT [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (2 lần) | Bước pipeline: 8 (Gate 2 → Stage 1)
 Ý kiến: [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (GPT 2 lần · Copilot V4 — §3c)
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-113/` (ngoài git) | Dự án: AutoLine | Train: KHÔNG | Stage: 1 | Chi phí: 0 USD, CPU
@@ -208,6 +209,32 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 
 ---
 
+### 2.13. Pixel GT Specification — bổ sung v1.1 (QĐ 351 / 352, [CONS-075 v1.0](../../docs/records/consultations/ALN-CONS-075_20261116_CONSULTATION_REPORT_TONG_HOP_XAY_DUNG_GT_PIXEL_FIRST.md) §4)
+§2.1–§2.12 giữ. Mục này đưa nguyên văn **mức 1** (hiệu lực) và **mức 2** (chỉ hiệu lực khi Andy duyệt README này) vào quy chuẩn.
+
+**(a) Nguyên tắc (B1, mức 1):** GT = **pixel measurements + Technical Specification + Human Verification**. Pixel / thuật toán **đề xuất và đo**; người **xác nhận** có lỗi không, lớp, mức, biên. Nhãn chưa người xác nhận = `UNREVIEWED`, không phải GT.
+
+**(b) Máy đề xuất trước (B2, mức 2):** (1) **vị trí** — RF 1 lớp (nháp B) và / hoặc pixel discovery · (2) **vùng / mask** — chỉ ở lớp có bằng chứng (bảng (d)) · (3) **box suy từ mask / vùng pixel khi có; không có mask hợp lệ → giữ box đề xuất, chuyển người** · (4) người **luôn được sửa**: chỉnh biên · thêm / bỏ vết · tách / gộp · UNCERTAIN · đổi lớp — không vẽ tay từ đầu. Mỗi box ghi `nguon_box` = `may_de_xuat` / `nguoi_them` / `nguoi_sua` + `proposal_source` (tên + hash nguồn đề xuất).
+
+**(c) Trạng thái của pixel engine (B10, mức 1):** `MASK_PROPOSED` · `NO_VALID_MASK` · `MULTI_FRAGMENT` · `AMBIGUOUS_BOUNDARY` · `NEEDS_HUMAN_DRAW`. **`NO_VALID_MASK` / `UNREVIEWED` không bao giờ thành `NON_DEFECT`.**
+
+**(d) "Pixel thuộc lỗi" theo lớp + nguồn đề xuất (B8, mức 2 — bảng ứng viên, số EXPLORATORY, phần lớn Hydro):**
+| Lớp | Pixel thuộc lỗi (đơn vị: bề rộng sợi) | Không tính là lỗi | Đề xuất vùng / mask | Gọi lớp (ứng viên) |
+|---|---|---|---|---|
+| LONG_SCRATCH | đường vết tương phản so nền **chuẩn hoá theo sợi**, chạy theo trục vết; mảnh rời cùng trục = fragment cùng instance; góc so hướng sợi là **đặc tính**, không là điều kiện (B14) | rãnh / khe giữa sợi thường · phản sáng dọc sợi | **chưa có cách tốt** (SAM 3 IoU 0,22 · khối 58 %) → box chặt RF, `NO_VALID_MASK` khi không ra | DINOv2 + GPT tên tự do (phiếu 2, cần duyệt USD) |
+| ABRASION | vùng bề mặt sáng / mờ, **phá vân**, sợi **không biến dạng**; biên = chỗ vân trở lại — thường `AMBIGUOUS_BOUNDARY` | loá · bóng | **khối pixel** (`nen_theo_soi_v3`, 86 % ra khối) | khối + 17 chỉ tiêu (C2), **không DINOv2** |
+| DEPOSIT | vật chất bám, lệch màu / tương phản so nền sợi | bóng · bụi / mốc nhẹ (OTHER) · chấm đen = cờ cảnh báo | khối pixel (85 %) · SAM 3 0,51 | DINOv2 + đặc tính |
+| CRUSHED | vùng sợi **biến dạng** (dẹt / lõm · viền cáp lõm) — phải thấy biến dạng (QĐ 138) | vùng chỉ tối mà sợi nguyên | SAM 3 0,47 | DINOv2 + chỉ tiêu; **người chọn lớp** tới khi kiểm chuyển nguồn |
+| SPACED | **khe** giữa hai sợi rộng bất thường, gần song song | khe sợi bình thường | SAM 3 0,17 ✗ → box khe + 2 mép sợi, `NEEDS_HUMAN_DRAW` | DINOv2 (Hydro 0,94) |
+| BENT | đoạn sợi lệch khỏi xoắn + khe **không đều** / gãy khúc / khe xéo (5 dấu hiệu Andy) — quan hệ hình học, không phải một mảng | khe SPACED song song | SAM 3 0,31 ✗ → `NEEDS_HUMAN_DRAW` | **không tự động gọi tên** — người chọn (T32e cải tiến) |
+| BROKEN | chỗ **đứt** + đầu sợi lòi | khe không đứt | SAM 3 0,53 | DINOv2 (Hydro 0,84) |
+| WELDED | vùng kim loại **chảy** nối sợi | sém / dộp chưa chảy (= DEPOSIT, QĐ 220) | SAM 3 0,59 | DINOv2 (Hydro 0,88) |
+| OTHER / NON_DEFECT | — | không box lỗi; `hard_negative` khi cần | — | — |
+
+**(e) Gold (ô 28a) — Gold protocol (B4, mức 2; làm ở T35, không làm trong pilot này):** nguồn đề xuất **đóng băng, khác bản đang chấm** (hash trong manifest TG) · **trộn, ẩn nguồn** · người **xem toàn ảnh**, ghi `nguon_box` · lưu **G1 / G2 / bản cuối không ghi đè** · 4 cờ độc lập + `prior_proposal_exposure` · tổ hợp nghiệm thu theo [FID-002 v0.7 §3.4](../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · chấm theo [FID-000 §3.16 M4–M6](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md). Thay G1 cũ ("người khoanh trước, máy không chỉ chỗ" — QĐ 325) **khi README này được duyệt**.
+
+**(f) Mã tập (QĐ 352):** ROI pilot + xác nhận lấy từ **TR-LV** (video phát triển); **không** từ VA-LV-e3 · VA-LV-q4 · EF-LV-p09 · TG-LV-v1 / v2 · TR-LV-c39. Nhãn pilot = **dữ liệu đo quy chuẩn**, không thành TG.
+
 ## 3. Kế hoạch chạy (chốt TRƯỚC khi chạy — không sửa sau)
 
 ### 3.1. Các bước
@@ -216,6 +243,7 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 | **0** | Khoá (hash) spec v0.1 + thẻ mẫu + code công cụ · viết + **kiểm thử** trang HTML (§4) · chốt ngưỡng ghép (§3.4) trên box mảnh / dài / sát nhau · **3 ca chạy thử** A / B / C (không thuộc ROI pilot, không tính điểm): **A** hai vết xước cùng lớp cách ~0,3 sợi nhìn thấy riêng → 2 box · **B** vết dài bị che giữa → 2 box, chung `instance_id` chỉ khi có bằng chứng · **C** deposit chồng broken → 2 box khác lớp | Claude · Andy xem |
 | **A** | Máy chọn **30 ROI pilot** (§3.2) — mẫu **thử thách**, không ước tỉ lệ lỗi; **không** dùng 30 ROI này để tuyên bố v0.2 đã kiểm định (chính chúng sửa quy chuẩn) | Claude |
 | **B** | **Vẽ độc lập** 30 ROI: người 1 = **Andy** (trang HTML) · người 2 = **Claude** (vẽ mù) | Andy · Claude |
+| **B2** *(v1.1, QĐ 351 B2 / B12)* | **Lượt máy-đề-xuất (đo neo + tốc độ):** sau khi khoá lượt B **≥ 48 giờ**, Andy làm lại **cùng 30 ROI** ở **chế độ verify**: trang hiện đề xuất máy (vị trí + vùng / mask + lớp gợi ý theo §2.13 (d)) từ **nguồn khoá hash ở Bước 0** (nháp B RF 1 lớp `p23_hydro1` + khối pixel / SAM 3 + bộ gọi lớp EXP-137 / 138 C2 / C3), Andy giữ / sửa / thêm / bỏ / UNCERTAIN. Thứ tự **cố định B → B2** (lượt mù không bị máy làm nhiễm). **Đo:** (i) **neo** = trên candidate mà lượt B **khác** máy, % lượt B2 **theo máy** · % sửa gợi ý sai · % UNCERTAIN; (ii) **giây / ROI** B ↔ B2; (iii) số vết **người thêm** ngoài đề xuất; (iv) % `NO_VALID_MASK` theo lớp. **Không** dùng B2 để tính tiêu chí PASS (1)–(4) | Andy · Claude chạy máy |
 | **C** | **Phân tích bất đồng** theo 7 loại: phát hiện · trạng thái · instance · lớp · mức · hình học · vùng dày → **sửa v0.2** (mỗi thay đổi có lý do + ví dụ trước / sau + thẻ); **không sửa cách chấm** sau khi xem số | Claude soạn · **Andy duyệt** |
 | **D** | Khoá v0.2 · **xác nhận ~100 ROI** từ **video khác** bước A (cùng tầng, không cần cùng số mỗi tầng; thiếu vùng dày → ghi thiếu, không thay bằng vùng thưa) · vẽ lại 2 người như bước B · **không sửa quy chuẩn giữa chừng**, bất đồng chỉ ghi nhận, **không sửa kết quả** cho đẹp số | Andy · Claude |
 | **E** | Báo cáo PASS / FAIL / INCONCLUSIVE + sổ cái | Claude |
@@ -257,6 +285,8 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 | (3) Lớp | **kappa ≥ 0,70** — chỉ lớp **≥ 10 vết ghép được**; lớp ít hơn → "không đủ mẫu" | instance đã ghép | Andy ↔ Claude |
 | (4) Hình học | **median IoU tight_box ≥ 0,70** | cặp box | **Andy ↔ Andy (≥ 48 giờ)** |
 
+**Báo kèm v1.1 (Bước B2 — không chấm đỗ / trượt, chỉ báo + cờ):** tỉ lệ **theo máy khi lượt mù khác máy** (neo) theo lớp — nếu > 0,30 (TẠM) → **cờ neo cao**: điều kiện B4 chưa đủ, phải siết Gold protocol trước T35 · giây / ROI mù ↔ máy-đề-xuất · số vết người thêm / ROI · % `NO_VALID_MASK` theo lớp · ma trận lớp B2 ↔ B.
+
 **Báo kèm** (tìm chỗ sửa, không chấm đỗ / trượt): negative agreement · kappa có / không lỗi · weighted kappa **mức** (abrasion riêng) · macro-F1 · bảng nhầm lớp + 3 cặp dễ nhầm · bảng số lỗi mỗi ROI · IQR · P10 / P90 IoU · lệch diện tích / tâm / biên / dài / rộng theo sợi · hình học Andy ↔ Claude · thời gian giây / ROI · danh mục bất đồng D1–D8.
 
 ### 3.6. Luật kết luận
@@ -297,7 +327,8 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 - **Trang vẽ HTML cục bộ** (không CVAT — QĐ 192), xuất CVAT → COCO. **12 yêu cầu:** ảnh gốc + review_roi đúng tỉ lệ · zoom / pan không đổi toạ độ gốc · lưu đúng quy ước · undo / redo · chọn trạng thái / lớp / mức / cờ / instance · nhiều fragment cùng instance · tạo DENSE_REGION · không hiện box máy / nhãn người khác · không sửa ảnh gốc · JSON theo người + ROI + `spec_version` · nhật ký thao tác · không ghi đè kết quả người kia.
 - **Unit test bắt buộc trước khi dùng:** không resize · resize theo rộng · theo cao · zoom · pan · box sát biên · box 1 px · clip · box kéo ngược · lưu → tải lại đúng vị trí.
 - Tệp (sẽ viết sau duyệt): `chon_roi.py` (seed 113, danh sách khoá sha) · `trang_ve/` (HTML + test) · `cham_dong_thuan.py` (3 tầng ghép · agreement · kappa · IoU · bootstrap theo video) · `the_mau/` (thẻ khoá hash).
-- **Công:** Andy ~4 giờ (3 ca thử + 30 + ~100 ROI) · Claude ~2–3 phiên (+ vẽ người 2) · 0 USD.
+- **v1.1 — chế độ verify (Bước B2):** trang có công tắc **mù / máy-đề-xuất**; chế độ máy hiện box + mask + lớp gợi ý + trạng thái `MASK_PROPOSED` / `NO_VALID_MASK` / … ; mỗi box lưu `nguon_box` + `proposal_source` (hash); lưu **bản đầu người thấy** và **bản cuối** không ghi đè; nhật ký giây / thao tác. Unit test thêm: chế độ mù **không** tải tệp đề xuất · `NO_VALID_MASK` không lưu thành NON_DEFECT · bản đầu không bị ghi đè.
+- **Công:** Andy ~4 giờ (3 ca thử + 30 + ~100 ROI) **+ ~1 giờ Bước B2** · Claude ~2–3 phiên (+ vẽ người 2 + chạy đề xuất máy) · 0 USD.
 
 ---
 
@@ -308,6 +339,9 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 | 2 | Người thứ 2 | ✅ Claude, Andy duyệt (Tin #1456) |
 | 3 | Công cụ vẽ: trang HTML cục bộ | ✅ **QĐ 296** (Tin #1465) |
 | 4 | Box xoay / đường trục | ✅ không — chỉ box thẳng (Tin #1457) |
+| 5 | **v1.1:** thêm §2.13 Pixel GT Specification (mức 1 + mức 2 QĐ 351) — **khuyến nghị: duyệt** | chờ Andy |
+| 6 | **v1.1:** thêm Bước B2 lượt máy-đề-xuất trên cùng 30 ROI (đo neo + tốc độ, ~1 giờ Andy), thứ tự cố định B → B2 — **khuyến nghị: duyệt** | chờ Andy |
+| 7 | **v1.1:** nguồn đề xuất máy cho B2 = nháp B (RF 1 lớp) + khối pixel / SAM 3 + bộ gọi lớp C2 / C3, khoá hash Bước 0 — **khuyến nghị: duyệt** | chờ Andy |
 
 ## 6. Kết quả · 7. Kết luận · 8. Đánh giá
 (điền sau khi chạy)
@@ -315,6 +349,7 @@ không cỡ tối thiểu · không padding · không box xoay · không luật 
 ## 9. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 DRAFT | 2026-11-16 | **Gói GT** (Andy Tin #1927; QĐ 351 / 352): §2.13 Pixel GT Specification (nguyên tắc · máy đề xuất trước · trạng thái mask · "pixel thuộc lỗi" + nguồn đề xuất + gọi lớp theo lớp · Gold protocol cho T35 · mã tập) · Bước B2 lượt máy-đề-xuất đo neo + tốc độ (không vào PASS) · báo kèm neo (cờ > 0,30 TẠM) · trang vẽ chế độ verify · §5 câu 5–7. Chờ Andy duyệt (QĐ 109) |
 | **v1.0 APPROVED** | 2026-11-13 | **QĐ 296** (Andy Tin #1465): duyệt nội dung v0.10 — trạng thái + bảng §5; việc kế Bước 0 |
 | v0.10 | 2026-11-13 | Andy Tin #1463 "quan điểm Claude tư vấn tốt nhất": **§0b K1–K9** · tiêu chí tách **quyết định** (thấy lỗi · số instance · kappa lớp ≥ 10 vết · hình học **Andy ↔ Andy sau ≥ 48 giờ**) và **báo kèm** (mức · macro-F1 · P10 / P90 · lệch · Andy ↔ Claude hình học) · vòng 2 nên có người 2 thật |
 | v0.9 | 2026-11-13 | Andy Tin #1460 rà kế hoạch V4 + Copilot: **§0 bảng đối chiếu** (16 ý kế hoạch · 20 ý Copilot C1–C20); thêm `parent_region_id` · toạ độ chi tiết (gốc 0, exclusive, làm tròn, clip, box 0, đổi xyxy, 1 hàm chung) + JSON mẫu · 5 thẻ vùng dày · quota 30 ROI (dày 10) · hai người cùng sai → "đồng thuận nội bộ" · số lỗi / ROI · macro-F1 + cặp dễ nhầm · P10 / P90, lệch diện tích / tâm · PASS theo lớp · v0.3 + tập mới · 4 tệp đầu ra + D1–D7 · Class Cards |

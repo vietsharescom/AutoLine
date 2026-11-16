@@ -1,290 +1,355 @@
-1. Trước đây AutoLine đã thử GPT gọi tên như thế nào?
+Đánh giá chéo ALN-FID-002 v0.7
+Bộ mã TR / VA / CA / EF / TG / RP / LG và thiết kế Gold cho AutoLine
 
-Có ba mốc quan trọng.
+Tôi đã đọc toàn bộ FID-002 v0.7. Đây là một tài liệu rất quan trọng vì nó quyết định dữ liệu nào được train, dữ liệu nào được dùng hiệu chỉnh, dữ liệu nào được nghiệm thu và dữ liệu nào chỉ dùng làm tham chiếu.
 
-Mốc 1: RPT-030 – GPT gọi tên tự do
+Tôi đồng ý với hướng thiết kế, nhưng chưa khuyến nghị Andy duyệt v0.7 nguyên trạng. Có 4 vấn đề cần sửa, trong đó vấn đề số 1 là mâu thuẫn giữa chia tập theo video và mã vai trò theo ảnh.
 
-Dữ liệu:
+I. Đánh giá bộ mã 7 loại
 
-702 box.
-GPT tự mô tả tên lỗi.
-Andy đánh dấu và đối chiếu.
+Tôi đồng ý với cả 7 mã. Đây là cách phân loại hợp lý cho toàn bộ Hydro, LineVue và khách hàng mới.
 
-Kết quả LineVue sau khi quy đổi tên:
+Mã	Tên	Mục đích	Có train?	Có chọn model/ngưỡng?
+TR	Train	Dữ liệu huấn luyện đã được xác nhận	Có	Có thể dùng phát triển
+VA	Validation	Chọn model, dừng train, so phiên bản	Không	Có
+CA	Calibration	Hiệu chỉnh ngưỡng, prompt, Cable Profile	Không	Có, trong phạm vi calibration
+EF	Effort	Đo thời gian và công người	Không	Không
+TG	Test Gold	Nghiệm thu cuối	Không bao giờ	Không
+RP	Reference Pixel GT	Kiểm chứng độ chính xác vùng pixel	Không	Chỉ phát triển Pixel Engine
+LG	Legacy	Nhãn cũ, chỉ tham khảo	Theo luật riêng	Không
+Tôi muốn nhấn mạnh ba mã quan trọng nhất
 
-Lớp	GPT gọi đúng
-Scratch	89%
-Abrasion	55%
-Welded	0% gọi đúng welded
-Deposit	6/26 nhận đúng nhóm
+TR: dữ liệu có thể train nhưng phải là nhãn đã được xác nhận, không phải mọi proposal máy sinh ra.
 
-Đây là bằng chứng GPT có khả năng hiểu một số hiện tượng, nhưng tên gọi tự do không thống nhất với Canonical Taxonomy.
+TG: tuyệt đối không train, không dùng để điều chỉnh prompt, threshold hoặc model.
 
-Ví dụ GPT có thể gọi:
+RP: là tập tham chiếu hình học/pixel, không đồng nghĩa với Test Gold. Ví dụ mask Hydro được Andy xác minh theo Specification có thể là RP-HY-v1 nhưng không tự động trở thành TG-HY.
 
-Plain Text
-scratch
-surface scratch
-gouge
-scraping
-abrasion
+Đây là phân biệt rất quan trọng.
 
-Trong khi hệ thống cần tên lớp chuẩn.
+II. Bốn vấn đề cần sửa trước khi duyệt
+Vấn đề 1. Mâu thuẫn giữa chia theo video và chia mã theo ảnh
 
-Hạn chế: chưa kiểm tra GPT với prompt đóng theo Canonical Classes v1.1 và chưa bổ sung đầy đủ đặc tính kỹ thuật vào đầu vào.
+Đây là lỗi thiết kế quan trọng nhất.
 
-Mốc 2: EXP-134 v1.0 – GPT Zero-shot A0/A1
+FID-002 quy định:
 
-Thử nghiệm ban đầu:
+Mỗi ảnh đúng một vai, gán theo trọn video/cụm trước khi ai mở ảnh.
 
-Plain Text
-A0 = Ảnh + Class Card
- 
-A1 = A0 + 6 đặc tính pixel
+Nhưng bảng LineVue lại có:
 
-Chỉ chạy:
+Mã	Nội dung
+TR-LV	11 video, 1.582 ảnh
+VA-LV-e3	20 ảnh trong video TR
+VA-LV-q4	30 ảnh trong video TR
+EF-LV-e2	10 ảnh trong video TR
 
-2 ảnh pilot.
-4 request.
-0,072 USD.
+Như vậy cùng một video vừa thuộc TR, vừa có ảnh được gắn VA hoặc EF.
 
-Mục tiêu ban đầu hợp lý, nhưng có ba hạn chế:
+Điều này mâu thuẫn với nguyên tắc chia theo video.
 
-Chỉ có hai ảnh, chưa đủ đánh giá theo lớp.
-Feature Card do Claude tự viết trong code, chưa lấy theo REF-018 V3.
-Box nháp B trên pilot/Q4 không phải tập có đầy đủ nhãn lớp phù hợp cho mọi câu hỏi.
+Tôi đề xuất sửa
 
-Vì vậy v1.0 chỉ là phép thử kỹ thuật, không phải bằng chứng về độ chính xác phân loại.
+Phân biệt hai khái niệm:
 
-Mốc 3: EXP-118 – DINOv2 Logistic
+A. Primary dataset role: vai trò chính của ảnh/video.
 
-Đây là baseline phân loại hiện tại:
-
-Lớp	F1
-Scratch	0,85
-Deposit	0,70
-Abrasion	0,49
-Macro-F1	0,677
-
-Kết quả cho thấy scratch khá tốt, deposit ở mức trung bình, abrasion còn yếu.
-
-Nhưng EXP-118 sử dụng embedding DINOv2 và Logistic Regression, không phải GPT Zero-shot.
-
-Do đó vẫn chưa trả lời câu hỏi:
-
-GPT có thể sử dụng Specification của Andy để phân biệt defect tốt hơn khi trực tiếp quan sát ảnh không?
-
-2. EXP-134 v1.1 khác gì v1.0?
-
-Đây là điểm quan trọng nhất.
-
-Nội dung	v1.0	v1.1
-Dữ liệu	2 ảnh pilot thử máy	222 box, 62 ảnh
-Nhãn	Box nháp B	Andy xác nhận lớp v5
-Class Card	Cấu trúc cũ	Canonical Classes v1.1
-Feature Card	6 số đo tự viết	REF-018 V3, Feature Card theo feature_id
-Prompt	Prompt thử ban đầu	Prompt v2, lớp đóng
-Câu hỏi	GPT có trả được tên không?	Specification có cải thiện việc gọi tên không?
-Số tiền	0,072 USD đã dùng	Ước khoảng 3 USD, trần 5 USD
-
-v1.1 có giá trị hơn vì lần đầu tiên GPT được kiểm tra với Class Card và Feature Card dựa trên Specification chính thức của Andy.
-
-3. v1.1 đang kiểm tra ba giả thuyết gì?
-Q1. GPT có gọi đúng tên lớp không?
-
-Dữ liệu:
-
-Lớp	Số box
-Long scratch	170
-Abrasion	27
-Deposit	25
-Tổng	222
-
-Đây là ba lớp có thể kiểm tra.
-
-Các lớp khác chưa đủ mẫu nên không được suy rộng kết quả.
-
-Q2. Đặc tính kỹ thuật có giúp GPT tốt hơn không?
-
-Đây là câu hỏi quan trọng nhất.
-
-Hai nhánh:
-
-A0:
-
-Plain Text
-Ảnh
-+
-Box
-+
-Class Card
-↓
-GPT
-↓
-Tên lớp
-
-A1:
-
-Plain Text
-Ảnh
-+
-Box
-+
-Class Card
-+
-Feature Card
-+
-Pixel measurements
-↓
-GPT
-↓
-Tên lớp
-
-Kết quả so sánh:
-
-Plain Text
-A1 - A0
-
-Nếu A1 tốt hơn, đây là bằng chứng rằng các đặc tính kỹ thuật Andy xây dựng có thể giúp VLM hiểu defect tốt hơn.
-
-Q3. GPT có nhận ra box không phải defect không?
-
-Đây là câu hỏi rất quan trọng đối với Precision.
-
-GPT có thể trả:
-
-Plain Text
-NON_DEFECT
-
-cho:
-
-Bụi.
-Bóng.
-Khe sợi.
-Texture bình thường.
-Vùng không phải lỗi.
-
-Nhưng phải đo riêng:
-
-Số defect thật bị GPT gọi nhầm NON_DEFECT.
-
-Đây là rủi ro nguy hiểm hơn việc GPT gọi scratch thành abrasion.
-
-4. Tôi thấy một rủi ro quan trọng trong v1.1 cần xử lý
-
-Đây là điểm tôi muốn phản biện Claude.
-
-Feature Card A1 được tạo từ EXP-095, trong đó các đặc tính đã được đo trên phần lớn chính những box đang được sử dụng trong EXP-134.
-
-Bản README cũng đã ghi nhận vấn đề này.
+B. Exposure history: lịch sử ảnh đã được dùng vào việc gì.
 
 Ví dụ:
 
 Plain Text
-EXP-095
-↓
-Tìm đặc tính scratch / deposit / abrasion
-↓
-Tạo Feature Card
-↓
-Đưa Feature Card vào GPT
-↓
-Chấm trên chính các box đó
+Video DEV-01
+Primary role = TR-LV
+ 
+Ảnh E3 trong DEV-01:
+Primary role = TR-LV
+Exposure history:
+- VA-LV-e3
+- EXP-092
+- EXP-102
 
-Điều này có thể làm kết quả A1 tốt hơn một cách lạc quan.
+Như vậy không cần gán cùng một ảnh thành hai vai trò chính.
 
-Tôi đề xuất hai phương án
+Nếu muốn giữ VA-LV-e3 như một tập độc lập, phải chia cả video sang VA, không chỉ lấy 20 ảnh từ video TR.
 
-Phương án A: Giữ nguyên v1.1 nhưng giới hạn kết luận
+Quyết định đề xuất
+E3 và Q4: giữ là tập regression/validation đã tiếp xúc, không gọi độc lập.
+L01 và Pilot: giữ lịch sử train.
+_09: EF-LV-p09.
+_14: TG-LV-v1 có hạn chế.
+Video mới: gán vai trước khi mở ảnh.
 
-Chạy A0/A1 như thiết kế hiện tại.
+Tôi yêu cầu sửa điểm này trước khi duyệt FID-002.
 
-Kết quả chỉ được gọi là:
+Vấn đề 2. Hydro TR/VA theo fold không phải vai trò cố định của dataset
 
-Plain Text
-EXPLORATORY RESULT
-
-Không tuyên bố Specification đã tổng quát hóa.
-
-Phương án B: Kiểm định chéo theo video
-
-Tạo Feature Card từ các video phát triển, sau đó đánh giá GPT trên video không tham gia xây Feature Card.
-
-Đây là phương án khoa học hơn.
-
-Tôi ưu tiên B nếu nguồn lực cho phép. Nếu chưa đủ dữ liệu, chạy A trước nhưng phải ghi rõ giới hạn.
-
-5. Kết quả mong đợi phải là gì?
-
-Tôi đề xuất không chỉ đặt mục tiêu Accuracy.
-
-Chỉ số	Mục đích
-Macro-F1	Độ chính xác tổng thể giữa các lớp
-Precision từng lớp	GPT gọi lớp đó đúng bao nhiêu
-Recall từng lớp	GPT bỏ sót bao nhiêu
-Confusion matrix	Nhầm lớp nào với lớp nào
-NON_DEFECT false alarm	Khả năng loại nhầm defect thật
-Uncertain rate	GPT không đủ chắc bao nhiêu
-A1 − A0	Giá trị bổ sung của Specification
-USD/ảnh	Chi phí vận hành
-
-Tôi đặc biệt quan tâm hai cặp:
+FID-002 ghi:
 
 Plain Text
-Scratch ↔ Abrasion
-Deposit ↔ Dirt/Mold
+TR-HY-f1...f5
+VA-HY-f1...f5
 
-Đây là những ranh giới có tác động lớn đến chất lượng AutoLine.
+Hydro có 236 vết, 114 cụm, chia 5-fold.
 
-6. EXP-134 v1.1 ảnh hưởng gì đến kiến trúc Andy?
+Một vết có thể:
 
-Nếu A1 tốt hơn A0, chúng ta có bằng chứng cho kiến trúc:
+Là VA trong fold 1.
+Là TR trong fold 2.
+Là TR trong fold 3.
+
+Điều đó không có nghĩa vết có nhiều vai trò dataset đồng thời.
+
+Đây là vai trò theo từng lần chạy thí nghiệm.
+
+Tôi đề xuất
+
+Giữ:
 
 Plain Text
-Pixel Feature Engine
-↓
-Technical Specification
-↓
-Feature Card
-↓
-GPT Zero-shot
-↓
-Class suggestion
+Primary dataset:
+HY-236
 
-Đây là bằng chứng hỗ trợ FID-026.
+Và tách:
 
-Nếu A1 không tốt hơn A0, chưa thể kết luận Specification vô dụng.
+Plain Text
+Experiment split:
+Fold 1 → TR / VA
+Fold 2 → TR / VA
+...
+Fold 5 → TR / VA
 
-Có thể:
+Không nên tạo các mã TR-HY và VA-HY khiến người đọc nghĩ đây là hai kho dữ liệu độc lập.
 
-Feature Card chưa đủ tốt.
-Một số feature chưa VALIDATED.
-GPT không hiểu cách diễn giải các số đo.
-Ảnh crop chưa thể hiện đủ ngữ cảnh.
-Ranh giới lớp chưa rõ.
+Cần có trường:
 
-Khi đó phải sửa Feature Card hoặc Specification trước khi đầu tư thêm vào VLM.
+Plain Text
+experiment_id
+fold_id
+fold_role
 
-7. Quyết định tôi khuyến nghị
-Hạng mục	Khuyến nghị
-RPT-030	Giữ làm baseline GPT tự do
-EXP-118	Giữ làm baseline DINO Logistic
-EXP-134 v1.0	Chỉ giữ làm thử nghiệm kỹ thuật
-EXP-134 v1.1	Nên thực hiện
-A0/A1	Giữ nguyên thiết kế
-Feature Card	Lấy từ REF-018 V3
-Kiểm định chéo video	Bổ sung nếu đủ mẫu
-Chi phí	Trần 5 USD, duyệt trước khi gọi
-Kết luận cuối cùng
+Đây là cách rõ ràng hơn và tránh lỗi khi kiểm tra leakage.
 
-Tôi đánh giá EXP-134 v1.1 là một bước cần thiết, không phải lặp lại thử nghiệm cũ.
+Vấn đề 3. Bốn cờ Gold cần được quy định chặt hơn
 
-Nó kiểm tra một câu hỏi mà AutoLine chưa từng trả lời đúng nghĩa:
+Tôi rất đồng ý với bốn cờ:
 
-Khi GPT Zero-shot được cung cấp ảnh gốc, định nghĩa lớp chuẩn và các đặc tính kỹ thuật đo từ pixel, GPT có gọi tên defect chính xác hơn so với chỉ nhìn ảnh và Class Card hay không?
+annotation_blind
+model_unseen
+development_unseen
+physical_segment_independent
 
-Nếu câu trả lời là có, Andy có bằng chứng để tích hợp Specification vào FID-026.
+Và bổ sung:
 
-Nếu không, chúng ta biết phải cải thiện đặc tính, cách đo hoặc cách biểu diễn Specification trước khi tiếp tục.
+Plain Text
+prior_proposal_exposure
 
-Tôi khuyến nghị thực hiện EXP-134 v1.1, nhưng phải xem đây là thử nghiệm chứng minh giá trị của Technical Specification đối với VLM, chưa phải nghiệm thu khả năng gọi lớp trong production.
+Nhưng tôi muốn phân biệt rõ:
+
+Cờ	Câu hỏi
+annotation_blind	Người vẽ có bị ảnh hưởng bởi kết quả máy không?
+model_unseen	Model đang nghiệm thu đã từng thấy ảnh này chưa?
+development_unseen	Ảnh/video đã từng dùng chọn prompt, ngưỡng, cấu hình chưa?
+physical_segment_independent	Có cùng đoạn cáp vật lý với dữ liệu phát triển không?
+prior_proposal_exposure	Ảnh đã từng được xem qua candidate hoặc proposal nào?
+Quan điểm của tôi
+
+Đối với Gold nghiệm thu cuối:
+
+model_unseen = TRUE: bắt buộc.
+development_unseen = TRUE: bắt buộc.
+physical_segment_independent = TRUE: bắt buộc.
+annotation_blind: nên bắt buộc đối với người gán lượt đầu, hoặc phải có quy trình kiểm toán độc lập thay thế.
+
+Nếu chỉ dùng proposal của một model khác để tạo Gold, người gán có thể bỏ sót các vùng mà model đó không tìm thấy.
+
+Do đó, Gold cần có lượt người xem toàn ảnh trước khi xem đề xuất máy.
+
+Riêng TG-LV-v1 (_14)
+
+Tôi đồng ý với Claude:
+
+Plain Text
+model_unseen = TRUE
+development_unseen = FALSE
+physical_segment_independent = PROVISIONAL
+
+Do đó:
+
+Không được gọi _14 là Gold nghiệm thu độc lập.
+
+Chỉ dùng để thử quy trình Gold và chẩn đoán.
+
+Vấn đề 4. Thiếu quy định rõ về lớp nào đủ điều kiện nghiệm thu
+
+FID-002 có mục tiêu tối thiểu 30 vết/lớp.
+
+Tôi đồng ý.
+
+Nhưng cần liên kết với Canonical Taxonomy.
+
+Ví dụ LineVue có:
+
+Scratch.
+Deposit.
+Abrasion.
+Crushed.
+
+Không bắt buộc phải có đủ 8 lớp Hydro trong mọi khách hàng.
+
+Đề xuất:
+
+Trường hợp	Quyết định
+Có ≥30 vết và Gold độc lập	Được đánh giá
+Có <30 vết	INCONCLUSIVE
+Không có lớp đó trong nguồn	NOT APPLICABLE
+Chưa có định nghĩa chuẩn	NOT EVALUABLE
+
+Không gộp lớp cha để đạt điều kiện PASS.
+
+III. Đánh giá riêng từng mã dữ liệu
+1. TR – Train
+
+Tôi đồng ý.
+
+Nhưng cần bổ sung:
+
+Plain Text
+annotation_version
+specification_version
+human_verified
+source_candidate_id
+
+Để biết model đã học từ nhãn được tạo theo Specification nào.
+
+Đặc biệt, dữ liệu do pixel engine tự sinh nhưng chưa được Human L1 xác nhận không được tự động đưa vào TR.
+
+2. VA – Validation
+
+Đúng.
+
+Nhưng phải phân biệt:
+
+Validation để chọn model.
+Validation để so phiên bản.
+Regression test.
+
+E3 và Q4 đã tham gia chọn cấu hình nên không được xem là independent validation.
+
+3. CA – Calibration
+
+Tôi đồng ý tách riêng.
+
+CA được dùng:
+
+Hiệu chỉnh ngưỡng theo cáp.
+Hiệu chỉnh prompt.
+Hiệu chỉnh Feature Profile.
+
+Nhưng không dùng để báo cáo kết quả nghiệm thu cuối.
+
+4. EF – Effort
+
+Đây là mã tôi đánh giá rất quan trọng với AutoLine.
+
+EF phải đo:
+
+Giây/ảnh.
+Số thao tác.
+Xóa.
+Sửa.
+Vẽ thêm.
+Đổi lớp.
+Xác nhận.
+
+Không chỉ đo số thao tác.
+
+Đặc biệt, EF phải được đo bằng người chưa xem trước ảnh nếu muốn phản ánh công thực tế.
+
+5. TG – Test Gold
+
+Tôi đồng ý tuyệt đối với nguyên tắc:
+
+Plain Text
+TG không bao giờ train
+
+Mỗi phiên bản Gold phải:
+
+Có manifest.
+Có checksum.
+Có provenance.
+Có cờ độc lập.
+Có lịch sử đọc.
+Có quy trình adjudication.
+6. RP – Reference Pixel GT
+
+Đây là mã rất quan trọng đối với kiến trúc mới.
+
+RP dùng để:
+
+Đánh giá pixel engine.
+Đánh giá mask.
+Đánh giá coherence/orientation.
+Kiểm tra bám ranh giới vật lý.
+
+Không được dùng RP thay TG để tuyên bố model tổng quát hóa tốt.
+
+7. LG – Legacy
+
+Tôi đồng ý giữ nguyên Hydro GT và LineVue v1.5 cũ.
+
+Không ghi đè.
+
+Không tự động chuyển LG thành TR.
+
+Muốn sử dụng phải có quy trình quy đổi và xác nhận riêng.
+
+IV. Đề xuất hoàn thiện FID-002
+
+Tôi khuyến nghị giữ bộ mã:
+
+Plain Text
+TR / VA / CA / EF / TG / RP / LG
+
+Nhưng bổ sung các trường:
+
+Trường	Mục đích
+ma_tap	Vai trò chính
+video_id	Video nguồn
+physical_segment_group_id	Nhóm đoạn cáp vật lý
+split_role	Vai trò trong experiment fold
+prior_exposure	Lịch sử đã xem
+annotation_version	Phiên bản nhãn
+specification_version	Phiên bản chuẩn
+lineage	Quan hệ ảnh gốc/crop/box/mask
+gold_flags	Các cờ Gold
+
+Đây là thiết kế tôi đánh giá phù hợp hơn với Candidate Store và FID-023.
+
+V. Quyết định cuối cùng
+Nội dung	Khuyến nghị
+Bộ mã 7 loại	✅ Duyệt
+LineVue mapping	⚠️ Sửa mâu thuẫn vai trò theo video
+Hydro 5-fold	⚠️ Tách primary role và fold role
+Test Gold 4 cờ	✅ Duyệt, bổ sung annotation blind
+TG-LV-v1 _14	✅ Giữ có hạn chế
+TG-HY	✅ Không tạo Gold giả
+EF-LV-p09	✅ Giữ là tập đo công
+RP-HY-v1	✅ Giữ riêng
+Chặn rò theo mã	✅ Bắt buộc
+Kết luận quan trọng nhất
+
+Tôi đề xuất Andy duyệt bộ mã và kiến trúc FID-002 sau khi sửa hai điểm: vai trò theo video và cách biểu diễn fold Hydro.
+
+Điểm mạnh nhất của FID-002 là nó không còn coi một tập ảnh chỉ đơn giản là Train hoặc Test.
+
+Nó bắt đầu quản lý được:
+
+Ảnh đã được sử dụng vào đâu.
+Model đã từng nhìn thấy gì.
+Đặc tính nào đã dùng để hiệu chỉnh.
+Video nào thực sự độc lập.
+Gold nào đủ điều kiện nghiệm thu.
+Dữ liệu nào chỉ là tham khảo.
+
+Đây là nền tảng rất quan trọng để AutoLine có thể xây dựng Ground Truth theo Pixel-first mà không làm mất tính độc lập của dữ liệu huấn luyện và đánh giá.

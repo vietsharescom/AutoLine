@@ -1,5 +1,6 @@
 # ALN-FID-000 — Thước đo AutoLine (hợp đồng chỉ số): một bộ luật đo · 2 tầng · đơn vị · mẫu số · ghép · KTC · nghiệm thu · báo cáo
-ID: ALN-FID-000 | Version: v0.9 | Status: APPROVED | Date: 2026-11-04
+ID: ALN-FID-000 | Version: v0.9 | Status: APPROVED | Date: 2026-11-04 · **bản sửa v1.0 DRAFT (§3.16 — gói GT, QĐ 322 / 351 / 352, 16/11) chờ Andy duyệt (QĐ 109); v0.9 hiệu lực tới khi duyệt**
+Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) (mã tập QĐ 352) · đặc tả = [Sổ đặc tính REF-018 V3](../records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) · gói GT cùng [FID-002 v0.7](ALN-FID-002_20261101_GOLD_LINEVUE.md) · README EXP-113 v1.1 · README T47
 Truy vết: SRS-CS-002, SRS-CS-006, SRS-CS-009, SRS-CS-010, SRS-S1-004, SRS-S1-006, SRS-S1-007, SRS-S2-004, SRS-DATA-014, BO-04, ACC-03, ACC-04, ACC-05, OPN-07 | Bước pipeline: 5 · J02 (dùng lại ở bước 8 · J05)
 Owner: Andy Phan | Author: Claude AutoLine | Làm ở: đặc tả (văn bản này) → code `src/autoline/score.py` · `src/autoline/stats.py` (chép đợt 3a, FID-005) + test canary
 Dự án: AutoLine (project_id: autoline)
@@ -50,7 +51,7 @@ HYDRO — miền nguồn                                      LINEVUE — miền
 | **Gold LineVue** | **cổng nghiệm thu**; **không** dùng để chọn model / ngưỡng | không bao giờ |
 - **Làm rõ sơ đồ (v0.6, GPT P0-1; luật đã có ở QĐ 26 (2), không đổi):** mỗi fold ngoài = 4 / 5 cụm **train ngoài** (trong đó tách **train trong** + **hiệu chỉnh trong** để chọn cấu hình / checkpoint / ngưỡng) + 1 / 5 cụm **chấm ngoài** (chỉ chấm, không chọn gì). Dò hướng: train 3 / chọn 1 / chấm 1. Gộp dự đoán chấm ngoài của 5 fold → mỗi nhóm chấm đúng 1 lần. Cụm đã dùng để chọn thì không là phần chấm độc lập của fold đó.
 - Hôm nay thước chỉ chấm được trên Hydro; LineVue chỉ chấm khi có gold FID-002. Trước đó mọi số LineVue là **thăm dò**.
-- **Nguồn đáp án** (BH-M4): chỉ do người (Hydro: chuyên gia Hydro-Québec; LineVue: Andy theo chuẩn Hydro). Không dùng nhãn v1.5 (QĐ 12) hay box do model đang chấm sinh ra. Chỉ 7 lớp Hydro (QĐ 18).
+- ~~**Nguồn đáp án** (BH-M4): chỉ do người (Hydro: chuyên gia Hydro-Québec; LineVue: Andy theo chuẩn Hydro). Không dùng nhãn v1.5 (QĐ 12) hay box do model đang chấm sinh ra. Chỉ 7 lớp Hydro (QĐ 18).~~ → **v1.0 §3.16 M4**: đáp án = **người verify** theo Pixel GT Spec (V4) trên đề xuất máy từ **nguồn đóng băng khác bản đang chấm**; box của **bản đang chấm** vẫn cấm; cây lớp AutoLine (QĐ 324); không dùng nhãn v1.5 (QĐ 92).
 - **Gold giữ nguyên như người vẽ:** **không tự gộp** các box cùng lớp, cùng nhóm, cùng khung (85 box — EXP-010 S2), vì có thể là 2 vết thật (CONS-008). Báo riêng số ca. Nếu cần gộp thì Andy phân xử trên ảnh mẫu, ghi thành phiên bản gold mới.
 - **LineVue 3 trạng thái nhãn:** *confirmed clean* · *customer good flag* (không phải nhãn âm — SRS-DATA-014) · *unknown*. Chỉ *confirmed clean* dùng để đo báo nhầm.
 
@@ -113,7 +114,7 @@ Hai tầng **không cộng thành một điểm**. Chỉ số kỹ thuật khôn
 - Canary: hai vết thật nằm sát nhau, NMS không được xoá box đúng của vết thứ hai (C17).
 
 ### 3.7 Đủ dữ liệu + phạm vi lớp (sửa v0.4)
-- **Phạm vi lớp hỗ trợ** khai **trước khi chấm**: danh sách lớp AutoLine cam kết cho miền đó. Mặc định 7 lớp Hydro.
+- **Phạm vi lớp hỗ trợ** khai **trước khi chấm**: danh sách lớp AutoLine cam kết cho miền đó. ~~Mặc định 7 lớp Hydro.~~ **v1.0:** mặc định = các lá cây lớp AutoLine **có trong nguồn đó** (QĐ 324 / 351 B7); ghi "đủ bằng chứng cho X / N lớp" (N = số lá trong phạm vi), lớp không có mẫu → NOT_AVAILABLE.
 - Báo **trạng thái từng lớp** trong phạm vi (YES / NO / INCONCLUSIVE). **Không được tuyên bố "hỗ trợ đủ 7 lớp"** khi có lớp INCONCLUSIVE hoặc NO; ghi rõ "đủ bằng chứng cho X / 7 lớp".
 - Lớp có **< 30 nhóm** trong tập chấm → "chưa đủ để kết luận theo lớp" (**QĐ 11**). Căn cứ thêm: độ rộng KTC dự kiến (§3.9). Hydro: bent 15 · welded 17 · long scratch 24 · crushed 29.
 - Một miền chỉ kết luận YES / NO khi **đủ số vết độc lập** (đếm theo cặp (nhóm, lớp), số video, số khung sạch đã xác nhận). Thiếu thì **INCONCLUSIVE**, không nới luật. Lát mỏng EXP-004 (30–50 ảnh) là **thăm dò**.
@@ -236,6 +237,26 @@ v0.6 (§3.0–§3.14) **vẫn hiệu lực**; mục này **thêm** chỉ số ch
 
 **Câu hỏi v0.7 cho Andy (duyệt bằng tên "FID-000 v0.7", từng mã hoặc cả bộ):** 16. **N1** số chính cổng nháp = R / P @ 0,5; LineVue gọi "R box", Recall (nhóm, lớp) INCONCLUSIVE tới khi có mã vết — **khuyến nghị: duyệt** · 17. **N2–N5** chỉ số precision / box sai / ảnh sạch / gọi lớp — **duyệt** · 18. **N6** L2 / L3 theo lớp, lớp < 30 vết giữ L1 — **duyệt** · 19. **N7–N8** công người kiểm + gold ẩn — **duyệt** · 20. **N9–N11** — **duyệt** · 21. **N12** mask (Đ / S / H khi chưa có mask gold; mask IoU khi có mask người sửa) — **duyệt**.
 
+### 3.16 Bổ sung v1.0 — **DRAFT, gói GT** (T36 · QĐ 322 · [QĐ 351](../records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md) · [QĐ 352](../records/source/20261116_andy_aln_qd352_bo_ma_tap_du_lieu.md) · [CONS-075 v1.0](../records/consultations/ALN-CONS-075_20261116_CONSULTATION_REPORT_TONG_HOP_XAY_DUNG_GT_PIXEL_FIRST.md))
+§3.0–§3.15 **vẫn hiệu lực** trừ 2 chỗ đã gạch (§3.1 nguồn đáp án · §3.7 "mặc định 7 lớp Hydro"). Ghép IoU · KTC · 2 tầng · N1–N12 giữ; ngưỡng §3.8 / δ / N6 **vẫn TẠM**. Mục M5 / M6 / M7 dựa trên QĐ 351 **mức 2** (B4 / B11) → chỉ áp khi README EXP-113 v1.1 / T47 được duyệt.
+
+| Mã | Nội dung | Ô lưu đồ | Căn cứ |
+|---|---|---|---|
+| **M1 — Đóng băng có phiên bản** | Mỗi lần chấm ghi `fid000_version` · hash cấu hình hệ được chấm (model · code · prompt · policy · cây lớp · `cong_lop.yaml`) · **mã + phiên bản tập** (vd `TG-LV-v2`). Thiếu một trong ba → **từ chối chấm**. Không chỉnh hệ trong lúc chấm; Gold đã khoá không sửa âm thầm (§3.13) | 28 · 29 | QĐ 322 · T36 |
+| **M2 — Hai cổng = ô 33 / 34** | **Cổng 1 chất lượng** (ô 33) = tầng 1 §3.3 trên **TG**; **cổng 2 công người** (ô 34) = tầng 2 (N7) trên **EF**; **good enough** (ô 35) = cả hai YES (§3.8 "cổng giao hàng"). Không thay EF bằng TG hay ngược lại | 33 · 34 · 35 | QĐ 316 / 322 |
+| **M3 — Bốn trạng thái** | **YES (PASS) · NO (FAIL) · INCONCLUSIVE** (§3.8) + **NOT EVALUABLE**: không có TG hợp lệ cho nguồn đó · TG không đạt tổ hợp cờ nghiệm thu (M5) · không có EF cho cổng 2. NOT EVALUABLE **không tự thành PASS**, vận hành tiếp có người xác nhận, không lên Stage 1 (ô 35a) | 35 · 35a | QĐ 322 · QĐ 351 B6 |
+| **M4 — Nguồn đáp án** (thay §3.1 dòng gạch) | Đáp án = người verify theo **Pixel GT Spec** (EXP-113 v1.1). Máy được đề xuất trước **chỉ khi** nguồn đề xuất **đóng băng, khác bản đang chấm** (hash ghi trong manifest TG); box / mask của **bản đang chấm** cấm làm đáp án. Lớp theo cây lớp AutoLine. Nhãn v1.5 cấm (QĐ 92). Hydro: `LG-HY` là Legacy, không vào cổng (giữ §3.1) | 28a | QĐ 351 B1 / B2 / B4 · QĐ 324 |
+| **M5 — Cờ độc lập + tổ hợp nghiệm thu** | Đọc manifest TG (FID-002 v0.7 §3.4): `annotation_blind` · `model_unseen` · `development_unseen` · `physical_segment_independent` · `prior_proposal_exposure`. Cổng chỉ xét khi đạt **tổ hợp nghiệm thu**: `model_unseen` + `development_unseen` + `physical_segment_independent` + 4 điều kiện B4 (annotation_blind không bắt buộc). Không đạt → chạy vẫn được nhưng kết quả ghi **"tham khảo"** và cổng = **NOT EVALUABLE**. `TG-LV-v1` (`_14`) không đạt → luôn "tham khảo" | 33 · 35 | QĐ 351 B4 (mức 2) |
+| **M6 — Recall phần người thêm** | Mỗi box Gold có nguồn `may_de_xuat` / `nguoi_them`. Báo **`R_nguoi_them`** = recall của hệ được chấm **chỉ trên box người thêm** cạnh R tổng; R tổng − `R_nguoi_them` > 0,20 (TẠM) **hoặc** < 10 box người thêm → cờ **"lạc quan / không đủ để kiểm rò thuật toán"** | 30 | QĐ 351 B4 (mức 2) |
+| **M7 — Mask: phủ vết trước, chất lượng sau** (sửa N12) | (a) **`mask_coverage`** = vết thật có mask hợp lệ / mọi vết thật — vết `NO_VALID_MASK` **ở trong mẫu số**; (b) chất lượng mask (IoU · boundary F / khoảng cách biên · số mảnh) **có điều kiện** trên vết có mask. **Không** báo IoU chỉ trên vùng tạo được mask. Mốc so = **RP** (Reference Pixel GT); mask `LG-HY` chưa xác minh chỉ là `legacy_reference`, không làm bằng chứng độ đúng. SCRATCH: ưu tiên khoảng cách đường tâm + tỉ lệ bắt mảnh hơn Dice | 14r · 30 | QĐ 351 B10 / B11 · GPT P11 / P22 |
+| **M8 — Trạng thái không phải âm** | `NO_VALID_MASK` · `UNREVIEWED` (= `not_assessed`) · `UNCERTAIN` **không** tính là âm / TN / khung sạch; chỉ *confirmed clean* (§3.1) đo báo nhầm. `NO_VALID_MASK` của vết thật vẫn tính trong recall box | 30 | QĐ 351 B10 |
+| **M9 — Báo theo nguồn × cáp × lớp + mã tập** | Khối báo cáo §3.11 thêm: mã tập (QĐ 352) cho mọi số · bảng **nguồn × cáp × lớp** · lớp không có mẫu = NOT_AVAILABLE · số gộp nhiều nguồn chỉ là tham khảo (§3.8). Mức tự động N6 (PREFILL) mở theo **nguồn × lớp**, mỗi lần mở có cổng 2 (công người) | 30 · 33 · 34 | QĐ 351 B7 / B9 / B15 |
+| **M10 — Tập nào chấm gì** | **TG** → cổng 1 (good enough) · **EF** → cổng 2 · **VA** → so phiên bản / chọn model (§3.10), **không gọi là nghiệm thu** · **CA** → chỉnh ngưỡng · **RP** → độ đúng mask (M7) · **TR / LG** → không chấm cổng. Báo cáo dùng số VA phải ghi "số Validation (DEV)" | — | QĐ 351 B3 · QĐ 352 |
+
+**Đầu ra code (sau khi duyệt):** `score.py` ghi `fid000_version: v1.0` + `ma_tap` + hash cấu hình (M1); hàm `trang_thai_cong(tg_manifest, ef)` → YES / NO / INCONCLUSIVE / NOT_EVALUABLE (M3 / M5); `recall_nguoi_them()` (M6); `mask_coverage()` + `mask_metrics(...)` có điều kiện (M7); bộ lọc trạng thái không-âm (M8). Canary đỏ trước: **C41** thiếu hash cấu hình → từ chối chấm · **C42** TG thiếu `development_unseen` → NOT_EVALUABLE · **C43** không có EF → cổng 2 NOT_EVALUABLE · **C44** box của bản đang chấm làm đáp án → từ chối · **C45** 5 box người thêm → cờ "không đủ để kiểm rò" · **C46** 10 vết, 4 `NO_VALID_MASK` → `mask_coverage` = 0,6, IoU chỉ trên 6 · **C47** `UNREVIEWED` không vào khung sạch · **C48** số trên VA bị gắn nhãn "nghiệm thu" → test đỏ.
+
+**Câu hỏi v1.0 cho Andy (duyệt cùng gói GT):** 22. **M1–M4 · M8–M10** (nguyên tắc QĐ 351 mức 1 + QĐ 322) — **khuyến nghị: duyệt** · 23. **M5–M7** (QĐ 351 mức 2) — **khuyến nghị: duyệt cùng README EXP-113 v1.1 / T47**, ngưỡng M6 (0,20 · 10 box) TẠM.
+
 ## 4. Tiêu chí đạt (chốt TRƯỚC khi chạy; số + đơn vị đếm)
 - **Hợp đồng chỉ số (v0.4) APPROVED** khi Andy duyệt định nghĩa §3.0–§3.7, §3.9, §3.11–§3.12 (đại lượng, mẫu số, đơn vị, KTC). Ngưỡng §3.8 và δ để TẠM.
 - **FID-000 DONE** khi:
@@ -311,6 +332,7 @@ Bài học áp dụng: `ALN-REF-008 BH-TOP1` · `BH-M1` · `BH-M2` · `BH-M3` ·
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 DRAFT (§3.16) | 2026-11-16 | **Gói GT** (T36 · Andy Tin #1927; QĐ 322 / 351 / 352): M1 đóng băng có phiên bản · M2 hai cổng = ô 33 / 34 · M3 thêm NOT EVALUABLE · M4 nguồn đáp án = người verify trên đề xuất máy khác bản đang chấm (gạch §3.1 "chỉ do người · 7 lớp Hydro") · M5 cờ độc lập + tổ hợp nghiệm thu · M6 recall phần người thêm · M7 mask phủ vết trước (sửa N12) · M8 trạng thái không-âm · M9 nguồn × cáp × lớp + mã tập · M10 tập nào chấm gì · §3.7 bỏ "mặc định 7 lớp Hydro" · canary C41–C48. Chờ Andy duyệt (QĐ 109); v0.9 hiệu lực tới khi duyệt |
 | v0.8 APPROVED | 2026-11-04 | **QĐ 121** (Andy "duyệt cập nhật vào đồng thuận. ý kiến đề xuất cuối cùng claude"; GPT tư vấn EXP-032 T1): N3 thêm **`fp_trung`** (box trùng trên vết đã khớp → xoá), tách khỏi `fp_keo` (chỉ vết chưa khớp → kéo sửa); `bat_dinh` không vào loại FP nào · canary C39. [Nguồn](../records/source/20261104_andy_aln_qd121_duyet_dong_thuan_exp032.md) |
 | v0.9 APPROVED | 2026-11-04 | **QĐ 129** (Andy "aprrove." tờ trình ALN-EXP-033 v0.3 §9.6 câu 2 = (a)): N1 thêm luật mẫu số P @ 0,5 — box loại `bat_dinh` (N3) ra khỏi mẫu số; P mọi box = chẩn đoán. Lý do: v0.8 N3 nói box này "không thuộc loại FP nào" nhưng N1 chưa nói mẫu số → code tính như sai, lệch thước E1 cũ (`ignore`). Code `so_chinh_nhap(bat_dinh=…)` · canary C40. [Nguồn](../records/source/20261104_andy_aln_qd129_duyet_exp033_v03.md) |
 | v0.7 APPROVED | 2026-11-04 | **QĐ 120** (Andy "approve"): §3.15 N1–N12 hiệu lực, câu 16–21 duyệt theo khuyến nghị; ngưỡng N6 vẫn PROVISIONAL. [Nguồn](../records/source/20261104_andy_aln_qd120_duyet_fid000_v07.md) |

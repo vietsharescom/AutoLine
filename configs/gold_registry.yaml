@@ -2,8 +2,8 @@
 schema_version: 1
 # Video bao ve: cach ly theo video. Ung vien chua chot (FID-002) van coi nhu gold (QD 30 cau 2).
 gold_videos:
-- {video: new_inspection_09, so_anh: 194, trang_thai: ung_vien}
-- {video: new_inspection_14, so_anh: 226, trang_thai: ung_vien}
+- {video: new_inspection_09, ma_tap: EF-LV-p09, so_anh: 194, trang_thai: ung_vien}
+- {video: new_inspection_14, ma_tap: TG-LV-v1, so_anh: 226, trang_thai: ung_vien}
 # Cach ly mac dinh; chi ra khoi cach ly qua `releases` (co muc dich + bang chung) — normalized khong phai giay phep (QD 30 cau 5).
 quarantined_videos:
 - {video: old_old_defect_folder, so_anh: 39, ly_do: 'R18: khac co + PNG + toan anomaly, nguon chua ro'}
@@ -19,6 +19,7 @@ chan_train_vai_tro: [gold, thuoc_quyet_dinh]
 # Gold LineVue E3 (ALN-FID-013 v1.2 §3.3b, QĐ 114 / 115): khoa TOAN CUM khung chua anh gold (gom toan kho, gap 30, gop anomaly / good).
 # Guard tu kiem sha danh sach + khop tung anh, tu gom cum tu kho — khong tin truong `cum` da ghi (CA-027). Nhan E3 hien hanh: runs/ALN-176/cvat/gold_e3_khoa_20261105_qd138.json sha 7c8fbdf6… (QD 138; ban cu e3_khoa_20261103 sha 86e6344f… o nhan_thay_the)
 gold_images:
+  ma_tap: VA-LV-e3   # QĐ 352: tên cũ "gold E3" — là Validation (DEV_REGRESSION), không phải Test Gold; giữ chặn train
   danh_sach: runs/ALN-135/e2_e3_danh_sach.json
   danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784
   khoa_ds: e3

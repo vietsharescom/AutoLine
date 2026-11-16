@@ -203,6 +203,7 @@ Nếu §11 ĐẠT (BENT ≥ 0,60), thêm `o17_v2`: BENT lên nhóm "tin máy". L
 
 ## 15. Kế hoạch v1.3 — đo BENT theo DẤU HIỆU ANDY QUAN SÁT — DRAFT, CHỜ ANDY DUYỆT (QĐ 109)
 Andy Tin #1851 – #1854 ([nguồn + 2 ảnh vẽ tay](../../docs/records/source/20261115_andy_aln_quan_sat_bent.md)). 0 USD.
+**[16/11, Andy Tin #1882] HÀNG ĐỢI CẢI TIẾN** — ghi vào kế hoạch [TASK v0.2 T32e](../../docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md) (ALN-332); chưa chạy, mở khi vào vòng cải tiến bộ gọi lớp.
 
 **15.1 Vì sao.** §11 thêm 10 chỉ tiêu khe vào chung 404 chiều → tín hiệu BENT bị chìm; chỉ tiêu đo gộp cả box. Andy xem 15 vết và chỉ ra 3 dấu hiệu cụ thể.
 

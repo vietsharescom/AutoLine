@@ -30,36 +30,39 @@ datasets:
   - {id: ALN-DS-009, ten: kinectrics_general_sector2, path: data/raw/kinectrics_general_sector2, nguon: 'D:\Auto_Label\data\raw\kinectrics_general_sector2',
      manifest: data/raw/kinectrics_general_sector2/manifest_sha256.json, sha256_tong: 317a8b6ad7ea, so_tep: 2527,
      usage: [eval_only], nhap: "2026-10-29", ghi_chu: "ống — KHÔNG train; đánh giá lớp mới EXP-009 (Y-15)"}
+  - {id: ALN-DS-010, ten: linevue_anh_cat, path: data/raw/linevue_anh_cat, nguon: 'D:\AutoLine\Andy1011\KHAO_SAT_DAC_TINH\00_LINEVUE_CHUA_PHAN_NHOM\anh_cat',
+     manifest: data/raw/linevue_anh_cat/manifest_sha256.json, sha256_tong: a5c6a9bc58e0, so_tep: 120,
+     usage: [train], nhap: "2026-11-16", ghi_chu: "ALN-331 (Andy Tin #1879 'lưu vào kho dataset') — ảnh cắt từ LineVue ALN-DS-003 mang box vòng 1–3 (RF-DETR) + lớp Andy của bộ exp118_cong_lop; box theo toạ độ ảnh cắt. 122 mã → 120 tệp (X068 = X084, X080 = X087 cùng byte)"}
 # Bộ nhãn trên ảnh LineVue (ALN-DS-003) do Andy vẽ theo chuẩn Hydro (CA-028, QĐ 114). Thêm / đổi bộ nhãn → sửa ở đây + `python scripts/data_table.py`
 # cùng lượt (AIMS §13.2 D5). `--check` báo biến động khi: sha danh sách / nhãn đổi · tệp `runs/*/cvat/*_khoa_*.json` chưa đăng ký ·
 # ảnh bộ train / đo giờ cùng CỤM khung (gap 30, gộp anomaly / good, gom toàn kho) với ảnh gold mà chưa ghi `loai_khoi_train`.
 bo_nhan:
-  - {id: pilot_t11, ten: 'Pilot T11', vai_tro: train, viec: ALN-044, danh_sach: runs/ALN-044/pilot/danh_sach.json,
+  - {id: pilot_t11, ma_tap: TR-LV-pilot, ten: 'Pilot T11', vai_tro: train, viec: ALN-044, danh_sach: runs/ALN-044/pilot/danh_sach.json,
      danh_sach_sha256: 87bec595b92a1d20e2cc8cf91ec48d89e81639b65b91fd24f68eac4e01f2368e,
      nhan: runs/ALN-176/cvat/pilot_t11_khoa_20261105_qd138.json, nhan_sha256: 8477c3018fbf1f0082ba872fed212814b896bf6e267eaa42b523321c1f527d03,
      loai_khoi_train: [P17, P19], ly_do_loai: 'QĐ 114 — cùng cụm gold E3-07 / E3-02',
      ghi_chu: 'Andy vẽ mù CVAT task 49, khoá b3 (CA-024); train RF-DETR EXP-021…026'}
-  - {id: e2, ten: 'E2 (đo giờ vẽ tay)', vai_tro: do_gio, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e2,
+  - {id: e2, ma_tap: EF-LV-e2, ten: 'E2 (đo giờ vẽ tay)', vai_tro: do_gio, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e2,
      danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784,
      nhan: runs/ALN-176/cvat/e2_khoa_20261105_qd138.json, nhan_sha256: 8ac3a4daf21281c338309e4f8afcb3e86fcbaf7f85b3c9487a9d0bae8c3dc0c3,
      ghi_chu: 'Andy vẽ tay CVAT task 51 (phiên 19); giờ tự báo 20 phút / 10 ảnh (V3, runs/ALN-135/gio_e2_tu_bao.json — không có bam_gio)'}
-  - {id: gold_e3, ten: 'Gold E3', vai_tro: gold, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e3,
+  - {id: gold_e3, ma_tap: VA-LV-e3, ten: 'E3 (tên cũ "Gold E3" — Validation, QĐ 352)', vai_tro: gold, viec: ALN-135, danh_sach: runs/ALN-135/e2_e3_danh_sach.json, khoa_ds: e3,
      danh_sach_sha256: 8489faa9d54a78d891fa7df4d4c22b1309dc0d98577553205f0233347436f784,
      nhan: runs/ALN-176/cvat/gold_e3_khoa_20261105_qd138.json, nhan_sha256: 7c8fbdf640b8bc77862686aee4b81f990e8e8fe5e435d6e3eaacea2017fdc115,
      ghi_chu: 'Andy vẽ mù CVAT task 50 — không bao giờ train; cùng lượt quay với pilot (CUNG_VIDEO_KHAC_KHUNG)'}
-  - {id: q4_exp032, ten: 'Lô quyết định EXP-032 (Q4)', vai_tro: thuoc_quyet_dinh, viec: ALN-169, danh_sach: runs/ALN-EXP-032/lo_quyet_dinh.json, khoa_ds: anh,
+  - {id: q4_exp032, ma_tap: VA-LV-q4, ten: 'Lô quyết định EXP-032 (Q4)', vai_tro: thuoc_quyet_dinh, viec: ALN-169, danh_sach: runs/ALN-EXP-032/lo_quyet_dinh.json, khoa_ds: anh,
      danh_sach_sha256: 6c8739bcea7a291244346a435118d629dc67de5e4d16bc7a2dd372bdeffe0b44,
      nhan: runs/ALN-176/cvat/q4_exp032_khoa_20261105_qd138.json, nhan_sha256: 79338b8b80064d4f2c233ba49aeb012d9cc7b8be80d6956395c2216148b5acf1,
      ghi_chu: 'Andy vẽ mù CVAT task 52 (QĐ 126) — 30 ảnh kho chưa xem, cụm khung khác pilot / E2 / E3; QĐ 134: THƯỚC thứ 2 (gán lớp / mask / luật gộp) — KHÔNG BAO GIỜ train; cùng lượt quay với pilot (deployment-shift unverified)'}
-  - {id: stage1_L01, ten: 'Stage 1 lô L01 (lô thử FID-009 phần A)', vai_tro: train, viec: ALN-133, danh_sach: runs/STAGE1/lo_L01/danh_sach.json, khoa_ds: anh,
+  - {id: stage1_L01, ma_tap: TR-LV-L01, ten: 'Stage 1 lô L01 (lô thử FID-009 phần A)', vai_tro: train, viec: ALN-133, danh_sach: runs/STAGE1/lo_L01/danh_sach.json, khoa_ds: anh,
      danh_sach_sha256: 89222bc9dae70eec9a2a9d267ee4e12dc5c6a0be7e6902c7d1358cb3d7f2c0a7,
      nhan: runs/ALN-176/cvat/stage1_L01_khoa_20261105_qd138.json, nhan_sha256: a4c4fc9f04bf6173ec71c86e533e3ac4202bafce9b532d3bbb708649bc2e3f04,
      ghi_chu: 'QĐ 132 — Andy kiểm / sửa nháp máy (U2) trên CVAT task 54; 10 ảnh kho chưa dùng, 10 lượt quay; nhãn vẽ trên nền nháp máy (không phải vẽ mù) → không làm thước'}
-  - {id: exp118_cong_lop, ten: 'EXP-118 cổng lớp 3 lớp (scratch / deposit / abrasion)', vai_tro: train, viec: ALN-312, danh_sach: runs/ALN-EXP-118/cvat/exp118_danh_sach_20261115.json, khoa_ds: anh,
-     danh_sach_sha256: ffa60e33069b8e782489460cf43cb075acbdacc30923c3578039fe0f4b59efdc,
+  - {id: exp118_cong_lop, ma_tap: TR-LV-x118, ten: 'EXP-118 cổng lớp 3 lớp (scratch / deposit / abrasion)', vai_tro: train, viec: ALN-312, danh_sach: runs/ALN-EXP-118/cvat/exp118_danh_sach_20261115.json, khoa_ds: anh,
+     danh_sach_sha256: cb13cf885a8a898a6126207becc35a4d8a56ced6e6a7ba37bd8e45f8a931aea6,
      nhan: runs/ALN-EXP-118/cvat/exp118_cong_lop_khoa_20261115.json, nhan_sha256: 9ab621dc1e60a21ccd4f6eed9d1a71de3909a8fca3ce89d51c4686a8eb2c311d,
      loai_khoi_train: [X005, X010, X057, X078, X125, X165, X101], ly_do_loai: 'QĐ 114 — cùng cụm khung gold E3-07 (inspection_47) / E3-08 (inspection_49), Δ 30–78 khung; phát hiện khi đăng ký registry 15/11 (QĐ 337). EXP-118 đã học trên 7 ảnh này — số EXP-118 là số DEV, không ảnh hưởng E3 (DEV_REGRESSION, QĐ 327)',
-     ghi_chu: 'QĐ 337 (rà Tin #1749 D3) — 345 box Andy xếp lớp (gốc 223 nhom_andy_v5 + chấm 14/11 · vòng 1–3 tấm chấm), 185 ảnh; không gồm E3 / Q4 / _09 / _14; xuất bằng scripts/xuat_bo_nhan_exp118.py, không đổi nhãn. Dùng: EXP-118 · EXP-121 · EXP-123'}
+     ghi_chu: 'QĐ 337 (rà Tin #1749 D3) — 345 box Andy xếp lớp (gốc 223 nhom_andy_v5 + chấm 14/11 · vòng 1–3 tấm chấm), 185 ảnh; không gồm E3 / Q4 / _09 / _14; xuất bằng scripts/xuat_bo_nhan_exp118.py, không đổi nhãn. Dùng: EXP-118 · EXP-121 · EXP-123. ALN-331 (Andy Tin #1879 "lưu vào kho dataset", 16/11): giữ 219 box khung GPT lượt LVL RPT-026 (lớp Andy v5); mỗi ảnh có `tep` = tệp thật trong kho, sha khớp — 63 ảnh gốc ALN-DS-003 · 122 mã ảnh cắt ALN-DS-010 (trước nằm ở Andy1011/); `path` = khoá nhãn, giữ nguyên'}
 # Kết quả cũ = dự đoán máy (GPT / RF …) ĐÃ CÓ người chấm trên từng box — TRA Ở ĐÂY TRƯỚC KHI đề xuất chạy / tiêu tiền mới
 # (QĐ 338, Andy Tin #1760 / #1761: EXP-134 định chạy GPT 2 USD trong khi RPT-030 đã có 702 box tên GPT + Andy đánh dấu).
 # `--check` kiểm sha + đếm dòng; DATASET_TABLE sheet 11 in bảng chéo người × máy.

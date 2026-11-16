@@ -112,7 +112,7 @@ ws["A1"] = "AutoLine — Chia dữ liệu theo mục đích sử dụng"; ws["A1
 ws["A2"] = (f"TỰ SINH {datetime.now().isoformat(timespec='seconds')} bằng `python scripts/data_table.py` (→ scripts/dataset_xlsx.py) — KHÔNG sửa tay; "
             "dữ liệu đổi → sinh lại cùng lượt (AIMS_MANUAL §13.2 D5). Chỉ đọc kết quả đã có; KHÔNG chạy chia mới. "
             f"Hydro: chia KHOÁ theo vết / cụm (FID-001, split_hydro_lock.json sha {HYLOCK['sha256'][:8]}…, 5 fold, QĐ 25). "
-            "LineVue: chia theo TRỌN VIDEO (QĐ 153, 2026-11-06 — FID-002 v0.5 DRAFT): train 15 video · gold _09 · test _14."); ws["A2"].font = NOTE
+            "LineVue: chia theo TRỌN VIDEO (QĐ 153) → vai trò V3.1 (QĐ 327 / 328): DEV 15 video · Test Gold v1 có hạn chế _14 (GOLD_V1_LIMITED) · pilot đo công _09 · Gold v2 = video mới (T45)."); ws["A2"].font = NOTE
 ws["A3"] = "sha256 kho (DATASET_TABLE.md)"; ws["A3"].font = NOTE
 ws["B3"] = KHO_SHA; ws["B3"].font = NOTE
 rows = [
@@ -151,7 +151,7 @@ rows = [
     ("Hiệu chỉnh (calibration / validation)", "Chọn cấu hình, checkpoint, ngưỡng confidence. KHÔNG chọn trên phần chấm hay gold", "KHÔNG (ở lượt đó)", "Hydro: tách 1 fold trong 4 fold train khi cần (đề xuất 3 / 1 / 1) · LineVue: E3 20 + Q4 30 = kiểm nội bộ (dev, cùng video train — QĐ 153)", "CHỜ ANDY", "FID-000 §3.4 · CONS-009 Q5"),
     ("Phần chấm k-fold (phát triển)", "Giữ / bỏ model, so 2 ứng viên, kết luận theo lớp; mỗi nhóm chấm đúng 1 lần", "KHÔNG (ở lượt chấm nó)", "Hydro 5-fold theo cụm chung khung", "ĐÃ CHỐT", "QĐ 15 / 22 · EXP-010 R3"),
     ("Holdout Hydro", "BỎ (QĐ 25, phương án B): không tách holdout Hydro; mọi nhóm Hydro vào 5-fold, mỗi nhóm chấm đúng 1 lần. Số cuối 'sạch' = gold khách (cổng)", "—", "không có — dataset ít, holdout không có ý nghĩa (Andy Tin #183): 20 % làm 6 / 7 lớp còn 3–7 nhóm", "KHÔNG DÙNG", "QĐ 25 (thay QĐ 22 B2) · CONS-009 Q1"),
-    ("Gold LineVue (val) + Test LineVue", "Gold = thước chấm mọi model trên video chưa học; Test = mở 1 lần lúc bàn giao. Trọn video, không bao giờ train", "KHÔNG BAO GIỜ", "Gold: trọn video new_inspection_09 (Andy vẽ mù 40–60 khung) · Test: trọn video new_inspection_14", "ĐÃ CHỐT", "QĐ 153 (2026-11-06) · FID-002 v0.5 DRAFT"),
+    ("Test Gold LineVue + tập đo công", "Test Gold = nghiệm thu good enough (ô 28a → 35), 1 lần / phiên bản đóng băng, không train / tune; tập đo công = đo giây / thao tác người (ô 04 → 34)", "KHÔNG BAO GIỜ", "Test Gold v1 có hạn chế: trọn video new_inspection_14 (GOLD_V1_LIMITED, prior_exposure MEASURED — chạy thử chấm, không là bằng chứng cuối) · pilot đo công: new_inspection_09 (EFFORT_PILOT) · Gold v2 = video mới (T45)", "ĐÃ CHỐT", "QĐ 153 → QĐ 154 (không vẽ gold _09) → QĐ 327 / 328 (V3.1) · CONS-075 B3"),
     ("Đánh giá lớp mới (cold start)", "Chỉ đánh giá khả năng nhận lớp mới, không train", "KHÔNG", "kinectrics_general_sector2 (ALN-DS-009)", "ĐÃ CHỐT", "RPT-003 §3 · Y-15"),
     ("Kho gộp model nền vN", "Tập train có phiên bản cho model nền (Stage 2)", "CÓ", "v1 Hydro train · v2 + LineVue · v3 + bộ phụ vẽ lại · v4 + Wire Rope", "ĐỀ XUẤT", "SRS-DATA-011 · RPT-003 §6"),
     ("Kiểm tụt (regression)", "Phát hiện model mới kém hơn trên miền nguồn", "KHÔNG", "Hydro phần chấm 5-fold (không holdout — QĐ 25)", "ĐỀ XUẤT", "FID-000 §3.1 · QĐ 25"),
@@ -165,7 +165,8 @@ ws = sheet("2_Dataset_x_Muc_dich", "Bộ dữ liệu × mục đích sử dụng
 hdr = ["Thẻ", "Bộ", "Tệp", "GB", "usage hôm nay", "Định nghĩa lớp", "Train", "Hiệu chỉnh", "Phần chấm k-fold", "Holdout (Hydro: bỏ — QĐ 25)", "Gold khách (cổng)", "Đánh giá lớp mới", "Kho gộp", "Trạng thái", "Ghi chú", "Kho (so đĩa)"]
 rows = [
     ("ALN-DS-002", "Hydro CableInspect-AD", 4806, 12.98, "define_class, reference", "✓", "✓ phần train", "? cách tạo", "✓ 5-fold (mọi nhóm)", "✗ bỏ (QĐ 25)", "✗ (miền nguồn)", "✗", "✓ v1", "ĐÃ CHỐT", "4.798 khung · 193 vết · 236 cặp (vết, lớp) · 3.864 box · 18 video = 3 cáp × mặt A / B × 3 lượt. Chia KHOÁ theo 114 cụm vết (FID-001). Hở: khung trơn khác lượt (R08, đo 05/11: A01 ↔ A02 90 % gần trùng)"),
-    ("ALN-DS-003", "LineVue (khách)", 2241, 1.05, "reference", "✗", "✓ 15 video (1.782 ảnh) + 36 ảnh old_defect (QĐ 152)", "E3 · Q4 (kiểm nội bộ)", "—", "✓ test _14 (226, 1 lần)", "✓ gold _09 (194)", "✗", "✓ v2", "ĐÃ CHỐT", BN_TOM + " Chia theo trọn video (QĐ 153). Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)."),
+    ("ALN-DS-003", "LineVue (khách)", 2241, 1.05, "reference", "✗", "✓ 15 video (1.782 ảnh) + 36 ảnh old_defect (QĐ 152)", "E3 · Q4 (kiểm nội bộ)", "—", "✓ Test Gold v1 có hạn chế _14 (226, 1 lần / phiên bản)", "_09 = pilot đo công (194), không phải gold", "✗", "✓ v2", "ĐÃ CHỐT", BN_TOM + " Chia theo trọn video (QĐ 153). Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)."),
+    ("ALN-DS-010", "LineVue ảnh cắt (bộ exp118_cong_lop)", 120, 0.02, "train", "✗", "✓ trong bộ exp118_cong_lop (trừ 7 ảnh loai_khoi_train)", "✗", "—", "✗", "✗", "✗", "✓ v2", "ĐÃ CHỐT", "QĐ 350 (ALN-331, Andy Tin #1879): 122 mã ảnh cắt từ ảnh LineVue ALN-DS-003, box vòng 1–3 RF-DETR + lớp Andy, toạ độ theo ảnh cắt; trước nằm ở Andy1011/. 122 mã = 120 tệp (X068 = X084 · X080 = X087 cùng byte — chia tập theo video của ảnh gốc, như ALN-DS-003)"),
     ("ALN-DS-004", "DS-005 transmission-line", 1190, 0.03, "reference", "✗", "✓ sau vẽ lại", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "1 lớp Defect, vẽ lại theo chuẩn Hydro (SRS-DATA-007)"),
     ("ALN-DS-005", "DS-006 high-voltage lines", 1283, 0.07, "reference", "✗", "✓ nếu thấy vết", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "nhãn cấp ảnh Stains / Cracks"),
     ("ALN-DS-006", "OVERHEAT_CERT", 35, 0.02, "reference", "tham khảo", "✗", "✗", "✗", "✗", "✗", "✗", "✗", "ĐÃ CHỐT", "chỉ 56 dòng H = sổ bất đồng với nhãn Hydro"),
@@ -311,6 +312,9 @@ for x in sorted(lv, key=lambda x: -int(x["anh"])):
     co_gold = any(BN_LUOT[b["id"]].get(v) for b in BN.get("bo", []) if b["vai_tro"] == "gold")
     if co_gold:
         ro += " · có ảnh E3: ảnh E3 + ảnh sát nó (≤ 30 khung) không train (QĐ 114)"
+    # QĐ 352: mã tập thống nhất đứng đầu ô vai trò (không thêm cột để giữ công thức SUMIF)
+    ma = {"gold_v1": "TG-LV-v1", "effort": "EF-LV-p09", "reference": "TR-LV-c39"}.get(phan) or ("CA-LV-old" if k.startswith("old_video") else "TR-LV")
+    ro = f"[{ma}] " + ro
     sp, lc = soi_cap(k)
     m4 = M04A.get(k) or {}
     luot = LUOT_NHOM.get(k) or ((f"ghi {m4['bat_dau_ghi']}" if m4.get("bat_dau_ghi") else "bộ đếm khung riêng, tên không có ngày") if m4 else "—")
@@ -346,7 +350,7 @@ rows = [
     (8, "R08 Hydro: khung trơn cùng chỗ khác lượt 1 / 2 / 3 rơi khác fold?", "Đo số cặp gần trùng khác fold toàn Hydro (0 USD) — thay QĐ 35 cho phần này", "CHỜ ANDY"),
     (9, "Đo gần trùng GIỮA 17 video LineVue trước khi khoá FID-002?", "Có (FID-002 §6 câu 3)", "CHỜ ANDY"),
     (10, "E3 / Q4 sau QĐ 153: kiểm nội bộ hay cho học?", "Kiểm nội bộ, chưa học (FID-002 §6 câu 2)", "ĐỀ XUẤT"),
-    (11, "Duyệt FID-002 v0.5 (gold _09 40–60 khung)?", "Duyệt", "CHỜ ANDY"),
+    (11, "Duyệt FID-002 v0.5 (gold _09 40–60 khung)?", "Bỏ — QĐ 154 không vẽ gold _09; FID-002 v0.6 APPROVED (QĐ 155); V3.1 _09 = pilot đo công (QĐ 327)", "ĐÃ CHỐT"),
     (7, "Cho viết README EXP-012 mô phỏng chia (CPU, 0 USD)?", "Có", "CHỜ ANDY"),
 ]
 table(ws, 3, ["#", "Câu hỏi", "Đề xuất của Claude", "Trạng thái"], rows, [5, 62, 62, 12], status_col=4)

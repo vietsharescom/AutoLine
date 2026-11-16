@@ -91,7 +91,7 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
     lv = _lv_rows(root) if (root / LV_MANIFEST).exists() else None
     anh_theo_bo = {}
     for b in bos:
-        r = {"id": b["id"], "ten": b.get("ten", b["id"]), "vai_tro": b.get("vai_tro", ""), "danh_sach": b.get("danh_sach"), "nhan": b.get("nhan"),
+        r = {"id": b["id"], "ten": (f"{b['ma_tap']} · " if b.get("ma_tap") else "") + b.get("ten", b["id"]), "ma_tap": b.get("ma_tap", ""), "vai_tro": b.get("vai_tro", ""), "danh_sach": b.get("danh_sach"), "nhan": b.get("nhan"),
              "viec": b.get("viec", ""), "ghi_chu": b.get("ghi_chu", ""), "loai_khoi_train": b.get("loai_khoi_train") or [], "loi": []}
         dsp = root / b["danh_sach"]
         if not dsp.exists():
@@ -102,6 +102,13 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
             r["loi"].append(f"danh sách đổi sha256 ({b['danh_sach']})")
         anh = json.loads(dsp.read_text(encoding="utf-8"))[b.get("khoa_ds", "anh")]
         anh_theo_bo[b["id"]] = anh
+        for a in anh:   # ALN-331: ảnh ghi `tep` (tệp thật trong kho) → phải có + sha khớp
+            if a.get("tep"):
+                tp = root / a["tep"]
+                if not tp.exists():
+                    r["loi"].append(f"ảnh {a.get('ma', a['path'])}: thiếu tệp {a['tep']}")
+                elif a.get("sha256") and _sha(tp) != a["sha256"]:
+                    r["loi"].append(f"ảnh {a.get('ma', a['path'])}: sha256 lệch {a['tep']}")
         lop, box = {}, 0
         if b.get("nhan"):
             np_ = root / b["nhan"]
