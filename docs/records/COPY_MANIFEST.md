@@ -356,3 +356,7 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261115_andy_aln_qd335_duyet_exp134_5usd.md | chat phiên ALN 51 (2026-11-15) — QĐ 335 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261115_andy_aln_qd336_hai_bang_bat_buoc.md | chat phiên ALN 51 (2026-11-15) — QĐ 336 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261115_andy_aln_qd337_tai_lieu_link_dung_may_kiem.md | chat phiên ALN 51 (2026-11-15) — QĐ 337 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd347_duyet_exp137_bo_goi_lop_may.md | chat phiên ALN 53 (2026-11-15) — QĐ 347 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd348_duyet_exp137_v12.md | chat phiên ALN 53 (2026-11-15) — QĐ 348 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_quan_sat_bent.md (+ 2 ảnh) | chat phiên ALN 53 (2026-11-15) — Andy quan sát BENT (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261115_andy_aln_qd349_duyet_exp138.md | chat phiên ALN 53 (2026-11-15) — QĐ 349 (viết tại dự án, không chép) | — | — |

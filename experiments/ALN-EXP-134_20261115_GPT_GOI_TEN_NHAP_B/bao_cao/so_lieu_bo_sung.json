@@ -1,0 +1,211 @@
+{
+ "n_box": 222,
+ "non_defect_theo_lop": {
+  "A": {
+   "LONG_SCRATCH": [
+    117,
+    170
+   ],
+   "DEPOSIT": [
+    2,
+    25
+   ],
+   "ABRASION": [
+    7,
+    27
+   ]
+  },
+  "B": {
+   "LONG_SCRATCH": [
+    97,
+    170
+   ],
+   "DEPOSIT": [
+    2,
+    25
+   ],
+   "ABRASION": [
+    5,
+    27
+   ]
+  }
+ },
+ "kiem_cheo_4b": {
+  "A": {
+   "KHOP": [
+    67,
+    23
+   ],
+   "KHONG_RO": [
+    100,
+    91
+   ],
+   "CONFLICT_REVIEW": [
+    55,
+    46
+   ]
+  },
+  "B": {
+   "KHOP": [
+    73,
+    16
+   ],
+   "KHONG_RO": [
+    97,
+    81
+   ],
+   "CONFLICT_REVIEW": [
+    52,
+    43
+   ]
+  }
+ },
+ "video_n_box": {
+  "inspection_29": 96,
+  "inspection_15": 36,
+  "inspection_47": 20,
+  "inspection_19": 29,
+  "inspection_40": 6,
+  "inspection_22": 4,
+  "inspection_20": 7,
+  "inspection_04": 10,
+  "val_anomaly_old_old_defect_folder_unspecified_idx000431_000431": 1,
+  "inspection_05": 6,
+  "val_anomaly_old_old_defect_folder_unspecified_idx000175_000175": 1,
+  "val_anomaly_old_old_defect_folder_unspecified_idx000791_000791": 1,
+  "val_anomaly_old_old_defect_folder_unspecified_idx000526_000526": 1,
+  "val_anomaly_old_old_defect_folder_unspecified_idx000651_000651": 1,
+  "val_anomaly_old_old_defect_folder_unspecified_idx001134_001134": 1,
+  "old_old_video_3": 2
+ },
+ "vi_du": [
+  {
+   "nhom": "SCRATCH → A, B đều NON_DEFECT",
+   "box": "A1-001",
+   "anh": "good/val_normal_new_inspection_29_unspecified_f00002748_000510.jpg",
+   "andy": "LONG_SCRATCH",
+   "A": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.73,
+    "ly_do": "The isolated mark is narrower than the stated 0.25-strand scratch threshold."
+   },
+   "B": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.78,
+    "ly_do": "The mark is only about 0.2 strand wide, below the 0.25-strand threshold; no strand deformation is visible."
+   }
+  },
+  {
+   "nhom": "SCRATCH → A, B đều NON_DEFECT",
+   "box": "A1-002",
+   "anh": "good/val_normal_new_inspection_29_unspecified_f00002100_000210.jpg",
+   "andy": "LONG_SCRATCH",
+   "A": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.86,
+    "ly_do": "The mark is shorter than one strand width and narrower than the stated scratch threshold."
+   },
+   "B": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.8,
+    "ly_do": "The mark is below the stated scratch size thresholds; no deformation or raised coating is visible."
+   }
+  },
+  {
+   "nhom": "ABRASION: A sai → B đúng",
+   "box": "A1-121",
+   "anh": "anomaly/val_anomaly_new_inspection_22_unspecified_f00011560_000798.jpg",
+   "andy": "ABRASION",
+   "A": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.86,
+    "ly_do": "Directional surface scoring is visible without strand flattening or discontinuity."
+   },
+   "B": {
+    "lop": "ABRASION",
+    "do_tin": 0.8,
+    "ly_do": "Irregular bright wear interrupts the surface texture; no clear strand flattening or displacement."
+   }
+  },
+  {
+   "nhom": "ABRASION: A sai → B đúng",
+   "box": "A2-010",
+   "anh": "anomaly/val_anomaly_new_inspection_47_unspecified_f00030308_000188.jpg",
+   "andy": "ABRASION",
+   "A": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.79,
+    "ly_do": "Localized bright-dark linear marks follow the strand direction without visible strand deformation."
+   },
+   "B": {
+    "lop": "ABRASION",
+    "do_tin": 0.77,
+    "ly_do": "The patch has uneven scraped-looking edges and locally disrupted texture rather than a uniform reflective strand edge."
+   }
+  },
+  {
+   "nhom": "DEPOSIT: A, B đều gọi SCRATCH",
+   "box": "A2-039",
+   "anh": "anomaly/val_anomaly_new_inspection_40_unspecified_f00076380_000404.jpg",
+   "andy": "DEPOSIT",
+   "A": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.79,
+    "ly_do": "Directional scoring lies on the strand face rather than in the inter-strand gap; no visible deformation."
+   },
+   "B": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.78,
+    "ly_do": "Elongated surface tracks follow the strand, with bright edges beside dark grooves; no visible strand deformation."
+   }
+  },
+  {
+   "nhom": "DEPOSIT: A, B đều gọi SCRATCH",
+   "box": "A2-045",
+   "anh": "anomaly/val_anomaly_new_inspection_40_unspecified_f00076380_000404.jpg",
+   "andy": "DEPOSIT",
+   "A": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.84,
+    "ly_do": "Parallel grooves with light-dark edges indicate surface scratching; strand shape remains intact."
+   },
+   "B": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.81,
+    "ly_do": "Directional bright-dark tracks lie within the strand surface rather than forming a normal interstrand gap or raised coating."
+   }
+  },
+  {
+   "nhom": "SCRATCH: A NON_DEFECT → B đúng",
+   "box": "A1-062",
+   "anh": "good/val_normal_new_inspection_29_unspecified_f00015256_000311.jpg",
+   "andy": "LONG_SCRATCH",
+   "A": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.78,
+    "ly_do": "Individual lines remain below the scratch width threshold; no distinct worn patch or deformation."
+   },
+   "B": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.74,
+    "ly_do": "A localized edged groove runs along the strand for about three strand widths, without strand deformation."
+   }
+  },
+  {
+   "nhom": "SCRATCH: A NON_DEFECT → B đúng",
+   "box": "A1-065",
+   "anh": "good/val_normal_new_inspection_29_unspecified_f00002652_000589.jpg",
+   "andy": "LONG_SCRATCH",
+   "A": {
+    "lop": "NON_DEFECT",
+    "do_tin": 0.7,
+    "ly_do": "The individual lines are narrower than 0.25 strand, with no visible deformation or break."
+   },
+   "B": {
+    "lop": "LONG_SCRATCH",
+    "do_tin": 0.88,
+    "ly_do": "Directional bright-dark scoring follows the strand; its overall shape remains intact."
+   }
+  }
+ ]
+}

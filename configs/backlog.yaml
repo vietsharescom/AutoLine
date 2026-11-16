@@ -2256,6 +2256,51 @@ items:
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
   xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-335
+  loai: Task
+  cha: ALN-053
+  ten: 'CA — lặp lỗi câu loại trừ / ngưỡng loại lỗi trong prompt gọi lớp (lần 3: SRS-CS-004 · RPT-013 §6 · EXP-134 v2 dòng Severity "no-defect < 0,25 sợi")'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'P53 (Tin #1827): Claude đề xuất ghi CA; đã có test tests/test_prompt_khong_loc_ngam.py — chờ Andy đồng ý ghi CA'
+  dod: 'CA-0xx ghi PROJECT_STATUS §SAI SÓT + hành động phòng ngừa (test máy) — Andy duyệt'
+  tai_lieu: 'experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/bao_cao/BAO_CAO_THU_NGHIEM.md · docs/records/reports/ALN-RPT-048_20261116_BAO_CAO_THU_NGHIEM_PHIEN53/README.md'
+- key: ALN-334
+  loai: Task
+  cha: ALN-053
+  ten: 'T32b · GPT prompt v2.1 (bỏ Severity): chạy lại EXP-134 §12 (LineVue 222 box ≈ 1,8 USD) và / hoặc EXP-136 (7 lớp Hydro ≈ 3–5 USD)'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: 'P53: prompt v2.1 + test + chạy khô xong (0 USD); Andy chọn máy trước (Tin #1839 / #1841) → chỉ chạy khi Andy duyệt USD'
+  dod: 'README duyệt + USD → chạy → báo cáo so v2 cùng box'
+  tai_lieu: 'experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/README.md · experiments/ALN-EXP-136_20261115_GPT_GOI_TEN_8_LOP_HY_LV/README.md'
+- key: ALN-333
+  loai: Task
+  cha: ALN-053
+  ten: 'T19 · Ô 17 Decision Policy — chọn nguồn gọi lớp THEO LỚP từ số EXP-137 / 138 (SCRATCH GPT hoặc máy · DEPOSIT máy · ABRASION máy khối · hư sợi máy · BENT người) → đề xuất QĐ + luật đầu vào T20'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'P53: o17_v1 đạt LineVue, không đạt Hydro cáp lạ; ít sai nhất cả 2 nguồn = "chỉ điền khi máy = GPT" (5 % / 7 %)'
+  dod: 'Đề xuất QĐ (bảng lớp → nguồn) + luật o17_v2 / v3 chấm trên dữ liệu khác, Andy duyệt'
+  tai_lieu: 'experiments/ALN-EXP-137_20261115_BO_GOI_LOP_MAY_8_LOP/README.md · experiments/ALN-EXP-138_20261115_GOI_LOP_KHOI_PIXEL_LV/README.md'
+- key: ALN-332
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-137 §15 v1.3 — đo BENT theo 5 dấu hiệu Andy (khe không đều · dốc viền cáp · thấy sợi trong · chồng sợi / khe xéo · khe gãy khúc) + máy tự dò khe quanh box (box chuyên gia lệch 2 / 15)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'P53 (Tin #1851–#1860): README §15 DRAFT · nguồn docs/records/source/20261115_andy_aln_quan_sat_bent.md · 0 USD'
+  dod: 'Andy duyệt §15 → chạy D1–D5 → báo cáo BENT recall (cụm · cáp lạ) + độ lệch box chuyên gia'
+  tai_lieu: 'experiments/ALN-EXP-137_20261115_BO_GOI_LOP_MAY_8_LOP/README.md · docs/records/source/20261115_andy_aln_quan_sat_bent.md'
+- key: ALN-331
+  loai: Task
+  cha: ALN-053
+  ten: 'Registry exp118_cong_lop: (a) Andy quyết dùng tiếp 219 box gốc có vị trí từ lượt GPT LVL cũ (RPT-026) · (b) 122 ảnh cắt vòng 1–3 nằm trong Andy1011/ (chờ xoá) — registry ghi tên gốc nhưng sha + box là ảnh cắt → chép vào kho + sửa registry TRƯỚC khi xoá Andy1011/'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'P53 Tin #1872: chờ Andy; (b) là di chuyển / chép tệp → cần Andy đồng ý'
+  dod: 'Quyết (a) ghi QĐ · (b) 122 ảnh trong kho data + registry đúng đường dẫn + sha · data_table.py 0 biến động'
+  tai_lieu: 'configs/data_sources.yaml · experiments/ALN-EXP-138_20261115_GOI_LOP_KHOI_PIXEL_LV/README.md'
 - key: ALN-330
   loai: Task
   cha: ALN-053
@@ -2309,9 +2354,9 @@ items:
   ten: 'QĐ 318 / 333 / 334 — cổng VLM chung (T28a ✅) + T28c adapter GPT + EXP-134 GPT gọi tên 7 box nháp B (pilot, A0 / A1 số đo) · cũ: EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
   uu_tien: 1
   trang_thai: In Progress
-  nguoi: 'P52 END (15/11): QĐ 338–346 · Sổ đặc tính V3 tổ chức lại (DT00–DT27, Spec Pack, ma trận chuẩn 17 chỉ tiêu, 6 view) · prompt goi_ten_v2 (QĐ 344) · Feature Card v2 bỏ-1-video (rò 0 / 222) · README v1.1 APPROVED (QĐ 346) · ĐANG CHẠY A / B 140 request (runs/ALN-EXP-134/v11/ket.jsonl, ≈ 1,55 USD) → phiên mới: chạy lại --het nếu dừng (bỏ qua request xong) → cham_v11.py → README §11 + sổ cái'
+  nguoi: 'P53 (15–16/11): EXP-134 báo cáo Word · prompt v2.1 (chưa chạy GPT) · EXP-137 DONE (QĐ 347 / 348) · EXP-138 DONE (QĐ 349) — máy hơn GPT ≈ +0,2 · việc mở ALN-331…335 · P52 END (15/11): QĐ 338–346 · Sổ đặc tính V3 tổ chức lại (DT00–DT27, Spec Pack, ma trận chuẩn 17 chỉ tiêu, 6 view) · prompt goi_ten_v2 (QĐ 344) · Feature Card v2 bỏ-1-video (rò 0 / 222) · README v1.1 APPROVED (QĐ 346) · ĐANG CHẠY A / B 140 request (runs/ALN-EXP-134/v11/ket.jsonl, ≈ 1,55 USD) → phiên mới: chạy lại --het nếu dừng (bỏ qua request xong) → cham_v11.py → README §11 + sổ cái'
   dod: 'FID-026 APPROVED + code cổng VLM có test; README duyệt → chạy → báo cáo R tìm + đúng lớp theo lớp + USD; cổng VLM có test, Qwen thay vào chạy được cùng thước'
-  tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md'
+  tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md · P53: EXP-136 (README v0.2 DRAFT, GPT 7 lớp Hydro) · EXP-137 DONE ĐẠT (QĐ 347, máy C3 0,744 vs GPT M1 0,567) · EXP-138 DONE (QĐ 349, khối ↔ box ngang, máy 0,69 ↔ GPT 0,47)'
 - key: ALN-324
   loai: Task
   cha: ALN-053

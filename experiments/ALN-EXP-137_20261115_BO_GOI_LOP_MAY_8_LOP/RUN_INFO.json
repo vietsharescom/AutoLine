@@ -1,0 +1,38 @@
+{
+ "taxonomy": {
+  "taxonomy_id": "ALN-HYDRO-7",
+  "taxonomy_version": "1.0.0",
+  "annotation_policy_version": "1.1.0",
+  "manifest_sha256": "bead6ff39c9849810a562b5a73f8e60eec9873aa9c31d85a2a1be4c43512d277",
+  "tu_dien_version": "0.2.1",
+  "tu_dien_sha256": "02af6d485d2b531043a4a791f287cd60e579fee3e9dad9795c74acba36e16920"
+ },
+ "exp": "ALN-EXP-137",
+ "run_id": "20261116t034041z-b424f8",
+ "parent_run_id": null,
+ "official": false,
+ "status": "FAILED",
+ "command": [
+  "python",
+  "experiments/ALN-EXP-137_20261115_BO_GOI_LOP_MAY_8_LOP/goi_lop_may.py"
+ ],
+ "git_commit": "b05b8abd054e38619e73c25601c3e19ee8e7fd26",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "packages": {
+  "python": "3.11.9",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pillow": "12.2.0",
+  "pycocotools": "2.0.11",
+  "opencv-python-headless": "4.10.0.84",
+  "cv2": "4.10.0"
+ },
+ "env_lock_mismatch": {},
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-11-16T03:40:42+00:00",
+ "log": "runs/ALN-EXP-137/run-20261116t034041z-b424f8/stdout.log",
+ "exit_code": 1,
+ "ended_utc": "2026-11-16T03:42:10+00:00"
+}

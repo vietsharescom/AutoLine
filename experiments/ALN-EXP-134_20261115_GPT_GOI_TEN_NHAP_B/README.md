@@ -53,6 +53,7 @@ Kiến trúc pilot (QĐ 334): `RF-DETR (nháp B) → Feature Engine → Technica
 - **Cách diễn giải (GPT rà):** mọi ngưỡng trên là **sàng lọc pilot**, không phải chứng nhận vận hành; "lớp ĐẠT" chỉ cho phép đề xuất thí nghiệm công người T20, không tuyên bố lớp đạt production. Thao tác ước tính không thay giờ người thật (T20).
 
 ## 5. Đầu ra
+**Kết luận (§11, v1.1): KHÔNG ĐẠT làm bộ gọi lớp chính** (A 0,362 · B 0,446 macro-F1) — Feature Card có tín hiệu (+0,084). EXPLORATORY.
 `runs/ALN-EXP-134/` (request / response thô · log · ảnh đánh số) · trong git: `ket_qua.json` · bảng theo lớp A0 / A1 · 6 hình ví dụ (đúng / sai / NON_DEFECT) · README §5 kết quả + §6 đánh giá · sổ cái · cập nhật RPT-046 (QĐ 330).
 
 ## 6. Chi phí · rủi ro
@@ -216,14 +217,25 @@ Feature Card: lớp khớp chữ ký nhiều nhất = nhãn Andy ở LONG_SCRATC
 - **Q3 Verification 4b:** CONFLICT 55 (A) / 52 (B) box — **46 / 55 và 43 / 52 sai thật** (≈ 84 %) → kiểm chéo mô tả bắt sai tốt.
 - USD / ảnh ≈ 0,015 – 0,017.
 **Kết luận (§10.4d):** Feature Card **có tín hiệu giúp** (+0,08) nhưng **A và B đều yếu** (macro-F1 0,36 / 0,45 < máy EXP-118 ở scratch / deposit) → **GPT chưa làm bộ gọi lớp chính**; không PREFILL. Giữ: Feature Card trong luồng GPT (khi dùng) · cờ CONFLICT 4b.
+- **Báo cáo thử nghiệm (Andy Tin #1824):** [bao_cao/BAO_CAO_THU_NGHIEM.md](bao_cao/BAO_CAO_THU_NGHIEM.md) + Word `bao_cao/ALN-EXP-134_BAO_CAO_THU_NGHIEM_v1.0.docx` (8 hình). Phân tích lại 0 USD: **93 / 126 (A) · 60 / 104 (B) lý do NON_DEFECT nhắc ngưỡng cỡ** — GPT đọc dòng Severity "no-defect rộng < 0,25 / dài < 1 sợi" của prompt v2 thành luật loại lỗi → nguyên nhân chính scratch bị gạt (thay cho phần "nghi" ở trên). Cờ 4b: KHÔNG RÕ cũng sai 84–91 % → chỉ KHỚP đáng tin.
 ## 6. Đánh giá · bài học (v1.1)
 1. Prompt lớp đóng có định nghĩa âm mạnh → GPT gạt lỗi thành NON_DEFECT; prompt phải cân **định nghĩa âm** với tỉ lệ thực (tập toàn lỗi) — sửa prompt trước khi thử thêm (không tốn thêm khi chưa sửa).
 2. Đặc tính đo giúp GPT ở cả 3 lớp (abrasion +0,18 recall) — hướng Spec → VLM có cơ sở; nhưng nguồn tốt nhất từng lớp vẫn khác nhau (§10.4c) → Decision Policy gộp nguồn.
 3. Việc tiếp đề xuất (README mới, Andy duyệt): sửa phần định nghĩa âm / scratch (sau T29) → chạy lại A / B nhỏ; học lại bộ gọi lớp DINOv2 + 17 chỉ tiêu.
 
+## 12. Đề xuất v1.3 — chạy lại 222 box với prompt v2.1 — DRAFT, CHỜ ANDY DUYỆT README + USD (QĐ 109)
+Andy Tin #1835: *"chạy thử nghiệm 1 với prompt mới 3 lớp xem prompt thế nào"*.
+- **Đổi duy nhất:** prompt [goi_ten_v2_1.yaml](../../configs/prompts/goi_ten_v2_1.yaml) v2.1.0 = v2 **bỏ thang mức (Severity)** khỏi Class Card (`scripts/sinh_prompt_goi_ten.py --ban 2.1`). Máy kiểm: cùng Spec Pack sha, 6 phần còn lại **giống hệt từng ký tự** v2 ([test](../../tests/test_prompt_khong_loc_ngam.py), 2 test xanh); system_A 8.353 → 6.654 ký tự; không còn chữ "Severity" / "no-defect".
+- **Giữ nguyên:** 222 box · 70 request / nhánh · ảnh gửi · Feature Card v2 LOVO · model `gpt-6.1-sol` · schema. Chạy khô 0 USD đã khớp: `bo_hoi_sha` / `feature_card_sha` / `nhan_sha` **trùng** v1.1 (`runs/ALN-EXP-134/v21/khoa.json`).
+- **Còn lại trong prompt (ghi thật):** định nghĩa NON_DEFECT + các dòng "NOT this class when" (vd ABRASION "dưới ngưỡng + không vết = không lỗi") — không bỏ ở lượt này để chỉ đo đúng 1 thay đổi.
+- **Chạy:** `chay_v11.py --het --prompt configs/prompts/goi_ten_v2_1.yaml --out runs/ALN-EXP-134/v21` (A + B) → `cham_v11.py --out runs/ALN-EXP-134/v21` → so ghép cặp với v1.1 cùng box.
+- **Tiêu chí (ghi trước):** prompt sửa được khi recall LONG_SCRATCH (A) ≥ 0,80 **và** lỗi thật bị gọi NON_DEFECT ≤ 0,15; báo kèm McNemar v2.1 A ↔ v2 A · macro-F1 B − A (KTC video) · đủ bảng như §11 + báo cáo Word.
+- **Chi phí:** v1.1 thật 1,91 USD / 140 request; prompt ngắn hơn 20 % → **ước ≈ 1,7–1,9 USD**, trần 3 USD. Có thể chỉ chạy A (≈ 0,9 USD) nếu Andy chỉ muốn xem prompt; Claude đề xuất chạy **A + B** để biết Feature Card còn giúp khi prompt đã sửa.
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v1.3 DRAFT (§12) | 2026-11-15 | Andy Tin #1835: chạy lại 222 box với prompt v2.1 (bỏ Severity) · chạy khô 0 USD khớp bộ hỏi v1.1 · ước 1,7–1,9 USD — chờ Andy duyệt |
 | **v1.2 DONE** | 2026-11-16 | §11 kết quả + §6 đánh giá: 140 request, 1,91 USD · B − A +0,084 [0,001–0,211] · NON_DEFECT 57 / 47 % · 4b 84 % |
 | **v1.1 APPROVED** | 2026-11-15 | **QĐ 346 (Andy Tin #1818):** duyệt §10 r4 · chạy mới cả A và B (QĐ 345 "chỉ A1" thay bằng chạy đủ) · A0_cũ = tham khảo |
 | v1.1 DRAFT (r4 — bản trình duyệt) | 2026-11-15 | §10.4e QĐ 345 (Andy Tin #1813): A0 = kết quả cũ 218 box (5 lượt LVL, truy nguồn từng box) · chỉ chạy A1 ≈ 1,5 USD |

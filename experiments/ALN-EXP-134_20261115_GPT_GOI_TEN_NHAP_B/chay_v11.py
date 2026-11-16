@@ -6,6 +6,7 @@ Lõi cổng T28a (`vlm_gateway.Cong`: trần USD · gọi lại · kiểm đầu
 
     python scripts/run_exp.py ALN-EXP-134 -- python experiments/ALN-EXP-134_…/chay_v11.py --kho   # 0 USD, adapter giả, dựng ảnh + khoá
     python scripts/run_exp.py ALN-EXP-134 -- python experiments/ALN-EXP-134_…/chay_v11.py --het   # gọi GPT, ghi runs/ALN-EXP-134/v11/
+v1.3 (Andy Tin #1835): --prompt configs/prompts/goi_ten_v2_1.yaml --out runs/ALN-EXP-134/v21 — cùng box / ảnh / Feature Card, chỉ đổi prompt.
 """
 import argparse
 import hashlib
@@ -88,14 +89,14 @@ def prompt(row, enc, soi, nhanh, P, fc):
     return {"system": he, "user": user, "images": enc}
 
 
-def chay(che_do, gioi_han=None):
+def chay(che_do, gioi_han=None, readme="ALN-EXP-134 v1.1 (QĐ 346)"):
     cfg = yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8"))
     P = yaml.safe_load(PR.read_text(encoding="utf-8"))
     schema = json.loads(SC.read_text(encoding="utf-8"))
     cfg = dict(cfg, prompt_version=f"goi_ten_v{P['prompt_version']}", top_k=MAX_BOX)
     hang, fc = bo_hoi()
     OUT.mkdir(parents=True, exist_ok=True)
-    khoa = {"readme": "ALN-EXP-134 v1.1 (QĐ 346)", "model_id": cfg["model_id"], "sha_A": P["sha256_A"], "sha_B": P["sha256_B"],
+    khoa = {"readme": readme, "prompt_file": str(PR.relative_to(ROOT)), "model_id": cfg["model_id"], "sha_A": P["sha256_A"], "sha_B": P["sha256_B"],
             "schema_sha": _sha(SC.read_bytes()), "feature_card_sha": json.loads(FC.read_text(encoding="utf-8"))["sha256"],
             "nhan_sha": _sha(NHAN.read_bytes()), "bo_hoi_sha": _sha(hang), "n_request_moi_nhanh": len(hang), "n_box": sum(len(r["boxes"]) for r in hang)}
     (OUT / "khoa.json").write_text(json.dumps(khoa, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -145,5 +146,12 @@ if __name__ == "__main__":
     g.add_argument("--kho", action="store_true")
     g.add_argument("--het", action="store_true")
     ap.add_argument("--gioi-han", type=int, default=None, help="chỉ N request đầu (lượt thử)")
+    ap.add_argument("--prompt", default=None, help="tệp prompt (mặc định goi_ten_v2.yaml)")
+    ap.add_argument("--out", default=None, help="thư mục ghi (mặc định runs/ALN-EXP-134/v11)")
+    ap.add_argument("--readme", default="ALN-EXP-134 v1.1 (QĐ 346)")
     a = ap.parse_args()
-    chay("kho" if a.kho else "het", a.gioi_han)
+    if a.prompt:
+        PR = ROOT / a.prompt
+    if a.out:
+        OUT = ROOT / a.out
+    chay("kho" if a.kho else "het", a.gioi_han, a.readme)

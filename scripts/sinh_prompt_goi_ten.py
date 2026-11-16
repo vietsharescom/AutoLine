@@ -8,8 +8,12 @@ Cấu trúc 6 phần (Tin #1801 / #1802, theo kết quả RPT-013 · RPT-027 · 
   6 đầu ra: JSON schema strict — `lop` enum bắt buộc + `mo_ta` tự do (tiếng Anh) → máy quy đổi qua từ điển DT04, lệch lớp → cờ CONFLICT
 Khoá: prompt_version + sha từng phần + sha Spec Pack nguồn.
 
-    python scripts/sinh_prompt_goi_ten.py   → configs/prompts/goi_ten_v2.yaml + goi_ten_v2.schema.json
+    python scripts/sinh_prompt_goi_ten.py              → configs/prompts/goi_ten_v2.yaml + goi_ten_v2.schema.json
+    python scripts/sinh_prompt_goi_ten.py --ban 2.1    → configs/prompts/goi_ten_v2_1.yaml (schema dùng chung v2)
+v2.1 (Andy Tin #1835, sau EXP-134 v1.1 báo cáo §4.5): BỎ thang mức (Severity) khỏi Class Card — dòng "no-defect rộng < 0,25 sợi"
+GPT đọc thành luật loại lỗi (93 / 126 lý do NON_DEFECT). Mức nặng không cần cho việc gọi lớp; giữ nguyên mọi phần khác (SRS-CS-004).
 """
+import argparse
 import hashlib
 import json
 import sys
@@ -31,7 +35,11 @@ def _sha(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def main():
+def main(ban="2.0"):
+    global OUT, VERSION
+    co_muc = ban == "2.0"
+    if not co_muc:
+        OUT, VERSION = ROOT / "configs/prompts/goi_ten_v2_1.yaml", "2.1.0"
     pack, _ = build()
     cc = yaml.safe_load((ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml").read_text(encoding="utf-8"))
     enum = [n["id"] for n in cc["nodes"] if n["tang"] == "L2"]                  # 8 lớp lỗi + OTHER
@@ -53,7 +61,7 @@ def main():
             s += ". Not to confuse with: " + ("; ".join(map(str, kn)) if isinstance(kn, list) else str(kn))
         if L.get("dinh_nghia_am"):
             s += f". NOT this class when: {L['dinh_nghia_am']}"
-        if any(t.values()):
+        if co_muc and any(t.values()):
             s += f". Severity: no-defect {t.get('khong_loi') or '—'} | light {t.get('nhe') or '—'} | clear {t.get('ro') or '—'} | severe {t.get('nang') or '—'}"
         dong.append(s)
     dong.append("- NON_DEFECT: not a cable defect (dust / mold, glare with intact strand texture, shadow, normal gap between strands, accessory, outside cable).")
@@ -84,9 +92,14 @@ def main():
          "lop_enum": enum_full, "phan": phan, "phan_sha256": {k: _sha(v) for k, v in phan.items()},
          "system_A": he_A, "system_B": he_B, "sha256_A": _sha(he_A), "sha256_B": _sha(he_B), "schema": SCHEMA.name}
     OUT.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
-    SCHEMA.write_text(json.dumps(schema, ensure_ascii=False, indent=1), encoding="utf-8")
+    if co_muc:
+        SCHEMA.write_text(json.dumps(schema, ensure_ascii=False, indent=1), encoding="utf-8")
+    elif json.loads(SCHEMA.read_text(encoding="utf-8")) != schema:
+        raise SystemExit("schema v2.1 khác v2 — không dùng chung được")
     print(f"ghi {OUT.relative_to(ROOT)} v{VERSION} · A {len(he_A)} ký tự · B {len(he_B)} ký tự · {len(enum_full)} nhãn · sha A {d['sha256_A'][:12]}")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ban", choices=["2.0", "2.1"], default="2.0")
+    main(ap.parse_args().ban)

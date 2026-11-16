@@ -72,6 +72,22 @@ ket_qua_cu:
      nguoi: 'Andy đánh dấu đủ 702 / 702 (07/11, phiên 26); Hydro thêm cột chuyen_gia',
      dung_cho: 'đo GPT gọi tên trùng người (A0 EXP-134) — không cần gọi GPT lại; chưa có số đo đặc tính theo feature_id',
      ghi_chu: 'Box LineVue lấy từ RPT-026 (không phải nháp B). NHÃN v3 (07/11) ĐÃ CŨ: 219 box cùng ID có nhãn Andy v5 mới hơn ở bo_nhan exp118_cong_lop (welded 11 → deposit theo QĐ 220 · gouge-nick → long scratch QĐ 213) — chấm dùng v5; v3 chỉ để truy vết'}
+  - {id: exp137_may_c3_hydro, ten: 'EXP-137 bộ gọi lớp máy C3 (DINOv2 + 17 chỉ tiêu) × chuyên gia Hydro', viec: ALN-325,
+     tep: experiments/ALN-EXP-137_20261115_BO_GOI_LOP_MAY_8_LOP/du_doan_c3_hydro.csv,
+     tep_sha256: fc2670d5413ad50c4c762a28c194d3acf5079553a640208be830e320d68ad232,
+     cot_bo: bo, cot_nguoi: chuyen_gia, cot_may: may_c3,
+     may: 'logistic DINOv2-small + 17 chỉ tiêu z + cỡ box, chia theo fold khoá EXP-017 (vết chưa học)',
+     nguoi: 'nhãn chuyên gia Hydro 236 vết 7 lớp',
+     dung_cho: 'so máy ↔ GPT M1 cùng vết (cột gpt_m1) — tra trước khi chạy GPT / máy mới trên Hydro',
+     ghi_chu: 'QĐ 347 · macro-F1 C3 0,744 [0,67–0,81] vs GPT M1 0,567 · QĐ 348 thêm cột cap + may_c3_bo1cap (0,607) / may_c4_bo1cap (0,627) — cáp lạ · 0 USD'}
+  - {id: exp138_may_khoi_lv, ten: 'EXP-138 máy gọi lớp LineVue: BOX ↔ KHỐI pixel × lớp Andy v5', viec: ALN-325,
+     tep: experiments/ALN-EXP-138_20261115_GOI_LOP_KHOI_PIXEL_LV/du_doan_khoi_lv.csv,
+     tep_sha256: a9a1db0af4d8af38bbedc35daea460cba7282ed13d18ea011fd6429a31b9bc13,
+     cot_bo: bo, cot_nguoi: lop_andy, cot_may: may_c3_box,
+     may: 'logistic DINOv2 + 17 chỉ tiêu (vùng − vành), bỏ-1-video; cột may_c3_khoi / may_c2_khoi = đo trên khối nen_theo_soi_v3',
+     nguoi: 'lớp Andy v5 (nhóm v5 + tấm chấm 14/11) trên 343 box exp118_cong_lop',
+     dung_cho: 'so máy ↔ GPT cùng box (A0_cũ RPT-030, EXP-134) — tra trước khi chạy gọi lớp LineVue mới',
+     ghi_chu: 'QĐ 349 · C3 BOX 0,696 · C3 KHỐI 0,682 · 0 USD, không GPT'}
 nhan_thay_the:   # tệp khoá cũ, không dùng — giữ để truy vết
   - {path: runs/ALN-044/cvat/vong1_khoa_20261103_b3.json, ly_do: 'ALN-176 (05/11, QĐ 138) — Andy xem lại box crushed trên CVAT task 55: đổi 21 box sang long scratch; thay bằng runs/ALN-176/cvat/pilot_t11_khoa_20261105_qd138.json'}
   - {path: runs/ALN-135/cvat/e2_khoa_20261103.json, ly_do: 'ALN-176 (05/11, QĐ 138) — Andy xem lại box crushed trên CVAT task 55: đổi 21 box sang long scratch; thay bằng runs/ALN-176/cvat/e2_khoa_20261105_qd138.json'}

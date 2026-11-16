@@ -100,4 +100,10 @@ def main():
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None, help="thư mục lượt chạy (mặc định runs/ALN-EXP-134/v11; v1.3: runs/ALN-EXP-134/v21)")
+    a = ap.parse_args()
+    if a.out:
+        V11 = ROOT / a.out
     main()
