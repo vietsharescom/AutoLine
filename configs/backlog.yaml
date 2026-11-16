@@ -2262,7 +2262,7 @@ items:
   ten: 'Code gói GT (QĐ 359): ma_tap + tap_con / chan_train + TR-HY (fold_id) + RP-LV-v1 / CA-LV-x113 trong registry · test_ma_tap · canary FID-000 C41–C63 · EXP-139 Bước 0 (K1–K8) → Hydro → cổng Andy'
   uu_tien: 1
   trang_thai: In Progress
-  ghi_chu: 'P55 Tin #1958: (a) ma_tap XONG — ma_tap.py + test_ma_tap 11 xanh · leak_guard luật mã tập (30 thư mục train cũ 0 đổi) · DATASET_TABLE đọc registry; (b) EXP-139 phần máy — đang làm'
+  ghi_chu: 'P55: (a) ma_tap XONG (Tin #1958) · (b) EXP-139 Bước 0 + 2H v2 XONG (bam_pixel K1–K8 · mẫu 92 vết · huong_cap · khối 87 / 92) · (c) thước FID-000 §3.16 XONG (Tin #1966) — cong_gt.py + canary C41–C63 · còn: Andy verify 1H (cần trang verify) → chấm 4H'
   nguoi: Claude
   dod: 'test_ma_tap + canary xanh · data_table.py --check 0 biến động · EXP-139 báo cáo Hydro trình Andy (cổng §7)'
   tai_lieu: 'docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md'
@@ -2275,6 +2275,23 @@ items:
   nguoi: Claude
   dod: 'tests/test_bo_chot.py xanh · lưu đồ v1.7 PNG thay KIEN_TRUC_DICH_QD319.png'
   tai_lieu: 'docs/records/Andy_Note/KIEN_TRUC_DICH_QD319_v17_DRAFT.mmd'
+- key: ALN-342
+  loai: Task
+  cha: ALN-053
+  ten: 'Trang verify mask cho EXP-139 Bước 1H (FID-022 phần A): mở rộng scripts/trang_review_lv.py (ALN-282) — phủ mask chuyên gia Hydro + định nghĩa Sổ v0.4 · nút Đạt / Sửa / Sai chỗ / Không đủ bằng chứng · cọ tô / xoá · reference_method · đếm giây · KHÔNG hiện output máy'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude → Andy verify 92 vết (~55 phút)
+  dod: 'Andy verify xong → runs/ALN-EXP-139/rp_hy_v1.json → chấm 4H (cong_gt + bam_pixel) → báo cáo Hydro → cổng §7'
+  tai_lieu: 'experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/README.md'
+- key: ALN-343
+  loai: Decision
+  cha: ALN-053
+  ten: 'EXP-113 v1.1: bỏ vẽ mù (lượt B / B1r, di sản QĐ 296) — đo độ rõ quy chuẩn bằng Andy + Claude cùng verify một bộ đề xuất; đo neo bằng "đề xuất bẫy" (đề xuất sai đã biết cài vào lượt verify) — cần QĐ + README v1.2'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy quyết (Tin #1965 Claude đề xuất)
+  dod: 'QĐ mới + README EXP-113 v1.2; FID-022 phần B chỉ chế độ verify'
 - key: ALN-339
   loai: Task
   cha: ALN-053

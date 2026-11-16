@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-16 — phiên 55
+- **QĐ 353–359**: cross-check AI từng tài liệu gói GT → sửa → **QĐ 359 duyệt gói GT** (FID-002 v0.7 · FID-000 v1.0 · EXP-113 v1.1 · EXP-139 v0.3 · lưu đồ v1.7).
+- Mới: `src/autoline/ma_tap.py` · `bam_pixel.py` · `huong_cap.py` · `cong_gt.py` + `tests/test_ma_tap.py` · `test_bam_pixel.py` · `test_huong_cap.py` · `test_cong_gt.py` · EXP-139 `chon_mau.py` · `chay_may.py` · CONS-076 REQUEST + REPORT + nguyên văn · nguồn QĐ 353–359 · SES-55.
+- Sửa: `leak_guard.py` (luật mã tập) · `gold_registry.yaml` (`video_ma_tap` · `_09` ra khỏi gold_videos) · `data_sources.yaml` (TR-HY) · `dataset_xlsx.py` (mã từ registry) · `stage1_lo.py` · `ref018_v3.py` + `defect_spec.yaml` v0.4 · SAD · RPT-046 v1.6 + TASK v0.2 (+ Word) · RPT-038 §9b T48 / T49 · lưu đồ v1.7 `.mmd` · backlog (ALN-339 Done · ALN-340 · 341 · 342 · 343).
+
 ## 2026-11-16 — phiên 54
 - QĐ 350 (bộ exp118 vào kho, ALN-DS-010) · **QĐ 351** (CONS-075 xây GT kiến trúc mới, duyệt hai mức) · **QĐ 352** (bộ mã tập TR / VA / CA / EF / TG / RP / LG) · gói GT DRAFT chờ duyệt.
 - Sửa: FID-002 v0.7 DRAFT · FID-000 §3.16 v1.0 DRAFT · EXP-113 v1.1 DRAFT · EXP-135 / EXP-136 / EXP-137 Status · RPT-046 KE_HOACH_CHUAN v1.6 (md + docx) · TASK v0.2 · RPT-038 §9b T42–T47 · data_sources.yaml (ALN-DS-010, `ma_tap`) · gold_registry.yaml (`ma_tap`) · data_table.py (kiểm tệp + sha ảnh bộ nhãn, `ma_tap`) · dataset_xlsx.py (DS-010, chữ vai trò V3.1, mã tập) · pipeline_map · backlog.

@@ -34,7 +34,7 @@
 | Ánh xạ tên nguồn → lớp | [mở](../../../configs/taxonomy/source_class_mapping_v0.1.yaml) | `D:\AutoLine\configs\taxonomy\source_class_mapping_v0.1.yaml` | 7 lớp Hydro / tên GPT → cây lớp | v0.1 |
 | REF-018 V3 đặc tả (máy đọc) | [mở](../../../configs/ref018_v3) | `D:\AutoLine\configs\ref018_v3` | Phần A định nghĩa · B vẽ · C máy đo · D quyết định | thư mục · 8 mục |
 | REF-018 V3 (báo cáo người đọc) | [mở](../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V2_REF018_V3/README.md) | `D:\AutoLine\docs\records\reports\ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066\V2_REF018_V3\README.md` | giải thích V3 | v1.2 |
-| Annotation Spec V4 — README EXP-113 | [mở](../../../experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md) | `D:\AutoLine\experiments\ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX\README.md` | quy chuẩn vẽ box (G1–G3 sẽ ghi vào đây) | v0.1 |
+| Annotation Spec V4 — README EXP-113 | [mở](../../../experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md) | `D:\AutoLine\experiments\ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX\README.md` | quy chuẩn vẽ box (G1–G3 sẽ ghi vào đây) | v0.1 · APPROVED — |
 | Class Card LineVue REF-017 | [mở](../references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md) | `D:\AutoLine\docs\records\references\ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md` | định nghĩa + ảnh mẫu cho người | v0.2 · APPROVED (QĐ 175, [nguồn](../source/20261 |
 | Bảng mức tự động theo lớp (cong_lop.yaml) | [mở](../../../configs/cong_lop.yaml) | `D:\AutoLine\configs\cong_lop.yaml` | L1 / L2 / L3 từng lớp — CHƯA TẠO (FID-026) | v0.3 |
 
@@ -75,8 +75,8 @@
 | README EXP-123 RAG vết dài mảnh | [mở](../../../experiments/ALN-EXP-123_20261115_RAG_VET_DAI_MANH/README.md) | `D:\AutoLine\experiments\ALN-EXP-123_20261115_RAG_VET_DAI_MANH\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | README EXP-121 Qwen + class card | [mở](../../../experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md) | `D:\AutoLine\experiments\ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | Cấu hình nháp đang vận hành (nháp B) | [mở](../../../configs/stage1_nhap.yaml) | `D:\AutoLine\configs\stage1_nhap.yaml` | RF 1 lớp + top-7, GPT tắt — hệ chạy thật hôm nay | v0.2 |
-| Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 30 mục |
-| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 96 mục |
+| Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 32 mục |
+| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 98 mục |
 
 ## Kiểm tra
 Mọi đường dẫn đều có thật.
