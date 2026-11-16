@@ -78,7 +78,7 @@ def chon(lo, n, seed):
     if (d / "danh_sach.json").exists():
         raise SystemExit(f"[stage1] lô {lo} đã có danh sách — dùng mã lô mới")
     reg = yaml.safe_load((ROOT / "configs/gold_registry.yaml").read_text(encoding="utf-8"))
-    cam = {v["video"] for v in reg["gold_videos"]} | {v["video"] for v in reg["quarantined_videos"]}
+    cam = G.load_registry()["gold"] | {v["video"] for v in reg["quarantined_videos"]}   # QĐ 359: gồm video vai TG / EF (video_ma_tap)
     lock = G.gold_lock(G.load_registry())
     cl = G.lv_clusters(KHO / "manifest_sha256.json")
     man = {Path(t["path"]).stem: t for t in _r(KHO / "manifest_sha256.json")["tep"]}

@@ -54,7 +54,10 @@ def load_registry(path=REGISTRY):
     reg = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not reg or reg.get("schema_version") != SCHEMA:
         raise LeakGuardInconclusive("EVID", f"so gold sai schema: {path}")
-    return {"gold": {x["video"] for x in reg["gold_videos"]},
+    from . import ma_tap as MT
+    # QD 359: video vai TG / EF (video_ma_tap) chan train toan bo nhu gold_videos cu (vd `_09` = EF-LV-p09)
+    return {"gold": {x["video"] for x in reg["gold_videos"]} | MT.video_chan_toan_bo(reg),
+            "_raw": reg,
             "quarantined": {x["video"] for x in reg["quarantined_videos"]},
             "released": {(x["video"], x["muc_dich"]) for x in reg.get("releases") or []},
             "banned_labels": set(reg["banned_label_sources"]),
@@ -178,8 +181,18 @@ def lineage_bo_nhan(sources=None):
         for a in json.loads(p.read_text(encoding="utf-8"))[b.get("khoa_ds", "anh")]:
             if out.get(a["ma"], a)["sha256"] != a["sha256"]:
                 raise LeakGuardInconclusive("EVID", f"ma anh {a['ma']} trung o 2 bo nhan voi anh khac nhau")
-            out[a["ma"]] = {**a, "bo": b["id"], "vai_tro": b.get("vai_tro")}
+            out[a["ma"]] = {**a, "bo": b["id"], "vai_tro": b.get("vai_tro"), "ma_tap": b.get("ma_tap")}
     return out
+
+
+def _chan_ma_tap(reg, stem, src):
+    """QD 359 (FID-002 v0.7 §3.7): luat ma tap — video CA moi / tap con chan train. reg khong co `_raw` (test cu) -> bo qua."""
+    raw = reg.get("_raw")
+    if not raw or not raw.get("video_ma_tap"):
+        return None
+    from . import ma_tap as MT
+    bo = src.get("bo")
+    return MT.anh_bi_chan(stem, [bo] if bo else [], raw, {bo: src.get("ma_tap")} if bo else {})
 
 
 def check_train_images(mas, reg, lineage=None):
@@ -192,7 +205,7 @@ def check_train_images(mas, reg, lineage=None):
             raise LeakGuardInconclusive("R20", f"anh khong co trong bo nhan da dang ky: {ma}")
         stem = Path(src["path"]).stem
         if (M.source_video(stem) in reg["gold"] or src.get("vai_tro") in reg.get("chan_vai_tro", ())
-                or gold_hit(lock, stem, src.get("sha256"), src.get("video"))):
+                or gold_hit(lock, stem, src.get("sha256"), src.get("video")) or _chan_ma_tap(reg, stem, src)):
             bad.append(ma)
     if bad:
         raise LeakGuardError("R20", "anh gold / cum khung khoa trong danh sach train", bad)
@@ -217,7 +230,7 @@ def check_train_dir(dataset_dir, reg, lineage=None):
             raise LeakGuardInconclusive("R20", f"o khong ro anh goc: {sp}/{fn}")
         stem = Path(src["path"]).stem
         if (M.source_video(stem) in reg["gold"] or src.get("vai_tro") in reg.get("chan_vai_tro", ())
-                or gold_hit(lock, stem, src.get("sha256"), src.get("video"))):
+                or gold_hit(lock, stem, src.get("sha256"), src.get("video")) or _chan_ma_tap(reg, stem, src)):
             bad.append(f"{sp}/{fn}")
     if bad:
         raise LeakGuardError("R20", f"o tu anh gold / cum khung khoa trong thu muc train {d.name}", bad)

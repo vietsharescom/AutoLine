@@ -6,10 +6,10 @@ datasets:
   - {id: ALN-DS-001, ten: andytest, path: data/raw/andytest, nguon: 'C:\Users\PC\Downloads\NewData\Andytest',
      manifest: data/raw/andytest/manifest_sha256.json, sha256_tong: 46b376e637a7b7d21867d7b364518a6845b1fe39fc8fea316f7ab023ea773537,
      so_tep: 43, usage: [reference], nhap: "2026-10-29"}
-  - {id: ALN-DS-002, ten: cableinspect_ad, path: data/raw/cableinspect_ad, nguon: 'D:\Auto_Label\data\raw\CableInspect-AD',
+  - {id: ALN-DS-002, ten: cableinspect_ad, ma_tap: TR-HY, path: data/raw/cableinspect_ad, nguon: 'D:\Auto_Label\data\raw\CableInspect-AD',
      manifest: data/raw/cableinspect_ad/manifest_sha256.json, sha256_tong: d82d13b09106, so_tep: 4806,
      usage: [define_class, reference], nhap: "2026-10-29", ghi_chu: "usage tạm — FID (a) gán gold / train_candidate theo tệp"}
-  - {id: ALN-DS-003, ten: linevue, path: data/raw/linevue, nguon: 'D:\LineVue_Label\data\raw\LineVue data',
+  - {id: ALN-DS-003, ten: linevue, ma_tap: theo_video, path: data/raw/linevue, nguon: 'D:\LineVue_Label\data\raw\LineVue data',
      manifest: data/raw/linevue/manifest_sha256.json, sha256_tong: 3aeea5bf7086, so_tep: 2241,
      usage: [reference], nhap: "2026-10-29", ghi_chu: "chỉ ảnh, không nhãn v1.5 (QĐ 10)"}
   - {id: ALN-DS-004, ten: ds005_transmission_line, path: data/raw/ds005_transmission_line, nguon: 'D:\Auto_Label\data\raw\transmission-line.v3i.coco',

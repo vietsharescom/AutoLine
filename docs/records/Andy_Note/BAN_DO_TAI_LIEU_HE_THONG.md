@@ -75,8 +75,8 @@
 | README EXP-123 RAG vết dài mảnh | [mở](../../../experiments/ALN-EXP-123_20261115_RAG_VET_DAI_MANH/README.md) | `D:\AutoLine\experiments\ALN-EXP-123_20261115_RAG_VET_DAI_MANH\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | README EXP-121 Qwen + class card | [mở](../../../experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md) | `D:\AutoLine\experiments\ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | Cấu hình nháp đang vận hành (nháp B) | [mở](../../../configs/stage1_nhap.yaml) | `D:\AutoLine\configs\stage1_nhap.yaml` | RF 1 lớp + top-7, GPT tắt — hệ chạy thật hôm nay | v0.2 |
-| Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 28 mục |
-| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 94 mục |
+| Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 30 mục |
+| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 96 mục |
 
 ## Kiểm tra
 Mọi đường dẫn đều có thật.

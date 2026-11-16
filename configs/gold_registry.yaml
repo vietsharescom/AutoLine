@@ -1,9 +1,38 @@
 # So bo chan ro ALN-FID-013 §3.3–§3.4 (QD 30). Doi tep nay phai Andy duyet; sha tep ghi vao moi guard_report.
 schema_version: 1
 # Video bao ve: cach ly theo video. Ung vien chua chot (FID-002) van coi nhu gold (QD 30 cau 2).
+# QD 359 (FID-002 v0.7 §3.7): `_09` = EF-LV-p09 ra khoi gold_videos; van chan train toan bo qua vai EF trong `video_ma_tap`.
 gold_videos:
-- {video: new_inspection_09, ma_tap: EF-LV-p09, so_anh: 194, trang_thai: ung_vien}
 - {video: new_inspection_14, ma_tap: TG-LV-v1, so_anh: 226, trang_thai: ung_vien}
+# QD 352 / 353 / 359 — vai CHINH theo video (khoa = `run` cua manifest.parse_name). Ma: src/autoline/ma_tap.py.
+# TG / EF -> chan train toan bo (gop vao reg["gold"]); CA -> chi anh trong `ca_lich_su_bo_nhan` duoc giu (QD 359 cau 3).
+video_ma_tap:
+  inspection_04: TR-LV
+  inspection_05: TR-LV
+  inspection_15: TR-LV
+  inspection_19: TR-LV
+  inspection_20: TR-LV
+  inspection_22: TR-LV
+  inspection_29: TR-LV
+  inspection_40: TR-LV
+  inspection_46: TR-LV
+  inspection_47: TR-LV
+  inspection_49: TR-LV
+  old_video_1_20240617: CA-LV-old
+  old_video_2_20240617: CA-LV-old
+  old_video_3_20240617: CA-LV-old
+  old_video_4_20240617: CA-LV-old
+  old_defect_folder: TR-LV-c39
+  inspection_09: EF-LV-p09
+  inspection_14: TG-LV-v1
+# QD 359 cau 3: anh CA-LV-old da nam trong cac bo nhan TR nay giu lam lich su; anh CA moi khong vao train.
+# e2: 4 anh old video (E2-07…10) da train o EXP-027 dataset_p23e2 — kiem 16/11 khi code ALN-340 (FID-002 dem sot).
+ca_lich_su_bo_nhan: [pilot_t11, stage1_L01, exp118_cong_lop, e2]
+# Tap con vai EF / VA ... ma KHONG chan (giu hanh vi cu, FID-002 v0.7 §3.2 cot chan_train = khong).
+tap_con_khong_chan:
+  EF-LV-e2: 'E2 do gio ve tay — lich su, chua tung chan train (vai_tro do_gio)'
+# FID-000 M5 / FID-002 §3.4.5: Test Gold khong dat to hop nghiem thu -> moi so chi tham khao.
+tg_khong_dat_to_hop: [TG-LV-v1]
 # Cach ly mac dinh; chi ra khoi cach ly qua `releases` (co muc dich + bang chung) — normalized khong phai giay phep (QD 30 cau 5).
 quarantined_videos:
 - {video: old_old_defect_folder, so_anh: 39, ly_do: 'R18: khac co + PNG + toan anomaly, nguon chua ro'}

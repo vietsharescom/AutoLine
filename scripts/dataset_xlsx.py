@@ -5,6 +5,7 @@ Sheet 2 lay so tep / GB / trang thai kho TRUC TIEP tu manifest (data_table.scan)
 O 0_Tong_quan!B3 = sha256 noi dung DATASET_TABLE.md -> `data_table.py --check` bao "bang cu" khi lech.
   python scripts/dataset_xlsx.py [out.xlsx]      # mac dinh data/DATASET_TABLE.xlsx"""
 import csv, importlib.util, json, re, sys
+import yaml
 from datetime import datetime
 from pathlib import Path
 from openpyxl import Workbook
@@ -46,6 +47,7 @@ def _csv(p):
 def _k(v):                                           # tên video EXP-010 / manifest → khoá chung (inspection_09 · old_video_1 · old_defect)
     v = v.replace("new_", "").replace("old_old_", "old_")
     return "old_defect" if "defect" in v else ("_".join(v.split("_")[:3]) if v.startswith("old_video") else v)
+VIDEO_MA = {_k(r): m for r, m in (yaml.safe_load(open(ROOT / "configs/gold_registry.yaml", encoding="utf-8")).get("video_ma_tap") or {}).items()}   # QĐ 359
 M06 = {_k(r["video"]): r for r in _csv(V31 / "m06_lich_su_dung.csv")}
 M04A = {_k(r["video"]): r for r in _csv(V31 / "m04a_luot_quay.csv")}
 SOI_V = {_k(v): x for v, x in json.load(open(ROOT / "experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/soi_px.json", encoding="utf-8"))["video"].items()}
@@ -164,8 +166,8 @@ ws = sheet("2_Dataset_x_Muc_dich", "Bộ dữ liệu × mục đích sử dụng
            "Tệp / GB / usage / Kho = đọc trực tiếp configs/data_sources.yaml + manifest_sha256.json, so với đĩa lúc sinh (data_table.scan). ✓ = dùng · ✗ = không · ? = chưa quyết.")
 hdr = ["Thẻ", "Bộ", "Tệp", "GB", "usage hôm nay", "Định nghĩa lớp", "Train", "Hiệu chỉnh", "Phần chấm k-fold", "Holdout (Hydro: bỏ — QĐ 25)", "Gold khách (cổng)", "Đánh giá lớp mới", "Kho gộp", "Trạng thái", "Ghi chú", "Kho (so đĩa)"]
 rows = [
-    ("ALN-DS-002", "Hydro CableInspect-AD", 4806, 12.98, "define_class, reference", "✓", "✓ phần train", "? cách tạo", "✓ 5-fold (mọi nhóm)", "✗ bỏ (QĐ 25)", "✗ (miền nguồn)", "✗", "✓ v1", "ĐÃ CHỐT", "4.798 khung · 193 vết · 236 cặp (vết, lớp) · 3.864 box · 18 video = 3 cáp × mặt A / B × 3 lượt. Chia KHOÁ theo 114 cụm vết (FID-001). Hở: khung trơn khác lượt (R08, đo 05/11: A01 ↔ A02 90 % gần trùng)"),
-    ("ALN-DS-003", "LineVue (khách)", 2241, 1.05, "reference", "✗", "✓ 15 video (1.782 ảnh) + 36 ảnh old_defect (QĐ 152)", "E3 · Q4 (kiểm nội bộ)", "—", "✓ Test Gold v1 có hạn chế _14 (226, 1 lần / phiên bản)", "_09 = pilot đo công (194), không phải gold", "✗", "✓ v2", "ĐÃ CHỐT", BN_TOM + " Chia theo trọn video (QĐ 153). Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)."),
+    ("ALN-DS-002", "[TR-HY] Hydro CableInspect-AD (fold ở fold_id, không phải mã tập — QĐ 353)", 4806, 12.98, "define_class, reference", "✓", "✓ phần train", "? cách tạo", "✓ 5-fold (mọi nhóm)", "✗ bỏ (QĐ 25)", "✗ (miền nguồn)", "✗", "✓ v1", "ĐÃ CHỐT", "4.798 khung · 193 vết · 236 cặp (vết, lớp) · 3.864 box · 18 video = 3 cáp × mặt A / B × 3 lượt. Chia KHOÁ theo 114 cụm vết (FID-001). Hở: khung trơn khác lượt (R08, đo 05/11: A01 ↔ A02 90 % gần trùng)"),
+    ("ALN-DS-003", "LineVue (khách) — mã theo video (sheet 7)", 2241, 1.05, "reference", "✗", "✓ 15 video (1.782 ảnh) + 36 ảnh old_defect (QĐ 152)", "E3 · Q4 (kiểm nội bộ)", "—", "✓ Test Gold v1 có hạn chế _14 (226, 1 lần / phiên bản)", "_09 = pilot đo công (194), không phải gold", "✗", "✓ v2", "ĐÃ CHỐT", BN_TOM + " Chia theo trọn video (QĐ 153). Thư mục good / anomaly của khách không phải đáp án (SRS-DATA-014)."),
     ("ALN-DS-010", "LineVue ảnh cắt (bộ exp118_cong_lop)", 120, 0.02, "train", "✗", "✓ trong bộ exp118_cong_lop (trừ 7 ảnh loai_khoi_train)", "✗", "—", "✗", "✗", "✗", "✓ v2", "ĐÃ CHỐT", "QĐ 350 (ALN-331, Andy Tin #1879): 122 mã ảnh cắt từ ảnh LineVue ALN-DS-003, box vòng 1–3 RF-DETR + lớp Andy, toạ độ theo ảnh cắt; trước nằm ở Andy1011/. 122 mã = 120 tệp (X068 = X084 · X080 = X087 cùng byte — chia tập theo video của ảnh gốc, như ALN-DS-003)"),
     ("ALN-DS-004", "DS-005 transmission-line", 1190, 0.03, "reference", "✗", "✓ sau vẽ lại", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "1 lớp Defect, vẽ lại theo chuẩn Hydro (SRS-DATA-007)"),
     ("ALN-DS-005", "DS-006 high-voltage lines", 1283, 0.07, "reference", "✗", "✓ nếu thấy vết", "✗", "✗", "✗", "✗", "✗", "✓ v3", "ĐỀ XUẤT", "nhãn cấp ảnh Stains / Cracks"),
@@ -313,7 +315,9 @@ for x in sorted(lv, key=lambda x: -int(x["anh"])):
     if co_gold:
         ro += " · có ảnh E3: ảnh E3 + ảnh sát nó (≤ 30 khung) không train (QĐ 114)"
     # QĐ 352: mã tập thống nhất đứng đầu ô vai trò (không thêm cột để giữ công thức SUMIF)
-    ma = {"gold_v1": "TG-LV-v1", "effort": "EF-LV-p09", "reference": "TR-LV-c39"}.get(phan) or ("CA-LV-old" if k.startswith("old_video") else "TR-LV")
+    ma = VIDEO_MA.get(k)                       # QĐ 359: đọc registry gold_registry.yaml `video_ma_tap` (một nguồn), không đoán
+    if not ma:
+        raise SystemExit(f"[dataset_xlsx] video {v} (khoá {k}) chưa có trong gold_registry.yaml video_ma_tap")
     ro = f"[{ma}] " + ro
     sp, lc = soi_cap(k)
     m4 = M04A.get(k) or {}

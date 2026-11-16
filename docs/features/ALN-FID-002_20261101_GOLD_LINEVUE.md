@@ -84,7 +84,7 @@ EF-LV-p09 = pilot (đã có tiếp xúc). EF sạch = video mới, **người đ
 → Đạt 1–5 = FID-002 v0.7 DONE.
 
 ## 5. Test / phép đo (đỏ trước)
-`tests/test_ma_tap.py` (mới): mỗi id registry ↦ đúng một mã hợp lệ `^(TR|VA|CA|EF|TG|RP|LG)-(LV|HY|[A-Z0-9]+)(-[a-z0-9]+)?$` · TG không có trong manifest học · `_09` không còn trong `gold_videos` · TG-LV-v1 có cờ "không đạt tổ hợp" · **ảnh thuộc nhiều tập con (vd E3 + pilot) vẫn đúng 1 `ma_tap`** · **ảnh dẫn xuất (crop / ô) từ ảnh TG / EF / VA không lọt manifest học** · Hydro: `ma_tap` không chứa fold (`-f[1-5]` → đỏ). `tests/test_split_linevue.py` giữ xanh (phép chia không đổi).
+`tests/test_ma_tap.py` (mới): mỗi id registry ↦ đúng một mã hợp lệ `^(TR|VA|CA|EF|TG|RP|LG)-(LV|HY|[A-Z0-9]+)(-[A-Za-z0-9]+)?$` (phần tên cho cả chữ hoa — `TR-LV-L01` có từ QĐ 352; sửa khi code ALN-340) · TG không có trong manifest học · `_09` không còn trong `gold_videos` · TG-LV-v1 có cờ "không đạt tổ hợp" · **ảnh thuộc nhiều tập con (vd E3 + pilot) vẫn đúng 1 `ma_tap`** · **ảnh dẫn xuất (crop / ô) từ ảnh TG / EF / VA không lọt manifest học** · Hydro: `ma_tap` không chứa fold (`-f[1-5]` → đỏ). `tests/test_split_linevue.py` giữ xanh (phép chia không đổi).
 
 ## 6. Rủi ro + câu hỏi cho Andy (khuyến nghị in đậm)
 - **R1** LineVue chưa có tập TG / EF / CA sạch → nghiệm thu cuối NOT EVALUABLE tới khi có video mới (T45).
@@ -93,7 +93,7 @@ EF-LV-p09 = pilot (đã có tiếp xúc). EF sạch = video mới, **người đ
 **Câu hỏi:**
 1. VA-LV-e3 / VA-LV-q4 giữ **chặn train** như hiện nay? **Khuyến nghị: có** (đang dùng so model ↔ model).
 2. Video mới (T45): ưu tiên giao vai **TG trước, EF sau** nếu chỉ có 1 video? **Khuyến nghị: TG** (nghiệm thu cần TG; EF pilot đã có p09). Grok đồng ý.
-3. CA-LV-old: 4 ảnh pilot · 4 ảnh L01 · 30 ảnh x118 nằm trong video old đã train (V0 16/11). **Khuyến nghị: giữ là lịch sử (ghi `prior_exposure`), từ nay không thêm ảnh CA-LV-old vào train** — không gỡ khỏi model cũ.
+3. CA-LV-old: 4 ảnh pilot · 4 ảnh L01 · 30 ảnh x118 nằm trong video old đã train (V0 16/11) **+ 4 ảnh E2 (E2-07…10, đã train ở EXP-027 `dataset_p23e2` — tìm thấy khi code ALN-340, registry `ca_lich_su_bo_nhan`)**. **Khuyến nghị: giữ là lịch sử (ghi `prior_exposure`), từ nay không thêm ảnh CA-LV-old vào train** — không gỡ khỏi model cũ.
 
 ## 7. Bài học áp dụng
 CA-033 (chia trước khi train / chấm) · CA-034 (không tự thêm vào lời Andy) · Tin #1920 (làm kèm việc liên quan — gói GT) · lỗi phiên 54: DATASET_TABLE còn "gold _09" sau QĐ 154 / 327 → ghi mã ở **một nguồn** (registry) rồi sinh bảng.
@@ -101,6 +101,7 @@ CA-033 (chia trước khi train / chấm) · CA-034 (không tự thêm vào lờ
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.7 APPROVED — tiến độ code (ALN-340) | 2026-11-16 | `src/autoline/ma_tap.py` + `tests/test_ma_tap.py` (11 test) · `gold_registry.yaml`: `video_ma_tap` 18 video · `_09` ra khỏi `gold_videos` (vẫn chặn qua vai EF) · `ca_lich_su_bo_nhan` (+ `e2`: 4 ảnh old đã train ở EXP-027 `dataset_p23e2` — tìm thấy khi so guard cũ ↔ mới) · `tap_con_khong_chan` EF-LV-e2 · `tg_khong_dat_to_hop` · `leak_guard` thêm luật mã tập (so 30 thư mục train cũ: **0 thay đổi**) · `data_sources` Hydro `TR-HY` · DATASET_TABLE sheet 2 / 7 đọc mã từ registry · regex §5 nhận chữ hoa (`TR-LV-L01`). **Tiêu chí §4:** 1 ✓ · 2 ✓ · 3 ✓ · 5 ✓ (split không đổi) · 4 chờ manifest TG thật (T35) → chưa DONE |
 | **v0.7 APPROVED** | 2026-11-16 | **QĐ 359** (Andy Tin #1956 "duyệt và commit") — §6: (1) VA-LV-e3 / q4 giữ chặn train · (2) video mới đầu tiên → TG · (3) ảnh CA-LV-old đã train giữ lịch sử, không thêm mới. Việc tiếp: ALN-340 code `ma_tap` |
 | v0.7 DRAFT (QĐ 358) | 2026-11-16 | Andy Tin #1955 "ok": thêm **RP-LV-v1** (Reference LineVue EXP-139) + **CA-LV-x113** (nhãn quy chuẩn EXP-113) vào §3.2, cả hai chặn train · RP-HY-v1 tạo ở EXP-139, T48 dùng lại (rà đồng bộ gói GT, Tin #1953) |
 | v0.7 DRAFT (sửa sau cross-check) | 2026-11-16 | Andy Tin #1933 "đồng ý" — theo [Copilot](../records/consultations/ALN-CONS-075/copilot_crosscheck_fid002_20261116.md) + [Grok](../records/consultations/ALN-CONS-075/grok_crosscheck_fid002_20261116.md): vai chính theo **video**, ảnh mang `tap_con` + `chan_train` (§1.2 · §3.2); E3 / Q4 giữ chặn train; Hydro một mã `TR-HY`, fold ở `fold_id` / manifest lượt chạy (§3.3); trỏ FID-000 M11 trạng thái theo lớp (§3.4.2); TG-LV-v1 cấm dùng tuyên bố good enough / bàn giao; ghi chú CA-LV-old; ảnh dẫn xuất kế thừa mã (§3.6); 3 ca test mới (§5); câu hỏi 3. Phát hiện V0: E3 · Q4 · pilot · L01 · E2 có ảnh trong video CA-LV-old (không chỉ TR-LV). Không theo: `annotation_blind` bắt buộc (trái QĐ 351) · mã "HY-236" không tiền tố vai |

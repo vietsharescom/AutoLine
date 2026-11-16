@@ -2261,7 +2261,8 @@ items:
   cha: ALN-053
   ten: 'Code gói GT (QĐ 359): ma_tap + tap_con / chan_train + TR-HY (fold_id) + RP-LV-v1 / CA-LV-x113 trong registry · test_ma_tap · canary FID-000 C41–C63 · EXP-139 Bước 0 (K1–K8) → Hydro → cổng Andy'
   uu_tien: 1
-  trang_thai: To Do
+  trang_thai: In Progress
+  ghi_chu: 'P55 Tin #1958: (a) ma_tap XONG — ma_tap.py + test_ma_tap 11 xanh · leak_guard luật mã tập (30 thư mục train cũ 0 đổi) · DATASET_TABLE đọc registry; (b) EXP-139 phần máy — đang làm'
   nguoi: Claude
   dod: 'test_ma_tap + canary xanh · data_table.py --check 0 biến động · EXP-139 báo cáo Hydro trình Andy (cổng §7)'
   tai_lieu: 'docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md'
