@@ -36,6 +36,7 @@ P1 Nền (song song, 0 USD)
  ├─ T47 đo bám pixel theo lớp (QĐ 351 B11, ALN-336)                  ⏸ duyệt README — EXP-139 v0.3 (QĐ 356): Hydro trước → CỔNG Andy → LineVue
  ├─ T48 Hydro Pixel GT mẫu + bảng bất đồng (sau T47, ALN-337)          ⏸ duyệt README — QĐ 358: **dùng lại RP-HY-v1 do EXP-139 Bước 1H tạo**, chỉ mở rộng sau cổng Hydro (không xây lại)
  │   [gói GT 16/11: QĐ 352–357 — FID-002 v0.7 · FID-000 v1.0 · EXP-113 v1.1 · EXP-139 v0.3 · lưu đồ v1.7 nháp, duyệt một lần ALN-339]
+│   [QĐ 360 (16/11): T02 EXP-113 v1.2 DRAFT — bỏ vẽ mù, verify + đề xuất bẫy; T01 trang verify cần chế độ bẫy (ALN-344)]
  ├─ T49 phân tích lại gộp nguồn + đoán nguồn + CRUSHED (ALN-338)       ⏸ duyệt README
  ├─ T33 EXP-123 RAG vết dài mảnh (+ EXP-121) Bước 0–1 local          ⏸ duyệt README
  ├─ T17 EXP-122 gán hồ sơ nền → T18 FID-025                          ⏸ duyệt README

@@ -1,5 +1,5 @@
 # ALN-EXP-113 — EXP-A: Quy chuẩn vẽ box (Annotation Specification v0.1 → v0.2) + kiểm tra đồng thuận
-ID: ALN-EXP-113 | Version: **v1.1** | Status: APPROVED — **QĐ 359** (v1.1, Andy Tin #1956 "duyệt và commit"; §5 câu 5–8 theo khuyến nghị) · v1.0 APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý claude ghi vào báo cáo chuyển approve": spec v0.1 · kế hoạch · K1–K9 · trang HTML cục bộ) | Date: 2026-11-13 · **bản sửa v1.1 DRAFT (16/11, gói GT — §2.13 Pixel GT Specification · §3.1 Bước B2 lượt máy-đề-xuất + đo neo · §5 câu 5–7) **→ APPROVED QĐ 359**; chưa chạy**
+ID: ALN-EXP-113 | Version: **v1.1** (+ **v1.2 DRAFT §3.0 — QĐ 360, chờ Andy duyệt README trước khi chạy**) | Status: APPROVED — **QĐ 359** (v1.1, Andy Tin #1956 "duyệt và commit"; §5 câu 5–8 theo khuyến nghị) · v1.0 APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý claude ghi vào báo cáo chuyển approve": spec v0.1 · kế hoạch · K1–K9 · trang HTML cục bộ) | Date: 2026-11-13 · **bản sửa v1.1 DRAFT (16/11, gói GT — §2.13 Pixel GT Specification · §3.1 Bước B2 lượt máy-đề-xuất + đo neo · §5 câu 5–7) **→ APPROVED QĐ 359**; chưa chạy**
 Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) (ROI từ **TR-LV** — mã tập QĐ 352) · đặc tả = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) · gói GT cùng [FID-002 v0.7](../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · [FID-000 §3.16](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · QĐ [351](../../docs/records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md) / [352](../../docs/records/source/20261116_andy_aln_qd352_bo_ma_tap_du_lieu.md)
 Truy vết: SRS-S1-004 · SRS-DATA-001 · kế hoạch chuẩn [ALN-RPT-046 v1.5](../../docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md) **V4** (việc thứ 4 trong V1–V19) · backlog ALN-303 · QĐ 277 (E1–E9) · tư vấn [CONS-067](../../docs/records/consultations/ALN-CONS-067_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_QUY_CHUAN_VE_BOX.md) · thẩm định GPT [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (2 lần) | Bước pipeline: 8 (Gate 2 → Stage 1)
 Ý kiến: [CONS-068](../../docs/records/consultations/ALN-CONS-068_20261113_CONSULTATION_REPORT_GPT_THAM_DINH_EXP113.md) (GPT 2 lần · Copilot V4 — §3c)
@@ -262,6 +262,25 @@ Profile Hydro và profile LineVue của cùng một bộ (vd DINOv2) là **hai p
 
 ## 3. Kế hoạch chạy (chốt TRƯỚC khi chạy — không sửa sau)
 
+### 3.0. v1.2 DRAFT — bỏ vẽ mù, đo neo bằng đề xuất bẫy (QĐ 360, Andy Tin #1999) — **chờ Andy duyệt README này (QĐ 109)**
+Khi v1.2 được duyệt, bảng này **thay** các lượt B / B1r / B2 ở §3.1 và chỉ số neo A_* + đối chứng B1r ở §3.4; các phần khác (Bước 0 / A / C / D / E, chọn ROI §3.2, tiêu chí (1)–(4) QĐ 296, §2.13 Pixel GT Spec) giữ nguyên.
+
+| Bước | Việc | Ai |
+|---|---|---|
+| **0b** | Tạo bộ đề xuất **khoá hash**: nguồn như B2 v1.1 (nháp B RF 1 lớp `p23_hydro1` + khối pixel / SAM 3 + bộ gọi lớp EXP-137 / 138) trên 30 ROI. **Cài bẫy** (seed 113, danh sách bẫy khoá + ẩn tới khi chấm): **≈ 20 %** số đề xuất, chia 4 loại — **T1 vị trí**: dời box / mask ra khỏi vết ≥ 1 bề rộng sợi · **T2 lớp**: đổi lớp sang cặp dễ nhầm của Sổ (`khong_nham_voi`) · **T3 âm khó**: đề xuất trên vùng không lỗi (bóng · loá · khe sợi · bụi — `anh_am` / `dinh_nghia_am` Sổ v0.4) · **T4 hình dạng**: mask phình ≥ 2 × hoặc hụt ≤ 0,5 × vết. Bẫy trông như đề xuất thường (cùng giao diện, cùng trạng thái) | Claude |
+| **V1** | **Andy verify** 30 ROI (trang FID-022 chế độ verify, thứ tự xáo): giữ / sửa / đổi lớp / tách / gộp / thêm / bỏ / UNCERTAIN · log `active_seconds` + thao tác | Andy |
+| **V1c** | **Claude verify độc lập** cùng bộ đề xuất (không xem kết quả Andy) — nhãn Claude chỉ đo độ rõ quy chuẩn (E8), không thành GT | Claude |
+| **V1r** | **Andy verify lặp** cùng 30 ROI sau **≥ 48 giờ**, thứ tự xáo seed khác, **bộ bẫy khác** (cùng tỉ lệ / loại) — cho tiêu chí (4) hình học + độ ổn định bắt bẫy | Andy |
+
+**Chỉ số (thay A_* + B1r):**
+- **Tỉ lệ bắt bẫy** = bẫy bị bỏ / sửa đúng / đổi lớp đúng / UNCERTAIN ÷ số bẫy — báo **theo loại T1–T4** · theo lớp · V1 và V1r riêng, kèm tử số / mẫu số (n bẫy nhỏ → báo số đếm, không chỉ %).
+- **Cờ neo cao** khi tỉ lệ bắt bẫy **< 0,70** ở bất kỳ loại nào → siết Gold protocol trước T35. **0,70 = ngưỡng vận hành Claude đề xuất, chưa hiệu chuẩn** — không PASS / FAIL.
+- **Độ rõ quy chuẩn:** tiêu chí (1)–(3) QĐ 296 trên kết quả verify **Andy V1 ↔ Claude V1c** (đề xuất thật, bẫy loại ra) · (4) hình học **Andy V1 ↔ V1r** (box đã sửa).
+- **Vết người thêm** (đề xuất máy sót) đếm riêng — chốt 2 của RPT-038 T51 (recall theo nguồn, FID-000).
+- 4 chỉ số Copilot giữ: adoption · correction (= bắt bẫy + sửa đề xuất thật sai) · new defect (= vết người thêm) · time.
+
+**Đầu ra:** bẫy mang `bay = true` + loại + đề xuất gốc; **lọc khỏi** mọi nhãn / CA-LV-x113 / GT / train (test chặn khi code FID-022). **Giới hạn:** bẫy là lỗi nhân tạo — có thể dễ / khó bắt hơn lỗi thật của máy; Andy **biết có bẫy** (không biết chỗ) → có thể cảnh giác hơn bình thường; ghi rõ, so với tỉ lệ sửa đề xuất thật sai. **Không còn** lượt vẽ mù nên không đo được "Andy tự vẽ khác máy bao nhiêu" — chấp nhận theo QĐ 360 (kiến trúc mới: GT = máy đề xuất + người verify).
+
 ### 3.1. Các bước
 | Bước | Việc | Ai |
 |---|---|---|
@@ -386,6 +405,7 @@ Profile Hydro và profile LineVue của cùng một bộ (vd DINOv2) là **hai p
 ## 9. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| **v1.2 DRAFT** | 2026-11-16 | **QĐ 360** (Andy Tin #1999 "ok" — ALN-343): §3.0 bỏ vẽ mù B / B1r · verify đề xuất máy + **đề xuất bẫy** T1–T4 (≈ 20 %, seed 113) đo neo · Andy V1 ↔ Claude V1c đo độ rõ · V1r ≥ 48 giờ cho hình học · cờ bắt bẫy < 0,70 · bẫy lọc khỏi mọi nhãn. **Chờ Andy duyệt README v1.2 trước khi chạy (QĐ 109)** |
 | **v1.1 APPROVED** | 2026-11-16 | **QĐ 359** (Andy Tin #1956 "duyệt và commit") — §5 câu 5–8 duyệt theo khuyến nghị; câu 9 (P2) ghi chờ. Việc tiếp: T01 FID-022 trang vẽ (chế độ mù / verify + test V1–V15) |
 | v1.1 DRAFT (sửa sau cross-check, QĐ 355) | 2026-11-16 | Andy Tin #1942 "đồng ý" — theo [Copilot](../../docs/records/consultations/ALN-CONS-075/copilot_crosscheck_exp113_20261116.md) + [GPT](../../docs/records/consultations/ALN-CONS-075/gpt_crosscheck_exp113_20261116.md): §2.13 viết lại — định nghĩa pixel chuyển sang **Sổ đặc tính v0.4** (`pixel_bang_chung` / `pixel_ngu_canh` / `pixel_chong_lan`) · (a2) 3 vùng · (a3) biên + chồng lấn · (b) / (e) hai luồng vận hành / Gold (Gold vẫn máy-trước, `machine_assisted`) · (d2) bảng năng lực tách khỏi định nghĩa, mỗi số có nguồn EXP-099 (Hydro) / EXP-138 (LineVue) · tên lớp `*_STRAND` · (g) provenance tách / gộp / `UNCLASSIFIED_PROVENANCE` + lineage từng thành phần nguồn; §3.1 B1r đối chứng + B2 `NOT_GOLD · NOT_MODEL_UNSEEN`, 3 tệp riêng; §3.5 neo theo proposal, 3 loại + tử / mẫu + hiệu B2 − B1r, cờ 0,30 chưa hiệu chuẩn; §3.3 ba loại đồng thuận, PASS giữ QĐ 296; §4 test V1–V15; §5 câu 8–9. Không theo: Gold "không xem máy lượt đầu" (Copilot, trái QĐ 351) · schema 11 trường (→ Sổ) · B2 sau v0.2 · nhập M11 vào PASS |
 | v1.1 DRAFT (đồng bộ QĐ 353 / 354) | 2026-11-16 | §2.13 (f) nguồn ROI = TR-LV + CA-LV-old (vai FID-002 v0.7) · §2.13 (g) `nguoi_sua` thuộc nhóm máy đề xuất cho M6 · §3.2 loại thêm Q4 + cụm ± 30. Gửi tư vấn: [phiếu](../../docs/records/consultations/ALN-CONS-075/GUI_AI_CROSSCHECK_EXP113_v11.md) (Andy Tin #1938) |

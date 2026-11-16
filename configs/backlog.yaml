@@ -2280,8 +2280,8 @@ items:
   cha: ALN-053
   ten: 'Trang verify mask cho EXP-139 Bước 1H (FID-022 phần A): mở rộng scripts/trang_review_lv.py (ALN-282) — phủ mask chuyên gia Hydro + định nghĩa Sổ v0.4 · nút Đạt / Sửa / Sai chỗ / Không đủ bằng chứng · cọ tô / xoá · reference_method · đếm giây · KHÔNG hiện output máy'
   uu_tien: 1
-  trang_thai: To Do
-  nguoi: Claude → Andy verify 92 vết (~55 phút)
+  trang_thai: Waiting Andy
+  nguoi: Andy verify 92 vết (~55 phút) — trang xong P56 (Tin #1971)
   dod: 'Andy verify xong → runs/ALN-EXP-139/rp_hy_v1.json → chấm 4H (cong_gt + bam_pixel) → báo cáo Hydro → cổng §7'
   tai_lieu: 'experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/README.md'
 - key: ALN-343
@@ -2289,9 +2289,20 @@ items:
   cha: ALN-053
   ten: 'EXP-113 v1.1: bỏ vẽ mù (lượt B / B1r, di sản QĐ 296) — đo độ rõ quy chuẩn bằng Andy + Claude cùng verify một bộ đề xuất; đo neo bằng "đề xuất bẫy" (đề xuất sai đã biết cài vào lượt verify) — cần QĐ + README v1.2'
   uu_tien: 2
-  trang_thai: Waiting Andy
-  nguoi: Andy quyết (Tin #1965 Claude đề xuất)
+  trang_thai: Done
+  nguoi: Andy quyết (Tin #1965 Claude đề xuất) — QĐ 360 Andy Tin #1999 "ok"
   dod: 'QĐ mới + README EXP-113 v1.2; FID-022 phần B chỉ chế độ verify'
+  xac_nhan: 'QĐ 360 (Andy Tin #1999 "ok", 16/11 phiên 56) · README EXP-113 v1.2 DRAFT §3.0 viết xong → duyệt README = ALN-344 · SC-20261116-24'
+- key: ALN-344
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy duyệt README EXP-113 v1.2 DRAFT §3.0 (QĐ 360): verify đề xuất máy + đề xuất bẫy T1–T4 ≈ 20 % · Andy ↔ Claude verify độc lập · V1r ≥ 48 giờ · cờ bắt bẫy < 0,70'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy duyệt (QĐ 109) → Claude code bẫy trong FID-022 (T01)
+  dod: 'README v1.2 APPROVED (Andy ghi # tin) → T01 trang verify có bẫy + test lọc bẫy khỏi nhãn'
+  tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
+
 - key: ALN-339
   loai: Task
   cha: ALN-053

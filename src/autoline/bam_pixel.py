@@ -225,6 +225,68 @@ def iou(may, ref) -> float | str:
     return float(np.logical_and(may, ref).sum() / np.logical_or(may, ref).sum())
 
 
+DUNG_SAI_TI_LE = 0.2      # Andy Tin #1986: "đường biên của mask cho tolerance +/- 20 % vẫn là ok để tính IoU"
+
+
+def be_rong_ref_px(ref) -> float:
+    """Bề rộng điển hình của vết Reference = trung vị (2 × distance transform − 1) trên skeleton (cùng quy ước be_rong_vet)."""
+    ref = _b(ref)
+    sk = skeleton(ref)
+    d = ndi.distance_transform_edt(ref)[sk]
+    d = d[d > 0]
+    return float(np.median(2.0 * d - 1.0)) if d.size else 1.0
+
+
+def iou_dung_sai(may, ref, ti_le: float = DUNG_SAI_TI_LE) -> dict:
+    """IoU có dung sai mép (Andy Tin #1986). d = max(1 px, ti_le × bề rộng vết Reference).
+    Dải mép ±d quanh biên Reference = vùng BỎ QUA (không cộng, không trừ). Ngoài dải: lõi = Reference co vào d;
+    iou_dung_sai = |máy ∩ lõi| / (|lõi| + |máy cách mép Reference > d|). Lệch mép ≤ d → 1; máy chỉ tô một chấm → thấp
+    (bản đầu "1 − sai/hợp" cho chấm nhỏ 0,44 vì miễn cả dải mép — đã bỏ). Lõi rỗng (vết quá mảnh) → dùng skeleton làm lõi."""
+    may, ref = _b(may), _b(ref)
+    if not ref.any():
+        raise ValueError("Reference rong — loai khoi mau")
+    if not may.any():
+        return {"iou_dung_sai": NOT_EVALUABLE}
+    w = be_rong_ref_px(ref)
+    d = max(1.0, ti_le * w)
+    ngoai = ndi.distance_transform_edt(~ref) <= d          # Reference nở ra d
+    loi = ndi.distance_transform_edt(ref) > d              # lõi Reference (co vào d)
+    if not loi.any():
+        loi = skeleton(ref)
+    thua = int((may & ~ngoai).sum())
+    thieu = int((loi & ~may).sum())
+    trung = int((may & loi).sum())
+    return {"iou_dung_sai": trung / (int(loi.sum()) + thua), "dung_sai_px": d, "be_rong_ref_px": w,
+            "px_thua_ro": thua, "px_thieu_ro": thieu}
+
+
+BOX_PHU_MIN = 0.9         # Andy Tin #1993 / #1999: box phủ ≥ 90 % pixel vết GT
+BOX_TO_MAX = 2.0          # box máy ≤ 2 × box bao sát vết GT (ngưỡng đề xuất, chưa hiệu chuẩn)
+
+
+def _aabb(m):
+    ys, xs = np.nonzero(m)
+    return None if not len(xs) else (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+
+
+def box_3_cau(may, ref, phu_min: float = BOX_PHU_MIN, to_max: float = BOX_TO_MAX) -> dict:
+    """Thước định vị mức BOX theo mask GT đã verify (Andy Tin #1993 / #1999). Box máy = khung bao sát mask máy.
+    (1) cham_vet: mask máy chạm mask GT · (2) box_phu: % pixel GT nằm trong box máy ≥ phu_min ·
+    (3) box_to: diện tích box máy / box bao sát GT ≤ to_max. dat_box = cả 3. Máy rỗng → không đạt."""
+    may, ref = _b(may), _b(ref)
+    if not ref.any():
+        raise ValueError("Reference rong — loai khoi mau")
+    if not may.any():
+        return {"cham_vet": False, "box_phu": 0.0, "box_to": NOT_EVALUABLE, "dat_box": False}
+    a, g = _aabb(may), _aabb(ref)
+    trong = np.zeros_like(ref)
+    trong[a[1]:a[3], a[0]:a[2]] = True
+    phu = float((ref & trong).sum() / ref.sum())
+    to = ((a[2] - a[0]) * (a[3] - a[1])) / ((g[2] - g[0]) * (g[3] - g[1]))
+    cham = bool((may & ref).any())
+    return {"cham_vet": cham, "box_phu": phu, "box_to": float(to), "dat_box": cham and phu >= phu_min and to <= to_max}
+
+
 def do_nhay_tau(may, ref, soi_px: float, muc=(None, 0.05, 0.1, 0.2)) -> dict:
     """Bao skeleton_recall / precision tai tau ∈ {2 px · 0,05 · 0,1 · 0,2 soi} (None = 2 px)."""
     ref, may = _b(ref), _b(may)
@@ -258,10 +320,13 @@ def chat_luong(lop: str, may, ref, soi_px: float) -> dict:
     """Chat luong co dieu kien theo nhom lop. RELATIONAL_GEOMETRY -> Q2 NOT_EVALUABLE (thieu chi so dac thu, v0.3)."""
     g = nhom_lop(lop)
     if g == "RELATIONAL_GEOMETRY":
-        return {"nhom": g, "q2": NOT_EVALUABLE, "ly_do": "RELATIONAL_GEOMETRY — chi so hinh hoc dac thu o backlog"}
+        return {"nhom": g, "q2": NOT_EVALUABLE, "ly_do": "RELATIONAL_GEOMETRY — chi so hinh hoc dac thu o backlog",
+                **(box_3_cau(may, ref) if _b(ref).any() else {})}
     if not _b(may).any():
         return {"nhom": g, "q2": NOT_EVALUABLE, "ly_do": "NO_VALID_MASK"}
     out = {"nhom": g, "iou": iou(may, ref), "boundary_f_tau": boundary_f_tau(may, ref, tau(soi_px))}
+    out.update(iou_dung_sai(may, ref))
+    out.update(box_3_cau(may, ref))
     if g == "THIN_STRUCTURE":
         out.update(skeleton_metrics(may, ref, soi_px))
     return out

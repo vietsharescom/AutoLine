@@ -98,3 +98,74 @@ def test_tia_nhanh_bo_nhanh_ngan_giu_truc():
     sk[17:20, 60] = True                              # nhanh 3 px
     t = B.tia_nhanh(sk, nguong_px=5)
     assert not t[17:20, 60].any() and t[20, 10:110].all()
+
+
+
+# ---- Andy Tin #1986: IoU dung sai mép ±20 % bề rộng vết
+def _o(h=80, w=80):
+    return np.zeros((h, w), bool)
+
+
+def test_dung_sai_trung_khit_bang_1():
+    r = _o(); r[20:40, 20:60] = True
+    assert B.iou_dung_sai(r, r)["iou_dung_sai"] == 1.0
+
+
+def test_dung_sai_le_nho_khong_phat():
+    r = _o(); r[20:40, 20:60] = True                      # rộng 20 px → d ≈ 4 px
+    m = _o(); m[22:42, 21:61] = True                      # lệch 2 px / 1 px
+    x = B.iou_dung_sai(m, r)
+    assert x["iou_dung_sai"] == 1.0 and B.iou(m, r) < 0.85
+
+
+def test_dung_sai_lech_xa_bi_phat():
+    r = _o(); r[20:40, 20:60] = True
+    m = _o(); m[20:40, 40:78] = True                      # nửa phải + tràn xa 18 px
+    x = B.iou_dung_sai(m, r)
+    assert 0 < x["iou_dung_sai"] < 1 and x["px_thua_ro"] > 0 and x["px_thieu_ro"] > 0
+
+
+def test_dung_sai_may_rong():
+    r = _o(); r[20:40, 20:60] = True
+    assert B.iou_dung_sai(_o(), r)["iou_dung_sai"] == B.NOT_EVALUABLE
+
+
+def test_dung_sai_toi_thieu_1px_vet_manh():
+    r = _o(); r[40:43, 10:70] = True                      # vạch 3 px → 0,2 × 3 < 1 → d = 1
+    assert B.iou_dung_sai(r, r)["dung_sai_px"] == 1.0
+
+
+def test_dung_sai_cham_nho_bi_diem_thap():
+    r = _o(); r[20:40, 20:60] = True
+    m = _o(); m[29:31, 39:41] = True                      # chấm 4 px giữa vết
+    assert B.iou_dung_sai(m, r)["iou_dung_sai"] < 0.05
+
+
+
+# ---- Andy Tin #1993 / #1999: thước box 3 câu
+def test_box_3_cau_dat():
+    r = _o(); r[20:40, 20:60] = True
+    m = _o(); m[19:42, 18:61] = True                      # phủ hết, to hơn chút
+    x = B.box_3_cau(m, r)
+    assert x["cham_vet"] and x["box_phu"] == 1.0 and x["box_to"] < 2 and x["dat_box"]
+
+
+def test_box_3_cau_phu_thieu():
+    r = _o(); r[20:40, 20:60] = True
+    m = _o(); m[20:40, 20:40] = True                      # chỉ nửa vết
+    x = B.box_3_cau(m, r)
+    assert x["box_phu"] == 0.5 and not x["dat_box"]
+
+
+def test_box_3_cau_phinh():
+    r = _o(); r[30:34, 30:40] = True
+    m = _o(); m[10:70, 10:70] = True                      # phủ hết nhưng phình 90 lần
+    x = B.box_3_cau(m, r)
+    assert x["box_phu"] == 1.0 and x["box_to"] > 2 and not x["dat_box"]
+
+
+def test_box_3_cau_khong_cham_va_rong():
+    r = _o(); r[20:30, 20:30] = True
+    m = _o(); m[50:60, 50:60] = True
+    assert not B.box_3_cau(m, r)["cham_vet"]
+    assert B.box_3_cau(_o(), r)["dat_box"] is False
