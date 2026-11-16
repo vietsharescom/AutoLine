@@ -2256,13 +2256,33 @@ items:
   dod: 'Andy trả lời → QĐ + cập nhật annotation_spec / cây gom'
   xac_nhan: 'Andy Tin #1557 → QĐ 307 · Tin #1561 "ok" → QĐ 308'
   tai_lieu: 'experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md'
+- key: ALN-340
+  loai: Task
+  cha: ALN-053
+  ten: 'Code gói GT (QĐ 359): ma_tap + tap_con / chan_train + TR-HY (fold_id) + RP-LV-v1 / CA-LV-x113 trong registry · test_ma_tap · canary FID-000 C41–C63 · EXP-139 Bước 0 (K1–K8) → Hydro → cổng Andy'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'test_ma_tap + canary xanh · data_table.py --check 0 biến động · EXP-139 báo cáo Hydro trình Andy (cổng §7)'
+  tai_lieu: 'docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md'
+- key: ALN-341
+  loai: Task
+  cha: ALN-053
+  ten: 'Đồng bộ ISO + bộ FINAL theo lưu đồ v1.7 (QĐ 93 / 359): SRS nhóm KT · SAD §1 (ô 14s / 28a / 33–35a) · RPT-012 tệp 0 · CLAUDE.md · BAN_DO · xuất PNG v1.7 (cần công cụ vẽ — hỏi Andy nếu phải tải mermaid-cli)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'tests/test_bo_chot.py xanh · lưu đồ v1.7 PNG thay KIEN_TRUC_DICH_QD319.png'
+  tai_lieu: 'docs/records/Andy_Note/KIEN_TRUC_DICH_QD319_v17_DRAFT.mmd'
 - key: ALN-339
   loai: Task
   cha: ALN-053
-  ten: 'Andy duyệt gói GT (QĐ 351 / 352): FID-002 v0.7 (§6 2 câu) · FID-000 §3.16 v1.0 (câu 22–23) · EXP-113 v1.1 (câu 5–7) · EXP-139 v0.1 · lưu đồ v1.7 nháp'
+  ten: 'Andy duyệt gói GT (QĐ 351–357, đã cross-check AI): FID-002 v0.7 (§6 3 câu) · FID-000 §3.16 v1.0 (câu 22 / 22b / 23) · EXP-113 v1.1 (§5 câu 5–8) · EXP-139 v0.3 · lưu đồ v1.7 nháp'
   uu_tien: 1
-  trang_thai: Waiting Andy
-  nguoi: 'P54 Tin #1927: Claude viết xong gói GT DRAFT (SES-54) — chờ Andy duyệt một lần (QĐ 109); sau duyệt: code ma_tap + test_ma_tap + canary C41–C48 · `_09` sang vai EF trong chặn rò · thay lưu đồ hiện hành · V4 Bước 0 + chạy EXP-139'
+  trang_thai: Done
+  xac_nhan: 'QĐ 359 (2026-11-16, Andy Tin #1956 "duyệt và commit") — FID-002 v0.7 / FID-000 v1.0 / EXP-113 v1.1 / EXP-139 v0.3 APPROVED · lưu đồ v1.7 nội dung duyệt · SC-20261116-20'
+  ghi_chu: 'QĐ 359 (Andy Tin #1956 "duyệt và commit"): cả gói APPROVED theo khuyến nghị — việc tiếp ALN-340 (code) · ALN-341 (đồng bộ ISO + lưu đồ v1.7)'
+  nguoi: 'P54 Tin #1927: Claude viết xong gói GT DRAFT (SES-54) — chờ Andy duyệt một lần (QĐ 109); P55 cross-check AI xong (QĐ 353–357); sau duyệt: code ma_tap + `tap_con` / `chan_train` + `TR-HY` (fold_id) + test_ma_tap + canary C41–C63 (FID-000) + K1–K8 (EXP-139) · `_09` sang vai EF trong chặn rò · thay lưu đồ hiện hành · V4 Bước 0 + chạy EXP-139'
   dod: 'Andy duyệt (QĐ mới) → FID-002 v0.7 / FID-000 v1.0 APPROVED · EXP-113 v1.1 / EXP-139 APPROVED · lưu đồ v1.7 hiện hành'
   tai_lieu: 'docs/records/sessions/2026-11/ALN-SES-20261116-54.md · docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md · docs/features/ALN-FID-000_20261029_THUOC_DO.md · experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md · experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/README.md'
 - key: ALN-338

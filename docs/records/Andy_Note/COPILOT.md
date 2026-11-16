@@ -1,355 +1,464 @@
-Đánh giá chéo ALN-FID-002 v0.7
-Bộ mã TR / VA / CA / EF / TG / RP / LG và thiết kế Gold cho AutoLine
+Tư vấn duyệt ALN-EXP-113 v1.1
+Pixel GT Specification + Bước B2 – Kiểm tra ảnh hưởng của máy đến quyết định người gán nhãn
 
-Tôi đã đọc toàn bộ FID-002 v0.7. Đây là một tài liệu rất quan trọng vì nó quyết định dữ liệu nào được train, dữ liệu nào được dùng hiệu chỉnh, dữ liệu nào được nghiệm thu và dữ liệu nào chỉ dùng làm tham chiếu.
+Tôi đã đọc phiếu cross-check GUI_AI_CROSSCHECK_EXP113_v11.md, đối chiếu với FID-000 v1.0, FID-002 v0.7 và kiến trúc Pixel-first của Andy.
 
-Tôi đồng ý với hướng thiết kế, nhưng chưa khuyến nghị Andy duyệt v0.7 nguyên trạng. Có 4 vấn đề cần sửa, trong đó vấn đề số 1 là mâu thuẫn giữa chia tập theo video và mã vai trò theo ảnh.
+Kết luận: Tôi đồng ý triển khai hướng v1.1, nhưng đề nghị sửa 4 điểm trước khi Andy duyệt chính thức.
 
-I. Đánh giá bộ mã 7 loại
+Đây là bước rất quan trọng vì EXP-113 đang chuyển từ quy chuẩn vẽ box truyền thống sang quy chuẩn Ground Truth dựa trên pixel và Technical Specification.
 
-Tôi đồng ý với cả 7 mã. Đây là cách phân loại hợp lý cho toàn bộ Hydro, LineVue và khách hàng mới.
+I. Đánh giá Pixel GT Specification
+1. Pixel GT Specification thực sự làm gì?
 
-Mã	Tên	Mục đích	Có train?	Có chọn model/ngưỡng?
-TR	Train	Dữ liệu huấn luyện đã được xác nhận	Có	Có thể dùng phát triển
-VA	Validation	Chọn model, dừng train, so phiên bản	Không	Có
-CA	Calibration	Hiệu chỉnh ngưỡng, prompt, Cable Profile	Không	Có, trong phạm vi calibration
-EF	Effort	Đo thời gian và công người	Không	Không
-TG	Test Gold	Nghiệm thu cuối	Không bao giờ	Không
-RP	Reference Pixel GT	Kiểm chứng độ chính xác vùng pixel	Không	Chỉ phát triển Pixel Engine
-LG	Legacy	Nhãn cũ, chỉ tham khảo	Theo luật riêng	Không
-Tôi muốn nhấn mạnh ba mã quan trọng nhất
+Tôi đồng ý bổ sung phần này vào quy chuẩn.
 
-TR: dữ liệu có thể train nhưng phải là nhãn đã được xác nhận, không phải mọi proposal máy sinh ra.
+Nó phải trả lời:
 
-TG: tuyệt đối không train, không dùng để điều chỉnh prompt, threshold hoặc model.
+Pixel nào thực sự thuộc defect, pixel nào thuộc nền, pixel nào chưa đủ bằng chứng?
 
-RP: là tập tham chiếu hình học/pixel, không đồng nghĩa với Test Gold. Ví dụ mask Hydro được Andy xác minh theo Specification có thể là RP-HY-v1 nhưng không tự động trở thành TG-HY.
+Ví dụ LONG_SCRATCH:
 
-Đây là phân biệt rất quan trọng.
+Plain Text
+Ảnh gốc
+↓
+Xác định vùng bất thường
+↓
+Đo pixel
+↓
+Đối chiếu Scratch Specification
+↓
+Xác định vùng pixel thuộc scratch
+↓
+Human xác nhận
+↓
+Pixel GT
 
-II. Bốn vấn đề cần sửa trước khi duyệt
-Vấn đề 1. Mâu thuẫn giữa chia theo video và chia mã theo ảnh
+Đây là nền tảng để sau này:
 
-Đây là lỗi thiết kế quan trọng nhất.
+Tạo mask.
+Sinh tight_box.
+Đo đặc tính.
+Tạo training labels.
+Huấn luyện RF-DETR.
 
-FID-002 quy định:
+Tôi đồng ý với hướng pixel-first.
 
-Mỗi ảnh đúng một vai, gán theo trọn video/cụm trước khi ai mở ảnh.
+2. Bảng Pixel GT 8 lớp cần có những gì?
 
-Nhưng bảng LineVue lại có:
+Tôi đề xuất mỗi lớp phải có các trường:
 
-Mã	Nội dung
-TR-LV	11 video, 1.582 ảnh
-VA-LV-e3	20 ảnh trong video TR
-VA-LV-q4	30 ảnh trong video TR
-EF-LV-e2	10 ảnh trong video TR
+Trường	Ý nghĩa
+class_id	Lớp chuẩn
+positive_pixel_definition	Pixel nào được coi là thuộc defect
+negative_pixel_definition	Pixel nào không thuộc defect
+boundary_definition	Xác định ranh giới vùng
+measurement_features	Đặc tính cần đo
+measurement_unit	Đơn vị
+source_profile	Hydro/LineVue
+cable_profile	Cáp A/B/C hoặc loại khác
+reference_examples	Ảnh mẫu
+validation_status	Trạng thái xác nhận
+uncertainty_policy	Xử lý vùng không rõ
 
-Như vậy cùng một video vừa thuộc TR, vừa có ảnh được gắn VA hoặc EF.
+Đặc biệt, phải phân biệt:
 
-Điều này mâu thuẫn với nguyên tắc chia theo video.
+Plain Text
+Pixel thuộc defect
 
-Tôi đề xuất sửa
+với:
 
-Phân biệt hai khái niệm:
+Plain Text
+Pixel nằm trong bounding box
 
-A. Primary dataset role: vai trò chính của ảnh/video.
+Hai khái niệm này hoàn toàn khác nhau.
 
-B. Exposure history: lịch sử ảnh đã được dùng vào việc gì.
+II. Những điểm cần chỉnh trong bảng 8 lớp
+
+Tôi muốn nhấn mạnh năm cặp hoặc nhóm dễ nhầm.
+
+Lớp	Vấn đề cần giải quyết
+LONG_SCRATCH	Scratch mảnh, xiên, đứt đoạn
+ABRASION	Mảng mòn sáng, phá vân, dễ nhầm glare
+CRUSHED	Biến dạng sợi, không chỉ là vùng tối
+BENT	Độ cong đường trục sợi
+SPACED	Khe giữa các sợi, phân biệt với bent
+
+Ngoài ra:
+
+DEPOSIT phải phân biệt bụi/mốc.
+BROKEN phải xác định vùng đứt và đầu sợi.
+WELDED phải xác định vùng hợp nhất vật liệu.
+Một nguyên tắc quan trọng
+
+Không được dùng một ngưỡng pixel duy nhất cho cả tám lớp.
 
 Ví dụ:
 
 Plain Text
-Video DEV-01
-Primary role = TR-LV
+Scratch:
+Length + Width + Orientation + Coherence
  
-Ảnh E3 trong DEV-01:
-Primary role = TR-LV
-Exposure history:
-- VA-LV-e3
-- EXP-092
-- EXP-102
+Abrasion:
+Area + Texture disruption + Brightness
+ 
+Crushed:
+Strand deformation + Boundary geometry
+ 
+Spaced:
+Gap width + Gap length + Strand position
 
-Như vậy không cần gán cùng một ảnh thành hai vai trò chính.
+Đặc tính phải phù hợp với cơ chế vật lý của từng defect.
 
-Nếu muốn giữ VA-LV-e3 như một tập độc lập, phải chia cả video sang VA, không chỉ lấy 20 ảnh từ video TR.
+Lưu ý về Hydro
 
-Quyết định đề xuất
-E3 và Q4: giữ là tập regression/validation đã tiếp xúc, không gọi độc lập.
-L01 và Pilot: giữ lịch sử train.
-_09: EF-LV-p09.
-_14: TG-LV-v1 có hạn chế.
-Video mới: gán vai trước khi mở ảnh.
+Phần lớn đặc tính hiện có được đo từ Hydro.
 
-Tôi yêu cầu sửa điểm này trước khi duyệt FID-002.
-
-Vấn đề 2. Hydro TR/VA theo fold không phải vai trò cố định của dataset
-
-FID-002 ghi:
+Phải ghi rõ:
 
 Plain Text
-TR-HY-f1...f5
-VA-HY-f1...f5
+Hydro-derived
+EXPLORATORY
 
-Hydro có 236 vết, 114 cụm, chia 5-fold.
+Không được tự động coi là chuẩn LineVue.
 
-Một vết có thể:
+III. Đánh giá B2: Andy vẽ lại cùng 30 ROI sau 48 giờ, có xem máy đề xuất
 
-Là VA trong fold 1.
-Là TR trong fold 2.
-Là TR trong fold 3.
+Đây là phần tôi đánh giá rất cao, nhưng cần hiểu đúng mục tiêu.
 
-Điều đó không có nghĩa vết có nhiều vai trò dataset đồng thời.
+1. B2 đang đo điều gì?
 
-Đây là vai trò theo từng lần chạy thí nghiệm.
-
-Tôi đề xuất
-
-Giữ:
+Bước B:
 
 Plain Text
-Primary dataset:
-HY-236
+Andy xem 30 ROI
+Không xem đề xuất máy
+↓
+Tự xác định defect
+Tự vẽ box
+Tự gọi lớp
 
-Và tách:
+Sau ít nhất 48 giờ:
 
-Plain Text
-Experiment split:
-Fold 1 → TR / VA
-Fold 2 → TR / VA
-...
-Fold 5 → TR / VA
-
-Không nên tạo các mã TR-HY và VA-HY khiến người đọc nghĩ đây là hai kho dữ liệu độc lập.
-
-Cần có trường:
+Bước B2:
 
 Plain Text
-experiment_id
-fold_id
-fold_role
+Cùng 30 ROI
+↓
+Andy xem đề xuất máy
+↓
+Andy xác nhận / sửa / bổ sung
 
-Đây là cách rõ ràng hơn và tránh lỗi khi kiểm tra leakage.
+Mục đích:
 
-Vấn đề 3. Bốn cờ Gold cần được quy định chặt hơn
+Đo xem đề xuất máy có ảnh hưởng đến quyết định của Andy như thế nào và tiết kiệm bao nhiêu công.
 
-Tôi rất đồng ý với bốn cờ:
+Tôi đồng ý với mục tiêu này.
 
-annotation_blind
-model_unseen
-development_unseen
-physical_segment_independent
+2. Nhưng B2 không phải phép đo đồng thuận độc lập
 
-Và bổ sung:
+Đây là điểm cần ghi rõ.
 
-Plain Text
-prior_proposal_exposure
+Andy đã xem 30 ROI ở lượt B.
 
-Nhưng tôi muốn phân biệt rõ:
+Sau 48 giờ, Andy có thể nhớ:
 
-Cờ	Câu hỏi
-annotation_blind	Người vẽ có bị ảnh hưởng bởi kết quả máy không?
-model_unseen	Model đang nghiệm thu đã từng thấy ảnh này chưa?
-development_unseen	Ảnh/video đã từng dùng chọn prompt, ngưỡng, cấu hình chưa?
-physical_segment_independent	Có cùng đoạn cáp vật lý với dữ liệu phát triển không?
-prior_proposal_exposure	Ảnh đã từng được xem qua candidate hoặc proposal nào?
-Quan điểm của tôi
-
-Đối với Gold nghiệm thu cuối:
-
-model_unseen = TRUE: bắt buộc.
-development_unseen = TRUE: bắt buộc.
-physical_segment_independent = TRUE: bắt buộc.
-annotation_blind: nên bắt buộc đối với người gán lượt đầu, hoặc phải có quy trình kiểm toán độc lập thay thế.
-
-Nếu chỉ dùng proposal của một model khác để tạo Gold, người gán có thể bỏ sót các vùng mà model đó không tìm thấy.
-
-Do đó, Gold cần có lượt người xem toàn ảnh trước khi xem đề xuất máy.
-
-Riêng TG-LV-v1 (_14)
-
-Tôi đồng ý với Claude:
-
-Plain Text
-model_unseen = TRUE
-development_unseen = FALSE
-physical_segment_independent = PROVISIONAL
+Vị trí vết.
+Hình dạng vết.
+Cách đã vẽ.
+Lớp đã chọn.
 
 Do đó:
 
-Không được gọi _14 là Gold nghiệm thu độc lập.
+Plain Text
+B và B2
 
-Chỉ dùng để thử quy trình Gold và chẩn đoán.
+không phải hai người độc lập.
 
-Vấn đề 4. Thiếu quy định rõ về lớp nào đủ điều kiện nghiệm thu
+Đây là:
 
-FID-002 có mục tiêu tối thiểu 30 vết/lớp.
+Intra-annotator repeatability + Machine assistance study.
 
-Tôi đồng ý.
+Không được dùng B2 để tuyên bố hai người có đồng thuận.
 
-Nhưng cần liên kết với Canonical Taxonomy.
+3. Tôi đề xuất sửa cách đo B2
 
-Ví dụ LineVue có:
+Mỗi ROI phải lưu ba trạng thái:
 
-Scratch.
-Deposit.
-Abrasion.
-Crushed.
+Trạng thái	Nội dung
+B	Kết quả Andy vẽ mù
+Machine	Kết quả máy đề xuất
+B2	Kết quả Andy sau khi xem máy
 
-Không bắt buộc phải có đủ 8 lớp Hydro trong mọi khách hàng.
+Sau đó đo riêng bốn chỉ số:
 
-Đề xuất:
+A. Machine adoption rate
 
-Trường hợp	Quyết định
-Có ≥30 vết và Gold độc lập	Được đánh giá
-Có <30 vết	INCONCLUSIVE
-Không có lớp đó trong nguồn	NOT APPLICABLE
-Chưa có định nghĩa chuẩn	NOT EVALUABLE
+Andy có làm theo máy không?
 
-Không gộp lớp cha để đạt điều kiện PASS.
+Adoption=Quyeˆˊt định B2 theo maˊyCaˊc trường hợp maˊy vaˋ B khaˊc nhauAdoption=\frac{\text{Quyết định B2 theo máy}}{\text{Các trường hợp máy và B khác nhau}}Adoption=Caˊc trường hợp maˊy vaˋ B khaˊc nhauQuyeˆˊt định B2 theo maˊy​
+B. Correction rate
 
-III. Đánh giá riêng từng mã dữ liệu
-1. TR – Train
+Andy sửa những đề xuất máy sai bao nhiêu?
 
-Tôi đồng ý.
+C. New defect rate
+
+Máy có giúp Andy phát hiện thêm vết mà lượt B chưa vẽ không?
+
+D. Time saving
+
+Thời gian xử lý:
+
+Plain Text
+B: vẽ mù
+B2: có máy đề xuất
+
+Đây mới là chỉ số vận hành quan trọng.
+
+IV. Ngưỡng neo 0,30 có hợp lý không?
+
+Tôi đồng ý dùng 0,30 làm ngưỡng cảnh báo thăm dò, nhưng không coi là tiêu chuẩn thống kê đã được chứng minh.
+
+Phải phân biệt:
+
+Neo theo vị trí.
+Neo theo lớp.
+Neo theo hình học box.
+Neo theo quyết định tách/gộp.
+
+Ví dụ:
+
+Plain Text
+Andy B:
+Scratch
+ 
+Machine:
+Scratch
+ 
+Andy B2:
+Scratch
+
+Đây không phải bằng chứng máy gây neo vì Andy đã đồng ý từ trước.
+
+Trường hợp có ý nghĩa:
+
+Plain Text
+Andy B:
+Abrasion
+ 
+Machine:
+Scratch
+ 
+Andy B2:
+Scratch
+
+Đây mới là trường hợp cần phân tích ảnh hưởng của máy.
+
+Tôi đề nghị báo cáo tỷ lệ neo riêng theo lớp và theo từng loại quyết định, không dùng một tỷ lệ tổng.
+
+V. Một vấn đề quan trọng về người xác nhận thứ hai
+
+EXP-113 v1.0 sử dụng Andy và Claude để kiểm tra đồng thuận.
+
+Tôi muốn nhấn mạnh:
+
+Claude là AI, không phải người gán nhãn độc lập thứ hai.
+
+Nếu muốn tuyên bố inter-annotator agreement giữa hai con người, cần người thứ hai thực sự, chẳng hạn Kinectrics.
+
+Nếu chưa có, phải ghi rõ:
+
+Andy–Andy: intra-rater.
+Andy–Claude: human–AI agreement.
+Andy–Kinectrics: inter-annotator agreement.
+
+Không gộp các loại này.
+
+VI. EXP-113 v1.1 có nên giữ chung README với quy chuẩn v1.0?
+Tôi chọn: Giữ chung README, nhưng tách hai phần rõ ràng.
+Phần	Nội dung
+EXP-113 v1.0	Quy chuẩn vẽ box và kiểm tra đồng thuận
+EXP-113 v1.1	Pixel GT Specification và B2
+
+Lý do:
+
+Hai phần cùng phục vụ một mục tiêu: chuẩn hóa Ground Truth.
+
+Nhưng không được để B2 làm thay đổi kết quả PASS/FAIL của v1.0.
+
+B2 là phép đo ảnh hưởng của máy, không phải tiêu chí nghiệm thu quy chuẩn vẽ box.
+
+Phần Pixel GT sau này có thể được mở rộng thành EXP-139/T47 nếu cần một thử nghiệm độc lập về chất lượng mask.
+
+VII. Đề xuất sửa trước khi duyệt
+Ưu tiên	Nội dung	Quyết định
+P0	Phân biệt pixel defect và pixel trong box	Bắt buộc
+P0	Ghi nguồn Hydro/LineVue cho từng đặc tính	Bắt buộc
+P0	B2 lưu B, Machine và B2 riêng biệt	Bắt buộc
+P0	Không tính B2 vào PASS v1.0	Bắt buộc
+P1	Tách adoption theo vị trí/lớp/hình học	Nên làm
+P1	Báo Intra-rater riêng	Nên làm
+P1	Bổ sung người thứ hai nếu Kinectrics tham gia	Nên làm
+P2	Pixel GT mask quality cho từng lớp	Làm sau
+VIII. Quy trình tôi đề xuất
+Plain Text
+EXP-113 v1.0
+Quy chuẩn vẽ box
+|
+v
+30 ROI
+Andy + người thứ hai
+Vẽ độc lập
+|
+v
+Phân tích bất đồng
+|
+v
+Annotation Specification v0.2
+|
+v
+EXP-113 v1.1
+Pixel GT Specification
+|
+v
+B: Andy vẽ mù
+|
+v
+Máy đề xuất pixel/box/class
+|
+v
+B2: Andy xác nhận
+|
+v
+Đo adoption + correction + new defects + time
+|
+v
+Đánh giá khả năng sử dụng trong AutoLine
+
+Gold chính thức phải được xây theo quy trình độc lập riêng ở T35, không dùng kết quả B2 thay thế.
+
+Kết luận và khuyến nghị duyệt
+
+Tôi đồng ý với hướng EXP-113 v1.1, nhưng đề nghị sửa các điểm P0 trước khi Andy duyệt.
+
+Điều quan trọng nhất là:
+
+V4 chuẩn hóa cách con người vẽ. Pixel GT Specification chuẩn hóa cách máy xác định vùng defect. B2 kiểm tra xem máy có thực sự hỗ trợ con người tốt hơn hay chỉ khiến con người làm theo dự đoán của máy.
+
+Ba việc này phải được đo riêng.
+
+Nếu làm đúng, AutoLine sẽ có ba nguồn bằng chứng:
+
+Human annotation.
+Pixel-based specification.
+Machine-generated proposals.
+
+Sau đó mới xây Ground Truth vận hành và Gold độc lập.
+
+Đây là hướng tôi khuyến nghị để AutoLine tiến tới Ground Truth dựa trên bản chất vật lý của defect, thay vì tiếp tục phụ thuộc hoàn toàn vào box do con người vẽ bằng mắt.
+
+README
+
+
+
+Tôi đã đọc toàn bộ README mới nhất của ALN-EXP-113 v1.1 DRAFT, bao gồm §2.13 Pixel GT Specification, bước B2 và các điều chỉnh theo QĐ 351–354.
+
+Nhận định tổng thể
+
+Tôi đánh giá bản v1.1 đã tiến gần hơn đến kiến trúc Pixel-first của Andy. Đặc biệt, việc bổ sung Pixel GT Specification và máy đề xuất trước khi người xác nhận là bước chuyển quan trọng.
+
+Tuy nhiên, tôi chưa khuyến nghị duyệt v1.1 ngay. Có 4 điểm cần làm rõ.
+
+1. Phải tách hai quy trình Ground Truth
+
+Đây là điểm quan trọng nhất.
+
+Nhãn vận hành	Gold
+Máy đề xuất trước	Người xem toàn ảnh trước
+Pixel Engine đo	Người xác định vùng
+GPT/DINO gợi ý lớp	Không xem dự đoán máy ở lượt đầu
+Human xác nhận/sửa	Human xác nhận độc lập
+Có thể dùng train	Chỉ dùng đánh giá
+
+§2.13(b) và §2.13(e) cần thể hiện rõ hai quy trình này không được nhập làm một.
+
+2. Pixel GT cần có quy định về ranh giới mask
+
+Bảng §2.13(d) đã mô tả pixel thuộc từng lớp khá tốt.
 
 Nhưng cần bổ sung:
 
-Plain Text
-annotation_version
-specification_version
-human_verified
-source_candidate_id
+Pixel biên mờ được xử lý thế nào?
+Vùng chuyển tiếp giữa defect và nền có được tính không?
+Một pixel thuộc hai defect chồng nhau được lưu thế nào?
+Khi không tạo được mask hợp lệ thì chuyển sang box hay UNCERTAIN?
 
-Để biết model đã học từ nhãn được tạo theo Specification nào.
+Đặc biệt, NO_VALID_MASK tuyệt đối không được chuyển thành NON_DEFECT.
 
-Đặc biệt, dữ liệu do pixel engine tự sinh nhưng chưa được Human L1 xác nhận không được tự động đưa vào TR.
+3. B2 đo neo rất có giá trị, nhưng không phải kiểm tra đồng thuận độc lập
 
-2. VA – Validation
-
-Đúng.
-
-Nhưng phải phân biệt:
-
-Validation để chọn model.
-Validation để so phiên bản.
-Regression test.
-
-E3 và Q4 đã tham gia chọn cấu hình nên không được xem là independent validation.
-
-3. CA – Calibration
-
-Tôi đồng ý tách riêng.
-
-CA được dùng:
-
-Hiệu chỉnh ngưỡng theo cáp.
-Hiệu chỉnh prompt.
-Hiệu chỉnh Feature Profile.
-
-Nhưng không dùng để báo cáo kết quả nghiệm thu cuối.
-
-4. EF – Effort
-
-Đây là mã tôi đánh giá rất quan trọng với AutoLine.
-
-EF phải đo:
-
-Giây/ảnh.
-Số thao tác.
-Xóa.
-Sửa.
-Vẽ thêm.
-Đổi lớp.
-Xác nhận.
-
-Không chỉ đo số thao tác.
-
-Đặc biệt, EF phải được đo bằng người chưa xem trước ảnh nếu muốn phản ánh công thực tế.
-
-5. TG – Test Gold
-
-Tôi đồng ý tuyệt đối với nguyên tắc:
+Thiết kế:
 
 Plain Text
-TG không bao giờ train
+B: Andy vẽ mù
+↓
+Chờ ít nhất 48 giờ
+↓
+B2: Andy xem đề xuất máy
 
-Mỗi phiên bản Gold phải:
+Tôi đồng ý.
 
-Có manifest.
-Có checksum.
-Có provenance.
-Có cờ độc lập.
-Có lịch sử đọc.
-Có quy trình adjudication.
-6. RP – Reference Pixel GT
+Nhưng phải hiểu B2 đo:
 
-Đây là mã rất quan trọng đối với kiến trúc mới.
+Tỷ lệ quyết định thay đổi theo máy.
+Tỷ lệ sửa đề xuất sai.
+Vết người bổ sung.
+Thời gian tiết kiệm.
+Tỷ lệ UNCERTAIN.
 
-RP dùng để:
+Không dùng B2 để tuyên bố Annotation Specification đạt đồng thuận giữa hai người. README đã xử lý đúng khi không đưa B2 vào tiêu chí PASS.
 
-Đánh giá pixel engine.
-Đánh giá mask.
-Đánh giá coherence/orientation.
-Kiểm tra bám ranh giới vật lý.
+4. Phải ghi rõ phạm vi nguồn đề xuất máy
 
-Không được dùng RP thay TG để tuyên bố model tổng quát hóa tốt.
+B2 sử dụng:
 
-7. LG – Legacy
+RF-DETR p23.
+Pixel region.
+SAM 3.
+DINOv2 + đặc tính từ EXP-137/138.
 
-Tôi đồng ý giữ nguyên Hydro GT và LineVue v1.5 cũ.
+Tôi muốn mỗi nguồn có model hash, cấu hình và phạm vi dữ liệu rõ ràng.
 
-Không ghi đè.
+Đặc biệt, DINOv2 Hydro và DINOv2 LineVue không được coi là cùng một profile.
 
-Không tự động chuyển LG thành TR.
+Những điểm tôi đồng ý giữ nguyên
+Nội dung	Đánh giá
+Ba loại trạng thái CONFIRMED_DEFECT / UNCERTAIN_CANDIDATE / NON_DEFECT	✅ Đúng
+Ba đối tượng tight_box / review_roi / defect_instance	✅ Đúng
+Một instance có nhiều fragment	✅ Đúng
+Không dùng khe 0,5 sợi làm luật vẽ	✅ Đúng
+Vùng dày có DENSE_REGION riêng	✅ Đúng
+Hai người không xem nhãn của nhau	✅ Đúng
+Gold không dùng kết quả máy để tạo nhãn lượt đầu	✅ Rất quan trọng
+B2 đo neo và thời gian	✅ Đúng
+Đề xuất thứ tự thực hiện
+Sửa và khóa §2.13 để phân biệt operational GT và Gold.
+Bổ sung quy tắc pixel mask và ranh giới bất định.
+Hoàn thiện công cụ HTML, bảo đảm chế độ mù không tải dữ liệu máy.
+Chạy 30 ROI pilot.
+Chạy B2 sau ít nhất 48 giờ.
+Phân tích bất đồng và tạo Annotation Specification v0.2.
+Xác nhận trên khoảng 100 ROI video khác.
 
-Muốn sử dụng phải có quy trình quy đổi và xác nhận riêng.
+Không train RF-DETR trong giai đoạn này.
 
-IV. Đề xuất hoàn thiện FID-002
+Kết luận
 
-Tôi khuyến nghị giữ bộ mã:
+Tôi đánh giá EXP-113 v1.1 là bước chuyển quan trọng từ:
 
-Plain Text
-TR / VA / CA / EF / TG / RP / LG
+Human box annotation
 
-Nhưng bổ sung các trường:
+sang:
 
-Trường	Mục đích
-ma_tap	Vai trò chính
-video_id	Video nguồn
-physical_segment_group_id	Nhóm đoạn cáp vật lý
-split_role	Vai trò trong experiment fold
-prior_exposure	Lịch sử đã xem
-annotation_version	Phiên bản nhãn
-specification_version	Phiên bản chuẩn
-lineage	Quan hệ ảnh gốc/crop/box/mask
-gold_flags	Các cờ Gold
+Pixel-based defect evidence → Technical Specification → Human verification → Ground Truth.
 
-Đây là thiết kế tôi đánh giá phù hợp hơn với Candidate Store và FID-023.
-
-V. Quyết định cuối cùng
-Nội dung	Khuyến nghị
-Bộ mã 7 loại	✅ Duyệt
-LineVue mapping	⚠️ Sửa mâu thuẫn vai trò theo video
-Hydro 5-fold	⚠️ Tách primary role và fold role
-Test Gold 4 cờ	✅ Duyệt, bổ sung annotation blind
-TG-LV-v1 _14	✅ Giữ có hạn chế
-TG-HY	✅ Không tạo Gold giả
-EF-LV-p09	✅ Giữ là tập đo công
-RP-HY-v1	✅ Giữ riêng
-Chặn rò theo mã	✅ Bắt buộc
-Kết luận quan trọng nhất
-
-Tôi đề xuất Andy duyệt bộ mã và kiến trúc FID-002 sau khi sửa hai điểm: vai trò theo video và cách biểu diễn fold Hydro.
-
-Điểm mạnh nhất của FID-002 là nó không còn coi một tập ảnh chỉ đơn giản là Train hoặc Test.
-
-Nó bắt đầu quản lý được:
-
-Ảnh đã được sử dụng vào đâu.
-Model đã từng nhìn thấy gì.
-Đặc tính nào đã dùng để hiệu chỉnh.
-Video nào thực sự độc lập.
-Gold nào đủ điều kiện nghiệm thu.
-Dữ liệu nào chỉ là tham khảo.
-
-Đây là nền tảng rất quan trọng để AutoLine có thể xây dựng Ground Truth theo Pixel-first mà không làm mất tính độc lập của dữ liệu huấn luyện và đánh giá.
+Tôi khuyến nghị giữ nguyên hướng v1.1, sửa bốn điểm trên rồi trình Andy duyệt.

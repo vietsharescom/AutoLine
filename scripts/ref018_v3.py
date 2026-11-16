@@ -183,7 +183,7 @@ def ghi_excel(m, d, a):
         if hy["vung_do_suy"] or lv["vung_do_suy"]:
             ws.cell(ws.max_row, 8).fill = vang
             ws.cell(ws.max_row, 12).fill = vang
-    for ten, blk, keys in (("A_defect_spec", d["lop"], ["node", "duong", "dinh_nghia", "chuan_nguon", "muc_do", "dau_hieu_duong", "khong_nham_voi", "dinh_nghia_am", "train", "anh_duong", "anh_am", "nguon_am"]),
+    for ten, blk, keys in (("A_defect_spec", d["lop"], ["node", "duong", "dinh_nghia", "chuan_nguon", "muc_do", "dau_hieu_duong", "khong_nham_voi", "dinh_nghia_am", "pixel_bang_chung", "pixel_ngu_canh", "pixel_chong_lan", "train", "anh_duong", "anh_am", "nguon_am"]),
                            ("B_annotation_spec", a["lop"], ["node", "hinh_hoc", "luat_ve", "vet_dut_doan", "tai_lieu"])):
         w = wb.create_sheet(ten)
         w.append(keys)

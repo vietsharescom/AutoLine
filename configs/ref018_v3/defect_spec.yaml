@@ -1,5 +1,5 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.3'
+phien_ban: '0.4'
 ngay: '2026-11-14'
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
@@ -40,6 +40,10 @@ lop:
   train: lop
   dinh_nghia_am: vệt tối đều song song sợi đúng chu kỳ khe = khe sợi; vệt chỉ tối không cặp sáng–tối, lau được = bụi; vệt sáng đổi vị trí giữa khung = phản xạ
   nguon_am: REF-017 §3.2 · REF-016 N01–N03 · QĐ 284 (F073 vết đen = dơ bụi)
+  pixel_bang_chung: "pixel của chính đường vết nhìn thấy (vạch sáng / tối tương phản so nền chuẩn hoá theo sợi), kể cả mảnh rời cùng trục; lưu thêm đường tâm + fragment"
+  pixel_ngu_canh: "dải sợi chứa vết + nền cùng sợi hai bên (đo tương phản, hướng so sợi); hướng so sợi là đặc tính, không là điều kiện"
+  pixel_chong_lan: "chồng ABRASION trên cùng vùng: ghi 2 annotation, không ép một lớp thắng"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
   gia_thuyet_v4: '"đứt quãng khe ≤ 0,5 sợi = 1 box" (luật máy cũ) KHÔNG dùng làm luật vẽ cho người — EXP-113 §2.6 / E4: khoảng cách gần không chứng minh cùng lỗi; ghi khe theo trục vết để V11 tìm số (Copilot
     V2 §3)'
 - node: CRUSHED
@@ -66,6 +70,10 @@ lop:
   train: lop
   dinh_nghia_am: không thấy biến dạng hình sợi (mép lệch, bề rộng đổi, rãnh méo) → không phải crushed (QĐ 138)
   nguon_am: REF-017 §3.2 · QĐ 138
+  pixel_bang_chung: "vùng sợi biến dạng thấy được (mép lệch, bề rộng sợi đổi, lõm / dẹt)"
+  pixel_ngu_canh: "sợi kề hai bên (so bề rộng / mép); vùng chỉ tối mà sợi nguyên không thuộc lỗi"
+  pixel_chong_lan: "chồng LONG_SCRATCH: chỉ gọi CRUSHED khi thấy biến dạng (QĐ 138); không đủ bằng chứng → UNCERTAIN"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: BENT_STRAND
   duong: DEFECT > DEFORMATION > BENT_STRAND
   dinh_nghia: sợi cong
@@ -87,6 +95,10 @@ lop:
   train: lop
   dinh_nghia_am: khe đều, không đáy tối, 2 sợi song song = spaced (EXP-071 G4 0,84)
   nguon_am: T2-06 / T2-07
+  pixel_bang_chung: "đoạn sợi lệch khỏi cấu trúc xoắn (trục sợi cong / gãy khúc) — quan hệ hình học, không bắt buộc một mảng pixel liền"
+  pixel_ngu_canh: "các sợi kề + khe hai bên (khe không đều / xéo là dấu hiệu hỗ trợ, không đủ tự đổi lớp)"
+  pixel_chong_lan: "chồng SPACED_STRAND: khe song song đều = SPACED; trục sợi lệch = BENT; không tự động đổi lớp"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: BROKEN_STRAND
   duong: DEFECT > STRAND_SEPARATION > BROKEN_STRAND
   dinh_nghia: sợi đứt
@@ -109,6 +121,10 @@ lop:
   train: lop
   dinh_nghia_am: khe dọc sợi lệch ≈ 3° = bent; broken khe cắt xiên ≈ 13° (EXP-070, AUC 0,92)
   nguon_am: T2-05 / T2-06
+  pixel_bang_chung: "chỗ đứt + đầu sợi lòi thấy được; mảnh bị che ghi fragment, không ép mask liên tục"
+  pixel_ngu_canh: "đoạn sợi hai phía chỗ đứt + khe cắt (đo góc khe)"
+  pixel_chong_lan: "vùng bị che không đủ bằng chứng → AMBIGUOUS_BOUNDARY / UNCERTAIN"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: SPACED_STRAND
   duong: DEFECT > STRAND_SEPARATION > SPACED_STRAND
   dinh_nghia: hở sợi
@@ -130,6 +146,10 @@ lop:
   train: lop
   dinh_nghia_am: khe tối đều, không rộng hơn khe bên cạnh = khe thường; khe hình thang / sợi lệch tại khe = bent (H-01)
   nguon_am: REF-018 dòng 16 · T2-07
+  pixel_bang_chung: "chỉ phần KHE rộng bất thường giữa hai sợi"
+  pixel_ngu_canh: "hai mép sợi + các khe bên cạnh (đo độ rộng khe so khe thường) — không thuộc pixel lỗi"
+  pixel_chong_lan: "chồng BENT_STRAND: xem dòng BENT"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: WELDED_STRAND
   duong: DEFECT > FUSION > WELDED_STRAND
   dinh_nghia: 'sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'
@@ -193,6 +213,10 @@ lop:
   train: lop
   dinh_nghia_am: vân sợi còn (coh ≈ 1) dù sém / phồng / trắng đục = deposit (T2-S17)
   nguon_am: QĐ 220 / 279 / 283 (4 ảnh thư mục welded cũ → deposit)
+  pixel_bang_chung: "vùng kim loại chảy nối sợi (vân sợi mất, liền khối)"
+  pixel_ngu_canh: "sợi kề + vùng sém / dộp quanh (không thuộc lỗi nếu chưa chảy)"
+  pixel_chong_lan: "chồng DEPOSIT: chưa chảy / vân còn = DEPOSIT (QĐ 220); ảnh không phân xử được → UNCERTAIN"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: DEPOSIT
   duong: DEFECT > SURFACE_DEPOSIT > DEPOSIT
   dinh_nghia: chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
@@ -240,6 +264,10 @@ lop:
   train: lop
   dinh_nghia_am: nhiều chấm nhỏ ≤ 0,15 sợi rời rạc, không khối = bụi / mốc (T2-S4 đề xuất); đổi màu hồng / gỉ nhẹ không lớp phủ = discoloration
   nguon_am: REF-017 §3.2 · T2-S4 · EXP-065 §8 (A2-029 / A5-004 Andy "ok" cảnh báo mốc bụi) · QĐ 280 / 282
+  pixel_bang_chung: "vùng vật chất bám (lệch màu / tương phản, có khối) trên bề mặt sợi"
+  pixel_ngu_canh: "nền sợi sạch quanh vùng (đo lệch màu); không dùng màu đơn độc để kết luận"
+  pixel_chong_lan: "chấm rời ≤ 0,15 sợi không khối = bụi / mốc (dinh_nghia_am); chồng WELDED: xem dòng WELDED"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: ABRASION
   duong: DEFECT > MATERIAL_REMOVAL > ABRASION
   dinh_nghia: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi'
@@ -311,6 +339,10 @@ lop:
   train: lop
   dinh_nghia_am: sáng nhưng vân còn nguyên (coh ≥ 0,99) = loá; dấu hiệu abrasion dài / nhỏ dưới ngưỡng + không vết = không lỗi, ghi nhận
   nguon_am: QĐ 215 · QĐ 284 (Andy xét 9 box M6)
+  pixel_bang_chung: "vùng bề mặt mài mòn PHÁ VÂN, sợi không biến dạng; biên = chỗ vân trở lại — biên không rõ ghi AMBIGUOUS_BOUNDARY + vùng lõi chắc chắn"
+  pixel_ngu_canh: "vân sợi nguyên quanh vùng (đo coherence so nền)"
+  pixel_chong_lan: "chồng LONG_SCRATCH: vết tuyến tính trong vùng mòn ghi 2 annotation; sáng mà vân còn = loá (không lỗi)"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: OTHER
   duong: NON_DEFECT > NON_DEFECT_APPEARANCE > OTHER
   dinh_nghia: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other")'
@@ -328,6 +360,10 @@ lop:
   train: vung_am
   dinh_nghia_am: vùng âm — không box (QĐ 286); nghi lỗi thật → REVIEW
   nguon_am: QĐ 280 / 286
+  pixel_bang_chung: "— (không phải lỗi; không box)"
+  pixel_ngu_canh: "—"
+  pixel_chong_lan: "nghi lỗi thật → REVIEW"
+  pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 ghi_chu_anh: 'QĐ 293: ảnh âm trỏ ẢNH GỐC + box (data/raw); ảnh cắt cat_chuan / Andy1011 là tạm, sẽ xoá'
 
 # ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — quy_doi_ten_gpt, thang_muc, khong_loi_sat_nguong ----

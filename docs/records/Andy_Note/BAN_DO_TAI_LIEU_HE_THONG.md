@@ -8,7 +8,7 @@
 
 | Tên | Mở | Đường dẫn đầy đủ | Vai trò | Phiên bản / trạng thái |
 |---|---|---|---|---|
-| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 385 mục |
+| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 392 mục |
 | 3 slide James | [mở](../source/20261009_james_slides) | `D:\AutoLine\docs\records\source\20261009_james_slides` | đề bài gốc (cold start · Stage 1 · Stage 2) | thư mục · 4 mục |
 | QĐ 319 kiến trúc đích | [mở](../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) | `D:\AutoLine\docs\records\source\20261114_andy_aln_qd319_duyet_kien_truc_dich.md` | duyệt kiến trúc | v1.0 |
 | QĐ 322 Gold là cổng chấm | [mở](../source/20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md) | `D:\AutoLine\docs\records\source\20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md` | Gold giữ chỗ video, vẽ ô 28a | v1.2 |
@@ -34,7 +34,7 @@
 | Ánh xạ tên nguồn → lớp | [mở](../../../configs/taxonomy/source_class_mapping_v0.1.yaml) | `D:\AutoLine\configs\taxonomy\source_class_mapping_v0.1.yaml` | 7 lớp Hydro / tên GPT → cây lớp | v0.1 |
 | REF-018 V3 đặc tả (máy đọc) | [mở](../../../configs/ref018_v3) | `D:\AutoLine\configs\ref018_v3` | Phần A định nghĩa · B vẽ · C máy đo · D quyết định | thư mục · 8 mục |
 | REF-018 V3 (báo cáo người đọc) | [mở](../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V2_REF018_V3/README.md) | `D:\AutoLine\docs\records\reports\ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066\V2_REF018_V3\README.md` | giải thích V3 | v1.2 |
-| Annotation Spec V4 — README EXP-113 | [mở](../../../experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md) | `D:\AutoLine\experiments\ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX\README.md` | quy chuẩn vẽ box (G1–G3 sẽ ghi vào đây) | v0.1 · APPROVED — QĐ 296 (Andy Tin #1465 "đồng ý |
+| Annotation Spec V4 — README EXP-113 | [mở](../../../experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md) | `D:\AutoLine\experiments\ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX\README.md` | quy chuẩn vẽ box (G1–G3 sẽ ghi vào đây) | v0.1 |
 | Class Card LineVue REF-017 | [mở](../references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md) | `D:\AutoLine\docs\records\references\ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md` | định nghĩa + ảnh mẫu cho người | v0.2 · APPROVED (QĐ 175, [nguồn](../source/20261 |
 | Bảng mức tự động theo lớp (cong_lop.yaml) | [mở](../../../configs/cong_lop.yaml) | `D:\AutoLine\configs\cong_lop.yaml` | L1 / L2 / L3 từng lớp — CHƯA TẠO (FID-026) | v0.3 |
 

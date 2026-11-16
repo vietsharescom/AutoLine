@@ -1,20 +1,54 @@
-Cross-check và phê duyệt tài liệu chốt GT Pixel-first (sau CONS-075)1. Đánh giá tổng thểTài liệu này là bản tổng hợp chất lượng cao, đã hấp thụ tốt ý kiến của 3 AI + phản biện của Andy, và đã sửa được nhiều điểm yếu trong phiếu CONS-075 ban đầu.Kết luận chung: Đồng ý duyệt phần lớn (B1–B15), với một số điều kiện và điểm cần siết thêm.Điểm mạnh lớn nhất:
-Đã chuyển đúng sang nguyên tắc cốt lõi: GT = Pixel measurements + Technical Spec + Human Verification (không phải pixel tự tạo GT).
-Máy đề xuất trước ở mọi tầng là hợp lý trong điều kiện một người làm.
-Phân biệt rõ nhãn vận hành vs Test Gold.
-Có cơ chế chống rò khá đầy đủ (B4).
-Thuật toán và mức tự động được phân theo từng lớp dựa trên bằng chứng thật (EXP-137/138/099…).
-2. Đánh giá từng nhóm quyết định quan trọng
+Tư vấn chuyên sâu ALN-CONS-076 / ALN-EXP-139 v0.2
 
+Đo độ đúng “bám pixel” theo lớp (Reference Pixel GT nhỏ)Đánh giá tổng quan thiết kếThiết kế EXP-139 v0.2 đi đúng hướng và cần thiết. Việc đo phủ vết (Q1) trước, chất lượng có điều kiện (Q2) sau là nguyên tắc đúng (đã được chốt ở FID-000 M7). Việc ưu tiên Hydro trước (có sẵn 976 mask) rồi mới sang LineVue cũng hợp lý về chi phí.Tuy nhiên, có một số điểm kỹ thuật và phương pháp còn yếu, đặc biệt ở chỉ số cho vết mảnh và tiêu chí “BÁM ĐƯỢC”.Trả lời từng câu hỏi1. Reference từ mask Hydro chuyên gia
 
+Sửa (P0).Rủi ro neo là có thật. Andy nhìn mask chuyên gia sẵn rồi đánh giá “Đạt / sửa” sẽ thiên về cách vẽ của chuyên gia (đặc biệt biên và phạm vi).Đề xuất:
+Với mỗi lớp, lấy ngẫu nhiên 30–40% mẫu để Andy khoanh mù (không nhìn mask chuyên gia), phần còn lại cho xem mask chuyên gia.
+So sánh hai cách để ước lượng mức độ neo.
+Mẫu ≤ 15 vết/lớp đủ để chọn hướng (PRELIMINARY), không đủ để tuyên bố chất lượng. Ghi rõ điều này trong mọi bảng kết quả.
+2. Reference LineVue (Andy tự khoanh)
 
+Đồng ý có điều kiện (P1).Giới hạn “Andy đã từng thấy kết quả EXP-099/138” là chấp nhận được ở giai đoạn này, vì không có người khác.Cách giảm:
+Chỉ khoanh trên ROI, không nhìn toàn bộ ảnh có box máy cũ.
+Xáo trộn thứ tự lớp và ảnh.
+Ghi rõ trong báo cáo: “Reference LineVue chịu ảnh hưởng kinh nghiệm trước đây của người khoanh”.
+3. Định nghĩa chỉ số §3a
 
+Sửa (P0).Các điểm còn mơ hồ có thể làm hai người code ra số khác nhau:
+“Bỏ thành phần < 3 px²”: nên đổi thành < max(3 px², 0.05 × diện tích vết Reference) để ổn định theo scale.
+Tỉa nhánh < 0,25 bề rộng sợi: cần định nghĩa rõ “bề rộng sợi” lấy ở đâu (trung vị toàn video hay cục bộ quanh vết).
+fragment_recall (≥ 50% chiều dài): nên thêm điều kiện khoảng cách (fragment máy phải nằm trong τ của fragment Reference).
+τ = max(2 px, 0,1 sợi) là hợp lý.
+Đề xuất bổ sung:
+Với LONG_SCRATCH: ưu tiên skeleton_recall + centerline_distance_p50 hơn IoU.
+Báo cáo riêng false_connection_rate vì đây là lỗi nghiêm trọng ở vùng dày.
+4. Vết rất mảnh vs nhóm bề rộng theo sợi
 
+Đồng ý với Claude (P1).Lập luận đổi sang nhóm theo sợi là đúng.Scratch LineVue trung vị 0,35 sợi ≈ 15–24 px, không phải 1–3 px. Nhóm theo px tuyệt đối sẽ sai lệch giữa các cáp khác nhau.Nếu thật sự có vết < 0,1 sợi, vẫn nằm trong nhóm đầu và sẽ được báo riêng. Không cần quay lại nhóm 1/2/3 px.5. Tiêu chí BÁM ĐƯỢC / TẠM / KHÔNG
 
+Sửa (P0).Các ngưỡng hiện tại (0,80 / 0,50 / 0,5 sợi / 0,70…) là ước lượng thuần túy, chưa có căn cứ thực nghiệm trong dự án.Đề xuất:
+Với mẫu ≤ 15 vết/lớp: chỉ báo số + KTC + phân vị, không gán nhãn “BÁM ĐƯỢC / TẠM / KHÔNG” một cách cứng.
+Có thể dùng nhãn mềm: “Khả quan” / “Trung bình” / “Yếu” kèm theo điều kiện mẫu nhỏ.
+Chỉ khi sau này có ≥ 30 vết/lớp mới áp ngưỡng cứng để quyết định PREFILL mask.
+6. SPACED_STRAND / BENT_STRAND
 
+Sửa (P1).Chỉ đo mask_coverage là quá nghèo.Đề xuất thêm chỉ số hình học:
+SPACED: sai số độ rộng khe (so với Reference) + tỉ lệ chiều dài khe được bắt đúng.
+BENT: góc lệch trục sợi tại vị trí uốn + độ dịch chuyển tâm sợi.
+Nếu chưa đo được ngay, vẫn giữ INCONCLUSIVE về chất lượng mask, nhưng phải ghi rõ là đang thiếu chỉ số đặc thù.7. Q3 – Ổn định
 
+Đồng ý có bổ sung (P1).±10% ngưỡng / scale 1 bậc là mức tối thiểu chấp nhận được.Nên đo thêm (nếu chi phí thấp):
+Nhiễu ánh sáng nhẹ (tăng/giảm gamma).
+Khung liền kề trong cùng video (kiểm tra ổn định theo thời gian).
+8. Q4 – Công người sửa mask
 
+Đồng ý (P2).Bốn mức (nhận nguyên / sửa nhẹ / sửa nặng / vẽ lại) là thực tế và dễ thực hiện.Đo giây sẽ chính xác hơn nhưng tốn công và dễ nhiễu (mệt, quen tay…). Giữ 4 mức là đủ ở giai đoạn này. Chỉ cần ghi rõ đây là thước phụ, dễ bị neo.9. Phạm vi – Việc nên bỏ để gọn
 
+Đề xuất bỏ hoặc giảm (P1):
+Có thể giảm mẫu Hydro xuống 10–12 vết/lớp (thay vì 15) ở các lớp đã có IoU thấp rõ ràng từ EXP-099 (SCRATCH, SPACED, BENT).
+Q3 ổn định chỉ cần chạy trên 2–3 lớp đại diện (một lớp mảng + một lớp mảnh) thay vì mọi lớp.
+Q4 (công sửa mask) chỉ làm trên LineVue, bỏ trên Hydro.
+Giữ nguyên Q1 và Q2 vì đây là câu hỏi cốt lõi.Bảng ưu tiên sửa
 
 
 
@@ -51,67 +85,6 @@ Thuật toán và mức tự động được phân theo từng lớp dựa trê
 
 
 
+MứcNội dungP0Giảm rủi ro neo khi xác minh mask Hydro (khoanh mù một phần)P0Làm rõ và siết định nghĩa skeleton / fragment / τ trong §3aP0Không gán cứng “BÁM ĐƯỢC / TẠM / KHÔNG” khi mẫu ≤ 15 vết; chỉ báo số + KTCP1Bổ sung chỉ số hình học cho SPACED / BENTP1Giảm phạm vi Q3 và Q4 để tiết kiệm công AndyP1Giữ nhóm bề rộng theo sợi (đúng)P2Đo giây sửa mask (không cần thiết lúc này)Kết luận và khuyến nghịEXP-139 là thí nghiệm cần làm trước khi cho phép máy tự điền mask hoặc dùng mask máy trong Gold.Thiết kế hiện tại đã đúng hướng, nhưng còn hơi tham vọng ở phần gán mức và chỉ số vết mảnh.Khuyến nghị:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-NhómĐánh giáGhi chú / Điều kiệnB1 (GT = pixel + Spec + người)Duyệt mạnhĐúng bản chất, khớp thực tế box người sai nhiềuB2 (Máy đề xuất trước mọi tầng)Duyệt có điều kiệnĐồng ý hướng. Bắt buộc phải đo hiệu ứng neo (B12) sớmB3 (Chỉ Test Gold mới gọi là Gold)DuyệtRất cần thiết để hết nhầm lẫn thuật ngữB4 (Chống rò thuật toán cho Test Gold)Duyệt làm quy tắcThiết kế tốt, nhưng chưa được kiểm thực nghiệm → phải kiểm chứng ngay ở lần xây Gold _14B5 (Chống rò dữ liệu)DuyệtGiữ nguyên V3.1 là đúngB6 (Hydro không có Test Gold cho detector)DuyệtQuyết định đúng và quan trọng. Tránh ảo tưởng về Gold HydroB7 (Phủ lớp theo nguồn × cáp × lớp)DuyệtThực tế, tránh ép đủ 8 lớp giả tạoB8 + B9 (Thuật toán + mức PREFILL theo lớp)Duyệt có điều kiệnBảng §4b khá vững dựa trên số hiện có. PREFILL chỉ thử trên SPACED/BROKEN/WELDED và chỉ sau khi có bằng chứng LineVueB10 (NO_VALID_MASK ≠ NON_DEFECT)Duyệt mạnhRất quan trọng, tránh lặp lại lỗi GPT gạt hàng loạt lỗi thậtB11 (Đo bám pixel trước)DuyệtThứ tự đúng: phải đo trước khi tin dùngB12 (Đo neo)DuyệtBắt buộc phải làmB13 (Thứ tự thực hiện)DuyệtHợp lýB14 (Góc scratch là đặc tính)DuyệtĐể Andy quyết riêng ở T29B15 (Kho dataset chung + giữ cột nguồn)Duyệt có điều kiệnHướng đúng, nhưng lợi ích của việc trộn nguồn chưa được đo. Cần phân tích 0 USD trước khi triển khai rộng3. Các điểm còn rủi ro / cần siết
-Hiệu ứng neo (B2 + B12)
-
-Đây là rủi ro lớn nhất chưa có số. Máy đề xuất trước sẽ khiến người có xu hướng chấp nhận theo máy. Bắt buộc phải đo A/B sớm.
-Bám pixel cho LONG_SCRATCH và BENT vẫn rất yếu
-
-Tài liệu đã thừa nhận (SAM 0.22, khối chỉ 58%). Cần giữ thái độ khiêm tốn: các lớp này người vẫn phải sửa biên nhiều.
-PREFILL trên LineVue
-
-Hiện chỉ có bằng chứng mạnh trên Hydro. Không được PREFILL trên LineVue cho đến khi có mẫu LineVue đã xác nhận.
-Gold _14 vẫn là Gold có hạn chế
-
-Đã được thừa nhận, nhưng cần ghi rất rõ trong mọi báo cáo sau này: kết quả trên _14 chỉ mang tính tham khảo, không phải bằng chứng “good enough” cuối cùng.
-B4 (chống rò) chưa được kiểm
-
-Đây là thiết kế trên giấy. Lần xây Gold đầu tiên phải vừa làm vừa kiểm xem 4 điều kiện có đủ sức bảo vệ không.
-4. Khuyến nghị phê duyệtPhê duyệt để triển khai với các điều kiện sau:
-Được ghi thành QĐ các mục: B1, B2, B3, B4, B6, B8, B9, B10.
-Trước khi xây Gold _14, phải hoàn thành:
-README V4 EXP-113 v1.1 (Pixel GT Specification) — đưa toàn bộ B1–B12 vào.
-Đo bám pixel (B11) ít nhất trên Hydro (dùng 976 mask có sẵn) + mẫu nhỏ LineVue.
-
-PREFILL chỉ được phép thử trên SPACED / BROKEN / WELDED và phải có cổng đo công người.
-Mọi báo cáo dùng _14 phải ghi chú “Gold v1 có hạn chế”.
-5. Thứ tự việc ngay sau khi duyệt
-Viết và trình duyệt README V4 EXP-113 v1.1 (Pixel GT Specification).
-Viết README đo độ đúng bám pixel theo lớp (Hydro trước).
-Sau khi có số bám pixel → mới bắt đầu xây Gold LineVue _14 theo đúng protocol B4.
-Tóm tắt một câu cho Andy:
-
-Tài liệu đã chín và đủ vững để chốt hướng. Phần lớn quyết định có chứng cứ V0/V1 tốt. Chỉ cần siết thêm việc đo neo + đo bám pixel trước khi tin dùng vào Gold và PREFILL.
+Chỉnh các điểm P0 → duyệt README → chạy Hydro trước (tận dụng mask có sẵn) → xem số thực tế rồi mới quyết có làm đầy đủ LineVue hay không.Bạn muốn tôi viết lại phần §3a (Định nghĩa chỉ số) và bảng tiêu chí cho chặt hơn không?

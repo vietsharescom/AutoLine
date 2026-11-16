@@ -1,68 +1,104 @@
 # ALN-EXP-139 — T47: Đo độ đúng "bám pixel" theo lớp (Reference Pixel GT nhỏ — Hydro trước, LineVue sau): phủ vết trước, chất lượng mask sau
-ID: ALN-EXP-139 | Version: v0.1 | Status: DRAFT — gói GT (QĐ 351 B11 mức 2), chờ Andy duyệt README (QĐ 109; Claude không tự ghi APPROVED) | Date: 2026-11-16
-Truy vết: SRS-KT-005 · QĐ 351 B10 / B11 / B13 · QĐ 352 (mã tập RP / LG) · QĐ 222 (chuẩn = máy đo pixel vết) · QĐ 92 · QĐ 201 (máy Andy) · TASK v0.2 **T47** · backlog ALN-336 | Bước pipeline: 8 · lưu đồ ô 14 / 14r (mới, v1.7) · 28a
-Yêu cầu: Andy Tin #1890 *"cho tôi giải pháp xây dựng GT theo kiến trúc mới đi từ pixel sau đó người verify"* · Tin #1915 (QĐ 351: mức 2 B11 "đo bám pixel trước khi dùng") · Tin #1927 gói GT
-Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) (`LG-HY` ALN-DS-002 · `TR-LV` ALN-DS-003 — đọc qua registry, kiểm sha) · đặc tả = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) (định nghĩa lớp + "pixel thuộc lỗi" EXP-113 v1.1 §2.13 (d))
+ID: ALN-EXP-139 | Version: v0.3 | Status: **APPROVED — QĐ 359** (Andy Tin #1956 "duyệt và commit" — duyệt chính README v0.3 trong gói GT; chạy theo §7: Hydro trước → cổng Andy) | Date: 2026-11-16
+Truy vết: SRS-KT-005 · QĐ 351 B10 / B11 / B13 · QĐ 352 (mã tập RP / LG) · QĐ 354 (FID-000 M7 / M11) · QĐ 355 (Sổ v0.4 3 vùng pixel) · **QĐ 356** · QĐ 222 · QĐ 92 · QĐ 201 · TASK v0.2 **T47** · backlog ALN-336 | Bước pipeline: 8 · lưu đồ ô 14 / 14r (v1.7) · 28a
+Yêu cầu: Andy Tin #1890 *"cho tôi giải pháp xây dựng GT theo kiến trúc mới đi từ pixel sau đó người verify"* · Tin #1915 (QĐ 351 B11 "đo bám pixel trước khi dùng") · Tin #1927 gói GT · Tin #1945 lộ trình *"chạy Hydro trước (tận dụng mask có sẵn) → xem số thực tế rồi mới quyết có làm đầy đủ LineVue hay không"* · Tin #1948 *"vì sao phải vẽ mù?"* · Tin #1949 "đồng ý"
+Tư vấn: [ALN-CONS-076](../../docs/records/consultations/ALN-CONS-076_20261116_CONSULTATION_REPORT_TONG_HOP_DO_BAM_PIXEL_EXP139.md) (Grok + GPT + thẩm định Claude, v0.2)
+Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) (`LG-HY` ALN-DS-002 · `TR-LV` ALN-DS-003 — đọc qua registry, kiểm sha) · đặc tả = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) (sheet A **v0.4**: `pixel_bang_chung` · `pixel_ngu_canh` · `pixel_chong_lan`)
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-139/` | Train: KHÔNG (chỉ chạy pixel engine có sẵn) | Chi phí: **0 USD** · GPU RTX 2060 (SAM 3) · gói GT cùng [FID-002 v0.7](../../docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md) · [FID-000 §3.16 M7](../../docs/features/ALN-FID-000_20261029_THUOC_DO.md) · [EXP-113 v1.1](../ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md)
 
 ---
 
 ## 0. Vì sao
-Máy đề xuất trước (QĐ 351 B2) chỉ có ích nếu **vùng / mask máy đề xuất đúng**. Bằng chứng hiện có là **gọi lớp** (EXP-137 / 138), chưa có bằng chứng **bám pixel**: SAM 3 trên Hydro scratch IoU 0,22 · spaced 0,17 · bent 0,31 (EXP-099); khối pixel 42 % scratch không ra khối (EXP-138). Cả 3 AI (CONS-075) đặt việc này trong 3 việc đầu: **đo trước khi tin dùng** cho Gold và PREFILL.
+Máy đề xuất trước (QĐ 351 B2) chỉ có ích nếu **vùng / mask máy đề xuất đúng**. Bằng chứng hiện có là **gọi lớp** (EXP-137 / 138), chưa có bằng chứng **bám pixel**: SAM 3 trên Hydro scratch IoU 0,22 · spaced 0,17 · bent 0,31 (EXP-099); khối pixel 42 % scratch không ra khối (EXP-138). Luồng "đặc tả pixel → máy đề xuất mask → người verify" **chưa chạy lần nào** (EXP-030 bỏ chấm Đ / S / H — QĐ 148; tra 16/11, RPT-038 T48).
+**Phạm vi kết luận:** EXP-139 chỉ đo **khả năng tạo mask và mức bám Reference** trên mẫu nhỏ → **chọn hướng** (lớp / nguồn nào đáng thử làm mask gợi ý). **Không** cấp quyền tự điền mask (PREFILL), **không** thay cổng độc lập FID-000; Hydro (vết nhân tạo, 3 cáp) **không** suy ra LineVue (EXP-095).
 
 ## 1. Câu hỏi
-- **Q1 (phủ vết):** với mỗi lớp, bao nhiêu % vết thật máy tạo được mask hợp lệ (`MASK_PROPOSED`) — tính **cả** vết `NO_VALID_MASK` trong mẫu số?
-- **Q2 (chất lượng có điều kiện):** trên vết có mask, biên đúng đến đâu (IoU · boundary F / khoảng cách biên · số mảnh; scratch: lệch đường tâm + tỉ lệ bắt mảnh)?
-- **Q3 (ổn định):** đổi nhẹ tham số (± 10 % ngưỡng, ± 1 bậc thang đo) thì Q1 / Q2 đổi bao nhiêu?
-- **Q4 (công):** người phải sửa mask bao nhiêu (nhận nguyên · sửa nhẹ · sửa nặng · vẽ lại) — thước phụ, gắn với mục tiêu giảm công.
-→ Kết quả: bảng **lớp × nguồn** "bám được / tạm / không" → chọn nguồn đề xuất vùng cho EXP-113 v1.1 §2.13 (d) và quyết lớp nào được tự điền mask.
+- **Q1 (phủ vết):** với mỗi lớp, bao nhiêu % vết Reference máy tạo được mask hợp lệ (`MASK_PROPOSED`) — `NO_VALID_MASK` **trong** mẫu số?
+- **Q2 (chất lượng có điều kiện):** trên vết có mask hợp lệ **và** có Reference, mask bám đến đâu (lớp dạng mảng: IoU + boundary F; vết mảnh: nhóm skeleton §3a)?
+- **Q3a (độ nhạy tham số):** đổi **một tham số mỗi lần** (± 10 % ngưỡng · ± 1 bậc thang đo), cố định box / ảnh / phiên bản → Q1 / Q2 đổi bao nhiêu, bao nhiêu vết đổi trạng thái? *(Q3b nhiễu đầu vào — sáng / gamma / resize / khung kề — = P2, không làm v0.3; không tuyên bố "ổn định theo ảnh".)*
+- **Q4 (công):** người sửa mask bao nhiêu (nhận nguyên · sửa nhẹ · sửa nặng · vẽ lại) + **giây thao tác thật** + đếm thao tác — thước phụ.
+→ Kết quả: bảng **lớp × nguồn** (phủ vết · chất lượng · độ nhạy) + nhãn **định hướng** (§4) → **Andy quyết** bằng QĐ lớp / nguồn nào thử làm mask gợi ý ở bước sau.
 
 ## 1a. Kết quả cũ đã tra (AIMS E0, QĐ 339)
 | Đã có | Trả lời được gì | Thiếu gì |
 |---|---|---|
-| EXP-099 (SAM 3 từ box, Hydro, 7 lớp, so 976 mask chuyên gia) | IoU trung vị theo lớp (0,17–0,59) | chỉ đo trên vùng có mask (không có Q1 phủ vết); mask chuyên gia **chưa xác minh theo Spec mới** |
-| EXP-138 (khối `nen_theo_soi_v3`, LineVue 343 box) | % ra khối theo lớp (scratch 58 · deposit 85 · abrasion 86) | không có mask tham chiếu → không đo biên |
+| EXP-099 (SAM 3 từ box, Hydro, 7 lớp, so 976 mask chuyên gia) | IoU trung vị theo lớp (0,17–0,59) | chỉ đo trên vết có mask (không có Q1); mask chuyên gia **chưa xác minh theo Sổ v0.4** |
+| EXP-138 (khối `nen_theo_soi_v3`, LineVue 343 box) | % ra khối theo lớp (scratch 58 · deposit 85 · abrasion 86) | không có mask tham chiếu → không đo biên; "ra khối" ≠ recall mask |
 | EXP-100 (Mask2Former) | KHÔNG ĐẠT | — |
-| EXP-072 / EXP-101 (vùng scratch dày · Gabor DRAFT) | hướng scratch | chưa chạy (101) |
-→ **Dùng lại:** mask SAM 3 đã sinh ở EXP-099 + khối EXP-138 (không chạy lại nếu cùng box / cùng phiên bản). **Chạy mới:** chỉ phần thiếu (Q1 phủ vết · Q3 ổn định · xác minh mẫu Reference).
+| EXP-030 (SAM 3 mask LineVue) | Andy chấm Đ / S / H **bỏ** (QĐ 148) | không có verify mask |
+| EXP-044 | bề rộng sợi LineVue theo cáp: A 69 · B 56 · C 44 px | Hydro đo cùng cách ở Bước 0 |
+→ **Dùng lại:** mask SAM 3 EXP-099 + khối EXP-138 (cùng box + cùng phiên bản thì không chạy lại). **Chạy mới:** Q1 · Q3a · xác minh Reference · chỉ số §3a.
 
 ## 2. Dữ liệu (đọc qua registry, kiểm sha — CA-052)
 | Phần | Mã tập (QĐ 352) | Nội dung | Vai |
 |---|---|---|---|
-| **H — Hydro trước** | `LG-HY` → mẫu thành **`RP-HY-v1`** | mẫu đại diện **≤ 15 vết / lớp × 7 lớp** (≈ 100 vết; BENT 15 vết = lấy hết), seed 139, trải 3 cáp, có / không mask chuyên gia | Reference sau khi người xác minh |
-| **L — LineVue sau** | `TR-LV` → **`RP-LV-v1`** | **30–50 ROI** (thăm dò — chưa đủ lực thống kê) theo lớp có ở LineVue (SCRATCH · ABRASION · DEPOSIT · CRUSHED nếu có) + âm khó (bóng · loá · khe sợi) | Reference sau khi người xác minh |
-| Loại trừ | VA-LV-e3 · VA-LV-q4 · EF-LV-p09 · **TG-LV-v1 / v2** · LG-LV-v15 | không đọc | QĐ 92 / 351 / 352 |
+| **H — Hydro trước** | `LG-HY` → mẫu thành **`RP-HY-v1`** | seed 139, trải 3 cáp: **10–12 vết** ở LONG_SCRATCH / SPACED_STRAND (IoU thấp đã rõ ở EXP-099) · **15 vết** ở CRUSHED / DEPOSIT / BROKEN_STRAND / WELDED_STRAND · BENT_STRAND **15 = toàn bộ**; ABRASION = NOT_AVAILABLE (Hydro không có) | Reference sau khi người xác minh |
+| **L — LineVue sau (chỉ khi qua cổng §7)** | `TR-LV` → **`RP-LV-v1`** | **30–50 ROI** (thăm dò) theo lớp có ở LineVue (LONG_SCRATCH · ABRASION · DEPOSIT · CRUSHED nếu có) + âm khó (bóng · loá · khe sợi); lớp không có mẫu = NOT_AVAILABLE, không cố lấy cho đủ bảng | Reference sau khi người xác minh |
+| Loại trừ | VA-LV-e3 · VA-LV-q4 (+ cụm ± 30) · EF-LV-p09 · **TG-LV-v1 / v2** · LG-LV-v15 | không đọc | QĐ 92 / 351 / 352 / 353 |
+Báo **số mẫu thực tế lớp × nguồn** ngay khi chọn xong (không để bảng trông như mọi lớp đã kiểm).
 
 ## 3. Cách làm (khoá trước)
-**Bước 0 — khoá:** danh sách mẫu (seed 139, sha) · phiên bản pixel engine (SAM 3 `crop_zoom` EXP-099 · khối `nen_theo_soi_v3` EXP-065 / 138 · tham số) ghi hash · Spec = EXP-113 v1.1 §2.13 (d).
-**Bước 1 — xác minh Reference (người):** Hydro: mask chuyên gia hiện cùng ảnh gốc; Andy đánh dấu từng mask **Đạt theo Spec / sửa / sai chỗ / không đủ bằng chứng** → chỉ mask "Đạt" + "đã sửa" thành `RP-HY-v1` (`verified`), còn lại `legacy_reference` (không làm mốc). LineVue: Andy **khoanh / sửa mask** trên ROI, **không thấy mask máy** (mù với engine đang đo) → `RP-LV-v1`. Ước công: ~1,5 giờ Hydro + ~1 giờ LineVue.
-**Bước 2 — chạy máy:** pixel engine từng lớp (bảng EXP-113 §2.13 (d)) từ box / điểm Reference → trạng thái `MASK_PROPOSED` / `NO_VALID_MASK` / `MULTI_FRAGMENT` / `AMBIGUOUS_BOUNDARY` / `NEEDS_HUMAN_DRAW`. Tái dùng mask EXP-099 / khối EXP-138 khi cùng box + cùng phiên bản (ghi rõ).
-**Bước 3 — ổn định (Q3):** chạy lại với tham số ± 10 % / ± 1 bậc → độ lệch Q1 / Q2.
-**Bước 4 — chấm** theo FID-000 §3.16 M7 / M8 (phủ vết trước, chất lượng có điều kiện sau; `NO_VALID_MASK` trong mẫu số, không là âm); KTC bootstrap theo **vết** (Hydro theo cụm FID-001; LineVue theo video).
-**Bước 5 (thước phụ, Q4):** trên mẫu LineVue, Andy xem mask máy (sau khi đã khoá Reference) và chấm **nhận nguyên / sửa nhẹ / sửa nặng / vẽ lại** — chỉ báo kèm (dễ bị neo, không làm thước chính).
+**Bước 0 — khoá:** danh sách mẫu (seed 139, sha) · phiên bản pixel engine (SAM 3 `crop_zoom` EXP-099 · khối `nen_theo_soi_v3` EXP-065 / 138) + **hash cấu hình đã resolve** (FID-000 M1) · Spec = **Sổ đặc tính `defect_spec.yaml` v0.4** · **bề rộng sợi = trung vị theo video** (LineVue EXP-044; Hydro đo cùng cách, ghi vào manifest) · thư viện + phiên bản skeletonizer · τ chính · canary §3b chạy xanh.
+**Reference vẽ gì (QĐ 355):** chỉ **`vung_bang_chung`** là mask Reference; `vung_ngu_canh` không vào mask; biên không rõ → `AMBIGUOUS_BOUNDARY` + vùng lõi; hai hiện tượng chồng → 2 mask, cho phép chồng pixel. Mỗi Reference ghi **`reference_method`** ∈ {`LEGACY_VERIFIED` · `HUMAN_CORRECTED` · `MACHINE_ASSISTED_CROSS` · `UNCERTAIN`} — báo **phân tầng theo `reference_method`**, không gộp.
 
-## 4. Đánh giá · tiêu chí (ghi trước)
-| Mức theo lớp × nguồn | Điều kiện (TẠM — chốt khi duyệt README) |
-|---|---|
-| **BÁM ĐƯỢC** (cho phép tự điền mask, kèm người xác nhận) | phủ vết ≥ 0,80 **và** IoU trung vị có điều kiện ≥ 0,50 (scratch: lệch đường tâm trung vị ≤ 0,5 sợi) **và** lệch ổn định ≤ 0,10 |
-| **TẠM** (mask làm gợi ý, người sửa) | phủ vết ≥ 0,50 **hoặc** IoU ≥ 0,30 |
-| **KHÔNG** (box chặt + `NEEDS_HUMAN_DRAW`) | dưới mức trên |
-| **INCONCLUSIVE** | < 10 vết Reference ở lớp đó |
-Báo: bảng lớp × nguồn × (phủ vết · IoU · boundary · mảnh · ổn định) + KTC + ảnh minh hoạ đạt / không đạt mỗi lớp. **Không** báo IoU chỉ trên vùng thành công; **không** dùng mask `legacy_reference` làm mốc.
+**Bước 1H — xác minh Reference Hydro (người verify, QĐ 356 — bỏ khoanh mù, Andy Tin #1948):** mask chuyên gia hiện cùng ảnh gốc + định nghĩa Sổ; Andy đánh dấu **Đạt theo Sổ / sửa / sai chỗ / không đủ bằng chứng** → "Đạt" = `LEGACY_VERIFIED`, "sửa" = `HUMAN_CORRECTED` → `RP-HY-v1` (`verified`); còn lại `legacy_reference` (không làm mốc). Đây là kiểm **mask chuyên gia cũ có khớp Spec mới không** + xây Reference; Reference Hydro mang cách vẽ chuyên gia (giới hạn ghi rõ). Đo neo của quy trình verify **không** làm ở đây — đã có ở EXP-113 B2 (đối chứng B1r).
+
+**Bước 2H — chạy máy Hydro:** pixel engine từng lớp từ box Reference → trạng thái `MASK_PROPOSED` / `NO_VALID_MASK` / `MULTI_FRAGMENT` / `AMBIGUOUS_BOUNDARY` / `NEEDS_HUMAN_DRAW`. Tái dùng mask EXP-099 / khối EXP-138 khi cùng box + cùng phiên bản (ghi rõ).
+**Bước 3H — Q3a** trên **2–3 lớp đại diện** (một lớp dạng mảng · LONG_SCRATCH): một tham số mỗi lần, cố định box / ảnh / phiên bản / seed; báo Δ phủ vết · Δ chỉ số · số vết đổi trạng thái; **không** chọn tham số tốt nhất trên cùng tập rồi gọi là ổn định.
+**Bước 4H — chấm Hydro** theo FID-000 M7 / M8 + §3a; KTC bootstrap theo **cụm FID-001** (chỉ 3 cáp → không tổng quát theo cáp). → **Báo cáo Hydro + CỔNG §7.**
+
+**Bước 1L — Reference LineVue (người verify chéo nguồn, QĐ 356):** Andy **verify đề xuất từ nguồn KHÁC engine đang chấm** — chấm SAM 3 thì Reference là khối pixel đã Andy verify; chấm khối pixel thì Reference là SAM 3 đã Andy verify (giống FID-000 M4: mask của bản đang chấm không làm đáp án) · `reference_method = MACHINE_ASSISTED_CROSS` + nguồn + hash · **khoá Reference trước khi mở output engine đang chấm** · ẩn tên model / điểm · xáo thứ tự ROI · ghi `prior_exposure` = EXP-099 / 138 (≠ `development_unseen` / `model_unseen`). Giới hạn: Reference thiên về hình dạng của nguồn kia; vết cả hai nguồn đều không ra → Andy vẽ (`HUMAN_CORRECTED`).
+**Bước 2L / 4L** như 2H / 4H; KTC bootstrap theo **video**.
+**Bước 5 (Q4, chỉ LineVue):** sau khi khoá Reference, Andy xem mask engine đang chấm → 4 mức `accept_as_is` / `minor_edit` / `major_edit` / `redraw` + **`active_seconds`** (trừ chờ máy / rời màn hình) + đếm thao tác (thêm / xoá pixel · sửa vùng · tách / ghép · vẽ lại · UNCERTAIN) + `final_action` — trang vẽ EXP-113 tự ghi; riêng thời gian `NO_VALID_MASK` / `AMBIGUOUS_BOUNDARY`. Thước phụ (Andy vừa vẽ Reference → không phải công của người chưa thấy ảnh).
+
+**Thời gian Andy (≈ 150 phút, ước — GPT CONS-076):** Hydro xác minh ≈ 55' · LineVue verify chéo ≈ 55' · kiểm Reference / UNCERTAIN / log ≈ 15' · Q4 ≈ 10' · dự phòng ≈ 15'. Thiếu giờ → bỏ **Q4 trước**; **không** bỏ kiểm Reference.
+
+### 3a. Chỉ số mask — giao thức (FID-000 M7 giao cho README này; QĐ 356 theo GPT CONS-076 Q3 / Q4)
+**Nhóm lớp:** **AREA_MASK** = ABRASION · DEPOSIT · CRUSHED · WELDED_STRAND · BROKEN_STRAND · **THIN_STRUCTURE** = LONG_SCRATCH (BROKEN_STRAND thêm `fragment_recall`) · **RELATIONAL_GEOMETRY** = SPACED_STRAND · BENT_STRAND (khe / trục sợi — không phải mảng pixel).
+| Chỉ số | Định nghĩa (khoá) | Nhóm |
+|---|---|---|
+| `mask_coverage` | vết Reference có mask máy hợp lệ ghép được (Tầng A EXP-113 §3.4) / **mọi** vết Reference; `NO_VALID_MASK` trong mẫu số | mọi nhóm (Q1) |
+| IoU | trên vết có mask hợp lệ **và** Reference `verified`; thiếu Reference → **NOT_EVALUABLE** | AREA_MASK |
+| `boundary_f_tau` | F1 giữa pixel biên máy và biên Reference, khớp khi khoảng cách ≤ τ (biên = pixel mask có ≥ 1 lân cận 4 ngoài mask) | AREA_MASK |
+| skeleton | `skimage.morphology.skeletonize` (phiên bản khoá ở Bước 0), ảnh nhị phân **gốc** (không resize), connectivity **8**; **không** xoá gì khỏi Reference; với mask máy, nhánh metric lọc thành phần < (0,1 sợi)² và **báo diện tích / chiều dài bị loại**; tỉa nhánh cụt (endpoint → junction) có chiều dài **geodesic** < 0,25 sợi, giữ kết quả trước / sau tỉa | THIN |
+| `skeleton_recall` / `skeleton_precision` | % pixel skeleton Reference có pixel skeleton máy trong ≤ τ (nearest-neighbor) / ngược lại; báo **riêng hai chiều** | THIN |
+| `centerline_distance_p50 / p95` | khoảng cách nearest-neighbor đối xứng (gộp hai chiều), báo **px và sợi** | THIN |
+| `fragment_recall` | fragment theo `instance_id + fragment_id` của Reference; fragment "bắt" khi ≥ 50 % chiều dài skeleton của nó có skeleton máy trong ≤ τ; báo **cả** tỉ lệ fragment **và** tỉ lệ chiều dài tổng | THIN · BROKEN_STRAND |
+| `false_connection_rate` | % thành phần liên thông của mask máy chạm ≥ 2 instance Reference **độc lập** (instance khoá trước khi tính) | THIN · vùng dày |
+| `clDice` | chuẩn (Shit et al. CVPR 2021) — **chẩn đoán**, không quyết | THIN |
+| τ | **τ chính = max(2 px, 0,1 sợi)** khoá Bước 0 + báo **độ nhạy τ ∈ {2 px · 0,05 · 0,1 · 0,2 sợi}** | THIN · boundary |
+| bề rộng vết | 2 × distance transform tại skeleton Reference (bỏ điểm đầu mút / giao nhánh / khoảng cách 0) → median + p10 / p90 mỗi vết; báo **`width_px` + `width_strand_ratio` + `sampling_scale`**; phân tầng chính theo sợi (< 0,1 · 0,1–0,3 · > 0,3) + cờ **`ultra_thin_px`** (1–3 px) báo riêng. **Chưa** kết luận tần suất vết 1–3 px trước khi có histogram (Claude sai ở phiếu CONS-076 — suy từ trung vị) | THIN |
+| Quy ước rỗng | Reference rỗng → loại khỏi mẫu (ghi lý do) · máy rỗng / `NO_VALID_MASK` → tính trong `mask_coverage`, chỉ số chất lượng = NOT_EVALUABLE cho vết đó · skeleton rỗng sau lọc → recall 0, precision NOT_EVALUABLE | mọi nhóm |
+| RELATIONAL_GEOMETRY | v0.3: chỉ `mask_coverage` + tỉ lệ `NEEDS_HUMAN_DRAW`; **Q2 = NOT_EVALUABLE** (thiếu chỉ số đặc thù — ghi rõ). Backlog: SPACED sai số khoảng cách 2 trục · rộng khe p50 / p95 · tỉ lệ dài khe bắt · khe giả; BENT sai số đường tâm · góc tiếp tuyến **mod 180°** · vị trí bắt đầu cong · tỉ lệ dài đoạn cong (GPT CONS-076 Q6) | RELATIONAL |
+
+### 3b. Canary đỏ trước (chạy ở Bước 0, trước mọi số thật)
+**K1** hai đường thẳng 1 px lệch 1 px, τ = 2 → skeleton P = R = 1 · **K2** máy rỗng → `mask_coverage` giảm, chất lượng NOT_EVALUABLE · **K3** Reference 2 fragment, máy bắt 1 → `fragment_recall` 0,5 · **K4** mask máy nối 2 instance → `false_connection_rate` > 0 · **K5** thành phần nhiễu nhỏ trong mask máy → bị lọc + được báo, Reference không đổi · **K6** vết 3 px trên sợi 50 px → `ultra_thin_px` = true, `width_strand_ratio` 0,06 · **K7** BENT_STRAND → Q2 NOT_EVALUABLE · **K8** đổi τ → bảng độ nhạy đủ 4 mức.
+
+## 4. Báo cáo kết quả (ghi trước) — KHÔNG cấp quyền PREFILL
+Mỗi lớp × nguồn × `reference_method`: **n_reference · n_mask_proposed · n_no_valid_mask** · `mask_coverage` · median + p25 / p75 / p95 các chỉ số §3a · KTC 95 % bootstrap (Hydro theo cụm · LineVue theo video; không bootstrap pixel) · biểu đồ từng vết · ảnh minh hoạ tốt / kém · Δ Q3a · mức bằng chứng FID-000 M11 (1–9 EXPLORATORY · 10–29 PRELIMINARY — mẫu ≤ 15 vết nên **mọi lớp ≤ PRELIMINARY**).
+**Hai trục báo riêng** — **phủ vết** và **chất lượng có điều kiện** — **không** gộp bằng OR / AND thành một mức (lỗi v0.2, GPT CONS-076 Q5).
+**Nhãn định hướng** (chỉ gợi ý bước sau, không phải PASS / quyền): **PROMISING** = đáng thử làm mask gợi ý ở bước kiểm chứng tiếp · **REVIEW_REQUIRED** = chỉ dùng khi người sửa · **NOT_RECOMMENDED** = box chặt + `NEEDS_HUMAN_DRAW`. Vạch tham khảo (V3, chưa hiệu chuẩn): PROMISING khi phủ vết ≥ 0,80 **và** (AREA: IoU p50 ≥ 0,50 · THIN: centerline p50 ≤ 0,5 sợi **và** skeleton_recall ≥ 0,70) **và** |Δ Q3a| ≤ 0,10. n < 10 → INCONCLUSIVE · thiếu Reference → NOT_EVALUABLE · lớp không có mẫu → NOT_AVAILABLE.
+**Quyền tự điền mask** = **QĐ của Andy** sau khi xem số **và** kiểm chứng trên video LineVue chưa dùng phát triển — không suy từ bảng này.
+**Không** báo IoU chỉ trên vùng thành công; **không** dùng `legacy_reference` làm mốc.
 
 ## 5. Đầu ra
-`runs/ALN-EXP-139/` · `rp_hy_v1.json` / `rp_lv_v1.json` (Reference + cờ `verified` / `legacy_reference`, sha) · `bam_pixel_theo_lop.csv` · báo cáo + Word · đề xuất cập nhật EXP-113 §2.13 (d) cột "Đề xuất vùng / mask" + Sổ đặc tính (cột trạng thái) · sổ cái · DATASET_TABLE (đăng ký `RP-HY-v1` / `RP-LV-v1`).
+`runs/ALN-EXP-139/` · `rp_hy_v1.json` / `rp_lv_v1.json` (Reference + `reference_method` + `verified` / `legacy_reference` + lineage nguồn đề xuất, sha) · `bam_pixel_theo_lop.csv` · `do_nhay_tau.csv` · `q3a.csv` · `q4_cong.csv` (`active_seconds`, thao tác, `final_action`) · báo cáo + Word · đề xuất cập nhật EXP-113 v1.1 §2.13 (d2) + Sổ đặc tính (cột trạng thái) · sổ cái · DATASET_TABLE (đăng ký `RP-HY-v1` / `RP-LV-v1`).
 
-## 6. Rủi ro
+## 6. Rủi ro / giới hạn
 - Người xác minh = Andy (một người, không chuyên gia) → Reference là **"đồng thuận nội bộ"**; ca khó để UNCERTAIN, không ép.
-- Mẫu LineVue 30–50 ROI là **thăm dò**; số chỉ để chọn hướng, không để tuyên bố chất lượng.
-- Vết Hydro nhân tạo, 3 cáp → không suy ra LineVue (EXP-095 riêng nguồn 8 / 8).
-- Andy đã thấy kết quả EXP-099 / 138 trước đây → bước LineVue mù với mask máy **của lần này**, nhưng không mù với kinh nghiệm cũ (ghi giới hạn).
+- Reference Hydro mang cách vẽ chuyên gia (verify mask đang thấy); Reference LineVue mang hình dạng nguồn đề xuất kia (verify chéo) — ghi theo `reference_method`.
+- Mẫu ≤ 15 vết / lớp (1 vết ≈ 6,7 điểm %) · LineVue 30–50 ROI → **chọn hướng**, không tuyên bố chất lượng.
+- Hydro vết nhân tạo, 3 cáp → không suy ra LineVue (EXP-095 riêng nguồn 8 / 8).
+- Andy đã thấy EXP-099 / 138 → `current_run_blind` chỉ với output lần này.
 
-## 7. Thứ tự
-Andy duyệt README (cùng gói GT) → Bước 0 → 1 (Hydro) → 2 → 3 → 4 Hydro → 1 (LineVue) → 2 → 4 LineVue → 5 → báo cáo. Kết quả quyết bước sau: EXP-113 v1.1 §2.13 (d) · T48 (Hydro Pixel GT mẫu) · T34 (pixel full-strip).
+## 7. Thứ tự + CỔNG sau Hydro (Andy Tin #1945)
+Andy duyệt README → Bước 0 (canary §3b xanh) → 1H → 2H → 3H → 4H → **báo cáo Hydro** → **CỔNG: Andy quyết** (a) làm phần LineVue như §2 · (b) thu hẹp (lớp / ROI) · (c) dừng — kèm lý do từ số Hydro → (nếu làm) 1L → 2L → 4L → 5 → báo cáo cuối. Kết quả quyết bước sau: EXP-113 v1.1 §2.13 (d2) · T48 (Hydro Pixel GT mẫu) · T34 (pixel full-strip).
+**Để sau (P2, ghi chờ):** Q3b nhiễu đầu vào · metric RELATIONAL_GEOMETRY đầy đủ · khoanh mù Hydro (đã bỏ theo Andy Tin #1948).
 
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| **v0.3 APPROVED** | 2026-11-16 | **QĐ 359** (Andy Tin #1956) — duyệt README; việc tiếp ALN-340 Bước 0 (canary K1–K8) |
+| v0.3 DRAFT | 2026-11-16 | **QĐ 356** (Andy Tin #1949 "đồng ý" phương án [CONS-076 REPORT v0.2](../../docs/records/consultations/ALN-CONS-076_20261116_CONSULTATION_REPORT_TONG_HOP_DO_BAM_PIXEL_EXP139.md) §4, 14 chỗ): §7 **cổng sau Hydro** · 1H Andy verify mask chuyên gia, **bỏ khoanh mù** (Tin #1948) · 1L **verify chéo nguồn** (khối ↔ SAM 3, M4) · `reference_method` · §3a giao thức đầy đủ (skimage, connectivity 8, geodesic, quy ước rỗng, fragment theo id, false_connection) · bề rộng sợi theo video · τ + độ nhạy · `width_px` + sợi + `ultra_thin_px` · §3b canary K1–K8 · §4 bỏ quyền PREFILL, **hai trục riêng (bỏ OR)**, nhãn PROMISING / REVIEW_REQUIRED / NOT_RECOMMENDED · RELATIONAL_GEOMETRY Q2 = NOT_EVALUABLE · Q3a 2–3 lớp (Q3b P2) · Q4 + `active_seconds` · mẫu Hydro 10–12 vết lớp IoU thấp · bảng 150 phút |
+| v0.2 DRAFT | 2026-11-16 | Đồng bộ QĐ 353–355: Spec = Sổ đặc tính v0.4 (3 vùng pixel; Reference chỉ vẽ `vung_bang_chung`) · §3a định nghĩa chỉ số mask (nháp) · nhóm bề rộng theo sợi · M11 PRELIMINARY · NOT_EVALUABLE khi thiếu Reference. Gửi tư vấn [ALN-CONS-076](../../docs/records/consultations/ALN-CONS-076_20261116_CONSULTATION_REQUEST_DO_BAM_PIXEL_EXP139.md) (Andy Tin #1944) |
 | v0.1 DRAFT | 2026-11-16 | Tạo trong gói GT (Andy Tin #1927; QĐ 351 B11 / QĐ 352). Chờ Andy duyệt (QĐ 109) |
