@@ -1,5 +1,5 @@
 # ALN-EXP-134 — GPT zero-shot gọi tên 7 box nháp B ở Stage 1 (kiến trúc pilot): có / không kèm số đo đặc tính — trùng Andy bao nhiêu
-ID: ALN-EXP-134 | Version: v1.1 | Status: APPROVED — v1.1 §10 (r4) Andy Tin #1818 "duyệt chạy cho đủ chạy mới luôn, kết quả thử nghiệm trước dùng tham khảo" (QĐ 346): chạy MỚI cả A (prompt v2, ảnh sạch) và B (+ Feature Card v2 LOVO) trên 222 box · A0_cũ chỉ tham khảo · trần 5 USD (v1.0: Tin #1737, QĐ 335) | Date: 2026-11-15
+ID: ALN-EXP-134 | Version: v1.2 | Status: DONE — TÍN HIỆU Feature Card +0,08 macro-F1 (KTC [0,001–0,211]) · GPT A / B đều yếu, gọi NON_DEFECT 47–57 % lỗi thật (EXPLORATORY, §11) · README v1.1 APPROVED §10 (r4) Andy Tin #1818 "duyệt chạy cho đủ chạy mới luôn, kết quả thử nghiệm trước dùng tham khảo" (QĐ 346): chạy MỚI cả A (prompt v2, ảnh sạch) và B (+ Feature Card v2 LOVO) trên 222 box · A0_cũ chỉ tham khảo · trần 5 USD (v1.0: Tin #1737, QĐ 335) | Date: 2026-11-15
 Truy vết: SRS-KT-005, SRS-S1-005 · [QĐ 333](../../docs/records/source/20261115_andy_aln_qd333_gpt_don_gian_truoc.md) (GPT đơn giản trước) · [QĐ 334](../../docs/records/source/20261115_andy_aln_qd334_kien_truc_pilot.md) (kiến trúc vận hành pilot) · FID-026 v0.3 lõi T28a + T28c · TASK v0.2 **T32 / T28c** (§6b bước 1b) | Bước pipeline: 9 (Stage 1)
 Hai bảng (QĐ 336 / 337): **dữ liệu** = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` bộ nhãn `pilot_t11` · `q4_exp032` (kiểm sha) · **đặc tả** = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) sheet A (class card) · sheet C / E (Feature Card — v1.1: theo `feature_id`)
 Owner: Andy Phan | Author: Claude | Dự án: AutoLine | Phần nặng: `runs/ALN-EXP-134/` | Train: KHÔNG | Chi phí: **USD (GPT)** — ước ≤ 3 USD, **trần 5 USD** (§6)
@@ -201,9 +201,30 @@ Andy: *"A0: chỉ ảnh + Class Card — trước đây đã từng chạy thì 
 ### 10.5 Mô tả trước khi chạy (0 USD, không phải kết quả)
 Feature Card: lớp khớp chữ ký nhiều nhất = nhãn Andy ở LONG_SCRATCH 113 / 170 · ABRASION 15 / 27 · DEPOSIT 7 / 25. Chữ ký lấy từ EXP-095 đo trên phần lớn chính các box này (nhãn v2) → **lạc quan, không dùng làm số chấm**; cho thấy thẻ gợi đúng nhiều ở scratch, yếu ở deposit.
 
+## 11. Kết quả v1.1 (16/11 UTC · 140 / 140 request · 0 schema fail · **1,91 USD** · `runs/ALN-EXP-134/v11/` · [cham_v11.py](cham_v11.py) → `cham.json`) — EXPLORATORY
+![recall theo lớp](figs/v11_recall_theo_lop.png)
+*Cách đọc: cột = tỉ lệ box gọi đúng lớp Andy v5; A0_cũ / máy EXP-118 = tham khảo (218 box). Hình phải: tỉ lệ lỗi thật GPT gọi NON_DEFECT.* ([ve_v11.py](figs/ve_v11.py))
+
+| Lớp (n) | A recall · P · F1 | B recall · P · F1 | A0_cũ (tham khảo) | Máy EXP-118 (tham khảo) |
+|---|---|---|---|---|
+| LONG_SCRATCH (170) | 0,28 · 0,71 · 0,40 | **0,36** · 0,81 · 0,50 | 156 / 169 | 151 / 169 |
+| DEPOSIT (25) | 0,12 · 1,00 · 0,21 | **0,20** · 0,42 · 0,27 | 1 / 25 | 13 / 25 |
+| ABRASION (27) | 0,41 · 0,55 · 0,47 | **0,59** · 0,55 · 0,57 | 11 / 24 | 6 / 24 |
+| **macro-F1** | **0,362** [0,215–0,515] | **0,446** [0,326–0,604] | | |
+- **Q1 Feature Card:** B − A = **+0,084**, KTC 95 % theo video (16 video) **[0,001 – 0,211]** → đạt tiêu chí ghi trước (≥ 0,05 · cận dưới > 0) → **TÍN HIỆU Feature Card giúp** (sát ngưỡng, EXPLORATORY). Bị neo: 84 box thẻ gợi sai — A đúng 17 · B đúng 17 (không kéo xuống), B theo gợi ý sai 23; 135 box thẻ gợi đúng — A 44 → B **65**.
+- **Phát hiện lớn — prompt v2 làm GPT gạt lỗi thật:** gọi **NON_DEFECT 57 % (A) / 47 % (B)** box lỗi thật; scratch → NON_DEFECT **117 / 170 (A)**. A0_cũ (prompt mở / thẻ cũ) gọi đúng scratch 156 / 169 → **Q2: prompt lớp đóng v2 KÉM hơn A0_cũ** ở scratch. Nghi nguyên nhân: phần định nghĩa âm / NON_DEFECT quá mạnh + định nghĩa scratch "chạy DỌC sợi" (mâu thuẫn số đo, T29) — chưa kiểm.
+- **Q3 Verification 4b:** CONFLICT 55 (A) / 52 (B) box — **46 / 55 và 43 / 52 sai thật** (≈ 84 %) → kiểm chéo mô tả bắt sai tốt.
+- USD / ảnh ≈ 0,015 – 0,017.
+**Kết luận (§10.4d):** Feature Card **có tín hiệu giúp** (+0,08) nhưng **A và B đều yếu** (macro-F1 0,36 / 0,45 < máy EXP-118 ở scratch / deposit) → **GPT chưa làm bộ gọi lớp chính**; không PREFILL. Giữ: Feature Card trong luồng GPT (khi dùng) · cờ CONFLICT 4b.
+## 6. Đánh giá · bài học (v1.1)
+1. Prompt lớp đóng có định nghĩa âm mạnh → GPT gạt lỗi thành NON_DEFECT; prompt phải cân **định nghĩa âm** với tỉ lệ thực (tập toàn lỗi) — sửa prompt trước khi thử thêm (không tốn thêm khi chưa sửa).
+2. Đặc tính đo giúp GPT ở cả 3 lớp (abrasion +0,18 recall) — hướng Spec → VLM có cơ sở; nhưng nguồn tốt nhất từng lớp vẫn khác nhau (§10.4c) → Decision Policy gộp nguồn.
+3. Việc tiếp đề xuất (README mới, Andy duyệt): sửa phần định nghĩa âm / scratch (sau T29) → chạy lại A / B nhỏ; học lại bộ gọi lớp DINOv2 + 17 chỉ tiêu.
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| **v1.2 DONE** | 2026-11-16 | §11 kết quả + §6 đánh giá: 140 request, 1,91 USD · B − A +0,084 [0,001–0,211] · NON_DEFECT 57 / 47 % · 4b 84 % |
 | **v1.1 APPROVED** | 2026-11-15 | **QĐ 346 (Andy Tin #1818):** duyệt §10 r4 · chạy mới cả A và B (QĐ 345 "chỉ A1" thay bằng chạy đủ) · A0_cũ = tham khảo |
 | v1.1 DRAFT (r4 — bản trình duyệt) | 2026-11-15 | §10.4e QĐ 345 (Andy Tin #1813): A0 = kết quả cũ 218 box (5 lượt LVL, truy nguồn từng box) · chỉ chạy A1 ≈ 1,5 USD |
 | v1.1 DRAFT (r3) | 2026-11-15 | §10.4c Grok (phân tích 3 nguồn 0 USD) · §10.4d checklist P0 / P1 GPT: rò rỉ 0 / 222 · 16 fold video · feature_id + trạng thái + quyền trong Feature Card |
