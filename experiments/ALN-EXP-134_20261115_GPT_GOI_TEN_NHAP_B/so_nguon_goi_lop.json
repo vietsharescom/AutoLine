@@ -1,0 +1,48 @@
+{
+ "n_box": 218,
+ "lop": {
+  "LONG_SCRATCH": 169,
+  "DEPOSIT": 25,
+  "ABRASION": 24
+ },
+ "theo_lop": {
+  "LONG_SCRATCH": {
+   "n": 169,
+   "gpt_cu": 156,
+   "may_exp118": 151,
+   "chu_ky_lovo": 87
+  },
+  "DEPOSIT": {
+   "n": 25,
+   "gpt_cu": 1,
+   "may_exp118": 13,
+   "chu_ky_lovo": 7
+  },
+  "ABRASION": {
+   "n": 24,
+   "gpt_cu": 11,
+   "may_exp118": 6,
+   "chu_ky_lovo": 16
+  }
+ },
+ "bo_sung": {
+  "LONG_SCRATCH": {
+   "gpt_sai": 13,
+   "trong_do_may_dung": 10,
+   "trong_do_chu_ky_dung": 3,
+   "gpt_dung_may_sai": 15
+  },
+  "DEPOSIT": {
+   "gpt_sai": 24,
+   "trong_do_may_dung": 13,
+   "trong_do_chu_ky_dung": 7,
+   "gpt_dung_may_sai": 1
+  },
+  "ABRASION": {
+   "gpt_sai": 13,
+   "trong_do_may_dung": 4,
+   "trong_do_chu_ky_dung": 7,
+   "gpt_dung_may_sai": 9
+  }
+ }
+}

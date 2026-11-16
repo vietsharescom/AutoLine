@@ -26,3 +26,12 @@ def test_bat_duoc_thieu_link(tmp_path):
     assert any("DESCRIPTIVE_ONLY" in x for x in loi)
     assert any("loader EXP cũ" in x for x in loi)
     assert any("Sổ đặc tính" in x for x in loi)
+    assert any("Kết quả cũ đã tra" in x for x in loi)       # QĐ 339 — AIMS E0
+
+
+def test_co_muc_ket_qua_cu_thi_sach(tmp_path):
+    d = tmp_path / "experiments/ALN-EXP-999_20261116_X"
+    d.mkdir(parents=True)
+    (tmp_path / "docs/features").mkdir(parents=True)
+    (d / "README.md").write_text("## 0. Kết quả cũ đã tra\nsheet 11", encoding="utf-8")
+    assert not any("Kết quả cũ đã tra" in x for x in CD.hai_bang_thieu(tmp_path))

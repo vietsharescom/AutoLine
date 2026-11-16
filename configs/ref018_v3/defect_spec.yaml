@@ -329,3 +329,275 @@ lop:
   dinh_nghia_am: vùng âm — không box (QĐ 286); nghi lỗi thật → REVIEW
   nguon_am: QĐ 280 / 286
 ghi_chu_anh: 'QĐ 293: ảnh âm trỏ ẢNH GỐC + box (data/raw); ảnh cắt cat_chuan / Andy1011 là tạm, sẽ xoá'
+
+# ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — quy_doi_ten_gpt, thang_muc, khong_loi_sat_nguong ----
+quy_doi_ten_gpt:
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  luat: 'chữ thường, khớp chuỗi con theo thứ tự bảng; không khớp → KIEM (người xem). Họ vết xước → LONG_SCRATCH, tên xuất ''scratch'' (QĐ 213 / 214); dirt / mold → OTHER (V2 ghi ''bỏ'' — QĐ 286: OTHER =
+    vùng âm). Code: src/autoline/ten_lop.py'
+  dong_v2:
+  - id: T2-N1
+    ten: Danh sách lớp đóng
+    nguong: mọi box phải thuộc 1 lớp hoặc uncertain
+    thong_so: 7 Hydro (tên xuất long scratch → scratch, QĐ 214) + abrasion (+ corrosion chờ Andy chốt) + uncertain; không 'other'
+    don_vi: '-'
+    trang_thai: TAM
+    viec: chốt bộ lớp v1 (ALN-195)
+    tai_lieu:
+    - docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md
+    nguon: V0
+    nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  - id: T2-N2
+    ten: Quy đổi chữ GPT → lớp
+    nguong: kiểm dấu hiệu trước khi nhận; không qua → cờ 'kiểm'
+    thong_so: 'melt / fused → welded · gap → spaced · dent / crush → crushed · HỌ VẾT XƯỚC → tên xuất SCRATCH (QĐ 213 gộp + QĐ 214 tên): long scratch · scratch · surface scratch · scraping / scrape / scraped
+      strand · gouge · gouge-nick · surface gouge · surface gouging · long scrape · strand scraping → scratch; KHÔNG xuất gouge; độ dài = thuộc tính (ngắn < 1 · vừa 1–3 · dài > 3 sợi); Hydro long scratch
+      = scratch · coating / residue → deposit · worn → abrasion · dirt / mold → bỏ'
+    don_vi: '-'
+    trang_thai: TAM
+    viec: 'code ten_lop.py + test · chờ Andy: surface / strand abrasion (RPT-027 quy về scratch, nay có lớp abrasion QĐ 212)'
+    tai_lieu:
+    - docs/records/references/ALN-REF-018_20261109_DAC_TA_KY_THUAT_LOI_VA_TEN_LOP.md
+    - docs/records/reports/ALN-RPT-027_20261106_PARETO_TEN_GPT_LINEVUE/README.md
+    - docs/records/source/20261109_andy_aln_qd214_ten_xuat_scratch.md
+    nguon: V0
+    nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  - id: T2-N3
+    ten: Độ chính xác gọi tên tối thiểu
+    nguong: đề xuất ≥ 85 % / lớp mới cho tự gán không cờ
+    thong_so: 'GPT LineVue: long scratch 97 · deposit 37 · crushed 0 · GPT gọi ABRASION 120 / 702 box (LineVue 68 / 438 · Hydro 52 / 264) → Andy đồng ý abrasion chỉ 18 / 120 = 15 % (LV 16 · Hy 2); LV còn
+      lại = long scratch 21 · welded 19 · deposit 5 · gouge 4 · không lỗi 3; Hydro chuyên gia (không có lớp abrasion) = deposit 20 · không trúng 11 · long scratch 10 · crushed 4 · spaced 4 · welded 2 ·
+      bent 1. Ngược lại 31 box Andy xếp abrasion: GPT gọi abrasion 18 · scrape 5 · gouge 6 · khác 2 (RPT-030 v3, phiên 32)'
+    don_vi: '%'
+    trang_thai: TAM
+    viec: đo RF theo lớp trên E3 khi nghiệm thu
+    tai_lieu:
+    - docs/records/reports/ALN-RPT-028_20261106_GPT_THAY_GI_SO_DINH_NGHIA/README.md
+    nguon: V0 · V3
+    nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  ghi_chu_v3: T2-N1 V2 ghi '7 Hydro + abrasion, không other' — đã thay bằng cây 8 lớp + OTHER (QĐ 324 / 285). T2-N2 'surface / strand abrasion' chờ Andy (V2) — nay khớp ABRASION (QĐ 212).
+  bang_nguon: configs/taxonomy/source_class_mapping_v0.1.yaml nguon.gpt_tu_khoa  # NGUỒN DUY NHẤT (Andy Tin #1799) — bảng từ khoá QĐ 341 trùng đã gỡ; code autoline.ten_lop đọc ở đó
+thang_muc:
+- node: LONG_SCRATCH
+  ten_v2: Scratch — vết xước (gồm gouge)
+  khong_loi: tương phản < 0,30 · hoặc rộng < 0,25 / dài < 1 sợi (cờ sát ngưỡng) · hoặc phản sáng theo cung sợi
+  nhe: dài 1–3 sợi · rộng 0,25–0,33 sợi (Hydro light < 1/3 sợi)
+  ro: dài > 3 sợi hoặc rộng ≥ 1/3 sợi (Hydro important)
+  nang: 'rãnh sâu: cặp mép sáng–tối (gouge) + rộng ≥ 0,5 sợi'
+  trang_thai: 'TAM — đề xuất Tin #1057, chưa kiểm'
+  phan_biet: 'vs abrasion: bóng mịn ≤ 0,046 · vs deposit: ngang ≤ 0,58 sợi · vs welded: ngang ≤ 0,93 sợi · vs crushed: dài / rộng ≥ 3,5 (crushed < 3,5) · vs phản sáng / mép sợi: hướng cắt sợi'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: ABRASION
+  ten_v2: Abrasion — mài mòn (lớp LineVue, QĐ 212 / 215)
+  khong_loi: coh ≥ 0,99 (vân nguyên) dù sáng bao nhiêu — VD U3 420andy
+  nhe: 'coh 0,94–0,98 · sáng nổi ≤ 2,4 · rộng < 1 sợi — VD U1 420andy (Andy: abrasion nhẹ)'
+  ro: coh 0,80–0,94 hoặc sáng nổi 2,4–4,9 hoặc rộng 1–2 sợi
+  nang: coh < 0,80 hoặc sáng nổi > 4,9 hoặc rộng > 2 sợi
+  trang_thai: 'TAM — đề xuất Tin #1055, mốc từ p10 / trung vị / p90 47 box Andy; nhiễu nền coh ±0,02'
+  phan_biet: 'vs loá / bóng: coh ≥ 0,99 · vs scratch: bóng mịn > 0,046 · vs crushed: KHÔNG tách bằng bề mặt (AUC 0,61) → cần hình dạng sợi; Q23: crushed không bóng (0,037) + có hõm tối · vs welded LV: phá
+    vân 0,75'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: CRUSHED
+  ten_v2: Crushed — ép bẹp / dập
+  khong_loi: 'không thấy biến dạng → xét abrasion / scratch (T2-B3; Andy: kiểu U1 = abrasion nhẹ)'
+  nhe: biến dạng < 1 sợi (Hydro light)
+  ro: biến dạng > 1 sợi (Hydro important)
+  nang: sợi dẹt hẳn / lộ lớp dưới (gần broken)
+  trang_thai: TAM — theo Hydro S1; LineVue rất ít mẫu (QĐ 218)
+  phan_biet: 'vs scratch: gọn (dài / rộng < 3,5) · vs abrasion: hõm tối + không bóng (Q23) — chưa chắc trên nhiều mẫu · vs deposit: phá vân (deposit vân nguyên) · vs bóng mép: viền lõm (T2-G14)'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: DEPOSIT
+  ten_v2: Deposit — bám cặn / overheat chưa chảy (QĐ 220)
+  khong_loi: chấm nhỏ < 0,014 sợi² chỉ tối, không mép sáng → mốc / bụi (T2-D1 / S16) · khe bụi mảnh đều, không lan, không đổi màu (T2-D3)
+  nhe: vệt dơ tối dọc sợi / khe · bụi dày lan ra mặt sợi (đang hình thành — QĐ 256 / 258 a)
+  ro: phồng rộp dọc đường xoắn / biến màu nâu (QĐ 256 / 258 b) · cặn băng keo / vết keo (258 e)
+  nang: cháy đen (kiểu Hydro) · chảy TRÀN ra mặt cáp chưa đứt sợi (258 d) → khi chảy ĐỨT sợi = welded (QĐ 220) / broken
+  trang_thai: TAM — theo giai đoạn Andy QĐ 256 / 258, chưa có số đo; T2-D3 đã thu hẹp (chờ Andy chốt)
+  phan_biet: 'vs mốc / chấm: cỡ + màu (CHƯA khép — EXP-073; 420andy deposit không tối hơn mốc D1) · vs crushed / welded: vân nguyên (welded phá vân coh 0,67, coh + cạnh ≥ 1,35) · deposit khối thô coh thấp
+    dễ bị gọi welded (Andy1011) · vs welded (QĐ 220 + 258 d): LineVue chảy TRÀN trên mặt, sợi còn liền = deposit; Hydro chảy + ĐỨT sợi = welded · vs abrasion / crushed (258 c): cạ dây dẫn để lại lớp ĐEN
+    BÁM (sần, che vân) cạnh vùng cạ sáng = deposit; chỉ mòn phẳng mịn, mép thoi gọn, không lớp bám = abrasion / crushed (MC 16) · vs corrosion (258 e): lớp đỏ / cam do keo chảy + mép vuông góc trục cáp
+    = deposit · vs bóng râm (T1-15): bóng giữ vân liền, keo che vân + mép bong tróc · hướng (258 b): phồng rộp trục ≈ hướng sợi xoắn, xước cắt ngang sợi · vs abrasion (258 f): sủi bọt sáng nhưng MỜ (bóng
+    mịn thấp), sần hạt, ụn lên; abrasion sáng BÓNG mịn ≥ 0,05 · vs crushed (258 f): lỗ lủng nằm trong mảng bột sần, viền cáp không lõm'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: WELDED_STRAND
+  ten_v2: Welded strand — chảy hàn (kim loại chảy, QĐ 220)
+  khong_loi: — (recall cao, không loại vì nhỏ)
+  nhe: superficial
+  ro: partial (sợi dính)
+  nang: deep (sợi đứt do chảy)
+  trang_thai: TAM — mức Hydro
+  phan_biet: 'vs deposit: phá vân + cạnh · vs abrasion LV: phá vân 0,75 (bề mặt gần nhau, khác chủ yếu cỡ)'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: SPACED_STRAND
+  ten_v2: Spaced strand — hở sợi
+  khong_loi: khe bụi đều bình thường (T2-D3)
+  nhe: hở, KHÔNG thấy lớp sợi dưới
+  ro: THẤY lớp sợi dưới
+  nang: —
+  trang_thai: TAM — Hydro; độ rộng khe CHƯA
+  phan_biet: 'vs bent: khe đều + không đáy tối · vs khe bụi (T2-D3): không thấy lớp dưới, khe đều'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: BENT_STRAND
+  ten_v2: Bent strand — cong sợi
+  khong_loi: —
+  nhe: lệch < 1 sợi
+  ro: lệch > 1 sợi
+  nang: —
+  trang_thai: TAM — Hydro; chưa đo được (cần mask từng sợi)
+  phan_biet: 'vs broken: góc khe (3° vs 13°) · vs spaced: đáy khe tối + khe không đều'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: BROKEN_STRAND
+  ten_v2: Broken strand — đứt sợi
+  khong_loi: —
+  nhe: partial
+  ro: complete
+  nang: extracted
+  trang_thai: TAM — Hydro S1
+  phan_biet: 'vs bent: góc · không khe tối → cờ người xem (ALN-241)'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- node: CORROSION
+  ten_v2: Corrosion — ăn mòn / bóc lớp (chờ Andy chốt lớp)
+  khong_loi: biến màu không hư bề mặt → thẻ ảnh (T2-C2)
+  nhe: CHƯA
+  ro: CHƯA
+  nang: CHƯA
+  trang_thai: CHUA
+  phan_biet: 'vs discoloration (T2-C2): có hư bề mặt'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+khong_loi_sat_nguong:
+- id: T2-B1
+  ten: Scratch rất nhỏ / đứt quãng
+  nguong: 'TẠM: dưới ngang 0,25 sợi hoặc dài < 1 sợi → cờ ''sát ngưỡng'''
+  thong_so: chưa có số
+  mo_ta: Vạch rất mảnh ngắn do phản xạ; dưới ngưỡng không phải lỗi
+  don_vi: sợi
+  trang_thai: TAM
+  viec: EXP-047 v0.8 (mask SAM 3)
+  tai_lieu:
+  - experiments/ALN-EXP-047_20261108_NGUONG_NHIN_DEN_ABRASION_SCRATCH/README.md
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-B2
+  ten: Vệt sáng / mòn nhẹ
+  nguong: 'TẠM: rộng < 1 sợi → không báo, cờ'
+  thong_so: chưa có số
+  mo_ta: Hơi sáng hơn bình thường, chưa phải abrasion
+  don_vi: sợi
+  trang_thai: TAM
+  viec: EXP-047 v0.8
+  tai_lieu:
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-B3
+  ten: Crushed nhẹ
+  nguong: không thấy biến dạng → long scratch (QĐ 138)
+  thong_so: chưa có
+  don_vi: sợi
+  trang_thai: TAM
+  viec: EXP-047 nhánh D
+  nguon: V1
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-D1
+  ten: Mốc / bụi / chấm đen
+  nguong: KHÔNG box
+  mo_ta: Chấm tròn / méo, rời, CHỈ TỐI, không mép sáng, không độ dày; 'tối hơn' KHÔNG phải dấu hiệu lỗi (ô không lỗi còn tối hơn)
+  don_vi: '-'
+  trang_thai: TAM
+  viec: ≥ 50 mẫu âm có xác nhận (58 ô EXP-047 sẵn)
+  tai_lieu:
+  - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-D2
+  ten: Chấm đen dọc biên cáp
+  nguong: KHÔNG box
+  mo_ta: Dãy chấm sát mép cáp như bụi
+  don_vi: '-'
+  trang_thai: TAM
+  viec: mẫu âm
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-D3
+  ten: Khe đen bụi giữa 2 sợi
+  nguong: 'KHÔNG box CHỈ KHI khe mảnh, đều, không lan ra mặt sợi, không đổi màu (khác spaced: không thấy lớp dưới) · bụi DÀY / lan ra mặt sợi / đổi màu nâu → DEPOSIT bậc nhẹ (QĐ 258 D-a — đề xuất Claude,
+    chờ Andy chốt)'
+  mo_ta: 'Khe tối do bụi bám lâu ngày. QĐ 258 (Andy Tin #1114): bụi bám dọc khe giữa 2 sợi lâu ngày BIẾN CHẤT → có thể thành overheat = giai đoạn đầu deposit (MC 6 / 12 QĐ 256)'
+  don_vi: '-'
+  trang_thai: TAM
+  viec: cặp ảnh khe bụi ↔ spaced · đo ngưỡng lan / màu tách khe bụi thường ↔ deposit bậc nhẹ (ALN-273)
+  tai_lieu:
+  - docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-D4
+  ten: Phản sáng / bóng đèn
+  nguong: KHÔNG box
+  mo_ta: Vệt sáng theo ánh đèn, đổi vị trí giữa các khung liền kề
+  don_vi: '-'
+  trang_thai: CHUA
+  viec: gom ảnh mẫu
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-D5
+  ten: 'Phụ kiện: kẹp · bu-lông · băng dính'
+  nguong: KHÔNG box (lọc bằng mask dải cáp)
+  mo_ta: Vật thể ngoài sợi
+  don_vi: '-'
+  trang_thai: TAM
+  viec: gom ảnh mẫu
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-C1
+  ten: Bề mặt thô / gồ ghề
+  nguong: thẻ cả ảnh, không box
+  mo_ta: Nhiều chấm đen li ti phủ đều
+  don_vi: '-'
+  trang_thai: TAM
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-C2
+  ten: Biến màu hồng / gỉ nhẹ
+  nguong: thẻ cả ảnh, không box
+  mo_ta: Đổi màu một vùng, không hư bề mặt
+  don_vi: '-'
+  trang_thai: TAM
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-C3
+  ten: Oxy hoá / rỗ mặt
+  nguong: thẻ cả ảnh (tạm)
+  mo_ta: Mờ, rỗ li ti
+  don_vi: '-'
+  trang_thai: TAM
+  viec: Andy chốt C hay corrosion (T2-11)
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-S3
+  ten: Bề mặt thô / xù xì — số đo
+  nguong: CHƯA — 0 vùng 'thô' có xác nhận
+  thong_so: 'đặc tính dùng: độ nhám (chi tiết < 0,15 sợi, trong / vành) + mật độ chấm tối nhỏ. Nền p90: nhám 1,20 · chấm 2,05 / sợi²'
+  mo_ta: Nhiều chấm / gợn nhỏ phủ ĐỀU cả vùng rộng, vân sợi vẫn còn → thẻ cả ảnh (C), không box
+  don_vi: lần · chấm / sợi²
+  trang_thai: CHUA
+  viec: đo đặc tính cấp CẢ ẢNH (tỉ lệ diện tích dải cáp vượt nền p90) trên ảnh Andy đã gắn 'thô'
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/dac_tinh_be_mat.json
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-S15
+  ten: Ngưỡng VẾT THẤY RÕ (bất thường đủ rõ để đưa người xem) — QĐ 217
+  nguong: 'Vết TỐI thấy rõ ⇔ tỉ lệ tương phản ≥ 0,30 (QĐ 217) · z chỉ để lấy ứng viên (không phải ngưỡng thấy) · BỎ bóng liền dọc MÉP cáp: cách mép mask < 0,25 sợi VÀ dài ≥ 0,5 sợi VÀ cao / rộng ≥ 4 (TRỪ
+    vùng T2-G14 crushed mép — QĐ 254) — chấm rời sát mép GIỮ · KHÔNG bỏ vùng sát khe giữa 2 sợi (vết thật, Andy F082 / K07) · vết SÁNG: dùng tạm cùng 0,30, CHƯA kiểm (ALN-228)'
+  thong_so: 'Đo pixel v3 (nen_theo_soi_v3.py): khe theo từng hàng + nền = cùng vị trí ngang trên sợi lành ±2,5 sợi; ứng viên z ≤ −2,0 (z = lệch ÷ độ nhám MAD vùng), dài ≥ 0,15 sợi; vùng đo = mask dải cáp
+    SAM 3. Tấm kiểm Andy 35 vết: rõ 0,30–0,77 · mờ 0,12–0,27; tấm kiểm lỗi khó vẽ 40 vết: 39 rõ (V25 0,32 mờ)'
+  mo_ta: 'Thấy ≠ lỗi: ngưỡng này chỉ quyết ''đủ rõ để người xem''; loại lỗi quyết bằng T2-S16 (deposit ↔ mốc), cỡ / độ dài (scratch ↔ mốc), hình dạng sợi (crushed, ALN-225)'
+  don_vi: tỉ lệ (nền − vết) / nền · sợi
+  trang_thai: TAM
+  viec: 'PHIÊN 34 EXP-068 (KHE / MÉP — QĐ 230): pixel v4 bỏ vạch nằm trên đường khe (≥ 70 % pixel trong dải khe ±0,3 sợi, dài / rộng ≥ 3, rộng ≤ 0,5 sợi) → LineVue vết rõ giả ngoài box 20 → 6 / khung (−70
+    %), vết sát mép 18 → 3; Hydro sát mép 7 → 11, vết ngoài box +36 % → đề xuất luật vạch-trên-khe cho LineVue (TẠM), kiểm không bỏ nhầm scratch. ngưỡng vết sáng (ALN-228) · kiểm luật mép trên ảnh C2 khác'
+  tai_lieu:
+  - docs/records/source/20261110_andy_aln_qd217_nguong_thay_ro_0_30.md
+  - experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md
+  nguon: V1
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341

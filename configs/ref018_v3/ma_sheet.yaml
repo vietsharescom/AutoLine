@@ -1,0 +1,30 @@
+# Mã sheet Sổ đặc tính V3 (Andy Tin #1795): MỘT nguồn cho (1) tên sheet Excel · (2) nhãn ô trên lưu đồ KIEN_TRUC_DICH_QD319 · (3) code.
+# DTnn = Đặc Tả nn. DT01–DT13 = bảng DÙNG (thứ tự theo luồng lưu đồ) · DT20+ = bảng CHI TIẾT / bằng chứng (nguồn của DT01–DT13).
+# `cu` = tên sheet cũ (máy đổi khi sinh Excel) · `o` = ô lưu đồ dùng sheet này · `dung` = CODE / TÍCH HỢP (prompt GPT) / SO SÁNH.
+sheet:
+  - {ma: DT00, ten: MUC_LUC, cu: null, o: [], dung: "", mo_ta: "mục lục mã sheet → ô lưu đồ → cách dùng"}
+  - {ma: DT01, ten: HO_SO_CAP, cu: V1_cap_vat_lieu, o: ["02b", "05", "09", "12"], dung: "CODE · SO SÁNH", mo_ta: "hồ sơ cáp / nền: bề rộng sợi · rộng cáp · L* / C* / nhám / coh nền"}
+  - {ma: DT02, ten: CHUAN_ANH, cu: E_chuan_anh, o: ["02b"], dung: "CODE", mo_ta: "chuẩn ảnh · cắt dải cáp · đơn vị sợi"}
+  - {ma: DT03, ten: CLASS_CARD, cu: 0_THE_LOP, o: ["08", "12", "15a", "16", "28a", "30"], dung: "TÍCH HỢP · SO SÁNH", mo_ta: "CLASS CARD (thẻ lớp, chung mọi box): định nghĩa · dấu hiệu · âm · thang mức — khác FEATURE CARD (DT14, số đo từng box)"}
+  - {ma: DT03b, ten: CANONICAL_CLASSES, cu: CAY_LOP_tam, o: ["08", "16", "17", "30"], dung: "CODE · SO SÁNH", mo_ta: "CANONICAL CLASSES: cây lớp AutoLine L0–L3 (30 node, v1.1.0) — danh sách lớp chuẩn"}
+  - {ma: DT04, ten: ANH_XA_NHAN_NGUON, cu: ANH_XA_tam, o: ["08", "16", "26", "47", "49"], dung: "CODE", mo_ta: "SOURCE_CLASS_MAPPING: nhãn Hydro · LineVue (nhóm / thư mục Andy) · tên GPT → node (autoline.ten_lop)"}
+  - {ma: DT05, ten: MA_TRAN_CHUAN, cu: 0_MA_TRAN_CHUAN, o: ["05", "11", "14", "41", "47"], dung: "CODE · SO SÁNH", mo_ta: "cùng 17 chỉ tiêu × mọi lớp (AUC vết ↔ nền, z)"}
+  - {ma: DT06, ten: CONG_THUC, cu: E_ho_cong_thuc, o: ["14"], dung: "CODE", mo_ta: "họ công thức đo (z6_nen_box · z_mad_video …)"}
+  - {ma: DT06b, ten: E_FEATURE_ID, cu: E_feature_dictionary, o: ["14"], dung: "CODE", mo_ta: "PHẦN E Feature Dictionary — feature_id ↔ khái niệm F001–F028"}
+  - {ma: DT07, ten: SPEC_PACK, cu: 0_TONG_HOP_MODEL, o: ["15", "15a", "17", "41", "46"], dung: "CODE · TÍCH HỢP", mo_ta: "đặc tính + ngưỡng tầng 1–4 dùng cho model (spec_pack.json)"}
+  - {ma: DT08, ten: CAP_LOP_KHO, cu: V3_cap_lop_kho, o: ["16", "17", "25", "49"], dung: "TÍCH HỢP · SO SÁNH", mo_ta: "phân biệt 2 lớp ở ngưỡng khó"}
+  - {ma: DT09, ten: D_DECISION_SPEC, cu: D_decision_spec, o: ["17", "19", "20", "24"], dung: "CODE", mo_ta: "PHẦN D Decision Specification — đặc tính được dùng vào việc gì (gắn cờ / xếp hạng / gợi lớp)"}
+  - {ma: DT09b, ten: D_KHUNG_QUYEN, cu: D_khung_muc_dich, o: ["17"], dung: "CODE", mo_ta: "hành động × trạng thái tối thiểu"}
+  - {ma: DT10, ten: QUY_DINH_BOX, cu: V5_quy_dinh_box, o: ["12", "28a", "30", "46", "47"], dung: "SO SÁNH · CODE", mo_ta: "quy ước đếm / vẽ box theo sợi"}
+  - {ma: DT11, ten: VUNG_LI_TI, cu: V4_vung_li_ti, o: ["12", "30"], dung: "TÍCH HỢP · SO SÁNH", mo_ta: "vùng li ti dày đặc · lỗi chồng / gần nhau"}
+  - {ma: DT12, ten: OTHER_AM_CO, cu: V6_other_am_co, o: ["11", "12", "17", "46", "47"], dung: "CODE · TÍCH HỢP", mo_ta: "OTHER · định nghĩa âm · cờ (bóng · loá · bụi · mốc · khe)"}
+  - {ma: DT13, ten: DAC_TINH_LOP, cu: V2_dac_tinh_lop, o: ["25", "42", "50"], dung: "SO SÁNH", mo_ta: "đặc tính từng lớp — người xác nhận xem"}
+  - {ma: DT14, ten: FEATURE_CARD, cu: FC_tam, o: ["15", "16"], dung: "CODE · TÍCH HỢP", mo_ta: "FEATURE CARD: số đo từng box + khớp chữ ký lớp (mẫu; đủ ở experiments/ALN-EXP-134_…/feature_card_v2_lovo.json; chữ ký lớp LineVue bỏ-1-video)"}
+  - {ma: DT20, ten: C_MACHINE_SPEC, cu: C_machine_spec, o: ["00"], dung: "nguồn", mo_ta: "PHẦN C Machine Specification — 70 đặc tính theo feature_id · bằng chứng HY / LV · trạng thái"}
+  - {ma: DT21, ten: A_DEFECT_SPEC, cu: A_defect_spec, o: ["00"], dung: "nguồn", mo_ta: "PHẦN A Defect Specification — định nghĩa lớp đầy đủ (nguồn DT03 · DT13)"}
+  - {ma: DT22, ten: CT_THANG_MUC, cu: A3_thang_muc, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: thang mức 9 lớp (từ V2)"}
+  - {ma: DT23, ten: CT_KHONG_LOI, cu: A4_khong_loi_sat_nguong, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: không lỗi & sát ngưỡng (từ V2)"}
+  - {ma: DT24, ten: CT_TEN_GPT_V2, cu: A2_ten_gpt_dong_v2, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: T2-N1…N3 nguyên văn V2"}
+  - {ma: DT25, ten: B_ANNOTATION_SPEC, cu: B_annotation_spec, o: ["00"], dung: "nguồn", mo_ta: "PHẦN B Annotation Specification — khung quy chuẩn vẽ theo lớp (nguồn DT10)"}
+  - {ma: DT26, ten: CT_QUY_UOC_BOX, cu: B2_quy_uoc_box, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: quy ước box V2 + REF-016"}
+  - {ma: DT27, ten: CT_KET_QUA_EXP, cu: F_ket_qua_exp, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: kết quả EXP đo đặc tính (kể cả KHÔNG ĐẠT)"}

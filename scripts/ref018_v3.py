@@ -9,6 +9,7 @@ trong `v2`; thêm vùng đo (suy từ chữ, `vung_do_suy: true` = Claude suy, c
 Annotation Spec: khung theo lớp, trỏ REF-016 / REF-017; nội dung chuẩn = V4 (EXP-A, chờ README duyệt).
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -157,7 +158,7 @@ def chuyen_decision(m):
 
 def ghi_excel(m, d, a):
     from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill
+    from openpyxl.styles import Alignment, Font, PatternFill
     wb = Workbook()
     ws = wb.active
     ws.title = "C_machine_spec"
@@ -205,6 +206,23 @@ def ghi_excel(m, d, a):
         w2.append(["ho", "ten", "cong_thuc", "script"])
         for k, v in tdd["ho_cong_thuc"].items():
             w2.append([k, v["ten"], v["cong_thuc"], " · ".join(v["script"])])
+    # QĐ 341: 5 phần chuyển từ V2 (scripts/chuyen_v2_v3.py) — quy đổi tên GPT · thang mức · không lỗi / sát ngưỡng · quy ước box · chuẩn ảnh
+    def _bang(ten, rows, keys):
+        if not rows:
+            return
+        w = wb.create_sheet(ten)
+        w.append(keys)
+        for r in rows:
+            w.append([" · ".join(map(str, r.get(k))) if isinstance(r.get(k), list) else ("" if r.get(k) is None else str(r.get(k))) for k in keys])
+    qd = d.get("quy_doi_ten_gpt") or {}
+    _bang("A2_quy_doi_ten_gpt", qd.get("bang"), ["node", "tu_khoa"])
+    _bang("A2_ten_gpt_dong_v2", qd.get("dong_v2"), ["id", "ten", "nguong", "thong_so", "trang_thai", "viec", "nguon_v2"])
+    _bang("A3_thang_muc", d.get("thang_muc"), ["node", "khong_loi", "nhe", "ro", "nang", "trang_thai", "phan_biet"])
+    _bang("A4_khong_loi_sat_nguong", d.get("khong_loi_sat_nguong"), ["id", "ten", "nguong", "thong_so", "mo_ta", "trang_thai", "viec"])
+    _bang("B2_quy_uoc_box", (a.get("quy_uoc_box") or []) + [{"id": r["id"], "ten": r["quy_uoc"], "nguon": r["nguon"]} for r in a.get("quy_uoc_ve_ref016") or []],
+          ["id", "ten", "nguong", "thong_so", "mo_ta", "trang_thai", "nguon"])
+    if td.exists():
+        _bang("E_chuan_anh", tdd.get("chuan_anh"), ["id", "ten", "don_vi", "nguong", "thong_so", "mo_ta", "trang_thai", "viec"])
     # QĐ 337 / AIMS D7: kết quả EXP đo đặc tính → sổ (bằng chứng, kể cả KHÔNG ĐẠT)
     if m.get("ket_qua_exp"):
         wf = wb.create_sheet("F_ket_qua_exp")
@@ -246,10 +264,151 @@ def ghi_excel(m, d, a):
             k.append([lu])
         k.column_dimensions["A"].width = 30
         k.column_dimensions["C"].width = 90
+    # Andy Tin #1782: sheet TỔNG HỢP cho model = Spec Pack (src/autoline/spec_pack.py) — đứng ĐẦU tệp
+    from autoline import spec_pack as sp
+    pack, loai = sp.ghi()
+    w = wb.create_sheet("0_TONG_HOP_MODEL", 0)
+    cot = ["node", "tang", "dung_cho_gpt", "feature_id", "ten", "don_vi", "chieu", "nguong", "nguong_z", "auc_linevue", "n_linevue",
+           "auc_hydro", "n_hydro", "trang_thai", "quyen", "nhan_luc_do", "ly_do"]
+    w.append([f"SPEC PACK — tổng hợp đặc tính + ngưỡng dùng cho model / GPT · sha {pack['sha256'][:12]} · {pack['quyen_chung']} · "
+              f"tầng 1 LineVue AUC ≥ 0,70 · 2 Hydro AUC ≥ 0,75 · 3 xếp mức · 4 ngưỡng tạm · {len(loai)} dòng loại ở cuối"])
+    w.append(cot)
+    for r in pack["dac_tinh"] + loai:
+        w.append(["" if r.get(k) is None else r.get(k) for k in cot])
+    # Andy Tin #1784: ma trận chuẩn đồng nhất — cùng chỉ tiêu cho mọi lớp (scripts/ma_tran_chuan.py → ma_tran_chuan.yaml)
+    mt = v3.DIR / "ma_tran_chuan.yaml"
+    if mt.exists():
+        md = yaml.safe_load(open(mt, encoding="utf-8"))
+        w3 = wb.create_sheet("0_MA_TRAN_CHUAN", 0)
+        w3.append([f"MA TRẬN CHUẨN — cùng {sum(len(g['chi_tieu']) for g in md['nhom'])} chỉ tiêu cho mọi lớp · {md['don_vi']} · {md['nhan_luc_do']} · {md['doc']} · nguồn {md['nguon']}"])
+        w3.append(["Nhóm", "Chỉ tiêu", "Tên"] + [f"{c['node']} · {c['nguon']} (n {c['n_vet']})" for c in md["cot"]])
+        xanh3 = PatternFill("solid", fgColor="D9EAD3")
+        for g in md["nhom"]:
+            for chi in g["chi_tieu"]:
+                row = [g["ten"], chi["ma"], chi["ten"]]
+                for c in md["cot"]:
+                    o = c["o"].get(chi["ma"])
+                    if not o or o.get("auc") is None:
+                        row.append("—")
+                        continue
+                    p = o.get("vet_p10_50_90") or [None] * 3
+                    row.append(f"AUC {o['auc']:.2f} ({o.get('chieu') or ''}) · z {p[1]} [{p[0]}…{p[2]}]")
+                w3.append(row)
+                for j, c in enumerate(md["cot"]):
+                    o = c["o"].get(chi["ma"]) or {}
+                    if o.get("tach_nen"):
+                        w3.cell(w3.max_row, 4 + j).fill = xanh3
+        w3.column_dimensions["A"].width = 22
+        w3.column_dimensions["C"].width = 26
+        for j in range(len(md["cot"])):
+            w3.column_dimensions[chr(ord("D") + j)].width = 24
+        w3.freeze_panes = "D3"
+    w2 = wb.create_sheet("0_THE_LOP", 2 if mt.exists() else 1)
+    c2 = ["node", "dinh_nghia", "dau_hieu", "khong_nham_voi", "dinh_nghia_am", "khong_loi", "nhe", "ro", "nang"]
+    w2.append(c2)
+    for L in pack["lop"]:
+        t = L.get("thang_muc") or {}
+        w2.append([str(L.get(k) or "") for k in c2[:5]] + [str(t.get(k) or "") for k in c2[5:]])
+    # Andy Tin #1787: 6 bảng view (scripts/bang_view.py → bang_view.yaml) — đứng ĐẦU tệp, theo thứ tự V1 … V6
+    bv = v3.DIR / "bang_view.yaml"
+    if bv.exists():
+        vd = yaml.safe_load(open(bv, encoding="utf-8"))["view"]
+        for i, (k, v) in enumerate(vd.items()):
+            wv = wb.create_sheet(k[:31], i)
+            wv.append(["Mục", "Nội dung", "Số / kết quả", "Nguồn (SC / EXP)", "Trạng thái", "Khoá code"])
+            for r in v["dong"]:
+                wv.append([str(r.get(x) or "") for x in ("muc", "noi_dung", "so", "nguon", "trang_thai", "code")])
+            for col, wd in zip("ABCDEF", (34, 44, 80, 44, 16, 34)):
+                wv.column_dimensions[col].width = wd
+            for row in wv.iter_rows(min_row=2):
+                for c in row:
+                    c.alignment = Alignment(wrap_text=True, vertical="top")
     for w in wb.worksheets:
         for c in w[1]:
             c.font = Font(bold=True)
         w.freeze_panes = "A2"
+    w = wb["0_TONG_HOP_MODEL"]
+    for c in w[2]:
+        c.font = Font(bold=True)
+    w.freeze_panes = "A3"
+    for col, wd in zip("ABCDEFGHIJKLMNOPQ", (14, 5, 24, 30, 30, 10, 6, 46, 8, 9, 8, 9, 8, 12, 12, 30, 34)):
+        w.column_dimensions[col].width = wd
+    if "0_MA_TRAN_CHUAN" in wb.sheetnames:
+        w3 = wb["0_MA_TRAN_CHUAN"]
+        for c in w3[2]:
+            c.font = Font(bold=True)
+        w3.freeze_panes = "D3"
+    # Andy Tin #1799: cây lớp (canonical classes) + ánh xạ nhãn nguồn (source_class_mapping) — xem trong Sổ V3, nguồn giữ ở configs/taxonomy/
+    tx = ROOT / "configs/taxonomy"
+    if (tx / "canonical_classes_v0.1.yaml").exists():
+        cc = yaml.safe_load(open(tx / "canonical_classes_v0.1.yaml", encoding="utf-8"))
+        wc = wb.create_sheet("CAY_LOP_tam")
+        wc.append([f"Cây lớp {cc['taxonomy_id']} v{cc['taxonomy_version']} · {cc['trang_thai']} · nguồn configs/taxonomy/canonical_classes_v0.1.yaml"])
+        wc.append(["node", "tầng", "cha", "tên VI", "mức độ"])
+        for k, v in (cc.get("tang") or {}).items():
+            wc.append([f"TẦNG {k}", "", "", v, ""])
+        for n in cc["nodes"]:
+            wc.append([n["id"], n["tang"], n.get("cha") or "", n.get("ten_vi") or "", str((cc.get("muc_do") or {}).get(n["id"]) or "")])
+        wc.append([])
+        wc.append(["THUỘC TÍNH (mô tả vết — KHÔNG phải lớp; Andy Tin #1800)", "giá trị", "", "ghi chú", ""])
+        for k, v in (cc.get("thuoc_tinh") or {}).items():
+            wc.append([k, " · ".join(map(str, v.get("gia_tri") or [])), "", v.get("ghi_chu") or "", ""])
+        wc.append([])
+        wc.append(["TRẠNG THÁI NHÃN (lỗi / không lỗi / chưa chắc)", "→ node", "", "", ""])
+        for k, v in (cc.get("trang_thai_nhan") or {}).items():
+            wc.append([k, str(v or "—"), "", "", ""])
+        wc.append(["TRẠNG THÁI QUYẾT ĐỊNH (máy)", " · ".join(cc.get("trang_thai_quyet_dinh") or []), "", "", ""])
+    if (tx / "source_class_mapping_v0.1.yaml").exists():
+        sm = yaml.safe_load(open(tx / "source_class_mapping_v0.1.yaml", encoding="utf-8"))
+        wm = wb.create_sheet("ANH_XA_tam")
+        wm.append(["BẢNG QUY ĐỔI TÊN → LỚP CHUẨN (source_class_mapping). Mỗi nguồn gọi lỗi bằng chữ riêng (Hydro tiếng Anh · Andy đặt tên nhóm / thư mục · "
+                   "GPT tự đặt tên lộn xộn). Bảng này nói: chữ X của nguồn Y = lớp chuẩn Z trong cây lớp AutoLine. Máy dùng để gom mọi nhãn / tên về MỘT bộ lớp. "
+                   f"Nguồn máy: configs/taxonomy/source_class_mapping_v0.1.yaml v{sm['mapping_version']} {sm['trang_thai']} · tên GPT: code autoline.ten_lop (khớp chữ con)"])
+        wm.append(["nguồn (ai đặt tên)", "chữ / tên gốc của nguồn", "→ lớp chuẩn (node)", "lớp chuẩn (tiếng Việt)", "độ tin", "ghi chú"])
+        NGUON_VI = {"hydro": "Hydro — nhãn chuyên gia (7 lớp)", "linevue_nhom_andy": "LineVue — nhóm Andy xếp (CSV nhom_andy)",
+                    "linevue_lop_andy": "LineVue — lớp Andy đánh dấu (CSV lop_andy)", "linevue_thu_muc_andy": "LineVue — thư mục ảnh Andy tự xếp",
+                    "linevue_dang_deposit": "LineVue — 6 dạng deposit Andy mô tả (D-a…D-f)", "gpt_tu_khoa": "GPT — từ khoá trong tên GPT tự đặt (chứa chữ nào → lớp đó)"}
+        vi = {n["id"]: n.get("ten_vi") or "" for n in (cc["nodes"] if (tx / "canonical_classes_v0.1.yaml").exists() else [])}
+        for ng, v in sm["nguon"].items():
+            for r in v.get("nhan") or []:
+                nh = r["nhan"] if isinstance(r["nhan"], str) else " · ".join(r["nhan"])
+                wm.append([NGUON_VI.get(ng, ng), nh, r.get("dich"), vi.get(r.get("dich"), "")[:60], r.get("do_tin"), r.get("ghi_chu") or ""])
+        for col, wd in zip("ABCDEF", (44, 46, 20, 40, 8, 50)):
+            wm.column_dimensions[col].width = wd
+    # DT14 Feature Card (Andy Tin #1807): MẪU 40 box từ experiments/ALN-EXP-134_…/feature_card_v1.json (scripts/feature_card.py)
+    fc = ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json"
+    if fc.exists():
+        fd = json.loads(fc.read_text(encoding="utf-8"))
+        wf = wb.create_sheet("FC_tam")
+        wf.append([f"FEATURE CARD (số đo TỪNG BOX + khớp chữ ký lớp) — mẫu 40 / {fd['so_box']} box · sha {fd['sha256'][:12]} · nguồn {fd['nguon_so_do']} · "
+                   f"luật khớp: {fd['luat_khop']} · khác CLASS CARD (DT03, chung mọi box)"])
+        wf.append(["box", "video", "dòng gửi GPT (biến thể B)"])
+        for bid, t in list(fd["the"].items())[:40]:
+            wf.append([bid, t["video"], t["dong_gpt"]])
+        wf.column_dimensions["C"].width = 160
+    # Andy Tin #1795: đổi tên sheet theo mã DTnn (configs/ref018_v3/ma_sheet.yaml — cùng mã ghi trên ô lưu đồ) + mục lục DT00
+    ms = v3.DIR / "ma_sheet.yaml"
+    if ms.exists():
+        bang = yaml.safe_load(open(ms, encoding="utf-8"))["sheet"]
+        thu_tu = []
+        for s in bang:
+            moi = f"{s['ma']}_{s['ten']}"[:31]
+            if s["cu"] and s["cu"] in wb.sheetnames:
+                wb[s["cu"]].title = moi
+            if moi in wb.sheetnames:
+                thu_tu.append(moi)
+        ml = wb.create_sheet("DT00_MUC_LUC", 0)
+        ml.append(["Mã", "Sheet", "Ô lưu đồ (KIEN_TRUC_DICH_QD319)", "Dùng", "Nội dung"])
+        for s in bang[1:]:
+            moi = f"{s['ma']}_{s['ten']}"[:31]
+            ml.append([s["ma"], moi if moi in wb.sheetnames else f"{moi} (chưa sinh)", " · ".join(s["o"]), s["dung"], s["mo_ta"]])
+            if moi in wb.sheetnames:
+                ml.cell(ml.max_row, 2).hyperlink = f"#'{moi}'!A1"
+        ml["A1"].font = Font(bold=True)
+        for col, wd in zip("ABCDE", (8, 30, 34, 20, 70)):
+            ml.column_dimensions[col].width = wd
+        con = [n for n in wb.sheetnames if n not in thu_tu and n != "DT00_MUC_LUC"]
+        wb._sheets = [wb["DT00_MUC_LUC"]] + [wb[n] for n in thu_tu] + [wb[n] for n in con]
     OUT_XLSX.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT_XLSX)
 
@@ -259,7 +418,7 @@ def so_cu():
     if not OUT_XLSX.exists():
         return ["(chưa có sổ)"]
     t0 = OUT_XLSX.stat().st_mtime + 1
-    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py"]
+    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py", ROOT / "src/autoline/spec_pack.py", ROOT / "scripts/bang_view.py", ROOT / "scripts/ma_tran_chuan.py", ROOT / "configs/taxonomy/source_class_mapping_v0.1.yaml", ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json"]
     return [str(p.relative_to(ROOT)) for p in nguon if p.exists() and p.stat().st_mtime > t0]
 
 

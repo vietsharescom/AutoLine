@@ -1,0 +1,60 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "ket_qua"
+ ],
+ "properties": {
+  "ket_qua": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "candidate_id",
+     "lop",
+     "mo_ta",
+     "do_tin",
+     "feature_ids",
+     "ly_do"
+    ],
+    "properties": {
+     "candidate_id": {
+      "type": "string"
+     },
+     "lop": {
+      "type": "string",
+      "enum": [
+       "LONG_SCRATCH",
+       "CRUSHED",
+       "BENT_STRAND",
+       "BROKEN_STRAND",
+       "SPACED_STRAND",
+       "WELDED_STRAND",
+       "DEPOSIT",
+       "ABRASION",
+       "OTHER",
+       "NON_DEFECT",
+       "UNCERTAIN"
+      ]
+     },
+     "mo_ta": {
+      "type": "string"
+     },
+     "do_tin": {
+      "type": "number"
+     },
+     "feature_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ly_do": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

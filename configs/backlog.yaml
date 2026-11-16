@@ -2309,7 +2309,7 @@ items:
   ten: 'QĐ 318 / 333 / 334 — cổng VLM chung (T28a ✅) + T28c adapter GPT + EXP-134 GPT gọi tên 7 box nháp B (pilot, A0 / A1 số đo) · cũ: EXP GPT gọi tên / kiểm vùng có overlay (hướng sợi, vùng đánh số) + thẻ đặc tính pixel (lệch sợi, rộng / sợi, sáng, coh): 3 nhánh chỉ ảnh / + overlay / + overlay + số trên pilot T11 25 ảnh'
   uu_tien: 1
   trang_thai: In Progress
-  nguoi: 'P51 END: T28a + T28c xong · EXP-134 APPROVED (QĐ 335) Bước 0 + lượt thử → phiên mới README v1.1 (Feature Card theo feature_id sổ — Tin #1756) · QĐ 331 (Tin #1727): FID-026 v0.3 APPROVED → Claude code vlm_gateway (T28, 0 USD) · cũ: Andy duyệt FID-026 v0.2 (phiên 50, Tin #1667 mai duyệt từng fid) → Claude code vlm_gateway + test 0 USD · FID-026 v0.1 DRAFT (cổng VLM + phối hợp gọi tên, Tin #1662) → Andy duyệt · rồi README EXP Discovery (D0 / D1 / D2) + A/B (QĐ 109) + duyệt chi phí GPT'
+  nguoi: 'P52 END (15/11): QĐ 338–346 · Sổ đặc tính V3 tổ chức lại (DT00–DT27, Spec Pack, ma trận chuẩn 17 chỉ tiêu, 6 view) · prompt goi_ten_v2 (QĐ 344) · Feature Card v2 bỏ-1-video (rò 0 / 222) · README v1.1 APPROVED (QĐ 346) · ĐANG CHẠY A / B 140 request (runs/ALN-EXP-134/v11/ket.jsonl, ≈ 1,55 USD) → phiên mới: chạy lại --het nếu dừng (bỏ qua request xong) → cham_v11.py → README §11 + sổ cái'
   dod: 'FID-026 APPROVED + code cổng VLM có test; README duyệt → chạy → báo cáo R tìm + đúng lớp theo lớp + USD; cổng VLM có test, Qwen thay vào chạy được cùng thước'
   tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md · docs/records/source/20261114_andy_aln_qd318_gpt_truoc_mat_kien_truc_doi_model.md'
 - key: ALN-324

@@ -1,0 +1,1067 @@
+ref: 'ALN-REF-018 V3 — 6 bảng view (Andy Tin #1787)'
+luat: chỉ tổng hợp kết quả đã có; mỗi dòng có nguồn; code đọc qua autoline.spec_pack.view()
+view:
+  V1_cap_vat_lieu:
+    ten: Đặc trưng cáp / vật liệu theo nguồn, video, loại cáp
+    dong:
+    - muc: Hydro C1:01
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 35.3 px · cáp 299.0 px · 8.5 sợi · L 68.63 · C* 2.24 · nhám 4.54 · coh 0.84
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C1:01
+    - muc: Hydro C1:02
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 35.4 px · cáp 298.0 px · 8.4 sợi · L 68.63 · C* 2.24 · nhám 4.72 · coh 0.85
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C1:02
+    - muc: Hydro C1:03
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 35.2 px · cáp 295.0 px · 8.4 sợi · L 68.63 · C* 2.83 · nhám 4.4 · coh 0.85
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C1:03
+    - muc: Hydro C2:01
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 34.9 px · cáp 300.0 px · 8.6 sợi · L 60.78 · C* 4.24 · nhám 5.51 · coh 0.6
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C2:01
+    - muc: Hydro C2:02
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 34.9 px · cáp 303.0 px · 8.7 sợi · L 60.78 · C* 4.47 · nhám 5.02 · coh 0.59
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C2:02
+    - muc: Hydro C2:03
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 33.9 px · cáp 298.0 px · 8.8 sợi · L 60.59 · C* 3.61 · nhám 4.97 · coh 0.61
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C2:03
+    - muc: Hydro C3:01
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 34.1 px · cáp 292.0 px · 8.6 sợi · L 70.2 · C* 3.0 · nhám 6.19 · coh 0.82
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C3:01
+    - muc: Hydro C3:02
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 34.1 px · cáp 293.0 px · 8.6 sợi · L 72.35 · C* 2.83 · nhám 5.76 · coh 0.86
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C3:02
+    - muc: Hydro C3:03
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 34.2 px · cáp 296.0 px · 8.7 sợi · L 72.75 · C* 2.83 · nhám 6.22 · coh 0.86
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.Hydro.C3:03
+    - muc: LineVue inspection_04
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 281.0 px · None sợi · L 55.69 · C* 9.06 · nhám 2.32 · coh 0.92
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_04
+    - muc: LineVue inspection_05
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 282.0 px · None sợi · L 48.43 · C* 8.27 · nhám 1.98 · coh 0.93
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_05
+    - muc: LineVue inspection_09
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 281.0 px · None sợi · L 63.14 · C* 9.43 · nhám 3.88 · coh 0.89
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_09
+    - muc: LineVue inspection_15
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 65.2 px · cáp 253.0 px · 3.9 sợi · L 69.41 · C* 9.22 · nhám 1.37 · coh 0.96
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_15
+    - muc: LineVue inspection_19
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 53.6 px · cáp 277.0 px · 5.2 sợi · L 61.18 · C* 11.15 · nhám 2.27 · coh 0.93
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_19
+    - muc: LineVue inspection_20
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 69.6 px · cáp 280.0 px · 4.0 sợi · L 62.75 · C* 11.31 · nhám 1.39 · coh 0.94
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_20
+    - muc: LineVue inspection_22
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 278.0 px · None sợi · L 64.12 · C* 7.25 · nhám 2.08 · coh 0.82
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_22
+    - muc: LineVue inspection_29
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 281.0 px · None sợi · L 56.47 · C* 9.06 · nhám 1.9 · coh 0.95
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_29
+    - muc: LineVue inspection_40
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 274.0 px · None sợi · L 53.33 · C* 8.06 · nhám 3.36 · coh 0.89
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_40
+    - muc: LineVue inspection_47
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 281.0 px · None sợi · L 47.45 · C* 9.22 · nhám 1.91 · coh 0.94
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.inspection_47
+    - muc: LineVue old_old_video_3
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 56.6 px · cáp 457.0 px · 8.1 sợi · L 44.71 · C* 8.06 · nhám 1.61 · coh 0.92
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.old_old_video_3
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx000175_000175
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 245.0 px · None sợi · L 58.04 · C* 9.43 · nhám 4.65 · coh 0.94
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx000175_000175
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx000431_000431
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 249.0 px · None sợi · L 56.86 · C* 7.81 · nhám 2.81 · coh 0.92
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx000431_000431
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx000526_000526
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 246.0 px · None sợi · L 56.08 · C* 8.6 · nhám 1.82 · coh 0.93
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx000526_000526
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx000651_000651
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 255.0 px · None sợi · L 32.16 · C* 11.4 · nhám 1.04 · coh 0.93
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx000651_000651
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx000791_000791
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 248.0 px · None sợi · L 53.33 · C* 7.81 · nhám 4.09 · coh 0.93
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx000791_000791
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx001134_001134
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi None px · cáp 250.0 px · None sợi · L 58.04 · C* 10.0 · nhám 3.07 · coh 0.95
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx001134_001134
+    - muc: LineVue val_anomaly_old_old_defect_folder_unspecified_idx001228_001228
+      noi_dung: sợi · rộng cáp · số sợi ngang · L* nền · C* nền · nhám nền · coh toàn cáp
+      so: sợi 63.9 px · cáp 227.0 px · 3.6 sợi · L 51.76 · C* 7.81 · nhám 2.12 · coh 0.9
+      nguon: EXP-095 thong_ke.json dac_tinh_cap
+      trang_thai: ĐÃ ĐO
+      code: cap.LineVue.val_anomaly_old_old_defect_folder_unspecified_idx001228_001228
+    - muc: LineVue inspection_04
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 69.3 px · suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_04
+    - muc: LineVue inspection_05
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 69.3 px · suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_05
+    - muc: LineVue inspection_15
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 63.8 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_15
+    - muc: LineVue inspection_19
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 65.7 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_19
+    - muc: LineVue inspection_20
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 70.4 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_20
+    - muc: LineVue inspection_22
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 67.5 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_22
+    - muc: LineVue inspection_29
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 68.3 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_29
+    - muc: LineVue inspection_40
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 69.3 px · suy_theo_loai_cap_A (trung vi 8 video inspection_* do duoc)
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_40
+    - muc: LineVue inspection_46
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 72.3 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_46
+    - muc: LineVue inspection_47
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 71.1 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_47
+    - muc: LineVue inspection_49
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 73.7 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.inspection_49
+    - muc: LineVue old_old_video_1
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 43.6 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.old_old_video_1
+    - muc: LineVue old_old_video_2
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 55.6 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.old_old_video_2
+    - muc: LineVue old_old_video_3
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 55.5 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.old_old_video_3
+    - muc: LineVue old_old_video_4
+      noi_dung: bề rộng 1 sợi (đơn vị đo mọi kích thước lỗi)
+      so: 56.6 px · may_do_vuong_goc
+      nguon: EXP-044 soi_px.json
+      trang_thai: ĐÃ ĐO
+      code: soi_px.old_old_video_4
+    - muc: Tóm tắt 2 nguồn
+      noi_dung: Hydro vs LineVue
+      so: Hydro sợi ~35 px · C* nền 2–4 · cable 2 vân rối (coh 0,6) | LineVue sợi 55–70 px · C* nền 7–11
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261112-20 (EXP-095)
+      trang_thai: ĐÃ ĐO
+      code: cap.tom_tat
+    - muc: Loại cáp LineVue
+      noi_dung: cáp A · B · C (bề rộng sợi)
+      so: A 69 · B 56 · C 44 px · `_09` cáp A 71,2 px (SAM)
+      nguon: REF-018 chuan_anh T1-04 · QĐ 328 M07
+      trang_thai: ĐÃ ĐO
+      code: soi_px.loai
+    - muc: coh theo cáp (scratch)
+      noi_dung: đặc tính đổi chiều theo cáp → không gộp
+      so: C1 0,72 · C3 0,83 · C2 0,88 ngược chiều; gộp 0,60 do triệt tiêu
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261114-02 (QĐ 298)
+      trang_thai: CẦN ĐO THEO CÁP
+      code: LONG_SCRATCH.coh
+    - muc: Ngưỡng chéo nguồn
+      noi_dung: ngưỡng z không chuyển Hydro → LineVue
+      so: deposit coh chéo 0,77 / 0,72 · cần hiệu chỉnh vài ảnh mỗi khách mới
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261112-20 (EXP-095)
+      trang_thai: ĐÃ ĐO
+      code: chuyen_nguon
+  V2_dac_tinh_lop:
+    ten: 'Đặc tính từng lớp (8 lớp): định nghĩa + chỉ tiêu tách khỏi nền'
+    dong:
+    - muc: LONG_SCRATCH
+      noi_dung: định nghĩa · dấu hiệu
+      so: xước dài — Vạch / rãnh MẢNH, DÀI, chạy DỌC hướng sợi; thường vạch sáng phản xạ
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.LONG_SCRATCH
+    - muc: LONG_SCRATCH · LineVue (n 332)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: canh 0.95> · nham 0.95> · L_p10 0.78< · lech_huong 0.71>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.LONG_SCRATCH.LineVue
+    - muc: LONG_SCRATCH · Hydro (n 24)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: vien 0.90> · ti_sang 0.83> · nham 0.77> · canh 0.75> · a 0.71> · rong_dai 0.71> · b 0.71<
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.LONG_SCRATCH.Hydro
+    - muc: CRUSHED
+      noi_dung: định nghĩa · dấu hiệu
+      so: dập / ép bẹp (phải thấy biến dạng — QĐ 138) — Sợi bị ép bẹp / lõm / biến dạng do lực nén; ngắn, gọn; không thấy biến dạng → long scratch
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.CRUSHED
+    - muc: CRUSHED · Hydro (n 29)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: ti_sang 0.92> · nham 0.91> · canh 0.87> · coh 0.81< · L_p90 0.78> · C_p90 0.76> · C 0.74> · rong_dai 0.72> · ti_toi 0.71>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.CRUSHED.Hydro
+    - muc: BENT_STRAND
+      noi_dung: định nghĩa · dấu hiệu
+      so: sợi cong — Sợi cong / gập NGAY TẠI KHE (khe hình thang); khe song song → spaced
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.BENT_STRAND
+    - muc: BENT_STRAND · Hydro (n 15)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: rong_dai 1.00> · C_p90 0.99> · ti_toi 0.98> · L_p10 0.97< · dai_toi 0.97> · C 0.95> · L_tb 0.92< · coh 0.78< · a 0.70>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.BENT_STRAND.Hydro
+    - muc: BROKEN_STRAND
+      noi_dung: định nghĩa · dấu hiệu
+      so: sợi đứt — Sợi đứt / bị cắt, kể cả đoạn sợi lòi ra ngoài cáp
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.BROKEN_STRAND
+    - muc: BROKEN_STRAND · Hydro (n 31)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: lech_huong 0.96> · C_p90 0.90> · C 0.89> · ti_toi 0.84> · L_p10 0.81< · L_tb 0.78< · canh 0.76>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.BROKEN_STRAND.Hydro
+    - muc: SPACED_STRAND
+      noi_dung: định nghĩa · dấu hiệu
+      so: hở sợi — Khe hở bất thường giữa 2 sợi liền kề, 2 sợi vẫn SONG SONG; khác khe đen do bụi
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.SPACED_STRAND
+    - muc: SPACED_STRAND · Hydro (n 81)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: ti_toi 0.99> · dai_toi 0.99> · L_p10 0.99< · rong_dai 0.98> · L_tb 0.96< · C_p90 0.86> · C 0.85> · vien 0.79> · a 0.76> · b 0.72<
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.SPACED_STRAND.Hydro
+    - muc: WELDED_STRAND
+      noi_dung: định nghĩa · dấu hiệu
+      so: 'sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283) — Kim loại CHẢY do
+        nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây'
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.WELDED_STRAND
+    - muc: WELDED_STRAND · LineVue (n 4)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: nham 1.00> · canh 1.00> · vien 0.84< · b 0.81> · C 0.81> · C_p90 0.81> · coh 0.81< · lech_huong 0.81> · cham 0.75>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.WELDED_STRAND.LineVue
+    - muc: WELDED_STRAND · Hydro (n 17)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: rong_dai 1.00> · coh 0.99< · ti_toi 0.97> · C_p90 0.96> · C 0.95> · L_p10 0.94< · dai_toi 0.89> · ti_sang 0.86> · nham 0.86> · canh 0.86> · lech_huong 0.83> · cham 0.80> · a 0.78> · L_p90 0.74>
+        · L_tb 0.70<
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.WELDED_STRAND.Hydro
+    - muc: DEPOSIT
+      noi_dung: định nghĩa · dấu hiệu
+      so: chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283) — Lớp vật liệu BÁM PHỦ lên sợi, ranh giới rõ, có độ dày / khối;
+        sợi dưới còn nguyên; khác mốc (chấm rời chỉ tối)
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.DEPOSIT
+    - muc: DEPOSIT · LineVue (n 52)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: coh 0.85< · canh 0.81> · nham 0.79> · L_p10 0.73<
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.DEPOSIT.LineVue
+    - muc: DEPOSIT · Hydro (n 39)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: C 0.87> · C_p90 0.85> · coh 0.81< · L_tb 0.80< · rong_dai 0.79> · vien 0.78> · ti_toi 0.74>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.DEPOSIT.Hydro
+    - muc: ABRASION
+      noi_dung: định nghĩa · dấu hiệu
+      so: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi — QĐ 212 (Andy): do
+        MA SÁT — cáp cạ vào vật khác; càng TO + càng SÁNG → càng NẶNG. LineVue: đốm sáng không đều thành cụm → 1 box lớn trùm cụm; sáng nhẹ đơn lẻ chư'
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.ABRASION
+    - muc: ABRASION · LineVue (n 41)
+      noi_dung: chỉ tiêu tách khỏi nền (AUC, chiều) — đủ 17 chỉ tiêu ở 0_MA_TRAN_CHUAN
+      so: canh 0.93> · nham 0.90> · coh 0.80< · L_p90 0.80> · L_tb 0.75>
+      nguon: EXP-095 (ma_tran_chuan.yaml)
+      trang_thai: ĐÃ ĐO
+      code: ma_tran.ABRASION.LineVue
+    - muc: OTHER
+      noi_dung: định nghĩa · dấu hiệu
+      so: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other") — '
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.OTHER
+  V3_cap_lop_kho:
+    ten: Phân biệt 2 lớp ở ngưỡng khó (lớp ↔ lớp)
+    dong:
+    - muc: bent strand ↔ broken strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: lech_huong 0.98 (bent strand < broken strand) · rong_dai 0.87 (bent strand > broken strand) · a 0.86 (bent strand > broken strand) · b 0.85 (bent strand < broken strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|broken strand
+    - muc: bent strand ↔ crushed · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: rong_dai 0.89 (bent strand > crushed) · dai_toi 0.89 (bent strand > crushed) · dai_box 0.89 (bent strand > crushed) · ti_toi 0.87 (bent strand > crushed)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|crushed
+    - muc: bent strand ↔ deposit · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_rong_box 0.82 (bent strand > deposit) · ti_sang 0.75 (bent strand > deposit) · L_p90 0.73 (bent strand > deposit) · rong_dai 0.72 (bent strand > deposit)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|deposit
+    - muc: bent strand ↔ long scratch · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: ti_toi 0.95 (bent strand > long scratch) · L_tb 0.95 (bent strand < long scratch) · dai_toi 0.93 (bent strand > long scratch) · rong_dai 0.93 (bent strand > long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|long scratch
+    - muc: bent strand ↔ spaced strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: coh 0.74 (bent strand < spaced strand) · lech_huong 0.74 (bent strand > spaced strand) · C_p90 0.71 (bent strand > spaced strand) · rong_box 0.70 (bent strand < spaced strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|spaced strand
+    - muc: bent strand ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_rong_box 1.00 (bent strand > welded strand) · dai_box 0.94 (bent strand > welded strand) · coh 0.89 (bent strand > welded strand) · cham 0.83 (bent strand < welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.bent strand|welded strand
+    - muc: broken strand ↔ crushed · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: lech_huong 0.89 (broken strand > crushed) · b 0.82 (broken strand > crushed) · a 0.79 (broken strand < crushed) · L_p90 0.76 (broken strand < crushed)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.broken strand|crushed
+    - muc: broken strand ↔ deposit · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: lech_huong 0.91 (broken strand > deposit) · rong_box 0.79 (broken strand < deposit) · a 0.75 (broken strand < deposit) · canh 0.70 (broken strand > deposit)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.broken strand|deposit
+    - muc: broken strand ↔ long scratch · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: lech_huong 0.95 (broken strand > long scratch) · C 0.87 (broken strand > long scratch) · dai_box 0.85 (broken strand < long scratch) · C_p90 0.84 (broken strand > long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.broken strand|long scratch
+    - muc: broken strand ↔ spaced strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: lech_huong 1.00 (broken strand > spaced strand) · rong_box 0.96 (broken strand < spaced strand) · cham 0.90 (broken strand > spaced strand) · a 0.90 (broken strand < spaced strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.broken strand|spaced strand
+    - muc: broken strand ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: rong_box 0.95 (broken strand < welded strand) · rong_dai 0.88 (broken strand < welded strand) · a 0.82 (broken strand < welded strand) · lech_huong 0.80 (broken strand > welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.broken strand|welded strand
+    - muc: crushed ↔ deposit · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: L_p90 0.86 (crushed > deposit) · ti_sang 0.85 (crushed > deposit) · nham 0.77 (crushed > deposit) · canh 0.77 (crushed > deposit)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.crushed|deposit
+    - muc: crushed ↔ long scratch · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_box 0.93 (crushed < long scratch) · dai_rong_box 0.87 (crushed < long scratch) · vien 0.86 (crushed < long scratch) · coh 0.80 (crushed < long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.crushed|long scratch
+    - muc: crushed ↔ spaced strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_toi 0.95 (crushed < spaced strand) · rong_dai 0.94 (crushed < spaced strand) · dai_box 0.94 (crushed < spaced strand) · L_p10 0.92 (crushed > spaced strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.crushed|spaced strand
+    - muc: crushed ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: rong_dai 0.90 (crushed < welded strand) · ti_toi 0.79 (crushed < welded strand) · dai_toi 0.78 (crushed < welded strand) · coh 0.75 (crushed > welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.crushed|welded strand
+    - muc: deposit ↔ long scratch · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_box 0.84 (deposit < long scratch) · dai_rong_box 0.83 (deposit < long scratch) · L_tb 0.81 (deposit < long scratch) · C 0.80 (deposit > long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.deposit|long scratch
+    - muc: deposit ↔ spaced strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: coh 0.78 (deposit < spaced strand) · L_p10 0.78 (deposit > spaced strand) · dai_box 0.78 (deposit < spaced strand) · dai_rong_box 0.77 (deposit < spaced strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.deposit|spaced strand
+    - muc: deposit ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_rong_box 0.84 (deposit > welded strand) · ti_sang 0.82 (deposit < welded strand) · nham 0.81 (deposit < welded strand) · canh 0.81 (deposit < welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.deposit|welded strand
+    - muc: long scratch ↔ spaced strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_toi 0.99 (long scratch < spaced strand) · L_p10 0.99 (long scratch > spaced strand) · rong_dai 0.98 (long scratch < spaced strand) · ti_toi 0.97 (long scratch < spaced strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.long scratch|spaced strand
+    - muc: long scratch ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: coh 0.98 (long scratch > welded strand) · dai_rong_box 0.97 (long scratch > welded strand) · dai_box 0.95 (long scratch > welded strand) · rong_dai 0.93 (long scratch < welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.long scratch|welded strand
+    - muc: spaced strand ↔ welded strand · Hydro
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: dai_box 1.00 (spaced strand > welded strand) · dai_rong_box 1.00 (spaced strand > welded strand) · coh 0.97 (spaced strand > welded strand) · lech_huong 0.90 (spaced strand < welded strand)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.Hydro.spaced strand|welded strand
+    - muc: abrasion ↔ deposit · LineVue
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: L_p10 0.80 (abrasion > deposit) · L_tb 0.80 (abrasion > deposit) · rong_box 0.75 (abrasion < deposit) · L_p90 0.75 (abrasion > deposit)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.LineVue.abrasion|deposit
+    - muc: abrasion ↔ long scratch · LineVue
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: L_tb 0.84 (abrasion > long scratch) · L_p10 0.82 (abrasion > long scratch) · rong_box 0.80 (abrasion > long scratch) · L_p90 0.78 (abrasion > long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.LineVue.abrasion|long scratch
+    - muc: deposit ↔ long scratch · LineVue
+      noi_dung: chỉ tiêu phân biệt 2 lớp (AUC)
+      so: rong_box 0.94 (deposit > long scratch) · dai_box 0.82 (deposit > long scratch) · nham 0.81 (deposit < long scratch) · canh 0.79 (deposit < long scratch)
+      nguon: EXP-095 thong_ke.json lop_vs_lop
+      trang_thai: ĐÃ ĐO
+      code: cap_lop.LineVue.deposit|long scratch
+    - muc: LONG_SCRATCH — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs abrasion: bóng mịn ≤ 0,046 · vs deposit: ngang ≤ 0,58 sợi · vs welded: ngang ≤ 0,93 sợi · vs crushed: dài / rộng ≥ 3,5 (crushed < 3,5) · vs phản sáng / mép sợi: hướng cắt sợi'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.LONG_SCRATCH
+    - muc: ABRASION — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs loá / bóng: coh ≥ 0,99 · vs scratch: bóng mịn > 0,046 · vs crushed: KHÔNG tách bằng bề mặt (AUC 0,61) → cần hình dạng sợi; Q23: crushed không bóng (0,037) + có hõm tối · vs welded LV: phá
+        vân 0,75'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.ABRASION
+    - muc: CRUSHED — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs scratch: gọn (dài / rộng < 3,5) · vs abrasion: hõm tối + không bóng (Q23) — chưa chắc trên nhiều mẫu · vs deposit: phá vân (deposit vân nguyên) · vs bóng mép: viền lõm (T2-G14)'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.CRUSHED
+    - muc: DEPOSIT — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs mốc / chấm: cỡ + màu (CHƯA khép — EXP-073; 420andy deposit không tối hơn mốc D1) · vs crushed / welded: vân nguyên (welded phá vân coh 0,67, coh + cạnh ≥ 1,35) · deposit khối thô coh thấp
+        dễ bị gọi welded (Andy1011) · vs welded (QĐ 220 + 258 d): LineVue chảy TRÀN trên mặt, sợi còn liền = deposit; Hydro chảy + ĐỨT sợi = welded · vs abrasion / crushed (258 c): cạ dây dẫn để lại lớp
+        ĐEN BÁM (sần, che vân) cạnh vùng cạ sáng = deposit; chỉ mòn phẳng mịn, mép thoi gọn, không lớp bám = abrasion / crushed (MC 16) · vs corrosion (258 e): lớp đỏ / cam do keo chảy + mép vuông góc trục
+        cáp = deposit · vs bóng râm (T1-15): bóng giữ vân liền, keo che vân + mép bong tróc · hướng (258 b): phồng rộp trục ≈ hướng sợi xoắn, xước cắt ngang sợi · vs abrasion (258 f): sủi bọt sáng nhưng
+        MỜ (bóng mịn thấp), sần hạt, ụn lên; abrasion sáng BÓNG mịn ≥ 0,05 · vs crushed (258 f): lỗ lủng nằm trong mảng bột sần, viền cáp không lõm'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.DEPOSIT
+    - muc: WELDED_STRAND — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs deposit: phá vân + cạnh · vs abrasion LV: phá vân 0,75 (bề mặt gần nhau, khác chủ yếu cỡ)'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.WELDED_STRAND
+    - muc: SPACED_STRAND — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs bent: khe đều + không đáy tối · vs khe bụi (T2-D3): không thấy lớp dưới, khe đều'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.SPACED_STRAND
+    - muc: BENT_STRAND — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs broken: góc khe (3° vs 13°) · vs spaced: đáy khe tối + khe không đều'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.BENT_STRAND
+    - muc: BROKEN_STRAND — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs bent: góc · không khe tối → cờ người xem (ALN-241)'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.BROKEN_STRAND
+    - muc: CORROSION — phân biệt
+      noi_dung: dễ nhầm với lớp nào, tách bằng gì (V2)
+      so: 'vs discoloration (T2-C2): có hư bề mặt'
+      nguon: Sổ V3 A3_thang_muc (từ V2)
+      trang_thai: NGƯỠNG TẠM
+      code: phan_biet.CORROSION
+    - muc: welded ↔ deposit · Hydro
+      noi_dung: luật 2 điều kiện
+      so: rộng vết AUC 0,76; coh ≤ 0,79 VÀ rộng > 0,85 sợi → deposit nhầm 4 / 37 (trước 10 / 37), welded bắt 7 / 17; ngưỡng chọn trên chính mẫu
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261110-25 (EXP-075)
+      trang_thai: MỘT PHẦN
+      code: cap_lop.Hydro.deposit|welded strand
+    - muc: welded ↔ deposit · Hydro
+      noi_dung: phá vân
+      so: welded coh 0,67 vs deposit 0,94, AUC 0,90
+      nguon: Sổ V3 WELDED_STRAND.coh
+      trang_thai: ĐÃ ĐO
+      code: WELDED_STRAND.coh
+    - muc: bent ↔ broken · Hydro
+      noi_dung: góc so sợi
+      so: 'bent ≈ 3° vs broken ≈ 13°, AUC 0,92 (15 vết) · nhưng SC-20261110-27: thêm đầu khe / sợi lòi vẫn chưa tách'
+      nguon: Sổ V3 BENT_STRAND.goc · docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261110-27
+      trang_thai: MÂU THUẪN — kiểm lại
+      code: BENT_STRAND.goc
+    - muc: crushed ↔ abrasion
+      noi_dung: chưa đo cùng nguồn (crushed chỉ Hydro, abrasion chỉ LineVue)
+      so: 'EXP-069: khác bộ, chỉ mô tả · RPT-046 V9: chưa kết luận'
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261110-23 (EXP-069)
+      trang_thai: CHƯA ĐO ĐƯỢC
+      code: ''
+    - muc: scratch · deposit · abrasion · LineVue
+      noi_dung: cổng lớp DINOv2 + đặc tính, 345 box nhãn v5
+      so: F1 scratch 0,85 · deposit 0,70 · abrasion 0,49; abrasion bị gọi scratch 17 / 63, deposit 13 / 63
+      nguon: EXP-118 §13 · docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261114-18
+      trang_thai: KHÔNG ĐẠT 0,70
+      code: cong_lop
+  V4_vung_li_ti:
+    ten: Vùng li ti dày đặc · lỗi chồng / gần nhau
+    dong:
+    - muc: T2-12
+      noi_dung: Vùng dày đặc (nhiều vết li ti)
+      so: TẠM ≥ 3 vết cùng lớp, khe ≤ 0,5 sợi → 1 box vùng (chấm kiểu COCO iscrowd)
+      nguon: Sổ V3 B2_quy_uoc_box
+      trang_thai: TAM
+      code: quy_uoc.T2-12
+    - muc: T2-13
+      noi_dung: Một vết dài = một box (gộp đoạn)
+      so: '0,5 sợi — XUNG ĐỘT: người vẽ tách 51 % cặp vết có khe ≤ 0,5'
+      nguon: Sổ V3 B2_quy_uoc_box
+      trang_thai: TAM
+      code: quy_uoc.T2-13
+    - muc: T2-G1
+      noi_dung: Khoảng cách giữa 2 vết cùng lớp (người vẽ thật)
+      so: 'LineVue: trung vị 0,48 sợi · 51 % ≤ 0,5 · 70 % ≤ 1 ‖ Hydro: trung vị 5,57 sợi · 13 % ≤ 0,5'
+      nguon: Sổ V3 B2_quy_uoc_box
+      trang_thai: CO
+      code: quy_uoc.T2-G1
+    - muc: V2
+      noi_dung: Hai đoạn CÙNG TRỤC (chồng ngang ≥ 50 %), khe dọc trục ≤ 0,5 sợi → 1 box; khe > 0,5 sợi → 2 box
+      so: ''
+      nguon: QĐ 164
+      trang_thai: QUY ƯỚC
+      code: ref016.V2
+    - muc: V3b
+      noi_dung: Hai LOẠI lỗi khác nhau sát nhau → mỗi loại 1 box, kể cả khe < 0,5 sợi
+      so: ''
+      nguon: QĐ 133 Q3
+      trang_thai: QUY ƯỚC
+      code: ref016.V3b
+    - muc: V8 / V8b
+      noi_dung: 'Vùng dày đặc: (a) LỖI TRƯỚC (qua tiêu chí lớp) · (b) vết rõ riêng → box riêng · (c) li ti cùng loại khe < 0,5 sợi không tách được → 1 box vùng `day_dac` mỗi loại; lẫn loại → nhiều box vùng
+        chồng; không rõ loại → bat_dinh'
+      so: ''
+      nguon: QĐ 174 / 176 / 177
+      trang_thai: QUY ƯỚC
+      code: ref016.V8 / V8b
+    - muc: EXP-072
+      noi_dung: ngưỡng vùng li ti theo nhãn Andy
+      so: 'KHÔNG có ngưỡng: thước vết tối đo 0 vết ở 3 / 5 ô vùng — vùng li ti = vạch SÁNG mảnh'
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261114-04
+      trang_thai: KHÔNG ĐẠT
+      code: ''
+    - muc: EXP-114
+      noi_dung: vạch mảnh / tản hướng / giao cắt
+      so: giao cắt AUC 0,87 nhưng máy bắt mép sợi, không bắt mạng vạch xước mảnh (0 đoạn lệch > 10°) → không đưa vào sổ
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261114-06
+      trang_thai: KHÔNG ĐẠT
+      code: ''
+    - muc: EXP-115
+      noi_dung: vùng li ti ở thang người
+      so: 'phần A KHÔNG ĐẠT (sheet F: tập A 4 V → không ổn định); phần B chờ V4 pilot'
+      nguon: experiments/ALN-EXP-115_20261114_VUNG_LI_TI_THANG_NGUOI/README.md
+      trang_thai: KHÔNG ĐẠT
+      code: ''
+    - muc: EXP-116
+      noi_dung: nhô lên / lõm xuống (bóng đổ)
+      so: S yếu (Hydro 0,58 · LineVue 0,47); đúng thứ tự trên mẫu Andy
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261114-08
+      trang_thai: KHÔNG ĐẠT
+      code: ''
+    - muc: EXP-117
+      noi_dung: độ sâu hõm
+      so: KHÔNG ĐẠT tập A
+      nguon: experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md
+      trang_thai: KHÔNG ĐẠT
+      code: ''
+    - muc: Ca trộn lớp (Andy, EXP-118)
+      noi_dung: lỗi chồng / gần nhau
+      so: chấm trắng trên nền deposit → tính hết là deposit · abrasion / scratch trên khu vực deposit nhóm A · bụi đen giữa dây không phải lỗi
+      nguon: EXP-118 §11 / §12
+      trang_thai: QUY ƯỚC ANDY
+      code: ''
+  V5_quy_dinh_box:
+    ten: Quy định đếm lỗi / vẽ box (khoảng cách theo sợi)
+    dong:
+    - muc: V1
+      noi_dung: 1 box = 1 vùng vết liền mạch; box thẳng, chỉ xoay khi vết xiên rõ
+      so: ''
+      nguon: QĐ 133
+      trang_thai: QUY ƯỚC
+      code: ref016.V1
+    - muc: V2
+      noi_dung: Hai đoạn CÙNG TRỤC (chồng ngang ≥ 50 %), khe dọc trục ≤ 0,5 sợi → 1 box; khe > 0,5 sợi → 2 box
+      so: ''
+      nguon: QĐ 164
+      trang_thai: QUY ƯỚC
+      code: ref016.V2
+    - muc: V3b
+      noi_dung: Hai LOẠI lỗi khác nhau sát nhau → mỗi loại 1 box, kể cả khe < 0,5 sợi
+      so: ''
+      nguon: QĐ 133 Q3
+      trang_thai: QUY ƯỚC
+      code: ref016.V3b
+    - muc: V6b
+      noi_dung: Scratch đứt quãng (qua ngưỡng) → nhiều box theo đoạn; KHÔNG 1 box dài trùm cả sợi
+      so: ''
+      nguon: Andy F141
+      trang_thai: QUY ƯỚC
+      code: ref016.V6b
+    - muc: V8 / V8b
+      noi_dung: 'Vùng dày đặc: (a) LỖI TRƯỚC (qua tiêu chí lớp) · (b) vết rõ riêng → box riêng · (c) li ti cùng loại khe < 0,5 sợi không tách được → 1 box vùng `day_dac` mỗi loại; lẫn loại → nhiều box vùng
+        chồng; không rõ loại → bat_dinh'
+      so: ''
+      nguon: QĐ 174 / 176 / 177
+      trang_thai: QUY ƯỚC
+      code: ref016.V8 / V8b
+    - muc: V9
+      noi_dung: Box ÔM SÁT phần vết, không trùm vùng không lỗi 'cho chắc'
+      so: ''
+      nguon: Andy F131
+      trang_thai: QUY ƯỚC
+      code: ref016.V9
+    - muc: bat_dinh
+      noi_dung: 'Vùng người không chắc → box bat_dinh: không tính TP / FP / FN; ảnh có bat_dinh không dùng làm ảnh âm'
+      so: ''
+      nguon: REF-016 §3
+      trang_thai: QUY ƯỚC
+      code: ref016.bat_dinh
+    - muc: Ảnh âm
+      noi_dung: 'Chỉ khi: đã rà hết dải cáp · không box vết · không box bat_dinh'
+      so: ''
+      nguon: REF-016 §3.3
+      trang_thai: QUY ƯỚC
+      code: ref016.Ảnh âm
+    - muc: Chấm vùng
+      noi_dung: region_box chấm riêng, không trộn P / R instance; box máy trong vùng (IoMin ≥ 0,7) không tính FP; luôn báo cả số chấm cũ
+      so: ''
+      nguon: REF-016 §3.4
+      trang_thai: QUY ƯỚC
+      code: ref016.Chấm vùng
+    - muc: T2-12
+      noi_dung: Vùng dày đặc (nhiều vết li ti)
+      so: TẠM ≥ 3 vết cùng lớp, khe ≤ 0,5 sợi → 1 box vùng (chấm kiểu COCO iscrowd)
+      nguon: 'khe gần nhất 2 vết cùng lớp: trung vị 0,48 sợi · 51 % ≤ 0,5 · 69 % ≤ 1'
+      trang_thai: TAM
+      code: quy_uoc.T2-12
+    - muc: T2-13
+      noi_dung: Một vết dài = một box (gộp đoạn)
+      so: '0,5 sợi — XUNG ĐỘT: người vẽ tách 51 % cặp vết có khe ≤ 0,5'
+      nguon: 'luật hiện tại: gộp cùng trục khi khe ≤ 0,5 sợi (QĐ 164)'
+      trang_thai: TAM
+      code: quy_uoc.T2-13
+    - muc: T2-G1
+      noi_dung: Khoảng cách giữa 2 vết cùng lớp (người vẽ thật)
+      so: ''
+      nguon: 'LineVue: trung vị 0,48 sợi · 51 % ≤ 0,5 · 70 % ≤ 1 ‖ Hydro: trung vị 5,57 sợi · 13 % ≤ 0,5'
+      trang_thai: CO
+      code: quy_uoc.T2-G1
+    - muc: T2-G2
+      noi_dung: Gộp 2 box thành 1 vết dài (luật vận hành)
+      so: 0,5 sợi · 50 %
+      nguon: cùng trục = chồng ngang ≥ 50 % bề ngang box hẹp · khe dọc trục ≤ 0,5 sợi (QĐ 164) · lặp tới ổn định
+      trang_thai: TAM
+      code: quy_uoc.T2-G2
+    - muc: T2-G3
+      noi_dung: Gộp cùng trục (mask / OBB — không dùng vận hành)
+      so: 10° · 0,5
+      nguon: lệch góc ≤ 10° · chồng ngang ≥ 0,5
+      trang_thai: TAM
+      code: quy_uoc.T2-G3
+    - muc: T2-G4
+      noi_dung: Vùng dày đặc (đo / chấm)
+      so: 3 vết · 0,5 sợi · IoMin 0,7
+      nguon: ≥ 3 vết CÙNG lớp liền nhau (khe ≤ 0,5 sợi theo cả 2 trục) = 1 vùng · box máy trong vùng (IoMin ≥ 0,7) không tính sai · vùng được phủ khi ≥ 30 / 50 / 70 %
+      trang_thai: TAM
+      code: quy_uoc.T2-G4
+    - muc: T2-G5
+      noi_dung: 1 box máy chứa tâm ≥ 2 vết (bị gộp)
+      so: ≥ 2
+      nguon: box chứa tâm ≥ 2 vết người → cờ 'bị gộp'
+      trang_thai: CO
+      code: quy_uoc.T2-G5
+    - muc: T2-G6
+      noi_dung: 1 vết bị máy vỡ nhiều box (vỡ mảnh)
+      so: ≥ 2 box
+      nguon: ≥ 2 box máy có tâm trong 1 vết người và bao ngoài IoU ≥ 0,3 · Q4 trung bình 3,75 box / vết (tới 9)
+      trang_thai: CO
+      code: quy_uoc.T2-G6
+    - muc: T2-G7
+      noi_dung: Box máy ngắn / mảnh hơn box người
+      so: 0,5
+      nguon: 'ngắn: cạnh dài máy < 0,5 × người · mảnh: cạnh ngắn < 0,5 × người · tỉ số trung vị dài 0,33 (Q4) / 0,40 (pilot)'
+      trang_thai: CO
+      code: quy_uoc.T2-G7
+    - muc: T2-G8
+      noi_dung: Vùng bất định (người không chắc)
+      so: 0,5
+      nguon: box máy nằm ≥ 50 % trong vùng bat_dinh → bỏ qua, không tính đúng / sai
+      trang_thai: CO
+      code: quy_uoc.T2-G8
+    - muc: T2-G9
+      noi_dung: Ngưỡng mask → OBB (FID-008 — không dùng vận hành)
+      so: PROVISIONAL (V3)
+      nguon: bỏ mảnh < 5 % mask và xa trục > 3 × bề rộng · thuôn ≥ 3 · thêm góc 5° · trong box ≥ 70 % · > 3 mảnh → uncertain
+      trang_thai: TAM
+      code: quy_uoc.T2-G9
+    - muc: T2-G11
+      noi_dung: Vỏ bao cỡ box theo lớp (MIN–MAX gộp 2 bộ ± 20 %)
+      so: box NGOÀI vỏ bao → không phải lớp đó (chỉ cờ)
+      nguon: 'long scratch: ngang 0,09–11,9 · dài 0,18–69,9 · dài/rộng 0,8–88 sợi (đủ 7 lớp trong vo_bao.json)'
+      trang_thai: CO
+      code: quy_uoc.T2-G11
+    - muc: T2-G12
+      noi_dung: Tách crushed ↔ long scratch bằng dáng box
+      so: 'TẠM LineVue: dài ≤ 1,5 sợi và dài/rộng < 3,5 → cờ ''xem crushed''; Hydro cần ngưỡng RIÊNG (quy ước box to)'
+      nguon: 'LineVue: crushed dài 0,93 vs scratch 2,7 sợi · dài/rộng 2,8 vs 4,7 ‖ Hydro: dài 4,2 vs 22,5 · dài/rộng 1,9 vs 9,1'
+      trang_thai: TAM
+      code: quy_uoc.T2-G12
+    - muc: T2-G13
+      noi_dung: 'Vùng LẪN crushed + scratch: tách từng vết bằng điểm nghi crushed'
+      so: chỉ cờ gợi ý lớp trong vùng — không tự đổi lớp
+      nguon: điểm = ngắn (dài < 3 sợi) + gọn (dài/rộng < 6) + vân mất đồng hướng (coh < 1,05); so cặp TRONG CÙNG ẢNH (vết khác lớp cách ≤ 1 sợi)
+      trang_thai: TAM
+      code: quy_uoc.T2-G13
+    - muc: T2-G14
+      noi_dung: 'CRUSHED MÉP — viền cáp lõm vào (QĐ 254, Andy Tin #1050) — áp TRƯỚC luật bỏ bóng mép T2-S15'
+      so: 'TẠM: viền lõm ≥ X px trên đoạn ≥ Y sợi → cờ ''crushed mép'', KHÔNG áp T2-S15 cho vùng đó · X, Y CHƯA CÓ (cần thêm ca, ALN-225)'
+      nguon: 'Đo viền cáp theo từng hàng (cột đầu tiên sáng cáp, hoặc mép mask SAM 3) → độ lõm = lệch viền so trung vị viền lân cận ±2 sợi. Ca đầu: 420andy.jpg V1-8 (Andy CVAT task 60 crushed): viền lõm
+        8 px tại y '
+      trang_thai: TAM
+      code: quy_uoc.T2-G14
+    - muc: T2-G10
+      noi_dung: Tỉ lệ cạnh box xoay không ổn định
+      so: 1,2
+      nguon: dài / rộng < 1,2 → góc xoay không tin
+      trang_thai: TAM
+      code: quy_uoc.T2-G10
+    - muc: V4 / EXP-113
+      noi_dung: quy chuẩn vẽ box chính thức
+      so: spec v0.1 — chờ V4 pilot 2 lượt (T01 / T02)
+      nguon: experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
+      trang_thai: CHỜ V4
+      code: ''
+  V6_other_am_co:
+    ten: OTHER · mẫu âm · cờ (bóng, loá, bụi, mốc, corrosion, khe)
+    dong:
+    - muc: OTHER — định nghĩa
+      noi_dung: gom gì
+      so: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other")'
+      nguon: Sổ V3 sheet A
+      trang_thai: ĐỊNH NGHĨA
+      code: lop.OTHER
+    - muc: LONG_SCRATCH — âm
+      noi_dung: không phải lớp này khi …
+      so: vệt tối đều song song sợi đúng chu kỳ khe = khe sợi; vệt chỉ tối không cặp sáng–tối, lau được = bụi; vệt sáng đổi vị trí giữa khung = phản xạ
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.LONG_SCRATCH
+    - muc: CRUSHED — âm
+      noi_dung: không phải lớp này khi …
+      so: không thấy biến dạng hình sợi (mép lệch, bề rộng đổi, rãnh méo) → không phải crushed (QĐ 138)
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.CRUSHED
+    - muc: BENT_STRAND — âm
+      noi_dung: không phải lớp này khi …
+      so: khe đều, không đáy tối, 2 sợi song song = spaced (EXP-071 G4 0,84)
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.BENT_STRAND
+    - muc: BROKEN_STRAND — âm
+      noi_dung: không phải lớp này khi …
+      so: khe dọc sợi lệch ≈ 3° = bent; broken khe cắt xiên ≈ 13° (EXP-070, AUC 0,92)
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.BROKEN_STRAND
+    - muc: SPACED_STRAND — âm
+      noi_dung: không phải lớp này khi …
+      so: khe tối đều, không rộng hơn khe bên cạnh = khe thường; khe hình thang / sợi lệch tại khe = bent (H-01)
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.SPACED_STRAND
+    - muc: WELDED_STRAND — âm
+      noi_dung: không phải lớp này khi …
+      so: vân sợi còn (coh ≈ 1) dù sém / phồng / trắng đục = deposit (T2-S17)
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.WELDED_STRAND
+    - muc: DEPOSIT — âm
+      noi_dung: không phải lớp này khi …
+      so: nhiều chấm nhỏ ≤ 0,15 sợi rời rạc, không khối = bụi / mốc (T2-S4 đề xuất); đổi màu hồng / gỉ nhẹ không lớp phủ = discoloration
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.DEPOSIT
+    - muc: ABRASION — âm
+      noi_dung: không phải lớp này khi …
+      so: sáng nhưng vân còn nguyên (coh ≥ 0,99) = loá; dấu hiệu abrasion dài / nhỏ dưới ngưỡng + không vết = không lỗi, ghi nhận
+      nguon: Sổ V3 sheet A dinh_nghia_am
+      trang_thai: ĐỊNH NGHĨA
+      code: am.ABRASION
+    - muc: T2-B1
+      noi_dung: Scratch rất nhỏ / đứt quãng
+      so: 'TẠM: dưới ngang 0,25 sợi hoặc dài < 1 sợi → cờ ''sát ngưỡng'''
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-B1
+    - muc: T2-B2
+      noi_dung: Vệt sáng / mòn nhẹ
+      so: 'TẠM: rộng < 1 sợi → không báo, cờ'
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-B2
+    - muc: T2-B3
+      noi_dung: Crushed nhẹ
+      so: không thấy biến dạng → long scratch (QĐ 138)
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-B3
+    - muc: T2-D1
+      noi_dung: Mốc / bụi / chấm đen
+      so: KHÔNG box
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-D1
+    - muc: T2-D2
+      noi_dung: Chấm đen dọc biên cáp
+      so: KHÔNG box
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-D2
+    - muc: T2-D3
+      noi_dung: Khe đen bụi giữa 2 sợi
+      so: 'KHÔNG box CHỈ KHI khe mảnh, đều, không lan ra mặt sợi, không đổi màu (khác spaced: không thấy lớp dưới) · bụi DÀY / lan ra mặt sợi / đổi màu nâu → DEPOSIT bậc nhẹ (QĐ 258 D-a — đề xuất Claude,
+        chờ Andy chốt)'
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-D3
+    - muc: T2-D4
+      noi_dung: Phản sáng / bóng đèn
+      so: KHÔNG box
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: CHUA
+      code: khong_loi.T2-D4
+    - muc: T2-D5
+      noi_dung: 'Phụ kiện: kẹp · bu-lông · băng dính'
+      so: KHÔNG box (lọc bằng mask dải cáp)
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-D5
+    - muc: T2-C1
+      noi_dung: Bề mặt thô / gồ ghề
+      so: thẻ cả ảnh, không box
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-C1
+    - muc: T2-C2
+      noi_dung: Biến màu hồng / gỉ nhẹ
+      so: thẻ cả ảnh, không box
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-C2
+    - muc: T2-C3
+      noi_dung: Oxy hoá / rỗ mặt
+      so: thẻ cả ảnh (tạm)
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-C3
+    - muc: T2-S3
+      noi_dung: Bề mặt thô / xù xì — số đo
+      so: CHƯA — 0 vùng 'thô' có xác nhận
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: CHUA
+      code: khong_loi.T2-S3
+    - muc: T2-S15
+      noi_dung: Ngưỡng VẾT THẤY RÕ (bất thường đủ rõ để đưa người xem) — QĐ 217
+      so: 'Vết TỐI thấy rõ ⇔ tỉ lệ tương phản ≥ 0,30 (QĐ 217) · z chỉ để lấy ứng viên (không phải ngưỡng thấy) · BỎ bóng liền dọc MÉP cáp: cách mép mask < 0,25 sợi VÀ dài ≥ 0,5 sợi VÀ cao / rộng ≥ 4 (TRỪ
+        vùng T2-G14 crushed mép — QĐ 254) — chấm rời sát mép GIỮ · KHÔNG bỏ vùng sát khe giữa 2 sợi (vết thật, Andy F082 / K07) · vết SÁNG: dùng tạm cùng 0,30, CHƯA kiểm (ALN-228)'
+      nguon: Sổ V3 A4_khong_loi_sat_nguong
+      trang_thai: TAM
+      code: khong_loi.T2-S15
+    - muc: Cờ khong_thay_vet · moc_bui (EXP-081)
+      noi_dung: gắn cờ rác, không xoá
+      so: 'pilot: khong_thay_vet 17 / 17 là rác · moc_bui 13 / 14 là rác'
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261111-09
+      trang_thai: ĐÃ ĐO (tín hiệu)
+      code: co.khong_thay_vet|moc_bui
+    - muc: Lọc tương phản (EXP-079 v2, T2-L1)
+      noi_dung: box máy đúng ↔ sai
+      so: tương phản p95 < 0,33 → Q4 thao tác −0,30 / ảnh, R tâm −0,006
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261111-04
+      trang_thai: ĐÃ ĐO
+      code: T2-L1
+    - muc: Mốc / bụi ↔ deposit
+      noi_dung: dạng + cỡ
+      so: mốc / bụi = chấm / vạch mảnh rộng ~3 px; deposit = mảng ~⅓ sợi; rõ + diện tích ≥ 0,014 sợi² → deposit; 0,01–0,03 → người xem
+      nguon: sổ cái (27 deposit vs 18 mốc Andy chấm) · Sổ V3 DEPOSIT.dien_tich_toi
+      trang_thai: NGƯỠNG TẠM
+      code: DEPOSIT.dien_tich_toi
+    - muc: Mốc (QĐ 231)
+      noi_dung: 2 ảnh LineVue 'deposit' là mốc
+      so: 4 box
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261110-29
+      trang_thai: QĐ
+      code: ''
+    - muc: Sủi bọt (QĐ 282)
+      noi_dung: deposit D-f sủi bọt → OTHER (oxy hoá / rỗ)
+      so: ''
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261113-31
+      trang_thai: QĐ
+      code: ''
+    - muc: Khe / mép sợi (EXP-068)
+      noi_dung: vết giả do khe / mép
+      so: LineVue vết giả giảm 70 % sau lọc khe / mép (pixel v4)
+      nguon: docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md#sc-20261110-26
+      trang_thai: MỘT PHẦN
+      code: ''
+    - muc: Corrosion
+      noi_dung: màu
+      so: CHƯA (bão hoà +6,5 · đỏ +1,2 trên 2 chỗ)
+      nguon: Sổ V3 CORROSION.C
+      trang_thai: CHƯA ĐỦ MẪU
+      code: CORROSION.C
+    - muc: Ích lợi OTHER
+      noi_dung: dùng làm gì
+      so: '(1) mẫu âm để GPT / máy không khoanh loá · khe · bụi · mốc (2) cờ cho người, không xoá box (QĐ 286: OTHER = vùng âm, nghi lỗi → REVIEW)'
+      nguon: QĐ 286 · EXP-081
+      trang_thai: HƯỚNG DÙNG
+      code: ''

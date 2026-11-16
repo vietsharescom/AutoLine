@@ -61,7 +61,7 @@ def main():
 
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
-    # Tin #1420: mỗi lớp link về bảng đặc tính kỹ thuật REF-018 V3 (sheet C_machine_spec) — số đặc tính · MEASURED · mức (QĐ 288)
+    # Tin #1420: mỗi lớp link về bảng đặc tính kỹ thuật REF-018 V3 (sheet DT20_C_MACHINE_SPEC, mã DTnn — configs/ref018_v3/ma_sheet.yaml) — số đặc tính · MEASURED · mức (QĐ 288)
     from autoline import ref018_v3 as v3
     feats = v3.load_machine()["features"]
     v3_rel = "../../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx"
@@ -84,7 +84,7 @@ def main():
             ws.append([str(v) for v in r.values()] + ([f"{x['n']} dòng · MEASURED {x['meas']}", " | ".join(x["muc"])] if x else ["", ""]))
             if x:
                 c = ws.cell(ws.max_row, len(rows[0]) + 1)
-                c.hyperlink = f"{v3_rel}#'C_machine_spec'!A{x['dong']}"
+                c.hyperlink = f"{v3_rel}#'DT20_C_MACHINE_SPEC'!A{x['dong']}"
                 c.font = Font(color="0563C1", underline="single")
         for c in ws[1]:
             c.font = Font(bold=True)

@@ -864,7 +864,7 @@ features:
   node: ABRASION
   ten: năng lượng cạnh — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -885,13 +885,15 @@ features:
     linevue:
       nguong: null
       dai: AUC 0.929 [0.875–0.975] chiều > nền · nhất quán 97 % · z vết 1.81 [0.78 … 4.7] (36 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.929
+      n: 36
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -903,8 +905,8 @@ features:
     ma: z_canh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F004
   ho_cong_thuc: z_mad_video
@@ -912,7 +914,7 @@ features:
   node: ABRASION
   ten: độ nhám |Laplace| — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -933,13 +935,15 @@ features:
     linevue:
       nguong: null
       dai: AUC 0.9 [0.833–0.963] chiều > nền · nhất quán 94 % · z vết 1.55 [0.35 … 4.27] (36 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.9
+      n: 36
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -951,8 +955,8 @@ features:
     ma: z_nham
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F003
   ho_cong_thuc: z_mad_video
@@ -960,7 +964,7 @@ features:
   node: ABRASION
   ten: coh đồng hướng vân — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -981,13 +985,15 @@ features:
     linevue:
       nguong: null
       dai: AUC 0.803 [0.692–0.893] chiều < nền · nhất quán 77 % · z vết -1.21 [-8.91 … 0.49] (36 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.803
+      n: 36
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -999,8 +1005,8 @@ features:
     ma: z_coh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F010
   ho_cong_thuc: z_mad_video
@@ -1068,13 +1074,14 @@ features:
     hydro:
       nguong: < 1,05 (điểm G13) · Q23 F038 0,76
       dai: 0,87 [0,63–1,00] (AUC 0,87)
-      auc: null
+      auc: 0.87
       n: null
       vung_do: null
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: 1 ca (F038)
@@ -1203,7 +1210,7 @@ features:
   node: CRUSHED
   ten: tỉ lệ pixel sáng — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1214,13 +1221,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.917 [0.86–0.974] chiều > nền · nhất quán 96 % · z vết 1.63 [0.5 … 12.03] (29 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.917
+      n: 29
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -1242,8 +1250,8 @@ features:
     ma: z_ti_sang
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F006
   ho_cong_thuc: z_mad_video
@@ -1251,7 +1259,7 @@ features:
   node: CRUSHED
   ten: độ nhám |Laplace| — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1262,13 +1270,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.912 [0.809–0.97] chiều > nền · nhất quán 82 % · z vết 1.69 [0.2 … 3.5] (29 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.912
+      n: 29
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -1290,8 +1299,8 @@ features:
     ma: z_nham
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F003
   ho_cong_thuc: z_mad_video
@@ -1299,7 +1308,7 @@ features:
   node: CRUSHED
   ten: năng lượng cạnh — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1310,13 +1319,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.868 [0.756–0.964] chiều > nền · nhất quán 86 % · z vết 1.38 [0.3 … 3.62] (29 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.868
+      n: 29
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -1338,8 +1348,8 @@ features:
     ma: z_canh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F004
   ho_cong_thuc: z_mad_video
@@ -1359,13 +1369,14 @@ features:
     hydro:
       nguong: tối hơn nền (AUC 0,77)
       dai: —
-      auc: null
+      auc: 0.77
       n: null
       vung_do: null
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: '−22,94 [−41,45 … −12,02] · Q23 −38 · [EXP-094 KHÔNG DÙNG — QĐ 261: mảng −30 [−46 … −19] (98) · chấm −27 = vết tối khác −26]'
@@ -1596,7 +1607,7 @@ features:
   node: DEPOSIT
   ten: C* độ màu — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1607,23 +1618,26 @@ features:
     hydro:
       nguong: 'z 0.85 (HY) / 0.18 (LV) — chéo: HY→LV 0.554 · LV→HY 0.756'
       dai: AUC 0.87 [0.794–0.952] chiều > nền · nhất quán 92 % · z vết 2.86 [0.14 … 34.68] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.87
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.537 [0.416–0.636] chiều > nền · nhất quán 39 % · z vết -0.34 [-5.11 … 1.8] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.537
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1635,8 +1649,8 @@ features:
     ma: z_C
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F020
   ho_cong_thuc: z_mad_video
@@ -1644,7 +1658,7 @@ features:
   node: DEPOSIT
   ten: C* p90 — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1655,23 +1669,26 @@ features:
     hydro:
       nguong: 'z 1.05 (HY) / -0.02 (LV) — chéo: HY→LV 0.589 · LV→HY 0.731'
       dai: AUC 0.855 [0.764–0.933] chiều > nền · nhất quán 92 % · z vết 2.16 [-0.51 … 33.77] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.855
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.573 [0.444–0.7] chiều > nền · nhất quán 46 % · z vết 0.24 [-3.83 … 2.4] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.573
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1683,8 +1700,8 @@ features:
     ma: z_C_p90
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F021
   ho_cong_thuc: z_mad_video
@@ -1692,7 +1709,7 @@ features:
   node: DEPOSIT
   ten: coh đồng hướng vân — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1703,23 +1720,26 @@ features:
     hydro:
       nguong: 'z -1.06 (HY) / -0.39 (LV) — chéo: HY→LV 0.768 · LV→HY 0.718'
       dai: AUC 0.808 [0.71–0.907] chiều < nền · nhất quán 82 % · z vết -2.55 [-10.48 … 0.76] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.808
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.851 [0.751–0.943] chiều < nền · nhất quán 89 % · z vết -1.38 [-9.38 … 0.14] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.851
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1731,8 +1751,8 @@ features:
     ma: z_coh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F010
   ho_cong_thuc: z_mad_video
@@ -1740,7 +1760,7 @@ features:
   node: DEPOSIT
   ten: năng lượng cạnh — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1751,23 +1771,26 @@ features:
     hydro:
       nguong: 'z -1.07 (HY) / 0.38 (LV) — chéo: HY→LV 0.482 · LV→HY 0.5'
       dai: AUC 0.534 [0.414–0.644] chiều < nền · nhất quán 43 % · z vết -0.53 [-3.45 … 3.02] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.534
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.807 [0.699–0.922] chiều > nền · nhất quán 85 % · z vết 1.5 [-0.35 … 4.37] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.807
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1779,8 +1802,8 @@ features:
     ma: z_canh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F004
   ho_cong_thuc: z_mad_video
@@ -1788,7 +1811,7 @@ features:
   node: DEPOSIT
   ten: độ nhám |Laplace| — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1799,23 +1822,26 @@ features:
     hydro:
       nguong: 'z -1.43 (HY) / 0.42 (LV) — chéo: HY→LV 0.5 · LV→HY 0.564'
       dai: AUC 0.515 [0.396–0.636] chiều < nền · nhất quán 51 % · z vết -0.56 [-2.86 … 3.15] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.515
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.791 [0.69–0.904] chiều > nền · nhất quán 85 % · z vết 1.26 [-0.44 … 4.15] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.791
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1827,8 +1853,8 @@ features:
     ma: z_nham
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F003
   ho_cong_thuc: z_mad_video
@@ -1836,7 +1862,7 @@ features:
   node: DEPOSIT
   ten: L* p10 (chỗ tối nhất) — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -1847,23 +1873,26 @@ features:
     hydro:
       nguong: 'z -0.92 (HY) / -1.15 (LV) — chéo: HY→LV 0.661 · LV→HY 0.718'
       dai: AUC 0.686 [0.53–0.803] chiều < nền · nhất quán 66 % · z vết -1.3 [-9.68 … 2.14] (39 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.686
+      n: 39
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.735 [0.615–0.846] chiều < nền · nhất quán 82 % · z vết -1.55 [-6.78 … -0.0] (28 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.735
+      n: 28
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -1875,8 +1904,8 @@ features:
     ma: z_L_p10
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F008
   ho_cong_thuc: z_mad_video
@@ -1897,13 +1926,14 @@ features:
     hydro:
       nguong: phá vân mạnh (welded 0,67 vs deposit 0,94, AUC 0,90)
       dai: 0,67 [0,55–0,78]
-      auc: null
+      auc: 0.9
       n: null
       vung_do: null
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: 2 vết (0,71)
@@ -2081,7 +2111,7 @@ features:
   node: WELDED_STRAND
   ten: bề rộng dải tối (sợi) — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2092,23 +2122,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.997 [0.986–1.0] chiều > nền · nhất quán 100 % · z vết 10.27 [2.01 … 18.86] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.997
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.625 [0.5–1.0] chiều < nền · nhất quán 50 % · z vết 0.5 [0.0 … 1.0] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.625
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2120,8 +2153,8 @@ features:
     ma: z_rong_dai
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F022
   ho_cong_thuc: z_mad_video
@@ -2129,7 +2162,7 @@ features:
   node: WELDED_STRAND
   ten: coh đồng hướng vân — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2140,23 +2173,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.99 [0.969–1.0] chiều < nền · nhất quán 100 % · z vết -9.1 [-13.55 … -2.23] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.99
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.812 [0.75–1.0] chiều < nền · nhất quán 100 % · z vết -13.3 [-28.23 … -1.71] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.812
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2168,8 +2204,8 @@ features:
     ma: z_coh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F010
   ho_cong_thuc: z_mad_video
@@ -2177,7 +2213,7 @@ features:
   node: WELDED_STRAND
   ten: tỉ lệ pixel tối — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2188,23 +2224,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.969 [0.891–1.0] chiều > nền · nhất quán 94 % · z vết 5.44 [1.01 … 11.41] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.969
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.625 [0.25–1.0] chiều > nền · nhất quán 75 % · z vết 2.02 [-0.28 … 5.83] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.625
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2216,8 +2255,8 @@ features:
     ma: z_ti_toi
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F023
   ho_cong_thuc: z_mad_video
@@ -2225,7 +2264,7 @@ features:
   node: WELDED_STRAND
   ten: độ nhám |Laplace| — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2236,23 +2275,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.862 [0.683–0.988] chiều > nền · nhất quán 76 % · z vết 2.46 [-0.19 … 6.0] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.862
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 1.0 [1.0–1.0] chiều > nền · nhất quán 100 % · z vết 5.07 [1.68 … 8.79] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 1.0
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2264,8 +2306,8 @@ features:
     ma: z_nham
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F003
   ho_cong_thuc: z_mad_video
@@ -2273,7 +2315,7 @@ features:
   node: WELDED_STRAND
   ten: năng lượng cạnh — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2284,23 +2326,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.858 [0.692–0.983] chiều > nền · nhất quán 76 % · z vết 2.22 [-0.31 … 5.56] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.858
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 1.0 [1.0–1.0] chiều > nền · nhất quán 100 % · z vết 4.76 [1.81 … 7.8] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 1.0
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2312,8 +2357,8 @@ features:
     ma: z_canh
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F004
   ho_cong_thuc: z_mad_video
@@ -2321,7 +2366,7 @@ features:
   node: WELDED_STRAND
   ten: tỉ lệ pixel sáng — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2332,23 +2377,26 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.865 [0.656–1.0] chiều > nền · nhất quán 82 % · z vết 2.12 [-0.43 … 7.16] (17 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.865
+      n: 17
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: AUC 0.875 [0.5–1.0] chiều > nền · nhất quán 50 % · z vết 0.18 [0.0 … 0.57] (4 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.875
+      n: 4
+      vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
     nguong_z: null
     hanh_dong: chờ khảo sát đủ (ALN-278)
@@ -2360,8 +2408,8 @@ features:
     ma: z_ti_sang
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F006
   ho_cong_thuc: z_mad_video
@@ -2380,13 +2428,14 @@ features:
     hydro:
       nguong: khe song song sợi, đều (G5) · không đáy tối (G4 AUC 0,84)
       dai: 81 vết
-      auc: null
-      n: null
+      auc: 0.84
+      n: 81
       vung_do: null
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: — (2 ảnh)
@@ -2418,7 +2467,7 @@ features:
   node: SPACED_STRAND
   ten: tỉ lệ pixel tối — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2429,13 +2478,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.989 [0.977–0.997] chiều > nền · nhất quán 100 % · z vết 3.4 [1.74 … 6.1] (81 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.989
+      n: 81
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2457,8 +2507,8 @@ features:
     ma: z_ti_toi
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F023
   ho_cong_thuc: z_mad_video
@@ -2466,7 +2516,7 @@ features:
   node: SPACED_STRAND
   ten: dải tối dọc sợi — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2477,13 +2527,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.988 [0.975–0.997] chiều > nền · nhất quán 100 % · z vết 3.01 [1.84 … 6.02] (81 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.988
+      n: 81
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2505,8 +2556,8 @@ features:
     ma: z_dai_toi
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F025
   ho_cong_thuc: z_mad_video
@@ -2514,7 +2565,7 @@ features:
   node: SPACED_STRAND
   ten: L* p10 (chỗ tối nhất) — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: <
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2525,13 +2576,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.986 [0.97–0.997] chiều < nền · nhất quán 98 % · z vết -5.75 [-10.37 … -2.0] (81 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.986
+      n: 81
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2553,8 +2605,8 @@ features:
     ma: z_L_p10
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F008
   ho_cong_thuc: z_mad_video
@@ -2573,13 +2625,14 @@ features:
     hydro:
       nguong: ≈ 3° (vs broken 13°, AUC 0,92)
       dai: 15 vết
-      auc: null
-      n: null
+      auc: 0.92
+      n: 15
       vung_do: null
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2611,7 +2664,7 @@ features:
   node: BENT_STRAND
   ten: bề rộng dải tối (sợi) — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2622,13 +2675,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.996 [0.982–1.0] chiều > nền · nhất quán 100 % · z vết 6.93 [1.62 … 10.21] (15 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.996
+      n: 15
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2650,8 +2704,8 @@ features:
     ma: z_rong_dai
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F022
   ho_cong_thuc: z_mad_video
@@ -2659,7 +2713,7 @@ features:
   node: BENT_STRAND
   ten: C* p90 — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2670,13 +2724,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.987 [0.953–1.0] chiều > nền · nhất quán 100 % · z vết 2.01 [1.16 … 4.71] (15 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.987
+      n: 15
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2698,8 +2753,8 @@ features:
     ma: z_C_p90
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F021
   ho_cong_thuc: z_mad_video
@@ -2707,7 +2762,7 @@ features:
   node: BENT_STRAND
   ten: tỉ lệ pixel tối — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2718,13 +2773,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.978 [0.924–1.0] chiều > nền · nhất quán 100 % · z vết 4.17 [2.52 … 5.75] (15 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.978
+      n: 15
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2746,8 +2802,8 @@ features:
     ma: z_ti_toi
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F023
   ho_cong_thuc: z_mad_video
@@ -2804,7 +2860,7 @@ features:
   node: BROKEN_STRAND
   ten: lệch hướng so sợi (°) — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2815,13 +2871,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.958 [0.909–0.992] chiều > nền · nhất quán 96 % · z vết 8.75 [2.89 … 26.16] (31 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.958
+      n: 31
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2843,8 +2900,8 @@ features:
     ma: z_lech_huong
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F009
   ho_cong_thuc: z_mad_video
@@ -2852,7 +2909,7 @@ features:
   node: BROKEN_STRAND
   ten: C* p90 — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2863,13 +2920,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.896 [0.821–0.962] chiều > nền · nhất quán 93 % · z vết 2.9 [0.64 … 10.59] (31 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.896
+      n: 31
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2891,8 +2949,8 @@ features:
     ma: z_C_p90
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F021
   ho_cong_thuc: z_mad_video
@@ -2900,7 +2958,7 @@ features:
   node: BROKEN_STRAND
   ten: C* độ màu — dạng tương đối
   don_vi: z (MAD nền cùng video)
-  chieu: null
+  chieu: '>'
   cong_thuc_version: z_mad_video:thong_ke.py@b0778f7
   nguon_phep_do:
   - configs/tieu_chuan_ky_thuat.yaml
@@ -2911,13 +2969,14 @@ features:
     hydro:
       nguong: chỉ một nguồn — chưa kiểm chéo
       dai: AUC 0.892 [0.83–0.956] chiều > nền · nhất quán 93 % · z vết 3.01 [0.63 … 7.84] (31 vết)
-      auc: null
-      n: null
-      vung_do: null
+      auc: 0.892
+      n: 31
+      vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
         n: null
         dang: chu
+      nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
       nguong: null
       dai: —
@@ -2939,8 +2998,8 @@ features:
     ma: z_C
     trang_thai: REVIEW
     cap_nhat: '2026-11-12'
-  trang_thai: CANDIDATE
-  quyen_dung: chi_tham_khao
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
   ma_t2: T2-Z1
   f_id: F020
   ho_cong_thuc: z_mad_video
@@ -3437,34 +3496,42 @@ ket_qua_exp:
   ngay: '2026-11-14'
   ket_qua: DONE — KHÔNG ĐẠT (QĐ 299)
   dac_tinh_do: vùng li ti — vạch mảnh sáng / tối · tản hướng · giao cắt (M1–M3)
-  feature_lien_quan: [MỚI — chưa có dòng (DENSE_REGION.vach_manh · tan_huong · giao_cat) → thêm CANDIDATE ở FID-024]
+  feature_lien_quan:
+  - MỚI — chưa có dòng (DENSE_REGION.vach_manh · tan_huong · giao_cat) → thêm CANDIDATE ở FID-024
   anh_huong_trang_thai: không lên bậc; ngưỡng DENSE_REGION chưa đưa vào Phần A
   nguon: experiments/ALN-EXP-114_20261114_VUNG_LI_TI_VACH_MANH/README.md
 - exp: ALN-EXP-115
   ngay: '2026-11-14'
   ket_qua: DONE phần A — KHÔNG ĐẠT (QĐ 305); phần B chờ V4 pilot
   dac_tinh_do: vùng li ti ở thang người — hiệu chỉnh ngưỡng nhận biết người ↔ máy (T, k / b / h)
-  feature_lien_quan: [MỚI — chưa có dòng (DENSE_REGION.thang_nguoi) → thêm CANDIDATE ở FID-024]
+  feature_lien_quan:
+  - MỚI — chưa có dòng (DENSE_REGION.thang_nguoi) → thêm CANDIDATE ở FID-024
   anh_huong_trang_thai: không lên bậc; tập A 4 V → không ổn định
   nguon: experiments/ALN-EXP-115_20261114_VUNG_LI_TI_THANG_NGUOI/README.md
 - exp: ALN-EXP-116
   ngay: '2026-11-14'
   ket_qua: DONE — KHÔNG ĐẠT theo tiêu chí lớp · đúng thứ tự trên mẫu Andy (QĐ 301)
   dac_tinh_do: chỉ số hình khối S (nhô lên / lõm xuống) từ bóng đổ theo hướng chiếu sáng
-  feature_lien_quan: [MỚI — chưa có dòng (S_nho_lom cho LONG_SCRATCH · CRUSHED · DEPOSIT) → thêm CANDIDATE ở FID-024]
+  feature_lien_quan:
+  - MỚI — chưa có dòng (S_nho_lom cho LONG_SCRATCH · CRUSHED · DEPOSIT) → thêm CANDIDATE ở FID-024
   anh_huong_trang_thai: không lên bậc; chưa thêm định nghĩa nhô / lõm vào Phần A
   nguon: experiments/ALN-EXP-116_20261114_NHO_LEN_HAY_LOM_XUONG/README.md
 - exp: ALN-EXP-117
   ngay: '2026-11-14'
   ket_qua: DONE — KHÔNG ĐẠT tập A (QĐ 305)
   dac_tinh_do: độ sâu hõm — khoét / ngấn (lỗi) ↔ vết nhỏ chưa gọi lỗi
-  feature_lien_quan: [MỚI — chưa có dòng (do_sau_hom) → thêm CANDIDATE ở FID-024]
+  feature_lien_quan:
+  - MỚI — chưa có dòng (do_sau_hom) → thêm CANDIDATE ở FID-024
   anh_huong_trang_thai: không lên bậc; tập A dương 6 / âm 11
   nguon: experiments/ALN-EXP-117_20261114_DO_SAU_HOM/README.md
 - exp: ALN-EXP-118
   ngay: '2026-11-14'
   ket_qua: DONE — KHÔNG ĐẠT (QĐ 303); C3 DINOv2 + đặc tính macro-F1 0,57 [0,48–0,65] bỏ-1-video
   dac_tinh_do: cổng lớp scratch / deposit / abrasion — rộng / dài theo sợi · vết tối / sáng · tương phản (+ DINOv2)
-  feature_lien_quan: [LONG_SCRATCH.ti_sang, ABRASION.sang_noi, DEPOSIT.dien_tich_toi, DEPOSIT.canh]
+  feature_lien_quan:
+  - LONG_SCRATCH.ti_sang
+  - ABRASION.sang_noi
+  - DEPOSIT.dien_tich_toi
+  - DEPOSIT.canh
   anh_huong_trang_thai: giữ MEASURED; không đủ cho quyền gọi lớp (cần THRESHOLD_VALIDATED); bộ nhãn 345 box đăng ký registry (QĐ 337 D3)
   nguon: experiments/ALN-EXP-118_20261114_CONG_LOP_3_LOP/README.md

@@ -485,3 +485,164 @@ tu_dien:
   dong:
   - BROKEN_STRAND.muc_complete_extracted.dai_box
   canh_bao: null
+
+# ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — chuan_anh ----
+chuan_anh:
+- id: T1-02
+  ten: Độ phân giải ảnh gốc
+  nguong: ≥ 1920 × 1080 cho chụp sát (đề xuất)
+  thong_so: LineVue 1920 × 1080 · Hydro 1920 × 1080
+  don_vi: px
+  trang_thai: TAM
+  viec: khách mới ghi vào hồ sơ bộ (tầng 3)
+  tai_lieu:
+  - data/DATASET_TABLE.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-03
+  ten: Cắt dải cáp (vùng tìm lỗi)
+  nguong: k = 8 px
+  thong_so: Qwen3-VL 2B tìm dải → SAM 3 cắt mask; giữ box có tâm trong mask giãn 8 px
+  mo_ta: Loại vật ngoài cáp (kẹp, nền, trời)
+  don_vi: mask
+  trang_thai: CO
+  tai_lieu:
+  - configs/stage1_nhap.yaml
+  - experiments/ALN-EXP-015_20261031_LV_DAI_CAP_SAM3/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-04
+  ten: Bề rộng 1 sợi đo trên ảnh
+  thong_so: LineVue cáp A 69 · B 56 · C 44 px (bảng theo video, khoá sha) ‖ Hydro ≈ 33 px (EXP-000, đo được 64 % ảnh — tạm)
+  mo_ta: Đơn vị gốc cho mọi kích thước lỗi
+  don_vi: px / sợi
+  trang_thai: TAM
+  viec: đo lại sợi Hydro bằng be_rong_soi (≥ 80 % ảnh)
+  tai_lieu:
+  - experiments/ALN-EXP-044_20261107_BE_RONG_SOI_LUAT_GOP_VET_DAI/README.md
+  - experiments/ALN-EXP-000_20261029_EDA_0/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-05
+  ten: Bề rộng sợi chuẩn hoá (đưa mọi ảnh về)
+  thong_so: ≈ 75 px / sợi (QĐ 14)
+  mo_ta: Co / giãn ảnh để 1 sợi cùng số px ở mọi bộ
+  don_vi: px / sợi
+  trang_thai: TAM
+  viec: RF-DETR hiện chạy ảnh GỐC (chưa chuẩn hoá) → thử nghiệm chuẩn cỡ sợi (kiểm mất vết mảnh)
+  tai_lieu:
+  - docs/features/ALN-FID-003_20261030_CHUAN_HOA_ANH.md
+  nguon: V1
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-06
+  ten: Kích thước vật lý sợi / cáp
+  thong_so: CHƯA CÓ
+  mo_ta: Cần để quy px → mm (vd sợi 3 mm, cáp 20 mm)
+  don_vi: mm · inch
+  trang_thai: CHUA
+  viec: hỏi khách thông số cáp từng video (loại A / B / C)
+  nguon: '-'
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-07
+  ten: Ô cắt cho detector
+  thong_so: ô vuông 512 px, chồng 10 %, dọc dải cáp; NMS 0,5 giữa ô
+  don_vi: px
+  trang_thai: CO
+  tai_lieu:
+  - experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-08
+  ten: Chuẩn sáng / tương phản
+  thong_so: 'Hydro: luật màu · LineVue: chưa (riêng BÓNG: xem T1-15, QĐ 221)'
+  mo_ta: Giảm khác biệt ánh sáng giữa bộ / camera
+  don_vi: '-'
+  trang_thai: CHUA
+  viec: đề xuất chuẩn sáng LineVue + thử
+  tai_lieu:
+  - docs/records/reports/ALN-RPT-011_20261102_NGHIEM_THU_FID003_CHUAN_HOA_HYDRO/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-09
+  ten: Vết nhỏ nhất phải thấy
+  nguong: TẠM ≥ 0,25 sợi (≈ 15 px cáp A)
+  thong_so: 'người vẽ: bề ngang long scratch p10 = 0,24 sợi ≈ 16 px'
+  mo_ta: Dưới mức này máy không bắt buộc thấy
+  don_vi: sợi · px
+  trang_thai: TAM
+  viec: đo recall RF theo cỡ vết
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/khao_sat_toan_bo.json
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-10
+  ten: Thuật toán đo bề rộng sợi
+  nguong: không đạt → dùng bảng video / loại cáp (T1-11)
+  thong_so: khe tối cách ≥ 15 px · chỉ 60 % giữa dải · bỏ 10 % mỗi mép · trừ nền Gauss σ 20 px · 1 / 4 hàng · cần ≥ 20 khoảng cách và ≥ 50 % trong ± 20 % trung vị · nhân cos(góc xoắn)
+  mo_ta: Đo khoảng cách giữa các khe tối giữa sợi
+  don_vi: px
+  trang_thai: CO
+  tai_lieu:
+  - src/autoline/be_rong_soi.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-11
+  ten: Loại cáp theo bề rộng dải (dự phòng)
+  thong_so: dải < 170 px → cáp C 43,6 px / sợi · 170–380 → A 69,3 · ≥ 380 → B 56,0
+  mo_ta: Khi video chưa có trong bảng và máy không đo được sợi
+  don_vi: px
+  trang_thai: CO
+  tai_lieu:
+  - configs/stage1_nhap.yaml
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-12
+  ten: Box bị cắt ở mép ô (khi train)
+  nguong: 0,5
+  thong_so: giữ box nếu ≥ 50 % diện tích nằm trong ô · lớp < 30 box → lặp ô × 2
+  don_vi: tỉ lệ
+  trang_thai: CO
+  tai_lieu:
+  - experiments/ALN-EXP-021_20261103_A_RFDETR_TILE_PILOT_CHUAN_HYDRO/config.yaml
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-13
+  ten: Ảnh vào SAM 3
+  thong_so: SAM 3 ép ảnh 1.008 × 1.008 · crop vuông ≥ 256 px, nới × 1,2
+  don_vi: px
+  trang_thai: CO
+  tai_lieu:
+  - src/autoline/mask_obb.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-14
+  ten: Cụm khung video · ảnh gần trùng
+  nguong: 30 khung · 4 bit · 20 bit
+  thong_so: khung cách ≤ 30 = cùng cụm · gần trùng dHash 64 bit ≤ 4 (ghi) · chọn lô loại dHash 256 bit ≤ 20
+  mo_ta: 'Chống rò: ảnh cùng cụm không vừa học vừa chấm'
+  don_vi: khung · bit
+  trang_thai: CO
+  tai_lieu:
+  - src/autoline/manifest.py
+  - scripts/stage1_lo.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T1-15
+  ten: PHÁT HIỆN + CHUẨN HOÁ BÓNG (shadow) trước khi đo vết — QĐ 221
+  nguong: 'TẠM: VÙNG BÓNG ⇔ chiếu sáng < 0,75 × nắng VÀ Δb* vùng < 0 (ngả xanh) VÀ phủ ≥ 60 % bề rộng cáp theo hàng; ảnh có bóng nếu ≥ 5 % mask · CHUẨN HOÁ: ảnh × (nắng / chiếu sáng) trong mask (hệ số 1–4)
+    · BỎ vết chạm dải ranh giới bóng ±0,3 sợi · vùng bóng gắn nhãn CẢNH BÁO ''bóng'' (không lỗi)'
+  thong_so: 'Bản đồ chiếu sáng = phân vị 80 % L* trong cửa sổ 2 × 2 sợi (trong mask dải cáp), làm mượt Gauss ½ sợi · chiếu sáng nắng = phân vị 90 % · thử 10 ảnh inspection_14: bóng 24–46 % dải cáp, Δb*
+    bóng −11 … −14'
+  mo_ta: 'Bóng = giảm sáng theo TỈ LỆ, phủ ngang gần hết bề rộng cáp, ranh giới mượt, vân sợi liên tục, ngả xanh — KHÔNG phải lỗi (khách để ảnh shadow trong thư mục good: Small cable 73 / 73, Small strand
+    60 / 60, Big strand 105 / 256). Không chuẩn hoá → ranh giới bóng sinh vết tối giả và quy tắc deposit báo 100 % ảnh shadow. Lỗi nằm TRONG bóng vẫn tối hơn phần bóng xung quanh → vẫn bắt sau chuẩn hoá'
+  don_vi: tỉ lệ chiếu sáng · % bề rộng cáp · sợi · Lab
+  trang_thai: TAM
+  viec: 'PHIÊN 34 ALN-236 kiểm 763 ảnh Andy1011 (kiem_bong.py, báo cáo EXP-065 v0.4 §7.5): BẮT 369 / 389 = 94,9 % ảnh Shadow (_14 96 % · _47 100 % · old_video_1 99 % · old_video_3 100 % · old_video_2 69
+    %) · gắn bóng 42 / 374 ảnh không xếp Shadow (đa số bóng thật trên ảnh Deposit) · SÓT: cả đoạn cáp trong bóng (không có mốc nắng) + bóng nhạt · NGUY HIỂM: có ô bóng trùm chính mảng deposit đen → sửa
+    (a) vùng che vân ≠ bóng (b) mốc nắng theo video → kiểm lại 763 ảnh rồi mới khoá + src. (cũ:) tham số Claude đặt, mới thử 1 video (_14, để dành) → kiểm trên video khác (old_video_2 / 3 Small strand,
+    _47) trước khi khoá · bóng cong / nhiều mảng'
+  tai_lieu:
+  - docs/records/source/20261110_andy_aln_qd221_chuan_hoa_bong.md
+  - experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/bong.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341

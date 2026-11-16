@@ -60,6 +60,18 @@ bo_nhan:
      nhan: runs/ALN-EXP-118/cvat/exp118_cong_lop_khoa_20261115.json, nhan_sha256: 9ab621dc1e60a21ccd4f6eed9d1a71de3909a8fca3ce89d51c4686a8eb2c311d,
      loai_khoi_train: [X005, X010, X057, X078, X125, X165, X101], ly_do_loai: 'QĐ 114 — cùng cụm khung gold E3-07 (inspection_47) / E3-08 (inspection_49), Δ 30–78 khung; phát hiện khi đăng ký registry 15/11 (QĐ 337). EXP-118 đã học trên 7 ảnh này — số EXP-118 là số DEV, không ảnh hưởng E3 (DEV_REGRESSION, QĐ 327)',
      ghi_chu: 'QĐ 337 (rà Tin #1749 D3) — 345 box Andy xếp lớp (gốc 223 nhom_andy_v5 + chấm 14/11 · vòng 1–3 tấm chấm), 185 ảnh; không gồm E3 / Q4 / _09 / _14; xuất bằng scripts/xuat_bo_nhan_exp118.py, không đổi nhãn. Dùng: EXP-118 · EXP-121 · EXP-123'}
+# Kết quả cũ = dự đoán máy (GPT / RF …) ĐÃ CÓ người chấm trên từng box — TRA Ở ĐÂY TRƯỚC KHI đề xuất chạy / tiêu tiền mới
+# (QĐ 338, Andy Tin #1760 / #1761: EXP-134 định chạy GPT 2 USD trong khi RPT-030 đã có 702 box tên GPT + Andy đánh dấu).
+# `--check` kiểm sha + đếm dòng; DATASET_TABLE sheet 11 in bảng chéo người × máy.
+ket_qua_cu:
+  - {id: rpt030_ten_gpt_andy_v3, ten: 'RPT-030 tên GPT zero-shot × Andy đánh dấu v3', viec: ALN-200,
+     tep: docs/records/reports/ALN-RPT-030_20261106_BANG_QUAN_SAT_TEN_GPT/danh_dau_andy_v3_20261107.csv,
+     tep_sha256: 9ead67380252352f12d555b6adbd1db792e954dc849f112b50807cdabf164aaf,
+     cot_bo: bo, cot_nguoi: lop_andy, cot_may: nhom,
+     may: 'GPT zero-shot gọi tên box (RPT-026 LineVue 438 · EXP-039 Hydro 264), không kèm số đo đặc tính',
+     nguoi: 'Andy đánh dấu đủ 702 / 702 (07/11, phiên 26); Hydro thêm cột chuyen_gia',
+     dung_cho: 'đo GPT gọi tên trùng người (A0 EXP-134) — không cần gọi GPT lại; chưa có số đo đặc tính theo feature_id',
+     ghi_chu: 'Box LineVue lấy từ RPT-026 (không phải nháp B). NHÃN v3 (07/11) ĐÃ CŨ: 219 box cùng ID có nhãn Andy v5 mới hơn ở bo_nhan exp118_cong_lop (welded 11 → deposit theo QĐ 220 · gouge-nick → long scratch QĐ 213) — chấm dùng v5; v3 chỉ để truy vết'}
 nhan_thay_the:   # tệp khoá cũ, không dùng — giữ để truy vết
   - {path: runs/ALN-044/cvat/vong1_khoa_20261103_b3.json, ly_do: 'ALN-176 (05/11, QĐ 138) — Andy xem lại box crushed trên CVAT task 55: đổi 21 box sang long scratch; thay bằng runs/ALN-176/cvat/pilot_t11_khoa_20261105_qd138.json'}
   - {path: runs/ALN-135/cvat/e2_khoa_20261103.json, ly_do: 'ALN-176 (05/11, QĐ 138) — Andy xem lại box crushed trên CVAT task 55: đổi 21 box sang long scratch; thay bằng runs/ALN-176/cvat/e2_khoa_20261105_qd138.json'}

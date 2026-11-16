@@ -1,33 +1,4 @@
-Phê duyệt ALN-EXP-135 v0.1 DRAFT1. Đánh giá tổng thểKế hoạch tốt, đúng trọng tâm và kỹ thuật vững.Đây là thí nghiệm cần thiết sau rà chéo CONS-074. Việc chỉ chia theo mã video là không đủ; phải kiểm khả năng hai video khác mã quay cùng đoạn cáp vật lý. Thiết kế 3 tầng (DINOv2 + dHash → SIFT + hình học → người xác nhận) là cách tiếp cận hợp lý và thận trọng.Kết luận: Duyệt có điều kiện nhẹ — cho phép chạy sau khi chỉnh 3 điểm P0 dưới đây.2. Điểm mạnh
-Đúng vấn đề: rủi ro rò “cùng đoạn cáp vật lý” là có thật và chưa được kiểm.
-Thiết kế đa tầng giảm cả false positive lẫn false negative.
-Có mẫu dương / âm khóa trước để calibrate ngưỡng → tránh nhìn dữ liệu thật rồi chỉnh.
-Tách rõ trạng thái MATCHED / POSSIBLE_MATCH / NO_MATCH_EVIDENCE / UNKNOWN — không tuyên bố “đã chứng minh độc lập” khi không đủ bằng chứng.
-Ưu tiên kiểm _14 và _09 (Gold và tập đo công).
-Chi phí 0 USD, chạy local, không train.
-Có tầng người xác nhận các ca khó (rất cần thiết vì cáp xoắn trông giống nhau).
-3. Điểm bắt buộc chỉnh trước khi chạy (P0)
-Xác nhận loại cáp của _14
-
-Hiện chỉ ước lượng từ pixel (~60–64 px).
-
-Yêu cầu: Trong Bước 0 phải so _14 với cả 3 video cáp B (không chỉ giả định là cáp A). Nếu bề rộng sợi gần cáp B hơn thì chuyển nhóm so sánh.
-Ngưỡng τ1 và τ2 phải khóa hoàn toàn trước khi nhìn cặp thật
-
-Đã ghi đúng ý, nhưng cần nhấn mạnh trong code:
-Tính τ1 / τ2 chỉ trên mẫu dương (khung kề cùng video) và mẫu âm (khác cáp).
-Lưu nguong.json + hash cấu hình trước khi chạy tầng 1 trên 98 cặp thật.
-
-Giới hạn tầng 3 (Andy xác nhận)
-
-≤ 40 cặp khung là hợp lý.
-
-Yêu cầu thêm: Ưu tiên tuyệt đối các cặp liên quan đến _14 và _09. Chỉ đưa các cặp khác vào nếu còn slot.
-4. Điểm nên bổ sung (P1 – không chặn)
-Báo cáo thêm phân bố số inlier (n_in) của mẫu dương vs âm để minh họa khả năng tách của tầng 2.
-Ghi rõ trong kết quả: “NO_MATCH_EVIDENCE ≠ đã chứng minh độc lập” (vì điều kiện chiếu sáng / góc khác ngày có thể làm SIFT thất bại).
-Nếu Q3 không đạt (không tách được mẫu biết trước), không được phép đưa ra bất kỳ kết luận MATCHED nào.
-5. Đánh giá tiêu chí thành côngTiêu chí Q3 (≥ 95 % bắt dương, ≤ 1 % báo nhầm âm) là chặt và đúng mức cần thiết.Cổng GOLD_PREPARATION_GATE cũng hợp lý: _14 chỉ được coi là sạch khi không có MATCHED với DEV và mọi POSSIBLE đã được Andy xử lý.6. Rủi ro còn lại (chấp nhận được)
+Phản biện nghiêm túc ALN-EXP-134 v1.1 DRAFT1. Kết luận ngắnKhông nên chạy lại GPT với Feature Card lúc này.Dữ liệu cũ đã trả lời phần lớn câu hỏi cốt lõi. Việc đề xuất tiêu ~3 USD để test lại GPT + số đo đặc tính trên 222 box là lặp lại không cần thiết và trái với nguyên tắc “tra kết quả cũ trước khi chạy mới” (CLAUDE.md + QĐ 227 / 329 / 338).2. Phân tích từng câu hỏi của EXP-134
 
 
 
@@ -56,8 +27,39 @@ Nếu Q3 không đạt (không tách được mẫu biết trước), không đ�
 
 
 
+Câu hỏiDữ liệu đã cóMức độ trả lờiCần chạy GPT mới?Q1 GPT zero-shot gọi tên trùng Andy bao nhiêu (theo lớp)RPT-030 (702 box) + ánh xạ DT04Đã có số rõ (LONG_SCRATCH ~89 %, abrasion 55 %, welded gần như 0…)KhôngQ2 Đưa số đo đặc tính vào có giúp GPT khôngChưa có thử nghiệm GPT + Feature Card trực tiếpChưa trả lời trực tiếpCó thể, nhưng chưa phải ưu tiênQ3 GPT có nhận ra box rác (NON_DEFECT) khôngEXP-088 + EXP-081 (cờ không thấy vết / mốc bụi)Tín hiệu tích cực nhưng khác protocolKhông cần thiết ngayĐiểm then chốt:
 
-Rủi roMứcCách giảm trong kế hoạchCáp xoắn đều → embedding gần nhauCaoChỉ dùng tầng 1 để lọc, kết luận bằng SIFT + ngườiKhác ngày quay → SIFT yếuTrung bìnhCó trạng thái POSSIBLE + UNKNOWN, không ép buộc_14 sai loại cápTrung bìnhĐã yêu cầu kiểm thêm với cáp BAndy xem thêm khung _14/_09ThấpChỉ xem ảnh gốc, không xem nháp hệ thống7. Kết luận phê duyệt
+Câu hỏi “GPT + số đo đặc tính có tốt hơn GPT chỉ nhìn ảnh không” đúng là chưa từng chạy. Tuy nhiên, đây không phải câu hỏi cấp bách nhất hiện nay.3. Vì sao không nên test lại lúc này
+Chi phí cơ hội cao
+
+Nháp B đang ở mức 6.0 thao tác/ảnh. Việc giảm công người (xếp hạng top-7, ẩn box rõ ràng là rác, quy chuẩn vẽ) mang lại giá trị trực tiếp hơn rất nhiều so với việc biết thêm 5–10 điểm phần trăm macro-F1 của GPT.
+Dữ liệu cũ đã đủ để ra quyết định kiến trúc
+GPT zero-shot (prompt cũ) đã khá tốt ở LONG_SCRATCH, rất yếu ở welded / crushed / abrasion.
+Bộ gọi lớp máy (DINOv2 + đặc tính, EXP-118) đạt macro-F1 0.68, tốt hơn GPT ở một số lớp.
+→ Kết luận thực dụng: GPT không phải nguồn chính để gọi lớp ở Stage 1, mà chỉ là nguồn phụ / Discovery / audit.
+
+Rủi ro tự xác nhận và lệch định nghĩa
+
+Nhiều số đo trong Feature Card lấy từ chính các box đã dùng để xây chữ ký (EXP-095). Dù đã đổi nhãn v5, vẫn có nguy cơ lạc quan.
+Quy chuẩn vẽ box và Gold chưa khóa
+
+Mọi số đo đặc tính và đánh giá lớp hiện tại vẫn đang dựa trên nhãn chưa theo quy chuẩn V4. Chạy GPT lúc này sẽ cho số “đẹp” nhưng khó diễn giải sau này.
+4. Giải pháp thay thế tốt hơn (theo thứ tự ưu tiên)Ưu tiên 1 – Không tốn tiền, mang lại giá trị cao ngay:
+Hoàn thành quy chuẩn vẽ box (V4 / EXP-113).
+Sửa xếp hạng 7 box đầu của nháp B (EXP-120 hoặc tương đương) để giảm công người.
+Xây cơ chế “ẩn box” dựa trên đặc tính đã VALIDATED (không cần GPT).
+Ưu tiên 2 – Dùng dữ liệu cũ thông minh hơn (0 USD):
+Ghép RPT-030 (tên GPT) với số đo đặc tính đã có trên cùng box (EXP-095 / EXP-118) → phân tích offline xem khi đặc tính mâu thuẫn với dự đoán GPT thì ai đúng hơn.
+So sánh trực tiếp bộ gọi lớp máy (EXP-118) với GPT (RPT-030) trên cùng tập box → biết nên tin nguồn nào hơn ở từng lớp.
+Ưu tiên 3 – Chỉ chạy GPT mới khi thật sự cần:
+
+Chỉ nên chạy lại GPT + Feature Card khi:
+Đã có quy chuẩn vẽ ổn định,
+Đã có Gold độc lập,
+Và Decision Policy cần biết chính xác mức đóng góp của Feature Card đối với GPT.
+Khi đó nên chạy trên tập nhỏ, kiểm soát chặt (A/B trên cùng box, McNemar, phân tích theo lớp).5. Đề xuất cụ thể cho README v1.1Khuyến nghị:
+
+Chuyển EXP-134 v1.1 sang trạng thái SUSPENDED / DEFERRED.Thay vào đó ghi rõ:“Câu hỏi GPT + Feature Card chưa được trả lời trực tiếp. Tuy nhiên, dựa trên RPT-030 + EXP-118, quyết định kiến trúc hiện tại là: GPT không phải nguồn gọi lớp chính ở Stage 1. Sẽ quay lại thí nghiệm này sau khi quy chuẩn vẽ và Gold đã ổn định.”6. Tóm tắt phản biện
 
 
 
@@ -82,6 +84,12 @@ Rủi roMứcCách giảm trong kế hoạchCáp xoắn đều → embedding g�
 
 
 
-Hạng mụcQuyết địnhDuyệt thí nghiệmCóCho phép viết code / chạySau khi cập nhật 3 điểm P0 vào READMEƯu tiênCao (chặn chuẩn bị Gold)Thời gian ước tính< 1 giờ máy + thời gian Andy xem ≤ 40 cặpTóm tắt cho Andy:
 
-Thí nghiệm này cần làm trước khi vẽ Gold. Thiết kế hiện tại đã đủ chặt. Chỉ cần siết thêm phần xác nhận loại cáp _14 và quy trình khóa ngưỡng là có thể chạy.
+
+
+
+
+
+
+
+Khía cạnhĐánh giáCâu hỏi khoa họcHợp lệ (đặc biệt Q2)Tính cấp thiếtThấpChi phí / lợi íchKhông tốtPhù hợp nguyên tắc dự ánTrái với “tra cứu kết quả cũ trước”Rủi roLạc quan do dữ liệu cũ + định nghĩa lớp chưa khóaKhuyến nghịKhông chạy. Dùng dữ liệu sẵn có để ra quyết định kiến trúc, chuyển nguồn lực sang giảm công người trên nháp B.

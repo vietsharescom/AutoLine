@@ -126,6 +126,7 @@ rows = [
     ("8_Cho_Andy_quyet", "Các quyết định còn mở về chia dữ liệu"),
     ("9_LineVue_bo_nhan", "LineVue: bộ nhãn Andy vẽ (pilot T11 · E2 · gold E3 · Q4 · L01) — ảnh / box / lớp / lượt quay / phần chia QĐ 153 + KIỂM RÒ theo cụm khung (QĐ 114)"),
     ("10_Bien_dong", "Biến động dữ liệu + cách chia gần nhất (ALN-176 · QĐ 152 · QĐ 153 · CA-033 · số đo gần trùng 05/11)"),
+    ("11_Ket_qua_cu", "Kết quả cũ: dự đoán máy (GPT / RF) đã có người chấm từng box + bảng chéo người × máy — TRA TRƯỚC KHI đề xuất chạy / tiêu tiền mới (QĐ 338)"),
 ]
 table(ws, 4, ["Sheet", "Nội dung"], rows, [26, 110])
 r = 4 + len(rows) + 2
@@ -400,6 +401,26 @@ rows = [
     ("2026-11-06", "Sheet 6 cột fold", "Trước: fold MÔ PHỎNG EXP-010 (lệch tệp khoá, vd C3:109_00 ghi 5 / khoá 3) → nay lấy fold từ split_hydro_lock.json", "Cột mô phỏng cũ giữ để đối chiếu", "ĐÃ CHỐT", "phiên 23"),
 ]
 table(ws, 4, ["Ngày", "Biến động", "Số", "Hệ quả", "Trạng thái", "Nguồn"], rows, [11, 40, 70, 46, 12, 30], status_col=5)
+
+# ---------- 11. Kết quả cũ (QĐ 338) ----------
+KQ = KHO.get("ket_qua_cu") or []
+ws = sheet("11_Ket_qua_cu", "Kết quả cũ — dự đoán máy đã có người chấm từng box (TỰ SINH từ configs/data_sources.yaml `ket_qua_cu`)",
+           "QĐ 338 (Andy Tin #1760 / #1761): TRA Ở ĐÂY TRƯỚC KHI đề xuất thử nghiệm / tiêu tiền mới. Bài học: EXP-134 định gọi GPT ≈ 2 USD "
+           "trong khi RPT-030 đã có 702 box tên GPT + Andy đánh dấu. Thêm kết quả có người chấm → thêm dòng `ket_qua_cu` + `python scripts/data_table.py`.")
+rows = [(k["ten"], k.get("may", ""), k.get("nguoi", ""), k["so_dong"], " · ".join(f"{b or '—'} {n}" for b, n in sorted(k["theo_bo"].items())),
+         k.get("dung_cho", ""), k.get("viec", ""), k["tep"], "ĐÃ CHỐT" if not k["loi"] else "CHỜ ANDY", " · ".join(k["loi"]) or k.get("ghi_chu", ""))
+        for k in KQ]
+r = table(ws, 4, ["Bộ", "Máy", "Người", "Dòng", "Theo bộ", "Dùng cho", "Việc", "Tệp", "Trạng thái", "Ghi chú"], rows,
+          [26, 40, 34, 7, 20, 44, 9, 50, 11, 44], status_col=9, blue_cols=(4,)) + 2
+for k in KQ:
+    for bo in sorted(k["theo_bo"]):
+        ws.cell(r, 1, f"Bảng chéo {k['ten']} — {bo or 'tất cả'}: người ({k['cot_nguoi']}) × máy ({k['cot_may']})").font = BB
+        cheo = {(n, m): c for (b, n, m), c in k["cheo"].items() if b == bo}
+        nguoi = sorted({n for n, _ in cheo}, key=lambda n: -sum(c for (a, _), c in cheo.items() if a == n))
+        may = sorted({m for _, m in cheo}, key=lambda m: -sum(c for (_, b), c in cheo.items() if b == m))
+        rows = [[n] + [cheo.get((n, m), "") for m in may] + [sum(cheo.get((n, m), 0) for m in may)] for n in nguoi]
+        r = table(ws, r + 1, ["Người \\ Máy"] + may + ["Tổng"], rows) + 2
+ws.freeze_panes = "A5"
 
 for w in wb.worksheets:
     w.sheet_properties.pageSetUpPr = None

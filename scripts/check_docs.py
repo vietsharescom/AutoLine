@@ -505,6 +505,11 @@ def hai_bang_thieu(root: Path = ROOT) -> list:
                 loi.append(f"{f.relative_to(root).as_posix()}: đọc tệp nhãn đã THAY THẾ {c} — đọc qua registry (AIMS D6)")
         if HB_LOADER_CU.search(t) and "data_sources.yaml" not in t:
             loi.append(f"{f.relative_to(root).as_posix()}: dùng loader EXP cũ, không đọc registry (AIMS D6, CA-052)")
+    for d in exp:                                # QĐ 339 (AIMS E0): README EXP mới phải ghi đã tra kết quả cũ trước khi đề xuất chạy / tiêu tiền
+        m = re.search(r"ALN-EXP-(\d+)", d.name)
+        rd = d / "README.md"
+        if m and int(m.group(1)) >= 136 and rd.exists() and "Kết quả cũ đã tra" not in _txt(rd):
+            loi.append(f"{rd.relative_to(root).as_posix()}: thiếu mục \"Kết quả cũ đã tra\" (DATASET_TABLE sheet 9 + 11 · RPT / EXP cùng câu hỏi) — AIMS E0, QĐ 339")
     so = root / "docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx"
     if so.exists():
         t0 = so.stat().st_mtime + 1

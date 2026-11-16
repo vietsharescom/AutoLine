@@ -9,6 +9,7 @@
 Nguon su that = data_sources.yaml + manifest (trong git / canh du lieu); bang chi la ban xem — khong sua tay.
 Khong co du lieu tren may (vd laptop, AIMS §11c M6) -> bao 'khong co tren may', khong tinh la loi khi --check."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -172,11 +173,37 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
     return out
 
 
+def scan_ket_qua_cu(root: Path, cfg: dict) -> list:
+    """Ket qua cu (du doan may + nguoi cham tung box) — QĐ 338: tra truoc khi de xuat chay moi. Kiem sha, dem dong, bang cheo nguoi x may."""
+    out = []
+    for k in cfg.get("ket_qua_cu") or []:
+        r = {**k, "loi": [], "so_dong": None, "theo_bo": {}, "cheo": {}}
+        p = root / k["tep"]
+        if not p.exists():
+            r["loi"].append(f"không có tệp {k['tep']}")
+            out.append(r)
+            continue
+        if k.get("tep_sha256") and _sha(p) != k["tep_sha256"]:
+            r["loi"].append(f"tệp đổi sha256 ({k['tep']})")
+        with p.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        r["so_dong"] = len(rows)
+        cb, cn, cm = k.get("cot_bo"), k["cot_nguoi"], k["cot_may"]
+        for x in rows:
+            bo = x.get(cb, "") if cb else ""
+            r["theo_bo"][bo] = r["theo_bo"].get(bo, 0) + 1
+            key = (bo, x[cn], x[cm])
+            r["cheo"][key] = r["cheo"].get(key, 0) + 1
+        out.append(r)
+    return out
+
+
 def scan(root: Path = ROOT, deep: bool = False) -> dict:
     cfg = yaml.safe_load((root / "configs" / "data_sources.yaml").read_text(encoding="utf-8"))
     return {"datasets": [check_entry(root, e, deep) for e in cfg.get("datasets", [])],
             "models": [check_entry(root, e, deep) for e in cfg.get("models", [])],
-            "chua_nhap": cfg.get("chua_nhap", []), "deep": deep, "bo_nhan": scan_bo_nhan(root, cfg)}
+            "chua_nhap": cfg.get("chua_nhap", []), "deep": deep, "bo_nhan": scan_bo_nhan(root, cfg),
+            "ket_qua_cu": scan_ket_qua_cu(root, cfg)}
 
 
 def _gb(b):
@@ -232,12 +259,21 @@ def render(res: dict) -> str:
             L += [f"| {g['gold']} | {g['luot']} | {g['gan_nhat']} | {g['delta_khung'] if g['delta_khung'] is not None else '—'} |" for g in bn["gan_nhat"]]
         if bn.get("khong_dang_ky"):
             L += ["", "**Tệp nhãn khoá chưa đăng ký:** " + " · ".join(f"`{x}`" for x in bn["khong_dang_ky"])]
+    kq = res.get("ket_qua_cu") or []
+    if kq:
+        L += ["", "## Kết quả cũ — dự đoán máy đã có người chấm (QĐ 338: TRA Ở ĐÂY TRƯỚC KHI đề xuất chạy / tiêu tiền mới)",
+              "| Bộ | Máy | Người | Dòng (theo bộ) | Dùng cho | Việc | Tệp | Trạng thái |", "|---|---|---|---|---|---|---|---|"]
+        for k in kq:
+            tb = " · ".join(f"{b or '—'} {n}" for b, n in sorted(k["theo_bo"].items()))
+            L.append(f"| {k['ten']} | {k.get('may', '')} | {k.get('nguoi', '')} | {k['so_dong'] if k['so_dong'] is not None else '—'} ({tb}) "
+                     f"| {k.get('dung_cho', '')} | {k.get('viec', '')} | `{k['tep']}` | {'✅ khớp sha' if not k['loi'] else '❌ ' + ' · '.join(k['loi'])} |")
     return "\n".join(L) + "\n"
 
 
 def issues(res: dict) -> list:
     return [f"{r['id']}: {e}" for r in res["datasets"] + res["models"] for e in r["loi"]] + \
-           [f"bộ nhãn: {e}" for e in (res.get("bo_nhan") or {}).get("loi", [])]
+           [f"bộ nhãn: {e}" for e in (res.get("bo_nhan") or {}).get("loi", [])] + \
+           [f"kết quả cũ {k['id']}: {e}" for k in res.get("ket_qua_cu") or [] for e in k["loi"]]
 
 
 def body_without_stamp(text: str) -> str:

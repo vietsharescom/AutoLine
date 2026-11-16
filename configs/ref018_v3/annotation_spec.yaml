@@ -150,3 +150,241 @@ lop:
   - experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md
   - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
   - docs/records/references/ALN-REF-017_20261108_CLASS_CARD_LINEVUE_V0.md
+
+# ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — quy_uoc_box ----
+quy_uoc_box:
+- id: T2-12
+  ten: Vùng dày đặc (nhiều vết li ti)
+  nguong: TẠM ≥ 3 vết cùng lớp, khe ≤ 0,5 sợi → 1 box vùng (chấm kiểu COCO iscrowd)
+  thong_so: 'khe gần nhất 2 vết cùng lớp: trung vị 0,48 sợi · 51 % ≤ 0,5 · 69 % ≤ 1'
+  mo_ta: Cùng loại → 1 box vùng; lẫn loại → vết rõ tách + vùng theo loại
+  don_vi: sợi · số vết
+  trang_thai: TAM
+  viec: ALN-210 chấm theo vùng
+  tai_lieu:
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-13
+  ten: Một vết dài = một box (gộp đoạn)
+  nguong: '0,5 sợi — XUNG ĐỘT: người vẽ tách 51 % cặp vết có khe ≤ 0,5'
+  thong_so: 'luật hiện tại: gộp cùng trục khi khe ≤ 0,5 sợi (QĐ 164)'
+  mo_ta: Máy hay vỡ 1 vết thành 3–4 box (Q4 62 % vết trượt IoU)
+  don_vi: sợi
+  trang_thai: TAM
+  viec: thêm điều kiện THẲNG HÀNG (ALN-219)
+  tai_lieu:
+  - experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G1
+  ten: Khoảng cách giữa 2 vết cùng lớp (người vẽ thật)
+  thong_so: 'LineVue: trung vị 0,48 sợi · 51 % ≤ 0,5 · 70 % ≤ 1 ‖ Hydro: trung vị 5,57 sợi · 13 % ≤ 0,5'
+  mo_ta: Vết thường nằm sát nhau → hay gặp vùng nhiều vết
+  don_vi: sợi
+  trang_thai: CO
+  viec: chạy lại mỗi lô
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/khao_sat_toan_bo.json
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G2
+  ten: Gộp 2 box thành 1 vết dài (luật vận hành)
+  nguong: 0,5 sợi · 50 %
+  thong_so: cùng trục = chồng ngang ≥ 50 % bề ngang box hẹp · khe dọc trục ≤ 0,5 sợi (QĐ 164) · lặp tới ổn định
+  mo_ta: 'XUNG ĐỘT: người vẽ TÁCH 51 % cặp vết có khe ≤ 0,5 sợi → gộp nhầm làm mất vết'
+  don_vi: sợi · tỉ lệ
+  trang_thai: TAM
+  viec: thêm điều kiện thẳng hàng / góc (ALN-219)
+  tai_lieu:
+  - src/autoline/be_rong_soi.py
+  - configs/stage1_nhap.yaml
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G3
+  ten: Gộp cùng trục (mask / OBB — không dùng vận hành)
+  nguong: 10° · 0,5
+  thong_so: lệch góc ≤ 10° · chồng ngang ≥ 0,5
+  mo_ta: Có sẵn trong FID-008; ứng viên cho gộp mảnh
+  don_vi: độ · tỉ lệ
+  trang_thai: TAM
+  viec: dùng thử cho gộp mảnh
+  tai_lieu:
+  - src/autoline/mask_obb.py
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G4
+  ten: Vùng dày đặc (đo / chấm)
+  nguong: 3 vết · 0,5 sợi · IoMin 0,7
+  thong_so: ≥ 3 vết CÙNG lớp liền nhau (khe ≤ 0,5 sợi theo cả 2 trục) = 1 vùng · box máy trong vùng (IoMin ≥ 0,7) không tính sai · vùng được phủ khi ≥ 30 / 50 / 70 %
+  mo_ta: Kiểu COCO iscrowd; Q4 có 3 vùng / 12 vết, pilot 5 vùng / 15 vết
+  don_vi: vết · sợi · tỉ lệ
+  trang_thai: TAM
+  viec: ALN-210
+  tai_lieu:
+  - experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/rs.py
+  - docs/records/references/ALN-REF-016_20261107_PROTOCOL_VE_BOX_LINEVUE_V1.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G5
+  ten: 1 box máy chứa tâm ≥ 2 vết (bị gộp)
+  nguong: ≥ 2
+  thong_so: box chứa tâm ≥ 2 vết người → cờ 'bị gộp'
+  mo_ta: Dấu hiệu gộp quá tay
+  don_vi: số vết
+  trang_thai: CO
+  tai_lieu:
+  - experiments/ALN-EXP-062_20261109_RESET_DO_LAI_NEN/rs.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G6
+  ten: 1 vết bị máy vỡ nhiều box (vỡ mảnh)
+  nguong: ≥ 2 box
+  thong_so: ≥ 2 box máy có tâm trong 1 vết người và bao ngoài IoU ≥ 0,3 · Q4 trung bình 3,75 box / vết (tới 9)
+  mo_ta: Nguyên nhân chính trượt IoU (Q4 62 %)
+  don_vi: số box · tỉ lệ
+  trang_thai: CO
+  viec: gộp mảnh ALN-219
+  tai_lieu:
+  - experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/cb.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G7
+  ten: Box máy ngắn / mảnh hơn box người
+  nguong: 0,5
+  thong_so: 'ngắn: cạnh dài máy < 0,5 × người · mảnh: cạnh ngắn < 0,5 × người · tỉ số trung vị dài 0,33 (Q4) / 0,40 (pilot)'
+  mo_ta: Box ngắn đứng thứ 2 (Q4 29 %)
+  don_vi: tỉ lệ
+  trang_thai: CO
+  tai_lieu:
+  - experiments/ALN-EXP-064_20261109_QUY_UOC_CO_BOX/cb.py
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G8
+  ten: Vùng bất định (người không chắc)
+  nguong: 0,5
+  thong_so: box máy nằm ≥ 50 % trong vùng bat_dinh → bỏ qua, không tính đúng / sai
+  mo_ta: Chỉ người gán bat_dinh (QĐ 173)
+  don_vi: tỉ lệ diện tích
+  trang_thai: CO
+  tai_lieu:
+  - experiments/ALN-EXP-019_20261102_E1_GPT_TIM_VUNG/config.yaml
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G9
+  ten: Ngưỡng mask → OBB (FID-008 — không dùng vận hành)
+  nguong: PROVISIONAL (V3)
+  thong_so: bỏ mảnh < 5 % mask và xa trục > 3 × bề rộng · thuôn ≥ 3 · thêm góc 5° · trong box ≥ 70 % · > 3 mảnh → uncertain
+  mo_ta: Stage 1 giữ box thô (EXP-030, QĐ 148–149)
+  don_vi: tỉ lệ · độ
+  trang_thai: TAM
+  tai_lieu:
+  - src/autoline/mask_obb.py
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G11
+  ten: Vỏ bao cỡ box theo lớp (MIN–MAX gộp 2 bộ ± 20 %)
+  nguong: box NGOÀI vỏ bao → không phải lớp đó (chỉ cờ)
+  thong_so: 'long scratch: ngang 0,09–11,9 · dài 0,18–69,9 · dài/rộng 0,8–88 sợi (đủ 7 lớp trong vo_bao.json)'
+  mo_ta: 'Luật một chiều: ngoài → không phải; trong → chưa chắc'
+  don_vi: sợi
+  trang_thai: CO
+  viec: giữ làm kiểm cực đoan; tách rác cần đặc trưng hình ảnh (nội dung pixel), không phải cỡ box
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/vo_bao.py
+  - docs/records/references/ALN-REF-018/vo_bao.json
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G12
+  ten: Tách crushed ↔ long scratch bằng dáng box
+  nguong: 'TẠM LineVue: dài ≤ 1,5 sợi và dài/rộng < 3,5 → cờ ''xem crushed''; Hydro cần ngưỡng RIÊNG (quy ước box to)'
+  thong_so: 'LineVue: crushed dài 0,93 vs scratch 2,7 sợi · dài/rộng 2,8 vs 4,7 ‖ Hydro: dài 4,2 vs 22,5 · dài/rộng 1,9 vs 9,1'
+  mo_ta: Crushed = ngắn, gọn, dập; scratch = dài, mảnh — dáng box GIÚP tách tên lớp (không tách rác)
+  don_vi: sợi · lần
+  trang_thai: TAM
+  viec: gộp dáng box + độ đồng hướng vân thành 1 điểm crushed; kiểm trên lô mới
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/tach_crushed_scratch.py
+  - docs/records/references/ALN-REF-018/do_noi_dung_crushed.py
+  - docs/records/references/ALN-REF-018/do_noi_dung_crushed.json
+  - docs/records/reports/ALN-RPT-021_20261105_KIEM_DINH_NGHIA_CRUSHED/README.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G13
+  ten: 'Vùng LẪN crushed + scratch: tách từng vết bằng điểm nghi crushed'
+  nguong: chỉ cờ gợi ý lớp trong vùng — không tự đổi lớp
+  thong_so: điểm = ngắn (dài < 3 sợi) + gọn (dài/rộng < 6) + vân mất đồng hướng (coh < 1,05); so cặp TRONG CÙNG ẢNH (vết khác lớp cách ≤ 1 sợi)
+  mo_ta: 'Vùng dày đặc lẫn loại: khía ngắn trắng / dập xen vạch xước dài (F146, mix crush + scratch)'
+  don_vi: điểm 0–3
+  trang_thai: TAM
+  viec: dùng điểm này gắn cờ box LineVue nghi sai lớp để người xem lại (máy tìm, người xác nhận)
+  tai_lieu:
+  - docs/records/references/ALN-REF-018/vung_lan_crushed.py
+  - docs/records/references/ALN-REF-018/vung_lan_crushed.json
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G14
+  ten: 'CRUSHED MÉP — viền cáp lõm vào (QĐ 254, Andy Tin #1050) — áp TRƯỚC luật bỏ bóng mép T2-S15'
+  nguong: 'TẠM: viền lõm ≥ X px trên đoạn ≥ Y sợi → cờ ''crushed mép'', KHÔNG áp T2-S15 cho vùng đó · X, Y CHƯA CÓ (cần thêm ca, ALN-225)'
+  thong_so: 'Đo viền cáp theo từng hàng (cột đầu tiên sáng cáp, hoặc mép mask SAM 3) → độ lõm = lệch viền so trung vị viền lân cận ±2 sợi. Ca đầu: 420andy.jpg V1-8 (Andy CVAT task 60 crushed): viền lõm
+    8 px tại y 840 · 3–4 px tại y 890–900 (viền thường x ≈ 853); bề mặt KHÔNG lõm tối (0,92 vs nền 2,85), coh 1,37, dài / rộng 6,6 → T2-02 / G12 / G13 không bắt, T2-S15 xoá nhầm'
+  mo_ta: Crushed nhìn từ trên xuống thể hiện qua VIỀN cáp bị méo / lõm, không qua mặt sợi; nằm sát mép nên dễ bị coi là bóng mép
+  don_vi: px · sợi
+  trang_thai: TAM
+  viec: 'ALN-225: README đo viền trên mọi box crushed LineVue + Hydro (chuyển vị) vs bóng mép → chọn X, Y'
+  tai_lieu:
+  - docs/records/Andy_Note/Main reports/figs/SC-20261112-15_Q23/a420_v8_do.json
+  - docs/records/source/20261112_andy_aln_qd254_crushed_mep_vien_cap.md
+  nguon: V0
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+- id: T2-G10
+  ten: Tỉ lệ cạnh box xoay không ổn định
+  nguong: 1,2
+  thong_so: dài / rộng < 1,2 → góc xoay không tin
+  mo_ta: Đề xuất từ LVL, chưa có bằng chứng
+  don_vi: tỉ lệ
+  trang_thai: TAM
+  tai_lieu:
+  - src/autoline/geometry.py
+  nguon: V3
+  nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+
+# ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — quy_uoc_ve_ref016 ----
+quy_uoc_ve_ref016:
+- id: V1
+  quy_uoc: 1 box = 1 vùng vết liền mạch; box thẳng, chỉ xoay khi vết xiên rõ
+  nguon: QĐ 133
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: V2
+  quy_uoc: Hai đoạn CÙNG TRỤC (chồng ngang ≥ 50 %), khe dọc trục ≤ 0,5 sợi → 1 box; khe > 0,5 sợi → 2 box
+  nguon: QĐ 164
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: V3b
+  quy_uoc: Hai LOẠI lỗi khác nhau sát nhau → mỗi loại 1 box, kể cả khe < 0,5 sợi
+  nguon: QĐ 133 Q3
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: V6b
+  quy_uoc: Scratch đứt quãng (qua ngưỡng) → nhiều box theo đoạn; KHÔNG 1 box dài trùm cả sợi
+  nguon: Andy F141
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: V8 / V8b
+  quy_uoc: 'Vùng dày đặc: (a) LỖI TRƯỚC (qua tiêu chí lớp) · (b) vết rõ riêng → box riêng · (c) li ti cùng loại khe < 0,5 sợi không tách được → 1 box vùng `day_dac` mỗi loại; lẫn loại → nhiều box vùng chồng;
+    không rõ loại → bat_dinh'
+  nguon: QĐ 174 / 176 / 177
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: V9
+  quy_uoc: Box ÔM SÁT phần vết, không trùm vùng không lỗi 'cho chắc'
+  nguon: Andy F131
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: bat_dinh
+  quy_uoc: 'Vùng người không chắc → box bat_dinh: không tính TP / FP / FN; ảnh có bat_dinh không dùng làm ảnh âm'
+  nguon: REF-016 §3
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: Ảnh âm
+  quy_uoc: 'Chỉ khi: đã rà hết dải cáp · không box vết · không box bat_dinh'
+  nguon: REF-016 §3.3
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
+- id: Chấm vùng
+  quy_uoc: region_box chấm riêng, không trộn P / R instance; box máy trong vùng (IoMin ≥ 0,7) không tính FP; luôn báo cả số chấm cũ
+  nguon: REF-016 §3.4
+  nguon_v2: REF-018 V2 sheet '5 Quy uoc box' (scripts/tieu_chuan_v2.py QUY_UOC_REF016) → V3 QĐ 341
