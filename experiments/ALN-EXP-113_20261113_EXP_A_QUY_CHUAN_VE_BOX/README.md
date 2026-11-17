@@ -404,9 +404,33 @@ Bảng này **thay** các lượt B / B1r / B2 ở §3.1 và chỉ số neo A_* 
 ## 6. Kết quả · 7. Kết luận · 8. Đánh giá
 (điền sau khi chạy)
 
+### 6C. Bước C — danh mục bất đồng máy ↔ Andy (TASK §6b0 G5, phiên 58, Andy Tin #2080 "quay lại kế hoạch chính")
+run-20261117t015335z-88fe8e · [`bat_dong_c.py`](bat_dong_c.py) → `runs/ALN-EXP-113/buoc_c/disagreement_catalog.csv` + `tom_tat.json` · 0 USD.
+
+| | Lô 1 (chuẩn vết, Andy v1) | Lô 2 (chuẩn thư mục khách, Tin #2059) |
+|---|---|---|
+| box Andy xét | 115 (good 95 · anomaly 20) | 118 (good 90 · anomaly 28) |
+| đồng ý | 55 | 15 |
+| **D1 bỏ** (có lỗi hay không) | 20 — **19 / 20 trong ảnh good** · máy gọi scratch 12 · abrasion 7 · deposit 1 | 86 — good 79 / anomaly 7 |
+| **D3 đổi lớp** | **28**: LONG_SCRATCH → ABRASION 13 · → DEPOSIT 10 · ABRASION → DEPOSIT 3 · → SCRATCH 2 | 5 |
+| **D5 sửa box** | 16 · IoU máy ↔ Andy p50 0,45 · dài Andy ÷ máy p50 **1,38** · rộng 0,94 | 16 · IoU p50 0,28 · dài 1,54 · rộng 1,88 |
+
+Cỡ box Andy giữ (lô 1, theo sợi 69,3 px): DEPOSIT dài p50 **0,57** (p90 2,05) · rộng 0,33 — ABRASION dài 1,68 (p10 0,54 · p90 6,7) · rộng 0,42 — LONG_SCRATCH dài 1,46 (p10 0,67 · p90 3,4) · rộng 0,37. Máy gọi scratch, vết dài < 1,5 sợi: Andy đổi lớp 16 / 44 · ≥ 1,5 sợi: Andy giữ scratch 28 / 35 → **cỡ một mình không tách lớp** (scratch ngắn vẫn nhiều).
+Tấm ảnh: [D1](figs/buoc_c/tam_lo1_D1.jpg) · [D3](figs/buoc_c/tam_lo1_D3.jpg) · [D5](figs/buoc_c/tam_lo1_D5.jpg) (đỏ = máy · xanh = Andy sửa)
+
+![D3](figs/buoc_c/tam_lo1_D3.jpg)
+
+**Đề xuất spec v0.2 (chờ Andy duyệt — G5):**
+1. **D1 → luật "không vẽ" theo ngưỡng good:** vết dưới ngưỡng chấp nhận theo lớp (EXP-140 v0.5, QĐ 368) = không vẽ / ẩn; số ngưỡng điền khi v0.5 xong.
+2. **D3 → Class Card 3 lớp bằng 28 ca thật:** dấu **tối, ngắn, gọn** (dài ~0,3–2 sợi) = DEPOSIT · dấu **sáng / xơ, phá vân** (thường thành cụm, dài) = ABRASION · LONG_SCRATCH = vạch mảnh liên tục dọc / chéo sợi. Đặc tính sáng / tối / nhám (v0.5) bổ sung số cho card sau.
+3. **D5 → luật box:** box = trọn **một vết vật lý liên tục** — nối các mảnh cùng vết dọc sợi (máy cắt ngắn → Andy kéo dài ×1,4), không kéo qua đoạn nền sạch giữa hai vết (ca Andy thu ngắn).
+Giới hạn: 1 người, 20 ảnh / lô, lô 1 ↔ lô 2 khác chuẩn; spec v0.2 = "chưa xác nhận trên video khác" (QĐ 362).
+
 ## 9. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 — Bước C | 2026-11-17 | §6C danh mục bất đồng lô 1 + 2 (D1 20 / 86 · D3 28 / 5 · D5 16 / 16) + 3 đề xuất spec v0.2 chờ Andy duyệt (G5) |
+| v1.3 — lô 2 giải thích | 2026-11-17 | **Giải thích lô 2 = 27 % (Andy Tin #2058):** Andy chấm theo **chuẩn khách good / anomaly** — tách theo thư mục: ảnh **good** (16) box Đúng **11 / 90 (12 %)**, Sai 79; ảnh **anomaly** (4) box Đúng **21 / 28 (75 %)**, Sai 7, chưa xét 7. Lô 1 (cùng 16 good / 4 anomaly) chấm theo "có vết thật không" → 83 %. → 27 % là do **đổi chuẩn + 4 / 5 ảnh là good**, không phải nháp B kém đi. Hệ quả: theo chuẩn khách, nháp B đặt ~6 box / ảnh good mà gần như tất cả "đạt" → cần **cổng mức ảnh good / anomaly** trước khi đề xuất box. 11 box Đúng trong ảnh good (X113V2-01 · 05 · 06 · 15) — chờ Andy xác nhận giữ hay đổi Sai |
 | v1.3 — Stage 0 lô 2 kết quả | 2026-11-17 | **Stage 0 lô 2 — Andy duyệt** (Tin #2054, `verify_ket_qua.json` 00:10 UTC 17/11) → [`phan_tich_v2.py`](phan_tich_v2.py) (run-20261117t001044z-7cb039, 0 USD) → `runs/ALN-EXP-113/verify_v2/phan_tich_v2.json`: xét 118 / 125 · **Đúng 32 (27 %)** · Sai 86 · đổi lớp 5 · sửa box 16 · **34,9 s / ảnh** (lô 1: Đúng 83 % · 47,2 s / ảnh). Cờ NGHI NẶNG: box có cờ Đúng **6 / 15 (40 %)** · box không cờ 26 / 103 (25 %); ảnh có cờ 21 / 68 box Đúng (31 %) · ảnh không cờ 11 / 50 (22 %) → cờ nâng tỉ lệ đúng ít (+15 điểm %), **chưa đủ dùng lọc**. Tỉ lệ Đúng giảm mạnh so lô 1 nhiều khả năng do **Andy đổi chuẩn** sau tranh luận Tin #2033–#2044 (vết nhỏ khách chấp nhận → Sai) — hai lô không so trực tiếp được về độ đúng |
 | v1.3 — **Stage 0 lô 2 dựng xong (QĐ 366)** (Andy Tin #2049 "ok") | 2026-11-16 | `stage1_lo.py chon --lo X113V2 --seed 1132` (run-20261116t235023z-1b19ad) → nháp B **125 box** → [`dung_goi_v2.py`](dung_goi_v2.py) (run-20261116t235152z-75901e, 0 USD): SAM 3 đo vết trong box; cờ **box nghi nặng 15 / 125** · **ảnh nghi nặng 11 / 20** (tổng ≥ 3,6 sợi² hoặc có box rộng ≥ 0,35 sợi) → `runs/ALN-EXP-113/verify_v2/duyet.html` (ảnh nghi nặng xếp đầu, nhãn đỏ "NGHI NẶNG"). Lưu ý: 11 / 20 ảnh bị cờ (ngưỡng tổng diện tích không chọn lọc lắm); ảnh chụp xa (vd X113V2-13, cáp nhỏ, nhiều nền / giá kẹp) có thể cờ sai — Andy xét sẽ cho số |
 | v1.3 — Stage 0 lượt 1 kết quả | 2026-11-16 | **Stage 0 lượt 1 — Andy duyệt nhanh** (Andy Tin #2031, `verify_ket_qua.json` 21:50 UTC, chép từ Downloads) → [`phan_tich_v1.py`](phan_tich_v1.py) (run-20261116t215050z-6ba521, 0 USD) → `runs/ALN-EXP-113/verify_v1/phan_tich_v1.json` · [figs/stage0_v1_diem_be_rong.png](figs/stage0_v1_diem_be_rong.png): xét **115 / 136** (21 chưa xét, ảnh 01–05 · 08) · **Đúng 95 (83 %)** · Sai 20 · đổi lớp 28 / 95 (SCR → ABR 13 · SCR → DEP 10 · ABR → DEP 3 · ABR → SCR 2) · sửa box 16 · ảnh còn sót 0 · **47 giây / ảnh** (944 s). **Cờ EXP-081 trên lô này SAI:** 22 box bị cờ → Andy Đúng 19 · Sai 3 → không dùng cờ cho LineVue lô này. **Ngưỡng (Andy Tin #2024):** điểm RF Đúng p50 0,25 · Sai p50 0,09 (AUC 0,70) — nâng ngưỡng mất box Đúng nhanh (≥ 0,1: giữ 72 / 95 Đúng, bỏ 11 / 20 Sai; ≥ 0,3: giữ 35 / 95); **bề rộng box tách tốt hơn**: Sai rộng hơn (p50 0,81 vs 0,36 sợi) — rộng ≤ 0,8 sợi giữ 90 / 95 Đúng, bỏ 10 / 20 Sai. Điểm RF thấp do model train Hydro (khác miền) |

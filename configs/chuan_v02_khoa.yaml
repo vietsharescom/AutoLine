@@ -1,0 +1,28 @@
+# Chuẩn phân loại lỗi LineVue v0.2 — KHOÁ TẠM (QĐ 372, Andy Tin #2155, 2026-11-17)
+# Bằng chứng: ALN-RPT-049 §7 + hình figs/may_detect_lo2_v5.jpg (lô 2, 20 ảnh). Máy đọc file này; đổi số = QĐ mới.
+phien_ban: '0.2-khoa-tam'
+qd: 372
+nguon_hinh: docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/figs/may_detect_lo2_v5.jpg
+buoc_1_tim_box: 'nháp B đóng băng (configs/stage1_nhap.yaml, QĐ 311) → SAM 3 crop_zoom P1 trong box ∩ dải cáp → đo vết (do_vet_v4.do_full_v5)'
+buoc_2_la_loi:
+  chi_tieu: d_canh            # năng lượng cạnh trong vết − vành 1 sợi quanh vết (EXP-095 _vung_do canh), max theo box
+  nguong: 88                  # ≥ 88 → LỖI (lô 2 Andy: bắt 27 / 32 · nhầm 23 / 86, ngưỡng chọn trên chính lô 2 → lạc quan)
+buoc_3_lop:
+  bo_goi_lop: runs/ALN-EXP-140/goi_lop_full.joblib   # EXP-138 C3_BOX fit 332 box Andy (sha 01c73e0c…)
+  chan_abrasion:              # box máy gọi ABRASION
+    phai_sang: 'tỉ lệ pixel sáng − nền ≥ 0,1 hoặc ΔL* tb ≥ +3, và diện tích ≥ 0,1 sợi²'
+    khong_sang_toi: 'ΔL* tb ≤ −8 → DEPOSIT'
+    khong_sang_con_lai: LONG_SCRATCH
+    ghi_chu: 'box ABRASION (vạch) không vẽ — abrasion lấy theo VÙNG (bước 4)'
+buoc_4_abrasion_vung:         # Sổ V3: "sáng + phá vân · đốm sáng không đều thành cụm → 1 box lớn trùm cụm"
+  pixel_sang: 'L* > trung vị cột cáp + 2 MAD'
+  cua_so_soi: 3               # mật độ pixel sáng trong cửa sổ 3 × 3 sợi
+  mat_do_min: 0.13
+  dien_tich_vung_min_soi2: 2.0
+  bo_vung_sang_chung_dL: 5    # vùng sáng hơn trung vị cả cáp > +5 L* = chiếu sáng / loá → bỏ
+  bo_sat_mep_soi: 0.15        # vùng cách mép cáp ≤ 0,15 sợi = viền phản sáng → bỏ
+  code: experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/vung_abrasion.py
+han_che:
+  - 'lô 2: scratch ~70 % · deposit ~60 % (Andy đánh giá) · abrasion vùng: 1 / 2 vùng đúng, 0 / 6 vùng sai (n nhỏ)'
+  - 'structure tensor (coh, lệch hướng) KHÔNG tách vùng abrasion đúng / sai (thang ảnh này) — không dùng'
+  - 'tên lớp máy ~70 % đúng (lô 1, 94 box) — người kiểm tên'

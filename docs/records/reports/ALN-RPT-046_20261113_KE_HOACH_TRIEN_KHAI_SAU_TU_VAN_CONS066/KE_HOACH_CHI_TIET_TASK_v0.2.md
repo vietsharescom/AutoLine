@@ -65,7 +65,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T06** | → dời thành **T24b** (đối chứng T34 = EXP-124) | — | — | — | — | — | — |
 | **T07** | Vai trò data theo video · **giữ chỗ video Gold** (vào `gold_lock`) · **tập đo công** (Kinectrics) · ~~`_14` = Gold nghiệm thu · E3 so sánh~~ **[QĐ 351] B3 tên tập (Train · Validation · Calibration · Tập đo công · Test Gold · Reference Pixel GT) · B6 `_14` = Gold v1 có hạn chế (thử quy trình), nghiệm thu = video mới · E3 = Validation · B15 kho chung + cột nguồn / cáp / video / đoạn cáp** · **[QĐ 352] định nghĩa bộ mã tập TR / VA / CA / EF / TG / RP / LG + quy đổi tên cũ; registry `ma_tap` · DATASET_TABLE · lưu đồ v1.7 (gói GT cùng T36 / T01 / T02 / T47)** | 03–07 | **FID-002 v0.7** | — | xem FID | 0 | ✅ code 16/11 (ALN-340: `ma_tap` + `tap_con` / `chan_train` + TR-HY, QĐ 359) |
 | **T08** | Kho mẫu dương / âm N1–N3 (tấm chấm mù) | K0 | MÁY + NGƯỜI (ALN-319) | T02 · T04 | chấm ~6 tấm | 0 | ⏳ |
-| **T09** | Ngưỡng nhìn thấy theo số đo (V6) | 14–15 | **EXP-125** | T08 | duyệt README | 0 | ⏳ |
+| **T09** | Ngưỡng nhìn thấy theo số đo (V6) · **[Andy Tin #2060–#2064, 17/11] ngưỡng chấp nhận THEO LỚP: sàn = p95 vết trong `good` · trần = vết lớn nhất / ảnh `anomaly` · mốc Andy (abrasion `_04` · scratch `_09` chỉ minh hoạ — EF)** | 14–15 | **EXP-125** · đang làm qua **EXP-140 v0.5** (ALN-346, ~940 ảnh, đo từng vết + lớp) | T08 | duyệt README EXP-140 v0.5 | 0 | ▶ v0.4 xếp hạng (AUC 0,80) · v0.5 DRAFT |
 | **T10** | Đặc tính chung / riêng theo nguồn / cáp (V8) | 15 · K0 | **EXP-111** | T05 | duyệt README | 0 | ⏳ |
 | **T11** | Ngưỡng dương / âm theo cáp (ALN-320) | 15 → 17 | **EXP-126** | T08 · T10 | duyệt README | 0 | ⏳ |
 | **T12** | Ranh giới lớp + UNKNOWN_CLASS → cây lớp v1.2 | 08 · K0 | MÁY | T08 · T29 | duyệt cây lớp | 0 | ⏳ |
@@ -162,9 +162,9 @@ Nghiệm thu chấm **hệ thống đang vận hành đóng băng** (nháp B, Q�
 | G2 | ✅ 20 ảnh · nháp B 136 đề xuất · **không bẫy (QĐ 363)** → `runs/ALN-EXP-113/verify_v1/verify.html` | T02 | Claude | G1 |
 | G3 | **Andy verify 20 ảnh = lượt chạy Stage 0** (~1 giờ) → nhãn + công người | T02 | Andy · Claude | G2 |
 | ~~G4~~ | ~~chờ ≥ 48 giờ → V1r~~ **BỎ (QĐ 362)** — hình học NOT_EVALUABLE | — | — | — |
-| G5 | Bước C: bất đồng → spec v0.2 (Andy duyệt ~0,5 giờ) | T02 | Claude → Andy | G3 |
+| G5 | Bước C: bất đồng → spec v0.2 (Andy duyệt ~0,5 giờ) — **✅ KHOÁ TẠM (QĐ 372, 17/11): `configs/chuan_v02_khoa.yaml` — lỗi = năng lượng cạnh ≥ 88 · lớp v0.5 + chặn abrasion · abrasion theo vùng sáng (RPT-049 §7, hình may_detect_lo2_v5)** (thay QĐ 369 ngưỡng cỡ) | T02 | Claude → Andy | G3 |
 | ~~G6~~ | ~~Bước D ~100 ROI~~ **BỎ (QĐ 362)** — spec v0.2 "chưa xác nhận trên video khác"; báo cáo E ngay sau G5 | — | — | — |
-| G7 | **Gold `_14`** máy đề xuất + Andy verify toàn ảnh (thử quy trình) | T35 | Andy + máy | G5 · T07 ✅ · T47 ✅ |
+| G7 | **Gold `_14`** máy đề xuất + Andy verify toàn ảnh (thử quy trình) — **▶ 17/11: lô `G14V1` 131 ảnh đại diện (good 94 · anomaly 37, GOLD_TG); `stage1_lo nhap` DỪNG do chặn video niêm phong → chờ Andy cho phép chạy máy đề xuất (chỉ suy luận) trên `_14`** | T35 | Andy + máy | G5 · T07 ✅ · T47 ✅ |
 | G8 | Đóng băng nháp B + chấm thử cổng 1 trên `_14` (FID-000) | T36 ✅ code | Claude | G7 |
 | G9 | **Nghiệm thu chính thức** cổng 1 + 2 | T27 | — | **T45 video mới** + **T37 tập đo công** (ngoài) |
 **Song song (không chặn):** Andy gửi khách T45 **ngay** · T16 log công (cùng G1) → T37 · T04 / T05 FID-024 Feature Engine (Claude, lúc Andy làm G3–G6) · ALN-341 đồng bộ ISO.

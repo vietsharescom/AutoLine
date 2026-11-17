@@ -40,7 +40,10 @@ def nap_lv():
     if len(ds) != lv["so_anh"] or sum(len(v["box"]) for v in ref.values()) != lv["so_box"] \
             or sum(len(v["bat_dinh"]) for v in ref.values()) != lv["so_bat_dinh"]:
         raise SystemExit("DỪNG: số ảnh / box / bat_dinh lệch README")
-    if any("_09" in a["video"] or "_14" in a["video"] for a in ds):
+    # QĐ 370 (Andy Tin #2110): riêng lô Gold TG (`cho_phep_gold_tg`, đặt bởi stage1_lo khi danh sách lô có vai_tro GOLD_TG)
+    # được chạy SUY LUẬN nháp B trên `_14` để người verify thành Gold — `_09` vẫn chặn; lô khác vẫn chặn cả hai.
+    tg = lv.get("cho_phep_gold_tg") is True
+    if any("_09" in a["video"] or ("_14" in a["video"] and not tg) for a in ds):
         raise SystemExit("DỪNG: ảnh video niêm phong trong danh sách")
     for a in ds:
         if sha_file(ROOT / lv["anh"] / a["path"]) != a["sha256"]:

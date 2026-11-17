@@ -3766,3 +3766,30 @@ items:
   nguoi: 'Andy xác nhận lô 2 duyệt theo chuẩn mới (vết nhỏ khách chấp nhận = Sai) → Claude làm (0 USD); cần README EXP (QĐ 109)'
   dod: 'bảng box thừa bỏ được / box Đúng mất · KTC theo ảnh → Andy QĐ dùng cho lô 3'
   tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
+- key: ALN-350
+  loai: Task
+  cha: ALN-053
+  ten: 'Pipeline 2 nguồn (Andy Tin #2165–#2167): ô 09 hồ sơ cáp → chuẩn RIÊNG nguồn theo Sổ V3 ma_tran_chuan (z so nền) — 10 mẫu 5 Hydro + 5 LineVue (pipeline_2_nguon.py): hồ sơ cáp 10 / 10 đúng nhưng 69 / 70 box vượt mốc (nền z lấy cùng ảnh quá hẹp) → hiệu chỉnh nền theo video (như Sổ) rồi chạy lại'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: 'Claude (0 USD) — hình RPT-049 figs/pipeline_2_nguon.jpg'
+  dod: 'hồ sơ cáp đúng 10 / 10 · tỉ lệ box lỗi hợp lý (không 100 %) · Andy xem hình → QĐ đổi luật "là lỗi" sang z + chỉ tiêu theo nguồn'
+  tai_lieu: 'docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md'
+- key: ALN-351
+  loai: Task
+  cha: ALN-053
+  ten: 'G7 Gold `_14` (QĐ 370): lô G14V1 130 ảnh — nháp B xong (893 box) · đo đủ đặc tính dừng ở 50 / 130 (Andy Tin #2162 "Gold _14 chưa dùng") → khi Andy cho: đo + trang verify theo chuẩn khoá QĐ 372 → Andy verify → Gold TG-LV-v1'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết thời điểm dùng `_14`'
+  dod: 'Gold TG-LV-v1 khoá sha · đăng ký bo_nhan (vai trò gold) · G8 chấm thử cổng 1'
+  tai_lieu: 'runs/STAGE1/lo_G14V1/danh_sach.json'
+- key: ALN-352
+  loai: Task
+  cha: ALN-053
+  ten: 'Báo cáo thử nghiệm phiên 58 TOÀN BỘ (Andy Tin #2171) + phân tích KHẢ THI chạy Hydro + LineVue trên đặc tính kỹ thuật (Sổ V3 ma_tran_chuan, chuẩn riêng nguồn, ô 09 hồ sơ cáp): gom EXP-140 v0.5 · RPT-049 · chuẩn khoá QĐ 372 · thử Hydro (box chuyên gia → kiến trúc mới → pipeline 2 nguồn) · bài học sai cách (luật cỡ, vết sáng → abrasion, cạnh thô cho Hydro)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Claude — làm ĐẦU phiên 59 (0 USD, không chạy mới trừ khi cần số)'
+  dod: 'báo cáo ALN-RPT (hình + bảng theo quy chuẩn báo cáo) · mục khả thi: điều kiện / rủi ro / việc cần để chạy 2 nguồn · Andy đọc'
+  tai_lieu: 'docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md'

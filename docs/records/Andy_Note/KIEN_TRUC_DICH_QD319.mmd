@@ -1,3 +1,4 @@
+%% v1.6 + mã tập (QĐ 352 / 358 / 371, Andy Tin #2115: giữ bố trí v1.6, chỉ thêm mã dataset vào đúng ô)
 %%{init: {"theme":"base","flowchart":{"curve":"basis","htmlLabels":true,"nodeSpacing":30,"rankSpacing":40},"themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#e5f3ff","primaryBorderColor":"#c9d9e8","primaryTextColor":"#004f99","lineColor":"#8f8f8f","clusterBkg":"#f3f3f3","clusterBorder":"#dddddd","edgeLabelBackground":"#f5faff","tertiaryColor":"#f5faff"}}}%%
 %% v1.6 (Andy Tin #1795 / #1796): mã sheet Sổ đặc tính DTnn ghi trên ô (📗) · ô 12 GPT DISCOVERY · ô 16 GPT CLASSIFICATION · ô 17 VERIFICATION (4a máy · 4b GPT) + Decision Policy
 %% v1.5 (QĐ 325, Andy Tin #1693): ô 28a G1 thước đo · G2 hai lượt · G3 nguồn gợi ý ngoài hệ đang chấm (+ ô G3S, K0 ⇢ 28a) · ô 15a RAG ví dụ CHƯA BẬT (chờ EXP-123) · ô 54 Bàn giao khách sau 53
@@ -21,10 +22,10 @@ flowchart TB
     D1a["02a · EDA · thống kê<br/>lọc trùng khung dHash (QĐ 227)"]:::data
     D1b["02b · Chuẩn hoá ảnh<br/>cắt dải cáp: Qwen box cáp → SAM 3 mask<br/>che thước · tô nền (FID-003)<br/>📗 Sổ đặc tính: DT01 · DT02"]:::may
     D2["03 · Nhóm theo VIDEO · gán vai trò<br/>GIỮ CHỖ video Gold TRƯỚC khi ai xem nháp<br/>không đủ video độc lập → ghi 'Gold: chưa có'<br/>không ép đủ 4 tập"]:::cong
-    TC["04 · TẬP ĐO CÔNG ★<br/>video chưa ai xem hoặc người đo khác<br/>Kinectrics theo QĐ 119"]:::data
-    CAL["05 · CALIBRATION<br/>đo profile · hiệu chỉnh ngưỡng / prompt<br/>trên dữ liệu phát triển, không dùng Gold<br/>📗 Sổ đặc tính: DT01 · DT05"]:::data
-    DEV["06 · DEV<br/>BẮT ĐẦU VẬN HÀNH NGAY<br/>không cần Gold"]:::data
-    GOLD[("07 · VIDEO GIỮ CHỖ CHO GOLD<br/>CHƯA VẼ · không ai xem nháp<br/>không train · không là điều kiện bắt đầu")]:::data
+    TC["04 · TẬP ĐO CÔNG ★ [EF-LV]<br/>EF-LV-p09 = video _09 (pilot)<br/>video chưa ai xem hoặc người đo khác<br/>Kinectrics theo QĐ 119"]:::data
+    CAL["05 · CALIBRATION [CA-LV] — chặn train<br/>CA-LV-old · CA-LV-x113 · CA-LV-m140<br/>đo profile · hiệu chỉnh ngưỡng / prompt<br/>trên dữ liệu phát triển, không dùng Gold<br/>📗 Sổ đặc tính: DT01 · DT05"]:::data
+    DEV["06 · DEV / VALIDATION [TR-LV · VA-LV]<br/>TR-LV = 15 video · VA-LV-e3 · VA-LV-q4 (không phải Gold)<br/>BẮT ĐẦU VẬN HÀNH NGAY<br/>không cần Gold"]:::data
+    GOLD[("07 · VIDEO GIỮ CHỖ TEST GOLD [TG-LV]<br/>TG-LV-v2 = video mới (nghiệm thu) · TG-LV-v1 = _14 (thử quy trình)<br/>CHƯA VẼ · không ai xem nháp<br/>không train · không là điều kiện bắt đầu")]:::data
     D0 --> D1 --> D1a --> D1b --> D2
     D2 --> TC
     D2 --> CAL
@@ -32,7 +33,7 @@ flowchart TB
     D2 --> GOLD
   end
 
-  KB[("K0 · TRI THỨC NỀN (QĐ 324)<br/>CHUẨN = cây lớp AutoLine + REF-018 V3 đặc tả đo<br/>Hydro GT: tìm chỗ không lớp · mẫu đo · định nghĩa tham chiếu<br/>(KHÔNG là chuẩn lớp / Gold / cỡ box)<br/>LineVue: nhãn đã người xác nhận · thư viện hồ sơ cáp<br/>checkpoint RF 1 lớp · bộ gọi lớp DINOv2<br/>📗 Sổ đặc tính V3: DT00 mục lục · DT21 A Defect · DT25 B Annotation · DT20 C Machine · DT09 D Decision · DT06b E feature_id")]:::data
+  KB[("K0 · TRI THỨC NỀN (QĐ 324)<br/>CHUẨN = cây lớp AutoLine + REF-018 V3 đặc tả đo<br/>Hydro GT: tìm chỗ không lớp · mẫu đo · định nghĩa tham chiếu<br/>(KHÔNG là chuẩn lớp / Gold / cỡ box)<br/>[LG-HY] · [LG-LV-v15 KHOÁ]<br/>LineVue: nhãn đã người xác nhận · thư viện hồ sơ cáp<br/>checkpoint RF 1 lớp · bộ gọi lớp DINOv2<br/>📗 Sổ đặc tính V3: DT00 mục lục · DT21 A Defect · DT25 B Annotation · DT20 C Machine · DT09 D Decision · DT06b E feature_id")]:::data
 
   subgraph CS["COLD START · slide 1 James"]
     C1["08 · [J1-1] DEFINE CLASS<br/>Class Card + Prompt có phiên bản<br/>khai báo lớp / thuộc tính / trường hợp chưa rõ<br/>📗 Sổ đặc tính: DT03 · DT03b · DT04"]:::nguoi
@@ -56,13 +57,13 @@ flowchart TB
     NOP["23 · NO_OPINION<br/>không có ý kiến có thẩm quyền"]:::data
     L3["24 · L3 TỰ CHẤP NHẬN (sau này)<br/>vào thẳng nhãn · người kiểm MẪU ngẫu nhiên<br/>📗 Sổ đặc tính: DT09"]:::data
     HR["25 · NGƯỜI XÁC NHẬN ★<br/>xác nhận / sửa lớp / sửa box / vẽ thêm<br/>log thao tác + thời gian thực<br/>📗 Sổ đặc tính: DT08 · DT13"]:::nguoi
-    LB[("26 · Nhãn DEV / CALIBRATION<br/>đã người xác nhận<br/>= dữ liệu phát triển · KHÔNG phải Gold")]:::data
+    LB[("26 · Nhãn DEV / CALIBRATION [TR-LV · CA-LV]<br/>TR-LV-pilot · L01 · x118 · c39<br/>đã người xác nhận<br/>= dữ liệu phát triển · KHÔNG phải Gold")]:::data
     SAM["27 · [J1-4] SAM 3 · TUỲ CHỌN · SAU NGƯỜI XÁC NHẬN<br/>box đã duyệt → mask → người sửa<br/>dùng cho kiểm nhãn train"]:::may
   end
 
   subgraph EV["[J1-5] GOOD ENOUGH ★"]
     FZ["28 · Đóng băng hệ thống có phiên bản<br/>model · prompt · profile · feature code<br/>ngưỡng · policy · cấu hình"]:::data
-    GV["28a · [J1-2] VẼ GOLD v1 trên video giữ chỗ (ô 07) · V4<br/>G1 thước đo: người khoanh → máy đo + định nghĩa / ảnh mẫu<br/>G2 hai lượt: tự vẽ → khoá → gợi ý chỉ để bổ sung (gắn cờ)<br/>G3 gợi ý từ nguồn KHÔNG thuộc hệ đang chấm<br/>không xem nháp ô 28 · không train<br/>📗 Sổ đặc tính: DT03 · DT10"]:::nguoi
+    GV["28a · [J1-2] VẼ TEST GOLD [TG-LV-v1 _14 · TG-LV-v2] trên video giữ chỗ (ô 07) · V4<br/>G1 thước đo: người khoanh → máy đo + định nghĩa / ảnh mẫu<br/>G2 hai lượt: tự vẽ → khoá → gợi ý chỉ để bổ sung (gắn cờ)<br/>G3 gợi ý từ nguồn KHÔNG thuộc hệ đang chấm<br/>không xem nháp ô 28 · không train<br/>📗 Sổ đặc tính: DT03 · DT10"]:::nguoi
     G3S["G3 · nguồn gợi ý lượt 2<br/>model đời trước / pixel đặc tả thuần"]:::may
     RG["29 · Chạy hệ thống ĐÃ ĐÓNG BĂNG<br/>trên ảnh Gold<br/>không chỉnh sửa trong lúc chấm"]:::may
     EG["30 · Evaluation trên Gold ★<br/>candidate recall · box / localization<br/>lớp theo từng lớp · n · CI<br/>lớp hiếm thiếu mẫu = INCONCLUSIVE<br/>📗 Sổ đặc tính: DT03 · DT03b · DT10 · DT11"]:::data
@@ -75,7 +76,7 @@ flowchart TB
   NE["35a · NOT EVALUABLE<br/>chưa có Gold độc lập hợp lệ · KHÔNG tự PASS<br/>tiếp tục vận hành có người xác nhận<br/>không lên Stage 1 (QĐ 316)"]:::data
   FAIL["36 · [J1-NO] FAIL → quay lại DEV / sửa hệ thống<br/>không sửa Gold v1"]:::data
   INC["37 · Bổ sung video độc lập mới"]:::data
-  GOLD2[("38 · GOLD v2 · bộ MỚI vẽ độc lập<br/>Gold v1 giữ nguyên · dùng cho lần chấm sau")]:::data
+  GOLD2[("38 · TEST GOLD bộ MỚI [TG-LV-v3 …] vẽ độc lập<br/>Gold v1 giữ nguyên · dùng cho lần chấm sau")]:::data
 
   subgraph ST1["STAGE 1 · slide 2 hàng trên"]
     B1["39 · [J2-1] Nhận batch mới"]:::data
@@ -87,7 +88,7 @@ flowchart TB
   end
 
   subgraph ST2["STAGE 2 · slide 2 hàng dưới · DUYỆT RIÊNG"]
-    VS["45 · Tách VALIDATION Stage 2<br/>từ nhãn đã xác nhận, theo video · không phải Gold"]:::data
+    VS["45 · Tách VALIDATION Stage 2 [VA-LV-s2]<br/>từ nhãn đã xác nhận, theo video · không phải Gold"]:::data
     T0["46 · ◆ Kiểm nhãn trước train ★<br/>đặc tính gắn cờ nhãn lệch → người xem lại<br/>không tự xoá nhãn<br/>📗 Sổ đặc tính: DT07 · DT10 · DT12"]:::dt
     T1["47 · [J2-6] Train RF-DETR 1 lớp<br/>+ TRAIN LẠI bộ gọi lớp (logistic; DINOv2 giữ đóng băng)<br/>chỉ nhãn đã người xác nhận · học vượt luật (QĐ 313)<br/>ALN-322 · cần README + QĐ duyệt chạy<br/>📗 Sổ đặc tính: DT04 · DT05 · DT10 · DT12"]:::train
     T2["48 · [J2-7] Model tạo draft"]:::may

@@ -65,6 +65,7 @@ def check_entry(root: Path, e: dict, deep: bool = False) -> dict:
 
 
 LV_MANIFEST = Path("data") / "raw" / "linevue" / "manifest_sha256.json"
+BAO_VE = ("gold", "validation")                     # QĐ 371: bộ được kiểm rò theo cụm khung (TG gold + VA validation)
 KHOA_GLOB = "runs/*/cvat/*_khoa_*.json"          # moi tep nhan khoa phai dang ky (bo_nhan / nhan_thay_the) — CA-028
 
 
@@ -131,14 +132,14 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
         out["bo"].append(r)
     if lv is None:
         return out
-    gold = [(b, a) for b in bos if b.get("vai_tro") == "gold" for a in anh_theo_bo.get(b["id"], [])]
+    gold = [(b, a) for b in bos if b.get("vai_tro") in BAO_VE for a in anh_theo_bo.get(b["id"], [])]
     for bg, g in gold:
         gr = lv.get(Path(g["path"]).stem)
         if gr is None:
             out["loi"].append(f"ảnh gold {g['ma']} không có trong kho LineVue")
             continue
         for b in bos:
-            if b.get("vai_tro") == "gold":
+            if b.get("vai_tro") in BAO_VE:
                 continue
             for a in anh_theo_bo.get(b["id"], []):
                 ar = lv.get(Path(a["path"]).stem)
@@ -166,7 +167,7 @@ def scan_bo_nhan(root: Path, cfg: dict) -> dict:
         gr = lv.get(Path(g["path"]).stem)
         best = None
         for b in bos:
-            if b.get("vai_tro") == "gold":
+            if b.get("vai_tro") in BAO_VE:
                 continue
             for a in anh_theo_bo.get(b["id"], []):
                 ar = lv.get(Path(a["path"]).stem)

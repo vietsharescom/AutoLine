@@ -264,3 +264,170 @@ Scratch Hydro theo vết (trung vị góc chênh · số mask): C1_004_03 10° (
 | coh đồng hướng vân | +0.12 [-1.9 … +1.8] | +1.72 [-0.6 … +4.0] | — |
 | lệch hướng so sợi | -0.84 [-1.8 … +0.7] | -0.86 [-2.0 … +2.1] | — |
 | lệch hướng (độ) | 1.3° [0.3 … 2.6] · > 15°: 0 % | 1.1° [0.1 … 3.4] · > 15°: 0 % | — |
+
+## Tin #2061 (17/11) — LineVue good · abrasion James chấp nhận (Andy khoanh nửa phải cáp)
+Ảnh: `data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00005656_000043.jpg` (1920×1080 · mép cáp x 813–1108 · 1 sợi = 69,3 px) · đo nhanh `scratchpad/do_g04.py`, bỏ dải giá đỡ y 430–760, chưa qua nháp B / SAM 3 · 0 USD
+
+| Chỉ số | Nửa TRÁI (đối chứng) | Nửa PHẢI (Andy khoanh) |
+|---|---|---|
+| L* tb / p10 / p90 | 73,0 / 54,5 / 88,6 | 42,3 / 24,3 / 58,4 (phía khuất sáng của trụ cáp) |
+| độ nhám (std thông cao) | 17,3 | 15,6 |
+| năng lượng cạnh tb | 70,7 | 63,1 |
+| pixel sáng nổi (so cột) | 13,6 % | 10,9 % |
+
+Kết luận: vùng khoanh **không nổi hơn nền** theo dấu hiệu abrasion trong Sổ (cạnh / nhám / L_p90 cao hơn nền) — tối hơn và mịn hơn nửa đối chứng. Phép tìm vạch sáng mảnh (96 thành phần, dài ≤ 3,6 sợi) bắt cả mép rãnh sợi → không dùng.
+## Tin #2062 (17/11) — LineVue good · scratch James chấp nhận (Andy khoanh sợi sáng bên trái)
+Ảnh: `data/raw/linevue/good/val_normal_new_inspection_09_unspecified_f00071978_000009.jpg` (1920×1080 · cáp x 816–1098 · 1 sợi = 69,3 px) · **video `inspection_09` = EF-LV-p09 (tập chặn rò)** · đo nhanh `scratchpad/do_g09.py` (black-hat 0,5 sợi, vạch tối trên sợi, bỏ vạch dài > 4 sợi = rãnh, bỏ giá đỡ) · 0 USD
+
+| Chỉ số | Giá trị |
+|---|---|
+| số vạch tối mảnh ngắn | 53 (có lẫn mảnh mép rãnh — 2 vạch dài nhất 3,4 / 1,7 sợi, tương phản 19 / 51 L*) |
+| dài vạch xước rõ | 0,4 – 0,8 sợi (p50 0,22) |
+| rộng | 0,02 – 0,07 sợi (p90 0,04 ≈ 3 px) |
+| tối hơn quanh | 13 – 53 L* |
+| tổng diện tích | 1,05 sợi² |
+
+Kết luận: scratch James chấp nhận = vạch **ngắn < 1 sợi, mảnh ≤ 0,07 sợi**, tương phản cao — dưới ngưỡng NẶNG EXP-140 v0.4 (rộng 0,35 sợi · tổng 3,6 sợi²) và dưới mốc vết ngắn QĐ 309 (< 1,5 sợi).
+## Tin #2068 (17/11) — LineVue ANOMALY `_04` "gần giống good abrasion" (so cùng video với Tin #2061)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00010651_000807.jpg` (cáp x 854–1132 · 1 sợi = 69,3 px) · = **X113V1-01** Stage 0 lô 1 (Andy đổi 3 box mép phải → ABRASION) · cùng phép đo nửa trái / phải `scratchpad/do_nua.py` · 0 USD
+
+| Chỉ số (phải / trái) | good `f00005656_000043` (Tin #2061) | anomaly `f00010651_000807` |
+|---|---|---|
+| L* tb phải | 42,3 | 37,5 |
+| nhám phải / trái | 15,6 / 17,3 = **0,90** | 17,2 / 19,9 = **0,87** |
+| cạnh phải / trái | 63,1 / 70,7 = **0,89** | 72,4 / 83,2 = **0,87** |
+| sáng nổi phải | 10,9 % | 6,7 % |
+| tối nổi phải | 13,2 % | 12,6 % |
+
+Kết luận: cùng video, ảnh anomaly và ảnh good **gần như trùng số** (tỉ lệ phải / trái lệch ≤ 0,03); ảnh anomaly còn ít sáng nổi hơn → theo các chỉ số này **không tách được** — khớp EXP-140 v0.4 (good / abrasion ↔ anomaly / abrasion giống good: cùng cỡ).
+## Tin #2069 (17/11) — LineVue ANOMALY `_04 f00011120_000205` "gần giống good abrasion" (mốc thứ 3 cùng video)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00011120_000205.jpg` (cáp x 792–1083) · nằm trong lô **X140F** (v0.5 đo tự động) · `scratchpad/do_nua.py` · 0 USD
+
+| Chỉ số (phải ÷ trái) | good `…000043` | anomaly `…000807` | anomaly `…000205` |
+|---|---|---|---|
+| nhám | 0,90 | 0,87 | 0,91 |
+| cạnh | 0,89 | 0,87 | 0,93 |
+| sáng nổi phải | 10,9 % | 6,7 % | 8,9 % |
+| tối nổi phải | 13,2 % | 12,6 % | 13,9 % |
+
+Kết luận: 3 ảnh cùng video, 1 good + 2 anomaly — số trùng nhau (lệch ≤ 0,04) → abrasion mức này khách chia good / anomaly không theo số đo nửa cáp.
+## Tin #2070 (17/11) — LineVue ANOMALY `_04 f00011126_000876` "gần giống good abrasion" (mốc thứ 4 cùng video)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00011126_000876.jpg` (cáp x 802–1085) · không nằm trong lô X140F / X113 / 120 mốc (bị lọc trùng khung) · `scratchpad/do_nua.py` · 0 USD
+Phải ÷ trái: nhám 15,3 / 16,1 = **0,95** · cạnh 60,9 / 66,5 = **0,92** · sáng nổi phải 6,9 % · tối nổi 11,7 %.
+Tổng 4 ảnh `_04` (1 good · 3 anomaly): nhám 0,90 · 0,87 / 0,91 / 0,95 · cạnh 0,89 · 0,87 / 0,93 / 0,92 — good nằm TRONG khoảng anomaly → không tách theo phép đo nửa cáp.
+## Tin #2071 (17/11) — LineVue ANOMALY `_04 f00011138_000082` "gần giống good abrasion" (mốc thứ 5 cùng video)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00011138_000082.jpg` (cáp x 839–1075) · không thuộc lô nào · `scratchpad/do_nua.py` · 0 USD
+Phải ÷ trái: nhám 14,5 / 14,7 = **0,99** · cạnh 58,8 / 63,8 = **0,92** · sáng nổi phải **12,2 %** (> good 10,9 %) · tối nổi 10,8 %.
+Tổng 5 ảnh `_04` (1 good · 4 anomaly): nhám good 0,90 ↔ anomaly 0,87–0,99 · cạnh good 0,89 ↔ anomaly 0,87–0,93 · sáng nổi good 10,9 % ↔ anomaly 6,7–12,2 %.
+## Tin #2072 / #2073 (17/11) — LineVue ANOMALY `_04 f00011144_000331` "gần giống good abrasion" (mốc thứ 6 cùng video, Andy gửi đường dẫn, không khoanh)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00011144_000331.jpg` (cáp x 847–1133) · không thuộc lô nào · `scratchpad/do_nua.py` · 0 USD
+Phải ÷ trái: nhám 16,0 / 13,8 = **1,16** · cạnh 62,2 / 58,2 = **1,07** · sáng nổi phải 9,2 % · tối nổi 10,6 %.
+Nhìn ảnh: có **một sợi mảnh sáng lạ** (dây / sợi rời?) vắt chéo mép phải cáp khoảng x ≈ 1080, y ≈ 360–660 — có thể là lý do khách xếp anomaly, không phải abrasion; phép đo nửa cáp bỏ y 430–760 (giá đỡ) nên chỉ bắt một phần sợi.
+Tổng 6 ảnh `_04`: nhám good 0,90 ↔ anomaly 0,87–1,16 · cạnh good 0,89 ↔ anomaly 0,87–1,07.
+## Tin #2074 (17/11) — LineVue ANOMALY `_04 f00011147_000910` (mốc thứ 7 cùng video, đường dẫn, không khoanh)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00011147_000910.jpg` · trong lô **X140F** · `scratchpad/do_nua.py` · 0 USD
+Phải ÷ trái: nhám 15,2 / 14,0 = **1,08** · cạnh 59,2 / 58,2 = **1,02** · sáng nổi phải 9,3 %. Mép phải tìm được x 1082 — nhìn ảnh mép thật ≈ 1130 → nửa phải thiếu sợi ngoài cùng (số kém chắc).
+Nhìn ảnh: **cùng sợi mảnh sáng lạ** như `f00011144` (khung kề, 3 khung sau) — vắt dọc mép phải phần dưới ảnh (x ≈ 1080, y ≈ 760–1040). Giả thuyết: anomaly do **sợi rời / sợi đứt bung ra** (broken strand?) chứ không do abrasion — cần Andy xác nhận.
+## Tin #2075 (17/11) — Andy: "ảnh good 0,9 bị lẫn vào, nó là ảnh anomaly" → kiểm trên TOÀN BỘ video `_04`
+`scratchpad/do_nua_lo.py` — cùng phép đo nửa phải ÷ trái cho mọi ảnh `_04` (good 94 · anomaly 79), mép cáp tìm lại (làm mờ + cửa sổ rộng), bỏ 4 ảnh bề rộng cáp lệch > 15 % → 169 ảnh · 0 USD
+
+| Chỉ số | good (n 91) p10 / p50 / p90 | anomaly (n 78) p10 / p50 / p90 | AUC anomaly > good |
+|---|---|---|---|
+| nhám | 0,67 / 0,84 / 0,98 | 0,70 / 0,87 / 1,12 | 0,57 |
+| cạnh | 0,68 / 0,84 / 0,97 | 0,68 / 0,89 / 1,06 | 0,57 |
+| sáng nổi % | 6,3 / 9,8 / 12,4 | 6,5 / 9,4 / 13,0 | 0,49 |
+
+Mốc (đo lại, mép mới): good `…000043` nhám **1,01** = **hạng 92 % trong good** (cao hơn 92 % ảnh good cùng video) · anomaly `…807` 0,87 · `…205` 0,91 · `…876` 0,95 · `…082` 1,04 · `…331` 1,06 · `…910` 1,22.
+Kết luận: Andy đúng — ảnh good mốc nằm nhóm 8 % nhám nhất của good, ngang anomaly → nhiều khả năng lẫn. Nhưng cả video: good ↔ anomaly chỉ AUC 0,57 → phép đo nửa cáp tách kém, chồng lấn lớn. **Số từng ảnh Tin #2061–#2074 đổi theo cách tìm mép** (vd good 0,90 → 1,01) → số cũ kém chắc, dùng bảng này.
+## Tin #2076 (17/11) — LineVue ANOMALY `_05 f00096459_000737` "vết này anomaly abrasion" (không khoanh)
+Ảnh: `data/raw/linevue/anomaly/val_anomaly_new_inspection_05_unspecified_f00096459_000737.jpg` · không thuộc lô nào · nhìn ảnh: mảng sáng mờ (mài mòn) trên mặt sợi giữa trái, trên và dưới ảnh · `scratchpad/do_nua_lo.py 05` (toàn video `_05`: good 110 · anomaly 38 → giữ 140) · 0 USD
+
+| Chỉ số (toàn video `_05`) | AUC anomaly > good | Ảnh này: hạng trong good |
+|---|---|---|
+| nhám phải ÷ trái | 0,54 | 8 % |
+| cạnh phải ÷ trái | 0,52 | 6 % |
+| sáng nổi phải | 0,51 | 21 % |
+| nhám cả cáp | 0,30 | 45 % |
+| cạnh cả cáp | 0,36 | 56 % |
+| sáng nổi cả cáp | 0,50 | 53 % |
+
+Kết luận: phép đo **cả ảnh / nửa cáp không thấy** abrasion này (ảnh nằm giữa hoặc dưới good ở mọi chỉ số; cả video AUC ≈ 0,5) — mảng mài mòn là vết CỤC BỘ, đo trung bình vùng rộng bị pha loãng → dừng đo nhanh kiểu này cho abrasion; dùng số đo theo vết (EXP-140 v0.5, SAM 3).
+## Tin #2087 / #2088 (17/11) — Andy: "good to nhất G090 · scratch" (mốc trên của scratch chấp nhận)
+Ảnh: G090 = `data/raw/linevue/good/val_normal_new_inspection_40_unspecified_f00002208_000562.jpg` (120 ảnh mốc EXP-140, Andy xếp CHẤP NHẬN) · số v0.4 (SAM 3 trong 7 box nháp B, `ket_qua_v4.json`) · 0 USD
+Nhìn ảnh: rất nhiều vạch xước mảnh sáng, dài, chạy chéo trên nhiều sợi.
+| Thông số vết lớn nhất / ảnh | G090 | hạng trong 66 ảnh chấp nhận + sạch |
+|---|---|---|
+| rộng p90 | **0,24 sợi** | 21 % |
+| diện tích max | 0,75 sợi² | 36 % |
+| tổng diện tích (7 box) | 2,57 sợi² | 58 % |
+| dài max | **7,4 sợi** | 45 % |
+| tối max / sáng max | 17,4 / 5,0 L* | 74 % / 32 % |
+Kết luận: scratch "to nhất" khách chấp nhận = **nhiều + dài nhưng MẢNH** (rộng ≤ 0,24 sợi) → với scratch, ngưỡng nên theo **bề rộng**, không theo dài / số vạch (khớp luật A v0.3). Giới hạn: v0.4 chỉ đo 7 box / ảnh → tổng diện tích / số vạch bị thiếu.
+## Tin #2089 (17/11) — Andy: "G065 good abrasion" (mốc trên abrasion chấp nhận)
+Ảnh: G065 = `data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00005176_000414.jpg` (Andy xếp CHẤP NHẬN · nhóm good_abrasion Tin #2045) · số v0.4 · 0 USD
+Nhìn ảnh: nhiều vạch xơ mảnh như tóc chạy chéo trên mặt sợi (mặt sợi "xước lông").
+| Thông số | G065 abrasion good | G090 scratch good (Tin #2087) | anomaly abrasion giống good (3 ảnh, trung vị) | NẶNG (trung vị) |
+|---|---|---|---|---|
+| rộng p90 | **0,27** | 0,24 | 0,33 [0,19–0,35] | 0,48 |
+| diện tích max | 0,83 | 0,75 | 0,85 | 3,11 |
+| tổng diện tích | 2,54 | 2,57 | 1,99 | 4,13 |
+| dài max | 7,4 | 7,4 | 4,9 | 14,6 |
+| tối / sáng max | **2,7 / 6,5** | 17,4 / 5,0 | 9,1 / 9,2 | 18,3 / 5,3 |
+Kết luận: G065 hạng giữa trong good_abrasion (rộng 31 % · tối 8 %) — không phải ca to nhất theo số. G065 ↔ G090 **cùng cỡ** (rộng 0,27 / 0,24 · dài 7,4 / 7,4 · diện tích ≈) → abrasion ↔ scratch **không tách bằng cỡ**; khác ở độ tối (G065 hầu như không tối, G090 tối 17). Anomaly abrasion hơi rộng hơn / tương phản hơn nhưng chồng lấn (n = 3).
+## Tin #2090 (17/11) — Andy: "G085 good scratch"
+Ảnh: G085 = `data/raw/linevue/good/val_normal_new_inspection_05_unspecified_f00007058_000803.jpg` (CHẤP NHẬN) · số v0.4 · 0 USD · ⚠️ G085 cũng nằm trong nhóm **good_abrasion** Andy Tin #2045 → nay gọi scratch.
+Nhìn ảnh: vạch xước mảnh dày đặc chạy dọc / chéo theo sợi, có vạch rất dài.
+rộng p90 **0,22 sợi** (hạng 14 % trong chấp nhận) · diện tích max 1,39 · tổng 2,17 · **dài max 16,3 sợi** (hạng 74 %) · tối 6,9 / sáng 3,6 L*.
+Kết luận: scratch chấp nhận lần 2 = **rất dài (16 sợi) nhưng mảnh (0,22)** — củng cố: ngưỡng scratch theo bề rộng (≤ ~0,25), không theo dài.
+## Tin #2091 (17/11) — Andy: "good G107 scratch"
+Ảnh: G107 = `data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00005314_000016.jpg` (CHẤP NHẬN · một trong 6 ảnh ví dụ v0.3) · số v0.4 · 0 USD
+rộng p90 **0,29 sợi** (hạng 42 %) · diện tích max 1,59 (73 %) · tổng 2,82 · dài max **15,3 sợi** · tối 11,6 / sáng −0,4 L*.
+Scratch good 4 mốc: rộng p90 `_09` ≤ 0,07 · G085 0,22 · G090 0,24 · **G107 0,29** — dài 0,8–16 sợi → ngưỡng tạm scratch chấp nhận nâng lên **rộng p90 ≤ ~0,30 sợi**.
+## Tin #2092 (17/11) — Andy: "good scratch G110"
+Ảnh: G110 = `data/raw/linevue/good/val_normal_new_inspection_40_unspecified_f00002388_000303.jpg` (CHẤP NHẬN · một trong 6 ảnh ví dụ v0.3) · số v0.4 · 0 USD
+rộng p90 **0,27** (hạng 33 %) · diện tích max 1,01 · **tổng diện tích 3,81 sợi²** (hạng 85 %) · dài max 11,5 · tối 8,9 / sáng 2,0.
+⚠️ Tổng 3,81 **vượt ngưỡng tạm NGHI NẶNG 3,6 sợi²** (QĐ 365 / 366) dù khách chấp nhận → luật "tổng diện tích" bắt nhầm ảnh nhiều vạch xước mảnh; với scratch chỉ dùng bề rộng. Scratch good 5 mốc: rộng p90 0,07 · 0,22 · 0,24 · 0,27 · 0,29.
+## Tin #2093 (17/11) — Andy: "G095 good scratch · G068 G078 G088 G106" → 9 mốc scratch good (lưu `runs/ALN-EXP-140/chon_muc/moc_lop_andy_20261117.json`)
+Số v0.4 (vết lớn nhất / ảnh), 0 USD:
+| ảnh | video | rộng p90 | diện tích max | tổng | dài max | tối | sáng |
+|---|---|---|---|---|---|---|---|
+| G090 | _40 | 0,24 | 0,75 | 2,57 | 7,4 | 17,4 | 5,0 |
+| G085 | _05 | 0,22 | 1,39 | 2,17 | 16,3 | 6,9 | 3,6 |
+| G107 | _04 | 0,29 | 1,59 | 2,82 | 15,3 | 11,6 | −0,4 |
+| G110 | _40 | 0,27 | 1,01 | 3,81 | 11,5 | 8,9 | 2,0 |
+| **G095** | _40 | **0,57** | 1,33 | 3,29 | 9,3 | 25,8 | 6,9 |
+| G068 | _19 | 0,30 | 0,47 | 1,40 | 3,5 | 11,1 | 6,0 |
+| G078 | _19 | 0,22 | 2,01 | 2,99 | 20,8 | 10,7 | 8,1 |
+| G088 | _19 | 0,14 | 0,45 | 1,83 | 3,5 | 4,8 | 10,3 |
+| G106 | _40 | 0,28 | 0,73 | 2,62 | 5,3 | **41,1** | 6,8 |
+Tổng hợp 9 mốc: rộng p90 min / trung vị / max **0,14 / 0,27 / 0,57** — **8 / 9 ≤ 0,30** (G095 ngoại lệ 0,57) · NẶNG (29 ảnh, mọi lớp) rộng p10 0,32 · p50 0,48. Dài tới 20,8 sợi, tối tới 41 L* vẫn good → không dùng dài / tối cho scratch.
+→ Ngưỡng tạm scratch chấp nhận: **rộng p90 ≤ 0,30 sợi** (tách 8 / 9 good khỏi ~90 % NẶNG). G095 cần xem vết rộng 0,57 là gì (có thể không phải scratch / mask SAM phình).
+## Tin #2095 (17/11) — Andy: "anomaly scratch A031 A016 A020 A022 A011 A053 A046 A028 A043 A005 A02" (10 mốc; "A02" thiếu chữ số — chưa đưa vào)
+Số v0.4 (vết lớn nhất / ảnh), so 9 mốc scratch good · 0 USD:
+| ảnh | mức Andy (v0.2) | rộng p90 | tổng diện tích | dài max | tối max |
+|---|---|---|---|---|---|
+| A031 | NHẸ | 0,18 | 1,74 | 4,7 | 33,0 |
+| A020 | NHẸ | 0,20 | 2,04 | 6,3 | 7,0 |
+| A043 | NHẸ | 0,27 | 1,90 | 6,5 | 26,8 |
+| A011 | NẶNG | 0,29 | 3,68 | 11,4 | 38,4 |
+| A028 | NHẸ | 0,33 | 2,94 | 10,8 | 14,0 |
+| A005 | NHẸ | 0,33 | 1,46 | 3,4 | 34,2 |
+| A016 | **CHẤP NHẬN** | 0,36 | 3,78 | 24,6 | 11,1 |
+| A022 | NẶNG | 0,36 | 3,94 | 9,6 | 17,7 |
+| A053 | NẶNG | 0,39 | 2,34 | 5,3 | 7,6 |
+| A046 | NẶNG | 0,93 | 6,88 | 23,1 | 3,7 |
+anomaly ↔ good scratch: **rộng p90 AUC 0,69** (ngưỡng ≥ 0,33: bắt 6 / 10, nhầm good 1 / 9 = G095) · tối max AUC 0,60 · diện tích / dài / sáng ≈ 0,5 (không tách).
+Thêm "hoặc tối max ≥ 30" → bắt 8 / 10, nhầm 2 / 9 (G095, G106) — n nhỏ, dễ khớp quá, chỉ tín hiệu.
+## Tin #2096 (17/11) — Andy: "anomaly deposit" 17 mốc (A041 A011 A009 A022 A058 A047 A023 A004 A043 A033 A025 A005 A012 A045 A044 A021 A060)
+Số v0.4 · Andy mức v0.2: NẶNG 14 · NHẸ 3 · trùng anomaly scratch: A005 A011 A022 A043 · so 59 ảnh good CHẤP NHẬN + SẠCH (chưa có mốc deposit good) · 0 USD
+| thông số | deposit anomaly min / p50 / max | good p50 / p90 | AUC | ngưỡng tốt nhất |
+|---|---|---|---|---|
+| **tối max (L\*)** | 4,5 / **21,2** / 47,9 | 11,2 / 26,3 | **0,74** | ≥ 17,7: bắt 12 / 17 · nhầm 14 / 59 |
+| tổng diện tích | 0,98 / 4,09 / 13,7 | 2,49 / 8,33 | 0,70 | ≥ 3,48: 12 / 17 · 13 / 59 |
+| rộng p90 | 0,25 / 0,39 / 0,98 | 0,30 / 0,62 | 0,68 | ≥ 0,31: 14 / 17 · 29 / 59 |
+| sáng max | −11,7 / 2,9 / 20,1 | 6,8 / 14,4 | 0,35 (deposit KHÔNG sáng) | — |
+Kết luận: deposit anomaly = **tối** (khớp Sổ: deposit tối / phá vân) — tách tốt nhất bằng độ tối (AUC 0,74), cỡ yếu hơn. So với cả good (gồm abrasion / scratch rộng) nên còn nhiễu; cần mốc deposit good (vết tối khách chấp nhận) để chốt.
+## Tin #2098 / #2099 (17/11) — Andy: deposit good 6 mốc
+`_09 f00009670_000308` (X140A-06, EF → chỉ minh hoạ) · `_29 f00002202_000211` (X140F-0562) · `_40 f00002832_000527` (X140A-07) · `_29 f00084596_000791` (X140F-0668) · `_29 f00084200_000467` (X140F-0663) · `_15 f00002944_000481` = **G066** (120 mốc, có số v0.4).
+G066 (v0.4): rộng p90 0,34 · diện tích max **0,40** · tổng 1,62 · dài max 2,6 · **tối max 59,2 L\*** (tối nhất trong 120 ảnh) — khách chấp nhận.
+→ Sửa kết luận Tin #2096: độ tối KHÔNG quyết mức deposit (vết rất tối nhưng NHỎ vẫn good) — tối = dấu hiệu nhận lớp; mức deposit theo **cỡ** (deposit anomaly diện tích max p50 1,74 · tổng 4,09 vs G066 0,40 / 1,62) — khớp QĐ 219 (cỡ phân biệt, độ đậm không). Các mốc khác đo ở v0.5 / X140A.

@@ -139,13 +139,13 @@ def _s0():
     return m
 
 
-def _va_e1(S0, d, ds, ref):
+def _va_e1(S0, d, ds, ref, gold_tg=False):
     f_ds, f_ref = d / "e1_ds.json", d / "e1_ref.json"
     _w(f_ds, {"anh": ds})
     _w(f_ref, {"anh": ref})
     c = copy.deepcopy(S0.E1_CFG)
     c["lv"].update(danh_sach=str(f_ds.relative_to(ROOT)), danh_sach_sha256=_sha(f_ds), tham_chieu=str(f_ref.relative_to(ROOT)),
-                   tham_chieu_sha256=_sha(f_ref), so_anh=len(ds), so_box=0, so_bat_dinh=0)
+                   tham_chieu_sha256=_sha(f_ref), so_anh=len(ds), so_box=0, so_bat_dinh=0, cho_phep_gold_tg=gold_tg)
     S0.E1.CFG, S0.E1.RUNS = c, d
     S0.E1.kiem_khoa = lambda: None                                   # sha danh sách lô đã kiểm ở _danh_sach()
 
@@ -251,7 +251,11 @@ def nhap(lo, khong_gpt=False):
     E1, A = S0.E1, S0.A
     ds = [{"ma": a["ma"], "path": a["path"], "sha256": a["sha256"], "video": a["run"]} for a in lo_["anh"]]
     ref = {a["ma"]: {"box": [], "bat_dinh": []} for a in ds}           # ảnh mới, không có nhãn
-    _va_e1(S0, d, ds, ref)
+    # QĐ 370: lô Gold TG chỉ suy luận nháp B (không train / không chỉnh) — chỉ ảnh video _14, cờ khong_train bắt buộc
+    gold_tg = lo_.get("vai_tro") == "GOLD_TG" and lo_.get("khong_train") is True and all("_14" in a["video"] for a in ds)
+    if lo_.get("vai_tro") == "GOLD_TG" and not gold_tg:
+        raise SystemExit(f"[stage1] lô {lo} GOLD_TG phải khong_train + chỉ ảnh _14 — dừng")
+    _va_e1(S0, d, ds, ref, gold_tg=gold_tg)
     if not (d / "dai_cap" / "dai_cap.json").exists():
         S0._va_qwen()
         E1.buoc_dai_cap()

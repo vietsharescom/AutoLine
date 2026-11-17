@@ -1,6 +1,6 @@
 ref: ALN-REF-018 V3 — Phần B Annotation Specification
-phien_ban: '0.7'
-ngay: '2026-11-14'
+phien_ban: '0.8'
+ngay: '2026-11-17'
 trang_thai_tai_lieu: 'APPROVED khung (QĐ 292) · v0.2 (14/11, Andy Tin #1494) thêm DENSE_REGION · uncertain_box · liên kết id · quy tắc vùng li ti theo EXP-113 v1.0 (QĐ 296); luật vẽ chi tiết + ngưỡng =
   V4 / EXP-072 / V11'
 chung:
@@ -45,6 +45,25 @@ chung:
       nguong_gom_1_vet: mọi mảnh trong dải rộng ≤ 0,5 sợi, dài ≥ 1,5 sợi = 1 vết; li ti bên trong = cờ vi mô
       cong_lop_qd304: 'trước cây gom: chỉ box máy gọi scratch tin ≥ 0,966 (EXP-118 C3) mới vào cây; còn lại người chọn lớp · b1 vùng li ti → điền sẵn L1 theo QĐ 308 (trước: tạm người xem, kiểm mù 0 / 4)'
   khoang_cach_gop: KHÔNG dùng khe 0,5 sợi (hay khoảng cách nào) để gộp — chỉ là dấu hiệu (EXP-113 §2.6, E4)
+  spec_v0_2_qd369:
+    nguon: 'QĐ 369 (Andy Tin #2102 "lấy những thông số ngưỡng đã có tạm cho vào task") · EXP-113 §6C (G5 bất đồng lô 1 + 2) · EXP-140 §2c (mốc Andy Tin #2087–#2099, số v0.4 SAM 3) — TẠM, EXP-140 v0.5 (17/11): chỉ DEPOSIT đổi số; scratch / abrasion giữ số mốc vì thư mục khách không tách (AUC ≤ 0,5)'
+    trang_thai: TẠM — chưa xác nhận trên video khác (QĐ 362)
+    buoc_1_co_phai_loi:
+      thay_duoc: tương phản ≥ 0,30 (T2-S15, QĐ 217) — dưới mức này máy bỏ qua
+      chap_nhan_khach: 'vết THẤY ĐƯỢC nhưng dưới ngưỡng chấp nhận theo lớp (bảng dưới) = KHÔNG vẽ box lỗi — máy chỉ để ở "xem thêm" (EXP-113 §6C D1: lô 1 Andy bỏ 20 box, 19 trong ảnh good)'
+      nguong_chap_nhan_tam:
+        LONG_SCRATCH: 'rộng p90 vết < 0,33 sợi → chấp nhận (9 mốc good ≤ 0,30 trừ G095 · 10 mốc anomaly p50 0,33 · AUC 0,69); dài / độ tối KHÔNG dùng (good dài tới 20,8 sợi, tối tới 41 L*)'
+        ABRASION: 'rộng p90 vết ≤ 0,43 sợi và tổng diện tích ≤ ~4 sợi² → chấp nhận (14 mốc good: rộng p50 0,34 · max 0,43; AUC NẶNG > abrasion good 0,81) · chồng lấn với anomaly (n nhỏ, 4 / 5 cùng video _04)'
+        DEPOSIT: 'mức theo CỠ, không theo độ tối — diện tích vết lớn nhất ≤ 0,57 sợi² → chấp nhận (EXP-140 v0.5, 917 ảnh: p90 ảnh good, AUC 0,74 → xếp hạng; mốc G066 0,40 good · 17 mốc anomaly p50 1,74)'
+      nghi_nang_cu_qd366: 'rộng p90 ≥ 0,35 hoặc tổng ≥ 3,6 sợi² (mọi lớp) — tổng diện tích bắt nhầm scratch mảnh nhiều vạch (G110 3,81 good) → với scratch chỉ dùng bề rộng'
+    buoc_2_lop_gi:
+      nguyen_tac: 'đặc tính ÁNH SÁNG nhận LỚP · CỠ quyết MỨC (EXP-140 §2c); gọi lớp theo TỪNG VẾT — một ảnh có thể nhiều lớp (G085 / G107 vừa scratch vừa abrasion)'
+      LONG_SCRATCH: vạch mảnh liên tục dọc / chéo sợi
+      ABRASION: mặt sợi SÁNG / xơ như tóc, phá vân, thường thành cụm (abrasion good sáng max p50 8,0 vs NẶNG 5,3)
+      DEPOSIT: dấu TỐI, gọn (deposit anomaly tối max p50 21 vs good 11 L*); ngắn (Andy giữ lô 1 dài p50 0,57 sợi)
+      bat_dong_lo1: 'máy gọi LONG_SCRATCH → Andy ABRASION 13 · DEPOSIT 10 (EXP-113 §6C D3) — cỡ một mình không tách lớp; ưu tiên dấu hiệu sáng / tối'
+    buoc_3_box_toi_dau:
+      luat: 'box ôm trọn MỘT vết vật lý liên tục — nối các mảnh cùng vết dọc sợi (lô 1 Andy kéo dài ×1,38); không kéo qua đoạn nền sạch giữa hai vết (EXP-113 §6C D5, IoU máy ↔ Andy p50 0,45)'
 lop:
 - node: LONG_SCRATCH
   hinh_hoc:

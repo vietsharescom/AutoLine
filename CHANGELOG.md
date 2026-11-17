@@ -1,5 +1,10 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-17 — phiên 58
+- **QĐ 367–372**: EXP-140 v0.5 (ngưỡng theo lớp, đo từng vết 917 ảnh) · ngưỡng = đại đa số good · spec v0.2 tạm → **chuẩn LineVue v0.2 khoá tạm** (`configs/chuan_v02_khoa.yaml`) · G7 suy luận nháp B `_14` (chưa dùng) · mã tập vào code / bảng / lưu đồ.
+- Mới: EXP-140 `goi_lop_full.py` · `ap_chuan_v02.py` · `ve_ap_chuan.py` · `vung_abrasion.py` · `hydro_kien_truc_moi.py` · `pipeline_2_nguon.py` · `chon_ranh_gioi.py` · EXP-113 `bat_dong_c.py` · `dung_goi_gold14.py` · `scripts/xuat_bo_nhan_stage0.py` · `scripts/trang_duyet_spec.py` · **ALN-RPT-049** · nguồn QĐ 367–372.
+- Sửa: `do_vet_v4.py` (v0.5) · `annotation_spec.yaml` v0.8 · `data_sources.yaml` (CA-LV-x113 / m140, E3 validation) · `gold_registry.yaml` · `data_table.py` · `dataset_xlsx.py` · `v31_kiem_may.py` · `e1.py` + `stage1_lo.py` (ngoại lệ GOLD_TG) · `trang_duyet_nhanh.py` · `gan_ma_sheet_luu_do.py` · lưu đồ KIEN_TRUC_DICH_QD319 (v1.6 + mã tập) · TASK v0.2 G5 / G7 / T09 · RPT-038 T53–T55 · backlog ALN-346 / 349 Done, ALN-350 / 351 / 352.
+
 ## 2026-11-17 — phiên 57
 - Mới: EXP-113 `phan_tich_v2.py` (Stage 0 lô 2: Đúng 27 %, 34,9 s / ảnh) · backlog ALN-349.
 

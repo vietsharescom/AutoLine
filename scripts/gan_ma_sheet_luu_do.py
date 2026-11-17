@@ -50,7 +50,7 @@ def ve():
 <style>body{{margin:0;background:#fafafa}}</style></head><body><div class="mermaid" id="m"></div>
 <script>document.getElementById('m').textContent = `{src.replace('`', "'")}`;
 mermaid.initialize({{startOnLoad:true, maxTextSize:200000, securityLevel:'loose', fontFamily:'Segoe UI, Arial, sans-serif', themeVariables:{{fontFamily:'Segoe UI, Arial, sans-serif'}}, flowchart:{{useMaxWidth:false}}}});</script></body></html>""", encoding="utf-8")
-    r = subprocess.run([str(EDGE), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=4700,5700", "--force-device-scale-factor=1.6",
+    r = subprocess.run([str(EDGE), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=5000,6200", "--force-device-scale-factor=1.6",
                         "--virtual-time-budget=20000", f"--screenshot={PNG}", html.as_uri()], capture_output=True, text=True, timeout=180)
     html.unlink(missing_ok=True)
     if r.returncode == 0:                                   # cắt nền trắng thừa

@@ -26,7 +26,7 @@ RAW_LV = ROOT / "data/raw/linevue"
 IMG = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 TXT = {".json", ".jsonl", ".csv", ".md", ".yaml", ".yml", ".html", ".txt", ".xml", ".py"}
 QUET = ["runs", "Andy1011", "experiments", "docs", "data/derived", "configs"]
-VAI = {"inspection_14": "GOLD_V1_LIMITED", "inspection_09": "EFFORT_PILOT"}
+VAI = {"inspection_14": "TG-LV-v1", "inspection_09": "EF-LV-p09"}   # QĐ 352 / 371 (tên cũ GOLD_V1_LIMITED / EFFORT_PILOT)
 MAX_TXT = 200 * 1024 * 1024
 
 
@@ -175,11 +175,11 @@ def m06():
         with open(p, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 anh[r["video"]].add(r["thu_muc"])
-    vai = {"inspection_14": "GOLD_V1_LIMITED", "inspection_09": "EFFORT_PILOT", "old_old_defect_folder": "REFERENCE_ONLY"}
+    vai = {"inspection_14": "TG-LV-v1", "inspection_09": "EF-LV-p09", "old_old_defect_folder": "TR-LV-c39"}
     rows = []
     for v in sorted(vids):
         x = vids[v]
-        role = vai.get(v, "DEV_REFERENCE · CALIBRATION_DEV" if v.startswith("old_video") else "DEV")
+        role = vai.get(v, "CA-LV-old" if v.startswith("old_video") else "TR-LV")
         rows.append({"video": v, "anh": x["anh"], "split_role": role,
                      "train_rf_pilot": x["da_dung"].get("pilot", 0),
                      "chon_luat_E2_Q4_L01": sum(x["da_dung"].get(k, 0) for k in ("E2", "Q4", "L01")),

@@ -61,8 +61,8 @@ def soi_cap(k):
         return txt, "A" if sam else "A (PROVISIONAL)"
     s = (SOI_V.get(k) or {}).get("soi_px")
     return (f"{s} px" if s else "—"), LOAI_CAP.get(k, "A")
-CHIA_LV = {"new_inspection_09": ("EFFORT_PILOT — pilot đo công có tiếp xúc (1 ảnh f72 đã loại); KHÔNG là số bàn giao (QĐ 327)", "effort"),
-           "new_inspection_14": ("GOLD_V1_LIMITED — Gold v1 có hạn chế, prior_exposure MEASURED (xếp nhóm + EXP-065 đo 94 ảnh + T1-15 thử 10 ảnh); chạy thử chấm, KHÔNG là bằng chứng good enough cuối (QĐ 327 / 328)", "gold_v1")}
+CHIA_LV = {"new_inspection_09": ("EF-LV-p09 — tập đo công pilot (tên cũ EFFORT_PILOT / 'gold _09') — pilot đo công có tiếp xúc (1 ảnh f72 đã loại); KHÔNG là số bàn giao (QĐ 327)", "effort"),
+           "new_inspection_14": ("TG-LV-v1 — Test Gold v1 có hạn chế (tên cũ GOLD_V1_LIMITED / 'test _14' / 'Gold v1', QĐ 352), prior_exposure MEASURED (xếp nhóm + EXP-065 đo 94 ảnh + T1-15 thử 10 ảnh); chạy thử chấm, KHÔNG là bằng chứng good enough cuối (QĐ 327 / 328)", "gold_v1")}
 C39 = ROOT / "runs/ALN-189/danh_sach_khoa.json"
 C39_INFO = json.load(open(C39, encoding="utf-8")) if C39.exists() else None
 CLASSES = ["spaced strand", "deposit", "broken strand", "crushed", "long scratch", "welded strand", "bent strand"]
@@ -114,7 +114,7 @@ ws["A1"] = "AutoLine — Chia dữ liệu theo mục đích sử dụng"; ws["A1
 ws["A2"] = (f"TỰ SINH {datetime.now().isoformat(timespec='seconds')} bằng `python scripts/data_table.py` (→ scripts/dataset_xlsx.py) — KHÔNG sửa tay; "
             "dữ liệu đổi → sinh lại cùng lượt (AIMS_MANUAL §13.2 D5). Chỉ đọc kết quả đã có; KHÔNG chạy chia mới. "
             f"Hydro: chia KHOÁ theo vết / cụm (FID-001, split_hydro_lock.json sha {HYLOCK['sha256'][:8]}…, 5 fold, QĐ 25). "
-            "LineVue: chia theo TRỌN VIDEO (QĐ 153) → vai trò V3.1 (QĐ 327 / 328): DEV 15 video · Test Gold v1 có hạn chế _14 (GOLD_V1_LIMITED) · pilot đo công _09 · Gold v2 = video mới (T45)."); ws["A2"].font = NOTE
+            "LineVue: chia theo TRỌN VIDEO (QĐ 153) → vai trò V3.1 (QĐ 327 / 328): DEV 15 video · TG-LV-v1 (_14, Test Gold có hạn chế) · EF-LV-p09 (_09, pilot đo công) · TG-LV-v2 = video mới (T45) · mã tập QĐ 352: TR · VA · CA · EF · TG (chỉ TG là Gold) · RP · LG."); ws["A2"].font = NOTE
 ws["A3"] = "sha256 kho (DATASET_TABLE.md)"; ws["A3"].font = NOTE
 ws["B3"] = KHO_SHA; ws["B3"].font = NOTE
 rows = [
@@ -311,7 +311,7 @@ for x in sorted(lv, key=lambda x: -int(x["anh"])):
         ro, phan = "DEV_REFERENCE · CALIBRATION_DEV — phát triển / hiệu chỉnh có ghi lịch sử; KHÔNG là CALIB độc lập (QĐ 327)", "dev"
     else:
         ro, phan = "DEV — phát triển (pilot · E2 · L01 · lô Stage 1); E3 = DEV_REGRESSION (so model ↔ model, không test cuối)", "dev"
-    co_gold = any(BN_LUOT[b["id"]].get(v) for b in BN.get("bo", []) if b["vai_tro"] == "gold")
+    co_gold = any(BN_LUOT[b["id"]].get(v) for b in BN.get("bo", []) if b["vai_tro"] in ("gold", "validation"))
     if co_gold:
         ro += " · có ảnh E3: ảnh E3 + ảnh sát nó (≤ 30 khung) không train (QĐ 114)"
     # QĐ 352: mã tập thống nhất đứng đầu ô vai trò (không thêm cột để giữ công thức SUMIF)
@@ -365,7 +365,9 @@ if BN.get("bo"):
                "Đọc danh sách + tệp nhãn khoá, kiểm sha. Cụm = gom TOÀN kho LineVue, khoảng hở > 30 khung → cụm mới, gộp anomaly / good cùng lượt quay (QĐ 114). "
                "Ảnh bộ train / đo giờ cùng cụm với ảnh gold → phải 'loại khỏi train', nếu không `data_table.py --check` báo biến động (CA-028). Dữ liệu khách riêng.")
     PHAN9 = {"gold_e3": "DEV_REGRESSION — so model ↔ model, không test cuối, không RAG / prompt (QĐ 327)", "q4_exp032": "DEV · kiểm nội bộ (không học)", "e2": "DEV · đo giờ (chưa cho học — RPT-024 §6 câu 5)"}
-    rows = [(b["ten"], b["vai_tro"], PHAN9.get(b["id"], "train-side · học"), b.get("so_anh"), b.get("so_box") if b.get("so_box") is not None else "chưa vẽ",
+    MA_PHAN = {"TR": "train-side · học", "VA": "validation — chặn train (QĐ 352)", "CA": "hiệu chỉnh ngưỡng / quy chuẩn — CHẶN TRAIN (QĐ 352 / 358)",
+               "EF": "đo công — chặn train", "TG": "Test Gold — KHÔNG BAO GIỜ train", "RP": "Reference Pixel GT — chặn train", "LG": "Legacy — theo luật riêng"}
+    rows = [(b["ten"], b["vai_tro"], PHAN9.get(b["id"]) or MA_PHAN.get((b.get("ma_tap") or "TR")[:2], "train-side · học"), b.get("so_anh"), b.get("so_box") if b.get("so_box") is not None else "chưa vẽ",
              " · ".join(f"{k} {v}" for k, v in (b.get("lop") or {}).items()) or "—", len(b.get("luot") or {}),
              ", ".join(b["loai_khoi_train"]) or "—", b["viec"], b["danh_sach"], b["nhan"] or "—",
              "ĐÃ CHỐT" if not b["loi"] else "CHỜ ANDY", " · ".join(b["loi"]) or b.get("ghi_chu", ""))

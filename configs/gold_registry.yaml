@@ -44,7 +44,7 @@ banned_label_sources:
 contaminated_models:
 - {model_id: baseline_a_exp056, video: new_inspection_09, nguon: 'LVL-EXP-056, RPT-007 §3e R23'}
 # Chan train theo vai tro bo nhan (configs/data_sources.yaml bo_nhan.vai_tro) — FID-002 v0.6 §3.5, QD 154 / 155: E3 gold + Q4 thuoc nghiem thu.
-chan_train_vai_tro: [gold, thuoc_quyet_dinh]
+chan_train_vai_tro: [gold, validation, thuoc_quyet_dinh]   # QĐ 371: E3 = VA-LV-e3 vai_tro validation (vẫn chặn train)
 # Gold LineVue E3 (ALN-FID-013 v1.2 §3.3b, QĐ 114 / 115): khoa TOAN CUM khung chua anh gold (gom toan kho, gap 30, gop anomaly / good).
 # Guard tu kiem sha danh sach + khop tung anh, tu gom cum tu kho — khong tin truong `cum` da ghi (CA-027). Nhan E3 hien hanh: runs/ALN-176/cvat/gold_e3_khoa_20261105_qd138.json sha 7c8fbdf6… (QD 138; ban cu e3_khoa_20261103 sha 86e6344f… o nhan_thay_the)
 gold_images:
