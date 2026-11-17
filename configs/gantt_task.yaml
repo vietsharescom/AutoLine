@@ -1,0 +1,16 @@
+# Gantt đường găng (QĐ 373, Andy Tin #2192) — CHỈ thứ tự + ngày ƯỚC của Claude.
+# Trạng thái KHÔNG ghi ở đây: scripts/gantt_task.py đọc cột TT bảng §3 trong TASK v0.2 (một nguồn trạng thái).
+# Mã việc = T (bảng §3 TASK v0.2). Sửa ngày khi kế hoạch đổi → python scripts/gantt_task.py
+cap_nhat: 2026-11-17
+duong_gang:
+  - {task: T01, viec: "Trang verify + log công (FID-022)", bat_dau: 2026-11-16, ket_thuc: 2026-11-16}
+  - {task: T02, viec: "Stage 0 → spec v0.2 khoá tạm (QĐ 372)", bat_dau: 2026-11-16, ket_thuc: 2026-11-17}
+  - {task: T35, viec: "Gold _14: sinh lại trang QĐ 372 + Andy verify 130 ảnh", bat_dau: 2026-11-18, ket_thuc: 2026-11-20, ghi_chu: "HOÃN — Andy Tin #2162 / #2193: chưa cần, không hỏi lại"}
+  - {task: T36, viec: "Đóng băng nháp B + chấm thử cổng 1 (FID-000)", bat_dau: 2026-11-21, ket_thuc: 2026-11-21}
+  - {task: T27, viec: "Nghiệm thu chính thức 2 cổng (EXP-132)", bat_dau: 2026-11-24, ket_thuc: 2026-11-25, ghi_chu: "chưa có ngày thật — chờ T45 video mới + T37"}
+song_song:
+  - {task: T45, viec: "Andy gửi khách xin video mới", bat_dau: 2026-11-17, ket_thuc: 2026-11-17}
+  - {task: T16, viec: "Log công người theo lô", bat_dau: 2026-11-18, ket_thuc: 2026-11-19}
+  - {task: T37, viec: "Thiết kế tập đo công", bat_dau: 2026-11-19, ket_thuc: 2026-11-21}
+  - {task: T04, viec: "FID-024 máy đo đặc tính", bat_dau: 2026-11-18, ket_thuc: 2026-11-21}
+  - {task: T05, viec: "EXP-110 ổn định phép đo", bat_dau: 2026-11-21, ket_thuc: 2026-11-22}

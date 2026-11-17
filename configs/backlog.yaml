@@ -3779,9 +3779,9 @@ items:
   loai: Task
   cha: ALN-053
   ten: 'G7 Gold `_14` (QĐ 370): lô G14V1 130 ảnh — nháp B xong (893 box) · đo đủ đặc tính dừng ở 50 / 130 (Andy Tin #2162 "Gold _14 chưa dùng") → khi Andy cho: đo + trang verify theo chuẩn khoá QĐ 372 → Andy verify → Gold TG-LV-v1'
-  uu_tien: 2
-  trang_thai: Waiting Andy
-  nguoi: 'Andy quyết thời điểm dùng `_14`'
+  uu_tien: 3
+  trang_thai: Backlog
+  nguoi: 'HOÃN — Andy Tin #2162 "Gold _14 chưa dùng" · Tin #2193 "tại sao việc này cứ yêu cầu làm trong khi chưa cần" → KHÔNG hỏi lại, KHÔNG xếp đầu; chỉ mở khi Andy tự nói dùng `_14`'
   dod: 'Gold TG-LV-v1 khoá sha · đăng ký bo_nhan (vai trò gold) · G8 chấm thử cổng 1'
   tai_lieu: 'runs/STAGE1/lo_G14V1/danh_sach.json'
 - key: ALN-352

@@ -216,17 +216,19 @@ Không dùng một ngưỡng confidence duy nhất thay toàn bộ các trạng 
 ## 4. KẾ HOẠCH TRIỂN KHAI V1–V19
 Thời gian = **ước của Claude** (1 phiên ≈ một buổi làm việc). Mọi con số ở mục "Đánh giá" là **mốc nháp nội bộ**, chốt trong README từng thử nghiệm. Bảng tóm tắt một dòng / việc: [README v1.3 §2.1](README.md).
 
-**▶ Trình tự thực hiện + trạng thái (cập nhật 13/11, phiên 46)** — làm lần lượt V1 → V19; §2 là nguyên tắc (không phải việc), được thực hiện bên trong các V.
-| Thứ tự | Việc | Trạng thái |
+**▶ [QĐ 373, 17/11, Andy Tin #2192] MÃ VIỆC DUY NHẤT = T** ([TASK v0.2](KE_HOACH_CHI_TIET_TASK_v0.2.md) bảng §3). Đường găng hiện hành + **Gantt** = [TASK v0.2 §6b0](KE_HOACH_CHI_TIET_TASK_v0.2.md) (`scripts/gantt_task.py`). V1–V19 dưới là **nội dung kỹ thuật tham chiếu** (làm gì, đánh giá thế nào) — không dùng để gọi việc / xếp thứ tự. Bảng ánh xạ V → T + trạng thái 17/11:
+| V (tham chiếu) | Task T | Trạng thái 17/11 |
 |---|---|---|
-| 1 | V1 cây lớp + bảng ánh xạ (ALN-300) | ✅ DONE — QĐ 287 / 289 |
-| 2 | V2 REF-018 V3 (ALN-301) | ✅ DONE — QĐ 292 |
-| 3 | V3 kiểm kê + chia dữ liệu theo video (ALN-302) — thực hiện nguyên tắc §2.2 B | ✅ DONE — QĐ 295 |
-| 4 | **V4 EXP-A quy chuẩn vẽ box (ALN-303 · EXP-113)** | ▶ **đang làm** — README v1.0 APPROVED (QĐ 296); việc kế Bước 0 |
-| 5–6 | V5 kho mẫu · V6 ngưỡng nhìn thấy | chờ V4 |
-| 7–10 | V7 Feature Dictionary · V8 chung / riêng · V9 ranh giới lớp · V10 audit Hydro | chờ |
-| 11–14 | V11 RF vùng dày · V12 VLM · V13 log công · V14 thử nghiệm chốt | chờ |
-| 15–19 | V15–V18 mở rộng · V19 nghiệm thu cuối trên new_inspection_14 | sau tuần 4 |
+| V1 cây lớp + bảng ánh xạ | (xong trước TASK v0.2) | ✅ QĐ 287 / 289 |
+| V2 REF-018 V3 | (xong trước TASK v0.2) | ✅ QĐ 292 |
+| V3 kiểm kê + chia theo video | T44 (V3.1) | ✅ QĐ 295 → V3.1 QĐ 327 / 328, T44 khép QĐ 330 |
+| V4 quy chuẩn vẽ (EXP-113) | **T01 · T02** | ✅ khoá tạm — EXP-113 v1.3 (QĐ 362) chạy Stage 0 · spec v0.2 **khoá tạm QĐ 372** · còn kiểm trên `_14` (T35) |
+| V5 kho mẫu · V6 ngưỡng nhìn thấy | T08 · T09 | ngoài đường găng (QĐ 362) |
+| V7 Feature Dictionary · V8 · V9 · V10 | T04 · T05 · T10 · T11 · T13 | song song (T04 / T05) · chờ |
+| V11 RF vùng dày · V12 VLM · V13 log công · V14 chốt | T15 · T31 / T32 · T16 · T20 | T16 song song · còn lại chờ |
+| V15–V18 mở rộng | T24 · T25 · T26 | sau nghiệm thu |
+| V19 nghiệm thu cuối | **T27** (EXP-132) | `_14` chỉ thử quy trình (QĐ 351 B6) → **T35 → T36 → T27** (T27 chờ T45 video mới + T37) |
+*Bảng cũ (13/11, phiên 46) bị thay — xem lịch sử git.*
 
 ### ▶ §4a. KIẾN TRÚC ĐÍCH (QĐ 319, 14/11, Andy Tin #1648 / #1650) — lưu đồ v1.0 *(nay v1.5 — xem §0.1)*
 [Lưu đồ PNG](../../Andy_Note/KIEN_TRUC_DICH_QD319.png) · [mermaid](../../Andy_Note/KIEN_TRUC_DICH_QD319.mmd) · [HTML + bảng](../../Andy_Note/KIEN_TRUC_MOI_20261114.html) · [nguồn](../../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md). Bổ sung cho §3.0 / §4b, không thay số thứ tự việc:
@@ -656,4 +658,5 @@ Khung GPT v1.1 ([nguyên văn](gpt_ke_hoach_chuan_v1.1_20261113.md)) dựng từ
 ## Lịch sử v1.6
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v1.6 | 2026-11-17 | QĐ 373 (Andy Tin #2192): §4 bảng trình tự V1–V19 → bảng ánh xạ V → T + trạng thái 17/11; mã việc duy nhất = T; đường găng + Gantt ở TASK v0.2 §6b0 |
 | v1.6 | 2026-11-15 | Andy Tin #1699: §0 cập nhật theo QĐ 318–325 (bảng điều bị thay · việc phiên 49 + 50 → task) · ngân sách GPT theo QĐ 318 · trỏ TASK v0.2 (T01–T43, FID / EXP đầy đủ, đánh số lại EXP-124…134). Nội dung v1.5 giữ làm chi tiết + lịch sử |

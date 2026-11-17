@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-17 — phiên 60
+- **QĐ 374 — THAY ĐỔI KIẾN TRÚC (phạm vi):** chọn **PA 2** — giai đoạn 1 chuẩn + model chỉ LineVue (scratch · abrasion · deposit, theo good / anomaly khách); giai đoạn 2 = Hydro · cáp khác · lớp hiếm · > 8 lớp. Ghi SAD v1.6a (Version History + §1 "Phạm vi theo giai đoạn").
+- **QĐ 373:** một hệ mã việc = T (TASK v0.2 §6b0 viết bằng T, G1–G9 / V1–V19 chỉ tham chiếu) · Gantt máy sinh (`scripts/gantt_task.py` · `configs/gantt_task.yaml`).
+- Mới: **FID-022 v0.1 DRAFT** (trang verify — ghi lại phần đã code) · nguồn QĐ 373 / 374 · bộ nhớ "hoãn ≠ chờ duyệt".
+- Sửa: TASK v0.2 (§4 FID-000 / 002 APPROVED · T01 / T02 / T35 / T36 · `_14` 130 ảnh · T35 hoãn) · KE_HOACH_CHUAN v1.6 §4 (bảng V → T) · backlog ALN-351 → Backlog · pipeline_map (FID-022 bước 5 · se_lam) · CLAUDE.md (mã T) · RPT-038 T56–T58 · Word TASK v0.2.
+
 ## 2026-11-17 — phiên 58
 - **QĐ 367–372**: EXP-140 v0.5 (ngưỡng theo lớp, đo từng vết 917 ảnh) · ngưỡng = đại đa số good · spec v0.2 tạm → **chuẩn LineVue v0.2 khoá tạm** (`configs/chuan_v02_khoa.yaml`) · G7 suy luận nháp B `_14` (chưa dùng) · mã tập vào code / bảng / lưu đồ.
 - Mới: EXP-140 `goi_lop_full.py` · `ap_chuan_v02.py` · `ve_ap_chuan.py` · `vung_abrasion.py` · `hydro_kien_truc_moi.py` · `pipeline_2_nguon.py` · `chon_ranh_gioi.py` · EXP-113 `bat_dong_c.py` · `dung_goi_gold14.py` · `scripts/xuat_bo_nhan_stage0.py` · `scripts/trang_duyet_spec.py` · **ALN-RPT-049** · nguồn QĐ 367–372.

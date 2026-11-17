@@ -1,5 +1,9 @@
 # SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6 APPROVED (kiến trúc theo QĐ 319–325)
 # Version History:
+# v1.6a 2026-11-17  QĐ 374 (Andy Tin #2205 "đồng ý chọn phương án 2"): PHẠM VI — giai đoạn 1 chuẩn + model chỉ LineVue (scratch · abrasion · deposit,
+#                   ranh giới theo good / anomaly khách); giữ khung cây lớp 8 + OTHER + pixel-first + hồ sơ cáp theo nguồn (ô 09);
+#                   giai đoạn 2 = Hydro · cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Kết quả Hydro giữ làm tham chiếu. Thay phần
+#                   "chuẩn hoá Hydro + LineVue cùng lúc" (pipeline 2 nguồn) — §1 "Phạm vi theo giai đoạn".
 # v1.6  2026-11-15  QĐ 325 (Andy Tin #1693): lưu đồ v1.5 — ô 28a G1–G3 (Gold có trợ giúp không rò) · ô 15a RAG ví dụ chưa bật (chờ EXP-123) · ô 54 Bàn giao khách.
 # v1.5  2026-11-15  QĐ 323 / 324 (Andy Tin #1682 / #1687 "sửa hết lại cho phù hợp"): chuẩn = cây lớp AutoLine + đặc tả đo (không Hydro) · nguyên lý QĐ 313 + 3 lớp tài liệu · K0 tri thức nền · 02a / 02b · "hiện hành vận hành ≠ đích" (nháp B) · bộ gọi lớp DINOv2 = logistic trên DINOv2 đóng băng · FID-022…025 ghi "chưa viết" · luật 1 theo cơ chế thật `leak_guard` · luật 6 theo QĐ 324 · luật 10 QĐ 316 · §4 bỏ "ngoài CVAT" (RPT-047 §2 S-a…S-c).
 # v1.4a 2026-11-15  QĐ 322 (Andy Tin #1679): lưu đồ v1.2 — Gold là cổng chấm, không là điều kiện bắt đầu; giữ chỗ video Gold ô 03; ô 35a NOT EVALUABLE (§1 hàng "Tiếp nhận" + "Good enough").
@@ -32,6 +36,8 @@ Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp m�
 **Nguyên lý (QĐ 313):** *tiêu chuẩn kỹ thuật là thông số dẫn đường và thước đo, không phải giới hạn học của model.* Kiến trúc **đi từ pixel, chưa cần biết lớp**: tìm chỗ (1 lớp) → đo đặc tính → gọi tên theo cây lớp → người xác nhận → model học thêm, vượt luật cố định nhưng **không tự định nghĩa lại lỗi** → Gold độc lập kiểm tiến bộ. Bộ lớp hiện 8 + OTHER, **tăng / giảm theo khách** sau khảo sát (QĐ 285).
 
 **Ba lớp tài liệu** (để kiến trúc không đổi theo từng EXP): **Architecture** = tệp này (thành phần · vai trò · luồng · luật bảo vệ dữ liệu, không ngưỡng / số) · **Specification** = cây lớp (`configs/taxonomy/`) · REF-018 V3 (Phần A định nghĩa · B Annotation Spec V4 · C máy đo · D quyết định) · hồ sơ cáp · **Implementation** = FID · README EXP · code · YAML · test. Phase 1 = một người dùng, một lệnh (SRS-P1-001).
+
+**Phạm vi theo giai đoạn (QĐ 374, 17/11):** kiến trúc dưới là **đích chung**, nhưng **giai đoạn 1 chỉ áp cho LineVue** — chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") và model chỉ từ dữ liệu khách, 3 lớp LONG_SCRATCH · ABRASION · DEPOSIT, ranh giới lỗi ↔ chấp nhận theo good / anomaly của khách; vết lớp khác không xoá → "khác → người xem". **Giai đoạn 2:** Hydro (mốc chấp nhận, pipeline 2 nguồn) · loại cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Ô 09 hồ sơ cáp + Sổ đặc tính theo nguồn giữ nguyên để mở rộng không làm lại; số Hydro đã đo = tham chiếu.
 
 **Kiến trúc đích hiện hành = lưu đồ v1.5, 54 ô + 02a / 02b / 15a / 28a / 35a / K0 (QĐ 319 · 320 · 322 · 323 · 324 · 325)** — nguồn: [KIEN_TRUC_DICH_QD319.mmd](../records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd) · giải thích: [RPT-046 §4a / §4a.1](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md).
 
