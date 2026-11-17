@@ -3800,7 +3800,19 @@ items:
   cha: ALN-053
   ten: 'T52 = EXP-141 Stage 0 lượt 3: toàn chuỗi LineVue với Technical Specification QĐ 372 (nháp B → SAM 3 vết → đo đặc tính → bộ gọi lớp v0.5 → cạnh ≥ 88 → abrasion vùng) trên 20 ảnh / 10 video chưa chấm box, Andy chấm từng box (Andy Tin #2255) · code ap_chuan đọc ngưỡng từ Sổ DT15'
   uu_tien: 1
-  trang_thai: Waiting Andy
-  nguoi: 'Andy duyệt README EXP-141 v0.1 (QĐ 109) → Claude code + chạy (0 USD) → Andy chấm ~1 giờ'
-  dod: 'README APPROVED · lô X141 khoá sha · Andy chấm 20 ảnh · phân tích Q1–Q4 theo tiêu chí khoá trước · báo cáo §8 + sổ cái + CA-LV-x141 vào DATASET_TABLE'
+  trang_thai: In Progress
+  nguoi: 'phiên 61: README v0.3 APPROVED (QĐ 378) · B0a xong · B0b ĐẠT · B0c xong (X141 sha eddb45f1bccc) → KẾ: Claude dựng màn hình B10 + chạy B1–B8 (GPU ~45 phút) → Andy chấm ~1 giờ'
+  dod: 'README APPROVED · lô X141 khoá sha · Andy chấm 20 ảnh · bảng 6 chỉ tiêu §4 (ĐẠT / KHÔNG ĐẠT / CHƯA RÕ) · báo cáo §8 + sổ cái + nhãn CA-LV-x141 vào DATASET_TABLE'
   tai_lieu: 'experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/README.md'
+  kiem:
+  - file:runs/STAGE1/lo_X141/danh_sach.json
+  - file:runs/ALN-EXP-141/tuong_duong.json
+- key: ALN-354
+  loai: Task
+  cha: ALN-053
+  ten: 'Sửa bộ sinh scripts/ref018_tu_dien.py: chạy lại làm MẤT mục chuan_anh (QĐ 341, sheet DT02) trong feature_dictionary.yaml — giữ các mục không do bộ sinh tạo (phiên 61 đã khôi phục tay)'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: 'Claude — 0 USD, code + test'
+  dod: 'chạy ref018_tu_dien.py → chuan_anh còn nguyên · test đỏ khi mất mục · Sổ DT02 không đổi'
+  tai_lieu: 'scripts/ref018_tu_dien.py'
