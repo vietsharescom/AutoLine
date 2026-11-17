@@ -75,6 +75,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | ALN-SES-20261116-56 — Phiên 56 (16/11/2026, Tin #1970–#2053) |  |  |  | 2026-11-16 | [ALN-SES-20261116-56.md](sessions/2026-11/ALN-SES-20261116-56.md) |
 | SES | ALN-SES-20261117-57 — Phiên 57 (17/11/2026, Tin #2054–#2055) |  |  |  | 2026-11-17 | [ALN-SES-20261117-57.md](sessions/2026-11/ALN-SES-20261117-57.md) |
 | SES | ALN-SES-20261117-58 — Phiên 58 (17/11/2026, Tin #2058–#2169) |  |  |  | 2026-11-17 | [ALN-SES-20261117-58.md](sessions/2026-11/ALN-SES-20261117-58.md) |
+| SES | ALN-SES-20261117-59 — Phiên 59 (17/11/2026, Tin #2173–#2176) |  |  |  | 2026-11-17 | [ALN-SES-20261117-59.md](sessions/2026-11/ALN-SES-20261117-59.md) |
 | DAY | ALN-DAY-20261029 — Ngày 2026-10-29: nhận bàn giao LVL, P0 qua, F0 — EDA, thước đo, chia gold |  |  |  | 2026-10-29 | [ALN-DAY-20261029.md](daily/2026-10/ALN-DAY-20261029.md) |
 | DAY | ALN-DAY-20261030 — Ngày 2026-10-30: chia gold Hydro (QĐ 25) · sổ cái + bảng dataset · backlog chuẩn · bộ lớp FID-007 |  |  |  | 2026-10-30 | [ALN-DAY-20261030.md](daily/2026-10/ALN-DAY-20261030.md) |
 | DAY | ALN-DAY-20261101 — Nhật ký ngày |  |  |  | 2026-11-01 | [ALN-DAY-20261101.md](daily/2026-11/ALN-DAY-20261101.md) |
@@ -360,3 +361,4 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | RPT | ALN-RPT-047 — Rà chéo kiến trúc đích QĐ 319 / 320 với hệ ISO (SAD · SRS · AIMS 5 lớp · bộ FINAL · kế hoạch · FID · code) | v0.2 | DRAFT |  | 2026-11-15 | [ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/](reports/ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319) |
 | RPT | ALN-RPT-048 — Báo cáo toàn bộ thử nghiệm phiên 53 (15–16/11) · đối chiếu V1–V4 / RPT-046 · việc phiên mới | v1.0 | DONE |  | 2026-11-16 | [ALN-RPT-048_20261116_BAO_CAO_THU_NGHIEM_PHIEN53/](reports/ALN-RPT-048_20261116_BAO_CAO_THU_NGHIEM_PHIEN53) |
 | RPT | ALN-RPT-049 — Báo cáo kiểm tra dữ liệu LineVue: thư mục good ↔ anomaly của khách | v1.0 |  |  |  | [ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/](reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE) |
+| RPT | ALN-RPT-050 — Báo cáo thử nghiệm phiên 58 + khả thi chạy Hydro và LineVue trên đặc tính kỹ thuật | v1.0 |  |  |  | [ALN-RPT-050_20261117_BAO_CAO_THU_NGHIEM_PHIEN58_KHA_THI_2_NGUON/](reports/ALN-RPT-050_20261117_BAO_CAO_THU_NGHIEM_PHIEN58_KHA_THI_2_NGUON) |
