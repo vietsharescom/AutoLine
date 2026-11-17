@@ -510,10 +510,17 @@ def hai_bang_thieu(root: Path = ROOT) -> list:
         rd = d / "README.md"
         if m and int(m.group(1)) >= 136 and rd.exists() and "Kết quả cũ đã tra" not in _txt(rd):
             loi.append(f"{rd.relative_to(root).as_posix()}: thiếu mục \"Kết quả cũ đã tra\" (DATASET_TABLE sheet 9 + 11 · RPT / EXP cùng câu hỏi) — AIMS E0, QĐ 339")
+    rpt_goc = root / "docs/records/reports"                # CA-054 (Andy Tin #2224 / #2227): RPT phân tích mới (≥ 051) cũng phải ghi đã tra
+    if rpt_goc.exists():
+        for d in rpt_goc.glob("ALN-RPT-*"):
+            m = re.match(r"ALN-RPT-(\d+)", d.name)
+            rd = d / "README.md"
+            if m and int(m.group(1)) >= 51 and rd.exists() and "Kết quả cũ đã tra" not in _txt(rd):
+                loi.append(f"{rd.relative_to(root).as_posix()}: thiếu mục \"Kết quả cũ đã tra\" (tra_cuu.py · RPT / EXP / QĐ cùng câu hỏi) — CA-054")
     so = root / "docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx"
     if so.exists():
         t0 = so.stat().st_mtime + 1
-        moi = [p for p in (root / "configs/ref018_v3").glob("*.yaml") if p.stat().st_mtime > t0]
+        moi = [p for p in list((root / "configs/ref018_v3").glob("*.yaml")) + [root / "configs/chuan_v02_khoa.yaml"] if p.exists() and p.stat().st_mtime > t0]
         if moi:
             loi.append(f"Sổ đặc tính cũ hơn {', '.join(p.name for p in moi)} → python scripts/ref018_v3.py --excel")
     else:

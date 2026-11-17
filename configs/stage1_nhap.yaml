@@ -17,6 +17,7 @@ gpt:
   tran_usd_lo: 0.10      # trần chi GPT mỗi lô (Andy duyệt ~0,03 USD cho lô thử 10 ảnh, phiên 21)
 rf:
   model: runs/ALN-EXP-027/models/p23_hydro1_s0   # RF-DETR Hydro 1 lớp, train pilot p23 seed 0 (EXP-027)
+  # [QĐ 374 / 376, 17/11] ghi chú: khởi tạo trọng số Hydro 1 lớp → train nhãn pilot LineVue (EXP-027, KHÔNG gộp nguồn); giai đoạn 1 chỉ dùng TÌM CHỖ (1 lớp, không gọi lớp), đã chấm trên LineVue (Stage 0) — giữ nguyên
   gate: null             # QĐ 311: bỏ gate cả ảnh (H1 cũ: 0.3 — bỏ trắng 7 / 23 ảnh pilot · 14 / 30 Q4)
   nms: iou               # QĐ 268: NMS bằng IoU (B0 cũ: iomin)
   iom: 0.5               # ngưỡng bỏ trùng (IoU khi nms: iou)

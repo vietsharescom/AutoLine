@@ -134,3 +134,53 @@ Mức ảnh theo thư mục khách (917): cạnh / nhám AUC 0,53 — thư mục
 | 2 · lớp gì? | ánh sáng nhận lớp | sáng / xơ → abrasion · tối / gọn → deposit · vạch mảnh liên tục → scratch | v0.5 + mốc Andy |
 | 3 · box | trọn một vết liên tục | — | EXP-113 §6C |
 Cỡ scratch (0,33) / abrasion (0,43) chuyển thành **thông tin phụ**, không là luật chính. Giới hạn: 1 lô 118 box, 1 người; cần kiểm trên Gold `_14` (G7) trước khi dùng ẩn box.
+
+## 8. Báo cáo chi tiết: áp thử chuẩn QĐ 372 trên Stage 0 lô 2 (Andy Tin #2246 — tổng hợp lại, số kiểm lại 17/11 phiên 60, 0 USD)
+**Nguồn số:** `runs/ALN-EXP-140/vet_X113V2.json` (đo vết) × `runs/ALN-EXP-113/verify_v2/verify_ket_qua.json` (Andy giữ / bỏ từng box) · `ap_chuan_v02.json` · nhật ký Andy chấm hình [SES-58](../../sessions/2026-11/ALN-SES-20261117-58.md) Tin #2127–#2155 · code `ap_chuan_v02.py` · `ve_ap_chuan.py` · `vung_abrasion.py`.
+
+### 8.1. Thử nghiệm là gì
+- **Câu hỏi:** luật nào trên số đo đặc tính khớp với quyết định Andy "giữ (là lỗi) / bỏ (chấp nhận)" từng box?
+- **Dữ liệu:** Stage 0 **lô 2** = 20 ảnh LineVue mới (X113V2) · nháp B 125 box · Andy đã chấm **118 box** theo **chuẩn khách** (giữ 32 · bỏ 86). Kiểm phụ: lô 1 (20 ảnh, 115 box, chuẩn vết cũ) · 917 ảnh (thư mục khách, mức ảnh).
+- **Chuỗi chạy:** nháp B (RF-DETR · top 7) → SAM 3 tách vết trong box → đo đặc tính Sổ V3 (vết − vành 1 sợi) → bộ gọi lớp v0.5 → luật "là lỗi" → hình máy detect → **Andy chấm hình**.
+- **Không phải thử nghiệm độc lập:** ngưỡng được **chọn và chấm trên cùng lô 2** → số lạc quan.
+
+### 8.2. Các vòng thử (17/11, phiên 58)
+| Vòng | Luật | Kết quả | Andy |
+|---|---|---|---|
+| 1 | luật **CỠ** (QĐ 369: scratch rộng ≥ 0,33 · abrasion > 0,43 · deposit > 0,57 sợi²) | lô 2 khớp 80 / 118 nhưng **chỉ bắt 5 / 32 box Andy giữ** | — loại |
+| 2 | chọn chỉ tiêu theo AUC box lô 2 → **cạnh − vành ≥ 88** | khớp 91 / 118 (77 %) | xem hình 4 nhóm |
+| 3 | thêm luật "vết sáng → ABRASION" | sửa mục 2 / 5 / 6 / 7 nhưng **biến scratch tốt thành abrasion** | "sai nặng" (Tin #2148) → bỏ |
+| v3 | giữ luật **chặn**: abrasion tối → DEPOSIT · nhỏ / không sáng → SCRATCH | scratch ~70 % · deposit ~60 % · abrasion 0 % | "tạm chấp nhận" (Tin #2150) |
+| — | thêm góc lệch ≥ 3° | lô 2 bỏ nhầm 23 → 7 nhưng giữ bắt 27 → 18 / 32 | không dùng |
+| v4 | **abrasion theo VÙNG** (mật độ pixel sáng 3 × 3 sợi ≥ 0,13, ≥ 2 sợi²) | 11 vùng: bắt mục 1 / 3 / 4 · ~8 vùng sai (ảnh good, mép cáp) | "nhạy quá" (Tin #2153) |
+| **v5** | v4 + bỏ vùng sáng chung (> +5 L*) + bỏ sát mép (≤ 0,15 sợi); tensor thử, **không tách** (coh 0,91–0,95 cả đúng lẫn sai) | còn 1 vùng (đúng), mất 1 vùng đúng | **"tạm chấp nhận ngưỡng này khoá lại"** (Tin #2155) → **QĐ 372** |
+
+### 8.3. Kết quả luật khoá (cạnh ≥ 88) trên 118 box lô 2
+| | Máy: lỗi (≥ 88) | Máy: dưới ngưỡng |
+|---|---|---|
+| **Andy giữ (lỗi) — 32** | **27** (bắt) | 5 (sót) |
+| **Andy bỏ (chấp nhận) — 86** | 23 (nhầm) | **63** (bỏ đúng) |
+Khớp **90 / 118 = 76 %** · bắt 84 % · nhầm 27 % · hình [lo2_nguong_moi_4_nhom.jpg](figs/lo2_nguong_moi_4_nhom.jpg).
+⚠️ **Mức đoán bừa = 73 %** (86 / 118 box là "bỏ" → luật "gọi tất cả không lỗi" đã khớp 73 %) → "khớp 76–77 %" chỉ hơn ~4 điểm; đọc **bắt 84 % / nhầm 27 %** thay vì "khớp" (Andy Tin #2249). Với người: 20 ảnh → 50 box máy gọi lỗi · xoá 23 · vẽ thêm 5.
+
+| Theo lớp (lớp sau Andy) | giữ: bắt / sót | bỏ: nhầm / bỏ đúng |
+|---|---|---|
+| LONG_SCRATCH | 18 / 3 | 12 / 39 |
+| DEPOSIT | 7 / 2 | 4 / 3 |
+| ABRASION (box vạch) | 2 / 0 | 7 / 21 — vì vậy QĐ 372 không vẽ box abrasion vạch, lấy abrasion theo **vùng** |
+
+| Theo thư mục khách | giữ: bắt / sót | bỏ: nhầm / bỏ đúng |
+|---|---|---|
+| ảnh good | 9 / 2 | **21** / 58 — phần lớn box nhầm nằm trong ảnh good |
+| ảnh anomaly | 18 / 3 | 2 / 5 |
+
+- **Tên lớp** (kiểm trên lô 1, 94 box Andy có lớp): bộ gọi lớp trang 67 / 94 · v0.5 65 / 94 (~70 %).
+- **Abrasion vùng (v5):** 1 / 2 vùng đúng · 0 / 6 vùng sai — n quá nhỏ.
+- **Áp lô 1** (chuẩn cũ): giữ bắt 48 / 95 · bỏ nhầm 4 / 20.
+- **Áp 917 ảnh** (mức ảnh, Tin #2228 / RPT-052): ~3 box / ảnh vượt 88 ở **mọi** ảnh (good 46 % box · anomaly 51 %) → không tách ảnh good ↔ anomaly.
+
+### 8.4. Đánh giá
+1. **Mức box:** luật cạnh ≥ 88 khớp Andy 76 % trên lô 2 — tốt nhất trong các luật đã thử, nhưng **lạc quan** (chọn + chấm cùng lô, 1 người, 20 ảnh).
+2. **Nhầm chủ yếu ở ảnh good** (21 / 23) — vết cạnh sắc mà khách chấp nhận.
+3. **Abrasion vạch không dùng được**; abrasion vùng mới thử trên 2 vùng đúng.
+4. **Chưa có đánh giá trên ảnh mới** với đủ chuỗi QĐ 372 → T52 (Stage 0 lượt 3, ≥ 8 video, README Andy duyệt).

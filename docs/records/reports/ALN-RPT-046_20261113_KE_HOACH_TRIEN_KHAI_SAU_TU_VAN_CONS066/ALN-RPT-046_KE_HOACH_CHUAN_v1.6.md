@@ -658,5 +658,6 @@ Khung GPT v1.1 ([nguyên văn](gpt_ke_hoach_chuan_v1.1_20261113.md)) dựng từ
 ## Lịch sử v1.6
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v1.6 | 2026-11-17 | Andy Tin #2217 / #2218: Word tệp này **tự sinh lại** khi .md đổi (`scripts/word_tu_dong.py`, hook PostToolUse + UserPromptSubmit) |
 | v1.6 | 2026-11-17 | QĐ 373 (Andy Tin #2192): §4 bảng trình tự V1–V19 → bảng ánh xạ V → T + trạng thái 17/11; mã việc duy nhất = T; đường găng + Gantt ở TASK v0.2 §6b0 |
 | v1.6 | 2026-11-15 | Andy Tin #1699: §0 cập nhật theo QĐ 318–325 (bảng điều bị thay · việc phiên 49 + 50 → task) · ngân sách GPT theo QĐ 318 · trỏ TASK v0.2 (T01–T43, FID / EXP đầy đủ, đánh số lại EXP-124…134). Nội dung v1.5 giữ làm chi tiết + lịch sử |

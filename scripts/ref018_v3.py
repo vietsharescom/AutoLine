@@ -23,6 +23,7 @@ from autoline import ref018_v3 as v3  # noqa: E402
 from autoline import tieu_chuan  # noqa: E402
 
 OUT_XLSX = ROOT / "docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx"
+NGUONG_LV = ROOT / "configs/chuan_v02_khoa.yaml"   # ngưỡng "là lỗi" LineVue đang dùng (QĐ 372) — Sổ sheet DT15
 LOP_NODE = {"scratch": "LONG_SCRATCH", "deposit": "DEPOSIT", "welded strand": "WELDED_STRAND", "abrasion": "ABRASION",
             "crushed": "CRUSHED", "spaced strand": "SPACED_STRAND", "bent strand": "BENT_STRAND",
             "broken strand": "BROKEN_STRAND", "corrosion": "CORROSION"}
@@ -183,7 +184,7 @@ def ghi_excel(m, d, a):
         if hy["vung_do_suy"] or lv["vung_do_suy"]:
             ws.cell(ws.max_row, 8).fill = vang
             ws.cell(ws.max_row, 12).fill = vang
-    for ten, blk, keys in (("A_defect_spec", d["lop"], ["node", "duong", "dinh_nghia", "chuan_nguon", "muc_do", "dau_hieu_duong", "khong_nham_voi", "dinh_nghia_am", "pixel_bang_chung", "pixel_ngu_canh", "pixel_chong_lan", "train", "anh_duong", "anh_am", "nguon_am"]),
+    for ten, blk, keys in (("A_defect_spec", d["lop"], ["node", "duong", "pham_vi_gd1", "dinh_nghia_linevue", "dinh_nghia", "chuan_nguon", "muc_do", "dau_hieu_duong", "khong_nham_voi", "dinh_nghia_am", "pixel_bang_chung", "pixel_ngu_canh", "pixel_chong_lan", "train", "anh_duong", "anh_am", "nguon_am"]),
                            ("B_annotation_spec", a["lop"], ["node", "hinh_hoc", "luat_ve", "vet_dut_doan", "tai_lieu"])):
         w = wb.create_sheet(ten)
         w.append(keys)
@@ -386,6 +387,61 @@ def ghi_excel(m, d, a):
         for bid, t in list(fd["the"].items())[:40]:
             wf.append([bid, t["video"], t["dong_gpt"]])
         wf.column_dimensions["C"].width = 160
+    # Andy Tin #2229 (QĐ 372 / 374): ngưỡng "là lỗi" LineVue đang dùng phải nằm trong Sổ — đọc thẳng configs/chuan_v02_khoa.yaml (một nguồn)
+    nk = NGUONG_LV
+    if nk.exists():
+        ck = yaml.safe_load(open(nk, encoding="utf-8"))
+        wn = wb.create_sheet("NGUONG_LV_tam")
+        wn.append([f"NGƯỠNG 'LÀ LỖI' LINEVUE ĐANG DÙNG — QĐ {ck.get('qd')} · phiên bản {ck.get('phien_ban')} · nguồn máy đọc: "
+                   f"{nk.relative_to(ROOT).as_posix()} · hình bằng chứng: {ck.get('nguon_hinh')} · mọi lô / ảnh mới vào hệ thống so theo bảng này"])
+        wn.append(["Bước", "Mục", "Giá trị"])
+
+        def _phang(tien, x):
+            if isinstance(x, dict):
+                for k2, v2 in x.items():
+                    yield from _phang(f"{tien}.{k2}" if tien else k2, v2)
+            elif isinstance(x, list):
+                yield tien, " · ".join(str(i) for i in x)
+            else:
+                yield tien, x
+        for k1, v1 in ck.items():
+            if k1 in ("phien_ban", "qd", "nguon_hinh"):
+                continue
+            for duong, gt in _phang("", v1):
+                wn.append([k1, duong or "—", str(gt)])
+        bc_p = v3.DIR / "nguong_la_loi_bang_chung.yaml"      # Andy Tin #2231 / #2232: bằng chứng đủ, sinh bởi scripts/bang_chung_nguong_lv.py
+        if bc_p.exists():
+            bc = yaml.safe_load(open(bc_p, encoding="utf-8"))
+            dam = Font(bold=True)
+            wn.append([]); wn.append(["BẰNG CHỨNG — vì sao luật như trên (số đã có, 0 USD) · nguồn: " + bc["nguon"]]); wn.cell(wn.max_row, 1).font = dam
+            wn.append([]); wn.append(["BƯỚC 1 · VẾT KHÁC NỀN — 4 chỉ tiêu tách tốt nhất mỗi lớp LineVue", bc["buoc_1_khac_nen"]["nguon"]]); wn.cell(wn.max_row, 1).font = dam
+            wn.append(["Lớp (n vết)", "Chỉ tiêu", "AUC vết ↔ nền · chiều · dùng tách nền"])
+            for lop, x in bc["buoc_1_khac_nen"]["theo_lop"].items():
+                for t in x["top"]:
+                    wn.append([f"{lop} ({x['n_vet']})", t["chi_tieu"], f"{t['auc_vet_nen']} · {t['chieu']} · {'CÓ' if t['dung_tach_nen'] else '—'}"])
+            b2 = bc["buoc_2_lop_gi"]
+            wn.append([]); wn.append(["BƯỚC 2 · LỚP GÌ — bộ gọi lớp v0.5", b2["nguon"]]); wn.cell(wn.max_row, 1).font = dam
+            for k in ("n_box_hoc", "lop", "n_dac_trung", "gom", "cau_hinh", "do_dung"):
+                wn.append(["", k, str(b2[k])])
+            b3 = bc["buoc_3_la_loi"]
+            wn.append([]); wn.append(["BƯỚC 3 · LÀ LỖI — vì sao chọn cạnh", b3["chon"]]); wn.cell(wn.max_row, 1).font = dam
+            wn.append(["", "nhãn box", f"lô 2: {b3['nhan_box']['lo2']} · lô 1: {b3['nhan_box']['lo1']}"])
+            wn.append(["Mức BOX (Andy giữ ↔ bỏ)", "Chỉ tiêu", "AUC lô 2 · AUC lô 1"])
+            for r in b3["muc_box"]:
+                wn.append(["", r["chi_tieu"], f"{r['auc_box_lo2']} · {r['auc_box_lo1']}"])
+            wn.append(["", "ghi chú", b3.get("muc_box_ghi_chu", "")])
+            wn.append(["Mức ẢNH (thư mục khách, 917 ảnh)", "Lớp", "AUC từng chỉ tiêu"])
+            for lop, d_ in b3["muc_anh_thu_muc_khach"].items():
+                wn.append(["", lop, " · ".join(f"{k} {v}" for k, v in d_.items())])
+            wn.append(["Chưa dùng", "", ""])
+            for k, v in b3["khong_dung"].items():
+                wn.append(["", k, v])
+            tc = bc["theo_cap_linevue"]
+            wn.append([]); wn.append(["THEO LOẠI CÁP LINEVUE (A ~69 · B ~56 · C ~44 px / sợi)", tc["ghi_chu"]]); wn.cell(wn.max_row, 1).font = dam
+            for k, v in tc["cap"].items():
+                wn.append(["", f"cáp {k}", f"{v['video']} video · ảnh good {v['anh_good']} · anomaly {v['anh_anomaly']}"])
+        for col, wd in zip("ABC", (30, 46, 120)):
+            wn.column_dimensions[col].width = wd
     # Andy Tin #1795: đổi tên sheet theo mã DTnn (configs/ref018_v3/ma_sheet.yaml — cùng mã ghi trên ô lưu đồ) + mục lục DT00
     ms = v3.DIR / "ma_sheet.yaml"
     if ms.exists():
@@ -418,7 +474,7 @@ def so_cu():
     if not OUT_XLSX.exists():
         return ["(chưa có sổ)"]
     t0 = OUT_XLSX.stat().st_mtime + 1
-    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py", ROOT / "src/autoline/spec_pack.py", ROOT / "scripts/bang_view.py", ROOT / "scripts/ma_tran_chuan.py", ROOT / "configs/taxonomy/source_class_mapping_v0.1.yaml", ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json"]
+    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py", ROOT / "src/autoline/spec_pack.py", ROOT / "scripts/bang_view.py", ROOT / "scripts/ma_tran_chuan.py", ROOT / "configs/taxonomy/source_class_mapping_v0.1.yaml", NGUONG_LV, ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json"]
     return [str(p.relative_to(ROOT)) for p in nguon if p.exists() and p.stat().st_mtime > t0]
 
 

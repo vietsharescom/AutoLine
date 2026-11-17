@@ -94,6 +94,7 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
 ### 6.0 Việc phát sinh — phiên 60 (2026-11-17)
+- Cuối phiên: QĐ 375 (§8 APPROVED) · QĐ 376 (lớp LineVue v1) · T50 ✅ (RPT-051) · T09 ✅ = QĐ 372 (RPT-052 trùng RPT-049) · T51 viết xong chờ Andy · **T52 = EXP-141 README DRAFT** (ALN-353) · CA-054.
 - QĐ 373 (một hệ mã T + Gantt máy sinh) · QĐ 374 (Phương án 2 — chỉ LineVue giai đoạn 1; lớp theo khảo sát LineVue) · FID-022 v0.1 DRAFT · TASK v0.2 §8 kế hoạch đến nghiệm thu (T50–T53 mới) · T35 Gold `_14` hoãn · ALN-350 phần Hydro → giai đoạn 2 · truy: SC-20261117-14 / 15 · RPT-038 T56–T58.
 
 ### 6.0 Việc phát sinh — phiên 44 (2026-11-13)

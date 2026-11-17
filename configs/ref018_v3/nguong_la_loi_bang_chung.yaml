@@ -1,0 +1,226 @@
+# SINH MÁY — không sửa tay. scripts/bang_chung_nguong_lv.py (Andy Tin #2231 / #2232) — gom số đã có, 0 USD; Sổ V3 DT15 sinh từ tệp này + configs/chuan_v02_khoa.yaml
+nguon: 'scripts/bang_chung_nguong_lv.py (Andy Tin #2231 / #2232) — gom số đã có, 0 USD; Sổ V3 DT15 sinh từ tệp này + configs/chuan_v02_khoa.yaml'
+buoc_1_khac_nen:
+  nguon: configs/ref018_v3/ma_tran_chuan.yaml (cột LineVue)
+  theo_lop:
+    LONG_SCRATCH:
+      n_vet: 332
+      top:
+      - chi_tieu: canh — năng lượng cạnh
+        auc_vet_nen: 0.948
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: nham — độ nhám |Laplace|
+        auc_vet_nen: 0.947
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: L_p10 — L* p10 (chỗ tối nhất)
+        auc_vet_nen: 0.781
+        chieu: <
+        dung_tach_nen: true
+      - chi_tieu: b — b* (vàng)
+        auc_vet_nen: 0.729
+        chieu: <
+        dung_tach_nen: false
+    DEPOSIT:
+      n_vet: 52
+      top:
+      - chi_tieu: coh — coh đồng hướng vân
+        auc_vet_nen: 0.851
+        chieu: <
+        dung_tach_nen: true
+      - chi_tieu: canh — năng lượng cạnh
+        auc_vet_nen: 0.807
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: nham — độ nhám |Laplace|
+        auc_vet_nen: 0.791
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: L_p10 — L* p10 (chỗ tối nhất)
+        auc_vet_nen: 0.735
+        chieu: <
+        dung_tach_nen: true
+    ABRASION:
+      n_vet: 41
+      top:
+      - chi_tieu: canh — năng lượng cạnh
+        auc_vet_nen: 0.929
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: nham — độ nhám |Laplace|
+        auc_vet_nen: 0.9
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: coh — coh đồng hướng vân
+        auc_vet_nen: 0.803
+        chieu: <
+        dung_tach_nen: true
+      - chi_tieu: L_p90 — L* p90 (chỗ sáng nhất)
+        auc_vet_nen: 0.795
+        chieu: '>'
+        dung_tach_nen: true
+    WELDED_STRAND:
+      n_vet: 4
+      top:
+      - chi_tieu: nham — độ nhám |Laplace|
+        auc_vet_nen: 1.0
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: canh — năng lượng cạnh
+        auc_vet_nen: 1.0
+        chieu: '>'
+        dung_tach_nen: true
+      - chi_tieu: ti_sang — tỉ lệ pixel sáng
+        auc_vet_nen: 0.875
+        chieu: '>'
+        dung_tach_nen: false
+      - chi_tieu: vien — lệch viền cáp (sợi, + = lõm)
+        auc_vet_nen: 0.844
+        chieu: <
+        dung_tach_nen: true
+buoc_2_lop_gi:
+  nguon: runs/ALN-EXP-140/goi_lop_full.json (EXP-138 C3_BOX)
+  n_box_hoc: 332
+  lop:
+    DEPOSIT: 80
+    LONG_SCRATCH: 192
+    ABRASION: 60
+  n_dac_trung: 404
+  gom: DINOv2-small (384) + 17 chỉ tiêu Sổ V3 (sáng / tối · màu · nhám · cạnh · coh · lệch hướng · chấm · dải tối …)
+  cau_hinh: EXP-138 C3_BOX · LogisticRegression balanced C=1 · SEED 20261115
+  do_dung: tên lớp máy ~70 % đúng (lô 1, 94 box) — người kiểm tên (chuan_v02_khoa han_che)
+buoc_3_la_loi:
+  chon: d_canh ≥ 88 (QĐ 372) — AUC box lô 2 cao nhất; luật 2 chỉ tiêu (cạnh ≥ 120 hoặc nhám ≥ 10) khớp 94 / 118 ≈ cạnh một mình 91 / 118 (RPT-049 §7) → giữ 1 chỉ tiêu vì chỉ có 118 box nhãn
+  nhan_box:
+    lo2: 32 giữ / 86 bỏ (chuẩn khách, ngưỡng chọn trên lô này → lạc quan)
+    lo1: 94 giữ / 18 bỏ (chuẩn vết cũ)
+  muc_box:
+  - chi_tieu: d_canh — năng lượng cạnh − vành
+    auc_box_lo2: 0.847
+    auc_box_lo1: 0.684
+  - chi_tieu: d_nham — độ nhám − vành
+    auc_box_lo2: 0.818
+    auc_box_lo1: 0.679
+  - chi_tieu: d_cham — chấm
+    auc_box_lo2: 0.722
+    auc_box_lo1: 0.511
+  - chi_tieu: d_rong_dai — rộng dải
+    auc_box_lo2: 0.662
+    auc_box_lo1: 0.539
+  - chi_tieu: d_dai_toi — dải tối
+    auc_box_lo2: 0.651
+    auc_box_lo1: 0.358
+  - chi_tieu: d_L_p90 — sáng nhất (ΔL* p90)
+    auc_box_lo2: 0.648
+    auc_box_lo1: 0.541
+  - chi_tieu: 'd_coh — structure tensor: coh − vành'
+    auc_box_lo2: 0.638
+    auc_box_lo1: 0.477
+  - chi_tieu: d_L_tb — ΔL* trung bình
+    auc_box_lo2: 0.633
+    auc_box_lo1: 0.363
+  - chi_tieu: 'd_lech_huong — structure tensor: lệch hướng − vành'
+    auc_box_lo2: 0.628
+    auc_box_lo1: 0.81
+  - chi_tieu: d_ti_toi — tỉ lệ pixel tối − vành
+    auc_box_lo2: 0.616
+    auc_box_lo1: 0.321
+  - chi_tieu: d_L_p10 — tối nhất (ΔL* p10)
+    auc_box_lo2: 0.602
+    auc_box_lo1: 0.308
+  - chi_tieu: d_C — độ màu C* − vành
+    auc_box_lo2: 0.537
+    auc_box_lo1: 0.583
+  - chi_tieu: d_ti_sang — tỉ lệ pixel sáng − vành
+    auc_box_lo2: 0.469
+    auc_box_lo1: 0.571
+  - chi_tieu: dai — chiều dài (sợi)
+    auc_box_lo2: 0.445
+    auc_box_lo1: 0.189
+  - chi_tieu: dt — diện tích (sợi²)
+    auc_box_lo2: 0.443
+    auc_box_lo1: 0.181
+  - chi_tieu: rong — bề rộng trung vị (sợi)
+    auc_box_lo2: 0.431
+    auc_box_lo1: 0.516
+  - chi_tieu: rong_p90 — bề rộng p90 (sợi)
+    auc_box_lo2: 0.418
+    auc_box_lo1: 0.265
+  muc_box_ghi_chu: 'AUC Andy giữ ↔ bỏ trên giá trị lớn nhất mỗi box (chỉ tiêu ΔL* / tỉ lệ lấy |giá trị|, không theo chiều) — RPT-049 §7 tính theo chiều: tối nhất 0,76 · tỉ lệ tối 0,74'
+  muc_anh_thu_muc_khach:
+    LONG_SCRATCH:
+      rong_p90: 0.418
+      rong: 0.395
+      dt: 0.395
+      dai: 0.408
+      toi: 0.507
+      sang: 0.388
+      toi_p10: 0.549
+      d_L_p90: 0.51
+      d_nham: 0.502
+      d_canh: 0.504
+      d_ti_sang: 0.581
+      d_C: 0.425
+      d_coh: 0.482
+    DEPOSIT:
+      rong_p90: 0.744
+      rong: 0.73
+      dt: 0.74
+      dai: 0.739
+      toi: 0.738
+      sang: 0.555
+      toi_p10: 0.738
+      d_L_p90: 0.594
+      d_nham: 0.728
+      d_canh: 0.732
+      d_ti_sang: 0.604
+      d_C: 0.644
+      d_coh: 0.614
+    ABRASION:
+      rong_p90: 0.457
+      rong: 0.439
+      dt: 0.451
+      dai: 0.453
+      toi: 0.487
+      sang: 0.434
+      toi_p10: 0.488
+      d_L_p90: 0.441
+      d_nham: 0.465
+      d_canh: 0.467
+      d_ti_sang: 0.476
+      d_C: 0.461
+      d_coh: 0.454
+    TAT_CA:
+      rong_p90: 0.576
+      rong: 0.514
+      dt: 0.53
+      dai: 0.514
+      toi: 0.644
+      sang: 0.39
+      toi_p10: 0.673
+      d_L_p90: 0.527
+      d_nham: 0.53
+      d_canh: 0.535
+      d_ti_sang: 0.594
+      d_C: 0.481
+      d_coh: 0.548
+  khong_dung:
+    structure tensor (coh · lệch hướng): 'không tách vùng abrasion đúng / sai (QĐ 372 hạn chế); Hydro: coh đổi chiều theo cáp (QĐ 298)'
+    cỡ (rộng / diện tích / dài): mức box không nằm nhóm đầu; luật cỡ QĐ 369 chỉ bắt 5 / 32 box Andy giữ (RPT-049 §7) → chỉ còn thông tin
+    thư mục khách mức ảnh: scratch / abrasion AUC ≈ 0,4–0,6 mọi chỉ tiêu (không tách); deposit ≈ 0,74 (RPT-049 §6, RPT-052)
+theo_cap_linevue:
+  cap:
+    A:
+      video: 11
+      anh_good: 429
+      anh_anomaly: 327
+    B:
+      video: 3
+      anh_good: 99
+      anh_anomaly: 0
+    C:
+      video: 1
+      anh_good: 62
+      anh_anomaly: 0
+  ghi_chu: cáp B / C chỉ có ảnh good → chưa đặt được ngưỡng lỗi riêng theo cáp; hiện chuẩn hoá cỡ theo bề rộng sợi (EXP-044)

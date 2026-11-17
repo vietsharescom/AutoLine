@@ -1,3 +1,4 @@
+%% v1.6b (QĐ 373 / 374, Andy Tin #2205 / #2208 / #2219): ô PHẠM VI — giai đoạn 1 CHỈ LINEVUE (lớp theo khảo sát LineVue, ranh giới good / anomaly) · Hydro = giai đoạn 2 (K0 + cạnh gộp Hydro) · mã việc T (TASK v0.2 §8)
 %% v1.6 + mã tập (QĐ 352 / 358 / 371, Andy Tin #2115: giữ bố trí v1.6, chỉ thêm mã dataset vào đúng ô)
 %%{init: {"theme":"base","flowchart":{"curve":"basis","htmlLabels":true,"nodeSpacing":30,"rankSpacing":40},"themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#e5f3ff","primaryBorderColor":"#c9d9e8","primaryTextColor":"#004f99","lineColor":"#8f8f8f","clusterBkg":"#f3f3f3","clusterBorder":"#dddddd","edgeLabelBackground":"#f5faff","tertiaryColor":"#f5faff"}}}%%
 %% v1.6 (Andy Tin #1795 / #1796): mã sheet Sổ đặc tính DTnn ghi trên ô (📗) · ô 12 GPT DISCOVERY · ô 16 GPT CLASSIFICATION · ô 17 VERIFICATION (4a máy · 4b GPT) + Decision Policy
@@ -16,6 +17,8 @@ flowchart TB
   classDef cong fill:#ffffff,stroke:#555555,stroke-dasharray:4 3,color:#004f99
   classDef policy fill:#ffffff,stroke:#222222,stroke-width:2px,color:#004f99
 
+  PV["★ PHẠM VI GIAI ĐOẠN 1 (QĐ 374): CHỈ LINEVUE<br/>lớp · tên · số lớp do KHẢO SÁT LineVue quyết · ranh giới lỗi ↔ chấp nhận theo good / anomaly của khách<br/>Hydro · cáp / khách khác · lớp hiếm · &gt; 8 lớp = GIAI ĐOẠN 2 · mã việc = T (TASK v0.2 §8)"]:::policy
+
   subgraph S0["0 · TIẾP NHẬN · VAI TRÒ DATA ★ v1.2"]
     D0["01 · Ảnh mới · khách / loại cáp MỚI<br/>(lô Stage 1 vào ô 39, không qua đây)"]:::data
     D1["02 · Hash · manifest · metadata · video ID"]:::data
@@ -33,7 +36,7 @@ flowchart TB
     D2 --> GOLD
   end
 
-  KB[("K0 · TRI THỨC NỀN (QĐ 324)<br/>CHUẨN = cây lớp AutoLine + REF-018 V3 đặc tả đo<br/>Hydro GT: tìm chỗ không lớp · mẫu đo · định nghĩa tham chiếu<br/>(KHÔNG là chuẩn lớp / Gold / cỡ box)<br/>[LG-HY] · [LG-LV-v15 KHOÁ]<br/>LineVue: nhãn đã người xác nhận · thư viện hồ sơ cáp<br/>checkpoint RF 1 lớp · bộ gọi lớp DINOv2<br/>📗 Sổ đặc tính V3: DT00 mục lục · DT21 A Defect · DT25 B Annotation · DT20 C Machine · DT09 D Decision · DT06b E feature_id")]:::data
+  KB[("K0 · TRI THỨC NỀN (QĐ 324)<br/>CHUẨN = cây lớp AutoLine + REF-018 V3 đặc tả đo<br/>Hydro GT: tìm chỗ không lớp · mẫu đo · định nghĩa tham chiếu<br/>(KHÔNG là chuẩn lớp / Gold / cỡ box) · QĐ 374: Hydro chỉ tham chiếu, dùng ở GIAI ĐOẠN 2<br/>[LG-HY] · [LG-LV-v15 KHOÁ]<br/>LineVue: nhãn đã người xác nhận · thư viện hồ sơ cáp<br/>checkpoint RF 1 lớp · bộ gọi lớp DINOv2<br/>📗 Sổ đặc tính V3: DT00 mục lục · DT21 A Defect · DT25 B Annotation · DT20 C Machine · DT09 D Decision · DT06b E feature_id")]:::data
 
   subgraph CS["COLD START · slide 1 James"]
     C1["08 · [J1-1] DEFINE CLASS<br/>Class Card + Prompt có phiên bản<br/>khai báo lớp / thuộc tính / trường hợp chưa rõ<br/>📗 Sổ đặc tính: DT03 · DT03b · DT04"]:::nguoi
@@ -107,7 +110,7 @@ flowchart TB
   KB -- "hồ sơ đã biết để so" --> P1
   KB -- "checkpoint đang chạy" --> R1
   KB -. "bộ gọi lớp đã train<br/>chỉ khi cùng miền / loại cáp" .-> DP
-  KB -. "gộp Hydro = nhánh thử · ghi nguồn" .-> T1
+  KB -. "gộp Hydro = GIAI ĐOẠN 2 (QĐ 374)" .-> T1
   THE -. "đặc tả → gắn cờ nhãn lệch<br/>OTHER = vùng âm (QĐ 286)" .-> T0
   C1 --> P1
   P1 -- "chỉ điều chỉnh mức tin / ngưỡng / cờ<br/>KHÔNG tắt nguồn candidate" --> R1

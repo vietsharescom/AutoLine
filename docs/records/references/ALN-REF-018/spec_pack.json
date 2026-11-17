@@ -86,7 +86,7 @@
   },
   {
    "node": "WELDED_STRAND",
-   "dinh_nghia": "sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)",
+   "dinh_nghia": "sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)",
    "dau_hieu": "Kim loại CHẢY do nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây",
    "khong_nham_voi": [
     "deposit / overheat sém, dộp chưa chảy (QĐ 220 / 279)",
@@ -103,7 +103,7 @@
   },
   {
    "node": "DEPOSIT",
-   "dinh_nghia": "chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)",
+   "dinh_nghia": "chất bám — [tham chiếu Hydro, giai đoạn 2 — QĐ 374] gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)",
    "dau_hieu": "Lớp vật liệu BÁM PHỦ lên sợi, ranh giới rõ, có độ dày / khối; sợi dưới còn nguyên; khác mốc (chấm rời chỉ tối)",
    "khong_nham_voi": [
     "chấm bụi / mốc rời, tròn / méo, chỉ tối, không mép sáng (N01)",
@@ -1352,5 +1352,5 @@
    ]
   }
  ],
- "sha256": "57850ad897690aa5717a93207c9a4f1619d94976de8e91f9080de355f5037ae2"
+ "sha256": "adfc465bfd9dc700c9088fb4ae841295a7e75320e6fd4e96a5ca480365e7d696"
 }

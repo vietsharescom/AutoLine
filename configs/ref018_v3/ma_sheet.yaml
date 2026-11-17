@@ -20,6 +20,7 @@ sheet:
   - {ma: DT12, ten: OTHER_AM_CO, cu: V6_other_am_co, o: ["11", "12", "17", "46", "47"], dung: "CODE · TÍCH HỢP", mo_ta: "OTHER · định nghĩa âm · cờ (bóng · loá · bụi · mốc · khe)"}
   - {ma: DT13, ten: DAC_TINH_LOP, cu: V2_dac_tinh_lop, o: ["25", "42", "50"], dung: "SO SÁNH", mo_ta: "đặc tính từng lớp — người xác nhận xem"}
   - {ma: DT14, ten: FEATURE_CARD, cu: FC_tam, o: ["15", "16"], dung: "CODE · TÍCH HỢP", mo_ta: "FEATURE CARD: số đo từng box + khớp chữ ký lớp (mẫu; đủ ở experiments/ALN-EXP-134_…/feature_card_v2_lovo.json; chữ ký lớp LineVue bỏ-1-video)"}
+  - {ma: DT15, ten: NGUONG_LA_LOI_LV, cu: NGUONG_LV_tam, o: ["17", "19", "25", "46"], dung: "CODE · SO SÁNH", mo_ta: "NGƯỠNG 'LÀ LỖI' LINEVUE ĐANG DÙNG (QĐ 372, Andy chốt 17/11): cạnh ≥ 88 · lớp v0.5 + chặn abrasion · abrasion theo vùng — đọc thẳng configs/chuan_v02_khoa.yaml; mọi lô mới so theo bảng này (Andy Tin #2229)"}
   - {ma: DT20, ten: C_MACHINE_SPEC, cu: C_machine_spec, o: ["00"], dung: "nguồn", mo_ta: "PHẦN C Machine Specification — 70 đặc tính theo feature_id · bằng chứng HY / LV · trạng thái"}
   - {ma: DT21, ten: A_DEFECT_SPEC, cu: A_defect_spec, o: ["00"], dung: "nguồn", mo_ta: "PHẦN A Defect Specification — định nghĩa lớp đầy đủ (nguồn DT03 · DT13)"}
   - {ma: DT22, ten: CT_THANG_MUC, cu: A3_thang_muc, o: ["00"], dung: "nguồn", mo_ta: "chi tiết: thang mức 9 lớp (từ V2)"}

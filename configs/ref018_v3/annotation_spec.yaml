@@ -47,7 +47,7 @@ chung:
   khoang_cach_gop: KHÔNG dùng khe 0,5 sợi (hay khoảng cách nào) để gộp — chỉ là dấu hiệu (EXP-113 §2.6, E4)
   spec_v0_2_qd369:
     nguon: 'QĐ 369 (Andy Tin #2102 "lấy những thông số ngưỡng đã có tạm cho vào task") · EXP-113 §6C (G5 bất đồng lô 1 + 2) · EXP-140 §2c (mốc Andy Tin #2087–#2099, số v0.4 SAM 3) — TẠM, EXP-140 v0.5 (17/11): chỉ DEPOSIT đổi số; scratch / abrasion giữ số mốc vì thư mục khách không tách (AUC ≤ 0,5)'
-    trang_thai: TẠM — chưa xác nhận trên video khác (QĐ 362)
+    trang_thai: 'THAY bởi QĐ 372 (17/11) — luật chính = configs/chuan_v02_khoa.yaml (Sổ sheet DT15); ngưỡng CỠ dưới chỉ còn là THÔNG TIN (deposit 0,57 sợi² giữ làm thông tin)'
     buoc_1_co_phai_loi:
       thay_duoc: tương phản ≥ 0,30 (T2-S15, QĐ 217) — dưới mức này máy bỏ qua
       chap_nhan_khach: 'vết THẤY ĐƯỢC nhưng dưới ngưỡng chấp nhận theo lớp (bảng dưới) = KHÔNG vẽ box lỗi — máy chỉ để ở "xem thêm" (EXP-113 §6C D1: lô 1 Andy bỏ 20 box, 19 trong ảnh good)'

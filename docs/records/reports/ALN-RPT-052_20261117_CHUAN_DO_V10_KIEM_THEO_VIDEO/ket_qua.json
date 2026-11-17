@@ -1,0 +1,336 @@
+{
+ "t09": "ALN-RPT-052",
+ "vao": "runs\\ALN-EXP-140\\vet_full.json",
+ "n_anh": 917,
+ "n_vet": 6848,
+ "luat_khoa": "d_canh >= 88.0 (QĐ 372)",
+ "A_luat_88_theo_video": [
+  {
+   "video": "inspection_04",
+   "n_good": 72,
+   "n_anomaly": 25,
+   "nham_good": 0.958,
+   "bat_anomaly": 0.84
+  },
+  {
+   "video": "inspection_05",
+   "n_good": 90,
+   "n_anomaly": 12,
+   "nham_good": 0.878,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "inspection_15",
+   "n_good": 73,
+   "n_anomaly": 2,
+   "nham_good": 0.945,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "inspection_19",
+   "n_good": 70,
+   "n_anomaly": 75,
+   "nham_good": 0.971,
+   "bat_anomaly": 0.947
+  },
+  {
+   "video": "inspection_20",
+   "n_good": 0,
+   "n_anomaly": 93,
+   "nham_good": null,
+   "bat_anomaly": 0.946
+  },
+  {
+   "video": "inspection_22",
+   "n_good": 0,
+   "n_anomaly": 39,
+   "nham_good": null,
+   "bat_anomaly": 0.974
+  },
+  {
+   "video": "inspection_29",
+   "n_good": 80,
+   "n_anomaly": 40,
+   "nham_good": 0.988,
+   "bat_anomaly": 0.925
+  },
+  {
+   "video": "inspection_40",
+   "n_good": 44,
+   "n_anomaly": 23,
+   "nham_good": 0.977,
+   "bat_anomaly": 0.87
+  },
+  {
+   "video": "inspection_46",
+   "n_good": 0,
+   "n_anomaly": 3,
+   "nham_good": null,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "inspection_47",
+   "n_good": 0,
+   "n_anomaly": 13,
+   "nham_good": null,
+   "bat_anomaly": 0.846
+  },
+  {
+   "video": "inspection_49",
+   "n_good": 0,
+   "n_anomaly": 2,
+   "nham_good": null,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "old_old_video_1",
+   "n_good": 62,
+   "n_anomaly": 0,
+   "nham_good": 0.645,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_2",
+   "n_good": 55,
+   "n_anomaly": 0,
+   "nham_good": 0.927,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_3",
+   "n_good": 29,
+   "n_anomaly": 0,
+   "nham_good": 0.862,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_4",
+   "n_good": 15,
+   "n_anomaly": 0,
+   "nham_good": 0.933,
+   "bat_anomaly": null
+  }
+ ],
+ "A_tong": {
+  "nham_good": 0.91,
+  "bat_anomaly": 0.933
+ },
+ "B_bo_1_video": [
+  {
+   "video": "inspection_04",
+   "nguong_chon": 150.0,
+   "nham_good": 0.639,
+   "bat_anomaly": 0.64
+  },
+  {
+   "video": "inspection_05",
+   "nguong_chon": 150.0,
+   "nham_good": 0.444,
+   "bat_anomaly": 0.583
+  },
+  {
+   "video": "inspection_15",
+   "nguong_chon": 150.0,
+   "nham_good": 0.753,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "inspection_19",
+   "nguong_chon": 150.0,
+   "nham_good": 0.829,
+   "bat_anomaly": 0.76
+  },
+  {
+   "video": "inspection_20",
+   "nguong_chon": 142.1,
+   "nham_good": null,
+   "bat_anomaly": 0.785
+  },
+  {
+   "video": "inspection_22",
+   "nguong_chon": 150.0,
+   "nham_good": null,
+   "bat_anomaly": 0.744
+  },
+  {
+   "video": "inspection_29",
+   "nguong_chon": 150.0,
+   "nham_good": 0.938,
+   "bat_anomaly": 0.825
+  },
+  {
+   "video": "inspection_40",
+   "nguong_chon": 142.1,
+   "nham_good": 0.773,
+   "bat_anomaly": 0.696
+  },
+  {
+   "video": "inspection_46",
+   "nguong_chon": 150.0,
+   "nham_good": null,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "inspection_47",
+   "nguong_chon": 150.0,
+   "nham_good": null,
+   "bat_anomaly": 0.692
+  },
+  {
+   "video": "inspection_49",
+   "nguong_chon": 150.0,
+   "nham_good": null,
+   "bat_anomaly": 1.0
+  },
+  {
+   "video": "old_old_video_1",
+   "nguong_chon": 150.0,
+   "nham_good": 0.387,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_2",
+   "nguong_chon": 150.0,
+   "nham_good": 0.745,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_3",
+   "nguong_chon": 150.0,
+   "nham_good": 0.483,
+   "bat_anomaly": null
+  },
+  {
+   "video": "old_old_video_4",
+   "nguong_chon": 150.0,
+   "nham_good": 0.733,
+   "bat_anomaly": null
+  }
+ ],
+ "C_auc_ung_vien": {
+  "canh": {
+   "auc_gop": 0.538,
+   "n_anh": 915,
+   "auc_theo_video": {
+    "inspection_04": 0.474,
+    "inspection_05": 0.612,
+    "inspection_19": 0.415,
+    "inspection_29": 0.417,
+    "inspection_40": 0.436
+   }
+  },
+  "z_video": {
+   "auc_gop": 0.417,
+   "n_anh": 915,
+   "auc_theo_video": {
+    "inspection_04": 0.474,
+    "inspection_05": 0.612,
+    "inspection_19": 0.415,
+    "inspection_29": 0.417,
+    "inspection_40": 0.436
+   }
+  },
+  "scratch_canh": {
+   "auc_gop": 0.51,
+   "n_anh": 890,
+   "auc_theo_video": {
+    "inspection_04": 0.439,
+    "inspection_05": 0.61,
+    "inspection_19": 0.408,
+    "inspection_29": 0.418,
+    "inspection_40": 0.417
+   }
+  },
+  "deposit_dt": {
+   "auc_gop": 0.667,
+   "n_anh": 343,
+   "auc_theo_video": {
+    "inspection_04": 0.559,
+    "inspection_05": 0.744,
+    "inspection_19": 0.804,
+    "inspection_29": 0.711,
+    "inspection_40": 0.72
+   }
+  },
+  "abrasion_sang": {
+   "auc_gop": 0.471,
+   "n_anh": 443,
+   "auc_theo_video": {
+    "inspection_04": 0.503,
+    "inspection_05": 0.246,
+    "inspection_19": 0.419,
+    "inspection_29": 0.625,
+    "inspection_40": 0.545
+   }
+  }
+ },
+ "video_tron": [
+  "inspection_04",
+  "inspection_05",
+  "inspection_19",
+  "inspection_29",
+  "inspection_40"
+ ],
+ "nen_video": {
+  "inspection_04": [
+   74.0032,
+   64.84447620000002
+  ],
+  "inspection_05": [
+   50.0209,
+   54.722172959999995
+  ],
+  "inspection_15": [
+   79.7329,
+   85.67693358
+  ],
+  "inspection_19": [
+   122.8672,
+   97.21000484999999
+  ],
+  "inspection_20": [
+   106.37575000000001,
+   89.76342396000001
+  ],
+  "inspection_22": [
+   75.6467,
+   69.69383841
+  ],
+  "inspection_29": [
+   111.24325,
+   108.32757747
+  ],
+  "inspection_40": [
+   74.446,
+   76.72366044
+  ],
+  "inspection_46": [
+   179.3231,
+   50.47037268000003
+  ],
+  "inspection_47": [
+   43.445,
+   65.6828865
+  ],
+  "inspection_49": [
+   122.8396,
+   74.76825930000001
+  ],
+  "old_old_video_1": [
+   6.3666,
+   56.6523699
+  ],
+  "old_old_video_2": [
+   74.99985000000001,
+   70.94989713000001
+  ],
+  "old_old_video_3": [
+   54.278,
+   67.36326534
+  ],
+  "old_old_video_4": [
+   93.8378,
+   83.93087555999999
+  ]
+ }
+}

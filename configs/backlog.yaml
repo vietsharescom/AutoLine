@@ -3795,3 +3795,12 @@ items:
   tai_lieu: 'docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md'
   kiem:
   - file:docs/records/reports/ALN-RPT-050_20261117_BAO_CAO_THU_NGHIEM_PHIEN58_KHA_THI_2_NGUON/README.md
+- key: ALN-353
+  loai: Task
+  cha: ALN-053
+  ten: 'T52 = EXP-141 Stage 0 lượt 3: toàn chuỗi LineVue với Technical Specification QĐ 372 (nháp B → SAM 3 vết → đo đặc tính → bộ gọi lớp v0.5 → cạnh ≥ 88 → abrasion vùng) trên 20 ảnh / 10 video chưa chấm box, Andy chấm từng box (Andy Tin #2255) · code ap_chuan đọc ngưỡng từ Sổ DT15'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt README EXP-141 v0.1 (QĐ 109) → Claude code + chạy (0 USD) → Andy chấm ~1 giờ'
+  dod: 'README APPROVED · lô X141 khoá sha · Andy chấm 20 ảnh · phân tích Q1–Q4 theo tiêu chí khoá trước · báo cáo §8 + sổ cái + CA-LV-x141 vào DATASET_TABLE'
+  tai_lieu: 'experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/README.md'

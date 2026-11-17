@@ -1,12 +1,14 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.4'
-ngay: '2026-11-14'
+phien_ban: '0.5'
+ngay: '2026-11-17'
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
 lop:
 - node: LONG_SCRATCH
   duong: DEFECT > MATERIAL_REMOVAL > LONG_SCRATCH
   dinh_nghia: xước dài
+  pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
+  dinh_nghia_linevue: 'vạch / rãnh MẢNH, liên tục, chạy theo hướng sợi, tương phản sáng hoặc tối so nền sợi; gồm gouge / nick (QĐ 278). LineVue: rộng trung vị ~0,35 sợi · dài ~1,6 sợi (tc_linevue). Là lỗi: chuẩn v0.2 khoá tạm `configs/chuan_v02_khoa.yaml` (năng lượng cạnh vết − vành ≥ 88; mốc Andy: vạch good rộng ≤ 0,30 sợi — ALN-RPT-049) → chốt ở T09 v1.0'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -49,6 +51,7 @@ lop:
 - node: CRUSHED
   duong: DEFECT > DEFORMATION > CRUSHED
   dinh_nghia: dập / ép bẹp (phải thấy biến dạng — QĐ 138)
+  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -77,6 +80,7 @@ lop:
 - node: BENT_STRAND
   duong: DEFECT > DEFORMATION > BENT_STRAND
   dinh_nghia: sợi cong
+  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -102,6 +106,7 @@ lop:
 - node: BROKEN_STRAND
   duong: DEFECT > STRAND_SEPARATION > BROKEN_STRAND
   dinh_nghia: sợi đứt
+  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - partial
@@ -128,6 +133,7 @@ lop:
 - node: SPACED_STRAND
   duong: DEFECT > STRAND_SEPARATION > SPACED_STRAND
   dinh_nghia: hở sợi
+  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -152,7 +158,8 @@ lop:
   pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: WELDED_STRAND
   duong: DEFECT > FUSION > WELDED_STRAND
-  dinh_nghia: 'sợi hàn dính — theo Hydro S1: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'
+  dinh_nghia: 'sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'
+  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - superficial
@@ -219,7 +226,9 @@ lop:
   pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: DEPOSIT
   duong: DEFECT > SURFACE_DEPOSIT > DEPOSIT
-  dinh_nghia: chất bám — theo Hydro; gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
+  dinh_nghia: chất bám — [tham chiếu Hydro, giai đoạn 2 — QĐ 374] gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
+  pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
+  dinh_nghia_linevue: 'dấu TỐI, gọn, có KHỐI bám / phủ trên mặt sợi (vật liệu bám, sém / cháy tối, chảy tràn mặt cáp mà sợi chưa đứt — 4 box "welded" LineVue = deposit, QĐ 283); sợi dưới còn nguyên. Là lỗi: chuẩn v0.2 khoá tạm (cạnh ≥ 88; box máy gọi abrasion mà ΔL* ≤ −8 → DEPOSIT); thông tin: ảnh good hầu như không có vết deposit > 0,57 sợi² (thư mục khách, AUC 0,74 — ALN-RPT-049) → chốt ở T09 v1.0'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -271,6 +280,8 @@ lop:
 - node: ABRASION
   duong: DEFECT > MATERIAL_REMOVAL > ABRASION
   dinh_nghia: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi'
+  pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
+  dinh_nghia_linevue: 'mài mòn do MA SÁT (QĐ 212): mặt sợi SÁNG / xơ, phá vân, đốm sáng không đều thành CỤM → 1 vùng; sáng mà vân còn nguyên = loá (không lỗi). Là lỗi: theo VÙNG (QĐ 372 — mật độ pixel sáng cửa sổ 3 × 3 sợi ≥ 0,13, ≥ 2 sợi², bỏ vùng sáng chung > +5 L* và sát mép ≤ 0,15 sợi); mốc Andy: good rộng ≤ 0,43 sợi (ALN-RPT-049) → chốt ở T09 v1.0'
   chuan_nguon: LineVue (QĐ)
   muc_do:
   - nhe
@@ -346,6 +357,8 @@ lop:
 - node: OTHER
   duong: NON_DEFECT > NON_DEFECT_APPEARANCE > OTHER
   dinh_nghia: 'other — gom bụi / mốc · chấm đen · loá · bóng · đổi màu · khe bụi · vân thường · phụ kiện · ngoài cáp · oxy hoá · corrosion (QĐ 280, Andy: "luôn có other")'
+  pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
+  dinh_nghia_linevue: 'vùng âm: bụi / mốc · chấm đen rời ≤ 0,15 sợi · loá · bóng · đổi màu (Discoloration — khách để trong good, QĐ 221) · khe · vân · phụ kiện · ngoài cáp · oxy hoá / sủi bọt; + vết thuộc lớp CHƯA MỞ ở giai đoạn 1 → "khác → người xem" (không xoá — QĐ 311)'
   chuan_nguon: LineVue (QĐ)
   muc_do: null
   dau_hieu_duong: null
