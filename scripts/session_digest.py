@@ -88,6 +88,21 @@ def hai_bang_line() -> str:
     return f"[2 BẢNG LỆCH {len(loi)} chỗ — SỬA TRƯỚC (QĐ 337)] " + " · ".join(loi[:3]) + (" …" if len(loi) > 3 else "")
 
 
+def sad_line() -> str:
+    """Andy Tin #2214: SAD đổi → mọi tài liệu đồng bộ (AIMS §8.1b) + Word kế hoạch không cũ → 1 dòng cảnh báo mỗi tin."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_docs", Path(__file__).with_name("check_docs.py"))
+        cd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cd)
+        loi = cd.sad_dong_bo_thieu()
+    except Exception as e:      # noqa: BLE001
+        return f"[SAD ĐỒNG BỘ] không kiểm được ({type(e).__name__}) — tự rà AIMS §8.1b"
+    if not loi:
+        return ""
+    return f"[SAD ĐỔI — {len(loi)} chỗ CHƯA ĐỒNG BỘ, SỬA TRƯỚC (AIMS §8.1b)] " + " · ".join(loi[:4]) + (" …" if len(loi) > 4 else "")
+
+
 def so_cai_line() -> str:
     """So cai thieu su kien chinh (AIMS §11d L1, Andy #414, CA-018) — dung chung ham voi check_docs. Loi doc -> bao, khong im lang."""
     try:
@@ -158,6 +173,9 @@ def main(argv) -> int:
         h = hai_bang_line()
         if h:
             print(h)
+        d = sad_line()
+        if d:
+            print(d)
     elif "--json" in argv:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": build()}}, ensure_ascii=False))
     else:

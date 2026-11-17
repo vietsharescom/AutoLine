@@ -69,14 +69,18 @@ def main() -> int:
     hom_nay = dt.date.fromisoformat(str(cfg["cap_nhat"]))
     ax.axvline(matplotlib.dates.date2num(hom_nay), color="red", ls="--", lw=1)
     ax.xaxis_date()
-    ax.xaxis.set_major_locator(matplotlib.dates.DayLocator())
+    so_ngay = (max(x["ket_thuc"] for _, x in hang) - min(x["bat_dau"] for _, x in hang)).days
+    ax.xaxis.set_major_locator(matplotlib.dates.DayLocator(interval=max(1, round(so_ngay / 10))))
     ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%d/%m"))
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
+    lo, hi = ax.get_xlim()
+    ax.set_xlim(lo, hi + max(3, so_ngay * 0.25))   # chừa chỗ cho ghi chú bên phải
     ax.grid(axis="x", alpha=0.3)
     from matplotlib.patches import Patch
     h = [Patch(facecolor=v, edgecolor="black", label=NHAN[k]) for k, v in MAU.items()]
     h.append(Patch(facecolor="white", edgecolor="black", hatch="//", label="ngày chưa chắc"))
     ax.legend(handles=h, loc="lower right", fontsize=8)
-    ax.set_title(f"Gantt đường găng AutoLine — mã T (QĐ 373) · ngày = ước Claude · cập nhật {hom_nay:%d/%m/%Y} (đỏ = hôm nay)", fontsize=10)
+    ax.set_title(f"{cfg.get('tieu_de', 'Gantt AutoLine')}\nmã T (QĐ 373) · ngày = ước Claude · cập nhật {hom_nay:%d/%m/%Y} (đỏ = hôm nay)", fontsize=10)
     fig.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=130)

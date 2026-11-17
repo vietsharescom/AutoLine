@@ -1,5 +1,6 @@
 # AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.23 (v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.24  2026-11-17  QĐ 374 (Andy Tin #2205 / #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!" — source/20261117_andy_aln_qd374_pa2_linevue_truoc.md): §8.1 thẻ nhắc + dòng nhắc phạm vi chỉ LineVue (QĐ 374) + mã T (QĐ 373) · **§8.1b danh sách đồng bộ khi đổi SAD** + máy kiểm `check_docs.sad_dong_bo_thieu()` (hook mỗi tin, `tests/test_sad_dong_bo.py`).
 # v2.23  2026-11-15  QĐ 324 (Andy Tin #1687 "sửa hết lại cho phù hợp" — source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md): §8.1 thẻ nhắc mục 4 (tệp 0 kiến trúc đích, chuẩn = cây lớp + đặc tả) · §8.3 K4 khớp §8.4 (hook không nối) + cổng mức tự động · E10 (c) chỉ số theo cây lớp AutoLine, OTHER báo riêng · dòng Trạng thái sửa.
 # v2.22  2026-11-15  QĐ 321 (Andy Tin #1675 "đồng ý" — source/20261115_andy_aln_qd321_doi_ten_5_lop_k1_k5.md): §8 đổi tên 5 lớp kiểm soát AI L1–L5 → K1–K5 (Output · Validation · Governance · Human gate · Audit) để khỏi trùng mức tự động L1 / L2 / L3 (QĐ 320). Chỉ đổi tên, không đổi nội dung. 5 lớp là thiết kế riêng của khuôn ISO_lean_template, không phải điều khoản ISO.
 # v2.21  2026-11-13  QĐ 275 (Andy Tin #1361 / #1362 "không có bất cứ chặn nào khi chưa được phép andy. không rule không chặn không cần license" — source/20261113_andy_aln_qd275_khong_chan.md): §0 mới (ĐÈ mọi mục dưới) · §3 bỏ "không làm ④ khi ③ chưa APPROVE" trừ README EXP (QĐ 109) · §8.1 thẻ nhắc + dòng nhắc · §8.2–8.4 / §9 = cảnh báo, không chặn · bỏ licence. Lệnh của Andy.
@@ -276,12 +277,24 @@ ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
 1 TRUNG THỰC: số / đường dẫn / "đã làm" chỉ khi đã đọc hoặc chạy thật; không chắc → nói "chưa kiểm".
 2 HỎI ANDY TRƯỚC (chỉ chừng này): commit · push · xoá / di chuyển tệp · tiêu tiền · gửi ngoài · chạy thử nghiệm khi README chưa Andy duyệt (QĐ 109).
 3 LUÔN GIỮ: gold không bao giờ train · LineVue v1.5 khoá (QĐ 92). QĐ 89: Hydro / LineVue / Kinectrics dùng được, gộp train được (ghi nguồn); QĐ 201 không tốn tiền.
-4 HƯỚNG: bộ FINAL ALN-RPT-012 (tệp 0 = kiến trúc đích QĐ 319–324) + kế hoạch hiện hành (RPT-046) là hướng đang dùng, linh động (QĐ 107); chuẩn = cây lớp AutoLine + đặc tả đo, không phải Hydro (QĐ 324) — có bằng chứng khác thì đề xuất / làm, báo Andy.
+4 HƯỚNG: bộ FINAL ALN-RPT-012 (tệp 0 = kiến trúc đích QĐ 319–324) + kế hoạch hiện hành (RPT-046) là hướng đang dùng, linh động (QĐ 107); chuẩn = cây lớp AutoLine + đặc tả đo, không phải Hydro (QĐ 324) — có bằng chứng khác thì đề xuất / làm, báo Andy. **PHẠM VI QĐ 374: giai đoạn 1 chỉ LineVue** (lớp do khảo sát LineVue quyết, ranh giới good / anomaly khách); Hydro · cáp khác · lớp hiếm = giai đoạn 2, không lẫn. Mã việc duy nhất = T (QĐ 373, TASK v0.2 §8).
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] QĐ 275 không chặn · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/EXP chưa duyệt · gold không train · LineVue v1.5 khoá · theo bộ FINAL + RPT-046 · có bằng chứng mới claim · ghi PROJECT_STATUS · 2 BẢNG: DATASET_TABLE + Sổ đặc tính V3 · TRA CỨU TRƯỚC KHI NÓI: scripts/tra_cuu.py (CA-053)
+[ALN nhắc] QĐ 374 CHỈ LINEVUE (Hydro = GĐ 2) · mã T · không chặn · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/EXP chưa duyệt · gold không train · LineVue v1.5 khoá · bộ FINAL + RPT-046 §8 · có bằng chứng mới claim · 2 BẢNG · tra_cuu.py trước khi nói
 <!-- REMIND-LINE-END -->
+
+### 8.1b ĐỔI SAD → ĐỒNG BỘ CÙNG LƯỢT (Andy Tin #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!")
+Mỗi lần `docs/iso/SOFTWARE_ARCHITECTURE.md` thêm dòng Version History (= kiến trúc / phạm vi đổi bằng QĐ), **trong chính lượt đó** rà và sửa:
+| Lớp | Tài liệu | Khi nào |
+|---|---|---|
+| Nguồn | `docs/records/source/<ngày>_andy_aln_qdNNN_….md` (nguyên văn Andy) | luôn |
+| Kiến trúc | SAD (Version History + mục bị chạm) · **SRS** (yêu cầu + truy vết, version) · lưu đồ `KIEN_TRUC_DICH_QD319.mmd → .png` (khi ô đổi) · AIMS (khi chạm quy trình) | luôn / khi chạm |
+| Bộ FINAL | `BO_CHOT/README.md` (RPT-012) · ALN-CONS-040 (banner dòng hết hiệu lực) · `configs/bo_chot.yaml` + `tests/test_bo_chot.py` | luôn |
+| Đặc tả | cây lớp `configs/taxonomy/` · Sổ đặc tính `configs/ref018_v3/` → `ref018_v3.py --excel` · DATASET_TABLE `data_sources.yaml` → `data_table.py` | khi đổi lớp / chuẩn / số đo / vai trò dữ liệu |
+| Kế hoạch | KE_HOACH_CHUAN §0 · TASK v0.2 (+ Gantt `gantt_task.py`) · **Word cả hai** (`md2docx.py`) · `pipeline_map.yaml` → `progress.py` · `backlog.yaml` · ALN-RPT-008 §6 | luôn |
+| Điều hành | CLAUDE.md · **dòng nhắc + thẻ nhắc** (§8.1) · PROJECT_STATUS · sổ cái SC (+ hình) · CHANGELOG · bộ nhớ Claude · (đổi tên tệp: NAME_MAP + `check_docs.py --index`) · nên: REF-013 bối cảnh AI tư vấn | luôn |
+**Máy kiểm:** `scripts/check_docs.py` `sad_dong_bo_thieu()` — QĐ mới nhất ở Version History SAD phải có mặt ở SRS · BO_CHOT README · CONS-040 · bo_chot.yaml · CLAUDE.md · CHANGELOG · PROJECT_STATUS · sổ cái · RPT-008 · TASK v0.2 · dòng nhắc; Word KE_HOACH_CHUAN / TASK không cũ hơn .md. Lệch → hook in **"[SAD ĐỔI — n chỗ CHƯA ĐỒNG BỘ, SỬA TRƯỚC]"** mỗi tin · `tests/test_sad_dong_bo.py` đỏ. Máy không kiểm được nội dung đúng hay sai — chỉ kiểm "đã chạm".
 
 ### 8.2 QUY TẮC CHI TIẾT (mã để ghi vào CA khi vi phạm) — QĐ 275: là cách làm cho đúng, **không** là lý do dừng việc; G01 "dừng, báo Andy" → báo Andy, làm tiếp phần không mâu thuẫn
 | Mã | Lớp | Quy tắc |

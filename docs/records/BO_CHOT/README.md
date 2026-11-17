@@ -1,10 +1,12 @@
 # ALN-RPT-012 — KIM CHỈ NAM AUTOLINE = MỤC LỤC BỘ FINAL: đề bài · bộ tài liệu FINAL · quyết định hiệu lực · việc được làm · luật làm việc
-ID: ALN-RPT-012 | Version: v1.4 | Status: APPROVED | Date: 2026-11-15
+ID: ALN-RPT-012 | Version: v1.5 | Status: APPROVED | Date: 2026-11-17
 Truy vết: SRS-S1-003, SRS-S1-004, SRS-S2-004 · 3 slide James (`docs/records/source/20261009_james_slides/`, ảnh Andy đánh số: `Pipeline Original Jame.jpg`) · QĐ 2, 4, 5, 10, 14, 18, 25, 29, 56–59, 62, 83, 84, 88–93 · ALN-CONS-040 v1.0 FINAL · ALN-CONS-028 v1.3
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Yêu cầu: Andy phiên 14 (#702) "kim chỉ nam phải bám theo" · phiên 15 (#724 / #725, **QĐ 93**): "cập nhật bộ file và link final … claude.md phải lưu và bắt buộc hệ thống phải duy trì nhắc nhở không đi sai" · "TRÌNH LẠI BẢN CUỐI VÀ GHI VÀO ĐÚNG ISO" · chọn "RPT-012 thành trang mục lục bộ FINAL"
 
 > **APPROVED — QĐ 93.** Đây là **trang đầu tiên phải đọc** sau PROJECT_STATUS. Mọi việc trỏ về một tệp trong bộ FINAL dưới đây. Lệch bộ FINAL → dừng, hỏi Andy. Nội dung chi tiết bản v0.2 (kiểm toán, hiện trạng cũ) còn trong lịch sử git.
+
+> **[QĐ 374 — 2026-11-17, v1.5] PHẠM VI GIAI ĐOẠN 1 = CHỈ LINEVUE (Phương án 2).** Andy (Tin #2205 / #2206 / #2208): *"đồng ý chọn phương án 2 … chỉ phương án 2"* · *"linevue, bao nhiêu lớp loại gì tên gì là phụ thuộc vào khảo sát cụ thể trên linevue"*. → Chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") + model **chỉ từ dữ liệu khách LineVue**, lớp do khảo sát LineVue quyết, ranh giới lỗi ↔ chấp nhận theo good / anomaly; **Hydro · cáp khác · lớp hiếm · > 8 lớp = giai đoạn 2** (số Hydro đã đo = tham chiếu). Nghiệm thu = **Gold v2 trên video mới** (T27; `_14` chỉ thử quy trình). Mã việc duy nhất = T (QĐ 373) — kế hoạch đến nghiệm thu = [TASK v0.2 §8](../reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md). Tệp 0 hiện hành: lưu đồ kiến trúc đích (khung giữ) + **SOFTWARE_ARCHITECTURE v1.6a** + **SRS v3.11**. CONS-040 thêm banner QĐ 374. Nguồn: [QĐ 374](../source/20261117_andy_aln_qd374_pa2_linevue_truoc.md).
 
 > **[QĐ 324 — 2026-11-15, v1.4] KIẾN TRÚC ĐÍCH THẮNG.** Andy (Tin #1687): *"đúng phải sửa theo kiến trúc mới bám vào đặc tính kỹ thuật rà lại tài liệu hệ thống còn thiếu gì sửa hết lại cho phù hợp."* → **Tệp 0** dưới (lưu đồ kiến trúc đích v1.4 + SOFTWARE_ARCHITECTURE v1.5 + SRS v3.9) đứng **trên** CONS-040 và lưu đồ `luu_do_stage_0_1_2` khi mâu thuẫn. **Chuẩn = cây lớp AutoLine + bảng đặc tả có đo (REF-018 V3)**, không phải Hydro. Các dòng CONS-040 hết hiệu lực: **A1 / A3 / A4 / A5 / A6** (xem banner đầu CONS-040). Lưu đồ `luu_do_stage_0_1_2` (vi / en) = **lịch sử** (bước 0 / 1 / 2 cũ, ô 3 "GPT zero-shot" không còn đúng) — chưa vẽ lại; gửi khách dùng lưu đồ kiến trúc đích. Nguồn: [QĐ 324](../source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md) · rà chéo [ALN-RPT-047](../reports/ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md).
 
@@ -26,8 +28,8 @@ Danh sách máy đọc của bộ FINAL: `configs/bo_chot.yaml` (test `tests/tes
 | Bậc | Văn bản | Vai trò |
 |---|---|---|
 | 1 | 3 slide James + lời Andy trong `docs/records/source/` | Đề bài |
-| 2 | Quyết định Andy (QĐ) — số lớn thắng số nhỏ khi cùng nội dung; mới nhất: **QĐ 93** | Luật |
-| 3 | **[QĐ 324] Tệp 0: lưu đồ kiến trúc đích v1.4 + SOFTWARE_ARCHITECTURE v1.5 + SRS v3.9** · sau đó **ALN-CONS-040 v1.6** (phần còn hiệu lực; X2 sửa bởi QĐ 94 + QĐ 161; nháp Stage 1 QĐ 268 / 311; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
+| 2 | Quyết định Andy (QĐ) — số lớn thắng số nhỏ khi cùng nội dung; mới nhất về phạm vi: **QĐ 374** (chỉ LineVue giai đoạn 1) · mã việc: QĐ 373 | Luật |
+| 3 | **[QĐ 324 / 374] Tệp 0: lưu đồ kiến trúc đích + SOFTWARE_ARCHITECTURE v1.6a + SRS v3.11** (QĐ 374: giai đoạn 1 chỉ LineVue) · sau đó **ALN-CONS-040 v1.6** (phần còn hiệu lực; X2 sửa bởi QĐ 94 + QĐ 161; nháp Stage 1 QĐ 268 / 311; + ALN-CONS-028 phần chưa sửa) | Thiết kế kỹ thuật đã duyệt |
 | 4 | **Tệp này + lưu đồ FINAL** | Bản đọc hợp nhất; lệch bậc 1–3 thì bậc 1–3 đúng và phải sửa tệp này |
 | 5 | `pipeline.html` (sinh từ `configs/pipeline_map.yaml` + `configs/backlog.yaml`) | Thứ tự thi hành + trạng thái việc ALN |
 | 6 | FID / README EXP đã APPROVED | Đặc tả từng việc |
@@ -107,6 +109,7 @@ Bước AutoLine thêm, không có trên slide: kho dữ liệu, EDA, chuẩn ho
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.5 | 2026-11-17 | **QĐ 374** (Andy Tin #2205 / #2206 / #2208): phạm vi giai đoạn 1 = chỉ LineVue (Phương án 2) — banner đầu tệp · thứ bậc §1 (tệp 0 = SAD v1.6a + SRS v3.11) · CONS-040 banner QĐ 374 (A3 / A4 / A7 / A9 / A12 / A13-(1) không áp giai đoạn 1) · `configs/bo_chot.yaml` |
 | v1.3 | 2026-11-13 | **QĐ 268**: dòng QĐ 268 (§3) — nháp Stage 1 lô 2+ = Hạng 1 (B3 chỉ RF); lưu đồ ô 5.1 (html VI / EN; ảnh png chưa sinh lại); CONS-040 v1.5 |
 | v1.2 | 2026-11-07 | **QĐ 161**: dòng QĐ 161 (§3) — LineVue IoU 0,3 chính · Hydro 0,5; CONS-040 v1.4 |
 | v1.1 | 2026-11-04 | **QĐ 119**: thêm dòng QĐ 119 (§3) + hiện tại (§4); CONS-040 v1.3 |

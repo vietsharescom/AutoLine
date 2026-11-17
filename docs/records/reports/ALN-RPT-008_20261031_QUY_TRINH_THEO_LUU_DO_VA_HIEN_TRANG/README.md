@@ -1,5 +1,5 @@
 # ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
-ID: ALN-RPT-008 | Version: v1.3 | Status: DONE | Date: 2026-11-15
+ID: ALN-RPT-008 | Version: v1.4 | Status: DONE | Date: 2026-11-17
 Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
@@ -83,6 +83,7 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 **Bài học:** trước đây làm theo thứ tự đường găng (QĐ 24) + lệnh từng việc, nên bước 2 bị bỏ qua; ALN-043 (code FID-007) bị khoá vòng sau ALN-041 nên không hiện "sẵn sàng" — đã gỡ (#266).
 
 ## 6. Việc tiếp — theo thứ tự bước
+> **[v1.4 — 2026-11-17] KẾ HOẠCH HIỆN HÀNH = [TASK v0.2 §8](../ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md) — giai đoạn 1 CHỈ LINEVUE (QĐ 374), mã việc duy nhất = T (QĐ 373).** Thứ tự: **P1** T50 khảo sát lớp LineVue → T51 định nghĩa lớp (dọn lẫn Hydro) → T09 chuẩn đo v1.0 (kiểm theo video) · **P2** T52 Stage 0 lượt 3 · T37 / T16 đo công · **P3** T35 → T36 Gold `_14` thử (hoãn, Andy mở) · **P4** T53 Stage 1 ≥ 3 lô · T21 · **P5** T45 video mới → T27 nghiệm thu 2 cổng → T38 bàn giao. Hydro · cáp khác · lớp hiếm = giai đoạn 2. Mọi khối dưới (CONS-028 F28, `_09` / `_14` niêm phong) = **lịch sử**.
 > **[v1.1 — 2026-11-01] KẾ HOẠCH HIỆN HÀNH = [ALN-CONS-028 v1.1 FINAL](../../BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) (QĐ 59), bảng F01–F32, thứ tự F28.** Phần 6.1–6.2 dưới là bản 31/10 (lịch sử). Thay đổi lớn: khách mới không vẽ lại / không vẽ gold (QĐ 57); model nền Hydro train sớm làm nguồn nháp; thu gọn khung không chặn.
 > | Đợt | Việc (mã backlog) | Ai |
 > |---|---|---|
@@ -92,6 +93,9 @@ Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin
 > | **3** | nghiệm thu vận hành `_09`: premarks → B0–B4 độc lập → duyệt cấu hình chọn (ALN-030, ALN-032) → bật chính thức → retrain chỉ khi đạt F32 | Andy · Claude |
 > | Bàn giao | `_14` niêm phong, mở một lần (ALN-091) | — |
 > FID bản mới theo mục H CONS-028: FID-007 v1.3 (ALN-123) · FID-003 v1.3 (ALN-124) · FID-000 v0.7 (ALN-122) · hồ sơ (ALN-125).
+### 6.0 Việc phát sinh — phiên 60 (2026-11-17)
+- QĐ 373 (một hệ mã T + Gantt máy sinh) · QĐ 374 (Phương án 2 — chỉ LineVue giai đoạn 1; lớp theo khảo sát LineVue) · FID-022 v0.1 DRAFT · TASK v0.2 §8 kế hoạch đến nghiệm thu (T50–T53 mới) · T35 Gold `_14` hoãn · ALN-350 phần Hydro → giai đoạn 2 · truy: SC-20261117-14 / 15 · RPT-038 T56–T58.
+
 ### 6.0 Việc phát sinh — phiên 44 (2026-11-13)
 - Cuối phiên: QĐ 269–274 · EXP-102 DONE · EXP-104 / 108 / 106 / 109 KHÔNG ĐẠT · CA-048 (thước box vẽ tay chưa chuẩn) · CONS-066 (B + D 3 / 3; kiểm REF-018 V2) → ALN-298 chờ Andy quyết D1–D9.
 - QĐ 268: duyệt hướng "B3 + sửa theo bằng chứng" · nháp Stage 1 lô 2+ = Hạng 1 (B3 chỉ RF, IoU, GPT tắt) — cấu hình + code + test + bộ FINAL (ALN-268 Done, SC-20261113-16) · QĐ 269 → EXP-102 DONE: vết mất do top-7 57–64 % + gate cả ảnh 13–28 %, NMS / U2 / dải cáp 0, RF thô phủ 95–97 % (SC-20261113-17) → W5 sửa top-7 + gate.
@@ -210,6 +214,7 @@ Code FID-003 + EXP-015 (bước 3, sau duyệt) → FID thu gọn khung + EXP-00
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.4 | 2026-11-17 | QĐ 374 (Andy Tin #2214 — đồng bộ khi đổi SAD): §6 kế hoạch hiện hành = TASK v0.2 §8 (chỉ LineVue, mã T) · §6.0 phiên 60 |
 | v1.2 | 2026-11-01 | Andy #410 "thường thì trong báo cáo có record lại tất cả task phát sinh … trace ở đâu" + #411 "ALN-126 truy ở đâu nói gì": §5 cập nhật bước 2, 3 · **§6.0 bảng việc phát sinh phiên 9** (mã · nội dung · vì sao · truy ở đâu · trạng thái) · ghi lỗi không cập nhật RPT-008 từ #374 |
 | v1.1 | 2026-11-01 | Andy #374: §6 thêm kế hoạch hiện hành theo ALN-CONS-028 v1.1 FINAL (QĐ 59) — 4 đợt F28 + mã backlog; phần 31/10 giữ làm lịch sử |
 | v1.0 | 2026-10-31 | Tạo (Andy hàng đợi #268): quy trình ISO mới · lưu đồ James J01–J21 → bước · bảng kế hoạch mới · hiện trạng theo bước + lỗi / lệch · việc tiếp · quy định bắt buộc L8 |

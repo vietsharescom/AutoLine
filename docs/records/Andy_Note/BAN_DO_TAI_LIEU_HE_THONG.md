@@ -22,8 +22,8 @@
 |---|---|---|---|---|
 | Lưu đồ kiến trúc đích (ảnh) | [mở](KIEN_TRUC_DICH_QD319.png) | `D:\AutoLine\docs\records\Andy_Note\KIEN_TRUC_DICH_QD319.png` | 54 ô + 02a / 02b / 15a / 28a / 35a / K0 | tệp |
 | Lưu đồ kiến trúc đích (nguồn mermaid) | [mở](KIEN_TRUC_DICH_QD319.mmd) | `D:\AutoLine\docs\records\Andy_Note\KIEN_TRUC_DICH_QD319.mmd` | sửa ở đây rồi vẽ lại ảnh; dòng đầu ghi phiên bản | v1.6 |
-| SOFTWARE_ARCHITECTURE (kiến trúc phần mềm) | [mở](../../iso/SOFTWARE_ARCHITECTURE.md) | `D:\AutoLine\docs\iso\SOFTWARE_ARCHITECTURE.md` | THẾ NÀO — ISO/IEC/IEEE 42010 + 1016 | v1.6 |
-| SRS (yêu cầu hệ thống) | [mở](../../iso/SRS.md) | `D:\AutoLine\docs\iso\SRS.md` | CÁI GÌ — ISO/IEC/IEEE 29148; nhóm KT = kiến trúc đích | v3.10 |
+| SOFTWARE_ARCHITECTURE (kiến trúc phần mềm) | [mở](../../iso/SOFTWARE_ARCHITECTURE.md) | `D:\AutoLine\docs\iso\SOFTWARE_ARCHITECTURE.md` | THẾ NÀO — ISO/IEC/IEEE 42010 + 1016 | v1.6a |
+| SRS (yêu cầu hệ thống) | [mở](../../iso/SRS.md) | `D:\AutoLine\docs\iso\SRS.md` | CÁI GÌ — ISO/IEC/IEEE 29148; nhóm KT = kiến trúc đích | v3.11 |
 
 ## 3 · Đặc tả (chuẩn chung người + máy)
 *lớp gì, đo thế nào, dùng đặc tính vào việc gì*
@@ -57,9 +57,9 @@
 | CLAUDE.md | [mở](../../../CLAUDE.md) | `D:\AutoLine\CLAUDE.md` | Claude đọc mỗi phiên — chuỗi đọc kiến trúc → kế hoạch → trạng thái | — |
 | PROJECT_STATUS | [mở](../../../PROJECT_STATUS.md) | `D:\AutoLine\PROJECT_STATUS.md` | WORKING_ON · hàng đợi phiên · quyết định · sai sót | — |
 | AIMS (sổ tay quản lý) | [mở](../../iso/AIMS_MANUAL.md) | `D:\AutoLine\docs\iso\AIMS_MANUAL.md` | quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5 | v2.23 |
-| Bộ FINAL — mục lục RPT-012 | [mở](../BO_CHOT/README.md) | `D:\AutoLine\docs\records\BO_CHOT\README.md` | thứ bậc văn bản; tệp 0 = kiến trúc đích | v1.4 · APPROVED |
+| Bộ FINAL — mục lục RPT-012 | [mở](../BO_CHOT/README.md) | `D:\AutoLine\docs\records\BO_CHOT\README.md` | thứ bậc văn bản; tệp 0 = kiến trúc đích | v1.5 · APPROVED |
 | Bộ FINAL — danh sách máy kiểm | [mở](../../../configs/bo_chot.yaml) | `D:\AutoLine\configs\bo_chot.yaml` | test_bo_chot đỏ khi lệch | — |
-| CONS-040 (thiết kế cũ, còn hiệu lực một phần) | [mở](../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) | `D:\AutoLine\docs\records\BO_CHOT\ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md` | A1 / A3–A6 hết hiệu lực (QĐ 324) | v1.6 · APPROVED |
+| CONS-040 (thiết kế cũ, còn hiệu lực một phần) | [mở](../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) | `D:\AutoLine\docs\records\BO_CHOT\ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md` | A1 / A3–A6 hết hiệu lực (QĐ 324) | v1.7 · APPROVED |
 | Sổ cái dự án | [mở](Main%20reports/SO_CAI_AUTOLINE.md) | `D:\AutoLine\docs\records\Andy_Note\Main reports\SO_CAI_AUTOLINE.md` | mỗi sự kiện chính 1 mục + hình | — |
 | Bối cảnh gửi AI tư vấn REF-013 | [mở](../references/ALN-REF-013_20261101_BOI_CANH_DU_AN_CHO_AI_TU_VAN.md) | `D:\AutoLine\docs\records\references\ALN-REF-013_20261101_BOI_CANH_DU_AN_CHO_AI_TU_VAN.md` | dán cho AI mới trước khi hỏi | v2.5 · DONE |
 | Rà chéo kiến trúc ↔ ISO RPT-047 | [mở](../reports/ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319/README.md) | `D:\AutoLine\docs\records\reports\ALN-RPT-047_20261115_RA_CHEO_KIEN_TRUC_ISO_QD319\README.md` | báo cáo một lần: lệch gì, đã sửa gì (§00) | v0.2 · DRAFT |
@@ -76,7 +76,7 @@
 | README EXP-121 Qwen + class card | [mở](../../../experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md) | `D:\AutoLine\experiments\ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | Cấu hình nháp đang vận hành (nháp B) | [mở](../../../configs/stage1_nhap.yaml) | `D:\AutoLine\configs\stage1_nhap.yaml` | RF 1 lớp + top-7, GPT tắt — hệ chạy thật hôm nay | v0.2 |
 | Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 32 mục |
-| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 101 mục |
+| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 102 mục |
 
 ## Kiểm tra
 Mọi đường dẫn đều có thật.

@@ -1,4 +1,4 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6 APPROVED (kiến trúc theo QĐ 319–325)
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6a APPROVED (phạm vi QĐ 374: giai đoạn 1 chỉ LineVue · kiến trúc theo QĐ 319–325)
 # Version History:
 # v1.6a 2026-11-17  QĐ 374 (Andy Tin #2205 "đồng ý chọn phương án 2"; sửa Tin #2208: lớp do khảo sát LineVue quyết, không cố định 3): PHẠM VI — giai đoạn 1 chuẩn + model chỉ LineVue (lớp theo khảo sát, hiện thấy scratch · abrasion · deposit,
 #                   ranh giới theo good / anomaly khách); giữ khung cây lớp 8 + OTHER + pixel-first + hồ sơ cáp theo nguồn (ô 09);

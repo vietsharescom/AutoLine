@@ -1,9 +1,11 @@
 # ALN-CONS-040 — FINAL — Tổng hợp rà soát CONS-039: pipeline theo đề bài — model ↔ dataset, zero-shot / few-shot, kết hợp model, gold, nhận dataset khách, bộ lớp 3 tầng (sửa ALN-CONS-028)
-ID: ALN-CONS-040 | Version: v1.6 | Status: APPROVED | Date: 2026-11-15
+ID: ALN-CONS-040 | Version: v1.7 | Status: APPROVED | Date: 2026-11-17
 Loại: TỔNG HỢP TƯ VẤN
 Liên quan: phiếu [ALN-CONS-039](../consultations/ALN-CONS-039_20261102_CONSULTATION_REQUEST_LUU_DO_VA_DU_LIEU_THEO_STAGE.md) v0.3 · **sửa [ALN-CONS-028](ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md) FINAL (bảng §4.3)** · ALN-138 · QĐ 5 / 14 / 29 / 56–58 / 62 / 83 / 84 / 88 / 89 / 91 / 92 / **93** · ALN-CONS-034 B01–B18 · [ALN-RPT-012](README.md) v1.0 (mục lục bộ FINAL) · [lưu đồ FINAL](luu_do_stage_0_1_2.html) · [bảng kết quả](bang_ket_qua_thi_nghiem.md)
 Nguồn tư vấn: Claude · Copilot · GPT (vòng 1 + cross-check vòng 2) — nguyên văn ở `ALN-CONS-039/` (không sửa). Grok: không gửi.
 Dự án: AutoLine (project_id: autoline)
+
+> **[QĐ 374 — 2026-11-17, v1.7] PHẠM VI GIAI ĐOẠN 1 = CHỈ LINEVUE** ([nguồn](../source/20261117_andy_aln_qd374_pa2_linevue_truoc.md)): các dòng nói về Hydro **không áp dụng ở giai đoạn 1**, chuyển sang **giai đoạn 2** — **A3 / A4** (model nền Hydro chạy chuyển miền) · **A7** phần "gộp Hydro nhánh thử" · **A9** (Hydro gold nghiên cứu) · **A12** cổng (1) nghiên cứu Hydro · **A13** nguồn (1) Hydro expert gold. Model tìm box hiện hành `p23_hydro1_s0` (khởi tạo trọng số Hydro, train nhãn LineVue) **giữ nguyên** — ghi chú, không đổi. Nghiệm thu = Gold v2 video mới (SRS-CS-009 v3.11).
 
 > **[QĐ 324 — 2026-11-15, v1.6] HẾT HIỆU LỰC một phần — kiến trúc đích thắng** (lưu đồ `docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.png` v1.4 · SOFTWARE_ARCHITECTURE v1.5 · SRS v3.9; Andy Tin #1687 "sửa hết lại cho phù hợp"):
 > - **A1** "cold start = GPT zero-shot" → mọi nguồn candidate cùng chạy (RF 1 lớp + pixel + GPT Discovery) → Candidate Store (QĐ 319).

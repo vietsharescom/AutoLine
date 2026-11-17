@@ -521,6 +521,55 @@ def hai_bang_thieu(root: Path = ROOT) -> list:
     return loi
 
 
+# Andy Tin #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!" — QĐ mới nhất ở Version History SAD phải có mặt ở mọi tài liệu
+# phải đồng bộ (AIMS §8.1b, danh sách 25 mục); Word kế hoạch không cũ hơn .md. Danh sách mục kiểm được bằng chữ:
+SAD_DONG_BO = {
+    "docs/iso/SRS.md": "SRS (yêu cầu + truy vết)",
+    "docs/records/BO_CHOT/README.md": "BO_CHOT README (RPT-012)",
+    "docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md": "CONS-040 banner",
+    "configs/bo_chot.yaml": "bo_chot.yaml",
+    "CLAUDE.md": "CLAUDE.md",
+    "CHANGELOG.md": "CHANGELOG",
+    "PROJECT_STATUS.md": "PROJECT_STATUS",
+    "docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md": "sổ cái",
+    "docs/records/reports/ALN-RPT-008_20261031_QUY_TRINH_THEO_LUU_DO_VA_HIEN_TRANG/README.md": "ALN-RPT-008",
+    "docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2.md": "TASK v0.2",
+}
+SAD_WORD = ("docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.6",
+            "docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/KE_HOACH_CHI_TIET_TASK_v0.2")
+
+
+def sad_dong_bo_thieu(root: Path = ROOT) -> list:
+    """QĐ mới nhất trong Version History của SOFTWARE_ARCHITECTURE.md (dòng `# vX …` đầu tiên) phải xuất hiện ở mọi tệp SAD_DONG_BO
+    + dòng nhắc REMIND-LINE (AIMS); Word kế hoạch RPT-046 không cũ hơn bản .md. Trả danh sách lỗi (rỗng = sạch)."""
+    sad = root / "docs/iso/SOFTWARE_ARCHITECTURE.md"
+    if not sad.exists():
+        return []
+    qd = None
+    for line in sad.read_text(encoding="utf-8").splitlines()[:40]:
+        if re.match(r"#\s*v\d", line):
+            m = re.search(r"QĐ (\d+)", line)
+            qd = m.group(1) if m else None
+            break
+    loi = []
+    if qd:
+        for rel, ten in SAD_DONG_BO.items():
+            p = root / rel
+            if p.exists() and f"QĐ {qd}" not in p.read_text(encoding="utf-8"):
+                loi.append(f"{ten} chưa có QĐ {qd} (SAD vừa đổi)")
+        man = root / "docs/iso/AIMS_MANUAL.md"
+        if man.exists():
+            t = man.read_text(encoding="utf-8")
+            m = re.search(r"<!-- REMIND-LINE-START -->(.*?)<!-- REMIND-LINE-END -->", t, re.S)
+            if m and f"QĐ {qd}" not in m.group(1):
+                loi.append(f"dòng nhắc REMIND-LINE chưa có QĐ {qd}")
+    for goc in SAD_WORD:
+        md, dx = root / (goc + ".md"), root / (goc + ".docx")
+        if md.exists() and dx.exists() and dx.stat().st_mtime < md.stat().st_mtime:
+            loi.append(f"Word {dx.name} cũ hơn .md → python scripts/md2docx.py")
+    return loi
+
+
 def so_cai_thieu(root: Path = ROOT) -> list:
     """Su kien chinh chua co trong so cai: QĐ AutoLine >= QD_TU · CA >= CA_TU · FID APPROVED / DONE ban hien hanh."""
     found = so_cai_path(root)

@@ -1,16 +1,22 @@
-# Gantt đường găng (QĐ 373, Andy Tin #2192) — CHỈ thứ tự + ngày ƯỚC của Claude.
+# Gantt kế hoạch giai đoạn 1 LineVue (QĐ 373 / 374 · TASK v0.2 §8, Andy Tin #2210) — CHỈ thứ tự + ngày ƯỚC của Claude.
 # Trạng thái KHÔNG ghi ở đây: scripts/gantt_task.py đọc cột TT bảng §3 trong TASK v0.2 (một nguồn trạng thái).
 # Mã việc = T (bảng §3 TASK v0.2). Sửa ngày khi kế hoạch đổi → python scripts/gantt_task.py
 cap_nhat: 2026-11-17
+tieu_de: "Gantt giai đoạn 1 LineVue → nghiệm thu (TASK §8, QĐ 374)"
 duong_gang:
-  - {task: T01, viec: "Trang verify + log công (FID-022)", bat_dau: 2026-11-16, ket_thuc: 2026-11-16}
-  - {task: T02, viec: "Stage 0 → spec v0.2 khoá tạm (QĐ 372)", bat_dau: 2026-11-16, ket_thuc: 2026-11-17}
-  - {task: T35, viec: "Gold _14: sinh lại trang QĐ 372 + Andy verify 130 ảnh", bat_dau: 2026-11-18, ket_thuc: 2026-11-20, ghi_chu: "HOÃN — Andy Tin #2162 / #2193: chưa cần, không hỏi lại"}
-  - {task: T36, viec: "Đóng băng nháp B + chấm thử cổng 1 (FID-000)", bat_dau: 2026-11-21, ket_thuc: 2026-11-21}
-  - {task: T27, viec: "Nghiệm thu chính thức 2 cổng (EXP-132)", bat_dau: 2026-11-24, ket_thuc: 2026-11-25, ghi_chu: "chưa có ngày thật — chờ T45 video mới + T37"}
+  - {task: T01, viec: "Trang verify + log công (FID-022) — đã xong", bat_dau: 2026-11-16, ket_thuc: 2026-11-16}
+  - {task: T02, viec: "Stage 0 lô 1 / 2 → spec v0.2 khoá tạm — đã xong", bat_dau: 2026-11-16, ket_thuc: 2026-11-17}
+  - {task: T50, viec: "P1 Khảo sát lớp LineVue → QĐ danh sách lớp", bat_dau: 2026-11-18, ket_thuc: 2026-11-19}
+  - {task: T51, viec: "P1 Định nghĩa lớp LineVue + dọn lẫn Hydro", bat_dau: 2026-11-20, ket_thuc: 2026-11-20}
+  - {task: T09, viec: "P1 Chuẩn đo v1.0 (kiểm theo video) → QĐ chốt", bat_dau: 2026-11-20, ket_thuc: 2026-11-21}
+  - {task: T52, viec: "P2 Stage 0 lượt 3 theo chuẩn v1.0", bat_dau: 2026-11-24, ket_thuc: 2026-11-25}
+  - {task: T53, viec: "P4 Stage 1 vận hành ≥ 3 lô", bat_dau: 2026-11-26, ket_thuc: 2026-12-02}
+  - {task: T27, viec: "P5 Nghiệm thu 2 cổng trên video mới", bat_dau: 2026-12-03, ket_thuc: 2026-12-05, ghi_chu: "phụ thuộc ngày nhận video mới (T45)"}
+  - {task: T38, viec: "P5 Gói bàn giao", bat_dau: 2026-12-08, ket_thuc: 2026-12-08}
 song_song:
-  - {task: T45, viec: "Andy gửi khách xin video mới", bat_dau: 2026-11-17, ket_thuc: 2026-11-17}
-  - {task: T16, viec: "Log công người theo lô", bat_dau: 2026-11-18, ket_thuc: 2026-11-19}
-  - {task: T37, viec: "Thiết kế tập đo công", bat_dau: 2026-11-19, ket_thuc: 2026-11-21}
-  - {task: T04, viec: "FID-024 máy đo đặc tính", bat_dau: 2026-11-18, ket_thuc: 2026-11-21}
-  - {task: T05, viec: "EXP-110 ổn định phép đo", bat_dau: 2026-11-21, ket_thuc: 2026-11-22}
+  - {task: T45, viec: "Andy gửi khách xin video mới", bat_dau: 2026-11-18, ket_thuc: 2026-11-18, ghi_chu: "ngày nhận chưa biết"}
+  - {task: T37, viec: "Thiết kế tập đo công", bat_dau: 2026-11-24, ket_thuc: 2026-11-24}
+  - {task: T16, viec: "Log công đáng tin (≥ 30 ảnh)", bat_dau: 2026-11-24, ket_thuc: 2026-12-02}
+  - {task: T21, viec: "Sinh nhãn + provenance (FID-027)", bat_dau: 2026-11-26, ket_thuc: 2026-11-27}
+  - {task: T35, viec: "Gold _14 thử quy trình", bat_dau: 2026-11-26, ket_thuc: 2026-11-27, ghi_chu: "hoãn — Andy mở"}
+  - {task: T36, viec: "Chấm thử cổng 1 trên _14", bat_dau: 2026-11-28, ket_thuc: 2026-11-28, ghi_chu: "sau T35"}

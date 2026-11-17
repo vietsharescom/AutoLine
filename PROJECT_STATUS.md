@@ -140,6 +140,9 @@ Hệ quả đã nói: nhãn / checkpoint LineVue của LVL **không dùng** (k�
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| (phiên 60) 12 · Tin #2215 | "commit" | 2026-11-17 | XONG — commit TASK §8 + đồng bộ QĐ 374 + máy kiểm SAD; không gồm Andy1011/; chưa push |
+| (phiên 60) 11 · Tin #2214 | "cập nhật khi thay đổi hệ thống SAD. làm ngay!" + dán danh sách 25 tài liệu (#2213.1) · 7 chỗ QĐ 374 còn thiếu (#2213.2): SRS (ACC-05 / CS-009 `_14`) · BO_CHOT README · bo_chot.yaml · CONS-040 · ALN-RPT-008 · dòng nhắc · backlog ALN-350 | 2026-11-17 | XONG — 7 / 7: SRS v3.11 · BO_CHOT v1.5 · CONS-040 v1.7 · bo_chot.yaml (+ CLAUDE.md / dòng nhắc phải có QĐ 374) · RPT-008 v1.4 · dòng nhắc + thẻ nhắc (AIMS v2.24) · ALN-350 → Backlog GĐ 2 · **thêm AIMS §8.1b + máy kiểm `sad_dong_bo_thieu()` (hook mỗi tin) + test** · SAD tiêu đề v1.6a · CLAUDE.md SAD v1.6a / SRS v3.11 · 1531 test |
+| (phiên 60) 10 · Tin #2210 | "lập kế hoạch triển khai chi tiết từ đầu đến nghiệm thu" | 2026-11-17 | XONG (DRAFT, chờ Andy duyệt) — TASK v0.2 **§8** 13 bước P1–P5 (T50 → T51 → T09 → T52 → T53 → T27 → T38 · song song T45 / T37 / T16 / T21 / T35 / T36) · task mới T50–T53 · T27 → video mới · Gantt theo §8 · Word TASK · 1529 test |
 | (phiên 60) 9 · Tin #2209 | "commit" | 2026-11-17 | XONG — commit sửa QĐ 374 (lớp theo khảo sát LineVue); không gồm Andy1011/; chưa push |
 | (phiên 60) 8 · Tin #2208 | sửa câu "3 lớp scratch · abrasion · deposit" → số lớp / loại / tên lớp LineVue do khảo sát cụ thể trên LineVue quyết | 2026-11-17 | XONG — CLAUDE.md · SAD v1.6a §1 + history · QĐ 374 nguồn · TASK §6b0 · CHANGELOG · bộ nhớ |
 | (phiên 60) 7 · Tin #2207 | "comit" | 2026-11-17 | XONG — commit `669642c` (không gồm Andy1011/; chưa push) |

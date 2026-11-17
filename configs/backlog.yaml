@@ -3770,9 +3770,9 @@ items:
   loai: Task
   cha: ALN-053
   ten: 'Pipeline 2 nguồn (Andy Tin #2165–#2167): ô 09 hồ sơ cáp → chuẩn RIÊNG nguồn theo Sổ V3 ma_tran_chuan (z so nền) — 10 mẫu 5 Hydro + 5 LineVue (pipeline_2_nguon.py): hồ sơ cáp 10 / 10 đúng nhưng 69 / 70 box vượt mốc (nền z lấy cùng ảnh quá hẹp) → hiệu chỉnh nền theo video (như Sổ) rồi chạy lại · [RPT-050 §5.5] V1 kiểm ô 09 toàn kho · V2 nền theo video từ số EXP-095 / 140 · V3 luật 2 tầng (khác nền → mốc chấp nhận theo nguồn, 1 chỉ tiêu / lớp, lớp do bộ gọi lớp) · V4 EXP mới gồm ảnh good (README chờ Andy) · V5 nguồn mốc chấp nhận Hydro (Andy) · V6 QĐ đổi cạnh 88 → z'
-  uu_tien: 1
-  trang_thai: In Progress
-  nguoi: 'Claude (0 USD) — hình RPT-049 figs/pipeline_2_nguon.jpg'
+  uu_tien: 3
+  trang_thai: Backlog
+  nguoi: 'GIAI ĐOẠN 2 (QĐ 374, Andy Tin #2205 / #2214): pipeline 2 nguồn + mốc chấp nhận Hydro (V5) + V1 (bỏ, T56) hoãn tới giai đoạn 2. Phần LineVue (nền theo video · z ↔ cạnh 88 · kiểm bỏ-1-video) chuyển vào **T09** chuẩn đo v1.0 (TASK v0.2 §8 bước 3) — không làm ở đây'
   dod: 'hồ sơ cáp đúng 10 / 10 · tỉ lệ box lỗi hợp lý (không 100 %) · Andy xem hình → QĐ đổi luật "là lỗi" sang z + chỉ tiêu theo nguồn'
   tai_lieu: 'docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md'
 - key: ALN-351

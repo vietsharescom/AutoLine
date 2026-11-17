@@ -66,7 +66,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T06** | → dời thành **T24b** (đối chứng T34 = EXP-124) | — | — | — | — | — | — |
 | **T07** | Vai trò data theo video · **giữ chỗ video Gold** (vào `gold_lock`) · **tập đo công** (Kinectrics) · ~~`_14` = Gold nghiệm thu · E3 so sánh~~ **[QĐ 351] B3 tên tập (Train · Validation · Calibration · Tập đo công · Test Gold · Reference Pixel GT) · B6 `_14` = Gold v1 có hạn chế (thử quy trình), nghiệm thu = video mới · E3 = Validation · B15 kho chung + cột nguồn / cáp / video / đoạn cáp** · **[QĐ 352] định nghĩa bộ mã tập TR / VA / CA / EF / TG / RP / LG + quy đổi tên cũ; registry `ma_tap` · DATASET_TABLE · lưu đồ v1.7 (gói GT cùng T36 / T01 / T02 / T47)** | 03–07 | **FID-002 v0.7** | — | xem FID | 0 | ✅ code 16/11 (ALN-340: `ma_tap` + `tap_con` / `chan_train` + TR-HY, QĐ 359) |
 | **T08** | Kho mẫu dương / âm N1–N3 (tấm chấm mù) | K0 | MÁY + NGƯỜI (ALN-319) | T02 · T04 | chấm ~6 tấm | 0 | ⏳ |
-| **T09** | Ngưỡng nhìn thấy theo số đo (V6) · **[Andy Tin #2060–#2064, 17/11] ngưỡng chấp nhận THEO LỚP: sàn = p95 vết trong `good` · trần = vết lớn nhất / ảnh `anomaly` · mốc Andy (abrasion `_04` · scratch `_09` chỉ minh hoạ — EF)** | 14–15 | **EXP-125** · đang làm qua **EXP-140 v0.5** (ALN-346, ~940 ảnh, đo từng vết + lớp) | T08 | duyệt README EXP-140 v0.5 | 0 | ▶ v0.4 xếp hạng (AUC 0,80) · v0.5 DRAFT |
+| **T09** | Ngưỡng nhìn thấy theo số đo (V6) · **[Andy Tin #2060–#2064, 17/11] ngưỡng chấp nhận THEO LỚP: sàn = p95 vết trong `good` · trần = vết lớn nhất / ảnh `anomaly` · mốc Andy (abrasion `_04` · scratch `_09` chỉ minh hoạ — EF)** | 14–15 | **EXP-125** · đang làm qua **EXP-140 v0.5** (ALN-346, ~940 ảnh, đo từng vết + lớp) | T50 · T51 (§8) | QĐ chốt chuẩn v1.0 | 0 | ⏳ sau T50 / T51 — EXP-140 v0.5 DONE (QĐ 367, 917 ảnh) · chuẩn v0.2 khoá tạm (QĐ 372) · tiếp: **chuẩn v1.0** theo lớp T50, kiểm bỏ-1-video trên số đã lưu (§8 bước 3, 0 USD) |
 | **T10** | Đặc tính chung / riêng theo nguồn / cáp (V8) | 15 · K0 | **EXP-111** | T05 | duyệt README | 0 | ⏳ |
 | **T11** | Ngưỡng dương / âm theo cáp (ALN-320) | 15 → 17 | **EXP-126** | T08 · T10 | duyệt README | 0 | ⏳ |
 | **T12** | Ranh giới lớp + UNKNOWN_CLASS → cây lớp v1.2 | 08 · K0 | MÁY | T08 · T29 | duyệt cây lớp | 0 | ⏳ |
@@ -85,7 +85,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T24b** | Đối chứng T34: `p23` train lại + 19 vết audit ↔ `p23` gốc, chấm `_09` sạch (ALN-318) | 10 · 47 | **EXP-124** | — | duyệt README | 0 | ⏸ |
 | **T25** | Bổ sung Hydro vào detector H0–H3 (V16, nhánh thử) | K0 → 47 | **EXP-131** | T23 | duyệt README | 0 | ⏳ |
 | **T26** | Lớp khác: welded · spaced · bent · broken (V18) | 14–17 | EXP theo lớp | G5 | duyệt README | 0 | ⏳ |
-| **T27** | Nghiệm thu cuối trên `new_inspection_14` (V19) — chấm 1 lần | 53 | **EXP-132** | T35 · mọi task chốt | duyệt README | 0 | ⏳ |
+| **T27** | Nghiệm thu cuối ~~trên `new_inspection_14` (V19)~~ **trên Gold v2 = video mới (T45) + tập đo công (T37)** — chấm 1 lần, 2 cổng (QĐ 351 B6 / 374) | 53 | **EXP-132** | T35 · T36 · T37 · T45 · T53 | duyệt README | 0 | ⏳ |
 | **T28a** | **VLM Gateway Foundation (QĐ 332)**: `vlm_gateway.py` · `configs/vlm_gateway.yaml` · schema tên **cây lớp v1.1** · bảng luật `quyet_dinh` (đầu vào test) · `cong_lop.yaml` (mọi lớp L1) · ngân sách dừng máy · top-k · log · test T1–T7 — **chưa gọi GPT** | 16–24 | **FID-026 v0.3** APPROVED (QĐ 331) · ALN-325 | — | — | **0** | ✅ 15/11 (18 test) |
 | **T28c** | **[QĐ 333] Adapter GPT thật + prompt 2 chế độ**: `goi_ten` (ảnh + 7 box nháp B đánh số + class card + đặc tính pixel → lớp / UNCERTAIN từng box) · `discovery` (ảnh + class card + hồ sơ sợi → box mới, JSON tên trường FID-023) — dùng lõi T28a (schema · trần USD · log) | 15–17 · 11 | FID-026 v0.4 | README EXP-134 duyệt | duyệt README + USD | 0 (code) | ⏳ sau README |
 | **T28b** | **Decision Policy Integration (QĐ 332)**: nối `quyet_dinh` với candidate thật (Candidate Store) + đặc tính có `validity_status` + hồ sơ cáp / miền | 13–24 | FID-026 + FID-023 / 024 / 025 | **T03 · T04 · T18** (interface ổn định) · **[QĐ 333] DỪNG** — [QĐ 339] điều kiện mở = kết quả cũ + phân tích lại 0 USD, không chờ EXP-134 / 133 | — | **0** | ⏸ |
@@ -111,6 +111,10 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T44** | **V3.1 (QĐ 327)**: manifest + `split_role` · `prior_exposure` · `physical_segment_group` · M05 quét ảnh dẫn xuất (`runs/` · `Andy1011/`; không truy được = UNKNOWN) · M06 lịch sử dùng theo video · M07 bề rộng sợi `_09` / `_14` · M04 cùng đoạn cáp (dHash/pHash + DINOv2 lọc → khớp điểm + hình học → Andy xác nhận) → **GOLD_PREPARATION_GATE** | 02–07 · 28a | MÁY + FID-002 v0.7 / FID-023 · **EXP-135** (M04) | QĐ 327 | — | 0 | ✅ **KHÉP (QĐ 330, Andy Tin #1726)** ở M04a + M05–M07, chia tập không đổi · **EXP-135 DỪNG, giữ tham khảo** (không v1.1, không xem 10 cặp) · còn nhỏ: DATASET_TABLE sheet 7 theo vai trò V3.1. *Lịch sử dưới:* ▶ **M05 / M06 / M07 ✅** ([V3_1/](V3_KIEM_KE/V3_1/): `_09` cáp A · `_14` cáp A PROVISIONAL · 533 ảnh dẫn xuất · `_14` = **MEASURED** QĐ 328) · **M04 = EXP-135 đã chạy**: Q3 INCONCLUSIVE · `_14` / `_09` 0 ứng viên · POSSIBLE 2 · UNKNOWN 100 (README §8 / §9) · còn: Andy tầng 3 (10 cặp) + quyết v1.1 → cột `physical_segment_group` + cổng |
 | **T46** | **[QĐ 336 / 337] Hai bảng bắt buộc + máy kiểm**: sửa 10 chỗ rà Tin #1749 (link DATASET_TABLE / Sổ đặc tính ở SRS · SAD · RPT-046 · TASK · FID · EXP; bộ trạng thái 7 bậc ở FID-026 / `vlm_gateway` / EXP-134; kết quả EXP-114…118 vào sổ; bộ nhãn EXP-118 vào registry; Word RPT-046) + `check_docs.py` kiểm "hai bảng" + cảnh báo mỗi tin | — | MÁY · AIMS §13.2 D5–D7 | — | — | 0 | ✅ 15/11 (SC-20261115-21) |
 | **T45** | Xin khách **video mới** cho Gold v2 + tập đo công; gán vai trò trước khi mở ảnh (QĐ 327 mục 10) | 01–02 · 28a | NGƯỜI (Andy gửi) | — | **Andy gửi** | 0 | ⏸ |
+| **T50** | **[QĐ 374 · Tin #2208] Khảo sát lớp LineVue** — toàn bộ 1.250 ảnh anomaly + 991 good (lọc trùng khung trước, QĐ 227; gắn thẻ ảnh `_09` / `_14` / E3, không đo vào chuẩn): gom vết máy đã đo (EXP-140 `vet_full` 6.852 vết · nhóm Andy v5 461 box) → cụm theo đặc tính Sổ V3 cột LineVue → tấm xem theo cụm → Andy đặt tên / gộp / tách → **danh sách lớp LineVue v1** (số lớp · loại · tên) + số vết / video mỗi lớp + lớp nào đủ mở (QĐ 285) | 09–16 | MÁY + NGƯỜI · RPT mới (phân tích lại 0 USD, QĐ 339) | — | xếp cụm ~1–2 giờ · QĐ danh sách lớp | 0 | ⏳ |
+| **T51** | **[QĐ 374] Định nghĩa lớp LineVue + dọn chỗ lẫn Hydro** (Tin #2202): viết định nghĩa từng lớp T50 từ ảnh khách (bỏ "theo Hydro" ở DEPOSIT / WELDED; Hydro → cột tham chiếu) trong `configs/ref018_v3/defect_spec.yaml` → `ref018_v3.py --excel` · ghi chú `p23_hydro1_s0` khởi tạo Hydro · box deposit lô 1 / 2 đổi lớp → Andy xem lại | 16 · Sổ A | MÁY | T50 | duyệt định nghĩa ~20 phút | 0 | ⏳ |
+| **T52** | **Stage 0 lượt 3 theo chuẩn v1.0**: lô 20 ảnh mới từ video DEV chưa dùng (không `_09` / `_14`) · nháp B đóng băng + bộ gọi lớp + chuẩn v1.0 → trang verify (FID-022) → Andy verify → đúng / sửa / công người so lô 1 / 2 | 25 · 28–35 | EXP (README mới hoặc EXP-113 v1.4 — Andy duyệt, QĐ 109) | T09 · T51 | duyệt README · verify ~1 giờ | 0 | ⏳ |
+| **T53** | **Stage 1 vận hành LineVue ≥ 3 lô** (mỗi lô ~20–30 ảnh DEV): nháp B + bộ gọi lớp + chuẩn v1.0 → người xác nhận → nhãn có provenance (T21) + log công từng lô (T16) → công / ảnh có giảm qua các lô không | 25–27 · 42 | EXP (README Andy duyệt) | T52 | duyệt README · verify ~1 giờ / lô | 0 | ⏳ |
 
 ## 4. FID cần làm (đủ)
 | FID | Tên | Ô | Task | Trạng thái |
@@ -156,6 +160,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | P4 | **vẽ Gold `_14`** (G1–G3) · gán lô A/B · xác nhận nhãn chuẩn · quyết train | ~6–8 giờ |
 
 ## 6b0. ĐƯỜNG GĂNG tới nghiệm thu Stage 0 — **viết bằng mã T (QĐ 373, Andy Tin #2192 "SỬA LẠI")** · thu gọn "vừa đủ" (QĐ 362)
+> **[Tin #2210, 17/11] Kế hoạch đầy đủ từ đầu đến nghiệm thu = §8** (giai đoạn 1 LineVue, DRAFT chờ Andy). Bảng dưới = phần đã làm (T01 / T02) + lịch sử.
 **[QĐ 373] Một hệ mã duy nhất = T (bảng §3).** Mã cũ V1–V19 (KE_HOACH_CHUAN §4) và G1–G9 (phiên 56, Claude tự đặt khi Andy Tin #2003 hỏi "trình tự ưu tiên, tập trung đúng gant" — RPT-038 §9b T57) **chỉ còn ở cột "Mã cũ"**, không dùng để gọi việc. "G1–G3" từ nay chỉ còn nghĩa *hỗ trợ vẽ Gold* (G1 thước đo · G2 hai lượt · G3 nguồn gợi ý — T01 / T35). Việc mới → thêm **T** vào §3 trước.
 Nghiệm thu chấm **hệ thống đang vận hành đóng băng** (nháp B, QĐ 311) — không chờ code khối đích. Đường găng = **thước + Gold + đo công**; khối đích (T04 / T05 Feature Engine…) chạy **song song** khi Andy đang chờ.
 **Gantt (máy sinh, QĐ 373):** ![Gantt đường găng](figs/gantt_task.png) — nguồn `configs/gantt_task.yaml` (thứ tự + ngày ước) + cột TT bảng §3 (trạng thái) · sinh lại: `python scripts/gantt_task.py`.
@@ -222,9 +227,54 @@ T44 **khép** (M04a + M05–M07 ✅, chia tập không đổi; EXP-135 dừng �
 3. **T39** CONS-072 + SUPERSEDED · **T40** lưu đồ EN · **T41** ánh xạ 54 ô.
 4. **T28** code cổng VLM — ngay khi Andy "ok" FID-026 v0.3.
 
+## 8. KẾ HOẠCH TRIỂN KHAI GIAI ĐOẠN 1 — LINEVUE, TỪ ĐẦU ĐẾN NGHIỆM THU (Andy Tin #2210 · QĐ 373 mã T · QĐ 374 PA 2) — **DRAFT chờ Andy duyệt**
+**Phạm vi:** chỉ LineVue (QĐ 374). Lớp do khảo sát LineVue quyết (Tin #2208). Hydro · cáp khác · lớp hiếm · Stage 2 train = **ngoài** kế hoạch này (giai đoạn 2 / duyệt riêng QĐ 313).
+**Đích nghiệm thu (T27):** trên **video mới** của khách (Gold v2, T45) — **cổng 1** chất lượng nháp so Gold (FID-000 v1.0, ngưỡng hiện TẠM) **và cổng 2** công người / ảnh trên tập đo công (T37) giảm so vẽ tay → PASS / FAIL / INCONCLUSIVE / NOT EVALUABLE. Chưa có video mới → T27 = NOT EVALUABLE (QĐ 322).
+**Đã có (không làm lại):** nháp B đóng băng (QĐ 311) · bộ gọi lớp v0.5 (332 box Andy) · chuẩn v0.2 khoá tạm (QĐ 372) · trang verify / duyệt nhanh / đọc kết quả (FID-022 v0.1) · thước 2 cổng code (FID-000 v1.0, `cong_gt.py`) · vai trò data (FID-002 v0.7) · đo vết 917 ảnh (EXP-140) · Stage 0 lô 1 (đúng 83 %) / lô 2 (27 %).
+**Gantt:** [figs/gantt_task.png](figs/gantt_task.png) (`python scripts/gantt_task.py`; ngày = ước Claude, 1 phiên ≈ 1 buổi; mốc Andy / khách có thể dời).
+
+### 8.1. Các bước (theo thứ tự, mã T)
+| # | Task | Việc | Đầu ra | Tiêu chí đạt | Andy | Tiền | Ước |
+|---|---|---|---|---|---|---|---|
+| **P1 — Chuẩn LineVue** | | | | | | | |
+| 1 | **T50** | Khảo sát lớp LineVue toàn bộ ảnh (lọc trùng, gắn thẻ `_09` / `_14` / E3) — cụm vết đã đo → tấm xem → Andy đặt tên | RPT khảo sát + **danh sách lớp LineVue v1** (số · loại · tên · số vết / video) | mọi vết anomaly thuộc 1 lớp hoặc OTHER / "khác"; lớp mở theo QĐ 285 (≥ 30 vết / ≥ 5 video) | xếp cụm 1–2 giờ · **QĐ danh sách lớp** | 0 | 1 phiên |
+| 2 | **T51** | Định nghĩa lớp LineVue (từ ảnh khách) + dọn lẫn Hydro | `defect_spec.yaml` + Sổ V3 sheet A · ghi chú `p23` | không còn chữ "theo Hydro" trong định nghĩa LineVue; test xanh | duyệt ~20 phút | 0 | 0,5 phiên |
+| 3 | **T09** | **Chuẩn đo v1.0:** mỗi lớp T50 → chỉ tiêu + ngưỡng lỗi ↔ chấp nhận từ good / anomaly; **kiểm theo từng video** (bỏ-1-video) trên số EXP-140 đã lưu; so "cạnh ≥ 88" với z theo nền video | RPT + `configs/chuan_v10.yaml` | ngưỡng giữ trên video không dùng để chọn (tỉ lệ nhầm good / bắt anomaly báo theo video); lớp không đạt → "người xem" | **QĐ chốt chuẩn v1.0** | 0 | 1–1,5 phiên |
+| **P2 — Stage 0 + đo công** | | | | | | | |
+| 4 | **T52** | Stage 0 lượt 3: 20 ảnh DEV mới theo chuẩn v1.0 → Andy verify | nhãn + công người · so lô 1 / 2 | % đúng ≥ lô 1 (83 %) trên chuẩn đã chốt; công / ảnh ghi được | duyệt README · verify ~1 giờ | 0 | 1 phiên + Andy |
+| 5 | **T16** | Log công đáng tin (cùng T52 / T53, ≥ 30 ảnh) | `cong.json` theo lô · bảng giây / ảnh | đủ ≥ 30 ảnh, có `active_seconds` + số thao tác | — | 0 | trong T52 / T53 |
+| 6 | **T37** | Thiết kế **tập đo công** độc lập (video chưa xem; vẽ tay ↔ sửa nháp, cùng người) | thiết kế trong FID-002 v0.7 + README EXP-112 | người đo + video + cách tính chốt trước khi đo | quyết người đo | 0 | 0,5 phiên |
+| **P3 — Thước + Gold thử** | | | | | | | |
+| 7 | **T35** | Gold `_14` thử quy trình (máy đề xuất theo chuẩn v1.0 → Andy verify toàn ảnh) — **⏹ hoãn tới khi Andy mở** (Tin #2162 / #2193) | Gold TG-LV-v1 khoá sha | đủ 130 ảnh verify, khoá hash, không train | verify ~1,5–2 giờ | 0 | 1 phiên + Andy |
+| 8 | **T36** | Đóng băng nháp B + chấm thử cổng 1 trên `_14` (FID-000) | báo cáo chấm thử | thước chạy đúng đầu–cuối; ra 1 trong 4 trạng thái | — | 0 | 0,5 phiên |
+| **P4 — Stage 1 vận hành** | | | | | | | |
+| 9 | **T53** | Stage 1 ≥ 3 lô DEV (nháp → người xác nhận → nhãn + công) | nhãn có provenance · đường công / lô | công / ảnh không tăng qua lô; nhãn đủ provenance | duyệt README · verify ~1 giờ / lô | 0 | 3 phiên + Andy |
+| 10 | **T21** | Sinh nhãn theo chuẩn + provenance + người xác nhận (FID-027) | FID-027 + code + test | mỗi nhãn truy được máy / người / phiên bản chuẩn | xem FID | 0 | 1 phiên (song song T53) |
+| **P5 — Nghiệm thu + bàn giao** | | | | | | | |
+| 11 | **T45** | Video mới từ khách (Gold v2 + tập đo công) — **gửi ngay**, gán vai trò trước khi mở ảnh | video + vai trò trong registry | vai trò khoá trước khi xem | **Andy gửi khách** | 0 | ngày nhận chưa biết |
+| 12 | **T27** | Nghiệm thu: vẽ Gold v2 (Andy verify trên video mới) → chấm 2 cổng (EXP-132) | báo cáo nghiệm thu | PASS / FAIL / INCONCLUSIVE / NOT EVALUABLE theo FID-000 (ngưỡng phải chốt trước khi chấm) | duyệt README · verify Gold v2 | 0 | 1–2 phiên + Andy |
+| 13 | **T38** | Gói bàn giao (cấu hình đóng băng · kết quả · mức tự động theo lớp · công người · hướng dẫn tiếng Anh) | FID-029 + gói | khách chạy lại được một lệnh | duyệt gói | 0 | 1 phiên |
+
+### 8.2. Đường găng + song song
+`T50 → T51 → T09 (QĐ chuẩn v1.0) → T52 → T53 → T27 → T38` · song song: **T45 gửi ngay** (đường găng thật của T27) · T37 + T16 cùng T52 · T21 cùng T53 · T35 → T36 khi Andy mở.
+**Tổng ước (Claude):** P1–P4 ≈ 9–11 phiên ≈ 2–2,5 tuần + thời gian Andy ≈ 8–10 giờ; T27 phụ thuộc ngày nhận video mới (T45).
+
+### 8.3. Điểm Andy quyết (theo thứ tự)
+1. Duyệt kế hoạch §8 này. 2. QĐ danh sách lớp LineVue v1 (sau T50). 3. Duyệt định nghĩa lớp (T51). 4. **QĐ chốt chuẩn v1.0** (sau T09). 5. Duyệt README T52 / T53 / T27 (QĐ 109). 6. Người đo tập đo công (T37). 7. Mở T35 Gold `_14` (khi Andy muốn). 8. Ngưỡng 2 cổng FID-000 chốt **trước** T27.
+
+### 8.4. Rủi ro
+| Rủi ro | Mức | Giảm bằng |
+|---|---|---|
+| Video mới (T45) về muộn → T27 không chấm được | **cao** | gửi khách ngay; trong lúc chờ chạy T53 + T36; chưa có → NOT EVALUABLE, không đổi Gold |
+| Chuẩn khớp quá sát vài video (ngưỡng 88 chọn trên lô 2) | cao | T09 kiểm bỏ-1-video trước khi chốt |
+| Khảo sát T50 ra lớp ít vết (< 30 / < 5 video) | vừa | gộp lớp cha / "người xem" (QĐ 285 / 291) |
+| Một người chấm (Andy) cho cả chuẩn và Gold | vừa | tập đo công T37 người / video độc lập; ghi giới hạn trong báo cáo |
+| Ngưỡng 2 cổng FID-000 còn TẠM | vừa | chốt bằng QĐ trước T27, không chỉnh sau khi xem kết quả |
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-11-17 | Phiên 60 — Andy Tin #2210: **§8 kế hoạch triển khai giai đoạn 1 LineVue từ đầu đến nghiệm thu** (DRAFT) · task mới T50–T53 · T27 → video mới · Gantt theo §8 |
 | v0.2 | 2026-11-17 | Phiên 60 — **QĐ 373** (Andy Tin #2192 "SỬA LẠI"): một hệ mã T — §6b0 viết lại bằng T (G / V chỉ cột "Mã cũ") · §6b đánh dấu lịch sử · Gantt máy sinh (`scripts/gantt_task.py` → `figs/gantt_task.png`) · sửa TT cũ: T01 · T02 · T35 · §4 FID-000 / 002 APPROVED (QĐ 359) · FID-022 v0.1 · G7 130 ảnh (không 131) |
 | v0.2 | 2026-11-15 | Phiên 51 — QĐ 331–333: FID-026 APPROVED · T28a ✅ · T28b dừng · T28c mới · FID-023 hoãn · §6b bước 1b README EXP-134 → EXP-133 |
 | v0.2 | 2026-11-15 | Phiên 51 — QĐ 329 (M04a metadata) · QĐ 330: T44 khép, EXP-135 dừng, §6d 6 vấn đề tư vấn + đề xuất T28a / T28b |

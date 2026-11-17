@@ -12,20 +12,25 @@ tep:
   - {ten: "lưu đồ (ảnh)", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2.png, phai_co: ""}
   - {ten: "lưu đồ tiếng Anh", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2_en.html, phai_co: "FINAL (Decision 93)"}
   - {ten: "lưu đồ tiếng Anh (ảnh)", tep: docs/records/BO_CHOT/luu_do_stage_0_1_2_en.png, phai_co: ""}
-  - {ten: "tư vấn tổng hợp FINAL", tep: docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md, phai_co: "Version: v1.6 | Status: APPROVED"}   # v1.1 = QĐ 94 (X2 / D6) · v1.2 = QĐ 107 (A6 không còn chặn) · v1.3 = QĐ 119 · v1.4 = QĐ 161 (LineVue IoU 0,3) · v1.5 = QĐ 268 (nháp Stage 1 Hạng 1) · v1.6 = QĐ 324 (A1 / A3–A6 hết hiệu lực)
+  - {ten: "tư vấn tổng hợp FINAL", tep: docs/records/BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md, phai_co: "Version: v1.7 | Status: APPROVED"}   # v1.7 = QĐ 374 (Hydro → giai đoạn 2) · v1.1 = QĐ 94 (X2 / D6) · v1.2 = QĐ 107 (A6 không còn chặn) · v1.3 = QĐ 119 · v1.4 = QĐ 161 (LineVue IoU 0,3) · v1.5 = QĐ 268 (nháp Stage 1 Hạng 1) · v1.6 = QĐ 324 (A1 / A3–A6 hết hiệu lực)
   - {ten: "thiết kế gốc (đã sửa)", tep: docs/records/BO_CHOT/ALN-CONS-028_20261101_CONSULTATION_REPORT_TONG_HOP_TU_VAN_ANDY_DUYET.md, phai_co: "ĐÃ SỬA BỞI"}
   - {ten: "bảng kết quả thí nghiệm", tep: docs/records/BO_CHOT/bang_ket_qua_thi_nghiem.md, phai_co: "FINAL (QĐ 93)"}
   - {ten: "bảng kết quả — bản trình bày tiếng Anh", tep: docs/records/BO_CHOT/bang_ket_qua_thi_nghiem_en.html, phai_co: "Decision 92"}
-  - {ten: "mục lục bộ FINAL", tep: docs/records/BO_CHOT/README.md, phai_co: "Version: v1.4 | Status: APPROVED"}
+  - {ten: "mục lục bộ FINAL", tep: docs/records/BO_CHOT/README.md, phai_co: "Version: v1.5 | Status: APPROVED"}   # v1.5 = QĐ 374
   # QĐ 324 (2026-11-15): tệp 0 = kiến trúc đích — đứng trên CONS-040 khi mâu thuẫn
   - {ten: "lưu đồ kiến trúc đích (nguồn mermaid)", tep: docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd, phai_co: "v1.4 (QĐ 324"}
   - {ten: "lưu đồ kiến trúc đích (ảnh)", tep: docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.png, phai_co: ""}
-  - {ten: "kiến trúc phần mềm", tep: docs/iso/SOFTWARE_ARCHITECTURE.md, phai_co: "v1.6 APPROVED"}
+  - {ten: "kiến trúc phần mềm", tep: docs/iso/SOFTWARE_ARCHITECTURE.md, phai_co: "v1.6a APPROVED"}
   - {ten: "yêu cầu hệ thống", tep: docs/iso/SRS.md, phai_co: "SRS-KT-001"}
+  - {ten: "yêu cầu hệ thống — phạm vi QĐ 374", tep: docs/iso/SRS.md, phai_co: "v3.11 APPROVED"}
 
 # Nơi phải trỏ về bộ FINAL (chữ bắt buộc có)
 phai_tro:
   - {tep: CLAUDE.md, chu: "ALN-RPT-012"}
+  # QĐ 374 (2026-11-17): phạm vi giai đoạn 1 = chỉ LineVue — phải có ở CLAUDE.md + dòng nhắc + thẻ nhắc
+  - {tep: CLAUDE.md, chu: "QĐ 374"}
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-LINE, chu: "QĐ 374"}
+  - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-CARD, chu: "QĐ 374"}
   - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-LINE, chu: "FINAL"}
   - {tep: docs/iso/AIMS_MANUAL.md, khoi: REMIND-CARD, chu: "ALN-RPT-012"}
 
