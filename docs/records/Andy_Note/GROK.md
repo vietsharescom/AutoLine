@@ -1,68 +1,66 @@
-Tư vấn chuyên sâu ALN-CONS-076 / ALN-EXP-139 v0.2
+Tư vấn chuyên sâu ALN-CONS-077 / EXP-141
 
-Đo độ đúng “bám pixel” theo lớp (Reference Pixel GT nhỏ)Đánh giá tổng quan thiết kếThiết kế EXP-139 v0.2 đi đúng hướng và cần thiết. Việc đo phủ vết (Q1) trước, chất lượng có điều kiện (Q2) sau là nguyên tắc đúng (đã được chốt ở FID-000 M7). Việc ưu tiên Hydro trước (có sẵn 976 mask) rồi mới sang LineVue cũng hợp lý về chi phí.Tuy nhiên, có một số điểm kỹ thuật và phương pháp còn yếu, đặc biệt ở chỉ số cho vết mảnh và tiêu chí “BÁM ĐƯỢC”.Trả lời từng câu hỏi1. Reference từ mask Hydro chuyên gia
+Thử nghiệm: Đặc tính kỹ thuật có thực sự giúp máy và giảm công người trên LineVue không?Đánh giá tổng quan thiết kếThiết kế hiện tại đang nghiêng về phương án C là hướng đúng, nhưng vẫn còn một số lỗ hổng phương pháp nghiêm trọng có thể làm kết quả bị nhiễu hoặc không trả lời được câu hỏi cốt lõi.Câu hỏi gốc rất đúng và quan trọng:Đặc tính kỹ thuật (Technical Specification) có giúp được việc gì cụ thể trong chuỗi Stage 0, và có làm giảm công người thật sự không?Nếu không trả lời sạch được câu này, việc duy trì và mở rộng bộ đặc tính sẽ trở thành gánh nặng.Trả lời từng câu hỏiQ1. Đối chứng: chấm một lần trên hợp N0 ∪ N1 có công bằng không?
 
-Sửa (P0).Rủi ro neo là có thật. Andy nhìn mask chuyên gia sẵn rồi đánh giá “Đạt / sửa” sẽ thiên về cách vẽ của chuyên gia (đặc biệt biên và phạm vi).Đề xuất:
-Với mỗi lớp, lấy ngẫu nhiên 30–40% mẫu để Andy khoanh mù (không nhìn mask chuyên gia), phần còn lại cho xem mask chuyên gia.
-So sánh hai cách để ước lượng mức độ neo.
-Mẫu ≤ 15 vết/lớp đủ để chọn hướng (PRELIMINARY), không đủ để tuyên bố chất lượng. Ghi rõ điều này trong mọi bảng kết quả.
-2. Reference LineVue (Andy tự khoanh)
+Quan điểm: Sửa (P0)Chấm gộp N0 ∪ N1 một lần, ẩn nhánh là cách tốt nhất trong điều kiện một người. Tuy nhiên rủi ro thiên lệch có thật: nhánh N1 thường sinh thêm box (đặc biệt từ luật abrasion theo vùng) → người nhìn thấy nhiều đề xuất hơn → có thể “thấy” nhiều lỗi hơn.Cách xử lý:
+Bắt buộc ghi nhận nguồn gốc từng box (N0 / N1 / cả hai).
+Báo cáo riêng recall/precision theo nguồn đề xuất.
+Nếu số box N1 nhiều hơn N0 đáng kể, phải chuẩn hóa theo số đề xuất hoặc báo cáo thêm chỉ số “vết thật / đề xuất”.
+Q2. “Giúp RF-DETR” nên định nghĩa thế nào?
 
-Đồng ý có điều kiện (P1).Giới hạn “Andy đã từng thấy kết quả EXP-099/138” là chấp nhận được ở giai đoạn này, vì không có người khác.Cách giảm:
-Chỉ khoanh trên ROI, không nhìn toàn bộ ảnh có box máy cũ.
-Xáo trộn thứ tự lớp và ảnh.
-Ghi rõ trong báo cáo: “Reference LineVue chịu ảnh hưởng kinh nghiệm trước đây của người khoanh”.
-3. Định nghĩa chỉ số §3a
+Quan điểm: Phải tách rõ hai việc (P0)RF-DETR hiện tại không nhận đặc tính, nên không thể nói đặc tính giúp detector.Phải tách thành hai chỉ số độc lập:
+Lọc / xếp hạng sau detector (cờ cạnh ≥ 88, thứ tự hiển thị).
+Nguồn đề xuất bổ sung (abrasion theo vùng + pixel khác) — đây mới là “tìm thêm vết RF sót”.
+Cách đo vết sót: Người được phép vẽ thêm vết máy bỏ sót. Chỉ tính những vết người vẽ thêm mà nhánh N1 tìm được còn N0 thì không.Q3. SAM 3
 
-Sửa (P0).Các điểm còn mơ hồ có thể làm hai người code ra số khác nhau:
-“Bỏ thành phần < 3 px²”: nên đổi thành < max(3 px², 0.05 × diện tích vết Reference) để ổn định theo scale.
-Tỉa nhánh < 0,25 bề rộng sợi: cần định nghĩa rõ “bề rộng sợi” lấy ở đâu (trung vị toàn video hay cục bộ quanh vết).
-fragment_recall (≥ 50% chiều dài): nên thêm điều kiện khoảng cách (fragment máy phải nằm trong τ của fragment Reference).
-τ = max(2 px, 0,1 sợi) là hợp lý.
-Đề xuất bổ sung:
-Với LONG_SCRATCH: ưu tiên skeleton_recall + centerline_distance_p50 hơn IoU.
-Báo cáo riêng false_connection_rate vì đây là lỗi nghiêm trọng ở vùng dày.
-4. Vết rất mảnh vs nhóm bề rộng theo sợi
+Quan điểm: Không đáng làm trọng tâm lượt này (P1)Không có mask chuẩn LineVue, việc đo “đặc tính có giúp SAM không” sẽ rất yếu và tốn công. Nên để sau, khi đã có Reference Pixel GT (EXP-139).Q4. GPT
 
-Đồng ý với Claude (P1).Lập luận đổi sang nhóm theo sợi là đúng.Scratch LineVue trung vị 0,35 sợi ≈ 15–24 px, không phải 1–3 px. Nhóm theo px tuyệt đối sẽ sai lệch giữa các cáp khác nhau.Nếu thật sự có vết < 0,1 sợi, vẫn nằm trong nhóm đầu và sẽ được báo riêng. Không cần quay lại nhóm 1/2/3 px.5. Tiêu chí BÁM ĐƯỢC / TẠM / KHÔNG
+Quan điểm: Không nên bật lại ở lượt này (P0)Bằng chứng hiện tại đã khá rõ:
+GPT gọi “không phải lỗi” quá nhiều (47–57%).
+Feature Card chỉ giúp rất ít (+0.084, KTC sát 0).
+Bộ gọi lớp máy đã hơn GPT rõ.
+Chỉ nên xem xét lại GPT khi đổi hoàn toàn cách hỏi (ví dụ chỉ xác nhận/bác bỏ lớp máy + đặc tính đã kiểm chứng), và phải có lý do rất mạnh.Q5. Máy chạy 917 ảnh, người chấm 20–40
 
-Sửa (P0).Các ngưỡng hiện tại (0,80 / 0,50 / 0,5 sợi / 0,70…) là ước lượng thuần túy, chưa có căn cứ thực nghiệm trong dự án.Đề xuất:
-Với mẫu ≤ 15 vết/lớp: chỉ báo số + KTC + phân vị, không gán nhãn “BÁM ĐƯỢC / TẠM / KHÔNG” một cách cứng.
-Có thể dùng nhãn mềm: “Khả quan” / “Trung bình” / “Yếu” kèm theo điều kiện mẫu nhỏ.
-Chỉ khi sau này có ≥ 30 vết/lớp mới áp ngưỡng cứng để quyết định PREFILL mask.
-6. SPACED_STRAND / BENT_STRAND
+Quan điểm: Đồng ý, nhưng phải kỷ luật báo cáo (P0)Phần 917 ảnh chỉ được báo dưới dạng:
+Phân bố điểm số / cờ / lớp theo video và theo thư mục good-anomaly.
+Không được tính precision/recall trên 917 ảnh.
+Mọi chỉ số chính thức chỉ lấy từ 20–40 ảnh người chấm.
+Q6. Cỡ mẫu 20 ảnh / 10 video
 
-Sửa (P1).Chỉ đo mask_coverage là quá nghèo.Đề xuất thêm chỉ số hình học:
-SPACED: sai số độ rộng khe (so với Reference) + tỉ lệ chiều dài khe được bắt đúng.
-BENT: góc lệch trục sợi tại vị trí uốn + độ dịch chuyển tâm sợi.
-Nếu chưa đo được ngay, vẫn giữ INCONCLUSIVE về chất lượng mask, nhưng phải ghi rõ là đang thiếu chỉ số đặc thù.7. Q3 – Ổn định
+Quan điểm: Hơi mỏng để thấy chênh 0.10 sạch (P1)Với bootstrap theo video, 10 video là mức tối thiểu chấp nhận được để có tín hiệu, nhưng KTC sẽ rộng.Nếu muốn kết luận chắc hơn ở mức 0.10, nên hướng tới 30–40 ảnh (15–20 video). Trong điều kiện hiện tại, 20 ảnh vẫn chạy được nhưng mọi kết luận phải gắn mác EXPLORATORY và chấp nhận tỉ lệ INCONCLUSIVE cao.Q7. Tiêu chí “GIÚP = hơn ≥ 0.10 và KTC không chứa 0”
 
-Đồng ý có bổ sung (P1).±10% ngưỡng / scale 1 bậc là mức tối thiểu chấp nhận được.Nên đo thêm (nếu chi phí thấp):
-Nhiễu ánh sáng nhẹ (tăng/giảm gamma).
-Khung liền kề trong cùng video (kiểm tra ổn định theo thời gian).
-8. Q4 – Công người sửa mask
+Quan điểm: Chấp nhận được ở giai đoạn này (P1)Đây là ngưỡng thực dụng. Chỉ số chính nên là:
+Việc “là lỗi / nhắc review”: precision của cờ + tỉ lệ lỗi nằm trong nhóm được gắn cờ.
+Việc gọi lớp: macro-F1 hoặc accuracy trên box được giữ.
+Việc giảm công: giây hoạt động / ảnh + số thao tác.
+Q8. Đo công người
 
-Đồng ý (P2).Bốn mức (nhận nguyên / sửa nhẹ / sửa nặng / vẽ lại) là thực tế và dễ thực hiện.Đo giây sẽ chính xác hơn nhưng tốn công và dễ nhiễu (mệt, quen tay…). Giữ 4 mức là đủ ở giai đoạn này. Chỉ cần ghi rõ đây là thước phụ, dễ bị neo.9. Phạm vi – Việc nên bỏ để gọn
+Quan điểm: Ưu tiên suy từ thao tác + giây hoạt động trên cùng trang (P1)PA D (chia nửa N0 nửa N1) phương sai quá lớn với 20–40 ảnh. Không nên làm.Đo giây hoạt động + đếm thao tác trên trang verify gộp là đủ tốt.Q9. Neo người chấm
 
-Đề xuất bỏ hoặc giảm (P1):
-Có thể giảm mẫu Hydro xuống 10–12 vết/lớp (thay vì 15) ở các lớp đã có IoU thấp rõ ràng từ EXP-099 (SCRATCH, SPACED, BENT).
-Q3 ổn định chỉ cần chạy trên 2–3 lớp đại diện (một lớp mảng + một lớp mảnh) thay vì mọi lớp.
-Q4 (công sửa mask) chỉ làm trên LineVue, bỏ trên Hydro.
-Giữ nguyên Q1 và Q2 vì đây là câu hỏi cốt lõi.Bảng ưu tiên sửa
+Quan điểm: Giữ nguyên hiện lớp máy, ẩn cờ (P1)Ẩn lớp máy sẽ làm tăng công rất nhiều và không phản ánh đúng thực tế vận hành (máy sẽ điền lớp). Chỉ cần ghi nhận rõ rủi ro neo và đo tỉ lệ đổi lớp.Q10. Kế hoạch còn thiếu / sai gì?
 
+Các điểm đang yếu:
+Chưa tách rõ “lọc sau detector” với “tìm thêm vết”.
+Luật cạnh ≥ 88 đang mang tính lạc quan (đã chọn ngưỡng trên dữ liệu gần giống).
+ABRASION theo vùng còn rất yếu về bằng chứng.
+Không có cơ chế đo “vết người vẽ thêm” một cách có cấu trúc.
+Việc nên bỏ cho gọn:
+Mọi thứ liên quan SAM 3 tinh chỉnh theo đặc tính.
+GPT.
+Cố gắng đo trên cả 917 ảnh như chỉ số chính.
+Q11. Chỉ số mong đợi ⑤
 
+Quan điểm: Mục tiêu hơi cao so với hiện trạng (P1)
+Giảm công ≥ 20% là mục tiêu tốt.
+Cờ chứa ≥ 75% lỗi trong khi chỉ gắn trên ≤ 50% box là mức khá tham vọng (hiện mới 40% vs 25%).
+Recall ≥ 0.65 từ mức 0.52 là nhảy đáng kể; cần nguồn đề xuất bổ sung thực sự mạnh mới đạt được.
+Chỉ số chính nên là công người và chất lượng cờ nhắc review. Detect và đặt tên là phụ.Q12. Dataset
 
-
-
-
-
-
-
-
-
-
-
-
+Quan điểm: Có vấn đề đại diện (P0)
+8/10 video là cáp A → kết quả gần như chỉ nói về cáp A.
+Video cáp B/C chỉ có ảnh good → không đánh giá được lỗi trên cáp B/C.
+917 ảnh đã bị đo trước → không còn độc lập hoàn toàn.
+Cách xử lý: Ghi rõ giới hạn “chủ yếu cáp A”, và nếu có thể thì tăng tỉ lệ ảnh anomaly từ các video đa dạng hơn.Bảng ưu tiên
 
 
 
@@ -85,6 +83,26 @@ Giữ nguyên Q1 và Q2 vì đây là câu hỏi cốt lõi.Bảng ưu tiên s�
 
 
 
-MứcNội dungP0Giảm rủi ro neo khi xác minh mask Hydro (khoanh mù một phần)P0Làm rõ và siết định nghĩa skeleton / fragment / τ trong §3aP0Không gán cứng “BÁM ĐƯỢC / TẠM / KHÔNG” khi mẫu ≤ 15 vết; chỉ báo số + KTCP1Bổ sung chỉ số hình học cho SPACED / BENTP1Giảm phạm vi Q3 và Q4 để tiết kiệm công AndyP1Giữ nhóm bề rộng theo sợi (đúng)P2Đo giây sửa mask (không cần thiết lúc này)Kết luận và khuyến nghịEXP-139 là thí nghiệm cần làm trước khi cho phép máy tự điền mask hoặc dùng mask máy trong Gold.Thiết kế hiện tại đã đúng hướng, nhưng còn hơi tham vọng ở phần gán mức và chỉ số vết mảnh.Khuyến nghị:
 
-Chỉnh các điểm P0 → duyệt README → chạy Hydro trước (tận dụng mask có sẵn) → xem số thực tế rồi mới quyết có làm đầy đủ LineVue hay không.Bạn muốn tôi viết lại phần §3a (Định nghĩa chỉ số) và bảng tiêu chí cho chặt hơn không?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MứcViệc phải xử lýP0Tách rõ hai vai trò của đặc tính: (1) lọc/xếp hạng sau RF, (2) nguồn đề xuất bổ sungP0Báo cáo riêng theo nguồn đề xuất khi chấm gộp N0 ∪ N1P0Kỷ luật phần 917 ảnh chỉ là mô tả phân bố, không tính chỉ số chínhP0Thừa nhận giới hạn đại diện cáp AP1Giữ tiêu chí 0.10 + KTC, nhưng chấp nhận nhiều INCONCLUSIVEP1Không bật GPT, không đào sâu SAM 3 lượt nàyP1Ưu tiên đo công bằng giây + thao tác trên trang gộpP2Tăng mẫu lên 30–40 ảnh nếu muốn kết luận chắc hơnKết luận và khuyến nghị chiến lượcNên làm phương án C (máy chạy 917 + người chấm 20–40 ảnh gộp N0 ∪ N1), nhưng phải chỉnh lại cách đo theo các điểm P0 ở trên.Mục tiêu thực tế nhất của thử nghiệm này không phải là chứng minh đặc tính “giúp mọi thứ”, mà là trả lời sạch 3 câu:
+Luật “cạnh ≥ 88” còn giữ được hiệu quả trên ảnh mới không?
+Đặc tính có giúp gọi lớp tốt hơn chỉ DINOv2 trên ảnh mới không?
+Có giảm được công người (giây/ảnh và thao tác) hay không?
+Nếu cả 3 câu đều yếu, thì phải giảm vai trò của Technical Specification xuống đúng mức nó thực sự mang lại giá trị (chủ yếu là hỗ trợ gọi lớp + giải thích), thay vì kỳ vọng nó giải quyết được cả detect và giảm công.Bạn muốn tôi viết lại phần tiêu chí đánh giá và cách báo cáo kết quả cho chặt hơn để đưa thẳng vào README EXP-141 không?

@@ -14,14 +14,33 @@ buoc_3_lop:
     khong_sang_toi: 'ΔL* tb ≤ −8 → DEPOSIT'
     khong_sang_con_lai: LONG_SCRATCH
     ghi_chu: 'box ABRASION (vạch) không vẽ — abrasion lấy theo VÙNG (bước 4)'
+    so:                       # EXP-141 B0a / B0b (QĐ 378): số máy đọc (= chữ ở trên) — vết lớn nhất (dt) trong box
+      ti_sang_min: 0.1        # d_ti_sang ≥ 0,1 → sáng
+      dL_sang_min: 3          # hoặc d_L_tb ≥ +3 → sáng
+      dt_min_soi2: 0.1        # và diện tích vết ≥ 0,1 sợi²
+      dL_toi_max: -8          # không sáng & d_L_tb ≤ −8 → DEPOSIT; còn lại → LONG_SCRATCH
 buoc_4_abrasion_vung:         # Sổ V3: "sáng + phá vân · đốm sáng không đều thành cụm → 1 box lớn trùm cụm"
   pixel_sang: 'L* > trung vị cột cáp + 2 MAD'
-  cua_so_soi: 3               # mật độ pixel sáng trong cửa sổ 3 × 3 sợi
+  k_mad: 2.0                  # EXP-141 B0b (QĐ 378): số của pixel_sang (L* > trung vị cột + k·MAD)
+  cua_so_soi: 3              # mật độ pixel sáng trong cửa sổ 3 × 3 sợi
   mat_do_min: 0.13
   dien_tich_vung_min_soi2: 2.0
   bo_vung_sang_chung_dL: 5    # vùng sáng hơn trung vị cả cáp > +5 L* = chiếu sáng / loá → bỏ
   bo_sat_mep_soi: 0.15        # vùng cách mép cáp ≤ 0,15 sợi = viền phản sáng → bỏ
   code: experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/vung_abrasion.py
+tham_so_an:                   # EXP-141 B0a (QĐ 378) — trước đây CHỈ có trong code vung_abrasion.py (Sổ DT00b báo ẨN); máy đọc từ đây
+  soi_px_theo_cap: {A: 69.3, B: 56.0, C: 43.6}   # px / sợi (DT01, stage1_nhap.yaml loai_cap) — dùng cho mọi số đo theo sợi ở bước 4
+  soi_px_code_cu: 69.3        # code cũ dùng CỐ ĐỊNH cho mọi ảnh (đúng cáp A, sai thang cáp B / C) — chỉ để kiểm tương đương B0b
+  coh_max: 1.0                # ngưỡng độ nhất quán vân (phá vân) cho vùng ABRASION; 1,0 = KHÔNG lọc theo vân (structure tensor không tách đúng / sai — han_che)
+  co_mask_px: 15              # co mask dải cáp (px, kernel vuông) trước khi tìm vùng ABRASION — bỏ viền phản sáng
+  pham_vi: 'LineVue giai đoạn 1 · bước 4 (ABRASION vùng); bước 2 / 3 không dùng tham số này'
+bo_goi_lop:                   # EXP-141 B0a (QĐ 378) — bộ gọi lớp v0.5 (bước 3), ghi để kiểm được
+  model: runs/ALN-EXP-140/goi_lop_full.joblib
+  sha256: 01c73e0cfd92        # 12 ký tự đầu
+  code: experiments/ALN-EXP-138_20261115_GOI_LOP_KHOI_PIXEL_LV/goi_lop_khoi.py@d12406b (+ EXP-095 do_dac_trung._vung_do)
+  dau_vao: 'DINOv2-small 384 chiều (đóng băng) + 16 chỉ tiêu box − vùng tham chiếu, thứ tự sorted: C · C_p90 · L_p10 · L_p90 · L_tb · a · b · canh · cham · coh · dai_toi · lech_huong · nham · rong_dai · ti_sang · ti_toi (DT05 trừ vien) + 3 hình học: cạnh ngắn / sợi · cạnh dài / sợi · tỉ lệ dài ÷ rộng'
+  thieu_gia_tri: 'f_ref / f_box None → box không đo được → không gọi lớp (ghi failure_reason)'
+  lop_ra: [LONG_SCRATCH, ABRASION, DEPOSIT]
 han_che:
   - 'lô 2: scratch ~70 % · deposit ~60 % (Andy đánh giá) · abrasion vùng: 1 / 2 vùng đúng, 0 / 6 vùng sai (n nhỏ)'
   - 'structure tensor (coh, lệch hướng) KHÔNG tách vùng abrasion đúng / sai (thang ảnh này) — không dùng'

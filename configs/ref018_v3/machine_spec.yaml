@@ -890,7 +890,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 36
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -940,7 +940,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 36
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -990,7 +990,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 36
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1226,7 +1226,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 29
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1275,7 +1275,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 29
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1324,7 +1324,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 29
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1623,7 +1623,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1634,7 +1634,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1674,7 +1674,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1685,7 +1685,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1725,7 +1725,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1736,7 +1736,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1776,7 +1776,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1787,7 +1787,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1827,7 +1827,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1838,7 +1838,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -1878,7 +1878,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 39
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -1889,7 +1889,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 28
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2127,7 +2127,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2138,7 +2138,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2178,7 +2178,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2189,7 +2189,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2229,7 +2229,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2240,7 +2240,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2280,7 +2280,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2291,7 +2291,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2331,7 +2331,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2342,7 +2342,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2382,7 +2382,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 17
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2393,7 +2393,7 @@ features:
       vung_do: pixel_lech_nen
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 4
         dang: chu
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
@@ -2433,7 +2433,7 @@ features:
       vung_do: null
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 81
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2483,7 +2483,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 81
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2532,7 +2532,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 81
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2581,7 +2581,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 81
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2630,7 +2630,7 @@ features:
       vung_do: null
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 15
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2680,7 +2680,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 15
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2729,7 +2729,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 15
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2778,7 +2778,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 15
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2876,7 +2876,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 31
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2925,7 +2925,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 31
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -2974,7 +2974,7 @@ features:
       vung_do: mask_nguoi
       vung_do_suy: false
       bat_dinh:
-        n: null
+        n: 31
         dang: chu
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
     linevue:
@@ -3490,7 +3490,141 @@ features:
   ma_t2: null
   f_id: F028
   ho_cong_thuc: muc
-# QĐ 337 / AIMS §13.2 D7 (15/11): kết quả EXP đo đặc tính — bằng chứng vào sổ, kể cả KHÔNG ĐẠT (sheet F_ket_qua_exp)
+- feature_id: LONG_SCRATCH.d_canh
+  node: LONG_SCRATCH
+  ten: Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)
+  don_vi: chênh năng lượng cạnh (vết − vành)
+  chieu: '>'
+  nguon_phep_do:
+  - experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py
+  - configs/ref018_v3/nguong_la_loi_bang_chung.yaml
+  - docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md
+  so_video: 11
+  so_cap: null
+  theo_nguon:
+    hydro:
+      auc: null
+      bat_dinh:
+        n: null
+        dang: khong_co
+      dai: ''
+      n: null
+      nguong: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      auc: 0.847
+      bat_dinh:
+        n: 118
+        dang: chu
+      dai: 'lô 2: Andy giữ 32 / bỏ 86 (box) · vùng = mask SAM 3 TỰ ĐỘNG trong box (chưa người chỉnh) − vành 1 sợi'
+      n: 118
+      nguong: ≥ 88 (QĐ 372)
+      vung_do: box
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: gắn cờ 'nghi lỗi' khi ≥ 88 (DT15, QĐ 372) — chưa xếp hạng (cần THRESHOLD_VALIDATED)
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'EXP-141 B0a (QĐ 378): chỉ tiêu `canh` (1 / 17) dạng vết − vành — dùng cho luật ''là lỗi'' QĐ 372 (≥ 88 → gắn cờ). Bằng chứng mức BOX gộp 3 lớp (chưa tách theo lớp): lô 2 AUC 0,847 (118 box,
+    ngưỡng chọn + chấm cùng lô → lạc quan) · lô 1 0,684 (94 / 18, chuẩn vết cũ). Khác họ z6_nen_box / ti_so_nen của `canh` — không so ngưỡng giữa họ'
+  v2: null
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  ma_t2: null
+  f_id: F004
+  ho_cong_thuc: vet_tru_vanh
+  cong_thuc_version: vet_tru_vanh:do_vet_v4.py@6780ac4
+- feature_id: ABRASION.d_canh
+  node: ABRASION
+  ten: Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)
+  don_vi: chênh năng lượng cạnh (vết − vành)
+  chieu: '>'
+  nguon_phep_do:
+  - experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py
+  - configs/ref018_v3/nguong_la_loi_bang_chung.yaml
+  - docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md
+  so_video: 11
+  so_cap: null
+  theo_nguon:
+    hydro:
+      auc: null
+      bat_dinh:
+        n: null
+        dang: khong_co
+      dai: ''
+      n: null
+      nguong: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      auc: 0.847
+      bat_dinh:
+        n: 118
+        dang: chu
+      dai: 'lô 2: Andy giữ 32 / bỏ 86 (box) · vùng = mask SAM 3 TỰ ĐỘNG trong box (chưa người chỉnh) − vành 1 sợi'
+      n: 118
+      nguong: ≥ 88 (QĐ 372)
+      vung_do: box
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: gắn cờ 'nghi lỗi' khi ≥ 88 (DT15, QĐ 372) — chưa xếp hạng (cần THRESHOLD_VALIDATED)
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'EXP-141 B0a (QĐ 378): chỉ tiêu `canh` (1 / 17) dạng vết − vành — dùng cho luật ''là lỗi'' QĐ 372 (≥ 88 → gắn cờ). Bằng chứng mức BOX gộp 3 lớp (chưa tách theo lớp): lô 2 AUC 0,847 (118 box,
+    ngưỡng chọn + chấm cùng lô → lạc quan) · lô 1 0,684 (94 / 18, chuẩn vết cũ). Khác họ z6_nen_box / ti_so_nen của `canh` — không so ngưỡng giữa họ'
+  v2: null
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  ma_t2: null
+  f_id: F004
+  ho_cong_thuc: vet_tru_vanh
+  cong_thuc_version: vet_tru_vanh:do_vet_v4.py@6780ac4
+- feature_id: DEPOSIT.d_canh
+  node: DEPOSIT
+  ten: Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)
+  don_vi: chênh năng lượng cạnh (vết − vành)
+  chieu: '>'
+  nguon_phep_do:
+  - experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py
+  - configs/ref018_v3/nguong_la_loi_bang_chung.yaml
+  - docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md
+  so_video: 11
+  so_cap: null
+  theo_nguon:
+    hydro:
+      auc: null
+      bat_dinh:
+        n: null
+        dang: khong_co
+      dai: ''
+      n: null
+      nguong: null
+      vung_do: null
+      vung_do_suy: false
+    linevue:
+      auc: 0.847
+      bat_dinh:
+        n: 118
+        dang: chu
+      dai: 'lô 2: Andy giữ 32 / bỏ 86 (box) · vùng = mask SAM 3 TỰ ĐỘNG trong box (chưa người chỉnh) − vành 1 sợi'
+      n: 118
+      nguong: ≥ 88 (QĐ 372)
+      vung_do: box
+      vung_do_suy: false
+  chung:
+    nguong_z: null
+    hanh_dong: gắn cờ 'nghi lỗi' khi ≥ 88 (DT15, QĐ 372) — chưa xếp hạng (cần THRESHOLD_VALIDATED)
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'EXP-141 B0a (QĐ 378): chỉ tiêu `canh` (1 / 17) dạng vết − vành — dùng cho luật ''là lỗi'' QĐ 372 (≥ 88 → gắn cờ). Bằng chứng mức BOX gộp 3 lớp (chưa tách theo lớp): lô 2 AUC 0,847 (118 box,
+    ngưỡng chọn + chấm cùng lô → lạc quan) · lô 1 0,684 (94 / 18, chuẩn vết cũ). Khác họ z6_nen_box / ti_so_nen của `canh` — không so ngưỡng giữa họ'
+  v2: null
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+  ma_t2: null
+  f_id: F004
+  ho_cong_thuc: vet_tru_vanh
+  cong_thuc_version: vet_tru_vanh:do_vet_v4.py@6780ac4
 ket_qua_exp:
 - exp: ALN-EXP-114
   ngay: '2026-11-14'

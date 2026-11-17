@@ -1,0 +1,60 @@
+flowchart TB
+  classDef data fill:#e8f1fb,stroke:#3b6ea5,color:#0b2540
+  classDef prep fill:#f2f2f2,stroke:#777,color:#222
+  classDef model fill:#fff4e0,stroke:#c98a1b,color:#3d2a00
+  classDef spec fill:#e7f6ea,stroke:#2f8a46,color:#0d3318
+  classDef off fill:#fafafa,stroke:#aaa,color:#888,stroke-dasharray:5 4
+  classDef human fill:#fde8ec,stroke:#b2384f,color:#3d0c16
+  classDef kpi fill:#efe9fb,stroke:#6b4bb0,color:#24123f
+
+  subgraph S1["① DỮ LIỆU — LineVue (khách)"]
+    D0["ô 01–02 · 2.241 khung ảnh · 17 video robot<br/>chỉ có thư mục good / anomaly (cả ảnh)<br/>KHÔNG có box / mask"]:::data
+    D1["ô 02a · Làm sạch / EDA (đã làm, dùng lại)<br/>lọc khung gần trùng dHash ≤ 20 · gom cụm khung<br/>loại ảnh Gold / đo công / kiểm định + cụm của chúng"]:::prep
+    D2["X140F — 917 ảnh đại diện<br/>good 590 · anomaly 327<br/>→ MÁY chạy cả bộ"]:::data
+    D3["ô 03–07 · X141 — 20 ảnh mới (2 ảnh × 10 video)<br/>khoá sha trước khi ai xem<br/>→ NGƯỜI chấm"]:::data
+    D0 --> D1 --> D2 --> D3
+  end
+
+  subgraph S3["③ CHUẨN HOÁ — không cắt / xoay cả ảnh"]
+    P1["ô 02b · Qwen tìm box cáp → SAM 3 mask dải cáp"]:::model
+    P2["ô 09 (bản đơn giản) · Hồ sơ cáp: bề rộng dải → cáp A / B / C<br/>→ px / sợi (69 · 56 · 44)<br/>mọi số đo tính theo SỢI"]:::spec
+    P1 --> P2
+  end
+
+  subgraph S3b["③ TÌM + ĐO (chung cho 2 nhánh)"]
+    R1["ô 10 · 13 · RF-DETR 1 lớp (ảnh gốc)<br/>NMS · giữ box trong dải cáp<br/>hiện top 7 · không xoá box"]:::model
+    R2["ô 14 · SAM 3 tách vết trong box<br/>(crop + zoom, box ∩ dải cáp)"]:::model
+    R1 --> R2
+  end
+
+  subgraph N0["Nhánh N0 — KHÔNG đặc tính (đối chứng)"]
+    A1["gọi lớp: DINOv2 + logistic<br/>(chỉ ảnh)"]:::model
+    A2["không cờ · không lọc<br/>thứ tự theo điểm RF"]:::prep
+    A1 --> A2
+  end
+
+  subgraph N1["Nhánh N1 — CÓ đặc tính (② Technical Specification, đọc từ Sổ V3)"]
+    B1["ô 14 · đo 17 đặc tính / vết<br/>sáng-tối · màu · nhám · cạnh · hướng vân · cỡ"]:::spec
+    B2["ô 17 · gọi lớp: DINOv2 + 17 đặc tính<br/>+ chặn ABRASION (ΔL* ≤ −8 → DEPOSIT)"]:::spec
+    B3["ô 17 · là lỗi? cạnh − vành ≥ 88<br/>→ CHỈ gắn cờ / xếp hạng"]:::spec
+    B4["ô 11 · 17 · ABRASION theo VÙNG sáng<br/>(+ nguồn tìm thêm chỗ RF sót)"]:::spec
+    B1 --> B2 --> B3
+    B1 --> B4
+  end
+
+  G["ô 12 · 16 · GPT gọi tên / tìm thêm<br/>TẮT — chỉ bật nếu đổi cách đưa đặc tính<br/>(cần duyệt chi tiền)"]:::off
+
+  H["ô 25 · ④ NGƯỜI CHẤM — trang verify FID-022<br/>xem HỢP đề xuất N0 ∪ N1, không biết nhánh, không thấy cờ<br/>giữ · bỏ · đổi lớp · sửa box · vẽ vết sót · tự đếm giây<br/>→ nhãn CA-LV-x141 (chặn train) · KHÔNG có Gold"]:::human
+
+  K["⑤ SO N1 với N0 (KTC theo video)<br/>a · công: giây / ảnh giảm ≥ 20 %<br/>b · nhắc review: cờ chứa ≥ 75 % lỗi, cờ ≤ 50 % box<br/>c · detect: recall ~0,52 → ≥ 0,65<br/>d · đặt tên: ≥ 0,70 đúng"]:::kpi
+
+  D3 --> P1
+  D2 -. "máy chạy cả 917 ảnh<br/>(chỉ báo phân bố)" .-> P1
+  P2 --> R1
+  R2 --> A1
+  R2 --> B1
+  B2 -.-> G
+  A2 --> H
+  B3 --> H
+  B4 --> H
+  H --> K

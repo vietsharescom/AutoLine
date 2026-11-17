@@ -37,6 +37,11 @@ ho_cong_thuc:
     ten: luật gộp nhiều đặc tính
     cong_thuc: xem README thí nghiệm
     script: []
+  vet_tru_vanh:
+    ten: chênh vết − vành 1 sợi (chuỗi Stage 0 / QĐ 372, EXP-141 B0a)
+    cong_thuc: giá trị trong mask vết SAM 3 (crop + zoom trong box ∩ dải cáp) − giá trị vành rộng 1 sợi quanh vết; đơn vị theo sợi; 16 chỉ tiêu d_* (do_full_v5)
+    script:
+    - experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py
   muc:
     ten: 'ngưỡng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
     cong_thuc: đặc tính đo trên box / mask chuyên gia, ngưỡng Youden giữa 2 mức, KTC theo video
@@ -113,6 +118,11 @@ tu_dien:
       - sợi / sợi² / z (xem dac_tinh)
       cong_thuc_version:
       - docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py (2026-11-13)
+    vet_tru_vanh:
+      don_vi:
+      - chênh năng lượng cạnh (vết − vành)
+      cong_thuc_version:
+      - vet_tru_vanh:do_vet_v4.py@6780ac4
   dong:
   - LONG_SCRATCH.canh
   - ABRASION.canh
@@ -123,7 +133,10 @@ tu_dien:
   - WELDED_STRAND.canh
   - WELDED_STRAND.z_canh
   - DEPOSIT.muc_light_important.canh
-  canh_bao: cùng khái niệm 'canh' có 4 họ công thức (z6_nen_box, ti_so_nen, z_mad_video, muc) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
+  - LONG_SCRATCH.d_canh
+  - ABRASION.d_canh
+  - DEPOSIT.d_canh
+  canh_bao: cùng khái niệm 'canh' có 5 họ công thức (z6_nen_box, ti_so_nen, z_mad_video, muc, vet_tru_vanh) — không so / không dùng chung ngưỡng giữa họ; chọn 1 họ khi đo lại V5 / V7
 - f_id: F005
   khai_niem: b
   ten: Độ vàng b* (thấp hơn nền)

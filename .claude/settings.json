@@ -35,6 +35,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/scripts/ve_luu_do_tu_dong.py\"",
             "timeout": 200
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/so_tu_dong.py\"",
+            "timeout": 60
           }
         ]
       }
@@ -52,6 +57,11 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/scripts/ve_luu_do_tu_dong.py\"",
             "timeout": 200
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/so_tu_dong.py\"",
+            "timeout": 60
           }
         ]
       }

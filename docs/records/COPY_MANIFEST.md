@@ -370,3 +370,5 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261116_andy_aln_qd364_duyet_exp140.md | chat phiên ALN 56 (2026-11-16) — QĐ 364 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261116_andy_aln_qd365_exp140_v04_sam3.md | chat phiên ALN 56 (2026-11-16) — QĐ 365 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261116_andy_aln_qd366_xep_hang_nghi_nang_lo2.md | chat phiên ALN 56 (2026-11-16) — QĐ 366 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261117_andy_aln_qd377_duyet_cons077_tong_hop.md | chat phiên ALN 61 (2026-11-17) — QĐ 377 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261117_andy_aln_qd378_duyet_exp141_v03.md | chat phiên ALN 61 (2026-11-17) — QĐ 378 (viết tại dự án, không chép) | — | — |

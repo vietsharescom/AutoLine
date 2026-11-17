@@ -442,6 +442,11 @@ def ghi_excel(m, d, a):
                 wn.append(["", f"cáp {k}", f"{v['video']} video · ảnh good {v['anh_good']} · anomaly {v['anh_anomaly']}"])
         for col, wd in zip("ABC", (30, 46, 120)):
             wn.column_dimensions[col].width = wd
+    # Andy Tin #2283: BẢNG TỔNG (nguồn · ngưỡng YAML ↔ code viết cứng · 70 đặc tính) — scripts/ban_do_dac_ta.py, sheet DT00b
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ban_do_dac_ta
+    ban_do_dac_ta.ghi_sheet(wb, "BAN_DO_tam")
+    print(ban_do_dac_ta.ghi_rpt())                      # Andy Tin #2284: RPT-053 §0b mọi link luôn mới cùng lượt
     # Andy Tin #1795: đổi tên sheet theo mã DTnn (configs/ref018_v3/ma_sheet.yaml — cùng mã ghi trên ô lưu đồ) + mục lục DT00
     ms = v3.DIR / "ma_sheet.yaml"
     if ms.exists():
@@ -454,14 +459,14 @@ def ghi_excel(m, d, a):
             if moi in wb.sheetnames:
                 thu_tu.append(moi)
         ml = wb.create_sheet("DT00_MUC_LUC", 0)
-        ml.append(["Mã", "Sheet", "Ô lưu đồ (KIEN_TRUC_DICH_QD319)", "Dùng", "Nội dung"])
+        ml.append(["Mã", "Sheet", "Ô lưu đồ (KIEN_TRUC_DICH_QD319)", "Dùng", "Nội dung", "Tệp nguồn sinh ra sheet (sửa ở đây, không sửa Excel — Andy Tin #2286)"])
         for s in bang[1:]:
             moi = f"{s['ma']}_{s['ten']}"[:31]
-            ml.append([s["ma"], moi if moi in wb.sheetnames else f"{moi} (chưa sinh)", " · ".join(s["o"]), s["dung"], s["mo_ta"]])
+            ml.append([s["ma"], moi if moi in wb.sheetnames else f"{moi} (chưa sinh)", " · ".join(s["o"]), s["dung"], s["mo_ta"], s.get("nguon", "")])
             if moi in wb.sheetnames:
                 ml.cell(ml.max_row, 2).hyperlink = f"#'{moi}'!A1"
         ml["A1"].font = Font(bold=True)
-        for col, wd in zip("ABCDE", (8, 30, 34, 20, 70)):
+        for col, wd in zip("ABCDEF", (8, 30, 34, 20, 70, 70)):
             ml.column_dimensions[col].width = wd
         con = [n for n in wb.sheetnames if n not in thu_tu and n != "DT00_MUC_LUC"]
         wb._sheets = [wb["DT00_MUC_LUC"]] + [wb[n] for n in thu_tu] + [wb[n] for n in con]
@@ -474,7 +479,11 @@ def so_cu():
     if not OUT_XLSX.exists():
         return ["(chưa có sổ)"]
     t0 = OUT_XLSX.stat().st_mtime + 1
-    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py", ROOT / "src/autoline/spec_pack.py", ROOT / "scripts/bang_view.py", ROOT / "scripts/ma_tran_chuan.py", ROOT / "configs/taxonomy/source_class_mapping_v0.1.yaml", NGUONG_LV, ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json"]
+    nguon = list(v3.DIR.glob("*.yaml")) + [ROOT / "configs/taxonomy/canonical_classes_v0.1.yaml", Path(__file__), ROOT / "src/autoline/ref018_v3.py", ROOT / "src/autoline/spec_pack.py", ROOT / "scripts/bang_view.py", ROOT / "scripts/ma_tran_chuan.py", ROOT / "configs/taxonomy/source_class_mapping_v0.1.yaml", NGUONG_LV, ROOT / "experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/feature_card_v2_lovo.json",
+             ROOT / "scripts/ban_do_dac_ta.py"]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ban_do_dac_ta
+    nguon += [ROOT / t for t in {r[0] for r in ban_do_dac_ta.VIET_CUNG}]
     return [str(p.relative_to(ROOT)) for p in nguon if p.exists() and p.stat().st_mtime > t0]
 
 

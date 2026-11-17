@@ -1,153 +1,168 @@
-Duyệt sơ đồ kiến trúc AutoLine — bản v1.7 nháp
-Đồng ý kiến trúc tổng thể
- Duyệt có điều kiện — chưa duyệt phát hành v1.7
+Duyệt ALN-EXP-141 v0.2 — trước thử nghiệm
+DUYỆT CÓ ĐIỀU KIỆN — CHƯA GO CHẠY X141
+Tôi đã đọc toàn bộ README v0.2, gồm nguồn dữ liệu, bảng đối chiếu Technical Specification, chuỗi B0a–B11, sáu chỉ tiêu, rủi ro và lịch sử sửa đổi.
+
+Kết luận: Tôi đồng ý với mục tiêu, phạm vi PILOT và hướng kiến trúc của EXP-141. Tuy nhiên, chưa nên chạy trên 20 ảnh X141 cho đến khi đóng các điểm P0 dưới đây. Lý do chính không phải thiếu thêm mô hình, mà là phải bảo đảm máy thực sự chạy đúng đặc tả đang được kiểm tra và kết quả đo không bị sai lệch bởi cách review.
+1. Những phần tôi duyệt
+Phần	Kết luận	Lý do
+PILOT_X141, không phải nghiệm thu	Duyệt	Phân biệt rõ pilot với Gold v2 và good-enough
+GPT tắt, không train, 0 USD	Duyệt	Giữ đúng giới hạn thử nghiệm
+Chạy máy trên 917 ảnh, người review 20 ảnh	Duyệt	Phân biệt thống kê phân bố với đánh giá có nhãn
+X141 gồm 20 ảnh / 10 video	Duyệt có giới hạn	Phù hợp pilot công người; chưa đủ để kết luận tổng quát
+RF-DETR một lớp, box còn lại vẫn lưu	Duyệt	Không biến top 7 thành cơ chế loại bỏ ứng viên
+SAM 3 tách vết, đo 17 đặc tính, gọi lớp và cờ	Duyệt hướng	Đúng mục tiêu kiểm tra toàn chuỗi
+Bản có / không đặc tính trên cùng box	Duyệt hướng	Có thể so sánh có kiểm soát nếu sửa cách đo và review
+X141 không dùng làm train hay Gold	Duyệt	Tránh biến dữ liệu pilot thành dữ liệu huấn luyện hoặc nghiệm thu
+
+Các giới hạn về model đã thấy video, cáp B/C không có ảnh lỗi và việc X140F đã được đo trước được README ghi nhận tương đối rõ. Đây là điểm tốt, cần giữ nguyên trong báo cáo kết quả. 【turn82file0】
+2. P0 — phải sửa trước khi chạy
+P0.1. Khóa được sự tương đương giữa Sổ đặc tính và code
+Đây là điều kiện quan trọng nhất.
+
+README tự xác nhận hiện trạng:
+- Công thức 17 đặc tính trong Sổ đang ghi phiên bản cũ, không khớp do_full_v5.
+- Bộ gọi lớp goi_lop_full.joblib chưa được ghi đầy đủ vào Sổ.
+- Các ngưỡng và tham số trong vung_abrasion.py còn viết cứng.
+- Ba tham số ẩn chưa được đưa vào YAML.
+- DT00b chưa kiểm tra đầy đủ sự tương ứng giữa Sổ, YAML và code.
+B0a/B0b đi đúng hướng, nhưng tôi yêu cầu đầu ra kiểm tra phải cụ thể hơn:
+1. Mỗi đặc tính có feature_id, công thức, đơn vị, vùng đo, điều kiện hợp lệ và phiên bản công thức.
+2. d_canh phải được xác định rõ là một trong 17 đặc tính hay là đặc tính thứ 18. Không để số lượng đặc tính trong Sổ, code và bộ gọi lớp khác nhau.
+3. Mọi tham số ẩn phải có tên, đơn vị, giá trị, phạm vi áp dụng theo cáp/lớp và nguồn cấu hình.
+4. Bộ gọi lớp phải ghi đủ danh sách đầu vào, thứ tự đầu vào, xử lý giá trị thiếu, phiên bản và SHA-256 model.
+5. DT00b phải kiểm tra được giá trị và công thức thực tế, không chỉ kiểm tra tên feature hoặc tên file.
+6. Thay <commit> bằng commit SHA thực tế hoặc một mã phiên bản bất biến tương đương. Không được để placeholder trong bản khóa.
+Điểm đặc biệt: việc sửa Sổ không tự động chứng minh code đúng. Cần có kiểm thử đối chiếu đầu ra trên cùng input: code hiện tại, code sau ap_chuan.py, và giá trị được tính theo đặc tả đã khóa.
+P0.2. B0b phải xác định chính xác phép tái lập lô 2
+README ghi yêu cầu tái lập 27 / 5 / 23 / 63, nhưng chưa giải thích ngay tại đây bốn con số lần lượt là gì, lấy từ file nào và so sánh theo điều kiện nào.
+
+Tôi yêu cầu ghi rõ:
+- Tên bốn đại lượng, đơn vị và mẫu số.
+- Dataset manifest và SHA của lô 2.
+- Model, code, YAML, NMS, preprocessing, tham số inference và phiên bản đặc tính.
+- Sai số cho phép: tuyệt đối hay tương đối, và tiêu chí nào buộc dừng.
+- File kết quả cũ được dùng làm chuẩn đối chiếu.
+Không được coi việc tái lập bốn con số là đạt nếu chỉ khớp tổng số mà sai phân bố theo ảnh, box hoặc lớp.
+
+Quy tắc: B0b không đạt thì dừng, không chạy X141. Nếu tái lập được với tham số cũ nhưng thay đổi khi dùng px/sợi theo từng cáp, phải lưu bảng chênh lệch riêng; không được trộn hai cấu hình trong cùng một kết quả.
+P0.3. Sửa cách review để đo độ đúng của tên lớp
+Đây là điểm tôi chưa đồng ý với thiết kế B10 hiện tại.
+
+B10 dự kiến hiển thị đồng thời cờ và tên lớp máy. Rủi ro neo theo gợi ý máy đã được ghi ở §7, nhưng chỉ ghi rủi ro là chưa đủ. Nếu Andy nhìn thấy tên lớp máy trước khi chọn lớp, chỉ tiêu “tên lớp đúng” có thể đo mức độ Andy chấp nhận gợi ý, không phải độ đúng độc lập của bộ gọi lớp.
+
+Tôi yêu cầu chia review tên lớp thành hai lượt:
+1. Lượt độc lập: Andy xem box và ảnh nhưng chưa thấy tên lớp máy; chọn lớp hoặc UNCERTAIN.
+2. Lượt có hỗ trợ: mới hiện tên lớp máy; Andy xác nhận hoặc đổi lớp. Ghi nhận việc đổi lớp và lý do.
+Kết quả phải tách:
+- class_accuracy_blind: độ đúng trước khi xem gợi ý máy.
+- class_acceptance_after_reveal: tỷ lệ chấp nhận sau khi xem gợi ý.
+- class_correction_rate: tỷ lệ phải sửa gợi ý máy.
+Không dùng tỷ lệ chấp nhận sau khi hiện tên lớp làm bằng chứng duy nhất rằng bộ gọi lớp chính xác.
+P0.4. Khóa định nghĩa phép tính sáu chỉ tiêu
+Bảng §4 đã có hướng đo đúng, nhưng cần định nghĩa chính xác đơn vị và phép ghép trước khi chạy. 【turn82file0】
+
+Cờ bắt lỗi
+
+Công thức hiện tại:
+\[
+\frac{\text{box Andy giữ có cờ đỏ}}
+{\text{tổng box Andy giữ}}
+\]
+
+Đây là tỷ lệ box lỗi được gắn cờ trong các box Andy xác nhận, gần với recall của cờ trên các box được giữ. Không phải precision của cờ. Giữ được công thức, nhưng nên gọi tên chính xác.
+
+Cờ gọn
+\[
+\frac{\text{box cờ đỏ}}
+{\text{tổng box được xét}}
+\]
+
+Đây là tỷ lệ workload bị đưa vào cờ đỏ. Cần nêu rõ mẫu số là toàn bộ box trước hay sau dedup và trước hay sau lọc ngoài cable strip.
+
+Cờ đúng
+\[
+\frac{\text{box cờ đỏ Andy xác nhận là lỗi}}
+{\text{tổng box cờ đỏ được Andy đánh giá}}
+\]
+
+Cần giữ riêng với chỉ tiêu cờ bắt lỗi. Không gộp hai tỷ lệ này.
+
+Tìm vết
+
+Công thức hiện tại dùng “vết máy tìm / (vết máy tìm + Andy vẽ thêm)” cần được làm rõ:
+- Ghép box/mask máy với Reference bằng quy tắc one-to-one nào?
+- Một vết bị chia thành nhiều box được tính ra sao?
+- Box trùng từ RF và PIXEL_REGION được dedup thế nào?
+- Một box máy ghép với hai vết người vẽ có được tính là một hay hai?
+- IoU 0,3 là ngưỡng chính, IoU 0,5 là báo cáo phụ — cần giữ nhất quán.
+Không dùng số lượng box thay thế số lượng defect instance. Nếu không có quy tắc ghép một-một, recall có thể bị tăng hoặc giảm tùy cách đếm.
+
+Tên lớp đúng
+
+Phải chốt mẫu số là các box có Reference class hợp lệ, đã được Andy đánh giá, và không phải UNCERTAIN. Cần báo cả số lượng mẫu theo lớp; không chỉ báo tỷ lệ tổng.
+P0.5. Không gọi “có đặc tính” là cải thiện nhờ đặc tính nếu nhánh can thiệp vẫn gộp nhiều thay đổi
+Hiện hai nhánh gồm:
+- Không đặc tính: DINOv2 chỉ ảnh.
+- Có đặc tính: DINOv2 + 17 đặc tính + chặn ABRASION.
+Do đó, nếu nhánh có đặc tính tốt hơn, chưa thể kết luận phần tăng đến từ 17 đặc tính. Nó có thể đến từ chặn ABRASION.
+
+Tôi chấp nhận phép so sánh này cho pilot nếu báo đúng tên là:
+
+DINOv2-only so với DINOv2 + 17 features + ABRASION gate.
+
+Không viết kết luận “17 đặc tính làm tăng độ chính xác” nếu chưa tách ablation. Bản thử nghiệm sau có thể tách riêng:
+- DINOv2-only.
+- DINOv2 + 17 đặc tính.
+- DINOv2 + 17 đặc tính + ABRASION gate.
+Đối với X141, không cần mở rộng thêm nhánh nếu vượt ngân sách pilot; chỉ cần giới hạn đúng kết luận.
+P0.6. Xác định rõ nguồn và trạng thái của box/mask
+Tôi muốn mỗi box và mask có lineage đủ để truy ngược:
+- RF_DETR, PIXEL_REGION, hoặc nguồn khác.
+- Box gốc, box sau NMS, box sau lọc cable strip.
+- Mask từ SAM, mask đã sửa, mask lỗi hoặc không có mask.
+- validity và failure_reason.
+- Feature nào không đo được và lý do.
+- Box nào là box trùng sau merge/dedup.
+NO_VALID_MASK không được hiểu là không có lỗi. Box không có mask hợp lệ vẫn phải được tính trong đánh giá box nếu Reference xác nhận có defect. Nếu không, kết quả sẽ vô tình chỉ đánh giá những vùng mà SAM đã tách được.
+3. P1 — nên bổ sung vào README trước khi khóa bản chạy
+1. Báo cáo theo video và cáp: 20 ảnh là pilot, 10 video là đơn vị nhóm; không xem 20 ảnh là 20 quan sát độc lập.
+2. Báo số lượng mẫu bên cạnh tỷ lệ: ví dụ 75% phải kèm n/N. Với số mẫu nhỏ, tỷ lệ cao vẫn có thể không ổn định.
+3. Báo riêng cáp B/C: không có defect trong mẫu thì kết quả gọi lớp và bắt lỗi phải là NOT EVALUABLE, không phải 100% đúng.
+4. Báo active_seconds và thời gian chờ riêng: không cộng thời gian GPU hoặc thời gian máy xử lý vào công người.
+5. Lưu thao tác review: giữ, bỏ, đổi lớp, sửa box, vẽ thêm, mở rộng/thu nhỏ, và trạng thái chưa chắc chắn.
+6. Không dùng kết quả 917 ảnh để báo P/R: phần này chỉ được dùng báo phân bố, số ứng viên, tỷ lệ mask hợp lệ và phân bố đặc tính.
+7. Không tự động nâng bậc feature: kết quả pilot chỉ được đưa ra đề xuất. Một dòng ĐẠT trên X141 không tự động đủ điều kiện chuyển THRESHOLD_VALIDATED hoặc cấp quyền xep_hang.
+4. Sáu chỉ tiêu §4: tôi chấp nhận mức mục tiêu, nhưng không chấp nhận coi đó là chuẩn nghiệm thu
+Chỉ tiêu	Mức mục tiêu trong README	Cách tôi chấp nhận kết quả
+Công người	≤ 28 giây/ảnh	Mục tiêu pilot, phải so với chất lượng cuối tương đương
+Cờ bắt lỗi	≥ 75%	Báo n/N, theo video và lớp
+Cờ gọn	≤ 50%	Báo tỷ lệ workload, không suy ra độ chính xác
+Cờ đúng	Báo số	Báo precision của cờ, kèm mẫu số
+Tìm vết	≥ 0,65	Báo IoU 0,3 chính và 0,5 phụ, có quy tắc ghép
+Tên lớp đúng	≥ 70%	Ưu tiên kết quả trước khi hiện gợi ý máy
+
+Có hai điểm cần nhấn mạnh:
+- Mốc công người 28 giây/ảnh là mục tiêu giảm 20% so với 34,9 giây/ảnh, không phải bằng chứng rằng hệ thống đã tiết kiệm công nếu chất lượng cuối thấp hơn.
+- Không nên kết luận “đạt” chỉ dựa trên tỷ lệ tổng khi khoảng tin cậy theo video còn rộng. README đã ghi “CHƯA RÕ” khi KTC chồng mức; cần giữ nguyên quy tắc này.
+5. Điều kiện GO cuối cùng
+Checklist trước khi chạy X141
+
+0/7 điều kiện được xác nhận
 
 
-Tôi đã đọc sơ đồ Mermaid đính kèm, gồm luồng Cold Start, Good Enough, Stage 1, Stage 2 và các cập nhật v1.7. Đây là bản v1.7 NHÁP, chưa thay thế bản hiện hành; chính phần chú thích đầu sơ đồ cũng ghi đang chờ Andy duyệt. Pasted text.txt
+[ ] B0a: Sổ V3, DT00b, YAML và code đồng bộ; không còn placeholder commit.
+[ ] B0b: tái lập lô 2 theo đúng bốn đại lượng đã định nghĩa; lưu artifact đối chiếu.
+[ ] B0c: X140F và X141 đăng ký registry, manifest, SHA-256 và leak guard pass.
+[ ] B10: review hai lượt cho tên lớp; ghi active_seconds và thao tác.
+[ ] §4: công thức sáu chỉ tiêu, matching, dedup và mẫu số được khóa.
+[ ] Mọi cấu hình/model/code/prompt/SAM/NMS/preprocessing được pin hash; GPT tắt, train tắt.
+[ ] Andy duyệt README phiên bản cuối theo QĐ109.
+Danh sách này dùng để tự kiểm tra; không thay thế xác nhận kỹ thuật hoặc quyết định của Andy.
 
-
-Kết luận: Tôi đồng ý hướng kiến trúc mới. Những thay đổi quan trọng đã được thể hiện đúng: RF-DETR + pixel tạo candidate; GPT là VLM Gateway chứ không còn là detector chính; GPT Discovery vẫn có vai trò phụ trợ; Gold được giữ riêng và chấm sau khi đóng băng; hai cổng chất lượng và công người tách biệt; Stage 2 được duyệt riêng.
-
-Tuy nhiên, tôi chưa đề nghị chốt bản v1.7 trước khi sửa 6 điểm P0 dưới đây.
-1. Những phần tôi đồng ý duyệt
-Thành phần	Đánh giá
-Phân vai dữ liệu DEV / CALIBRATION / EF / TEST GOLD	Đồng ý
- Phân vai trước khi xem nháp, không ép đủ bốn tập nếu chưa có video độc lập
-K0 — tri thức nền	Đồng ý
- Chuẩn là cây lớp AutoLine + REF-018; Hydro không được nâng thành Gold hoặc chuẩn hình học
-RF-DETR + Pixel + GPT Discovery	Đồng ý
- Các nguồn cùng tạo candidate, giữ lineage và không loại proposal chỉ vì điểm thấp
-GPT Classification + Decision Policy	Đồng ý
- GPT gọi lớp; máy đo đặc tính; chính sách quyết định trạng thái, không bỏ phiếu ngầm
-Feature Card	Đồng ý
- Mặc định DESCRIPTIVE_ONLY; chỉ VALIDATED theo lớp × miền × cáp
-PREFILL L1/L2/L3	Đồng ý
- L1 REVIEW, L2 điền sẵn có người xác nhận; L3 chưa lớp nào được bật
-SAM 3 sau xác nhận	Đồng ý
- Không biến mask SAM thô thành GT
-Gold sau đóng băng	Đồng ý
- Không dùng Gold để train hoặc điều chỉnh trong lúc chấm
-Hai cổng Good Enough	Đồng ý
- Gate 1 chỉ lấy Gold; Gate 2 chỉ lấy tập đo công
-Stage 2	Đồng ý
- Tách Validation Stage 2, kiểm nhãn trước train và chỉ chọn model trên Validation
-
-Đặc biệt, tôi đánh giá cao việc giữ nguyên các mã James [J1-n] và [J2-n]: sơ đồ đã giữ được mạch Cold Start → Stage 1 → Stage 2 thay vì biến thành một pipeline rời rạc.
-2. Sáu điểm P0 phải sửa trước khi chốt v1.7
-P0-1 — RP Pixel GT đang có mũi tên vào ô đo đặc tính
-Hiện sơ đồ có:
-
-14r REFERENCE PIXEL GT → 14 Đo đặc tính từng candidate
-
-Đây là điểm cần sửa quan trọng nhất.
-
-RP-HY-v1 và RP-LV-v1 của EXP-139 là tập Reference để đo và kiểm chứng khả năng bám pixel. Không được để mũi tên khiến người đọc hiểu rằng Reference Pixel GT được đưa vào luồng inference, hoặc dùng để hiệu chỉnh chính kết quả đang được chấm.
-
-Sửa đề xuất:
-- Bỏ mũi tên 14r → 14.
-- Thêm một nút riêng: 14s · Pixel Engine Evaluation.
-- Nối 14r → 14s.
-- Nối output pixel engine đã đóng băng từ ô 11/27 hoặc cấu hình đo tương ứng vào 14s.
-- 14s báo coverage, mask quality, skeleton và các metric theo lớp × nguồn.
-- Không nối output đánh giá ngược vào quyết định sản xuất cho đến khi có EXP và phê duyệt riêng.
-Như vậy, RP là Reference độc lập, không phải đầu vào của chính hệ thống đang được đánh giá.
-P0-2 — Ô 28 cần đóng băng đầy đủ cấu hình có thể làm thay đổi kết quả
-Ô 28 hiện ghi model, prompt, profile, feature code, ngưỡng, policy và cấu hình. Tôi đồng ý nhưng danh sách chưa đủ rõ để tái lập một lần chấm.
-
-Bổ sung vào cấu hình đóng băng:
-- Model/checkpoint và hash.
-- Class tree, taxonomy và annotation specification.
-- Preprocessing, resize, crop/tiling và chuẩn hóa ảnh.
-- RF-DETR inference parameters, NMS/dedup và candidate filtering.
-- Pixel engine, SAM 3, phiên bản thuật toán và tham số.
-- DINOv2 checkpoint, logistic model và feature code.
-- Prompt, Class Card, RAG snapshot nếu bật.
-- Cable profile, decision policy, threshold và runtime configuration.
-- Dataset manifest và hash dữ liệu đầu vào.
-Điều kiện: thay đổi bất kỳ thành phần nào ảnh hưởng kết quả thì phải sinh fid000_version hoặc system_version mới. Không được dùng tên phiên bản giống nhau cho hai cấu hình khác nhau.
-P0-3 — Ô 28a phải thể hiện rõ các điều kiện chấp nhận Test Gold
-Ô 28a đã có “4 cờ độc lập + prior_proposal_exposure”. Đây là đúng hướng, nhưng chữ “4 cờ” chưa đủ để người triển khai biết chính xác điều kiện nào bắt buộc.
-
-Theo hướng đã thảo luận ở FID-002, cần ghi cụ thể:
-- model_unseen
-- development_unseen
-- physical_segment_independent
-- Bốn điều kiện B4 theo đúng định nghĩa FID-002.
-- annotation_blind và prior_proposal_exposure phải được ghi nhận riêng; không đánh đồng chúng với tính độc lập của dữ liệu.
-Không suy ra physical_segment_independent chỉ từ việc khác video. Cần xác định quan hệ giữa các video và đoạn cáp vật lý.
-
-Nếu một cờ bắt buộc thiếu hoặc không xác minh được, không được coi Gold đó là hợp lệ để PASS.
-P0-4 — Ô 35a NOT EVALUABLE cần phân biệt thiếu Gold với thiếu tập đo công
-Hiện ô 35a ghi chưa có Gold độc lập hợp lệ. Nhưng theo FID-000 §3.16 M3, Gate 1 và Gate 2 có thể thiếu điều kiện độc lập với nhau.
-
-Tôi đề nghị:
-- Thiếu TG hợp lệ → Gate 1 NOT_EVALUABLE.
-- Thiếu EF hợp lệ → Gate 2 NOT_EVALUABLE.
-- Không xóa kết quả Gate 1 chỉ vì Gate 2 chưa có dữ liệu.
-- Overall GOOD_ENOUGH = NOT_EVALUABLE nếu thiếu một trong hai cổng bắt buộc.
-- Phân biệt nguyên nhân và hành động khắc phục.
-Đường khắc phục cũng phải tách:
-- Thiếu Gold → bổ sung video/segment độc lập và tạo Gold mới.
-- Thiếu EF → bổ sung tập đo công hợp lệ.
-- Không được mặc định mọi trường hợp NOT EVALUABLE đều giải quyết bằng ô 37–38 Gold v2.
-P0-5 — GPT Classification và GPT Verification không được tính thành hai nguồn độc lập
-Ô 16 GPT Classification và ô 17 GPT Verification đều có GPT tham gia. Điều này hợp lý nếu chức năng khác nhau:
-- Classification: đề xuất lớp.
-- Verification: kiểm tra đề xuất có mâu thuẫn với Class Card/spec hay không.
-Nhưng nếu cùng model, cùng prompt lineage hoặc cùng nguồn dữ liệu, đây không phải hai phiếu độc lập.
-
-Bổ sung vào ô 17:
-
-GPT Verification là consistency check, không phải một nguồn xác nhận độc lập với GPT Classification. Cùng lineage = một nguồn bằng chứng.
-
-Tương tự, GPT Discovery và GPT Classification cùng dùng một model không được tính thành hai phiếu xác nhận cho cùng một vùng.
-P0-6 — Ô 35 PASS không được tự động mở quyền Stage 1 nếu điều kiện theo lớp chưa đạt
-Ô 35 hiện nối PASS tới ô 39 Stage 1. Điều này dễ khiến người đọc hiểu PASS toàn hệ thống đồng nghĩa mọi lớp được vận hành ở cùng mức tự động.
-
-Trong khi kiến trúc của bạn là tự động hóa theo lớp × miền × cáp.
-
-Sửa đề xuất:
-- PASS cho phép chuyển sang Stage 1 trong phạm vi lớp, miền, cáp và cấu hình đã đạt.
-- Lớp chưa đạt L2 tiếp tục L1 REVIEW.
-- Lớp chưa có dữ liệu đủ tin cậy không được hưởng quyền PREFILL chỉ vì lớp khác đã đạt.
-- L3 vẫn cần phê duyệt riêng và chưa được bật mặc định.
-Đây là điểm cần thiết để giữ đúng chính sách QĐ 119.
-3. P1 — Nên chỉnh để sơ đồ dễ vận hành hơn
-Ô	Đề xuất
-03–07	Ghi rõ vai trò tập được gán trước khi mở nháp; thêm physical_segment_group và lineage để kiểm tra độc lập
-12–17	Bổ sung trường provenance/lineage cho từng nguồn và trạng thái NO_OPINION, CONFLICT_REVIEW, UNCERTAIN_REVIEW
-14	Phân biệt đặc tính mô tả với đặc tính đã VALIDATED; đặc tính chưa xác thực không được tự động bác box
-18–24	Nêu rõ mức L2 là theo lớp × miền × cáp, không chỉ theo tên lớp
-25–27	Phân biệt người sửa nhãn/box với người xác nhận mask; mask SAM sau xác nhận vẫn cần lưu nguồn và lịch sử sửa
-28a–30	Ghi đầy đủ provenance cho box may_de_xuat và nguoi_them; box người thêm phải được tính riêng trong recall
-31–35	Hiển thị Gate 1, Gate 2 và overall status độc lập; thêm trạng thái NOT_EVALUABLE cho từng cổng
-40–44	Đo công và chất lượng theo đúng lớp đang vận hành; không lấy kết quả Q4 hoặc Gold làm threshold tuning
-45–53	Thêm version/hash cho model Stage 2, validation split và mỗi lần chọn model
-53–54	Bàn giao phải ghi phiên bản Gold, số lần sử dụng, phạm vi lớp được phép và giới hạn bằng chứng
-
-Một điểm nữa: ô 27 và 43 đều là SAM sau người xác nhận. Nên dùng cùng một mô tả chuẩn và cùng quy tắc provenance, để không vô tình có hai cách xử lý mask khác nhau giữa Cold Start và Stage 1.
-4. P2 — Có thể để sau
-- Thêm một sơ đồ con riêng mô tả chi tiết Candidate Store và lifecycle KEEP / REVIEW / REJECT.
-- Mô tả riêng luồng cập nhật Cable Profile khi gặp NEAR, OOD, COLD_START.
-- Thêm nhánh quản lý model registry và rollback.
-- Tách sơ đồ giao diện người dùng khỏi sơ đồ kiến trúc logic để tránh quá tải.
-- Bổ sung chi tiết metric EXP-139 vào sơ đồ con, không nên đưa toàn bộ skeleton/IoU/boundary vào lưu đồ tổng.
-5. Bảng quyết định duyệt
-Hạng mục	Quyết định
-Kiến trúc tổng thể	Đồng ý
-Cold Start / J1	Đồng ý
-Stage 1 / J2	Đồng ý
-Stage 2	Đồng ý về hướng
-Gold độc lập và Good Enough	Đồng ý sau P0
-Pixel Reference EXP-139	Tách khỏi inference trước khi chốt
-PREFILL theo lớp	Đồng ý, phải giới hạn phạm vi
-L3 tự chấp nhận	Chưa bật
-Train/retrain Stage 2	README và quyết định chạy riêng
-Phát hành sơ đồ v1.7	Chờ sửa P0 và Andy duyệt
-
-Phán quyết của tôi: duyệt kiến trúc tổng thể và hướng chỉnh sửa mới nhất. Chưa duyệt bản v1.7 để thay thế sơ đồ hiện hành, chưa duyệt chạy Stage 2, chưa duyệt mở L3 và chưa duyệt quyền PREFILL hàng loạt.
-
-Sau khi sửa 6 điểm P0, có thể đưa sơ đồ v1.7 cho Andy duyệt theo QĐ 109. Đây là ý kiến tư vấn kiến trúc, không phải quyết định phê duyệt chính thức thay Andy. Pasted text.txt
-
-
-Nếu bạn gửi bản Mermaid đã sửa, tôi có thể cross-check lần cuối theo từng mũi tên và điều kiện chuyển trạng thái để xác nhận không còn luồng rò rỉ Gold hoặc dùng Reference sai vai trò.
+Sau khi đủ các điều kiện trên: có thể GO chạy B1–B11 trên X141 theo đúng phạm vi pilot. Nếu một điều kiện P0 chưa đạt, dừng ở bước chuẩn bị tương ứng; không chạy nửa chuỗi rồi dùng kết quả để kết luận toàn chuỗi.
+6. Quyết định cuối
+- Duyệt: mục tiêu, kiến trúc, phạm vi PILOT_X141, hai nhánh có/không đặc tính, giới hạn dữ liệu, GPT tắt, không train.
+- Duyệt có điều kiện: B0a–B0c, B1–B11 sau khi đóng P0 và khóa README.
+- Chưa duyệt: chạy X141 ngay theo nguyên trạng v0.2; nâng bậc đặc tính dựa trên kết quả pilot; dùng X141 làm Gold hoặc nghiệm thu good-enough.
+- Trạng thái hiện tại: README v0.2 vẫn là DRAFT, chờ Andy duyệt theo QĐ109. Tôi không coi việc tư vấn này là quyết định chính thức thay Andy.
+Điểm quan trọng nhất: EXP-141 phải chứng minh rằng toàn chuỗi đang chạy đúng Technical Specification đã khóa, rồi mới đo xem chuỗi đó giúp con người bao nhiêu. Không được để chính luật đang thử nghiệm trở thành thước chấm cho kết quả của nó.

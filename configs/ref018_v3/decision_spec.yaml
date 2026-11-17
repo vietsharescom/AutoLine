@@ -314,3 +314,15 @@ dong:
   viec: cham_muc
   viec_suy: false
   ly_do: 'dòng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
+- feature_id: LONG_SCRATCH.d_canh
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'EXP-141 B0a (QĐ 378): luật là lỗi QĐ 372 — lỗi ↔ khách chấp nhận (mức), chỉ gan_co khi < THRESHOLD_VALIDATED'
+- feature_id: ABRASION.d_canh
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'EXP-141 B0a (QĐ 378): luật là lỗi QĐ 372 — lỗi ↔ khách chấp nhận (mức), chỉ gan_co khi < THRESHOLD_VALIDATED'
+- feature_id: DEPOSIT.d_canh
+  viec: cham_muc
+  viec_suy: false
+  ly_do: 'EXP-141 B0a (QĐ 378): luật là lỗi QĐ 372 — lỗi ↔ khách chấp nhận (mức), chỉ gan_co khi < THRESHOLD_VALIDATED'

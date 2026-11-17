@@ -40,6 +40,9 @@ HO = {
                      "cong_thuc": "đo trên box / mask, chia bề rộng sợi tại chỗ (sợi, sợi², độ so trục sợi)", "script": []},
     "ti_le_vung": {"ten": "tỉ lệ pixel trong vùng (0–1)", "cong_thuc": "số pixel đạt điều kiện ÷ số pixel vùng", "script": []},
     "luat": {"ten": "luật gộp nhiều đặc tính", "cong_thuc": "xem README thí nghiệm", "script": []},
+    "vet_tru_vanh": {"ten": "chênh vết − vành 1 sợi (chuỗi Stage 0 / QĐ 372, EXP-141 B0a)",
+                     "cong_thuc": "giá trị trong mask vết SAM 3 (crop + zoom trong box ∩ dải cáp) − giá trị vành rộng 1 sợi quanh vết; đơn vị theo sợi; 16 chỉ tiêu d_* (do_full_v5)",
+                     "script": ["experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py"]},
     "muc": {"ten": "ngưỡng mức chuyên gia Hydro (Tin #1418 / QĐ 290)",
             "cong_thuc": "đặc tính đo trên box / mask chuyên gia, ngưỡng Youden giữa 2 mức, KTC theo video",
             "script": ["docs/records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/V1_CAY_LOP/khao_sat_muc_do.py"]},
@@ -63,6 +66,8 @@ def _ho(f, t2):
         return "muc"
     if ma == "luat_scratch":
         return "luat"
+    if ma.startswith("d_"):                      # EXP-141 B0a (QĐ 378): họ vết − vành của chuỗi Stage 0
+        return "vet_tru_vanh"
     if ma == "dai_rong_mask":
         return "hinh_hoc_soi"
     if "MAD nền cùng video" in dv:
@@ -82,7 +87,7 @@ def _khai_niem(fid):
     ma = fid.split(".", 1)[1]
     if ma.startswith("muc_"):
         ma = ma.split(".", 1)[1]
-    return re.sub(r"^z_", "", ma)
+    return re.sub(r"^(z_|d_)", "", ma)               # z_ = họ z · d_ = họ vết − vành (cùng khái niệm)
 
 
 def _bat_dinh(s):

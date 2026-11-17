@@ -1,5 +1,14 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-17 — phiên 61
+- **ALN-CONS-077** phiếu tư vấn "đặc tính kỹ thuật có giúp máy + giảm công người không" (v0.3 + bản gửi + sơ đồ) · Grok + GPT trả lời · **báo cáo tổng hợp v0.3 APPROVED — QĐ 377** (thiết kế đơn giản §4b, D1–D6) · GPT cross-check README → **EXP-141 v0.3 APPROVED — QĐ 378**.
+- **Bảng tổng đặc tả** Sổ V3 sheet **DT00b_BAN_DO** (`scripts/ban_do_dac_ta.py`: nguồn + code đọc · ngưỡng YAML ↔ số viết cứng · 73 feature_id) · **RPT-053 §0b mọi link máy sinh** · hook **`scripts/so_tu_dong.py`** tự sinh Sổ khi nguồn đổi · `ma_sheet.yaml` thêm `nguon` từng sheet · RPT-053 v1.1 (L1b tham số ẩn · L5 công thức Sổ ≠ chuỗi).
+- **EXP-141 B0a:** Sổ thêm `<LOP>.d_canh` (họ `vet_tru_vanh@6780ac4`) · `chuan_v02_khoa.yaml` thêm `tham_so_an` + `bo_goi_lop` + số chặn ABRASION · khôi phục `chuan_anh` (bộ sinh `ref018_tu_dien.py` làm mất). **B0b ĐẠT:** `src/autoline/ap_chuan.py` đọc ngưỡng từ YAML, tái lập lô 2 27 / 5 / 23 / 63 lệch 0 box / lớp / vùng (`tuong_duong.py`, test 5). **B0c:** X141 20 ảnh / 10 video (7 anomaly / 13 good, Andy Tin #2310) · registry CA-LV-c140f + CA-LV-x141.
+- RPT-038 §9b T61–T63 · sổ cái SC-20261117-20 / 21 / 22 · test 1542.
+
+## 2026-11-17 — phiên 60 (tiếp)
+- **ALN-RPT-053** Technical Specification tổng hợp (Andy Tin #2261 / #2262, không code): 5 việc · 5 phần + nguồn · bản đồ cũ / mới · lệch L1–L4 · 3 lớp LineVue · 16 thử nghiệm · quy tắc cập nhật · CLAUDE.md trỏ cửa vào.
+
 ## 2026-11-17 — phiên 60
 - **END:** README **EXP-141 v0.1 DRAFT** (T52 Stage 0 lượt 3, chờ Andy duyệt) · RPT-051 (gom cụm, phụ) · RPT-052 (trùng RPT-049) · **RPT-049 §8** báo cáo chi tiết áp thử QĐ 372 · **CA-054** + `check_docs` RPT ≥ 051 phải có "Kết quả cũ đã tra" · backlog ALN-353 · SES-60 · SC-20261117-19.
 - **QĐ 374 — THAY ĐỔI KIẾN TRÚC (phạm vi):** chọn **PA 2** — giai đoạn 1 chuẩn + model chỉ LineVue (lớp do khảo sát LineVue quyết — Tin #2208; theo good / anomaly khách); giai đoạn 2 = Hydro · cáp khác · lớp hiếm · > 8 lớp. Ghi SAD v1.6a (Version History + §1 "Phạm vi theo giai đoạn").

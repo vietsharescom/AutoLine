@@ -191,6 +191,25 @@
   {
    "node": "ABRASION",
    "tang": 1,
+   "feature_id": "ABRASION.d_canh",
+   "ten": "Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)",
+   "don_vi": "chênh năng lượng cạnh (vết − vành)",
+   "chieu": ">",
+   "nguong": "≥ 88 (QĐ 372)",
+   "nguong_z": null,
+   "auc_linevue": 0.847,
+   "n_linevue": 118,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": null,
+   "ly_do": ""
+  },
+  {
+   "node": "ABRASION",
+   "tang": 1,
    "feature_id": "ABRASION.z_coh",
    "ten": "coh đồng hướng vân — dạng tương đối",
    "don_vi": "z (MAD nền cùng video)",
@@ -666,6 +685,25 @@
   {
    "node": "DEPOSIT",
    "tang": 1,
+   "feature_id": "DEPOSIT.d_canh",
+   "ten": "Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)",
+   "don_vi": "chênh năng lượng cạnh (vết − vành)",
+   "chieu": ">",
+   "nguong": "≥ 88 (QĐ 372)",
+   "nguong_z": null,
+   "auc_linevue": 0.847,
+   "n_linevue": 118,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": null,
+   "ly_do": ""
+  },
+  {
+   "node": "DEPOSIT",
+   "tang": 1,
    "feature_id": "DEPOSIT.z_canh",
    "ten": "năng lượng cạnh — dạng tương đối",
    "don_vi": "z (MAD nền cùng video)",
@@ -847,6 +885,25 @@
    "n_linevue": 209,
    "auc_hydro": 0.887,
    "n_hydro": "142",
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": null,
+   "ly_do": ""
+  },
+  {
+   "node": "LONG_SCRATCH",
+   "tang": 1,
+   "feature_id": "LONG_SCRATCH.d_canh",
+   "ten": "Năng lượng cạnh — vết − vành 1 sợi (chuỗi Stage 0)",
+   "don_vi": "chênh năng lượng cạnh (vết − vành)",
+   "chieu": ">",
+   "nguong": "≥ 88 (QĐ 372)",
+   "nguong_z": null,
+   "auc_linevue": 0.847,
+   "n_linevue": 118,
+   "auc_hydro": null,
+   "n_hydro": null,
    "trang_thai": "MEASURED",
    "quyen": "chi_gan_co",
    "dung_cho_gpt": "bằng chứng LineVue",
@@ -1352,5 +1409,5 @@
    ]
   }
  ],
- "sha256": "adfc465bfd9dc700c9088fb4ae841295a7e75320e6fd4e96a5ca480365e7d696"
+ "sha256": "ca61dd84dab0e0858caf252b3666e8facc0730d7dadb6b435dc6ecf75d2ddf36"
 }
