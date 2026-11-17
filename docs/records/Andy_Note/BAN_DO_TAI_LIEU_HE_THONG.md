@@ -8,7 +8,7 @@
 
 | Tên | Mở | Đường dẫn đầy đủ | Vai trò | Phiên bản / trạng thái |
 |---|---|---|---|---|
-| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 393 mục |
+| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 399 mục |
 | 3 slide James | [mở](../source/20261009_james_slides) | `D:\AutoLine\docs\records\source\20261009_james_slides` | đề bài gốc (cold start · Stage 1 · Stage 2) | thư mục · 4 mục |
 | QĐ 319 kiến trúc đích | [mở](../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) | `D:\AutoLine\docs\records\source\20261114_andy_aln_qd319_duyet_kien_truc_dich.md` | duyệt kiến trúc | v1.0 |
 | QĐ 322 Gold là cổng chấm | [mở](../source/20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md) | `D:\AutoLine\docs\records\source\20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md` | Gold giữ chỗ video, vẽ ô 28a | v1.2 |
@@ -76,7 +76,7 @@
 | README EXP-121 Qwen + class card | [mở](../../../experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md) | `D:\AutoLine\experiments\ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | Cấu hình nháp đang vận hành (nháp B) | [mở](../../../configs/stage1_nhap.yaml) | `D:\AutoLine\configs\stage1_nhap.yaml` | RF 1 lớp + top-7, GPT tắt — hệ chạy thật hôm nay | v0.2 |
 | Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 32 mục |
-| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 100 mục |
+| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 101 mục |
 
 ## Kiểm tra
 Mọi đường dẫn đều có thật.

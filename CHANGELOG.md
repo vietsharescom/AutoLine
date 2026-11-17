@@ -1,5 +1,13 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-17 — phiên 57
+- Mới: EXP-113 `phan_tich_v2.py` (Stage 0 lô 2: Đúng 27 %, 34,9 s / ảnh) · backlog ALN-349.
+
+## 2026-11-16 — phiên 56
+- **QĐ 360–366**: EXP-113 bỏ vẽ mù → bẫy → thu gọn → bỏ bẫy · EXP-140 duyệt v0.3 / v0.4 · Stage 0 lô 2 xếp hạng NGHI NẶNG.
+- Mới: `scripts/trang_verify_de_xuat.py` · `scripts/trang_duyet_nhanh.py` · `scripts/nhan_verify_de_xuat.py` · `tests/test_trang_verify_de_xuat.py` · `tests/test_verify_1h.py` · `tests/test_cham_4h.py` · EXP-139 `trang_verify_1h.py` · `nhan_verify_1h.py` · `cham_4h.py` · `so_box_gt_mask.py` · `so_box_a_b.py` · EXP-113 `dung_goi_v1/v2.py` · `danh_co_v1.py` · `phan_tich_v1.py` · `so_good_anomaly.py` · **EXP-140** (README · `trang_chon_muc.py` · `do_vet.py` · `do_vet_v4.py`) · nguồn QĐ 360–366.
+- Sửa: `src/autoline/bam_pixel.py` (`iou_dung_sai` · `box_3_cau`) · `tests/test_bam_pixel.py` · EXP-113 / EXP-139 README · TASK v0.2 §6b0 (+ Word) · RPT-046 §0 · RPT-038 T50–T53 · AIMS §6 · backlog ALN-342…348 · pipeline_map (EXP-140).
+
 ## 2026-11-16 — phiên 55
 - **QĐ 353–359**: cross-check AI từng tài liệu gói GT → sửa → **QĐ 359 duyệt gói GT** (FID-002 v0.7 · FID-000 v1.0 · EXP-113 v1.1 · EXP-139 v0.3 · lưu đồ v1.7).
 - Mới: `src/autoline/ma_tap.py` · `bam_pixel.py` · `huong_cap.py` · `cong_gt.py` + `tests/test_ma_tap.py` · `test_bam_pixel.py` · `test_huong_cap.py` · `test_cong_gt.py` · EXP-139 `chon_mau.py` · `chay_may.py` · CONS-076 REQUEST + REPORT + nguyên văn · nguồn QĐ 353–359 · SES-55.

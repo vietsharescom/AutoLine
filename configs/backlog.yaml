@@ -2298,10 +2298,21 @@ items:
   cha: ALN-053
   ten: 'Andy duyệt README EXP-113 v1.2 DRAFT §3.0 (QĐ 360): verify đề xuất máy + đề xuất bẫy T1–T4 ≈ 20 % · Andy ↔ Claude verify độc lập · V1r ≥ 48 giờ · cờ bắt bẫy < 0,70'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: Andy duyệt (QĐ 109) → Claude code bẫy trong FID-022 (T01)
   dod: 'README v1.2 APPROVED (Andy ghi # tin) → T01 trang verify có bẫy + test lọc bẫy khỏi nhãn'
   tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
+  xac_nhan: 'QĐ 361 (Andy Tin #2000 "duyệt", 16/11 phiên 56) — README EXP-113 v1.2 APPROVED · SC-20261116-25'
+- key: ALN-345
+  loai: Task
+  cha: ALN-053
+  ten: 'T01 / FID-022: trang verify thêm chế độ bẫy cho EXP-113 v1.2 (QĐ 361) — sinh bẫy T1–T4 ≈ 20 % seed 113 · ẩn danh sách bẫy · log thao tác + active_seconds · test lọc bẫy khỏi nhãn'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy verify 20 ảnh trên runs/ALN-EXP-113/verify_v1/verify.html (lượt chạy Stage 0) — 136 đề xuất nháp B, không bẫy (QĐ 363)'
+  dod: 'trang + test xanh (bẫy không lọt vào nhãn / CA-LV-x113) → Bước 0 / 0b khoá hash → 30 ROI → Andy V1'
+  tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
+  xac_nhan: 'P56: trang_verify_de_xuat.py + trang_duyet_nhanh.py + nhan_verify_de_xuat.py (8 test) · Stage 0 lô 1 Andy duyệt 115 / 136 (SC-20261116-28) · bẫy bỏ QĐ 363'
 
 - key: ALN-339
   loai: Task
@@ -3717,3 +3728,41 @@ items:
   ghi_chu: 'Đề xuất #847. 0 USD · ~20 phút GPU. H-b = ALN-051 / 151 (§3) · L-d = Gate 4 N2 (ALN-141).'
   kiem:
   - 'has:experiments/ALN-EXP-025_20261103_LC_O_PHONG_X2/README.md|Status: DONE'
+- key: ALN-346
+  loai: Task
+  cha: ALN-053
+  ten: 'EXP-140 ngưỡng vết theo thông số: detect + đo từng vết (khối pixel) trên 1.408 ảnh LineVue, so good ↔ anomaly, ngưỡng = p95 vết trong good (Andy Tin #2033 / #2034)'
+  uu_tien: 1
+  trang_thai: In Progress
+  nguoi: 'v0.4 xong (QĐ 365, SC-20261116-30: AUC 0,80 / 0,79 → xếp hạng) · còn bước 3: do_vet_v4.py lo_full → stage1_lo nhap --lo X140F → do_full (~940 ảnh, 0 USD, run_exp --parent-run-id lượt cuối EXP-140)'
+  dod: 'bảng ngưỡng đề xuất + 3 số kiểm → Andy QĐ ngưỡng → áp vào nháp B lô sau'
+  tai_lieu: 'experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/README.md'
+- key: ALN-347
+  loai: Task
+  cha: ALN-053
+  ten: 'Stage 0 lô 2 (QĐ 366): Andy duyệt runs/ALN-EXP-113/verify_v2/duyet.html (20 ảnh · 125 box · 15 box / 11 ảnh NGHI NẶNG xếp đầu) → phân tích: đúng / sai nhóm nghi nặng · giây / ảnh so lô 1 (47 s) → quyết lọc hay giữ xếp hạng'
+  uu_tien: 1
+  trang_thai: Done
+  nguoi: 'Andy duyệt → tải verify_ket_qua.json vào verify_v2 → Claude phân tích (phan_tich_v1.py chỉnh cho v2)'
+  dod: 'bảng Đúng / Sai theo cờ nghi nặng + giây / ảnh lô 1 ↔ lô 2 + QĐ lọc / xếp hạng'
+  tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
+  xac_nhan: 'Andy Tin #2054 · phan_tich_v2 run-20261117t001044z-7cb039: Đúng 32 / 118 (27 %) · 34,9 s / ảnh · cờ nghi nặng 40 % vs 25 % · SC-20261117-01'
+
+- key: ALN-348
+  loai: Decision
+  cha: ALN-053
+  ten: 'Thêm ~10 khung Hydro (trải 3 cáp, lớp SPACED / BENT / BROKEN / WELDED / CRUSHED) vào lượt duyệt Stage 0 — kho chung QĐ 351 B15; lớp gợi ý học trộn HY 941 + LV 345 (Andy Tin #2027–#2028)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết (Claude đề xuất Tin #2028)'
+  dod: 'Andy ok → gói Hydro trên trang duyệt nhanh → kết quả vào kho chung, ghi nguồn'
+  tai_lieu: 'docs/records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md'
+- key: ALN-349
+  loai: Task
+  cha: ALN-053
+  ten: 'Bộ lọc giữ / bỏ theo box (nhúng DINOv2 + bề rộng / diện tích / độ tối vết) học từ 118 quyết định Andy lô 2 (chuẩn mới) → đo bỏ được bao nhiêu box thừa mà không mất box Đúng (kiểm chéo theo ảnh) → áp lô 3'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy xác nhận lô 2 duyệt theo chuẩn mới (vết nhỏ khách chấp nhận = Sai) → Claude làm (0 USD); cần README EXP (QĐ 109)'
+  dod: 'bảng box thừa bỏ được / box Đúng mất · KTC theo ảnh → Andy QĐ dùng cho lô 3'
+  tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'

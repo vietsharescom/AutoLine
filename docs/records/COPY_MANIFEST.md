@@ -364,3 +364,9 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md | chat phiên ALN 54 (2026-11-16) — QĐ 351 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261116_andy_aln_qd352_bo_ma_tap_du_lieu.md | chat phiên ALN 54 (2026-11-16) — QĐ 352 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261116_andy_aln_qd360_bo_ve_mu_exp113_de_xuat_bay.md | chat phiên ALN 56 (2026-11-16) — QĐ 360 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd361_duyet_exp113_v12.md | chat phiên ALN 56 (2026-11-16) — QĐ 361 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd362_exp113_thu_gon_stage0.md | chat phiên ALN 56 (2026-11-16) — QĐ 362 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd363_bo_bay_may_de_xuat.md | chat phiên ALN 56 (2026-11-16) — QĐ 363 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd364_duyet_exp140.md | chat phiên ALN 56 (2026-11-16) — QĐ 364 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd365_exp140_v04_sam3.md | chat phiên ALN 56 (2026-11-16) — QĐ 365 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261116_andy_aln_qd366_xep_hang_nghi_nang_lo2.md | chat phiên ALN 56 (2026-11-16) — QĐ 366 (viết tại dự án, không chép) | — | — |
