@@ -1,6 +1,6 @@
 # SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6 APPROVED (kiến trúc theo QĐ 319–325)
 # Version History:
-# v1.6a 2026-11-17  QĐ 374 (Andy Tin #2205 "đồng ý chọn phương án 2"): PHẠM VI — giai đoạn 1 chuẩn + model chỉ LineVue (scratch · abrasion · deposit,
+# v1.6a 2026-11-17  QĐ 374 (Andy Tin #2205 "đồng ý chọn phương án 2"; sửa Tin #2208: lớp do khảo sát LineVue quyết, không cố định 3): PHẠM VI — giai đoạn 1 chuẩn + model chỉ LineVue (lớp theo khảo sát, hiện thấy scratch · abrasion · deposit,
 #                   ranh giới theo good / anomaly khách); giữ khung cây lớp 8 + OTHER + pixel-first + hồ sơ cáp theo nguồn (ô 09);
 #                   giai đoạn 2 = Hydro · cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Kết quả Hydro giữ làm tham chiếu. Thay phần
 #                   "chuẩn hoá Hydro + LineVue cùng lúc" (pipeline 2 nguồn) — §1 "Phạm vi theo giai đoạn".
@@ -37,7 +37,7 @@ Vòng tự gán nhãn theo slide James (SRS §3): **cold start** mỗi lớp m�
 
 **Ba lớp tài liệu** (để kiến trúc không đổi theo từng EXP): **Architecture** = tệp này (thành phần · vai trò · luồng · luật bảo vệ dữ liệu, không ngưỡng / số) · **Specification** = cây lớp (`configs/taxonomy/`) · REF-018 V3 (Phần A định nghĩa · B Annotation Spec V4 · C máy đo · D quyết định) · hồ sơ cáp · **Implementation** = FID · README EXP · code · YAML · test. Phase 1 = một người dùng, một lệnh (SRS-P1-001).
 
-**Phạm vi theo giai đoạn (QĐ 374, 17/11):** kiến trúc dưới là **đích chung**, nhưng **giai đoạn 1 chỉ áp cho LineVue** — chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") và model chỉ từ dữ liệu khách, 3 lớp LONG_SCRATCH · ABRASION · DEPOSIT, ranh giới lỗi ↔ chấp nhận theo good / anomaly của khách; vết lớp khác không xoá → "khác → người xem". **Giai đoạn 2:** Hydro (mốc chấp nhận, pipeline 2 nguồn) · loại cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Ô 09 hồ sơ cáp + Sổ đặc tính theo nguồn giữ nguyên để mở rộng không làm lại; số Hydro đã đo = tham chiếu.
+**Phạm vi theo giai đoạn (QĐ 374, 17/11):** kiến trúc dưới là **đích chung**, nhưng **giai đoạn 1 chỉ áp cho LineVue** — chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") và model chỉ từ dữ liệu khách; **số lớp / loại / tên lớp do khảo sát cụ thể trên LineVue quyết định** (Andy Tin #2208 — scratch · abrasion · deposit là các lớp hiện đã thấy, không cố định); ranh giới lỗi ↔ chấp nhận theo good / anomaly của khách; vết lớp khác không xoá → "khác → người xem". **Giai đoạn 2:** Hydro (mốc chấp nhận, pipeline 2 nguồn) · loại cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Ô 09 hồ sơ cáp + Sổ đặc tính theo nguồn giữ nguyên để mở rộng không làm lại; số Hydro đã đo = tham chiếu.
 
 **Kiến trúc đích hiện hành = lưu đồ v1.5, 54 ô + 02a / 02b / 15a / 28a / 35a / K0 (QĐ 319 · 320 · 322 · 323 · 324 · 325)** — nguồn: [KIEN_TRUC_DICH_QD319.mmd](../records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd) · giải thích: [RPT-046 §4a / §4a.1](../records/reports/ALN-RPT-046_20261113_KE_HOACH_TRIEN_KHAI_SAU_TU_VAN_CONS066/ALN-RPT-046_KE_HOACH_CHUAN_v1.5.md).
 

@@ -140,6 +140,9 @@ Hệ quả đã nói: nhãn / checkpoint LineVue của LVL **không dùng** (k�
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| (phiên 60) 9 · Tin #2209 | "commit" | 2026-11-17 | XONG — commit sửa QĐ 374 (lớp theo khảo sát LineVue); không gồm Andy1011/; chưa push |
+| (phiên 60) 8 · Tin #2208 | sửa câu "3 lớp scratch · abrasion · deposit" → số lớp / loại / tên lớp LineVue do khảo sát cụ thể trên LineVue quyết | 2026-11-17 | XONG — CLAUDE.md · SAD v1.6a §1 + history · QĐ 374 nguồn · TASK §6b0 · CHANGELOG · bộ nhớ |
+| (phiên 60) 7 · Tin #2207 | "comit" | 2026-11-17 | XONG — commit `669642c` (không gồm Andy1011/; chưa push) |
 | (phiên 60) 6 · Tin #2206 | "đã close. phải ghi chú trong claude.md để không bị lẫn. chỉ phương án 2" | 2026-11-17 | XONG — CLAUDE.md khối đầu "PHẠM VI HIỆN HÀNH = PA 2 — CHỈ LINEVUE (QĐ 374)" · bộ nhớ `pham-vi-pa2-chi-linevue` · Word KE_HOACH_CHUAN v1.6 sinh lại · 1529 test |
 | (phiên 60) 5 · Tin #2194–#2205 | lý do `_14` chưa dùng · chuẩn tới đâu · EXP-095 / 140 · rà V1 · nhóm Andy v5 · taxonomy chung có xung đột? · PA 1 / 2 / 3 · lẫn Hydro · thời gian dọn · **"đồng ý chọn phương án 2. viết vào nhật ký thay đổi kiến trúc dự án. phần còn lại sẽ làm giai đoạn 2"** | 2026-11-17 | XONG — **QĐ 374** · SAD v1.6a (Version History + §1 phạm vi) · CHANGELOG phiên 60 · TASK §6b0 · SC-20261117-15 · **chờ Andy:** thời điểm dọn 3 chỗ lẫn Hydro (định nghĩa 3 lớp · ghi chú p23 · cột LineVue) |
 | (phiên 60) 4 · Tin #2193 | "TẠI SAO VIỆC NÀY CỨ YÊU CẦU LÀM TRONG KHI CHƯA CẦN" (T35 Gold `_14`) | 2026-11-17 | XONG — gốc: "chưa dùng" (Tin #2162) ghi thành "chờ Andy cho phép" ở 5 nơi → start đẩy lên đầu · sửa: backlog ALN-351 `Backlog` · TASK T35 / T36 ⏹ hoãn · Gantt · se_lam · WORKING_ON · RPT-038 T58 · bộ nhớ |

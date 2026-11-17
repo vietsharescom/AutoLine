@@ -3,7 +3,7 @@
 # ============================================================================
 
 ## 🧭 PHẠM VI HIỆN HÀNH = PHƯƠNG ÁN 2 — CHỈ LINEVUE (QĐ 374, Andy Tin #2205 / #2206, 2026-11-17) — ĐỌC TRƯỚC MỌI MỤC
-**Giai đoạn 1 chỉ làm LineVue:** chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") + model chỉ từ dữ liệu khách LineVue · **3 lớp LONG_SCRATCH · ABRASION · DEPOSIT** · ranh giới lỗi ↔ chấp nhận theo **good / anomaly** của khách · vết lớp khác không xoá → "khác → người xem". Sổ đặc tính V3: **chỉ đọc cột LineVue**.
+**Giai đoạn 1 chỉ làm LineVue:** chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") + model chỉ từ dữ liệu khách LineVue · **số lớp, loại lớp, tên lớp do KHẢO SÁT cụ thể trên LineVue quyết định** (Andy Tin #2208) — scratch · abrasion · deposit chỉ là các lớp hiện đã thấy, không phải danh sách cố định · ranh giới lỗi ↔ chấp nhận theo **good / anomaly** của khách · vết lớp khác không xoá → "khác → người xem". Sổ đặc tính V3: **chỉ đọc cột LineVue**.
 **KHÔNG lẫn Hydro vào giai đoạn 1:** không đề xuất / chạy pipeline 2 nguồn, chuẩn chung Hydro + LineVue, ngưỡng / định nghĩa / số đo Hydro cho LineVue, task Hydro (T47 / T48 / T49 · ALN-350 V5) — tất cả = **giai đoạn 2** (Hydro · cáp / khách khác · lớp hiếm · > 8 lớp đa tầng). Kết quả Hydro đã có chỉ là **tham chiếu**, không là chuẩn. Đoạn nào dưới đây (kể cả QĐ 324 "chuẩn chung", bộ FINAL, PA 1 / PA 3) mâu thuẫn → **QĐ 374 thắng**. [Nguồn](docs/records/source/20261117_andy_aln_qd374_pa2_linevue_truoc.md) · [SAD v1.6a §1](docs/iso/SOFTWARE_ARCHITECTURE.md)
 
 ## 🎯 TẬP TRUNG KẾ HOẠCH — KHÔNG LAN MAN (QĐ 330, Andy Tin #1726, 2026-11-15)

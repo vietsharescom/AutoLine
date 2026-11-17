@@ -5,8 +5,10 @@ Bối cảnh: Andy hỏi taxonomy đang gộp chuẩn Hydro + LineVue có xung �
 Nguyên văn Andy:
 > *"đồng ý chọn phương án 2. viết vào nhật ký thay đồi kiến trúc dự án. phần còn lại sẽ làm giai đoạn 2."* (Tin #2205)
 
+**Sửa (Andy Tin #2208):** *"linevue, bao nhiêu lớp loại gì tên gì là phụ thuộc vào khảo sát cụ thể trên linevue"* → mục 1 không cố định 3 lớp.
+
 ## Quyết định
-1. **Giai đoạn 1 = LineVue:** chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") và model chỉ cho dữ liệu khách LineVue, lớp hiện có **LONG_SCRATCH · ABRASION · DEPOSIT**; ranh giới lỗi ↔ chấp nhận lấy từ **good / anomaly** của khách. Vết thuộc lớp khác **không xoá** (QĐ 311) → "khác → người xem".
+1. **Giai đoạn 1 = LineVue:** chuẩn (định nghĩa · số đo · ngưỡng "là lỗi") và model chỉ cho dữ liệu khách LineVue; **số lớp, loại, tên lớp do khảo sát cụ thể trên LineVue quyết định** (Tin #2208) — LONG_SCRATCH · ABRASION · DEPOSIT là các lớp hiện đã thấy, không phải danh sách cố định; ranh giới lỗi ↔ chấp nhận lấy từ **good / anomaly** của khách. Vết thuộc lớp khác **không xoá** (QĐ 311) → "khác → người xem".
 2. **Giữ khung** cây lớp AutoLine 8 + OTHER (QĐ 324), không đổi tên; kiến trúc pixel-first + hồ sơ cáp theo nguồn (ô 09) giữ nguyên để mở rộng sau.
 3. **Giai đoạn 2 = phần còn lại:** Hydro (mốc chấp nhận — ALN-350 V5, chuẩn chung, pipeline 2 nguồn) · loại cáp / khách khác · lớp hiếm (crushed · broken · bent · spaced · welded) · > 8 lớp đa tầng (PA 1). Kết quả Hydro đã có (Sổ V3 cột Hydro, EXP-095 / 137 / 139) **giữ làm thư viện tham chiếu**, không xoá.
 4. Ghi vào nhật ký thay đổi kiến trúc: `docs/iso/SOFTWARE_ARCHITECTURE.md` Version History v1.6a + §1 · `CHANGELOG.md`.
