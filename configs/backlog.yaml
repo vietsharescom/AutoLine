@@ -3825,3 +3825,13 @@ items:
   nguoi: 'Claude code (0 USD) · Andy: video mới T45 + chấm ~1 giờ'
   dod: 'ap_chuan 3 vùng đọc YAML + test · trang một câu · chạy lô video mới · bảng: máy tự quyết đúng / box đưa người / lỗi cho qua nhầm'
   tai_lieu: 'docs/records/source/20261118_andy_aln_qd380_luat_ba_vung.md · experiments/ALN-EXP-142_20261118_LUAT_BA_VUNG_LA_LOI/README.md (HOÃN)'
+- key: ALN-356
+  loai: Task
+  cha: ALN-053
+  ten: 'T53 Stage 1 OPERATE (QĐ 381) lô 1 = Y143: Andy chấm trang 3 vùng → chỉ số lô (AIMS §15.4b) → IMPROVE ngưỡng 3 vùng theo cáp (ALN-355) → lô 2'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy chấm runs/STAGE1/lo_Y143/review/duyet.html (~1 giờ) → Claude tính chỉ số + đề xuất IMPROVE'
+  dod: 'verify_ket_qua.json lô 1 trong runs/STAGE1/lo_Y143/review/ · registry CA-LV-y143 ghi nhãn + sha · bảng chỉ số lô · sổ cái'
+  tai_lieu: 'docs/iso/AIMS_MANUAL.md §15.4 · configs/lifecycle.yaml · scripts/stage1_trang.py'
+
