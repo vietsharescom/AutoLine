@@ -1,6 +1,7 @@
 # ALN-RPT-008 — Quy trình quản lý theo lưu đồ James + hiện trạng từng bước + việc tiếp (31/10/2026)
 ID: ALN-RPT-008 | Version: v1.4 | Status: DONE | Date: 2026-11-17
 Truy vết: SRS-P1-003 · QĐ 54 · AIMS §14.0 (L1–L8)
+> **[QĐ 381 — 2026-11-18] VÒNG ĐỜI PILOT → BUILD → OPERATE → IMPROVE → RELEASE** ([nguồn](../../source/20261118_andy_aln_qd381_vong_doi_phat_trien.md)): quy tắc [AIMS §15](../../../iso/AIMS_MANUAL.md) · trạng thái từng thành phần `configs/lifecycle.yaml` · **Stage 1 = OPERATE** (lô theo AIMS §15.4, đo kèm) · luật "là lỗi" 3 vùng = IMPROVE · SAD v1.6b §4c · SRS-NFR-008. Không đổi kiến trúc / thuật toán.
 Owner: Andy Phan | Author: Claude AutoLine | Project: AutoLine (`project_id: autoline`)
 Căn cứ: Andy phiên 2026-10-31, hàng đợi #260–#268 — nguyên văn tin cuối: *"tổng hợp vào báo cáo 1. iso về quy trình mới sau này sẽ làm tem plate 2. cập nhật bảng kế hoạch mới html 3. các việc đã làm và việc cẩn làm tiếp có gì chỉnh sửa. việc gì có thể làm ngay bây gì. và ghi vào quy định hệ thồng từ đây bắt buộc phải bám theo html và cập nhật báo cáo làm thực thiện theo đúng . NOte. xem lại lưu đồ gốc của jame đánh số ô thứ tự từng mục vào lưu đồ."* · [QĐ 54](../../source/20261031_andy_aln_qd54_quan_ly_theo_luu_do_pipeline.md)
 

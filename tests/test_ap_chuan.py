@@ -45,3 +45,31 @@ def test_tuong_duong_lo2_dat_neu_da_chay():
     k = json.loads(p.read_text(encoding="utf-8"))
     assert k["dat"], k["loi"][:5]
     assert k["bon_o_moi"] == k["bon_o_chuan"]
+
+
+def test_ban_dang_dung_doc_tu_yaml_qd379():
+    """QĐ 379 / Andy Tin #2323: bản ngưỡng đang dùng nằm trong YAML; qd368 theo lớp, ngưỡng lấy từ YAML."""
+    ck = A.doc_chuan()
+    assert A.ban_dang_dung(ck) == "qd368"
+    vets = [{"d_canh": 200.0}]
+    assert A.la_loi(vets, ck, "qd368", "LONG_SCRATCH")[0] is False      # 200 < 331,55
+    assert A.la_loi(vets, ck, "qd368", "ABRASION")[0] is True            # 200 ≥ 150,98
+    assert A.la_loi(vets, ck, "qd372")[0] is True                         # 200 ≥ 88
+    ck2 = copy.deepcopy(ck)
+    ck2["buoc_2_la_loi_qd368"]["nguong_theo_lop"]["ABRASION"] = 250
+    assert A.la_loi(vets, ck2, "qd368", "ABRASION")[0] is False
+    ck2["buoc_2_dang_dung"] = "qd372"
+    assert A.ban_dang_dung(ck2) == "qd372"
+
+def test_vung_ba_qd380_doc_yaml():
+    """QĐ 380: luật 3 vùng đọc 2 ngưỡng từ YAML; đổi YAML → vùng đổi; box không vết → cờ."""
+    ck = A.doc_chuan()
+    b = ck["buoc_2_ba_vung_tam"]
+    lo, hi = b["chac_chap_nhan_duoi"], b["chac_loi_tren"]
+    assert A.vung_ba([{"sang": lo / 2}], ck)[0] == "chac_chap_nhan"
+    assert A.vung_ba([{"sang": (lo + hi) / 2}], ck)[0] == "co_nguoi_quyet"
+    assert A.vung_ba([{"sang": hi + 1}], ck)[0] == "chac_loi"
+    assert A.vung_ba([], ck)[0] == "co_nguoi_quyet"
+    ck2 = copy.deepcopy(ck)
+    ck2["buoc_2_ba_vung_tam"]["chac_loi_tren"] = hi + 10
+    assert A.vung_ba([{"sang": hi + 1}], ck2)[0] == "co_nguoi_quyet"

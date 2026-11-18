@@ -1,0 +1,80 @@
+# Vòng đời phát triển AutoLine — PILOT → BUILD → OPERATE → IMPROVE → RELEASE (QĐ 381, Andy Tin #2388, 2026-11-18)
+# NGUỒN MÁY ĐỌC DUY NHẤT cho "thành phần nào đang ở giai đoạn nào". Định nghĩa + quy tắc = docs/iso/AIMS_MANUAL.md §15.
+# Đổi giai đoạn một thành phần = sửa file này + PROJECT_STATUS (khối VÒNG ĐỜI) + QĐ (nếu §15.2 ghi "Andy") cùng lượt. Máy kiểm: tests/test_lifecycle.py.
+phien_ban: '1.0'
+qd: 381
+cap_nhat: '2026-11-18'
+
+giai_doan: [PILOT, BUILD, OPERATE, IMPROVE, RELEASE]
+
+# Điều kiện chuyển (gate) + ai quyết — chi tiết lời ở AIMS §15.2
+cong:
+  PILOT->BUILD:     {dieu_kien: 'báo cáo pilot có số V0 (RPT / README EXP DONE) + hướng chọn', quyet: Andy, hinh_thuc: 'QĐ'}
+  BUILD->OPERATE:   {dieu_kien: 'code đọc cấu hình (không số viết cứng) + test xanh + check_docs sạch + công cụ người dùng khoá (câu hỏi chấm in sẵn) + dữ liệu đăng ký registry', quyet: Claude, hinh_thuc: 'báo Andy + sổ cái'}
+  OPERATE->IMPROVE: {dieu_kien: 'chỉ số vận hành chạm mức cảnh báo (do_luong_van_hanh.canh_bao) hoặc Andy nêu lỗi lặp', quyet: Claude, hinh_thuc: 'đề xuất có số'}
+  IMPROVE->OPERATE: {dieu_kien: 'thay đổi viết vào YAML có phiên bản + test xanh + áp lô kế', quyet: Andy, hinh_thuc: 'QĐ ngắn ("ok")'}
+  OPERATE->RELEASE: {dieu_kien: 'nghiệm thu: Gold v2 trên video mới (T45) qua 2 cổng chất lượng + công người (QĐ 322) + chỉ số vận hành ổn định ≥ 3 lô', quyet: Andy, hinh_thuc: 'QĐ + báo cáo nghiệm thu'}
+  quay_lai_PILOT:   {dieu_kien: 'cần cách làm mới mà vận hành không đo được VÀ sai thì tốn kém (CA-056)', quyet: Andy, hinh_thuc: 'README EXP duyệt (QĐ 109)'}
+
+# Trạng thái thực tế (kiểm 2026-11-18) — mỗi thành phần một giai đoạn
+thanh_phan:
+  - id: stage0_nhap
+    ten: 'Stage 0 — nháp B: dải cáp (Qwen + SAM 3) → RF-DETR p23 → NMS → top 7'
+    giai_doan: OPERATE
+    bang_chung: 'QĐ 311 · EXP-141 tìm vết 0,96 (lạc quan) · cohort 917 ảnh (RPT-054 §10) · tái lập 20 / 20'
+    cau_hinh: configs/stage1_nhap.yaml
+    viec: T53
+  - id: do_dac_tinh
+    ten: 'Đo pixel — SAM 3 tách vết trong box + 17 chỉ tiêu (do_full_v5)'
+    giai_doan: OPERATE
+    bang_chung: '136 / 136 box có mask (EXP-141) · 6.852 vết cohort; chất lượng mask chưa chấm → đo kèm vận hành'
+    cau_hinh: configs/ref018_v3/
+    viec: T53
+  - id: goi_lop
+    ten: 'Gọi lớp — DINOv2 + chỉ tiêu (goi_lop_full v0.5) + chặn ABRASION'
+    giai_doan: OPERATE
+    bang_chung: 'EXP-138 0,699 (bỏ-1-video) · EXP-141 Andy chấp nhận 75 %'
+    cau_hinh: configs/chuan_v02_khoa.yaml
+    viec: T53
+  - id: luat_la_loi
+    ten: 'Technical Specification — luật "là lỗi" 3 vùng (QĐ 380)'
+    giai_doan: IMPROVE
+    bang_chung: 'số TẠM độ sáng (94 box X141) · cohort: chắc lỗi cao ở ảnh good + cáp C → chỉnh theo cáp từ nhãn vận hành'
+    cau_hinh: configs/chuan_v02_khoa.yaml#buoc_2_ba_vung_tam
+    viec: T54
+  - id: stage1_xac_nhan
+    ten: 'Stage 1 — người xác nhận nháp theo lô → nhãn có provenance'
+    giai_doan: OPERATE
+    bang_chung: 'QĐ 381 · lô 1 = Y143 (scripts/stage1_trang.py, registry CA-LV-y143)'
+    cau_hinh: scripts/stage1_trang.py
+    viec: T53
+  - id: stage2_train
+    ten: 'Stage 2 — train RF-DETR từ nhãn Stage 1, so model hiện tại trên video giữ lại'
+    giai_doan: PILOT
+    bang_chung: 'chưa chạy — cần ≥ ~200 ảnh nhãn vận hành'
+    cau_hinh: null
+    viec: T53
+  - id: nghiem_thu
+    ten: 'Nghiệm thu good enough — Gold v2 video mới, 2 cổng (QĐ 322)'
+    giai_doan: PILOT
+    bang_chung: 'chưa có video mới (T45); _14 Gold v1 hoãn'
+    cau_hinh: configs/gold_registry.yaml
+    viec: T45
+
+# Đo lường chạy KÈM mỗi lô vận hành (AIMS §15.4b) — không phải thử nghiệm riêng
+do_luong_van_hanh:
+  nguon: 'runs/STAGE1/lo_<LO>/review/verify_ket_qua.json (log Andy) + runs/STAGE1/lo_<LO>/may.json (máy)'
+  chi_so:
+    - {id: cong_s_anh,          mo_ta: 'giây hoạt động / ảnh (active_seconds)',                              canh_bao: 'tăng 2 lô liền'}
+    - {id: box_nguoi_xem_anh,   mo_ta: 'box 🟡 + box 🔴/⚪ Andy phải sửa / ảnh',                               canh_bao: '> 50 % box nháp'}
+    - {id: may_tu_quyet_dung,   mo_ta: 'box 🔴 Andy giữ ✓ + box ⚪ Andy không đổi / box 🔴 + ⚪ đã xem',        canh_bao: '< 90 %'}
+    - {id: lop_chap_nhan,       mo_ta: 'box ✓ Andy không đổi lớp / box ✓',                                     canh_bao: '< 70 %'}
+    - {id: ve_them_anh,         mo_ta: 'vết Andy vẽ thêm / ảnh (máy sót)',                                     canh_bao: '> 0,5'}
+    - {id: box_trung,           mo_ta: 'box ⧉ / tổng box',                                                     canh_bao: '> 15 %'}
+    - {id: nhan_tich_luy,       mo_ta: 'ảnh có nhãn vận hành tích luỹ (đầu vào Stage 2)',                      canh_bao: 'đạt ~200 → mở PILOT Stage 2'}
+  ghi: 'mỗi lô: 1 dòng sổ cái SC-… + bảng chỉ số (báo cáo lô) — không README EXP'
+
+# Quyền quyết định — chi tiết AIMS §15.7
+quyen:
+  Andy: [chuyển giai đoạn có ghi "Andy" ở cong, đổi ngưỡng / luật trong YAML (QĐ), mở PILOT (README EXP), RELEASE, commit / push / xoá / tiền / gửi ngoài]
+  Claude: [BUILD->OPERATE khi đủ điều kiện, chạy lô vận hành, dựng công cụ chấm, tính chỉ số vận hành, đề xuất IMPROVE có số, ghi hồ sơ]

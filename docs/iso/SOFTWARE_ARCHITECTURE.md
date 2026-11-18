@@ -1,5 +1,6 @@
-# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6a APPROVED (phạm vi QĐ 374: giai đoạn 1 chỉ LineVue · kiến trúc theo QĐ 319–325)
+# SOFTWARE_ARCHITECTURE.md — Kiến trúc + thiết kế AutoLine | ISO/IEC/IEEE 42010 + 1016 | v1.6b APPROVED (v1.6b = QĐ 381 vòng đời §4c; phạm vi QĐ 374: giai đoạn 1 chỉ LineVue · kiến trúc theo QĐ 319–325)
 # Version History:
+# v1.6b 2026-11-18  QĐ 381 (Andy Tin #2388): + §4c Vòng đời theo thành phần — thành phần ↔ code / cấu hình ↔ giai đoạn (trạng thái một nguồn: configs/lifecycle.yaml; quy tắc AIMS §15). Không đổi kiến trúc / thuật toán.
 # v1.6a 2026-11-17  QĐ 374 (Andy Tin #2205 "đồng ý chọn phương án 2"; sửa Tin #2208: lớp do khảo sát LineVue quyết, không cố định 3): PHẠM VI — giai đoạn 1 chuẩn + model chỉ LineVue (lớp theo khảo sát, hiện thấy scratch · abrasion · deposit,
 #                   ranh giới theo good / anomaly khách); giữ khung cây lớp 8 + OTHER + pixel-first + hồ sơ cáp theo nguồn (ô 09);
 #                   giai đoạn 2 = Hydro · cáp / khách khác · lớp hiếm · > 8 lớp đa tầng. Kết quả Hydro giữ làm tham chiếu. Thay phần
@@ -121,6 +122,17 @@ Deploy, nhiều người dùng. *(Bản trước còn "giao diện riêng ngoài
 | `configs/ref018_v3/*.yaml` → **[Sổ đặc tính ALN-REF-018 V3](../records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx)** (`scripts/ref018_v3.py --excel`) | **đặc tả một nguồn** (QĐ 336, AIMS D7): định nghĩa lớp (A) · vẽ box (B) · đặc tính `feature_id` + trạng thái 7 bậc (C) · việc được dùng (D) · từ điển + họ công thức (E). Mọi FID / EXP / prompt đọc đặc tính từ đây |
 | Kế hoạch chép module | [SO_KE_THUA §A3](../records/SO_KE_THUA.md) (đợt 3a / 3b / 3c / 3d / không chép — theo ALN-RPT-002 PL-A, 48 module LVL) |
 
+## 4c. VÒNG ĐỜI THEO THÀNH PHẦN (QĐ 381 — PILOT → BUILD → OPERATE → IMPROVE → RELEASE)
+Giai đoạn hiện tại của từng thành phần **chỉ ghi ở `configs/lifecycle.yaml`** (máy kiểm `tests/test_lifecycle.py`); quy tắc chuyển + quyền: AIMS §15. Bảng dưới chỉ nối thành phần ↔ code / cấu hình (không lặp giai đoạn):
+| `lifecycle.yaml` id | Thành phần (ô lưu đồ) | Code | Cấu hình đọc lúc chạy |
+|---|---|---|---|
+| `stage0_nhap` | nháp B: dải cáp → RF-DETR → NMS → top 7 (ô 02b · 10 · 13) | `scripts/stage1_lo.py nhap` | `configs/stage1_nhap.yaml` |
+| `do_dac_tinh` | SAM 3 tách vết + 17 chỉ tiêu (ô 14) | `experiments/ALN-EXP-140_…/do_vet_v4.py do_full_v5` | `configs/ref018_v3/` |
+| `goi_lop` | gọi lớp DINOv2 + chỉ tiêu + chặn ABRASION (ô 17) | `goi_lop_full.py` · `src/autoline/ap_chuan.py lop_sau_chan` | `configs/chuan_v02_khoa.yaml` `bo_goi_lop` · `buoc_3_lop` |
+| `luat_la_loi` | "là lỗi" 3 vùng QĐ 380 (ô 17) | `src/autoline/ap_chuan.py vung_ba` | `configs/chuan_v02_khoa.yaml` `buoc_2_ba_vung_tam` |
+| `stage1_xac_nhan` | người xác nhận theo lô (ô 25 · 26) | `scripts/stage1_trang.py` · `scripts/trang_duyet_b10.py` | `runs/STAGE1/lo_<LO>/` + registry `configs/data_sources.yaml` |
+| `stage2_train` | train RF-DETR từ nhãn Stage 1 (Stage 2) | — (PILOT) | — |
+| `nghiem_thu` | Gold v2 video mới, 2 cổng (ô 28a · 35a) | — (PILOT) | `configs/gold_registry.yaml` |
 ## 5. THIẾT KẾ CHI TIẾT THEO TẦNG (điền khi viết FID)
 ### Mặc định thiết kế đã biết trước FID (ALN-REF-008 §11b / §11c — bài học LVL; FID chi tiết hoá, không đổi lặng lẽ)
 | Tầng | Mặc định | Căn cứ |

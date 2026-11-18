@@ -4,9 +4,25 @@ phien_ban: '0.2-khoa-tam'
 qd: 372
 nguon_hinh: docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/figs/may_detect_lo2_v5.jpg
 buoc_1_tim_box: 'nháp B đóng băng (configs/stage1_nhap.yaml, QĐ 311) → SAM 3 crop_zoom P1 trong box ∩ dải cáp → đo vết (do_vet_v4.do_full_v5)'
-buoc_2_la_loi:
+buoc_2_dang_dung: qd368       # ⚑ BẢN NGƯỠNG "LÀ LỖI" MÁY ĐANG DÙNG (QĐ 379, Andy Tin #2318 / #2323): qd368 = mục buoc_2_la_loi_qd368 (good / anomaly, theo lớp) · qd372 = mục buoc_2_la_loi (≥ 88, giữ để so)
+buoc_2_la_loi:                # QĐ 372 (khoá tạm 17/11) — KHÔNG còn hiện cho Andy ở EXP-141; máy vẫn tính song song (co_qd372_88) để so
   chi_tieu: d_canh            # năng lượng cạnh trong vết − vành 1 sợi quanh vết (EXP-095 _vung_do canh), max theo box
   nguong: 88                  # ≥ 88 → LỖI (lô 2 Andy: bắt 27 / 32 · nhầm 23 / 86, ngưỡng chọn trên chính lô 2 → lạc quan)
+buoc_2_la_loi_qd368:          # Andy Tin #2318 (EXP-141 X141): ngưỡng "yêu cầu thấp hơn" từ thử nghiệm good / anomaly — KHÔNG thay QĐ 372 ở trên
+  qd: 368                     # QĐ 368: ngưỡng = p90 "vết lớn nhất / ảnh" trong good (90 % ảnh good không vượt) — James chấp nhận vết, chia cảm tính
+  chi_tieu: d_canh            # cùng chỉ tiêu bước 2 (vết − vành 1 sợi, max theo box), ngưỡng THEO LỚP máy (lớp sau chặn ABRASION)
+  nguong_theo_lop: {LONG_SCRATCH: 331.55, ABRASION: 150.98, DEPOSIT: 84.03}
+  lop_khac: 84.03             # UNCERTAIN / lớp ngoài bảng → ngưỡng thấp nhất (để người vẫn xem, không bỏ sót)
+  nguon: runs/ALN-EXP-140/ket_qua_v5.json   # lop.<LOP>.ts.d_canh.nguong_chinh_p90_anh_good · sha 680c9912c8f2 · EXP-140 v0.5, 917 ảnh, 15 video
+  bao_cao: docs/records/reports/ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md   # §6 (AUC ảnh scratch 0,50 · abrasion 0,47 · deposit 0,73)
+buoc_2_ba_vung_tam:           # QĐ 380 (Andy Tin #2375–#2377): luật "là lỗi" 3 vùng — TẠM, chưa bật (buoc_2_dang_dung vẫn qd368 cho tới khi code ap_chuan hỗ trợ)
+  qd: 380
+  chi_tieu: sang              # độ sáng vết so vành 1 sợi (ΔL* dương, đơn vị L*, lớn nhất theo box) — do_full_v5 `sang`
+  chac_chap_nhan_duoi: 0.229  # < → máy cho là chấp nhận (DT09: chưa THRESHOLD_VALIDATED → chỉ xếp xuống cuối, vẫn hiện)
+  chac_loi_tren: 16.2         # > → máy cho là lỗi (chỉ xếp lên đầu, chưa tự gán)
+  giua: co_nguoi_quyet        # còn lại → cờ, người quyết
+  pham_vi: 'mọi lớp chung (chưa đủ mẫu theo lớp) · LineVue GĐ 1'
+  nguon: 'thử nhanh 94 box X141 sau hỏi lại (ALN-RPT-054 §0c): máy tự quyết 47 / 94 đúng 43 / 47 · cho qua nhầm 4 lỗi — chọn + chấm cùng lô (lạc quan); EXP-142 HOÃN theo Andy Tin #2377'
 buoc_3_lop:
   bo_goi_lop: runs/ALN-EXP-140/goi_lop_full.joblib   # EXP-138 C3_BOX fit 332 box Andy (sha 01c73e0c…)
   chan_abrasion:              # box máy gọi ABRASION

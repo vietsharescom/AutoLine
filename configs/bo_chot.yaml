@@ -20,9 +20,9 @@ tep:
   # QĐ 324 (2026-11-15): tệp 0 = kiến trúc đích — đứng trên CONS-040 khi mâu thuẫn
   - {ten: "lưu đồ kiến trúc đích (nguồn mermaid)", tep: docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd, phai_co: "v1.4 (QĐ 324"}
   - {ten: "lưu đồ kiến trúc đích (ảnh)", tep: docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.png, phai_co: ""}
-  - {ten: "kiến trúc phần mềm", tep: docs/iso/SOFTWARE_ARCHITECTURE.md, phai_co: "v1.6a APPROVED"}
+  - {ten: "kiến trúc phần mềm", tep: docs/iso/SOFTWARE_ARCHITECTURE.md, phai_co: "v1.6b APPROVED"}   # v1.6b = QĐ 381 (vòng đời §4c)
   - {ten: "yêu cầu hệ thống", tep: docs/iso/SRS.md, phai_co: "SRS-KT-001"}
-  - {ten: "yêu cầu hệ thống — phạm vi QĐ 374", tep: docs/iso/SRS.md, phai_co: "v3.11 APPROVED"}
+  - {ten: "yêu cầu hệ thống — phạm vi QĐ 374", tep: docs/iso/SRS.md, phai_co: "v3.12 APPROVED"}   # v3.12 = QĐ 381 (SRS-NFR-008)
 
 # Nơi phải trỏ về bộ FINAL (chữ bắt buộc có)
 phai_tro:

@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.23 (v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.25 (v2.25 QĐ 381 vòng đời §15; v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.25  2026-11-18  QĐ 381 (Andy Tin #2388 — source/20261118_andy_aln_qd381_vong_doi_phat_trien.md): + §15 VÒNG ĐỜI PHÁT TRIỂN PILOT → BUILD → OPERATE → IMPROVE → RELEASE — định nghĩa · cổng chuyển + ai quyết · Stage 1 = OPERATE (quy trình lô không cần README EXP; QĐ 109 áp PILOT) · đo kèm vận hành · IMPROVE · RELEASE · quyền · chống thiên về kiểm chứng (CA-056). Trạng thái máy đọc: configs/lifecycle.yaml.
 # v2.24  2026-11-17  QĐ 374 (Andy Tin #2205 / #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!" — source/20261117_andy_aln_qd374_pa2_linevue_truoc.md): §8.1 thẻ nhắc + dòng nhắc phạm vi chỉ LineVue (QĐ 374) + mã T (QĐ 373) · **§8.1b danh sách đồng bộ khi đổi SAD** + máy kiểm `check_docs.sad_dong_bo_thieu()` (hook mỗi tin, `tests/test_sad_dong_bo.py`).
 # v2.23  2026-11-15  QĐ 324 (Andy Tin #1687 "sửa hết lại cho phù hợp" — source/20261115_andy_aln_qd324_chuan_la_dac_ta_khong_la_hydro.md): §8.1 thẻ nhắc mục 4 (tệp 0 kiến trúc đích, chuẩn = cây lớp + đặc tả) · §8.3 K4 khớp §8.4 (hook không nối) + cổng mức tự động · E10 (c) chỉ số theo cây lớp AutoLine, OTHER báo riêng · dòng Trạng thái sửa.
 # v2.22  2026-11-15  QĐ 321 (Andy Tin #1675 "đồng ý" — source/20261115_andy_aln_qd321_doi_ten_5_lop_k1_k5.md): §8 đổi tên 5 lớp kiểm soát AI L1–L5 → K1–K5 (Output · Validation · Governance · Human gate · Audit) để khỏi trùng mức tự động L1 / L2 / L3 (QĐ 320). Chỉ đổi tên, không đổi nội dung. 5 lớp là thiết kế riêng của khuôn ISO_lean_template, không phải điều khoản ISO.
@@ -91,7 +92,7 @@ Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md
 ⑥ GHI KẾT QUẢ   → README thí nghiệm mục 4–6 (kết luận ĐẠT / KHÔNG ĐẠT theo tiêu chí ③) → Status DONE; SRS cột FID + Trạng thái; FID → DONE
 ⑦ ĐÓNG          → CHANGELOG → Andy confirm → commit `<loại>(ALN): … [mã]` → PROJECT_STATUS → cuối phiên ALN-SES, cuối ngày ALN-DAY
 ```
-~~Không làm ④ khi ③ chưa APPROVE.~~ **QĐ 275:** trình tự trên là **gợi ý**, không chặn — chỉ **chạy thử nghiệm** cần README Andy duyệt (QĐ 109); code / tài liệu / FID làm luôn, báo Andy. Sửa tài liệu / chính tả thuần → bỏ ②③. Bước nào fail → ghi PROJECT_STATUS, báo Andy, làm tiếp phần còn làm được.
+~~Không làm ④ khi ③ chưa APPROVE.~~ **QĐ 275:** trình tự trên là **gợi ý**, không chặn — chỉ **chạy thử nghiệm** (giai đoạn PILOT) cần README Andy duyệt (QĐ 109) — **lô vận hành OPERATE theo §15.4, không cần README**; code / tài liệu / FID làm luôn, báo Andy. Sửa tài liệu / chính tả thuần → bỏ ②③. Bước nào fail → ghi PROJECT_STATUS, báo Andy, làm tiếp phần còn làm được.
 
 ## 4. HỆ THỐNG HỒ SƠ — loại nào, ghi gì, khi nào, ở đâu
 | Loại hồ sơ | Mã / tên tệp | Khi nào viết | Nội dung tối thiểu | Ở đâu |
@@ -169,6 +170,9 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 | `scripts/cvat_crushed.py` · `tests/test_cvat_crushed.py` | **ALN-176 xem lại 139 box crushed** (QĐ 138, ALN-RPT-021): đọc 5 bộ nhãn khoá theo `data_sources.yaml` (kiểm sha; gold E3 ghi sổ chung `so_doc_gold.jsonl`, không chấm) → project + task CVAT chỉ box crushed (2 nhãn crushed / long scratch) + khứ hồi · `kiem` khớp box theo hình → `runs/ALN-176/ket_qua.json` · `khoa` → nhãn bản mới `runs/ALN-176/cvat/<bo>_khoa_<ngày>_qd138.json` (bản cũ giữ) |
 | `src/autoline/vlm_gateway.py` · `configs/vlm_gateway.yaml` · `configs/cong_lop.yaml` · `tests/test_vlm_gateway.py` | **Cổng VLM** (FID-026 v0.3, QĐ 331–333): T28a lõi (tên lớp khoá cây lớp v1.1 · schema strict · gọi lại → UNCERTAIN · trần USD · log · `quyet_dinh` Decision Policy — pha 2, chưa dùng) + T28c `AdapterOpenAI` (khoá đọc lúc chạy, không in / ghi). Cấu hình mặc định 0 USD; EXP dùng cấu hình riêng có README + USD duyệt |
 | `src/autoline/ap_chuan.py` · `tests/test_ap_chuan.py` | **QĐ 378 (EXP-141 B0b):** áp chuẩn LineVue v0.2 (QĐ 372) — mọi ngưỡng đọc từ `configs/chuan_v02_khoa.yaml` (Sổ DT15), quyền từ `decision_spec.yaml` (DT09); test: số QĐ 372 không nằm trong code, đổi YAML → kết quả đổi, tương đương lô 2 |
+| `configs/chuan_v02_khoa.yaml` | **Chuẩn LineVue "là lỗi" (QĐ 372 → 379 / 380):** Ngưỡng 1 `buoc_2_la_loi` (≥ 88) · Ngưỡng 2 `buoc_2_la_loi_qd368` (good / anomaly theo lớp) · công tắc `buoc_2_dang_dung` · luật 3 vùng TẠM `buoc_2_ba_vung_tam` · chặn ABRASION · vùng ABRASION · tham số ẩn · bộ gọi lớp — máy đọc qua `src/autoline/ap_chuan.py`; Sổ sheet DT15 tự sinh; đổi số = QĐ (AIMS §15.5) |
+| `configs/lifecycle.yaml` · `tests/test_lifecycle.py` | **QĐ 381:** trạng thái vòng đời PILOT → BUILD → OPERATE → IMPROVE → RELEASE theo thành phần + cổng chuyển + đo lường vận hành + quyền — nguồn máy đọc duy nhất; quy tắc ở §15 |
+| `scripts/trang_duyet_b10.py` · `tests/test_trang_duyet_b10.py` · `scripts/stage1_trang.py` | **EXP-141 B10 / QĐ 381:** trang người xác nhận (ảnh gốc + mask + đặc tính · ✓ / ◐ / ✗ / ⧉ · vẽ thêm · sửa box · giây / thao tác · chế độ vẽ mù / ẩn cờ · câu hỏi chấm in sẵn) · `stage1_trang.py` dựng trang một lô Stage 1 (màu 3 vùng QĐ 380) — quy trình §15.4 |
 | `scripts/ban_do_dac_ta.py` · `tests/test_ban_do_dac_ta.py` · `scripts/so_tu_dong.py` | **Andy Tin #2283 / #2284 / #2288:** bảng tổng Technical Specification = Sổ V3 sheet `DT00b_BAN_DO` (nguồn + code đọc · ngưỡng YAML ↔ số viết cứng trong code · 70 feature_id) + RPT-053 §0b mọi link (máy sinh trong `ref018_v3.py --excel`) · test đỏ khi số code ≠ YAML / link hỏng · hook `so_tu_dong.py` tự sinh lại Sổ khi tệp nguồn mới hơn Excel |
 | `scripts/xuat_bo_nhan_exp118.py` · `tests/test_hai_bang.py` | **QĐ 337:** xuất bộ nhãn EXP-118 (345 box) sang JSON khoá → registry `bo_nhan` `exp118_cong_lop` · test "hai bảng" (`check_docs.hai_bang_thieu`: link DATASET_TABLE + Sổ đặc tính, tên trạng thái 7 bậc, không loader / nhãn cũ, sổ không cũ — hook báo mỗi tin) |
 | `scripts/v31_kiem_may.py` | **T44 / ALN-329 V3.1 kiểm máy** (QĐ 327 / 328): M05 quét ảnh dẫn xuất + tham chiếu chữ của `_09` / `_14` · M06 lịch sử dùng theo video · M07 bề rộng sợi `_09` / `_14` + `dai_pixel` (dải cáp bằng pixel, dùng lại ở EXP-135) → `docs/records/reports/ALN-RPT-046_…/V3_KIEM_KE/V3_1/` · cache `runs/ALN-329/`. Không đọc nhãn, không model |
@@ -283,7 +287,7 @@ ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] QĐ 374 CHỈ LINEVUE (Hydro = GĐ 2) · mã T · không chặn · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/EXP chưa duyệt · gold không train · LineVue v1.5 khoá · bộ FINAL + RPT-046 §8 · có bằng chứng mới claim · 2 BẢNG · tra_cuu.py trước khi nói
+[ALN nhắc] QĐ 374 CHỈ LINEVUE (Hydro = GĐ 2) · QĐ 381 S1 OPERATE, đi tiếp · mã T · không chặn · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/EXP chưa duyệt · gold không train · LineVue v1.5 khoá · bộ FINAL + RPT-046 §8 · có bằng chứng mới claim · 2 BẢNG · tra_cuu.py trước khi nói
 <!-- REMIND-LINE-END -->
 
 ### 8.1b ĐỔI SAD → ĐỒNG BỘ CÙNG LƯỢT (Andy Tin #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!")
@@ -593,3 +597,58 @@ Luật chi tiết từng điểm: §11d L1–L7.
 
 ### 14.6 Đưa vào khuôn ISO chung (chưa làm — chờ chủ dự án)
 Khuôn `D:\ISO\ISO_lean_template` hiện lấy **LVL** (đã đóng băng) làm dự án gốc (`@source` trong `TEMPLATE_FILES.txt`) và chưa có bộ §14.5. Việc cần: đổi `@source` sang dự án đang chạy, thêm các tệp §14.5 vào `TEMPLATE_FILES.txt` (mode `sync` cho code, `own` cho AIMS / lệnh phiên, `skel` cho `backlog.yaml` / sổ cái mẫu), chạy `sync_template.py pull` + test. Ghi ngoài `D:\AutoLine` → hỏi chủ dự án trước (L3 / L4).
+
+## 15. VÒNG ĐỜI PHÁT TRIỂN — PILOT → BUILD → OPERATE → IMPROVE → RELEASE (QĐ 381, Andy Tin #2388, 2026-11-18)
+**Quy tắc lâu dài, áp mọi phiên.** Mỗi **thành phần** (nháp, đo pixel, gọi lớp, luật "là lỗi", Stage 1, Stage 2, nghiệm thu) có một giai đoạn. **Trạng thái thật = `configs/lifecycle.yaml`** (một nguồn, máy kiểm `tests/test_lifecycle.py`); mục này chỉ định nghĩa + quy tắc — không chép bảng trạng thái ra nơi khác (PROJECT_STATUS chỉ tóm 1 dòng + trỏ YAML).
+
+### 15.1 Năm giai đoạn
+| Giai đoạn | Mục đích | Sản phẩm | Hồ sơ |
+|---|---|---|---|
+| **PILOT** | trả lời một câu hỏi chưa biết bằng số (cách làm mới) | README EXP (Andy duyệt — QĐ 109) → kết quả + báo cáo | EXP · RPT · sổ cái |
+| **BUILD** | biến cách làm đã chọn thành công cụ chạy được | code đọc cấu hình (không số viết cứng) + test + công cụ người dùng (trang chấm khoá, câu hỏi in sẵn) | FID (nếu cần) · test · CHANGELOG |
+| **OPERATE** | chạy thật theo lô, tạo nhãn / sản phẩm, **đo kèm** | nhãn có provenance + chỉ số vận hành mỗi lô | registry DATASET_TABLE · sổ cái mỗi lô |
+| **IMPROVE** | chỉnh trong lúc vận hành từ chỉ số lô | bản YAML / luật mới có phiên bản → áp lô kế | QĐ ngắn · Sổ đặc tính · sổ cái |
+| **RELEASE** | nghiệm thu + bàn giao | báo cáo nghiệm thu (Gold v2 video mới, 2 cổng QĐ 322) | QĐ · RPT nghiệm thu |
+IMPROVE là **vòng lặp trong OPERATE**, không phải trạm dừng: thành phần ở IMPROVE vẫn chạy lô bằng bản hiện hành trong khi bản mới được đề xuất.
+
+### 15.2 Điều kiện chuyển + ai quyết (máy đọc: `lifecycle.yaml` `cong`)
+| Chuyển | Điều kiện | Ai quyết | Hình thức |
+|---|---|---|---|
+| PILOT → BUILD | báo cáo pilot có số V0 + hướng được chọn | **Andy** | QĐ |
+| BUILD → OPERATE | code đọc cấu hình + test xanh + check_docs sạch + công cụ người dùng khoá + dữ liệu đăng ký registry | **Claude** | báo Andy + sổ cái |
+| OPERATE → IMPROVE | chỉ số vận hành chạm mức cảnh báo (§15.4b) hoặc Andy nêu lỗi lặp | **Claude** | đề xuất có số |
+| IMPROVE → OPERATE | thay đổi vào YAML có phiên bản + test xanh | **Andy** | QĐ ngắn ("ok") |
+| OPERATE → RELEASE | Gold v2 video mới (T45) qua 2 cổng + chỉ số vận hành ổn định ≥ 3 lô | **Andy** | QĐ + RPT nghiệm thu |
+| quay lại PILOT | cần cách làm mới mà vận hành **không đo được** VÀ sai thì tốn kém | **Andy** | README EXP (QĐ 109) |
+
+### 15.3 Trạng thái thực tế (18/11 — chi tiết + bằng chứng ở `configs/lifecycle.yaml`)
+Stage 0 nháp · đo pixel · gọi lớp · **Stage 1 = OPERATE** · luật "là lỗi" 3 vùng = IMPROVE · Stage 2 train + nghiệm thu = PILOT (chờ đủ nhãn / video mới T45). Chưa thành phần nào RELEASE.
+
+### 15.4 OPERATE — quy trình một lô Stage 1 (không cần README EXP)
+```
+① CHỌN LÔ      ~20–30 ảnh chưa dùng (luật loại như chon_lo3: ảnh đã dùng · cùng cụm khung · Gold · cách ly) → runs/STAGE1/lo_<LO>/danh_sach.json + sha
+② NHÁP + ĐO    nháp B + SAM 3 + đặc tính (dùng số đo đã có nếu cùng code / sha — QĐ 227) → luật 3 vùng đọc YAML
+③ TRANG        python scripts/stage1_trang.py --lo <LO> --nguon <NGUỒN>  (màu 3 vùng · câu hỏi chấm in sẵn · khoá trong lượt)
+④ NGƯỜI        Andy chấm → ⬇ verify_ket_qua.json vào runs/STAGE1/lo_<LO>/review/
+⑤ GHI          registry `CA-LV-<lo>` (+ sha nhãn) → python scripts/data_table.py · 1 dòng sổ cái SC-… · chỉ số §15.4b
+⑥ IMPROVE?     chỉ số chạm cảnh báo → đề xuất có số (§15.5); không → lô kế
+```
+QĐ 109 (README trước khi chạy) áp cho **PILOT**; lô OPERATE theo quy trình này. Lượt chấm không đổi nghĩa nút / trang giữa chừng — đổi → lượt mới (CA-055).
+
+### 15.4b Đo lường chạy kèm mỗi lô (không phải thử nghiệm riêng)
+Từ `verify_ket_qua.json` (log người) + `may.json` (máy) của lô — danh sách + mức cảnh báo ở `lifecycle.yaml` `do_luong_van_hanh`: **công giây / ảnh** · **box người phải xem / ảnh** · **máy tự quyết đúng** (🔴 giữ ✓ + ⚪ không đổi) · **lớp được chấp nhận** · **vết vẽ thêm / ảnh** (máy sót) · **box trùng** · **nhãn tích luỹ** (đủ ~200 ảnh → mở PILOT Stage 2). Các câu hỏi trước đây định làm thử nghiệm riêng (recall độc lập, chất lượng mask, công vẽ tay ↔ xác nhận) **đo trong vận hành** khi cần: vd thêm vài ảnh vẽ mù vào lô, hoặc trang một câu chấm mask — không mở EXP.
+
+### 15.5 IMPROVE — chỉnh trong lúc chạy
+Đề xuất = chỉ số lô + bảng trước / sau trên nhãn đã có + bản YAML đề xuất → Andy "ok" → QĐ ngắn → sửa YAML (`chuan_v02_khoa.yaml` …) + Sổ đặc tính tự sinh → lô kế dùng bản mới; ghi phiên bản YAML vào `may.json` của lô. **Không mở thử nghiệm riêng khi dữ liệu vận hành trả lời được** (CA-056 — thiên về kiểm chứng).
+
+### 15.6 RELEASE
+Chỉ khi: Gold v2 trên video mới (T45) đạt 2 cổng QĐ 322 (chất lượng + công người) · chỉ số vận hành ổn định ≥ 3 lô liên tiếp · RPT nghiệm thu · QĐ Andy. Trước đó mọi số là PILOT / vận hành, không gọi là nghiệm thu.
+
+### 15.7 Quyền quyết định
+| Ai | Được quyết |
+|---|---|
+| **Andy** | chuyển giai đoạn ghi "Andy" ở §15.2 · đổi ngưỡng / luật trong YAML (QĐ) · mở PILOT (duyệt README) · RELEASE · commit / push / xoá / tiền / gửi ngoài (QĐ 275) |
+| **Claude** | BUILD → OPERATE khi đủ điều kiện · chạy lô vận hành · dựng công cụ chấm · tính chỉ số vận hành · đề xuất IMPROVE có số · ghi hồ sơ · phản biện (ghi chú, **không chặn** tiến độ) |
+
+### 15.8 Chống "thiên về kiểm chứng" (CA-056)
+Sau một pilot **mặc định = bước kế của lưu đồ** (BUILD / OPERATE). Muốn đề xuất "thử thêm cho chắc" → hỏi: lô vận hành kế tiếp có đo được điều đó không? Có → đo kèm (§15.4b). Không, và sai thì tốn kém → nói **một câu** đề xuất PILOT, chờ Andy; không dựng README trước khi Andy muốn.

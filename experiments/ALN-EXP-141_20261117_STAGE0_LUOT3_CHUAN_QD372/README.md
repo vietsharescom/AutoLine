@@ -1,5 +1,5 @@
 # ALN-EXP-141 — Stage 0 lượt 3 (PILOT): chạy toàn chuỗi LineVue với Technical Specification đọc từ Sổ trên 20 ảnh mới — Andy review trên màn hình, đo 6 chỉ tiêu + công người
-ID: ALN-EXP-141 | Version: v0.3 | Status: APPROVED (QĐ 378 — Andy Tin #2307 "duyệt EXP-141") | Date: 2026-11-17
+ID: ALN-EXP-141 | Version: v0.3 | Status: DONE (PILOT) — báo cáo [ALN-RPT-054](../../docs/records/reports/ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md) (18/11) · APPROVED QĐ 378 (Andy Tin #2307) | Date: 2026-11-17
 Truy vết: SRS-KT-004 (đặc tính theo feature_id + trạng thái 7 bậc) · SRS-KT-006 (Decision Policy, mức tự động) · TASK v0.2 §8 **T52** (QĐ 375) · **QĐ 377** (duyệt tổng hợp tư vấn CONS-077 v0.3 §4b + D1–D6) · QĐ 372 (chuẩn khoá) · QĐ 374 / 376 (chỉ LineVue · 3 lớp + OTHER) · QĐ 311 (nháp B, không xoá box) · QĐ 315 (7 bước cold start) · Andy Tin #2255 / #2299 / #2301
 Hai bảng: dữ liệu = [DATASET_TABLE](../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` (ALN-DS-003 LineVue qua registry + kiểm sha; nhãn ra = `CA-LV-x141`, chặn train) · đặc tả = [Sổ đặc tính REF-018 V3](../../docs/records/references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) (DT15 ngưỡng "là lỗi" · DT20 / DT06 đặc tính · DT21 / DT03 định nghĩa lớp · **DT00b bảng tổng** YAML ↔ code)
 Owner: Andy Phan | Author: Claude | Phần nặng: `runs/ALN-EXP-141/` + `runs/STAGE1/lo_X141/` | Train: **KHÔNG** | Chi phí: **0 USD** (GPT tắt), GPU RTX 2060
@@ -87,6 +87,8 @@ Lưu đồ: [KIEN_TRUC_DICH_QD319_final.png](../../docs/records/Andy_Note/KIEN_T
 - **Tên lớp:** vì D5 (QĐ 377) **hiện lớp máy khi chấm**, số này là **tỉ lệ Andy chấp nhận lớp máy** + **tỉ lệ đổi lớp**, **không** phải độ đúng độc lập; độ đúng độc lập đã có ở EXP-138 (bỏ-1-video 0,699).
 - Mọi tỉ lệ kèm **n / N**, theo video và cáp; cáp B / C không có lỗi → **NOT EVALUABLE** (không ghi 100 %). Công = `active_seconds` của người, **không** cộng thời gian máy. Lưu mọi thao tác (giữ · bỏ · đổi lớp · sửa box · vẽ thêm · chưa chắc).
 
+**Quy ước chấm (Andy Tin #2325, trước khi chấm):** (1) **Vẽ thêm** = vết Andy nhìn thấy mà **khách sẽ gọi lỗi** (chuẩn khách, không ước ngưỡng máy — ngưỡng máy là cái đang bị kiểm); mốc nhìn của chính Andy (EXP-140 §2c): vạch mảnh ≤ ~1/3 sợi dù nhiều = chấp nhận → không vẽ · vết dày ≥ ~1/3 sợi / mảng / tối sâu = lỗi → vẽ · **phân vân → vẽ, chọn lớp UNCERTAIN** (B11 đếm riêng, không tính vào "tìm vết"). (2) **Vật lạ trên cáp** (côn trùng / nhện, phụ kiện, ngoài cáp) = OTHER vùng âm, không box (Sổ DT21 OTHER, QĐ 286) → máy có box thì **✗ Sai**, máy không có thì **không vẽ**. (3) **Box máy trùm một phần vết** (vd 2/3 vết scratch) → **✎ Sửa box** kéo trùm cả vết (một vết liên tục = một box, EXP-113 §6C), **không** vẽ box thứ hai cho phần còn lại (sẽ bị đếm là vết sót). (4) **Box trùng nhau (Andy Tin #2332)** — nhiều box máy chồng lên **cùng một vết**: nếu là lỗi → ✓ một box (sửa box trùm vết nếu cần), các box kia bấm **⧉ Trùng** (`qd = trung`, B11 tính "trùng", không tính sai, không vào mẫu số cờ đúng); nếu không phải lỗi (vd mép cáp sáng) → ✗ cả các box. (5) **Tách / gộp (Andy Tin #2337 / #2338 "0.5 sợi")** — quy ước chấm X141: hai đoạn **thẳng hàng cùng vết, khe ≤ 0,5 sợi → 1 box** · **khe > 0,5 sợi** (hoặc lệch hướng / khác lớp) **→ vẽ tách**; khung ảnh to có **thước 0,5 sợi** theo cáp (A 69,3 · B 56 · C 43,6 px / sợi). Chỉ là quy ước chấm lô này — Sổ `annotation_spec.khoang_cach_gop` (không gộp theo khoảng cách) chưa đổi; đổi Sổ = QĐ riêng sau B11. (6) **Không phải bấm từng box (Andy Tin #2339)** — nút **"✓ Máy đúng cả ảnh"**: mọi box CHƯA chấm nhận kết luận máy (đỏ / cam → Đúng · trắng → Sai · chưa đo: trống); box Andy đã bấm giữ nguyên. Cách chấm: sửa box máy sai trước (✗ / ✓ / ⧉ / đổi lớp / sửa box / vẽ thêm) → bấm nút này cho phần còn lại. Ghi `nguon_qd` = `dong_y_may` / `andy_tung_box` → B11 báo riêng; ⚠️ phần "đồng ý máy" có thể nghiêng theo máy (rủi ro neo §7) — đo tỉ lệ. (7) **Ba kết luận, không gộp (Andy Tin #2343 "máy detect tốt là đúng, nhưng James chấp nhận")** — `giu` = ✓ **Lỗi** (vết thật, khách gọi lỗi) · `chap_nhan` = ◐ **Vết thật — khách chấp nhận** (máy tìm đúng vết) · `bo` = ✗ **Sai** (không có vết / máy nhầm: mép cáp, ánh sáng, vật lạ). "Máy đúng cả ảnh": trắng → `chap_nhan` (trước: `bo`). B11: **tìm vết** dùng `giu` (vết lỗi, như §4) và báo thêm **độ đúng phát hiện** = (`giu` + `chap_nhan`) / (`giu` + `chap_nhan` + `bo`); **cờ đúng** = `giu` / box 🔴 đã chấm. ✗ Andy bấm trước Tin #2343 có thể là "chấp nhận" → Andy sửa lại nếu nhớ; B11 báo số `bo` trước / sau mốc này.
+
 Kết luận từng dòng: **ĐẠT / KHÔNG ĐẠT / CHƯA RÕ** (KTC bootstrap theo video chồng mức → CHƯA RÕ). Mọi kết luận gắn **PILOT / EXPLORATORY** (20 ảnh, 1 người chấm, `model_video_exposed`, không Gold).
 **Sau khi có kết quả:** dòng ĐẠT → **chỉ là đề xuất** nâng bậc `feature_id` × lớp × cáp A (vd `LONG_SCRATCH.canh` → THRESHOLD_VALIDATED để được `xep_hang`) — **không tự nâng**; Andy duyệt, ghi `machine_spec.yaml`.
 
@@ -133,7 +135,57 @@ Bản đúng Sổ (px / sợi theo cáp — lô 2: cáp A 12 · B 6 · C 2 ảnh
 | `_05` · `_15` · `_29` (A) | 2 good mỗi video |
 | `old_old_video_1` (C) · `_2` (B) · **`_3` (B, thay `_22`)** | 2 good mỗi video |
 **20 ảnh · 10 video · 7 anomaly / 13 good · cáp A 7 · B 2 · C 1 video** · loại 11 (cụm 10 · đã dùng 1) · dHash nhỏ nhất 22. Ảnh hưởng: ít ảnh lỗi (7) → "cờ bắt lỗi" / "tên lớp" ít mẫu (KTC rộng); nhiều ảnh good → đo kỹ **cờ nhầm trên vết khách chấp nhận**. Đăng ký registry → DATASET_TABLE sheet 9: **`CA-LV-c140f`** (cohort 917, sha `e27d1418e95f`) · **`CA-LV-x141`** (20 ảnh) — `data_table --check` 0 biến động.
-**Checklist GO:** ☑ B0a · ☑ B0b · ☑ B0c · ☐ B10 màn hình (giây + thao tác) · ☑ §4 định nghĩa · ☐ pin hash lúc chạy (`go.json`) · ☑ Andy duyệt (QĐ 378). **Kế:** dựng màn hình B10 + chạy B1–B8 (GPU).
+**Checklist GO:** ☑ B0a · ☑ B0b · ☑ B0c · ☑ B10 màn hình (giây + thao tác) · ☑ §4 định nghĩa · ☑ pin hash lúc chạy (`go.json`) · ☑ Andy duyệt (QĐ 378).
+
+**B10 — XONG (2026-11-17, phiên 62, Andy Tin #2315–#2317):** [`scripts/trang_duyet_b10.py`](../../scripts/trang_duyet_b10.py) (trang lô 1 / 2 giữ nguyên) · test [`tests/test_trang_duyet_b10.py`](../../tests/test_trang_duyet_b10.py) 4 / 4. Mỗi ô đề xuất: **ảnh gốc** (4 góc ngoài box, không che vết — xác nhận hiện tượng) · **ảnh mask** cùng khung (vết SAM 3 / pixel sáng vùng ABRASION — kiểm ranh giới) · **cờ** 🔴 / ⚪ / 🟠 / ◌ chưa đo · **lớp máy + xác suất** · **đặc tính** (cạnh so ngưỡng 88 · rộng p90 · diện tích · dài · ΔL* · tỉ lệ sáng / tối · đồng hướng · số vết; mở rộng đủ chỉ tiêu) · nút Đúng / Sai / Chưa chắc / đổi lớp (LONG_SCRATCH · ABRASION · DEPOSIT · OTHER · UNCERTAIN) / sửa box / **vẽ thêm** · góc phải: giây / ảnh · thao tác · vẽ thêm · % box đúng · % cờ đỏ đúng · cờ bắt lỗi · định nghĩa lớp LineVue (DT21 / DT03).
+![ô gốc + mask](figs/o_goc_mask_X141-07.png)
+
+**B1–B8 — CHẠY XONG (2026-11-17, lượt `run-20261117t233806z-cc40c4`, [`chay_x141.py`](chay_x141.py) `chay`):** GO 9 / 9 máy kiểm (`runs/ALN-EXP-141/go.json`; bản đồ đặc tả còn 4 lệch, đều ngoài chuỗi) · hash model / code / YAML **không đổi trong lượt** (`chay.json`) · GPT tắt · 0 USD.
+| Kết quả máy (chưa chấm) | Số |
+|---|---|
+| Đề xuất hiện | **138** (RF-DETR 136 · vùng ABRASION `PIXEL_REGION` 2 · BOTH 0) |
+| Có mask hợp lệ | 136 / 136 box RF (`NO_VALID_MASK` 0) |
+| Cờ | 🔴 51 (37 %) · ⚪ 85 · 🟠 2 |
+| Cờ theo thư mục khách | anomaly: 🔴 29 · ⚪ 20 · 🟠 1 (50 box) · good: 🔴 22 · ⚪ 65 · 🟠 1 (88 box) |
+| Lớp (i) DINOv2 | SCR 97 · ABR 32 · DEP 7 |
+| Lớp (ii) + chỉ tiêu | SCR 89 · ABR 34 · DEP 9 · UNC 4 |
+| Lớp (iii) + chặn ABRASION (hiện cho Andy) | SCR 96 · ABR 23 · DEP 13 · UNC 4 |
+**[QĐ 379, Andy Tin #2318] Đổi ngưỡng cờ hiện cho Andy → QĐ 368 (good / anomaly, theo lớp):** Andy thấy cờ ≥ 88 bắt nhiều scratch nhỏ ("ngưỡng khó"); James chấp nhận vết lớn hơn. Ngưỡng = p90 vết lớn nhất / ảnh good (EXP-140 v0.5, 917 ảnh): `d_canh` **SCRATCH 331,55 · ABRASION 150,98 · DEPOSIT 84,03** (UNCERTAIN 84,03) — YAML `buoc_2_la_loi_qd368` (QĐ 372 giữ nguyên). Dựng lại B6–B8 + trang (lượt `run-20261118t000409z-e043c5`, `goi_lai`; B1–B5 + hash không đổi; B0b vẫn ĐẠT).
+| Cờ | ≥ 88 (QĐ 372) | **QĐ 368 (đang hiện)** |
+|---|---|---|
+| 🔴 tổng | 51 (37 %) | **12 (9 %)** |
+| anomaly / good | 29 / 22 | 6 / 6 |
+| theo lớp 🔴 | — | DEP 7 · SCR 3 · ABR 1 · UNC 1 |
+**[Andy Tin #2321 / #2322 "giống lần test 1"] Trang B10 sửa cách bày:** mỗi ảnh chỉ bày box **cần xem** (🔴 / 🟠 / ◌ — tổng 14 / 20 ảnh, 11 ảnh có 0) · box ⚪ dưới ngưỡng (124) gom vào mục "dưới ngưỡng — bấm để xem" mặc định ĐÓNG (không xoá, vẫn chấm được — đúng quyền DT09 `gan_co`; log ghi lần mở `mo_duoi_nguong`) · ảnh toàn cảnh chỉ vẽ box cần xem. Box chưa chấm trong mục đóng = "Andy không xem" → B11 tính riêng (không coi là đúng / sai).
+**Nhận xét Andy khi chấm (ghi để B11 tính + chỉnh ngưỡng sau — Andy Tin #2351, "claude cứ ghi nhận và có tính toán sẽ điều chỉnh ngưỡng sau này"):**
+| # | Ảnh | Andy thấy | B11 tính gì |
+|---|---|---|---|
+| N1 | X141-01 | Vùng cam #0 (ABRASION pixel sáng) đúng là lỗi (✓) — **nhưng còn nhiều điểm sáng abrasion khác** trên cáp máy không khoanh | độ phủ vùng ABRASION (`mat_do_min` 0,13 · `dien_tich_vung_min_soi2` 2,0 · bỏ sáng chung +5 L*): vết abrasion Andy **vẽ thêm** ↔ vùng máy; thử hạ ngưỡng vùng trên các vết vẽ thêm → đề xuất số mới |
+| N2 | X141-01 | Box #5 · #6 · #7 (dải dọc mép trái cáp, máy gọi ABRASION / SCRATCH) **không thuyết phục** | đếm box RF ôm mép cáp sáng (khoảng cách tới mép dải ≤ x sợi, dài ≫ rộng) bị ✗ → luật lọc box mép cáp (đề xuất, chưa đổi) |
+| N3 | chung | Theo ngưỡng khó (≥ 88) máy gắn cờ **nhiều** box; ngưỡng good / anomaly ít hơn, hợp James hơn | so hai ngưỡng + ngưỡng tốt nhất từ nhãn ✓ / ◐ theo lớp (đã lưu cả 2 cờ / box) |
+| N4 | X141-09 | 2 đỏ + nhiều trắng — hỏi khác gì (Tin #2352). Kiểm số: **#5 (dài 487 px, cạnh 319) ⊃ #3 (cạnh 278) ⊃ #1 (cạnh 350 🔴)** cùng một vạch dọc → **một vết bị chia 3 box chồng, cờ không nhất quán** (mảnh nhỏ đỏ, box dài trắng vì 319 < 332) · #4 DEPOSIT cạnh 81 sát ngưỡng 84, tối ΔL −29,6 | đếm "vết chia nhiều box chồng" + cờ lệch trong cùng vết → đề xuất: bỏ trùng theo IoMin (box nằm trong box) trước khi gắn cờ, cờ theo box gộp |
+→ Để N1 tính được: điểm sáng abrasion máy bỏ sót → **vẽ thêm, lớp ABRASION** (phân vân → UNCERTAIN). Không đổi ngưỡng / luật nào trước B11; đổi = QĐ sau khi có số.
+
+**⚠️ [CA-055, Andy Tin #2357 / #2359] Ghi chú lỗi nhãn:** ✓ trên 27 box trắng là Andy "sửa lại dự báo máy theo chuẩn khó ban đầu" — **không chủ đích** nghĩa "khách gọi lỗi"; Andy quyết **không hỏi lại**, lưu ý lần sau → báo cáo [ALN-RPT-054](../../docs/records/reports/ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md) đưa **hai cách đọc** cho chỉ tiêu cờ (trang `hoi_lai.html` để sẵn, không dùng). **Tìm vết / phát hiện đúng (✓ + ◐) không đổi.**
+**B11 — KẾT QUẢ (2026-11-18, Andy chấm xong Tin #2355 · [`phan_tich.py`](phan_tich.py) → `runs/ALN-EXP-141/ket_qua.json` · [`dac_tinh_tach.py`](dac_tinh_tach.py) → `dac_tinh_tach.json` · 0 USD) — PILOT_X141 / EXPLORATORY (20 ảnh, 1 người, `model_video_exposed`, không Gold):**
+Nhãn Andy 138 box: ✓ lỗi **31** · ◐ chấp nhận **62** · ✗ sai **3** · ⧉ trùng **29** · không xem **13** · vẽ thêm **1** · sửa box 5 · đổi lớp 20 · "đồng ý máy" **0** (mọi box chấm tay). Registry `CA-LV-x141` ghi nhãn + sha.
+| Chỉ tiêu | Mức đạt | Cờ QĐ 368 (hiện) | Cờ ≥ 88 (QĐ 372) | Kết luận |
+|---|---|---|---|---|
+| Công người | ≤ 28 s / ảnh | **121 s / ảnh** (trung vị 69 · bỏ ảnh đầu 91) | — | **KHÔNG ĐẠT** — trang được sửa ngay trong lúc chấm (Tin #2328–#2354), X141-01 693 s → số công không đại diện; lô 2 34,9 s chấm kiểu khác (chỉ ✓ / ✗) |
+| Cờ bắt lỗi | ≥ 75 % | **4 / 31 = 13 %** [0–28 %] | **16 / 31 = 52 %** [35–63 %] | **KHÔNG ĐẠT** cả hai |
+| Cờ gọn | ≤ 50 % | 14 / 138 = 10 % | 53 / 138 = 38 % | ĐẠT cả hai |
+| Cờ đúng | báo số (đoán bừa 32 %) | 4 / 12 = 33 % | 16 / 41 = 39 % | ≈ mức đoán bừa |
+| Tìm vết (IoU 0,3) | ≥ 0,65 | **31 / 32 = 0,97** (chỉ RF 30 / 32 = 0,94) · IoU 0,5: 0,94 | | **ĐẠT** (lạc quan: RF đã thấy cả 10 video) |
+| Tên lớp được chấp nhận | ≥ 70 % | (iii) 21 / 29 = **72 %** · (ii) 20 / 28 = 71 % · (i) 21 / 30 = 70 % | | ĐẠT sát mức; D5 neo — không phải độ đúng độc lập |
+Phát hiện đúng vết (✓ + ◐) / (✓ + ◐ + ✗) = **93 / 96 = 97 %** — máy tìm vết rất tốt; **cái chưa được là "vết nào là lỗi"**.
+![ngưỡng từ nhãn Andy](figs/nguong_tu_nhan_andy.png)
+**Ngưỡng `d_canh` rút từ nhãn Andy (lỗi ↔ chấp nhận + sai):** TẤT CẢ AUC **0,57** (Youden 74: bắt 19 / 30, nhầm 29 / 64) · SCRATCH AUC 0,65 (Youden 81: 13 / 19, nhầm 16 / 40) · ABRASION 0,53 · DEPOSIT: 2 lỗi Andy có cạnh **âm** (vết tối mềm) → `d_canh` không đo được lỗi deposit. → **Không có ngưỡng cạnh nào vừa bắt đủ lỗi vừa ít nhầm**: QĐ 368 quá lỏng (bắt 2 / 30), 88 bắt một nửa, nhầm 1 / 3.
+**Đặc tính khác (khảo sát, lạc quan):** tốt nhất chỉ AUC ~0,70 — TẤT CẢ: `d_L_p90` 0,71 · độ sáng `sang` 0,70 · dài 0,68; SCRATCH: `d_ti_sang` 0,69; ABRASION: `d_L_p90` 0,78 (n 8 / 8). Lỗi Andy giữ **sáng hơn + dài hơn**, không phải "cạnh sắc hơn".
+**Nhận xét N1–N4:** N1 vùng ABRASION máy 2 (Andy ✓ 1 · ◐ 1), Andy vẽ thêm abrasion 0 — 9 lỗi abrasion Andy giữ đều là box RF → vùng pixel chưa góp phần · N4 **29 box trùng** (21 % box) — bỏ trùng IoU 0,5 để lọt nhiều box nằm trong box → đề xuất IoMin · theo cáp: A 25 lỗi / 69 · B 5 / 19 · C 1 / 8 (cáp B / C chỉ có ảnh good — lỗi Andy thấy trên ảnh good khách).
+**Kết luận PILOT:** (1) Tìm vết ĐẠT (0,97); (2) **cờ "là lỗi" bằng một ngưỡng `d_canh` KHÔNG ĐẠT ở cả hai ngưỡng** — cạnh không phải dấu hiệu Andy dùng; (3) chưa nâng bậc `feature_id` nào; (4) công chưa đo được sạch. **Đề xuất (chờ Andy, chưa QĐ):** luật "là lỗi" thử nhiều đặc tính (sáng + dài + `d_L_p90`, theo lớp) học trên nhãn X141 + lô 2, kiểm bỏ-1-video · bỏ trùng IoMin · đo lại công trên lô mới với trang đã ổn định (T45 video mới).
+
+Hai cờ cùng lưu `may_X141.json` (`co_qd372_88` · `co_qd368`) → B11 báo cả hai trên cùng nhãn Andy. ⚠️ Với 12 cờ, "cờ bắt lỗi ≥ 75 %" khó đạt nếu Andy giữ nhiều vết — đó chính là điều thử nghiệm đo.
+Ra: `runs/ALN-EXP-141/vet_X141.json` (sha `48769b25a000`) · `may_X141.json` (lineage từng box, 3 bản lớp) · `review/duyet.html`. **Kế:** Andy chấm `runs/ALN-EXP-141/review/duyet.html` (~1 giờ) → tải `verify_ket_qua.json` vào `runs/ALN-EXP-141/review/` → B11 bảng §4 · cohort 917 ảnh (dùng lại số đo EXP-140, áp `ap_chuan`).
 
 ## Lịch sử
 | Version | Ngày | Nội dung |

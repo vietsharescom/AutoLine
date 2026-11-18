@@ -114,6 +114,7 @@ Quản trị (song song): T39 CONS-072 + SUPERSEDED · T40 lưu đồ khách EN 
 | **T50** | **[QĐ 374 · Tin #2208] Khảo sát lớp LineVue** — toàn bộ 1.250 ảnh anomaly + 991 good (lọc trùng khung trước, QĐ 227; gắn thẻ ảnh `_09` / `_14` / E3, không đo vào chuẩn): gom vết máy đã đo (EXP-140 `vet_full` 6.852 vết · nhóm Andy v5 461 box) → cụm theo đặc tính Sổ V3 cột LineVue → tấm xem theo cụm → Andy đặt tên / gộp / tách → **danh sách lớp LineVue v1** (số lớp · loại · tên) + số vết / video mỗi lớp + lớp nào đủ mở (QĐ 285) | 09–16 | MÁY + NGƯỜI · RPT mới (phân tích lại 0 USD, QĐ 339) | — | xác nhận danh sách lớp | 0 | ✅ **QĐ 376 (Andy Tin #2225 "ok"): lớp LineVue v1 = LONG_SCRATCH · ABRASION · DEPOSIT + OTHER / "khác → người xem"**; 5 lớp còn lại = giai đoạn 2 · *lịch sử:* **[Tin #2224] RÚT GỌN — khảo sát đã có ở [ALN-RPT-049](../ALN-RPT-049_20261117_KIEM_TRA_GOOD_ANOMALY_LINEVUE/README.md)** (917 ảnh EXP-140 v0.5 · 61 mốc Andy theo lớp · ánh sáng → lớp, cỡ → lỗi): danh sách lớp v1 đề xuất = SCRATCH · ABRASION · DEPOSIT + OTHER / "khác → người xem" · [ALN-RPT-051](../ALN-RPT-051_20261117_KHAO_SAT_LOP_LINEVUE/README.md) (gom cụm cùng số đo, không đo lại) chỉ thêm: dữ liệu không tự tách lớp (silhouette 0,165) → giữ lớp theo mốc Andy · **chờ Andy xác nhận** |
 | **T51** | **[QĐ 374] Định nghĩa lớp LineVue + dọn chỗ lẫn Hydro** (Tin #2202): viết định nghĩa từng lớp T50 từ ảnh khách (bỏ "theo Hydro" ở DEPOSIT / WELDED; Hydro → cột tham chiếu) trong `configs/ref018_v3/defect_spec.yaml` → `ref018_v3.py --excel` · ghi chú `p23_hydro1_s0` khởi tạo Hydro · box deposit lô 1 / 2 đổi lớp → Andy xem lại | 16 · Sổ A | MÁY | T50 | duyệt định nghĩa ~20 phút | 0 | ▶ **viết xong, chờ Andy duyệt** (17/11): `defect_spec.yaml` v0.5 — cột `pham_vi_gd1` + `dinh_nghia_linevue` cho 3 lớp + OTHER (từ RPT-049 · QĐ 212 / 278 / 283 / 372); 5 lớp còn lại ghi GIAI ĐOẠN 2; "theo Hydro" → "[tham chiếu Hydro, giai đoạn 2]"; Sổ V3 sheet A sinh lại · ghi chú `p23` trong `configs/stage1_nhap.yaml` · deposit lô 1 / 2 **không đổi lớp** (định nghĩa LineVue vẫn gồm sém / cháy tối) |
 | **T52** | **= [ALN-EXP-141](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/README.md) **v0.3 APPROVED (QĐ 378, Tin #2307 "duyệt EXP-141") — đang chạy B0a · trước đó v0.2 DRAFT (QĐ 377, Tin #2301: tư vấn CONS-077 duyệt — màn hình cờ màu + đồng hồ · 6 chỉ tiêu + mức đạt · sửa Sổ + kiểm tương đương lô 2 trước) — chờ Andy duyệt README v0.2 · PILOT, không nghiệm thu** · **[Tin #2229] trước khi chạy: code `ap_chuan` (src/) đọc ngưỡng từ Sổ DT15 = `configs/chuan_v02_khoa.yaml` (QĐ 372) — không viết cứng số 88 trong script; nối sau nháp B để MỌI lô mới tự so ngưỡng** · **Stage 0 lượt 3 theo chuẩn QĐ 372** (trước ghi "v1.0" — T09 ✅ = QĐ 372): lô 20 ảnh mới từ video DEV chưa dùng (không `_09` / `_14`) · nháp B đóng băng + bộ gọi lớp + chuẩn v1.0 → trang verify (FID-022) → Andy verify → đúng / sửa / công người so lô 1 / 2 | 25 · 28–35 | EXP (README mới hoặc EXP-113 v1.4 — Andy duyệt, QĐ 109) | T09 · T51 | duyệt README · verify ~1 giờ | 0 | ⏳ |
+| **T54** | **[QĐ 380, Andy Tin #2375–#2377] Luật "là lỗi" 3 vùng** (chắc chấp nhận → máy cho qua · không chắc → cờ người quyết · chắc lỗi → máy gán, người kiểm mẫu) — số TẠM theo độ sáng `sang` (< 0,229 / > 16,2 L*) trong `chuan_v02_khoa.yaml` `buoc_2_ba_vung_tam` (ALN-RPT-054 §0c); việc: code `ap_chuan` hỗ trợ 3 vùng + trang chấm "một câu" (D3) → kiểm trên video mới (T45). EXP-142 HOÃN (Andy: không thử thêm) · **T52 / EXP-141 DONE (PILOT) — [ALN-RPT-054](../ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md)** | 25–26 |
 | **T53** | **Stage 1 vận hành LineVue ≥ 3 lô** (mỗi lô ~20–30 ảnh DEV): nháp B + bộ gọi lớp + chuẩn v1.0 → người xác nhận → nhãn có provenance (T21) + log công từng lô (T16) → công / ảnh có giảm qua các lô không | 25–27 · 42 | EXP (README Andy duyệt) | T52 | duyệt README · verify ~1 giờ / lô | 0 | ⏳ |
 
 ## 4. FID cần làm (đủ)
@@ -274,6 +275,31 @@ T44 **khép** (M04a + M05–M07 ✅, chia tập không đổi; EXP-135 dừng �
 | Một người chấm (Andy) cho cả chuẩn và Gold | vừa | tập đo công T37 người / video độc lập; ghi giới hạn trong báo cáo |
 | Ngưỡng 2 cổng FID-000 còn TẠM | vừa | chốt bằng QĐ trước T27, không chỉnh sau khi xem kết quả |
 
+## 9. KẾ HOẠCH KIỂM CHỨNG TOÀN CHUỖI STAGE 0 (Andy Tin #2381 / #2382, 18/11) · **QĐ 381 vòng đời: Stage 1 = OPERATE (AIMS §15.4), đo kèm lô — không mở EXP riêng** — **THAY bằng vận hành (Andy Tin #2386 "tại sao cứ test hoài mà không đi tiếp")**: không chạy EXP-143; đi **T53 Stage 1 vận hành**, lô 1 = Y143 (`scripts/stage1_trang.py`, màu 3 vùng, nhãn = dữ liệu train), các mắt xích dưới đo kèm từ log + nhãn mỗi lô
+Andy: *"chạy toàn hệ thống stage 0 và chỉnh dần, không ngồi đây chờ"* · *"kiểm chứng toàn bộ chuỗi: tìm được defect → đo đúng pixel → áp dụng Specification → gọi đúng lớp → người xác nhận → giảm công gán nhãn → tạo dữ liệu chuẩn để train RF-DETR"*. Nền: [ALN-RPT-054](../ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md) (EXP-141) · QĐ 380 (3 vùng).
+
+**Mỗi mắt xích: đo gì · mức đạt · đã có gì · còn thiếu**
+| # | Mắt xích | Đo gì | Mức đạt | Đã có (EXP-141) | Còn thiếu → cách đo ở lượt Y |
+|---|---|---|---|---|---|
+| 1 | Tìm được defect | recall vết (IoU 0,3) **độc lập** | ≥ 0,65 | 0,96 nhưng lạc quan (chấm trên box máy) · đo độc lập cũ EXP-119 0,52 | ½ ảnh lô Y: Andy **vẽ trước, không thấy box máy** → so box máy |
+| 2 | Đo đúng pixel | mask SAM 3 ôm đúng vết | ≥ 80 % mask "đạt" | 136 / 136 có mask, **chưa chấm chất lượng** | trang một câu "mask ôm đúng vết?" ~40 mask (gồm X141 có sẵn) |
+| 3 | Áp Specification | luật 3 vùng: máy tự quyết đúng · box đưa người | đúng ≥ 90 % · cờ ≤ 50 % | số TẠM độ sáng (chọn trên 94 box) · **cohort 917 ảnh đang chạy** (phân bố, không nhãn) | đo trên nhãn lô Y (ngưỡng không chọn trên lô này) |
+| 4 | Gọi đúng lớp | lớp đúng **không hiện lớp máy** | ≥ 70 % | 75 % có neo · DEPOSIT chưa kiểm | ½ ảnh lô Y Andy chọn lớp mù · so DINOv2 ↔ chỉ tiêu Sổ |
+| 5 | Người xác nhận | trang khoá, một câu / box, không đổi giữa lượt | log đủ thao tác | trang B10 + trang hỏi lại ("nhanh, dễ") | trang lô Y = trang hỏi lại + vẽ thêm |
+| 6 | Giảm công | giây / ảnh: **xác nhận máy** ↔ **vẽ tay** cùng người, cùng lô | ≥ −30 % so vẽ tay | 91–121 s / ảnh không sạch | ½ ảnh vẽ tay (đo giây) · ½ ảnh xác nhận (đo giây) |
+| 7 | Dữ liệu chuẩn train RF-DETR | nhãn xác nhận → COCO + provenance → train RF-DETR local → thử trên video giữ lại | RF mới ≥ RF `p23` (recall + precision) | nhãn lô 2 + X141 (~60 box lỗi) — **chưa đủ train** | gom nhãn Stage 0 các lô (≥ ~200 ảnh) → T53 train thử (GPU local, QĐ 201) |
+
+**Thứ tự (không chờ — Andy Tin #2381):**
+| Bước | Việc | Ai | Khi | Chờ gì |
+|---|---|---|---|---|
+| S0 | Cohort 917 ảnh: chạy toàn luật (Ngưỡng 1 / 2 · 3 vùng · vùng ABRASION) → box / ảnh mỗi vùng = ước công | Claude | **đang chạy** | — |
+| S1 | Code trang lô Y (một câu · vẽ thêm · chế độ "vẽ mù" ½ ảnh · đo giây) + trang chấm mask (mắt xích 2) | Claude | ngay | — |
+| S2 | Chọn lô Y ~30 ảnh: ½ anomaly có lỗi rõ + ½ good nhiều bụi / mốc / cáp B–C (D6) — **video mới T45** nếu có; chưa có → ảnh X140F chưa dùng (ghi `model_video_exposed`) | Claude | sau S1 | T45 (Andy xin khách) — không chặn |
+| S3 | README EXP-143 (lô Y, 7 mắt xích, mức đạt trên) | Claude → **Andy duyệt** | sau S2 | QĐ 109 |
+| S4 | Andy chấm lô Y (~1 giờ) + chấm mask (~10 phút) | Andy | sau duyệt | — |
+| S5 | Báo cáo 7 mắt xích → chỉnh ngưỡng 3 vùng / luật lọc bụi (D5) / bỏ trùng IoMin (D2) → lượt kế | Claude | sau S4 | — |
+| S6 | Đủ nhãn (≥ ~200 ảnh qua các lô) → T53 train RF-DETR thử + so `p23` trên video giữ lại | Claude (GPU local) | sau 3–5 lô | Andy duyệt README train |
+Ánh xạ T: S0–S5 = **T54** (luật 3 vùng) + **T52 lượt sau** · S6 = **T53** · video mới = **T45**.
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|

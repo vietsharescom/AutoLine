@@ -6,6 +6,7 @@ Nguồn tư vấn: Claude · Copilot · GPT (vòng 1 + cross-check vòng 2) — 
 Dự án: AutoLine (project_id: autoline)
 
 > **[QĐ 374 — 2026-11-17, v1.7] PHẠM VI GIAI ĐOẠN 1 = CHỈ LINEVUE** ([nguồn](../source/20261117_andy_aln_qd374_pa2_linevue_truoc.md)): các dòng nói về Hydro **không áp dụng ở giai đoạn 1**, chuyển sang **giai đoạn 2** — **A3 / A4** (model nền Hydro chạy chuyển miền) · **A7** phần "gộp Hydro nhánh thử" · **A9** (Hydro gold nghiên cứu) · **A12** cổng (1) nghiên cứu Hydro · **A13** nguồn (1) Hydro expert gold. Model tìm box hiện hành `p23_hydro1_s0` (khởi tạo trọng số Hydro, train nhãn LineVue) **giữ nguyên** — ghi chú, không đổi. Nghiệm thu = Gold v2 video mới (SRS-CS-009 v3.11).
+> **[QĐ 381 — 2026-11-18] VÒNG ĐỜI PILOT → BUILD → OPERATE → IMPROVE → RELEASE** ([nguồn](../source/20261118_andy_aln_qd381_vong_doi_phat_trien.md)): quy tắc [AIMS §15](../../iso/AIMS_MANUAL.md) · trạng thái từng thành phần `configs/lifecycle.yaml` · **Stage 1 = OPERATE** (lô theo AIMS §15.4, đo kèm) · luật "là lỗi" 3 vùng = IMPROVE · SAD v1.6b §4c · SRS-NFR-008. Không đổi kiến trúc / thuật toán.
 
 > **[QĐ 324 — 2026-11-15, v1.6] HẾT HIỆU LỰC một phần — kiến trúc đích thắng** (lưu đồ `docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.png` v1.4 · SOFTWARE_ARCHITECTURE v1.5 · SRS v3.9; Andy Tin #1687 "sửa hết lại cho phù hợp"):
 > - **A1** "cold start = GPT zero-shot" → mọi nguồn candidate cùng chạy (RF 1 lớp + pixel + GPT Discovery) → Candidate Store (QĐ 319).

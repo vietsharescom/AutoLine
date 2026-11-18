@@ -32,12 +32,44 @@ def doc_chuan(p: Path = CHUAN) -> dict:
     return ck
 
 
-def la_loi(vets: list[dict], ck: dict) -> tuple[bool, float]:
+def ban_dang_dung(ck: dict) -> str:
+    """Bản ngưỡng bước 2 đang dùng — đọc từ YAML `buoc_2_dang_dung` (QĐ 379), không đặt trong code."""
+    ban = ck.get("buoc_2_dang_dung", "qd372")
+    if ban not in ("qd372", "qd368"):
+        raise ValueError(f"buoc_2_dang_dung lạ: {ban}")
+    return ban
+
+
+def nguong_la_loi(ck: dict, ban: str = "qd372", lop: str | None = None) -> float:
+    """Ngưỡng bước 2: 'qd372' = một số cho mọi lớp (buoc_2_la_loi) · 'qd368' = theo lớp (buoc_2_la_loi_qd368, Andy Tin #2318)."""
+    if ban == "qd372":
+        return float(ck["buoc_2_la_loi"]["nguong"])
+    b = ck["buoc_2_la_loi_qd368"]
+    return float(b["nguong_theo_lop"].get(lop, b["lop_khac"]))
+
+
+def la_loi(vets: list[dict], ck: dict, ban: str = "qd372", lop: str | None = None) -> tuple[bool, float]:
     """Bước 2: chỉ tiêu (mặc định d_canh) — giá trị lớn nhất các vết trong box ≥ ngưỡng → lỗi."""
-    b2 = ck["buoc_2_la_loi"]
-    ct, ng = b2["chi_tieu"], float(b2["nguong"])
+    ct = ck["buoc_2_la_loi" if ban == "qd372" else "buoc_2_la_loi_qd368"]["chi_tieu"]
     gt = max([float(v.get(ct) or 0) for v in vets], default=0.0)
-    return gt >= ng, gt
+    return gt >= nguong_la_loi(ck, ban, lop), gt
+
+
+VUNG = ("chac_chap_nhan", "co_nguoi_quyet", "chac_loi")
+
+
+def vung_ba(vets: list[dict], ck: dict) -> tuple[str, float]:
+    """QĐ 380 luật 3 vùng (YAML `buoc_2_ba_vung_tam`): chỉ tiêu (mặc định `sang`) lớn nhất các vết trong box
+    < dưới → chắc chấp nhận · > trên → chắc lỗi · còn lại → cờ, người quyết. Box không có vết → cờ (chưa đo được)."""
+    b = ck["buoc_2_ba_vung_tam"]
+    if not vets:
+        return "co_nguoi_quyet", float("nan")
+    gt = max(float(v.get(b["chi_tieu"]) or 0) for v in vets)
+    if gt < float(b["chac_chap_nhan_duoi"]):
+        return "chac_chap_nhan", gt
+    if gt > float(b["chac_loi_tren"]):
+        return "chac_loi", gt
+    return "co_nguoi_quyet", gt
 
 
 def lop_sau_chan(lop: str, vet_lon: dict | None, ck: dict) -> str:
