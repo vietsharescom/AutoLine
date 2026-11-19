@@ -82,8 +82,11 @@ def kiem_dau_vao() -> list[dict]:
         rows.append({"muc": muc, "tep": str(tep), "ky_vong": (ky_vong or "")[:12], "thuc_te": (thuc_te or "")[:12],
                      "dat": bool(ky_vong) and ky_vong == thuc_te})
 
-    p = ROOT / reg["cohort_x140f"]["danh_sach"]
-    them("Danh sách ảnh cohort X140F ↔ registry CA-LV-c140f", p, reg["cohort_x140f"]["danh_sach_sha256"], _sha(p))
+    # RPT-056 §J dòng 7 (phiên 66): sha danh sách ↔ registry dùng CHUNG ho_so_dau_vao.kiem_sha (một hàm cho mọi khảo sát)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ho_so_dau_vao as H
+    k = H.kiem_sha("cohort_x140f", H.doc_reg())
+    them("Danh sách ảnh cohort X140F ↔ registry CA-LV-c140f", ROOT / k["tep"], k["ky_vong"], k["thuc_te"])
     p = S1 / "lo_X140F/nhap.json"
     them("Số đo vet_full đo trên đúng box nháp hiện tại", p, vf.get("nhap_sha256"), _sha(p))
     for lo, rid in (("OP04", "lo_op04"), ("X141", "pilot_x141")):

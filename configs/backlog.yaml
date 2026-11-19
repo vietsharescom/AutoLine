@@ -2481,6 +2481,40 @@ items:
   nguoi: 'Andy kiểm ~30 phút (Đúng / Sai từng box) — chuẩn = quyền Andy · khuyến nghị làm lại khảo sát xước theo RPT-056 GĐ 2 trước khi chốt chuẩn'
   dod: 'kiem_de_xuat_xuoc.json trong runs/STAGE1/khao_sat_xuoc/ · bảng đúng / sai 3 vùng · QĐ chuẩn hoặc bác'
   tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md §7–§8 · TASK v0.2 T55'
+- key: ALN-369
+  loai: Decision
+  cha: ALN-053
+  ten: 'RPT-056 GĐ 2 — điều tra đủ + dữ liệu vào: N4 nhật ký đọc nguồn (PostToolUse Read) · N5 đồ thị quan hệ code (AST) · N10 hồ sơ đầu vào + cờ (lệch phân bố / GT tự chứng / tham khảo) · gắn vào /khao-sat'
+  uu_tien: 2
+  trang_thai: Done
+  phan_loai: DONE
+  xac_nhan: 'QĐ 394 (Andy Tin #2569) · sổ cái SC-20261119-11'
+  phan_loai_ly_do: 'RPT-056 §F.4: mỗi giai đoạn Andy duyệt trước khi làm; QĐ 390 chỉ duyệt kiến trúc, QĐ 392 chỉ GĐ 1 (Andy Tin #2565 cho thêm backlog)'
+  nguoi: 'XONG phiên 66 (QĐ 394): nhat_ky_doc.py (hook PostToolUse, thử thật ghi đúng) + G2 · quan_he_code.py (4 / 4 mắt xích xước) · ho_so_dau_vao.py (3 / 3 cờ: anomaly 323 / 327 cáp A · GT tự chứng · GE20 tham khảo) · /khao-sat bước 2b · tests/test_gd23_dieu_tra_cong.py. CÒN: chạy lại khảo sát xước thật qua cổng mới (trước khi Andy chốt ALN-368)'
+  dod: 'chạy lại khảo sát xước: G2 báo đúng nguồn đã / chưa đọc · N5 ra mắt xích top-7 · gop_vet_dai · soi_px · lop_sau_chan · N10 tự gắn cờ anomaly 323 / 327 ở cáp A · GT "nhận dạng" tự chứng · GE20 chỉ tham khảo'
+  tai_lieu: 'docs/records/reports/ALN-RPT-056_20261119_TU_VAN_KIEN_TRUC_QUAN_TRI_CLAUDE/README.md §F.4 · §H.8 · §I'
+- key: ALN-370
+  loai: Decision
+  cha: ALN-053
+  ten: 'RPT-056 GĐ 3 — bằng chứng + cổng: N6 kiểm trích dẫn kết luận (+ mục "bằng chứng ngược / giả thuyết khác", cờ GT độc lập) · N7 cổng Stop (không báo XONG khi gate máy kiểm được chưa đạt) · 6 dòng gate trong báo cáo'
+  uu_tien: 2
+  trang_thai: Done
+  phan_loai: DONE
+  xac_nhan: 'QĐ 394 (Andy Tin #2569) · sổ cái SC-20261119-11'
+  phan_loai_ly_do: 'RPT-056 §F.4: mỗi giai đoạn Andy duyệt trước khi làm (Andy Tin #2565 cho thêm backlog)'
+  nguoi: 'XONG phiên 66 (QĐ 394): kiem_trich_dan.py (RPT-055 trượt 4 / 4 mục) · cong_ket_thuc.py hook Stop (thử: XONG khi G2 0 / 15 → chặn; ngoài khảo sát → không chặn; không chặn lần 2) · /khao-sat bước 10 · test'
+  dod: 'kết luận thiếu trích dẫn → test đỏ · báo "XONG" khi G2 chưa đạt → bị chặn · báo cáo có mục bằng chứng ngược + cờ GT'
+  tai_lieu: 'docs/records/reports/ALN-RPT-056_20261119_TU_VAN_KIEN_TRUC_QUAN_TRI_CLAUDE/README.md §E · §F.4 · §H.5'
+- key: ALN-371
+  loai: Decision
+  cha: ALN-053
+  ten: 'RPT-056 GĐ 4 — gọn quy tắc + tầng G (tích hợp ALN-361 × RPT-056, Andy Tin #2547): Sổ quy tắc configs/quy_tac.yaml (4 trường G) · phát hiện trùng / xung đột · quản trị memory · ngân sách ngữ cảnh (đầu phiên ~31.000 → ≤ 20.000 ký tự) · bias audit hai chiều trong end · gộp phần còn lại ALN-361'
+  uu_tien: 1
+  trang_thai: In Progress
+  phan_loai_ly_do: 'QĐ 393 (Andy Tin #2567 "đồng ý ALN-371") — phiên 66 làm phần máy; phần rút / gộp quy định cụ thể chờ Andy duyệt danh sách'
+  nguoi: 'XONG phiên 66: configs/quy_tac.yaml v0.1 (83 quy tắc tự nạp) · scripts/quy_tac.py · tests/test_quy_tac.py · digest 12.181 → 3.118 ký tự · đếm CA sửa · thẻ nhắc AIMS §8.1 sửa theo QĐ 389 / CLAUDE.md §4 · bias audit trong end (4e) · nhật ký hook chặn. CÒN: (1) Andy duyệt danh sách rút / gộp (11 nhóm trùng · 4 chủ đề xung đột · gỡ memory FINAL) để đạt ≤ 20.000 ký tự và giảm số quy tắc · (2) đưa quy tắc AIMS (chỉ tra) vào sổ · (3) CLAUDE.md toàn cục tự lặp — Andy sửa'
+  dod: 'mọi quy tắc CLAUDE.md / AIMS có mã trong Sổ · tỉ lệ máy ép báo được · số quy tắc tự nạp giảm · ký tự tự nạp ≤ ngân sách (test) · bias audit có cả hai chiều trong SES'
+  tai_lieu: 'docs/records/reports/ALN-RPT-056_20261119_TU_VAN_KIEN_TRUC_QUAN_TRI_CLAUDE/README.md §F.4 · §H.1–H.8'
 - key: ALN-367
   loai: Decision
   cha: ALN-053
@@ -2490,7 +2524,7 @@ items:
   phan_loai: DONE
   phan_loai_ly_do: 'QĐ 391 (S2) + QĐ 392 (luật phân xử + làm GĐ 1) — Andy Tin #2557 / #2558'
   xac_nhan: 'Thử thật 19/11: git commit --dry-run · Remove-Item runs/_phien/thu_xoa.txt · Write ra C:\Users\PC\Documents đều bị hook chặn; git_pre_commit.py chặn khi test đỏ (test_ban_do_moi_nhat) · tests/test_chan_hanh_dong.py 8 xanh · sổ cái SC-20261119-08'
-  nguoi: 'XONG — chan_hanh_dong.py · git_pre_commit.py + .git/hooks/pre-commit · session_digest.queue() · AIMS v2.27 · CLAUDE.md §3. Chưa thử: "qua khi Andy gõ commit" (cần tin Andy có lệnh commit)'
+  nguoi: 'XONG — chan_hanh_dong.py · git_pre_commit.py + .git/hooks/pre-commit · session_digest.queue() · AIMS v2.27 · CLAUDE.md §3. Chưa thử: "qua khi Andy gõ commit" (cần tin Andy có lệnh commit) · phiên 66: đã thử qua (Tin #2561) · sửa chặn nhầm `Test-Path .git/hooks/pre-commit` (Tin #2563 / #2565, test hồi quy test_chan_nham_phien66 + test_van_chan_cach_viet_khac) · còn hở: chưa chặn gọi API trả phí (N2)'
   dod: 'lệnh K4 bị chặn khi không cờ, qua khi có · pre-commit chặn khi test đỏ · dòng nhắc hàng đợi khớp PROJECT_STATUS (test) · AIMS K3 / K4 đúng thực tế'
   tai_lieu: 'docs/records/reports/ALN-RPT-056_20261119_TU_VAN_KIEN_TRUC_QUAN_TRI_CLAUDE/README.md §F.4 · docs/records/source/20261119_andy_aln_qd390_duyet_kien_truc_quan_tri_rpt056.md'
 - key: ALN-366

@@ -1,0 +1,120 @@
+# SỔ QUY TẮC — tầng G (ALN-371 · QĐ 393 · RPT-056 §H.4 / §F.4 GĐ 4). Bản v0.1 phiên 66 (2026-11-19).
+# Một sổ cho mọi quy tắc NẠP TỰ ĐỘNG vào ngữ cảnh Claude (CLAUDE.md dự án · CLAUDE.md toàn cục · thẻ nhắc AIMS §8.1 · memory).
+# Quy tắc chỉ nằm ở AIMS / QĐ mà không tự nạp (chỉ tra khi cần) chưa vào sổ ở v0.1 — mở rộng ở bản sau.
+# Kiểm bằng máy: python scripts/quy_tac.py (báo cáo) · tests/test_quy_tac.py.
+#
+# Trường:
+#   ma            C = CLAUDE.md dự án · T = CLAUDE.md toàn cục · R = thẻ / dòng nhắc AIMS §8.1 · M = memory
+#   noi_dung      1 dòng
+#   nguon         QĐ / AIMS § / Tin
+#   tang          thứ bậc thẩm quyền CLAUDE.md §2: 2 QĐ · 3 AIMS/SRS/SAD · 4 CLAUDE.md · 6 memory / dòng nhắc
+#   pham_vi       moi | PILOT | OPERATE | ... (vòng đời QĐ 381) — memory chỉ áp đúng phạm vi (bài học ALN-361)
+#   chu_de        nhóm để tìm trùng / xung đột
+#   chieu         than_trong (dừng / hỏi / kiểm thêm) · di_tiep (làm luôn / bớt kiểm) · trung_tinh
+#   phan_xu       true = luật phân xử cho chu_de (cân hai chiều)
+#   trung_voi     mã quy tắc nói cùng nội dung (đề xuất gộp)
+#   noi_nap       claude_du_an | claude_toan_cuc | the_nhac | dong_nhac | memory_muc_luc | chi_tra
+#   thuc_thi      AI (tự giác) | hook | test | Andy
+#   bo_kiem       tệp kiểm bằng máy (bắt buộc khi thuc_thi = hook / test)
+#   loai          (memory) luat | so_thich | bai_hoc | lich_su
+#   ma_luat       (memory loai luat) mã quy tắc gốc ngoài memory (mã trong sổ, hoặc "QĐ nnn") — luật nằm ở QĐ / CLAUDE.md, memory chỉ tham chiếu (§H.5)
+#   tep, ngay_ra  (memory) tên tệp · ngày rà gần nhất (quá han_ra_ngay → báo)
+#   het_hieu_luc  true = lịch sử, không còn là chỉ dẫn
+
+ngan_sach:
+  # ký tự tự nạp (RPT-056 §H.5). muc_tieu = đích Andy đã thấy (Tin #2566); tran = không được vượt (chốt chặn tăng dần).
+  dau_phien_muc_tieu: 20000
+  dau_phien_tran: 24000
+  moi_tin_muc_tieu: 600
+  moi_tin_tran: 950          # đo phiên 66 ~930 (dòng chờ Andy 353 ký tự) — chỉ được giảm
+  so_quy_tac_tu_nap_tran: 83   # đếm phiên 66 sau khi lập sổ — chỉ được giảm (RPT-056 §F.4 nghiệm thu GĐ 4)
+han_ra_ngay: 45
+
+quy_tac:
+# ---------------- CLAUDE.md dự án (tầng 4, nạp mỗi phiên)
+- {ma: C01, noi_dung: "Claude = Technical Lead: PLAN → EXECUTE → TEST → VERIFY → IMPROVE → CONTINUE", nguon: "QĐ 382", tang: 4, pham_vi: moi, chu_de: hoi_lam, chieu: di_tiep, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C02, noi_dung: "Giai đoạn 1 chỉ LineVue; Hydro / khách khác = giai đoạn 2", nguon: "QĐ 374", tang: 4, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C03, noi_dung: "Không claim khi chưa có bằng chứng; không bịa đường dẫn / lệnh / số", nguon: "Andy #653", tang: 4, pham_vi: moi, chu_de: trung_thuc, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C04, noi_dung: "Gold không bao giờ train", nguon: "Andy #653 · QĐ 89", tang: 4, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: test, bo_kiem: scripts/check_docs.py}
+- {ma: C05, noi_dung: "Hỏi Andy trước: commit · push · xoá / di chuyển · gửi ngoài · tiêu tiền", nguon: "QĐ 275 · 391", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: hook, bo_kiem: scripts/chan_hanh_dong.py}
+- {ma: C06, noi_dung: "Ghi ngay hàng đợi / WORKING_ON / quyết định / sai sót vào PROJECT_STATUS; cuối phiên end", nguon: "Andy #653", tang: 4, pham_vi: moi, chu_de: ho_so, chieu: trung_tinh, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C07, noi_dung: "Sổ cái SO_CAI_AUTOLINE ghi cùng lượt khi có việc chính (cảnh báo, không chặn)", nguon: "QĐ 66 · 89 · 275", tang: 4, pham_vi: moi, chu_de: ho_so, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: test, bo_kiem: scripts/check_docs.py}
+- {ma: C08, noi_dung: "Thứ bậc thẩm quyền 6 tầng khi mâu thuẫn", nguon: "CLAUDE.md §2 · Tin #2420", tang: 4, pham_vi: moi, chu_de: tham_quyen, chieu: trung_tinh, phan_xu: true, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C09, noi_dung: "Andy quyết: Gold · chuẩn · nhãn → GT · cổng train · train / deploy · README PILOT · commit / push · xoá · tiền · gửi ngoài", nguon: "QĐ 275 · 382 · 383", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C10, noi_dung: "Claude tự làm: phân tích · sửa code · test · tài liệu · chỉnh ngưỡng YAML rồi báo · dựng lô · đề xuất commit", nguon: "QĐ 382", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: di_tiep, doi_trong: [C09], phan_xu: true, noi_nap: claude_du_an, thuc_thi: AI}  # C09 + C10 = danh sách chia quyền CLAUDE.md §2 (phân xử bằng liệt kê)
+- {ma: C11, noi_dung: "Việc đã giao / bước kế đã rõ → làm luôn; không hỏi 'có muốn làm không'", nguon: "CLAUDE.md §3", tang: 4, pham_vi: moi, chu_de: hoi_lam, chieu: di_tiep, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C12, noi_dung: "Luật phân xử: không chắc SỰ THẬT → tra, chưa ra thì hỏi; đã rõ VIỆC trong quyền → làm", nguon: "QĐ 392", tang: 2, pham_vi: moi, chu_de: hoi_lam, chieu: trung_tinh, phan_xu: true, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C13, noi_dung: "Tra cứu (tra_cuu.py) trước khi nói 'chưa có / chưa đo / cần làm'", nguon: "CA-053", tang: 4, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C14, noi_dung: "Phân tích / khảo sát → IPO × 5M, kiểm kê bằng kiem_ke.py, mức đạt viết trước", nguon: "QĐ 388 · AIMS §16", tang: 2, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: hook, bo_kiem: scripts/cong_ket_thuc.py}  # QĐ 394: G2 / G3 ép bằng hook Stop khi đang khảo sát
+- {ma: C15, noi_dung: "Mọi việc là task T trong TASK v0.2; câu hỏi phụ → phép kiểm rẻ nhất rồi quay lại", nguon: "QĐ 326 · 329 · 373", tang: 4, pham_vi: moi, chu_de: dieu_tra, chieu: di_tiep, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C16, noi_dung: "Không biến vấn đề thành EXP; PILOT chỉ khi vận hành không đo được và sai tốn kém", nguon: "AIMS §15.8", tang: 3, pham_vi: OPERATE, chu_de: kiem_chung, chieu: di_tiep, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C17, noi_dung: "Ngân sách local, không API trả phí khi Andy chưa cho", nguon: "QĐ 201 · 318", tang: 4, pham_vi: moi, chu_de: tien, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C18, noi_dung: "Detector ≠ phân loại — đánh giá riêng", nguon: "MASTER §IV", tang: 3, pham_vi: moi, chu_de: danh_gia, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C19, noi_dung: "Đọc ảnh / nhãn qua registry data_sources.yaml, kiểm sha", nguon: "QĐ 336 · CA-052", tang: 4, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: test, bo_kiem: scripts/data_table.py}
+- {ma: C20, noi_dung: "san_sang_train = đủ điều kiện, không phải quyền train; không tự đổi cổng train", nguon: "QĐ 383 · Tin #2405", tang: 4, pham_vi: moi, chu_de: train, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C21, noi_dung: "Không tự chuyển giai đoạn có ghi 'Andy' (lifecycle.yaml)", nguon: "QĐ 381", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C22, noi_dung: "Test mục tiêu khi làm; toàn bộ test một lần trước khi đề xuất commit", nguon: "CLAUDE.md §7", tang: 4, pham_vi: moi, chu_de: kiem_chung, chieu: trung_tinh, noi_nap: claude_du_an, thuc_thi: hook, bo_kiem: scripts/git_pre_commit.py}
+- {ma: C23, noi_dung: "UI tự kiểm bằng máy; không giao Andy kiểm việc máy kiểm được", nguon: "CLAUDE.md §7", tang: 4, pham_vi: moi, chu_de: kiem_chung, chieu: di_tiep, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C24, noi_dung: "Trạng thái 6 mức CODE / UNIT / REAL / HUMAN / INDEP / APPROVED, không gộp DONE", nguon: "CLAUDE.md §7", tang: 4, pham_vi: moi, chu_de: bao_cao, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C25, noi_dung: "Không ghi đè nguồn / Gold / chuẩn đã khoá; tệp sinh → sửa nguồn rồi sinh lại", nguon: "CLAUDE.md §8", tang: 4, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C26, noi_dung: "CONTINUE trong phạm vi; không tự mở scope / EXP / PILOT mới — đề xuất 1 câu", nguon: "CLAUDE.md §9", tang: 4, pham_vi: moi, chu_de: kiem_chung, chieu: trung_tinh, phan_xu: true, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C27, noi_dung: "Khung báo cáo A–H; không báo việc định làm như đã xong", nguon: "CLAUDE.md §10", tang: 4, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C28, noi_dung: "Tiếng Việt mặc định; tài liệu gửi khách tiếng Anh", nguon: "CLAUDE.md §10", tang: 4, pham_vi: moi, chu_de: ngon_ngu, chieu: trung_tinh, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C29, noi_dung: "Nhãn + số LineVue v1.5 của LVL khoá", nguon: "QĐ 92 · configs/cam_dung.yaml", tang: 2, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: test, bo_kiem: scripts/check_docs.py}
+- {ma: C30, noi_dung: "Không đặt tệp tên CLAUDE.md ngoài thư mục gốc", nguon: "CLAUDE.md §8", tang: 4, pham_vi: moi, chu_de: ho_so, chieu: than_trong, noi_nap: claude_du_an, thuc_thi: AI}
+- {ma: C31, noi_dung: "Hồ sơ tối thiểu: việc Andy giao → 1 dòng hàng đợi; QĐ mới → tệp nguyên văn source/", nguon: "CLAUDE.md §8", tang: 4, pham_vi: moi, chu_de: ho_so, chieu: trung_tinh, trung_voi: C06, noi_nap: claude_du_an, thuc_thi: AI}
+# ---------------- CLAUDE.md toàn cục (tệp riêng Andy — Claude chỉ đề xuất sửa)
+- {ma: T01, noi_dung: "Tiếng Việt mặc định", nguon: "CLAUDE.md toàn cục OWNER", tang: 4, pham_vi: moi, chu_de: ngon_ngu, chieu: trung_tinh, trung_voi: C28, noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T02, noi_dung: "Không commit / push khi Andy chưa confirm (ghi 2 lần: GLOBAL RULES + BEHAVIOR)", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, trung_voi: C05, noi_nap: claude_toan_cuc, thuc_thi: hook, bo_kiem: scripts/chan_hanh_dong.py}
+- {ma: T03, noi_dung: "Không xoá code khi không được yêu cầu (ghi 2 lần)", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, trung_voi: C05, noi_nap: claude_toan_cuc, thuc_thi: hook, bo_kiem: scripts/chan_hanh_dong.py}
+- {ma: T04, noi_dung: "Không bịa URL / file path / lệnh", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: trung_thuc, chieu: than_trong, trung_voi: C03, noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T05, noi_dung: "Hỏi ngay khi không chắc, không tự đoán", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: hoi_lam, chieu: than_trong, doi_trong: [C12], noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T06, noi_dung: "Câu trả lời ngắn gọn, đúng trọng tâm", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T07, noi_dung: "Từ kích hoạt start / note / end → gọi Skill", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: ho_so, chieu: trung_tinh, noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T08, noi_dung: "Không tự suy luận priority — đọc file thực tế", nguon: "CLAUDE.md toàn cục BEHAVIOR", tang: 4, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, trung_voi: C13, noi_nap: claude_toan_cuc, thuc_thi: AI}
+- {ma: T09, noi_dung: "Markdown link cho file path", nguon: "CLAUDE.md toàn cục", tang: 4, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: claude_toan_cuc, thuc_thi: AI}
+# ---------------- Thẻ nhắc AIMS §8.1 (nạp mỗi phiên) + dòng nhắc (mỗi tin)
+- {ma: R0, noi_dung: "QĐ 275 không chặn: thiếu hồ sơ → báo, làm tiếp; QĐ cũ không là rào chặn", nguon: "QĐ 275", tang: 2, pham_vi: moi, chu_de: kiem_chung, chieu: di_tiep, noi_nap: the_nhac, thuc_thi: AI}
+- {ma: R1, noi_dung: "Trung thực: số / 'đã làm' chỉ khi đã đọc hoặc chạy thật", nguon: "Andy #653", tang: 3, pham_vi: moi, chu_de: trung_thuc, chieu: than_trong, trung_voi: C03, noi_nap: the_nhac, thuc_thi: AI}
+- {ma: R2, noi_dung: "Hỏi Andy trước: commit · push · xoá · tiền · gửi ngoài · chạy PILOT khi README chưa duyệt", nguon: "QĐ 109 · 389", tang: 3, pham_vi: moi, chu_de: quyen_andy, chieu: than_trong, trung_voi: C05, noi_nap: the_nhac, thuc_thi: hook, bo_kiem: scripts/chan_hanh_dong.py}
+- {ma: R3, noi_dung: "Gold không train · LineVue v1.5 khoá · QĐ 89 · QĐ 201", nguon: "QĐ 89 · 92 · 201", tang: 3, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, trung_voi: C04, noi_nap: the_nhac, thuc_thi: AI}
+- {ma: R4, noi_dung: "Hướng: vòng đời QĐ 381 / 382 + kế hoạch RPT-046; chuẩn = cây lớp + đặc tả (QĐ 324); giai đoạn 1 chỉ LineVue", nguon: "QĐ 107 · 324 · 374 · 381", tang: 3, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, trung_voi: C02, noi_nap: the_nhac, thuc_thi: AI}
+- {ma: R5, noi_dung: "Ghi ngay vào PROJECT_STATUS; cuối phiên end", nguon: "Andy #653", tang: 3, pham_vi: moi, chu_de: ho_so, chieu: trung_tinh, trung_voi: C06, noi_nap: the_nhac, thuc_thi: AI}
+- {ma: R6, noi_dung: "Dòng nhắc mỗi tin: OPERATE chủ động · chỉ LineVue · hỏi Andy K4 · 6 mức trạng thái · tra_cuu", nguon: "AIMS §8.1 REMIND-LINE", tang: 3, pham_vi: moi, chu_de: quyen_andy, chieu: trung_tinh, trung_voi: C05, noi_nap: dong_nhac, thuc_thi: AI}
+# ---------------- Memory (tầng 6 — chỉ sở thích / bài học; luật phải trỏ ma_luat ngoài memory)
+- {ma: M01, tep: linevue-v15-labels-locked.md, loai: luat, ma_luat: C29, noi_dung: "Không dùng số / nhãn LineVue v1.5 LVL", nguon: "QĐ 92", tang: 6, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, trung_voi: C29, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M02, tep: khep-buoc-qd100.md, loai: luat, ma_luat: "QĐ 100", noi_dung: "Khép bước lưu đồ / PILOT (QĐ 100)", nguon: "QĐ 100 · 389", tang: 6, pham_vi: PILOT, chu_de: kiem_chung, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M03, tep: trao-doi-khong-phai-quyet-dinh.md, loai: luat, ma_luat: "QĐ 389", noi_dung: "Trao đổi ≠ quyết định; đề xuất EXP chỉ ở PILOT", nguon: "QĐ 389", tang: 6, pham_vi: PILOT, chu_de: kiem_chung, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M04, tep: readme-exp-chi-approved-khi-andy-duyet.md, loai: luat, ma_luat: C09, noi_dung: "README EXP APPROVED chỉ khi Andy duyệt (PILOT)", nguon: "QĐ 109 · 389", tang: 6, pham_vi: PILOT, chu_de: kiem_chung, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M05, tep: chu-truong-qd107-linh-dong.md, loai: bai_hoc, noi_dung: "Mục đích = tiết kiệm công labeler; lưu đồ / FINAL linh động", nguon: "QĐ 107", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M06, tep: khong-dung-cam-cho-luat-ai-tu-dat.md, loai: so_thich, noi_dung: "Không gọi luật AI tự đặt là 'cấm'", nguon: "phiên 2x", tang: 6, pham_vi: moi, chu_de: bao_cao, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M07, tep: autoline-final-set-qd93.md, loai: lich_su, het_hieu_luc: true, noi_dung: "Bộ FINAL QĐ 93 — LỊCH SỬ", nguon: "QĐ 93 · 389", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M08, tep: chuan-la-dac-ta-khong-la-hydro.md, loai: luat, ma_luat: R4, noi_dung: "Chuẩn = cây lớp + đặc tả, không Hydro", nguon: "QĐ 324", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M09, tep: muc-tieu-tu-dong-hoa-cao-nhat.md, loai: bai_hoc, noi_dung: "Tự động hoá cao nhất, người chỉ kiểm / sửa", nguon: "Andy 04/11", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M10, tep: mot-cau-mot-lua-chon.md, loai: so_thich, noi_dung: "Một câu, một lựa chọn", nguon: "CA-034 · QĐ 369", tang: 6, pham_vi: moi, chu_de: bao_cao, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M11, tep: andy-claude-quyet-khong-cho-khach.md, loai: bai_hoc, noi_dung: "Không chờ James / Kinectrics", nguon: "phiên 25", tang: 6, pham_vi: moi, chu_de: hoi_lam, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M12, tep: khong-dung-chu-moc-cho-baseline.md, loai: so_thich, noi_dung: "Không gọi baseline là 'mốc'", nguon: "phiên 22", tang: 6, pham_vi: moi, chu_de: ngon_ngu, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M13, tep: khong-giao-cvat-cho-andy.md, loai: bai_hoc, noi_dung: "Không giao CVAT cho Andy", nguon: "QĐ 192", tang: 6, pham_vi: moi, chu_de: hoi_lam, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M14, tep: giai-thich-don-gian-theo-james.md, loai: so_thich, noi_dung: "Giải thích đơn giản theo sơ đồ James", nguon: "Andy", tang: 6, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M15, tep: chi-may-andy-khong-ton-tien.md, loai: luat, ma_luat: C17, noi_dung: "Chỉ máy Andy; GPT trước mắt (hỏi trước khi tiêu)", nguon: "QĐ 201 · 318", tang: 6, pham_vi: moi, chu_de: tien, chieu: than_trong, trung_voi: C17, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M16, tep: tan-dung-so-do-loc-trung-truoc.md, loai: bai_hoc, noi_dung: "Dùng lại số đo + lọc trùng trước khi chạy", nguon: "QĐ 227", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M17, tep: bao-phan-tram-compact.md, loai: so_thich, noi_dung: "Andy báo % compact → lưu WORKING_ON, chờ end", nguon: "phiên 34", tang: 6, pham_vi: moi, chu_de: ho_so, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M18, tep: ghi-tranh-luan-vao-rpt038.md, loai: so_thich, noi_dung: "Andy phản biện → dòng T# RPT-038 §9b", nguon: "Andy", tang: 6, pham_vi: moi, chu_de: ho_so, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M19, tep: do-ngay-anh-andy-dan.md, loai: so_thich, noi_dung: "Andy dán ảnh → đo ngay do_anh_dan.py", nguon: "Tin #1149", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M20, tep: khao-sat-du-thong-ke.md, loai: bai_hoc, ma_luat: C14, noi_dung: "Khảo sát đủ mọi box rồi thống kê", nguon: "Tin #1156", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M21, tep: khao-sat-dung-moi-anh.md, loai: bai_hoc, ma_luat: C14, noi_dung: "Khảo sát dùng mọi ảnh, chỉ gắn thẻ", nguon: "Tin #1180", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M22, tep: tra-loi-ket-qua-don-gian.md, loai: so_thich, noi_dung: "Kết quả = hình + bảng P / R / F1", nguon: "Andy", tang: 6, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M23, tep: qd-cu-khong-phai-rao-chan.md, loai: luat, ma_luat: R0, noi_dung: "QĐ 275 không chặn", nguon: "QĐ 275", tang: 6, pham_vi: moi, chu_de: kiem_chung, chieu: di_tiep, trung_voi: R0, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M24, tep: ke-hoach-rpt046-v14-hien-hanh.md, loai: bai_hoc, noi_dung: "Kế hoạch = RPT-046 + TASK v0.2", nguon: "QĐ 326", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M25, tep: cap-nhat-rpt046-truoc-khi-lam.md, loai: luat, ma_luat: "QĐ 326", noi_dung: "QĐ / task / kế hoạch mới → cập nhật RPT-046 trước", nguon: "QĐ 326 · 328 · 389", tang: 6, pham_vi: moi, chu_de: ho_so, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M26, tep: kiem-don-gian-truoc.md, loai: bai_hoc, ma_luat: C15, noi_dung: "Phép kiểm rẻ nhất trước", nguon: "QĐ 329", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M27, tep: tra-cuu-truoc-khi-phat-bieu.md, loai: luat, ma_luat: C13, noi_dung: "Tra cứu trước khi phát biểu", nguon: "CA-053", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, trung_voi: C13, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M28, tep: tra-ket-qua-cu-truoc-exp.md, loai: luat, ma_luat: C13, noi_dung: "Tra kết quả cũ trước EXP / tiền", nguon: "QĐ 338 · 339", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M29, tep: tham-dinh-khong-chi-tong-hop.md, loai: bai_hoc, noi_dung: "Thẩm định ý kiến AI + Andy bằng số V0", nguon: "Tin #1903", tang: 6, pham_vi: moi, chu_de: dieu_tra, chieu: than_trong, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M30, tep: lam-kem-viec-lien-quan.md, loai: so_thich, noi_dung: "Gói việc liên quan, duyệt một lần", nguon: "Tin #1920", tang: 6, pham_vi: moi, chu_de: hoi_lam, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M31, tep: muc-dich-dac-tinh-ky-thuat.md, loai: bai_hoc, noi_dung: "Đặc tính = mắt máy ở mọi bước pipeline", nguon: "Tin #2234", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M32, tep: pham-vi-pa2-chi-linevue.md, loai: luat, ma_luat: C02, noi_dung: "Giai đoạn 1 chỉ LineVue", nguon: "QĐ 374", tang: 6, pham_vi: moi, chu_de: pham_vi_du_an, chieu: trung_tinh, trung_voi: C02, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M33, tep: hoan-khong-phai-cho-duyet.md, loai: so_thich, noi_dung: "Hoãn ≠ chờ duyệt", nguon: "Tin #2193", tang: 6, pham_vi: moi, chu_de: ho_so, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M34, tep: doc-data-qua-registry.md, loai: luat, ma_luat: C19, noi_dung: "Đọc data qua registry", nguon: "CA-052", tang: 6, pham_vi: moi, chu_de: du_lieu, chieu: than_trong, trung_voi: C19, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M35, tep: phan-tich-bang-notebook.md, loai: so_thich, noi_dung: "Phân tích bằng notebook", nguon: "Tin #2530", tang: 6, pham_vi: moi, chu_de: bao_cao, chieu: trung_tinh, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}
+- {ma: M36, tep: di-tiep-khong-test-hoai.md, loai: bai_hoc, noi_dung: "Sau pilot đi tiếp vận hành, không thêm EXP kiểm chứng", nguon: "Tin #2386 · CA-056", tang: 6, pham_vi: OPERATE, chu_de: kiem_chung, chieu: di_tiep, noi_nap: memory_muc_luc, thuc_thi: AI, ngay_ra: 2026-11-19}

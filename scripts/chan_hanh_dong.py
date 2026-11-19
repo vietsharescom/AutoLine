@@ -7,7 +7,8 @@ Hai phần:
 
 Chặn khi chưa có quyền:  git commit · git push · xoá (Remove-Item / rm / del / rmdir / git rm / git clean) ·
                           di chuyển (Move-Item / mv / git mv / Rename-Item) · ghi tệp NGOÀI dự án (Write / Edit / NotebookEdit).
-Chặn LUÔN (không cờ nào mở): `--no-verify` (bỏ qua git hook — CLAUDE.md cấm).
+Chặn LUÔN (không cờ nào mở): `--no-verify` (bỏ qua git hook — CLAUDE.md cấm) · lệnh GHI vào D:\\LineVue_Label /
+D:\\Auto_Label (SRS-NFR-003 — luật lấy từ hook_guard.readonly_violation, gộp phiên 66 RPT-056 §J dòng 4).
 Cho qua: xoá / di chuyển chỉ trong scratchpad Claude (Temp\\claude) · ghi vào dự án / scratchpad / memory dự án.
 
 GIỚI HẠN (ghi thật, RPT-056 §D dòng 6): chỉ thấy CHUỖI LỆNH — không thấy bên trong script Python (`python x.py` tự xoá được);
@@ -33,16 +34,31 @@ QUYEN = {
     "di_chuyen": r"^\s*(di chuyển|move)\b|\b(cho (phép )?di chuyển|đồng ý di chuyển|ok di chuyển)\b",
     "ghi_ngoai": r"\b(cho (phép )?ghi (ra )?ngoài|đồng ý ghi (ra )?ngoài)\b",
 }
+# Phiên 66 (Tin #2563 / #2565): chỉ nhận LỆNH ở vị trí lệnh — `git` là từ đứng đầu lệnh (không phải `.git/…`), theo sau là
+# tuỳ chọn toàn cục (-c x=y · -C dir · --no-pager) rồi đúng lệnh con. Trước đây `Test-Path .git/hooks/pre-commit` bị chặn nhầm
+# vì `\bgit\b` khớp `.git` và `\bcommit\b` khớp `pre-commit`.
+_DAU = r"(?:^|(?<=[\s;|&(]))"  # đầu lệnh: đầu chuỗi hoặc sau khoảng trắng / ; | & (
+_GIT = _DAU + r"git(?:\.exe)?(?:\s+-{1,2}[\w-]+(?:[= ]\S+)?)*\s+"
 LENH = {
-    "commit": r"\bgit\b[^|;&\n]*\bcommit\b",
-    "push": r"\bgit\b[^|;&\n]*\bpush\b",
-    "xoa": r"(?<![\w-])(Remove-Item|rm|rmdir|rd|del|erase)(?![\w-])|\bgit\s+(rm|clean)\b|shutil\.rmtree|os\.remove|\.unlink\(",
-    "di_chuyen": r"(?<![\w-])(Move-Item|mv|move|Rename-Item)(?![\w-])|\bgit\s+mv\b",
+    "commit": _GIT + r"commit(?![\w-])",
+    "push": _GIT + r"push(?![\w-])",
+    "xoa": _DAU + r"(Remove-Item|rm|rmdir|rd|del|erase)(?![\w./\\-])|" + _GIT + r"(rm|clean)(?![\w-])"
+           r"|shutil\.rmtree|os\.remove|\.unlink\(",
+    "di_chuyen": _DAU + r"(Move-Item|mv|move|Rename-Item)(?![\w./\\-])|" + _GIT + r"mv(?![\w-])",
 }
 
 
+_THE_MAY = re.compile(r"<(ide_[a-z_]+|system-reminder|pasted_content)[^>]*>.*?</\1[^>]*>", re.S | re.I)
+
+
+def lam_sach_tin(prompt: str | None) -> str:
+    """Bỏ thẻ do IDE / hệ thống chèn (vd VS Code thêm `<ide_opened_file>…</ide_opened_file>` vào ĐẦU tin — Tin #2573 "commit"
+    từng không mở quyền vì mẫu `^commit` không khớp). Nội dung dán (pasted_content) cũng bỏ: lệnh trong tài liệu dán ≠ lệnh Andy."""
+    return _THE_MAY.sub(" ", prompt or "").strip()
+
+
 def quyen_tu_tin(prompt: str | None) -> list[str]:
-    t = (prompt or "").lower()
+    t = lam_sach_tin(prompt).lower()
     return sorted(k for k, rx in QUYEN.items() if re.search(rx, t))
 
 
@@ -72,6 +88,16 @@ def quyet(tool: str, inp: dict, co: set) -> str | None:
     """Trả lý do CHẶN (str) hoặc None (cho qua)."""
     if tool in ("Bash", "PowerShell"):
         c = inp.get("command") or ""
+        # RPT-056 §J dòng 4 (Tin #2572): bảo vệ LVL / Auto_Label CHỈ ĐỌC (SRS-NFR-003, QĐ 170) — luật có sẵn trong
+        # hook_guard.py (có test) nhưng chưa từng nối vào settings → gộp vào hook đang chạy. Không cờ nào mở (đổi = QĐ mới).
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import hook_guard
+            ly = hook_guard.readonly_violation(c)
+        except Exception:  # noqa: BLE001
+            ly = ""
+        if ly:
+            return f"K3: {ly} — D:\\LineVue_Label / D:\\Auto_Label CHỈ ĐỌC (SRS-NFR-003 · QĐ 170 câu 5–6). Cần đổi ở đó → hỏi Andy."
         if re.search(r"--no-verify\b", c):
             return "`--no-verify` bỏ qua git hook — luôn chặn (CLAUDE.md, RPT-056 GĐ 1)"
         chi_scratch = SCRATCH in c.lower()
@@ -90,12 +116,31 @@ def quyet(tool: str, inp: dict, co: set) -> str | None:
     return None
 
 
+NHAT_KY = ROOT / "runs/_phien/chan.jsonl"
+
+
+def ghi_nhat_ky_chan(tool: str, inp: dict, ly_do: str, f: Path = None) -> None:
+    """ALN-371 bias audit (RPT-056 §H.7): mỗi lần chặn ghi 1 dòng → scripts/quy_tac.py đếm số lần chặn / phiên (đối trọng
+    'chặn nhầm làm chậm việc'). Lỗi ghi không được làm hỏng hook."""
+    import datetime
+    try:
+        f = f or NHAT_KY
+        f.parent.mkdir(parents=True, exist_ok=True)
+        lenh = inp.get("command") or inp.get("file_path") or inp.get("notebook_path") or ""
+        with open(f, "a", encoding="utf-8") as g:
+            g.write(json.dumps({"luc": datetime.datetime.now().isoformat(timespec="seconds"), "tool": tool,
+                                "lenh": str(lenh)[:200], "ly_do": ly_do[:80]}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def main() -> int:
     try:
         raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")
         d = json.loads(raw) if raw.strip() else {}
         ly_do = quyet(d.get("tool_name", ""), d.get("tool_input") or {}, doc_co())
         if ly_do:
+            ghi_nhat_ky_chan(d.get("tool_name", ""), d.get("tool_input") or {}, ly_do)
             sys.stdout.reconfigure(encoding="utf-8")
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
                                                      "permissionDecisionReason": ly_do}}, ensure_ascii=False))

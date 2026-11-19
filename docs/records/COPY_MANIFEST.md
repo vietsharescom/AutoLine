@@ -375,3 +375,10 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261117_andy_aln_qd379_exp141_nguong_qd368.md | chat phiên ALN 62 (2026-11-17 / 18) — QĐ 379 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261118_andy_aln_qd380_luat_ba_vung.md | chat phiên ALN 62 (2026-11-17 / 18) — QĐ 380 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261118_andy_aln_qd381_vong_doi_phat_trien.md | chat phiên ALN 62 (2026-11-17 / 18) — QĐ 381 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd388_quy_trinh_ipo_5m.md | chat phiên ALN 65 (2026-11-19) — QĐ 388 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd389_duyet_aln361_tri_bias.md | chat phiên ALN 65 (2026-11-19) — QĐ 389 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd390_duyet_kien_truc_quan_tri_rpt056.md | chat phiên ALN 65 (2026-11-19) — QĐ 390 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd391_commit_claude_bao_andy.md | chat phiên ALN 65 (2026-11-19) — QĐ 391 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd392_luat_phan_xu_va_gd1.md | chat phiên ALN 65 (2026-11-19) — QĐ 392 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd393_duyet_gd4_tang_g.md | chat phiên ALN 66 (2026-11-19) — QĐ 393 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261119_andy_aln_qd394_duyet_gd2_gd3.md | chat phiên ALN 66 (2026-11-19) — QĐ 394 (viết tại dự án, không chép) | — | — |

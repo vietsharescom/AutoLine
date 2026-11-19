@@ -10,7 +10,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def stdout_utf8() -> None:
+    """Phiên 66 (Tin #2575): git gọi hook không có PYTHONIOENCODING → stdout cp1252 trên Windows → dòng in tiếng Việt đầu
+    tiên gãy (UnicodeEncodeError), hook thoát lỗi, commit bị huỷ dù test chưa chạy. Ép UTF-8 trước mọi print."""
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            pass
+
+
 def main() -> int:
+    stdout_utf8()
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     print("[pre-commit] chạy toàn bộ test (~2–3 phút) …", flush=True)
     t = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q", "-x", "-p", "no:cacheprovider"], cwd=ROOT, env=env)

@@ -46,8 +46,11 @@ def queue(st: str) -> str:
     tat_ca = [x for x in _section(st, r"HÀNG ĐỢI PHIÊN", 120) if re.match(r"^\| (\(phiên \d+\) )?\d+", x)]
     so_phien = [int(m.group(1)) for x in tat_ca if (m := re.match(r"^\| \(phiên (\d+)\)", x))]
     rows = [x for x in tat_ca if f"(phiên {max(so_phien)})" in x] if so_phien else [x for x in tat_ca if re.match(r"^\| \d+ \|", x)]
-    doing = [r for r in rows if "ĐANG LÀM" in r]
-    waiting = [r for r in rows if "CHỜ" in r]
+    def tt(r):                   # phiên 66: xét ĐẦU ô trạng thái — "XONG … · CHỜ: …" từng bị đếm là CHỜ (nhắc sai)
+        c = [x.strip() for x in r.strip().strip("|").split("|")]
+        return re.sub(r"[*_]", "", c[-1] if c else "").strip().upper()
+    doing = [r for r in rows if tt(r).startswith("ĐANG LÀM")]
+    waiting = [r for r in rows if tt(r).startswith(("ĐANG CHỜ", "CHỜ"))]
 
     def short(r):
         c = [x.strip() for x in r.strip("|").split("|")]
@@ -62,19 +65,35 @@ def queue(st: str) -> str:
 def build() -> str:
     st, man = _read(STATUS), _read(MANUAL)
     out = ["[ALN memory digest] Nguon: PROJECT_STATUS.md + docs/iso/AIMS_MANUAL.md §8.1. Ban trich chi la goi y — doc tep that truoc khi lam."]
-    wo = _section(st, r"WORKING_ON", 8)
-    out.append("WORKING_ON: " + (" ".join(wo) if wo else "[khong tim thay muc WORKING_ON trong PROJECT_STATUS]"))
+    # ALN-371 / QĐ 393 (ngân sách ngữ cảnh, RPT-056 §H.5): chỉ đoạn ĐẦU của WORKING_ON (phiên hiện hành) — trước đây nạp
+    # 8 đoạn = lịch sử nhiều phiên (~8.400 ký tự). "VIỆC CẦN LÀM TIẾP" trong PROJECT_STATUS là ghi chú phiên 40–60 đã cũ
+    # (đầu mục ghi nguồn sống = backlog.py) → không nạp nữa, chỉ trỏ nguồn sống.
+    wo = _section(st, r"WORKING_ON", 1)
+    w = wo[0] if wo else "[khong tim thay muc WORKING_ON trong PROJECT_STATUS]"
+    out.append("WORKING_ON: " + (w if len(w) <= WO_TOI_DA else w[:WO_TOI_DA] + " … [cắt — đọc PROJECT_STATUS WORKING_ON]"))
     out.append(queue(st))
-    nxt = _section(st, r"VIỆC CẦN LÀM TIẾP", 5)
-    if nxt:
-        out.append("VIEC TIEP THEO:")
-        out += ["  " + x for x in nxt]
+    out.append("VIEC TIEP THEO: nguồn sống `python scripts/backlog.py` (Waiting Andy · In Progress · To Do) + mục TIẾP trong WORKING_ON")
     opened = [x for x in _section(st, r"^## VIỆC MỞ", 40) if re.match(r"^\| (PA|CT|TP)-\d+", x) and "OPEN" in x]
     out.append(f"VIEC MO: {len(opened)} — " + "; ".join(x.split("|")[1].strip() for x in opened[:8]))
-    ca = [x for x in _section(st, r"SAI SÓT", 30) if re.match(r"^\| CA-\d+", x) and "OPEN" in x]
-    out.append(f"SAI SOT (CA) DANG MO: {len(ca)}" + (" — " + "; ".join(x.split("|")[1].strip() for x in ca) if ca else ""))
+    ca = ca_mo(st)
+    out.append(f"SAI SOT (CA) DANG MO: {len(ca)}" + (" — mới nhất " + "; ".join(ca[:3]) if ca else ""))
     out.append(_block(man, "REMIND-CARD"))
     return "\n".join(out)
+
+
+WO_TOI_DA = 2500
+
+
+def ca_mo(st: str) -> list:
+    """CA còn mở. ALN-371: trước chỉ khớp chữ 'OPEN' → báo 1 CA trong khi ~30 CA ghi 'MỞ' / 'Mở' (máy nhắc sai)."""
+    ra = []
+    for x in _section(st, r"SAI SÓT", 400):
+        if re.match(r"^\| CA-\d+", x):
+            c = [y.strip() for y in x.strip("|").split("|")]
+            tt = re.sub(r"[*_]", "", c[-1]).strip().lower()
+            if tt.startswith(("mở", "open")):
+                ra.append(c[0])
+    return ra
 
 
 def hai_bang_line() -> str:
@@ -200,6 +219,16 @@ def cho_line(s1: Path = ROOT / "runs" / "STAGE1", bl: Path = ROOT / "configs" / 
     return f"[Đang chờ Andy: {vi} / Claude tiếp tục: {ke}]"
 
 
+def dong_tin(so: int) -> str:
+    return f"[Tin #{so}] Claude: đầu câu trả lời ghi **Tin #{so}**; tin Andy có nhiều mục → mỗi mục trả lời ghi #{so}.1, #{so}.2 … (AIMS §11b Q4b)"
+
+
+def dong_moi_tin() -> list:
+    """Các dòng nhắc nạp vào MỖI tin (sau dòng số tin). Tách hàm để scripts/quy_tac.py đo ngân sách (ALN-371) mà không cấp số tin."""
+    ra = [_block(_read(MANUAL), "REMIND-LINE"), queue(_read(STATUS)), cho_line()]
+    return ra + [x for x in (so_cai_line(), hai_bang_line(), sad_line()) if x]
+
+
 def main(argv) -> int:
     if "--line" in argv:
         pr = _doc_prompt_hook()
@@ -217,19 +246,9 @@ def main(argv) -> int:
             except Exception as e:  # noqa: BLE001
                 print(f"[Cờ duyệt K4] lỗi ghi cờ: {e}")
         so = cap_so_tin(pr) if pr is not None else None
-        if so: print(f"[Tin #{so}] Claude: đầu câu trả lời ghi **Tin #{so}**; tin Andy có nhiều mục → mỗi mục trả lời ghi #{so}.1, #{so}.2 … (AIMS §11b Q4b)")
-        print(_block(_read(MANUAL), "REMIND-LINE"))
-        print(queue(_read(STATUS)))
-        print(cho_line())
-        s = so_cai_line()
-        if s:
-            print(s)
-        h = hai_bang_line()
-        if h:
-            print(h)
-        d = sad_line()
-        if d:
-            print(d)
+        if so: print(dong_tin(so))
+        for x in dong_moi_tin():
+            print(x)
     elif "--json" in argv:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": build()}}, ensure_ascii=False))
     else:

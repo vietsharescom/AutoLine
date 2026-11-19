@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = re.compile(r"LineVue_Label|Auto_Label|projects/linevue|(?<![\w/])lvl\.[a-z_]", re.IGNORECASE)
 # Ngoại lệ ghi nguồn: tệp cần NÊU tên dự án chỉ đọc để CHẶN hoặc đọc sổ, không phải để chạy sang đó.
-NGOAI_LE = {"scripts/hook_guard.py": "hook chặn ghi vào LVL / Auto_Label (AIMS §8.1)"}
+NGOAI_LE = {"scripts/hook_guard.py": "hook chặn ghi vào LVL / Auto_Label (AIMS §8.1)",
+            "scripts/chan_hanh_dong.py": "hook đang chạy gọi luật chỉ-đọc của hook_guard, nêu tên trong thông báo chặn (AIMS v2.28 §8.4)"}
 
 
 def runtime_refs(root: Path = ROOT) -> list:

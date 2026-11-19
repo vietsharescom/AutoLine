@@ -346,7 +346,23 @@ def check(root: Path = ROOT) -> list:
     errs += [f"so cai thieu su kien chinh: {x} — ghi muc SC-… NGAY (AIMS §11d L1, CA-018)" for x in so_cai_thieu(root)]
     errs += cam_dung_vi_pham(root)
     errs += stage0_gioi_han(root)
+    if root == ROOT:                                # Sổ quy tắc gắn với repo thật + memory máy này
+        errs += quy_tac_vi_pham()
     return errs
+
+
+def quy_tac_vi_pham() -> list:
+    """Tầng G (QĐ 393, RPT-056 §J dòng 6 — thiết kế N8 'mở rộng check_docs, không tạo công cụ thứ ba'): lỗi Sổ quy tắc ·
+    vượt trần ngân sách · memory hỏng báo CHUNG một nơi với check_docs. Logic ở scripts/quy_tac.py (thư viện + bias audit)."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import quy_tac as Q
+        so = Q.doc_so()
+        loi_ns, _ = Q.kiem_ngan_sach(so, Q.do_ngu_canh())
+        mem = [x for x in Q.kiem_memory(so) if "chưa có trong Sổ" in x or "không tồn tại" in x or "không còn" in x]
+        return [f"quy tac (tang G): {x}" for x in Q.kiem_truong(so) + loi_ns + mem]
+    except Exception as e:  # noqa: BLE001
+        return [f"quy tac (tang G): khong kiem duoc ({type(e).__name__}: {e})"]
 
 
 # FID-013 v1.2 §3.3b-5 (QĐ 114 / 115, T5j): moi README EXP / bao cao RPT thuoc Stage 0 (dong `Stage: 0`) hoac EXP cham tren gold E3

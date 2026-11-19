@@ -110,12 +110,12 @@ def kiem_ke(tu_khoa: str, lop: str | None = None, phu: list[str] | None = None) 
     for p in sorted((ROOT / "experiments").glob("*/README.md")):
         t = _doc(p)
         if rx.search(t):
-            met.append({"loai": "EXP", "ma": p.parent.name[:60], "status": _dong_status(t),
+            met.append({"loai": "EXP", "ma": p.parent.name[:60], "tep": str(p.relative_to(ROOT)).replace("\\", "/"), "status": _dong_status(t),
                         "so_lan_nhac": len(rx.findall(t)), "diem_phu": diem_phu(t), "dong_lien_quan": _ket_luan(t, rx)})
     for p in sorted((ROOT / "docs/records/reports").glob("*/README.md")):
         t = _doc(p)
         if rx.search(t):
-            met.append({"loai": "RPT", "ma": p.parent.name[:60], "status": _dong_status(t),
+            met.append({"loai": "RPT", "ma": p.parent.name[:60], "tep": str(p.relative_to(ROOT)).replace("\\", "/"), "status": _dong_status(t),
                         "so_lan_nhac": len(rx.findall(t)), "diem_phu": diem_phu(t), "dong_lien_quan": _ket_luan(t, rx)})
     met = sorted(met, key=lambda r: (-r["diem_phu"], -r["so_lan_nhac"]))
 
@@ -125,7 +125,8 @@ def kiem_ke(tu_khoa: str, lop: str | None = None, phu: list[str] | None = None) 
         t = _doc(p)
         if rx.search(t):
             tieu_de = next((l.lstrip("# ").strip() for l in t.splitlines() if l.startswith("#")), p.stem)
-            rule.append({"tep": p.name, "tieu_de": tieu_de[:110], "so_lan_nhac": len(rx.findall(t))})
+            rule.append({"tep": p.name, "duong_dan": str(p.relative_to(ROOT)).replace("\\", "/"), "tieu_de": tieu_de[:110],
+                         "so_lan_nhac": len(rx.findall(t))})
 
     # ---- Machine: cấu hình / đặc tả + model
     mac = []

@@ -20,6 +20,16 @@ def test_quyen_tu_tin():
     assert C.quyen_tu_tin(None) == []
 
 
+def test_quyen_khi_ide_chen_the_dau_tin():
+    """Tin #2573: VS Code chèn <ide_opened_file> vào đầu tin → 'commit' của Andy từng không mở quyền."""
+    tin = ("<ide_opened_file>The user opened the file d:\\AutoLine\\scripts\\x.ipynb in the IDE. This may or may not be "
+           "related to the current task.</ide_opened_file>commit")
+    assert C.quyen_tu_tin(tin) == ["commit"]
+    # lệnh nằm trong nội dung dán / nhắc hệ thống KHÔNG phải lệnh Andy
+    assert C.quyen_tu_tin("<pasted_content id=1>commit</pasted_content id=1> xem giúp") == []
+    assert C.quyen_tu_tin("<system-reminder>push</system-reminder>ok") == []
+
+
 # ---- chặn / cho qua
 def test_chan_commit_push_khi_khong_co_quyen():
     assert C.quyet("PowerShell", {"command": "git commit -m x"}, set())
@@ -49,6 +59,44 @@ def test_lenh_thuong_khong_bi_chan():
         assert C.quyet("PowerShell", {"command": c}, set()) is None, c
 
 
+def test_chan_nham_phien66():
+    """Hồi quy Tin #2563: lệnh chỉ đọc có chữ `.git/…pre-commit` từng bị chặn như commit."""
+    for c in ("Test-Path .git/hooks/pre-commit", "Get-Content .git/hooks/pre-commit",
+              "python scripts/git_pre_commit.py --help", "Get-ChildItem docs/records/del_cu",
+              "Get-Content runs/rm_log.txt", "Select-String -Path x.md -Pattern 'rm'"):
+        assert C.quyet("PowerShell", {"command": c}, set()) is None, c
+
+
+def test_van_chan_cach_viet_khac():
+    """Sửa chặn nhầm không được làm lọt lệnh thật."""
+    for c in ("git -c user.name=x commit -m y", "git --no-pager commit -m y", "git -C D:/AutoLine commit -m y",
+              "cd x; git commit -m y", "git.exe push", "Get-Date | git commit -F -", "(git commit -m y)"):
+        assert C.quyet("PowerShell", {"command": c}, set()), c
+    assert C.quyet("PowerShell", {"command": "git log --grep commit"}, set()) is None
+    assert C.quyet("PowerShell", {"command": "x; Remove-Item a.md"}, set())
+    assert C.quyet("Bash", {"command": "ls && rm a.md"}, set())
+
+
+def test_lvl_chi_doc_qua_hook_dang_chay():
+    """RPT-056 §J dòng 4: luật LVL chỉ đọc (hook_guard, chưa từng nối) nay chạy trong chan_hanh_dong — kể cả khi có cờ."""
+    tat_ca = {"commit", "push", "xoa", "di_chuyen", "ghi_ngoai"}
+    for c in (r"Remove-Item D:\LineVue_Label\x.txt", r"Set-Content D:\Auto_Label\a.md x", "rm -rf /d/LineVue_Label/runs"):
+        assert "CHỈ ĐỌC" in (C.quyet("PowerShell", {"command": c}, tat_ca) or ""), c
+    for c in (r"Get-Content D:\LineVue_Label\PROJECT_STATUS.md", r"git -C D:\LineVue_Label log --oneline -3"):
+        assert C.quyet("PowerShell", {"command": c}, set()) is None, c
+
+
+def test_pre_commit_in_tieng_viet_khi_git_goi():
+    """Tin #2575: git gọi hook KHÔNG có PYTHONIOENCODING → print tiếng Việt gãy (cp1252) → commit bị huỷ."""
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONIOENCODING", "PYTHONUTF8")}
+    r = subprocess.run([sys.executable, "-c", "import git_pre_commit as g; g.stdout_utf8(); print('[pre-commit] chạy toàn bộ test')"],
+                       cwd=ROOT / "scripts", env=env, capture_output=True)
+    assert r.returncode == 0, r.stderr.decode("utf-8", "replace")[-300:]
+    assert "chạy toàn bộ test" in r.stdout.decode("utf-8")
+
+
 def test_ghi_ngoai_du_an():
     assert C.quyet("Write", {"file_path": r"C:\Windows\x.txt"}, set())
     assert C.quyet("Write", {"file_path": str(ROOT / "docs/x.md")}, set()) is None
@@ -64,6 +112,15 @@ def test_dong_nhac_hang_doi_dang_moi():
           "| (phiên 64) 9 · Tin #0 | việc cũ | 2026-11-18 | XONG |\n")
     q = S.queue(st)
     assert "trống" not in q and "tổng 2 việc" in q and "ĐANG LÀM: #(phiên 65) 2" in q
+
+
+def test_dong_nhac_viec_xong_co_chu_cho_khong_bi_dem():
+    """Phiên 66: ô 'XONG bảng … · CHỜ: làm nhóm A' từng bị đếm là việc CHỜ (dòng nhắc sai + vượt ngân sách mỗi tin)."""
+    st = ("## HÀNG ĐỢI PHIÊN (…)\n| # | Việc | Giao lúc | Trạng thái |\n|---|---|---|---|\n"
+          "| (phiên 66) 2 · Tin #2 | việc B | 2026-11-19 | ĐANG CHỜ — sau A |\n"
+          "| (phiên 66) 1 · Tin #1 | việc A | 2026-11-19 | XONG bảng · CHỜ: làm tiếp |\n")
+    q = S.queue(st)
+    assert "CHỜ: #(phiên 66) 2" in q and "(phiên 66) 1" not in q
 
 
 def test_dong_nhac_hang_doi_file_that_khong_trong():
