@@ -227,7 +227,7 @@ Thời gian = **ước của Claude** (1 phiên ≈ một buổi làm việc). M
 | V7 Feature Dictionary · V8 · V9 · V10 | T04 · T05 · T10 · T11 · T13 | song song (T04 / T05) · chờ |
 | V11 RF vùng dày · V12 VLM · V13 log công · V14 chốt | T15 · T31 / T32 · T16 · T20 | T16 song song · còn lại chờ |
 | V15–V18 mở rộng | T24 · T25 · T26 | sau nghiệm thu |
-| V19 nghiệm thu cuối | **T27** (EXP-132) | `_14` chỉ thử quy trình (QĐ 351 B6) → **T35 → T36 → T27** (T27 chờ T45 video mới + T37) |
+| V19 nghiệm thu cuối | **T27** (EXP-132) | **Gold v2 = video mới (T45) + tập đo công (T37), chấm 1 lần, 2 cổng** (QĐ 351 B6 / 374 · TASK T27) · `_14` = Gold v1 có hạn chế, chỉ thử quy trình, **T35 HOÃN** (Andy Tin #2162 / #2193) — không còn là đường tới nghiệm thu · BLOCKED chờ T45 (Bảng A, GPT.md Tin #2404) |
 *Bảng cũ (13/11, phiên 46) bị thay — xem lịch sử git.*
 
 ### ▶ §4a. KIẾN TRÚC ĐÍCH (QĐ 319, 14/11, Andy Tin #1648 / #1650) — lưu đồ v1.0 *(nay v1.5 — xem §0.1)*

@@ -69,7 +69,7 @@ Chữ "bắt buộc / cấm / chặn / không được" ở các mục dưới, 
 | `AIMS_MANUAL.md` (file này) | **Làm việc ra sao** — vai trò, trình tự, hồ sơ, đặt tên, phiên bản, lưu trữ, kiểm soát AI | Claude | Andy |
 | [PROJECT_STATUS.md](../../PROJECT_STATUS.md) | **Đang ở đâu** — trạng thái, việc mở, quyết định, sai sót (CA), lịch sử | Claude | Andy xem đầu / cuối phiên |
 | [CHANGELOG.md](../../CHANGELOG.md) | Thay đổi nào, khi nào, mã gì | Claude | — |
-| `CLAUDE.md` | Con trỏ cho Claude đọc mỗi phiên (không chứa quy định riêng) | Claude | — |
+| `CLAUDE.md` | Hợp đồng vận hành Claude đọc mỗi phiên — 10 phần, thứ bậc thẩm quyền §2 (dưới QĐ + MASTER / AIMS / SAD / SRS), bảng nguồn sự thật §4 (Andy Tin #2420) · chỉ thị gốc `docs/operations/MASTER_EXECUTION_DIRECTIVE.md` | Claude | — |
 Dự án dùng code nền ở repo khác → thêm `docs/iso/<TEN>_REFERENCES.md` (đường dẫn @ commit, chỉ đọc) vào bảng này, `ISO_ALLOWED` của `scripts/check_docs.py` và bước so hash ở `start`.
 
 ## 2. VAI TRÒ
@@ -143,7 +143,7 @@ Mọi tệp / thư mục giữ lại đều có ý nghĩa, có liên kết và c
 
 | Đường dẫn | Ý nghĩa | Liên kết từ | Ai cập nhật · khi nào |
 |---|---|---|---|
-| `CLAUDE.md` | con trỏ Claude đọc mỗi phiên | tự nạp | Claude · khi bộ tài liệu đổi |
+| `CLAUDE.md` | hợp đồng vận hành Claude đọc mỗi phiên (tệp CLAUDE.md DUY NHẤT — không đặt CLAUDE.md ngoài gốc) | tự nạp | Claude · khi bộ tài liệu đổi; đổi nội dung = Andy duyệt (Tin #2420) |
 | `README.md` | lối vào: cái gì ở đâu | — (trang đầu) | Claude · khi bộ tài liệu đổi |
 | `PROJECT_STATUS.md` | trạng thái, việc mở, quyết định, sai sót, lịch sử | CLAUDE.md, README, start / end | Claude · đầu / cuối phiên, sau mỗi hạng mục |
 | `CHANGELOG.md` | nhật ký thay đổi có mã | README, §4 | Claude · mỗi thay đổi |
@@ -287,7 +287,7 @@ ALN — QĐ 275 KHÔNG CHẶN (Andy #1362) + 5 ĐIỀU (Andy #653)
 5 GHI NGAY: hàng đợi, WORKING_ON, việc, quyết định, sai sót vào PROJECT_STATUS; cuối phiên end.
 <!-- REMIND-CARD-END -->
 <!-- REMIND-LINE-START -->
-[ALN nhắc] QĐ 374 CHỈ LINEVUE (Hydro = GĐ 2) · QĐ 381 S1 OPERATE, đi tiếp · mã T · không chặn · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/EXP chưa duyệt · gold không train · LineVue v1.5 khoá · bộ FINAL + RPT-046 §8 · có bằng chứng mới claim · 2 BẢNG · tra_cuu.py trước khi nói
+[ALN nhắc] QĐ 381/382/383 OPERATE chủ động, chỉ dừng đúng phần cần Andy · QĐ 374 chỉ LineVue · hỏi Andy: commit/push/xoá/tiền/gửi ngoài/README PILOT/Gold/nhãn→GT/train · tách CODE/REAL/HUMAN/INDEP/APPROVED · bộ FINAL · gold không train · v1.5 khoá · tra_cuu.py
 <!-- REMIND-LINE-END -->
 
 ### 8.1b ĐỔI SAD → ĐỒNG BỘ CÙNG LƯỢT (Andy Tin #2214 "cập nhật khi thay đổi hệ thống SAD. làm ngay!")
@@ -617,7 +617,7 @@ IMPROVE là **vòng lặp trong OPERATE**, không phải trạm dừng: thành p
 | PILOT → BUILD | báo cáo pilot có số V0 + hướng được chọn | **Andy** | QĐ |
 | BUILD → OPERATE | code đọc cấu hình + test xanh + check_docs sạch + công cụ người dùng khoá + dữ liệu đăng ký registry | **Claude** | báo Andy + sổ cái |
 | OPERATE → IMPROVE | chỉ số vận hành chạm mức cảnh báo (§15.4b) hoặc Andy nêu lỗi lặp | **Claude** | đề xuất có số |
-| IMPROVE → OPERATE | thay đổi vào YAML có phiên bản + test xanh | **Andy** | QĐ ngắn ("ok") |
+| IMPROVE → OPERATE | thay đổi vào YAML có phiên bản + test xanh | **Claude** (QĐ 382) | áp + báo Andy + sổ cái — không chờ "ok" |
 | OPERATE → RELEASE | Gold v2 video mới (T45) qua 2 cổng + chỉ số vận hành ổn định ≥ 3 lô | **Andy** | QĐ + RPT nghiệm thu |
 | quay lại PILOT | cần cách làm mới mà vận hành **không đo được** VÀ sai thì tốn kém | **Andy** | README EXP (QĐ 109) |
 
@@ -647,8 +647,8 @@ Chỉ khi: Gold v2 trên video mới (T45) đạt 2 cổng QĐ 322 (chất lư�
 ### 15.7 Quyền quyết định
 | Ai | Được quyết |
 |---|---|
-| **Andy** | chuyển giai đoạn ghi "Andy" ở §15.2 · đổi ngưỡng / luật trong YAML (QĐ) · mở PILOT (duyệt README) · RELEASE · commit / push / xoá / tiền / gửi ngoài (QĐ 275) |
-| **Claude** | BUILD → OPERATE khi đủ điều kiện · chạy lô vận hành · dựng công cụ chấm · tính chỉ số vận hành · đề xuất IMPROVE có số · ghi hồ sơ · phản biện (ghi chú, **không chặn** tiến độ) |
+| **Andy** | chuyển giai đoạn ghi "Andy" ở §15.2 · đổi dữ liệu chuẩn · xoá dữ liệu · đưa nhãn vào ground truth / Gold · mở lô "chặn train" cho train · mở PILOT (duyệt README) · RELEASE · commit / push / tiền / gửi ngoài (QĐ 275) |
+| **Claude** (QĐ 382 — Technical Lead vận hành) | BUILD → OPERATE · **IMPROVE → OPERATE: chỉnh ngưỡng YAML có phiên bản, áp + báo Andy** · phân tích dữ liệu · sửa code / tối ưu thuật toán · chạy test · chạy + dựng lô vận hành (`scripts/stage1_chon_lo.py` → `stage1_trang.py` → `stage1_xu_ly_lo.py`) · tích luỹ nhãn đã xác nhận (`runs/STAGE1/nhan_tich_luy/`) · ghi hồ sơ · đề xuất commit. Vấn đề phân loại **A** tự sửa · **B** đo trong vận hành · **C** trình Andy ngắn, rõ lựa chọn · **D** dừng đúng phạm vi — không biến vấn đề thành EXP mới |
 
 ### 15.8 Chống "thiên về kiểm chứng" (CA-056)
 Sau một pilot **mặc định = bước kế của lưu đồ** (BUILD / OPERATE). Muốn đề xuất "thử thêm cho chắc" → hỏi: lô vận hành kế tiếp có đo được điều đó không? Có → đo kèm (§15.4b). Không, và sai thì tốn kém → nói **một câu** đề xuất PILOT, chờ Andy; không dựng README trước khi Andy muốn.

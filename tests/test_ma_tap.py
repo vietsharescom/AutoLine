@@ -69,7 +69,8 @@ def test_luat_chan_theo_ma():
     assert MT.anh_bi_chan(S04, ["gold_e3"], raw, {"gold_e3": "VA-LV-e3"})                  # tap con VA
     assert MT.anh_bi_chan(S04, ["e2"], raw, {"e2": "EF-LV-e2"}) is None                     # EF-LV-e2 khong chan (FID-002 §3.2)
     assert MT.anh_bi_chan(S04, ["rp"], raw, {"rp": "RP-LV-v1"})                             # RP chan
-    assert MT.anh_bi_chan(S04, ["x"], raw, {"x": "CA-LV-x113"})                             # CA-LV-x113 chan
+    assert MT.anh_bi_chan(S04, ["x"], raw, {"x": "CA-LV-y143"})                             # tap con CA chan (CA-LV-x113 mo theo QD 386)
+    assert MT.anh_bi_chan(S04, ["x"], raw, {"x": "CA-LV-x113"}) is None                     # QD 386 (Andy Tin #2463): X113 ra khoi chan train
     assert MT.anh_bi_chan(S04, ["p"], raw, {"p": "TR-LV-pilot"}) is None
 
 

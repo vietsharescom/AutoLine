@@ -102,6 +102,14 @@ def _bat_dinh(s):
     return out
 
 
+def giu_muc_tay(out: dict, p: Path) -> dict:
+    """ALN-354: giữ các mục cấp ngoài cùng KHÔNG do bộ sinh tạo (vd `chuan_anh` QĐ 341, sheet DT02) khi ghi lại tệp."""
+    if not p.exists():
+        return out
+    cu = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return {**out, **{k: v for k, v in cu.items() if k not in out}}
+
+
 def main():
     t2_rows = {r["id"]: r for r in yaml.safe_load(open(ROOT / "configs/tieu_chuan_ky_thuat.yaml", encoding="utf-8"))["dong"]}
     v2_nguon = {(r["Lớp"], r["Mã"]): str(r["Nguồn"] or "") for r in tieu_chuan.doc_bang_chinh()}
@@ -169,6 +177,7 @@ def main():
                         "Cùng tên mà khác họ → không so được giữa lớp / nguồn (vd coh scratch z ↔ coh crushed lần)."),
            "ho_cong_thuc": {k: {"ten": v["ten"], "cong_thuc": v["cong_thuc"], "script": v["script"]} for k, v in HO.items()},
            "tu_dien": list(tu.values())}
+    out = giu_muc_tay(out, DICT)
     DICT.write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
     m["phien_ban"] = "0.2"
     m["ngay"] = "2026-11-14"

@@ -1,6 +1,6 @@
 """Stage 1 vận hành (T53 · QĐ 380 · Andy Tin #2386 "đi tiếp"): dựng trang người xác nhận cho MỘT lô từ số đo đã có — nhãn ra = dữ liệu train.
 Mọi ảnh có box máy (nháp B) · màu theo LUẬT 3 VÙNG (ap_chuan.vung_ba, YAML `buoc_2_ba_vung_tam`):
-  🔴 máy chắc lỗi (`do`, nút "Máy đúng cả ảnh" → ✓) · 🟡 máy không chắc — người quyết (`chua_do`, nút KHÔNG tự điền) ·
+  🔴 máy chắc lỗi (`do`, nút "Máy đúng cả ảnh" → ✓) · 🔵 máy không chắc — người quyết (`chua_do`, nút KHÔNG tự điền) ·
   ⚪ máy chắc chấp nhận (`xam`, gom mục đóng, nút → ◐) · lớp máy điền sẵn (v0.5 + chặn ABRASION) · vùng ABRASION giữ màu cam.
 Số đo lấy từ lô nguồn đã đo (`--nguon X140F`: nháp + vet_full + mask_v5) — không chạy GPU. Câu hỏi chấm in đầu trang.
 Ra: runs/STAGE1/lo_<LO>/review/duyet.html + may.json. Andy chấm → ⬇ verify_ket_qua.json vào cùng thư mục.
@@ -21,10 +21,16 @@ from autoline import ap_chuan as A  # noqa: E402
 
 KHO = ROOT / "data/raw/linevue"
 CO = {"chac_loi": "do", "co_nguoi_quyet": "chua_do", "chac_chap_nhan": "xam"}
-TEN_CO = {"do": "🔴 MÁY CHẮC LỖI", "chua_do": "🟡 MÁY KHÔNG CHẮC — bạn quyết", "xam": "⚪ MÁY CHẮC CHẤP NHẬN"}
+TEN_CO = {"do": "🔴 MÁY CHẮC LỖI", "chua_do": "🔵 MÁY KHÔNG CHẮC — bạn quyết", "cam": "🟠 MÁY ĐỀ NGHỊ vùng ABRASION — bạn quyết", "xam": "⚪ MÁY CHẮC CHẤP NHẬN"}
 CAU_HOI = ("Theo chuẩn KHÁCH: <b>✓ Lỗi</b> (khách để anomaly) · <b>◐ Chấp nhận</b> (vết thật, khách để good) · <b>✗ Sai</b> (không có vết: mép cáp, ánh sáng, bụi rời, vật lạ) · "
            "<b>⧉ Trùng</b>. Sửa lớp nếu sai · sửa box nếu lệch · máy sót vết lỗi → vẽ thêm. "
-           "Chấm hết box 🟡 + box 🔴 sai, rồi bấm <b>✓ Máy đúng cả ảnh</b> cho phần còn lại (🔴 → Lỗi · ⚪ → Chấp nhận).")
+           "Chấm hết box 🔵 + 🟠 + box 🔴 sai, rồi bấm <b>✓ Máy đúng cả ảnh</b> cho phần còn lại (🔴 → Lỗi · ⚪ → Chấp nhận). "
+           "<b>⚪ trong mục đóng mà bạn KHÔNG mở = máy quyết, KHÔNG thành nhãn</b> (vùng bỏ qua khi train / đánh giá); "
+           "muốn ⚪ thành nhãn chấp nhận thì mở mục ⚪ và xem trước khi bấm.")
+CAU_HOI_MU = ("<b>VẼ MÙ — máy KHÔNG hiện box</b> (box máy giấu để chấm sau). Mỗi ảnh: bấm <b>🔍 Ảnh to</b> → <b>kéo chuột quanh MỌI vết THẬT</b> "
+              "(lỗi lẫn vết khách chấp nhận) → chọn lớp → Lưu → bấm <b>✓ Xong ảnh này</b> (không có vết cũng bấm Xong). "
+              "Không vẽ: mép cáp, ánh sáng, bụi rời, vật lạ. Làm dở được — <b>⬇ Tải kết quả</b> lúc nào cũng được, máy chấm trên ảnh đã Xong. "
+              "Nhãn chỉ để ĐÁNH GIÁ máy (Good enough cổng 1), không vào train.")
 
 
 def main():
@@ -41,7 +47,7 @@ def main():
     ds = json.loads((lo_dir / "danh_sach.json").read_text(encoding="utf-8"))["anh"]
     nh = json.loads((ng_dir / "nhap.json").read_text(encoding="utf-8"))
     vfull = ROOT / "runs/ALN-EXP-140" / ("vet_full.json" if a_.nguon == "X140F" else f"vet_{a_.nguon}.json")
-    vj = json.loads(vfull.read_text(encoding="utf-8"))["vet"]
+    vj = json.loads(vfull.read_text(encoding="utf-8"))["vet"] if vfull.exists() else []   # Tin #2447: lô vẽ mù Gold (G14V1) chưa đo vết → box máy "chưa đo", vẫn ẩn
     mdir = ROOT / "runs/ALN-EXP-140" / ("mask_v5" if a_.nguon == "X140F" else f"mask_v5_{a_.nguon}")
     theo = defaultdict(list)
     for b in nh["box"]:
@@ -53,6 +59,7 @@ def main():
     lc = yaml.safe_load((ROOT / "configs/stage1_nhap.yaml").read_text(encoding="utf-8"))["gop_vet_dai"]["loai_cap"]
     (RV / "mask").mkdir(parents=True, exist_ok=True)
     roi, may = [], []
+    import cv2
     for a in ds:
         g = a.get("ma_goc", a["ma"])
         p = KHO / a["path"]
@@ -60,6 +67,10 @@ def main():
         H, W = im.shape[:2]
         npz = mdir / f"{g}.npz"
         nhan = np.load(npz)["nhan"] if npz.exists() else None
+        q = ng_dir / "dai_cap" / "mask" / f"{g}.png"                  # loại cáp đo TRƯỚC → luật 3 vùng dùng ngưỡng theo cáp (QĐ 382)
+        cap0 = (cv2.imread(str(q), 0) > 0) if q.exists() else np.ones((H, W), bool)
+        rong = int(cap0.any(0).sum()) if cap0.any() else 0
+        loai = next((r["loai"] for r in lc if r["dai_min"] <= rong < r["dai_max"]), None)
         dx = []
         for i, b in enumerate(theo.get(g, [])):
             bid, pid = f"{g}#{i}", f"{a['ma']}-p{i}"
@@ -67,7 +78,7 @@ def main():
             big = max(vs, key=lambda r: r["dt"]) if vs else None
             lop = A.lop_sau_chan(big["lop"], big, ck) if big else "UNCERTAIN"
             lop = "UNCERTAIN" if lop == "CHUA_RO" else lop
-            vung, sang = A.vung_ba(vs, ck)
+            vung, sang = A.vung_ba(vs, ck, cap=loai)
             mk = None
             if nhan is not None and vs:
                 mm = np.isin(nhan, IDX[bid])
@@ -79,29 +90,35 @@ def main():
                        "nguon": "RF_DETR", "mask": mk, "nhan_co": f"độ sáng {sang:.1f}" if vs else "chưa đo",
                        "dac_tinh": {"sang": round(sang, 2)} if vs else {}, "ly_do": "" if vs else "không có mask"})
             may.append({"id": pid, "anh": a["ma"], "ma_goc": g, "video": a["run"], "thu_muc": a["thu_muc"], "box_xyxy": b["points"],
-                        "lop_may": lop, "vung_ba": vung, "sang": sang, "n_vet": len(vs)})
-        q = ng_dir / "dai_cap" / "mask" / f"{g}.png"
-        import cv2
-        cap0 = (cv2.imread(str(q), 0) > 0) if q.exists() else np.ones((H, W), bool)
-        rong = int(cap0.any(0).sum()) if cap0.any() else 0
-        loai = next((r["loai"] for r in lc if r["dai_min"] <= rong < r["dai_max"]), None)
+                        "cap": loai, "lop_may": lop, "vung_ba": vung, "sang": sang, "n_vet": len(vs)})
         soi = A.soi_px(loai, ck, "theo_cap")
         for j, (x, y, w, h) in enumerate(A.vung_abrasion(im, A.co_mask(cap0, ck), ck, soi)):
             dx.append({"id": f"{a['ma']}-v{j}", "box": [x, y, w, h], "lop": "ABRASION", "co": "cam", "nguon": "PIXEL_REGION", "mask": None,
                        "nhan_co": f"vùng sáng {w * h / soi ** 2:.1f} sợi²", "dac_tinh": {}, "ly_do": ""})
         dx.sort(key=lambda d: ({"do": 0, "cam": 1, "chua_do": 2, "xam": 3}[d["co"]], d["id"]))
-        roi.append({"ma": a["ma"], "anh": Path(os.path.relpath(p, RV)).as_posix(), "w": W, "h": H, "video": a["run"], "cap": loai, "de_xuat": dx})
+        mu = a.get("che_do") == "ve_mu"                                    # Tin #2409: VẼ MÙ — không hiện box máy; box máy vẫn lưu may.json (hien: false)
+        for m in may:
+            if m["anh"] == a["ma"]:
+                m["hien"], m["ve_mu"] = not mu, mu
+        roi.append({"ma": a["ma"], "anh": Path(os.path.relpath(p, RV)).as_posix(), "w": W, "h": H, "video": a["run"], "cap": loai,
+                    "ve_mu": mu, "de_xuat": [] if mu else dx})
     spec = yaml.safe_load((ROOT / "configs/ref018_v3/defect_spec.yaml").read_text(encoding="utf-8"))
     lop_chon = ["LONG_SCRATCH", "ABRASION", "DEPOSIT", "OTHER", "UNCERTAIN"]
     dn = {}
     for l in spec["lop"]:
         if l["node"] in lop_chon and l.get("dinh_nghia_linevue") and l["node"] not in dn:
             dn[l["node"]] = l["dinh_nghia_linevue"]
-    goi = {"ten": f"STAGE1 {a_.lo}", "tieu_de": f"{a_.ten or 'Stage 1'} — lô {a_.lo} ({len(roi)} ảnh): máy nháp → bạn xác nhận → nhãn train",
-           "cau_hoi": CAU_HOI, "ten_co": TEN_CO, "lop_chon": lop_chon, "dinh_nghia": dn,
+    toan_mu = bool(roi) and all(r["ve_mu"] for r in roi)                 # Tin #2450: lô toàn vẽ mù → tiêu đề + hướng dẫn riêng (không chép lô thường)
+    tieu_de = (f"{a_.ten or 'VẼ MÙ'} — lô {a_.lo} ({len(roi)} ảnh): bạn vẽ mọi vết → chỉ ĐÁNH GIÁ máy, không train" if toan_mu
+               else f"{a_.ten or 'Stage 1'} — lô {a_.lo} ({len(roi)} ảnh): máy nháp → bạn xác nhận → nhãn train")
+    goi = {"ten": f"STAGE1 {a_.lo}", "tieu_de": tieu_de,
+           "cau_hoi": CAU_HOI_MU if toan_mu else CAU_HOI,"ten_co": TEN_CO, "lop_chon": lop_chon, "dinh_nghia": dn,
            "soi_px": ck["tham_so_an"]["soi_px_theo_cap"], "nguong_canh": {}, "roi": roi}
     (RV / "goi_verify.json").write_text(json.dumps(goi, ensure_ascii=False, indent=1), encoding="utf-8")
-    (lo_dir / "may.json").write_text(json.dumps({"lo": a_.lo, "nguon": a_.nguon, "chuan_sha256": ck["_sha256"][:12], "box": may},
+    bv = ck["buoc_2_ba_vung_tam"]
+    (lo_dir / "may.json").write_text(json.dumps({"lo": a_.lo, "nguon": a_.nguon, "chuan_sha256": ck["_sha256"][:12],
+                                                 "ba_vung": {"phien_ban": bv.get("phien_ban", "tam-qd380"), "chung": A.nguong_ba_vung(ck),
+                                                             "theo_cap": bv.get("theo_cap") or {}}, "box": may},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")
     import trang_duyet_b10 as T
     from collections import Counter

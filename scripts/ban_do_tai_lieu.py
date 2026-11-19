@@ -45,7 +45,9 @@ LOP = [
         ("Trang kế hoạch (máy sinh)", "docs/records/Andy_Note/Main reports/pipeline.html", "xem trạng thái; sinh bằng scripts/progress.py"),
     ]),
     ("5 · Điều hành (giữ Claude đi đúng đường)", "nhắc, ghi, kiểm", [
-        ("CLAUDE.md", "CLAUDE.md", "Claude đọc mỗi phiên — chuỗi đọc kiến trúc → kế hoạch → trạng thái"),
+        ("CLAUDE.md", "CLAUDE.md", "hợp đồng vận hành Claude đọc mỗi phiên — 10 phần, thứ bậc thẩm quyền, bảng nguồn sự thật (Andy Tin #2420)"),
+        ("MASTER EXECUTION DIRECTIVE", "docs/operations/MASTER_EXECUTION_DIRECTIVE.md", "chỉ thị điều hành cấp cao, nguyên văn Andy (Tin #2407)"),
+        ("Bảng tiến độ V1–V19 + release checklist", "docs/operations/TIEN_DO_V1_V19.md", "nguồn DUY NHẤT Bảng A (Andy D4, Tin #2420)"),
         ("PROJECT_STATUS", "PROJECT_STATUS.md", "WORKING_ON · hàng đợi phiên · quyết định · sai sót"),
         ("AIMS (sổ tay quản lý)", "docs/iso/AIMS_MANUAL.md", "quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5"),
         ("Bộ FINAL — mục lục RPT-012", "docs/records/BO_CHOT/README.md", "thứ bậc văn bản; tệp 0 = kiến trúc đích"),

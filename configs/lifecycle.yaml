@@ -1,18 +1,22 @@
 # Vòng đời phát triển AutoLine — PILOT → BUILD → OPERATE → IMPROVE → RELEASE (QĐ 381, Andy Tin #2388, 2026-11-18)
 # NGUỒN MÁY ĐỌC DUY NHẤT cho "thành phần nào đang ở giai đoạn nào". Định nghĩa + quy tắc = docs/iso/AIMS_MANUAL.md §15.
 # Đổi giai đoạn một thành phần = sửa file này + PROJECT_STATUS (khối VÒNG ĐỜI) + QĐ (nếu §15.2 ghi "Andy") cùng lượt. Máy kiểm: tests/test_lifecycle.py.
-phien_ban: '1.0'
+phien_ban: '1.1'   # QĐ 382 (Andy Tin #2393): Claude áp ngưỡng IMPROVE → OPERATE
 qd: 381
 cap_nhat: '2026-11-18'
+qd_sua: [382]
 
 giai_doan: [PILOT, BUILD, OPERATE, IMPROVE, RELEASE]
+# QĐ 382 (Andy Tin #2394): dự án — PILOT DONE (Stage 0 917 ảnh) · BUILD tiếp diễn SONG SONG OPERATE (không phải cổng phải xong hết)
+# · OPERATE = Stage 1 · IMPROVE song song vận hành · RELEASE chưa. Không quay lại Stage 0; không EXP độc lập nếu không có lý do kỹ thuật bắt buộc.
+du_an: {PILOT: DONE, BUILD: SONG_SONG, OPERATE: DANG_CHAY, IMPROVE: SONG_SONG, RELEASE: CHUA}
 
 # Điều kiện chuyển (gate) + ai quyết — chi tiết lời ở AIMS §15.2
 cong:
   PILOT->BUILD:     {dieu_kien: 'báo cáo pilot có số V0 (RPT / README EXP DONE) + hướng chọn', quyet: Andy, hinh_thuc: 'QĐ'}
   BUILD->OPERATE:   {dieu_kien: 'code đọc cấu hình (không số viết cứng) + test xanh + check_docs sạch + công cụ người dùng khoá (câu hỏi chấm in sẵn) + dữ liệu đăng ký registry', quyet: Claude, hinh_thuc: 'báo Andy + sổ cái'}
   OPERATE->IMPROVE: {dieu_kien: 'chỉ số vận hành chạm mức cảnh báo (do_luong_van_hanh.canh_bao) hoặc Andy nêu lỗi lặp', quyet: Claude, hinh_thuc: 'đề xuất có số'}
-  IMPROVE->OPERATE: {dieu_kien: 'thay đổi viết vào YAML có phiên bản + test xanh + áp lô kế', quyet: Andy, hinh_thuc: 'QĐ ngắn ("ok")'}
+  IMPROVE->OPERATE: {dieu_kien: 'thay đổi viết vào YAML có phiên bản + test xanh + áp lô kế', quyet: Claude, hinh_thuc: 'áp + báo Andy + sổ cái (QĐ 382 — không chờ ok)'}
   OPERATE->RELEASE: {dieu_kien: 'nghiệm thu: Gold v2 trên video mới (T45) qua 2 cổng chất lượng + công người (QĐ 322) + chỉ số vận hành ổn định ≥ 3 lô', quyet: Andy, hinh_thuc: 'QĐ + báo cáo nghiệm thu'}
   quay_lai_PILOT:   {dieu_kien: 'cần cách làm mới mà vận hành không đo được VÀ sai thì tốn kém (CA-056)', quyet: Andy, hinh_thuc: 'README EXP duyệt (QĐ 109)'}
 
@@ -51,7 +55,7 @@ thanh_phan:
   - id: stage2_train
     ten: 'Stage 2 — train RF-DETR từ nhãn Stage 1, so model hiện tại trên video giữ lại'
     giai_doan: PILOT
-    bang_chung: 'chưa chạy — cần ≥ ~200 ảnh nhãn vận hành'
+    bang_chung: 'chưa chạy — chờ đủ do_luong_van_hanh.dieu_kien_train_rf (chất lượng + phân bố lớp, QĐ 383) — stage1_xu_ly_lo.py báo san_sang_train'
     cau_hinh: null
     viec: T53
   - id: nghiem_thu
@@ -65,16 +69,37 @@ thanh_phan:
 do_luong_van_hanh:
   nguon: 'runs/STAGE1/lo_<LO>/review/verify_ket_qua.json (log Andy) + runs/STAGE1/lo_<LO>/may.json (máy)'
   chi_so:
-    - {id: cong_s_anh,          mo_ta: 'giây hoạt động / ảnh (active_seconds)',                              canh_bao: 'tăng 2 lô liền'}
-    - {id: box_nguoi_xem_anh,   mo_ta: 'box 🟡 + box 🔴/⚪ Andy phải sửa / ảnh',                               canh_bao: '> 50 % box nháp'}
-    - {id: may_tu_quyet_dung,   mo_ta: 'box 🔴 Andy giữ ✓ + box ⚪ Andy không đổi / box 🔴 + ⚪ đã xem',        canh_bao: '< 90 %'}
-    - {id: lop_chap_nhan,       mo_ta: 'box ✓ Andy không đổi lớp / box ✓',                                     canh_bao: '< 70 %'}
-    - {id: ve_them_anh,         mo_ta: 'vết Andy vẽ thêm / ảnh (máy sót)',                                     canh_bao: '> 0,5'}
-    - {id: box_trung,           mo_ta: 'box ⧉ / tổng box',                                                     canh_bao: '> 15 %'}
-    - {id: nhan_tich_luy,       mo_ta: 'ảnh có nhãn vận hành tích luỹ (đầu vào Stage 2)',                      canh_bao: 'đạt ~200 → mở PILOT Stage 2'}
+    # may: phép so máy đọc (scripts/stage1_xu_ly_lo.py) — {phep: '>' | '<' | 'tang_2_lo' | '>=', so: …}; ti_le_box_nhap = so × box nháp / ảnh
+    - {id: cong_s_anh,          mo_ta: 'giây hoạt động / ảnh (active_seconds)',                              canh_bao: 'tăng 2 lô liền',            may: {phep: tang_2_lo}}
+    - {id: box_nguoi_xem_anh,   mo_ta: 'box 🟡 + box 🔴/⚪ Andy phải sửa / ảnh',                               canh_bao: '> 50 % box nháp',           may: {phep: '>', so: 0.5, theo: ti_le_box_nhap}}
+    - {id: may_tu_quyet_dung,   mo_ta: 'box 🔴 Andy giữ ✓ + box ⚪ Andy không đổi / box 🔴 + ⚪ đã xem',        canh_bao: '< 90 %',                    may: {phep: '<', so: 0.90}}
+    - {id: lop_chap_nhan,       mo_ta: 'box ✓ Andy không đổi lớp / box ✓',                                     canh_bao: '< 70 %',                    may: {phep: '<', so: 0.70}}
+    - {id: ve_them_anh,         mo_ta: 'vết Andy vẽ thêm / ảnh (máy sót)',                                     canh_bao: '> 0,5',                     may: {phep: '>', so: 0.5}}
+    - {id: box_trung,           mo_ta: 'box ⧉ / tổng box',                                                     canh_bao: '> 15 %',                    may: {phep: '>', so: 0.15}}
+    - {id: nhan_tich_luy,       mo_ta: 'ảnh có nhãn vận hành tích luỹ (đầu vào Stage 2)',                      canh_bao: 'đủ dieu_kien_train_rf (không chỉ số ảnh — QĐ 383)'}
+  # QĐ 383 mục 3: tách vai trò nhãn đã xác nhận THEO VIDEO (cùng video luôn cùng vai trò qua mọi lô → không rò):
+  #   danh_gia = đánh giá độc lập (không train, không chỉnh ngưỡng) · train_hieu_chinh = train RF-DETR + chỉnh ngưỡng 3 vùng
+  tach_du_lieu: {theo: video, ti_le_danh_gia: 0.20, hat_giong: 'aln-qd383'}
+  # QĐ 383 mục 7: train RF-DETR chỉ khi ĐỦ CẢ chất lượng + phân bố lớp (Claude đặt số theo QĐ 382; chỉnh được, ghi phiên bản)
+  # v1.2 (GPT.md Tin #2399): detector Stage 2 = 1 lớp `defect` (CONS-039 Q3) → cổng tính TỔNG vết lỗi; mức / lớp chỉ chặn lớp vắng hẳn
+  # (bản trước 50 / lớp × 3 + 60 ảnh lỗi gần như không đạt với kho 8 cụm anomaly — tự chặn Stage 2)
+  dieu_kien_train_rf:
+    min_anh_du: 200              # ảnh mọi box đã có quyết định người, vai trò train_hieu_chinh
+    min_box_loi_tong: 150        # tổng box lỗi người xác nhận (detector 1 lớp)
+    min_box_loi_moi_lop: {LONG_SCRATCH: 15, ABRASION: 15, DEPOSIT: 15}
+    min_anh_co_loi: 40           # ảnh có ≥ 1 box lỗi (không chỉ ảnh GOOD)
+    min_video: 5                 # nhãn trải trên ≥ 5 video
+    max_ti_le_chua_chac: 0.05    # box ? / box đã xem
+    max_ti_le_lop_chiem: 0.60    # một lớp không quá 60 % box lỗi
+    can_tap_danh_gia: true       # phải có ảnh vai trò danh_gia để so model mới ↔ hiện tại
+  # IMPROVE tự động (QĐ 382): luật 3 vùng chỉnh theo cáp khi đủ nhãn; Claude áp + báo Andy
+  chinh_nguong_3_vung:
+    min_box_moi_cap: 20          # dưới số này: giữ ngưỡng chung, chỉ báo
+    do_sach_vung_chac: 0.90      # vùng 🔴 / ⚪ phải đúng ≥ 90 % trên nhãn tích luỹ của cáp đó
+    nhan_tich_luy: runs/STAGE1/nhan_tich_luy
   ghi: 'mỗi lô: 1 dòng sổ cái SC-… + bảng chỉ số (báo cáo lô) — không README EXP'
 
 # Quyền quyết định — chi tiết AIMS §15.7
 quyen:
-  Andy: [chuyển giai đoạn có ghi "Andy" ở cong, đổi ngưỡng / luật trong YAML (QĐ), mở PILOT (README EXP), RELEASE, commit / push / xoá / tiền / gửi ngoài]
-  Claude: [BUILD->OPERATE khi đủ điều kiện, chạy lô vận hành, dựng công cụ chấm, tính chỉ số vận hành, đề xuất IMPROVE có số, ghi hồ sơ]
+  Andy: [chuyển giai đoạn có ghi "Andy" ở cong, đổi dữ liệu chuẩn, xoá dữ liệu, đưa nhãn vào ground truth / Gold, mở lô "chặn train" cho train, mở PILOT (README EXP), RELEASE, commit / push / tiền / gửi ngoài]
+  Claude: [BUILD->OPERATE khi đủ điều kiện, IMPROVE->OPERATE (chỉnh ngưỡng YAML có phiên bản — QĐ 382), phân tích dữ liệu, sửa code / tối ưu thuật toán, chạy test, chạy + dựng lô vận hành, dựng công cụ chấm, tính chỉ số vận hành, tích luỹ nhãn đã xác nhận, ghi hồ sơ, đề xuất commit]

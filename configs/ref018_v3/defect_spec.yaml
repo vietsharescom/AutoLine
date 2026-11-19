@@ -8,7 +8,7 @@ lop:
   duong: DEFECT > MATERIAL_REMOVAL > LONG_SCRATCH
   dinh_nghia: xước dài
   pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
-  dinh_nghia_linevue: 'vạch / rãnh MẢNH, liên tục, chạy theo hướng sợi, tương phản sáng hoặc tối so nền sợi; gồm gouge / nick (QĐ 278). LineVue: rộng trung vị ~0,35 sợi · dài ~1,6 sợi (tc_linevue). Là lỗi: chuẩn v0.2 khoá tạm `configs/chuan_v02_khoa.yaml` (năng lượng cạnh vết − vành ≥ 88; mốc Andy: vạch good rộng ≤ 0,30 sợi — ALN-RPT-049) → chốt ở T09 v1.0'
+  dinh_nghia_linevue: 'vạch / rãnh MẢNH, liên tục, chạy theo hướng sợi, tương phản sáng hoặc tối so nền sợi; gồm gouge / nick (QĐ 278). LineVue: rộng trung vị ~0,35 sợi · dài ~1,6 sợi (tc_linevue). Là lỗi: luật 3 vùng theo độ sáng `sang` (QĐ 380, `configs/chuan_v02_khoa.yaml` buoc_2_ba_vung_tam — số TẠM, theo cáp khi đủ nhãn; cạnh ≥ 88 của QĐ 372 KHÔNG ĐẠT ở EXP-141, chỉ còn tham khảo); mốc Andy: vạch good rộng ≤ 0,30 sợi (ALN-RPT-049) → James hiệu chỉnh (QĐ 384)'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -228,7 +228,7 @@ lop:
   duong: DEFECT > SURFACE_DEPOSIT > DEPOSIT
   dinh_nghia: chất bám — [tham chiếu Hydro, giai đoạn 2 — QĐ 374] gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
   pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
-  dinh_nghia_linevue: 'dấu TỐI, gọn, có KHỐI bám / phủ trên mặt sợi (vật liệu bám, sém / cháy tối, chảy tràn mặt cáp mà sợi chưa đứt — 4 box "welded" LineVue = deposit, QĐ 283); sợi dưới còn nguyên. Là lỗi: chuẩn v0.2 khoá tạm (cạnh ≥ 88; box máy gọi abrasion mà ΔL* ≤ −8 → DEPOSIT); thông tin: ảnh good hầu như không có vết deposit > 0,57 sợi² (thư mục khách, AUC 0,74 — ALN-RPT-049) → chốt ở T09 v1.0'
+  dinh_nghia_linevue: 'dấu TỐI, gọn, có KHỐI bám / phủ trên mặt sợi (vật liệu bám, sém / cháy tối, chảy tràn mặt cáp mà sợi chưa đứt — 4 box "welded" LineVue = deposit, QĐ 283); sợi dưới còn nguyên. Là lỗi: luật 3 vùng theo độ sáng (QĐ 380, số TẠM; cạnh ≥ 88 của QĐ 372 chỉ còn tham khảo); gọi lớp: box máy gọi abrasion mà ΔL* ≤ −8 → DEPOSIT; thông tin: ảnh good hầu như không có vết deposit > 0,57 sợi² (thư mục khách, AUC 0,74 — ALN-RPT-049) → chốt ở T09 v1.0'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -281,7 +281,7 @@ lop:
   duong: DEFECT > MATERIAL_REMOVAL > ABRASION
   dinh_nghia: 'mài mòn làm SÁNG bề mặt (định nghĩa bổ sung LineVue — QĐ 279; Hydro không có lớp này); đo: sáng nổi + phá vân + bóng mịn (QĐ 215); sáng mà vân còn nguyên = loá, không lỗi'
   pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
-  dinh_nghia_linevue: 'mài mòn do MA SÁT (QĐ 212): mặt sợi SÁNG / xơ, phá vân, đốm sáng không đều thành CỤM → 1 vùng; sáng mà vân còn nguyên = loá (không lỗi). Là lỗi: theo VÙNG (QĐ 372 — mật độ pixel sáng cửa sổ 3 × 3 sợi ≥ 0,13, ≥ 2 sợi², bỏ vùng sáng chung > +5 L* và sát mép ≤ 0,15 sợi); mốc Andy: good rộng ≤ 0,43 sợi (ALN-RPT-049) → chốt ở T09 v1.0'
+  dinh_nghia_linevue: 'mài mòn do MA SÁT (QĐ 212): mặt sợi SÁNG / xơ, phá vân, đốm sáng không đều thành CỤM → 1 vùng; sáng mà vân còn nguyên = loá (không lỗi). Là lỗi: theo VÙNG (QĐ 372 — mật độ pixel sáng cửa sổ 3 × 3 sợi ≥ 0,13, ≥ 2 sợi², bỏ vùng sáng chung > +5 L* và sát mép ≤ 0,15 sợi); mốc Andy: good rộng ≤ 0,43 sợi (ALN-RPT-049); vùng cam = máy ĐỀ NGHỊ, người quyết (Tin #2442) → James hiệu chỉnh (QĐ 384)'
   chuan_nguon: LineVue (QĐ)
   muc_do:
   - nhe

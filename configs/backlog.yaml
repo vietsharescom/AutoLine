@@ -451,7 +451,9 @@ items:
   cha: ALN-003
   ten: Chia gold Hydro
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'Hydro không là Gold (QĐ 324) · Hydro = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: Claude → Andy
   blocked_by:
   - ALN-026
@@ -517,7 +519,9 @@ items:
 - key: ALN-030
   loai: Story
   cha: ALN-003
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'nghiệm thu = Gold v2 video mới T45 (QĐ 351 B6 / 374); E3 = DEV_REGRESSION (QĐ 327) (dọn backlog Andy Tin #2405)'
   nguoi: 'Claude → Andy · NOTE CHỜ (Andy Tin #1919, QĐ 351 B3): "gold E3" là cách gọi cũ — E3 = Validation (DEV_REGRESSION, QĐ 327), số B0 trên E3 là số DEV, không phải nghiệm thu; đổi tên / mục đích khi tới T36 / T07'
   dod: FID-002 DONE
   tai_lieu: docs/features/ALN-FID-002_20261101_GOLD_LINEVUE.md (v0.6 APPROVED QĐ 155)
@@ -1190,6 +1194,8 @@ items:
   cha: ALN-001
   ten: Xác nhận QĐ 21 (tiếng Anh cho báo cáo / hình)
   trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'QĐ 21 ngôn ngữ báo cáo gửi khách — quyết định Andy, không đường găng (dọn backlog Andy Tin #2405)'
   nguoi: Andy
   dod: QĐ ghi rõ
   tai_lieu: QĐ 21
@@ -1209,6 +1215,8 @@ items:
   cha: ALN-001
   ten: Câu mở SRS (OPN-04…09)
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'câu mở SRS OPN-04…09: chưa đối chiếu được từng câu còn hiệu lực (dọn backlog Andy Tin #2405)'
   nguoi: Andy
   dod: đóng từng OPN
   tai_lieu: SRS §6
@@ -1218,6 +1226,8 @@ items:
   cha: ALN-009
   ten: Thu hẹp QĐ 165 dataset ngoài · tư vấn CONS-051 phần 3–6
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'dataset ngoài QĐ 165: chưa có bằng chứng thay thế (dọn backlog Andy Tin #2405)'
   nguoi: Andy
   dod: QĐ
   ma_cu: PA-007, PA-008
@@ -1226,6 +1236,8 @@ items:
   cha: ALN-004
   ten: Andy vẽ đủ khung 2–3 video (hậu kiểm thu gọn)
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'hậu kiểm vẽ đủ khung: chưa rõ còn cần sau Stage 1 (dọn backlog Andy Tin #2405)'
   nguoi: Andy
   blocked_by:
   - ALN-036
@@ -1394,7 +1406,9 @@ items:
   cha: ALN-007
   ten: 'T02 — ca khó + bài kiểm mù cặp crushed ↔ broken (+ tuỳ chọn crushed ↔ long scratch): 17 crushed + 7 broken chưa xem, 0 vết có cả hai'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'crushed / broken = lớp GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy (luật, bài kiểm); Claude (dựng, chấm)
   ghi_chu: 'Andy #669: chuyển sang Stage 1 (phục vụ người duyệt) · đề xuất phiên 10 (#487–#488); GPT.md crushed / broken đã chép · QĐ 88 (2026-11-02, CONS-036 FINAL câu 5–6): ƯU TIÊN — mở rộng crushed ↔ long scratch; "chưa xem" = nhóm vết Andy chưa xem (sổ tiếp xúc REF-014 / T01–T03), chia theo nhóm vết + video; thiếu mẫu → INCONCLUSIVE; phục vụ người duyệt, không phục vụ GPT · **QĐ 93 A19:** nâng ưu tiên (crushed Hydro / pilot là tín hiệu cần kiểm định nghĩa; không so tỉ lệ trực tiếp)'
   dod: 'luật H-06 qua T02 → card; hoặc UNRESOLVED'
@@ -1528,7 +1542,9 @@ items:
   cha: ALN-008
   ten: 'Chốt thước E2 / E3 TRƯỚC khi đo lô mới: IoU 0,5 chính + ghép tâm (center_hit_v0) thành thước phụ chính thức "nháp đặt đúng chỗ" — giải quyết: IoU 0,5 phạt nặng vết mảnh xiên (LV v2.3 R tâm 0,54 vs R IoU 0,26)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'thước LineVue IoU 0,3 + 0,5 + ghép tâm (QĐ 161); E3 = DEV_REGRESSION (QĐ 327) (dọn backlog Andy Tin #2405)'
   nguoi: Claude soạn QĐ · Andy duyệt
   dod: 'QĐ mới + CONS-040 X2 / configs/bo_chot.yaml cập nhật cùng lượt (RPT-012 luật 8) trước khi mở E2'
   tai_lieu: 'ALN-RPT-013 v1.2 §4b / §4d · EXP-019 §2.2 · QĐ 94'
@@ -1538,7 +1554,9 @@ items:
   cha: ALN-006
   ten: 'QĐ bố trí lớp sau bước 6: spaced strand + vết mảnh / nhỏ (< 20 px) → người vẽ + detector học nhãn đã duyệt (Stage 1 → 2), không giao GPT — giải quyết: GPT ≤ 0,15 spaced ở mọi prompt, vết < 20 px 0 / 18'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'spaced = lớp GĐ 2 (QĐ 376); vết mảnh → luật 3 vùng (QĐ 380) (dọn backlog Andy Tin #2405)'
   nguoi: Andy quyết · Claude cập nhật bộ FINAL
   dod: 'QĐ + bộ FINAL (lưu đồ · CONS-040 · bảng kết quả) + ISO cập nhật cùng lượt (RPT-012 luật 8)'
   tai_lieu: 'ALN-RPT-013 v1.2 §7d bước 4 · ★ điểm 1 / 2 / 5 · Phụ lục A §1.4'
@@ -1548,7 +1566,9 @@ items:
   cha: ALN-006
   ten: 'QĐ đốm đen (điểm 6a RPT-013): thêm lớp / thuộc tính riêng hay giữ chuẩn Hydro coi là vùng âm — giải quyết: chuẩn Hydro ↔ LineVue lệch, cùng một vết lúc tính FP lúc tính sót'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'chấm đen = OTHER vùng âm — cây lớp v1.1 (QĐ 289) (dọn backlog Andy Tin #2405)'
   nguoi: Andy quyết
   dod: 'QĐ + hồ sơ lớp (QĐ 84) / luật vẽ cập nhật trước E2'
   tai_lieu: 'ALN-RPT-013 v1.2 ★ điểm 6 · QĐ 83 · CONS-040 X1'
@@ -1571,6 +1591,8 @@ items:
   ten: 'Thêm 3 luật đo vào mẫu EXP (AIMS §13.1 E11): tỉ lệ diện tích box / vết cạnh mọi R ghép tâm · cấp ảnh kèm chỉ số trong video · Stage 2 dùng checkpoint cuối'
   uu_tien: 2
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'luật đo vào mẫu EXP: còn áp PILOT, chưa rõ cần (dọn backlog Andy Tin #2405)'
   nguoi: Claude → Andy duyệt AIMS
   dod: 'AIMS + EXP_TEMPLATE cập nhật, check_docs xanh'
   tai_lieu: 'RPT-014 v1.1 §3 bẫy B2 / B3 / B4 · LVL-RPT-033 · LVL-EXP-030 / 056'
@@ -1580,7 +1602,9 @@ items:
   cha: ALN-004
   ten: 'Ghi metadata cỡ sợi `soi_px` + hệ số chuẩn hoá vào dải cáp mọi ảnh (Hydro + LineVue) — chuẩn bị chuẩn hoá chung S1–S5'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'LineVue có soi_px_theo_cap (chuan_v02_khoa tham_so_an, QĐ 372); Hydro = GĐ 2 (dọn backlog Andy Tin #2405)'
   nguoi: Claude
   dod: 'metadata có cho dải cáp pilot / E2 / E3 + test'
   tai_lieu: 'RPT-014 v1.1 §8 H3 · LVL-RPT-036 §0.5'
@@ -1590,7 +1614,9 @@ items:
   cha: ALN-006
   ten: 'Nguồn phụ AnomalyCLIP (S5) cho lỗi cấu trúc (spaced) / khách chưa có nhãn — chỉ đo khi có ảnh spaced LineVue'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'spaced = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Claude
   dod: 'QĐ + README EXP APPROVED'
   tai_lieu: 'RPT-014 v1.1 §0 mục 9 · LVL-EXP-031 / 046 / 048'
@@ -1600,7 +1626,9 @@ items:
   cha: ALN-006
   ten: 'Hydro: ô dải độ phân giải gốc vs cả khung cho lớp yếu (long scratch · bent · crushed) + chuẩn hoá chung (sợi 48 px) — trên phép chia 5-fold AutoLine'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'Hydro = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: Claude
   dod: 'README EXP APPROVED → chạy → báo cáo'
   tai_lieu: 'RPT-014 v1.1 §8 H2 / H3 · LVL-EXP-010 / 051 / 056 · LVL-RPT-036'
@@ -1670,7 +1698,9 @@ items:
   cha: ALN-009
   ten: 'H-c — RF-DETR ô dải khởi tạo từ RF-DETR LineVue baseline A (models/baseline_a_lvl_exp056/R1-tile, nhãn v1.5) — chỉ khởi tạo, số / nhãn v1.5 không dùng làm thước'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'khởi tạo từ baseline A cấm — QĐ 92 khoá, không nới (dọn backlog Andy Tin #2405)'
   nguoi: Andy (nới QĐ 92 cho khởi tạo) · Claude chạy
   dod: 'QĐ nới QĐ 92 → nhánh EXP → báo cáo + sổ cái'
   tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00 · QĐ 92 · configs/cam_dung.yaml'
@@ -1680,7 +1710,9 @@ items:
   cha: ALN-009
   ten: 'Tìm ảnh LineVue có lỗi cấu trúc (spaced / broken / bent): AnomalyCLIP chạy lại trên dải cáp 1.544 ảnh chưa xem → top 60 (≤ 4 / video) → Andy đánh dấu → ĐỦ (≥ 5 vết / lớp, ≥ 2 video) hay xác nhận vắng'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'spaced / broken / bent = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Claude chạy · Andy duyệt + xem 60 ảnh
   dod: 'kết luận ĐỦ / THIẾU / VẮNG theo lớp + báo cáo + sổ cái'
   tai_lieu: 'Andy_Note/ke_hoach_thu_nghiem_sau_LVL.md v0.4 §00c / §00d · LVL-EXP-031 (354 ảnh) · ALN-150'
@@ -1728,7 +1760,9 @@ items:
   cha: ALN-053
   ten: 'F1 + FN audit (QĐ 165, giai đoạn 1) — trang 2 tầng: trạng thái box (vết thật đúng / vết thật chưa vẽ / không vết / bất định) → nguyên nhân N01–N10 (bu-lông · kẹp · bóng · khe sợi · bụi …) · mù nguồn · trộn ảnh sạch · thêm vết máy bỏ sót; E3 / Q4 chỉ phân tích'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'audit F1 + FN thay bằng EXP-141 (RPT-054) + chỉ số lô Stage 1 (QĐ 381 / 382) (dọn backlog Andy Tin #2405)'
   kiem:
   - exp:EXP-045
   nguoi: Claude README + trang (0 USD) · Andy duyệt README (QĐ 109) + gán 30–60 phút
@@ -1885,7 +1919,9 @@ items:
   cha: ALN-053
   ten: 'Andy đánh dấu lớp đúng trong RPT-030 bang_quan_sat.xlsx (ưu tiên LineVue gouge 68 · scrape 78 · abrasion 68) → Claude README EXP bước 2: DINOv2 trích đặc trưng trên nhóm ĐÃ SẠCH (lọc dải cáp · crop sát · mốc = nhãn người — CA-035) → bản đồ đặc trưng từng lớp cho B1'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'đánh dấu Andy đã có (danh_dau_andy_v3_20261107.csv, data_sources ket_qua_cu) · EXP-043 thay bằng EXP-134 / 137 (QĐ 338 / 347) (dọn backlog Andy Tin #2405)'
   kiem:
   - exp:EXP-043
   nguoi: Andy đánh dấu (~214 ảnh hoặc mẫu ~60) · Claude README → Andy duyệt (QĐ 109) → chạy (0 USD)
@@ -1897,7 +1933,9 @@ items:
   cha: ALN-053
   ten: 'B1 (RPT-029) — REF chuẩn lớp AutoLine v1: hai tầng G1–G3 · lớp chi tiết + gouge / nick ứng viên · định nghĩa người + khoảng số đo (EXP-040 / 042, RPT-031) · quy ước chia đoạn vết dài · ảnh mẫu Hydro + LineVue · ánh xạ 7 lớp Hydro'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'chuẩn lớp = cây lớp v1.1 (QĐ 287 / 289) + REF-018 V3 (QĐ 292) (dọn backlog Andy Tin #2405)'
   nguoi: Claude viết DRAFT · Andy duyệt → QĐ (thay REF-015, cập nhật bộ FINAL + ISO cùng lượt)
   dod: 'REF DRAFT → Andy chốt mẫu ~60 box gouge / scratch (EXP-042 Excel) → fit luật → REF v1.0 → QĐ'
   tai_lieu: 'docs/records/reports/ALN-RPT-029_20261106_KE_HOACH_BO_TRAIN_CHUAN_V1/README.md'
@@ -1907,7 +1945,9 @@ items:
   cha: ALN-053
   ten: 'RESET đo lại nền (QĐ 209) — đóng băng rule hậu xử lý · detector thô C0 (đường đánh đổi) · sổ tổn thất từng bước · danh sách audit · MDE bootstrap video · kiểm kê video độc lập · đề xuất luật kết luận theo cỡ mẫu'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'đo lại nền QĐ 209 thay bằng kiến trúc QĐ 319 + Stage 0 PILOT DONE (QĐ 382) (dọn backlog Andy Tin #2405)'
   kiem:
   - exp:EXP-062
   nguoi: Claude README + test + code (CPU, 0 USD) · Andy gửi GPT cross-check + duyệt README (QĐ 109)
@@ -1919,7 +1959,9 @@ items:
   cha: ALN-053
   ten: 'Chuẩn kỹ thuật chung Hydro + LineVue (REF-018 v0.3 + configs/tieu_chuan_ky_thuat.yaml → Excel): Andy duyệt → v1.0; ngưỡng TẠM từ khảo sát nhãn thật'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'QĐ 374: không chuẩn chung Hydro + LineVue ở GĐ 1 (dọn backlog Andy Tin #2405)'
   nguoi: Claude soạn + đo (CPU, 0 USD) · Andy duyệt
   dod: 'Andy duyệt REF-018 → v1.0 APPROVED; YAML là nguồn duy nhất; test_tieu_chuan xanh'
   kiem: []
@@ -1930,7 +1972,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-068 đo pixel v4: nền theo sợi lành (thấy mảng to) + loại khe rộng — chỉ chạy nếu EXP-067 cho thấy mảng to bị nuốt'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-068 thay bằng REF-018 V3 + EXP-140 / 141 (QĐ 372) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → chạy → báo cáo ngay + sổ cái'
   kiem:
@@ -1942,7 +1986,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-069 đợt 2 lớp bề mặt: scratch (+ gouge) · welded · abrasion LV — thẻ lớp + abrasion ↔ crushed ↔ loá'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-069 thay bằng EXP-140 / 141 + lớp LineVue v1 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU + GPU mask, 0 USD)
   dod: 'README APPROVED → chạy → báo cáo ngay + thẻ lớp YAML + sổ cái'
   kiem:
@@ -1954,7 +2000,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-070 đợt 3 lớp hình dạng: bent · crushed · spaced · broken — đặc trưng hình học khe / sợi'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'bent / crushed / spaced / broken = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU, GPU tuỳ chọn, 0 USD)
   dod: 'README APPROVED → code đặc trưng hình học + test → chạy → báo cáo ngay + thẻ lớp + sổ cái'
   kiem:
@@ -1966,7 +2014,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-071 cặp spaced ↔ bent (chuyên gia cũng nhầm)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'spaced ↔ bent = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → chạy sau EXP-070 → báo cáo ngay + bảng cặp nhầm + sổ cái'
   kiem:
@@ -1978,7 +2028,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-072 vùng long scratch dày đặc LineVue: mật độ vết, ngưỡng dày đặc ↔ vết rời, quy ước box vùng'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-072 thay bằng T15 / EXP-128 (V11) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → chạy sau EXP-069 → báo cáo ngay + sổ cái'
   kiem:
@@ -1990,7 +2042,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-073 mốc / bụi đen ↔ deposit trên mẫu mới (T2-S16), tên lớp cảnh báo'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'mốc / bụi ↔ deposit → OTHER + luật 3 vùng (QĐ 289 / 380); đo trong Stage 1 (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README + tên lớp · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → chạy sau EXP-067 → báo cáo ngay + sổ cái'
   kiem:
@@ -2002,7 +2056,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-075 welded (chảy) ↔ deposit overheat / khối thô (sửa T2-S17)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'welded = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → chạy sau EXP-067 / 069 → báo cáo ngay + sổ cái'
   kiem:
@@ -2190,7 +2246,9 @@ items:
   cha: ALN-053
   ten: 'Andy chốt 8 câu treo phiên 39: khung 76 welded? · sửa T2-D3 (khe nở / đổi màu / bụi dày = deposit)? · khung 57 vẽ 1 hay 2 box? · cặn băng keo / lớp cam / bột trắng = deposit hay corrosion? · vết thoi mặt mịn (khung 18 / 20) = crushed hay abrasion? · ALN-268 Hạng 1 · xoá Andy1011'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'welded / deposit chốt ở cây lớp v1.1 (QĐ 279 / 283) (dọn backlog Andy Tin #2405)'
   nguoi: Andy trả lời · Claude ghi QĐ + sửa bảng tiêu chuẩn / bang_loi
   dod: 'mỗi câu có QĐ hoặc ghi "giữ nguyên" + cập nhật tieu_chuan_ky_thuat.yaml'
   tai_lieu: 'docs/records/source/20261112_andy_aln_qd256_deposit_lv_giai_doan.md · docs/records/sessions/2026-11/ALN-SES-20261112-39.md'
@@ -2280,7 +2338,9 @@ items:
   cha: ALN-053
   ten: 'Trang verify mask cho EXP-139 Bước 1H (FID-022 phần A): mở rộng scripts/trang_review_lv.py (ALN-282) — phủ mask chuyên gia Hydro + định nghĩa Sổ v0.4 · nút Đạt / Sửa / Sai chỗ / Không đủ bằng chứng · cọ tô / xoá · reference_method · đếm giây · KHÔNG hiện output máy'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-139 1H là Hydro = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: Andy verify 92 vết (~55 phút) — trang xong P56 (Tin #1971)
   dod: 'Andy verify xong → runs/ALN-EXP-139/rp_hy_v1.json → chấm 4H (cong_gt + bam_pixel) → báo cáo Hydro → cổng §7'
   tai_lieu: 'experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/README.md'
@@ -2358,7 +2418,9 @@ items:
   cha: ALN-053
   ten: 'CA — lặp lỗi câu loại trừ / ngưỡng loại lỗi trong prompt gọi lớp (lần 3: SRS-CS-004 · RPT-013 §6 · EXP-134 v2 dòng Severity "no-defect < 0,25 sợi")'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: To Do
+  phan_loai: READY_FOR_CLAUDE
+  phan_loai_ly_do: 'ghi CA là việc hồ sơ trong quyền Claude (QĐ 382); test tests/test_prompt_khong_loc_ngam.py đã có (dọn backlog Andy Tin #2405)'
   nguoi: 'P53 (Tin #1827): Claude đề xuất ghi CA; đã có test tests/test_prompt_khong_loc_ngam.py — chờ Andy đồng ý ghi CA'
   dod: 'CA-0xx ghi PROJECT_STATUS §SAI SÓT + hành động phòng ngừa (test máy) — Andy duyệt'
   tai_lieu: 'experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/bao_cao/BAO_CAO_THU_NGHIEM.md · docs/records/reports/ALN-RPT-048_20261116_BAO_CAO_THU_NGHIEM_PHIEN53/README.md'
@@ -2367,7 +2429,9 @@ items:
   cha: ALN-053
   ten: 'T32b · GPT prompt v2.1 (bỏ Severity): chạy lại EXP-134 §12 (LineVue 222 box ≈ 1,8 USD) và / hoặc EXP-136 (7 lớp Hydro ≈ 3–5 USD)'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'dừng gọi GPT (QĐ 338) · bộ gọi lớp máy thắng GPT (QĐ 347 / 349) (dọn backlog Andy Tin #2405)'
   nguoi: 'P53: prompt v2.1 + test + chạy khô xong (0 USD); Andy chọn máy trước (Tin #1839 / #1841) → chỉ chạy khi Andy duyệt USD'
   dod: 'README duyệt + USD → chạy → báo cáo so v2 cùng box'
   tai_lieu: 'experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/README.md · experiments/ALN-EXP-136_20261115_GPT_GOI_TEN_8_LOP_HY_LV/README.md'
@@ -2399,6 +2463,44 @@ items:
   nguoi: 'P53 Tin #1872: chờ Andy; (b) là di chuyển / chép tệp → cần Andy đồng ý'
   dod: 'Quyết (a) ghi QĐ · (b) 122 ảnh trong kho data + registry đúng đường dẫn + sha · data_table.py 0 biến động'
   tai_lieu: 'configs/data_sources.yaml · experiments/ALN-EXP-138_20261115_GOI_LOP_KHOI_PIXEL_LV/README.md'
+- key: ALN-365
+  loai: Decision
+  cha: ALN-053
+  ten: 'Lưu đồ ô 35a ghi "không lên Stage 1 (QĐ 316)" — lệch QĐ 381 / 382 (Stage 1 OPERATE khi chưa có Gold): sửa chữ ô 35a "vận hành Stage 1 có người xác nhận; KHÔNG train-release / bàn giao khi chưa PASS" (Tin #2429 / #2432)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết sửa lưu đồ đã duyệt (QĐ 319 / 357) — Claude sửa .mmd + sinh lại hình + QĐ cùng lượt khi Andy "ok"'
+  dod: 'KIEN_TRUC_DICH_QD319.mmd ô 35a sửa + hình sinh lại + QĐ ghi QĐ 316 bị QĐ 382 thay phần này'
+  tai_lieu: 'docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd'
+- key: ALN-366
+  loai: Decision
+  cha: ALN-053
+  ten: 'GPT bù trên X141 cho câu "khách gọi LỖI hay CHẤP NHẬN" (136 box đã có nhãn Andy) — so với luật 3 vùng độ sáng (Tin #2426); ô lưu đồ 12 / 16 đang tắt'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết (tốn tiền API, QĐ 318) — Claude ước tính chi phí trước khi chạy'
+  dod: 'bảng GPT ↔ luật 3 vùng trên cùng 26 lỗi X141 + chi phí thật'
+  tai_lieu: 'docs/records/reports/ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md'
+- key: ALN-363
+  loai: Task
+  cha: ALN-053
+  ten: 'T04 · FID-024 Feature Engine bản as-built (Tin #2436): ghi code đo đang chạy (do_full_v5 · ap_chuan) · còn thiếu validity_status (T05 EXP-110) + chuyển code vào src/autoline/feature_engine.py kèm test'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt FID-024 v0.1 DRAFT (as-built)'
+  dod: 'FID-024 APPROVED; feature_engine.py trong src/ + test tương đương X141 (cùng số)'
+  tai_lieu: 'docs/features/ALN-FID-024_20261118_FEATURE_ENGINE.md'
+  kiem: fid:FID-024
+- key: ALN-364
+  loai: Task
+  cha: ALN-053
+  ten: 'T18 · FID-025 Hồ sơ cáp bản as-built (Tin #2436): cáp A / B / C (px / sợi · ngưỡng theo cáp) đang chạy · còn thiếu tự nhận miền / OOD (T17 EXP-122) + K0'
+  uu_tien: 3
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt FID-025 v0.1 DRAFT (as-built)'
+  dod: 'FID-025 APPROVED; ngưỡng 3 vùng theo cáp có số từ nhãn người ≥ 1 cáp'
+  tai_lieu: 'docs/features/ALN-FID-025_20261118_HO_SO_CAP.md'
+  kiem: fid:FID-025
 - key: ALN-330
   loai: Task
   cha: ALN-053
@@ -2425,6 +2527,8 @@ items:
   ten: 'EXP-123 RAG ví dụ đã xác nhận cho vết nhỏ / dài mảnh LineVue (Andy Tin #1690 / #1692 + Copilot RAG-ELONGATED): Qwen local card vs card + RAG K = 3 / 1, kho L / L+Hydro, so cổng logistic DINOv2 (0,68); GPT chỉ sau khi Andy duyệt USD'
   uu_tien: 2
   trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'README PILOT EXP-123 (QĐ 109 áp PILOT) — ngoài đường găng, T33 ⏸ (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy duyệt README v0.1 DRAFT (QĐ 109) → Claude chạy Bước 0 + 1 (0 USD)'
   dod: 'ket_qua.json + hình + §5 / §6 README + sổ cái; kết luận ĐẠT / MỘT PHẦN / KHÔNG ĐẠT theo §4; quyết vẽ ô 15a RAG'
   tai_lieu: 'experiments/ALN-EXP-123_20261115_RAG_VET_DAI_MANH/README.md'
@@ -2443,6 +2547,8 @@ items:
   ten: 'Andy quyết trước khi viết class card GPT: (a) định nghĩa scratch chạy DỌC hay CHÉO sợi (Hydro 140 / 140 lệch > 10°, REF-018 V3 §4 mục 9) · (b) tách DINOv2 thành ô riêng 41b trên lưu đồ v1.1 (Tin #1665)'
   uu_tien: 1
   trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'định nghĩa scratch dọc / chéo = định nghĩa lớp — quyền Andy; gắn T51 (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy quyết (phiên 50)'
   dod: 'QĐ định nghĩa scratch → class card + schema vlm_chon_lop nâng cây lớp v1.1 (FID-026 §3.2) · ô 41b vẽ hoặc bỏ'
   tai_lieu: 'docs/features/ALN-FID-026_20261115_CONG_VLM_GOI_TEN.md'
@@ -2470,7 +2576,9 @@ items:
   cha: ALN-053
   ten: 'EXP-122 · cold start khách / cáp mới + so hồ sơ đặc tính (Andy Tin #1607): data mới → đo đặc tính nền + vết → so hồ sơ Hydro / LineVue A·B·C → trong dải dùng hồ sơ cũ · lệch → hồ sơ mới + hiệu chỉnh · lớp mới → class card; gold riêng mỗi khách (V4, không train) chấm good enough'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: HOAN
+  phan_loai_ly_do: 'V15 cold start khách mới = GĐ 5; T17 ⏸ — hoãn, không phải chờ duyệt (dọn backlog Andy Tin #2405)'
   nguoi: 'QĐ 314–317 · README ALN-EXP-122 v0.1 DRAFT (thử gán hồ sơ nền bỏ-1-video, Tin #1626) — chờ Andy duyệt (QĐ 109)'
   dod: 'Quy trình cold start → Stage 1 có tiêu chí + thiết kế so hồ sơ (đầu vào · phép đo · quyết định · kiểm)'
   tai_lieu: 'experiments/ALN-EXP-122_20261114_GAN_HO_SO_NEN_BO_1_VIDEO/README.md'
@@ -2545,7 +2653,9 @@ items:
   cha: ALN-053
   ten: 'EXP-121 ô 1 Define class chạy thật trên LineVue: Qwen3-VL local + class card REF-017 gọi lớp zero / few-shot trên 345 box Andy, so cổng DINOv2 (0,74 / 0,68) — 0 USD'
   uu_tien: 3
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: HOAN
+  phan_loai_ly_do: 'Qwen = sau (QĐ 318); T14 ⏸ — hoãn (dọn backlog Andy Tin #2405)'
   nguoi: 'QĐ 318 (Tin #1640): Qwen = nghiên cứu sau, GPT trước mắt → hạ ưu tiên; chạy qua cổng VLM chung ALN-325. Vai trò duyệt QĐ 317 (Tin #1623); README v0.1 DRAFT — sửa v0.2 (2B trước · lỗi JSON · VRAM) + quyết nhánh GPT (Tin #1634) rồi Andy duyệt'
   dod: 'Andy duyệt README → chạy → báo cáo; ĐẠT → đề xuất phiếu thứ 2 cho cổng lớp'
   tai_lieu: 'experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md'
@@ -2745,7 +2855,9 @@ items:
   cha: ALN-053
   ten: 'ALN-RPT-045 kế hoạch chi tiết sau tư vấn CONS-065: G0 đo cho đúng (W1 EXP-102 truy vết · W2 EXP-103 thời gian · W3 FID-017 thước 2 nhánh · W4 EXP-080 E3) → G1 (W5 EXP-104 luật · W6 EXP-105 + FID-018 ROI · W7 EXP-101 + FID-019 Gabor) → G2 (W8 EXP-047 v0.9 · W9 EXP-106 + FID-020 RAG đặc tả) → G3 (W10 FID-021 bảng v3 · EXP-107 lô mới); sửa FID-000 (3 loại Recall + review_region)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'kế hoạch RPT-045 thay bằng RPT-046 + TASK v0.2 (QĐ 326) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy duyệt kế hoạch + 5 câu §12 → Claude viết FID / README theo thứ tự (QĐ 109)'
   dod: 'kế hoạch APPROVED; mỗi W có FID / README APPROVED trước khi chạy'
   tai_lieu: 'docs/records/reports/ALN-RPT-045_20261113_KE_HOACH_CHI_TIET_SAU_TU_VAN/README.md'
@@ -2754,7 +2866,9 @@ items:
   cha: ALN-053
   ten: 'EXP-101 điều tra lọc Gabor theo hướng (đối chứng Frangi · pixel lệch nền · SAM 3) lấy vùng vết scratch mảnh — đặt tham số Hydro bỏ-1-cáp (mask chuyên gia, âm bent / spaced / nền) → LineVue 30 box thu_mask_30 + 171 box (Andy Tin #1279; tư vấn CONS-065 Q2)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-101 nằm trong 9 README SUPERSEDED (TASK T39) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy duyệt README (QĐ 109) → Claude chạy · CPU 0 USD'
   dod: 'README APPROVED → chạy → §7 kết quả + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-101_20261113_GABOR_LOC_XUOC_THEO_HUONG/README.md'
@@ -2765,7 +2879,9 @@ items:
   cha: ALN-053
   ten: 'ĐỀ XUẤT hướng cuối cùng (CONS-065 §0A, 3 nguồn GPT · Grok · Copilot + Claude): "B3 + sửa theo bằng chứng" — W1 truy vết mất vết B3 · W2 đo thời gian · W3 thước LineVue 2 nhánh · W4 KH-1 + E3 một lần · W5 sửa luật giữ / bỏ · W6 vùng dày đặc = ROI review · W7 Gabor (EXP-101) · W8 định nghĩa lỗi (EXP-047) · W9 RAG đặc tả nội bộ (bảng + DINOv2-kNN) · W10 bảng đặc tính v3'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'hướng B3 thay bằng kiến trúc đích QĐ 319 / 324 (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy quyết hướng (CONS-065 REPORT §4b) → từng việc README riêng (QĐ 109)'
   dod: 'QĐ chọn hướng + thứ tự; mỗi việc có README APPROVED'
   tai_lieu: 'docs/records/consultations/ALN-CONS-065_20261113_CONSULTATION_REPORT_TONG_HOP_TU_VAN_BANG_DAC_TINH.md'
@@ -2774,7 +2890,9 @@ items:
   cha: ALN-053
   ten: 'ALN-RPT-044 báo cáo tổng kết sau B3 (12/11 → 13/11): đã làm gì · kết quả EXP-094…100 · ghi ở đâu · trạng thái KH-1…6 + 7 việc RPT-042 (Andy Tin #1263 / #1264)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'RPT-044 thay bằng RPT-046 (QĐ 326) (dọn backlog Andy Tin #2405)'
   nguoi: 'Claude viết · Andy đọc + quyết 3 câu §7'
   dod: 'README + 3 hình + sổ cái; Andy đọc'
   tai_lieu: 'docs/records/reports/ALN-RPT-044_20261113_TONG_KET_SAU_B3/README.md'
@@ -2826,7 +2944,9 @@ items:
   cha: ALN-053
   ten: 'Đề xuất (chưa làm, Andy Tin #1214): ghép chữ ký Hydro + LineVue — LineVue đo cùng thước BOX (QĐ 262) trên bộ Andy đánh dấu (ALN-282) → chạy khuôn EXP-097 cho LineVue → so 3 cách ghép: A riêng từng nguồn · B gộp chung · C chuẩn chung (chỉ tiêu + chiều) + hiệu chỉnh mức theo nguồn bằng k = 1 / 3 / 5 ảnh (gộp ALN-277); kiểm bỏ-1-nguồn mô phỏng khách mới'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'ghép Hydro + LineVue = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: 'Claude viết README sau EXP-097 + ALN-282 → Andy duyệt (QĐ 109) · CPU 0 USD'
   dod: 'README APPROVED → chạy → bảng P / R từng lớp theo cách A / B / C × k ảnh + cột CHUẨN CHUNG BANG_CHINH + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-097_20261112_CHU_KY_7_LOP_THEO_CAP/README.md · experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/README.md · docs/records/source/20261112_andy_aln_qd262_bang_chinh_va_do_cung_thuoc.md'
@@ -2835,7 +2955,9 @@ items:
   cha: ALN-053
   ten: 'Trang đánh dấu LineVue (phím lớp 1–8 · 0 không lỗi · 9 không chắc + bấm vào vết) cho 1.408 ảnh Andy1011/KHAO_SAT_DAC_TINH/00_LINEVUE_CHUA_PHAN_NHOM (QĐ 261 bộ mới deposit + mọi lớp LineVue)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'trang đánh dấu thay bằng trang Stage 1 (stage1_trang.py, QĐ 381) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy Tin #1216–#1218: RF vẽ nháp (Hạng 1 chỉ RF) + gắn luật scratch Claude → trang review; Andy review'
   dod: 'Phiên 42: trang review_rf.html sẵn (RF 10.249 box + màu luật gợi ý) → Andy review → review_rf_ket_qua.json cùng thư mục → Claude đo P / R luật + RF LineVue; nhãn dùng khảo sát lớp LineVue + Stage 2'
   tai_lieu: 'Andy1011/KHAO_SAT_DAC_TINH/README.md · docs/records/source/20261112_andy_aln_qd261_khao_sat_deposit_lv_lam_lai.md'
@@ -2845,7 +2967,9 @@ items:
   cha: ALN-053
   ten: 'Andy review BANG_CHINH (REF-018 V2 xlsx, QĐ 262) dòng scratch + cột Andy_review scratch_hydro.xlsx (515 box) + chấm 30 tấm thu_mask_30; xoá scratch_hydro_moi.xlsx thừa?'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'REF-018 V2 đóng băng (QĐ 292) (dọn backlog Andy Tin #2405)'
   nguoi: Andy
   dod: 'Andy duyệt / sửa thẳng trong Excel → QĐ chuyển CHỜ REVIEW → TẠM / CÓ'
   tai_lieu: 'docs/records/references/ALN-REF-018/ALN-REF-018_TIEU_CHUAN_KY_THUAT_V2.xlsx · docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/README.md'
@@ -2867,7 +2991,9 @@ items:
   cha: ALN-053
   ten: 'Đề xuất (chưa làm): đưa đặc tính scratch (KHAO_SAT_SCRATCH_HYDRO) vào code — bang_loi scratch (yaml) cập nhật góc trục ≥ 10° + luật ≥ 2 / 5 dấu hiệu · src/autoline/dac_tinh.py (đo + z + góc + phân loại, đọc ngưỡng từ yaml) · src/autoline/vung_pixel.py (vùng pixel thay SAM) · bước ap_dac_tinh trong scripts/stage1_lo.py sau RF / GPT (gắn gợi ý lớp + cờ, chưa xoá box) · công tắc configs/stage1_nhap.yaml · tests/test_dac_tinh.py'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'đặc tính scratch đã vào code: ap_chuan + chuan_v02_khoa (QĐ 372) (dọn backlog Andy Tin #2405)'
   nguoi: 'Claude viết FID + README EXP → Andy duyệt (QĐ 109) · CPU 0 USD'
   dod: 'cổng 1 kiểm bỏ-1-cáp · cổng 2 IoU vùng pixel ↔ mask chuyên gia · cổng 3 EXP Stage 1 Hydro + LineVue (P / R / thao tác / ảnh) → QĐ bật'
   tai_lieu: 'docs/records/Andy_Note/KHAO_SAT_SCRATCH_HYDRO/README.md · experiments/ALN-EXP-096_20261112_KIEM_LUAT_SCRATCH_DU_LIEU_THAT/README.md (EXP-096 cổng 1 + 3: KHÔNG ĐẠT) · → ALN-280'
@@ -2887,7 +3013,9 @@ items:
   cha: ALN-053
   ten: 'Đề xuất (chưa làm): EXP hiệu chỉnh ngưỡng z bằng VÀI ẢNH khách mới — lấy k = 1 / 3 / 5 ảnh nguồn kia chỉnh ngưỡng chỉ tiêu EXP-095 (deposit coh · scratch nhám), đo độ chính xác cân bằng phần còn lại → khách mới cần bao nhiêu ảnh (QĐ 259)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: HOAN
+  phan_loai_ly_do: 'V15 hiệu chỉnh khách mới = GĐ 5 — hoãn (dọn backlog Andy Tin #2405)'
   nguoi: 'Claude viết README → Andy duyệt (QĐ 109) · CPU 0 USD'
   dod: 'README APPROVED → chạy → báo cáo + bảng v2 + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/README.md'
@@ -2897,7 +3025,9 @@ items:
   cha: ALN-053
   ten: 'Andy chốt việc treo phiên 40: (1) review từng đặc tính bảng v2 nhóm "6 Tổng quát (z)" (Tin #1126) · (2) kiểm số nhóm deposit Hydro keo / cháy / cạ trên _TONG_39_VET_DANH_SO.png (nay ở Andy1011/KHAO_SAT_DAC_TINH/02_deposit/HYDRO/theo_vet_danh_so; 40 > 39, 39 trùng) · (3) ~~xoá bản chép theo khung Andy1011/cABLEhYDRO/DEPOSIT_HYDRO~~ ĐÃ XOÁ phiên 41 (Andy Tin #1188) · (4) khung 76 = deposit nặng (QĐ 258 d)? · (5) chốt T2-D3 thu hẹp (khe bụi)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'bảng v2 đóng băng (QĐ 292) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy'
   dod: 'Andy trả lời 5 mục → Claude ghi bảng v2 / chỉ mục nhóm / nguồn QĐ'
   tai_lieu: 'docs/records/source/20261111_andy_aln_qd258_nhan_xet_deposit_lv_5_diem.md'
@@ -2931,7 +3061,9 @@ items:
   cha: ALN-053
   ten: 'EXP-094 v0.5: task CVAT nhãn DẠNG + BẬC (0 nguy cơ … 5 chảy) trên ~20 ảnh minh chứng QĐ 256 → đo 5 nhóm chỉ tiêu theo bậc, giữ chỉ tiêu tăng đều theo bậc = thang mức deposit; đối chứng cùng khoảng cách tới rãnh (loại nhiễu v0.4); áp lên 431 điểm'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-094 thay bằng EXP-140 / 141 + QĐ 372 (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy nói "làm" + vẽ vùng ~10 phút · Claude CPU 0 USD'
   dod: 'README v0.5 APPROVED → task CVAT → đo → báo cáo + bang_loi deposit + sổ cái'
   tai_lieu: 'experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/README.md'
@@ -2941,7 +3073,9 @@ items:
   cha: ALN-053
   ten: 'EXP-094 bản đồ đặc trưng deposit LineVue: Andy chấm 1 điểm / vết trên 113 ảnh đại diện (CVAT task 61) → máy gom vùng + đo pixel → dải p10–p90 · AUC deposit ↔ mốc / nền / scratch (chọn / kiểm theo video)'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-094 thay bằng EXP-140 / 141 + QĐ 372 (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy duyệt README + chấm điểm task 61 (~5–10 phút) · Claude đo CPU 0 USD'
   kiem:
   - 'has:experiments/ALN-EXP-094_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_LV/README.md|Status: DONE'
@@ -2953,7 +3087,9 @@ items:
   cha: ALN-053
   ten: 'ĐỀ XUẤT (Andy Tin #1003 "xử lý box trước khi tạo ra"): tạo box TỪ vùng — RF thô (ngưỡng điểm thấp) → SAM 3 mask từng box → hợp mask trên dải cáp → nối theo trục sợi khe ≤ 0,5 sợi (V2) → vùng liền → 1 box / vùng; vùng ≥ K vết li ti = box vùng day_dac (V8). Thay NMS / gộp box sau'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'box từ vùng → pixel candidate T34 trong kiến trúc QĐ 319 (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy chọn hướng → Claude README EXP DRAFT → Andy APPROVE (QĐ 109)'
   dod: 'README → chạy CPU / GPU máy Andy trên pilot (chọn) + Q4 (kiểm 1 lần) → so Hạng 1: thao tác / ảnh · P / R / F1 @0,3 / 0,5 · R tâm → báo cáo + sổ cái'
   tai_lieu: 'docs/features/ALN-FID-008_*.md (SAM 3 box → mask) · REF-016 V2 / V8 · EXP-092 (RF thô thấy 96–98 % vết) · EXP-078 (vỡ mảnh 31 % Q4)'
@@ -2963,7 +3099,9 @@ items:
   cha: ALN-053
   ten: 'ALN-RPT-043 kế hoạch tổng thể phiên 39 — KH-1 Hạng 1 · KH-2 vùng dày đặc tìm K (giữ V8) · KH-3 đo khe vỡ mảnh (giữ 0,5 sợi) · KH-4 1 trạng thái xám · KH-5 đo box rác ngoài dải trước tô nền · KH-6 nghiệm thu E3'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'RPT-043 thay bằng RPT-046 (QĐ 326) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy duyệt RPT-043 → Claude viết README từng EXP (QĐ 109)'
   dod: 'Andy duyệt RPT-043 → README KH-2 / KH-3 / KH-4 / KH-5 DRAFT → Andy APPROVE từng cái → chạy → báo cáo + sổ cái'
   tai_lieu: 'docs/records/reports/ALN-RPT-043_20261112_KE_HOACH_TONG_THE_PHIEN39/README.md'
@@ -2999,7 +3137,9 @@ items:
   cha: ALN-053
   ten: 'Bỏ 4 phiếu chấm giao Andy (EXP-068 tam_kiem_50 · 070 broken_khong_khe_22 · 072 vùng V / R · 073 tấm âm) theo QĐ 192 — gỡ "chờ Andy chấm" khỏi README, thay đường máy làm'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'EXP-068 / 070 / 072 / 073 đã thay (xem ALN-239…244) (dọn backlog Andy Tin #2405)'
   nguoi: Andy nói "ok" · Claude sửa README
   dod: 'Andy "ok" → 4 README ghi "phiếu bỏ — QĐ 192" + đường máy · không xoá tệp phiếu'
   kiem: []
@@ -3010,7 +3150,9 @@ items:
   cha: ALN-053
   ten: 'CA-043 máy chặn: check_docs báo khi README / RPT mới có "Andy gán / Andy chấm / phiếu _ANDY" (QĐ 192) + ngưỡng code EXP phải đọc từ tieu_chuan_ky_thuat.yaml (ghi mã dòng)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'QĐ 382 quy tắc 5 (không giao Andy kiểm việc máy làm) thay check riêng (dọn backlog Andy Tin #2405)'
   nguoi: Andy đồng ý · Claude viết test + check
   dod: 'test đỏ trước → check_docs luật mới → 0 vi phạm'
   kiem: []
@@ -3034,7 +3176,9 @@ items:
   cha: ALN-053
   ten: 'K1 (RPT-037, QĐ 234) — EXP-078 bảng lỗi model theo lớp: bỏ sót · báo nhầm (rơi trên chấm / khe / loá / bóng / mép / vết lạ) · sai lớp · vỡ mảnh; B0 + S3 trên pilot OOF + Q4 (không gold), chỉ đọc kết quả sẵn'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'bảng lỗi model theo lớp đo trong chỉ số lô Stage 1 (QĐ 382, AIMS §15.4b) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README (QĐ 109) · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → bang_loi.py → bảng lớp × loại lỗi + thao tác / nhóm (khớp B0 ±2 %) + tấm ảnh → Andy chọn 2–3 nhóm (K2)'
   kiem:
@@ -3046,7 +3190,9 @@ items:
   cha: ALN-053
   ten: 'EXP-077 bề mặt chuẩn HYDRO (T2-S0 cột Hydro): nhám nền + chấm nền (mật độ / cỡ / màu nâu) cùng cách đo LineVue T2-S0 — làm trước EXP-073 deposit ↔ chấm'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'Hydro = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README (QĐ 109) · Claude chạy (CPU, 0 USD)
   dod: 'README APPROVED → be_mat_hydro.py → T2-S0 cột Hydro + chấm nền vào T2-S16 / T2-D1 + tấm Andy liếc + sổ cái'
   kiem:
@@ -3058,7 +3204,9 @@ items:
   cha: ALN-053
   ten: 'QĐ 225 — EXP-076 cờ tiêu chuẩn vào pipeline B0 → recall / precision / F1; đề xuất lớp mở rộng'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'cờ tiêu chuẩn đã vào pipeline ở EXP-141 (RPT-054) + luật 3 vùng (QĐ 380) (dọn backlog Andy Tin #2405)'
   nguoi: Andy duyệt README + QĐ luật kết luận (QĐ 209) · Claude chạy (GPU máy, 0 USD)
   dod: 'README APPROVED → chạy sau EXP-067…075 → báo cáo ngay + sổ cái'
   kiem:
@@ -3128,6 +3276,8 @@ items:
   ten: 'Sửa nhãn phát hiện khi khảo sát (phiên 32): A7-006 + A8-006 băng dính đen trên kẹp (≠ deposit) · box trùm kẹp / nền (welded A2-059 / A2-062 / A2-063…066 · abrasion A2-040 / A7-010) · F079 nằm folder welded nhưng Andy nói abrasion · 5 deposit không rõ (A1-109 · A2-029 · F118 · F137 · F146)'
   uu_tien: 2
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'sửa nhãn khảo sát phiên 32: chưa đối chiếu nhãn hiện hành (dọn backlog Andy Tin #2405)'
   nguoi: Andy quyết từng mục · Claude áp + đo lại
   dod: 'Andy quyết → cập nhật nhom_andy (bản v2, khoá sha) → đo lại lớp liên quan'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
@@ -3154,7 +3304,9 @@ items:
   cha: ALN-053
   ten: 'WELDED LineVue ↔ abrasion (bề mặt không tách, chỉ khác cỡ; 39 % sát biên) + welded LV ≠ welded Hydro (phá vân 0,88): Andy quyết gộp / giữ; cắt box theo mask dải (bỏ kẹp / nền) rồi đo lại'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'welded = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   nguoi: Andy quyết · Claude đo lại
   dod: 'QĐ Andy → YAML T2-S11 / T2-N1 → đo lại thước riêng + tấm kiểm'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
@@ -3164,7 +3316,9 @@ items:
   cha: ALN-053
   ten: 'DEPOSIT chuẩn MỨC theo H-05 (độ dày / che vân): đo chỉ số CHE VÂN bằng đo pixel v2 (thay "chênh tối" — lớp sơn trắng dày là ngoại lệ) trên 39 vết Hydro + 29 LineVue; Andy quyết H-05 thay S1 (> 1 sợi, đúng 34,9 %)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'mức deposit theo chuẩn LineVue QĐ 368 / 372 / 380 (dọn backlog Andy Tin #2405)'
   nguoi: Andy quyết · Claude đo (CPU, 0 USD)
   dod: 'AUC che vân light ↔ important (KTC theo vết) → YAML T2-S13 → QĐ'
   tai_lieu: 'experiments/ALN-EXP-065_20261109_KHAO_SAT_TINH_HUONG_BE_MAT/README.md'
@@ -3495,7 +3649,9 @@ items:
   cha: ALN-003
   ten: 'EXP-029 Đ2 — chạy lại tầng A (A1 / A2 / A3 · K5 · đường cơ sở) trên nhãn crushed đã sửa (ALN-176): giữ 5 nhóm lượt quay, chọn crop / ngưỡng lại trên pilot mới; đọc gold E3 bản mới'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'crushed = GĐ 2 (QĐ 376) (dọn backlog Andy Tin #2405)'
   blocked_by:
   - ALN-176
   nguoi: Claude (vài phút, không train) · Andy duyệt README phiên bản mới (QĐ 109)
@@ -3551,6 +3707,8 @@ items:
   ten: 'CA-032 — đổi tên tệp / thư mục ghi ngày UTC 20261105 → 20261104 (nguồn QĐ 134–138 · CONS-046 / 047 · RPT-021 · EXP-035 · SC-20261105-01…04 + figs) + sửa mọi đường dẫn + trường Date'
   uu_tien: 3
   trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'đổi tên / di chuyển tệp — QĐ 275 phải hỏi Andy (dọn backlog Andy Tin #2405)'
   nguoi: Andy cho phép đổi tên · Claude git mv + sửa link
   dod: 'git mv + check_docs 0 vi phạm + CA-032 đóng'
   ghi_chu: 'Phiên 21. Đổi tên tệp phải hỏi Andy (CLAUDE.md).'
@@ -3617,6 +3775,8 @@ items:
   ten: 'ALN-RPT-019 — báo cáo họp James (EN): hoàn thiện v0.15 → bản gửi (đổi tên GT3 / VALID · chú thích precision GPT 1,00 · bảng 4 nguyên nhân chênh lệch · ghi chú H-03 do Claude áp)'
   uu_tien: 1
   trang_thai: Waiting Andy
+  phan_loai: UNKNOWN
+  phan_loai_ly_do: 'báo cáo họp James: còn gửi khách không — Andy biết (dọn backlog Andy Tin #2405)'
   nguoi: Claude soạn · Andy duyệt
   dod: 'Andy duyệt bản gửi → Word cuối → sổ cái'
   tai_lieu: 'docs/records/reports/ALN-RPT-019_20261104_MEETING_JAMES/README.md'
@@ -3753,7 +3913,9 @@ items:
   cha: ALN-053
   ten: 'Thêm ~10 khung Hydro (trải 3 cáp, lớp SPACED / BENT / BROKEN / WELDED / CRUSHED) vào lượt duyệt Stage 0 — kho chung QĐ 351 B15; lớp gợi ý học trộn HY 941 + LV 345 (Andy Tin #2027–#2028)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'khung Hydro = GĐ 2 (QĐ 374) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy quyết (Claude đề xuất Tin #2028)'
   dod: 'Andy ok → gói Hydro trên trang duyệt nhanh → kết quả vào kho chung, ghi nguồn'
   tai_lieu: 'docs/records/source/20261116_andy_aln_qd351_duyet_cons075_gt_pixel_first.md'
@@ -3762,7 +3924,9 @@ items:
   cha: ALN-053
   ten: 'Bộ lọc giữ / bỏ theo box (nhúng DINOv2 + bề rộng / diện tích / độ tối vết) học từ 118 quyết định Andy lô 2 (chuẩn mới) → đo bỏ được bao nhiêu box thừa mà không mất box Đúng (kiểm chéo theo ảnh) → áp lô 3'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Backlog
+  phan_loai: SUPERSEDED
+  phan_loai_ly_do: 'bộ lọc giữ / bỏ thay bằng luật 3 vùng (QĐ 380) (dọn backlog Andy Tin #2405)'
   nguoi: 'Andy xác nhận lô 2 duyệt theo chuẩn mới (vết nhỏ khách chấp nhận = Sai) → Claude làm (0 USD); cần README EXP (QĐ 109)'
   dod: 'bảng box thừa bỏ được / box Đúng mất · KTC theo ảnh → Andy QĐ dùng cho lô 3'
   tai_lieu: 'experiments/ALN-EXP-113_20261113_EXP_A_QUY_CHUAN_VE_BOX/README.md'
@@ -3812,26 +3976,90 @@ items:
   cha: ALN-053
   ten: 'Sửa bộ sinh scripts/ref018_tu_dien.py: chạy lại làm MẤT mục chuan_anh (QĐ 341, sheet DT02) trong feature_dictionary.yaml — giữ các mục không do bộ sinh tạo (phiên 61 đã khôi phục tay)'
   uu_tien: 2
-  trang_thai: To Do
-  nguoi: 'Claude — 0 USD, code + test'
+  trang_thai: Done
+  nguoi: 'Claude — 0 USD, code + test · phiên 63 XONG: giu_muc_tay() giữ mục cấp ngoài không do bộ sinh tạo · tests/test_ref018_tu_dien_giu.py'
   dod: 'chạy ref018_tu_dien.py → chuan_anh còn nguyên · test đỏ khi mất mục · Sổ DT02 không đổi'
   tai_lieu: 'scripts/ref018_tu_dien.py'
+  kiem:
+  - file:tests/test_ref018_tu_dien_giu.py
 - key: ALN-355
   loai: Task
   cha: ALN-053
   ten: 'T54 = QĐ 380 luật "là lỗi" 3 vùng (chắc chấp nhận · cờ người quyết · chắc lỗi): code ap_chuan đọc buoc_2_ba_vung_tam (sang < 0,229 / > 16,2 TẠM) + trang chấm một câu (D3) → kiểm trên video mới T45 · EXP-142 HOÃN · EXP-143 kiểm chứng toàn chuỗi lô Y143 (README DRAFT)'
   uu_tien: 1
-  trang_thai: To Do
-  nguoi: 'Claude code (0 USD) · Andy: video mới T45 + chấm ~1 giờ'
+  trang_thai: In Progress
+  nguoi: 'phiên 63 (QĐ 382 / 383): ap_chuan.vung_ba theo cáp (YAML theo_cap) + stage1_xu_ly_lo.py --tong --ap tự chỉnh ngưỡng từ nhãn người (≥ 20 box / cáp, vùng chắc ≥ 90 % đúng, bỏ ảnh danh_gia) — chờ nhãn Y143 · EXP-142 / 143 HOÃN, không mở lại'
   dod: 'ap_chuan 3 vùng đọc YAML + test · trang một câu · chạy lô video mới · bảng: máy tự quyết đúng / box đưa người / lỗi cho qua nhầm'
   tai_lieu: 'docs/records/source/20261118_andy_aln_qd380_luat_ba_vung.md · experiments/ALN-EXP-142_20261118_LUAT_BA_VUNG_LA_LOI/README.md (HOÃN)'
 - key: ALN-356
   loai: Task
   cha: ALN-053
-  ten: 'T53 Stage 1 OPERATE (QĐ 381) lô 1 = Y143: Andy chấm trang 3 vùng → chỉ số lô (AIMS §15.4b) → IMPROVE ngưỡng 3 vùng theo cáp (ALN-355) → lô 2'
+  ten: 'T53 Stage 1 OPERATE (QĐ 381) lô Y143 + OP02 + OP03 + OP04 + OP04M (vẽ mù): Andy chấm trang 3 vùng → chỉ số lô (AIMS §15.4b) → IMPROVE ngưỡng 3 vùng theo cáp (ALN-355) → lô 2'
   uu_tien: 1
   trang_thai: Waiting Andy
-  nguoi: 'Andy chấm runs/STAGE1/lo_Y143/review/duyet.html (~1 giờ) → Claude tính chỉ số + đề xuất IMPROVE'
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'chấm Y143 + OP02 = xác nhận nhãn — quyền Andy (QĐ 383) (dọn backlog Andy Tin #2405)'
+  nguoi: 'Andy chấm runs/STAGE1/lo_Y143/review/duyet.html (~1 giờ), tải verify_ket_qua.json → Claude chạy scripts/stage1_xu_ly_lo.py --lo Y143 --tong --ap (chỉ số · nhãn train / đánh giá QĐ 383 · ngưỡng theo cáp) · LÔ 2 OP02 ĐÃ DỰNG (runs/STAGE1/lo_OP02/review/duyet.html, tự kiểm 0 lỗi) — chấm song song, không chờ Y143'
   dod: 'verify_ket_qua.json lô 1 trong runs/STAGE1/lo_Y143/review/ · registry CA-LV-y143 ghi nhãn + sha · bảng chỉ số lô · sổ cái'
   tai_lieu: 'docs/iso/AIMS_MANUAL.md §15.4 · configs/lifecycle.yaml · scripts/stage1_trang.py'
-
+- key: ALN-357
+  loai: Decision
+  cha: ALN-053
+  ten: 'T51 — Andy duyệt định nghĩa lớp LineVue (defect_spec.yaml v0.5: LONG_SCRATCH · ABRASION · DEPOSIT + OTHER, cột pham_vi_gd1 / dinh_nghia_linevue)'
+  uu_tien: 1
+  trang_thai: Done
+  phan_loai_ly_do: 'định nghĩa lớp = quyền Andy (QĐ 382 quy tắc 2) — TASK T51 ▶ viết xong 17/11 (dọn backlog Andy Tin #2405)'
+  nguoi: 'QĐ 387 (Andy Tin #2497 "ok", 18/11): bản trong Technical Spec (Sổ V3 DT21) là bản dùng; ngưỡng vẫn TẠM, James hiệu chỉnh'
+  xac_nhan: 'QĐ 387 — Andy Tin #2497 "ok" (18/11) · Sổ V3 DT21 sinh lại khớp YAML · sổ cái SC-20261118-29'
+  tai_lieu: 'configs/ref018_v3/defect_spec.yaml'
+- key: ALN-358
+  loai: Decision
+  cha: ALN-053
+  ten: 'V14 / T20 — chốt cách đánh giá giảm công: A/B riêng EXP-112 hay chỉ số lô Stage 1 (công / ảnh qua ≥ 3 lô, QĐ 381 / 382)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'chọn phương pháp đánh giá = quyết định Andy; Claude không tự mở EXP-112 (Andy Tin #2405 §VII) (dọn backlog Andy Tin #2405)'
+  nguoi: 'Andy quyết · Claude đo công / ảnh mỗi lô bằng stage1_xu_ly_lo.py trong lúc chờ'
+- key: ALN-359
+  loai: Task
+  cha: ALN-053
+  ten: 'T23 Stage 2 — đường train RF-DETR 1 lớp từ nhãn Stage 1 người xác nhận (scripts/stage2_train.py): kiem · chuan_bi · du_doan · danh_gia so p23 — CHUẨN BỊ, CHƯA TRAIN'
+  uu_tien: 1
+  trang_thai: In Progress
+  phan_loai: READY_FOR_CLAUDE
+  phan_loai_ly_do: 'chuẩn bị kỹ thuật thuộc quyền Claude; QUYẾT train = Andy khi san_sang_train = true (QĐ 382 / 383) (Andy Tin #2405)'
+  nguoi: 'Claude: code + test xong 18/11 (CODE EXISTS · UNIT TEST PASSED · chạy kiem trên dữ liệu thật: 0 ảnh) · Andy: quyết train'
+  tai_lieu: 'scripts/stage2_train.py · tests/test_stage2_train.py'
+- key: ALN-360
+  loai: Decision
+  cha: ALN-053
+  ten: 'Tái cấu trúc CLAUDE.md 10 phần (Andy Tin #2410): Andy duyệt D1 đổi tên Andy_Note/CLAUDE.md (CONS-039 cũ tự nạp làm chỉ dẫn) · D2 chấp nhận docs/operations/CLAUDE_DE_XUAT.md · D3 giữ nguyên khối "5 điều" hay chia'
+  uu_tien: 1
+  trang_thai: Done
+  phan_loai: DONE
+  phan_loai_ly_do: 'sửa hệ thống chỉ dẫn + di chuyển tệp = quyền Andy (QĐ 275 / GPT.md §10) (phiên 63 END)'
+  nguoi: 'Andy xem docs/operations/CLAUDE_md_AUDIT.md + CLAUDE_md_THAY_DOI.diff → Claude chép đè + chạy toàn bộ test + đồng bộ ban_do_tai_lieu / AIMS §1 / CHANGELOG'
+  tai_lieu: 'docs/operations/CLAUDE_md_AUDIT.md'
+  xac_nhan: 'Andy Tin #2420 duyệt D1 · D2 · D3 · D4 · D5 → áp cùng lượt, test toàn bộ xanh (chưa commit — Tin #2421)'
+  kiem:
+  - file:docs/records/consultations/ALN-CONS-039_20261102_CLAUDE_TRA_LOI.md
+- key: ALN-361
+  loai: Decision
+  cha: ALN-053
+  ten: 'Điều trị bias tầng chỉ dẫn (Tin #2408): sửa phạm vi 5 memory (chỉ PILOT) · check_docs đóng băng 5.965 cảnh báo cũ làm mức nền · hook sinh tài liệu chỉ chạy khi nguồn đổi'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'hệ thống chỉ dẫn — Andy duyệt phạm vi (GPT.md §10) (phiên 63 END)'
+  nguoi: 'Andy ok → Claude sửa memory + check_docs baseline + test'
+- key: ALN-362
+  loai: Decision
+  cha: ALN-053
+  ten: 'Cổng train RF-DETR: giữ v1.2 (Claude tự hạ Tin #2399: ≥ 150 box lỗi · 15 / lớp · 40 ảnh lỗi · 5 video) hay trả v1.1 (50 / lớp · 60 ảnh · 8 video) — Tin #2405 cấm tự đổi cổng'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  phan_loai: WAITING_ANDY
+  phan_loai_ly_do: 'cổng train = quyền Andy (MASTER DIRECTIVE §III.2) (phiên 63 END)'
+  nguoi: 'Andy quyết · Claude sửa lifecycle.yaml dieu_kien_train_rf theo'
+  tai_lieu: 'configs/lifecycle.yaml'

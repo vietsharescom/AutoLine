@@ -73,3 +73,15 @@ def test_vung_ba_qd380_doc_yaml():
     ck2 = copy.deepcopy(ck)
     ck2["buoc_2_ba_vung_tam"]["chac_loi_tren"] = hi + 10
     assert A.vung_ba([{"sang": hi + 1}], ck2)[0] == "co_nguoi_quyet"
+
+
+def test_vung_ba_theo_cap_qd382():
+    """QĐ 382: ngưỡng riêng theo cáp (`theo_cap`) đè ngưỡng chung chỉ cho cáp đó; cáp khác / None giữ ngưỡng chung."""
+    ck = copy.deepcopy(A.doc_chuan())
+    b = ck["buoc_2_ba_vung_tam"]
+    hi = float(b["chac_loi_tren"])
+    b["theo_cap"] = {"C": {"chac_loi_tren": hi + 20}}
+    assert A.vung_ba([{"sang": hi + 1}], ck, cap="C")[0] == "co_nguoi_quyet"
+    assert A.vung_ba([{"sang": hi + 1}], ck, cap="A")[0] == "chac_loi"
+    assert A.vung_ba([{"sang": hi + 1}], ck)[0] == "chac_loi"
+    assert A.nguong_ba_vung(ck, "C") == (float(b["chac_chap_nhan_duoi"]), hi + 20)

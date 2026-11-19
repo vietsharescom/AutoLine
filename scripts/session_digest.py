@@ -85,7 +85,7 @@ def hai_bang_line() -> str:
         return f"[2 BẢNG] không kiểm được ({type(e).__name__}) — tự kiểm link DATASET_TABLE + Sổ đặc tính trước khi trả lời"
     if not loi:
         return ""
-    return f"[2 BẢNG LỆCH {len(loi)} chỗ — SỬA TRƯỚC (QĐ 337)] " + " · ".join(loi[:3]) + (" …" if len(loi) > 3 else "")
+    return f"[2 BẢNG LỆCH {len(loi)} chỗ — sửa cùng lượt, không chặn việc OPERATE (QĐ 337 / 382)] " + " · ".join(loi[:3]) + (" …" if len(loi) > 3 else "")
 
 
 def sad_line() -> str:
@@ -100,7 +100,7 @@ def sad_line() -> str:
         return f"[SAD ĐỒNG BỘ] không kiểm được ({type(e).__name__}) — tự rà AIMS §8.1b"
     if not loi:
         return ""
-    return f"[SAD ĐỔI — {len(loi)} chỗ CHƯA ĐỒNG BỘ, SỬA TRƯỚC (AIMS §8.1b)] " + " · ".join(loi[:4]) + (" …" if len(loi) > 4 else "")
+    return f"[SAD ĐỔI — {len(loi)} chỗ chưa đồng bộ — sửa cùng lượt, không chặn việc OPERATE (AIMS §8.1b / QĐ 382)] " + " · ".join(loi[:4]) + (" …" if len(loi) > 4 else "")
 
 
 def so_cai_line() -> str:
@@ -156,6 +156,46 @@ def _doc_prompt_hook() -> str:
         return ""
 
 
+def _backlog_cho(bl: Path = ROOT / "configs" / "backlog.yaml", toi_da: int = 4) -> list:
+    """Quyết định THẬT chờ Andy = mục backlog `Waiting Andy` ưu tiên 1 (sau dọn backlog Tin #2405). Chỉ đọc."""
+    try:
+        import yaml
+        d = yaml.safe_load(bl.read_text(encoding="utf-8"))
+    except Exception:            # noqa: BLE001
+        return []
+    ds = d if isinstance(d, list) else (d.get("items") or [])
+    def that(i):                 # đã phân loại → chỉ WAITING_ANDY (UNKNOWN không hiện) · chưa phân loại → ưu tiên 1
+        return i.get("phan_loai") == "WAITING_ANDY" if "phan_loai" in i else i.get("uu_tien") == 1
+    cho = [i for i in ds if isinstance(i, dict) and i.get("trang_thai") == "Waiting Andy" and that(i)]
+    cho.sort(key=lambda i: i.get("uu_tien") or 9)
+    return [f"{i['key']} {str(i.get('ten', ''))[:40]}" for i in cho][:toi_da]
+
+
+def cho_line(s1: Path = ROOT / "runs" / "STAGE1", bl: Path = ROOT / "configs" / "backlog.yaml") -> str:
+    """QĐ 382 (d) / Andy Tin #2403 / #2405: 1 dòng ngắn mỗi tin — "Đang chờ Andy: … · Claude tiếp tục: …". CHỈ ĐỌC runs/STAGE1 + backlog.
+    Lô chờ chấm = có review/duyet.html, chưa có verify_ket_qua*.json · có tệp chấm mà chưa chi_so.json = Claude nợ xử lý.
+    Một mục chờ Andy KHÔNG chặn việc khác (QĐ 382 quy tắc 2)."""
+    cho, no = [], []
+    for d in sorted(s1.glob("lo_*")):
+        rv = d / "review"
+        if not (rv / "duyet.html").exists():
+            continue
+        lo = d.name[3:]
+        if not list(rv.glob("verify_ket_qua*.json")):
+            cho.append(lo)
+        elif not (d / "chi_so.json").exists():
+            no.append(lo)
+    andy = ([f"chấm lô {', '.join(cho)}"] if cho else []) + _backlog_cho(bl)
+    vi = " · ".join(andy) if andy else "không có"
+    if no:
+        ke = f"CLAUDE NỢ — xử lý lô {', '.join(no)} ngay (stage1_xu_ly_lo.py --lo … --tong --ap)"
+    elif cho:
+        ke = "việc OPERATE độc lập (backlog To Do / In Progress) — không chờ lô đang chấm"
+    else:
+        ke = "LÔ KẾ CHƯA DỰNG — dựng ngay (stage1_chon_lo.py → stage1_trang.py → kiem_trang_cham.py)"
+    return f"[Đang chờ Andy: {vi} / Claude tiếp tục: {ke}]"
+
+
 def main(argv) -> int:
     if "--line" in argv:
         pr = _doc_prompt_hook()
@@ -167,6 +207,7 @@ def main(argv) -> int:
         if so: print(f"[Tin #{so}] Claude: đầu câu trả lời ghi **Tin #{so}**; tin Andy có nhiều mục → mỗi mục trả lời ghi #{so}.1, #{so}.2 … (AIMS §11b Q4b)")
         print(_block(_read(MANUAL), "REMIND-LINE"))
         print(queue(_read(STATUS)))
+        print(cho_line())
         s = so_cai_line()
         if s:
             print(s)

@@ -21,9 +21,11 @@ def test_giai_doan_va_cong_hop_le():
             a, b = k.split("->")
             assert a in GD and b in GD, k
         assert v["quyet"] in ("Andy", "Claude") and v["dieu_kien"], k
-    # quyền Andy giữ các cổng có rủi ro (QĐ 275 / 381)
-    for k in ("PILOT->BUILD", "IMPROVE->OPERATE", "OPERATE->RELEASE", "quay_lai_PILOT"):
+    # quyền Andy giữ các cổng có rủi ro (QĐ 275 / 381); QĐ 382: chỉnh ngưỡng IMPROVE → OPERATE = Claude (áp + báo Andy)
+    for k in ("PILOT->BUILD", "OPERATE->RELEASE", "quay_lai_PILOT"):
         assert LC["cong"][k]["quyet"] == "Andy", k
+    assert LC["cong"]["IMPROVE->OPERATE"]["quyet"] == "Claude" and "382" in LC["cong"]["IMPROVE->OPERATE"]["hinh_thuc"]
+    assert any("ground truth" in q for q in LC["quyen"]["Andy"])   # nhãn chưa xác nhận không vào GT khi Andy chưa quyết
 
 
 def test_thanh_phan_moi_cai_mot_giai_doan_va_stage1_operate():

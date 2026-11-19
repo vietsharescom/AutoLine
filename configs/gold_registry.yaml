@@ -31,7 +31,9 @@ ca_lich_su_bo_nhan: [pilot_t11, stage1_L01, exp118_cong_lop, e2]
 # Tap con vai EF / VA ... ma KHONG chan (giu hanh vi cu, FID-002 v0.7 §3.2 cot chan_train = khong).
 tap_con_khong_chan:
   EF-LV-e2: 'E2 do gio ve tay — lich su, chua tung chan train (vai_tro do_gio)'
-# FID-000 M5 / FID-002 §3.4.5: Test Gold khong dat to hop nghiem thu -> moi so chi tham khao.
+  CA-LV-op04: 'QD 383 + QD 385 (Andy Tin #2461 / #2462 "ok") — chi lo OP04; cac lo Stage 1 khac van chan'
+  CA-LV-x141: 'QD 386 (Andy Tin #2463 chon gop nhan nguoi da co) — X141 138 box Andy cham'
+  CA-LV-x113: 'QD 386 (Andy Tin #2463 chon gop nhan nguoi da co) — Stage 0 lo 1 / 2 Andy verify'# FID-000 M5 / FID-002 §3.4.5: Test Gold khong dat to hop nghiem thu -> moi so chi tham khao.
 tg_khong_dat_to_hop: [TG-LV-v1]
 # Cach ly mac dinh; chi ra khoi cach ly qua `releases` (co muc dich + bang chung) — normalized khong phai giay phep (QD 30 cau 5).
 quarantined_videos:

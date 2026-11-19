@@ -112,7 +112,7 @@ def sinh(thu_muc: Path) -> Path:
 
 
 TPL = r"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Duyệt Stage 0 X141</title>
+<title>__TIEU_DE__</title>
 <style>
 :root{--bg:#f6f7f9;--fg:#1d2330;--mut:#667;--card:#fff;--line:#d5d9e0;--ok:#1a7f37;--bad:#c62828;--unc:#8a6d00;--do:#dc2828;--xam:#969696;--cam:#ff8c00;--cd:#5a78c8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181e;--fg:#e6e9ef;--mut:#99a;--card:#1f232b;--line:#333a46;--ok:#4cc26a;--bad:#ff6b6b;--unc:#e0c050}}
@@ -162,10 +162,10 @@ function lg(ma,a,id){st(ma).log.push([Math.round((Date.now()-T0)/100)/10,a,id]);
 document.getElementById("dn").innerHTML=Object.entries(G.dinh_nghia||{}).map(([k,v])=>`<p><b>${k}</b>: ${v||""}</p>`).join("");
 function ve(){let h="";G.roi.forEach((r,k)=>{const s=st(r.ma);
 h+=`<div class="anh" data-ma="${r.ma}"><div class="dau"><img src="o/${r.ma}_toan.jpg" title="bấm để vẽ thêm vết máy sót" onclick="moVe('${r.ma}')"><div><b>Ảnh ${k+1} / ${G.roi.length}</b> · ${r.ma} · <b>${r.de_xuat.filter(d=>d.co!=="xam").length} cần xem</b> <span class="mut">(+ ${r.de_xuat.filter(d=>d.co==="xam").length} dưới ngưỡng)</span><br><br>
-<button class="to" onclick="moVe('${r.ma}')">🔍 Ảnh to: bấm box để chấm · kéo để vẽ thêm</button><br><br><button class="to" title="mọi box CHƯA chấm: đỏ / cam → Đúng (là lỗi) · trắng → Sai (chấp nhận) · box đã chấm giữ nguyên" onclick="tatCa('${r.ma}')">✓ Máy đúng cả ảnh (1 lần bấm)</button>
+<button class="to" onclick="moVe('${r.ma}')">🔍 Ảnh to: bấm box để chấm · kéo để vẽ thêm</button>${r.ve_mu?"":`<br><br><button class="to" title="mọi box CHƯA chấm: đỏ → Đúng (là lỗi) · cam / xanh để người quyết · trắng → Sai (chấp nhận) · box đã chấm giữ nguyên" onclick="tatCa('${r.ma}')">✓ Máy đúng cả ảnh (1 lần bấm)</button>`}
 <div class="them">${s.them.map((t,j)=>`<span>＋${j} ${t.lop} <a href="#" onclick="xoaThem('${r.ma}',${j});return false">✕</a></span>`).join("")}</div></div></div><div class="luoi">`;
 const nX=r.de_xuat.filter(d=>d.co==="xam").length;let moXam=false;
-if(r.ve_mu)h+=`<div class="da chua" style="font-size:14px;padding:8px;text-align:left">✎ <b>VẼ MÙ</b> — máy KHÔNG hiện box ở ảnh này: bấm 🔍, kéo chuột quanh MỌI vết LỖI (chuẩn khách), chọn lớp, Lưu. Không có lỗi → bấm "Xong ảnh này".</div><button class="to" onclick="lg('${r.ma}','xong_ve_mu',null);luu()">✓ Xong ảnh này</button>`;
+if(r.ve_mu)h+=`<div class="da chua" style="font-size:14px;padding:8px;text-align:left">✎ <b>VẼ MÙ</b> — máy KHÔNG hiện box ở ảnh này: bấm 🔍, kéo chuột quanh MỌI vết THẬT (cả vết lỗi lẫn vết khách chấp nhận — không vẽ bụi / bóng / mép cáp), chọn lớp, Lưu. Vẽ xong (hoặc không có vết) → bấm "Xong ảnh này". Ảnh này chỉ dùng ĐÁNH GIÁ máy, không vào train.</div>${s.log.some(e=>e[1]==="xong_ve_mu")?`<div class="da" style="font-size:15px;padding:8px;background:var(--ok);color:#fff;border-radius:6px">✅ ĐÃ XONG ảnh này · ${s.them.length} vết đã vẽ <button class="to" onclick="lg('${r.ma}','mo_lai_ve_mu',null);st('${r.ma}').log=st('${r.ma}').log.filter(e=>e[1]!=='xong_ve_mu');luu();ve()">↺ mở lại</button></div>`:`<button class="to" onclick="lg('${r.ma}','xong_ve_mu',null);luu();ve()">✓ Xong ảnh này</button>`}`;   /* Tin #2457: nút Xong có phản hồi (trước chỉ ghi log ngầm) */
 r.de_xuat.forEach((d,i)=>{const x=s.dx[d.id]||{},q=x.qd,lop=x.lop||d.lop;
 if(d.co==="xam"&&!moXam){moXam=true;h+=`</div><details class="xam" data-ma="${r.ma}" ${s.moXam?"open":""} ontoggle="moX('${r.ma}',this.open)"><summary class="mut" style="margin-top:8px;cursor:pointer">⚪ ${nX} box DƯỚI NGƯỠNG (máy cho là khách chấp nhận) — bấm để xem / chấm</summary><div class="luoi">`}const opt=LOP.map(L=>`<option value="${L}" ${L===lop?"selected":""}>${L}</option>`).join("");
 const dt=d.dac_tinh||{},chinh=Object.entries(dt).filter(([k])=>CHINH.includes(k)),phu=Object.entries(dt).filter(([k])=>!CHINH.includes(k));
@@ -183,7 +183,7 @@ function qd(ma,id,q){const x=st(ma).dx[id]||(st(ma).dx[id]={});x.qd=x.qd===q?nul
 function doiLop(ma,id,L){const x=st(ma).dx[id]||(st(ma).dx[id]={});x.lop=L===dx0(ma,id).lop?null:L;x.qd="giu";lg(ma,"doi_lop",id);luu();ve1()}
 // Andy Tin #2339: đồng ý máy cả ảnh — box chưa chấm nhận đúng kết luận máy (đỏ / cam = lỗi → giu · trắng = chấp nhận → bo · chưa đo: để trống)
 function tatCa(ma){const r=G.roi.find(z=>z.ma===ma),s=st(ma);r.de_xuat.forEach(d=>{const x=s.dx[d.id]||(s.dx[d.id]={});if(x.qd)return;
-if(d.co==="do"||d.co==="cam"){x.qd="giu";x.nguon_qd="dong_y_may"}else if(d.co==="xam"){x.qd="chap_nhan";x.nguon_qd="dong_y_may"}});lg(ma,"dong_y_may_ca_anh",null);luu();ve1()}
+if(d.co==="do"){x.qd="giu";x.nguon_qd="dong_y_may"}   /* Tin #2442: 🟠 cam = máy ĐỀ NGHỊ (ngưỡng TẠM) → người quyết, nút không tự điền */else if(d.co==="xam"){x.qd="chap_nhan";x.nguon_qd="dong_y_may"}});lg(ma,"dong_y_may_ca_anh",null);luu();ve1()}
 function xoaThem(ma,j){st(ma).them.splice(j,1);lg(ma,"xoa_ve_them",j);luu();ve1()}
 // ---- modal: VẼ THÊM (toàn ảnh) hoặc SỬA BOX (vùng quanh box)
 let E=null;const cv=()=>document.getElementById("cv");

@@ -58,16 +58,25 @@ def la_loi(vets: list[dict], ck: dict, ban: str = "qd372", lop: str | None = Non
 VUNG = ("chac_chap_nhan", "co_nguoi_quyet", "chac_loi")
 
 
-def vung_ba(vets: list[dict], ck: dict) -> tuple[str, float]:
+def nguong_ba_vung(ck: dict, cap: str | None = None) -> tuple[float, float]:
+    """(dưới, trên) của luật 3 vùng: `theo_cap.<cap>` nếu YAML có (QĐ 382 IMPROVE theo cáp), không thì ngưỡng chung."""
+    b = ck["buoc_2_ba_vung_tam"]
+    r = (b.get("theo_cap") or {}).get(cap) or {}
+    return float(r.get("chac_chap_nhan_duoi", b["chac_chap_nhan_duoi"])), float(r.get("chac_loi_tren", b["chac_loi_tren"]))
+
+
+def vung_ba(vets: list[dict], ck: dict, cap: str | None = None) -> tuple[str, float]:
     """QĐ 380 luật 3 vùng (YAML `buoc_2_ba_vung_tam`): chỉ tiêu (mặc định `sang`) lớn nhất các vết trong box
-    < dưới → chắc chấp nhận · > trên → chắc lỗi · còn lại → cờ, người quyết. Box không có vết → cờ (chưa đo được)."""
+    < dưới → chắc chấp nhận · > trên → chắc lỗi · còn lại → cờ, người quyết. Box không có vết → cờ (chưa đo được).
+    `cap` (A / B / C …) → ngưỡng riêng `theo_cap` nếu có."""
     b = ck["buoc_2_ba_vung_tam"]
     if not vets:
         return "co_nguoi_quyet", float("nan")
     gt = max(float(v.get(b["chi_tieu"]) or 0) for v in vets)
-    if gt < float(b["chac_chap_nhan_duoi"]):
+    duoi, tren = nguong_ba_vung(ck, cap)
+    if gt < duoi:
         return "chac_chap_nhan", gt
-    if gt > float(b["chac_loi_tren"]):
+    if gt > tren:
         return "chac_loi", gt
     return "co_nguoi_quyet", gt
 
