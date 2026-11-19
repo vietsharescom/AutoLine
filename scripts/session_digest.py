@@ -41,7 +41,11 @@ def _block(text: str, tag: str) -> str:
 
 def queue(st: str) -> str:
     """Hang doi phien (AIMS_MANUAL §11b): 'dang lam #K …; cho #… '. Rong -> chuoi bao rong."""
-    rows = [x for x in _section(st, r"HÀNG ĐỢI PHIÊN", 60) if re.match(r"^\| \d+ \|", x)]
+    # RPT-056 GĐ 1 (Tin #2547 / #2558): dòng thật dạng "| (phiên 65) 3 · Tin #… |" — regex cũ chỉ khớp "| 3 |" nên báo "trống"
+    # SAI ở mọi tin. Nay: lấy dòng của phiên MỚI NHẤT (số phiên lớn nhất); vẫn nhận dạng cũ "| 3 |".
+    tat_ca = [x for x in _section(st, r"HÀNG ĐỢI PHIÊN", 120) if re.match(r"^\| (\(phiên \d+\) )?\d+", x)]
+    so_phien = [int(m.group(1)) for x in tat_ca if (m := re.match(r"^\| \(phiên (\d+)\)", x))]
+    rows = [x for x in tat_ca if f"(phiên {max(so_phien)})" in x] if so_phien else [x for x in tat_ca if re.match(r"^\| \d+ \|", x)]
     doing = [r for r in rows if "ĐANG LÀM" in r]
     waiting = [r for r in rows if "CHỜ" in r]
 
@@ -203,6 +207,15 @@ def main(argv) -> int:
             pr = None   # thông báo máy (nền xong …) — không phải tin Andy, không cấp số
         if pr is None:  # chay tay / khong co tin Andy -> khong cap so (tranh nhay so)
             print("[Tin #?] chay tay — khong cap so")
+        else:            # RPT-056 GĐ 1: cờ quyền K4 từ tin Andy (chỉ sống tới tin kế) — hook PreToolUse chan_hanh_dong.py đọc
+            try:
+                sys.path.insert(0, str(ROOT / "scripts"))
+                import chan_hanh_dong
+                q = chan_hanh_dong.ghi_co(pr)
+                if q:
+                    print(f"[Cờ duyệt K4] tin này mở quyền: {', '.join(q)} (chỉ tới tin kế tiếp)")
+            except Exception as e:  # noqa: BLE001
+                print(f"[Cờ duyệt K4] lỗi ghi cờ: {e}")
         so = cap_so_tin(pr) if pr is not None else None
         if so: print(f"[Tin #{so}] Claude: đầu câu trả lời ghi **Tin #{so}**; tin Andy có nhiều mục → mỗi mục trả lời ghi #{so}.1, #{so}.2 … (AIMS §11b Q4b)")
         print(_block(_read(MANUAL), "REMIND-LINE"))

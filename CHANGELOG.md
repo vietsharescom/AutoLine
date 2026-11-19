@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-19 — phiên 65
+- **Khảo sát xước (T55):** `khao_sat_xuoc.py` (+ `kiem_dau_vao` sha · `nhan_box`) · `goc_truc_linevue.py` · `trang_de_xuat_xuoc.py` · ALN-RPT-055 · CONS-078 · notebook `notebooks/chi_tieu_xuoc.ipynb` · `xem_chuan_xuoc.py/.ipynb`.
+- **Quy trình IPO × 5M (QĐ 388):** AIMS §16 · `/khao-sat` · `kiem_ke.py` (từ khoá từ cây lớp, xếp hạng nguồn) · `notebooks/_mau_ipo_5m.ipynb` · `chay_notebook.py` · `tests/test_ipo_5m.py`.
+- **Quản trị AI:** ALN-RPT-056 v0.3 APPROVED kiến trúc (QĐ 390) · ALN-361 (QĐ 389: 5 memory phạm vi PILOT · `check_docs` mức nền `configs/check_docs_nen.json`) · QĐ 391 commit Claude báo / Andy quyết · **QĐ 392 GĐ 1:** hook PreToolUse `chan_hanh_dong.py` + cờ duyệt mỗi tin · `git_pre_commit.py` + `.git/hooks/pre-commit` · `session_digest.queue()` sửa · AIMS v2.27 K3 / K4 · CLAUDE.md §3.
+- **Công cụ:** `.vscode/settings.json` (Python 3.11, .ipynb dạng notebook) · hook `mo_notebook.py`.
+
 ## 2026-11-18 — phiên 64
 - **Stage 1:** lô OP04 chấm → kho nhãn đầu tiên · trang Y143 / OP02 / OP03 dựng lại · trang chấm: nút "Xong" vẽ mù có phản hồi · 🟠 không tự tính lỗi · 🔵 thống nhất màu · tiêu đề / hướng dẫn theo lô (`trang_duyet_b10.py` · `stage1_trang.py`).
 - **Good enough:** thước FID-000 chạy lần đầu · lô vẽ mù GE14 / GE20 · **QĐ 384** PASS hiệu chỉnh (R@0,3 0,46).

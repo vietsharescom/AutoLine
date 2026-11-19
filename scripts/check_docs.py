@@ -600,15 +600,39 @@ def so_cai_thieu(root: Path = ROOT) -> list:
     return out
 
 
+import json  # noqa: E402
+
+NEN = ROOT / "configs/check_docs_nen.json"
+
+
+def muc_nen() -> set:
+    """ALN-361 (Andy Tin #2546): vi phạm cũ đóng băng làm mức nền — không trả lỗi, chỉ đếm."""
+    if not NEN.exists():
+        return set()
+    return set(json.loads(NEN.read_text(encoding="utf-8")).get("muc", []))
+
+
+def tach_nen(errs: list) -> tuple[list, list]:
+    nen = muc_nen()
+    return [e for e in errs if e not in nen], [e for e in errs if e in nen]
+
+
 def main(argv) -> int:
     if "--index" in argv:
         (ROOT / "docs/records/INDEX.md").write_text(build_index(ROOT), encoding="utf-8")
         print("da sinh docs/records/INDEX.md")
     errs = check()
-    for e in errs:
+    moi, cu = tach_nen(errs)
+    if "--nen-gon" in argv and NEN.exists():                     # bỏ khỏi mức nền những vi phạm cũ đã được sửa
+        d = json.loads(NEN.read_text(encoding="utf-8"))
+        con = sorted(set(d.get("muc", [])) & set(errs))
+        print(f"muc nen: {len(d.get('muc', []))} -> {len(con)} (da sua {len(d.get('muc', [])) - len(con)})")
+        d["muc"], d["so"] = con, len(con)
+        NEN.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding="utf-8")
+    for e in (errs if "--tat-ca" in argv else moi):
         print("VI PHAM:", e)
-    print(f"check_docs: {len(errs)} vi pham")
-    return 1 if errs else 0
+    print(f"check_docs: {len(moi)} vi pham MOI · {len(cu)} cu dong bang (muc nen ALN-361, configs/check_docs_nen.json; --tat-ca de in het)")
+    return 1 if moi else 0
 
 
 if __name__ == "__main__":

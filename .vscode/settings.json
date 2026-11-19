@@ -1,0 +1,7 @@
+{
+    // AutoLine dùng Python 3.11 (có ipykernel + thư viện dự án) — máy còn 3.14 / 3.10, KHÔNG dùng (Andy Tin #2519)
+    "python.defaultInterpreterPath": "C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+    // .ipynb luôn mở dạng notebook (ô code + hình), không mở dạng JSON thô (Andy Tin #2528)
+    "workbench.editorAssociations": { "*.ipynb": "jupyter-notebook" }
+}

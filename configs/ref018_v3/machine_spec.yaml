@@ -146,7 +146,7 @@ features:
     nguong_z: 2.63
     hanh_dong: 'tầng 1 bề mặt: nhám HOẶC cạnh'
   transfer_status: CHUA_KIEM
-  ghi_chu: 'CÙNG CHIỀU 2 nguồn · đo box: Hydro AUC 0.73 bắt 23% · LineVue bắt 61% ở z chung'
+  ghi_chu: 'CÙNG CHIỀU 2 nguồn · đo box: Hydro AUC 0.73 bắt 23% · LineVue bắt 61% ở z chung · ALN-RPT-055 (19/11): ≡ năng lượng cạnh (Spearman 0,99) — một chỉ tiêu'
   v2:
     lop: scratch
     tang: '1'
@@ -197,7 +197,7 @@ features:
     nguong_z: 2.55
     hanh_dong: gộp với nhám (1 phiếu)
   transfer_status: CHUA_KIEM
-  ghi_chu: gần trùng nhám
+  ghi_chu: 'gần trùng nhám — ĐÃ ĐO (ALN-RPT-055, 19/11): d_canh ↔ d_nham Spearman 0,99 trên 6.852 vết LineVue → coi là MỘT chỉ tiêu (1 phiếu), không cộng 2 lần'
   v2:
     lop: scratch
     tang: '1'

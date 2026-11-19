@@ -2472,6 +2472,27 @@ items:
   nguoi: 'Andy quyết sửa lưu đồ đã duyệt (QĐ 319 / 357) — Claude sửa .mmd + sinh lại hình + QĐ cùng lượt khi Andy "ok"'
   dod: 'KIEN_TRUC_DICH_QD319.mmd ô 35a sửa + hình sinh lại + QĐ ghi QĐ 316 bị QĐ 382 thay phần này'
   tai_lieu: 'docs/records/Andy_Note/KIEN_TRUC_DICH_QD319.mmd'
+- key: ALN-368
+  loai: Decision
+  cha: ALN-053
+  ten: 'T55 B3 — Andy kiểm trang đề xuất chuẩn xước bề rộng (Hydro 1/3 sợi + trần good p90; 123 box Y143, 3 vùng) runs/STAGE1/khao_sat_xuoc/de_xuat_xuoc.html → tải kiem_de_xuat_xuoc.json → Claude tính tỉ lệ đúng từng vùng → B4 QĐ chuẩn (khác QĐ 324)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy kiểm ~30 phút (Đúng / Sai từng box) — chuẩn = quyền Andy · khuyến nghị làm lại khảo sát xước theo RPT-056 GĐ 2 trước khi chốt chuẩn'
+  dod: 'kiem_de_xuat_xuoc.json trong runs/STAGE1/khao_sat_xuoc/ · bảng đúng / sai 3 vùng · QĐ chuẩn hoặc bác'
+  tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md §7–§8 · TASK v0.2 T55'
+- key: ALN-367
+  loai: Decision
+  cha: ALN-053
+  ten: 'RPT-056 GĐ 1 (QĐ 390 kiến trúc đã duyệt): bảo vệ quyền Andy + nhắc đúng — hook PreToolUse chặn commit / push / xoá / di chuyển / ghi ngoài dự án khi chưa có cờ duyệt · git pre-commit (test + check_docs) · sửa AIMS K3 / K4 · sửa session_digest.queue() (dòng nhắc hàng đợi sai mỗi tin) + test; kèm quyết định S2 (quyền commit tự động) và luật phân xử hỏi ↔ làm'
+  uu_tien: 1
+  trang_thai: Done
+  phan_loai: DONE
+  phan_loai_ly_do: 'QĐ 391 (S2) + QĐ 392 (luật phân xử + làm GĐ 1) — Andy Tin #2557 / #2558'
+  xac_nhan: 'Thử thật 19/11: git commit --dry-run · Remove-Item runs/_phien/thu_xoa.txt · Write ra C:\Users\PC\Documents đều bị hook chặn; git_pre_commit.py chặn khi test đỏ (test_ban_do_moi_nhat) · tests/test_chan_hanh_dong.py 8 xanh · sổ cái SC-20261119-08'
+  nguoi: 'XONG — chan_hanh_dong.py · git_pre_commit.py + .git/hooks/pre-commit · session_digest.queue() · AIMS v2.27 · CLAUDE.md §3. Chưa thử: "qua khi Andy gõ commit" (cần tin Andy có lệnh commit)'
+  dod: 'lệnh K4 bị chặn khi không cờ, qua khi có · pre-commit chặn khi test đỏ · dòng nhắc hàng đợi khớp PROJECT_STATUS (test) · AIMS K3 / K4 đúng thực tế'
+  tai_lieu: 'docs/records/reports/ALN-RPT-056_20261119_TU_VAN_KIEN_TRUC_QUAN_TRI_CLAUDE/README.md §F.4 · docs/records/source/20261119_andy_aln_qd390_duyet_kien_truc_quan_tri_rpt056.md'
 - key: ALN-366
   loai: Decision
   cha: ALN-053
@@ -4049,10 +4070,11 @@ items:
   cha: ALN-053
   ten: 'Điều trị bias tầng chỉ dẫn (Tin #2408): sửa phạm vi 5 memory (chỉ PILOT) · check_docs đóng băng 5.965 cảnh báo cũ làm mức nền · hook sinh tài liệu chỉ chạy khi nguồn đổi'
   uu_tien: 2
-  trang_thai: Waiting Andy
-  phan_loai: WAITING_ANDY
-  phan_loai_ly_do: 'hệ thống chỉ dẫn — Andy duyệt phạm vi (GPT.md §10) (phiên 63 END)'
-  nguoi: 'Andy ok → Claude sửa memory + check_docs baseline + test'
+  trang_thai: Done
+  phan_loai: DONE
+  phan_loai_ly_do: 'QĐ 389 (Andy Tin #2546 "ALN-361 duyệt") — làm cùng lượt phiên 65'
+  xac_nhan: 'QĐ 389 — Andy Tin #2546 "ALN-361 duyệt" · tests/test_check_docs_nen.py 3 xanh · check_docs: 35 MỚI / 5.984 cũ · sổ cái SC-20261119-05'
+  nguoi: 'XONG 19/11: 5 memory thu phạm vi PILOT · check_docs mức nền configs/check_docs_nen.json (5.984 cũ; báo 35 MỚI) + tests/test_check_docs_nen.py · hook sinh tài liệu đo 0,05–0,13 s, đã chỉ chạy khi nguồn đổi → không sửa'
 - key: ALN-362
   loai: Decision
   cha: ALN-053

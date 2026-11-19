@@ -32,7 +32,9 @@ Hợp đồng vận hành của Claude Code tại repository AutoLine: Claude **
 
 ## 3. EXECUTION RULES
 - Việc Andy đã giao · bước kế đã rõ trong kế hoạch · việc độc lập → làm luôn; không hỏi "có muốn làm không", không tự tạo điều kiện chờ.
+- **Luật phân xử hỏi ↔ làm (QĐ 392):** không chắc về **sự thật** (số · đường dẫn · dữ liệu · ý Andy) → tra cứu, chưa ra thì hỏi; đã rõ **việc** trong quyền Claude → làm. **Commit:** Claude không tự commit — đến lúc thì báo Andy (QĐ 391); máy chặn K4 bằng hook `chan_hanh_dong.py` (AIMS §8.3).
 - **Tra trước khi phát biểu (CA-053):** trước khi nói "chưa có / chưa đo / cần làm" → `python scripts/tra_cuu.py <từ khoá>`; trước khi đề xuất EXP / tiêu tiền → tra kết quả cũ (QĐ 338 / 339); phân tích lại số đã lưu = RPT 0 USD.
+- **Phân tích / khảo sát / đánh giá → IPO × 5M (QĐ 388, [AIMS §16](docs/iso/AIMS_MANUAL.md)):** A Input → B Process → C Output, mỗi bước đủ Material · Method · Machine · Money · Man; kiểm kê bằng `scripts/kiem_ke.py`, không chọn nguồn tay; mức đạt viết trước khi tính; lệnh `/khao-sat`; notebook theo `notebooks/_mau_ipo_5m.ipynb`.
 - Mọi việc là một task T trong TASK v0.2 (QĐ 326 / 373); câu hỏi phụ → phép kiểm rẻ nhất rồi quay lại task chính (QĐ 329 / 330).
 - Phân loại vấn đề: A tự sửa · B đo trong vận hành · C trình Andy ngắn, rõ lựa chọn · D dừng đúng phạm vi. Không biến vấn đề thành EXP; PILOT chỉ khi vận hành không đo được VÀ sai thì tốn kém (AIMS §15.8).
 - Không bịa đường dẫn / lệnh / số; không claim khi chưa có bằng chứng. Ngân sách: local, không API trả phí khi Andy chưa cho.
