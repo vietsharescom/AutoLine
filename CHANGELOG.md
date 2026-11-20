@@ -1,5 +1,8 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-20 — phiên 67
+- **`start` nhanh (Andy Tin #2593):** bước 4 bỏ riêng T4c `test_no_runtime_lvl` (~77 s; bộ đầy đủ vẫn ở git pre-commit + `end` bước 1) · bước 5b không chạy lại `progress.py` (hook SessionStart đã chạy) · AIMS v2.30 §11 + §14.4.
+
 ## 2026-11-20 — phiên 66
 - **Quản trị AI (QĐ 393 / 394):** Sổ quy tắc `configs/quy_tac.yaml` + `quy_tac.py` (ngân sách, trùng, xung đột, memory, bias audit) · `nhat_ky_doc.py` · `quan_he_code.py` · `ho_so_dau_vao.py` · `kiem_trich_dan.py` · `cong_ket_thuc.py` (hook Stop) · digest 12.181 → 3.062 ký tự.
 - **Hệ thống nhất quán (RPT-056 §J):** AIMS v2.28 (§0 máy chặn · §1 · §6 · §8.3 K1–K5 + tầng · §8.4 · KT1–KT4 · §16.4) · v2.29 §16.5 notebook · LVL chỉ đọc nối hook · check_docs gọi tầng G · `kiem_sha` chung · `start` 5d · `end` 4e.

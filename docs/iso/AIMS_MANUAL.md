@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.29 (v2.29 §16.5 notebook từ memory vào sổ tay; v2.28 RPT-056 §J đồng bộ hệ thống cũ ↔ QĐ 389–394; v2.27 QĐ 391 / 392 K3 / K4 máy chặn; v2.26 QĐ 388 IPO × 5M §16; v2.25 QĐ 381 vòng đời §15; v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
+# AIMS_MANUAL.md — Sổ tay quản lý dự án AutoLine (ALN) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.30 (v2.30 start nhanh — bỏ T4c + progress chạy lại ở start; v2.29 §16.5 notebook từ memory vào sổ tay; v2.28 RPT-056 §J đồng bộ hệ thống cũ ↔ QĐ 389–394; v2.27 QĐ 391 / 392 K3 / K4 máy chặn; v2.26 QĐ 388 IPO × 5M §16; v2.25 QĐ 381 vòng đời §15; v2.23 QĐ 324 chuẩn đặc tả; v2.22 QĐ 321 đổi tên K1–K5; v2.21 QĐ 275 KHÔNG CHẶN — lệnh Andy; v2.20 APPROVED QĐ 161 phần §13.1 E10; v2.19 APPROVED QĐ 93 phần §8.1 / §6; v2.18 APPROVED QĐ 86 phần E4; v2.16 chờ Andy xác nhận; v2.15 APPROVED)
 # Version History:
+# v2.30  2026-11-20  Andy Tin #2593 "ok start nhanh": §11 `start` bước 4 = bộ test nhanh (bỏ riêng T4c `test_no_runtime_lvl` ~77 s; bộ đầy đủ vẫn ở git pre-commit + `end` bước 1) · bước 5b chỉ `backlog.py`, không chạy lại `progress.py` (hook SessionStart đã chạy) · §14.4 dòng `start` sửa theo.
 # v2.29  2026-11-19  Andy Tin #2579: + §16.5 BÁO CÁO PHÂN TÍCH BẰNG NOTEBOOK (N1–N8) — quy trình Andy Tin #2530–#2535 trước chỉ nằm trong memory `phan-tich-bang-notebook` (tầng 6; Sổ quy tắc xếp nhầm là sở thích M35) → chuyển vào sổ tay; memory trỏ mã A01.
 # v2.28  2026-11-19  RPT-056 §J (Andy Tin #2571 "autoline phải luôn tồn tại 1 hệ thống nhất quán" · Tin #2572 "đồng ý làm ngay"): §0 thêm dòng máy chặn QĐ 391–394 (thay phần "không chặn" của QĐ 275 đúng 3 chỗ) + QĐ 109 chỉ PILOT (QĐ 389) · §1 + Sổ quy tắc `configs/quy_tac.yaml` (QĐ 393) · §6 đăng ký tệp phiên 65–66 · §8.3 K1–K5 giữ tên chính + cột tầng RPT-056 + dòng G · §8.4 viết lại đúng hook đang chạy (bản 13/11 sai từ QĐ 392) · `hook_guard` phần LVL chỉ đọc nối vào `chan_hanh_dong` · §13.4 K1–K4 → KT1–KT4 (trùng tên 5 lớp) · §16.4 chuỗi công cụ khảo sát.
 # v2.27  2026-11-19  QĐ 391 / 392 (Andy Tin #2557 / #2558 — source/20261119_andy_aln_qd392_luat_phan_xu_va_gd1.md): §8.3 K3 / K4 ghi đúng thực tế + máy chặn RPT-056 GĐ 1 (hook PreToolUse `chan_hanh_dong.py` + cờ duyệt mỗi tin · git pre-commit `git_pre_commit.py`) · luật phân xử "hỏi ↔ làm".
@@ -396,9 +397,9 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 1. Đọc `PROJECT_STATUS.md`: **WORKING_ON trước tiên** — khác `(none)` = phiên trước dở → báo ALERT, hỏi Andy làm tiếp hay bỏ.
 2. Đọc SES mới nhất (và DAY hôm trước nếu là phiên đầu ngày).
 3. `git status` + `git log -5` đối chiếu PROJECT_STATUS; lệch → ALERT + CA.
-4. `python -m pytest tests -q` (gồm check_docs) — đỏ → ALERT.
+4. Bộ test nhanh: `python -m pytest tests -q --deselect tests/test_no_runtime_lvl.py::test_t005_T4c_chay_test_khi_lvl_khong_doc_duoc` (gồm check_docs) — đỏ → ALERT. Bỏ riêng T4c (~77 s) ở `start` (Andy Tin #2593); **bộ đầy đủ gồm T4c vẫn chạy ở git pre-commit + `end` bước 1**.
 5. `_inbox/` có tệp → liệt kê, hỏi Andy (§13.3).
-5b. `python scripts/progress.py --plan` — kế hoạch (việc chưa xong) từ `configs/pipeline_map.yaml`; "3 việc tiếp" đối chiếu với đây.
+5b. `python scripts/backlog.py` — Waiting Andy · In Progress · To Do; "3 việc tiếp" lấy mã ALN từ đây. **Không chạy lại `progress.py`** — hook SessionStart đã chạy (§8.4) (Andy Tin #2593).
 6. Báo 1 khối (trạng thái · WORKING_ON · hàng đợi · inbox · test · git · kế hoạch · 3 việc tiếp · việc mở · ALERTS) → hỏi Andy bắt đầu từ đâu.
 
 **Trong phiên:** trước mỗi việc ghi WORKING_ON; sau mỗi bước cập nhật WORKING_ON; quyết định / việc mới ghi ngay (`note`).
@@ -600,7 +601,7 @@ Luật chi tiết từng điểm: §11d L1–L7.
 ### 14.4 Nhịp làm việc (chuẩn cho mọi dự án)
 | Lúc | Làm gì | Lệnh / tệp |
 |---|---|---|
-| Mở phiên `start` | tiến độ + **backlog** (Waiting Andy · In Progress · To Do sẵn sàng) + kho dữ liệu | `progress.py` · `backlog.py` · `data_table.py --check` |
+| Mở phiên `start` | tiến độ (hook SessionStart) + **backlog** (Waiting Andy · In Progress · To Do sẵn sàng) + kho dữ liệu | `progress.py --quiet` (hook, không chạy lại) · `backlog.py` · `data_table.py --check` |
 | Trong phiên | việc mới → hàng đợi + mã backlog; sự kiện chính → mục sổ cái; dữ liệu đổi → sinh lại bảng dataset | `backlog.yaml` · `SO_CAI_<TÊN>.md` · `data_table.py` |
 | Đóng phiên `end` | 4b cập nhật backlog · 4c kho dữ liệu · **4d hỏi chủ dự án cần cập nhật gì vào sổ cái** → ghi + sinh lại Word | `.claude/commands/end.md` |
 

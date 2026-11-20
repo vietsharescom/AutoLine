@@ -2478,16 +2478,17 @@ items:
   ten: 'T55 B3 — Andy kiểm trang đề xuất chuẩn xước bề rộng (Hydro 1/3 sợi + trần good p90; 123 box Y143, 3 vùng) runs/STAGE1/khao_sat_xuoc/de_xuat_xuoc.html → tải kiem_de_xuat_xuoc.json → Claude tính tỉ lệ đúng từng vùng → B4 QĐ chuẩn (khác QĐ 324)'
   uu_tien: 2
   trang_thai: Waiting Andy
-  nguoi: 'Andy kiểm ~30 phút (Đúng / Sai từng box) — chuẩn = quyền Andy · khuyến nghị làm lại khảo sát xước theo RPT-056 GĐ 2 trước khi chốt chuẩn'
+  nguoi: 'Andy kiểm ~30 phút (Đúng / Sai từng box) — chuẩn = quyền Andy · CHỈ SAU ALN-372 (Andy Tin #2594 "phải xong trước ALN-368")'
+  blocked_by: [ALN-372]
   dod: 'kiem_de_xuat_xuoc.json trong runs/STAGE1/khao_sat_xuoc/ · bảng đúng / sai 3 vùng · QĐ chuẩn hoặc bác'
   tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md §7–§8 · TASK v0.2 T55'
 - key: ALN-372
   loai: Task
   cha: ALN-053
   ten: 'T55 — chạy lại khảo sát chỉ tiêu xước qua cổng mới (QĐ 394: /khao-sat bật G2 + cổng Stop · quan_he_code · ho_so_dau_vao trước khi tính · kiem_trich_dan) → RPT-055 v2 đạt G3; trước khi Andy chốt chuẩn xước ALN-368'
-  uu_tien: 2
+  uu_tien: 1
   trang_thai: To Do
-  nguoi: 'Claude — đọc 15 nguồn hạng đầu (EXP-065 · EXP-113 · RPT-049 …), ghi cờ dữ liệu (anomaly 323 / 327 cáp A · GT tự chứng · GE20 tham khảo) vào giới hạn'
+  nguoi: 'Claude — đọc 15 nguồn hạng đầu (EXP-065 · EXP-113 · RPT-049 …), ghi cờ dữ liệu (anomaly 323 / 327 cáp A · GT tự chứng · GE20 tham khảo) vào giới hạn · chặn ALN-368 (Andy Tin #2594)'
   dod: 'nhat_ky_doc --phu ĐẠT (hoặc lý do bỏ nguồn) · kiem_trich_dan RPT-055 0 lỗi · notebook chi_tieu_xuoc đủ 15 ô + 6 gate · cổng Stop không chặn khi báo XONG'
   tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md · AIMS §16 · RPT-056 §F.4'
 - key: ALN-369
