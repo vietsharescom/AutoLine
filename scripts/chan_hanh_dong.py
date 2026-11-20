@@ -2,7 +2,8 @@
 
 Hai phần:
   ghi_co(prompt)  — gọi từ hook UserPromptSubmit (session_digest.py --line): đọc tin Andy, ghi QUYỀN Andy vừa cho vào
-                    runs/_phien/duyet.json. Mỗi tin ghi đè → quyền chỉ sống tới tin kế tiếp.
+                    runs/_phien/duyet/<session_id>.json (Tin #2602: riêng từng phiên; không có session_id → duyet.json).
+                    Mỗi tin ghi đè tệp của phiên mình → quyền chỉ sống tới tin kế tiếp của CHÍNH phiên đó.
   main()          — hook PreToolUse (Bash · PowerShell · Write · Edit · NotebookEdit): lệnh K4 khi CHƯA có quyền → deny.
 
 Chặn khi chưa có quyền:  git commit · git push · xoá (Remove-Item / rm / del / rmdir / git rm / git clean) ·
@@ -62,16 +63,31 @@ def quyen_tu_tin(prompt: str | None) -> list[str]:
     return sorted(k for k, rx in QUYEN.items() if re.search(rx, t))
 
 
-def ghi_co(prompt: str | None) -> list[str]:
+CO_PHIEN = ROOT / "runs/_phien/duyet"   # Tin #2602: một tệp cờ MỖI phiên — duyet/<session_id>.json
+
+
+def tep_co(session_id: str | None = None, goc: Path | None = None) -> Path:
+    """Tệp cờ của phiên. Tin #2598: cờ chung `duyet.json` bị phiên song song (Andy gõ 'end' ở đó) ghi đè → quyền
+    'cho phép ghi ngoài' mất trước khi dùng. Có session_id → tệp riêng phiên; không có (chạy tay / test cũ) → tệp chung."""
+    sid = re.sub(r"[^A-Za-z0-9_-]", "", session_id or "")[:80]
+    if not sid:
+        return goc if goc is not None else CO
+    return (goc.parent / "duyet" if goc is not None else CO_PHIEN) / f"{sid}.json"
+
+
+def ghi_co(prompt: str | None, session_id: str | None = None, goc: Path | None = None) -> list[str]:
     q = quyen_tu_tin(prompt)
-    CO.parent.mkdir(parents=True, exist_ok=True)
-    CO.write_text(json.dumps({"quyen": q, "tin": (prompt or "")[:120]}, ensure_ascii=False), encoding="utf-8")
+    f = tep_co(session_id, goc)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"quyen": q, "tin": (prompt or "")[:120], "session_id": session_id}, ensure_ascii=False),
+                 encoding="utf-8")
     return q
 
 
-def doc_co() -> set:
+def doc_co(session_id: str | None = None, goc: Path | None = None) -> set:
+    """Có session_id → CHỈ đọc tệp của phiên đó (không lùi về tệp chung — lùi = mở lại lỗi Tin #2598)."""
     try:
-        return set(json.loads(CO.read_text(encoding="utf-8")).get("quyen", []))
+        return set(json.loads(tep_co(session_id, goc).read_text(encoding="utf-8")).get("quyen", []))
     except Exception:
         return set()
 
@@ -138,7 +154,7 @@ def main() -> int:
     try:
         raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")
         d = json.loads(raw) if raw.strip() else {}
-        ly_do = quyet(d.get("tool_name", ""), d.get("tool_input") or {}, doc_co())
+        ly_do = quyet(d.get("tool_name", ""), d.get("tool_input") or {}, doc_co(d.get("session_id")))
         if ly_do:
             ghi_nhat_ky_chan(d.get("tool_name", ""), d.get("tool_input") or {}, ly_do)
             sys.stdout.reconfigure(encoding="utf-8")

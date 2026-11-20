@@ -2,6 +2,8 @@
 
 ## 2026-11-20 — phiên 67
 - **`start` nhanh (Andy Tin #2593):** bước 4 bỏ riêng T4c `test_no_runtime_lvl` (~77 s; bộ đầy đủ vẫn ở git pre-commit + `end` bước 1) · bước 5b không chạy lại `progress.py` (hook SessionStart đã chạy) · AIMS v2.30 §11 + §14.4.
+- **`start` test chạy nền (Andy Tin #2605):** bước 4 khởi chạy bộ test nhanh nền ngay đầu, song song bước 1–3 · 5–6 · AIMS v2.32.
+- **Cờ duyệt K4 theo phiên (CA-059, Andy Tin #2602):** `chan_hanh_dong.py` `tep_co(session_id)` → `runs/_phien/duyet/<session_id>.json`; `session_digest.py --line` truyền `session_id` · 2 test hồi quy · AIMS v2.31 §8.4.
 
 ## 2026-11-20 — phiên 66
 - **Quản trị AI (QĐ 393 / 394):** Sổ quy tắc `configs/quy_tac.yaml` + `quy_tac.py` (ngân sách, trùng, xung đột, memory, bias audit) · `nhat_ky_doc.py` · `quan_he_code.py` · `ho_so_dau_vao.py` · `kiem_trich_dan.py` · `cong_ket_thuc.py` (hook Stop) · digest 12.181 → 3.062 ký tự.

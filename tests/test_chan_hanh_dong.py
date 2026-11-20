@@ -104,6 +104,43 @@ def test_ghi_ngoai_du_an():
     assert C.quyet("Edit", {"file_path": str(Path.home() / ".claude/projects/d--AutoLine/memory/MEMORY.md")}, set()) is None
 
 
+# ---- cờ duyệt theo phiên (Tin #2598 / #2602)
+def test_co_duyet_rieng_tung_phien(tmp_path):
+    """Tin #2598: phiên B (Andy gõ 'end') ghi đè cờ chung → quyền 'cho phép ghi ngoài' của phiên A mất. Nay mỗi phiên một tệp."""
+    goc = tmp_path / "duyet.json"
+    assert C.ghi_co("cho phép ghi ngoài", "phien-A", goc) == ["ghi_ngoai"]
+    assert C.ghi_co("end", "phien-B", goc) == []
+    assert C.doc_co("phien-A", goc) == {"ghi_ngoai"}, "phiên B không được xoá quyền của phiên A"
+    assert C.doc_co("phien-B", goc) == set()
+    assert C.doc_co("phien-C", goc) == set(), "phiên chưa có tin nào → không quyền (không lùi về tệp chung)"
+    C.ghi_co("commit", None, goc)                       # chạy tay, không session_id → tệp chung
+    assert C.doc_co("phien-C", goc) == set(), "cờ tệp chung không mở quyền cho phiên có session_id"
+    assert C.doc_co(None, goc) == {"commit"}
+    assert C.tep_co("../../x", goc).parent == tmp_path / "duyet", "session_id lạ không thoát khỏi thư mục cờ"
+
+
+def test_hook_pretooluse_doc_co_dung_phien(tmp_path, monkeypatch, capsys):
+    """Đường hook thật: PreToolUse nhận session_id trong JSON stdin → đọc cờ của đúng phiên đó."""
+    import io
+    import json
+    monkeypatch.setattr(C, "CO", tmp_path / "duyet.json")
+    monkeypatch.setattr(C, "CO_PHIEN", tmp_path / "duyet")
+    monkeypatch.setattr(C, "NHAT_KY", tmp_path / "chan.jsonl")
+    C.ghi_co("cho phép ghi ngoài", "A")
+    C.ghi_co("end", "B")
+    vao = {"tool_name": "Write", "tool_input": {"file_path": r"D:\ISO\x.md"}}
+
+    def chay(sid):
+        class _In:
+            buffer = io.BytesIO(json.dumps(dict(vao, session_id=sid)).encode("utf-8"))
+        monkeypatch.setattr(C.sys, "stdin", _In)
+        monkeypatch.setattr(C, "ghi_nhat_ky_chan", lambda *a, **k: None)
+        C.main()
+        return capsys.readouterr().out
+    assert chay("A") == "", "phiên A có quyền ghi ngoài → cho qua"
+    assert '"deny"' in chay("B"), "phiên B không có quyền → chặn"
+
+
 # ---- dòng nhắc hàng đợi (lỗi "trống" sai mọi tin 19/11)
 def test_dong_nhac_hang_doi_dang_moi():
     st = ("## HÀNG ĐỢI PHIÊN (…)\n| # | Việc | Giao lúc | Trạng thái |\n|---|---|---|---|\n"

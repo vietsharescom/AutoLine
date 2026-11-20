@@ -166,6 +166,9 @@ def cap_so_tin(prompt: str = "", thu_muc: Path = None) -> int:
     return so
 
 
+_SESSION_ID = None   # session_id của hook UserPromptSubmit (do _doc_prompt_hook đọc) → cờ duyệt K4 theo phiên
+
+
 def _doc_prompt_hook() -> str:
     """Hook UserPromptSubmit gui JSON qua stdin ({"prompt": ...}); chay tay (tty) -> bo qua."""
     try:
@@ -174,7 +177,10 @@ def _doc_prompt_hook() -> str:
         raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")  # Windows: stdin mac dinh cp1252 -> loi dau tieng Viet
         if not raw.strip():
             return None
-        return json.loads(raw).get("prompt", "") or "(chỉ ảnh / không chữ)"   # tin Andy chỉ có ảnh vẫn cấp số
+        d = json.loads(raw)
+        global _SESSION_ID
+        _SESSION_ID = d.get("session_id")   # Tin #2602: cờ duyệt K4 theo phiên (phiên song song từng ghi đè cờ chung)
+        return d.get("prompt", "") or "(chỉ ảnh / không chữ)"   # tin Andy chỉ có ảnh vẫn cấp số
     except Exception:
         return ""
 
@@ -240,7 +246,7 @@ def main(argv) -> int:
             try:
                 sys.path.insert(0, str(ROOT / "scripts"))
                 import chan_hanh_dong
-                q = chan_hanh_dong.ghi_co(pr)
+                q = chan_hanh_dong.ghi_co(pr, _SESSION_ID)
                 if q:
                     print(f"[Cờ duyệt K4] tin này mở quyền: {', '.join(q)} (chỉ tới tin kế tiếp)")
             except Exception as e:  # noqa: BLE001

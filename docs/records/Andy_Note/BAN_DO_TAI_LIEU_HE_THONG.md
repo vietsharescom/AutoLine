@@ -58,7 +58,7 @@
 | MASTER EXECUTION DIRECTIVE | [mở](../../operations/MASTER_EXECUTION_DIRECTIVE.md) | `D:\AutoLine\docs\operations\MASTER_EXECUTION_DIRECTIVE.md` | chỉ thị điều hành cấp cao, nguyên văn Andy (Tin #2407) | — |
 | Bảng tiến độ V1–V19 + release checklist | [mở](../../operations/TIEN_DO_V1_V19.md) | `D:\AutoLine\docs\operations\TIEN_DO_V1_V19.md` | nguồn DUY NHẤT Bảng A (Andy D4, Tin #2420) | — |
 | PROJECT_STATUS | [mở](../../../PROJECT_STATUS.md) | `D:\AutoLine\PROJECT_STATUS.md` | WORKING_ON · hàng đợi phiên · quyết định · sai sót | — |
-| AIMS (sổ tay quản lý) | [mở](../../iso/AIMS_MANUAL.md) | `D:\AutoLine\docs\iso\AIMS_MANUAL.md` | quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5 | v2.30 |
+| AIMS (sổ tay quản lý) | [mở](../../iso/AIMS_MANUAL.md) | `D:\AutoLine\docs\iso\AIMS_MANUAL.md` | quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5 | v2.32 |
 | Bộ FINAL — mục lục RPT-012 | [mở](../BO_CHOT/README.md) | `D:\AutoLine\docs\records\BO_CHOT\README.md` | thứ bậc văn bản; tệp 0 = kiến trúc đích | v1.5 · APPROVED |
 | Bộ FINAL — danh sách máy kiểm | [mở](../../../configs/bo_chot.yaml) | `D:\AutoLine\configs\bo_chot.yaml` | test_bo_chot đỏ khi lệch | — |
 | CONS-040 (thiết kế cũ, còn hiệu lực một phần) | [mở](../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) | `D:\AutoLine\docs\records\BO_CHOT\ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md` | A1 / A3–A6 hết hiệu lực (QĐ 324) | v1.7 · APPROVED |
