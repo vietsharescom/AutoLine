@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-20 — phiên 66
+- **Quản trị AI (QĐ 393 / 394):** Sổ quy tắc `configs/quy_tac.yaml` + `quy_tac.py` (ngân sách, trùng, xung đột, memory, bias audit) · `nhat_ky_doc.py` · `quan_he_code.py` · `ho_so_dau_vao.py` · `kiem_trich_dan.py` · `cong_ket_thuc.py` (hook Stop) · digest 12.181 → 3.062 ký tự.
+- **Hệ thống nhất quán (RPT-056 §J):** AIMS v2.28 (§0 máy chặn · §1 · §6 · §8.3 K1–K5 + tầng · §8.4 · KT1–KT4 · §16.4) · v2.29 §16.5 notebook · LVL chỉ đọc nối hook · check_docs gọi tầng G · `kiem_sha` chung · `start` 5d · `end` 4e.
+- **Sửa bộ kiểm soát (CA-058):** hook chặn nhầm `.git/hooks/pre-commit` · thẻ IDE làm mất cờ commit · pre-commit gãy cp1252 · hàng đợi đếm việc XONG là CHỜ · CA 'MỞ' bị bỏ sót.
+- **ISO_lean_template v1.1 (QĐ 395):** kiểm soát AI · vòng đời §15 · IPO × 5M §16 · notebook §16.5 · `requirements.txt` + jupyter.
+
 ## 2026-11-19 — phiên 65
 - **Khảo sát xước (T55):** `khao_sat_xuoc.py` (+ `kiem_dau_vao` sha · `nhan_box`) · `goc_truc_linevue.py` · `trang_de_xuat_xuoc.py` · ALN-RPT-055 · CONS-078 · notebook `notebooks/chi_tieu_xuoc.ipynb` · `xem_chuan_xuoc.py/.ipynb`.
 - **Quy trình IPO × 5M (QĐ 388):** AIMS §16 · `/khao-sat` · `kiem_ke.py` (từ khoá từ cây lớp, xếp hạng nguồn) · `notebooks/_mau_ipo_5m.ipynb` · `chay_notebook.py` · `tests/test_ipo_5m.py`.
