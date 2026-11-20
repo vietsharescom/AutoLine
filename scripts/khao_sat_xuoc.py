@@ -37,7 +37,8 @@ def _j(p):
 def dac_tinh(vs: list[dict]) -> dict:
     if not vs:
         return {}
-    o = {k: max(float(v.get(k) or 0) for v in vs) for k in ("dai", "rong", "rong_p90", "dt", "sang", "d_canh", "d_L_p90", "d_L_tb", "toi", "v_coh")}
+    o = {k: max(float(v.get(k) or 0) for v in vs) for k in ("dai", "rong", "rong_p90", "dt", "sang", "d_canh", "d_L_p90", "d_L_tb", "toi", "v_coh",
+                                                            "d_nham", "v_lech_huong", "d_ti_sang", "d_dai_toi")}   # 4 cuối: Andy Tin #2612 (bảng ① đủ chỉ tiêu)
     o["tong_dai"] = sum(float(v.get("dai") or 0) for v in vs)
     big = max(vs, key=lambda v: float(v.get("dai") or 0))
     o["thon"] = float(big.get("dai") or 0) / max(float(big.get("rong") or 0), 1e-3)
@@ -114,19 +115,24 @@ def nap(kiem: bool = True):
     return vf, VET, BOX, ds, stem2ma
 
 
-def loai_cap(ma: str, cache={}):
-    """Loại cáp theo bề rộng mask dải cáp (cùng luật stage1_trang.py · stage1_nhap.yaml loai_cap)."""
-    if ma in cache:
-        return cache[ma]
+def loai_cap(ma: str, lo: str = "X140F", cache={}):
+    """Loại cáp theo bề rộng mask dải cáp `runs/STAGE1/lo_<lo>/dai_cap/mask/<ma>.png` (cùng luật stage1_trang.py ·
+    stage1_nhap.yaml loai_cap). Không có mask → None (không đoán)."""
+    if (lo, ma) in cache:
+        return cache[(lo, ma)]
     import cv2
     import yaml
     if "lc" not in cache:
         cache["lc"] = yaml.safe_load((ROOT / "configs/stage1_nhap.yaml").read_text(encoding="utf-8"))["gop_vet_dai"]["loai_cap"]
-    q = S1 / "lo_X140F/dai_cap/mask" / f"{ma}.png"
+    q = S1 / f"lo_{lo}/dai_cap/mask" / f"{ma}.png"
     m = cv2.imread(str(q), 0) if q.exists() else None
-    rong = int((m > 0).any(0).sum()) if m is not None and (m > 0).any() else 0
-    cache[ma] = next((r["loai"] for r in cache["lc"] if r["dai_min"] <= rong < r["dai_max"]), None)
-    return cache[ma]
+    if m is None or not (m > 0).any():
+        # ALN-372 (phiên 67): trước đây không có mask → rong 0 → rơi vào dải đầu (cáp C) — ảnh lô khác (OP04 …) bị gọi C sai
+        cache[(lo, ma)] = None
+        return None
+    rong = int((m > 0).any(0).sum())
+    cache[(lo, ma)] = next((r["loai"] for r in cache["lc"] if r["dai_min"] <= rong < r["dai_max"]), None)
+    return cache[(lo, ma)]
 
 
 def nhan_box(lop: str = LOP) -> list[dict]:
@@ -158,6 +164,107 @@ def nhan_box(lop: str = LOP) -> list[dict]:
                 if vs:
                     big = max(vs, key=lambda v: float(v.get("dai") or 0))
                     out.append({**big, "lo": lo, "ma_nhan": a["ma"], "cap": a.get("cap"), "muc": muc, "loi": muc == "loi"})
+    return out
+
+
+# ---- ALN-372 (phiên 67): khảo sát lại qua cổng mới — mọi kho nhãn người có số đo cùng phương pháp (EXP-140 v0.5)
+KHO_V2 = {   # kho → (lô số đo, tệp số đo, id registry, chuẩn chấm — nghĩa "lỗi" KHÁC nhau giữa các kho, báo riêng)
+    "OP04": ("X140F", "runs/ALN-EXP-140/vet_full.json", "lo_op04", "S1 · 3 vùng: lỗi ↔ chấp nhận"),
+    "X141": ("X140F", "runs/ALN-EXP-140/vet_full.json", "pilot_x141", "S1 · 3 vùng: lỗi ↔ chấp nhận"),
+    "X113V1": ("X113V1", "runs/ALN-EXP-140/vet_X113V1.json", "stage0_lo1", "S0 lô 1 · chuẩn vết: giữ ↔ bỏ"),
+    "X113V2": ("X113V2", "runs/ALN-EXP-140/vet_X113V2.json", "stage0_lo2", "S0 lô 2 · chuẩn thư mục khách: giữ ↔ bỏ"),
+}
+# GE20 (vẽ mù) KHÔNG nạp: tập đánh giá / vẽ mù không vào hiệu chỉnh ngưỡng (CLAUDE.md §5, QĐ 383) + chưa có số đo vết.
+
+
+def kiem_dau_vao_v2() -> list[dict]:
+    """Kiểm đầu vào cho MỌI kho của KHO_V2: danh sách lô ↔ registry · kho chấm trên đúng danh sách · số đo đo trên đúng box nháp."""
+    import ho_so_dau_vao as H
+    reg = H.doc_reg()
+    rows = [r for r in kiem_dau_vao() if not r["muc"].startswith("Nhãn Andy")]
+    da_vet = set()
+    for kho, (lo, tep_vet, rid, _) in KHO_V2.items():
+        k = H.kiem_sha(rid, reg)
+        rows.append({"muc": f"Danh sách lô {kho} ↔ registry {rid}", "tep": k["tep"], "ky_vong": (k["ky_vong"] or "")[:12],
+                     "thuc_te": (k["thuc_te"] or "")[:12], "dat": k["dat"]})
+        L = _j(S1 / "nhan_tich_luy" / f"{kho}.json")
+        p = ROOT / reg[rid]["danh_sach"]
+        rows.append({"muc": f"Kho nhãn {kho} chấm trên đúng danh sách lô", "tep": str(p), "ky_vong": (L.get("danh_sach_sha256") or "")[:12],
+                     "thuc_te": _sha(p)[:12], "dat": L.get("danh_sach_sha256") == _sha(p)})
+        if tep_vet not in da_vet and lo != "X140F":
+            da_vet.add(tep_vet)
+            v, p = _j(ROOT / tep_vet), S1 / f"lo_{lo}/nhap.json"
+            rows.append({"muc": f"Số đo {Path(tep_vet).name} đo trên đúng box nháp lô {lo}", "tep": str(p),
+                         "ky_vong": (v.get("nhap_sha256") or "")[:12], "thuc_te": _sha(p)[:12], "dat": v.get("nhap_sha256") == _sha(p)})
+    return rows
+
+
+def nhan_box_tat_ca(lop: str = LOP, kiem: bool = True) -> list[dict]:
+    """Box người xác nhận của `lop` ở MỌI kho KHO_V2 (chỉ ảnh `du` — đã chấm xong) → đặc tính box (dac_tinh: lớn nhất các vết)
+    + kho · chuẩn · cáp · loi. Ghép box kho ↔ box nháp: chỉ số `-p<i>` của id (= thứ tự box nháp trong khung, như lô Y143);
+    kiểm lại bằng IoU ≥ 0,3 khi Andy không sửa box. Box Andy vẽ thêm (NGUOI_VE) không có số đo → bỏ, đếm vào `bo_qua`."""
+    if kiem:
+        sai = [r for r in kiem_dau_vao_v2() if not r["dat"]]
+        if sai:
+            raise RuntimeError("ĐẦU VÀO KHÔNG KHỚP — dừng: " + "; ".join(f"{r['muc']} ({r['ky_vong']} ≠ {r['thuc_te']})" for r in sai))
+    vf_cache, out, bo_qua = {}, [], Counter()
+    _, VET_F, BOX_F, ds_f, stem2ma = nap(kiem=False)
+    for kho, (lo, tep_vet, rid, chuan) in KHO_V2.items():
+        if lo == "X140F":
+            VET, BOX = VET_F, BOX_F
+        else:
+            if tep_vet not in vf_cache:
+                VET = defaultdict(list)
+                for r in _j(ROOT / tep_vet)["vet"]:
+                    VET[r["box"]].append(r)
+                BOX = defaultdict(list)
+                for b in _j(S1 / f"lo_{lo}/nhap.json")["box"]:
+                    BOX[b["frame"]].append(b["points"])
+                vf_cache[tep_vet] = (VET, BOX)
+            VET, BOX = vf_cache[tep_vet]
+        L = _j(S1 / "nhan_tich_luy" / f"{kho}.json")
+        dsl = {a["ma"]: a for a in _j(S1 / f"lo_{kho}/danh_sach.json")["anh"]}
+        for a in L["anh"]:
+            if not a.get("du"):
+                bo_qua["anh_chua_cham_xong"] += 1
+                continue
+            d = dsl[a["ma"]]
+            fx = stem2ma.get(d.get("stem") or Path(d["path"]).stem) if lo == "X140F" else a["ma"]
+            if fx is None:
+                bo_qua["khong_trong_lo_so_do"] += 1
+                continue
+            cap = a.get("cap") or d.get("cap") or loai_cap(a["ma"], kho)
+            items = [(n, n["muc"] == "loi", n["lop"], n.get("nguon")) for n in a["nhan"]]
+            items += [(m, False, m.get("lop_may"), m.get("nguon") or "RF_DETR") for m in a["am"]]
+            for n, loi, l, nguon in items:
+                if l != lop:
+                    continue
+                if nguon != "RF_DETR":
+                    bo_qua[f"nguon_{nguon}"] += 1
+                    continue
+                x, y, w, h = n["box"]
+                bx = (x, y, x + w, y + h)
+                cand = BOX.get(fx, [])
+                if lo == "X140F":                         # id lô OP04 / X141 không trỏ thẳng box X140F → ghép IoU (như nhan_box)
+                    i = max(range(len(cand)), key=lambda j: _iou(bx, cand[j]), default=None)
+                    if i is None or _iou(bx, cand[i]) < 0.3:
+                        bo_qua["khong_ghep_duoc"] += 1
+                        continue
+                else:
+                    i = int(str(n["id"]).rsplit("-p", 1)[1])
+                    if i >= len(cand) or (not n.get("sua_box") and _iou(bx, cand[i]) < 0.3):
+                        bo_qua["id_khong_khop_box_nhap"] += 1
+                        continue
+                f = dac_tinh(VET.get(f"{fx}#{i}", []))
+                if not f:
+                    bo_qua["box_khong_co_vet_do"] += 1
+                    continue
+                muc = n.get("muc") or "bo"
+                out.append({"kho": kho, "chuan": chuan, "ma": a["ma"], "video": a.get("video"), "thu_muc": a.get("thu_muc"),
+                            "cap": cap, "id": n.get("id"), "muc": muc, "loi": loi, "path": a.get("path") or d.get("path"),
+                            "box": list(n["box"]), "lo_do": lo, "ma_do": fx, "box_do": f"{fx}#{i}",   # trỏ số đo / mask vết (dac_trung_canh)
+                            **f})       # path + box (x, y, w, h): notebook cắt ảnh xem từng vùng
+    nhan_box_tat_ca.bo_qua = dict(bo_qua)
     return out
 
 

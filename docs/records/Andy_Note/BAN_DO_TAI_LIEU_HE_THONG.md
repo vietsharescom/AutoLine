@@ -8,7 +8,7 @@
 
 | Tên | Mở | Đường dẫn đầy đủ | Vai trò | Phiên bản / trạng thái |
 |---|---|---|---|---|
-| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 428 mục |
+| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 429 mục |
 | 3 slide James | [mở](../source/20261009_james_slides) | `D:\AutoLine\docs\records\source\20261009_james_slides` | đề bài gốc (cold start · Stage 1 · Stage 2) | thư mục · 4 mục |
 | QĐ 319 kiến trúc đích | [mở](../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) | `D:\AutoLine\docs\records\source\20261114_andy_aln_qd319_duyet_kien_truc_dich.md` | duyệt kiến trúc | v1.0 |
 | QĐ 322 Gold là cổng chấm | [mở](../source/20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md) | `D:\AutoLine\docs\records\source\20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md` | Gold giữ chỗ video, vẽ ô 28a | v1.2 |
@@ -58,7 +58,7 @@
 | MASTER EXECUTION DIRECTIVE | [mở](../../operations/MASTER_EXECUTION_DIRECTIVE.md) | `D:\AutoLine\docs\operations\MASTER_EXECUTION_DIRECTIVE.md` | chỉ thị điều hành cấp cao, nguyên văn Andy (Tin #2407) | — |
 | Bảng tiến độ V1–V19 + release checklist | [mở](../../operations/TIEN_DO_V1_V19.md) | `D:\AutoLine\docs\operations\TIEN_DO_V1_V19.md` | nguồn DUY NHẤT Bảng A (Andy D4, Tin #2420) | — |
 | PROJECT_STATUS | [mở](../../../PROJECT_STATUS.md) | `D:\AutoLine\PROJECT_STATUS.md` | WORKING_ON · hàng đợi phiên · quyết định · sai sót | — |
-| AIMS (sổ tay quản lý) | [mở](../../iso/AIMS_MANUAL.md) | `D:\AutoLine\docs\iso\AIMS_MANUAL.md` | quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5 | v2.32 |
+| AIMS (sổ tay quản lý) | [mở](../../iso/AIMS_MANUAL.md) | `D:\AutoLine\docs\iso\AIMS_MANUAL.md` | quy trình · hồ sơ · 5 lớp kiểm soát AI K1–K5 | v2.35 |
 | Bộ FINAL — mục lục RPT-012 | [mở](../BO_CHOT/README.md) | `D:\AutoLine\docs\records\BO_CHOT\README.md` | thứ bậc văn bản; tệp 0 = kiến trúc đích | v1.5 · APPROVED |
 | Bộ FINAL — danh sách máy kiểm | [mở](../../../configs/bo_chot.yaml) | `D:\AutoLine\configs\bo_chot.yaml` | test_bo_chot đỏ khi lệch | — |
 | CONS-040 (thiết kế cũ, còn hiệu lực một phần) | [mở](../BO_CHOT/ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md) | `D:\AutoLine\docs\records\BO_CHOT\ALN-CONS-040_20261102_CONSULTATION_REPORT_TONG_HOP_PIPELINE_MODEL_DATA_GOLD.md` | A1 / A3–A6 hết hiệu lực (QĐ 324) | v1.7 · APPROVED |
@@ -78,7 +78,7 @@
 | README EXP-121 Qwen + class card | [mở](../../../experiments/ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD/README.md) | `D:\AutoLine\experiments\ALN-EXP-121_20261114_GOI_LOP_ZERO_SHOT_CLASS_CARD\README.md` | DRAFT chờ duyệt | v0.1 · DRAFT — chờ Andy duyệt (QĐ 109) |
 | Cấu hình nháp đang vận hành (nháp B) | [mở](../../../configs/stage1_nhap.yaml) | `D:\AutoLine\configs\stage1_nhap.yaml` | RF 1 lớp + top-7, GPT tắt — hệ chạy thật hôm nay | v0.2 |
 | Code | [mở](../../../src/autoline) | `D:\AutoLine\src\autoline` | module theo tầng (SOFTWARE_ARCHITECTURE §2) | thư mục · 33 mục |
-| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 117 mục |
+| Test | [mở](../../../tests) | `D:\AutoLine\tests` | pytest — gồm test_bo_chot, test_leak_guard | thư mục · 119 mục |
 
 ## Kiểm tra
 Mọi đường dẫn đều có thật.

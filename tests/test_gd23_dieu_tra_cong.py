@@ -28,6 +28,38 @@ def test_nhat_ky_va_do_phu(tmp_path):
     assert N.phu_nguon(kk, "2999-01-01", f)["da_mo"] == 0, "chỉ tính đọc SAU mốc bắt đầu khảo sát"
 
 
+def test_g2b_kho_du_lieu_phai_duoc_nhac():
+    """ALN-372 P2 (Andy Tin #2609): khảo sát xước v1 bỏ sót kho X113V1 / V2 mà G2 (chỉ đo nguồn văn bản) vẫn ĐẠT.
+    G2b: mọi kho có box của lớp phải được nhắc trong báo cáo; tên kho so nguyên từ (OP04 ≠ OP04M)."""
+    kk = {"material_so_box": [{"kho": k} for k in ("OP04", "X141", "X113V1", "X113V2")]}
+    v1 = "Nhãn Stage 1 `OP04` + `X141` — 102 box"                         # câu Dữ liệu của RPT-055 v1
+    r = N.phu_kho(kk, v1)
+    assert not r["dat_kho"] and r["kho_chua_nhac"] == ["X113V1", "X113V2"]
+    assert N.phu_kho(kk, v1 + " · X113V1 · X113V2 (loại: …)")["dat_kho"]
+    assert not N.phu_kho({"material_so_box": [{"kho": "OP04"}]}, "lô OP04M")["dat_kho"], "OP04M không tính là OP04"
+    assert not N.phu_kho(kk, None)["dat_kho"], "chưa khai báo cáo → chưa đạt"
+    assert N.phu_kho({}, None)["dat_kho"], "lớp không có kho nhãn → không áp"
+
+
+def test_cong_ket_thuc_chan_khi_thieu_kho():
+    tt = {"dat": False, "da_mo": 1, "hang_dau": 1, "chua_mo": [], "kho_chua_nhac": ["X113V1"]}
+    ly = CK.quyet("Khảo sát XONG", tt)
+    assert ly and "G2b" in ly and "X113V1" in ly and "G2 độ phủ nguồn" not in ly
+
+
+def test_kiem_ke_dem_box_bo_va_chuan_cham():
+    """ALN-372 P3 / P4: kiem_ke đếm cả box Andy BỎ (`am`) và gắn chuẩn chấm từ registry cho từng kho."""
+    if not (ROOT / "runs/STAGE1/nhan_tich_luy/X113V2.json").exists():
+        pytest.skip("không có kho nhãn trên máy này")
+    import kiem_ke
+    sb = kiem_ke.kiem_ke("scratch", "LONG_SCRATCH")["material_so_box"]
+    x2 = sb[sb.kho == "X113V2"]
+    assert int(x2[x2.muc == "bo"].so_box.sum()) == 51 and int(x2.so_box.sum()) == 72
+    for kho in ("OP04", "X141", "X113V1", "X113V2", "GE20"):
+        c = set(sb[sb.kho == kho].chuan_cham)
+        assert c and "CHƯA GHI (registry)" not in c, (kho, c)
+
+
 def test_hang_dau_co_tran():
     kk = {"method": [{"tep": f"x{i}.md", "diem_phu": 0, "so_lan_nhac": i} for i in range(50)]}
     assert len(N.hang_dau(kk)) == 10                # điểm phụ 0 → 10 nguồn nhắc nhiều nhất (tránh 'đọc mãi')
@@ -59,6 +91,22 @@ def test_ho_so_that_x140f():
     h = H.ho_so("cohort_x140f", ["thu_muc", "loai_cap"], gt="may", tham_chieu=["lo_ge20"])
     co = " | ".join(h["co"])
     assert h["sha"]["dat"] and "323 / 327" in co and "TỰ CHỨNG" in co and "lo_ge20" in co
+
+
+def test_loai_cap_khong_doan_khi_thieu_mask():
+    """ALN-372 (phiên 67): ảnh không có mask dải cáp từng bị gọi cáp C (bề rộng 0 rơi vào dải đầu) → OP04 'C 20' sai."""
+    import khao_sat_xuoc as K
+    assert K.loai_cap("KHONG_CO_ANH_NAY", "X140F") is None
+    assert K.loai_cap("KHONG_CO_ANH_NAY", "LO_KHONG_CO") is None
+
+
+def test_ho_so_lo_stage1_dung_cap_cua_lo():
+    """ALN-372: lô Stage 1 có `cap` trong danh sách → hồ sơ dùng đúng cáp (OP04: A 12 · B 6 · C 2), không gọi mọi ảnh là C."""
+    p = ROOT / "runs/STAGE1/lo_OP04/danh_sach.json"
+    if not p.exists():
+        pytest.skip("không có lô OP04 trên máy này")
+    h = H.ho_so("lo_op04", ["thu_muc", "loai_cap"], gt="nguoi")
+    assert h["phan_bo"]["good"] == {"A": 12, "B": 6, "C": 2}, h["phan_bo"]
 
 
 # ---------------- N6 kiểm trích dẫn

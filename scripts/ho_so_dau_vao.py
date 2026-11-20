@@ -90,8 +90,11 @@ def nap_tap(i: str, reg: dict, cot_tinh: list[str] = ()) -> list[dict]:
     rows = [dict(r) for r in rows]
     if "loai_cap" in cot_tinh:                      # bề rộng mask dải cáp (cùng luật stage1_trang / khao_sat_xuoc)
         import khao_sat_xuoc as K
+        m = re.search(r"lo_([^/\\]+)[/\\]danh_sach", s["danh_sach"])
+        lo = m.group(1) if m else "X140F"
         for r in rows:
-            r["loai_cap"] = K.loai_cap(r["ma"])
+            # ALN-372: lô Stage 1 đã ghi `cap` → dùng; không có → mask dải cáp CỦA ĐÚNG LÔ (trước: luôn mask X140F → ảnh lô khác = C)
+            r["loai_cap"] = r.get("cap") or K.loai_cap(r["ma"], lo)
     return rows
 
 

@@ -48,8 +48,12 @@ def quyet(van_ban: str, trang_thai: dict | None, bao_cao_loi: list[str] | None =
         return None
     thieu = []
     if not trang_thai.get("dat", True):
-        ds = ", ".join(trang_thai.get("chua_mo", [])[:5])
-        thieu.append(f"G2 độ phủ nguồn {trang_thai.get('da_mo')} / {trang_thai.get('hang_dau')} — chưa mở: {ds}")
+        if trang_thai.get("chua_mo"):
+            ds = ", ".join(trang_thai.get("chua_mo", [])[:5])
+            thieu.append(f"G2 độ phủ nguồn {trang_thai.get('da_mo')} / {trang_thai.get('hang_dau')} — chưa mở: {ds}")
+        if trang_thai.get("kho_chua_nhac"):          # G2b (ALN-372 P2): kho dữ liệu có box của lớp chưa được nhắc
+            thieu.append("G2b kho dữ liệu chưa nhắc trong báo cáo (dùng hoặc ghi lý do loại): "
+                         + ", ".join(trang_thai["kho_chua_nhac"][:6]))
     if bao_cao_loi:
         thieu.append("G3 báo cáo: " + "; ".join(bao_cao_loi[:4]))
     if not thieu:

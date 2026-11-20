@@ -5,6 +5,7 @@ vào chính tệp .ipynb — Andy mở ra thấy ngay biểu đồ dưới từn
 import argparse
 import base64
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -53,7 +54,18 @@ def chay(nb_path: Path, hinh: Path | None = None, timeout: int = 600) -> int:
         km.shutdown_kernel(now=True)
     nb_path.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{nb_path}: {'LỖI' if loi else 'chạy đủ'} · đã lưu kết quả vào notebook")
+    mo_vscode(nb_path)
     return loi
+
+
+def mo_vscode(p: Path) -> None:
+    """Andy Tin #2614 "chưa thấy gì": notebook ghi bằng script không qua hook mo_notebook (chỉ bắt Write / Edit) → tự mở ở
+    đây. Tab đang mở bản cũ: VS Code chỉ nạp lại khi tab không có thay đổi chưa lưu (nếu có → Andy chạy 'Revert File')."""
+    import shutil
+    import subprocess
+    code = shutil.which("code") or shutil.which("code.cmd")
+    if code and not os.environ.get("ALN_KHONG_MO_NB"):
+        subprocess.Popen([code, "-r", str(p)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 if __name__ == "__main__":

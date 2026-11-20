@@ -95,15 +95,25 @@ def kiem_ke(tu_khoa: str, lop: str | None = None, phu: list[str] | None = None) 
                         "nhac_chu_de": bool(rx.search(txt)), "gold": s.get("ma_tap", "").startswith("TG") or s.get("id") in gold_ma,
                         "ten": (s.get("ten") or "")[:80]})
     so_box = []
+    # ALN-372 P4 (Andy Tin #2609): chuẩn chấm của kho lấy từ registry (`chuan_cham`) — "lỗi" ở các kho KHÁC nghĩa, không gộp mù
+    chuan_kho = {}
+    for s in reg.get("bo_nhan") or []:
+        m = re.search(r"lo_([^/\\]+)[/\\]danh_sach", str(s.get("danh_sach") or ""))
+        if m:
+            chuan_kho[m.group(1)] = {"id": s.get("id"), "chuan_cham": s.get("chuan_cham")}
     for p in sorted((ROOT / "runs/STAGE1/nhan_tich_luy").glob("*.json")):
         if p.name.startswith(("coco", "tong")):
             continue
         L = json.loads(_doc(p) or "{}")
         c = Counter((n.get("lop"), n.get("muc"), n.get("nguon")) for a in L.get("anh", []) for n in a.get("nhan", []))
+        # ALN-372 P3: box Andy BỎ nằm ở `am` (lớp = lop_may) — trước không đếm → phía âm bị giấu (X113V2 hiện 21, thật 72)
+        c.update((m.get("lop_may"), "bo", m.get("nguon") or "RF_DETR") for a in L.get("anh", []) for m in a.get("am", []))
+        ck = chuan_kho.get(p.stem, {})
         for (l, muc, nguon), k in c.items():
             if lop is None or l == lop:
                 so_box.append({"kho": p.stem, "lop": l, "muc": muc, "nguon": nguon, "so_box": k,
-                               "nguoi_xac_nhan": L.get("nguoi_xac_nhan"), "duoc_train": L.get("duoc_train")})
+                               "nguoi_xac_nhan": L.get("nguoi_xac_nhan"), "duoc_train": L.get("duoc_train"),
+                               "id_registry": ck.get("id"), "chuan_cham": ck.get("chuan_cham") or "CHƯA GHI (registry)"})
 
     # ---- Method: EXP + RPT
     met = []

@@ -1,7 +1,12 @@
 # CHANGELOG — AutoLine (ALN)
 
 ## 2026-11-20 — phiên 67
+- END phiên 67: `scripts/cvat_xuoc_v0.py` (review xước cả ảnh trên CVAT local, chưa chạy) · trang review: mọi box bấm, chuột phải đổi lớp, nút số box, box trùng · ALN-373 · SES-67 · SC-20261120-08.
 - **`start` nhanh (Andy Tin #2593):** bước 4 bỏ riêng T4c `test_no_runtime_lvl` (~77 s; bộ đầy đủ vẫn ở git pre-commit + `end` bước 1) · bước 5b không chạy lại `progress.py` (hook SessionStart đã chạy) · AIMS v2.30 §11 + §14.4.
+- **Báo cáo xước bằng hình + thống kê + xác suất (Andy Tin #2612 / #2613):** gộp v2 vào `notebooks/chi_tieu_xuoc.ipynb` theo kiểu bản phiên 65 — ① AUC + KTC 95 % · ② phân bố theo kho · ③ P(lỗi | chỉ tiêu) + KTC Wilson · ④ chuẩn sửa được + hình lọt / xem + ma trận nhầm · ⑤ quét ngưỡng · ⑥ ảnh · ⑦ Hydro · AIMS v2.35 §16.5 N3b · `dac_tinh` thêm 4 chỉ tiêu.
+- **Notebook chuẩn có giao diện hình (Andy Tin #2611):** `chi_tieu_xuoc_v2` thêm ① TIÊU CHUẨN · ③b quét ngưỡng · ④ xem ảnh từng vùng · AIMS v2.34 §16.5 N9 · mẫu `_mau_ipo_5m` 2 ô khung · RPT-055 v2.1 sửa khuyến nghị.
+- **P2–P4 quy trình khảo sát (Andy Tin #2609):** G2b độ phủ kho dữ liệu (`nhat_ky_doc.phu_kho` + cổng Stop) · `kiem_ke` đếm box bỏ + cột `chuan_cham` · registry `chuan_cham` 5 tập · 3 test · AIMS v2.33.
+- **ALN-372 khảo sát xước v2 (Andy Tin #2608):** `khao_sat_xuoc.nhan_box_tat_ca` + `kiem_dau_vao_v2` (4 kho, 225 box) · `notebooks/chi_tieu_xuoc_v2.ipynb` · RPT-055 v2 §0b + §10 tuân thủ · sửa `loai_cap` / `ho_so_dau_vao` gọi cáp C sai · `tests/test_khao_sat_xuoc_v2.py` + 2 test hồi quy.
 - **`start` test chạy nền (Andy Tin #2605):** bước 4 khởi chạy bộ test nhanh nền ngay đầu, song song bước 1–3 · 5–6 · AIMS v2.32.
 - **Cờ duyệt K4 theo phiên (CA-059, Andy Tin #2602):** `chan_hanh_dong.py` `tep_co(session_id)` → `runs/_phien/duyet/<session_id>.json`; `session_digest.py --line` truyền `session_id` · 2 test hồi quy · AIMS v2.31 §8.4.
 

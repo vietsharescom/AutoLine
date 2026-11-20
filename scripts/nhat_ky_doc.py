@@ -8,6 +8,7 @@ Khảo sát (/khao-sat) dùng:
   python scripts/nhat_ky_doc.py --bat-dau runs/kiem_ke/<lop>.json [--bao-cao <README.md|nb.ipynb>]
                                                                     # đánh dấu khảo sát đang làm → cổng Stop (N7) bật
   python scripts/nhat_ky_doc.py --phu                               # G2: nguồn hạng đầu đã mở / chưa mở
+                                                                    # G2b: mọi kho dữ liệu có box của lớp được nhắc trong báo cáo
   python scripts/nhat_ky_doc.py --ket-thuc [--ly-do "…"]            # đóng khảo sát (G2 chưa đạt thì phải ghi lý do)
 Giới hạn (ghi thật): MỞ ≠ HIỂU; đọc qua PowerShell / Bash (Get-Content, sed) không được ghi.
 """
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -83,13 +85,27 @@ def phu_nguon(kk: dict, tu: str | None = None, f: Path = None) -> dict:
             "dat": not chua}
 
 
+def phu_kho(kk: dict, bao_cao: str | None) -> dict:
+    """G2b — độ phủ KHO DỮ LIỆU (ALN-372 P2, Andy Tin #2609). G2 chỉ đo nguồn văn bản; khảo sát xước v1 bỏ sót kho nhãn
+    X113V1 / V2 (CA-057) mà G2 không bắt được. Luật: mọi kho có box của lớp (kiem_ke `material_so_box`) phải được NHẮC
+    trong báo cáo / notebook — dùng, hoặc loại kèm lý do. Máy chỉ kiểm có nhắc tên (không kiểm lý do đúng hay sai)."""
+    kho = sorted({str(r.get("kho")) for r in kk.get("material_so_box") or [] if r.get("kho")})
+    if not kho:
+        return {"kho_can": [], "kho_chua_nhac": [], "dat_kho": True}
+    chua = [k for k in kho if not (bao_cao and re.search(rf"\b{re.escape(k)}\b", bao_cao))]
+    return {"kho_can": kho, "kho_chua_nhac": chua, "dat_kho": not chua}
+
+
 def trang_thai(f_dang_lam: Path = None, f_nk: Path = None) -> dict | None:
     f_dang_lam = f_dang_lam or DANG_LAM
     if not f_dang_lam.exists():
         return None
     s = json.loads(f_dang_lam.read_text(encoding="utf-8"))
     kk = json.loads((ROOT / s["kiem_ke"]).read_text(encoding="utf-8"))
-    return {**s, **phu_nguon(kk, s["tu"], f_nk)}
+    bc = ROOT / s["bao_cao"] if s.get("bao_cao") else None
+    pn = phu_nguon(kk, s["tu"], f_nk)
+    pk = phu_kho(kk, bc.read_text(encoding="utf-8") if bc and bc.exists() else None)
+    return {**s, **pn, **pk, "dat_nguon": pn["dat"], "dat": pn["dat"] and pk["dat_kho"]}
 
 
 def main(argv: list[str]) -> int:
@@ -109,13 +125,18 @@ def main(argv: list[str]) -> int:
             print("không có khảo sát đang làm (runs/_phien/khao_sat_dang_lam.json)")
             return 0
         print(f"G2 ĐỘ PHỦ NGUỒN: {t['da_mo']} / {t['hang_dau']} nguồn hạng đầu đã mở ({t['ti_le']:.0%}) — "
-              f"{'ĐẠT' if t['dat'] else 'CHƯA ĐẠT'}")
+              f"{'ĐẠT' if t['dat_nguon'] else 'CHƯA ĐẠT'}")
         for x in t["chua_mo"]:
             print(f"  chưa mở: {x}")
+        n = len(t["kho_can"])
+        print(f"G2b ĐỘ PHỦ KHO DỮ LIỆU: {n - len(t['kho_chua_nhac'])} / {n} kho có box của lớp được nhắc trong báo cáo — "
+              f"{'ĐẠT' if t['dat_kho'] else 'CHƯA ĐẠT'}" + ("" if t.get("bao_cao") else " (chưa khai --bao-cao)"))
+        for x in t["kho_chua_nhac"]:
+            print(f"  chưa nhắc kho: {x} (dùng, hoặc ghi lý do loại)")
         if "--ket-thuc" in argv:
             ly_do = argv[argv.index("--ly-do") + 1] if "--ly-do" in argv else ""
             if not t["dat"] and not ly_do:
-                print("KHÔNG ĐÓNG: G2 chưa đạt — mở nốt nguồn hoặc ghi --ly-do \"…\" (nguồn không đọc phải có lý do)")
+                print("KHÔNG ĐÓNG: G2 / G2b chưa đạt — mở nốt nguồn, nhắc đủ kho dữ liệu, hoặc ghi --ly-do \"…\"")
                 return 1
             DANG_LAM.unlink()
             print("đã đóng khảo sát" + (f" — lý do bỏ nguồn: {ly_do}" if ly_do else ""))
