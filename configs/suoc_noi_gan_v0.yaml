@@ -1,0 +1,20 @@
+# XƯỚC NỔI / LÕM NHỎ LẤM CHẤM (nghiêng crush rất nhỏ) v0 — TẠM (Andy Tin #2686, phiên 68, 2026-11-20)
+# Mẫu: data/raw/linevue/Suoc noi gan (34 ảnh good — inspection_15: 15 · inspection_29: 19) ↔ 139 good cùng video còn lại
+# Code scripts/khao_sat_mau_andy.py "Suoc noi gan" · số runs/STAGE1/khao_sat_mau_andy/Suoc_noi_gan/{do.csv, auc.csv}. Sửa → tăng phien_ban.
+phien_ban: 0.1
+dac_tinh_chinh: cham_toi_nho_moi_soi2     # chấm tối nhỏ (tối hơn nền 15 × 15 ≥ 12 L*, 3–150 px, tròn) / sợi² trên mask cáp
+auc: 0.996                                # trong từng video 0,997 / 0,999 · chỉ ảnh mask SAM 0,994
+nguong_min: 2.0                           # V 34 / 34 · R 2 / 139 (khe rộng: V p10 4,68 ↔ R p90 0,75)
+phan_bo: {V_p50: 6.80, V_p10: 4.68, R_p50: 0.50, R_p90: 0.75}
+dac_tinh_cung_tach:   # đều ~ 34 / 34 · R 2 / 139
+  cap_sang_toi: {nguong_min: 1.0, auc: 0.994, V_p50: 2.54, R_p50: 0.31}    # cặp chấm sáng + tối ≤ 8 px — bóng đổ chỗ gồ / lõm
+  cham_sang_nho: {nguong_min: 0.6, auc: 0.995, V_p50: 2.64, R_p50: 0.21}
+  coh_van: {nguong_max: 0.965, auc: 0.998, V_p50: 0.941, R_p50: 0.981}     # vân sợi bị PHÁ
+  log_dom: {auc: 0.995, V_p50: 26.4, R_p50: 14.7}
+  nham: {auc: 0.991, V_p50: 5.02, R_p50: 2.79}
+R_vuot: 'f00000334_000464 · f00084878_000663 (chấm tối 4,6 / 6,9) — nhìn có ngấn cùng dạng, có thể là mẫu chưa đưa vào thư mục'
+gioi_han: '2 video, khung liên tiếp; 20 / 34 ảnh V dùng mask trung vị video (kết quả giữ khi chỉ dùng ảnh mask SAM)'
+muc: 'ghi nhận / cờ — chưa vào luật không đạt (QĐ 396)'
+crush_nho:   # Tin #2687 — mẫu hiếm Crush (4 ảnh inspection_19 good) ↔ 68 good cùng video · khao_sat_mau_andy.py "Crush"
+  ket_qua: 'CÙNG HỌ đặc tính với xước nổi / lõm: chấm tối 4,7 ↔ 0,6 · chấm sáng 2,1 ↔ 0,4 · cặp sáng–tối 1,9 ↔ 0,4 · coh 0,956 ↔ 0,974 (AUC 0,99–1,0, n = 4) → 4 / 4 vượt ngưỡng chấm tối ≥ 2,0'
+  khac_xuoc_noi_gan: 'KHÔNG tách bằng số: vết crush ít / nhỏ hơn (diện tích p90 32 ↔ 52 px, sâu p90 30 ↔ 36 L*); mắt: crush = lõm hình LƯỠI LIỀM (chữ C) viền sáng cắt ngang sợi — cần đo HÌNH DẠNG vết, chưa có thước; 4 mẫu không đủ'

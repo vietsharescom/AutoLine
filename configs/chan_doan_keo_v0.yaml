@@ -1,0 +1,29 @@
+# Chẩn đoán "cáp biến màu do keo cao su" v0 — NGƯỠNG TẠM (Andy Tin #2656, phiên 68, 2026-11-20)
+# Nguồn: Andy khoanh vòng đỏ trên Y143-02 (CVAT task 62, khung 0) — "màu của cáp bị biến do keo mà trước đó client dùng glue rubber dán lên".
+# Định nghĩa gốc: QĐ 258 D-e (băng keo dán sửa tạm → vết keo / biến màu). Code: scripts/chan_doan_keo.py. Sửa ngưỡng → tăng phien_ban.
+phien_ban: 0.3   # 0.1: 44 / 2.241 ảnh gắn cờ (mắt Claude: ~4 dải keo inspection_04 · ~13 deposit cục · còn lại bóng ngang / khung không cáp)
+                 # 0.2: thêm deu_min 0,8 → 5 ảnh nhưng MẤT chính mẫu · 0.3: tắt deu → về hành vi 0.1 = cờ "nghi" cho người xem, chưa tự quyết
+# Tách keo ↔ bóng chắc nhất hiện có: vết BÁM CÁP giữa khung kề (do_goc.bam_cap) — kho chỉ có khung kề ở vài video → cần thêm mẫu keo Andy chỉ
+trang_thai: TAM — rút từ 1 vết (1 ảnh + 1 khung kề), chưa kiểm độc lập
+do_goc:
+  anh: data/raw/linevue/anomaly/val_anomaly_new_inspection_04_unspecified_f00004396_001117.jpg  # Y143-02 · cáp A
+  vung_mat_cap: {x: [830, 1080], y: [40, 600]}
+  vung_keo: {x: [830, 1080], y: [680, 1060]}
+  mat_cap: {L_tb: 53.72, L_p10: 31.32, L_p90: 78.66, a: -6.48, b: 2.70, C: 10.19, hue: 157.4, canh: 3.35}
+  vung_keo_do: {L_tb: 39.33, L_p10: 18.69, L_p90: 60.05, a: -5.67, b: 2.25, C: 8.10, hue: 158.3, canh: 4.48}
+  delta: {dL: -14.39, da: 0.81, db: -0.45, dE76: 14.42, ti_canh: 1.34}
+  ranh: 'ngang (vuông góc trục cáp) tại y ≈ 655–685, rộng ~30 px'
+  bam_cap: 'khung kề f00004393: ranh y = 240 → f00004396 y = 667 (+427 px); vân cáp dịch +438 px → vết DÍNH trên cáp, không phải bóng'
+nguong:
+  # cửa sổ so: W hàng trên ↔ W hàng dưới ranh, bỏ KHE hàng quanh ranh
+  W: 150
+  KHE: 20
+  dL_min: 10.0        # tối đi ≥ 10 L* (đo 14,4; lấy ~70 % để không quá chặt)
+  dab_max: 3.0        # đổi màu sắc (a*, b*) ≤ 3 → chỉ tối đi, KHÔNG đổi sắc (đo 0,93)
+  ti_canh_min: 0.8    # phía tối giữ ≥ 80 % năng lượng cạnh → vân còn (đo 1,34) — khác "keo che vân" của defect_spec 258 e
+  ranh_rong_max: 60   # ranh chuyển trong ≤ 60 px (đo ~30) — loại thay đổi sáng từ từ
+  deu_min: 0.0        # TẮT (v0.3): độ đều bề ngang KHÔNG tách — mẫu keo 0,63–0,65 · 44 ảnh v0.1 0,36–0,93; 0,8 làm mất chính mẫu (v0.2)
+vung_cap:
+  b_max: 12.0         # cột có trung vị b* < 12 = cáp xám (đất nâu b* 18–27)
+  rong_min: 150
+  thu_vao: 0.12       # bỏ 12 % mỗi mép cáp

@@ -1,6 +1,6 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.5'
-ngay: '2026-11-17'
+phien_ban: '0.12'
+ngay: '2026-11-20'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
 lop:
@@ -436,6 +436,37 @@ thang_muc:
   trang_thai: 'TAM — đề xuất Tin #1057, chưa kiểm'
   phan_biet: 'vs abrasion: bóng mịn ≤ 0,046 · vs deposit: ngang ≤ 0,58 sợi · vs welded: ngang ≤ 0,93 sợi · vs crushed: dài / rộng ≥ 3,5 (crushed < 3,5) · vs phản sáng / mép sợi: hướng cắt sợi'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  nguong_chot_qd400:   # Andy Tin #2695 "scratch đã có ngưỡng rồi. bổ sung ngay vào technical spec" — máy đọc; TẠM tới kiểm độc lập (ALN-375)
+    gop_box:            # vẽ nhãn (QĐ 164 + 396) — Y143-04 trái 2 · phải 3 box
+      khe_gop_max_soi: 0.5
+      script: scripts/luat_anh.py
+    roi_chap_nhan:      # xước rời
+      dai_max_soi: 3.0
+      muc: chap_nhan
+    gom_lai_khong_dat:  # QĐ 396 — xước + mài mòn + deposit cùng đường (chuỗi lệch ngang ≤ 1 sợi, khe ≤ 3 sợi), tổng phủ
+      tong_phu_min_soi: 7.8
+      dieu_kien: 'chỉ trên box ĐÃ LỌC / người sửa — box RF thô vượt ở 84 % ảnh good (ALN-376)'
+      muc: khong_dat
+      script: scripts/luat_anh.py
+    vung_day_dac:       # QĐ 398 — xước li ti dày đặc (vạch SÁNG mảnh top-hat 7 px ≥ 8 L*, dài ≥ 3 × rộng)
+      ca_anh_vach_sang_min_soi2: 3.85    # AUC 0,970 · 20 / 22 · good 4 / 73
+      o_vach_sang_min_soi2: 7.5          # định vị ô 1,5 × 4 sợi (chặt; 6,0 = nhạy) — vùng chồng 6–7,5 → người xem
+      muc: ghi_nhan_day_dac
+      script: scripts/khao_sat_vung_day_dac.py
+    noi_lom_lam_cham:   # xước nổi / lõm nhỏ lấm chấm (+ crush nhỏ cùng họ, Tin #2686 / #2687)
+      cham_toi_min_soi2: 2.0             # AUC 0,996 · 34 / 34 · good 2 / 139 · crush 4 / 4
+      ho_tro: {cap_sang_toi_min_soi2: 1.0, cham_sang_min_soi2: 0.6, coh_max: 0.965}
+      muc: ghi_nhan_co
+      script: scripts/khao_sat_mau_andy.py
+    doc_truc:           # xước dọc trục (case 2) — pixel KHÔNG tách (AUC ≤ 0,72, vạch gần trùng rãnh sợi ~12°) → dùng gom_lai_khong_dat
+      nguong_pixel: null
+    nang_nghi_khong_dat:   # xước anomaly (Tin #2694) — búi vạch sáng rối tập trung
+      o_pxs_min: 16                      # % pixel vạch sáng ô 1,5 × 4 sợi dày nhất · xước anomaly 7 / 10 · mài mòn anomaly 2 / 17 · good 0 / 82
+      ho_tro_coh_max: 0.93               # 7 / 10 · 3 / 17 · 3 / 82
+      muc: ro_nguoi_xem
+      script: scripts/so_sanh_nhom_mau.py
+  muc_anh_bo_sung: 'QĐ 397 (#2674): xước rời dài < 3 sợi → chấp nhận · xước nhẹ dạng đốm sát nhau = VÙNG DÀY ĐẶC (REF-016 V8) — đo VẠCH SÁNG MẢNH (top-hat 7 px ≥ 8 L*), không đo vết tối (EXP-072 sai công cụ); QĐ 398 (Tin #2677 «lưu vào»): ngưỡng TẠM vạch sáng mảnh ≥ 3,85 / sợi² (AUC 0,968, 22 ảnh Andy ↔ 73 good inspection_05 — configs/vung_day_dac_v0.yaml) · RF thấy vùng nhưng điểm thấp → gom_vung_v0.yaml'
+  muc_anh: 'QĐ 396 (TẠM v0.5, luat_anh_xuoc_v0.yaml): xước + mài mòn + deposit cùng đường GOM LẠI ≥ 7,8 sợi (= 1/2 chiều cao ảnh cáp A) → ảnh KHÔNG ĐẠT; box nhỏ rải rác gom < 7,8 → chấp nhận (Y143-08 một đường 14,8 sợi không đạt · chấm đen 0,6 × 1,6 sợi chấp nhận) · vẽ box: khe ≤ 0,5 sợi gộp, > 0,5 tách (QĐ 164 áp đúng — Y143-04 trái 2 · phải 3 box)'
 - node: ABRASION
   ten_v2: Abrasion — mài mòn (lớp LineVue, QĐ 212 / 215)
   khong_loi: coh ≥ 0,99 (vân nguyên) dù sáng bao nhiêu — VD U3 420andy
@@ -446,6 +477,35 @@ thang_muc:
   phan_biet: 'vs loá / bóng: coh ≥ 0,99 · vs scratch: bóng mịn > 0,046 · vs crushed: KHÔNG tách bằng bề mặt (AUC 0,61) → cần hình dạng sợi; Q23: crushed không bóng (0,037) + có hõm tối · vs welded LV: phá
     vân 0,75'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  nguong_chot_qd399:   # Andy Tin #2693 "abrasion chốt lại ngưỡng ghi vào technical spec" — máy đọc trực tiếp; TẠM tới khi kiểm độc lập (ALN-375)
+    loai_tru_anh_sang: 'biên sáng hơn giữa do HƯỚNG SÁNG video (biên trái +36…+39 L* ở cả ảnh good cùng video) KHÔNG phải mài mòn — chỉ so trong cùng ảnh / cùng video'
+    nhan_dien_bien:     # mài mòn ở biên cáp (good — nhẹ), so ĐOẠN BIÊN SẠCH cùng ảnh, dải 1,25 sợi từ mép · 4 / 4 ảnh Andy khoanh
+      L_p90_hon_doan_sach_min: 5.0      # đo +5,7 / +6,1 / +9,3 / +11,8
+      vach_sang_ti_doan_sach_min: 1.1   # đo ×1,10 / ×1,39 / ×1,96 / ×2,33
+      muc: nhe
+      script: scripts/do_mai_mon_bien.py
+    vet_mep_soi_bong:   # vệt mép sợi mài bóng (cáp lớn, box 1 Y143-24) — ô 44 × 470 px trọn trên cáp
+      tuong_phan_min: 30
+      lien_min: 0.6
+      rong_max_px: 8
+      muc: nhe
+      script: scripts/vet_mai_bong.py
+    vung_nhe:           # vân còn (giữ thang cũ coh 0,94–0,98) — OP03-04 vùng 6 / 7 coh 0,97–0,98 · mài mòn good p50 0,950
+      coh_min: 0.94
+      muc: nhe
+    lom_dom_khong_dat:  # QĐ 396 — Andy xác nhận Tin #2664
+      so_dom_min: 4
+      muc: khong_dat
+    nang_nghi_khong_dat:   # mài mòn anomaly ↔ good cùng video (17 ↔ 82, cùng mask) — AUC 0,82 → CỜ NGƯỜI XEM, chưa tự kết
+      diem: 'k = (vạch tối mảnh − 4,023) / 0,934 + (ô vạch sáng lớn nhất − 5,870) / 1,296 − (coh − 0,947) / 0,0155'
+      chuan_hoa: {vach_toi_manh: [4.0229, 0.9343], o_vach_sang_max: [5.8697, 1.2962], coh: [0.947, 0.0155]}
+      k_min: 2.5          # anomaly 11 / 17 · good 9 / 82
+      ho_tro: 'coh < 0,94 (thang cũ "rõ") → anomaly 9 / 17 · good 18 / 82'
+      dau_hieu: 'mòn LAN VÀO GIỮA cáp (tỉ số biên ÷ giữa thấp) · vân bị phá · nhiều vạch tối mảnh · vệt sáng dài mảnh như sợi tóc'
+      muc: ro_nguoi_xem
+      script: scripts/so_sanh_nhom_mau.py
+  muc_anh_bo_sung: 'QĐ 397 (#2674): MÀI MÒN VÙNG sáng (L* p90 80–85 ↔ mặt cáp 56), nhám ×2, vân còn coh 0,97–0,98 = NHẸ (OP03-04 vùng 6 / 7) · RF điểm 0,05–0,12 → gom_vung_v0.yaml'
+  muc_anh: 'QĐ 396: mài mòn LỐM ĐỐM ≥ 4 đốm → ảnh KHÔNG ĐẠT (Y143-10: đốm sáng hông cáp +8…+17 L*, mỗi đốm ≤ 3,8 sợi) · mài mòn kéo dài như xước → tính vào chuỗi gom lại của xước'
 - node: CRUSHED
   ten_v2: Crushed — ép bẹp / dập
   khong_loi: 'không thấy biến dạng → xét abrasion / scratch (T2-B3; Andy: kiểu U1 = abrasion nhẹ)'
@@ -468,6 +528,16 @@ thang_muc:
     = deposit · vs bóng râm (T1-15): bóng giữ vân liền, keo che vân + mép bong tróc · hướng (258 b): phồng rộp trục ≈ hướng sợi xoắn, xước cắt ngang sợi · vs abrasion (258 f): sủi bọt sáng nhưng MỜ (bóng
     mịn thấp), sần hạt, ụn lên; abrasion sáng BÓNG mịn ≥ 0,05 · vs crushed (258 f): lỗ lủng nằm trong mảng bột sần, viền cáp không lõm'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  dac_tinh_khao_sat_phien68:   # Andy Tin #2696 — 240 ảnh anomaly/Deposit · so trong video có good (65 ↔ 280), cùng mask — TẠM, máy đọc (chi tiết configs/deposit_v0.yaml)
+    chuan_hoa: 'z = hướng × (giá trị − trung vị good cùng video) ÷ (IQR / 1,349)'
+    diem: 'k = z(L* p10, thấp hơn) + z(ô vạch sáng dày nhất) + z(coh, thấp hơn)'
+    auc: 0.920
+    k_min: 4.0          # deposit 49 / 65 · good 12 / 280
+    muc: 'nghi deposit → người xem / điền sẵn lớp; mức theo CỠ (≥ 3 sợi² → không đạt, QĐ 396)'
+    theo_xoan: 'chấm tối nhỏ ×2–3 + sần, KHÔNG tối hơn (Y143-06, Tin #2658) — máy dễ sót (ALN-380)'
+    gioi_han: 'deposit nhẹ (vệt dơ tối mờ nhỏ) sót · cần good cùng video làm nền · 175 ảnh (_09 _14 _20 _22 old) chưa đánh giá'
+    script: 'CUNG_MASK=1 scripts/khao_sat_mau_andy.py "anomaly/Deposit"'
+  muc_anh: 'QĐ 396: deposit tổng ≥ 3 sợi² → ảnh KHÔNG ĐẠT (Y143-06 6,2 sợi²; box nhỏ 0,37 sợi² chấp nhận — mức theo CỠ) · deposit THEO XOẮN / overheat: KHÔNG tối hơn mặt cáp — khác ở chấm tối nhỏ ×2–3 + sần (máy dễ sót) · deposit nối tiếp xước cùng sợi → tính vào chuỗi gom lại · KEO CAO SU (Tin #2656): mặt cáp TỐI ĐI ~14 L*, sắc a* / b* gần như không đổi, VÂN CÒN (không "che vân"), ranh ngang ~30 px bám cáp → cờ NGƯỜI XEM (chan_doan_keo_v0.yaml)'
 - node: WELDED_STRAND
   ten_v2: Welded strand — chảy hàn (kim loại chảy, QĐ 220)
   khong_loi: — (recall cao, không loại vì nhỏ)
@@ -477,6 +547,18 @@ thang_muc:
   trang_thai: TAM — mức Hydro
   phan_biet: 'vs deposit: phá vân + cạnh · vs abrasion LV: phá vân 0,75 (bề mặt gần nhau, khác chủ yếu cỡ)'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+  dac_tinh_linevue_chay_tran:   # Andy Tin #2697 — `anomaly/Welded` 2 ảnh inspection_49: kim loại CHẢY lan ra mặt cáp, sợi CHƯA đứt (khác Hydro: chảy ĐỨT) — QĐ 258 d
+    lop: 'CHỜ ANDY — QĐ 220 + 258 d: chảy tràn chưa đứt = DEPOSIT bậc nặng · Andy đặt thư mục "Welded" → cần chốt lớp'
+    mat: 'lớp trắng sáng như vỏ nứt: đường nứt tối ngoằn ngoèo không theo sợi · rãnh giữa sợi biến mất (sợi dính liền) · viền vùng không đều'
+    cua_so: '160 × 460 px (≈ 2,3 × 6,6 sợi cáp A)'
+    nut_pct_min: 24       # % đường nứt tối mảnh (black-hat 7 px ≥ 8) — vùng chảy 24,0–27,5 · good p99 24,2 · deposit nặng max 21,4
+    nham_min: 6.0         # vùng chảy 6,07–6,80 · good p90 3,80 · deposit nặng max 5,16
+    coh_max: 0.91         # vùng chảy 0,906–0,908 · good p50 0,964
+    ket_qua: 'vùng chảy 3 / 3 ô · good 6 / 390 ô (3 ảnh — mặt xước sần sát mép) · deposit nặng 0 / 108'
+    so_sanh_trong_anh: 'nứt ×2,5–6 · nhám ×2,4–2,6 · entropy hướng 0,57 ↔ 0,39–0,44 · coh 0,90 ↔ 0,95–0,97'
+    gioi_han: '2 ảnh / 1 video (inspection_49, không có good cùng video) · chưa đo "mất rãnh sợi" (đặc trưng mắt thấy rõ nhất)'
+    muc: 'nghi chảy → người xem'
+    script: scripts/vung_chay.py
 - node: SPACED_STRAND
   ten_v2: Spaced strand — hở sợi
   khong_loi: khe bụi đều bình thường (T2-D3)
@@ -513,6 +595,11 @@ thang_muc:
   trang_thai: CHUA
   phan_biet: 'vs discoloration (T2-C2): có hư bề mặt'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
+co_nguoi_xem:   # QĐ 396 — không tự kết không đạt; James coi các loại này good / tạm chấp nhận
+- ten: keo cao su biến màu cáp
+  cau_hinh: configs/chan_doan_keo_v0.yaml
+- ten: sợi biến màu nâu / rỗ bề mặt cáp cũ (cáp nhỏ)
+  cau_hinh: configs/be_mat_cap_v0.yaml
 khong_loi_sat_nguong:
 - id: T2-B1
   ten: Scratch rất nhỏ / đứt quãng

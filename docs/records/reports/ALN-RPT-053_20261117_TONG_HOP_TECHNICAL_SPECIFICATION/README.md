@@ -1,5 +1,5 @@
 # ALN-RPT-053 — TECHNICAL SPECIFICATION (Đặc tả kỹ thuật) của AutoLine: tổng hợp một chỗ — là gì · nằm ở đâu · cái nào đang dùng / cũ · đã thử gì · kết quả · việc tiếp
-ID: ALN-RPT-053 | Version: v1.1 | Status: DONE — BÁO CÁO SỐNG (cập nhật mỗi khi đặc tả / ngưỡng / thử nghiệm đặc tả thay đổi) | Date: 2026-11-17
+ID: ALN-RPT-053 | Version: v1.3 | Status: DONE — BÁO CÁO SỐNG (cập nhật mỗi khi đặc tả / ngưỡng / thử nghiệm đặc tả thay đổi) | Date: 2026-11-17
 Truy vết: SRS-CS-009 (chuẩn = cây lớp + đặc tả có đo, QĐ 324) · QĐ 292 / 336 / 372 / 374 · TASK v0.2 T52
 Yêu cầu: Andy Tin #2261 / #2262 — *"technical specification đang để rải rác khắp nơi … khi code dùng thì không biết đâu cũ mới, owner cũng không thể kiểm tra … tổng hợp toàn bộ những gì liên quan đặc tính kỹ thuật đến thử nghiệm này, viết báo cáo cho phiên sau tiếp cận dễ, và cập nhật thường xuyên"* · *"phiên này không code, chỉ tổng hợp"*
 Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` · đặc tả = [Sổ đặc tính REF-018 V3](../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) ← `configs/ref018_v3/*.yaml`
@@ -10,6 +10,7 @@ Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) �
 > 1. **Bảng review chính thức duy nhất = Sổ đặc tính V3 (Excel), mở sheet `DT00_MUC_LUC` trước.** Sổ do máy sinh từ YAML `configs/ref018_v3/` + `configs/chuan_v02_khoa.yaml` — sửa YAML, không sửa Excel.
 > 2. **Báo cáo này = cửa vào**: giải thích Sổ, chỉ ra **cái gì cũ / mới**, **code nào đang đọc nguồn nào**, **thử nghiệm nào ra số nào**.
 > 3. **Sổ CHƯA phải bảng cuối cùng đầy đủ** — 4 chỗ lệch ở §4 (ngưỡng viết cứng trong code thử nghiệm · bảng V2 cũ vẫn được 1 cờ đọc · Phần D mới là khung · kết quả thử nghiệm chỉ có ở RPT). Sửa các chỗ đó cần code → **để phiên có code** (§7).
+> 5. **[v1.3, phiên 68 — 20/11] Ngưỡng theo nhóm lỗi đã ghi vào `defect_spec.yaml` v0.12 (máy đọc) — xem §5b.** QĐ 396 (luật cấp ảnh) · 397 (gom box vùng) · 398 (vùng dày đặc) · 399 (mài mòn) · 400 (xước). Mọi ngưỡng TẠM tới kiểm độc lập ALN-375.
 > 4. **Phạm vi hiện hành: chỉ LineVue** (QĐ 374) · lớp v1 = LONG_SCRATCH · ABRASION · DEPOSIT + OTHER (QĐ 376) · Hydro = tham chiếu, giai đoạn 2.
 
 ---
@@ -64,7 +65,7 @@ Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) �
 | [ma_tran_chuan.yaml](../../../../configs/ref018_v3/ma_tran_chuan.yaml) | HIỆN HÀNH | DT05 | [bang_chung_nguong_lv.py](../../../../scripts/bang_chung_nguong_lv.py) · [bang_view.py](../../../../scripts/bang_view.py) · [feature_card.py](../../../../scripts/feature_card.py) · [ma_tran_chuan.py](../../../../scripts/ma_tran_chuan.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [pipeline_2_nguon.py](../../../../experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/pipeline_2_nguon.py) |
 | [nguong_la_loi_bang_chung.yaml](../../../../configs/ref018_v3/nguong_la_loi_bang_chung.yaml) | HIỆN HÀNH (máy sinh) | DT15 (phần dưới) | [bang_chung_nguong_lv.py](../../../../scripts/bang_chung_nguong_lv.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) |
 | [ma_sheet.yaml](../../../../configs/ref018_v3/ma_sheet.yaml) | HIỆN HÀNH | DT00 | [cay_lop_sheet.py](../../../../scripts/cay_lop_sheet.py) · [gan_ma_sheet_luu_do.py](../../../../scripts/gan_ma_sheet_luu_do.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [ve_luu_do_tu_dong.py](../../../../scripts/ve_luu_do_tu_dong.py) |
-| [chuan_v02_khoa.yaml](../../../../configs/chuan_v02_khoa.yaml) | HIỆN HÀNH — KHOÁ TẠM | DT15 | [ap_chuan.py](../../../../src/autoline/ap_chuan.py) · [bang_chung_nguong_lv.py](../../../../scripts/bang_chung_nguong_lv.py) · [check_docs.py](../../../../scripts/check_docs.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [so_tu_dong.py](../../../../scripts/so_tu_dong.py) · [stage1_xu_ly_lo.py](../../../../scripts/stage1_xu_ly_lo.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) |
+| [chuan_v02_khoa.yaml](../../../../configs/chuan_v02_khoa.yaml) | HIỆN HÀNH — KHOÁ TẠM | DT15 | [ap_chuan.py](../../../../src/autoline/ap_chuan.py) · [bang_chung_nguong_lv.py](../../../../scripts/bang_chung_nguong_lv.py) · [check_docs.py](../../../../scripts/check_docs.py) · [do_khe_box_xuoc.py](../../../../scripts/do_khe_box_xuoc.py) · [khao_sat_cap_lon.py](../../../../scripts/khao_sat_cap_lon.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [so_tu_dong.py](../../../../scripts/so_tu_dong.py) · [stage1_xu_ly_lo.py](../../../../scripts/stage1_xu_ly_lo.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) |
 | [stage1_nhap.yaml](../../../../configs/stage1_nhap.yaml) | HIỆN HÀNH | DT01 (loai_cap) | [ban_do_tai_lieu.py](../../../../scripts/ban_do_tai_lieu.py) · [cvat_197.py](../../../../scripts/cvat_197.py) · [khao_sat_xuoc.py](../../../../scripts/khao_sat_xuoc.py) · [nghiem_thu_09.py](../../../../scripts/nghiem_thu_09.py) · [quan_he_code.py](../../../../scripts/quan_he_code.py) · [stage1_lo.py](../../../../scripts/stage1_lo.py) · [stage1_trang.py](../../../../scripts/stage1_trang.py) · [stage2_train.py](../../../../scripts/stage2_train.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) · [cohort.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/cohort.py) · [tuong_duong.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/tuong_duong.py) |
 | [canonical_classes_v0.1.yaml](../../../../configs/taxonomy/canonical_classes_v0.1.yaml) | HIỆN HÀNH | DT03b | [canonical_taxonomy.py](../../../../src/autoline/canonical_taxonomy.py) · [ban_do_tai_lieu.py](../../../../scripts/ban_do_tai_lieu.py) · [quan_he_code.py](../../../../scripts/quan_he_code.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [sinh_prompt_goi_ten.py](../../../../scripts/sinh_prompt_goi_ten.py) |
 | [source_class_mapping_v0.1.yaml](../../../../configs/taxonomy/source_class_mapping_v0.1.yaml) | HIỆN HÀNH | DT04 | [canonical_taxonomy.py](../../../../src/autoline/canonical_taxonomy.py) · [ten_lop.py](../../../../src/autoline/ten_lop.py) · [ban_do_tai_lieu.py](../../../../scripts/ban_do_tai_lieu.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) |
@@ -163,6 +164,31 @@ Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) �
 | CRUSHED · BENT · BROKEN · SPACED · WELDED | giai đoạn 2 (QĐ 374 / 376) | (Hydro có số, tham chiếu) | — | — | — |
 **Bộ gọi lớp v0.5** = logistic DINOv2-small (384) + 17 chỉ tiêu Sổ (404 đặc trưng), học 332 box Andy · tên lớp đúng ~70 % (65 / 94 lô 1) · `runs/ALN-EXP-140/goi_lop_full.joblib`.
 
+## 5b. NGƯỠNG THEO NHÓM LỖI — phiên 68 (20/11, Andy Tin #2650–#2698) — đã ghi vào technical spec
+Nguồn máy đọc: [`configs/ref018_v3/defect_spec.yaml`](../../../../configs/ref018_v3/defect_spec.yaml) v0.12 → Sổ V3 sinh lại. Chi tiết số + hình: [RPT-055 §11–§12](../ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md) · [SO_DO_ANH_ANDY_DAN](../../Andy_Note/SO_DO_ANH_ANDY_DAN.md). Mẫu Andy chỉ: `configs/mau_andy_v0.yaml`.
+
+| Lớp (khoá YAML) | Dạng | Ngưỡng | Mức | Căn cứ | Trạng thái |
+|---|---|---|---|---|---|
+| **LONG_SCRATCH** `nguong_chot_qd400` | gộp box | khe ≤ 0,5 sợi | vẽ box | QĐ 164 / 396 / 400 | chắc |
+| | xước rời | dài < 3 sợi | chấp nhận | Tin #2658 / #2674 | chắc |
+| | gom lại (xước + mài mòn + deposit cùng đường) | tổng phủ ≥ 7,8 sợi (box đã lọc) | **không đạt** | QĐ 396 · Y143 11 / 11 | tạm — box RF thô vượt 84 % good (ALN-376) |
+| | vùng li ti dày đặc | vạch sáng ≥ 3,85 / sợi² · ô ≥ 7,5 | ghi nhận `day_dac` | QĐ 398 · AUC 0,970 | chắc (1 video) |
+| | nổi / lõm lấm chấm (+ crush nhỏ) | chấm tối ≥ 2,0 / sợi² | ghi nhận / cờ | AUC 0,996 · 34 / 34 · good 2 / 139 | chắc (2 video) |
+| | dọc trục (case 2) | chưa ngưỡng pixel → gom lại | — | AUC ≤ 0,72 | chưa |
+| | xước nặng (anomaly) | % vạch sáng ô dày nhất ≥ 16 (coh < 0,93) | người xem | AUC 0,95 · 7 / 10 · good 0 / 82 | tạm (n = 10) |
+| **ABRASION** `nguong_chot_qd399` | biên sáng do hướng sáng | loại trừ (so cùng ảnh / video) | không lỗi | Tin #2671 / #2682 | chắc |
+| | mài mòn biên | L\* p90 ≥ đoạn sạch + 5 · vạch ≥ 1,1× | nhẹ | 4 / 4 ảnh Andy | tạm |
+| | vệt mép sợi mài bóng | tương phản ≥ 30 · liền ≥ 0,6 · rộng ≤ 8 px | nhẹ | 9 / 9 ô đúng dạng | tạm |
+| | vùng, vân còn | coh ≥ 0,94 | nhẹ | thang cũ + OP03-04 | chắc |
+| | lốm đốm | ≥ 4 đốm | **không đạt** | QĐ 396 · Andy Tin #2664 | chắc (1 ảnh) |
+| | mòn nặng (lan giữa cáp) | k ≥ 2,5 (vạch tối + ô vạch sáng − coh) | người xem | AUC 0,82 · 11 / 17 · good 9 / 82 | tạm |
+| **DEPOSIT** `dac_tinh_khao_sat_phien68` + `muc_anh` | cỡ | tổng ≥ 3 sợi² | **không đạt** | QĐ 396 · Y143-06 | tạm (1 ảnh) |
+| | nhận diện (anomaly) | k = z(L p10) + z(ô vạch sáng) + z(coh) ≥ 4 (chuẩn hoá theo good cùng video) | nghi deposit → người xem | AUC 0,920 · 49 / 65 · good 12 / 280 | tạm — deposit nhẹ sót |
+| | keo cao su biến màu | tối ≥ 10 L\* · Δsắc ≤ 3 · ranh ≤ 60 px | người xem | 1 mẫu (Tin #2656) | tạm — nhầm bóng nắng |
+| **WELDED_STRAND** `dac_tinh_linevue_chay_tran` | kim loại chảy lan mặt, sợi chưa đứt | ô 160 × 460: nứt ≥ 24 % · nhám ≥ 6 · coh ≤ 0,91 | người xem | 3 / 3 · good 6 / 390 · deposit nặng 0 / 108 | tạm (2 ảnh) — **lớp chờ Andy** (QĐ 258 d = deposit nặng) |
+| **OTHER / cờ** `co_nguoi_xem` | sợi biến màu nâu / rỗ (cáp nhỏ) | nâu ≥ 0,10 hàng · rỗ ≥ 9 / sợi² | người xem | `be_mat_cap_v0.yaml` | tạm (1 video) |
+| | chấm / mốc biên–khe (cáp lớn) | chưa ngưỡng (biên trái ×2,3 · 50 % trong khe) | — | Tin #2671 | chưa |
+
 ## 6. Thử nghiệm liên quan đặc tả (theo thời gian) — kết quả chính
 | Thử nghiệm | Khâu | Kết quả | Dùng vào |
 |---|---|---|---|
@@ -182,9 +208,12 @@ Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) �
 | RPT-050 (17/11) | khả thi Hydro + LineVue 2 nguồn | có, chưa dùng được → GĐ 2 (QĐ 374) | — |
 | RPT-051 / 052 (17/11) | gom cụm · kiểm theo video | dữ liệu không tự tách lớp · mức ảnh không tách (trùng RPT-049) | xác nhận |
 | **EXP-141** (17–18/11, [RPT-054](../ALN-RPT-054_20261118_BAO_CAO_THU_NGHIEM_EXP141_STAGE0_X141/README.md)) | **toàn chuỗi đặc tả trên 20 ảnh / 10 video mới, Andy chấm box** · cờ QĐ 368 (QĐ 379) + ≥ 88 song song | **tìm vết 0,97 ĐẠT** · tên lớp 72 % · **cờ `d_canh` KHÔNG ĐẠT ở cả 2 ngưỡng** (bắt 13 % / 52 %; 2 / 3 cờ đỏ QĐ 368 là vết chấp nhận) · AUC cạnh từ nhãn 0,57 · đặc tính tốt nhất ~0,70 (sáng · dài · `d_L_p90`) · 21 % box trùng · CA-055 nhãn | PILOT — chưa nâng bậc; đề xuất D1–D4 chờ Andy |
+| **Phiên 68 khảo sát mẫu Andy** (20/11, [RPT-055 §11–§12](../ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md)) | review CVAT 12 ảnh Y143 · 7 thư mục mẫu good + 4 nhóm anomaly (mài mòn · xước · deposit · chảy) | luật cấp ảnh v0.5 khớp 11 / 11 (box người) · vùng dày đặc 0,970 · nổi / lõm 0,996 · deposit 0,920 · mài mòn nặng 0,82 · xước nặng 0,95 · chảy 3 / 3 | §5b · defect_spec v0.12 |
+
 EXP-141 là lần đầu chạy đủ chuỗi đặc tả hiện hành trên ảnh mới: phần **tìm + đo** đạt, phần **"là lỗi" một chỉ tiêu** chưa đạt.
 
 ## 7. Quyết định (QĐ) liên quan — đọc theo thứ tự
+**Phiên 68:** QĐ 396 (luật cấp ảnh v0.5 + cờ người xem) · QĐ 397 (gom box vùng + bổ sung #2674) · QĐ 398 (vùng dày đặc) · QĐ 399 (mài mòn) · QĐ 400 (xước).
 QĐ 212 (abrasion) · QĐ 224–230 (chương trình khảo sát đặc tính) · QĐ 260 / 262 (bảng V2) · QĐ 277 D10 (trạng thái 7 bậc, quyền theo trạng thái) · **QĐ 292 (V3 chính thức, V2 đóng băng)** · QĐ 297 (Phần D khung) · QĐ 298 (coh chờ đo theo cáp) · **QĐ 313 / 319 / 324 / 334 / 351** (nguyên lý) · **QĐ 336 / 337** (hai bảng bắt buộc + máy kiểm) · QĐ 343 / 344 (mã sheet DT · prompt GPT từ Sổ) · QĐ 365–369 (EXP-140, ngưỡng tạm) · **QĐ 372 (chuẩn khoá)** · **QĐ 374 (chỉ LineVue)** · **QĐ 376 (lớp v1)** — nguồn ở `docs/records/source/`.
 
 ## 8. Việc tiếp
@@ -195,6 +224,9 @@ QĐ 212 (abrasion) · QĐ 224–230 (chương trình khảo sát đặc tính) �
 | 3 | L2: tách V2 khỏi đường chạy / đánh dấu "lịch sử" đầu tệp V2 | QĐ + code | Andy quyết |
 | 4 | L3: điền Phần D theo DT15 + kết quả EXP-141 | đặc tả | Claude → Andy |
 | 5 | T51 định nghĩa lớp LineVue — Andy xác nhận cột `dinh_nghia_linevue` | duyệt | Andy |
+| 6 | **ALN-375** kiểm độc lập ngưỡng phiên 68 trên OP02 / OP03 (CVAT 63 / 64) | vận hành | Andy chấm → Claude |
+| 7 | **ALN-376** lọc box trước khi gom · **ALN-380** deposit nhẹ / theo xoắn · **ALN-382** dò cáp nền xám · **ALN-383** thước hình dạng | code | Claude |
+| 8 | **ALN-377** gom mọi ngưỡng vào `decision_spec.yaml` (MEASURED / THRESHOLD) · chốt lớp chảy tràn (welded ↔ deposit nặng) | đặc tả | Andy quyết |
 
 ## 9. Quy tắc cập nhật báo cáo này (để "cập nhật thường xuyên")
 Cùng lượt với bất kỳ việc nào sau, sửa đúng mục và thêm 1 dòng Lịch sử:
@@ -207,6 +239,7 @@ Máy nhắc tự động (hook so ngày tệp này với YAML) **chưa có** —
 ## Lịch sử
 | Version | Ngày | Nội dung |
 |---|---|---|
+| v1.3 | 2026-11-20 | Phiên 68 (Andy Tin #2698 "ghi vào báo cáo technical spec ngay"): §5b ngưỡng theo nhóm lỗi (LONG_SCRATCH QĐ 400 · ABRASION QĐ 399 · DEPOSIT · WELDED chảy tràn · cờ OTHER) — defect_spec v0.12 · §6 dòng phiên 68 · §7 QĐ 396–400 · §8 ALN-375…383 |
 | v1.2 | 2026-11-18 | §6 dòng EXP-141 có kết quả (RPT-054): tìm vết đạt, cờ `d_canh` không đạt cả 2 ngưỡng · QĐ 379 công tắc `buoc_2_dang_dung` trong YAML |
 | v1.1 | 2026-11-17 | Andy Tin #2283 "bảng nào là tổng, mapping đủ, dễ truy vấn, dễ kiểm — tập hợp ngay, CLAUDE.md phải biết": **Sổ V3 sheet DT00b_BAN_DO** (máy sinh `scripts/ban_do_dac_ta.py`, gọi trong `ref018_v3.py --excel`) · test `tests/test_ban_do_dac_ta.py` · start 5c / end 4c chạy `--check` · CLAUDE.md trỏ · ĐỌC NHANH mục 0 · §4 thêm **L1b tham số ẩn** (SOI 69,3 cố định · C_MAX 1,0 · co mask 15 px). Kết quả máy 17/11: 14 nguồn · 17 ngưỡng / tham số (10 khớp YAML nhưng viết cứng · 3 ẩn · 3 cũ · 1 đọc V2) · 70 đặc tính (18 trong chuỗi) |
 | v1.0 | 2026-11-17 | Phiên 60, Andy Tin #2261 / #2262: tổng hợp lần đầu — 5 việc · 5 phần + nguồn · bản đồ cũ / mới (grep code) · 4 lệch L1–L4 · hiện trạng 3 lớp LineVue · 16 thử nghiệm · QĐ · việc tiếp · quy tắc cập nhật. Không code. |

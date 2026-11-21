@@ -1,0 +1,23 @@
+# VÙNG XƯỚC LI TI DÀY ĐẶC v0 — TẠM (Andy Tin #2676, phiên 68, 2026-11-20) — đặc tính nổi bật nhất
+# Nguồn mẫu: data/raw/linevue/Vung day dac (22 ảnh Andy chỉ, inspection_05 good, cáp A) ↔ 73 ảnh good inspection_05 còn lại
+# Code scripts/khao_sat_vung_day_dac.py · số runs/STAGE1/khao_sat_vung_day_dac/{do.csv, auc.csv} · mask cáp SAM (lo_X140F/dai_cap). Sửa → tăng phien_ban.
+phien_ban: 0.2   # 0.2 (Tin #2677): đủ 22 ảnh (5 mask dự phòng) · định vị theo cửa sổ
+dac_tinh: vach_sang_manh_moi_soi2   # top-hat 7 px ≥ 8 L* · thành phần dài ≥ 3 × rộng, ≥ 6 px · đếm / sợi² trên mask cáp co 0,15 sợi
+auc: 0.970                          # KTC 95 % 0,938–0,995 · V 22 ảnh (5 mask dự phòng) · R 73 · (0.1: 0,968 trên 17 ảnh)
+nguong_min: 3.85                    # Youden: bắt 20 / 22 V · R vượt 4 / 73
+phan_bo: {V_p50: 4.52, V_p10: 3.80, R_p50: 2.70, R_p90: 3.63}
+dac_tinh_phu:
+  vach_toi_manh: {auc: 0.913, V_p50: 5.21, R_p50: 3.32}   # cộng z với vạch sáng KHÔNG hơn (0,947)
+  o_lon_nhat_vach_sang: {auc: 0.945, V_p50: 8.42, R_p50: 5.05}   # cửa sổ 1,5 × 4 sợi
+  khong_tach: 'chấm sáng / tối tròn (0,30–0,34 — ít hơn ở V) · độ sáng p90 (0,37) · đồng hướng vân (0,42) · nhám (0,75)'
+gioi_han:
+  - 'một video (inspection_05), khung liên tiếp không độc lập; chưa kiểm cáp B / C'
+  - 'R vượt ngưỡng: f00007538 (4,56) · f00006416 (4,49) · f00006482 · f00003332 — nhìn có vân xước mảnh, có thể là vùng dày đặc nhẹ Andy chưa đưa vào'
+muc: 'vùng dày đặc = ghi nhận (REF-016 V8 box vùng day_dac) — chưa phải luật không đạt (QĐ 396 / 397)'
+dinh_vi:   # scripts/dinh_vi_vung_day_dac.py — cửa sổ 1,5 × 4 sợi, ô ≥ T vạch sáng / sợi² → nối ô thành box vùng
+  T_chat: 7.5    # V 20 / 22 có vùng · R 5 / 73 · OP03-04 KHÔNG ra vùng
+  T_nhay: 6.0    # V 22 / 22 · R 23 / 73 · OP03-04 ra vùng 2 (phủ 56 % box Andy)
+  T_5_5: 'V 22 / 22 · R 27 / 73 · OP03-04 phủ box 1 75 % · vùng 2 92 %'
+vung_khong_phan_biet:   # trả lời Tin #2674.1 bằng số
+  anh: '3,6–3,9 vạch / sợi² (R p90 3,63 ↔ V p10 3,89) — OP03-04 = 3,64 nằm đúng vùng chồng'
+  o: '6–7,5 / sợi² (R p90 ô lớn nhất 7,24 ↔ V p10 7,74) — box 1 OP03-04 6,4 · vùng 2 5,1 → dưới mức máy tách khỏi mặt cáp thường'

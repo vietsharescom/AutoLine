@@ -1,0 +1,10 @@
+# GOM BOX ĐIỂM THẤP → BOX VÙNG v0 — TẠM (Andy Tin #2675 "đồng ý" đề xuất #2674.3, phiên 68, 2026-11-20)
+# Vấn đề: RF thấy vùng mài mòn / xước dày đặc nhưng điểm thấp (0,05–0,12) → bị top-7 (QĐ 311) cắt (OP03-04 vùng 2 / 6 / 7).
+# Cách: box ngoài top-k (nhap.json `box_diem_thap`) điểm ≥ diem_min, KHÔNG trùng box đang hiện, chồng nhau thành cụm ≥ so_box_min → 1 box vùng (bao ngoài cụm).
+# Không đổi top_k QĐ 311. Box vùng lên CVAT lớp UNCERTAIN (người gán lớp) → luật cấp ảnh KHÔNG tính (chỉ xước / mài mòn / deposit). Code scripts/gom_vung.py. Sửa → tăng phien_ban.
+phien_ban: 0.2   # 0.2: diem_min 0,05 → 0,04 — mức thấp nhất lấy lại đủ vùng 2 / 6 / 7 OP03-04 (0,05: 61 vùng / 40 ảnh, sót vùng 6 · 0,04: 74 · 0,03: 84)
+diem_min: 0.04          # OP03-04: vùng 7 tốt nhất 0,116 · vùng 2 0,108 · vùng 6 0,054 (cụm cần ≥ 3 box ≥ ngưỡng) — chọn theo 1 ảnh, kiểm khi Andy xác nhận lô
+trung_hien_iomin: 0.5   # box điểm thấp nằm ≥ 50 % trong box đang hiện → bỏ (đã có)
+lien_ket_iomin: 0.3     # hai box điểm thấp chồng ≥ 30 % (theo box nhỏ) → cùng cụm
+so_box_min: 3           # cụm ≥ 3 box mới thành vùng (1–2 box lẻ = nhiễu)
+lop_vung: UNCERTAIN

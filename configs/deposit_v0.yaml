@@ -1,0 +1,18 @@
+# DEPOSIT (anomaly) v0 — TẠM (Andy Tin #2696, phiên 68, 2026-11-20) — "deposit chiếm rất lớn trong data LineVue"
+# Mẫu: data/raw/linevue/anomaly/Deposit 240 ảnh (inspection_05 3 · _09 3 · _14 10 · _15 2 · _19 30 · _20 72 · _22 52 · _29 30 · old_defect_folder 38)
+# Code: CUNG_MASK=1 python scripts/khao_sat_mau_andy.py "anomaly/Deposit" · số runs/STAGE1/khao_sat_mau_andy/anomaly_Deposit_cung_mask/{do.csv, diem_k.csv}
+# So CHỈ trong video có good (05 / 15 / 19 / 29: 65 deposit ↔ 280 good), cùng kiểu mask. 175 ảnh (_09 _14 _20 _22 old) chưa có good cùng video → chưa đánh giá. Sửa → tăng phien_ban.
+phien_ban: 0.1
+chuan_hoa: 'z = hướng × (giá trị − trung vị good CÙNG VIDEO) ÷ (IQR good cùng video / 1,349) — độ tối tuyệt đối đổi theo ánh sáng video'
+dac_tinh:   # AUC trong video (gộp)
+  L_p10:  {huong: -1, auc: 0.874, V_p50: 21.6, R_p50: 28.1}   # deposit TỐI hơn (chỗ tối nhất)
+  o_vs:   {huong: 1,  auc: 0.866, V_p50: 6.19, R_p50: 4.04}   # ô 1,5 × 4 sợi vạch sáng dày nhất (mép sần / bong)
+  coh:    {huong: -1, auc: 0.842, V_p50: 0.958, R_p50: 0.971} # vân bị che / phá
+  cap_sang_toi: {auc: 0.782} · vach_toi: {auc: 0.735} · mang_toi_so: {auc: 0.727}
+diem_ket_hop: 'k = z(L_p10) + z(o_vs) + z(coh)'
+auc_ket_hop: 0.920
+k_min: 4.0          # deposit 49 / 65 (75 %) · good 12 / 280 (4 %) — (k ≥ 3: 52 / 65 · 30 / 280)
+muc: 'k ≥ 4 → deposit (nghi) — người xem / điền sẵn lớp; mức theo CỠ (Tin #2098, QĐ 396 deposit ≥ 3 sợi² → không đạt)'
+gioi_han:
+  - 'deposit NHẸ (vệt dơ tối mờ nhỏ) điểm thấp — đặc tính toàn dải loãng → cần đặc tính MẢNG TỐI MỜ cục bộ (ALN-380)'
+  - 'cần ảnh good cùng video làm nền (lô vận hành: lấy khung good cùng video)'

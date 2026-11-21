@@ -48,6 +48,14 @@ def du_lieu():
     return [ds[m] for m in anh], box
 
 
+def trong(a, b):
+    """Tỉ lệ diện tích box a nằm trong box b (xyxy)."""
+    w = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    h = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    s = (a[2] - a[0]) * (a[3] - a[1])
+    return w * h / s if s > 0 else 0.0
+
+
 def doc_lai(shapes, tags, labs, frames, ma_theo_ten):
     """shapes / tags CVAT → {anh: {ket_luan, ly_do, ghi_chu, box:[{box_id, lop, xyxy, danh_gia, moi}]}}."""
     ten_lab = {l["id"]: l["name"] for l in labs}
@@ -115,7 +123,12 @@ def main(argv=None):
         kq = doc_lai([x.to_dict() for x in ann.shapes], [x.to_dict() for x in ann.tags], labs, frames, ma_theo_ten)
         goc = {b["id"]: b for b in box}
         con = {x["box_id"] for v in kq.values() for x in v["box"] if x["box_id"]}
-        dem = {"giu": 0, "doi_lop": 0, "moi": 0, "xoa": len(set(goc) - con)}
+        dem = {"giu": 0, "doi_lop": 0, "moi": 0, "xoa": len(set(goc) - con), "xoa_trung": 0}
+        # box máy bị xoá mà ≥ 90 % nằm trong box còn lại cùng ảnh = xoá vì trùng (Andy Tin #2651), không phải "không phải lỗi"
+        for bid in set(goc) - con:
+            g = goc[bid]
+            if any(trong(g["box_xyxy"], x["xyxy"]) >= 0.9 for x in kq.get(g["anh"], {}).get("box", [])):
+                dem["xoa_trung"] += 1
         for v in kq.values():
             for x in v["box"]:
                 if x["moi"]:

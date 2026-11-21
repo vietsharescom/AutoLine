@@ -1,0 +1,24 @@
+# Cờ BỀ MẶT CÁP cũ — sợi biến màu + rỗ bề mặt v0 — TẠM (Andy Tin #2665 / #2669, phiên 68, 2026-11-20)
+# Nguồn: docs/records/source/20261120_andy_aln_cap_nho_soi_bien_mau_ro.md · code scripts/khao_sat_mau_soi.py
+# Số đo: runs/STAGE1/khao_sat_mau_soi/little_cable.csv (73 ảnh Andy chỉ = data/raw/linevue/Little cable = old_video_1, cáp nhỏ, thư mục good)
+# James: loại này good (có thể tạm chấp nhận) · Andy: bề mặt rỗ hoá cũ + 1 sợi biến màu → CỜ NGƯỜI XEM, chưa tự kết không đạt. Sửa → tăng phien_ban.
+phien_ban: 0.2   # 0.2 (Tin #2673): thêm vet_mai_bong — cáp lớn
+pham_vi: 'cáp nhỏ (C) — video old_video_1; chưa kiểm trên cáp A / B'
+soi_bien_mau:
+  mau_nau: {a_min: 2.0, b_min: 6.0, L: [15, 80]}   # Y143-18 sợi nâu a* +3,8 / b* +17,6 · mặt cáp a* −7,0 / b* −3,2 · ΔE 27
+  nau_hang_min: 0.10        # tỉ lệ hàng ảnh có ≥ 8 px nâu trong dải cáp; 73 ảnh: p50 0 · p90 0,113 · max 0,253 · Y143-18 0,221 (hạng 97 %) → 8 / 73 gắn cờ
+  manh: 0.20                # ≥ 0,20 = rõ (2 / 73: Y143-18 · f30060)
+ro_be_mat:
+  ro_min: 9.0               # chấm tối nhỏ / sợi²; 73 ảnh: p50 4,6 · p90 5,3 · 3 ảnh 13,6–17,7 (rỗ rõ bằng mắt) — khe lớn 5,7 → 13,6
+  ghi_chu: 'Y143-18 ro 4,55 (trung vị) — rỗ nhẹ, điểm nổi bật của Y143-18 là sợi nâu, không phải rỗ'
+gioi_han:
+  - 'dò dải cáp sai khi nền xám (bê tông) — f41820 / f41700 rỗ rõ nhưng rong_cap 1.311 / 1.081 px → số rỗ sai; cần dò cáp tốt hơn'
+  - 'màu nâu loang: đoạn nâu đậm chỉ ~29 % chiều cao; phần ô-liu dưới bị ánh xanh nền lẫn → nau_hang đo thấp hơn mắt thấy'
+vet_mai_bong:   # Tin #2672 / #2673 — mép sợi mài BÓNG (box 1 Y143-24, Andy + James: ĐẠT) · code scripts/vet_mai_bong.py
+  pham_vi: 'cáp lớn (Big cable — old_video 2 / 3 / 4), 98 ảnh · 2.366 ô 44 px × 470 hàng nằm trọn trên cáp (bỏ 15 % mỗi biên — biên trái sáng do hướng sáng)'
+  tuong_phan_min: 30      # đỉnh − trung vị hàng · phân bố p50 15,7 · p95 24,7 · p99 27,8 · box 1 36,2 (hạng 100 %)
+  lien_min: 0.6           # tỉ lệ hàng có tương phản ≥ 20 · p50 0,26 · p95 0,74 · box 1 0,81 (hạng 97 %)
+  rong_max_px: 8          # bề rộng nửa đỉnh · p50 11 · box 1 5 (hạng 1 %) — ≈ 0,14 sợi cáp B
+  ket_qua: '9 ô / 2.366 (0,38 %) · 5 / 98 ảnh (video_3 · video_4) — cả 9 ô bằng mắt đúng dạng vệt mép sợi bóng như box 1'
+  muc: 'NHẸ — ghi nhận (cờ thông tin), không tính lỗi; CHƯA loại khỏi chuỗi gom lại của luat_anh (chờ Andy — Tin #2671 đề xuất)'
+ket_luan_anh: nguoi_xem   # cờ nào bật → người xem (không vào luật không đạt của luat_anh_xuoc_v0)

@@ -1,0 +1,34 @@
+# Luật CẤP ẢNH xước / mài mòn / deposit / keo — TẠM, theo Andy phiên 68 (Tin #2656–#2660), 2026-11-20
+# Nguồn nguyên văn: docs/records/source/20261120_andy_aln_luat_xuoc_chuoi_y143_08.md · _deposit_theo_xoan_y143_06.md · _keo_cao_su_bien_mau_cap.md
+# Code: scripts/luat_anh.py · báo cáo: ALN-RPT-055 §11. Chưa phải QĐ. Sửa → tăng phien_ban.
+phien_ban: 0.5
+# 0.1 (Tin #2659): chuỗi > 1/2 chiều cao ảnh, gom theo tâm x ≤ 0,5 sợi → 7 / 11 khớp
+# 0.5 (Tin #2663 — Andy: Y143-12 / 14 / 16 phải KHÔNG ĐẠT): chuỗi gồm cả DEPOSIT nằm cùng đường (Y143-16 xước chạy tiếp thành deposit cùng sợi: 7,4 → 9,2 sợi) · box Andy 11 / 11 · box máy 9 / 11
+# 0.4 (Tin #2662, case 5 Y143-10): mài mòn LỐM ĐỐM ≥ 4 đốm → không đạt · mài mòn kéo dài như xước vẫn tính vào chuỗi xước (đã có từ 0.2)
+# 0.3 (Tin #2660): Andy (a) 'GOM LẠI > 1/2' = TỔNG chiều dài các đoạn (hợp theo y từng chuỗi), không chỉ chuỗi dài nhất · tắt gộp theo pixel (Andy (b) 0,5 sợi áp đúng đã cho 2–3 box / đường)
+# 0.2: chuỗi đi theo vết xiên (nối từng box) · đo bằng SỢI (1/2 ảnh cáp A = 7,8 sợi) · gồm xước + mài mòn · deposit theo diện tích · keo → người xem
+soi_px_theo_cap: {A: 69.3, B: 56.0, C: 43.6}   # = configs/chuan_v02_khoa.yaml
+chuoi:
+  lop: [LONG_SCRATCH, ABRASION, DEPOSIT]   # Y143-10: mài mòn + xước cùng một đường · Y143-16 (v0.5): xước nối deposit cùng sợi
+  lech_ngang_max_soi: 1.0         # box kế tiếp lệch tâm ≤ 1 sợi so với box trước (đi theo vết xiên)
+  khe_max_soi: 3.0                # khe dọc ≤ 3 sợi vẫn cùng chuỗi (Y143-04 khe 2,64 sợi vẫn 1 đường — Andy Tin #2657)
+  tinh: tong                      # tong = Σ chiều dài phủ của mọi chuỗi · max = chuỗi dài nhất (v0.2)
+  khong_dat_khi_dai_min_soi: 7.8  # Andy (a) "gom lại > 1/2 chiều cao" — 540 px / 69,3 = 7,8 sợi (cáp A); dùng SỢI để cáp B / C cùng thang
+mai_mon:
+  khong_dat_khi_so_dom_min: 4     # Andy: 'lỗm chỗm abrasion thế này trên 4 cho là lỗi' — ảnh mẫu có 4 đốm (2 · 4 · 5 · 8) = không đạt → ≥ 4 — Andy XÁC NHẬN '>= 4' (Tin #2664)
+deposit:
+  khong_dat_khi_tong_soi2_min: 3.0  # Y143-06 6,2 sợi² không đạt · 02 0,6 · 16 1,0 · box 6 0,37 chấp nhận → ngưỡng giữa 1,0 và 6,2
+keo:
+  cau_hinh: configs/chan_doan_keo_v0.yaml   # cờ "nghi keo" → NGƯỜI XEM (chưa tách được bóng nắng, SC-20261120-10)
+gop_box:   # vẽ nhãn (T66 + Andy (b)): hai box liên tiếp trong chuỗi
+  khe_gop_max_soi: 0.5          # khe ≤ 0,5 sợi → gộp (luật cũ QĐ 164 / REF-016)
+  lien_pixel_ti_nen: null       # TẮT v0.3 — gộp quá tay (Y143-04 → 1 box / đường; Andy muốn 2–3). Đề xuất T66 cũ: khe > 0,5 sợi nhưng cạnh dọc trong khe ≥ 2 × nền → vết còn liền → gộp (Tin #2657: cạnh trong khe 197–215 ↔ nền 60)
+kiem_tren_box_rf_tho:   # Tin #2681 (scripts/khao_sat_suoc_doc_box.py) — luật gom lại ≥ 7,8 sợi trên box RF TOP-7 CHƯA người sửa
+  ket_qua: 'Suoc doc (V, có box RF 15 / 24) 15 / 15 vượt · good inspection_40 còn lại 29 / 29 · good video khác 309 / 368 (84 %) — AUC 0,56 / 0,72'
+  ket_luan: 'ngưỡng 7,8 ĐÚNG trên box người sửa (Y143 11 / 11) nhưng box RF thô gồm cả mép / rãnh sợi → gần mọi ảnh vượt; chỉnh SỐ không cứu được (không ngưỡng nào tách) — cần LỌC BOX trước khi gom (vd xác nhận người / đặc trưng box), không hạ / nâng 7,8'
+xuoc_anomaly:   # Andy Tin #2694 — 10 ảnh `anomaly/Srcatch` (9 inspection_04 · 1 _14) ↔ mài mòn anomaly (17) ↔ mài mòn good cùng video (82) · scripts/so_sanh_nhom_mau.py
+  dac_tinh_chinh: 'o_pxs — % pixel vạch sáng mảnh trong ô 1,5 × 4 sợi DÀY NHẤT (búi vạch sáng rối, tập trung)'
+  o_pxs_min: 16          # xước anomaly 7 / 10 · mài mòn anomaly 2 / 17 · good 0 / 82 (≥ 14: 8 / 10 · 5 / 17 · 10 / 82)
+  ho_tro_coh_max: 0.93   # vân bị phá: 7 / 10 · 3 / 17 · 3 / 82
+  auc: {xuoc_vs_good: 0.95, xuoc_vs_mai_mon_anomaly: 0.90}
+  muc: 'nghi xước nặng → người xem (n = 10, TẠM)'

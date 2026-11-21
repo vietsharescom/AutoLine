@@ -378,6 +378,29 @@ Tệp chép từ LVL (`D:\LineVue_Label`, đóng băng 2026-10-28 23:43, xem LVL
 | docs/records/source/20261119_andy_aln_qd388_quy_trinh_ipo_5m.md | chat phiên ALN 65 (2026-11-19) — QĐ 388 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261119_andy_aln_qd389_duyet_aln361_tri_bias.md | chat phiên ALN 65 (2026-11-19) — QĐ 389 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261119_andy_aln_qd390_duyet_kien_truc_quan_tri_rpt056.md | chat phiên ALN 65 (2026-11-19) — QĐ 390 (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_abrasion_hai_bien.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_anomaly_abrasion.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_cap_lon_cham_mai_mon_canh.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_cap_nho_soi_bien_mau_ro.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_case2_xuoc_2_duong_y143_04.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_case6_y143_12_14_16.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_crush_nho_hiem.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_deposit_anomaly.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_deposit_theo_xoan_y143_06.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_keo_cao_su_bien_mau_cap.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_luat_xuoc_chuoi_y143_08.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_mai_mon_lom_dom_y143_10.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd395_chuan_hoa_template_vong_doi_ipo.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd396_tieu_chuan_cap_anh_v05.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd397_gom_vung_bo_sung_2674.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd398_luu_nguong_vung_day_dac.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd399_chot_nguong_abrasion.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_qd400_chot_nguong_scratch.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_suoc_doc_case2_toan_bo.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_suoc_noi_gan.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_tieu_chi_review_xuoc_v0.md | chat phiên ALN 67 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_welded_chay_tran.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
+| docs/records/source/20261120_andy_aln_xuoc_anomaly.md | chat phiên ALN 68 (2026-11-20) — lời Andy nguyên văn (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261119_andy_aln_qd391_commit_claude_bao_andy.md | chat phiên ALN 65 (2026-11-19) — QĐ 391 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261119_andy_aln_qd392_luat_phan_xu_va_gd1.md | chat phiên ALN 65 (2026-11-19) — QĐ 392 (viết tại dự án, không chép) | — | — |
 | docs/records/source/20261119_andy_aln_qd393_duyet_gd4_tang_g.md | chat phiên ALN 66 (2026-11-19) — QĐ 393 (viết tại dự án, không chép) | — | — |

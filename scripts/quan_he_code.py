@@ -139,7 +139,8 @@ def _ung_vien(n: Nut) -> set:
     return ({n.ten} if n.loai == "ham" else set()) | n.goi | n.khoa | n.tep_ref | (n.dung if n.loai == "ham" else set())
 
 
-def tim(hat: list[str], sau: int = 2, nuts: list[Nut] = None, exp: bool = False, moi_nut: int = 12, toi_da_nut: int = 40) -> dict:
+def tim(hat: list[str], sau: int = 2, nuts: list[Nut] = None, exp: bool = False, moi_nut: int = 12, toi_da_nut: int = 60) -> dict:
+    # toi_da_nut 40 → 60 (phiên 68): thêm 4 nút chạm LONG_SCRATCH (luat_anh / cvat_luat_anh) đẩy mắt xích top_k ra ngoài trần 40
     """Vòng v: nút chạm biên (hạt giống, rồi tên hàm / tên tệp của vòng trước) → mỗi nút liệt kê mắt xích ĐẶC THÙ nhất của
     nó (ít nút khác dùng nhất). Lan tiếp chỉ theo tên hàm + tên tệp (luồng gọi / luồng dữ liệu), không theo khoá chung —
     xếp hạng toàn cục làm khoá chỉ có ở 1 nút (top_k trong stage1_nhap.yaml) thua từ chung, nên báo theo nút."""

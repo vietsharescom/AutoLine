@@ -93,7 +93,10 @@ def _client():
     if miss:
         raise SystemExit(f"[cvat_t8] thiếu biến môi trường {miss}")
     cl = make_client(os.environ["ALN_CVAT_HOST"], credentials=(os.environ["ALN_CVAT_USER"], os.environ["ALN_CVAT_PASS"]))
-    cl.organization_slug = os.environ["ALN_CVAT_ORG"]
+    muon = os.environ["ALN_CVAT_ORG"]
+    # CVAT phân biệt hoa thường slug (org thật = "AUTOLINE", biến = "autoline" → 404, phiên 68 Tin #2650)
+    co = [o.slug for o in cl.organizations.list()]
+    cl.organization_slug = next((s for s in co if s == muon), None) or next((s for s in co if s.lower() == muon.lower()), muon)
     return cl
 
 

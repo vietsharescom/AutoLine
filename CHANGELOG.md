@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-20 — phiên 68
+- **Ngưỡng theo nhóm lỗi vào technical spec (QĐ 396–400):** `configs/ref018_v3/defect_spec.yaml` v0.12 (muc_anh · ABRASION `nguong_chot_qd399` · LONG_SCRATCH `nguong_chot_qd400` · DEPOSIT · WELDED chảy tràn · co_nguoi_xem) · Sổ V3 · ALN-RPT-053 v1.3 §5b · ALN-RPT-055 v2.15 §11–§12.
+- **Luật cấp ảnh:** `scripts/luat_anh.py` + `configs/luat_anh_xuoc_v0.yaml` v0.5 · CVAT `scripts/cvat_luat_anh.py` (tao / cap_nhat / kiem) · `scripts/gom_vung.py` + `configs/gom_vung_v0.yaml` · `cvat_t8._client` slug hoa / thường.
+- **Khảo sát mẫu Andy:** `scripts/mau_andy.py` + `configs/mau_andy_v0.yaml` · `khao_sat_mau_andy.py` (dùng chung, + đặc tính deposit, CUNG_MASK, ảnh khác cỡ) · `so_sanh_nhom_mau.py` · `chan_doan_keo.py` · `khao_sat_mau_soi.py` · `khao_sat_cap_lon.py` · `vet_mai_bong.py` · `khao_sat_vung_day_dac.py` · `dinh_vi_vung_day_dac.py` · `khao_sat_suoc_doc*.py` · `khao_sat_abrasion_bien.py` · `do_mai_mon_bien.py` · `do_khe_box_xuoc.py` · `vung_chay.py` · YAML tạm chan_doan_keo / be_mat_cap / vung_day_dac / suoc_noi_gan / deposit.
+- `quan_he_code.tim` trần nút 40 → 60 · test mới `test_luat_anh` · `test_chan_doan_keo` · `test_gom_vung` · backlog ALN-374…384.
+
 ## 2026-11-20 — phiên 67
 - END phiên 67: `scripts/cvat_xuoc_v0.py` (review xước cả ảnh trên CVAT local, chưa chạy) · trang review: mọi box bấm, chuột phải đổi lớp, nút số box, box trùng · ALN-373 · SES-67 · SC-20261120-08.
 - **`start` nhanh (Andy Tin #2593):** bước 4 bỏ riêng T4c `test_no_runtime_lvl` (~77 s; bộ đầy đủ vẫn ở git pre-commit + `end` bước 1) · bước 5b không chạy lại `progress.py` (hook SessionStart đã chạy) · AIMS v2.30 §11 + §14.4.

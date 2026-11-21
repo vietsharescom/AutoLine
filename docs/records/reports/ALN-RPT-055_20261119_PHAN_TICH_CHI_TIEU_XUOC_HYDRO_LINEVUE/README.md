@@ -1,5 +1,5 @@
 # ALN-RPT-055 — Phân tích chỉ tiêu vết XƯỚC (LONG_SCRATCH) Hydro ↔ LineVue + đề xuất chuẩn + kế hoạch
-ID: ALN-RPT-055 | Version: v2.0 | Status: DONE (phân tích v2 qua cổng mới, ALN-372) · đề xuất chuẩn bề rộng §7 KHÔNG ĐẠT mức an toàn → CHỜ ANDY chọn hướng chuẩn | Date: 2026-11-20
+ID: ALN-RPT-055 | Version: v2.15 | Status: DONE (phân tích v2 qua cổng mới, ALN-372) · §11 luật CẤP ẢNH v0.5 — **Andy DUYỆT QĐ 396** (TẠM, kiểm độc lập trên OP02 / OP03) | Date: 2026-11-20
 Truy vết: TASK v0.2 **T55** (mới) · T54 · T53 · ALN-355 · QĐ 368 · QĐ 374 · QĐ 380 · QĐ 382 · QĐ 324 · [ALN-CONS-078](../../consultations/ALN-CONS-078_20261119_CONSULTATION_REPORT_DANH_GIA_COPILOT_XUOC.md) · Andy Tin #2504–#2510
 Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) (ALN-DS-003 LineVue · cohort `X140F` 917 ảnh · nhãn Stage 1 `OP04` + `X141`) · đặc tả = [Sổ đặc tính REF-018 V3](../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx)
 **Kết quả cũ đã tra:** [KHAO_SAT_SCRATCH_HYDRO](../../Andy_Note/KHAO_SAT_SCRATCH_HYDRO/ket_luan_thong_ke.md) (142 mask Hydro) · ALN-278 góc trục Hydro · EXP-140 v0.5 (good ↔ anomaly) · ALN-RPT-049 · ALN-RPT-054 (EXP-141) · EXP-116 (nhô / lõm, QĐ 301) · QĐ 298 (coh theo cáp) · EXP-108 / 118 / 138 (đa biến).
@@ -203,9 +203,127 @@ Trên ảnh good cáp A, 96 % vết xước < 1/3 sợi. Y143 (123 box): chấp 
 | P5 | Claude tạo notebook **mới** `chi_tieu_xuoc_v2.ipynb` thay vì cập nhật `chi_tieu_xuoc.ipynb` — trái AIMS §16.5 N2 ("một notebook / chủ đề, cập nhật + chạy lại, không tạo bản mới") | hai notebook cùng chủ đề, dễ đọc nhầm bản cũ | **đã gộp (Andy Tin #2613 "nhìn đây chi_tieu_xuoc.ipynb"):** nội dung v2 viết lại vào `chi_tieu_xuoc.ipynb` theo kiểu hình của bản phiên 65 + KTC 95 % + xác suất (AIMS §16.5 N3b); tệp v2 còn — xoá cần lệnh "xoá" |
 | P4 | Kho nhãn khác **chuẩn chấm** (S1 / S0 chuẩn vết / S0 thư mục khách) nhưng registry không ghi trường chuẩn | dễ gộp nhầm "lỗi" khác nghĩa | **đã làm:** `configs/data_sources.yaml` trường `chuan_cham` (5 tập có kho) · `kiem_ke` hiện cột `chuan_cham` cho từng kho, thiếu → "CHƯA GHI (registry)" |
 
+## 11. LUẬT CẤP ẢNH v0.5 — từ review CVAT của Andy (phiên 68, Tin #2650–#2660) — ĐỌC PHẦN NÀY TRƯỚC
+Dữ liệu: CVAT task 62 — 12 ảnh Y143 (không vẽ mù) · 84 box máy · Andy sửa box + kết luận cả ảnh (HUMAN CONFIRMED, 1 người) · `runs/STAGE1/khao_sat_xuoc/cvat_xuoc_v0.json`. Code `scripts/luat_anh.py` · ngưỡng `configs/luat_anh_xuoc_v0.yaml` · test `tests/test_luat_anh.py` (6) · 0 USD.
+
+### 11.1 Andy sửa gì (84 box máy)
+| giữ đúng lớp | đổi lớp | xoá trùng | xoá (Andy không tính lỗi) | Andy thêm |
+|---|---|---|---|---|
+| 39 | 3 | 11 | 31 | 4 |
+Khớp chuẩn máy ↔ Andy 42 / 73 = 58 % · cùng lớp 39 / 42 · phủ 42 / 46. Andy Tin #2655: **không phải máy nhầm — hai chuẩn chưa khớp, cả hai đang xây** (RPT-038 §9b T65). Chỗ lệch chính = **cáp**: Andy giữ cáp A 40 / 48 · B 1 / 19 · C 1 / 6.
+
+### 11.2 Sáu case Andy chỉ → luật
+| # | ảnh | Andy | số đo | thành luật |
+|---|---|---|---|---|
+| 1 | Y143-02 | vòng đỏ = cáp **biến màu do keo cao su** | tối −14,4 L\* · sắc Δ < 1 · vân còn · ranh ngang 30 px · bám cáp giữa 2 khung | cờ keo → **người xem** (`chan_doan_keo` — 1 mẫu chưa tách được bóng nắng) |
+| 2 | Y143-04 | 2 đường xước dọc; vẽ đúng 2–3 box / đường; luật 0,5 sợi "chưa đúng" | khe trái 0,03 / 0,11 / 0,43 / 2,64 sợi · phải 2,28 / 1,08 | **gộp box khe ≤ 0,5 sợi áp ĐÚNG → trái 2 · phải 3 box = đúng ý Andy**; lỗi cũ = máy không áp luật |
+| 3 | Y143-06 | deposit theo xoắn + overheat (rất nhiều) · vùng 2 máy thiếu · không đạt; xước 3 / 4 / 5 + deposit nhỏ 6 chấp nhận | vùng không tối hơn — chấm tối ×2,3 / ×3,2 · deposit 6,2 sợi² ↔ box 6 0,37 | **deposit tổng ≥ 3 sợi² → không đạt** |
+| 4 | Y143-08 | 1 đường thẳng suốt chiều dài = không đạt; (a) box nhỏ rải rác chấp nhận, **gom lại > 1/2** ảnh = lỗi; (b) khe > 0,5 sợi = 2 box | 14,8 sợi = 95 % ảnh | **xước + mài mòn gom lại ≥ 7,8 sợi (= 1/2 ảnh cáp A) → không đạt** |
+| 5 | Y143-10 (thư mục **good**) | xước nhỏ 1 / 3 / 6 / 7 + mài mòn lốm đốm 2 / 4 / 5 / 8 (8 máy sót) → không đạt; mài mòn kéo dài như xước tính như xước (Tin #2662) | mài mòn sáng +8…+17 L\* ở hông cáp · vết đều ≤ 3,8 sợi | **mài mòn ≥ 4 đốm → không đạt** (v0.4; Y143 không đổi 10 / 11 · OP03-15 đổi đạt → không đạt) |
+| 6 | Y143-12 · 14 · 16 (thư mục **good**) | "áp rule trên thì những trường hợp này không đạt" (Tin #2663) | v0.4: 12,8 · 12,9 sợi ✅ · Y143-16 **7,4 < 7,8** ❌ — xước chạy tiếp thành deposit cùng sợi | **chuỗi tính cả DEPOSIT cùng đường** (v0.5) → Y143-16 9,2 sợi ✅ |
+
+### 11.3 Kết quả — 11 ảnh Andy có kết luận (luật rút từ chính các ảnh này → CHƯA độc lập)
+| bản | trên box ANDY đã sửa | trên box MÁY gốc |
+|---|---|---|
+| v0.1 (chuỗi theo tâm x · % ảnh) | 7 / 11 | — |
+| v0.2 (chuỗi xiên · sợi · chuỗi dài nhất) | 9 / 11 + 1 người xem | 8 / 11 + 2 người xem |
+| v0.3 (gom lại = tổng · gộp 0,5 sợi) | 10 / 11 | 8 / 11 |
+| v0.4 (+ mài mòn ≥ 4 đốm) | 10 / 11 | 8 / 11 |
+| **v0.5 (+ deposit cùng đường vào chuỗi)** | **11 / 11** | **9 / 11** (lệch Y143-20 / 22 cáp B — box máy thừa) |
+v0.3 lệch: box Andy — **Y143-16** gom lại 7,4 sợi < 7,8 (sát ngưỡng; 47 % ảnh) · box máy — **Y143-20 / 22 (cáp B, Andy đạt)** bị kết lỗi do box máy thừa cộng dồn (9,6 / 8,8 sợi) + Y143-16.
+Gộp box xước (vẽ nhãn): Y143-04 Andy 8 → 5 · máy 7 → 2 · Y143-12 máy 5 → 1 · Y143-22 máy 6 → 4.
+
+### 11.4 Đề xuất (việc kế, theo thứ tự)
+1. **Dùng luật v0.3 làm kết luận ĐỀ XUẤT cấp ảnh** trên lô kế (OP02 / OP03): máy điền đạt / không đạt + lý do, Andy chỉ xác nhận → đo khớp độc lập (chưa thấy dữ liệu).
+2. **Box máy cáp B / C** — nguyên nhân 2 / 3 lệch trên box máy; Andy giữ 2 / 25 box ở B / C → lọc box B / C chặt hơn trước khi gom (cần đo trên lô có cáp B / C, không chỉnh theo 2 ảnh).
+3. **Keo** — cần thêm 5–10 mẫu Andy chỉ (video khác) để tách keo ↔ bóng; tới lúc đó cờ keo = người xem.
+4. **Deposit theo xoắn** (máy bỏ sót vùng 2): đặc trưng chấm tối / sần thay độ tối — đưa vào bước tìm deposit khi có thêm mẫu.
+5. Y143-16 sát ngưỡng → giữ 7,8 sợi (= lời Andy "1/2 ảnh"), không hạ theo 1 ảnh.
+
+### 11.5 Áp luật v0.3 làm ĐỀ XUẤT trên lô OP02 / OP03 (Andy Tin #2661 "tiếp tục") — kiểm ĐỘC LẬP
+`scripts/cvat_luat_anh.py tao OP02 | OP03`: CVAT task **63** (OP02) · **64** (OP03) — 20 + 20 ảnh, box máy xước gộp 0,5 sợi (126 → 88 · 136 → 98), thẻ `ket_luan` máy điền sẵn + `may_de_xuat` (lý do), Andy tích `da_xac_nhan`. Khứ hồi ĐẠT.
+| lô | đề xuất máy | theo cáp | thư mục khách |
+|---|---|---|---|
+| OP02 | không đạt 14 · đạt 5 · người xem 1 | A: 11 / 12 không đạt · B: 2 / 6 · C: 1 / 2 | **20 / 20 good** |
+| OP03 | không đạt 14 · đạt 5 · người xem 1 | A: 10 / 12 · B: 2 / 6 · C: 2 / 2 | **20 / 20 good** |
+⚠️ Máy kết "không đạt" 28 / 40 ảnh khách để good. Hai khả năng: (a) box máy thừa cộng dồn (như Y143-20 / 22) → luật quá chặt trên box máy; (b) chuẩn Andy chặt hơn khách (QĐ 324: chuẩn ≠ thư mục khách). Andy xác nhận → `python scripts/cvat_luat_anh.py kiem OP02` tách được (a) ↔ (b).
+
+## 12. BẢNG NGƯỠNG THEO NHÓM LỖI — trạng thái (Andy Tin #2689 / #2690, phiên 68) — nguồn sống, cập nhật khi Andy gửi khảo sát mới
+Chưa ngưỡng nào kiểm trên dữ liệu ĐỘC LẬP (đầu tiên: ALN-375 OP02 / OP03). Danh sách ảnh mẫu Andy: `configs/mau_andy_v0.yaml` (đọc qua `scripts/mau_andy.py`).
+
+### 12.1 Khá chắc
+| nhóm | ngưỡng | vai trò | căn cứ | còn thiếu | tệp |
+|---|---|---|---|---|---|
+| Gộp box xước | khe ≤ 0,5 sợi → gộp | vẽ box | QĐ 164 + QĐ 396 · Y143-04 trái 2 · phải 3 box (= Andy) | — | `configs/luat_anh_xuoc_v0.yaml` gop_box · `scripts/do_khe_box_xuoc.py` |
+| Mài mòn lốm đốm | ≥ 4 đốm → không đạt | luật ảnh | QĐ 396 · Andy xác nhận Tin #2664 | 1 ảnh mẫu (Y143-10) | `configs/luat_anh_xuoc_v0.yaml` mai_mon |
+| Xước nổi / lõm nhỏ lấm chấm | chấm tối nhỏ ≥ 2,0 / sợi² | ghi nhận / cờ | AUC 0,996 · 34 / 34 · R 2 / 139 (trong từng video ≥ 0,997) | 2 video | `configs/suoc_noi_gan_v0.yaml` · `scripts/khao_sat_mau_andy.py` |
+| Vùng xước li ti dày đặc (cả ảnh) | vạch sáng mảnh ≥ 3,85 / sợi² | ghi nhận `day_dac` | QĐ 398 · AUC 0,970 · 20 / 22 · R 4 / 73 | 1 video | `configs/vung_day_dac_v0.yaml` · `scripts/khao_sat_vung_day_dac.py` |
+
+### 12.2 Tạm — còn yếu
+| nhóm | ngưỡng | vai trò | vì sao chưa rõ | việc |
+|---|---|---|---|---|
+| Xước gom lại (xước + mài mòn + deposit cùng đường) | ≥ 7,8 sợi → không đạt | luật ảnh (QĐ 396) | 11 / 11 trên box NGƯỜI sửa; box RF thô vượt 84 % ảnh good | ALN-376 lọc box |
+| Deposit | tổng ≥ 3 sợi² → không đạt | luật ảnh (QĐ 396) | chọn giữa 1,0 ↔ 6,2 từ 1 ảnh | ALN-375 · ALN-380 |
+| Keo cao su | tối ≥ 10 L\* · Δsắc ≤ 3 · ranh ≤ 60 px · vân ≥ 0,8 | cờ người xem | 1 mẫu; bắt nhầm bóng nắng | ALN-379 |
+| Sợi biến màu / rỗ (cáp nhỏ) | nâu ≥ 0,10 hàng · rỗ ≥ 9 / sợi² | cờ người xem | 1 video; rỗ có khe 5,7 → 13,6; sợi nâu chưa có nhóm sạch Andy xác nhận | ALN-379 |
+| Vệt mép sợi mài bóng (cáp lớn) | tương phản ≥ 30 · liền ≥ 0,6 · rộng ≤ 8 px | ghi nhận (nhẹ) | 9 / 9 đúng dạng bằng mắt Claude, chưa nhãn Andy; chưa quyết loại khỏi gom lại | ALN-374 |
+| Gom box vùng (RF điểm thấp) | điểm ≥ 0,04 · ≥ 3 box chồng | đề xuất box vùng (QĐ 397) | chọn theo 1 ảnh OP03-04 | ALN-375 |
+
+### 12.3 Chưa có ngưỡng
+| nhóm | lý do | việc |
+|---|---|---|
+| Xước dọc trục (case 2) | pixel không tách (AUC ≤ 0,72) — vạch gần trùng hướng rãnh sợi (~12°) | ALN-376 |
+| Mài mòn hai biên | so trong cùng ảnh 4 ảnh: vạch sáng ×1,1–2,3 · L\* p90 +6…+12 nhất quán, chưa đủ mẫu | ALN-379 |
+| Crush nhỏ ↔ nổi / lõm | cùng họ số đo — cần thước HÌNH DẠNG | ALN-383 |
+| Chấm / mốc biên–khe (cáp lớn) | mới mô tả xu hướng (biên trái ×2,3 · 50 % trong khe) | — |
+| Vùng dày đặc định vị theo ô | ô 7,5 (chặt) ↔ 6,0 (nhạy) — vùng chồng 6–7,5 | ALN-381 |
+
+### 12.4 Nhóm lỗi tách từ ANOMALY (Andy Tin #2691 trở đi) — đặc tính làm ảnh KHÔNG ĐẠT so cùng dạng ở good
+| nhóm | so với | ngưỡng tạm | căn cứ | trạng thái | tệp |
+|---|---|---|---|---|---|
+| Mài mòn anomaly (17 ảnh inspection_04) | mài mòn good cùng video (82) | vạch tối mảnh ≥ 4,5 / sợi² (11 / 17 · good 22 / 82) · hoặc kết hợp k ≥ 2,5 (11 / 17 · 9 / 82) | AUC 0,79 / 0,82 · mài mòn lan vào giữa cáp, vân bị phá, vệt sáng dài mảnh | TẠM — tách vừa | `scripts/so_sanh_nhom_mau.py` · `runs/STAGE1/so_sanh_nhom_mau/anomaly_Abrassion__Abrassion/` |
+| **Xước anomaly** (10 ảnh `anomaly/Srcatch`, Tin #2694) | mài mòn good cùng video (82) + mài mòn anomaly (17) | % pixel vạch sáng ô dày nhất ≥ 16 → 7 / 10 · mài mòn anomaly 2 / 17 · good 0 / 82 · hỗ trợ coh < 0,93 | AUC 0,95 (↔ good) · 0,90 (↔ mài mòn anomaly) · búi vạch sáng rối tập trung | TẠM — n = 10 | `configs/luat_anh_xuoc_v0.yaml` xuoc_anomaly |
+| **Deposit anomaly** (240 ảnh, 9 nguồn, Tin #2696) | good cùng video (4 video: 65 deposit ↔ 280 good), cùng mask | k = z(L\* p10 thấp) + z(ô vạch sáng) + z(coh thấp) ≥ 4 → 49 / 65 · good 12 / 280 | AUC 0,920 (L p10 0,874 · ô vạch sáng 0,866 · coh 0,842) · nặng = mảng đen sần dọc sợi | TẠM — deposit nhẹ (vệt dơ mờ) sót; 175 ảnh chưa có good cùng video | `configs/deposit_v0.yaml` |
+| **Chảy tràn (Welded LineVue)** (2 ảnh inspection_49, Tin #2697) | cáp thường cùng ảnh + 390 ô good + 108 ô deposit nặng | ô 160 × 460: nứt ≥ 24 % · nhám ≥ 6,0 · coh ≤ 0,91 → 3 / 3 · good 6 / 390 · deposit 0 / 108 | lớp trắng vỏ nứt, rãnh sợi mất | TẠM — 2 ảnh; lớp CHỜ ANDY (QĐ 220 / 258 d = deposit nặng) | defect_spec WELDED_STRAND `dac_tinh_linevue_chay_tran` |
+
+### 12.5 MÀI MÒN — ĐÃ CHỐT vào technical spec (QĐ 399, Andy Tin #2693) — `configs/ref018_v3/defect_spec.yaml` ABRASION `nguong_chot_qd399`
+| dạng | ngưỡng | mức |
+|---|---|---|
+| biên sáng do hướng sáng video | loại trừ — chỉ so cùng ảnh / cùng video | không lỗi |
+| mài mòn biên | L\* p90 ≥ đoạn biên sạch cùng ảnh + 5 · vạch sáng ≥ 1,1× | nhẹ |
+| vệt mép sợi mài bóng | tương phản ≥ 30 · liền ≥ 0,6 · rộng ≤ 8 px | nhẹ |
+| mài mòn vùng | coh ≥ 0,94 (vân còn) | nhẹ |
+| lốm đốm | ≥ 4 đốm | KHÔNG ĐẠT |
+| mòn nặng (lan giữa cáp, vân phá) | k ≥ 2,5 (vạch tối + ô vạch sáng − coh, chuẩn hoá theo mài mòn good) | nghi không đạt → người xem |
+
+### 12.6 XƯỚC — ĐÃ CHỐT vào technical spec (QĐ 400, Andy Tin #2695) — `configs/ref018_v3/defect_spec.yaml` LONG_SCRATCH `nguong_chot_qd400`
+| dạng | ngưỡng | mức |
+|---|---|---|
+| vẽ box | khe ≤ 0,5 sợi → gộp | — |
+| xước rời | dài < 3 sợi | chấp nhận |
+| gom lại (xước + mài mòn + deposit cùng đường) | tổng phủ ≥ 7,8 sợi — trên box đã lọc / người sửa | KHÔNG ĐẠT |
+| vùng li ti dày đặc | cả ảnh vạch sáng ≥ 3,85 / sợi² · ô ≥ 7,5 | ghi nhận `day_dac` |
+| nổi / lõm lấm chấm (+ crush nhỏ) | chấm tối ≥ 2,0 / sợi² | ghi nhận / cờ |
+| dọc trục (case 2) | chưa ngưỡng pixel → dùng gom lại | — |
+| xước nặng (anomaly) | % pixel vạch sáng ô dày nhất ≥ 16 (coh < 0,93 hỗ trợ) | nghi không đạt → người xem |
+
+Đích: gom mọi ngưỡng vào `configs/ref018_v3/decision_spec.yaml` kèm trạng thái MEASURED / THRESHOLD (ALN-377).
+
 ## Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v2.15 | 2026-11-20 | §12.4 chảy tràn / Welded LineVue (Andy Tin #2697) → defect_spec v0.11 |
+| v2.14 | 2026-11-20 | §12.4 deposit anomaly (Andy Tin #2696) — điểm k AUC 0,920 |
+| v2.13 | 2026-11-20 | §12.6 QĐ 400 chốt ngưỡng xước vào technical spec (defect_spec v0.10) |
+| v2.12 | 2026-11-20 | §12.4 xước anomaly (Andy Tin #2694) — ô vạch sáng ≥ 16 % |
+| v2.11 | 2026-11-20 | §12.5 QĐ 399 chốt ngưỡng mài mòn vào technical spec (defect_spec v0.9) |
+| v2.10 | 2026-11-20 | §12.4 nhóm lỗi tách từ anomaly — mài mòn anomaly ↔ good (Andy Tin #2691) |
+| v2.9 | 2026-11-20 | §12 bảng ngưỡng theo nhóm lỗi + trạng thái (Andy Tin #2689 / #2690 "lưu ngay vào báo cáo") — 4 khá chắc · 6 tạm · 5 chưa có |
+| v2.8 | 2026-11-20 | QĐ 396 (Andy Tin #2670) duyệt luật v0.5 + cờ người xem (keo · sợi biến màu / rỗ cáp C) · defect_spec v0.6 · thẻ CVAT OP02 / OP03 lên v0.5 (không đạt 31 · đạt 7 · người xem 2 / 40) |
+| v2.7 | 2026-11-20 | case 6 (Andy Tin #2663) Y143-12 / 14 / 16 không đạt → luật v0.5 chuỗi gồm deposit cùng đường · box Andy 11 / 11 · box máy 9 / 11 |
+| v2.6 | 2026-11-20 | case 5 (Andy Tin #2662) Y143-10 mài mòn lốm đốm → luật v0.4 mài mòn ≥ 4 đốm |
+| v2.5 | 2026-11-20 | §11.5 áp luật v0.3 làm đề xuất trên OP02 / OP03 (CVAT task 63 / 64) — máy kết không đạt 28 / 40 ảnh thư mục good |
+| v2.4 | 2026-11-20 | Phiên 68 (Andy Tin #2650–#2660): §11 luật cấp ảnh v0.3 từ review CVAT task 62 — 4 case Andy (keo · gộp 0,5 sợi · deposit theo xoắn · xước gom lại > 1/2 ảnh) · khớp 10 / 11 box Andy · 8 / 11 box máy · `scripts/luat_anh.py` + `chan_doan_keo.py` + YAML + test |
 | v2.3 | 2026-11-20 | Andy Tin #2621 / #2622: bộ 4 đặc trưng cạnh (E · O · S · F) — `scripts/dac_trung_canh.py` + test · notebook ③c · tổ hợp không hơn năng lượng; hướng cạnh = cờ khe sợi |
 | v2.2 | 2026-11-20 | Andy Tin #2612 / #2613: trình bày bằng HÌNH như notebook phiên 65 — gộp vào `notebooks/chi_tieu_xuoc.ipynb`: ① AUC + KTC 95 % (bootstrap) 5 câu hỏi · ② phân bố theo kho · ③ **xác suất** P(lỗi \| chỉ tiêu) + KTC Wilson · ④ chuẩn sửa được + hình lọt / xem + ma trận nhầm · ⑤ quét ngưỡng (đường) · ⑥ ảnh · ⑦ Hydro · AIMS N3b |
 | v2.1 | 2026-11-20 | Andy Tin #2611: notebook thêm ① TIÊU CHUẨN (sửa → Run All) · ③b quét ngưỡng cạnh · ④ xem ảnh từng vùng 4 kho · **sửa khuyến nghị** — (c) với ngưỡng từ ảnh good không an toàn; không ngưỡng một chỉ tiêu nào vừa an toàn vừa giảm công · khe sợi trong box bỏ |

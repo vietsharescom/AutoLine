@@ -2497,10 +2497,120 @@ items:
   cha: ALN-053
   ten: 'T55 — Andy review tiêu chuẩn xước v0 theo CẢ ẢNH (12 ảnh Y143 không vẽ mù) trên CVAT local → Claude dựng luật cấp ảnh (chuỗi đoạn xước dọc · diện tích deposit cao su · mài mòn) so với kết luận Andy + đếm bỏ sót'
   uu_tien: 1
-  trang_thai: Waiting Andy
+  trang_thai: Done
+  phan_loai: DONE
+  xac_nhan: 'QĐ 396 (Andy Tin #2670) · sổ cái SC-20261120-09 … -19 · CVAT task 62: 11 / 12 ảnh có kết luận · luật cấp ảnh v0.5 khớp 11 / 11 (box Andy)'
   nguoi: 'Andy bật CVAT (localhost:8080 tắt khi chạy 20/11) → Claude `python scripts/cvat_xuoc_v0.py tao` → Andy sửa box + thẻ ket_luan → Claude `kiem` (dự phòng: trang runs/STAGE1/khao_sat_xuoc/review_tieu_chuan_v0.html) · tiêu chí docs/records/source/20261120_andy_aln_tieu_chi_review_xuoc_v0.md · phiên 67 Tin #2635–#2645'
   dod: 'runs/STAGE1/khao_sat_xuoc/cvat_xuoc_v0.json đủ 12 ảnh có ket_luan · bảng luật cấp ảnh ↔ Andy (đúng / sai) · số bỏ sót · đề xuất tiêu chuẩn xước v1 để Andy đặt QĐ'
   tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md §0c–§0d · scripts/cvat_xuoc_v0.py · scripts/trang_tieu_chuan_v0.py'
+- key: ALN-374
+  loai: Decision
+  cha: ALN-053
+  ten: 'Y143-24 (cáp B, Andy + James ĐẠT, Tin #2671) — sửa CVAT task 62 thẻ đạt + box ABRASION · luật "vệt mép sợi mài bóng liền, sáng nhẹ KHÔNG cộng vào gom lại" (chỉ mài mòn lốm đốm mới cộng)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy: đồng ý 2 điểm → Claude sửa luat_anh v0.6 (dùng ngưỡng vet_mai_bong be_mat_cap_v0.yaml) + chạy lại 11 ảnh'
+  dod: 'Y143-24 kết đạt · không đổi 10 ảnh khác · test hồi quy'
+  tai_lieu: 'configs/luat_anh_xuoc_v0.yaml · configs/be_mat_cap_v0.yaml vet_mai_bong · sổ cái SC-20261120-20 / -21'
+- key: ALN-375
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy xác nhận OP02 / OP03 trên CVAT task 63 / 64 (kết luận máy luật v0.5 điền sẵn + box vùng QĐ 397) → Claude `cvat_luat_anh.py kiem` đo khớp ĐỘC LẬP + đếm box vùng đúng / thừa (chỉnh diem_min gom_vung)'
+  uu_tien: 1
+  trang_thai: Waiting Andy
+  nguoi: 'Andy tích da_xac_nhan + Save 40 ảnh'
+  dod: 'khớp luật ↔ Andy trên 40 ảnh chưa thấy · số box vùng đúng / thừa · đề xuất chỉnh ngưỡng'
+  tai_lieu: 'scripts/cvat_luat_anh.py · scripts/gom_vung.py · RPT-055 §11.5 · SC-20261120-15 / -19 / -23'
+- key: ALN-376
+  loai: Task
+  cha: ALN-053
+  ten: 'Cổng LỌC BOX trước khi gom (luật gom lại ≥ 7,8 sợi trên box RF thô vượt ở 84 % ảnh good — Tin #2681) + lọc box cáp B / C (RPT-055 §11.4 đề xuất 2, QĐ 396)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: 'Claude — chờ dữ liệu ALN-375 (box người sửa 40 ảnh) để tìm đặc trưng tách box RF đúng / sai'
+  dod: 'tỉ lệ ảnh good bị kết lỗi trên box máy giảm rõ, không mất ảnh Andy không đạt'
+  tai_lieu: 'configs/luat_anh_xuoc_v0.yaml kiem_tren_box_rf_tho · scripts/khao_sat_suoc_doc_box.py · SC-20261120-26'
+- key: ALN-377
+  loai: Decision
+  cha: ALN-053
+  ten: 'Đưa ngưỡng phiên 68 vào bộ đặc tả máy-đọc REF-018 V3: feature_dictionary (mã F: vạch sáng mảnh · vệt mài bóng · chấm biên / khe · sợi nâu · rỗ · ranh keo · gom lại · chấm tối nhỏ / cặp sáng–tối) + decision_spec (8 nhóm luật, trạng thái MEASURED / THRESHOLD) + 1 bộ chẩn đoán đọc decision_spec + test hồi quy mẫu (Tin #2679)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy đồng ý đổi cấu trúc (khung QĐ 297)'
+  dod: '6 YAML lẻ chỉ còn trỏ · script đọc decision_spec · Sổ sinh lại · test 22 ảnh vùng dày đặc + 11 ảnh Y143 giữ kết quả'
+  tai_lieu: 'configs/ref018_v3/{feature_dictionary,decision_spec}.yaml · luat_anh_xuoc_v0 · chan_doan_keo_v0 · be_mat_cap_v0 · vung_day_dac_v0 · gom_vung_v0 · suoc_noi_gan_v0'
+- key: ALN-378
+  loai: Decision
+  cha: ALN-053
+  ten: 'Kho dữ liệu: thư mục mẫu Andy (good/<nhóm> · anomaly/Abrassion — data_table thừa 173 bản sao; trước đó Little / Big cable) đăng ký registry thành TẬP MẪU CHỈ ĐỊNH hay để tạm · 7 ảnh anomaly/Abrassion MỚI có vào khảo sát mài mòn biên không'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy quyết'
+  dod: 'data_table --check 0 biến động · configs/mau_andy_v0.yaml khớp registry'
+  tai_lieu: 'configs/mau_andy_v0.yaml · scripts/mau_andy.py · SC-20261120-30'
+- key: ALN-379
+  loai: Task
+  cha: ALN-053
+  ten: 'Andy cung cấp thêm mẫu: keo cao su 5–10 ảnh video khác (Tin #2656) · mài mòn biên 5–10 ảnh có khoanh ĐOẠN SẠCH (Tin #2685) · xem ảnh good vượt ngưỡng (vùng dày đặc f7538 · f6416 · f6482 · f3332; nổi / lõm f334 · f84878) có phải lỗi chưa đưa vào'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy chỉ / khoanh'
+  dod: 'đủ mẫu đặt ngưỡng keo ↔ bóng · ngưỡng tỉ lệ mài mòn biên · nhãn 6 ảnh vượt'
+  tai_lieu: 'configs/chan_doan_keo_v0.yaml · scripts/do_mai_mon_bien.py · configs/vung_day_dac_v0.yaml · configs/suoc_noi_gan_v0.yaml'
+- key: ALN-380
+  loai: Task
+  cha: ALN-053
+  ten: 'Deposit THEO XOẮN / overheat (máy sót vùng 2 Y143-06): thêm đặc trưng chấm tối nhỏ + sần vào bước tìm deposit (RPT-055 §11.4 đề xuất 4, QĐ 396)'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: 'Claude'
+  dod: 'đo trên ảnh deposit đã xác nhận: bắt lại vùng sót, không tăng báo thừa'
+  tai_lieu: 'SO_DO Tin #2658 · SC-20261120-12'
+- key: ALN-381
+  loai: Decision
+  cha: ALN-053
+  ten: 'Vùng dày đặc: máy tự gắn vùng khi ô ≥ 7,5 vạch sáng / sợi² (R 5 / 73) · ảnh trong vùng chồng (cả ảnh 3,6–3,9 · ô 6–7,5) → NGƯỜI XEM — đưa lên CVAT / luật (Tin #2677)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy đồng ý cách dùng'
+  dod: 'box vùng day_dac lên CVAT lô kế · đếm đúng / thừa'
+  tai_lieu: 'configs/vung_day_dac_v0.yaml · scripts/dinh_vi_vung_day_dac.py · SC-20261120-25'
+- key: ALN-382
+  loai: Task
+  cha: ALN-053
+  ten: 'Dò dải cáp sai khi nền xám / bê tông (cáp nhỏ f41820 · f41700; cáp lớn 27 / 127) — sửa khao_sat_mau_soi.dai_cap / dùng mask SAM khi có'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: 'Claude'
+  dod: 'dò cáp đúng ≥ 95 % ảnh 3 thư mục cáp nhỏ / lớn'
+  tai_lieu: 'configs/be_mat_cap_v0.yaml gioi_han · scripts/khao_sat_mau_soi.py · scripts/khao_sat_cap_lon.py'
+- key: ALN-383
+  loai: Task
+  cha: ALN-053
+  ten: 'Thước HÌNH DẠNG vết nhỏ — tách crush (lõm lưỡi liềm chữ C viền sáng) ↔ xước nổi / lõm lấm chấm (cùng họ số đo, Tin #2687)'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: 'Claude — cần thêm mẫu crush (hiện 4)'
+  dod: 'đặc trưng hình dạng AUC crush ↔ nổi / lõm ≥ 0,8'
+  tai_lieu: 'configs/suoc_noi_gan_v0.yaml crush_nho · SC-20261120-30'
+- key: ALN-384
+  loai: Decision
+  cha: ALN-053
+  ten: 'Gom kết quả phiên 68 theo NHÓM LỖI: RPT-055 §12 (mỗi nhóm: hình · bảng · ngưỡng · link) hoặc notebook — §11 chưa có vùng dày đặc · cáp lớn / nhỏ · xước dọc · mài mòn biên · nổi / lõm · crush (Tin #2678)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy chọn RPT §12 hay notebook'
+  dod: 'một chỗ đọc theo nhóm lỗi'
+  tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md · SO_DO_ANH_ANDY_DAN.md'
+- key: ALN-385
+  loai: Task
+  cha: ALN-053
+  ten: 'Hồ sơ phiên 67–68: thêm hình (≥ 1 / mục + dòng "Hình:") cho ~50 mục sổ cái SC-20261120-0x…-37 + SC-20261119-01 · 6 vi phạm CONS-078 (check_docs 110 vi phạm mới, QĐ 275 không chặn)'
+  uu_tien: 3
+  trang_thai: To Do
+  nguoi: 'Claude — dùng hình đã đo (crop / bảng) từ runs/STAGE1/khao_sat_* · runs/STAGE1/so_sanh_nhom_mau'
+  dod: 'python scripts/check_docs.py → 0 vi phạm sổ cái mới'
+  tai_lieu: 'docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md · AIMS §11d L4'
 - key: ALN-369
   loai: Decision
   cha: ALN-053
