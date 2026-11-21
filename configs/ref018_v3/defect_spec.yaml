@@ -1,8 +1,16 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.17'
-ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem
+phien_ban: '0.18'
+ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem · 0.18: QĐ 406 vai_spec_qd406
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
+vai_spec_qd406:   # QĐ 406 (Andy Tin #2807 / #2820 / #2821, phiên 71) — vai của technical spec giai đoạn 1 (chỉ LineVue)
+  goi_ten_box: {vai: CHINH, cach: '17 chỉ tiêu Sổ V3 đo trong box (vùng − vành nền) → bộ phân loại học từ nhãn Andy; spec là ĐẦU VÀO, không tự quyết tên bằng ngưỡng',
+                bang_chung: 'EXP-138 C2 macro-F1 0,699 (bỏ-1-video, 343 box) · hơn GPT ≈ +0,2 trên 216 box chung'}
+  goi_y_box: {vai: PHU, cach: '4 cờ (A2 · DĐ · NL · XN) chỉ gắn cờ / xếp thứ tự xem — sau detect GPT + RF, trước SAM 3 và người',
+              cam: 'không lọc · không xếp hạng thay box · không gán lớp (xếp hạng = lọc bỏ: 53 → 31 vết, Tin #2807)',
+              bang_chung: '25 ảnh anomaly: box có cờ đúng 0,33 ↔ không cờ 0,16 · 22 / 53 vết chỉ có box không cờ'}
+  co_chinh_xuoc: {chi_tieu: LONG_SCRATCH.vet_sang_manh_lien, ten: A2, qd: [404, 406], bang_chung: 'box cờ A2 đúng 0,38 · phiên 70 bắt 9 / 18 ảnh xước, 0 / 2 đạt'}
+  muc: EXPLORATORY   # 25 ảnh, 1 người gán nhãn; gọi tên đo trên box Andy / GPT vẽ, chưa trên box RF
 lop:
 - node: LONG_SCRATCH
   duong: DEFECT > MATERIAL_REMOVAL > LONG_SCRATCH

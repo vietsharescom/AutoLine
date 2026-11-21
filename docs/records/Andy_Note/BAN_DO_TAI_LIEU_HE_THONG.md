@@ -8,7 +8,7 @@
 
 | Tên | Mở | Đường dẫn đầy đủ | Vai trò | Phiên bản / trạng thái |
 |---|---|---|---|---|
-| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 455 mục |
+| Thư mục nguồn (QĐ + lời Andy) | [mở](../source) | `D:\AutoLine\docs\records\source` | mọi QĐ nguyên văn; thiết kế chỉ dựa vào đây | thư mục · 456 mục |
 | 3 slide James | [mở](../source/20261009_james_slides) | `D:\AutoLine\docs\records\source\20261009_james_slides` | đề bài gốc (cold start · Stage 1 · Stage 2) | thư mục · 4 mục |
 | QĐ 319 kiến trúc đích | [mở](../source/20261114_andy_aln_qd319_duyet_kien_truc_dich.md) | `D:\AutoLine\docs\records\source\20261114_andy_aln_qd319_duyet_kien_truc_dich.md` | duyệt kiến trúc | v1.0 |
 | QĐ 322 Gold là cổng chấm | [mở](../source/20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md) | `D:\AutoLine\docs\records\source\20261115_andy_aln_qd322_gold_la_cong_khong_la_dieu_kien_bat_dau.md` | Gold giữ chỗ video, vẽ ô 28a | v1.2 |

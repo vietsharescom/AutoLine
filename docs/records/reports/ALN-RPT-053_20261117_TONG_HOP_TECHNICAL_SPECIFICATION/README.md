@@ -1,11 +1,12 @@
 # ALN-RPT-053 — TECHNICAL SPECIFICATION (Đặc tả kỹ thuật) của AutoLine: tổng hợp một chỗ — là gì · nằm ở đâu · cái nào đang dùng / cũ · đã thử gì · kết quả · việc tiếp
-ID: ALN-RPT-053 | Version: v1.4 | Status: DONE — BÁO CÁO SỐNG (cập nhật mỗi khi đặc tả / ngưỡng / thử nghiệm đặc tả thay đổi) | Date: 2026-11-17
+ID: ALN-RPT-053 | Version: v1.5 | Status: DONE — BÁO CÁO SỐNG (cập nhật mỗi khi đặc tả / ngưỡng / thử nghiệm đặc tả thay đổi) | Date: 2026-11-17
 Truy vết: SRS-CS-009 (chuẩn = cây lớp + đặc tả có đo, QĐ 324) · QĐ 292 / 336 / 372 / 374 · TASK v0.2 T52
 Yêu cầu: Andy Tin #2261 / #2262 — *"technical specification đang để rải rác khắp nơi … khi code dùng thì không biết đâu cũ mới, owner cũng không thể kiểm tra … tổng hợp toàn bộ những gì liên quan đặc tính kỹ thuật đến thử nghiệm này, viết báo cáo cho phiên sau tiếp cận dễ, và cập nhật thường xuyên"* · *"phiên này không code, chỉ tổng hợp"*
 Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) ← `configs/data_sources.yaml` · đặc tả = [Sổ đặc tính REF-018 V3](../../references/ALN-REF-018/ALN-REF-018_V3_SO_DAC_TINH.xlsx) ← `configs/ref018_v3/*.yaml`
 **Kết quả cũ đã tra:** `tra_cuu.py` (Technical Specification · Decision Policy · Feature Card · DT09 · vẽ box) · Sổ V3 (`configs/ref018_v3/*.yaml` đầu tệp) · `configs/tieu_chuan_ky_thuat.yaml` · `configs/chuan_v02_khoa.yaml` · grep code đọc từng nguồn (src · scripts · experiments EXP ≥ 130) · RPT-049 §6–§8 · RPT-050 · RPT-051 · RPT-052 · EXP-113 / 134 / 137 / 138 / 139 / 140 / 141 · QĐ 292 / 313 / 319 / 324 / 334 / 336 / 351 / 372 / 374 / 376 · phiên 60 Tin #2229–#2255.
 
 > **ĐỌC NHANH (cho phiên sau):**
+> ★ **[v1.5, QĐ 406 — phiên 71, 21/11] KẾT LUẬN VAI CỦA TECHNICAL SPEC (§5d):** spec **có hiệu quả**; dùng tốt nhất để **GỌI TÊN box** (17 chỉ tiêu đo trong box → bộ phân loại học từ nhãn Andy, EXP-138 0,699 > GPT ≈ +0,2) · **gợi ý box = phụ, ít** (4 cờ chỉ gắn cờ / thứ tự xem, sau GPT + RF, trước SAM 3 — **không lọc, không xếp hạng thay box, không gán lớp**) · **A2 = cờ chính cho xước**.
 > 0. **[v1.1, Andy Tin #2283] BẢNG TỔNG = Sổ V3 sheet `DT00b_BAN_DO`** (máy sinh `scripts/ban_do_dac_ta.py`): A mọi nguồn + trạng thái + code đang đọc · B ngưỡng YAML ↔ số viết cứng trong code (tệp:dòng, KHỚP / LỆCH / ẨN / CŨ) · C 70 feature_id. `python scripts/ban_do_dac_ta.py --check` in mọi chỗ lệch. Bảng §3 dưới = bản chụp 17/11; số luôn mới ở DT00b.
 > 1. **Bảng review chính thức duy nhất = Sổ đặc tính V3 (Excel), mở sheet `DT00_MUC_LUC` trước.** Sổ do máy sinh từ YAML `configs/ref018_v3/` + `configs/chuan_v02_khoa.yaml` — sửa YAML, không sửa Excel.
 > 2. **Báo cáo này = cửa vào**: giải thích Sổ, chỉ ra **cái gì cũ / mới**, **code nào đang đọc nguồn nào**, **thử nghiệm nào ra số nào**.
@@ -57,7 +58,7 @@ Hai bảng: dữ liệu = [DATASET_TABLE](../../../../data/DATASET_TABLE.xlsx) �
 
 | Tệp | Trạng thái | Sheet | Code đọc |
 |---|---|---|---|
-| [defect_spec.yaml](../../../../configs/ref018_v3/defect_spec.yaml) | HIỆN HÀNH | DT21 · DT03 · DT13 | [ref018_v3.py](../../../../src/autoline/ref018_v3.py) · [spec_pack.py](../../../../src/autoline/spec_pack.py) · [ap_spec_xuoc.py](../../../../scripts/ap_spec_xuoc.py) · [bang_view.py](../../../../scripts/bang_view.py) · [chuyen_v2_v3.py](../../../../scripts/chuyen_v2_v3.py) · [cvat_spec_xuoc.py](../../../../scripts/cvat_spec_xuoc.py) · [hinh_mai_mon_10_mau.py](../../../../scripts/hinh_mai_mon_10_mau.py) · [hinh_spec_xuoc_10_mau.py](../../../../scripts/hinh_spec_xuoc_10_mau.py) · [hinh_xuoc_10_mau_andy.py](../../../../scripts/hinh_xuoc_10_mau_andy.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [kiem_k_mai_mon_theo_video.py](../../../../scripts/kiem_k_mai_mon_theo_video.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [stage1_trang.py](../../../../scripts/stage1_trang.py) · [trang_duyet_spec.py](../../../../scripts/trang_duyet_spec.py) · [chay.py](../../../../experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/chay.py) · [trang_verify_1h.py](../../../../experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/trang_verify_1h.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) · [dung_trang_y.py](../../../../experiments/ALN-EXP-143_20261118_KIEM_CHUNG_TOAN_CHUOI_STAGE0/dung_trang_y.py) |
+| [defect_spec.yaml](../../../../configs/ref018_v3/defect_spec.yaml) | HIỆN HÀNH | DT21 · DT03 · DT13 | [ref018_v3.py](../../../../src/autoline/ref018_v3.py) · [spec_pack.py](../../../../src/autoline/spec_pack.py) · [ap_spec_xuoc.py](../../../../scripts/ap_spec_xuoc.py) · [bang_view.py](../../../../scripts/bang_view.py) · [chuyen_v2_v3.py](../../../../scripts/chuyen_v2_v3.py) · [cvat_spec_xuoc.py](../../../../scripts/cvat_spec_xuoc.py) · [hinh_gpt_rf_spec_10_mau.py](../../../../scripts/hinh_gpt_rf_spec_10_mau.py) · [hinh_mai_mon_10_mau.py](../../../../scripts/hinh_mai_mon_10_mau.py) · [hinh_spec_xuoc_10_mau.py](../../../../scripts/hinh_spec_xuoc_10_mau.py) · [hinh_xuoc_10_mau_andy.py](../../../../scripts/hinh_xuoc_10_mau_andy.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [kiem_k_mai_mon_theo_video.py](../../../../scripts/kiem_k_mai_mon_theo_video.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [stage1_trang.py](../../../../scripts/stage1_trang.py) · [trang_duyet_spec.py](../../../../scripts/trang_duyet_spec.py) · [chay.py](../../../../experiments/ALN-EXP-134_20261115_GPT_GOI_TEN_NHAP_B/chay.py) · [trang_verify_1h.py](../../../../experiments/ALN-EXP-139_20261116_DO_BAM_PIXEL_THEO_LOP/trang_verify_1h.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) · [dung_trang_y.py](../../../../experiments/ALN-EXP-143_20261118_KIEM_CHUNG_TOAN_CHUOI_STAGE0/dung_trang_y.py) |
 | [annotation_spec.yaml](../../../../configs/ref018_v3/annotation_spec.yaml) | HIỆN HÀNH (mục spec_v0_2_qd369 = THAY bởi QĐ 372) | DT25 · DT10 · DT11 | [ref018_v3.py](../../../../src/autoline/ref018_v3.py) · [bang_view.py](../../../../scripts/bang_view.py) · [chuyen_v2_v3.py](../../../../scripts/chuyen_v2_v3.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [trang_duyet_spec.py](../../../../scripts/trang_duyet_spec.py) |
 | [machine_spec.yaml](../../../../configs/ref018_v3/machine_spec.yaml) | HIỆN HÀNH | DT20 | [ap_chuan.py](../../../../src/autoline/ap_chuan.py) · [ref018_v3.py](../../../../src/autoline/ref018_v3.py) · [spec_pack.py](../../../../src/autoline/spec_pack.py) · [do_lai_z_abrasion.py](../../../../scripts/do_lai_z_abrasion.py) · [feature_card.py](../../../../scripts/feature_card.py) · [hinh_mai_mon_10_mau.py](../../../../scripts/hinh_mai_mon_10_mau.py) · [kiem_ke.py](../../../../scripts/kiem_ke.py) · [nhap_so_cu_vao_so.py](../../../../scripts/nhap_so_cu_vao_so.py) · [ref018_tu_dien.py](../../../../scripts/ref018_tu_dien.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) |
 | [decision_spec.yaml](../../../../configs/ref018_v3/decision_spec.yaml) | HIỆN HÀNH — KHUNG (chưa có số) | DT09 · DT09b | [ap_chuan.py](../../../../src/autoline/ap_chuan.py) · [ref018_v3.py](../../../../src/autoline/ref018_v3.py) · [ref018_v3.py](../../../../scripts/ref018_v3.py) · [chay_x141.py](../../../../experiments/ALN-EXP-141_20261117_STAGE0_LUOT3_CHUAN_QD372/chay_x141.py) |
@@ -207,6 +208,37 @@ Chi tiết số + hình: sổ cái SC-20261121-05 … -09. Mọi ngưỡng TẠM
 
 Còn thiếu: chỉ tiêu cho deposit **khối nổi to ở mép cáp** (đề xuất "phồng viền cáp" — chờ Andy) · mảng sáng trắng mài mòn (ALN-386) · báo nhầm box NL trên good · Deposit 2 / 3.
 
+## 5d. KẾT LUẬN VAI CỦA TECHNICAL SPEC — phiên 71 (21/11, Andy Tin #2787–#2821) · **QĐ 406** · defect_spec v0.18 `vai_spec_qd406`
+Câu hỏi: spec đặt ở đâu trong luồng GPT → RF-DETR → spec → SAM 3, làm gì là tốt nhất? Thử trên **chỉ LineVue** (QĐ 374), 0 USD (box GPT cũ v23 + RF p23 / RF kiểm chéo), script [hinh_gpt_rf_spec_10_mau.py](../../../../scripts/hinh_gpt_rf_spec_10_mau.py).
+
+**Kết luận (QĐ 406):**
+| Vai | Mức | Cách dùng | Bằng chứng |
+|---|---|---|---|
+| **Gọi tên box** | **CHÍNH** | 17 chỉ tiêu Sổ V3 đo trong box (vùng − vành nền) → bộ phân loại học từ nhãn Andy; spec là **đầu vào**, không tự quyết tên bằng ngưỡng | EXP-138 C2 **0,699** (bỏ-1-video, 343 box) · trên 216 box chung: máy 0,687 ↔ GPT 0,46–0,47 · GPT chỉ hơn ở xước (tên tự do 0,92) |
+| **Gợi ý box (cờ)** | PHỤ, ít | 4 cờ `defect_spec` (A2 · DĐ · NL · XN) gắn cờ / xếp thứ tự xem — **sau detect GPT + RF, trước SAM 3 + người** · **không lọc · không xếp hạng thay box · không gán lớp** | 267 box GPT + RF: có cờ đúng **0,33** ↔ không cờ 0,16 · box chỉ RF: 0,43 ↔ 0,16 · 22 / 53 vết chỉ có box không cờ |
+| **A2 → xước** | cờ chính cho xước | `LONG_SCRATCH.vet_sang_manh_lien` (QĐ 404) | box cờ A2 đúng 0,38 · phiên 70 bắt 9 / 18 ảnh xước, 0 / 2 đạt |
+
+**Kết quả thử (25 ảnh anomaly có nhãn Andy, 85 vết, IoU ≥ 0,3):**
+| Cấu hình | Vết bắt | Box đúng | Box / ảnh |
+|---|---|---|---|
+| chỉ GPT | 23 (0,27) | 0,19 | 4,8 |
+| chỉ RF top-7 | 44 (0,52) | 0,29 | 7,0 |
+| **GPT + RF** | **53 (0,62)** | 0,24 | 10,7 |
+| + spec xếp hạng (bản thử, **bỏ**) | 31 (0,36) | 0,23 | 10,7 |
+| + spec **chỉ cờ** (QĐ 406) | **53 (0,62)** | 0,24 · cờ 0,33 | 10,7 |
+| + SAM 3 mask (10 ảnh hiển thị) | 25 / 43 (box: 29 / 43) | — | — |
+
+Theo cờ: XN 0,54 · A2 0,38 · NL 0,30 · DĐ 0,22. Hình: `runs/STAGE1/gpt_rf_spec/hinh_10_mau_anomaly_ho_tro.jpg` · số `chi_so_co_anomaly_ho_tro.json`.
+
+**Bài học:**
+- Spec xếp hạng / chọn box = **lọc bỏ** kết quả detect (Andy Tin #2807) → 4 cờ bật dọc **dải phản quang** (đo theo ô 1,5 × 4 sợi + ngưỡng cứng, box "chạm ô" là được cờ).
+- **Hai bộ spec khác nhau** (Tin #2818 / #2819): 17 chỉ tiêu Sổ V3 = số liên tục, ranh giới **máy học** từ nhãn · 4 cờ `defect_spec` = ngưỡng cứng do người đặt. Bộ 17 hợp gọi tên; bộ 4 cờ hợp gắn cờ.
+- SAM 3 thừa hưởng box: box chặt → mask bám vết; box lỏng → tràn cả sợi.
+- Thành phẩm hiện tại = box GPT + RF + mask SAM 3 + cờ spec, **chưa có tên lớp, chưa người xác nhận**.
+
+**Mức:** EXPLORATORY (25 ảnh, 1 người gán nhãn; ảnh Q4 cùng video RF đã train; gọi tên đo trên box Andy / GPT vẽ, chưa trên box RF).
+**Chưa quyết (Claude đề xuất):** nâng XN khỏi "tham khảo" (QĐ 402) · gộp Sổ V3 ↔ `defect_spec` về một nguồn.
+
 ## 6. Thử nghiệm liên quan đặc tả (theo thời gian) — kết quả chính
 | Thử nghiệm | Khâu | Kết quả | Dùng vào |
 |---|---|---|---|
@@ -230,9 +262,12 @@ Còn thiếu: chỉ tiêu cho deposit **khối nổi to ở mép cáp** (đề x
 
 | **Phiên 70 chạy thử spec** (21/11, SC-20261121-05 … -09) | CVAT 65 Andy chấm box spec xước · 917 ảnh có z theo video · 10 ảnh xước / mài mòn / deposit trước–sau | xước: P box 50 % · cấp ảnh bắt 3 / 9 · tập độc lập lệch miền · A2 bắt 9 / 18 xước, 0 / 2 đạt · mài mòn k_v bắt 4 / 8 · NL deposit 6 / 10 đúng (Andy) | §5c · defect_spec v0.17 |
 
+| **Phiên 71 luồng Stage 0 GPT → RF → spec → SAM 3** (21/11, SC-20261121-11 / -12) | 25 ảnh anomaly LineVue, nhãn Andy | GPT + RF 53 / 85 vết · spec xếp hạng 31 (bỏ) · spec chỉ cờ 53, cờ đúng 0,33 ↔ 0,16 · SAM 3 25 / 43 | §5d · **QĐ 406** |
+
 EXP-141 là lần đầu chạy đủ chuỗi đặc tả hiện hành trên ảnh mới: phần **tìm + đo** đạt, phần **"là lỗi" một chỉ tiêu** chưa đạt.
 
 ## 7. Quyết định (QĐ) liên quan — đọc theo thứ tự
+**Phiên 71:** **QĐ 406** (vai spec: gọi tên box CHÍNH · gợi ý box bằng cờ PHỤ, không lọc / xếp / gán lớp · A2 cờ chính xước).
 **Phiên 70:** QĐ 402 (phân vai xước chính / phụ / tham khảo) · QĐ 403 (tắt box nổi / lõm cáp B / C) · QĐ 404 (A2 → xước · NL / XN thử deposit) · QĐ 405 (NL chẩn đoán deposit lấm chấm).
 **Phiên 68:** QĐ 396 (luật cấp ảnh v0.5 + cờ người xem) · QĐ 397 (gom box vùng + bổ sung #2674) · QĐ 398 (vùng dày đặc) · QĐ 399 (mài mòn) · QĐ 400 (xước).
 QĐ 212 (abrasion) · QĐ 224–230 (chương trình khảo sát đặc tính) · QĐ 260 / 262 (bảng V2) · QĐ 277 D10 (trạng thái 7 bậc, quyền theo trạng thái) · **QĐ 292 (V3 chính thức, V2 đóng băng)** · QĐ 297 (Phần D khung) · QĐ 298 (coh chờ đo theo cáp) · **QĐ 313 / 319 / 324 / 334 / 351** (nguyên lý) · **QĐ 336 / 337** (hai bảng bắt buộc + máy kiểm) · QĐ 343 / 344 (mã sheet DT · prompt GPT từ Sổ) · QĐ 365–369 (EXP-140, ngưỡng tạm) · **QĐ 372 (chuẩn khoá)** · **QĐ 374 (chỉ LineVue)** · **QĐ 376 (lớp v1)** — nguồn ở `docs/records/source/`.
@@ -248,6 +283,8 @@ QĐ 212 (abrasion) · QĐ 224–230 (chương trình khảo sát đặc tính) �
 | 6 | **ALN-375** kiểm độc lập ngưỡng phiên 68 trên OP02 / OP03 (CVAT 63 / 64) | vận hành | Andy chấm → Claude |
 | 7 | **ALN-376** lọc box trước khi gom · **ALN-380** deposit nhẹ / theo xoắn · **ALN-382** dò cáp nền xám · **ALN-383** thước hình dạng | code | Claude |
 | 7b | **Phiên 70:** chỉ tiêu deposit khối nổi (phồng viền cáp — chờ Andy) · ALN-386 mảng sáng trắng mài mòn · đo báo nhầm box NL / A2 trên good · Deposit 2 / 3 (ALN-378) | đặc tả + code | Claude (phồng viền: Andy quyết) |
+| 7c | **Phiên 71 (QĐ 406):** áp bộ gọi tên 17 chỉ tiêu (EXP-138 C2) lên box GPT + RF 25 ảnh anomaly → cột "tên máy gọi" · sửa cờ bật ở dải phản quang (đo trên mask so vành nền của vết) · đo gọi tên trên box RF | thử nghiệm 0 USD | Claude |
+| 7d | Nâng XN khỏi "tham khảo" · gộp Sổ V3 ↔ `defect_spec` một nguồn | đặc tả | Andy quyết |
 | 8 | **ALN-377** gom mọi ngưỡng vào `decision_spec.yaml` (MEASURED / THRESHOLD) · chốt lớp chảy tràn (welded ↔ deposit nặng) | đặc tả | Andy quyết |
 
 ## 9. Quy tắc cập nhật báo cáo này (để "cập nhật thường xuyên")
@@ -261,6 +298,7 @@ Máy nhắc tự động (hook so ngày tệp này với YAML) **chưa có** —
 ## Lịch sử
 | Version | Ngày | Nội dung |
 |---|---|---|
+| v1.5 | 2026-11-21 | Phiên 71 (Andy Tin #2821 "viết kết luận vào technical spec và báo cáo cập nhật final trước khi thử nghiệm"): **QĐ 406** vai spec — ĐỌC NHANH ★ · §5d (gọi tên CHÍNH · cờ PHỤ không lọc · A2 xước · kết quả 25 ảnh anomaly GPT → RF → spec → SAM 3) · §6 · §7 · §8 7c / 7d · defect_spec v0.18 `vai_spec_qd406` |
 | v1.4 | 2026-11-21 | Phiên 70 (Andy Tin #2784 "ghi vào ngay các báo cáo trên vào spec technical final"): §5c (defect_spec v0.13 → v0.17: vai QĐ 402 · cáp B / C QĐ 403 · A2 → xước QĐ 404 · NL deposit lấm chấm QĐ 405 · kết quả chạy thử) · §6 dòng phiên 70 · §7 QĐ 402–405 · §8 dòng 7b |
 | v1.3 | 2026-11-20 | Phiên 68 (Andy Tin #2698 "ghi vào báo cáo technical spec ngay"): §5b ngưỡng theo nhóm lỗi (LONG_SCRATCH QĐ 400 · ABRASION QĐ 399 · DEPOSIT · WELDED chảy tràn · cờ OTHER) — defect_spec v0.12 · §6 dòng phiên 68 · §7 QĐ 396–400 · §8 ALN-375…383 |
 | v1.2 | 2026-11-18 | §6 dòng EXP-141 có kết quả (RPT-054): tìm vết đạt, cờ `d_canh` không đạt cả 2 ngưỡng · QĐ 379 công tắc `buoc_2_dang_dung` trong YAML |
