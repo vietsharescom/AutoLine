@@ -1,5 +1,9 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-21 — phiên 70
+- **Technical spec chạy thử + ghi chuẩn (QĐ 402–405):** `configs/ref018_v3/defect_spec.yaml` v0.14 → v0.17 (vai xước · tắt box nổi / lõm cáp B / C · `LONG_SCRATCH.vet_sang_manh_lien` (A2) · `DEPOSIT.lam_cham_qd405` · `DEPOSIT.thu_tu_xuoc_qd404`) + Sổ V3 · ALN-RPT-053 v1.4 §5c.
+- `scripts/ap_spec_xuoc.py` (vai · z theo video · cáp tắt) · `scripts/cvat_spec_xuoc.py` (`vung` nhận mask, tắt cáp) · mới: `hinh_spec_xuoc_10_mau.py` · `hinh_mai_mon_10_mau.py` · `hinh_xuoc_10_mau_andy.py` · test `test_ap_spec_xuoc` +2 · backlog ALN-390…392.
+
 ## 2026-11-20 — phiên 68
 - **Ngưỡng theo nhóm lỗi vào technical spec (QĐ 396–400):** `configs/ref018_v3/defect_spec.yaml` v0.12 (muc_anh · ABRASION `nguong_chot_qd399` · LONG_SCRATCH `nguong_chot_qd400` · DEPOSIT · WELDED chảy tràn · co_nguoi_xem) · Sổ V3 · ALN-RPT-053 v1.3 §5b · ALN-RPT-055 v2.15 §11–§12.
 - **Luật cấp ảnh:** `scripts/luat_anh.py` + `configs/luat_anh_xuoc_v0.yaml` v0.5 · CVAT `scripts/cvat_luat_anh.py` (tao / cap_nhat / kiem) · `scripts/gom_vung.py` + `configs/gom_vung_v0.yaml` · `cvat_t8._client` slug hoa / thường.

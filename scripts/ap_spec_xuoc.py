@@ -38,7 +38,29 @@ def nguong() -> dict:
     return {"phien_ban": s["phien_ban"],
             "vs": q["vung_day_dac"]["ca_anh_vach_sang_min_soi2"], "o_vs": q["vung_day_dac"]["o_vach_sang_min_soi2"],
             "o_pxs": q["nang_nghi_khong_dat"]["o_pxs_min"], "coh_nang": q["nang_nghi_khong_dat"]["ho_tro_coh_max"],
-            "ct": q["noi_lom_lam_cham"]["cham_toi_min_soi2"]}
+            "ct": q["noi_lom_lam_cham"]["cham_toi_min_soi2"],
+            "o_noi_lom_tat_cap": list(q["noi_lom_lam_cham"].get("o_tat_tren_cap") or []),   # QĐ 403
+            "vai": {k: v["vai"] for k, v in q.items() if isinstance(v, dict) and "vai" in v}}   # QĐ 402
+
+
+# QĐ 402 (Andy Tin #2750) — đo lại có chuẩn hoá theo good CÙNG VIDEO (cách QĐ 401). Nền = good tập ĐÃ DÙNG cùng video
+# (≥ NEN_MIN ảnh) — không lấy good độc lập làm nền chính nó. Video không có nền → NaN (người xem).
+CHI_SO_Z = ("vs", "o_vs", "o_pxs", "ct")
+NEN_MIN = 5
+
+
+def z_theo_video(d, nen_mask) -> "pd.DataFrame":
+    d = d.copy()
+    for c in CHI_SO_Z:
+        d["z_" + c] = np.nan
+    for v, g in d.groupby("video"):
+        r = d[nen_mask & (d.video == v)]
+        if len(r) < NEN_MIN:
+            continue
+        for c in CHI_SO_Z:
+            s = (r[c].quantile(.75) - r[c].quantile(.25)) / 1.349 or 1e-6
+            d.loc[g.index, "z_" + c] = (g[c] - r[c].median()) / s
+    return d
 
 
 def soi_px(rong: float) -> tuple[str, float]:
@@ -89,10 +111,25 @@ def main() -> int:
     d["video"] = d.anh.str.extract(r"(inspection_\d+|old_video_\d|old_defect_folder|video_\d)", expand=False).fillna("khac")
     for k, v in d.apply(lambda r: co(r, n), axis=1, result_type="expand").items():
         d[k] = v
+    d = z_theo_video(d, (d.tap == "da_dung") & (d.thu_muc == "good") & ~d.ve_mu)
     OUT.mkdir(parents=True, exist_ok=True)
     d.loc[~d.ve_mu].to_csv(OUT / "do.csv", index=False, encoding="utf-8-sig")
     tt = {"nguong_tu_defect_spec": n, "so_anh": len(d), "ve_mu_chi_tinh_tong": int(d.ve_mu.sum()),
           "theo_tap_thu_muc": {}}
+    # QĐ 402: video nào có cả good + anomaly trong tập độc lập (so công bằng); good / anomaly khác video = lệch miền
+    dl = d[(d.tap == "doc_lap") & ~d.ve_mu]
+    tt["doc_lap_video"] = {v: {"good": int((g.thu_muc == "good").sum()), "anomaly": int((g.thu_muc == "anomaly").sum()),
+                               "co_nen": bool(g["z_vs"].notna().all())} for v, g in dl.groupby("video")}
+    from sklearn.metrics import roc_auc_score
+    z = dl.dropna(subset=["z_vs"])
+    y = z.thu_muc == "anomaly"
+    tt["doc_lap_z_theo_video"] = {"n": len(z), "anomaly": int(y.sum()), "good": int((~y).sum())}
+    for c in CHI_SO_Z:
+        tt["doc_lap_z_theo_video"][c] = {
+            "auc_tho": round(float(roc_auc_score(y, z[c])), 3) if 0 < y.sum() < len(z) else None,
+            "auc_z": round(float(roc_auc_score(y, z["z_" + c])), 3) if 0 < y.sum() < len(z) else None,
+            **{f"z>={k}": {"anomaly": round(float((z[y]["z_" + c] >= k).mean()), 3), "good": round(float((z[~y]["z_" + c] >= k).mean()), 3)}
+               for k in (2, 3)}}
     for (tap, tm), g in d.groupby(["tap", "thu_muc"]):
         tt["theo_tap_thu_muc"][f"{tap}|{tm}"] = {"n": len(g), **{k: int(g[k].sum()) for k in ("co_day_dac", "co_o_day_dac", "co_nang", "co_noi_lom")},
                                                  "trung_vi": {k: round(float(g[k].median()), 3) for k in ("vs", "o_vs", "o_pxs", "ct")}}

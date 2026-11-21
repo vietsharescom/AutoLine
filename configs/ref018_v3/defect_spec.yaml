@@ -1,5 +1,5 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.13'
+phien_ban: '0.17'
 ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
@@ -437,34 +437,53 @@ thang_muc:
   phan_biet: 'vs abrasion: bóng mịn ≤ 0,046 · vs deposit: ngang ≤ 0,58 sợi · vs welded: ngang ≤ 0,93 sợi · vs crushed: dài / rộng ≥ 3,5 (crushed < 3,5) · vs phản sáng / mép sợi: hướng cắt sợi'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
   nguong_chot_qd400:   # Andy Tin #2695 "scratch đã có ngưỡng rồi. bổ sung ngay vào technical spec" — máy đọc; TẠM tới kiểm độc lập (ALN-375)
+    vai_qd402: 'Andy Tin #2750 duyệt phân vai (Tin #2749): CHÍNH = gom_lai_khong_dat + gop_box + roi_chap_nhan · PHỤ (cờ người xem) = vung_day_dac + noi_lom_lam_cham · THAM KHẢO (không cờ) = nang_nghi_khong_dat'
     gop_box:            # vẽ nhãn (QĐ 164 + 396) — Y143-04 trái 2 · phải 3 box
+      vai: chinh       # QĐ 402 — vẽ box trước khi gom
       khe_gop_max_soi: 0.5
       script: scripts/luat_anh.py
     roi_chap_nhan:      # xước rời
+      vai: chinh       # QĐ 402
       dai_max_soi: 3.0
       muc: chap_nhan
     gom_lai_khong_dat:  # QĐ 396 — xước + mài mòn + deposit cùng đường (chuỗi lệch ngang ≤ 1 sợi, khe ≤ 3 sợi), tổng phủ
+      vai: chinh       # QĐ 402 — tiêu chí CHÍNH kết luận ảnh (cần box đã lọc, ALN-376)
       tong_phu_min_soi: 7.8
       dieu_kien: 'chỉ trên box ĐÃ LỌC / người sửa — box RF thô vượt ở 84 % ảnh good (ALN-376)'
       muc: khong_dat
       script: scripts/luat_anh.py
     vung_day_dac:       # QĐ 398 — xước li ti dày đặc (vạch SÁNG mảnh top-hat 7 px ≥ 8 L*, dài ≥ 3 × rộng)
+      vai: phu         # QĐ 402 — chỉ cờ người xem, không tự kết luận
       ca_anh_vach_sang_min_soi2: 3.85    # AUC 0,970 · 20 / 22 · good 4 / 73
       o_vach_sang_min_soi2: 7.5          # định vị ô 1,5 × 4 sợi (chặt; 6,0 = nhạy) — vùng chồng 6–7,5 → người xem
       muc: ghi_nhan_day_dac
       script: scripts/khao_sat_vung_day_dac.py
     noi_lom_lam_cham:   # xước nổi / lõm nhỏ lấm chấm (+ crush nhỏ cùng họ, Tin #2686 / #2687)
+      vai: phu         # QĐ 402 — chỉ cờ người xem; CVAT 65 P 3 / 6
+      o_tat_tren_cap: [B, C]            # QĐ 403 (Tin #2752): box cấp Ô tắt trên cáp B / C (rãnh sợi tối → 10 mẫu: good báo nhầm 5 / 5 → 1 / 5); cờ CẢ ẢNH giữ
       cham_toi_min_soi2: 2.0             # AUC 0,996 · 34 / 34 · good 2 / 139 · crush 4 / 4
       ho_tro: {cap_sang_toi_min_soi2: 1.0, cham_sang_min_soi2: 0.6, coh_max: 0.965}
       muc: ghi_nhan_co
       script: scripts/khao_sat_mau_andy.py
     doc_truc:           # xước dọc trục (case 2) — pixel KHÔNG tách (AUC ≤ 0,72, vạch gần trùng rãnh sợi ~12°) → dùng gom_lai_khong_dat
+      vai: khong_co    # QĐ 402 — pixel không tách, dùng gom_lai_khong_dat
       nguong_pixel: null
     nang_nghi_khong_dat:   # xước anomaly (Tin #2694) — búi vạch sáng rối tập trung
+      vai: tham_khao   # QĐ 402 — ghi số đo, KHÔNG cờ (409 ảnh ngược chiều · CVAT 65 P 2 / 4)
       o_pxs_min: 16                      # % pixel vạch sáng ô 1,5 × 4 sợi dày nhất · xước anomaly 7 / 10 · mài mòn anomaly 2 / 17 · good 0 / 82
       ho_tro_coh_max: 0.93               # 7 / 10 · 3 / 17 · 3 / 82
       muc: ro_nguoi_xem
       script: scripts/so_sanh_nhom_mau.py
+      dung_thu_deposit: DEPOSIT.thu_tu_xuoc_qd404   # QĐ 404 (Andy Tin #2782)
+    vet_sang_manh_lien:   # QĐ 404 — Andy Tin #2782 "a2 đạt yêu cầu test chỉ tiêu scratch" (A2 = cùng phép đo ABRASION.vet_mep_soi_bong)
+      vai: phu            # đề xuất box xước dài + cờ người xem (Tin #2777) — chưa kiểm độc lập (ALN-375)
+      o_px: [44, 470]     # ô ngang × dọc trên thân cáp, bỏ 15 % mỗi mép, nền màu ≤ 2 %
+      tuong_phan_min: 30  # đỉnh − trung vị hàng (L*), trung vị các hàng
+      lien_min: 0.6       # tỉ lệ hàng có tương phản ≥ 20
+      rong_max_px: 8      # bề ngang nửa đỉnh (trung vị) — KHÔNG áp "rộng < 0,25 sợi → không lỗi" của thang V2 cho chỉ tiêu này
+      bang_chung: '21 ảnh mẫu xước Andy (Srcatch 9 + Y143 task 62 12): bắt 9 / 18 ảnh lỗi · ảnh đạt 0 / 2 · Andy xác nhận ô A2 ảnh 1 / 4 / 6 thư mục Abrassion = xước dài (Tin #2772) · bắt dạng VỆT DÀI LIỀN, sót xước búi ngắn'
+      muc: co_xuoc_dai_nguoi_xem
+      script: scripts/vet_mai_bong.py
   muc_anh_bo_sung: 'QĐ 397 (#2674): xước rời dài < 3 sợi → chấp nhận · xước nhẹ dạng đốm sát nhau = VÙNG DÀY ĐẶC (REF-016 V8) — đo VẠCH SÁNG MẢNH (top-hat 7 px ≥ 8 L*), không đo vết tối (EXP-072 sai công cụ); QĐ 398 (Tin #2677 «lưu vào»): ngưỡng TẠM vạch sáng mảnh ≥ 3,85 / sợi² (AUC 0,968, 22 ảnh Andy ↔ 73 good inspection_05 — configs/vung_day_dac_v0.yaml) · RF thấy vùng nhưng điểm thấp → gom_vung_v0.yaml'
   muc_anh: 'QĐ 396 (TẠM v0.5, luat_anh_xuoc_v0.yaml): xước + mài mòn + deposit cùng đường GOM LẠI ≥ 7,8 sợi (= 1/2 chiều cao ảnh cáp A) → ảnh KHÔNG ĐẠT; box nhỏ rải rác gom < 7,8 → chấp nhận (Y143-08 một đường 14,8 sợi không đạt · chấm đen 0,6 × 1,6 sợi chấp nhận) · vẽ box: khe ≤ 0,5 sợi gộp, > 0,5 tách (QĐ 164 áp đúng — Y143-04 trái 2 · phải 3 box)'
 - node: ABRASION
@@ -490,6 +509,7 @@ thang_muc:
       rong_max_px: 8
       muc: nhe
       script: scripts/vet_mai_bong.py
+      xem_qd404: 'cùng phép đo = LONG_SCRATCH.vet_sang_manh_lien (QĐ 404, Andy: hình dạng vệt sáng mảnh liền = xước dài) — khối này giữ nguyên, chưa có lệnh bỏ' 
     vung_nhe:           # vân còn (giữ thang cũ coh 0,94–0,98) — OP03-04 vùng 6 / 7 coh 0,97–0,98 · mài mòn good p50 0,950
       coh_min: 0.94
       muc: nhe
@@ -547,6 +567,25 @@ thang_muc:
     theo_xoan: 'chấm tối nhỏ ×2–3 + sần, KHÔNG tối hơn (Y143-06, Tin #2658) — máy dễ sót (ALN-380)'
     gioi_han: 'deposit nhẹ (vệt dơ tối mờ nhỏ) sót · cần good cùng video làm nền · 175 ảnh (_09 _14 _20 _22 old) chưa đánh giá'
     script: 'CUNG_MASK=1 scripts/khao_sat_mau_andy.py "anomaly/Deposit"'
+  lam_cham_qd405:   # QĐ 405 — Andy Tin #2784 "đưa chỉ tiêu này vào chẩn đoán vùng deposit vết rất thông dụng trên bề mặt cáp" — máy đọc · TẠM tới kiểm độc lập (ALN-375)
+    vai: phu            # chẩn đoán VÙNG deposit dạng LẤM CHẤM (chấm tối nhỏ theo sợi xoắn, vết quá nhiệt) → đề xuất box lớp DEPOSIT + người xác nhận
+    cham_toi_min_soi2: 2.0   # = LONG_SCRATCH.noi_lom_lam_cham: tối hơn nền median 15 px ≥ 12 L*, đếm chấm / sợi²; box = ô 1,5 × 4 sợi; cáp B / C tắt box ô (QĐ 403)
+    pham_vi: 'CHỈ deposit LẤM CHẤM — KHÔNG dùng cho khối deposit NỔI to ở mép cáp (Andy Tin #2783 ảnh 3 / 8) · overheat ĐANG HÌNH THÀNH (giãn nở bề mặt, ảnh 1) không tính deposit lớn'
+    bang_chung: 'cả ảnh ≥ 2,0: deposit 59 / 230 ↔ good cùng video 4 / 280 · Andy 10 ảnh: đúng 6 / 10 (2 4 5 7 9 10) · khối nổi 2 · sót 1 · overheat sớm 1'
+    chua_kiem: 'báo nhầm box ô trên good chưa đo · Deposit 2 / 3 chưa đo (ALN-378)'
+    script: scripts/cvat_spec_xuoc.py (vung — SPEC_NOI_LOM) · scripts/hinh_xuoc_10_mau_andy.py --deposit-nl
+  thu_tu_xuoc_qd404:   # QĐ 404 — Andy Tin #2782: NL / XN của xước dùng THỬ chẩn đoán deposit vết QUÁ NHIỆT trên sợi xoắn ("vết này rất thường có trong deposit") — THỬ, chưa vào kết luận
+    trang_thai: THU
+    nl_cham_toi:        # = LONG_SCRATCH.noi_lom_lam_cham (chấm tối nhỏ: tối hơn nền median 15 px ≥ 12 L*)
+      cham_toi_min_soi2: 2.0
+      ket_qua_thu: 'anomaly/Deposit (cùng mask, không _14 / vẽ mù): cả ảnh ≥ 2,0 → deposit 59 / 230 (26 %) · good cùng video 4 / 280 (1 %) · AUC thô 0,759 · ≥ 1,5 → 34 % ↔ 1 % · CHỈ video có good (_05 _15 _19 _29): deposit 5 / 65 · z theo video ≥ 2 → 46 % ↔ 7 % (AUC 0,696)'
+    xn_vach_sang:       # = LONG_SCRATCH.nang_nghi_khong_dat
+      o_pxs_min: 16
+      coh_max: 0.93
+      ket_qua_thu: 'deposit 44 / 230 · good 3 / 280 · AUC thô (o_pxs) 0,645'
+    gioi_han: '165 / 230 ảnh deposit ở video KHÔNG có good (_20 _22 old) → tỉ lệ chung lệch miền; Deposit 2 / 3 chưa đo (ALN-378)'
+    andy_danh_gia_10_anh: 'Andy Tin #2783 (hình hinh_deposit_nl_10.jpg): NL ĐÚNG deposit LẤM CHẤM 6 / 10 (ảnh 2 4 5 7 9 10) · ảnh 3 / 8 deposit NỔI TO ở mép cáp — box NL có nhưng không quét được khối nổi (NL chỉ cho lấm chấm, cần chỉ tiêu khác) · ảnh 6 sót · ảnh 1 = overheat ĐANG HÌNH THÀNH, giãn nở bề mặt, chưa phải deposit lớn → NL dùng cho deposit LẤM CHẤM, không cho khối nổi'
+    script: runs/STAGE1/khao_sat_mau_andy/anomaly_Deposit_cung_mask/do.csv (số đo cũ, 0 USD)
   muc_anh: 'QĐ 396: deposit tổng ≥ 3 sợi² → ảnh KHÔNG ĐẠT (Y143-06 6,2 sợi²; box nhỏ 0,37 sợi² chấp nhận — mức theo CỠ) · deposit THEO XOẮN / overheat: KHÔNG tối hơn mặt cáp — khác ở chấm tối nhỏ ×2–3 + sần (máy dễ sót) · deposit nối tiếp xước cùng sợi → tính vào chuỗi gom lại · KEO CAO SU (Tin #2656): mặt cáp TỐI ĐI ~14 L*, sắc a* / b* gần như không đổi, VÂN CÒN (không "che vân"), ranh ngang ~30 px bám cáp → cờ NGƯỜI XEM (chan_doan_keo_v0.yaml)'
 - node: WELDED_STRAND
   ten_v2: Welded strand — chảy hàn (kim loại chảy, QĐ 220)

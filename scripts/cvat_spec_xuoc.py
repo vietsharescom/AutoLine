@@ -54,12 +54,13 @@ def labels():
     return labs
 
 
-def vung(a: dict, n: dict) -> tuple[dict, dict]:
-    """Số đo cả ảnh (dac_trung) + box vùng theo 3 ngưỡng ô của spec."""
+def vung(a: dict, n: dict, m: np.ndarray | None = None) -> tuple[dict, dict]:
+    """Số đo cả ảnh (dac_trung) + box vùng theo 3 ngưỡng ô của spec. `m` = mask dải cáp (mặc định: SAM X140F theo ma_goc)."""
     soi = SOI_CAP.get(a.get("cap") or "A", 69.3)
     KS.SOI = soi
     p = RAW / a["path"]
-    m = cv2.imread(str(X140F / "dai_cap" / "mask" / f"{a['ma_goc']}.png"), 0) > 0
+    if m is None:
+        m = cv2.imread(str(X140F / "dai_cap" / "mask" / f"{a['ma_goc']}.png"), 0) > 0
     r = KS.dac_trung(p, m)
     lab = cv2.cvtColor(cv2.imread(str(p)).astype(np.float32) / 255, cv2.COLOR_BGR2Lab)
     L = cv2.GaussianBlur(lab[:, :, 0], (0, 0), 0.8)
@@ -83,6 +84,8 @@ def vung(a: dict, n: dict) -> tuple[dict, dict]:
             g = {"SPEC_DAY_DAC": s(iV) / (nn / soi ** 2), "SPEC_XUOC_NANG": s(iP) / nn * 100, "SPEC_NOI_LOM": s(iC) / (nn / soi ** 2)}
             t = {"SPEC_DAY_DAC": n["o_vs"], "SPEC_XUOC_NANG": n["o_pxs"], "SPEC_NOI_LOM": n["ct"]}
             for k in LOP_SPEC:
+                if k == "SPEC_NOI_LOM" and (a.get("cap") or "A") in n.get("o_noi_lom_tat_cap", []):
+                    continue                                  # QĐ 403: box ô nổi / lõm tắt trên cáp B / C
                 if g[k] >= t[k]:
                     o[k][y:y + h, x:x + w] = 1
                     mx[k] = max(mx[k], g[k])

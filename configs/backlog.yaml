@@ -2627,19 +2627,22 @@ items:
   cha: ALN-053
   ten: 'Xước: 3 chỉ tiêu pixel (vạch sáng 3,85 · ô vạch sáng 16 % · chấm tối 2,0) KHÔNG giữ trên tập độc lập 409 ảnh (nặng 3 % anomaly ↔ 9 % good) → đề xuất chuẩn hoá theo good cùng video (như deposit / QĐ 401) rồi chạy lại ap_spec_xuoc (Tin #2721)'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: 'Andy duyệt hướng chuẩn hoá theo video → Claude sửa defect_spec + chạy lại'
   dod: 'tập độc lập: tỉ lệ cờ anomaly > good ở cả 3 chỉ tiêu'
   tai_lieu: 'scripts/ap_spec_xuoc.py · runs/STAGE1/ap_spec_xuoc/tom_tat.json · SC-20261120-42'
+  xac_nhan: 'Andy Tin #2750 "duyệt 1 2 3" → QĐ 402 (phân vai) · defect_spec v0.14 · chạy lại ap_spec_xuoc + z theo video (SC-20261121-05)'
 - key: ALN-388
   loai: Task
   cha: ALN-053
   ten: 'CVAT task 65 (project 26): Andy đánh giá đúng / sai box spec xước (SPEC_DAY_DAC · SPEC_XUOC_NANG · SPEC_NOI_LOM) + thẻ spec_xuoc trên 12 ảnh Y143 → Claude `python scripts/cvat_spec_xuoc.py kiem`'
   uu_tien: 2
-  trang_thai: Waiting Andy
+  trang_thai: Done
   nguoi: 'Andy chấm + Save · Claude đọc lại'
   dod: 'runs/STAGE1/ap_spec_xuoc/cvat_spec_xuoc.json có danh_gia cho mọi box / ảnh'
   tai_lieu: 'http://localhost:8080/tasks/65/jobs/65 · scripts/cvat_spec_xuoc.py'
+  ghi_chu: '21/11 pull: 10 / 10 box chấm (nổi / lõm 3 / 6 · xước nặng 2 / 4) · thẻ ảnh 0 / 12 (không bắt buộc) — SC-20261121-05'
+  xac_nhan: 'Andy chấm đủ 10 / 10 box (pull Tin #2748) — thẻ ảnh không chấm (kết luận ảnh dùng task 62); kết quả dùng cho QĐ 402 (SC-20261121-05)'
 - key: ALN-389
   loai: Decision
   cha: ALN-053
@@ -2649,6 +2652,33 @@ items:
   nguoi: Andy
   dod: 'CA-062 ĐÓNG'
   tai_lieu: 'PROJECT_STATUS.md CA-062 · scripts/kiem_k_mai_mon_theo_video.py anh_ve_mu()'
+- key: ALN-390
+  loai: Decision
+  cha: ALN-053
+  ten: 'Deposit KHỐI NỔI to ở mép cáp (Andy Tin #2783 ảnh 3 / 8 inspection_22): NL + mảng tối không quét được → đề xuất chỉ tiêu "phồng viền cáp" (bề rộng dải tại chỗ nghi ↔ trung vị ±2 sợi, thước EXP-095 _vien) — Andy duyệt rồi Claude đo trên anomaly/Deposit ↔ good cùng video'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt hướng → Claude đo + hình 10 ảnh'
+  dod: 'số bắt / báo nhầm khối nổi + hình trước / sau; ghi defect_spec nếu Andy duyệt'
+  tai_lieu: 'runs/STAGE1/ap_spec_xuoc/hinh_deposit_nl_10.csv · SC-20261121-09 · experiments/ALN-EXP-095_20261112_BAN_DO_DAC_TRUNG_DEPOSIT_HYDRO/do_dac_trung.py _vien'
+- key: ALN-391
+  loai: Task
+  cha: ALN-053
+  ten: 'Đo BÁO NHẦM box cấp ô của NL (deposit lấm chấm, QĐ 405) và A2 (xước dài, QĐ 404) trên ảnh GOOD cùng video — 2 chỉ tiêu mới vào spec phiên 70 mới đo trên ảnh lỗi'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'tỉ lệ ảnh good có box NL / A2 theo video (cáp A) — ghi defect_spec bang_chung + RPT-053 §5c'
+  tai_lieu: 'scripts/hinh_xuoc_10_mau_andy.py · scripts/cvat_spec_xuoc.py vung · configs/ref018_v3/defect_spec.yaml v0.17'
+- key: ALN-392
+  loai: Task
+  cha: ALN-053
+  ten: 'Mài mòn: A1 (biên) và B (tìm vết z_canh / z_nham) bản tự động CHƯA CHÍNH XÁC (Andy Tin #2773 / #2774) — A1 dò mép cáp theo TỪNG ảnh (không dải trung vị video) · B đo theo đúng EXP-095 (vùng lõi box, nền 6 ô cùng khung) · A4 đốm chỉ trên box người'
+  uu_tien: 2
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'hình 10 ảnh thư mục lỗi mài mòn (seed 2766) xuất lại; A1 / B không cờ ảnh good cùng video ≥ 1 / 5'
+  tai_lieu: 'scripts/hinh_mai_mon_10_mau.py · runs/STAGE1/k_mai_mon_video/hinh_10_mau.jpg · SC-20261121-07 / -08'
 - key: ALN-369
   loai: Decision
   cha: ALN-053
