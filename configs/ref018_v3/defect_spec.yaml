@@ -1,6 +1,6 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.12'
-ngay: '2026-11-20'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem
+phien_ban: '0.13'
+ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
 lop:
@@ -504,6 +504,16 @@ thang_muc:
       dau_hieu: 'mòn LAN VÀO GIỮA cáp (tỉ số biên ÷ giữa thấp) · vân bị phá · nhiều vạch tối mảnh · vệt sáng dài mảnh như sợi tóc'
       muc: ro_nguoi_xem
       script: scripts/so_sanh_nhom_mau.py
+      thay_boi: nang_theo_video_qd401   # QĐ 401 (Tin #2736): hằng số cố định KHÔNG chuyển video (Abrasion 3: 3 / 34) — giữ làm lịch sử
+    nang_theo_video_qd401:   # QĐ 401 — Andy Tin #2736 · TẠM tới kiểm độc lập (ALN-375) · máy đọc
+      diem: 'k_v = z(vạch tối mảnh) + z(ô vạch sáng dày nhất) − z(coh); z = (giá trị − trung vị good cùng video) ÷ (IQR / 1,349) good cùng video'
+      thanh_phan: {vt: 1, o_vs: 1, coh: -1}
+      good_cung_video_min: 5     # video ít good hơn → không tính, người xem
+      khong_dat_min: 6.0         # gộp Abrassion + Abrasion 3 (33 ↔ 159): bắt 42 % · báo nhầm 2 %
+      nguoi_xem_min: 4.0         # 4 ≤ k_v < 6: bắt thêm → 58 % · báo nhầm 7 %
+      auc: 0.855                 # Abrassion 0,813 · Abrasion 3 (độc lập) 0,898
+      muc: {khong_dat: '≥ 6', nguoi_xem: '4–6', cho_qua: '< 4 (sót ~4 / 10 — chưa tự kết luận đạt)'}
+      script: scripts/kiem_k_mai_mon_theo_video.py
   muc_anh_bo_sung: 'QĐ 397 (#2674): MÀI MÒN VÙNG sáng (L* p90 80–85 ↔ mặt cáp 56), nhám ×2, vân còn coh 0,97–0,98 = NHẸ (OP03-04 vùng 6 / 7) · RF điểm 0,05–0,12 → gom_vung_v0.yaml'
   muc_anh: 'QĐ 396: mài mòn LỐM ĐỐM ≥ 4 đốm → ảnh KHÔNG ĐẠT (Y143-10: đốm sáng hông cáp +8…+17 L*, mỗi đốm ≤ 3,8 sợi) · mài mòn kéo dài như xước → tính vào chuỗi gom lại của xước'
 - node: CRUSHED

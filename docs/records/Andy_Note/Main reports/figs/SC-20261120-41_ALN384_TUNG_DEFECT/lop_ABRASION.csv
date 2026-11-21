@@ -1,0 +1,7 @@
+﻿dạng,mắt thấy (đã xem ảnh),tiêu chí máy đo,ngưỡng,mức,kết quả trên mẫu,technical spec,code áp
+lốm đốm (cấp ảnh),đốm sáng hông cáp +8…+17 L*,số đốm,≥ 4,KHÔNG ĐẠT,Y143-10 (Andy xác nhận Tin #2664) — 1 ảnh,✅ có,"✅ luat_anh.py ← configs/luat_anh_xuoc_v0.yaml (YAML lẻ — chưa đọc technical spec, ALN-377)"
+biên sáng do ánh sáng,biên trái sáng ở cả ảnh good cùng video,so cùng ảnh / cùng video,loại trừ,không lỗi,biên trái +36…+39 L* cả good,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+mài mòn biên (nhẹ),"biên phải sáng, nhám hơn đoạn sạch cùng ảnh",L* p90 − đoạn sạch · tỉ vạch sáng,+5 L* · ×1.1,nhẹ,4 / 4 · báo nhầm —,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+vệt mép sợi mài bóng (cáp lớn),vạch sáng liền dọc mép sợi,tương phản · liền · rộng,≥ 30 · ≥ 0.6 · ≤ 8 px,nhẹ,"9 vạch đạt / 2.366 vạch đo (5 / 98 ảnh) · đúng dạng 9 / 9 bằng mắt Claude, chưa nhãn Andy",✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+mài mòn vùng (nhẹ),"vùng sáng, nhám, vân còn",coh,≥ 0.94,nhẹ,OP03-04 vùng 6 / 7 (1 ảnh),✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+mài mòn nặng (anomaly/Abrassion),"mòn lan vào giữa, vân phá, vệt sáng dài mảnh",k = z(vạch tối) + z(ô vạch sáng) − z(coh),k ≥ 2.5,nghi không đạt → người xem,11 / 17 · báo nhầm 9 / 82 · AUC 0.817,✅ có,❌ chưa có code áp (chỉ đo khảo sát)

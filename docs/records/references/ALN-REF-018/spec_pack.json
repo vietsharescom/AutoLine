@@ -158,7 +158,7 @@
    "don_vi": "z (MAD nền cùng video)",
    "chieu": ">",
    "nguong": "",
-   "nguong_z": null,
+   "nguong_z": 1.0,
    "auc_linevue": 0.929,
    "n_linevue": 36,
    "auc_hydro": null,
@@ -177,7 +177,7 @@
    "don_vi": "z (MAD nền cùng video)",
    "chieu": ">",
    "nguong": "",
-   "nguong_z": null,
+   "nguong_z": 1.0,
    "auc_linevue": 0.9,
    "n_linevue": 36,
    "auc_hydro": null,
@@ -1409,5 +1409,5 @@
    ]
   }
  ],
- "sha256": "ca61dd84dab0e0858caf252b3666e8facc0730d7dadb6b435dc6ecf75d2ddf36"
+ "sha256": "72269e42238918240fba9171af3dad889cdecb1653d0b9be77b93c246b48078c"
 }

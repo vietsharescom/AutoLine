@@ -1,0 +1,8 @@
+﻿dạng,mắt thấy (đã xem ảnh),tiêu chí máy đo,ngưỡng,mức,kết quả trên mẫu,technical spec,code áp
+gom lại theo đường (cấp ảnh),xước + mài mòn + deposit nối trên một đường,tổng phủ các đoạn cùng đường (sợi),≥ 7.8 sợi,KHÔNG ĐẠT,11 / 11 ảnh Y143 (box Andy) · 9 / 11 (box máy) · box RF thô: good vượt 84 % (RPT-055 §12.2),✅ có,"✅ luat_anh.py ← configs/luat_anh_xuoc_v0.yaml (YAML lẻ — chưa đọc technical spec, ALN-377)"
+xước rời,vết ngắn đứng riêng,chiều dài (sợi),< 3 sợi,chấp nhận,"chưa đo riêng — code chỉ ngầm chấp nhận khi gom < 7,8",✅ có,❌ luat_anh.py không dùng khoá này
+vẽ box,một đường đứt quãng,khe giữa 2 box (sợi),≤ 0.5 sợi → gộp,—,Y143-04 trái 2 · phải 3 box = Andy,✅ có,"✅ luat_anh.py ← configs/luat_anh_xuoc_v0.yaml (YAML lẻ — chưa đọc technical spec, ALN-377)"
+xước nặng (anomaly/Srcatch),"búi vạch sáng rối, tưa như xơ","% vạch sáng ô 1,5 × 4 sợi dày nhất",≥ 16 % (coh < 0.93),nghi không đạt → người xem,7 / 10 · báo nhầm 0 / 82 · AUC 0.948,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+vùng li ti dày đặc,vạch sáng mảnh phủ cả vùng,vạch sáng mảnh / sợi²,≥ 3.85 cả ảnh · ô ≥ 7.5,ghi nhận day_dac,20 / 22 · báo nhầm 4 / 73 · AUC 0.97,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+nổi / lõm lấm chấm,"chấm tối nhỏ, vân bị phá",chấm tối nhỏ / sợi²,≥ 2.0,ghi nhận / cờ,34 / 34 · báo nhầm 2 / 139 · AUC 0.996,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+dọc trục (case 2),vạch mảnh gần song song rãnh sợi,không đặc tính pixel nào tách,—,dùng gom lại,— · báo nhầm — · AUC 0.649,"⚠️ có khoá, giá trị trống",❌ chưa có code áp (chỉ đo khảo sát)

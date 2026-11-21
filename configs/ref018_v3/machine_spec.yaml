@@ -895,8 +895,9 @@ features:
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
-    nguong_z: null
-    hanh_dong: chờ khảo sát đủ (ALN-278)
+    nguong_z: 1.0   # TẠM — Andy Tin #2732 (2026-11-21): đo lại trên box ABRASION Andy xác nhận nhãn hiện hành (OP04 · X141 · X113V1; 50 vết, 12 video, không GE20 vẽ mù) — scripts/do_lai_z_abrasion.py
+    bang_chung: 'vết ↔ nền cùng khung AUC 0,877 · z ≥ 1,0 → bắt 74 % vết · nền vượt 21 % · lỗi ↔ chấp nhận KHÔNG tách (AUC ~0,56) → chỉ TÌM VẾT, không kết luận · runs/STAGE1/do_lai_z_abrasion/tom_tat.json'
+    hanh_dong: gắn cờ / đề xuất box mài mòn (chi_gan_co) — chưa kiểm độc lập
   transfer_status: CHUA_KIEM
   ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
   v2:
@@ -945,8 +946,9 @@ features:
       nhan_luc_do: nhóm Andy v2 (EXP-095, 12/11 — trước nhãn v5 QĐ 284; box đổi lớp v3 → v5 cần đo lại)
       nhap_tu_chu: QĐ 342 (15/11) — số chép từ chữ cùng ô, không đo mới
   chung:
-    nguong_z: null
-    hanh_dong: chờ khảo sát đủ (ALN-278)
+    nguong_z: 1.0   # TẠM — Andy Tin #2732 (2026-11-21): đo lại trên box ABRASION Andy xác nhận nhãn hiện hành (OP04 · X141 · X113V1; 50 vết, 12 video, không GE20 vẽ mù) — scripts/do_lai_z_abrasion.py
+    bang_chung: 'vết ↔ nền cùng khung AUC 0,874 · z ≥ 1,0 → bắt 80 % vết · nền vượt 20 % · lỗi ↔ chấp nhận KHÔNG tách (AUC ~0,56) → chỉ TÌM VẾT, không kết luận · runs/STAGE1/do_lai_z_abrasion/tom_tat.json'
+    hanh_dong: gắn cờ / đề xuất box mài mòn (chi_gan_co) — chưa kiểm độc lập
   transfer_status: CHUA_KIEM
   ghi_chu: từ yaml bang_loi — chưa khảo sát theo quy trình mới
   v2:

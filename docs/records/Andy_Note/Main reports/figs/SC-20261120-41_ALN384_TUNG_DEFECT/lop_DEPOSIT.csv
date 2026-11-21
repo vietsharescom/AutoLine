@@ -1,0 +1,5 @@
+﻿dạng,mắt thấy (đã xem ảnh),tiêu chí máy đo,ngưỡng,mức,kết quả trên mẫu,technical spec,code áp
+deposit theo cỡ (cấp ảnh),mảng tối / bám,tổng diện tích (sợi²),≥ 3 sợi²,KHÔNG ĐẠT,"Y143-06 6,2 sợi² · box 0,37 chấp nhận — chọn từ 1 ảnh",✅ có,"✅ luat_anh.py ← configs/luat_anh_xuoc_v0.yaml (YAML lẻ — chưa đọc technical spec, ALN-377)"
+deposit anomaly,mảng đen sần dọc sợi,"k = z(L* p10) + z(ô vạch sáng) + z(coh), theo good cùng video",k ≥ 4,nghi deposit → người xem,49 / 65 · báo nhầm 12 / 280 · AUC 0.92,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+deposit theo xoắn,"chấm tối nhỏ ×2–3 + sần, KHÔNG tối hơn",chưa có đặc tính riêng,—,—,Y143-06 vùng 2 máy sót,✅ có,❌ chưa có code áp (chỉ đo khảo sát)
+keo cao su (cờ),"mặt cáp tối ~14 L*, sắc không đổi, vân còn, ranh ngang",ΔL · Δsắc · ranh,ΔL ≥ 10 · Δsắc ≤ 3 · ranh ≤ 60 px,người xem,"kho 2.241 ảnh: 44 cờ, ~4 đúng dạng",✅ có,"✅ chan_doan_keo.py ← configs/chan_doan_keo_v0.yaml (YAML lẻ — chưa đọc technical spec, ALN-377)"

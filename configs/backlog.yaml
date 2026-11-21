@@ -2598,8 +2598,10 @@ items:
   cha: ALN-053
   ten: 'Gom kết quả phiên 68 theo NHÓM LỖI: RPT-055 §12 (mỗi nhóm: hình · bảng · ngưỡng · link) hoặc notebook — §11 chưa có vùng dày đặc · cáp lớn / nhỏ · xước dọc · mài mòn biên · nổi / lõm · crush (Tin #2678)'
   uu_tien: 2
-  trang_thai: Waiting Andy
-  nguoi: 'Andy chọn RPT §12 hay notebook'
+  trang_thai: Done
+  phan_loai: DONE
+  xac_nhan: 'notebooks/bao_cao_nhom_loi_phien68.ipynb chạy đủ · test_ipo_5m xanh · kiem_trich_dan ĐẠT · SC-20261120-40 / -41 (phiên 69)'
+  nguoi: 'Claude — Andy chọn notebook (Tin #2711) → notebooks/bao_cao_nhom_loi_phien68.ipynb · SC-20261120-40'
   dod: 'một chỗ đọc theo nhóm lỗi'
   tai_lieu: 'docs/records/reports/ALN-RPT-055_20261119_PHAN_TICH_CHI_TIEU_XUOC_HYDRO_LINEVUE/README.md · SO_DO_ANH_ANDY_DAN.md'
 - key: ALN-385
@@ -2611,6 +2613,42 @@ items:
   nguoi: 'Claude — dùng hình đã đo (crop / bảng) từ runs/STAGE1/khao_sat_* · runs/STAGE1/so_sanh_nhom_mau'
   dod: 'python scripts/check_docs.py → 0 vi phạm sổ cái mới'
   tai_lieu: 'docs/records/Andy_Note/Main reports/SO_CAI_AUTOLINE.md · AIMS §11d L4'
+- key: ALN-386
+  loai: Task
+  cha: ALN-053
+  ten: 'Mài mòn: thêm chỉ tiêu DIỆN TÍCH VỆT / MẢNG SÁNG TRẮNG BÓNG (dạng inspection_19 máy bỏ sót — k QĐ 401 chỉ đo vạch) + loại vạch nằm dọc rãnh sợi trước khi đếm → chạy lại hình đơn giản so trước / sau (Tin #2736 / #2738)'
+  uu_tien: 1
+  trang_thai: To Do
+  nguoi: Claude
+  dod: 'bắt thêm ảnh hàng "bỏ sót" (Abrassion + Abrasion 3) mà không tăng báo nhầm good > 7 %; hình runs/STAGE1/k_mai_mon_video/hinh_don_gian.jpg trước / sau'
+  tai_lieu: 'scripts/kiem_k_mai_mon_theo_video.py · scripts/hinh_k_mai_mon_don_gian.py · SC-20261121-02 · QĐ 401'
+- key: ALN-387
+  loai: Decision
+  cha: ALN-053
+  ten: 'Xước: 3 chỉ tiêu pixel (vạch sáng 3,85 · ô vạch sáng 16 % · chấm tối 2,0) KHÔNG giữ trên tập độc lập 409 ảnh (nặng 3 % anomaly ↔ 9 % good) → đề xuất chuẩn hoá theo good cùng video (như deposit / QĐ 401) rồi chạy lại ap_spec_xuoc (Tin #2721)'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy duyệt hướng chuẩn hoá theo video → Claude sửa defect_spec + chạy lại'
+  dod: 'tập độc lập: tỉ lệ cờ anomaly > good ở cả 3 chỉ tiêu'
+  tai_lieu: 'scripts/ap_spec_xuoc.py · runs/STAGE1/ap_spec_xuoc/tom_tat.json · SC-20261120-42'
+- key: ALN-388
+  loai: Task
+  cha: ALN-053
+  ten: 'CVAT task 65 (project 26): Andy đánh giá đúng / sai box spec xước (SPEC_DAY_DAC · SPEC_XUOC_NANG · SPEC_NOI_LOM) + thẻ spec_xuoc trên 12 ảnh Y143 → Claude `python scripts/cvat_spec_xuoc.py kiem`'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: 'Andy chấm + Save · Claude đọc lại'
+  dod: 'runs/STAGE1/ap_spec_xuoc/cvat_spec_xuoc.json có danh_gia cho mọi box / ảnh'
+  tai_lieu: 'http://localhost:8080/tasks/65/jobs/65 · scripts/cvat_spec_xuoc.py'
+- key: ALN-389
+  loai: Decision
+  cha: ALN-053
+  ten: 'CA-062: 4 ảnh lô vẽ mù G14 / GE20 (inspection_14) đã lộ trong hình k mài mòn bản trung gian + 1 ảnh trong abrasion3_mau.jpg — Andy quyết có loại khỏi chấm mù GE20 / G14V1 không'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: 'CA-062 ĐÓNG'
+  tai_lieu: 'PROJECT_STATUS.md CA-062 · scripts/kiem_k_mai_mon_theo_video.py anh_ve_mu()'
 - key: ALN-369
   loai: Decision
   cha: ALN-053
