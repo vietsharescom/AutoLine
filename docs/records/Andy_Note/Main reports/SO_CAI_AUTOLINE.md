@@ -834,6 +834,12 @@ Bảng đầy đủ mọi việc: [pipeline.html](pipeline.html) · việc phát
 
 *Chưa có mục riêng cho phiên 2–5 ngày 30/10 (rò dữ liệu, khoá phép chia, 4 FID nền): xem [ALN-DAY-20261030](../../daily/2026-10/ALN-DAY-20261030.md).*
 
+### SC-20261120-39 — `[Andy Tin #2707 · báo cáo bàn giao]` **ALN-RPT-057 v1.0** — bàn giao phiên 68: 18 khảo sát (bảng) · QĐ 396–400 · code + test · CVAT 62 / 63 / 64 · kết quả ở đâu · **bảng chỉ tiêu → hàm → khoá technical spec (defect_spec v0.12) → ngưỡng → vai trò khi apply** · thử tiếp ALN-375 … 385 · quyết định chờ Andy · rủi ro. [Báo cáo](../../reports/ALN-RPT-057_20261120_BAN_GIAO_PHIEN68_DAC_TINH_KY_THUAT_THEO_NHOM_LOI/README.md).
+
+Hình: [figs/SC-20261120-38_PHIEN68_END/](figs/SC-20261120-38_PHIEN68_END/) — cách đọc: AUC đặc tính tốt nhất theo nhóm lỗi (dùng chung với mục tổng kết).
+
+![AUC theo nhóm lỗi](figs/SC-20261120-38_PHIEN68_END/auc_nhom_loi.png)
+
 ### SC-20261120-38 — `[PHIÊN 68 END · SES-68]` Tổng kết: 53 tin (#2649–#2701) · **5 QĐ (396–400)** · 0 FID · 0 tư vấn · 0 CA mới · 0 USD · review CVAT Y143 + 7 nhóm mẫu good + 4 nhóm anomaly → luật cấp ảnh v0.5 (khớp 11 / 11 box người) + ngưỡng theo nhóm lỗi vào technical spec (defect_spec v0.6 → v0.12 · ALN-RPT-053 v1.3 §5b · ALN-RPT-055 v2.15) · CVAT 63 / 64 OP02 / OP03 chờ Andy (ALN-375) · backlog ALN-374…384 · ~20 script + 10 YAML mới · test 1.654 xanh (đủ, gồm T4c) · chưa commit / push. Bias audit: check_docs mới + Waiting Andy tăng 2 lần liền. Chi tiết: [ALN-SES-20261120-68](../../sessions/2026-11/ALN-SES-20261120-68.md).
 
 Hình: [figs/SC-20261120-38_PHIEN68_END/](figs/SC-20261120-38_PHIEN68_END/) — cách đọc: mỗi thanh = AUC đặc tính tách tốt nhất của một nhóm lỗi (mẫu Andy ↔ good cùng video); xanh ≥ 0,9 tách tốt · cam 0,8–0,9 · đỏ < 0,8 chưa dùng được; mọi số TẠM.

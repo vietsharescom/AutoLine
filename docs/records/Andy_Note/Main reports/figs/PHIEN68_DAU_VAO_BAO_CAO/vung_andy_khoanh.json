@@ -1,0 +1,158 @@
+{
+ "ghi_chu": "Toạ độ ảnh gốc (px) vùng Andy khoanh — chuyển từ ảnh chụp CVAT (neo theo box đã biết). Phiên 68.",
+ "Y143-02 (Tin #2656) keo": {
+  "mat_cap": [
+   830,
+   40,
+   1080,
+   600
+  ],
+  "vung_keo": [
+   830,
+   680,
+   1080,
+   1060
+  ],
+  "anh": "anomaly/val_anomaly_new_inspection_04_unspecified_f00004396_001117.jpg"
+ },
+ "Y143-06 (Tin #2658) deposit xoắn": {
+  "vung_1_poly_man_hinh": [
+   [
+    293,
+    358
+   ],
+   [
+    300,
+    380
+   ],
+   [
+    305,
+    520
+   ],
+   [
+    290,
+    600
+   ],
+   [
+    230,
+    650
+   ],
+   [
+    170,
+    685
+   ],
+   [
+    160,
+    660
+   ],
+   [
+    200,
+    560
+   ],
+   [
+    225,
+    480
+   ],
+   [
+    260,
+    400
+   ]
+  ],
+  "vung_2_poly_man_hinh": [
+   [
+    260,
+    632
+   ],
+   [
+    282,
+    650
+   ],
+   [
+    240,
+    740
+   ],
+   [
+    205,
+    830
+   ],
+   [
+    178,
+    855
+   ],
+   [
+    172,
+    820
+   ],
+   [
+    200,
+    730
+   ],
+   [
+    235,
+    660
+   ]
+  ],
+  "doi_man_hinh_sang_goc": "X = 1099.9 + (xs - 222) / 0.51 · Y = 284.6 + (ys - 474) / 0.49",
+  "anh": "anomaly/val_anomaly_new_inspection_20_unspecified_f00023139_000172.jpg"
+ },
+ "Y143-10 (Tin #2662) box 8 máy sót": {
+  "box_8": [
+   1085,
+   698,
+   1118,
+   808
+  ],
+  "anh": "good/val_normal_new_inspection_05_unspecified_f00001296_000039.jpg"
+ },
+ "OP03-04 (Tin #2674)": {
+  "box_1": [
+   894,
+   81,
+   960,
+   615
+  ],
+  "vung_2": [
+   864,
+   627,
+   968,
+   1071
+  ],
+  "vung_6": [
+   1097,
+   641,
+   1147,
+   1078
+  ],
+  "vung_7": [
+   1045,
+   27,
+   1143,
+   458
+  ],
+  "anh": "good/val_normal_new_inspection_05_unspecified_f00000998_000157.jpg"
+ },
+ "Y143-24 (Tin #2671 / #2672) box 1": {
+  "box_1": [
+   1004,
+   569,
+   1094,
+   1041
+  ],
+  "anh": "good/val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00010740_000359.jpg"
+ },
+ "Welded (Tin #2697)": {
+  "f27208_vung_chay": [
+   870,
+   20,
+   1030,
+   480
+  ],
+  "f27211_vung_chay": [
+   875,
+   170,
+   1030,
+   880
+  ]
+ },
+ "Mài mòn biên (Tin #2683–#2685)": "xem scripts/do_mai_mon_bien.py VUNG"
+}
