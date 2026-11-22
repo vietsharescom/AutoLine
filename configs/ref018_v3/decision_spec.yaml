@@ -326,3 +326,19 @@ dong:
   viec: cham_muc
   viec_suy: false
   ly_do: 'EXP-141 B0a (QĐ 378): luật là lỗi QĐ 372 — lỗi ↔ khách chấp nhận (mức), chỉ gan_co khi < THRESHOLD_VALIDATED'
+- feature_id: DEPOSIT.den_pct
+  viec: goi_lop
+  viec_suy: false
+  ly_do: 'Andy Tin #2828–#2831 (họ băng keo, Deposit 2): gọi tên dạng băng keo → người xem; QĐ 406 vai phụ, không lọc box — MEASURED nên chỉ gan_co'
+- feature_id: DEPOSIT.cam_pct
+  viec: goi_lop
+  viec_suy: false
+  ly_do: 'Andy Tin #2828–#2831 (họ băng keo, Deposit 2): gọi tên dạng băng keo → người xem; QĐ 406 vai phụ, không lọc box — MEASURED nên chỉ gan_co'
+- feature_id: DEPOSIT.keo_dai_toi
+  viec: tim_vet
+  viec_suy: false
+  ly_do: 'Tin #2836: bật cả Deposit 90 / 196 · Abrasion 4 / 41 · Scratch 1 / 9 → không đặc hiệu vết keo — chỉ tìm vết / cờ lỗi (gan_co)'
+- feature_id: DEPOSIT.keo_bac_mep
+  viec: tim_vet
+  viec_suy: false
+  ly_do: 'Tin #2836: không đặc hiệu vết keo (bật Deposit / Abrasion / Scratch) — chỉ tìm vết / cờ lỗi (gan_co)'

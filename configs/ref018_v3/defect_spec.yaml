@@ -1,6 +1,6 @@
 ref: ALN-REF-018 V3 — Phần A Defect Specification
-phien_ban: '0.18'
-ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem · 0.18: QĐ 406 vai_spec_qd406
+phien_ban: '0.22'
+ngay: '2026-11-21'  # 0.6: QĐ 396 thêm muc_anh (luật cấp ảnh) cho LONG_SCRATCH / ABRASION / DEPOSIT + cờ người xem · 0.18: QĐ 406 vai_spec_qd406 · 0.19: DEPOSIT.bang_keo_deposit2 (Andy Tin #2828–#2831) · 0.20: QĐ 407 chảy tràn = WELDED · 0.21: QĐ 408 WELDED vào lớp v1 · 0.22: QĐ 409 định nghĩa BENT LineVue
 trang_thai_tai_lieu: APPROVED (QĐ 292, Andy Tin
 cay_lop: configs/taxonomy/canonical_classes_v0.1.yaml (taxonomy 1.1.0)
 vai_spec_qd406:   # QĐ 406 (Andy Tin #2807 / #2820 / #2821, phiên 71) — vai của technical spec giai đoạn 1 (chỉ LineVue)
@@ -88,6 +88,13 @@ lop:
 - node: BENT_STRAND
   duong: DEFECT > DEFORMATION > BENT_STRAND
   dinh_nghia: sợi cong
+  dinh_nghia_linevue: 'QĐ 409 (Andy Tin #2845) — sợi BUNG ra CHỒNG lên sợi khác · HỞ sợi · KHE giữa sợi XÉO (lệch hướng xoắn) — khác SPACED: khe hở nhưng SONG SONG hướng xoắn'
+  do_linevue_v0:   # 1 ảnh dùng được (old_defect_folder idx001194; 3 / 4 ảnh thư mục là inspection_14 Gold — bỏ) · EXPLORATORY · chưa ngưỡng
+    cach_do: 'khe = black-hat 11 px ≥ 12 L* → đoạn Hough ≥ 60 px · goc_lech = |góc đoạn − góc xoắn trung vị| · goc_vuot = goc_lech − trung vị cùng ngăn theo bề rộng cáp (5 ngăn — khử hiệu ứng CHIẾU sát viền: sợi xoắn sát viền trông dựng đứng hơn)'
+    ket_qua: 'góc xoắn −14,7° · sau loại đường viền (Tin #2846): CHỈ 1 đoạn ngắn đầu khe Andy kẻ (y 0–60) goc_vuot 13,8° · phần còn lại khe xéo nằm SÁT VIỀN, cùng mức lệch với khe thường do hiệu ứng chiếu (ngăn viền trung vị 13°) → riêng góc khe CHƯA tách bent khỏi hiệu ứng chiếu vùng sát viền · nêm không đặc hiệu'
+    gioi_han: '1 ảnh · cần thêm hình + dấu CHỒNG sợi (khe cắt / giao khe khác) để tách khỏi hiệu ứng chiếu'
+    viec_tiep: 'Andy dán thêm hình → đo cùng cách; tìm thêm dấu CHỒNG sợi (khe cắt / giao khe khác)'
+    script: 'scripts/do_bent.py <ảnh> [--vien=x0,x1] → runs/STAGE1/khao_sat_mau_andy/bent/'
   pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
@@ -166,8 +173,9 @@ lop:
   pixel_nguon: QĐ 355 (GPT / Copilot cross-check EXP-113, 16/11) — định nghĩa ngữ nghĩa, chưa đo; năng lực máy ở EXP-113 §2.13 bảng (d2)
 - node: WELDED_STRAND
   duong: DEFECT > FUSION > WELDED_STRAND
-  dinh_nghia: 'sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)'
-  pham_vi_gd1: 'GIAI ĐOẠN 2 (QĐ 374 / 376) — LineVue chưa đủ mẫu (QĐ 285); gặp ở giai đoạn 1 → OTHER "khác → người xem"'
+  dinh_nghia: 'sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: **QĐ 407 — kim loại CHẢY tràn bề mặt, sợi chưa đứt = WELDED** (LineVue chảy tràn · Hydro chảy đứt — cùng lớp, khác dạng; thay "chảy tràn = deposit" QĐ 258 d / 283)'
+  pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — QĐ 408 (Andy Tin #2842): gọi tên bằng luật tầng 2 (dac_tinh_linevue_v2) + người xác nhận · CHƯA train RF tới ≥ 30 box người xác nhận / ≥ 3 video + Andy duyệt cổng train'
+  quy_trinh_qd408: 'GPT + RF tìm vết → luật nứt ngắn ≥ 10 % + L* ô ≥ 60 + chói ≥ 5 % + b* p90 < 15 (luat_chat_v2) điền sẵn "nghi welded" → người đổi tên / bỏ → box xác nhận lưu làm nhãn (ALN-393) · luật không lọc box (QĐ 406)'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - superficial
@@ -176,7 +184,7 @@ lop:
   dau_hieu_duong: Kim loại CHẢY do nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây
   khong_nham_voi:
   - deposit / overheat sém, dộp chưa chảy (QĐ 220 / 279)
-  - chảy tràn mặt cáp chưa đứt LineVue = deposit (QĐ 283)
+  - ~~chảy tràn mặt cáp chưa đứt LineVue = deposit (QĐ 283)~~ → QĐ 407 — chảy tràn = WELDED; deposit = vật bám / sém KHÔNG chảy
   - vệt bẩn dài dọc sợi
   anh_duong:
   - docs/records/references/ALN-REF-018/hinh/lv_welded_strand.png
@@ -236,7 +244,7 @@ lop:
   duong: DEFECT > SURFACE_DEPOSIT > DEPOSIT
   dinh_nghia: chất bám — [tham chiếu Hydro, giai đoạn 2 — QĐ 374] gồm overheat làm sém / dộp bề mặt mà CHƯA chảy (QĐ 220 / 279) và LineVue chảy tràn mặt cáp (D-d, QĐ 283)
   pham_vi_gd1: 'GIAI ĐOẠN 1 LINEVUE — lớp v1 (QĐ 376)'
-  dinh_nghia_linevue: 'dấu TỐI, gọn, có KHỐI bám / phủ trên mặt sợi (vật liệu bám, sém / cháy tối, chảy tràn mặt cáp mà sợi chưa đứt — 4 box "welded" LineVue = deposit, QĐ 283); sợi dưới còn nguyên. Là lỗi: luật 3 vùng theo độ sáng (QĐ 380, số TẠM; cạnh ≥ 88 của QĐ 372 chỉ còn tham khảo); gọi lớp: box máy gọi abrasion mà ΔL* ≤ −8 → DEPOSIT; thông tin: ảnh good hầu như không có vết deposit > 0,57 sợi² (thư mục khách, AUC 0,74 — ALN-RPT-049) → chốt ở T09 v1.0'
+  dinh_nghia_linevue: 'dấu TỐI, gọn, có KHỐI bám / phủ trên mặt sợi (vật liệu bám, sém / cháy tối, 4 box "welded" cũ = deposit, QĐ 283 — kim loại CHẢY tràn nay = WELDED, QĐ 407); sợi dưới còn nguyên. Là lỗi: luật 3 vùng theo độ sáng (QĐ 380, số TẠM; cạnh ≥ 88 của QĐ 372 chỉ còn tham khảo); gọi lớp: box máy gọi abrasion mà ΔL* ≤ −8 → DEPOSIT; thông tin: ảnh good hầu như không có vết deposit > 0,57 sợi² (thư mục khách, AUC 0,74 — ALN-RPT-049) → chốt ở T09 v1.0'
   chuan_nguon: Hydro S1 (hydro7_manifest.yaml)
   muc_do:
   - light
@@ -558,10 +566,10 @@ thang_muc:
   khong_loi: chấm nhỏ < 0,014 sợi² chỉ tối, không mép sáng → mốc / bụi (T2-D1 / S16) · khe bụi mảnh đều, không lan, không đổi màu (T2-D3)
   nhe: vệt dơ tối dọc sợi / khe · bụi dày lan ra mặt sợi (đang hình thành — QĐ 256 / 258 a)
   ro: phồng rộp dọc đường xoắn / biến màu nâu (QĐ 256 / 258 b) · cặn băng keo / vết keo (258 e)
-  nang: cháy đen (kiểu Hydro) · chảy TRÀN ra mặt cáp chưa đứt sợi (258 d) → khi chảy ĐỨT sợi = welded (QĐ 220) / broken
+  nang: cháy đen (kiểu Hydro) · ~~chảy TRÀN ra mặt cáp chưa đứt sợi (258 d)~~ → QĐ 407 — kim loại CHẢY (tràn hay đứt) = WELDED
   trang_thai: TAM — theo giai đoạn Andy QĐ 256 / 258, chưa có số đo; T2-D3 đã thu hẹp (chờ Andy chốt)
   phan_biet: 'vs mốc / chấm: cỡ + màu (CHƯA khép — EXP-073; 420andy deposit không tối hơn mốc D1) · vs crushed / welded: vân nguyên (welded phá vân coh 0,67, coh + cạnh ≥ 1,35) · deposit khối thô coh thấp
-    dễ bị gọi welded (Andy1011) · vs welded (QĐ 220 + 258 d): LineVue chảy TRÀN trên mặt, sợi còn liền = deposit; Hydro chảy + ĐỨT sợi = welded · vs abrasion / crushed (258 c): cạ dây dẫn để lại lớp ĐEN
+    dễ bị gọi welded (Andy1011) · vs welded (QĐ 407 thay 258 d): kim loại CHẢY = welded (LineVue tràn, Hydro đứt); deposit không chảy; Hydro chảy + ĐỨT sợi = welded · vs abrasion / crushed (258 c): cạ dây dẫn để lại lớp ĐEN
     BÁM (sần, che vân) cạnh vùng cạ sáng = deposit; chỉ mòn phẳng mịn, mép thoi gọn, không lớp bám = abrasion / crushed (MC 16) · vs corrosion (258 e): lớp đỏ / cam do keo chảy + mép vuông góc trục cáp
     = deposit · vs bóng râm (T1-15): bóng giữ vân liền, keo che vân + mép bong tróc · hướng (258 b): phồng rộp trục ≈ hướng sợi xoắn, xước cắt ngang sợi · vs abrasion (258 f): sủi bọt sáng nhưng MỜ (bóng
     mịn thấp), sần hạt, ụn lên; abrasion sáng BÓNG mịn ≥ 0,05 · vs crushed (258 f): lỗ lủng nằm trong mảng bột sần, viền cáp không lõm'
@@ -594,6 +602,33 @@ thang_muc:
     gioi_han: '165 / 230 ảnh deposit ở video KHÔNG có good (_20 _22 old) → tỉ lệ chung lệch miền; Deposit 2 / 3 chưa đo (ALN-378)'
     andy_danh_gia_10_anh: 'Andy Tin #2783 (hình hinh_deposit_nl_10.jpg): NL ĐÚNG deposit LẤM CHẤM 6 / 10 (ảnh 2 4 5 7 9 10) · ảnh 3 / 8 deposit NỔI TO ở mép cáp — box NL có nhưng không quét được khối nổi (NL chỉ cho lấm chấm, cần chỉ tiêu khác) · ảnh 6 sót · ảnh 1 = overheat ĐANG HÌNH THÀNH, giãn nở bề mặt, chưa phải deposit lớn → NL dùng cho deposit LẤM CHẤM, không cho khối nổi'
     script: runs/STAGE1/khao_sat_mau_andy/anomaly_Deposit_cung_mask/do.csv (số đo cũ, 0 USD)
+  bang_keo_deposit2:   # Andy Tin #2828–#2831 (phiên 71) — `anomaly/Deposit 2` 19 ảnh = MỘT HỌ BĂNG KEO (Andy xác nhận) · TẠM · EXPLORATORY · chi tiết configs/deposit_v0.yaml deposit2_vat_boc
+    vai: phu            # QĐ 406: gọi tên dạng / gợi ý xem — không lọc box
+    dang: '(1) băng keo đen còn quấn · (2) băng quá nhiệt nóng chảy → biến ĐỎ · (3) vết keo sau khi bóc băng (cáp đổi màu do keo) — QĐ 258 e'
+    cach_do: 'đai NGANG cao 1 sợi trượt dọc dải cáp (bỏ 15 % mép), so CHÍNH ảnh — băng phủ hết bề rộng cáp'
+    den_pct_min: 50          # (1) % pixel L* < 20 của đai — lỗi 83–100 · good max 31 → 5 / 5 · good 0 / 111
+    cam_pct_min: 20          # (2) % pixel a* ≥ 20 và chroma ≥ 30 — lỗi 76–95 · good 0 → 5 / 5 · good 0 / 111
+    keo_dai_toi_min: 7.5     # (3) trung vị TB L* các đai − TB L* đai tối nhất — vết keo 3,1–15,9 · good p99 7,3 → 7 / 9 · good 1 / 111
+    keo_bac_mep_min: 5.0     # (3) MÉP BĂNG CŨ: |TB L* nửa sợi dưới − nửa sợi trên| max theo hàng (mép thẳng ngang cắt sợi xoắn; khớp "ranh ngang ~30 px" Tin #2656) — 3,6–11,5 · good p99 5,9 → 6 / 9 · good 2 / 111
+    luat: '(1) HOẶC (2) HOẶC (3: dai_toi HOẶC bac_mep) → nghi băng keo → người xem · cả họ 19 / 19 · good cùng video 3 / 111'
+    phat_hien_v0: 'deposit k ≥ 4 (dac_tinh_khao_sat_phien68) cũng bắt 19 / 19 nhưng good 13 / 111 và không gọi được dạng'
+    gioi_han: 'mẫu nhỏ 5 / 5 / 9 ảnh, 3 video · mép trúng ~6 / 9 (Claude nhìn, chưa IoU — chưa có box Andy) · tấm che kim loại chưa có mẫu · cháy đỏ 1 video'
+    script: 'scripts/khao_sat_deposit2.py → runs/STAGE1/khao_sat_mau_andy/deposit2_dai/'
+    kiem_goi_ten:   # Andy Tin #2836 "ok" — bật trên thư mục lỗi KHÁC (bỏ _14 + vẽ mù), scripts/kiem_nham_lop_keo_bot.py
+      cam_pct: 'Deposit 0 / 196 · Abrasion 0 / 41 · Scratch 0 / 9 · Welded 0 / 4 → GỌI TÊN "băng chảy đỏ" SẠCH'
+      den_pct: 'ngoài deposit 0 / 54 · trong Deposit 8 / 196 (đều inspection_29: deposit tối — đúng lớp, sai dạng con; good _29 0 / 80) → gọi tên "băng đen" dùng được, người xem'
+      keo: 'keo_dai_toi HOẶC keo_bac_mep: Deposit 90 / 196 · Abrasion 4 / 41 · Scratch 1 / 9 · Welded 2 / 4 → KHÔNG đặc hiệu vết keo — là dấu hiệu DEPOSIT tối / đai chung; chỉ cờ lỗi, không gọi tên dạng con'
+  soi_bot_deposit3:   # Andy Tin #2834 (phiên 71) — `anomaly/Deposit 3`: deposit SỦI BỌT từ bên trong (overheat, kim loại sủi bọt) · CANDIDATE (1 ảnh) · chưa vào Sổ
+    vai: phu
+    mau: '4 ảnh: 3 inspection_14 = Gold → BỎ (CA-061 / 062) · dùng 1 ảnh inspection_04 ↔ 9 good cùng video (540 ô)'
+    mat: 'mảng TRẮNG ĐỤC, sần, kèm LỖ TỐI nhỏ (bọt vỡ) nằm trên sợi, vân bị phá — khớp chữ QĐ 258 f (sủi bọt sáng nhưng mờ, sần hạt, ụn lên)'
+    cach_do: 'ô vuông 1,5 sợi trong dải cáp: trang = % pixel sáng hơn nền median 41 px ≥ 10 L* và chroma ≤ 12 · ham = % pixel black-hat 9 px ≥ 12 L*'
+    nguong_chat: 'trang ≥ 13 và ham ≥ 20 → 2 ô tâm mảng bọt · good 0 / 540 ô'
+    nguong_long: 'trang ≥ 8 và ham ≥ 12 → 15 / 60 ô (phủ 2 vết bọt) · good 38 / 540 ô (8 / 9 ảnh — khe sợi + vệt chói) → không dùng riêng'
+    da_thu_khong_dat: 'trắng dạng TRÒN (bọt tròn ↔ chói dài) — bọt dính cụm méo, 0 ô vết vượt good → bỏ'
+    gioi_han: '1 ảnh 1 video — chưa đủ thống kê; cần thêm ảnh sủi bọt ngoài inspection_14'
+    script: 'scripts/khao_sat_deposit3.py → runs/STAGE1/khao_sat_mau_andy/deposit3_soi_bot/'
+    kiem_goi_ten: 'có ô trắng ≥ 13 và lỗ ≥ 20: Scratch 6 / 9 · Abrasion 11 / 41 · Deposit 85 / 196 · Welded 3 / 4 → KHÔNG gọi tên được (vạch xước sáng + khe tối cũng vượt) — chỉ cờ lỗi chung (Andy Tin #2836)'
   muc_anh: 'QĐ 396: deposit tổng ≥ 3 sợi² → ảnh KHÔNG ĐẠT (Y143-06 6,2 sợi²; box nhỏ 0,37 sợi² chấp nhận — mức theo CỠ) · deposit THEO XOẮN / overheat: KHÔNG tối hơn mặt cáp — khác ở chấm tối nhỏ ×2–3 + sần (máy dễ sót) · deposit nối tiếp xước cùng sợi → tính vào chuỗi gom lại · KEO CAO SU (Tin #2656): mặt cáp TỐI ĐI ~14 L*, sắc a* / b* gần như không đổi, VÂN CÒN (không "che vân"), ranh ngang ~30 px bám cáp → cờ NGƯỜI XEM (chan_doan_keo_v0.yaml)'
 - node: WELDED_STRAND
   ten_v2: Welded strand — chảy hàn (kim loại chảy, QĐ 220)
@@ -605,7 +640,7 @@ thang_muc:
   phan_biet: 'vs deposit: phá vân + cạnh · vs abrasion LV: phá vân 0,75 (bề mặt gần nhau, khác chủ yếu cỡ)'
   nguon_v2: REF-018 V2 configs/tieu_chuan_ky_thuat.yaml (QĐ 262, đóng băng QĐ 292) → V3 theo QĐ 341
   dac_tinh_linevue_chay_tran:   # Andy Tin #2697 — `anomaly/Welded` 2 ảnh inspection_49: kim loại CHẢY lan ra mặt cáp, sợi CHƯA đứt (khác Hydro: chảy ĐỨT) — QĐ 258 d
-    lop: 'CHỜ ANDY — QĐ 220 + 258 d: chảy tràn chưa đứt = DEPOSIT bậc nặng · Andy đặt thư mục "Welded" → cần chốt lớp'
+    lop: 'WELDED_STRAND — QĐ 407 (Andy Tin #2839 "nó là welded theo định nghĩa hydro, chảy"); thay 258 d · giai đoạn 1 theo QĐ 408'
     mat: 'lớp trắng sáng như vỏ nứt: đường nứt tối ngoằn ngoèo không theo sợi · rãnh giữa sợi biến mất (sợi dính liền) · viền vùng không đều'
     cua_so: '160 × 460 px (≈ 2,3 × 6,6 sợi cáp A)'
     nut_pct_min: 24       # % đường nứt tối mảnh (black-hat 7 px ≥ 8) — vùng chảy 24,0–27,5 · good p99 24,2 · deposit nặng max 21,4
@@ -613,6 +648,20 @@ thang_muc:
     coh_max: 0.91         # vùng chảy 0,906–0,908 · good p50 0,964
     ket_qua: 'vùng chảy 3 / 3 ô · good 6 / 390 ô (3 ảnh — mặt xước sần sát mép) · deposit nặng 0 / 108'
     so_sanh_trong_anh: 'nứt ×2,5–6 · nhám ×2,4–2,6 · entropy hướng 0,57 ↔ 0,39–0,44 · coh 0,90 ↔ 0,95–0,97'
+  dac_tinh_linevue_v2:   # Andy Tin #2837 (phiên 71): "kim loại tan chảy giống định nghĩa Hydro; LineVue chảy TRÀN bề mặt, Hydro chảy ĐỨT sợi" — 4 ảnh (_19 2 · _49 2) · TẠM · EXPLORATORY
+    mat: '_19: giọt / cục kim loại chảy nhỏ bám dọc sợi · _49: lớp trắng đục chảy tràn rộng, nứt, lấp rãnh giữa sợi · sợi còn liền'
+    cach_do: 'ô vuông 1,5 sợi trong dải cáp; mức ảnh = ô cực trị · so good CÙNG video (70) + Deposit 196 · Abrasion 41 · Scratch 9 · Deposit 2 19 (bỏ _14 + vẽ mù)'
+    nut_ngan_min: 10      # % pixel nứt tối NGẮN không theo sợi (black-hat 7 px ≥ 8, thành phần < 40 px) — welded 10,4–13,6 · good 2 / 70 · abrasion 0 / 41 · deposit 45 / 196
+    sang_L_min: 60        # L* TB của CHÍNH ô nứt — welded ô nứt 72 ↔ deposit 50 · scratch 48 (nứt trên nền SÁNG ↔ nứt trên nền TỐI)
+    choi_pct_min: 5       # % pixel L* ≥ 95 của ô nứt — welded 26,6 ↔ deposit 0,18 · scratch 0,93
+    luat_chat: 'nứt ≥ 10 và L* ≥ 60 và chói ≥ 5 (cùng ô) → welded 3 / 4 · good 0 / 70 · abrasion 0 / 41 · scratch 0 / 9 · deposit 5 / 196 · băng keo 2 / 19'
+    mau_b_p90_max: 15     # Andy Tin #2848: 5 ảnh Deposit _29 bật luật = MÉP cặn NÂU sát kim loại trần sáng (không phải lớp chảy) → thêm màu: b* p90 của ô < 15 (welded trắng xám 8,2–13,3 · deposit tới 26,3)
+    luat_chat_v2: 'nứt ≥ 10 và L* ≥ 60 và chói ≥ 5 và b* p90 < 15 (cùng ô) → welded 3 / 4 · deposit 0 / 196 · scratch 0 / 9 · băng keo 2 / 19 — CHỈNH TRÊN 4 ẢNH, dễ quá khớp; dùng cho tầng 2 QĐ 408 · Andy ĐỒNG Ý Tin #2849 (5 ảnh Deposit _29 = không phải welded)'
+    luat_long: 'nứt ≥ 10 và L* ≥ 60 → welded 4 / 4 · good 2 / 70 · deposit 25 / 196 · băng keo 2 / 19 · scratch 2 / 9'
+    nham_loi: 'ô nhầm nằm ở RANH vật liệu tối trên kim loại sáng (mép deposit tối bong _29 · mép băng keo đen _40)'
+    khong_tach: 'mức ảnh: trắng đục · độ mờ · coh · entropy · rãnh bị lấp — chồng lấn lớp khác'
+    gioi_han: '4 ảnh 2 video · chưa có box Andy (chưa IoU) · Hydro (chảy đứt) không dùng — giai đoạn 2 (QĐ 374)'
+    script: 'scripts/khao_sat_welded.py → runs/STAGE1/khao_sat_mau_andy/welded_v2/'
     gioi_han: '2 ảnh / 1 video (inspection_49, không có good cùng video) · chưa đo "mất rãnh sợi" (đặc trưng mắt thấy rõ nhất)'
     muc: 'nghi chảy → người xem'
     script: scripts/vung_chay.py

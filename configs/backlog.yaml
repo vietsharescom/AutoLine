@@ -2679,6 +2679,25 @@ items:
   nguoi: Claude
   dod: 'hình 10 ảnh thư mục lỗi mài mòn (seed 2766) xuất lại; A1 / B không cờ ảnh good cùng video ≥ 1 / 5'
   tai_lieu: 'scripts/hinh_mai_mon_10_mau.py · runs/STAGE1/k_mai_mon_video/hinh_10_mau.jpg · SC-20261121-07 / -08'
+- key: ALN-394
+  loai: Decision
+  cha: ALN-053
+  ten: 'Nhãn cũ OP04 / X141 / X113 chấm TRƯỚC bộ chuẩn review QĐ 410 (có thể theo Hydro — Andy Tin #2857): chấm lại theo RPT-059 hay chỉ dùng phần khớp chuẩn — quyết trước cổng train Stage 2'
+  uu_tien: 2
+  trang_thai: Waiting Andy
+  nguoi: Andy
+  dod: 'Andy chọn; nhãn vào kho train mang cờ chuan_review (QĐ 410 / trước)'
+  tai_lieu: 'docs/records/reports/ALN-RPT-059_20261121_BO_CHUAN_REVIEW_LINEVUE_V1/README.md · runs/STAGE1/lo_OP04 · lo_X141 · lo_X113V1 / V2'
+- key: ALN-393
+  loai: Task
+  cha: ALN-053
+  ten: 'QĐ 408 — WELDED giai đoạn 1: đưa luật gọi tên tầng 2 (WELDED.dac_tinh_linevue_v2) vào chuỗi gọi tên sau GPT + RF (điền sẵn "nghi welded", không lọc) + lưu box welded người xác nhận làm nhãn; đếm tới ≥ 30 box / ≥ 3 video rồi trình Andy cổng train'
+  uu_tien: 2
+  trang_thai: In Progress
+  nguoi: Claude
+  dod: 'lô vận hành có cột "nghi welded" từ luật · danh sách box welded người xác nhận (số box · số video) cập nhật theo lô · chưa train RF'
+  tai_lieu: 'docs/records/source/20261121_andy_aln_qd408_welded_vao_lop_linevue_v1_chua_train.md · scripts/khao_sat_welded.py · configs/ref018_v3/defect_spec.yaml v0.21'
+  tien_do: '21/11 Tin #2858: trang lô Y143 / OP02 / OP03 dựng lại theo bộ chuẩn RPT-059 (câu hỏi + 4 hình GOOD ↔ ANOMALY · lớp WELDED · gợi ý tầng 2 `scripts/goi_ten_tang2.py` đọc defect_spec) · kiem_trang_cham 0 lỗi · 3 lô 0 box bật tầng 2 (không có ảnh welded / băng keo) · CÒN: đếm box welded người xác nhận sau khi Andy chấm'
 - key: ALN-369
   loai: Decision
   cha: ALN-053

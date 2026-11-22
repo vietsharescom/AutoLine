@@ -142,3 +142,4 @@ fdetr-small-hydro\`, sha256 `df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f
 - phiên 68 (2026-11-20): 0 tệp chép từ LVL.
 - phiên 69 (2026-11-20 / 21): 0 tệp chép từ LVL.
 - phiên 70 (2026-11-21): 0 tệp chép từ LVL.
+- phiên 71 (2026-11-21): 0 tệp chép từ LVL.

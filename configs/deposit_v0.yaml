@@ -2,13 +2,15 @@
 # Mẫu: data/raw/linevue/anomaly/Deposit 240 ảnh (inspection_05 3 · _09 3 · _14 10 · _15 2 · _19 30 · _20 72 · _22 52 · _29 30 · old_defect_folder 38)
 # Code: CUNG_MASK=1 python scripts/khao_sat_mau_andy.py "anomaly/Deposit" · số runs/STAGE1/khao_sat_mau_andy/anomaly_Deposit_cung_mask/{do.csv, diem_k.csv}
 # So CHỈ trong video có good (05 / 15 / 19 / 29: 65 deposit ↔ 280 good), cùng kiểu mask. 175 ảnh (_09 _14 _20 _22 old) chưa có good cùng video → chưa đánh giá. Sửa → tăng phien_ban.
-phien_ban: 0.1
+phien_ban: 0.2   # 0.2: thêm deposit2_vat_boc (Andy Tin #2828, phiên 71)
 chuan_hoa: 'z = hướng × (giá trị − trung vị good CÙNG VIDEO) ÷ (IQR good cùng video / 1,349) — độ tối tuyệt đối đổi theo ánh sáng video'
 dac_tinh:   # AUC trong video (gộp)
   L_p10:  {huong: -1, auc: 0.874, V_p50: 21.6, R_p50: 28.1}   # deposit TỐI hơn (chỗ tối nhất)
   o_vs:   {huong: 1,  auc: 0.866, V_p50: 6.19, R_p50: 4.04}   # ô 1,5 × 4 sợi vạch sáng dày nhất (mép sần / bong)
   coh:    {huong: -1, auc: 0.842, V_p50: 0.958, R_p50: 0.971} # vân bị che / phá
-  cap_sang_toi: {auc: 0.782} · vach_toi: {auc: 0.735} · mang_toi_so: {auc: 0.727}
+  cap_sang_toi: {auc: 0.782}
+  vach_toi: {auc: 0.735}
+  mang_toi_so: {auc: 0.727}   # (sửa cú pháp YAML phiên 71 — trước đây 3 mục chung 1 dòng nối "·", không đọc được)
 diem_ket_hop: 'k = z(L_p10) + z(o_vs) + z(coh)'
 auc_ket_hop: 0.920
 k_min: 4.0          # deposit 49 / 65 (75 %) · good 12 / 280 (4 %) — (k ≥ 3: 52 / 65 · 30 / 280)
@@ -16,3 +18,21 @@ muc: 'k ≥ 4 → deposit (nghi) — người xem / điền sẵn lớp; mức t
 gioi_han:
   - 'deposit NHẸ (vệt dơ tối mờ nhỏ) điểm thấp — đặc tính toàn dải loãng → cần đặc tính MẢNG TỐI MỜ cục bộ (ALN-380)'
   - 'cần ảnh good cùng video làm nền (lô vận hành: lấy khung good cùng video)'
+deposit2_vat_boc:   # TẠM — Andy Tin #2828 "vết bọc cao su, cao su bị chảy, hay tấm metal cover cable" · 0 USD · EXPLORATORY
+  mau: 'data/raw/linevue/anomaly/Deposit 2 — 19 ảnh (inspection_04 10 · _05 4 · _40 5) ↔ 111 good cùng video (04: 9 · 05: 73 · 40: 29), cùng mask dải trung vị'
+  code: 'python scripts/khao_sat_deposit2.py → runs/STAGE1/khao_sat_mau_andy/deposit2_dai/{do.csv, auc.csv, hinh.jpg}'
+  dang: 'ANDY XÁC NHẬN (Tin #2829–#2831): MỘT HỌ BĂNG KEO — (1) băng keo đen còn quấn (5, inspection_40) · (2) băng keo quá nhiệt nóng chảy → biến màu đỏ (5, inspection_04) · (3) vết keo sau khi bóc băng, cáp bên dưới đổi màu do keo (9, inspection_04 / 05)'
+  cach_do: 'đai ngang cao 1 sợi trượt dọc dải cáp (bỏ 15 % mép), lấy đai cực trị — vật bọc phủ HẾT bề rộng cáp, đồng màu, che vân sợi'
+  dac_tinh:
+    den_max: {nguong: 50, DEN: '83–100 %', good: 'max 31 % (inspection_40 max 13,5 %)', ket_qua: 'DEN 5 / 5 · good 0 / 111'}
+    cam_max: {nguong: 20, dinh_nghia: 'a* ≥ 20 và chroma ≥ 30', CAM: '76–95 %', good: '0 %', ket_qua: 'CAM 5 / 5 · good 0 / 111'}
+    van_min: {DEN: '0,03–0,41', good_min: 0.675, ghi_chu: 'đai bị che vân — phụ, trùng den_max'}
+    coh:     {XAM: '0,870–0,936', good_p50: 0.959, ket_qua: '≤ 0,93 → (3) 8 / 9 · good 9 / 111 — chồng lấn, bỏ'}
+    keo_L:   {nguong: 7.5, dinh_nghia: 'đai tối nhất: trung vị TB L* các đai − TB L* đai tối nhất (chính ảnh)', vet_keo: '3,1–15,9', good: 'p99 7,3 · max 7,8', ket_qua: '(3) 7 / 9 · good 1 / 111'}
+    bac:     {nguong: 5, dinh_nghia: 'MÉP BĂNG CŨ: |TB L* nửa sợi dưới − nửa sợi trên| lớn nhất theo hàng (mép thẳng ngang cắt sợi xoắn)', vet_keo: '3,6–11,5', good: 'p99 5,9 · max 6,4', ket_qua: '(3) 6 / 9 · good 2 / 111 · đường mép trúng mép băng ~6 / 9 (Claude nhìn)'}
+  ho_bang_keo: 'den_max ≥ 50 HOẶC cam_max ≥ 20 HOẶC keo_L ≥ 7,5 HOẶC bac ≥ 5 → 19 / 19 · good 3 / 111 (đều inspection_05) — (3) vết keo: keo_L HOẶC bac → 9 / 9'
+  deposit_v0_k: 'k ≥ 4 (bộ trên) bắt 19 / 19 (DEN · CAM · XAM đều) · good 13 / 111 → PHÁT HIỆN = deposit v0; den_max / cam_max = GỌI TÊN dạng vật bọc'
+  gioi_han:
+    - 'mẫu nhỏ (5 · 5 · 9 ảnh, 3 video); good inspection_04 chỉ 9 ảnh'
+    - '(3) vết keo: đai tối nhất định vị ~một nửa; mép (bac) trúng ~6 / 9 — Claude nhìn, chưa đo IoU (chưa có box Andy)'
+    - 'cam_max = băng cháy đỏ thấy ở 1 video; tấm che kim loại (metal cover) chưa có mẫu'

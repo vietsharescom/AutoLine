@@ -86,11 +86,11 @@
   },
   {
    "node": "WELDED_STRAND",
-   "dinh_nghia": "sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: 0 box trong nhóm Andy v4 — chảy tràn mặt cáp chưa đứt = deposit (QĐ 283)",
+   "dinh_nghia": "sợi hàn dính — [tham chiếu Hydro S1, giai đoạn 2 — QĐ 374]: kim loại CHẢY, kể cả chảy làm đứt sợi (deep) (QĐ 220 / 279); LineVue: **QĐ 407 — kim loại CHẢY tràn bề mặt, sợi chưa đứt = WELDED** (LineVue chảy tràn · Hydro chảy đứt — cùng lớp, khác dạng; thay \"chảy tràn = deposit\" QĐ 258 d / 283)",
    "dau_hieu": "Kim loại CHẢY do nhiệt làm sợi dính / rỗ / đứt; bề mặt bóng chảy; LineVue có dạng chạy DỌC dây",
    "khong_nham_voi": [
     "deposit / overheat sém, dộp chưa chảy (QĐ 220 / 279)",
-    "chảy tràn mặt cáp chưa đứt LineVue = deposit (QĐ 283)",
+    "~~chảy tràn mặt cáp chưa đứt LineVue = deposit (QĐ 283)~~ → QĐ 407 — chảy tràn = WELDED; deposit = vật bám / sém KHÔNG chảy",
     "vệt bẩn dài dọc sợi"
    ],
    "dinh_nghia_am": "vân sợi còn (coh ≈ 1) dù sém / phồng / trắng đục = deposit (T2-S17)",
@@ -116,7 +116,7 @@
     "khong_loi": "chấm nhỏ < 0,014 sợi² chỉ tối, không mép sáng → mốc / bụi (T2-D1 / S16) · khe bụi mảnh đều, không lan, không đổi màu (T2-D3)",
     "nhe": "vệt dơ tối dọc sợi / khe · bụi dày lan ra mặt sợi (đang hình thành — QĐ 256 / 258 a)",
     "ro": "phồng rộp dọc đường xoắn / biến màu nâu (QĐ 256 / 258 b) · cặn băng keo / vết keo (258 e)",
-    "nang": "cháy đen (kiểu Hydro) · chảy TRÀN ra mặt cáp chưa đứt sợi (258 d) → khi chảy ĐỨT sợi = welded (QĐ 220) / broken"
+    "nang": "cháy đen (kiểu Hydro) · ~~chảy TRÀN ra mặt cáp chưa đứt sợi (258 d)~~ → QĐ 407 — kim loại CHẢY (tràn hay đứt) = WELDED"
    }
   },
   {
@@ -666,6 +666,63 @@
   {
    "node": "DEPOSIT",
    "tang": 1,
+   "feature_id": "DEPOSIT.den_pct",
+   "ten": "% pixel rất tối (L* < 20) của đai ngang 1 sợi — (1) băng keo đen",
+   "don_vi": "% pixel",
+   "chieu": ">",
+   "nguong": "≥ 50",
+   "nguong_z": null,
+   "auc_linevue": 1.0,
+   "n_linevue": 5,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": "thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video",
+   "ly_do": ""
+  },
+  {
+   "node": "DEPOSIT",
+   "tang": 1,
+   "feature_id": "DEPOSIT.cam_pct",
+   "ten": "% pixel cam đỏ (a* ≥ 20, C* ≥ 30) của đai ngang 1 sợi — (2) băng quá nhiệt chảy đỏ",
+   "don_vi": "% pixel",
+   "chieu": ">",
+   "nguong": "≥ 20",
+   "nguong_z": null,
+   "auc_linevue": 1.0,
+   "n_linevue": 5,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": "thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video",
+   "ly_do": ""
+  },
+  {
+   "node": "DEPOSIT",
+   "tang": 1,
+   "feature_id": "DEPOSIT.keo_dai_toi",
+   "ten": "đai ngang tối hơn phần cáp còn lại (trung vị TB L* các đai − đai tối nhất) — (3) vết keo sau bóc băng",
+   "don_vi": "L*",
+   "chieu": ">",
+   "nguong": "≥ 7,5",
+   "nguong_z": null,
+   "auc_linevue": 0.86,
+   "n_linevue": 9,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "bằng chứng LineVue",
+   "nhan_luc_do": "thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video",
+   "ly_do": ""
+  },
+  {
+   "node": "DEPOSIT",
+   "tang": 1,
    "feature_id": "DEPOSIT.z_coh",
    "ten": "coh đồng hướng vân — dạng tương đối",
    "don_vi": "z (MAD nền cùng video)",
@@ -851,6 +908,25 @@
    "quyen": "chi_tham_khao",
    "dung_cho_gpt": "ngưỡng tạm, chưa kiểm",
    "nhan_luc_do": null,
+   "ly_do": ""
+  },
+  {
+   "node": "DEPOSIT",
+   "tang": 4,
+   "feature_id": "DEPOSIT.keo_bac_mep",
+   "ten": "bậc sáng MÉP NGANG (|TB L* nửa sợi dưới − trên| max theo hàng) — mép băng cũ cắt sợi xoắn, (3) vết keo",
+   "don_vi": "L*",
+   "chieu": ">",
+   "nguong": "≥ 5",
+   "nguong_z": null,
+   "auc_linevue": null,
+   "n_linevue": 9,
+   "auc_hydro": null,
+   "n_hydro": null,
+   "trang_thai": "MEASURED",
+   "quyen": "chi_gan_co",
+   "dung_cho_gpt": "ngưỡng tạm, chưa kiểm",
+   "nhan_luc_do": "thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video",
    "ly_do": ""
   },
   {
@@ -1409,5 +1485,5 @@
    ]
   }
  ],
- "sha256": "72269e42238918240fba9171af3dad889cdecb1653d0b9be77b93c246b48078c"
+ "sha256": "a60d5a56f7612e2b3b5d2713fcc5d75b83fc5c63dda2f0d50a420682d92b2fef"
 }

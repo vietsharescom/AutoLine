@@ -6,15 +6,15 @@
 ## A. Bảng V1–V19
 | V | Nội dung (RPT-046) | Stage | T · EXP · QĐ · code | Đầu ra thực tế | Tiêu chí → kết quả | Trạng thái |
 |---|---|---|---|---|---|---|
-| V1 | Cây lớp + ánh xạ nguồn | chuẩn bị | ALN-300 · QĐ 287 / 289 · LineVue v1 = QĐ 376 | taxonomy v1.1 · lớp LineVue v1 = LONG_SCRATCH · ABRASION · DEPOSIT + OTHER | 0 ca mơ hồ | **DONE** |
-| V2 | REF-018 V3 sổ đặc tính | chuẩn bị | ALN-301 · QĐ 292 · `ref018_v3.py` · DT00b | Excel V3 · 73 `feature_id` | đủ trường; còn 4 chỗ CŨ / V2 ngoài chuỗi | **DONE** (nợ L1 / L2) |
+| V1 | Cây lớp + ánh xạ nguồn | chuẩn bị | ALN-300 · QĐ 287 / 289 · LineVue v1 = QĐ 376 | taxonomy v1.1 · lớp LineVue v1 = LONG_SCRATCH · ABRASION · DEPOSIT · **WELDED_STRAND** (QĐ 408, gọi tên luật + người, chưa train) + OTHER | 0 ca mơ hồ | **DONE** |
+| V2 | REF-018 V3 sổ đặc tính | chuẩn bị | ALN-301 · QĐ 292 · `ref018_v3.py` · DT00b | Excel V3 · **77** `feature_id` (+ F029–F032 băng keo, phiên 71) | đủ trường; còn 4 chỗ CŨ / V2 ngoài chuỗi | **DONE** (nợ L1 / L2) |
 | V3 | Kiểm kê + chia theo video | chuẩn bị | ALN-302 · T44 · QĐ 295 / 327 / 328 / 330 | manifest 2.241 ảnh · bảng chia V3.1 | không video giao nhau; không còn tập độc lập sạch | **DONE** |
 | V4 | Annotation Spec + đồng thuận | Stage 0 | T01 · T02 · EXP-113 v1.3 · QĐ 372 | spec v0.2 khoá tạm · trang chấm B10 | kappa / IoU người–người: UNKNOWN (chưa đo) | **PARTIAL** |
-| V5 | Kho mẫu người xác nhận | Stage 0 → 1 | T08 · kho Stage 1 (QĐ 383) | X141 138 box HUMAN nhưng CHẶN TRAIN · kho Stage 1: **0 nhãn** (Y143 / OP02 / OP03 / OP04 / OP04M chưa chấm) | 30–50 positive / lớp / cáp → chưa | **IN PROGRESS** |
-| V6 | Ngưỡng nhìn thấy | Stage 0 → IMPROVE | T09 · EXP-140 · QĐ 368 / 372 / 379 / 380 · `vung_ba` | ngưỡng good / anomaly theo lớp · 3 vùng TẠM · khung theo cáp (chưa số) | cờ 1 ngưỡng cạnh KHÔNG ĐẠT · AUC ảnh 0,50 / 0,47 / 0,73 | **PARTIAL** |
+| V5 | Kho mẫu người xác nhận | Stage 0 → 1 | T08 · kho Stage 1 (QĐ 383) | X141 138 box HUMAN nhưng CHẶN TRAIN · kho Stage 1: **OP04 đã chấm 18/11** (20 ảnh good · 54,7 s / ảnh · tên lớp 90 % · máy tự quyết 64 %) + X141 / X113 (đã dùng train thử QĐ 385 / 386) — **chấm TRƯỚC bộ chuẩn QĐ 410** · Y143 / OP02 / OP03 (trang theo chuẩn mới 21/11) · OP04M chưa chấm | 30–50 positive / lớp / cáp → chưa | **IN PROGRESS** |
+| V6 | Ngưỡng nhìn thấy | Stage 0 → IMPROVE | T09 · EXP-140 · QĐ 368 / 372 / 379 / 380 · `vung_ba` | ngưỡng good / anomaly theo lớp · 3 vùng TẠM · khung theo cáp (chưa số) · **ngưỡng theo lớp `defect_spec` v0.22 (QĐ 396–409, TẠM / MEASURED — chỉ cờ / điền sẵn) · tổng kết [RPT-058](../records/reports/ALN-RPT-058_20261121_TONG_KET_THU_NGHIEM_TECHNICAL_SPEC/README.md)** | cờ 1 ngưỡng cạnh KHÔNG ĐẠT · AUC ảnh 0,50 / 0,47 / 0,73 | **PARTIAL** |
 | V7 | Feature Dictionary + ổn định đo | Stage 0 | T04 / T05 · EXP-110 chưa chạy | từ điển v0.1 · đo 6.852 vết | độ ổn định phép đo: chưa đo | **PARTIAL** |
 | V8 | Đặc tính chung / riêng nguồn | GĐ 2 | T10 · EXP-111 | — | — | NOT STARTED → GĐ 2 |
-| V9 | Ranh giới lớp | Stage 0 | T50 ✅ · T51 ▶ · EXP-137 / 138 | lớp v1 · định nghĩa LineVue chờ Andy (ALN-357) | gọi lớp 0,69 · Andy chấp nhận tên 72–75 % | **PARTIAL** |
+| V9 | Ranh giới lớp | Stage 0 | T50 ✅ · T51 ▶ · EXP-137 / 138 | lớp v1 · định nghĩa LineVue chờ Andy (ALN-357) · **phiên 71: 17 chỉ tiêu trên box GPT + RF đúng 23 / 34 vết (deposit 7 / 8) · tầng 2 luật: băng đen / chảy đỏ 5 / 5 · WELDED 3 / 4 (QĐ 406–409)** | gọi lớp 0,69 · Andy chấp nhận tên 72–75 % | **PARTIAL** |
 | V10 | Audit Hydro | GĐ 2 | T13 · T47 | T47 bước Hydro | — | SUPERSEDED → GĐ 2 |
 | V11 | RF vùng dày | Stage 1 → 2 | T15 · EXP-128 | — | — | NOT STARTED |
 | V12 | VLM cục bộ | — | T14 ⏸ · QĐ 318 / 347 / 349 | gateway VLM · máy DINOv2 thắng GPT | — | SUPERSEDED |

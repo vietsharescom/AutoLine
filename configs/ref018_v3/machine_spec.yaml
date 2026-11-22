@@ -3627,6 +3627,169 @@ features:
   f_id: F004
   ho_cong_thuc: vet_tru_vanh
   cong_thuc_version: vet_tru_vanh:do_vet_v4.py@6780ac4
+- feature_id: DEPOSIT.den_pct
+  node: DEPOSIT
+  ten: '% pixel rất tối (L* < 20) của đai ngang 1 sợi — (1) băng keo đen'
+  don_vi: '% pixel'
+  chieu: '>'
+  cong_thuc_version: dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  nguon_phep_do: &id001
+  - configs/deposit_v0.yaml
+  - configs/ref018_v3/defect_spec.yaml
+  - scripts/khao_sat_deposit2.py
+  so_video: 3
+  so_cap: 1
+  theo_nguon:
+    hydro:
+      nguong: null
+      dai: null
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+      bat_dinh:
+        n: null
+        dang: null
+    linevue:
+      nguong: ≥ 50
+      dai: (1) băng đen 83–100 % · good cùng video max 31 % (inspection_40 max 13,5 %)
+      auc: 1.0
+      n: 5
+      vung_do: pixel_lech_nen
+      vung_do_suy: false
+      bat_dinh:
+        n: 5
+        dang: chu
+      nhan_luc_do: 'thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video'
+  chung:
+    nguong_z: null
+    hanh_dong: 'nghi băng keo → người xem (QĐ 406: vai phụ, không lọc box)'
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'Andy Tin #2828–#2831 · họ băng keo (Deposit 2) · mẫu nhỏ 3 video · TẠM'
+  f_id: F029
+  ho_cong_thuc: dai_ngang
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: DEPOSIT.cam_pct
+  node: DEPOSIT
+  ten: '% pixel cam đỏ (a* ≥ 20, C* ≥ 30) của đai ngang 1 sợi — (2) băng quá nhiệt chảy đỏ'
+  don_vi: '% pixel'
+  chieu: '>'
+  cong_thuc_version: dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  nguon_phep_do: *id001
+  so_video: 3
+  so_cap: 1
+  theo_nguon:
+    hydro:
+      nguong: null
+      dai: null
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+      bat_dinh:
+        n: null
+        dang: null
+    linevue:
+      nguong: ≥ 20
+      dai: (2) cháy đỏ 76–95 % · good 0 %
+      auc: 1.0
+      n: 5
+      vung_do: pixel_lech_nen
+      vung_do_suy: false
+      bat_dinh:
+        n: 5
+        dang: chu
+      nhan_luc_do: 'thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video'
+  chung:
+    nguong_z: null
+    hanh_dong: 'nghi băng keo → người xem (QĐ 406: vai phụ, không lọc box)'
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'Andy Tin #2828–#2831 · họ băng keo (Deposit 2) · mẫu nhỏ 3 video · TẠM'
+  f_id: F030
+  ho_cong_thuc: dai_ngang
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: DEPOSIT.keo_dai_toi
+  node: DEPOSIT
+  ten: đai ngang tối hơn phần cáp còn lại (trung vị TB L* các đai − đai tối nhất) — (3) vết keo sau bóc băng
+  don_vi: L*
+  chieu: '>'
+  cong_thuc_version: dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  nguon_phep_do: *id001
+  so_video: 3
+  so_cap: 1
+  theo_nguon:
+    hydro:
+      nguong: null
+      dai: null
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+      bat_dinh:
+        n: null
+        dang: null
+    linevue:
+      nguong: ≥ 7,5
+      dai: (3) vết keo 3,1–15,9 (7 / 9 ≥ 7,5) · good p99 7,3 · max 7,8 (1 / 111)
+      auc: 0.86
+      n: 9
+      vung_do: pixel_lech_nen
+      vung_do_suy: false
+      bat_dinh:
+        n: 9
+        dang: chu
+      nhan_luc_do: 'thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video'
+  chung:
+    nguong_z: null
+    hanh_dong: 'nghi băng keo → người xem (QĐ 406: vai phụ, không lọc box)'
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'Andy Tin #2828–#2831 · họ băng keo (Deposit 2) · mẫu nhỏ 3 video · TẠM'
+  f_id: F031
+  ho_cong_thuc: dai_ngang
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
+- feature_id: DEPOSIT.keo_bac_mep
+  node: DEPOSIT
+  ten: bậc sáng MÉP NGANG (|TB L* nửa sợi dưới − trên| max theo hàng) — mép băng cũ cắt sợi xoắn, (3) vết keo
+  don_vi: L*
+  chieu: '>'
+  cong_thuc_version: dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  nguon_phep_do: *id001
+  so_video: 3
+  so_cap: 1
+  theo_nguon:
+    hydro:
+      nguong: null
+      dai: null
+      auc: null
+      n: null
+      vung_do: null
+      vung_do_suy: false
+      bat_dinh:
+        n: null
+        dang: null
+    linevue:
+      nguong: ≥ 5
+      dai: (3) vết keo 3,6–11,5 (6 / 9 ≥ 5) · good p99 5,9 · max 6,4 (2 / 111)
+      auc: null
+      n: 9
+      vung_do: pixel_lech_nen
+      vung_do_suy: false
+      bat_dinh:
+        n: 9
+        dang: chu
+      nhan_luc_do: 'thư mục anomaly/Deposit 2 (Andy xếp) · dạng Andy xác nhận Tin #2829–#2831 · ↔ 111 good cùng video'
+  chung:
+    nguong_z: null
+    hanh_dong: 'nghi băng keo → người xem (QĐ 406: vai phụ, không lọc box)'
+  transfer_status: CHUA_KIEM
+  ghi_chu: 'Andy Tin #2828–#2831 · họ băng keo (Deposit 2) · mẫu nhỏ 3 video · TẠM'
+  f_id: F032
+  ho_cong_thuc: dai_ngang
+  trang_thai: MEASURED
+  quyen_dung: chi_gan_co
 ket_qua_exp:
 - exp: ALN-EXP-114
   ngay: '2026-11-14'

@@ -1,0 +1,158 @@
+{
+ "seed": 2857,
+ "bo_gold_14_ve_mu": true,
+ "lop": {
+  "1_XUOC": {
+   "green": [
+    {
+     "nhom": "xước dọc trục",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_40_unspecified_f00002388_000303.jpg"
+    },
+    {
+     "nhom": "xước nổi / lõm nhỏ",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_15_unspecified_f00001594_000299.jpg"
+    },
+    {
+     "nhom": "xước li ti dày đặc",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_05_unspecified_f00007478_000339.jpg"
+    },
+    {
+     "nhom": "xước nổi / lõm nhỏ",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_15_unspecified_f00001636_000738.jpg"
+    }
+   ],
+   "red": [
+    {
+     "nhom": "xước nặng (búi vạch rối)",
+     "anh": "data/raw/linevue/anomaly/Srcatch/val_anomaly_new_inspection_04_unspecified_f00076899_000136.jpg"
+    },
+    {
+     "nhom": "xước nặng (búi vạch rối)",
+     "anh": "data/raw/linevue/anomaly/Srcatch/val_anomaly_new_inspection_04_unspecified_f00015212_001206.jpg"
+    },
+    {
+     "nhom": "xước nặng (búi vạch rối)",
+     "anh": "data/raw/linevue/anomaly/Srcatch/val_anomaly_new_inspection_04_unspecified_f00016265_000517.jpg"
+    },
+    {
+     "nhom": "xước nặng (búi vạch rối)",
+     "anh": "data/raw/linevue/anomaly/Srcatch/val_anomaly_new_inspection_04_unspecified_f00076908_000336.jpg"
+    }
+   ]
+  },
+  "2_MAI_MON": {
+   "green": [
+    {
+     "nhom": "mài mòn hai biên",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00005266_000421.jpg"
+    },
+    {
+     "nhom": "mài mòn hai biên",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00005818_000627.jpg"
+    },
+    {
+     "nhom": "mài mòn hai biên",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00072668_000829.jpg"
+    },
+    {
+     "nhom": "mài mòn hai biên",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_04_unspecified_f00071708_000620.jpg"
+    }
+   ],
+   "red": [
+    {
+     "nhom": "mài mòn lan vào giữa",
+     "anh": "data/raw/linevue/anomaly/Abrassion/val_anomaly_new_inspection_04_unspecified_f00015173_000127.jpg"
+    },
+    {
+     "nhom": "mài mòn lan vào giữa",
+     "anh": "data/raw/linevue/anomaly/Abrassion/val_anomaly_new_inspection_04_unspecified_f00015194_000848.jpg"
+    },
+    {
+     "nhom": "mài mòn",
+     "anh": "data/raw/linevue/anomaly/Abrasion 3/val_anomaly_new_inspection_19_unspecified_f00041448_000750.jpg"
+    },
+    {
+     "nhom": "mài mòn",
+     "anh": "data/raw/linevue/anomaly/Abrasion 3/val_anomaly_new_inspection_20_unspecified_f00060312_000555.jpg"
+    }
+   ]
+  },
+  "3_DEPOSIT": {
+   "green": [
+    {
+     "nhom": "cáp nhỏ biến màu / rỗ",
+     "anh": "data/raw/linevue/good/val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00037680_000599.jpg"
+    },
+    {
+     "nhom": "cáp nhỏ biến màu / rỗ",
+     "anh": "data/raw/linevue/good/val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00029460_000029.jpg"
+    },
+    {
+     "nhom": "cáp lớn chấm / mốc biên-khe",
+     "anh": "data/raw/linevue/good/val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00005760_000947.jpg"
+    },
+    {
+     "nhom": "cáp lớn chấm / mốc biên-khe",
+     "anh": "data/raw/linevue/good/val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00014700_000250.jpg"
+    }
+   ],
+   "red": [
+    {
+     "nhom": "deposit",
+     "anh": "data/raw/linevue/anomaly/Deposit/val_anomaly_old_old_defect_folder_unspecified_idx000161_000161.jpg"
+    },
+    {
+     "nhom": "băng keo (đen · chảy đỏ · vết keo)",
+     "anh": "data/raw/linevue/anomaly/Deposit 2/val_anomaly_new_inspection_04_unspecified_f00011168_000746.jpg"
+    },
+    {
+     "nhom": "sủi bọt",
+     "anh": "data/raw/linevue/anomaly/Deposit 3/val_anomaly_new_inspection_04_unspecified_f00010642_000423.jpg"
+    },
+    {
+     "nhom": "deposit",
+     "anh": "data/raw/linevue/anomaly/Deposit/val_anomaly_new_inspection_05_unspecified_f00096492_000399.jpg"
+    }
+   ]
+  },
+  "4_WELDED": {
+   "green": [
+    {
+     "nhom": "crush nhỏ (good)",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_19_unspecified_f00000910_000517.jpg"
+    },
+    {
+     "nhom": "crush nhỏ (good)",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_19_unspecified_f00000280_000754.jpg"
+    },
+    {
+     "nhom": "crush nhỏ (good)",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_19_unspecified_f00000484_000239.jpg"
+    },
+    {
+     "nhom": "crush nhỏ (good)",
+     "anh": "data/raw/linevue/good/val_normal_new_inspection_19_unspecified_f00000274_000889.jpg"
+    }
+   ],
+   "red": [
+    {
+     "nhom": "kim loại chảy tràn (QĐ 407)",
+     "anh": "data/raw/linevue/anomaly/Welded/val_anomaly_new_inspection_49_unspecified_f00027211_001088.jpg"
+    },
+    {
+     "nhom": "kim loại chảy tràn (QĐ 407)",
+     "anh": "data/raw/linevue/anomaly/Welded/val_anomaly_new_inspection_19_unspecified_f00027775_001068.jpg"
+    },
+    {
+     "nhom": "kim loại chảy tràn (QĐ 407)",
+     "anh": "data/raw/linevue/anomaly/Welded/val_anomaly_new_inspection_19_unspecified_f00027760_001110.jpg"
+    },
+    {
+     "nhom": "kim loại chảy tràn (QĐ 407)",
+     "anh": "data/raw/linevue/anomaly/Welded/val_anomaly_new_inspection_49_unspecified_f00027208_001145.jpg"
+    }
+   ]
+  }
+ }
+}

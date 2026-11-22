@@ -42,6 +42,11 @@ ho_cong_thuc:
     cong_thuc: giá trị trong mask vết SAM 3 (crop + zoom trong box ∩ dải cáp) − giá trị vành rộng 1 sợi quanh vết; đơn vị theo sợi; 16 chỉ tiêu d_* (do_full_v5)
     script:
     - experiments/ALN-EXP-140_20261116_NGUONG_VET_THEO_GOOD_ANOMALY/do_vet_v4.py
+  dai_ngang:
+    ten: đai ngang 1 sợi trượt dọc dải cáp, so chính ảnh (họ băng keo, Andy Tin #2828–#2831)
+    cong_thuc: cửa sổ cao 1 sợi × dải cáp bỏ 15 % mép, bước ¼ sợi; lấy đai cực trị (max % pixel · trung vị − min L* · bậc nửa sợi dưới − trên)
+    script:
+    - scripts/khao_sat_deposit2.py
   muc:
     ten: 'ngưỡng mức chuyên gia Hydro (Tin #1418 / QĐ 290)'
     cong_thuc: đặc tính đo trên box / mask chuyên gia, ngưỡng Youden giữa 2 mức, KTC theo video
@@ -499,6 +504,54 @@ tu_dien:
   - BROKEN_STRAND.muc_complete_extracted.dai_box
   canh_bao: null
 
+- f_id: F029
+  khai_niem: den_pct
+  ten: '% pixel rất tối (L* < 20) của đai ngang 1 sợi — (1) băng keo đen'
+  bien_the:
+    dai_ngang:
+      don_vi:
+      - '% pixel'
+      cong_thuc_version:
+      - dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  dong:
+  - DEPOSIT.den_pct
+  canh_bao: null
+- f_id: F030
+  khai_niem: cam_pct
+  ten: '% pixel cam đỏ (a* ≥ 20, C* ≥ 30) của đai ngang 1 sợi — (2) băng quá nhiệt chảy đỏ'
+  bien_the:
+    dai_ngang:
+      don_vi:
+      - '% pixel'
+      cong_thuc_version:
+      - dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  dong:
+  - DEPOSIT.cam_pct
+  canh_bao: null
+- f_id: F031
+  khai_niem: keo_dai_toi
+  ten: đai ngang tối hơn phần cáp còn lại (trung vị TB L* các đai − đai tối nhất) — (3) vết keo sau bóc băng
+  bien_the:
+    dai_ngang:
+      don_vi:
+      - L*
+      cong_thuc_version:
+      - dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  dong:
+  - DEPOSIT.keo_dai_toi
+  canh_bao: null
+- f_id: F032
+  khai_niem: keo_bac_mep
+  ten: bậc sáng MÉP NGANG (|TB L* nửa sợi dưới − trên| max theo hàng) — mép băng cũ cắt sợi xoắn, (3) vết keo
+  bien_the:
+    dai_ngang:
+      don_vi:
+      - L*
+      cong_thuc_version:
+      - dai_ngang:scripts/khao_sat_deposit2.py (phiên 71, 2026-11-21)
+  dong:
+  - DEPOSIT.keo_bac_mep
+  canh_bao: null
 # ---- QĐ 341 (2026-11-15): chuyển từ REF-018 V2 — chuan_anh ----
 chuan_anh:
 - id: T1-02

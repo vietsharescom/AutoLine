@@ -1,5 +1,11 @@
 # CHANGELOG — AutoLine (ALN)
 
+## 2026-11-21 — phiên 71
+- **Vai technical spec (QĐ 406) + gọi tên:** `defect_spec.yaml` v0.18 `vai_spec_qd406` → v0.22 · `hinh_gpt_rf_spec_10_mau.py` · `goi_ten_box_gpt_rf.py` (17 chỉ tiêu trên box GPT + RF 23 / 34) · `goi_ten_them_co.py` · `co_spec_theo_box.py` (không đạt).
+- **Lớp / dạng hiếm:** `khao_sat_deposit2.py` (băng keo — Sổ F029–F032 machine_spec / feature_dictionary / decision_spec) · `khao_sat_deposit3.py` (sủi bọt) · `kiem_nham_lop_keo_bot.py` · `khao_sat_welded.py` (QĐ 407 / 408, luat_chat_v2) · `do_bent.py` (QĐ 409) · `deposit_v0.yaml` v0.2 (sửa cú pháp).
+- **Chuẩn review (QĐ 410):** `bo_chuan_review.py` · RPT-059 APPROVED · `goi_ten_tang2.py` · `stage1_trang.py` (bộ chuẩn · WELDED · gợi ý tầng 2) · trang Y143 / OP02 / OP03 dựng lại.
+- Báo cáo RPT-053 v1.6 · RPT-058 · RPT-059 · TASK v0.2 · TIEN_DO · `quan_he_code.tim` trần nút 60 → 100.
+
 ## 2026-11-21 — phiên 70
 - **Technical spec chạy thử + ghi chuẩn (QĐ 402–405):** `configs/ref018_v3/defect_spec.yaml` v0.14 → v0.17 (vai xước · tắt box nổi / lõm cáp B / C · `LONG_SCRATCH.vet_sang_manh_lien` (A2) · `DEPOSIT.lam_cham_qd405` · `DEPOSIT.thu_tu_xuoc_qd404`) + Sổ V3 · ALN-RPT-053 v1.4 §5c.
 - `scripts/ap_spec_xuoc.py` (vai · z theo video · cáp tắt) · `scripts/cvat_spec_xuoc.py` (`vung` nhận mask, tắt cáp) · mới: `hinh_spec_xuoc_10_mau.py` · `hinh_mai_mon_10_mau.py` · `hinh_xuoc_10_mau_andy.py` · test `test_ap_spec_xuoc` +2 · backlog ALN-390…392.
